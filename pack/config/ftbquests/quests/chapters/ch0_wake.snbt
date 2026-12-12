@@ -1,0 +1,420 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "ch0_wake"
+	group: "70A504250968C283"
+	icon: "minecraft:campfire"
+	id: "16FA3D5B097B1459"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{everlit.quest.ch0_wake.text0}"
+				""
+				"{everlit.quest.ch0_wake.text2}"
+				""
+				"{everlit.quest.ch0_wake.text4}"
+				""
+				"{everlit.quest.ch0_wake.text6}"
+			]
+			icon: "minecraft:torch"
+			id: "4C12A631F4547CBE"
+			rewards: [
+				{
+					count: 16
+					id: "4BC62E47EA3ED506"
+					item: "minecraft:torch"
+					type: "item"
+				}
+				{
+					count: 4
+					id: "115E21A775BF25B2"
+					item: "minecraft:bread"
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "05F2A62BFBB59C23"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.ch0_wake.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: [
+				"{everlit.quest.ch0_questbook.text0}"
+				""
+				"{everlit.quest.ch0_questbook.text2}"
+				"{everlit.quest.ch0_questbook.text3}"
+				"{everlit.quest.ch0_questbook.text4}"
+				"{everlit.quest.ch0_questbook.text5}"
+				""
+				"{everlit.quest.ch0_questbook.text7}"
+			]
+			icon: "ftbquests:book"
+			id: "61FD4CB7218E3494"
+			tasks: [
+				{
+					id: "6C44A074E3186D3E"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.ch0_questbook.title}"
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.ch0_emi.text0}"
+				""
+				"{everlit.quest.ch0_emi.text2}"
+				""
+				"{everlit.quest.ch0_emi.text4}"
+			]
+			icon: "minecraft:knowledge_book"
+			id: "1287E8A26B6C3BA2"
+			tasks: [
+				{
+					id: "62C1B7D7FCAA5D2B"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.ch0_emi.title}"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["1287E8A26B6C3BA2"]
+			description: [
+				"{everlit.quest.ch0_map.text0}"
+				""
+				"{everlit.quest.ch0_map.text2}"
+			]
+			icon: "minecraft:filled_map"
+			id: "398D0C4CBA49F481"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "58F5EA7960242FFB"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.ch0_map.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.ch0_guilds.text0}"
+				""
+				"{everlit.quest.ch0_guilds.text2}"
+				"{everlit.quest.ch0_guilds.text3}"
+				"{everlit.quest.ch0_guilds.text4}"
+				"{everlit.quest.ch0_guilds.text5}"
+				"{everlit.quest.ch0_guilds.text6}"
+				""
+				"{everlit.quest.ch0_guilds.text8}"
+				"{everlit.quest.ch0_guilds.text9}"
+				"{everlit.quest.ch0_guilds.text10}"
+				"{everlit.quest.ch0_guilds.text11}"
+				""
+				"{everlit.quest.ch0_guilds.text13}"
+			]
+			icon: "everlit:kindling_artisan_t1"
+			id: "5DA86CD3D7AE4BD7"
+			tasks: [
+				{
+					id: "3DF2212DAF93718B"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.ch0_guilds.title}"
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.ch0_wood.text0}"]
+			icon: "minecraft:oak_log"
+			id: "2FECA8103FF7F107"
+			tasks: [
+				{
+					count: 16L
+					id: "5E9675CB81C9B483"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "minecraft:logs"
+						}
+					}
+					title: "{everlit.quest.ch0_wood.task0}"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch0_wood.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2FECA8103FF7F107"]
+			description: ["{everlit.quest.ch0_tools.text0}"]
+			id: "716413F224D79D3A"
+			tasks: [
+				{
+					id: "0290C2E91734EF42"
+					item: "minecraft:stone_pickaxe"
+					type: "item"
+				}
+				{
+					id: "0750A2788E62910B"
+					item: "minecraft:stone_axe"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch0_tools.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["716413F224D79D3A"]
+			description: [
+				"{everlit.quest.ch0_iron.text0}"
+				""
+				"{everlit.quest.ch0_iron.text2}"
+			]
+			id: "604509E6C00FE378"
+			rewards: [
+				{
+					id: "380FF8CC6C33E0C3"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "094559303988E0B4"
+					item: "minecraft:iron_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch0_iron.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: [
+				"{everlit.quest.ch0_food.text0}"
+				""
+				"{everlit.quest.ch0_food.text2}"
+			]
+			id: "2EEEAFAA5BD172D7"
+			tasks: [
+				{
+					count: 8L
+					id: "0DFEF63AF24753BE"
+					item: "minecraft:bread"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch0_food.title}"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["2FECA8103FF7F107"]
+			description: [
+				"{everlit.quest.ch0_bed.text0}"
+				""
+				"{everlit.quest.ch0_bed.text2}"
+			]
+			icon: "minecraft:red_bed"
+			id: "64B8405960533F1B"
+			tasks: [
+				{
+					id: "38EA4B6AA6CD74B3"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "minecraft:beds"
+						}
+					}
+					title: "{everlit.quest.ch0_bed.task0}"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch0_bed.title}"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["2FECA8103FF7F107"]
+			description: ["{everlit.quest.ch0_campfire.text0}"]
+			id: "64D81671358912B5"
+			tasks: [
+				{
+					id: "25E2C69B5BFBF137"
+					item: "minecraft:campfire"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch0_campfire.title}"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["716413F224D79D3A"]
+			description: [
+				"{everlit.quest.ch0_home.text0}"
+				""
+				"{everlit.quest.ch0_home.text2}"
+			]
+			id: "5D2E2DD588E5634A"
+			rewards: [
+				{
+					count: 16
+					id: "108DDDD9C872ED00"
+					item: "minecraft:torch"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "26A2D82B23302DA0"
+					item: "minecraft:chest"
+					type: "item"
+				}
+				{
+					id: "32B6A16C81104732"
+					item: "minecraft:furnace"
+					type: "item"
+				}
+				{
+					id: "4C3423B0683E963C"
+					item: "minecraft:crafting_table"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch0_home.title}"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["5D2E2DD588E5634A"]
+			description: ["{everlit.quest.ch0_backpack.text0}"]
+			id: "2F91D2F2E6EA3522"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6FEC6C47F80D6F42"
+					item: "sophisticatedbackpacks:backpack"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch0_backpack.title}"
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["5D2E2DD588E5634A"]
+			description: [
+				"{everlit.quest.ch0_waystone.text0}"
+				""
+				"{everlit.quest.ch0_waystone.text2}"
+			]
+			icon: "waystones:waystone"
+			id: "4B99924E6512DC20"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1E2E99C5742743BF"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.ch0_waystone.title}"
+			x: 8.0d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"64D81671358912B5"
+				"604509E6C00FE378"
+			]
+			description: [
+				"{everlit.quest.ch0_brazier.text0}"
+				""
+				"{everlit.quest.ch0_brazier.text2}"
+				""
+				"{everlit.quest.ch0_brazier.text4}"
+			]
+			id: "281CF846FF2C0F28"
+			rewards: [
+				{
+					id: "4532740BA6798FBC"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			tasks: [
+				{
+					id: "6C592BF263BBFC42"
+					item: "everlit:beacon_brazier"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch0_brazier.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"281CF846FF2C0F28"
+				"5DA86CD3D7AE4BD7"
+				"5D2E2DD588E5634A"
+			]
+			description: [
+				"{everlit.quest.ch0_done.text0}"
+				""
+				"{everlit.quest.ch0_done.text2}"
+			]
+			icon: "everlit:beacon_brazier"
+			id: "20850552DEAF3F52"
+			rewards: [
+				{
+					id: "39B9C5C604A97EBA"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3410058721E3FEA9"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.ch0_done.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.ch0.sub0}"]
+	title: "{everlit.chapter.ch0.title}"
+}

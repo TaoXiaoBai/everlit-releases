@@ -1,0 +1,95 @@
+slug,source,group,since,name,pin,note
+kubejs,mr,framework,0.1,KubeJS,,
+lootjs,mr,framework,0.1,LootJS,,
+emi,mr,framework,0.1,EMI,WtJS5tVw,锁在 1.1.22：1.1.24 和 GregTech 7.5.3 一起装时客户端启动即崩。去掉 GregTech 不崩，换成 1.1.22 也不崩。升级前先跑客户端测试
+jade,mr,framework,0.1,Jade,,
+polymorph,mr,framework,0.1,Polymorph,,
+ftb-quests-forge,cf,framework,0.1,FTB Quests,,只在 CurseForge
+ftb-teams-forge,cf,framework,0.1,FTB Teams,,只在 CurseForge
+ftb-library-forge,cf,framework,0.1,FTB Library,,只在 CurseForge
+ftb-xmod-compat,cf,framework,0.1,FTB XMod Compat,,只在 CurseForge
+item-filters,cf,framework,0.1,Item Filters,,任务书里“任意原木”这类按标签算的条件要靠它。用 CurseForge 源：Modrinth 上最新的是 build.53，FTB Quests 要求 build.55 以上
+embeddium,mr,perf,0.1,Embeddium,,
+modernfix,mr,perf,0.1,ModernFix,,
+ferrite-core,mr,perf,0.1,FerriteCore,,
+entityculling,mr,perf,0.1,Entity Culling,,
+immediatelyfast,mr,perf,0.1,ImmediatelyFast,,
+spark,mr,perf,0.1,spark,,
+mouse-tweaks,mr,ui,0.1,Mouse Tweaks,,
+inventory-profiles-next,mr,ui,0.1,Inventory Profiles Next,,
+appleskin,mr,ui,0.1,AppleSkin,,
+xaeros-minimap,mr,ui,0.1,Xaero's Minimap,,
+xaeros-world-map,mr,ui,0.1,Xaero's World Map,,
+waystones,mr,ui,0.1,Waystones,,
+balm,cf,ui,0.1,Balm,,Waystones 的前置。单独列一行、从 CurseForge 装，原因同上（D-45）。注意：如果哪天删掉锁文件从头解析，Waystones 会把 Modrinth 上的 Balm 再带进来一份，要手动删掉
+gravestone-mod,cf,ui,0.1,GraveStone Mod,,改用 CurseForge 源：Modrinth 上的文件在 CurseForge 没有同一份，而公开发布的包只能引用 CurseForge 的文件（D-45）
+carry-on,mr,ui,0.1,Carry On,,
+comforts,mr,ui,0.1,Comforts,,
+natures-compass,mr,ui,0.1,Nature's Compass,,
+explorers-compass,mr,ui,0.1,Explorer's Compass,,
+enchantment-descriptions,mr,ui,0.1,Enchantment Descriptions,,
+yeetus-experimentus,mr,ui,0.1,Yeetus Experimentus,,去掉创建和载入世界时的“实验性设置”警告。装了改地形的数据包以后，这个警告每次都会弹
+sophisticated-core,cf,ui,0.1,Sophisticated Core,,改用 CurseForge 源：Modrinth 上的文件在 CurseForge 没有同一份，而公开发布的包只能引用 CurseForge 的文件（D-45）
+sophisticated-backpacks,cf,ui,0.1,Sophisticated Backpacks,,改用 CurseForge 源：Modrinth 上的文件在 CurseForge 没有同一份，而公开发布的包只能引用 CurseForge 的文件（D-45）
+sophisticated-storage,cf,ui,0.1,Sophisticated Storage,,改用 CurseForge 源：Modrinth 上的文件在 CurseForge 没有同一份，而公开发布的包只能引用 CurseForge 的文件（D-45）
+storage-drawers,cf,ui,0.1,Storage Drawers,,改用 CurseForge 源：Modrinth 上的文件在 CurseForge 没有同一份，而公开发布的包只能引用 CurseForge 的文件（D-45）
+create,mr,artisan,0.1,Create,,
+create-connected,cf,artisan,0.1,Create: Connected,,改用 CurseForge 源：Modrinth 上的文件在 CurseForge 没有同一份，而公开发布的包只能引用 CurseForge 的文件（D-45）
+kubejs-create,mr,artisan,0.1,KubeJS Create,,
+tinkers-construct,mr,artisan,0.1,Tinkers' Construct,,
+immersiveengineering,mr,artisan,0.2,Immersive Engineering,,第二章：多方块机器、电线、焦炉与高炉
+gregtechceu-modern,mr,nexus,0.1,GregTech CEu Modern,,
+botania,mr,arcane,0.1,Botania,,
+ars-nouveau,mr,arcane,0.1,Ars Nouveau,,
+irons-spells-n-spellbooks,mr,arcane,0.2,Iron's Spells 'n Spellbooks,,第二章：法术书、卷轴、魔力属性
+irons-lib,mr,arcane,0.2,Iron's Lib,,Iron's Spells 的前置。平台上没有标成依赖，要单独列
+playeranimator,mr,arcane,0.2,playerAnimator,,Iron's Spells 的前置。平台上没有标成依赖，要单独列
+mowzies-mobs,mr,expedition,0.1,Mowzie's Mobs,,
+l_enders-cataclysm,mr,expedition,0.2,L_Ender's Cataclysm,,第二章起的首领来源：下界合金巨兽等
+alexs-mobs,mr,expedition,0.1,Alex's Mobs,,
+artifacts,mr,expedition,0.1,Artifacts,,
+simply-swords,mr,expedition,0.1,Simply Swords,,
+when-dungeons-arise,mr,expedition,0.1,When Dungeons Arise,,
+dungeons-and-taverns,mr,expedition,0.1,Dungeons and Taverns,,
+yungs-better-dungeons,mr,expedition,0.1,YUNG's Better Dungeons,,
+yungs-better-mineshafts,mr,expedition,0.1,YUNG's Better Mineshafts,,
+yungs-better-strongholds,mr,expedition,0.1,YUNG's Better Strongholds,,
+yungs-better-ocean-monuments,mr,expedition,0.1,YUNG's Better Ocean Monuments,,
+yungs-better-desert-temples,mr,expedition,0.1,YUNG's Better Desert Temples,,
+yungs-better-jungle-temples,mr,expedition,0.1,YUNG's Better Jungle Temples,,
+yungs-better-witch-huts,mr,expedition,0.1,YUNG's Better Witch Huts,,
+yungs-bridges,mr,expedition,0.1,YUNG's Bridges,,
+yungs-extras,mr,expedition,0.1,YUNG's Extras,,
+yungs-better-nether-fortresses,mr,expedition,0.2,YUNG's Better Nether Fortresses,,第二章：下界要塞
+farmers-delight,mr,harvest,0.1,Farmer's Delight,,
+delightful,mr,harvest,0.1,Delightful,,
+more-delight,mr,harvest,0.1,More Delight,,
+naturalist,mr,harvest,0.1,Naturalist,fapHaClR,锁在 4.0.3：Delightful 要求 naturalist 4 以上，而它最新的 2.0.9 版本号反而更小
+chipped,mr,builder,0.1,Chipped,,
+handcrafted,mr,builder,0.1,Handcrafted,,
+supplementaries,mr,builder,0.1,Supplementaries,,
+macaws-windows,mr,builder,0.1,Macaw's Windows,,
+macaws-fences-and-walls,mr,builder,0.1,Macaw's Fences and Walls,,
+macaws-furniture,mr,builder,0.1,Macaw's Furniture,,
+another-furniture,mr,builder,0.1,Another Furniture,,
+twigs,mr,builder,0.1,Twigs,,
+create-deco,mr,builder,0.1,Create Deco,,
+terralith,mr,worldgen,0.1,Terralith,,
+tectonic,mr,worldgen,0.1,Tectonic,,
+towns-and-towers,mr,worldgen,0.1,Towns and Towers,,
+ct-overhaul-village,mr,worldgen,0.1,ChoiceTheorem's Overhauled Village,,
+the-twilight-forest,cf,expedition,0.3,The Twilight Forest,,第三章的维度和两个首领。官方只发在 CurseForge；Modrinth 上同名的是非官方搬运
+aether,cf,expedition,0.3,The Aether,,第三章的维度和两个首领。改用 CurseForge 源：Modrinth 上的文件在 CurseForge 没有同一份，而公开发布的包只能引用 CurseForge 的文件（D-45）
+pneumaticcraft-repressurized,mr,artisan,0.3,PneumaticCraft: Repressurized,,第三章：气压机械
+thermal-expansion,mr,artisan,0.3,Thermal Expansion,,第三章：机器框架那一套。前置 Thermal Foundation 和 CoFH Core 由平台的依赖关系带上
+enderio,mr,nexus,0.3,Ender IO,,第三章：合金、导管、机器。1.20.1 上只有测试版
+ae2,mr,nexus,0.3,Applied Energistics 2,,第三章：存储网络的基础部分
+blood-magic,mr,arcane,0.3,Blood Magic,,第三章：血之祭坛
+occultism,mr,arcane,0.3,Occultism,,第三章：仪式与召唤
+smartbrainlib,cf,arcane,0.3,SmartBrainLib,,Occultism 的前置。单独列一行、从 CurseForge 装，原因和注意事项同 Balm 那一行（D-45）
+cofh-core,mr,artisan,0.3,CoFH Core,,Thermal 系列的前置。平台上没有标成依赖，要单独列
+mekanism,mr,nexus,0.4,Mekanism,,第四章：富集、冶金灌注、电路
+industrial-foregoing,mr,artisan,0.4,Industrial Foregoing,,第四章：塑料、机器框架。前置 Titanium 由平台的依赖关系带上
+the-undergarden,mr,expedition,0.4,The Undergarden,,第四章的维度：幽暗地底。1.20.1 上只有测试版
+deeperdarker,mr,expedition,0.4,Deeper and Darker,,第四章的维度：彼界
+almostunified,mr,framework,1.0,Almost Unified,,材料统一：同一种金属在几个模组里各有一套时，配方的产物统一成一种（GregTech 优先）。必须带 pack/config/almostunified/unify.json 一起用，不配置直接装会弄坏 GregTech 的配方（D-08 的变更记录）

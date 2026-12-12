@@ -1,0 +1,824 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_artisan"
+	group: "4541C4503DB78235"
+	icon: "create:cogwheel"
+	id: "368CC10CCCAA5D6B"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.artisan_intro.text0}"
+				""
+				"{everlit.quest.artisan_intro.text2}"
+			]
+			icon: "create:cogwheel"
+			id: "4034A9D9E69F7F8A"
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "2D44B271D6B715A1"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.artisan_intro.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4034A9D9E69F7F8A"]
+			description: [
+				"{everlit.quest.artisan_alloy.text0}"
+				""
+				"{everlit.quest.artisan_alloy.text2}"
+			]
+			id: "475AF37B18B93BB3"
+			tasks: [
+				{
+					count: 8L
+					id: "138C63956924968F"
+					item: "create:andesite_alloy"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan_alloy.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["475AF37B18B93BB3"]
+			description: [
+				"{everlit.quest.artisan_power.text0}"
+				""
+				"{everlit.quest.artisan_power.text2}"
+			]
+			id: "3AD67913EDD61703"
+			tasks: [
+				{
+					id: "3E185B03FF7985FE"
+					item: "create:water_wheel"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "2434B052BA249533"
+					item: "create:shaft"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan_power.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3AD67913EDD61703"]
+			description: ["{everlit.quest.artisan_millstone.text0}"]
+			id: "3D688F603BA03D18"
+			tasks: [
+				{
+					id: "1AEACD2FA099E476"
+					item: "create:millstone"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan_millstone.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3D688F603BA03D18"]
+			description: [
+				"{everlit.quest.artisan_flint.text0}"
+				""
+				"{everlit.quest.artisan_flint.text2}"
+			]
+			id: "3807AC0C67C529CE"
+			tasks: [
+				{
+					count: 2L
+					id: "423017635D04B187"
+					item: "minecraft:flint"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan_flint.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3807AC0C67C529CE"]
+			description: ["{everlit.quest.artisan_press.text0}"]
+			id: "6E58F7557743CB87"
+			tasks: [
+				{
+					id: "327386B29F8DC62F"
+					item: "create:mechanical_press"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan_press.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6E58F7557743CB87"]
+			description: ["{everlit.quest.artisan_sheet.text0}"]
+			id: "64772F08E32A7250"
+			tasks: [
+				{
+					count: 2L
+					id: "7D2C46C3B163D161"
+					item: "gtceu:iron_plate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan_sheet.title}"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["64772F08E32A7250"]
+			description: [
+				"{everlit.quest.artisan_basin.text0}"
+				""
+				"{everlit.quest.artisan_basin.text2}"
+			]
+			id: "7DAFCB68B6367CA8"
+			tasks: [
+				{
+					id: "4CF85FFE94B99FA9"
+					item: "create:basin"
+					type: "item"
+				}
+				{
+					id: "1F40F0DE6CB36AC7"
+					item: "create:mechanical_mixer"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan_basin.title}"
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7DAFCB68B6367CA8"]
+			description: [
+				"{everlit.quest.artisan_kindling.text0}"
+				""
+				"{everlit.quest.artisan_kindling.text2}"
+			]
+			id: "5566E741678C492E"
+			rewards: [
+				{
+					id: "20D7EDCA5CBE4249"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "093D65A32B3C780A"
+					item: "everlit:kindling_artisan_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan_kindling.title}"
+			x: 16.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5566E741678C492E"]
+			description: [
+				"{everlit.quest.artisan_done.text0}"
+				""
+				"{everlit.quest.artisan_done.text2}"
+				""
+				"{everlit.quest.artisan_done.text4}"
+			]
+			icon: "create:belt_connector"
+			id: "5D902929CDFBF22C"
+			tasks: [
+				{
+					id: "0ED2360D185DFC12"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.artisan_done.title}"
+			x: 18.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.artisan2_intro.text0}"
+				""
+				"{everlit.quest.artisan2_intro.text2}"
+				""
+				"{everlit.quest.artisan2_intro.text4}"
+			]
+			icon: "gtceu:brass_ingot"
+			id: "1701246E634EAD22"
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "491CE43DBB8833FB"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.artisan2_intro.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1701246E634EAD22"]
+			description: [
+				"{everlit.quest.artisan2_burner.text0}"
+				""
+				"{everlit.quest.artisan2_burner.text2}"
+			]
+			id: "365C2F4AFE873F70"
+			tasks: [
+				{
+					id: "75ADAF0E223EA646"
+					item: "create:blaze_burner"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_burner.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["365C2F4AFE873F70"]
+			description: [
+				"{everlit.quest.artisan2_brass.text0}"
+				""
+				"{everlit.quest.artisan2_brass.text2}"
+			]
+			id: "5CCFE824012B18D4"
+			tasks: [
+				{
+					count: 8L
+					id: "506048DA3FB8368B"
+					item: "gtceu:brass_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_brass.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5CCFE824012B18D4"]
+			description: ["{everlit.quest.artisan2_sheet.text0}"]
+			id: "0BE08ED728459D96"
+			tasks: [
+				{
+					count: 4L
+					id: "4A4AD633F8F42212"
+					item: "gtceu:brass_plate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_sheet.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0BE08ED728459D96"]
+			description: [
+				"{everlit.quest.artisan2_tube.text0}"
+				""
+				"{everlit.quest.artisan2_tube.text2}"
+				""
+				"{everlit.quest.artisan2_tube.text4}"
+			]
+			id: "37A234CF0FA0D9C7"
+			tasks: [
+				{
+					count: 4L
+					id: "66CFB46AC16CD623"
+					item: "create:electron_tube"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_tube.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["37A234CF0FA0D9C7"]
+			description: [
+				"{everlit.quest.artisan2_casing.text0}"
+				""
+				"{everlit.quest.artisan2_casing.text2}"
+			]
+			id: "440490EE93DEF7CC"
+			tasks: [
+				{
+					count: 2L
+					id: "1D091F9794AA2127"
+					item: "create:brass_casing"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_casing.title}"
+			x: 10.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["440490EE93DEF7CC"]
+			description: [
+				"{everlit.quest.artisan2_crafter.text0}"
+				""
+				"{everlit.quest.artisan2_crafter.text2}"
+			]
+			id: "4CF89C493722EDD5"
+			tasks: [
+				{
+					count: 9L
+					id: "7D00FDEFF0CD2E4B"
+					item: "create:mechanical_crafter"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_crafter.title}"
+			x: 12.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4CF89C493722EDD5"]
+			description: [
+				"{everlit.quest.artisan2_mechanism.text0}"
+				""
+				"{everlit.quest.artisan2_mechanism.text2}"
+			]
+			id: "64AAD86F9230BB5A"
+			tasks: [
+				{
+					id: "7DDB86DD8161931C"
+					item: "create:precision_mechanism"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_mechanism.title}"
+			x: 14.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["64AAD86F9230BB5A"]
+			description: [
+				"{everlit.quest.artisan2_kindling.text0}"
+				"{everlit.quest.artisan2_kindling.text1}"
+				"{everlit.quest.artisan2_kindling.text2}"
+				"{everlit.quest.artisan2_kindling.text3}"
+				""
+				"{everlit.quest.artisan2_kindling.text5}"
+			]
+			id: "395841473F1F8C4A"
+			rewards: [
+				{
+					id: "149EC55CBE3EF0E0"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "722A94992069D31C"
+					item: "everlit:kindling_artisan_t2"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_kindling.title}"
+			x: 16.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["395841473F1F8C4A"]
+			description: [
+				"{everlit.quest.artisan2_done.text0}"
+				""
+				"{everlit.quest.artisan2_done.text2}"
+			]
+			icon: "create:mechanical_crafter"
+			id: "12205E6890F1D7ED"
+			tasks: [
+				{
+					id: "5510D302CB9E8C9F"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.artisan2_done.title}"
+			x: 18.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.artisan3_intro.text0}"
+				""
+				"{everlit.quest.artisan3_intro.text2}"
+				""
+				"{everlit.quest.artisan3_intro.text4}"
+			]
+			icon: "pneumaticcraft:pressure_gauge"
+			id: "209008FE07F5E03D"
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "5F25C7878DBDBE7A"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.artisan3_intro.title}"
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["209008FE07F5E03D"]
+			description: [
+				"{everlit.quest.artisan3_iron.text0}"
+				""
+				"{everlit.quest.artisan3_iron.text2}"
+				""
+				"{everlit.quest.artisan3_iron.text4}"
+			]
+			id: "006B7F0EA4B339EA"
+			tasks: [
+				{
+					count: 8L
+					id: "7208261B220F7C3E"
+					item: "pneumaticcraft:ingot_iron_compressed"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_iron.title}"
+			x: 2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["006B7F0EA4B339EA"]
+			description: [
+				"{everlit.quest.artisan3_tube.text0}"
+				""
+				"{everlit.quest.artisan3_tube.text2}"
+			]
+			id: "40692E9E45140003"
+			tasks: [
+				{
+					count: 8L
+					id: "78BDFBDF4BFE96DB"
+					item: "pneumaticcraft:pressure_tube"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_tube.title}"
+			x: 4.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["40692E9E45140003"]
+			description: [
+				"{everlit.quest.artisan3_chamber.text0}"
+				""
+				"{everlit.quest.artisan3_chamber.text2}"
+				""
+				"{everlit.quest.artisan3_chamber.text4}"
+			]
+			id: "094C685C0F623F1B"
+			tasks: [
+				{
+					id: "7A4F4ED5C6175ECE"
+					item: "pneumaticcraft:air_compressor"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "3B4D179542D28CF6"
+					item: "pneumaticcraft:pressure_chamber_wall"
+					type: "item"
+				}
+				{
+					id: "0F9AC54EF7004785"
+					item: "pneumaticcraft:pressure_chamber_valve"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_chamber.title}"
+			x: 6.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["094C685C0F623F1B"]
+			description: [
+				"{everlit.quest.artisan3_blade.text0}"
+				""
+				"{everlit.quest.artisan3_blade.text2}"
+			]
+			id: "48AF4D1F37E5950A"
+			tasks: [
+				{
+					count: 3L
+					id: "54C2236F88B6BD72"
+					item: "pneumaticcraft:turbine_blade"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_blade.title}"
+			x: 8.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["48AF4D1F37E5950A"]
+			description: [
+				"{everlit.quest.artisan3_rotor.text0}"
+				""
+				"{everlit.quest.artisan3_rotor.text2}"
+			]
+			id: "3CE9BB083B7929A4"
+			tasks: [
+				{
+					id: "32F007C445602535"
+					item: "pneumaticcraft:turbine_rotor"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_rotor.title}"
+			x: 10.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["3CE9BB083B7929A4"]
+			description: [
+				"{everlit.quest.artisan3_invar.text0}"
+				""
+				"{everlit.quest.artisan3_invar.text2}"
+				""
+				"{everlit.quest.artisan3_invar.text4}"
+			]
+			id: "574CCF24E5498940"
+			tasks: [
+				{
+					id: "720A935B78E0E4E7"
+					item: "thermal:machine_frame"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "7F650F4807D07947"
+					item: "gtceu:invar_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_invar.title}"
+			x: 12.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["574CCF24E5498940"]
+			description: [
+				"{everlit.quest.artisan3_kindling.text0}"
+				""
+				"{everlit.quest.artisan3_kindling.text2}"
+			]
+			id: "2A2CFCD6E4B06D5E"
+			rewards: [
+				{
+					id: "0412E4BACD1AEF5F"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "4364C9AA5D18998A"
+					item: "everlit:kindling_artisan_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_kindling.title}"
+			x: 14.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["2A2CFCD6E4B06D5E"]
+			description: [
+				"{everlit.quest.artisan3_done.text0}"
+				""
+				"{everlit.quest.artisan3_done.text2}"
+			]
+			icon: "pneumaticcraft:pressure_chamber_interface"
+			id: "715ACEAF6090CDD0"
+			tasks: [
+				{
+					id: "098D1EFCDB65D547"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.artisan3_done.title}"
+			x: 16.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: [
+				"{everlit.quest.artisan4_intro.text0}"
+				""
+				"{everlit.quest.artisan4_intro.text2}"
+				""
+				"{everlit.quest.artisan4_intro.text4}"
+			]
+			icon: "industrialforegoing:plastic"
+			id: "40BEA9EE81B10394"
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "5DB447D0AE33037B"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.artisan4_intro.title}"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["40BEA9EE81B10394"]
+			description: [
+				"{everlit.quest.artisan4_frame.text0}"
+				""
+				"{everlit.quest.artisan4_frame.text2}"
+			]
+			id: "359EAFC945F44606"
+			tasks: [
+				{
+					id: "6737F42423A9CF26"
+					item: "industrialforegoing:machine_frame_pity"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan4_frame.title}"
+			x: 2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["359EAFC945F44606"]
+			description: [
+				"{everlit.quest.artisan4_extractor.text0}"
+				""
+				"{everlit.quest.artisan4_extractor.text2}"
+			]
+			id: "24D40530C8B80DE5"
+			tasks: [
+				{
+					id: "37FAE7997DE2A66E"
+					item: "industrialforegoing:fluid_extractor"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan4_extractor.title}"
+			x: 4.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["24D40530C8B80DE5"]
+			description: [
+				"{everlit.quest.artisan4_latex.text0}"
+				""
+				"{everlit.quest.artisan4_latex.text2}"
+			]
+			id: "04BFEE0A1694F506"
+			tasks: [
+				{
+					id: "4694C3B4FD442C1D"
+					item: "industrialforegoing:latex_processing_unit"
+					type: "item"
+				}
+				{
+					id: "10A8A7B570056E60"
+					item: "industrialforegoing:dryrubber"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan4_latex.title}"
+			x: 6.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["04BFEE0A1694F506"]
+			description: [
+				"{everlit.quest.artisan4_plastic.text0}"
+				""
+				"{everlit.quest.artisan4_plastic.text2}"
+			]
+			id: "3D4837695AD68D7D"
+			tasks: [
+				{
+					count: 4L
+					id: "719F933D568C27E1"
+					item: "industrialforegoing:plastic"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan4_plastic.title}"
+			x: 8.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["3D4837695AD68D7D"]
+			description: [
+				"{everlit.quest.artisan4_chamber.text0}"
+				""
+				"{everlit.quest.artisan4_chamber.text2}"
+			]
+			id: "56CAF86CF586E02C"
+			tasks: [
+				{
+					id: "5C46E981BC7CBE02"
+					item: "industrialforegoing:dissolution_chamber"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan4_chamber.title}"
+			x: 10.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["56CAF86CF586E02C"]
+			description: [
+				"{everlit.quest.artisan4_mechanism.text0}"
+				""
+				"{everlit.quest.artisan4_mechanism.text2}"
+			]
+			id: "78FB3CCD57C32962"
+			tasks: [
+				{
+					id: "62E2A57C91E6CA58"
+					item: "create:precision_mechanism"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan4_mechanism.title}"
+			x: 12.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["78FB3CCD57C32962"]
+			description: [
+				"{everlit.quest.artisan4_kindling.text0}"
+				""
+				"{everlit.quest.artisan4_kindling.text2}"
+			]
+			id: "15C350C34084740C"
+			rewards: [
+				{
+					id: "2C111109E6DD4361"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "556A4686E23559A2"
+					item: "everlit:kindling_artisan_t4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan4_kindling.title}"
+			x: 14.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["15C350C34084740C"]
+			description: [
+				"{everlit.quest.artisan4_done.text0}"
+				""
+				"{everlit.quest.artisan4_done.text2}"
+			]
+			icon: "industrialforegoing:fluid_extractor"
+			id: "3965174002F2E6FA"
+			tasks: [
+				{
+					id: "087F7A6B6873E123"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.artisan4_done.title}"
+			x: 16.0d
+			y: 12.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.artisan.sub0}"]
+	title: "{everlit.chapter.artisan.title}"
+}

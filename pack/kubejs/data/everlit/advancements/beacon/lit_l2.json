@@ -1,0 +1,14 @@
+{
+  "display": {
+    "icon": { "item": "everlit:beacon_coil_t2" },
+    "title": { "translate": "advancements.everlit.beacon.lit_l2.title" },
+    "description": { "translate": "advancements.everlit.beacon.lit_l2.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "lit": { "trigger": "minecraft:impossible" }
+  }
+}

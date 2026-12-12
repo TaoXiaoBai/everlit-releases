@@ -1,0 +1,814 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "ch1_frontier"
+	group: "70A504250968C283"
+	icon: "everlit:beacon_core"
+	id: "390FC9D58989DBE2"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["20850552DEAF3F52"]
+			description: [
+				"{everlit.quest.ch1_start.text0}"
+				""
+				"{everlit.quest.ch1_start.text2}"
+				"{everlit.quest.ch1_start.text3}"
+				"{everlit.quest.ch1_start.text4}"
+				"{everlit.quest.ch1_start.text5}"
+				"{everlit.quest.ch1_start.text6}"
+				""
+				"{everlit.quest.ch1_start.text8}"
+			]
+			icon: "minecraft:iron_pickaxe"
+			id: "5004798E69F99D7A"
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "6A1A8D306849B8D0"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.ch1_start.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.ch1_blueprint.text0}"
+				""
+				"{everlit.quest.ch1_blueprint.text2}"
+				"{everlit.quest.ch1_blueprint.text3}"
+				"{everlit.quest.ch1_blueprint.text4}"
+				"{everlit.quest.ch1_blueprint.text5}"
+				"{everlit.quest.ch1_blueprint.text6}"
+				""
+				"{everlit.quest.ch1_blueprint.text8}"
+				""
+				"{everlit.quest.ch1_blueprint.text10}"
+				""
+				"{everlit.quest.ch1_blueprint.text12}"
+			]
+			icon: "minecraft:paper"
+			id: "2874FCA418527944"
+			tasks: [
+				{
+					id: "3F0A523CDDB9E9BC"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.ch1_blueprint.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.ch1_iron_stock.text0}"]
+			id: "19E4E1194FF34553"
+			tasks: [
+				{
+					count: 32L
+					id: "2284BE7B9714496A"
+					item: "minecraft:iron_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_iron_stock.title}"
+			x: 2.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.ch1_stone_bricks.text0}"]
+			id: "5F2B3D53B59C3488"
+			tasks: [
+				{
+					count: 64L
+					id: "5E9B1081A95435CC"
+					item: "minecraft:stone_bricks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_stone_bricks.title}"
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["19E4E1194FF34553"]
+			description: ["{everlit.quest.ch1_armor.text0}"]
+			id: "3AADAA4853AC3B63"
+			tasks: [
+				{
+					id: "73AF094BB88D1157"
+					item: "minecraft:iron_chestplate"
+					type: "item"
+				}
+				{
+					id: "422AEFBD3E1C4503"
+					item: "minecraft:shield"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_armor.title}"
+			x: 4.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["3AADAA4853AC3B63"]
+			description: [
+				"{everlit.quest.ch1_hunt_wroughtnaut.text0}"
+				""
+				"{everlit.quest.ch1_hunt_wroughtnaut.text2}"
+				""
+				"{everlit.quest.ch1_hunt_wroughtnaut.text4}"
+				""
+				"{everlit.quest.ch1_hunt_wroughtnaut.text6}"
+			]
+			id: "4F20C6E22CC47D9E"
+			tasks: [
+				{
+					id: "366FCC2CC51465FA"
+					item: "everlit:mark_wroughtnaut"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_hunt_wroughtnaut.title}"
+			x: 6.5d
+			y: 7.0d
+		}
+		{
+			dependencies: ["3AADAA4853AC3B63"]
+			description: [
+				"{everlit.quest.ch1_hunt_umvuthi.text0}"
+				""
+				"{everlit.quest.ch1_hunt_umvuthi.text2}"
+				""
+				"{everlit.quest.ch1_hunt_umvuthi.text4}"
+				""
+				"{everlit.quest.ch1_hunt_umvuthi.text6}"
+			]
+			id: "719696DA725C6584"
+			tasks: [
+				{
+					id: "6039FF779EF5CD0C"
+					item: "everlit:mark_umvuthi"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_hunt_umvuthi.title}"
+			x: 6.5d
+			y: 8.5d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.ch1_artisan_door.text0}"
+				""
+				"{everlit.quest.ch1_artisan_door.text2}"
+			]
+			id: "7B4BBAA40DCEE6AD"
+			tasks: [
+				{
+					id: "62224BFD7E619363"
+					item: "create:basin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_artisan_door.title}"
+			x: 2.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["7B4BBAA40DCEE6AD"]
+			description: [
+				"{everlit.quest.ch1_artisan_first.text0}"
+				""
+				"{everlit.quest.ch1_artisan_first.text2}"
+			]
+			id: "6211D2065E971A69"
+			rewards: [
+				{
+					id: "1C676B2C770255CF"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "4DF46EC97784FF0D"
+					item: "everlit:kindling_artisan_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_artisan_first.title}"
+			x: 4.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["6211D2065E971A69"]
+			description: [
+				"{everlit.quest.ch1_artisan_stock.text0}"
+				""
+				"{everlit.quest.ch1_artisan_stock.text2}"
+			]
+			id: "48C0570FCEA0FE7F"
+			tasks: [
+				{
+					count: 16L
+					id: "2C1621651D016190"
+					item: "everlit:kindling_artisan_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_artisan_stock.title}"
+			x: 7.0d
+			y: -4.5d
+		}
+		{
+			dependencies: [
+				"2874FCA418527944"
+				"6211D2065E971A69"
+			]
+			description: [
+				"{everlit.quest.ch1_casing.text0}"
+				""
+				"{everlit.quest.ch1_casing.text2}"
+			]
+			id: "6AF572F330E0D48D"
+			tasks: [
+				{
+					count: 33L
+					id: "714A788D88FC12C4"
+					item: "everlit:beacon_casing_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_casing.title}"
+			x: 5.5d
+			y: -3.5d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.ch1_nexus_door.text0}"
+				""
+				"{everlit.quest.ch1_nexus_door.text2}"
+			]
+			id: "0728FA79F4FD9BFB"
+			tasks: [
+				{
+					id: "598E84FCC3248788"
+					item: "gtceu:lp_steam_solid_boiler"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_nexus_door.title}"
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["0728FA79F4FD9BFB"]
+			description: [
+				"{everlit.quest.ch1_nexus_first.text0}"
+				""
+				"{everlit.quest.ch1_nexus_first.text2}"
+			]
+			id: "6FA363E7E3BD0747"
+			rewards: [
+				{
+					id: "09491EB0DB59C74C"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "47C073FF71267812"
+					item: "everlit:kindling_nexus_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_nexus_first.title}"
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["6FA363E7E3BD0747"]
+			description: [
+				"{everlit.quest.ch1_nexus_stock.text0}"
+				""
+				"{everlit.quest.ch1_nexus_stock.text2}"
+			]
+			id: "16318B0A9A2C043F"
+			tasks: [
+				{
+					count: 16L
+					id: "7869B8C8E1BB045C"
+					item: "everlit:kindling_nexus_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_nexus_stock.title}"
+			x: 7.0d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"2874FCA418527944"
+				"6FA363E7E3BD0747"
+			]
+			description: [
+				"{everlit.quest.ch1_core.text0}"
+				""
+				"{everlit.quest.ch1_core.text2}"
+			]
+			id: "0FC4D3EA930ACBB1"
+			tasks: [
+				{
+					id: "3B3DE63915E8D946"
+					item: "everlit:beacon_core"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_core.title}"
+			x: 5.5d
+			y: -0.5d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.ch1_arcane_door.text0}"
+				""
+				"{everlit.quest.ch1_arcane_door.text2}"
+			]
+			id: "1F24B004B2E31730"
+			tasks: [
+				{
+					id: "75ACE07F10393D2C"
+					item: "botania:mana_pool"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_arcane_door.title}"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["1F24B004B2E31730"]
+			description: [
+				"{everlit.quest.ch1_arcane_first.text0}"
+				""
+				"{everlit.quest.ch1_arcane_first.text2}"
+			]
+			id: "0CFD8A234D35E59D"
+			rewards: [
+				{
+					id: "7B8EA22911B126AF"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "6C374A9B42D6828A"
+					item: "everlit:kindling_arcane_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_arcane_first.title}"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["0CFD8A234D35E59D"]
+			description: [
+				"{everlit.quest.ch1_arcane_stock.text0}"
+				""
+				"{everlit.quest.ch1_arcane_stock.text2}"
+			]
+			id: "60593F1918043AE7"
+			tasks: [
+				{
+					count: 16L
+					id: "04DC8432B1F45205"
+					item: "everlit:kindling_arcane_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_arcane_stock.title}"
+			x: 7.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"2874FCA418527944"
+				"0CFD8A234D35E59D"
+			]
+			description: [
+				"{everlit.quest.ch1_lens.text0}"
+				""
+				"{everlit.quest.ch1_lens.text2}"
+			]
+			id: "20F3A303C1C1DE01"
+			tasks: [
+				{
+					count: 8L
+					id: "679020EC84614746"
+					item: "everlit:beacon_lens_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_lens.title}"
+			x: 5.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.ch1_expedition_door.text0}"
+				""
+				"{everlit.quest.ch1_expedition_door.text2}"
+			]
+			id: "73EC74129E68DD5C"
+			tasks: [
+				{
+					id: "0E093A5E8BB4D559"
+					item: "minecraft:iron_sword"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_expedition_door.title}"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["73EC74129E68DD5C"]
+			description: [
+				"{everlit.quest.ch1_expedition_first.text0}"
+				""
+				"{everlit.quest.ch1_expedition_first.text2}"
+			]
+			id: "3CD75E9A393F89BE"
+			rewards: [
+				{
+					id: "66C429F0FD028036"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "5B140E886FC827B6"
+					item: "everlit:kindling_expedition_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_expedition_first.title}"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["3CD75E9A393F89BE"]
+			description: [
+				"{everlit.quest.ch1_expedition_stock.text0}"
+				""
+				"{everlit.quest.ch1_expedition_stock.text2}"
+			]
+			id: "609EBE7792369EA8"
+			tasks: [
+				{
+					count: 16L
+					id: "054255175C115A0F"
+					item: "everlit:kindling_expedition_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_expedition_stock.title}"
+			x: 7.0d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"2874FCA418527944"
+				"3CD75E9A393F89BE"
+			]
+			description: [
+				"{everlit.quest.ch1_wick.text0}"
+				""
+				"{everlit.quest.ch1_wick.text2}"
+			]
+			id: "0361B3A934ED2348"
+			tasks: [
+				{
+					id: "4601564906BA4FF3"
+					item: "everlit:wick_l1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_wick.title}"
+			x: 5.5d
+			y: 5.5d
+		}
+		{
+			dependencies: [
+				"6AF572F330E0D48D"
+				"20F3A303C1C1DE01"
+				"0FC4D3EA930ACBB1"
+				"0361B3A934ED2348"
+				"281CF846FF2C0F28"
+			]
+			description: [
+				"{everlit.quest.ch1_ignite.text0}"
+				""
+				"{everlit.quest.ch1_ignite.text2}"
+				""
+				"{everlit.quest.ch1_ignite.text4}"
+			]
+			icon: "everlit:wick_l1"
+			id: "146525F0803FC1DB"
+			rewards: [
+				{
+					id: "6DF9C99AA59B00C6"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					advancement: "everlit:beacon/lit_l1"
+					criterion: ""
+					id: "069C3B9647F162D7"
+					title: "{everlit.quest.ch1_ignite.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_ignite.title}"
+			x: 8.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["146525F0803FC1DB"]
+			description: [
+				"{everlit.quest.ch1_fuel.text0}"
+				""
+				"{everlit.quest.ch1_fuel.text2}"
+				"{everlit.quest.ch1_fuel.text3}"
+				""
+				"{everlit.quest.ch1_fuel.text5}"
+			]
+			icon: "everlit:kindling_harvest_t1"
+			id: "57B91C7BD876BEB3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 3L
+					id: "601B5B0D5E45C636"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "everlit:kindling_life_t1"
+						}
+					}
+					title: "{everlit.quest.ch1_fuel.task0}"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_fuel.title}"
+			x: 8.5d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"146525F0803FC1DB"
+				"48C0570FCEA0FE7F"
+				"16318B0A9A2C043F"
+				"60593F1918043AE7"
+				"609EBE7792369EA8"
+				"4F20C6E22CC47D9E"
+				"719696DA725C6584"
+			]
+			description: [
+				"{everlit.quest.ch1_light.text0}"
+				""
+				"{everlit.quest.ch1_light.text2}"
+				"{everlit.quest.ch1_light.text3}"
+				"{everlit.quest.ch1_light.text4}"
+				""
+				"{everlit.quest.ch1_light.text6}"
+				""
+				"{everlit.quest.ch1_light.text8}"
+			]
+			icon: "everlit:beacon_shard_ch1"
+			id: "095663093F98233E"
+			rewards: [
+				{
+					id: "7F75954E4D27B4A4"
+					item: "everlit:beacon_shard_ch1"
+					type: "item"
+				}
+				{
+					auto: "enabled"
+					id: "58788ADF28664B1C"
+					stage: "everlit_lit_ch1"
+					title: "{everlit.quest.ch1_light.reward1}"
+					type: "gamestage"
+				}
+				{
+					id: "2B6635127D174ECD"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "53EB6EA34EBB4B46"
+					item: "everlit:kindling_artisan_t1"
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 16L
+					id: "38B86B75E68A7B09"
+					item: "everlit:kindling_nexus_t1"
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 16L
+					id: "21F52D69E62EE615"
+					item: "everlit:kindling_arcane_t1"
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 16L
+					id: "5596314DADFD8198"
+					item: "everlit:kindling_expedition_t1"
+					type: "item"
+				}
+				{
+					consume_items: true
+					id: "1EBA635AF2E86C7A"
+					item: "everlit:mark_wroughtnaut"
+					type: "item"
+				}
+				{
+					consume_items: true
+					id: "236D1613CC1BECBD"
+					item: "everlit:mark_umvuthi"
+					type: "item"
+				}
+				{
+					advancement: "everlit:beacon/lit_l1"
+					criterion: ""
+					id: "127CC5A32A09245A"
+					title: "{everlit.quest.ch1_light.task6}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_light.title}"
+			x: 10.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["095663093F98233E"]
+			description: [
+				"{everlit.quest.ch1_shard.text0}"
+				""
+				"{everlit.quest.ch1_shard.text2}"
+			]
+			id: "2571E6A8C83E02EA"
+			tasks: [
+				{
+					id: "02CE442554C2C9B6"
+					item: "everlit:beacon_shard_ch1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_shard.title}"
+			x: 12.5d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["095663093F98233E"]
+			description: ["{everlit.quest.ch1_shard_reissue.text0}"]
+			icon: "everlit:beacon_shard_ch1"
+			id: "07CD2CB228631990"
+			optional: true
+			rewards: [
+				{
+					id: "0EA52ED0B1122456"
+					item: "everlit:beacon_shard_ch1"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3086DC5EA463A01A"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.ch1_shard_reissue.title}"
+			x: 12.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["095663093F98233E"]
+			description: [
+				"{everlit.quest.ch1_nether_prep.text0}"
+				""
+				"{everlit.quest.ch1_nether_prep.text2}"
+			]
+			id: "0A7E1AF67FFFD27E"
+			tasks: [
+				{
+					count: 10L
+					id: "6D01524397262443"
+					item: "minecraft:obsidian"
+					type: "item"
+				}
+				{
+					id: "744860181C12ECC0"
+					item: "minecraft:flint_and_steel"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_nether_prep.title}"
+			x: 12.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["2571E6A8C83E02EA"]
+			description: [
+				"{everlit.quest.ch1_tech_core.text0}"
+				""
+				"{everlit.quest.ch1_tech_core.text2}"
+				""
+				"{everlit.quest.ch1_tech_core.text4}"
+			]
+			id: "756DB142CC79AC43"
+			rewards: [
+				{
+					id: "2C294894E3BB7649"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			tasks: [
+				{
+					id: "058DEA4B318C11BB"
+					item: "everlit:tech_core_ch1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_tech_core.title}"
+			x: 14.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"756DB142CC79AC43"
+				"0A7E1AF67FFFD27E"
+			]
+			description: [
+				"{everlit.quest.ch1_done.text0}"
+				""
+				"{everlit.quest.ch1_done.text2}"
+				""
+				"{everlit.quest.ch1_done.text4}"
+			]
+			icon: "minecraft:netherrack"
+			id: "1EC199702A0F64B2"
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "704D20A12B14F08A"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.ch1_done.title}"
+			x: 16.5d
+			y: 0.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.ch1.sub0}"]
+	title: "{everlit.chapter.ch1.title}"
+}

@@ -1,0 +1,819 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_expedition"
+	group: "4541C4503DB78235"
+	icon: "minecraft:iron_sword"
+	id: "7A0D7493678FCC6B"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.expedition_intro.text0}"
+				""
+				"{everlit.quest.expedition_intro.text2}"
+			]
+			icon: "minecraft:iron_sword"
+			id: "36258DD5B2645176"
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "71084F616026D749"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.expedition_intro.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["36258DD5B2645176"]
+			description: [
+				"{everlit.quest.expedition_gear.text0}"
+				""
+				"{everlit.quest.expedition_gear.text2}"
+			]
+			id: "405895EC356E7A36"
+			tasks: [
+				{
+					id: "68882CF3648CDE41"
+					item: "minecraft:iron_sword"
+					type: "item"
+				}
+				{
+					id: "093E63BB9B2DDB75"
+					item: "minecraft:shield"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition_gear.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["405895EC356E7A36"]
+			description: ["{everlit.quest.expedition_drops.text0}"]
+			id: "2EA597F3E28FFA51"
+			tasks: [
+				{
+					count: 2L
+					id: "3B9A1768F62FC05E"
+					item: "minecraft:bone"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "0744A6C2A930EF7A"
+					item: "minecraft:rotten_flesh"
+					type: "item"
+				}
+				{
+					id: "7454E16DE1B8BEAF"
+					item: "minecraft:spider_eye"
+					type: "item"
+				}
+				{
+					id: "6549B4E9AFEB8B76"
+					item: "minecraft:gunpowder"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition_drops.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2EA597F3E28FFA51"]
+			description: ["{everlit.quest.expedition_kindling.text0}"]
+			id: "2BF7C21C8F620F86"
+			rewards: [
+				{
+					id: "496722A88E3747E5"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "1D99DD9F233412B3"
+					item: "everlit:kindling_expedition_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition_kindling.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2BF7C21C8F620F86"]
+			description: [
+				"{everlit.quest.expedition_farm.text0}"
+				""
+				"{everlit.quest.expedition_farm.text2}"
+			]
+			icon: "minecraft:spawner"
+			id: "6047019A8936348B"
+			tasks: [
+				{
+					id: "10B927832C677EB8"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.expedition_farm.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["405895EC356E7A36"]
+			description: [
+				"{everlit.quest.expedition_compass.text0}"
+				""
+				"{everlit.quest.expedition_compass.text2}"
+			]
+			id: "563DFBE815B69EA1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "194AC2F2C7A5D436"
+					item: "naturescompass:naturescompass"
+					type: "item"
+				}
+				{
+					id: "1BEB31B11836765E"
+					item: "explorerscompass:explorerscompass"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition_compass.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["405895EC356E7A36"]
+			description: [
+				"{everlit.quest.expedition_wroughtnaut.text0}"
+				""
+				"{everlit.quest.expedition_wroughtnaut.text2}"
+				""
+				"{everlit.quest.expedition_wroughtnaut.text4}"
+			]
+			id: "367A64EA64946981"
+			tasks: [
+				{
+					id: "5D7D1CD4FA511008"
+					item: "everlit:mark_wroughtnaut"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition_wroughtnaut.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["405895EC356E7A36"]
+			description: [
+				"{everlit.quest.expedition_umvuthi.text0}"
+				""
+				"{everlit.quest.expedition_umvuthi.text2}"
+				""
+				"{everlit.quest.expedition_umvuthi.text4}"
+			]
+			id: "6D6DE0366FC0A2A5"
+			tasks: [
+				{
+					id: "1DD770BA05C55279"
+					item: "everlit:mark_umvuthi"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition_umvuthi.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.expedition2_intro.text0}"
+				""
+				"{everlit.quest.expedition2_intro.text2}"
+				""
+				"{everlit.quest.expedition2_intro.text4}"
+			]
+			icon: "minecraft:blaze_powder"
+			id: "0712BA6740C9C14E"
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "4140621B566E7296"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.expedition2_intro.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0712BA6740C9C14E"]
+			description: [
+				"{everlit.quest.expedition2_drops.text0}"
+				"{everlit.quest.expedition2_drops.text1}"
+				"{everlit.quest.expedition2_drops.text2}"
+			]
+			id: "082E00C1EA34F6EA"
+			tasks: [
+				{
+					count: 4L
+					id: "43B78D6E56A6E331"
+					item: "minecraft:blaze_powder"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "75806CE543A7649F"
+					item: "minecraft:magma_cream"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "2D51EA2E5161D215"
+					item: "minecraft:bone"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition2_drops.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["082E00C1EA34F6EA"]
+			description: ["{everlit.quest.expedition2_rune.text0}"]
+			id: "1E3801E7967F8460"
+			tasks: [
+				{
+					id: "6B00C5C006FBE680"
+					item: "botania:rune_fire"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition2_rune.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1E3801E7967F8460"]
+			description: ["{everlit.quest.expedition2_kindling.text0}"]
+			id: "56BC97677A2FE938"
+			rewards: [
+				{
+					id: "6D7EE64A92B35EA4"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "5A05245905C7E86A"
+					item: "everlit:kindling_expedition_t2"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition2_kindling.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["56BC97677A2FE938"]
+			description: [
+				"{everlit.quest.expedition2_done.text0}"
+				""
+				"{everlit.quest.expedition2_done.text2}"
+			]
+			icon: "minecraft:spawner"
+			id: "088A5E4CC5CFE846"
+			tasks: [
+				{
+					id: "4F3C0CE8E66506C1"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.expedition2_done.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["082E00C1EA34F6EA"]
+			description: [
+				"{everlit.quest.expedition2_wither.text0}"
+				""
+				"{everlit.quest.expedition2_wither.text2}"
+				""
+				"{everlit.quest.expedition2_wither.text4}"
+			]
+			id: "4B4A7AD8C9A2F2AD"
+			tasks: [
+				{
+					id: "0FC3B6D50C399B88"
+					item: "everlit:mark_wither"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition2_wither.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["082E00C1EA34F6EA"]
+			description: [
+				"{everlit.quest.expedition2_elder_guardian.text0}"
+				""
+				"{everlit.quest.expedition2_elder_guardian.text2}"
+				""
+				"{everlit.quest.expedition2_elder_guardian.text4}"
+			]
+			id: "0BE27DD063C4BEC7"
+			tasks: [
+				{
+					id: "611AB1275360338E"
+					item: "everlit:mark_elder_guardian"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition2_elder_guardian.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["082E00C1EA34F6EA"]
+			description: [
+				"{everlit.quest.expedition2_frostmaw.text0}"
+				""
+				"{everlit.quest.expedition2_frostmaw.text2}"
+				""
+				"{everlit.quest.expedition2_frostmaw.text4}"
+			]
+			id: "1FFFEA7796BC4988"
+			tasks: [
+				{
+					id: "7E244551571F3379"
+					item: "everlit:mark_frostmaw"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition2_frostmaw.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["082E00C1EA34F6EA"]
+			description: [
+				"{everlit.quest.expedition2_monstrosity.text0}"
+				""
+				"{everlit.quest.expedition2_monstrosity.text2}"
+			]
+			id: "14869BA5AEBFDDAD"
+			tasks: [
+				{
+					id: "31B3B0519E79167B"
+					item: "everlit:mark_monstrosity"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition2_monstrosity.title}"
+			x: 8.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.expedition3_intro.text0}"
+				""
+				"{everlit.quest.expedition3_intro.text2}"
+				""
+				"{everlit.quest.expedition3_intro.text4}"
+			]
+			icon: "twilightforest:raven_feather"
+			id: "3CBF20E1EBEBCBC9"
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "4B1ACF15F4B05162"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.expedition3_intro.title}"
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["3CBF20E1EBEBCBC9"]
+			description: [
+				"{everlit.quest.expedition3_twilight.text0}"
+				"{everlit.quest.expedition3_twilight.text1}"
+			]
+			id: "27249869D48BF579"
+			tasks: [
+				{
+					count: 2L
+					id: "5FA64367A7C88C95"
+					item: "twilightforest:raven_feather"
+					type: "item"
+				}
+				{
+					id: "12D164336AB00454"
+					item: "twilightforest:torchberries"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_twilight.title}"
+			x: 2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["27249869D48BF579"]
+			description: [
+				"{everlit.quest.expedition3_aether.text0}"
+				"{everlit.quest.expedition3_aether.text1}"
+			]
+			id: "5BCFE2C398FF6890"
+			tasks: [
+				{
+					count: 2L
+					id: "6B1A6037A66DB95F"
+					item: "aether:swet_ball"
+					type: "item"
+				}
+				{
+					id: "1869A994370AB6D9"
+					item: "aether:aechor_petal"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_aether.title}"
+			x: 4.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["5BCFE2C398FF6890"]
+			description: [
+				"{everlit.quest.expedition3_ironwood.text0}"
+				""
+				"{everlit.quest.expedition3_ironwood.text2}"
+				""
+				"{everlit.quest.expedition3_ironwood.text4}"
+			]
+			id: "141E34D0EEECE0EE"
+			tasks: [
+				{
+					count: 2L
+					id: "6730680F211C676B"
+					item: "twilightforest:ironwood_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_ironwood.title}"
+			x: 6.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["141E34D0EEECE0EE"]
+			description: ["{everlit.quest.expedition3_kindling.text0}"]
+			id: "1B1118834ABDADD5"
+			rewards: [
+				{
+					id: "4557F820D280CF53"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "36633638D5FBD2DD"
+					item: "everlit:kindling_expedition_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_kindling.title}"
+			x: 8.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["1B1118834ABDADD5"]
+			description: [
+				"{everlit.quest.expedition3_done.text0}"
+				""
+				"{everlit.quest.expedition3_done.text2}"
+			]
+			icon: "waystones:waystone"
+			id: "2DC017044E41D07A"
+			tasks: [
+				{
+					id: "54C635E7AF8DDDC2"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.expedition3_done.title}"
+			x: 10.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["27249869D48BF579"]
+			description: [
+				"{everlit.quest.expedition3_naga.text0}"
+				""
+				"{everlit.quest.expedition3_naga.text2}"
+				""
+				"{everlit.quest.expedition3_naga.text4}"
+			]
+			id: "144F22375560D676"
+			tasks: [
+				{
+					id: "35A676C612463514"
+					item: "everlit:mark_naga"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_naga.title}"
+			x: 2.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["27249869D48BF579"]
+			description: [
+				"{everlit.quest.expedition3_lich.text0}"
+				""
+				"{everlit.quest.expedition3_lich.text2}"
+				""
+				"{everlit.quest.expedition3_lich.text4}"
+			]
+			id: "378FF3D0350D3BFA"
+			tasks: [
+				{
+					id: "14241977040A8317"
+					item: "everlit:mark_lich"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_lich.title}"
+			x: 4.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["5BCFE2C398FF6890"]
+			description: [
+				"{everlit.quest.expedition3_slider.text0}"
+				""
+				"{everlit.quest.expedition3_slider.text2}"
+				""
+				"{everlit.quest.expedition3_slider.text4}"
+			]
+			id: "244A58456647C9B8"
+			tasks: [
+				{
+					id: "5057C56250DBF59F"
+					item: "everlit:mark_slider"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_slider.title}"
+			x: 6.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["5BCFE2C398FF6890"]
+			description: [
+				"{everlit.quest.expedition3_valkyrie_queen.text0}"
+				""
+				"{everlit.quest.expedition3_valkyrie_queen.text2}"
+				""
+				"{everlit.quest.expedition3_valkyrie_queen.text4}"
+			]
+			id: "6B3B859E871D9669"
+			tasks: [
+				{
+					id: "4A59B31DD4926FE6"
+					item: "everlit:mark_valkyrie_queen"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_valkyrie_queen.title}"
+			x: 8.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: [
+				"{everlit.quest.expedition4_intro.text0}"
+				""
+				"{everlit.quest.expedition4_intro.text2}"
+				""
+				"{everlit.quest.expedition4_intro.text4}"
+			]
+			icon: "undergarden:cloggrum_ingot"
+			id: "5BDA5FC444845E3E"
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "4BD56222930BB267"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.expedition4_intro.title}"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["5BDA5FC444845E3E"]
+			description: [
+				"{everlit.quest.expedition4_undergarden.text0}"
+				"{everlit.quest.expedition4_undergarden.text1}"
+			]
+			id: "2C2ADBF11FAD9FB8"
+			tasks: [
+				{
+					count: 2L
+					id: "0E2F43CA4FFFEE89"
+					item: "undergarden:utheric_shard"
+					type: "item"
+				}
+				{
+					id: "643E90548934B51E"
+					item: "undergarden:brute_tusk"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition4_undergarden.title}"
+			x: 2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["2C2ADBF11FAD9FB8"]
+			description: [
+				"{everlit.quest.expedition4_otherside.text0}"
+				"{everlit.quest.expedition4_otherside.text1}"
+			]
+			id: "3FADE4EB14348D3F"
+			tasks: [
+				{
+					count: 2L
+					id: "35CD56C2BDA6F3FB"
+					item: "deeperdarker:sculk_bone"
+					type: "item"
+				}
+				{
+					id: "141622E30F404B60"
+					item: "deeperdarker:soul_dust"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition4_otherside.title}"
+			x: 4.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["3FADE4EB14348D3F"]
+			description: ["{everlit.quest.expedition4_cloggrum.text0}"]
+			id: "136C0BB5A6DA5850"
+			tasks: [
+				{
+					count: 4L
+					id: "7A91038E05EF4766"
+					item: "undergarden:cloggrum_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition4_cloggrum.title}"
+			x: 6.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["136C0BB5A6DA5850"]
+			description: ["{everlit.quest.expedition4_kindling.text0}"]
+			id: "2B906F910FF333FA"
+			rewards: [
+				{
+					id: "4C3F5ED3E5E69C9E"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "3E1463D79A8BADA6"
+					item: "everlit:kindling_expedition_t4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition4_kindling.title}"
+			x: 8.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["2B906F910FF333FA"]
+			description: [
+				"{everlit.quest.expedition4_done.text0}"
+				""
+				"{everlit.quest.expedition4_done.text2}"
+			]
+			icon: "waystones:waystone"
+			id: "27386332CA577DD4"
+			tasks: [
+				{
+					id: "6A8CA0ADDBDB3EC6"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.expedition4_done.title}"
+			x: 10.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["5BDA5FC444845E3E"]
+			description: [
+				"{everlit.quest.expedition4_warden.text0}"
+				""
+				"{everlit.quest.expedition4_warden.text2}"
+			]
+			id: "791DB0BA964BE1FF"
+			tasks: [
+				{
+					id: "074E979ED6EB1FE5"
+					item: "everlit:mark_warden"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition4_warden.title}"
+			x: 2.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["2C2ADBF11FAD9FB8"]
+			description: [
+				"{everlit.quest.expedition4_forgotten_guardian.text0}"
+				""
+				"{everlit.quest.expedition4_forgotten_guardian.text2}"
+			]
+			id: "30C27578D6C72025"
+			tasks: [
+				{
+					id: "46D7619E345E757A"
+					item: "everlit:mark_forgotten_guardian"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition4_forgotten_guardian.title}"
+			x: 4.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["3FADE4EB14348D3F"]
+			description: [
+				"{everlit.quest.expedition4_stalker.text0}"
+				""
+				"{everlit.quest.expedition4_stalker.text2}"
+			]
+			id: "6CB868F89077849A"
+			tasks: [
+				{
+					id: "15BCB1D24878D31B"
+					item: "everlit:mark_stalker"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition4_stalker.title}"
+			x: 6.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["5BDA5FC444845E3E"]
+			description: [
+				"{everlit.quest.expedition4_ignis.text0}"
+				""
+				"{everlit.quest.expedition4_ignis.text2}"
+			]
+			id: "5F7BC704CF4096FF"
+			tasks: [
+				{
+					id: "3503C5604C99F0A6"
+					item: "everlit:mark_ignis"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition4_ignis.title}"
+			x: 8.0d
+			y: 14.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.expedition.sub0}"]
+	title: "{everlit.chapter.expedition.title}"
+}

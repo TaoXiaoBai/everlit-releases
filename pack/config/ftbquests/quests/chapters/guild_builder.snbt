@@ -1,0 +1,466 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_builder"
+	group: "4541C4503DB78235"
+	icon: "minecraft:bricks"
+	id: "09214B640F74DD9F"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.builder_intro.text0}"
+				""
+				"{everlit.quest.builder_intro.text2}"
+				""
+				"{everlit.quest.builder_intro.text4}"
+			]
+			icon: "minecraft:bricks"
+			id: "3D2FD86FE3EAB1A0"
+			optional: true
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "28506AFD7E594A47"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.builder_intro.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3D2FD86FE3EAB1A0"]
+			description: [
+				"{everlit.quest.builder_permit.text0}"
+				""
+				"{everlit.quest.builder_permit.text2}"
+			]
+			icon: "everlit:permit_t1"
+			id: "5BFD6A36016579A5"
+			optional: true
+			rewards: [
+				{
+					id: "022E0B7C13965500"
+					item: "everlit:permit_t1"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "75A69F71C0905484"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "minecraft:beds"
+						}
+					}
+					title: "{everlit.quest.builder_permit.task0}"
+					type: "item"
+				}
+				{
+					id: "67B74076E2FEC8F4"
+					item: "minecraft:chest"
+					type: "item"
+				}
+				{
+					id: "630C661E53C4E60E"
+					item: "minecraft:furnace"
+					type: "item"
+				}
+				{
+					id: "3A390747A87A19B8"
+					item: "minecraft:crafting_table"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder_permit.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["5BFD6A36016579A5"]
+			description: ["{everlit.quest.builder_permit_reissue.text0}"]
+			icon: "everlit:permit_t1"
+			id: "176171B255C3FD55"
+			optional: true
+			rewards: [
+				{
+					id: "0345B8AA4849A592"
+					item: "everlit:permit_t1"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "24252271B4B59CC9"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.builder_permit_reissue.title}"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["5BFD6A36016579A5"]
+			description: [
+				"{everlit.quest.builder_kindling.text0}"
+				""
+				"{everlit.quest.builder_kindling.text2}"
+			]
+			id: "657666AF7F38708F"
+			optional: true
+			rewards: [
+				{
+					id: "6441E03D4A980D93"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "31164DE79B983B24"
+					item: "everlit:kindling_builder_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder_kindling.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["657666AF7F38708F"]
+			description: [
+				"{everlit.quest.builder_fuel.text0}"
+				""
+				"{everlit.quest.builder_fuel.text2}"
+			]
+			icon: "minecraft:chest"
+			id: "6E7A591665FDCABE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "38A50EAE589058BF"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.builder_fuel.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.builder2_permit.text0}"
+				""
+				"{everlit.quest.builder2_permit.text2}"
+			]
+			icon: "everlit:permit_t2"
+			id: "4EDEB9873B92A1B3"
+			optional: true
+			rewards: [
+				{
+					id: "13558ECAB3DCDC26"
+					item: "everlit:permit_t2"
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					count: 16L
+					id: "1872D930935DF123"
+					item: "minecraft:nether_bricks"
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "3C7892821BF05C53"
+					item: "minecraft:quartz_block"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "67F159269DBD2423"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "minecraft:terracotta"
+						}
+					}
+					title: "{everlit.quest.builder2_permit.task2}"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder2_permit.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["4EDEB9873B92A1B3"]
+			description: ["{everlit.quest.builder2_permit_reissue.text0}"]
+			icon: "everlit:permit_t2"
+			id: "569E76B72D55D2BA"
+			optional: true
+			rewards: [
+				{
+					id: "183F6D736DD7FADB"
+					item: "everlit:permit_t2"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1A9470DC86654C06"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.builder2_permit_reissue.title}"
+			x: 0.0d
+			y: 5.5d
+		}
+		{
+			dependencies: ["4EDEB9873B92A1B3"]
+			description: [
+				"{everlit.quest.builder2_kindling.text0}"
+				""
+				"{everlit.quest.builder2_kindling.text2}"
+			]
+			id: "10720C0113DB19B2"
+			optional: true
+			rewards: [
+				{
+					id: "05727A47FB9BDF97"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "0ABD64CC13811060"
+					item: "everlit:kindling_builder_t2"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder2_kindling.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.builder3_permit.text0}"
+				""
+				"{everlit.quest.builder3_permit.text2}"
+				""
+				"{everlit.quest.builder3_permit.text4}"
+			]
+			icon: "everlit:permit_t3"
+			id: "6959A569E5239858"
+			optional: true
+			rewards: [
+				{
+					id: "3A090FC757D69CE7"
+					item: "everlit:permit_t3"
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					count: 16L
+					id: "0F377E246A88777A"
+					item: "aether:holystone_bricks"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "7EDCF09ED298C89F"
+					item: "twilightforest:twilight_oak_planks"
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "23EDB78765974CA8"
+					item: "aether:quicksoil_glass"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder3_permit.title}"
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["6959A569E5239858"]
+			description: ["{everlit.quest.builder3_permit_reissue.text0}"]
+			icon: "everlit:permit_t3"
+			id: "4D176CD4CD0DE30D"
+			optional: true
+			rewards: [
+				{
+					id: "5E7DFE35B3E7234A"
+					item: "everlit:permit_t3"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "46C83360C7ECB240"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.builder3_permit_reissue.title}"
+			x: 0.0d
+			y: 9.5d
+		}
+		{
+			dependencies: ["6959A569E5239858"]
+			description: [
+				"{everlit.quest.builder3_kindling.text0}"
+				""
+				"{everlit.quest.builder3_kindling.text2}"
+			]
+			id: "733048C634C2A641"
+			optional: true
+			rewards: [
+				{
+					id: "0882017DED1CD649"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "0D019FE25FE0E829"
+					item: "everlit:kindling_builder_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder3_kindling.title}"
+			x: 2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: [
+				"{everlit.quest.builder4_permit.text0}"
+				""
+				"{everlit.quest.builder4_permit.text2}"
+				""
+				"{everlit.quest.builder4_permit.text4}"
+			]
+			icon: "everlit:permit_t4"
+			id: "36ABFE43D1078841"
+			optional: true
+			rewards: [
+				{
+					id: "7EBE4E54D6E14632"
+					item: "everlit:permit_t4"
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					count: 16L
+					id: "042BBCA3497F03DF"
+					item: "undergarden:depthrock_bricks"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "7D1410B5D4EC9022"
+					item: "deeperdarker:sculk_stone_bricks"
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "7304BCE4F4521314"
+					item: "undergarden:smogstem_planks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder4_permit.title}"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["36ABFE43D1078841"]
+			description: ["{everlit.quest.builder4_permit_reissue.text0}"]
+			icon: "everlit:permit_t4"
+			id: "40C316F92398F8EA"
+			optional: true
+			rewards: [
+				{
+					id: "0EC3EB583B2258CA"
+					item: "everlit:permit_t4"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "441BD3201E9EC151"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.builder4_permit_reissue.title}"
+			x: 0.0d
+			y: 13.5d
+		}
+		{
+			dependencies: ["36ABFE43D1078841"]
+			description: [
+				"{everlit.quest.builder4_kindling.text0}"
+				""
+				"{everlit.quest.builder4_kindling.text2}"
+			]
+			id: "40BBCED8258C50FC"
+			optional: true
+			rewards: [
+				{
+					id: "3CDF20D9EE995CFF"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "06E10338D3A993F1"
+					item: "everlit:kindling_builder_t4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder4_kindling.title}"
+			x: 2.0d
+			y: 12.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.builder.sub0}"]
+	title: "{everlit.chapter.builder.title}"
+}

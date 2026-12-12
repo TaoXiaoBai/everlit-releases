@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""整理无界面客户端启动的结果。
+
+用法: python tools/ci/inspect_client.py build/client <启动步骤的结果 success|failure|...>
+输出 Markdown；最后一行之前打印 state= 和 desc= 两行供工作流读取。判为通过的条件：
+启动步骤成功、进入过单人世界、没有崩溃报告、本包的资源没有加载报错、真玩家自测全部通过、EMI 载入了全部插件。
+"""
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+LINE = re.compile(r"^\[[^\]]*\] \[[^\]]*/(?P<level>[A-Z]+)\] \[(?P<logger>[^\]]*)\]: (?P<msg>.*)$")
+RESOURCE = re.compile(r"Missing textures in model|Unable to load model|Using missing texture|Missing sprite|Unable to resolve texture|Failed to load model|Couldn't load|Missing model", re.I)
+
+
+def main(argv):
+    out = Path(argv[1])
+    outcome = argv[2] if len(argv) > 2 else "unknown"
+    log = out / "latest.log"
+    print("## 客户端启动（无界面）\n")
+    print("| 项目 | 结果 | 说明 |")
+    print("| --- | --- | --- |")
+    print(f"| 启动步骤 | {'通过' if outcome == 'success' else '**不符**'} | {outcome} |")
+    crashes = sorted((out / "crash-reports").glob("*.txt")) if (out / "crash-reports").is_dir() else []
+    print(f"| 崩溃报告 | {'通过' if not crashes else '**不符**'} | {len(crashes)} 份 |")
+    if not log.exists():
+        print("| 客户端日志 | **不符** | 没有 latest.log，游戏可能没有启动起来 |")
+        print("\nstate=failure\ndesc=没有客户端日志")
+        return 1
+    text = log.read_text(encoding="utf-8", errors="replace").splitlines()
+    levels, resource_all, resource_own, errors = Counter(), [], [], Counter()
+    joined = False
+    for line in text:
+        if "joined the game" in line or "Preparing spawn area" in line or "Saving and pausing game" in line:
+            joined = True
+        m = LINE.match(line)
+        if m:
+            levels[m["level"]] += 1
+            if m["level"] in ("ERROR", "FATAL"):
+                errors[m["logger"]] += 1
+        if RESOURCE.search(line):
+            resource_all.append(line)
+            if "everlit" in line:
+                resource_own.append(line)
+    mods = len(list((out / "mods").glob("*"))) if (out / "mods").is_dir() else None
+    mods_txt = out / "mods.txt"
+    if mods_txt.exists():
+        mods = len([x for x in mods_txt.read_text().splitlines() if x.strip()])
+    print(f"| 客户端模组文件数 | 记录 | {mods} |")
+    oom = any("OutOfMemoryError" in line or "Out of memory" in line for line in text)
+    if oom:
+        print("| 内存 | **不符** | 日志里有内存耗尽的记录 |")
+    watch = out / "memory-watch.txt"
+    if watch.exists():
+        avail, swap, last = [], [], 0
+        for line in watch.read_text().splitlines():
+            parts = dict(p.split("=") for p in line.split()[1:] if "=" in p)
+            try:
+                last = int(line.split()[0])
+                avail.append(int(parts["avail_mb"]))
+                swap.append(int(parts["swap_used_mb"]))
+            except (KeyError, ValueError, IndexError):
+                continue
+        if avail:
+            print(f"| 内存记录 | 记录 | 看了 {last} 秒；可用内存最低 {min(avail)} MB；换出去的内存最高 {max(swap)} MB |")
+    dog = out / "watchdog.txt"
+    if dog.exists():
+        print(f"| 看门脚本 | 记录 | 结束了游戏进程：{dog.read_text().strip()} |")
+    print(f"| 进入过单人世界 | {'通过' if joined else '**不符**'} | {'是' if joined else '日志里没有进入世界的记录'} |")
+    print(f"| 各级别行数 | 记录 | ERROR {levels['ERROR']}，FATAL {levels['FATAL']}，WARN {levels['WARN']} |")
+    print(f"| 本包资源的加载报错 | {'通过' if not resource_own else '**不符**'} | {len(resource_own)} 行 |")
+    print(f"| 全部资源加载报错（含其他模组） | 记录 | {len(resource_all)} 行 |")
+    player_ok = True
+    player_file = out / "selftest_player.json"
+    if joined:
+        if not player_file.exists():
+            player_ok = False
+            print("| 真玩家自测 | **不符** | 进了世界，但没有 selftest_player.json |")
+        else:
+            import json
+            player_data = json.loads(player_file.read_text(encoding="utf-8"))
+            results = player_data.get("results", [])
+            bad = [f"{r['name']}（{r['detail'][:120]}）" for r in results if not r.get("ok")]
+            if not player_data.get("questbook_done"):
+                bad.append("任务书那一段没有跑完（可能还没轮到就退出了）")
+            player_ok = bool(results) and not bad
+            print(f"| 真玩家自测 | {'通过' if player_ok else '**不符**'} | {len(results) - len(bad)}/{len(results)}" + (f"；未通过：{'；'.join(bad)}" if bad else "") + " |")
+    forge = next((m.group(1) for m in (re.search(r"--version, ([^,\]]+)", line) for line in text[:5]) if m), None)
+    if forge:
+        print(f"| 实际启动的版本 | 记录 | {forge} |")
+    screens = [line.split("[everlit-ci] screen: ", 1)[1].strip() for line in text if "[everlit-ci] screen: " in line]
+    startup_log = out / "kubejs-logs" / "startup.log"
+    if not screens and startup_log.exists():
+        screens = [line.split("[everlit-ci] screen: ", 1)[1].strip()
+                   for line in startup_log.read_text(encoding="utf-8", errors="replace").splitlines() if "[everlit-ci] screen: " in line]
+    if screens:
+        short = [" -> ".join(part.rsplit(".", 1)[-1] for part in s.split(" -> ")) for s in screens]
+        pressed = any("自动点了" in s for s in screens)
+        confirm = any(s.endswith("ConfirmScreen") for s in screens)
+        print(f"| 界面切换记录 | 记录 | 共 {len(screens)} 次；最后停在：{short[-1].split(' -> ')[-1]} |")
+        print(f"| 创建世界时的确认界面 | 记录 | {'出现过，由测试脚本代点' if pressed else ('出现过，没有被点掉' if confirm else '没有出现')} |")
+    hold = [line.split("[everlit-ci] hold: ", 1)[1].strip() for line in text if "[everlit-ci] hold: 放行" in line]
+    if hold:
+        print(f"| 在世界里停留 | 记录 | {hold[-1]} |")
+    # 任务书文字：真的客户端里，翻译键有没有全部换成文字
+    probe = [line.split("[everlit-ci] questtext: ", 1)[1].strip() for line in text if "[everlit-ci] questtext: " in line]
+    text_ok = True
+    if joined:
+        text_ok = bool(probe) and "没换成文字的 0 条" in probe[-1]
+        detail = probe[-1][:260] if probe else "没有取到。进了世界以后应该有一条记录"
+        print(f"| 任务书文字在客户端里的样子 | {'通过' if text_ok else '**不符**'} | {detail} |")
+    emi_present = any("[EMI]" in line for line in text)
+    emi_ok = True
+    if emi_present and joined:
+        reloaded = [line for line in text if "[EMI] Reloaded EMI in" in line]
+        bad_plugins = sorted({m.group(1) for m in (re.search(r"Exception loading plugin provided by (\S+)", line) for line in text) if m})
+        repair = sum(1 for line in text if "Exception thrown registering repair recipes" in line)
+        emi_ok = bool(reloaded) and not bad_plugins
+        detail = (reloaded[-1].split("[EMI] ", 1)[1] if reloaded else "日志里没有 EMI 载入完成的记录")
+        if bad_plugins:
+            detail += f"；载入出错的插件：{bad_plugins}"
+        print(f"| EMI 载入全部插件 | {'通过' if emi_ok else '**不符**'} | {detail} |")
+        if repair:
+            print(f"| EMI 的修理配方报错 | 记录 | {repair} 条（某些工具的修理材料是空的，EMI 跳过了它们；已知问题） |")
+    if errors:
+        top = "；".join(f"{k} {v}" for k, v in errors.most_common(6))
+        print(f"| ERROR 最多的来源 | 记录 | {top} |")
+    if screens:
+        print("\n界面切换记录（最后 25 次）：\n\n```")
+        print("\n".join(screens[-25:]))
+        print("```")
+    if resource_own:
+        print("\n本包资源的加载报错（前 20 行）：\n\n```")
+        print("\n".join(x[:300] for x in resource_own[:20]))
+        print("```")
+    if crashes:
+        print("\n第一份崩溃报告开头：\n\n```")
+        print("\n".join(crashes[0].read_text(encoding="utf-8", errors="replace").splitlines()[:40]))
+        print("```")
+    elif outcome != "success":
+        print("\n日志末尾：\n\n```")
+        print("\n".join(x[:300] for x in text[-60:]))
+        print("```")
+    ok = outcome == "success" and joined and not crashes and not resource_own and player_ok and not oom and emi_ok and text_ok
+    desc = f"{'进了世界' if joined else '没进世界'}；ERROR {levels['ERROR']}；本包资源报错 {len(resource_own)}"
+    print(f"\nstate={'success' if ok else 'failure'}\ndesc={desc}")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

@@ -1,0 +1,265 @@
+"""生成器：从 design/sheets 下的源表生成 KubeJS 脚本、语言文件、占位贴图。
+
+生成的文件名都带 generated，不要手改；改源表后重新运行 `python tools/run.py gen`。
+只用 Python 标准库。
+"""
+import csv
+import json
+import struct
+import zlib
+from pathlib import Path
+
+import everlit_quests
+
+NAMESPACE = "everlit"
+HEADER = "// 由 tools/everlit_gen.py 生成，不要手改。来源：{source}\n"
+
+BLOCK_PROPS = {
+    # id 的前缀 -> 方块属性调用链。按从上到下的顺序取第一个匹配的。
+    "beacon_lens": ".glassSoundType().hardness(0.6).resistance(0.6)",
+    # 核心座抗爆和黑曜石一样：灯塔点亮是永久的，不该被一只苦力怕炸没
+    "beacon_core": ".stoneSoundType().hardness(3.0).resistance(1200.0).requiresTool(true).tagBlock('minecraft:mineable/pickaxe')",
+    "": ".stoneSoundType().hardness(2.0).resistance(6.0).requiresTool(true).tagBlock('minecraft:mineable/pickaxe')",
+}
+
+
+def block_props(block_id: str) -> str:
+    for prefix, props in BLOCK_PROPS.items():
+        if block_id.startswith(prefix):
+            return props
+    return BLOCK_PROPS[""]
+
+
+def read_csv(path: Path):
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8", newline="") as fh:
+        return [{k: (v or "").strip() for k, v in row.items()} for row in csv.DictReader(fh)]
+
+
+def read_json(path: Path, default):
+    if not path.exists():
+        return default
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+# ---------- 占位贴图 ----------
+
+def _png(pixels):
+    """pixels: 16 行，每行 16 个 (r, g, b, a)。返回 PNG 字节。"""
+    raw = b"".join(b"\x00" + bytes(c for px in row for c in px) for row in pixels)
+
+    def chunk(tag, data):
+        body = tag + data
+        return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+
+    ihdr = struct.pack(">IIBBBBB", 16, 16, 8, 6, 0, 0, 0)
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b"")
+
+
+def _shade(rgb, factor):
+    return tuple(max(0, min(255, int(c * factor))) for c in rgb)
+
+
+def placeholder_texture(kind: str, color_hex: str) -> bytes:
+    rgb = tuple(int(color_hex[i:i + 2], 16) for i in (0, 2, 4))
+    dark, light = _shade(rgb, 0.6), _shade(rgb, 1.25)
+    rows = []
+    for y in range(16):
+        row = []
+        for x in range(16):
+            if kind == "block":
+                edge = x in (0, 15) or y in (0, 15)
+                inner = 5 <= x <= 10 and 5 <= y <= 10 and (x in (5, 10) or y in (5, 10))
+                px = dark if edge or inner else rgb
+                row.append(px + (255,))
+            else:
+                dist = abs(x - 7.5) + abs(y - 7.5)
+                if dist <= 5.5:
+                    row.append((light if dist <= 2 else rgb) + (255,))
+                elif dist <= 7:
+                    row.append(dark + (255,))
+                else:
+                    row.append((0, 0, 0, 0))
+        rows.append(row)
+    return _png(rows)
+
+
+# ---------- 物品与方块 ----------
+
+def build_registry(items):
+    lines = [HEADER.format(source="design/sheets/items.csv")]
+    plain = [r for r in items if r["kind"] == "item"]
+    blocks = [r for r in items if r["kind"] == "block"]
+    lines.append("StartupEvents.registry('item', function (event) {")
+    for row in plain:
+        lines.append(f"  event.create('{NAMESPACE}:{row['id']}')")
+    lines.append("})\n")
+    lines.append("StartupEvents.registry('block', function (event) {")
+    for row in blocks:
+        props = block_props(row["id"])
+        lines.append(f"  event.create('{NAMESPACE}:{row['id']}'){props}")
+    lines.append("})")
+    return "\n".join(lines) + "\n"
+
+
+def build_lang(items, column, extra):
+    out = dict(extra)
+    for row in items:
+        prefix = "block" if row["kind"] == "block" else "item"
+        out[f"{prefix}.{NAMESPACE}.{row['id']}"] = row[column] or row["name_zh"]
+    return json.dumps(out, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+
+
+# ---------- 标签 ----------
+
+def build_tags(tags):
+    lines = [HEADER.format(source="design/sheets/tags.csv")]
+    for kind in ("item", "block"):
+        rows = [t for t in tags if t["kind"] == kind]
+        if not rows:
+            continue
+        lines.append(f"ServerEvents.tags('{kind}', function (event) {{")
+        for row in rows:
+            members = [m.strip() for m in row["members"].split(";") if m.strip()]
+            joined = ", ".join(f"'{m}'" for m in members)
+            lines.append(f"  event.add('{row['tag']}', [{joined}])")
+        lines.append("})\n")
+    return "\n".join(lines).rstrip("\n") + "\n"
+
+
+# ---------- 配方 ----------
+
+def expand(ingredients):
+    """'4x minecraft:glass' -> 四个 'minecraft:glass'。"""
+    out = []
+    for ing in ingredients:
+        count, name = 1, ing
+        if "x " in ing and ing.split("x ", 1)[0].isdigit():
+            count, name = int(ing.split("x ", 1)[0]), ing.split("x ", 1)[1]
+        out.extend([name] * count)
+    return out
+
+
+def js(value):
+    return json.dumps(value, ensure_ascii=False)
+
+
+def build_recipes(recipes):
+    lines = [HEADER.format(source="design/sheets/recipes.json"),
+             "ServerEvents.recipes(function (event) {"]
+    for r in recipes:
+        rid = f"{NAMESPACE}:{r['id']}"
+        lines.append(f"  // {r['id']}：{r.get('source', '')}")
+        # 配方归位：先删掉别的模组原来的配方，再加上带工艺核心的新配方
+        for old_id in r.get("replaces", []):
+            lines.append(f"  event.remove({{ id: {js(old_id)} }})")
+        out = f"Item.of({js(r.get('output', ''))}, {int(r.get('count', 1))})"
+        if r["type"] == "shaped":
+            call = f"event.shaped({out}, {js(r['pattern'])}, {js(r['key'])})"
+        elif r["type"] == "shapeless":
+            call = f"event.shapeless({out}, {js(expand(r['ingredients']))})"
+        elif r["type"] == "custom":
+            lines.append(f"  event.custom({js(r['json'])}).id({js(rid)})")
+            continue
+        elif r["type"] == "gtceu":
+            # GregTech 的配方用它自己的构建器写；最终的配方编号形如 everlit:<机器>/<编号>
+            inputs = ", ".join(js(x) for x in r["inputs"])
+            outputs = ", ".join(js(x) for x in r["outputs"])
+            fluids = ""
+            if r.get("fluid_inputs"):
+                # 写法是“流体编号 毫桶数”，和 GregTech 的 KubeJS 接口收的字符串一样
+                fluids = f".inputFluids({', '.join(js(spec) for spec in r['fluid_inputs'])})"
+            lines.append(f"  event.recipes.gtceu.{r['machine']}({js(rid)}).itemInputs({inputs}){fluids}.itemOutputs({outputs})"
+                         f".duration({int(r['duration'])}).EUt({int(r['eut'])})")
+            continue
+        else:
+            raise ValueError(f"配方 {r['id']} 的 type 不认识：{r['type']}")
+        for keep in r.get("keep", []):
+            call += f".keepIngredient({js(keep)})"
+        lines.append(f"  {call}.id({js(rid)})")
+    lines.append("})")
+    return "\n".join(lines) + "\n"
+
+
+# ---------- 掉落 ----------
+
+def build_loot(rows):
+    """首领的必定掉落，在死亡事件里直接发放，不走战利品表。
+
+    用实体上的标记保证同一只首领只发一次，防止某些模组重复触发死亡事件。
+    不用 spawnAtLocation：它有两个重载，Rhino 分不清。
+    """
+    lines = [HEADER.format(source="design/sheets/loot.csv")]
+    for row in rows:
+        lines.append(f"// {row['note']}")
+        lines.append(f"EntityEvents.death({js(row['entity'])}, function (event) {{")
+        lines.append("  var entity = event.entity")
+        lines.append("  if (entity.persistentData.getBoolean('everlit_drop_done')) {")
+        lines.append("    return")
+        lines.append("  }")
+        lines.append("  entity.persistentData.putBoolean('everlit_drop_done', true)")
+        lines.append(f"  entity.block.popItem(Item.of({js(row['item'])}, {int(row['count'])}))")
+        lines.append("})\n")
+    return "\n".join(lines).rstrip("\n") + "\n"
+
+
+# ---------- 汇总 ----------
+
+def outputs(root: Path):
+    """返回 {相对路径: 字节内容}。贴图只在不存在时生成，所以不在这里。"""
+    sheets = root / "design" / "sheets"
+    items = read_csv(sheets / "items.csv")
+    tags = read_csv(sheets / "tags.csv")
+    recipes = read_json(sheets / "recipes.json", [])
+    kjs = "pack/kubejs"
+    files = {}
+    if items:
+        files[f"{kjs}/startup_scripts/everlit_generated_registry.js"] = build_registry(items).encode("utf-8")
+        extra = read_json(sheets / "lang_extra.json", {})
+        zh_extra, en_extra = dict(extra.get("zh_cn", {})), dict(extra.get("en_us", {}))
+        # 任务书的文字也放进语言文件：中文来自任务源表，英文来自 quests_en.json，缺的先用中文顶上
+        quest_sheet = everlit_quests.load(root)
+        if quest_sheet:
+            quest_zh, quest_en, _ = everlit_quests.lang_entries(quest_sheet, read_json(sheets / "quests_en.json", {}))
+            zh_extra.update(quest_zh)
+            en_extra.update(quest_en)
+        files[f"{kjs}/assets/{NAMESPACE}/lang/zh_cn.json"] = build_lang(items, "name_zh", zh_extra).encode("utf-8")
+        files[f"{kjs}/assets/{NAMESPACE}/lang/en_us.json"] = build_lang(items, "name_en", en_extra).encode("utf-8")
+    if tags:
+        files[f"{kjs}/server_scripts/everlit_generated_tags.js"] = build_tags(tags).encode("utf-8")
+    if recipes:
+        files[f"{kjs}/server_scripts/everlit_generated_recipes.js"] = build_recipes(recipes).encode("utf-8")
+    loot = read_csv(sheets / "loot.csv")
+    if loot:
+        files[f"{kjs}/server_scripts/everlit_generated_loot.js"] = build_loot(loot).encode("utf-8")
+    quests = everlit_quests.load(root)
+    if quests:
+        for rel, text in everlit_quests.build(quests).items():
+            files[rel] = text.encode("utf-8")
+    return files
+
+
+def texture_path(root: Path, row):
+    folder = "block" if row["kind"] == "block" else "item"
+    return root / "pack" / "kubejs" / "assets" / NAMESPACE / "textures" / folder / f"{row['id']}.png"
+
+
+def run(root: Path) -> int:
+    written = 0
+    for rel, data in outputs(root).items():
+        path = root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not path.exists() or path.read_bytes() != data:
+            path.write_bytes(data)
+            written += 1
+            print(f"gen: 写入 {rel}")
+    for row in read_csv(root / "design" / "sheets" / "items.csv"):
+        path = texture_path(root, row)
+        if not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(placeholder_texture(row["kind"], row["color"] or "888888"))
+            written += 1
+            print(f"gen: 占位贴图 {path.relative_to(root).as_posix()}")
+    print(f"gen: 共写入 {written} 个文件")
+    return 0

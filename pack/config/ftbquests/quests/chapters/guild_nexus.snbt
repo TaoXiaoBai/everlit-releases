@@ -1,0 +1,885 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_nexus"
+	group: "4541C4503DB78235"
+	icon: "gtceu:lp_steam_solid_boiler"
+	id: "4ACDBD6731A7D31F"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.nexus_intro.text0}"
+				""
+				"{everlit.quest.nexus_intro.text2}"
+				""
+				"{everlit.quest.nexus_intro.text4}"
+			]
+			icon: "gtceu:bronze_wrench"
+			id: "4D66D841D9A22411"
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "71A6FC8EE1D42392"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.nexus_intro.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4D66D841D9A22411"]
+			description: [
+				"{everlit.quest.nexus_bronze.text0}"
+				""
+				"{everlit.quest.nexus_bronze.text2}"
+				""
+				"{everlit.quest.nexus_bronze.text4}"
+			]
+			id: "5C72DA88A1D3E45B"
+			tasks: [
+				{
+					count: 8L
+					id: "248BE75A8A2605D3"
+					item: "gtceu:bronze_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus_bronze.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5C72DA88A1D3E45B"]
+			description: [
+				"{everlit.quest.nexus_boiler.text0}"
+				""
+				"{everlit.quest.nexus_boiler.text2}"
+				""
+				"{everlit.quest.nexus_boiler.text4}"
+			]
+			id: "6CA879C26D9FAA00"
+			tasks: [
+				{
+					id: "075F682AD2B2136B"
+					item: "gtceu:lp_steam_solid_boiler"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus_boiler.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6CA879C26D9FAA00"]
+			description: ["{everlit.quest.nexus_hammer.text0}"]
+			id: "63C5C8C1A9F20C4B"
+			tasks: [
+				{
+					id: "286E45BA61955E12"
+					item: "gtceu:lp_steam_forge_hammer"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus_hammer.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["63C5C8C1A9F20C4B"]
+			description: [
+				"{everlit.quest.nexus_plate.text0}"
+				""
+				"{everlit.quest.nexus_plate.text2}"
+			]
+			id: "0158EFD531F2F994"
+			tasks: [
+				{
+					count: 2L
+					id: "15CEC6D0B81B86DD"
+					item: "gtceu:bronze_plate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus_plate.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0158EFD531F2F994"]
+			description: ["{everlit.quest.nexus_smelter.text0}"]
+			id: "1CD1BCEF9B5E92F2"
+			tasks: [
+				{
+					id: "3B5050F439BD27D1"
+					item: "gtceu:lp_steam_alloy_smelter"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus_smelter.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1CD1BCEF9B5E92F2"]
+			description: ["{everlit.quest.nexus_red_alloy.text0}"]
+			id: "698AD304AF417FAA"
+			tasks: [
+				{
+					id: "125174B5BE621676"
+					item: "gtceu:red_alloy_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus_red_alloy.title}"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["698AD304AF417FAA"]
+			description: [
+				"{everlit.quest.nexus_kindling.text0}"
+				""
+				"{everlit.quest.nexus_kindling.text2}"
+			]
+			id: "1656475D23019BE4"
+			rewards: [
+				{
+					id: "18FA88FF662087A9"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "002F9DCC9103F80E"
+					item: "everlit:kindling_nexus_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus_kindling.title}"
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1656475D23019BE4"]
+			description: [
+				"{everlit.quest.nexus_done.text0}"
+				""
+				"{everlit.quest.nexus_done.text2}"
+				""
+				"{everlit.quest.nexus_done.text4}"
+			]
+			icon: "gtceu:lp_steam_solid_boiler"
+			id: "6C8AD425C81D2288"
+			tasks: [
+				{
+					id: "4A6AD99183ADD370"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.nexus_done.title}"
+			x: 16.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.nexus2_intro.text0}"
+				""
+				"{everlit.quest.nexus2_intro.text2}"
+				""
+				"{everlit.quest.nexus2_intro.text4}"
+			]
+			icon: "gtceu:lv_machine_hull"
+			id: "6D5E3CF0205D2F4D"
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "7F0E1E38C32AB898"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.nexus2_intro.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6D5E3CF0205D2F4D"]
+			description: [
+				"{everlit.quest.nexus2_steel.text0}"
+				""
+				"{everlit.quest.nexus2_steel.text2}"
+				""
+				"{everlit.quest.nexus2_steel.text4}"
+			]
+			id: "0DCA98B21ED26EC8"
+			tasks: [
+				{
+					count: 16L
+					id: "7FF8AD6341624802"
+					item: "gtceu:steel_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus2_steel.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0DCA98B21ED26EC8"]
+			description: [
+				"{everlit.quest.nexus2_hull.text0}"
+				""
+				"{everlit.quest.nexus2_hull.text2}"
+				"{everlit.quest.nexus2_hull.text3}"
+				"{everlit.quest.nexus2_hull.text4}"
+				"{everlit.quest.nexus2_hull.text5}"
+			]
+			id: "037404417D960936"
+			tasks: [
+				{
+					id: "7EAA8519CED0E9CA"
+					item: "gtceu:lv_machine_hull"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus2_hull.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["037404417D960936"]
+			description: [
+				"{everlit.quest.nexus2_turbine.text0}"
+				""
+				"{everlit.quest.nexus2_turbine.text2}"
+				""
+				"{everlit.quest.nexus2_turbine.text4}"
+			]
+			id: "742EBB0952C760D6"
+			tasks: [
+				{
+					id: "3B7D9DB1C25FE974"
+					item: "gtceu:lv_steam_turbine"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus2_turbine.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["742EBB0952C760D6"]
+			description: [
+				"{everlit.quest.nexus2_tube.text0}"
+				"{everlit.quest.nexus2_tube.text1}"
+				"{everlit.quest.nexus2_tube.text2}"
+				""
+				"{everlit.quest.nexus2_tube.text4}"
+			]
+			id: "137CA36D0222996C"
+			tasks: [
+				{
+					count: 2L
+					id: "6402B1B8D47100EE"
+					item: "gtceu:vacuum_tube"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus2_tube.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["137CA36D0222996C"]
+			description: [
+				"{everlit.quest.nexus2_circuit.text0}"
+				"{everlit.quest.nexus2_circuit.text1}"
+				"{everlit.quest.nexus2_circuit.text2}"
+				"{everlit.quest.nexus2_circuit.text3}"
+				""
+				"{everlit.quest.nexus2_circuit.text5}"
+			]
+			id: "5B0994BDAE6B2B12"
+			tasks: [
+				{
+					id: "65D98BBA69D02B7B"
+					item: "gtceu:basic_electronic_circuit"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus2_circuit.title}"
+			x: 10.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5B0994BDAE6B2B12"]
+			description: [
+				"{everlit.quest.nexus2_assembler.text0}"
+				""
+				"{everlit.quest.nexus2_assembler.text2}"
+			]
+			id: "474632ADE55D7BF0"
+			tasks: [
+				{
+					id: "51CEA86D1FF14469"
+					item: "gtceu:lv_assembler"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus2_assembler.title}"
+			x: 12.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["474632ADE55D7BF0"]
+			description: [
+				"{everlit.quest.nexus2_kindling.text0}"
+				""
+				"{everlit.quest.nexus2_kindling.text2}"
+			]
+			id: "6725044EA5965F8E"
+			rewards: [
+				{
+					id: "2C2D65B0E0DA6F94"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "182209B518EF928A"
+					item: "everlit:kindling_nexus_t2"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus2_kindling.title}"
+			x: 14.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6725044EA5965F8E"]
+			description: [
+				"{everlit.quest.nexus2_done.text0}"
+				""
+				"{everlit.quest.nexus2_done.text2}"
+			]
+			icon: "gtceu:basic_electronic_circuit"
+			id: "793E59D85AA19439"
+			tasks: [
+				{
+					id: "7759E4B0B8B6AA8C"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.nexus2_done.title}"
+			x: 16.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.nexus3_intro.text0}"
+				""
+				"{everlit.quest.nexus3_intro.text2}"
+				""
+				"{everlit.quest.nexus3_intro.text4}"
+			]
+			icon: "gtceu:mv_machine_hull"
+			id: "40BDB88853327A30"
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "0C59CFD101270F6D"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.nexus3_intro.title}"
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["40BDB88853327A30"]
+			description: [
+				"{everlit.quest.nexus3_ebf.text0}"
+				""
+				"{everlit.quest.nexus3_ebf.text2}"
+				""
+				"{everlit.quest.nexus3_ebf.text4}"
+			]
+			id: "6E1433DCF3532BD4"
+			tasks: [
+				{
+					id: "461B8BAB15ED31EE"
+					item: "gtceu:electric_blast_furnace"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "3AFFF430FC80E17C"
+					item: "gtceu:cupronickel_coil_block"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus3_ebf.title}"
+			x: 2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["6E1433DCF3532BD4"]
+			description: [
+				"{everlit.quest.nexus3_aluminium.text0}"
+				""
+				"{everlit.quest.nexus3_aluminium.text2}"
+			]
+			id: "6A4911E2D2720D91"
+			tasks: [
+				{
+					count: 8L
+					id: "3DBCFAD13B16E2D9"
+					item: "gtceu:aluminium_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus3_aluminium.title}"
+			x: 4.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["6A4911E2D2720D91"]
+			description: [
+				"{everlit.quest.nexus3_hull.text0}"
+				""
+				"{everlit.quest.nexus3_hull.text2}"
+				"{everlit.quest.nexus3_hull.text3}"
+				"{everlit.quest.nexus3_hull.text4}"
+				"{everlit.quest.nexus3_hull.text5}"
+			]
+			id: "18C43858698958BB"
+			tasks: [
+				{
+					id: "3D5E5B25D18B87F9"
+					item: "gtceu:mv_machine_hull"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus3_hull.title}"
+			x: 6.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["18C43858698958BB"]
+			description: [
+				"{everlit.quest.nexus3_assembler.text0}"
+				""
+				"{everlit.quest.nexus3_assembler.text2}"
+			]
+			id: "368C0BD983C0C50A"
+			tasks: [
+				{
+					id: "33AF819BFA52642B"
+					item: "gtceu:mv_assembler"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus3_assembler.title}"
+			x: 8.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["368C0BD983C0C50A"]
+			description: [
+				"{everlit.quest.nexus3_circuit.text0}"
+				""
+				"{everlit.quest.nexus3_circuit.text2}"
+			]
+			id: "5BA4A403BC0A65C6"
+			tasks: [
+				{
+					id: "4E3342B284DC42F8"
+					item: "gtceu:good_electronic_circuit"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus3_circuit.title}"
+			x: 10.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["5BA4A403BC0A65C6"]
+			description: [
+				"{everlit.quest.nexus3_inscriber.text0}"
+				""
+				"{everlit.quest.nexus3_inscriber.text2}"
+				""
+				"{everlit.quest.nexus3_inscriber.text4}"
+			]
+			id: "0459162C9107BBC2"
+			tasks: [
+				{
+					id: "4980C85357B68B96"
+					item: "ae2:inscriber"
+					type: "item"
+				}
+				{
+					id: "645773DEE4861C3F"
+					item: "ae2:logic_processor_press"
+					type: "item"
+				}
+				{
+					id: "5D07621974E6A8B5"
+					item: "ae2:silicon_press"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus3_inscriber.title}"
+			x: 12.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["0459162C9107BBC2"]
+			description: [
+				"{everlit.quest.nexus3_processor.text0}"
+				"{everlit.quest.nexus3_processor.text1}"
+				"{everlit.quest.nexus3_processor.text2}"
+				"{everlit.quest.nexus3_processor.text3}"
+				""
+				"{everlit.quest.nexus3_processor.text5}"
+			]
+			id: "16BE8E254245274F"
+			tasks: [
+				{
+					id: "1AC1CE9B60F43BE3"
+					item: "ae2:logic_processor"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus3_processor.title}"
+			x: 14.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["16BE8E254245274F"]
+			description: [
+				"{everlit.quest.nexus3_alloy.text0}"
+				""
+				"{everlit.quest.nexus3_alloy.text2}"
+				"{everlit.quest.nexus3_alloy.text3}"
+				"{everlit.quest.nexus3_alloy.text4}"
+				"{everlit.quest.nexus3_alloy.text5}"
+				""
+				"{everlit.quest.nexus3_alloy.text7}"
+			]
+			id: "2F0167885EC65BFF"
+			tasks: [
+				{
+					id: "7B17B5915B2162FA"
+					item: "enderio:void_chassis"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "61E3621DDA75C81E"
+					item: "enderio:conductive_alloy_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus3_alloy.title}"
+			x: 16.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["2F0167885EC65BFF"]
+			description: [
+				"{everlit.quest.nexus3_kindling.text0}"
+				""
+				"{everlit.quest.nexus3_kindling.text2}"
+			]
+			id: "1AEE099B3C822747"
+			rewards: [
+				{
+					id: "0BDE1485A4AC5E7F"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "1D14DC467CFA6BEB"
+					item: "everlit:kindling_nexus_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus3_kindling.title}"
+			x: 18.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["1AEE099B3C822747"]
+			description: [
+				"{everlit.quest.nexus3_done.text0}"
+				""
+				"{everlit.quest.nexus3_done.text2}"
+			]
+			icon: "gtceu:good_electronic_circuit"
+			id: "674A7966692AA45D"
+			tasks: [
+				{
+					id: "08115BE453E864D6"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.nexus3_done.title}"
+			x: 20.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: [
+				"{everlit.quest.nexus4_intro.text0}"
+				""
+				"{everlit.quest.nexus4_intro.text2}"
+				""
+				"{everlit.quest.nexus4_intro.text4}"
+			]
+			icon: "gtceu:hv_machine_hull"
+			id: "41C41E409B516134"
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "11D6254A1B81F740"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.nexus4_intro.title}"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["41C41E409B516134"]
+			description: [
+				"{everlit.quest.nexus4_stainless.text0}"
+				""
+				"{everlit.quest.nexus4_stainless.text2}"
+			]
+			id: "4133D4CBD8C339EF"
+			tasks: [
+				{
+					count: 8L
+					id: "19E8DD8F90BC18BC"
+					item: "gtceu:stainless_steel_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus4_stainless.title}"
+			x: 2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["4133D4CBD8C339EF"]
+			description: [
+				"{everlit.quest.nexus4_hull.text0}"
+				""
+				"{everlit.quest.nexus4_hull.text2}"
+				"{everlit.quest.nexus4_hull.text3}"
+				"{everlit.quest.nexus4_hull.text4}"
+				"{everlit.quest.nexus4_hull.text5}"
+				""
+				"{everlit.quest.nexus4_hull.text7}"
+			]
+			id: "3E74B3EF25DD138D"
+			tasks: [
+				{
+					id: "7B4F22020F4A278F"
+					item: "gtceu:hv_machine_hull"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus4_hull.title}"
+			x: 4.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["3E74B3EF25DD138D"]
+			description: [
+				"{everlit.quest.nexus4_assembler.text0}"
+				""
+				"{everlit.quest.nexus4_assembler.text2}"
+			]
+			id: "40D021A161BC6F3B"
+			tasks: [
+				{
+					id: "4A7AC25E755B3507"
+					item: "gtceu:hv_assembler"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus4_assembler.title}"
+			x: 6.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["40D021A161BC6F3B"]
+			description: [
+				"{everlit.quest.nexus4_circuit.text0}"
+				""
+				"{everlit.quest.nexus4_circuit.text2}"
+			]
+			id: "597E2FB7601E6ACD"
+			tasks: [
+				{
+					id: "6525AC6B577E14E2"
+					item: "gtceu:advanced_integrated_circuit"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus4_circuit.title}"
+			x: 8.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["597E2FB7601E6ACD"]
+			description: [
+				"{everlit.quest.nexus4_casing.text0}"
+				""
+				"{everlit.quest.nexus4_casing.text2}"
+				""
+				"{everlit.quest.nexus4_casing.text4}"
+			]
+			id: "65490F265BDFA40C"
+			tasks: [
+				{
+					id: "2685BC1DF7FB5B55"
+					item: "mekanism:steel_casing"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus4_casing.title}"
+			x: 10.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["65490F265BDFA40C"]
+			description: [
+				"{everlit.quest.nexus4_infuser.text0}"
+				""
+				"{everlit.quest.nexus4_infuser.text2}"
+			]
+			id: "3A162B0CBADD746C"
+			tasks: [
+				{
+					id: "62493BD9A9957D71"
+					item: "mekanism:metallurgic_infuser"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus4_infuser.title}"
+			x: 12.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["3A162B0CBADD746C"]
+			description: [
+				"{everlit.quest.nexus4_alloy.text0}"
+				""
+				"{everlit.quest.nexus4_alloy.text2}"
+			]
+			id: "35E5B396F75B7916"
+			tasks: [
+				{
+					count: 4L
+					id: "7D4B7948A05EB14C"
+					item: "mekanism:alloy_infused"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus4_alloy.title}"
+			x: 14.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["35E5B396F75B7916"]
+			description: [
+				"{everlit.quest.nexus4_control.text0}"
+				""
+				"{everlit.quest.nexus4_control.text2}"
+			]
+			id: "1C2C305CFBF88302"
+			tasks: [
+				{
+					id: "6EDF567726E72295"
+					item: "mekanism:advanced_control_circuit"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus4_control.title}"
+			x: 16.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["1C2C305CFBF88302"]
+			description: [
+				"{everlit.quest.nexus4_kindling.text0}"
+				""
+				"{everlit.quest.nexus4_kindling.text2}"
+			]
+			id: "19363D7C67BB0D8D"
+			rewards: [
+				{
+					id: "7E6A689416E712B9"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "1576DA037AEA938A"
+					item: "everlit:kindling_nexus_t4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus4_kindling.title}"
+			x: 18.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["19363D7C67BB0D8D"]
+			description: [
+				"{everlit.quest.nexus4_done.text0}"
+				""
+				"{everlit.quest.nexus4_done.text2}"
+			]
+			icon: "ae2:molecular_assembler"
+			id: "62EBC110874AC846"
+			tasks: [
+				{
+					id: "472C977C34441532"
+					item: "ae2:molecular_assembler"
+					type: "item"
+				}
+				{
+					id: "61E59E6040499C08"
+					item: "ae2:crafting_unit"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus4_done.title}"
+			x: 20.0d
+			y: 12.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.nexus.sub0}"]
+	title: "{everlit.chapter.nexus.title}"
+}

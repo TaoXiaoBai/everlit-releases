@@ -1,0 +1,581 @@
+// 灯塔。手写脚本，规格见 docs/DESIGN.md 第 6 节。四级灯塔共用这一份逻辑。
+// 写法约定：只用 var 和具名函数（Rhino 对回调里的 const 会报 redeclaration）。
+// 对外的函数都挂在 global.everlitBeacon 上，CI 自测脚本会直接调用它们。
+
+var EVERLIT_BEACON_KEY = 'everlit_beacons'
+var EVERLIT_FUEL_PERIOD_TICKS = 24000 // 一个一阶生活火种管 20 分钟；每高一阶翻一倍
+var EVERLIT_FUEL_MAX_TIER = 4
+var EVERLIT_BUFF_PERIOD_TICKS = 100 // 每 5 秒刷新一次增益
+
+// 灯塔用的“现在”：灯塔自己的时钟，也就是服务器累计运行了多少刻。
+// 它存在服务器的持久数据里，每次结算（5 秒）走一步，重启后接着走。
+// 不能用 server.tickCount：那是本次开服以来的刻数，重启归零，而增益的到期时间是存档的，
+// 两者混用会让重启前喂的火种在重启后多管很久。
+// 也没有用世界时间：在这套脚本环境里取不到它（level.getGameTime 调不到），自己记一个更稳。
+var EVERLIT_CLOCK_KEY = 'everlit_clock'
+var EVERLIT_CLOCK = null
+
+function everlitBeaconNow(server) {
+  if (EVERLIT_CLOCK == null) {
+    EVERLIT_CLOCK = Number(server.persistentData.getLong(EVERLIT_CLOCK_KEY))
+  }
+  return EVERLIT_CLOCK
+}
+
+function everlitBeaconAdvance(server) {
+  EVERLIT_CLOCK = everlitBeaconNow(server) + EVERLIT_BUFF_PERIOD_TICKS
+  server.persistentData.putLong(EVERLIT_CLOCK_KEY, EVERLIT_CLOCK)
+}
+
+// 一个火种最长能管多久（最高阶）。
+function everlitBeaconMaxFuelTicks() {
+  return EVERLIT_FUEL_PERIOD_TICKS * Math.pow(2, EVERLIT_FUEL_MAX_TIER - 1)
+}
+
+// 点灯要不要消耗灯芯。默认不消耗：灯芯是工具，可以拿去点别的塔。
+// 这个开关是留给以后的困难版的：在 kubejs/config/everlit.json 里把 beaconConsumesWick 写成 true 就打开。
+// 打开以后，每座塔第一次点亮时扣一根手里的灯芯（创造模式不扣）；已经亮着的塔再点、升级，都不扣。
+// 文件不存在、读不了、或者没有这一项，都按不消耗处理。
+var EVERLIT_BEACON_CONSUMES_WICK = false
+function everlitBeaconReadConfig() {
+  var on = false
+  try {
+    var data = JsonIO.read('kubejs/config/everlit.json')
+    if (data != null) {
+      on = String(data.get('beaconConsumesWick')) == 'true'
+    }
+  } catch (error) {
+    console.warn('[everlit] 读不了 kubejs/config/everlit.json，点灯按不消耗灯芯处理：' + error)
+    on = false
+  }
+  EVERLIT_BEACON_CONSUMES_WICK = on
+  return on
+}
+everlitBeaconReadConfig()
+
+function everlitBeaconConsumesWick() {
+  return EVERLIT_BEACON_CONSUMES_WICK
+}
+
+// 只给自测用：临时改开关，不写文件。
+function everlitBeaconSetConsumesWick(on) {
+  EVERLIT_BEACON_CONSUMES_WICK = on == true
+}
+
+// 等级 -> 规格。half 是占地边长的一半（3×3 为 1，5×5 为 2）。
+// casing、lens、brazier、coil 都是方块标签：标签里放“这一级认可的方块”，高档的部件可以用在低级的塔上。
+// coil 是线圈层：二级起，灯室正下方那一层塔身要换成线圈；一级没有。
+// 这里列出全部四级的规格。某一级的灯芯和部件还没做出来时，那一级自然点不了。
+var EVERLIT_BEACON_LEVELS = {
+  1: { height: 5, half: 1, radius: 24, casing: 'everlit:beacon_casing', lens: 'everlit:beacon_lens', brazier: 'everlit:beacon_brazier_l1', coil: null, wick: 'everlit:wick_l1' },
+  2: { height: 6, half: 1, radius: 32, casing: 'everlit:beacon_casing', lens: 'everlit:beacon_lens_l2', brazier: 'everlit:beacon_brazier_l2', coil: 'everlit:beacon_coil_l2', wick: 'everlit:wick_l2' },
+  3: { height: 7, half: 1, radius: 40, casing: 'everlit:beacon_casing', lens: 'everlit:beacon_lens_l3', brazier: 'everlit:beacon_brazier_l3', coil: 'everlit:beacon_coil_l3', wick: 'everlit:wick_l3' },
+  4: { height: 8, half: 2, radius: 48, casing: 'everlit:beacon_casing_l4', lens: 'everlit:beacon_lens_l4', brazier: 'everlit:beacon_brazier_l4', coil: 'everlit:beacon_coil_l4', wick: 'everlit:wick_l4' }
+}
+
+var EVERLIT_DIRECTIONS = [[0, -1], [0, 1], [-1, 0], [1, 0]]
+
+// 登记表存在服务器的持久数据里，内存里留一份缓存。刷怪检查调用很频繁，不能每次都解析。
+// 脚本重载时这个变量会重新变成 null，下一次读取会从持久数据重新加载。
+var EVERLIT_BEACON_CACHE = null
+
+function everlitBeaconLoad(server) {
+  if (EVERLIT_BEACON_CACHE != null) {
+    return EVERLIT_BEACON_CACHE
+  }
+  var list = []
+  var raw = String(server.persistentData.getString(EVERLIT_BEACON_KEY))
+  if (raw.length > 0) {
+    try {
+      list = JSON.parse(raw)
+    } catch (error) {
+      console.warn('[everlit] 灯塔登记数据损坏，已重置: ' + error)
+      list = []
+    }
+  }
+  // 到期时间不可能比“现在加上一个火种最长能管的时间”更晚。更晚的是旧口径（按开服刻数）留下的值，截回来。
+  var limit = everlitBeaconNow(server) + everlitBeaconMaxFuelTicks()
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].harvestUntil > limit) {
+      list[i].harvestUntil = limit
+    }
+    if (list[i].builderUntil > limit) {
+      list[i].builderUntil = limit
+    }
+  }
+  EVERLIT_BEACON_CACHE = list
+  return list
+}
+
+function everlitBeaconSave(server, list) {
+  EVERLIT_BEACON_CACHE = list
+  server.persistentData.putString(EVERLIT_BEACON_KEY, JSON.stringify(list))
+}
+
+function everlitBeaconFind(list, dim, x, y, z) {
+  for (var i = 0; i < list.length; i++) {
+    var b = list[i]
+    if (b.dim == dim && b.x == x && b.y == y && b.z == z) {
+      return i
+    }
+  }
+  return -1
+}
+
+function everlitBeaconRegister(server, dim, x, y, z) {
+  var list = everlitBeaconLoad(server)
+  if (everlitBeaconFind(list, dim, x, y, z) < 0) {
+    list.push({ dim: dim, x: x, y: y, z: z, level: 0, lit: false, harvestUntil: 0, builderUntil: 0 })
+    everlitBeaconSave(server, list)
+  }
+  return list
+}
+
+function everlitBeaconUnregister(server, dim, x, y, z) {
+  var list = everlitBeaconLoad(server)
+  var index = everlitBeaconFind(list, dim, x, y, z)
+  if (index >= 0) {
+    list.splice(index, 1)
+    everlitBeaconSave(server, list)
+  }
+}
+
+// 以 (cx, cz) 为塔心检查结构，返回不符之处的说明列表。空列表表示结构正确。
+function everlitBeaconMismatches(level, coreX, coreY, coreZ, cx, cz, spec) {
+  var problems = []
+  var half = spec.half
+  var top = spec.height - 1
+  for (var dy = 0; dy <= top; dy++) {
+    for (var dx = -half; dx <= half; dx++) {
+      for (var dz = -half; dz <= half; dz++) {
+        var x = cx + dx
+        var y = coreY + dy
+        var z = cz + dz
+        var block = level.getBlock(x, y, z)
+        var id = String(block.id)
+        var onRing = Math.abs(dx) == half || Math.abs(dz) == half
+        var isCenter = dx == 0 && dz == 0
+        var want = ''
+        var ok = true
+        if (dy == 0) {
+          if (x == coreX && z == coreZ) {
+            want = '核心座'
+            ok = id == 'everlit:beacon_core'
+          } else {
+            want = '外壳'
+            ok = block.hasTag(spec.casing)
+          }
+        } else if (dy == top) {
+          want = '外壳'
+          ok = block.hasTag(spec.casing)
+        } else if (dy == top - 1) {
+          if (isCenter) {
+            want = '火盆'
+            ok = block.hasTag(spec.brazier)
+          } else if (onRing) {
+            want = '透镜'
+            ok = block.hasTag(spec.lens)
+          } else {
+            want = '空气'
+            ok = id == 'minecraft:air'
+          }
+        } else {
+          if (onRing && spec.coil != null && dy == top - 2) {
+            want = '线圈'
+            ok = block.hasTag(spec.coil)
+          } else if (onRing) {
+            want = '外壳'
+            ok = block.hasTag(spec.casing)
+          } else {
+            want = '空气'
+            ok = id == 'minecraft:air'
+          }
+        }
+        if (!ok) {
+          problems.push('第 ' + (dy + 1) + ' 层 (' + x + ', ' + y + ', ' + z + ') 应该是' + want)
+        }
+      }
+    }
+  }
+  return problems
+}
+
+// 核心座在底座一条边的正中，塔心在它四个方向之一。四个方向都试，取不符最少的。
+function everlitBeaconCheck(level, x, y, z, beaconLevel) {
+  var spec = EVERLIT_BEACON_LEVELS[beaconLevel]
+  if (!spec) {
+    return { ok: false, problems: ['没有 ' + beaconLevel + ' 级灯塔的规格'] }
+  }
+  var best = null
+  for (var i = 0; i < EVERLIT_DIRECTIONS.length; i++) {
+    var dir = EVERLIT_DIRECTIONS[i]
+    var problems = everlitBeaconMismatches(level, x, y, z, x + dir[0] * spec.half, z + dir[1] * spec.half, spec)
+    if (best == null || problems.length < best.length) {
+      best = problems
+    }
+    if (problems.length == 0) {
+      break
+    }
+  }
+  return { ok: best.length == 0, problems: best }
+}
+
+function everlitBeaconLevelForWick(itemId) {
+  for (var key in EVERLIT_BEACON_LEVELS) {
+    if (EVERLIT_BEACON_LEVELS[key].wick == itemId) {
+      return parseInt(key)
+    }
+  }
+  return 0
+}
+
+// 点亮。player 可以为 null（自测时没有玩家）。返回 { ok, message }。
+function everlitBeaconLight(server, level, x, y, z, beaconLevel, player) {
+  var result = everlitBeaconCheck(level, x, y, z, beaconLevel)
+  if (!result.ok) {
+    return { ok: false, message: '结构不对：' + result.problems[0] + '（共 ' + result.problems.length + ' 处）' }
+  }
+  var dim = String(level.dimension)
+  var list = everlitBeaconRegister(server, dim, x, y, z)
+  var index = everlitBeaconFind(list, dim, x, y, z)
+  // fresh：这座塔此前没亮过。只有这种情况才可能消耗灯芯（见上面的开关）。
+  var fresh = !list[index].lit
+  // 第一次点亮，或者升到了新的等级，都给附近的玩家发进度
+  var first = fresh || list[index].level != beaconLevel
+  list[index].lit = true
+  list[index].level = beaconLevel
+  everlitBeaconSave(server, list)
+  if (player != null) {
+    everlitBeaconGrant(server, player, beaconLevel)
+  }
+  if (first) {
+    var radius = EVERLIT_BEACON_LEVELS[beaconLevel].radius
+    var players = server.players
+    for (var i = 0; i < players.size(); i++) {
+      var p = players.get(i)
+      if (String(p.level.dimension) == dim && everlitBeaconWithin(p.x, p.z, x, z, radius)) {
+        everlitBeaconGrant(server, p, beaconLevel)
+      }
+    }
+  }
+  return { ok: true, fresh: fresh, message: beaconLevel + ' 级灯塔已点亮' }
+}
+
+// 授予“点亮 n 级灯塔”的进度。找不到进度时返回 false。
+function everlitBeaconGrant(server, player, beaconLevel) {
+  var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var advancement = server.getAdvancements().getAdvancement(new ResourceLocation('everlit', 'beacon/lit_l' + beaconLevel))
+  if (advancement == null) {
+    console.warn('[everlit] 找不到进度 everlit:beacon/lit_l' + beaconLevel)
+    return false
+  }
+  player.getAdvancements().award(advancement, 'lit')
+  return true
+}
+
+function everlitBeaconWithin(px, pz, x, z, radius) {
+  var dx = px - (x + 0.5)
+  var dz = pz - (z + 0.5)
+  return dx * dx + dz * dz <= radius * radius
+}
+
+function everlitBeaconRadius(beacon, now) {
+  var base = EVERLIT_BEACON_LEVELS[beacon.level].radius
+  return beacon.builderUntil > now ? base * 1.5 : base
+}
+
+// 从核心座正下方的容器里取 1 个带指定标签的物品。返回取到的火种的阶数（1 到 4），没取到返回 0。
+// 阶数看标签：带 <tag>_t2 的算二阶，以此类推；都不带的算一阶。
+function everlitBeaconTakeFuel(level, beacon, tag) {
+  var below = level.getBlock(beacon.x, beacon.y - 1, beacon.z)
+  var inventory = below.inventory
+  if (inventory == null) {
+    return 0
+  }
+  var slots = inventory.getSlots()
+  for (var slot = 0; slot < slots; slot++) {
+    var stack = inventory.getStackInSlot(slot)
+    if (!stack.isEmpty() && stack.hasTag(tag)) {
+      var tier = 1
+      for (var t = EVERLIT_FUEL_MAX_TIER; t >= 2; t--) {
+        if (stack.hasTag(tag + '_t' + t)) {
+          tier = t
+          break
+        }
+      }
+      inventory.extractItem(slot, 1, false)
+      return tier
+    }
+  }
+  return 0
+}
+
+// 给一座灯塔结算一次燃料：哪种增益已经到期，就试着取一个对应的火种。now 是 everlitBeaconNow 的值。
+// 取到任意一种返回 true。箱子空着的时候每 5 秒会再来看一次，所以后放进去的火种不用等。
+function everlitBeaconFuelOnce(server, beacon, now) {
+  var level = server.getLevel(beacon.dim)
+  if (level == null || !level.isLoaded(new BlockPos(beacon.x, beacon.y, beacon.z))) {
+    return false
+  }
+  var taken = false
+  if (beacon.harvestUntil <= now) {
+    var harvestTier = everlitBeaconTakeFuel(level, beacon, 'everlit:fuel_harvest')
+    if (harvestTier > 0) {
+      beacon.harvestUntil = now + EVERLIT_FUEL_PERIOD_TICKS * Math.pow(2, harvestTier - 1)
+      taken = true
+    }
+  }
+  if (beacon.builderUntil <= now) {
+    var builderTier = everlitBeaconTakeFuel(level, beacon, 'everlit:fuel_builder')
+    if (builderTier > 0) {
+      beacon.builderUntil = now + EVERLIT_FUEL_PERIOD_TICKS * Math.pow(2, builderTier - 1)
+      taken = true
+    }
+  }
+  return taken
+}
+
+// ---- #37：核心座不在了就注销 ----
+// 登记只在玩家亲手挖掉核心座时才会被删。爆炸、活塞、指令、别的模组的机器把它弄没时不会触发那个事件，
+// 所以这里定期核对：登记的位置上如果已经不是核心座，就删掉登记。区块没加载时不判断，免得误删。
+// 返回删掉了几条。
+function everlitBeaconSweep(server) {
+  var list = everlitBeaconLoad(server)
+  var removed = 0
+  for (var i = list.length - 1; i >= 0; i--) {
+    var beacon = list[i]
+    var level = server.getLevel(beacon.dim)
+    if (level == null || !level.isLoaded(new BlockPos(beacon.x, beacon.y, beacon.z))) {
+      continue
+    }
+    if (String(level.getBlock(beacon.x, beacon.y, beacon.z).id) != 'everlit:beacon_core') {
+      list.splice(i, 1)
+      removed++
+    }
+  }
+  if (removed > 0) {
+    everlitBeaconSave(server, list)
+  }
+  return removed
+}
+
+function everlitBeaconTick(server) {
+  if (server.tickCount % EVERLIT_BUFF_PERIOD_TICKS != 0) {
+    return
+  }
+  everlitBeaconAdvance(server)
+  everlitBeaconSweep(server)
+  var now = everlitBeaconNow(server)
+  var list = everlitBeaconLoad(server)
+  if (list.length == 0) {
+    return
+  }
+  var changed = false
+  var players = server.players
+  for (var i = 0; i < list.length; i++) {
+    var beacon = list[i]
+    if (!beacon.lit) {
+      continue
+    }
+    if (beacon.harvestUntil <= now || beacon.builderUntil <= now) {
+      if (everlitBeaconFuelOnce(server, beacon, now)) {
+        changed = true
+      }
+    }
+    if (beacon.harvestUntil <= now && beacon.builderUntil <= now) {
+      continue
+    }
+    for (var j = 0; j < players.size(); j++) {
+      everlitBeaconBuffPlayer(beacon, players.get(j), now)
+    }
+    try {
+      everlitBeaconGrowCrops(server, beacon, now, null)
+    } catch (error) {
+      console.warn('[everlit] 作物催熟出错，这一次跳过：' + error)
+    }
+  }
+  if (changed) {
+    everlitBeaconSave(server, list)
+  }
+}
+
+// 作物催熟（灶台火种的第二个增益）。
+// 不扫描世界：每次结算在灯塔范围内随机取若干个位置，在那一格上下找作物，找到就替它“撒一次骨粉”。
+// 取多少个位置按面积算：平均下来，范围内每一格大约每 12 分钟被取到一次；原版作物撒一次骨粉长 2 到 5 级。
+// 上下找的范围是核心座往下 6 格到往上 12 格，所以盖了顶的温室、室内和多层的农田也算。
+// 什么算作物：能撒骨粉，并且是照原版作物写的方块（CropBlock）或者带 minecraft:crops 标签。生长用的是方块自己的骨粉逻辑，
+// 所以模组作物上别的属性（比如番茄藤有没有绑绳）不会被冲掉。树苗、草、花不带这个标签，不管。
+var EVERLIT_CROP_COLUMN_PERIOD = 144 // 每一格平均隔多少次结算被取到一次（一次结算 5 秒）
+var EVERLIT_CROP_SCAN_DOWN = 6
+var EVERLIT_CROP_SCAN_UP = 12
+
+// 替 (x, y, z) 上的作物撒一次骨粉。那里不是作物、已经长不动了，返回 false。
+function everlitBeaconGrowBlock(level, x, y, z) {
+  var BonemealableBlock = Java.loadClass('net.minecraft.world.level.block.BonemealableBlock')
+  var CropBlock = Java.loadClass('net.minecraft.world.level.block.CropBlock')
+  var pos = new BlockPos(x, y, z)
+  var state = level.getBlockState(pos)
+  if (state.isAir()) {
+    return false
+  }
+  var block = state.getBlock()
+  if (!(block instanceof BonemealableBlock)) {
+    return false
+  }
+  if (!(block instanceof CropBlock) && !level.getBlock(x, y, z).hasTag('minecraft:crops')) {
+    return false
+  }
+  if (!block.isValidBonemealTarget(level, pos, state, false)) {
+    return false
+  }
+  block.performBonemeal(level, level.random, pos, state)
+  return true
+}
+
+// 在 (x, z) 这一格上，从 centerY 往下 6 格到往上 12 格，每找到一株作物就催一次。返回催了几株。区块没加载返回 0。
+function everlitBeaconGrowAt(level, x, z, centerY) {
+  if (!level.hasChunk(x >> 4, z >> 4)) {
+    return 0
+  }
+  var grown = 0
+  for (var y = centerY + EVERLIT_CROP_SCAN_UP; y >= centerY - EVERLIT_CROP_SCAN_DOWN; y--) {
+    if (everlitBeaconGrowBlock(level, x, y, z)) {
+      grown++
+    }
+  }
+  return grown
+}
+
+// 给一座灯塔结算一次催熟。samples 不给时按面积算。返回这一次催了几株次。
+function everlitBeaconGrowCrops(server, beacon, now, samples) {
+  if (beacon.harvestUntil <= now) {
+    return 0
+  }
+  var level = server.getLevel(beacon.dim)
+  if (level == null) {
+    return 0
+  }
+  var radius = everlitBeaconRadius(beacon, now)
+  var count = samples != null ? samples : Math.ceil(Math.PI * radius * radius / EVERLIT_CROP_COLUMN_PERIOD)
+  var grown = 0
+  for (var i = 0; i < count; i++) {
+    var dx = Math.floor((Math.random() * 2 - 1) * radius)
+    var dz = Math.floor((Math.random() * 2 - 1) * radius)
+    if (dx * dx + dz * dz > radius * radius) {
+      continue
+    }
+    grown += everlitBeaconGrowAt(level, beacon.x + dx, beacon.z + dz, beacon.y)
+  }
+  return grown
+}
+
+// 给一名玩家结算一座灯塔的增益。玩家不在范围内或灯塔没有燃料时返回 false。
+function everlitBeaconBuffPlayer(beacon, p, now) {
+  var harvest = beacon.harvestUntil > now
+  var builder = beacon.builderUntil > now
+  if (!harvest && !builder) {
+    return false
+  }
+  if (String(p.level.dimension) != beacon.dim || !everlitBeaconWithin(p.x, p.z, beacon.x, beacon.z, everlitBeaconRadius(beacon, now))) {
+    return false
+  }
+  if (harvest) {
+    p.potionEffects.add('minecraft:regeneration', EVERLIT_BUFF_PERIOD_TICKS + 60, 0, true, false)
+  }
+  if (builder) {
+    p.potionEffects.add('minecraft:haste', EVERLIT_BUFF_PERIOD_TICKS + 60, 0, true, false)
+  }
+  return true
+}
+
+// 某个位置是否处在任意一座已点亮灯塔的半径内。
+function everlitBeaconCovers(server, dim, x, z) {
+  var list = everlitBeaconLoad(server)
+  var now = everlitBeaconNow(server)
+  for (var i = 0; i < list.length; i++) {
+    var beacon = list[i]
+    if (beacon.lit && beacon.dim == dim && everlitBeaconWithin(x, z, beacon.x, beacon.z, everlitBeaconRadius(beacon, now))) {
+      return true
+    }
+  }
+  return false
+}
+
+global.everlitBeacon = {
+  load: everlitBeaconLoad,
+  register: everlitBeaconRegister,
+  unregister: everlitBeaconUnregister,
+  check: everlitBeaconCheck,
+  light: everlitBeaconLight,
+  fuelOnce: everlitBeaconFuelOnce,
+  buffPlayer: everlitBeaconBuffPlayer,
+  growAt: everlitBeaconGrowAt,
+  growCrops: everlitBeaconGrowCrops,
+  grant: everlitBeaconGrant,
+  covers: everlitBeaconCovers,
+  now: everlitBeaconNow,
+  save: everlitBeaconSave,
+  sweep: everlitBeaconSweep,
+  consumesWick: everlitBeaconConsumesWick,
+  setConsumesWick: everlitBeaconSetConsumesWick,
+  fuelPeriod: EVERLIT_FUEL_PERIOD_TICKS,
+  levels: EVERLIT_BEACON_LEVELS
+}
+
+BlockEvents.placed('everlit:beacon_core', function (event) {
+  var block = event.block
+  everlitBeaconRegister(event.server, String(event.level.dimension), block.x, block.y, block.z)
+})
+
+BlockEvents.broken('everlit:beacon_core', function (event) {
+  var block = event.block
+  everlitBeaconUnregister(event.server, String(event.level.dimension), block.x, block.y, block.z)
+})
+
+BlockEvents.rightClicked('everlit:beacon_core', function (event) {
+  if (String(event.hand) != 'MAIN_HAND') {
+    return
+  }
+  var block = event.block
+  var player = event.player
+  var beaconLevel = everlitBeaconLevelForWick(String(event.item.id))
+  if (beaconLevel == 0) {
+    var list = everlitBeaconLoad(event.server)
+    var index = everlitBeaconFind(list, String(event.level.dimension), block.x, block.y, block.z)
+    if (index >= 0 && list[index].lit) {
+      player.tell('这座 ' + parseInt(list[index].level) + ' 级灯塔亮着。把丰饶会或营造会的火种放进核心座正下方的箱子，可以换增益。')
+    } else {
+      player.tell('这座灯塔还没点亮。搭好结构后，手持灯芯右键核心座。')
+    }
+    return
+  }
+  var result = everlitBeaconLight(event.server, event.level, block.x, block.y, block.z, beaconLevel, player)
+  if (result.ok && result.fresh && EVERLIT_BEACON_CONSUMES_WICK && !player.isCreative()) {
+    player.getMainHandItem().shrink(1)
+  }
+  player.tell(result.message)
+  event.cancel()
+})
+
+ServerEvents.tick(function (event) {
+  everlitBeaconTick(event.server)
+})
+
+// 灯塔半径内不自然生成敌对生物。
+// 这里不用 KubeJS 的 EntityEvents.checkSpawn：实测它的处理函数在这个版本组合下不会被调用。
+// 改由启动脚本 everlit_forge_hooks.js 监听 Forge 原生的生成事件，再转到这个函数。
+global.everlitSpawnChecks = 0
+global.everlitSpawnHook = function (event) {
+  global.everlitSpawnChecks++
+  if (String(event.getSpawnType()) != 'NATURAL') {
+    return
+  }
+  var mob = event.getEntity()
+  if (mob == null || !mob.isMonster()) {
+    return
+  }
+  var level = event.getLevel().getLevel()
+  if (everlitBeaconCovers(level.getServer(), String(level.dimension), event.getX(), event.getZ())) {
+    event.setSpawnCancelled(true)
+  }
+}

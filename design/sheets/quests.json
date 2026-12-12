@@ -1,0 +1,10398 @@
+{
+ "说明": "任务书的源表。改完运行 python tools/run.py gen 生成 pack/config/ftbquests/quests/。字段说明见 docs/WORKFLOW.md。",
+ "book": {
+  "title": "长明 Everlit",
+  "icon": "everlit:beacon_core"
+ },
+ "groups": [
+  {
+   "key": "main",
+   "title": "主线"
+  },
+  {
+   "key": "guild",
+   "title": "行会"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "ch0",
+   "file": "ch0_wake",
+   "title": "序章：醒火",
+   "icon": "minecraft:campfire",
+   "group": "main",
+   "subtitle": [
+    "活过第一夜，做出火盆"
+   ],
+   "quests": [
+    {
+     "key": "ch0_wake",
+     "title": "醒来",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [],
+     "text": [
+      "天黑以后，这片土地不属于你。",
+      "",
+      "你是点灯人。点灯人做的事只有一件：造一座灯塔，把它点亮。灯亮着的地方，夜里不会凭空冒出怪物。",
+      "",
+      "这本任务书会一步一步带你走到第一座灯塔。先活过今晚。",
+      "",
+      "死了也别慌：身上的东西会留在一块墓碑里，回去挖开就能拿回来。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "rewards": [
+      {
+       "item": "minecraft:torch",
+       "count": 16
+      },
+      {
+       "item": "minecraft:bread",
+       "count": 4
+      }
+     ],
+     "icon": "minecraft:torch",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "ch0_questbook",
+     "title": "任务书",
+     "pos": [
+      2,
+      -1.5
+     ],
+     "deps": [
+      "ch0_wake"
+     ],
+     "text": [
+      "任务书随时能打开：点背包界面左上角的任务按钮，或者手持任务书右键。",
+      "",
+      "任务有三种完成方式：",
+      "持有：背包里有这些东西就算完成，东西不会被拿走。",
+      "上交：点一下任务条目，东西会被收走。",
+      "勾选：读完以后自己点一下。",
+      "",
+      "连线表示先后：前面的任务完成，后面的才会解锁。圆角方框是可选任务，不做也不影响主线。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "ftbquests:book"
+    },
+    {
+     "key": "ch0_emi",
+     "title": "查配方",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "ch0_questbook"
+     ],
+     "text": [
+      "背包界面右侧是物品列表，下方可以搜索。",
+      "",
+      "鼠标指着任意物品：按 R 看它怎么做，按 U 看它能做什么。",
+      "",
+      "这个整合包里很多东西的做法和原版不一样，任务书不会把每个配方都写出来。不知道怎么做的时候，先查这里。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:knowledge_book"
+    },
+    {
+     "key": "ch0_map",
+     "title": "地图",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "ch0_emi"
+     ],
+     "text": [
+      "屏幕角上是小地图。按 M 打开整张世界地图，走过的地方都会记下来。",
+      "",
+      "在地图上可以放路径点。家、矿脉、首领的巢穴，找到了就标一下。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:filled_map",
+     "optional": true
+    },
+    {
+     "key": "ch0_guilds",
+     "title": "六个行会",
+     "pos": [
+      6,
+      -1.5
+     ],
+     "deps": [
+      "ch0_questbook"
+     ],
+     "text": [
+      "灯塔烧的是火种。火种不是挖出来的，是六个行会各自的手艺做出来的。",
+      "",
+      "四个必修行会，每一章都要用到，缺一个塔就建不起来：",
+      "工匠会：动力机械，出锅炉火种。",
+      "枢机会：蒸汽和电，出电弧火种。",
+      "秘法会：花与魔力，出符文火种。",
+      "远征会：狩猎和首领，出狩猎火种。",
+      "",
+      "两个生活行会，想做才做：",
+      "丰饶会：料理，出灶台火种。",
+      "营造会：建材，出窑炉火种。",
+      "生活火种不卡主线。把它们放进灯塔的燃料箱，灯塔会多给你一些好处。",
+      "",
+      "每个行会在左边有自己的一页，从第一章开始用得上。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:kindling_artisan_t1"
+    },
+    {
+     "key": "ch0_wood",
+     "title": "原木",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "ch0_wake"
+     ],
+     "text": [
+      "老规矩，先撸树。什么树都行。"
+     ],
+     "tasks": [
+      {
+       "have": "#minecraft:logs",
+       "count": 16,
+       "name": "任意原木"
+      }
+     ],
+     "icon": "minecraft:oak_log"
+    },
+    {
+     "key": "ch0_tools",
+     "title": "工具",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "ch0_wood"
+     ],
+     "text": [
+      "做一把石镐和一把石斧。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:stone_pickaxe",
+       "count": 1
+      },
+      {
+       "have": "minecraft:stone_axe",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch0_iron",
+     "title": "第一炉铁",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "ch0_tools"
+     ],
+     "text": [
+      "往下挖，找铁矿，烧出八个铁锭。",
+      "",
+      "火盆要用掉其中四个。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:iron_ingot",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 2
+      }
+     ]
+    },
+    {
+     "key": "ch0_food",
+     "title": "口粮",
+     "pos": [
+      2,
+      1.5
+     ],
+     "deps": [
+      "ch0_wake"
+     ],
+     "text": [
+      "备八个面包。附近有村庄的话，麦子可以从田里收；没有就打草找种子自己种。",
+      "",
+      "屏幕上饥饿条旁边的小标记，是这口食物能回复多少。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:bread",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "key": "ch0_bed",
+     "title": "过夜",
+     "pos": [
+      4,
+      1.5
+     ],
+     "deps": [
+      "ch0_wood"
+     ],
+     "text": [
+      "做一张床。睡过去，夜晚就结束了。",
+      "",
+      "没有羊毛的话，熬到天亮也行，记得把自己围起来。"
+     ],
+     "tasks": [
+      {
+       "have": "#minecraft:beds",
+       "count": 1,
+       "name": "任意床"
+      }
+     ],
+     "icon": "minecraft:red_bed"
+    },
+    {
+     "key": "ch0_campfire",
+     "title": "生火",
+     "pos": [
+      6,
+      1.5
+     ],
+     "deps": [
+      "ch0_wood"
+     ],
+     "text": [
+      "做一个营火。它是火盆的芯。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:campfire",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch0_home",
+     "title": "安家",
+     "pos": [
+      6,
+      3
+     ],
+     "deps": [
+      "ch0_tools"
+     ],
+     "text": [
+      "找个地方定下来：两个箱子、一个熔炉、一个工作台。",
+      "",
+      "灯塔以后就建在家旁边，所以挑一块平整、够宽敞的地方。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:chest",
+       "count": 2
+      },
+      {
+       "have": "minecraft:furnace",
+       "count": 1
+      },
+      {
+       "have": "minecraft:crafting_table",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "minecraft:torch",
+       "count": 16
+      }
+     ]
+    },
+    {
+     "key": "ch0_backpack",
+     "title": "背包",
+     "pos": [
+      8,
+      3
+     ],
+     "deps": [
+      "ch0_home"
+     ],
+     "text": [
+      "做一个背包，能多带一倍的东西。以后还可以升级。"
+     ],
+     "tasks": [
+      {
+       "have": "sophisticatedbackpacks:backpack",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch0_waystone",
+     "title": "传送石碑",
+     "pos": [
+      8,
+      4.5
+     ],
+     "deps": [
+      "ch0_home"
+     ],
+     "text": [
+      "野外和村庄里有时能见到传送石碑。右键激活以后，可以在激活过的石碑之间传送。",
+      "",
+      "也可以自己做一块放在家里，配方查物品列表。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "waystones:waystone",
+     "optional": true
+    },
+    {
+     "key": "ch0_brazier",
+     "title": "火盆",
+     "pos": [
+      8,
+      0
+     ],
+     "deps": [
+      "ch0_campfire",
+      "ch0_iron"
+     ],
+     "text": [
+      "火盆是灯塔里烧火的地方，也是你做出的第一个灯塔部件。",
+      "",
+      "工作台：中间放营火，上下左右四个铁锭，四个角四块石砖。",
+      "",
+      "石砖是石头烧出来再合成的：圆石烧成石头，四块石头合成四块石砖。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_brazier",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ]
+    },
+    {
+     "key": "ch0_done",
+     "title": "醒火",
+     "pos": [
+      10,
+      0
+     ],
+     "deps": [
+      "ch0_brazier",
+      "ch0_guilds",
+      "ch0_home"
+     ],
+     "text": [
+      "火盆有了，家有了，六个行会你也认识了。",
+      "",
+      "接下来是第一章：把四门手艺各学一遍，造出一级灯塔，把它点亮。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 5
+      }
+     ],
+     "icon": "everlit:beacon_brazier",
+     "shape": "hexagon",
+     "size": 1.5
+    }
+   ]
+  },
+  {
+   "key": "ch1",
+   "file": "ch1_frontier",
+   "title": "第一章：拓荒",
+   "icon": "everlit:beacon_core",
+   "group": "main",
+   "subtitle": [
+    "四门手艺，一座灯塔"
+   ],
+   "quests": [
+    {
+     "key": "ch1_start",
+     "title": "拓荒",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch0_done"
+     ],
+     "text": [
+      "第一章的终点是一座点亮的一级灯塔。",
+      "",
+      "一级灯塔占地三乘三，高五格，要用到四种必修火种。所以这一章要做四件事：",
+      "一、四个必修行会各入门一次，做出各自的第一批火种。",
+      "二、用火种做灯塔部件，把塔立起来，点上火。",
+      "三、每种火种再备足十六个，打倒两个首领，拿到它们的印记。",
+      "四、把这些交上来，完成点灯。点灯之后才能进下界。",
+      "",
+      "四个行会没有先后，可以同时推进。每个行会的详细步骤在左边它自己那一页。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:iron_pickaxe",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "ch1_blueprint",
+     "title": "图纸",
+     "pos": [
+      3,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "一级灯塔，占地三乘三，从下往上五层：",
+      "",
+      "第一层：九格铺满外壳，其中一条边正中间那一格换成核心座。",
+      "第二层：外圈八格外壳，中间留空。",
+      "第三层：外圈八格外壳，中间留空。",
+      "第四层：外圈八格透镜，中间放火盆。",
+      "第五层：九格铺满外壳。",
+      "",
+      "用料合计：外壳三十三、透镜八、火盆一、核心座一。",
+      "",
+      "核心座正下方可以埋一个箱子当燃料箱。现在不放也行，以后想加再挖开。",
+      "",
+      "搭好以后，手持灯芯右键核心座。结构不对的话，它会告诉你哪一格有问题。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:paper"
+    },
+    {
+     "key": "ch1_iron_stock",
+     "title": "备铁",
+     "pos": [
+      2,
+      7.5
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "这一章到处要用铁：机器、板材、护甲。先攒半组。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:iron_ingot",
+       "count": 32
+      }
+     ]
+    },
+    {
+     "key": "ch1_stone_bricks",
+     "title": "备石",
+     "pos": [
+      2,
+      9
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "外壳和核心座要吃掉很多石砖。一组起步，不够再烧。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:stone_bricks",
+       "count": 64
+      }
+     ]
+    },
+    {
+     "key": "ch1_armor",
+     "title": "防身",
+     "pos": [
+      4,
+      7.5
+     ],
+     "deps": [
+      "ch1_iron_stock"
+     ],
+     "text": [
+      "去找首领之前，至少穿上铁胸甲、带上盾牌。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:iron_chestplate",
+       "count": 1
+      },
+      {
+       "have": "minecraft:shield",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch1_hunt_wroughtnaut",
+     "title": "钢铁守护者",
+     "pos": [
+      6.5,
+      7
+     ],
+     "deps": [
+      "ch1_armor"
+     ],
+     "text": [
+      "钢铁守护者守在地下的石室里，一身铁甲，正面砍不动。",
+      "",
+      "它挥完斧子会有一小段收不回来的空当，绕到背后打。",
+      "",
+      "打倒以后必定掉两个猎获印记。点灯要交一个，另一个留着备用。",
+      "",
+      "找它的办法见远征会那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_wroughtnaut",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch1_hunt_umvuthi",
+     "title": "乌姆武提",
+     "pos": [
+      6.5,
+      8.5
+     ],
+     "deps": [
+      "ch1_armor"
+     ],
+     "text": [
+      "它在游戏里的全名是“太阳鸟-乌姆武提”，住在热带草原的部落里，身边有一群戴面具的护卫。",
+      "",
+      "它会召太阳光柱，也会叫护卫围你。先清护卫，再打它。",
+      "",
+      "打倒以后必定掉两个猎获印记。点灯要交一个。",
+      "",
+      "找它的办法见远征会那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_umvuthi",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch1_artisan_door",
+     "title": "工匠会入门",
+     "pos": [
+      2,
+      -4.5
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "拿到工匠会的第一件家当：工作盆。",
+      "",
+      "怎么一步步走到这里，看左边「工匠会」那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "create:basin",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch1_artisan_first",
+     "title": "第一批锅炉火种",
+     "pos": [
+      4,
+      -4.5
+     ],
+     "deps": [
+      "ch1_artisan_door"
+     ],
+     "text": [
+      "做出第一批锅炉火种。最后一步每做一次出四个。",
+      "",
+      "有了这四个，就能开始做对应的灯塔部件了。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t1",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ]
+    },
+    {
+     "key": "ch1_artisan_stock",
+     "title": "备足锅炉火种",
+     "pos": [
+      7,
+      -4.5
+     ],
+     "deps": [
+      "ch1_artisan_first"
+     ],
+     "text": [
+      "点灯要上交十六个锅炉火种。",
+      "",
+      "加上灯塔部件和工艺核心用掉的，这一章每种火种一共要二十一个左右。一次一次手搓会很累，值得花点时间让产线自己转起来。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t1",
+       "count": 16
+      }
+     ]
+    },
+    {
+     "key": "ch1_casing",
+     "title": "外壳",
+     "pos": [
+      5.5,
+      -3.5
+     ],
+     "deps": [
+      "ch1_blueprint",
+      "ch1_artisan_first"
+     ],
+     "text": [
+      "工作台：八块石砖围一圈，中间放一个锅炉火种，一次出八块外壳。",
+      "",
+      "一共要三十三块，也就是做五次，用掉五个锅炉火种、四十块石砖。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_casing_t1",
+       "count": 33
+      }
+     ]
+    },
+    {
+     "key": "ch1_nexus_door",
+     "title": "枢机会入门",
+     "pos": [
+      2,
+      -1.5
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "拿到枢机会的第一件家当：低压蒸汽固体燃料锅炉。",
+      "",
+      "怎么一步步走到这里，看左边「枢机会」那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:lp_steam_solid_boiler",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch1_nexus_first",
+     "title": "第一批电弧火种",
+     "pos": [
+      4,
+      -1.5
+     ],
+     "deps": [
+      "ch1_nexus_door"
+     ],
+     "text": [
+      "做出第一批电弧火种。最后一步每做一次出四个。",
+      "",
+      "有了这四个，就能开始做对应的灯塔部件了。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t1",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ]
+    },
+    {
+     "key": "ch1_nexus_stock",
+     "title": "备足电弧火种",
+     "pos": [
+      7,
+      -1.5
+     ],
+     "deps": [
+      "ch1_nexus_first"
+     ],
+     "text": [
+      "点灯要上交十六个电弧火种。",
+      "",
+      "加上灯塔部件和工艺核心用掉的，这一章每种火种一共要二十一个左右。一次一次手搓会很累，值得花点时间让产线自己转起来。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t1",
+       "count": 16
+      }
+     ]
+    },
+    {
+     "key": "ch1_core",
+     "title": "核心座",
+     "pos": [
+      5.5,
+      -0.5
+     ],
+     "deps": [
+      "ch1_blueprint",
+      "ch1_nexus_first"
+     ],
+     "text": [
+      "工作台：中间放铁块，上下左右四个电弧火种，四个角四块石砖。",
+      "",
+      "核心座是整座塔的开关，点火、查结构都对着它右键。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_core",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch1_arcane_door",
+     "title": "秘法会入门",
+     "pos": [
+      2,
+      1.5
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "拿到秘法会的第一件家当：魔力池。",
+      "",
+      "怎么一步步走到这里，看左边「秘法会」那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:mana_pool",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch1_arcane_first",
+     "title": "第一批符文火种",
+     "pos": [
+      4,
+      1.5
+     ],
+     "deps": [
+      "ch1_arcane_door"
+     ],
+     "text": [
+      "做出第一批符文火种。最后一步每做一次出四个。",
+      "",
+      "有了这四个，就能开始做对应的灯塔部件了。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t1",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ]
+    },
+    {
+     "key": "ch1_arcane_stock",
+     "title": "备足符文火种",
+     "pos": [
+      7,
+      1.5
+     ],
+     "deps": [
+      "ch1_arcane_first"
+     ],
+     "text": [
+      "点灯要上交十六个符文火种。",
+      "",
+      "加上灯塔部件和工艺核心用掉的，这一章每种火种一共要二十一个左右。一次一次手搓会很累，值得花点时间让产线自己转起来。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t1",
+       "count": 16
+      }
+     ]
+    },
+    {
+     "key": "ch1_lens",
+     "title": "透镜",
+     "pos": [
+      5.5,
+      2.5
+     ],
+     "deps": [
+      "ch1_blueprint",
+      "ch1_arcane_first"
+     ],
+     "text": [
+      "工作台：四块玻璃加一个符文火种，随便怎么摆，一次出两块透镜。",
+      "",
+      "一共要八块，也就是做四次，用掉四个符文火种、十六块玻璃。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_lens_t1",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "key": "ch1_expedition_door",
+     "title": "远征会入门",
+     "pos": [
+      2,
+      4.5
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "拿到远征会的第一件家当：铁剑。",
+      "",
+      "怎么一步步走到这里，看左边「远征会」那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:iron_sword",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch1_expedition_first",
+     "title": "第一批狩猎火种",
+     "pos": [
+      4,
+      4.5
+     ],
+     "deps": [
+      "ch1_expedition_door"
+     ],
+     "text": [
+      "做出第一批狩猎火种。最后一步每做一次出四个。",
+      "",
+      "有了这四个，就能开始做对应的灯塔部件了。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t1",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ]
+    },
+    {
+     "key": "ch1_expedition_stock",
+     "title": "备足狩猎火种",
+     "pos": [
+      7,
+      4.5
+     ],
+     "deps": [
+      "ch1_expedition_first"
+     ],
+     "text": [
+      "点灯要上交十六个狩猎火种。",
+      "",
+      "加上灯塔部件和工艺核心用掉的，这一章每种火种一共要二十一个左右。一次一次手搓会很累，值得花点时间让产线自己转起来。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t1",
+       "count": 16
+      }
+     ]
+    },
+    {
+     "key": "ch1_wick",
+     "title": "灯芯",
+     "pos": [
+      5.5,
+      5.5
+     ],
+     "deps": [
+      "ch1_blueprint",
+      "ch1_expedition_first"
+     ],
+     "text": [
+      "工作台：中间放木炭，上下左右四个狩猎火种，四个角四根线。",
+      "",
+      "灯芯用来点火，点完还在手里，不会被用掉。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:wick_l1",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch1_ignite",
+     "title": "点火",
+     "pos": [
+      8.5,
+      0
+     ],
+     "deps": [
+      "ch1_casing",
+      "ch1_lens",
+      "ch1_core",
+      "ch1_wick",
+      "ch0_brazier"
+     ],
+     "text": [
+      "照图纸把塔搭起来，手持灯芯，右键核心座。",
+      "",
+      "点着以后，以核心座为中心、水平二十四格之内，夜里不会再自然生成怪物。从别处走过来的、刷怪笼刷出来的不算。",
+      "",
+      "火一旦点着就不会灭，不需要一直喂东西。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:beacon/lit_l1",
+       "name": "点亮一座一级灯塔"
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 5
+      }
+     ],
+     "icon": "everlit:wick_l1",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "ch1_fuel",
+     "title": "添燃料",
+     "pos": [
+      8.5,
+      2
+     ],
+     "deps": [
+      "ch1_ignite"
+     ],
+     "text": [
+      "核心座正下方放一个箱子，往里放生活行会的火种，灯塔会多做一些事：",
+      "",
+      "灶台火种：塔的范围内，所有人缓慢回血，地里的作物长得快一些。",
+      "窑炉火种：塔的范围内，所有人挖掘加快，而且塔的范围扩大一半。",
+      "",
+      "一个火种管二十分钟。两种可以一起放。"
+     ],
+     "tasks": [
+      {
+       "have": "#everlit:kindling_life_t1",
+       "count": 3,
+       "name": "任意生活火种"
+      }
+     ],
+     "icon": "everlit:kindling_harvest_t1",
+     "optional": true
+    },
+    {
+     "key": "ch1_light",
+     "title": "点灯",
+     "pos": [
+      10.5,
+      0
+     ],
+     "deps": [
+      "ch1_ignite",
+      "ch1_artisan_stock",
+      "ch1_nexus_stock",
+      "ch1_arcane_stock",
+      "ch1_expedition_stock",
+      "ch1_hunt_wroughtnaut",
+      "ch1_hunt_umvuthi"
+     ],
+     "text": [
+      "塔亮了，但还不算数。点灯人要向行会交差：",
+      "",
+      "四种必修火种，每种十六个。",
+      "两个首领的猎获印记，每种一个。",
+      "一座点亮的一级灯塔。",
+      "",
+      "火种和印记要上交，点一下对应的条目就会被收走。",
+      "",
+      "交齐以后你会拿到第一章的灯塔碎片，并且可以进入下界。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_artisan_t1",
+       "count": 16
+      },
+      {
+       "submit": "everlit:kindling_nexus_t1",
+       "count": 16
+      },
+      {
+       "submit": "everlit:kindling_arcane_t1",
+       "count": 16
+      },
+      {
+       "submit": "everlit:kindling_expedition_t1",
+       "count": 16
+      },
+      {
+       "submit": "everlit:mark_wroughtnaut",
+       "count": 1
+      },
+      {
+       "submit": "everlit:mark_umvuthi",
+       "count": 1
+      },
+      {
+       "advancement": "everlit:beacon/lit_l1",
+       "name": "点亮一座一级灯塔"
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:beacon_shard_ch1",
+       "count": 1
+      },
+      {
+       "stage": "everlit_lit_ch1",
+       "name": "下界通行"
+      },
+      {
+       "xp_levels": 10
+      }
+     ],
+     "icon": "everlit:beacon_shard_ch1",
+     "shape": "hexagon",
+     "size": 2.0
+    },
+    {
+     "key": "ch1_shard",
+     "title": "碎片",
+     "pos": [
+      12.5,
+      0
+     ],
+     "deps": [
+      "ch1_light"
+     ],
+     "text": [
+      "灯塔碎片是这一章的凭证，要一直留着。",
+      "",
+      "做工艺核心的时候要用到它，但它不会被用掉，合成完还在格子里。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_shard_ch1",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch1_shard_reissue",
+     "title": "补领碎片",
+     "pos": [
+      12.5,
+      1.5
+     ],
+     "deps": [
+      "ch1_light"
+     ],
+     "text": [
+      "碎片弄丢了，在这里再领一个。可以反复领。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:beacon_shard_ch1",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:beacon_shard_ch1",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "ch1_nether_prep",
+     "title": "下界准备",
+     "pos": [
+      12.5,
+      -1.5
+     ],
+     "deps": [
+      "ch1_light"
+     ],
+     "text": [
+      "点灯之前，下界传送门是走不进去的。现在可以了。",
+      "",
+      "备十块黑曜石、一个打火石。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:obsidian",
+       "count": 10
+      },
+      {
+       "have": "minecraft:flint_and_steel",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch1_tech_core",
+     "title": "工艺核心",
+     "pos": [
+      14.5,
+      0
+     ],
+     "deps": [
+      "ch1_shard"
+     ],
+     "text": [
+      "工作台：灯塔碎片加四种必修火种各一个，随便怎么摆，出一个第一章工艺核心。碎片会留下。",
+      "",
+      "工艺核心是下一章机器里的关键零件。每多造一台那样的机器，就要再做一个。",
+      "",
+      "所以火种的产线不要拆。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:tech_core_ch1",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 5
+      }
+     ]
+    },
+    {
+     "key": "ch1_done",
+     "title": "第一章完",
+     "pos": [
+      16.5,
+      0
+     ],
+     "deps": [
+      "ch1_tech_core",
+      "ch1_nether_prep"
+     ],
+     "text": [
+      "第一座灯塔亮了。",
+      "",
+      "下界的门开了。第二章「齿轮与符文」从那里开始：四条产线都升到二阶，并且开始互相供料。",
+      "",
+      "第一章的四条产线不要拆：下一章的关键机器，要用第一章的工艺核心来做。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:netherrack",
+     "shape": "hexagon",
+     "size": 1.5
+    }
+   ]
+  },
+  {
+   "key": "artisan",
+   "file": "guild_artisan",
+   "title": "工匠会",
+   "icon": "create:cogwheel",
+   "group": "guild",
+   "subtitle": [
+    "动力机械 · 锅炉火种"
+   ],
+   "quests": [
+    {
+     "key": "artisan_intro",
+     "title": "工匠会",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "工匠会靠的是转起来的东西：水车带轴，轴带机器。",
+      "",
+      "这一页带你做出一阶锅炉火种。一共四步：磨燧石、压铁板、做安山合金、在工作盆里合到一起。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "create:cogwheel",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "artisan_alloy",
+     "title": "安山合金",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "artisan_intro"
+     ],
+     "text": [
+      "安山合金是这些机器的骨架，几乎每个零件都要用。",
+      "",
+      "工作台里用安山岩和铁粒就能合出来。先做八个。"
+     ],
+     "tasks": [
+      {
+       "have": "create:andesite_alloy",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "key": "artisan_power",
+     "title": "水车",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "artisan_alloy"
+     ],
+     "text": [
+      "做一个水车，放在流动的水里，它就会转。",
+      "",
+      "用传动杆把水车和机器连起来。机器不转的话，先看传动杆接没接上、转速够不够。"
+     ],
+     "tasks": [
+      {
+       "have": "create:water_wheel",
+       "count": 1
+      },
+      {
+       "have": "create:shaft",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "artisan_millstone",
+     "title": "石磨",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "artisan_power"
+     ],
+     "text": [
+      "石磨接上动力以后，从上面丢东西进去，磨好的会留在里面，用漏斗或者手取出来。"
+     ],
+     "tasks": [
+      {
+       "have": "create:millstone",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan_flint",
+     "title": "磨燧石",
+     "pos": [
+      8,
+      0
+     ],
+     "deps": [
+      "artisan_millstone"
+     ],
+     "text": [
+      "把砂砾丢进石磨，磨出燧石。",
+      "",
+      "直接挖砂砾也能出燧石，但是看运气。石磨是稳定的。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:flint",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "artisan_press",
+     "title": "动力冲压机",
+     "pos": [
+      10,
+      0
+     ],
+     "deps": [
+      "artisan_flint"
+     ],
+     "text": [
+      "冲压机要架在东西的正上方，中间空一格。下面可以放置物台，也可以放传送带。"
+     ],
+     "tasks": [
+      {
+       "have": "create:mechanical_press",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan_sheet",
+     "title": "压铁板",
+     "pos": [
+      12,
+      0
+     ],
+     "deps": [
+      "artisan_press"
+     ],
+     "text": [
+      "把铁锭放在冲压机下面，压成铁板。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:iron_plate",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "artisan_basin",
+     "title": "工作盆",
+     "pos": [
+      14,
+      0
+     ],
+     "deps": [
+      "artisan_sheet"
+     ],
+     "text": [
+      "工作盆上面隔一格架一台动力搅拌器，就能把几样东西混成一样。",
+      "",
+      "火种这个配方不用加热，盆底下什么都不用放。"
+     ],
+     "tasks": [
+      {
+       "have": "create:basin",
+       "count": 1
+      },
+      {
+       "have": "create:mechanical_mixer",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan_kindling",
+     "title": "锅炉火种",
+     "pos": [
+      16,
+      0
+     ],
+     "deps": [
+      "artisan_basin"
+     ],
+     "text": [
+      "往工作盆里放：铁板两块、燧石两个、木炭两个、安山合金一个。",
+      "",
+      "搅拌器转起来以后，出四个一阶锅炉火种。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t1",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ]
+    },
+    {
+     "key": "artisan_done",
+     "title": "让它自己转",
+     "pos": [
+      18,
+      0
+     ],
+     "deps": [
+      "artisan_kindling"
+     ],
+     "text": [
+      "这一章一共要二十一个左右的锅炉火种，也就是这个配方做六次。",
+      "",
+      "石磨、冲压机、工作盆都能用漏斗、溜槽和传送带接起来。接好以后，往头上丢铁锭、砂砾和木炭，火种自己从尾巴出来。",
+      "",
+      "不想接也行，手动做六次也能过关。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "create:belt_connector"
+    },
+    {
+     "key": "artisan2_intro",
+     "title": "工匠会：黄铜",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "这一章工匠会进入黄铜阶段：烧锌和铜出黄铜，做电子管和精密构件，最后用动力合成器拼出二阶锅炉火种。",
+      "",
+      "一共六步：抓烈焰人、炼黄铜、压黄铜板、做电子管、做精密构件、合成火种。",
+      "",
+      "其中电子管还要供给枢机会；烈焰粉要找远征会拿。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "gtceu:brass_ingot",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "artisan2_burner",
+     "title": "烈焰人燃烧室",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "artisan2_intro"
+     ],
+     "text": [
+      "用铁板和下界岩做一个空的烈焰人燃烧室，拿着它对下界要塞里的烈焰人右键，把它装进去。",
+      "",
+      "燃烧室放在工作盆正下方，喂燃料以后盆就是“加热”状态。黄铜要这样才炼得出来。"
+     ],
+     "tasks": [
+      {
+       "have": "create:blaze_burner",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan2_brass",
+     "title": "黄铜",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "artisan2_burner"
+     ],
+     "text": [
+      "锌矿石在主世界的地下。",
+      "",
+      "加热的工作盆里放一个铜锭、一个锌锭，搅拌出两个黄铜锭。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:brass_ingot",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "key": "artisan2_sheet",
+     "title": "黄铜板",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "artisan2_brass"
+     ],
+     "text": [
+      "动力冲压机把黄铜锭压成黄铜板。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:brass_plate",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "artisan2_tube",
+     "title": "电子管",
+     "pos": [
+      8,
+      4
+     ],
+     "deps": [
+      "artisan2_sheet"
+     ],
+     "text": [
+      "一个下界石英加八个红石，在工作台里合成玫瑰石英；用砂纸把它磨成磨制玫瑰石英。",
+      "",
+      "磨制玫瑰石英在上、铁板在下，合成一个电子管。",
+      "",
+      "枢机会的二阶火种也要电子管，多做一些。"
+     ],
+     "tasks": [
+      {
+       "have": "create:electron_tube",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "artisan2_casing",
+     "title": "黄铜机壳",
+     "pos": [
+      10,
+      4
+     ],
+     "deps": [
+      "artisan2_tube"
+     ],
+     "text": [
+      "黄铜机壳是这一章机械动力的锚点件。",
+      "",
+      "工作台：两根去皮原木、两个黄铜锭、一个第一章工艺核心，随便怎么摆，出两个黄铜机壳。"
+     ],
+     "tasks": [
+      {
+       "have": "create:brass_casing",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "artisan2_crafter",
+     "title": "动力合成器",
+     "pos": [
+      12,
+      4
+     ],
+     "deps": [
+      "artisan2_casing"
+     ],
+     "text": [
+      "电子管在上、黄铜机壳在中、工作台在下，一次出三台动力合成器。",
+      "",
+      "九台摆成三乘三、互相接好，就是一张大合成台。二阶火种的配方要用它。"
+     ],
+     "tasks": [
+      {
+       "have": "create:mechanical_crafter",
+       "count": 9
+      }
+     ]
+    },
+    {
+     "key": "artisan2_mechanism",
+     "title": "精密构件",
+     "pos": [
+      14,
+      4
+     ],
+     "deps": [
+      "artisan2_crafter"
+     ],
+     "text": [
+      "精密构件是序列装配出来的：一块金板在传送带上反复经过机械手，依次装上齿轮、大齿轮、铁粒，转五圈。",
+      "",
+      "有一定几率装坏，坏了会吐出别的零件，重来就是。"
+     ],
+     "tasks": [
+      {
+       "have": "create:precision_mechanism",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan2_kindling",
+     "title": "二阶锅炉火种",
+     "pos": [
+      16,
+      4
+     ],
+     "deps": [
+      "artisan2_mechanism"
+     ],
+     "text": [
+      "在三乘三的动力合成器上摆：",
+      "第一行：黄铜板、烈焰粉、黄铜板",
+      "第二行：电子管、精密构件、电子管",
+      "第三行：黄铜板、烈焰粉、黄铜板",
+      "",
+      "给合成器通上动力，出四个二阶锅炉火种。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t2",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 5
+      }
+     ]
+    },
+    {
+     "key": "artisan2_done",
+     "title": "接上传送带",
+     "pos": [
+      18,
+      4
+     ],
+     "deps": [
+      "artisan2_kindling"
+     ],
+     "text": [
+      "这一章一共要四十个左右的二阶锅炉火种，也就是这个配方做十次：四十块黄铜板、二十份烈焰粉、二十个电子管、十个精密构件。",
+      "",
+      "精密构件那条装配线值得一直留着，后面的章节还会用。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "create:mechanical_crafter"
+    },
+    {
+     "key": "artisan3_intro",
+     "title": "工匠会：气压",
+     "pos": [
+      0,
+      8
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "这一章工匠会玩压缩空气，用的是 PneumaticCraft。这个模组没有中文，物品名在游戏里是英文，下面都照英文写。",
+      "",
+      "一共七步：炸出压缩铁、做气压管道、搭压力室、压涡轮扇叶、拼涡轮转子、用 Thermal 的炉子炼殷钢、在压力室里压出三阶锅炉火种。",
+      "",
+      "涡轮扇叶还要供给枢机会和秘法会；铁木锭找远征会拿，Blank Slate 找秘法会拿。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "pneumaticcraft:pressure_gauge",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "artisan3_iron",
+     "title": "Compressed Iron Ingot",
+     "pos": [
+      2,
+      8
+     ],
+     "deps": [
+      "artisan3_intro"
+     ],
+     "text": [
+      "Compressed Iron Ingot（压缩铁锭）是 PneumaticCraft 一切东西的原料。",
+      "",
+      "第一批只能靠炸：把铁锭丢在地上，在旁边点一个 TNT。炸完大约八成变成压缩铁锭，剩下的没了。铁块也可以这样炸。",
+      "",
+      "等压力室搭好，把铁锭放进去加压到 2 巴就行，不再损耗。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:ingot_iron_compressed",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "key": "artisan3_tube",
+     "title": "Pressure Tube",
+     "pos": [
+      4,
+      8
+     ],
+     "deps": [
+      "artisan3_iron"
+     ],
+     "text": [
+      "Pressure Tube（气压管道）是这一章 PneumaticCraft 的锚点件，机器要用它，接管道也是它。",
+      "",
+      "工作台：第一行压缩铁锭、玻璃、压缩铁锭，第二行中间放第二章工艺核心。一次出八根。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:pressure_tube",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "key": "artisan3_chamber",
+     "title": "压力室",
+     "pos": [
+      6,
+      8
+     ],
+     "deps": [
+      "artisan3_tube"
+     ],
+     "text": [
+      "先做一台 Air Compressor（空气压缩机）：烧燃料产生压缩空气。",
+      "",
+      "压力室是一个空心的方盒子，最小三乘三乘三。外壳用 Pressure Chamber Wall（压力室墙），其中一格换成 Pressure Chamber Valve（压力室阀门）接管道，再放两格 Pressure Chamber Interface（压力室接口）一进一出。",
+      "",
+      "用气压管道把压缩机接到阀门上。压力太高会炸，盯着压力表。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:air_compressor",
+       "count": 1
+      },
+      {
+       "have": "pneumaticcraft:pressure_chamber_wall",
+       "count": 16
+      },
+      {
+       "have": "pneumaticcraft:pressure_chamber_valve",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan3_blade",
+     "title": "Turbine Blade",
+     "pos": [
+      8,
+      8
+     ],
+     "deps": [
+      "artisan3_chamber"
+     ],
+     "text": [
+      "Turbine Blade（涡轮扇叶）：往压力室里放一个金锭、两份红石粉，加压到 1 巴。",
+      "",
+      "这一章它用得很多：自己每次终合成要三片，枢机会和秘法会每次终合成各要一片。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:turbine_blade",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "key": "artisan3_rotor",
+     "title": "Turbine Rotor",
+     "pos": [
+      10,
+      8
+     ],
+     "deps": [
+      "artisan3_blade"
+     ],
+     "text": [
+      "Turbine Rotor（涡轮转子）：工作台里三片涡轮扇叶加一个压缩铁锭。",
+      "",
+      "第一行中间一片扇叶，第二行中间压缩铁锭，第三行左右各一片扇叶。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:turbine_rotor",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan3_invar",
+     "title": "殷钢",
+     "pos": [
+      12,
+      8
+     ],
+     "deps": [
+      "artisan3_rotor"
+     ],
+     "text": [
+      "殷钢锭用 Thermal 的感应炉炼：两份铁加一份镍，出三个殷钢锭。",
+      "",
+      "感应炉要一个机器框架。它是 Thermal 的锚点件，配方中间多了一个第二章工艺核心。",
+      "",
+      "Thermal 的机器吃的是另一种电（RF）。它自己有一套发电机，名字都叫某某能源炉。"
+     ],
+     "tasks": [
+      {
+       "have": "thermal:machine_frame",
+       "count": 1
+      },
+      {
+       "have": "gtceu:invar_ingot",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "artisan3_kindling",
+     "title": "三阶锅炉火种",
+     "pos": [
+      14,
+      8
+     ],
+     "deps": [
+      "artisan3_invar"
+     ],
+     "text": [
+      "往压力室里放：涡轮转子一个、殷钢锭两个、铁木锭一个、Blank Slate 一个，加压到 3 巴。",
+      "",
+      "出四个三阶锅炉火种。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t3",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 8
+      }
+     ]
+    },
+    {
+     "key": "artisan3_done",
+     "title": "让压力室自己转",
+     "pos": [
+      16,
+      8
+     ],
+     "deps": [
+      "artisan3_kindling"
+     ],
+     "text": [
+      "这一章一共要八十个左右的三阶锅炉火种，也就是这个配方做二十次。",
+      "",
+      "压力室接口可以接漏斗和管道：一个往里送料，一个往外取货。压缩机也有烧液体燃料的型号。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "pneumaticcraft:pressure_chamber_interface"
+    },
+    {
+     "key": "artisan4_intro",
+     "title": "工匠会：橡胶与塑料",
+     "pos": [
+      0,
+      12
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "这一章工匠会用 Industrial Foregoing：从树里抽胶乳，做成橡胶，再烧成塑料。",
+      "",
+      "一共八步：简陋机器框架、液体提取机、胶乳加工机、干橡胶、塑料片、溶解成型机、备好精密构件、合成火种。",
+      "",
+      "塑料片还要供给枢机会和秘法会；扼塞锭找远征会拿，源质钢锭找秘法会拿。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "industrialforegoing:plastic",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "artisan4_frame",
+     "title": "简陋机器框架",
+     "pos": [
+      2,
+      12
+     ],
+     "deps": [
+      "artisan4_intro"
+     ],
+     "text": [
+      "简陋机器框架是这一章 Industrial Foregoing 的锚点件，它的每台机器都要一个。",
+      "",
+      "工作台：四角四块原木，四边里上、左、右三块铁锭，下边一块红石块，中间放第三章工艺核心。"
+     ],
+     "tasks": [
+      {
+       "have": "industrialforegoing:machine_frame_pity",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan4_extractor",
+     "title": "液体提取机",
+     "pos": [
+      4,
+      12
+     ],
+     "deps": [
+      "artisan4_frame"
+     ],
+     "text": [
+      "液体提取机贴着一块原木放，会从原木里慢慢抽出胶乳。原木抽久了会坏，要换新的。",
+      "",
+      "它不用电也能转，通上电更快。"
+     ],
+     "tasks": [
+      {
+       "have": "industrialforegoing:fluid_extractor",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan4_latex",
+     "title": "胶乳加工机",
+     "pos": [
+      6,
+      12
+     ],
+     "deps": [
+      "artisan4_extractor"
+     ],
+     "text": [
+      "胶乳加工机吃胶乳和水，吐出干橡胶。",
+      "",
+      "这个模组的老版本吐的是小块干橡胶，九个合成一个干橡胶。那条配方还在，万一拿到的是小块的，可以这样合。"
+     ],
+     "tasks": [
+      {
+       "have": "industrialforegoing:latex_processing_unit",
+       "count": 1
+      },
+      {
+       "have": "industrialforegoing:dryrubber",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan4_plastic",
+     "title": "塑料片",
+     "pos": [
+      8,
+      12
+     ],
+     "deps": [
+      "artisan4_latex"
+     ],
+     "text": [
+      "干橡胶放进熔炉，烧成塑料片。",
+      "",
+      "这一章它用得很多：自己每次终合成要两片，枢机会和秘法会每次终合成各要一片，后面的机器也都要它。"
+     ],
+     "tasks": [
+      {
+       "have": "industrialforegoing:plastic",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "artisan4_chamber",
+     "title": "溶解成型机",
+     "pos": [
+      10,
+      12
+     ],
+     "deps": [
+      "artisan4_plastic"
+     ],
+     "text": [
+      "溶解成型机把最多八样东西和一种液体合成一样东西。更高级的机器框架都是在它里面做的。",
+      "",
+      "它要一个简陋机器框架、两片塑料、一个钻石齿轮，外加箱子、桶和金锭。"
+     ],
+     "tasks": [
+      {
+       "have": "industrialforegoing:dissolution_chamber",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan4_mechanism",
+     "title": "精密构件",
+     "pos": [
+      12,
+      12
+     ],
+     "deps": [
+      "artisan4_chamber"
+     ],
+     "text": [
+      "终合成要用第二章学过的精密构件：金板在传送带上经过机械手，装五轮。",
+      "",
+      "第二章那条序列装配线要是拆了，现在得搭回来。"
+     ],
+     "tasks": [
+      {
+       "have": "create:precision_mechanism",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan4_kindling",
+     "title": "四阶锅炉火种",
+     "pos": [
+      14,
+      12
+     ],
+     "deps": [
+      "artisan4_mechanism"
+     ],
+     "text": [
+      "往溶解成型机里放：塑料片两片、精密构件一个、扼塞锭一个、源质钢锭一个，再通入 250 毫桶胶乳。",
+      "",
+      "出四个四阶锅炉火种。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t4",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 10
+      }
+     ]
+    },
+    {
+     "key": "artisan4_done",
+     "title": "一片林子",
+     "pos": [
+      16,
+      12
+     ],
+     "deps": [
+      "artisan4_kindling"
+     ],
+     "text": [
+      "这一章一共要一百五十个左右的四阶锅炉火种，也就是这个配方做四十次上下，光自己就要八十片塑料。",
+      "",
+      "一台提取机是不够的。成排的原木、成排的提取机，用管道把胶乳汇到一起。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "industrialforegoing:fluid_extractor"
+    }
+   ]
+  },
+  {
+   "key": "nexus",
+   "file": "guild_nexus",
+   "title": "枢机会",
+   "icon": "gtceu:lp_steam_solid_boiler",
+   "group": "guild",
+   "subtitle": [
+    "蒸汽与电 · 电弧火种"
+   ],
+   "quests": [
+    {
+     "key": "nexus_intro",
+     "title": "枢机会",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "枢机会玩的是 GregTech：先烧蒸汽，以后用电。它是六个行会里最讲究的一个，材料分得细，机器一环扣一环。",
+      "",
+      "这一页带你做出一阶电弧火种。一共四步：合出青铜、打成青铜板、炼红色合金、在低压蒸汽合金炉里合到一起。",
+      "",
+      "GregTech 的配方大多要用到锻造锤、扳手、锉、研钵这类工具，它们是合成的一部分，会掉耐久。先各做一把。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "gtceu:bronze_wrench",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "nexus_bronze",
+     "title": "青铜",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "nexus_intro"
+     ],
+     "text": [
+      "青铜是铜和锡合出来的。铜到处都有，锡要找矿脉。",
+      "",
+      "蒸汽阶段的做法：先做一个研钵，在工作台里把铜锭、锡锭磨成粉。三份铜粉加一份锡粉，在工作台里混成三份青铜粉，再放进熔炉烧成青铜锭。",
+      "",
+      "先攒八个，后面的机器会用掉更多。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:bronze_ingot",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "key": "nexus_boiler",
+     "title": "低压蒸汽固体燃料锅炉",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "nexus_bronze"
+     ],
+     "text": [
+      "锅炉烧燃料、吃水、出蒸汽。",
+      "",
+      "先加水再点火。烧干了再加水会炸。",
+      "",
+      "蒸汽从锅炉出来，用青铜管道送到机器上。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:lp_steam_solid_boiler",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus_hammer",
+     "title": "蒸汽锻造锤",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "nexus_boiler"
+     ],
+     "text": [
+      "锻造锤把锭砸成板。它工作的时候要排气，排气口前面不能堵。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:lp_steam_forge_hammer",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus_plate",
+     "title": "青铜板",
+     "pos": [
+      8,
+      0
+     ],
+     "deps": [
+      "nexus_hammer"
+     ],
+     "text": [
+      "低压蒸汽锻造锤：三个青铜锭打出两块青铜板。",
+      "",
+      "还没有机器的时候，在工作台里用锻造锤（工具）也能敲，两个锭出一块，更费料。做第一台锅炉要的青铜板只能这样敲。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:bronze_plate",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "nexus_smelter",
+     "title": "蒸汽合金炉",
+     "pos": [
+      10,
+      0
+     ],
+     "deps": [
+      "nexus_plate"
+     ],
+     "text": [
+      "合金炉把两样东西炼成一样。它同样要蒸汽、要排气。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:lp_steam_alloy_smelter",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus_red_alloy",
+     "title": "红色合金",
+     "pos": [
+      12,
+      0
+     ],
+     "deps": [
+      "nexus_smelter"
+     ],
+     "text": [
+      "在低压蒸汽合金炉里放一个铜锭、四个红石，炼出一个红色合金锭。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:red_alloy_ingot",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus_kindling",
+     "title": "电弧火种",
+     "pos": [
+      14,
+      0
+     ],
+     "deps": [
+      "nexus_red_alloy"
+     ],
+     "text": [
+      "往低压蒸汽合金炉里放：青铜板两块、红色合金锭一个。",
+      "",
+      "炼完出四个一阶电弧火种。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t1",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ]
+    },
+    {
+     "key": "nexus_done",
+     "title": "蒸汽不能断",
+     "pos": [
+      16,
+      0
+     ],
+     "deps": [
+      "nexus_kindling"
+     ],
+     "text": [
+      "这一章一共要二十一个左右的电弧火种，也就是这个配方做六次。",
+      "",
+      "锅炉边上放个水源，接上管道，水就不用操心了。燃料可以用木炭。",
+      "",
+      "这条线到了第二章会换成用电的机器，蒸汽这一套先凑合着用。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "gtceu:lp_steam_solid_boiler"
+    },
+    {
+     "key": "nexus2_intro",
+     "title": "枢机会：通电",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "这一章枢机会从蒸汽换成电，电压是 LV。",
+      "",
+      "一共六步：炼钢、做 LV 机器外壳、发电、做真空管、做基础电子电路、在组装机里合成火种。",
+      "",
+      "其中真空管还要供给秘法会；电子管要找工匠会拿。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "gtceu:lv_machine_hull",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "nexus2_steel",
+     "title": "钢",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "nexus2_intro"
+     ],
+     "text": [
+      "钢在土高炉里炼。土高炉是一个用耐火砖块搭起来的多方块结构，搭法在物品列表里点开土高炉能看到。",
+      "",
+      "往里放锻铁锭或铁锭，再放煤或焦炭，等它烧完。用锻铁锭比用铁锭快一倍多。",
+      "",
+      "这一章到处要钢，先攒十六个。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:steel_ingot",
+       "count": 16
+      }
+     ]
+    },
+    {
+     "key": "nexus2_hull",
+     "title": "LV 机器外壳",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "nexus2_steel"
+     ],
+     "text": [
+      "LV 机器外壳是这一章 GregTech 的锚点件，每台 LV 机器都要一个。",
+      "",
+      "先用八块钢板围着扳手做一个 LV 机械方块。然后在工作台里：",
+      "第一行：中间放第一章工艺核心",
+      "第二行：锻铁板、钢板、锻铁板",
+      "第三行：1x 锡线缆、LV 机械方块、1x 锡线缆"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:lv_machine_hull",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus2_turbine",
+     "title": "基础蒸汽轮机",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "nexus2_hull"
+     ],
+     "text": [
+      "基础蒸汽轮机把蒸汽变成电。蒸汽还是第一章的锅炉烧出来的。",
+      "",
+      "它要一个 LV 机器外壳、两个 LV 电动马达、两个锡转子、一个 LV 电路，外加青铜流体管道和锡线缆。马达里的磁化铁杆，是铁杆加红石在工作台里做的。",
+      "",
+      "用 1x 锡线缆把轮机和机器连起来。电流太大线缆会烧，一条线上别挂太多机器。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:lv_steam_turbine",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus2_tube",
+     "title": "真空管",
+     "pos": [
+      8,
+      4
+     ],
+     "deps": [
+      "nexus2_turbine"
+     ],
+     "text": [
+      "工作台：",
+      "第一行：钢螺栓、玻璃管、钢螺栓",
+      "第二行：三根 1x 铜导线",
+      "",
+      "秘法会的二阶火种也要真空管，多做一些。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:vacuum_tube",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "nexus2_circuit",
+     "title": "基础电子电路",
+     "pos": [
+      10,
+      4
+     ],
+     "deps": [
+      "nexus2_tube"
+     ],
+     "text": [
+      "工作台：",
+      "第一行：电阻、钢板、电阻",
+      "第二行：真空管、覆膜印刷电路基板、真空管",
+      "第三行：三根 1x 红色合金线缆",
+      "",
+      "电阻和电路基板都要黏性树脂，那是从橡胶树上来的。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:basic_electronic_circuit",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus2_assembler",
+     "title": "基础组装机",
+     "pos": [
+      12,
+      4
+     ],
+     "deps": [
+      "nexus2_circuit"
+     ],
+     "text": [
+      "基础组装机要一个 LV 机器外壳、两个 LV 机械臂、两个 LV 传送带、两个 LV 电路、两根 1x 锡线缆。",
+      "",
+      "它是这一章最贵的一台机器，也是做火种的那一台。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:lv_assembler",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus2_kindling",
+     "title": "二阶电弧火种",
+     "pos": [
+      14,
+      4
+     ],
+     "deps": [
+      "nexus2_assembler"
+     ],
+     "text": [
+      "往基础组装机里放：基础电子电路一个、电子管两个、钢板两块。",
+      "",
+      "通电以后出四个二阶电弧火种。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t2",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 5
+      }
+     ]
+    },
+    {
+     "key": "nexus2_done",
+     "title": "电路是瓶颈",
+     "pos": [
+      16,
+      4
+     ],
+     "deps": [
+      "nexus2_kindling"
+     ],
+     "text": [
+      "这一章一共要四十个左右的二阶电弧火种，也就是这个配方做十次：十个基础电子电路、二十个电子管、二十块钢板。",
+      "",
+      "手搓电路很慢。有了组装机以后，电阻、真空管、电路基板都有更省料的组装机配方，在物品列表里能查到。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "gtceu:basic_electronic_circuit"
+    },
+    {
+     "key": "nexus3_intro",
+     "title": "枢机会：MV",
+     "pos": [
+      0,
+      8
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "这一章枢机会把电压升到 MV，另外接手两个新模组：应用能源和 Ender IO。",
+      "",
+      "一共八步：搭电力高炉、炼铝、做 MV 机器外壳、做进阶组装机、做 MV 电路、压逻辑处理器、炼导电合金、合成火种。",
+      "",
+      "逻辑处理器还要供给秘法会和远征会；Turbine Blade 找工匠会拿，铁木锭找远征会拿。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "gtceu:mv_machine_hull",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "nexus3_ebf",
+     "title": "电力高炉",
+     "pos": [
+      2,
+      8
+     ],
+     "deps": [
+      "nexus3_intro"
+     ],
+     "text": [
+      "电力高炉是 GregTech 的第一个大型多方块结构。主方块的搭法在物品列表里点开能看到：殷钢隔热机械方块围成外壳，中间两层放线圈，再配上输入输出总线和能源仓。",
+      "",
+      "第一套线圈用白铜线圈方块，够炼铝。",
+      "",
+      "炼铝每刻耗电 120，已经超过 LV 一路电的上限，要两个 LV 能源仓一起供。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:electric_blast_furnace",
+       "count": 1
+      },
+      {
+       "have": "gtceu:cupronickel_coil_block",
+       "count": 16
+      }
+     ]
+    },
+    {
+     "key": "nexus3_aluminium",
+     "title": "铝",
+     "pos": [
+      4,
+      8
+     ],
+     "deps": [
+      "nexus3_ebf"
+     ],
+     "text": [
+      "把铝粉放进电力高炉，出铝锭。通氮气会快一些。",
+      "",
+      "MV 的一切都要铝，先攒八个。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:aluminium_ingot",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "key": "nexus3_hull",
+     "title": "MV 机器外壳",
+     "pos": [
+      6,
+      8
+     ],
+     "deps": [
+      "nexus3_aluminium"
+     ],
+     "text": [
+      "MV 机器外壳是这一章 GregTech 的锚点件，每台 MV 机器都要一个。",
+      "",
+      "先用八块铝板围着扳手做一个 MV 机械方块。然后在工作台里：",
+      "第一行：中间放第二章工艺核心",
+      "第二行：锻铁板、铝板、锻铁板",
+      "第三行：1x 铜线缆、MV 机械方块、1x 铜线缆"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:mv_machine_hull",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus3_assembler",
+     "title": "进阶组装机",
+     "pos": [
+      8,
+      8
+     ],
+     "deps": [
+      "nexus3_hull"
+     ],
+     "text": [
+      "MV 这一档的组装机在游戏里叫进阶组装机。它要 MV 机器外壳、MV 机械臂、MV 传送带、MV 电路和铜线缆。",
+      "",
+      "这一章的终合成每刻耗电 120，基础组装机带不动。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:mv_assembler",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus3_circuit",
+     "title": "MV 电路",
+     "pos": [
+      10,
+      8
+     ],
+     "deps": [
+      "nexus3_assembler"
+     ],
+     "text": [
+      "优质电子电路：两块基础电子电路、一块酚醛树脂印刷电路基板、两个二极管，再加钢板和铜导线。",
+      "",
+      "酚醛树脂印刷电路基板和二极管各有自己的一串工序，在物品列表里顺着查。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:good_electronic_circuit",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus3_inscriber",
+     "title": "压印器",
+     "pos": [
+      12,
+      8
+     ],
+     "deps": [
+      "nexus3_circuit"
+     ],
+     "text": [
+      "压印器是应用能源的锚点件，配方中间多了一个第二章工艺核心。",
+      "",
+      "它要四块压印模板才能干活：硅、逻辑、运算、工程。模板在陨石里。先做一个陨石罗盘，它会指向最近的陨石；陨石中心有一个神秘方块，打碎了掉模板。",
+      "",
+      "模板可以复制：压印器上面放模板，中间放铁块。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:inscriber",
+       "count": 1
+      },
+      {
+       "have": "ae2:logic_processor_press",
+       "count": 1
+      },
+      {
+       "have": "ae2:silicon_press",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus3_processor",
+     "title": "逻辑处理器",
+     "pos": [
+      14,
+      8
+     ],
+     "deps": [
+      "nexus3_inscriber"
+     ],
+     "text": [
+      "三步，都在压印器里做：",
+      "硅板：上面放硅压印模板，中间放硅。",
+      "逻辑电路板：上面放逻辑压印模板，中间放金锭。",
+      "逻辑处理器：上面逻辑电路板，中间红石粉，下面硅板。",
+      "",
+      "硅用 GregTech 的就行。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:logic_processor",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus3_alloy",
+     "title": "导电合金",
+     "pos": [
+      16,
+      8
+     ],
+     "deps": [
+      "nexus3_processor"
+     ],
+     "text": [
+      "这一步用 Ender IO。",
+      "",
+      "无限粉：在主世界的基岩上点火，火烧一会儿会蹦出来。",
+      "原始合金炉：用无限粉、熔炉、深板岩做，烧燃料，不用电。先用它炼玄钢：铁锭、煤粉、黑曜石。",
+      "虚空框架：Ender IO 的锚点件，中间多了一个第二章工艺核心。",
+      "合金炉：用虚空框架和玄钢做，要用电，比原始的快。",
+      "",
+      "导电合金锭：铜合金锭、铁锭、红石粉。铜合金锭是铜锭加硅。"
+     ],
+     "tasks": [
+      {
+       "have": "enderio:void_chassis",
+       "count": 1
+      },
+      {
+       "have": "enderio:conductive_alloy_ingot",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "nexus3_kindling",
+     "title": "三阶电弧火种",
+     "pos": [
+      18,
+      8
+     ],
+     "deps": [
+      "nexus3_alloy"
+     ],
+     "text": [
+      "往进阶组装机里放：优质电子电路一块、导电合金锭两个、逻辑处理器一个、Turbine Blade 一片、铁木锭一个。",
+      "",
+      "通电以后出四个三阶电弧火种。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t3",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 8
+      }
+     ]
+    },
+    {
+     "key": "nexus3_done",
+     "title": "电路还是瓶颈",
+     "pos": [
+      20,
+      8
+     ],
+     "deps": [
+      "nexus3_kindling"
+     ],
+     "text": [
+      "这一章一共要八十个左右的三阶电弧火种，也就是这个配方做二十次：二十块优质电子电路、四十个导电合金锭、二十个逻辑处理器。",
+      "",
+      "逻辑处理器另外还要给秘法会和远征会各二十个。压印器可以用漏斗或管道串起来自动压。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "gtceu:good_electronic_circuit"
+    },
+    {
+     "key": "nexus4_intro",
+     "title": "枢机会：HV",
+     "pos": [
+      0,
+      12
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "这一章枢机会把电压升到 HV，另外接手 Mekanism 和应用能源的自动合成。",
+      "",
+      "一共九步：炼不锈钢、做 HV 机器外壳、做 HV 的组装机、做 HV 电路、做钢质机壳、做冶金灌注机和富集仓、做灌注合金、做高级控制电路、合成火种。",
+      "",
+      "灌注合金还要供给秘法会和远征会；塑料片找工匠会拿，扼塞锭找远征会拿。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "gtceu:hv_machine_hull",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "nexus4_stainless",
+     "title": "不锈钢",
+     "pos": [
+      2,
+      12
+     ],
+     "deps": [
+      "nexus4_intro"
+     ],
+     "text": [
+      "不锈钢在电力高炉里炼：把不锈钢粉放进去。不锈钢粉是铁、镍、铬、锰按比例混出来的。",
+      "",
+      "炼它每刻耗电 480，要给电力高炉换上 MV 或 HV 的能源仓。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:stainless_steel_ingot",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "key": "nexus4_hull",
+     "title": "HV 机器外壳",
+     "pos": [
+      4,
+      12
+     ],
+     "deps": [
+      "nexus4_stainless"
+     ],
+     "text": [
+      "HV 机器外壳是这一章 GregTech 的锚点件。",
+      "",
+      "先用八块不锈钢板围着扳手做一个 HV 机械方块。然后在工作台里：",
+      "第一行：中间放第三章工艺核心",
+      "第二行：聚乙烯板、不锈钢板、聚乙烯板",
+      "第三行：1x 金线缆、HV 机械方块、1x 金线缆",
+      "",
+      "EV 机器外壳的做法一样，材料换成钛板和 1x 铝线缆。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:hv_machine_hull",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus4_assembler",
+     "title": "进阶组装机 II",
+     "pos": [
+      6,
+      12
+     ],
+     "deps": [
+      "nexus4_hull"
+     ],
+     "text": [
+      "HV 这一档的组装机在游戏里叫进阶组装机 II。它要 HV 机器外壳、HV 机械臂、HV 传送带、HV 电路和金线缆。",
+      "",
+      "这一章的终合成每刻耗电 480，只有它带得动。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:hv_assembler",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus4_circuit",
+     "title": "HV 电路",
+     "pos": [
+      8,
+      12
+     ],
+     "deps": [
+      "nexus4_assembler"
+     ],
+     "text": [
+      "进阶集成电路在电路组装机里做：优质集成电路两块、IC 芯片两片、RAM 芯片两片，再加晶体管、细琥珀金导线和退火铜螺栓。",
+      "",
+      "芯片要从硅晶圆刻出来，这是一整条新的工序，在物品列表里顺着查。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:advanced_integrated_circuit",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus4_casing",
+     "title": "钢质机壳",
+     "pos": [
+      10,
+      12
+     ],
+     "deps": [
+      "nexus4_circuit"
+     ],
+     "text": [
+      "这一步开始用 Mekanism。",
+      "",
+      "钢质机壳是 Mekanism 的锚点件：四角四个钢锭，四边里上、左、右三块玻璃，下边一个锇锭，中间放第三章工艺核心。",
+      "",
+      "锇是 Mekanism 的矿，主世界地下就有。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:steel_casing",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus4_infuser",
+     "title": "冶金灌注机",
+     "pos": [
+      12,
+      12
+     ],
+     "deps": [
+      "nexus4_casing"
+     ],
+     "text": [
+      "冶金灌注机不用钢质机壳：两个熔炉、四个铁锭、两份红石粉围着一个锇锭。",
+      "",
+      "它把一种“灌注物”打进金属里。往左边的小格放红石粉，它就有了红石灌注物；放富集红石更划算，富集红石是富集仓做的。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:metallurgic_infuser",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus4_alloy",
+     "title": "灌注合金",
+     "pos": [
+      14,
+      12
+     ],
+     "deps": [
+      "nexus4_infuser"
+     ],
+     "text": [
+      "冶金灌注机：一个铁锭加红石灌注物，出一个灌注合金。",
+      "",
+      "这一章它用得很多：自己每次终合成要两个（做高级控制电路），秘法会和远征会每次终合成各要一个。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:alloy_infused",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "nexus4_control",
+     "title": "高级控制电路",
+     "pos": [
+      16,
+      12
+     ],
+     "deps": [
+      "nexus4_alloy"
+     ],
+     "text": [
+      "基础控制电路：冶金灌注机里，一个锇锭加红石灌注物。",
+      "",
+      "高级控制电路：工作台里一排三格，灌注合金、基础控制电路、灌注合金。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:advanced_control_circuit",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus4_kindling",
+     "title": "四阶电弧火种",
+     "pos": [
+      18,
+      12
+     ],
+     "deps": [
+      "nexus4_control"
+     ],
+     "text": [
+      "往进阶组装机 II 里放：进阶集成电路一块、高级控制电路一块、不锈钢板两块、塑料片一片、扼塞锭一个。",
+      "",
+      "通电以后出四个四阶电弧火种。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t4",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 10
+      }
+     ]
+    },
+    {
+     "key": "nexus4_done",
+     "title": "让机器自己下单",
+     "pos": [
+      20,
+      12
+     ],
+     "deps": [
+      "nexus4_kindling"
+     ],
+     "text": [
+      "这一章一共要一百五十个左右的四阶电弧火种，也就是这个配方做四十次上下。",
+      "",
+      "应用能源的自动合成在这一章开放：分子装配室和合成单元的配方里多了第三章工艺核心。把配方写成样板，让网络自己按需合成。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:molecular_assembler",
+       "count": 1
+      },
+      {
+       "have": "ae2:crafting_unit",
+       "count": 1
+      }
+     ],
+     "icon": "ae2:molecular_assembler"
+    }
+   ]
+  },
+  {
+   "key": "arcane",
+   "file": "guild_arcane",
+   "title": "秘法会",
+   "icon": "botania:mana_pool",
+   "group": "guild",
+   "subtitle": [
+    "花与魔力 · 符文火种"
+   ],
+   "quests": [
+    {
+     "key": "arcane_intro",
+     "title": "秘法会",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "秘法会用两套学问：植物魔法的花与魔力，新生魔艺的魔源。",
+      "",
+      "这一页带你做出一阶符文火种。一共五步：转化活石、灌注魔力钢、做魔源宝石、合成火种胚、把胚丢进魔力池。",
+      "",
+      "两套学问各有一本书：《植物魔法辞典》和《残破的宝典》，遇到不懂的先翻书。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "botania:lexicon",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "arcane_daisy",
+     "title": "白雏菊",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "arcane_intro"
+     ],
+     "text": [
+      "世界里到处长着十六种颜色的神秘花。把花放进工作台能拆出花瓣。",
+      "",
+      "做一个花药台，倒一桶水，丢进四片白色花瓣，再丢一颗种子，就得到白雏菊。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:pure_daisy",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane_livingrock",
+     "title": "活石",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "arcane_daisy"
+     ],
+     "text": [
+      "把白雏菊种下，在它周围一圈放石头，等一会儿石头会变成活石。放原木会变成活木。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:livingrock",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "arcane_pool",
+     "title": "魔力池",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "arcane_livingrock"
+     ],
+     "text": [
+      "魔力池用活石做，是存魔力的地方，也是灌注东西的地方。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:mana_pool",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane_flower",
+     "title": "产能花",
+     "pos": [
+      8,
+      0
+     ],
+     "deps": [
+      "arcane_pool"
+     ],
+     "text": [
+      "魔力要靠产能花来产。火红莲烧燃料出魔力，是最省心的一种：往它旁边丢木炭就行。",
+      "",
+      "花产出的魔力要靠魔力发射器送进池子。发射器对着魔力池摆，花种在发射器旁边。",
+      "",
+      "森林法杖可以查看花绑定了哪个发射器、池子里有多少魔力。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:endoflame",
+       "count": 1
+      },
+      {
+       "have": "botania:mana_spreader",
+       "count": 1
+      },
+      {
+       "have": "botania:twig_wand",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane_manasteel",
+     "title": "魔力钢",
+     "pos": [
+      10,
+      0
+     ],
+     "deps": [
+      "arcane_flower"
+     ],
+     "text": [
+      "池子里有魔力以后，把铁锭丢进去，它会变成魔力钢锭。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:manasteel_ingot",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane_jar",
+     "title": "魔源罐",
+     "pos": [
+      12,
+      0
+     ],
+     "deps": [
+      "arcane_manasteel"
+     ],
+     "text": [
+      "新生魔艺这边，魔力叫魔源，存在魔源罐里。",
+      "",
+      "先做一个罐子。产魔源的办法在《残破的宝典》里，这一章用不到很多。"
+     ],
+     "tasks": [
+      {
+       "have": "ars_nouveau:source_jar",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane_imbue",
+     "title": "灌注室",
+     "pos": [
+      14,
+      0
+     ],
+     "deps": [
+      "arcane_jar"
+     ],
+     "text": [
+      "灌注室把放进去的东西慢慢浸成别的东西。旁边有装着魔源的罐子时会快很多。"
+     ],
+     "tasks": [
+      {
+       "have": "ars_nouveau:imbuement_chamber",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane_gem",
+     "title": "魔源宝石",
+     "pos": [
+      16,
+      0
+     ],
+     "deps": [
+      "arcane_imbue"
+     ],
+     "text": [
+      "把青金石或者紫水晶碎片放进灌注室，等它变成魔源宝石。"
+     ],
+     "tasks": [
+      {
+       "have": "ars_nouveau:source_gem",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane_blank",
+     "title": "火种胚",
+     "pos": [
+      18,
+      0
+     ],
+     "deps": [
+      "arcane_gem"
+     ],
+     "text": [
+      "工作台：魔力钢锭一个、魔源宝石一个、活石两块，随便怎么摆，出四个一阶符文火种胚。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_blank_arcane_t1",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "arcane_kindling",
+     "title": "符文火种",
+     "pos": [
+      20,
+      0
+     ],
+     "deps": [
+      "arcane_blank"
+     ],
+     "text": [
+      "把火种胚一个个丢进魔力池，每个会吃掉一些魔力，变成一个一阶符文火种。",
+      "",
+      "池子里魔力不够的时候它不会变，等花多产一会儿。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t1",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ]
+    },
+    {
+     "key": "arcane_done",
+     "title": "多种几朵花",
+     "pos": [
+      22,
+      0
+     ],
+     "deps": [
+      "arcane_kindling"
+     ],
+     "text": [
+      "这一章一共要二十一个左右的符文火种。每个都要吃魔力，一朵花会供不上。",
+      "",
+      "多种几朵产能花，燃料用漏斗喂。火种胚可以用投掷器丢进池子，成品用漏斗从池子下面接。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "botania:mana_spreader"
+    },
+    {
+     "key": "arcane2_intro",
+     "title": "秘法会：符文",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "这一章秘法会开始用符文祭坛。",
+      "",
+      "一共五步：做符文祭坛、炼火之符文、做火之精华、拿到真空管、在祭坛上合成火种。",
+      "",
+      "其中火之符文还要供给远征会；真空管要找枢机会拿。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "botania:rune_fire",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "arcane2_altar",
+     "title": "符文祭坛",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "arcane2_intro"
+     ],
+     "text": [
+      "符文祭坛是这一章植物魔法的锚点件。",
+      "",
+      "工作台：",
+      "第一行：三块活石",
+      "第二行：活石、魔力珍珠、活石",
+      "第三行：一阶符文火种、第一章工艺核心",
+      "",
+      "魔力珍珠是末影珍珠丢进魔力池变的。也可以换成魔力钻石。",
+      "",
+      "祭坛要从魔力池接魔力：用魔力发射器对着它。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:runic_altar",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane2_rune",
+     "title": "火之符文",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "arcane2_altar"
+     ],
+     "text": [
+      "把这五样东西一件件放到祭坛上：魔力尘、魔力钢锭、下界砖、火药、下界疣。",
+      "",
+      "等祭坛吸够魔力，丢一块活石上去，再用森林法杖右键祭坛，出两个火之符文。",
+      "",
+      "魔力尘是火药、红石、荧石粉或者糖丢进魔力池变的。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:rune_fire",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "arcane2_essence",
+     "title": "火之精华",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "arcane2_rune"
+     ],
+     "text": [
+      "这一步用新生魔艺。在灌注室周围摆三个奥术基座，分别放上打火石、火把、火药；灌注室里放一颗魔源宝石。",
+      "",
+      "这个配方要吃魔源，旁边要有装着魔源的魔源罐。"
+     ],
+     "tasks": [
+      {
+       "have": "ars_nouveau:fire_essence",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane2_kindling",
+     "title": "二阶符文火种",
+     "pos": [
+      8,
+      4
+     ],
+     "deps": [
+      "arcane2_essence"
+     ],
+     "text": [
+      "把这五样东西放到符文祭坛上：火之符文一个、火之精华一个、真空管一个、魔力钢锭两个。",
+      "",
+      "等魔力吸够，丢活石、挥法杖，出四个二阶符文火种。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t2",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 5
+      }
+     ]
+    },
+    {
+     "key": "arcane2_done",
+     "title": "魔力要跟上",
+     "pos": [
+      10,
+      4
+     ],
+     "deps": [
+      "arcane2_kindling"
+     ],
+     "text": [
+      "这一章一共要四十个左右的二阶符文火种，也就是祭坛上的配方做十次；火之符文自己用十个，还要给远征会十个。",
+      "",
+      "祭坛每做一次都要吃不少魔力。产能花要比第一章多种几倍。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "botania:mana_spreader"
+    },
+    {
+     "key": "arcane2_apparatus",
+     "title": "附魔装置",
+     "pos": [
+      4,
+      6
+     ],
+     "deps": [
+      "arcane2_altar"
+     ],
+     "text": [
+      "附魔装置是新生魔艺这一章的锚点件，配方里多了第一章工艺核心和一个一阶符文火种。",
+      "",
+      "它配合周围的奥术基座，可以做法术丝线、附魔装备和很多进阶道具。火种产线用不到它，但是新生魔艺后面的东西都从它开始。"
+     ],
+     "tasks": [
+      {
+       "have": "ars_nouveau:enchanting_apparatus",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "arcane2_spells",
+     "title": "铁魔法",
+     "pos": [
+      6,
+      6
+     ],
+     "deps": [
+      "arcane2_altar"
+     ],
+     "text": [
+      "铁魔法给你另一套法术：法术写在卷轴上，卷轴抄进法术书，手持法术书施放。",
+      "",
+      "法术抄写台用来把卷轴抄进法术书。它是锚点件，配方里多了第一章工艺核心和一个一阶符文火种。",
+      "",
+      "卷轴可以在地牢的箱子里找到。打这一章的首领之前，带几个能远程打的法术会轻松很多。"
+     ],
+     "tasks": [
+      {
+       "have": "irons_spellbooks:inscription_table",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "arcane3_intro",
+     "title": "秘法会：血与灵",
+     "pos": [
+      0,
+      8
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "这一章秘法会用两个新模组：Blood Magic（血魔法）和 Occultism（神秘学）。Blood Magic 没有中文，物品名照英文写。",
+      "",
+      "一共七步：搭血之祭坛、做气血宝珠、做空白石板、把祭坛升到二级、做强化石板、烧异界石、做火种胚再灌注。",
+      "",
+      "Blank Slate 还要供给远征会和工匠会；逻辑处理器找枢机会拿，Turbine Blade 找工匠会拿。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "bloodmagic:sacrificialdagger",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "arcane3_altar",
+     "title": "Blood Altar",
+     "pos": [
+      2,
+      8
+     ],
+     "deps": [
+      "arcane3_intro"
+     ],
+     "text": [
+      "Blood Altar（血之祭坛）是这一章 Blood Magic 的锚点件，配方里多了第二章工艺核心和一个二阶符文火种。",
+      "",
+      "再做一把 Sacrificial Knife（牺牲匕首）。站在祭坛旁边右键它，会扣你的血，祭坛里就有了生命源质，简称 LP。",
+      "",
+      "扣自己的血很慢。后面量大了，要靠献祭怪物。"
+     ],
+     "tasks": [
+      {
+       "have": "bloodmagic:altar",
+       "count": 1
+      },
+      {
+       "have": "bloodmagic:sacrificialdagger",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane3_orb",
+     "title": "Weak Blood Orb",
+     "pos": [
+      4,
+      8
+     ],
+     "deps": [
+      "arcane3_altar"
+     ],
+     "text": [
+      "Weak Blood Orb（虚弱气血宝珠）：祭坛里有 2000 LP 以后，把一颗钻石放上去。",
+      "",
+      "拿着宝珠右键一下，把它绑定给自己。把绑定好的宝珠放回祭坛上，祭坛里的 LP 会灌进你的“灵魂网络”。"
+     ],
+     "tasks": [
+      {
+       "have": "bloodmagic:weakbloodorb",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane3_slate",
+     "title": "Blank Slate",
+     "pos": [
+      6,
+      8
+     ],
+     "deps": [
+      "arcane3_orb"
+     ],
+     "text": [
+      "Blank Slate（空白石板）：往祭坛上放一块石头，耗 1000 LP。",
+      "",
+      "这一章它用得很多：自己升级祭坛要用，做强化石板要用，远征会和工匠会每次终合成各要一块。"
+     ],
+     "tasks": [
+      {
+       "have": "bloodmagic:blankslate",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "arcane3_tier2",
+     "title": "二级祭坛",
+     "pos": [
+      8,
+      8
+     ],
+     "deps": [
+      "arcane3_slate"
+     ],
+     "text": [
+      "在祭坛下面一层、围着祭坛正下方那一格，摆八个 Blank Rune（空白符文），祭坛就升到二级。",
+      "",
+      "空白符文：工作台里一块空白石板、一颗虚弱气血宝珠（不消耗）、七块石头。",
+      "",
+      "二级祭坛可以做 Apprentice Blood Orb（学徒气血宝珠）：放一个红石块，耗 5000 LP。"
+     ],
+     "tasks": [
+      {
+       "have": "bloodmagic:blankrune",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "key": "arcane3_reinforced",
+     "title": "Reinforced Slate",
+     "pos": [
+      10,
+      8
+     ],
+     "deps": [
+      "arcane3_tier2"
+     ],
+     "text": [
+      "Reinforced Slate（强化石板）：把空白石板放到二级祭坛上，耗 2000 LP。"
+     ],
+     "tasks": [
+      {
+       "have": "bloodmagic:reinforcedslate",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane3_otherstone",
+     "title": "异界石",
+     "pos": [
+      12,
+      8
+     ],
+     "deps": [
+      "arcane3_reinforced"
+     ],
+     "text": [
+      "这一步用 Occultism。",
+      "",
+      "先找魔鬼之梦：打草有几率掉种子，种出来结果实。",
+      "灵火：在地上点一把普通的火，把魔鬼之梦果丢进去，火会变成紫色的灵火。",
+      "异界石：把安山岩丢进灵火。"
+     ],
+     "tasks": [
+      {
+       "have": "occultism:otherstone",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "arcane3_blank",
+     "title": "三阶符文火种胚",
+     "pos": [
+      14,
+      8
+     ],
+     "deps": [
+      "arcane3_otherstone"
+     ],
+     "text": [
+      "工作台：强化石板一块、异界石两块、逻辑处理器一个、Turbine Blade 一片，随便怎么摆，出四个三阶符文火种胚。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_blank_arcane_t3",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "arcane3_kindling",
+     "title": "三阶符文火种",
+     "pos": [
+      16,
+      8
+     ],
+     "deps": [
+      "arcane3_blank"
+     ],
+     "text": [
+      "把火种胚一个个放到二级祭坛上。每个耗 1000 LP，变成一个三阶符文火种。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t3",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 8
+      }
+     ]
+    },
+    {
+     "key": "arcane3_done",
+     "title": "血要管够",
+     "pos": [
+      18,
+      8
+     ],
+     "deps": [
+      "arcane3_kindling"
+     ],
+     "text": [
+      "这一章一共要八十个左右的三阶符文火种，光灌注就是八万 LP，还没算石板。",
+      "",
+      "靠扣自己的血是不够的。Blood Magic 有一把 Dagger of Sacrifice（献祭匕首），在祭坛旁边用它杀怪，一只怪顶你好几颗心；再往后有自动献祭的仪式。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "bloodmagic:daggerofsacrifice"
+    },
+    {
+     "key": "arcane3_bowl",
+     "title": "黄金献祭之碗",
+     "pos": [
+      4,
+      10
+     ],
+     "deps": [
+      "arcane3_otherstone"
+     ],
+     "text": [
+      "黄金献祭之碗是 Occultism 这一章的锚点件，配方里多了第二章工艺核心和一个二阶符文火种。",
+      "",
+      "Occultism 的仪式都从它开始：在地上用粉笔画好法阵，中间放黄金献祭之碗，周围的献祭之碗里放祭品。可以召唤灵体来碾矿、搬东西、看管仓库。",
+      "",
+      "火种产线用不到它。"
+     ],
+     "tasks": [
+      {
+       "have": "occultism:golden_sacrificial_bowl",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "arcane3_forge",
+     "title": "Hellfire Forge",
+     "pos": [
+      6,
+      10
+     ],
+     "deps": [
+      "arcane3_slate"
+     ],
+     "text": [
+      "Hellfire Forge（狱火熔炉）和 Alchemy Table（炼金台）也是锚点件，配方里多了第二章工艺核心和一个二阶符文火种。",
+      "",
+      "狱火熔炉用恶魔意志做东西：印记、感知剑、各种晶石。火种产线用不到它，但 Blood Magic 后面的东西都从它开始。"
+     ],
+     "tasks": [
+      {
+       "have": "bloodmagic:soulforge",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "arcane4_intro",
+     "title": "秘法会：三级祭坛与精灵门",
+     "pos": [
+      0,
+      12
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "这一章秘法会把血之祭坛升到三级，并且打开植物魔法的精灵门。",
+      "",
+      "一共七步：三级祭坛、Magician's Blood Orb、Imbued Slate、精灵门、源质钢、火种胚、灌注。",
+      "",
+      "源质钢锭还要供给远征会和工匠会；灌注合金找枢机会拿，塑料片找工匠会拿。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "botania:elementium_ingot",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "arcane4_tier3",
+     "title": "三级祭坛",
+     "pos": [
+      2,
+      12
+     ],
+     "deps": [
+      "arcane4_intro"
+     ],
+     "text": [
+      "在二级祭坛的基础上再往下一层、往外一圈，摆二十个符文；四个角各立一根两格高的柱子，柱顶放一块荧石。",
+      "",
+      "具体每一格放什么，Blood Magic 自带的那本书里有图。",
+      "",
+      "三级祭坛可以做 Magician's Blood Orb（魔术师气血宝珠）：放一个金块，耗 25000 LP。"
+     ],
+     "tasks": [
+      {
+       "have": "bloodmagic:blankrune",
+       "count": 28
+      },
+      {
+       "have": "bloodmagic:magicianbloodorb",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane4_imbued",
+     "title": "Imbued Slate",
+     "pos": [
+      4,
+      12
+     ],
+     "deps": [
+      "arcane4_tier3"
+     ],
+     "text": [
+      "Imbued Slate（灌输石板）：把 Reinforced Slate 放到三级祭坛上，耗 5000 LP。"
+     ],
+     "tasks": [
+      {
+       "have": "bloodmagic:infusedslate",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane4_gateway",
+     "title": "精灵门",
+     "pos": [
+      6,
+      12
+     ],
+     "deps": [
+      "arcane4_imbued"
+     ],
+     "text": [
+      "精灵门是植物魔法通往精灵世界的门。搭法在植物魔法的辞典里：一个精灵门核心、一圈活木和微光活木，旁边放魔力池和自然水晶。",
+      "",
+      "门开了以后，往里丢东西，精灵会换给你别的东西。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:alfheim_portal",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane4_elementium",
+     "title": "源质钢锭",
+     "pos": [
+      8,
+      12
+     ],
+     "deps": [
+      "arcane4_gateway"
+     ],
+     "text": [
+      "往精灵门里丢两个魔力钢锭，换回一个源质钢锭。",
+      "",
+      "这一章它用得很多：自己每次终合成要一个，远征会和工匠会每次终合成各要一个。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:elementium_ingot",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "arcane4_blank",
+     "title": "四阶符文火种胚",
+     "pos": [
+      10,
+      12
+     ],
+     "deps": [
+      "arcane4_elementium"
+     ],
+     "text": [
+      "工作台：Imbued Slate 一块、源质钢锭一个、灌注合金一个、塑料片一片，随便怎么摆，出四个四阶符文火种胚。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_blank_arcane_t4",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "arcane4_kindling",
+     "title": "四阶符文火种",
+     "pos": [
+      12,
+      12
+     ],
+     "deps": [
+      "arcane4_blank"
+     ],
+     "text": [
+      "把火种胚一个个放到三级祭坛上。每个耗 2000 LP，变成一个四阶符文火种。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t4",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 10
+      }
+     ]
+    },
+    {
+     "key": "arcane4_done",
+     "title": "自动献祭",
+     "pos": [
+      14,
+      12
+     ],
+     "deps": [
+      "arcane4_kindling"
+     ],
+     "text": [
+      "这一章一共要一百五十个左右的四阶符文火种。光灌注就是三十万 LP，石板还要另算。",
+      "",
+      "到这个量，要让祭坛自己吃怪：Blood Magic 有一个仪式叫 Well of Suffering（苦难之井），会把范围里的怪物慢慢抽成 LP。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "bloodmagic:magicianbloodorb"
+    },
+    {
+     "key": "arcane4_arc",
+     "title": "Alchemical Reaction Chamber",
+     "pos": [
+      4,
+      14
+     ],
+     "deps": [
+      "arcane4_imbued"
+     ],
+     "text": [
+      "Alchemical Reaction Chamber（炼金反应室）是锚点件，配方里多了第三章工艺核心和一个三阶符文火种。它还要一颗 Magician's Blood Orb。",
+      "",
+      "它用各种切割液处理矿物和材料。火种产线用不到它。"
+     ],
+     "tasks": [
+      {
+       "have": "bloodmagic:alchemicalreactionchamber",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "arcane4_terra",
+     "title": "泰拉凝聚板",
+     "pos": [
+      6,
+      14
+     ],
+     "deps": [
+      "arcane4_gateway"
+     ],
+     "text": [
+      "泰拉凝聚板是锚点件：原配方上面那一排三块青金石块，两边的换成第三章工艺核心和三阶符文火种。",
+      "",
+      "它用来做泰拉钢：魔力钢锭、魔力珍珠、魔力钻石各一个，一次要五十万魔力。火种产线用不到它，但植物魔法后面的东西都要泰拉钢。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:terra_plate",
+       "count": 1
+      }
+     ],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "key": "expedition",
+   "file": "guild_expedition",
+   "title": "远征会",
+   "icon": "minecraft:iron_sword",
+   "group": "guild",
+   "subtitle": [
+    "狩猎与首领 · 狩猎火种"
+   ],
+   "quests": [
+    {
+     "key": "expedition_intro",
+     "title": "远征会",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "远征会不造机器。他们的火种是从怪物身上来的，他们的本事是把首领的印记带回来。",
+      "",
+      "这一页带你做出一阶狩猎火种，再去找这一章的两个首领。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:iron_sword",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "expedition_gear",
+     "title": "家伙",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "expedition_intro"
+     ],
+     "text": [
+      "一把铁剑、一面盾牌。",
+      "",
+      "世界里的地牢和废墟比原版多得多，里面的箱子值得翻。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:iron_sword",
+       "count": 1
+      },
+      {
+       "have": "minecraft:shield",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition_drops",
+     "title": "战利品",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "expedition_gear"
+     ],
+     "text": [
+      "骨头、腐肉、蜘蛛眼、火药。夜里出门转一圈，或者下矿，都能凑齐。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:bone",
+       "count": 2
+      },
+      {
+       "have": "minecraft:rotten_flesh",
+       "count": 2
+      },
+      {
+       "have": "minecraft:spider_eye",
+       "count": 1
+      },
+      {
+       "have": "minecraft:gunpowder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition_kindling",
+     "title": "狩猎火种",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "expedition_drops"
+     ],
+     "text": [
+      "工作台：骨头两根、腐肉两块、蜘蛛眼一个、火药一份，随便怎么摆，出四个一阶狩猎火种。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t1",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ]
+    },
+    {
+     "key": "expedition_farm",
+     "title": "刷怪塔也算",
+     "pos": [
+      8,
+      0
+     ],
+     "deps": [
+      "expedition_kindling"
+     ],
+     "text": [
+      "这一章一共要二十一个左右的狩猎火种，也就是这个配方做六次。",
+      "",
+      "灯塔亮了以后家附近不刷怪，材料要到塔的范围外面去打。找到刷怪笼的话，围起来做个刷怪塔是最省事的：刷怪笼不受灯塔影响。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:spawner"
+    },
+    {
+     "key": "expedition_compass",
+     "title": "两个罗盘",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "expedition_gear"
+     ],
+     "text": [
+      "自然罗盘找群系，结构罗盘找建筑。手持右键，选好目标，它会指路。",
+      "",
+      "两个首领都有固定的住处。在结构罗盘里搜 wrought_chamber 是钢铁守护者的石室，搜 umvuthana_grove 是乌姆武提的部落。"
+     ],
+     "tasks": [
+      {
+       "have": "naturescompass:naturescompass",
+       "count": 1
+      },
+      {
+       "have": "explorerscompass:explorerscompass",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "expedition_wroughtnaut",
+     "title": "钢铁守护者",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "expedition_gear"
+     ],
+     "text": [
+      "住处：地下的一间石室。",
+      "",
+      "它不会主动追出房间。正面全是铁甲，砍上去只会当当响；等它一斧子劈空、斧头卡在地上的时候，绕到背后砍。",
+      "",
+      "掉落：猎获印记两个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_wroughtnaut",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition_umvuthi",
+     "title": "乌姆武提",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "expedition_gear"
+     ],
+     "text": [
+      "住处：热带草原上的面具部落。",
+      "",
+      "不戴面具走进去，整个部落都会打你。护卫会吹毒镖，先解决他们。它自己不怎么挪窝，但是会放光柱，看见地上发亮就躲。",
+      "",
+      "掉落：猎获印记两个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_umvuthi",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition2_intro",
+     "title": "远征会：下界",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "这一章远征会的猎场在下界，首领有四个。",
+      "",
+      "二阶狩猎火种要用烈焰粉、岩浆膏、骨头，再加一个秘法会做的火之符文。",
+      "",
+      "烈焰粉还要供给工匠会。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:blaze_powder",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "expedition2_drops",
+     "title": "下界的战利品",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "expedition2_intro"
+     ],
+     "text": [
+      "烈焰棒：下界要塞里的烈焰人。一根烈焰棒在工作台里拆成两份烈焰粉。",
+      "岩浆膏：玄武岩三角洲和要塞里的岩浆怪。",
+      "骨头：要塞里的凋灵骷髅，主世界的骷髅也行。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:blaze_powder",
+       "count": 4
+      },
+      {
+       "have": "minecraft:magma_cream",
+       "count": 2
+      },
+      {
+       "have": "minecraft:bone",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "expedition2_rune",
+     "title": "火之符文",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "expedition2_drops"
+     ],
+     "text": [
+      "火之符文是秘法会在符文祭坛上炼的，做法看秘法会那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:rune_fire",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition2_kindling",
+     "title": "二阶狩猎火种",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "expedition2_rune"
+     ],
+     "text": [
+      "工作台：烈焰粉两份、岩浆膏两个、骨头两根、火之符文一个，随便怎么摆，出四个二阶狩猎火种。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t2",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 5
+      }
+     ]
+    },
+    {
+     "key": "expedition2_done",
+     "title": "要塞值得改造",
+     "pos": [
+      8,
+      4
+     ],
+     "deps": [
+      "expedition2_kindling"
+     ],
+     "text": [
+      "这一章一共要四十个左右的二阶狩猎火种，也就是这个配方做十次；工匠会还要二十份烈焰粉。",
+      "",
+      "要塞里有烈焰人刷怪笼。围起来做成刷怪场，烈焰棒就不用愁了。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:spawner"
+    },
+    {
+     "key": "expedition2_wither",
+     "title": "凋灵",
+     "pos": [
+      2,
+      6
+     ],
+     "deps": [
+      "expedition2_drops"
+     ],
+     "text": [
+      "召唤：四块灵魂沙摆成丁字，上面并排三个凋灵骷髅头颅。最后一个头颅放上去的时候它就出来了。",
+      "",
+      "它刚出来会先蓄力再炸一次，这段时间打不动，躲远点。血掉到一半以后弓箭射不动它，得近身打。",
+      "",
+      "掉落：猎获印记两个，另外还有一颗下界之星。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_wither",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition2_elder_guardian",
+     "title": "远古守卫者",
+     "pos": [
+      4,
+      6
+     ],
+     "deps": [
+      "expedition2_drops"
+     ],
+     "text": [
+      "住处：海底神殿。在结构罗盘里搜 ocean_monument。",
+      "",
+      "这个整合包里的海底神殿比原版的大，布局也不一样，进去之前多带几桶牛奶。",
+      "",
+      "掉落：每只猎获印记两个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_elder_guardian",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition2_frostmaw",
+     "title": "霜冻巨兽",
+     "pos": [
+      6,
+      6
+     ],
+     "deps": [
+      "expedition2_drops"
+     ],
+     "text": [
+      "住处：雪原。在结构罗盘里搜 frostmaw_spawn。",
+      "",
+      "趁它没醒先准备：布好阵地、吃好东西，再动手。",
+      "",
+      "掉落：猎获印记两个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_frostmaw",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition2_monstrosity",
+     "title": "下界合金巨兽",
+     "pos": [
+      8,
+      6
+     ],
+     "deps": [
+      "expedition2_drops"
+     ],
+     "text": [
+      "住处：下界的灵魂熔炉遗迹。在下界用结构罗盘搜 soul_black_smith。",
+      "",
+      "掉落：猎获印记两个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_monstrosity",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition3_intro",
+     "title": "远征会：两个世界",
+     "pos": [
+      0,
+      8
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "三阶狩猎火种的猎物在暮色森林和天境，两边都要去。",
+      "",
+      "一共四步：暮色森林的猎物、天境的猎物、炼铁木、合成火种。",
+      "",
+      "铁木锭还要供给工匠会和枢机会；Blank Slate 找秘法会拿，逻辑处理器找枢机会拿。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "twilightforest:raven_feather",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "expedition3_twilight",
+     "title": "暮色森林的猎物",
+     "pos": [
+      2,
+      8
+     ],
+     "deps": [
+      "expedition3_intro"
+     ],
+     "text": [
+      "渡鸦羽毛：暮色森林里到处蹦跶的渡鸦。",
+      "火炬浆果：骷髅德鲁伊会掉，它们住在黑森林里。"
+     ],
+     "tasks": [
+      {
+       "have": "twilightforest:raven_feather",
+       "count": 2
+      },
+      {
+       "have": "twilightforest:torchberries",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition3_aether",
+     "title": "天境的猎物",
+     "pos": [
+      4,
+      8
+     ],
+     "deps": [
+      "expedition3_twilight"
+     ],
+     "text": [
+      "史维特球：天境里那种蓝色的史莱姆，叫天蓝史维特。",
+      "箭毒花瓣：箭毒花，一种会朝你射毒针的植物。靠近了再打。"
+     ],
+     "tasks": [
+      {
+       "have": "aether:swet_ball",
+       "count": 2
+      },
+      {
+       "have": "aether:aechor_petal",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition3_ironwood",
+     "title": "铁木锭",
+     "pos": [
+      6,
+      8
+     ],
+     "deps": [
+      "expedition3_aether"
+     ],
+     "text": [
+      "工作台：活根一个、粗铁一个、金粒一个，随便怎么摆，出两个粗铁木。",
+      "",
+      "粗铁木放进熔炉或高炉，烧成铁木锭。",
+      "",
+      "活根是暮色森林树根里发亮的那种方块挖出来的。"
+     ],
+     "tasks": [
+      {
+       "have": "twilightforest:ironwood_ingot",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "expedition3_kindling",
+     "title": "三阶狩猎火种",
+     "pos": [
+      8,
+      8
+     ],
+     "deps": [
+      "expedition3_ironwood"
+     ],
+     "text": [
+      "工作台：史维特球两个、渡鸦羽毛两根、箭毒花瓣一片、火炬浆果一颗、Blank Slate 一块、逻辑处理器一个，随便怎么摆，出四个三阶狩猎火种。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t3",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 8
+      }
+     ]
+    },
+    {
+     "key": "expedition3_done",
+     "title": "两边都要设营地",
+     "pos": [
+      10,
+      8
+     ],
+     "deps": [
+      "expedition3_kindling"
+     ],
+     "text": [
+      "这一章一共要八十个左右的三阶狩猎火种，也就是这个配方做二十次。铁木锭另外还要给工匠会和枢机会各二十个。",
+      "",
+      "在两个维度各建一个据点，放上传送石碑，来回就不用跑传送门了。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "waystones:waystone"
+    },
+    {
+     "key": "expedition3_naga",
+     "title": "娜迦",
+     "pos": [
+      2,
+      10
+     ],
+     "deps": [
+      "expedition3_twilight"
+     ],
+     "text": [
+      "住处：暮色森林的娜迦庭院。在暮色森林里用结构罗盘搜 naga_courtyard。",
+      "",
+      "暮色森林自己有一种魔法地图，会把附近的大型建筑标出来。",
+      "",
+      "掉落：猎获印记两个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_naga",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition3_lich",
+     "title": "巫妖",
+     "pos": [
+      4,
+      10
+     ],
+     "deps": [
+      "expedition3_twilight"
+     ],
+     "text": [
+      "住处：暮色森林的巫妖塔。在暮色森林里用结构罗盘搜 lich_tower。",
+      "",
+      "没打倒娜迦之前，巫妖塔周围进不去。",
+      "",
+      "掉落：猎获印记两个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_lich",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition3_slider",
+     "title": "滑行魔石",
+     "pos": [
+      6,
+      10
+     ],
+     "deps": [
+      "expedition3_aether"
+     ],
+     "text": [
+      "住处：天境的青铜地牢。在天境用结构罗盘搜 bronze_dungeon。",
+      "",
+      "地牢嵌在浮空岛的山体里，入口是一扇石门。",
+      "",
+      "掉落：猎获印记两个，另外还有一把青铜钥匙，用来开地牢的宝箱。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_slider",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition3_valkyrie_queen",
+     "title": "武神女王",
+     "pos": [
+      8,
+      10
+     ],
+     "deps": [
+      "expedition3_aether"
+     ],
+     "text": [
+      "住处：天境的白银地牢。在天境用结构罗盘搜 silver_dungeon。",
+      "",
+      "它是一座浮在云上的神殿，要搭路或者飞过去。",
+      "",
+      "掉落：猎获印记两个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_valkyrie_queen",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition4_intro",
+     "title": "远征会：地下的地下",
+     "pos": [
+      0,
+      12
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "四阶狩猎火种的猎物在深园和幽冥。",
+      "",
+      "一共四步：深园的猎物、幽冥的猎物、炼扼塞锭、合成火种。",
+      "",
+      "扼塞锭还要供给工匠会和枢机会；源质钢锭找秘法会拿，灌注合金找枢机会拿。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "undergarden:cloggrum_ingot",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "expedition4_undergarden",
+     "title": "深园的猎物",
+     "pos": [
+      2,
+      12
+     ],
+     "deps": [
+      "expedition4_intro"
+     ],
+     "text": [
+      "御腐破片：深园里那些腐烂的怪物掉的：腐衰行者、腐衰凶兽。",
+      "粗野兽牙：粗野兽掉的。"
+     ],
+     "tasks": [
+      {
+       "have": "undergarden:utheric_shard",
+       "count": 2
+      },
+      {
+       "have": "undergarden:brute_tusk",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition4_otherside",
+     "title": "幽冥的猎物",
+     "pos": [
+      4,
+      12
+     ],
+     "deps": [
+      "expedition4_undergarden"
+     ],
+     "text": [
+      "幽匿骨头：幽冥里的碎裂者掉的。",
+      "灵魂粉尘：幽冥里的幽匿水蛭和幽匿啃啮兽掉的。"
+     ],
+     "tasks": [
+      {
+       "have": "deeperdarker:sculk_bone",
+       "count": 2
+      },
+      {
+       "have": "deeperdarker:soul_dust",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition4_cloggrum",
+     "title": "扼塞锭",
+     "pos": [
+      6,
+      12
+     ],
+     "deps": [
+      "expedition4_otherside"
+     ],
+     "text": [
+      "深园里的扼塞矿挖出来是粗扼塞，放进熔炉烧成扼塞锭。"
+     ],
+     "tasks": [
+      {
+       "have": "undergarden:cloggrum_ingot",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "expedition4_kindling",
+     "title": "四阶狩猎火种",
+     "pos": [
+      8,
+      12
+     ],
+     "deps": [
+      "expedition4_cloggrum"
+     ],
+     "text": [
+      "工作台：御腐破片两片、幽匿骨头两根、粗野兽牙一颗、灵魂粉尘一份、源质钢锭一个、灌注合金一个，随便怎么摆，出四个四阶狩猎火种。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t4",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 10
+      }
+     ]
+    },
+    {
+     "key": "expedition4_done",
+     "title": "四个世界",
+     "pos": [
+      10,
+      12
+     ],
+     "deps": [
+      "expedition4_kindling"
+     ],
+     "text": [
+      "这一章一共要一百五十个左右的四阶狩猎火种，也就是这个配方做四十次上下。扼塞锭另外还要给工匠会和枢机会各四十个。",
+      "",
+      "到这里你要在主世界、下界、深园、幽冥四个地方来回。每个地方都留一个传送石碑。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "waystones:waystone"
+    },
+    {
+     "key": "expedition4_warden",
+     "title": "监守者",
+     "pos": [
+      2,
+      14
+     ],
+     "deps": [
+      "expedition4_intro"
+     ],
+     "text": [
+      "住处：主世界的远古城市。用结构罗盘搜 ancient_city。它在很深的地下。",
+      "",
+      "掉落：猎获印记两个，另外还有一颗深渊之心。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_warden",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition4_forgotten_guardian",
+     "title": "遗忆守卫",
+     "pos": [
+      4,
+      14
+     ],
+     "deps": [
+      "expedition4_undergarden"
+     ],
+     "text": [
+      "住处：深园的地下墓穴。在深园里用结构罗盘搜 catacombs。",
+      "",
+      "掉落：猎获印记两个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_forgotten_guardian",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition4_stalker",
+     "title": "潜行者",
+     "pos": [
+      6,
+      14
+     ],
+     "deps": [
+      "expedition4_otherside"
+     ],
+     "text": [
+      "住处：幽冥的远古神殿。在幽冥里用结构罗盘搜 ancient_temple。",
+      "",
+      "掉落：猎获印记两个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_stalker",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition4_ignis",
+     "title": "焰魔",
+     "pos": [
+      8,
+      14
+     ],
+     "deps": [
+      "expedition4_intro"
+     ],
+     "text": [
+      "住处：下界的燃烧竞技场。在下界用结构罗盘搜 burning_arena。",
+      "",
+      "掉落：猎获印记两个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_ignis",
+       "count": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "harvest",
+   "file": "guild_harvest",
+   "title": "丰饶会",
+   "icon": "farmersdelight:cooking_pot",
+   "group": "guild",
+   "subtitle": [
+    "料理 · 灶台火种（可选）"
+   ],
+   "quests": [
+    {
+     "key": "harvest_intro",
+     "title": "丰饶会",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "丰饶会管吃的。这是生活行会，不做也能通关。",
+      "",
+      "他们的灶台火种是灯塔的燃料：放进燃料箱以后，塔的范围内所有人会缓慢回血，地里的作物也长得快一些。",
+      "",
+      "这一页带你做四道菜，再把它们合成火种。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "farmersdelight:cooking_pot",
+     "optional": true,
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "harvest_tools",
+     "title": "厨具",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "harvest_intro"
+     ],
+     "text": [
+      "厨锅要架在热源上面才能用，营火、炉灶都行。",
+      "",
+      "砧板配一把燧石刀，用来切菜切肉。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:cooking_pot",
+       "count": 1
+      },
+      {
+       "have": "farmersdelight:cutting_board",
+       "count": 1
+      },
+      {
+       "have": "farmersdelight:flint_knife",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "harvest_beef_stew",
+     "title": "牛肉炖",
+     "pos": [
+      4,
+      -2.25
+     ],
+     "deps": [
+      "harvest_tools"
+     ],
+     "text": [
+      "材料和做法查物品列表。汤类出锅要用碗盛。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:beef_stew",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "harvest_vegetable_soup",
+     "title": "蔬菜汤",
+     "pos": [
+      4,
+      -0.75
+     ],
+     "deps": [
+      "harvest_tools"
+     ],
+     "text": [
+      "野外能找到野生的卷心菜、番茄、洋葱，采回来可以种。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:vegetable_soup",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "harvest_fried_rice",
+     "title": "炒饭",
+     "pos": [
+      4,
+      0.75
+     ],
+     "deps": [
+      "harvest_tools"
+     ],
+     "text": [
+      "稻米种在浅水里。野生稻米长在河边和沼泽，割回来就有种子。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:fried_rice",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "harvest_fish_stew",
+     "title": "鱼肉炖",
+     "pos": [
+      4,
+      2.25
+     ],
+     "deps": [
+      "harvest_tools"
+     ],
+     "text": [
+      "先去钓几条鱼。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:fish_stew",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "harvest_kindling",
+     "title": "灶台火种",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "harvest_beef_stew",
+      "harvest_vegetable_soup",
+      "harvest_fried_rice",
+      "harvest_fish_stew"
+     ],
+     "text": [
+      "工作台：牛肉炖、蔬菜汤、炒饭、鱼肉炖各一份，随便怎么摆，出四个一阶灶台火种。四个碗会还给你。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t1",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "harvest_fuel",
+     "title": "喂给灯塔",
+     "pos": [
+      8,
+      0
+     ],
+     "deps": [
+      "harvest_kindling"
+     ],
+     "text": [
+      "把灶台火种放进核心座正下方的箱子里。",
+      "",
+      "一个火种管二十分钟，烧完会自动取下一个。箱子空了效果就停，塔本身不受影响。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:chest",
+     "optional": true
+    },
+    {
+     "key": "harvest2_intro",
+     "title": "丰饶会：正餐",
+     "pos": [
+      0,
+      6.75
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "二阶灶台火种要四道更费工夫的菜。",
+      "",
+      "放进灯塔的燃料箱，一个二阶火种管四十分钟，是一阶的两倍。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "farmersdelight:skillet",
+     "optional": true,
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "harvest2_pasta",
+     "title": "肉丸意面",
+     "pos": [
+      2,
+      4.5
+     ],
+     "deps": [
+      "harvest2_intro"
+     ],
+     "text": [
+      "材料和做法查物品列表。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:pasta_with_meatballs",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "harvest2_ratatouille",
+     "title": "蔬菜杂烩",
+     "pos": [
+      2,
+      6
+     ],
+     "deps": [
+      "harvest2_intro"
+     ],
+     "text": [
+      "材料和做法查物品列表。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:ratatouille",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "harvest2_steak",
+     "title": "牛排配马铃薯",
+     "pos": [
+      2,
+      7.5
+     ],
+     "deps": [
+      "harvest2_intro"
+     ],
+     "text": [
+      "材料和做法查物品列表。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:steak_and_potatoes",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "harvest2_salmon",
+     "title": "香烤鲑鱼",
+     "pos": [
+      2,
+      9
+     ],
+     "deps": [
+      "harvest2_intro"
+     ],
+     "text": [
+      "材料和做法查物品列表。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:grilled_salmon",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "harvest2_kindling",
+     "title": "二阶灶台火种",
+     "pos": [
+      4,
+      6.75
+     ],
+     "deps": [
+      "harvest2_pasta",
+      "harvest2_ratatouille",
+      "harvest2_steak",
+      "harvest2_salmon"
+     ],
+     "text": [
+      "工作台：肉丸意面、蔬菜杂烩、牛排配马铃薯、香烤鲑鱼各一份，随便怎么摆，出四个二阶灶台火种。四个碗会还给你。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t2",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 5
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "harvest3_intro",
+     "title": "丰饶会：宴席",
+     "pos": [
+      0,
+      12.75
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "三阶灶台火种又是四道菜。",
+      "",
+      "放进灯塔的燃料箱，一个三阶火种管八十分钟。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "farmersdelight:cooking_pot",
+     "optional": true,
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "harvest3_mutton",
+     "title": "烤羊排",
+     "pos": [
+      2,
+      10.5
+     ],
+     "deps": [
+      "harvest3_intro"
+     ],
+     "text": [
+      "材料和做法查物品列表。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:roasted_mutton_chops",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "harvest3_rice",
+     "title": "蘑菇饭",
+     "pos": [
+      2,
+      12
+     ],
+     "deps": [
+      "harvest3_intro"
+     ],
+     "text": [
+      "材料和做法查物品列表。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:mushroom_rice",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "harvest3_noodles",
+     "title": "蔬菜面",
+     "pos": [
+      2,
+      13.5
+     ],
+     "deps": [
+      "harvest3_intro"
+     ],
+     "text": [
+      "材料和做法查物品列表。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:vegetable_noodles",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "harvest3_bacon",
+     "title": "培根蛋",
+     "pos": [
+      2,
+      15
+     ],
+     "deps": [
+      "harvest3_intro"
+     ],
+     "text": [
+      "材料和做法查物品列表。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:bacon_and_eggs",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "harvest3_kindling",
+     "title": "三阶灶台火种",
+     "pos": [
+      4,
+      12.75
+     ],
+     "deps": [
+      "harvest3_mutton",
+      "harvest3_rice",
+      "harvest3_noodles",
+      "harvest3_bacon"
+     ],
+     "text": [
+      "工作台：烤羊排、蘑菇饭、蔬菜面、培根蛋各一份，随便怎么摆，出四个三阶灶台火种。四个碗会还给你。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t3",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 8
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "harvest4_intro",
+     "title": "丰饶会：四道汤",
+     "pos": [
+      0,
+      18.75
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "四阶灶台火种是四道汤和炖菜。",
+      "",
+      "放进灯塔的燃料箱，一个四阶火种管一百六十分钟。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "farmersdelight:cooking_pot",
+     "optional": true,
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "harvest4_pumpkin",
+     "title": "南瓜汤",
+     "pos": [
+      2,
+      16.5
+     ],
+     "deps": [
+      "harvest4_intro"
+     ],
+     "text": [
+      "材料和做法查物品列表。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:pumpkin_soup",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "harvest4_noodle",
+     "title": "面条汤",
+     "pos": [
+      2,
+      18
+     ],
+     "deps": [
+      "harvest4_intro"
+     ],
+     "text": [
+      "材料和做法查物品列表。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:noodle_soup",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "harvest4_chicken",
+     "title": "鸡肉汤",
+     "pos": [
+      2,
+      19.5
+     ],
+     "deps": [
+      "harvest4_intro"
+     ],
+     "text": [
+      "材料和做法查物品列表。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:chicken_soup",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "harvest4_cod",
+     "title": "烘焙鳕鱼炖",
+     "pos": [
+      2,
+      21
+     ],
+     "deps": [
+      "harvest4_intro"
+     ],
+     "text": [
+      "材料和做法查物品列表。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:baked_cod_stew",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "harvest4_kindling",
+     "title": "四阶灶台火种",
+     "pos": [
+      4,
+      18.75
+     ],
+     "deps": [
+      "harvest4_pumpkin",
+      "harvest4_noodle",
+      "harvest4_chicken",
+      "harvest4_cod"
+     ],
+     "text": [
+      "工作台：南瓜汤、面条汤、鸡肉汤、烘焙鳕鱼炖各一份，随便怎么摆，出四个四阶灶台火种。四个碗会还给你。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t4",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 10
+      }
+     ],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "key": "builder",
+   "file": "guild_builder",
+   "title": "营造会",
+   "icon": "minecraft:bricks",
+   "group": "guild",
+   "subtitle": [
+    "建材 · 窑炉火种（可选）"
+   ],
+   "quests": [
+    {
+     "key": "builder_intro",
+     "title": "营造会",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "营造会管盖房子。这是生活行会，不做也能通关。",
+      "",
+      "他们的窑炉火种是灯塔的燃料：放进燃料箱以后，塔的范围内所有人挖掘加快，而且塔的范围扩大一半。",
+      "",
+      "这个整合包里有很多装饰方块和家具。营造会的任务不逼你用它们，但是盖好看了自己住着舒服。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:bricks",
+     "optional": true,
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "builder_permit",
+     "title": "营造许可证",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "builder_intro"
+     ],
+     "text": [
+      "先证明你有个像样的家：一张床、一个箱子、一个熔炉、一个工作台。",
+      "",
+      "完成以后领一张一阶营造许可证。它是做窑炉火种的凭证，合成时不会被用掉。"
+     ],
+     "tasks": [
+      {
+       "have": "#minecraft:beds",
+       "count": 1,
+       "name": "任意床"
+      },
+      {
+       "have": "minecraft:chest",
+       "count": 1
+      },
+      {
+       "have": "minecraft:furnace",
+       "count": 1
+      },
+      {
+       "have": "minecraft:crafting_table",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:permit_t1",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:permit_t1",
+     "optional": true
+    },
+    {
+     "key": "builder_permit_reissue",
+     "title": "补领许可证",
+     "pos": [
+      2,
+      1.5
+     ],
+     "deps": [
+      "builder_permit"
+     ],
+     "text": [
+      "许可证弄丢了，在这里再领一张。可以反复领。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:permit_t1",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:permit_t1",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "builder_kindling",
+     "title": "窑炉火种",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "builder_permit"
+     ],
+     "text": [
+      "工作台：石砖类三块、木板类三块、玻璃类两块，再放上许可证，随便怎么摆，出四个一阶窑炉火种。许可证会留下。",
+      "",
+      "石砖、木板、玻璃各自的各种变体都算数。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t1",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "builder_fuel",
+     "title": "喂给灯塔",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "builder_kindling"
+     ],
+     "text": [
+      "把窑炉火种放进核心座正下方的箱子里。",
+      "",
+      "一个火种管二十分钟。和灶台火种可以一起放，两种效果同时生效。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:chest",
+     "optional": true
+    },
+    {
+     "key": "builder2_permit",
+     "title": "二阶营造许可证",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "这一次要证明你用得上下界的建材：下界砖块十六块、石英块八块、任意陶瓦十六块。",
+      "",
+      "完成以后领一张二阶营造许可证，合成时不会被用掉。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:nether_bricks",
+       "count": 16
+      },
+      {
+       "have": "minecraft:quartz_block",
+       "count": 8
+      },
+      {
+       "have": "#minecraft:terracotta",
+       "count": 16,
+       "name": "任意陶瓦"
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:permit_t2",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:permit_t2",
+     "optional": true,
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "builder2_permit_reissue",
+     "title": "补领二阶许可证",
+     "pos": [
+      0,
+      5.5
+     ],
+     "deps": [
+      "builder2_permit"
+     ],
+     "text": [
+      "许可证弄丢了，在这里再领一张。可以反复领。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:permit_t2",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:permit_t2",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "builder2_kindling",
+     "title": "二阶窑炉火种",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "builder2_permit"
+     ],
+     "text": [
+      "工作台：下界砖块三块、任意陶瓦三块、石英块两块，再放上二阶许可证，随便怎么摆，出四个二阶窑炉火种。许可证会留下。",
+      "",
+      "放进灯塔的燃料箱，一个管四十分钟。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t2",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 5
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "builder3_permit",
+     "title": "三阶营造许可证",
+     "pos": [
+      0,
+      8
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "这一次要证明你用得上两个新维度的建材：圣石砖十六块、暮色橡木木板十六块、速沙玻璃八块。",
+      "",
+      "圣石砖和速沙玻璃是天境的，暮色橡木是暮色森林的。",
+      "",
+      "完成以后领一张三阶营造许可证，合成时不会被用掉。"
+     ],
+     "tasks": [
+      {
+       "have": "aether:holystone_bricks",
+       "count": 16
+      },
+      {
+       "have": "twilightforest:twilight_oak_planks",
+       "count": 16
+      },
+      {
+       "have": "aether:quicksoil_glass",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:permit_t3",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:permit_t3",
+     "optional": true,
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "builder3_permit_reissue",
+     "title": "补领三阶许可证",
+     "pos": [
+      0,
+      9.5
+     ],
+     "deps": [
+      "builder3_permit"
+     ],
+     "text": [
+      "许可证弄丢了，在这里再领一张。可以反复领。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:permit_t3",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:permit_t3",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "builder3_kindling",
+     "title": "三阶窑炉火种",
+     "pos": [
+      2,
+      8
+     ],
+     "deps": [
+      "builder3_permit"
+     ],
+     "text": [
+      "工作台：圣石砖三块、暮色橡木木板三块、速沙玻璃两块，再放上三阶许可证，随便怎么摆，出四个三阶窑炉火种。许可证会留下。",
+      "",
+      "放进灯塔的燃料箱，一个管八十分钟。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t3",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 8
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "builder4_permit",
+     "title": "四阶营造许可证",
+     "pos": [
+      0,
+      12
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "这一次要证明你用得上两个更深的维度的建材：渊邃石砖十六块、幽匿石砖十六块、烟梗木板八块。",
+      "",
+      "渊邃石砖和烟梗木板是深园的，幽匿石砖是幽冥的。",
+      "",
+      "完成以后领一张四阶营造许可证，合成时不会被用掉。"
+     ],
+     "tasks": [
+      {
+       "have": "undergarden:depthrock_bricks",
+       "count": 16
+      },
+      {
+       "have": "deeperdarker:sculk_stone_bricks",
+       "count": 16
+      },
+      {
+       "have": "undergarden:smogstem_planks",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:permit_t4",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:permit_t4",
+     "optional": true,
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "builder4_permit_reissue",
+     "title": "补领四阶许可证",
+     "pos": [
+      0,
+      13.5
+     ],
+     "deps": [
+      "builder4_permit"
+     ],
+     "text": [
+      "许可证弄丢了，在这里再领一张。可以反复领。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:permit_t4",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:permit_t4",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "builder4_kindling",
+     "title": "四阶窑炉火种",
+     "pos": [
+      2,
+      12
+     ],
+     "deps": [
+      "builder4_permit"
+     ],
+     "text": [
+      "工作台：渊邃石砖三块、幽匿石砖三块、烟梗木板两块，再放上四阶许可证，随便怎么摆，出四个四阶窑炉火种。许可证会留下。",
+      "",
+      "放进灯塔的燃料箱，一个管一百六十分钟。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t4",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 10
+      }
+     ],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "key": "ch2",
+   "file": "ch2_gears",
+   "title": "第二章：齿轮与符文",
+   "icon": "create:precision_mechanism",
+   "group": "main",
+   "subtitle": [
+    "四条线互相供料，灯塔升到二级"
+   ],
+   "quests": [
+    {
+     "key": "ch2_start",
+     "title": "齿轮与符文",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch1_done"
+     ],
+     "text": [
+      "第二章的终点是把灯塔升到二级。",
+      "",
+      "和第一章相比，有三件事不一样：",
+      "",
+      "一、新机器要用工艺核心。这一章每个模组都有一两种“锚点件”：机器外壳、机壳、工程块、祭坛这类东西。它们的配方里多了一个第一章工艺核心。每造一台新机器，就要多一个核心，也就是四种一阶火种各一个。所以第一章的产线还得接着转。",
+      "",
+      "二、四条产线互相供料。工匠会的电子管给枢机会，枢机会的真空管给秘法会，秘法会的火之符文给远征会，远征会的烈焰粉给工匠会。缺一环，四条线都停。",
+      "",
+      "三、要去下界，要打四个首领。",
+      "",
+      "四个行会的详细步骤还是在左边各自那一页，接在第一章的内容下面。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "create:precision_mechanism",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "ch2_cores",
+     "title": "备核心",
+     "pos": [
+      2,
+      -7.5
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "先做四个第一章工艺核心备着。",
+      "",
+      "做法和第一章结尾一样：灯塔碎片加四种一阶火种各一个，碎片不消耗。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:tech_core_ch1",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "ch2_anchors",
+     "title": "锚点件",
+     "pos": [
+      4,
+      -7.5
+     ],
+     "deps": [
+      "ch2_cores"
+     ],
+     "text": [
+      "这一章哪些东西要用工艺核心：",
+      "",
+      "GregTech：LV 机器外壳。每台 LV 机器都要一个。",
+      "机械动力：黄铜机壳。一个核心出两个。",
+      "沉浸工程：轻型工程块、重型工程块、红石工程块。一个核心出四个。",
+      "植物魔法：符文祭坛。另外还要一个一阶符文火种。",
+      "新生魔艺：附魔装置、抄写台。另外还要一个一阶符文火种。",
+      "铁魔法：法术抄写台、卷轴撰写台、奥术铁砧、炼金锅。另外还要一个一阶符文火种。",
+      "",
+      "别的东西照旧。具体配方在物品列表里查。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:tech_core_ch1"
+    },
+    {
+     "key": "ch2_nether",
+     "title": "下界",
+     "pos": [
+      2,
+      7.5
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "搭一个下界传送门走进去。第一章点灯之前它是进不去的。",
+      "",
+      "先找下界要塞。烈焰人只在那里出没，这一章的工匠会和远征会都要靠它：烈焰棒磨成烈焰粉，活的烈焰人要抓进燃烧室。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:blaze_rod",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "ch2_gear",
+     "title": "换装",
+     "pos": [
+      4,
+      7.5
+     ],
+     "deps": [
+      "ch2_nether"
+     ],
+     "text": [
+      "这一章的首领比第一章的硬得多。去之前把铁甲换成钻石甲，带够吃的。",
+      "",
+      "匠魂的工具可以随打随修、越用越强，值得做一把趁手的武器。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:diamond_chestplate",
+       "count": 1
+      },
+      {
+       "have": "minecraft:diamond_sword",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch2_hunt_wither",
+     "title": "凋灵",
+     "pos": [
+      6.5,
+      6.25
+     ],
+     "deps": [
+      "ch2_gear"
+     ],
+     "text": [
+      "凋灵是自己召唤出来的：四块灵魂沙摆成丁字，上面并排放三个凋灵骷髅头颅。",
+      "",
+      "头颅只有下界要塞里的凋灵骷髅会掉，而且掉得很少。带抢夺的武器会快很多。",
+      "",
+      "召唤之前选好地方。它会炸掉周围几乎所有方块，别在家里放。",
+      "",
+      "打倒以后必定掉两个猎获印记。找它的办法见远征会那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_wither",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch2_hunt_elder_guardian",
+     "title": "远古守卫者",
+     "pos": [
+      6.5,
+      7.75
+     ],
+     "deps": [
+      "ch2_gear"
+     ],
+     "text": [
+      "远古守卫者守在海底神殿里。",
+      "",
+      "靠近神殿就会中挖掘疲劳。带上水下呼吸和夜视的药水，或者带牛奶解掉疲劳。",
+      "",
+      "点灯只要交一个印记，打一只就够。",
+      "",
+      "打倒以后必定掉两个猎获印记。找它的办法见远征会那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_elder_guardian",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch2_hunt_frostmaw",
+     "title": "霜冻巨兽",
+     "pos": [
+      6.5,
+      9.25
+     ],
+     "deps": [
+      "ch2_gear"
+     ],
+     "text": [
+      "霜冻巨兽平时在雪原上睡觉。",
+      "",
+      "它醒了以后会喷冰息、会把人拍飞。动手之前先把周围的雪地清平，留出躲的地方。",
+      "",
+      "打倒以后必定掉两个猎获印记。找它的办法见远征会那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_frostmaw",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch2_hunt_monstrosity",
+     "title": "下界合金巨兽",
+     "pos": [
+      6.5,
+      10.75
+     ],
+     "deps": [
+      "ch2_gear"
+     ],
+     "text": [
+      "下界合金巨兽守在下界的一座熔炉遗迹里。",
+      "",
+      "它个头很大，动作慢，但是一下就能打掉大半管血，还会往四周喷岩浆。保持距离，等它砸完地再上去打。",
+      "",
+      "这是这一章最难的一个，建议放到最后。",
+      "",
+      "打倒以后必定掉两个猎获印记。找它的办法见远征会那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_monstrosity",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch2_artisan_door",
+     "title": "工匠会：第二步",
+     "pos": [
+      2,
+      -4.5
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "拿到工匠会这一章的第一件东西：烈焰人燃烧室。",
+      "",
+      "详细步骤看左边「工匠会」那一页的第二排。"
+     ],
+     "tasks": [
+      {
+       "have": "create:blaze_burner",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch2_artisan_first",
+     "title": "第一批二阶锅炉火种",
+     "pos": [
+      4,
+      -4.5
+     ],
+     "deps": [
+      "ch2_artisan_door"
+     ],
+     "text": [
+      "做出第一批二阶锅炉火种。最后一步每做一次出四个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t2",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 5
+      }
+     ]
+    },
+    {
+     "key": "ch2_artisan_stock",
+     "title": "备足二阶锅炉火种",
+     "pos": [
+      7,
+      -4.5
+     ],
+     "deps": [
+      "ch2_artisan_first"
+     ],
+     "text": [
+      "点灯要上交三十二个二阶锅炉火种，是第一章的两倍。",
+      "",
+      "加上灯塔部件和工艺核心，这一章每种二阶火种一共要四十个左右，也就是最后一步做十次。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t2",
+       "count": 32
+      }
+     ]
+    },
+    {
+     "key": "ch2_brazier",
+     "title": "二档火盆",
+     "pos": [
+      5.5,
+      -3.5
+     ],
+     "deps": [
+      "ch2_blueprint",
+      "ch2_artisan_first"
+     ],
+     "text": [
+      "工作台：中间放原来的火盆，上下左右四个二阶锅炉火种，四个角四块黄铜板。",
+      "",
+      "原来的火盆会被用掉。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_brazier_t2",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch2_nexus_door",
+     "title": "枢机会：第二步",
+     "pos": [
+      2,
+      -1.5
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "拿到枢机会这一章的第一件东西：LV 机器外壳。",
+      "",
+      "详细步骤看左边「枢机会」那一页的第二排。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:lv_machine_hull",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch2_nexus_first",
+     "title": "第一批二阶电弧火种",
+     "pos": [
+      4,
+      -1.5
+     ],
+     "deps": [
+      "ch2_nexus_door"
+     ],
+     "text": [
+      "做出第一批二阶电弧火种。最后一步每做一次出四个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t2",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 5
+      }
+     ]
+    },
+    {
+     "key": "ch2_nexus_stock",
+     "title": "备足二阶电弧火种",
+     "pos": [
+      7,
+      -1.5
+     ],
+     "deps": [
+      "ch2_nexus_first"
+     ],
+     "text": [
+      "点灯要上交三十二个二阶电弧火种，是第一章的两倍。",
+      "",
+      "加上灯塔部件和工艺核心，这一章每种二阶火种一共要四十个左右，也就是最后一步做十次。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t2",
+       "count": 32
+      }
+     ]
+    },
+    {
+     "key": "ch2_coil",
+     "title": "线圈",
+     "pos": [
+      5.5,
+      -0.5
+     ],
+     "deps": [
+      "ch2_blueprint",
+      "ch2_nexus_first"
+     ],
+     "text": [
+      "工作台：八根 1x 铜导线围一圈，中间放一个二阶电弧火种，一次出两个线圈。",
+      "",
+      "一共要八个，也就是做四次。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_coil_t2",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "key": "ch2_arcane_door",
+     "title": "秘法会：第二步",
+     "pos": [
+      2,
+      1.5
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "拿到秘法会这一章的第一件东西：符文祭坛。",
+      "",
+      "详细步骤看左边「秘法会」那一页的第二排。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:runic_altar",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch2_arcane_first",
+     "title": "第一批二阶符文火种",
+     "pos": [
+      4,
+      1.5
+     ],
+     "deps": [
+      "ch2_arcane_door"
+     ],
+     "text": [
+      "做出第一批二阶符文火种。最后一步每做一次出四个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t2",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 5
+      }
+     ]
+    },
+    {
+     "key": "ch2_arcane_stock",
+     "title": "备足二阶符文火种",
+     "pos": [
+      7,
+      1.5
+     ],
+     "deps": [
+      "ch2_arcane_first"
+     ],
+     "text": [
+      "点灯要上交三十二个二阶符文火种，是第一章的两倍。",
+      "",
+      "加上灯塔部件和工艺核心，这一章每种二阶火种一共要四十个左右，也就是最后一步做十次。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t2",
+       "count": 32
+      }
+     ]
+    },
+    {
+     "key": "ch2_lens",
+     "title": "二档透镜",
+     "pos": [
+      5.5,
+      2.5
+     ],
+     "deps": [
+      "ch2_blueprint",
+      "ch2_arcane_first"
+     ],
+     "text": [
+      "工作台：四块玻璃、一个下界石英、一个二阶符文火种，随便怎么摆，一次出两块。",
+      "",
+      "一共要八块，也就是做四次。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_lens_t2",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "key": "ch2_expedition_door",
+     "title": "远征会：第二步",
+     "pos": [
+      2,
+      4.5
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "拿到远征会这一章的第一件东西：烈焰棒。",
+      "",
+      "详细步骤看左边「远征会」那一页的第二排。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:blaze_rod",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch2_expedition_first",
+     "title": "第一批二阶狩猎火种",
+     "pos": [
+      4,
+      4.5
+     ],
+     "deps": [
+      "ch2_expedition_door"
+     ],
+     "text": [
+      "做出第一批二阶狩猎火种。最后一步每做一次出四个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t2",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 5
+      }
+     ]
+    },
+    {
+     "key": "ch2_expedition_stock",
+     "title": "备足二阶狩猎火种",
+     "pos": [
+      7,
+      4.5
+     ],
+     "deps": [
+      "ch2_expedition_first"
+     ],
+     "text": [
+      "点灯要上交三十二个二阶狩猎火种，是第一章的两倍。",
+      "",
+      "加上灯塔部件和工艺核心，这一章每种二阶火种一共要四十个左右，也就是最后一步做十次。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t2",
+       "count": 32
+      }
+     ]
+    },
+    {
+     "key": "ch2_wick",
+     "title": "二级灯芯",
+     "pos": [
+      5.5,
+      5.5
+     ],
+     "deps": [
+      "ch2_blueprint",
+      "ch2_expedition_first"
+     ],
+     "text": [
+      "工作台：中间放一级灯芯，上下左右四个二阶狩猎火种，四个角四根烈焰棒。",
+      "",
+      "一级灯芯会被用掉。二级灯芯同样是点完还在手里。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:wick_l2",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch2_blueprint",
+     "title": "二级图纸",
+     "pos": [
+      3,
+      0
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "二级灯塔还是占地三乘三，比一级高一层，从下往上六层：",
+      "",
+      "第一层：九格铺满外壳，一条边正中间是核心座。",
+      "第二层、第三层：外圈八格外壳，中间留空。",
+      "第四层：外圈八格线圈，中间留空。",
+      "第五层：外圈八格二档透镜，中间放二档火盆。",
+      "第六层：九格铺满外壳。",
+      "",
+      "外壳和核心座用一级灯塔原来的就行，数量也一样。新做的是：线圈八个、二档透镜八块、二档火盆一个、二级灯芯一根。",
+      "",
+      "从一级升上去的做法：把顶盖和灯室拆下来，在塔身上面加一圈线圈，再把灯室换成二档的装回去，盖上顶盖。",
+      "",
+      "升级期间原来的灯塔一直算亮着，不用担心拆到一半刷怪。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:paper"
+    },
+    {
+     "key": "ch2_ignite",
+     "title": "升到二级",
+     "pos": [
+      8.5,
+      0
+     ],
+     "deps": [
+      "ch2_brazier",
+      "ch2_coil",
+      "ch2_lens",
+      "ch2_wick"
+     ],
+     "text": [
+      "搭好以后，手持二级灯芯右键核心座。",
+      "",
+      "二级灯塔的范围从二十四格扩大到三十二格。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:beacon/lit_l2",
+       "name": "点亮一座二级灯塔"
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 8
+      }
+     ],
+     "icon": "everlit:wick_l2",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "ch2_fuel",
+     "title": "更耐烧的燃料",
+     "pos": [
+      8.5,
+      2
+     ],
+     "deps": [
+      "ch2_ignite"
+     ],
+     "text": [
+      "二阶的生活火种放进燃料箱，一个能管四十分钟，是一阶的两倍。效果和一阶一样。"
+     ],
+     "tasks": [
+      {
+       "have": "#everlit:kindling_life_t2",
+       "count": 3,
+       "name": "任意二阶生活火种"
+      }
+     ],
+     "icon": "everlit:kindling_harvest_t2",
+     "optional": true
+    },
+    {
+     "key": "ch2_light",
+     "title": "第二次点灯",
+     "pos": [
+      10.5,
+      0
+     ],
+     "deps": [
+      "ch2_ignite",
+      "ch2_artisan_stock",
+      "ch2_nexus_stock",
+      "ch2_arcane_stock",
+      "ch2_expedition_stock",
+      "ch2_hunt_wither",
+      "ch2_hunt_elder_guardian",
+      "ch2_hunt_frostmaw",
+      "ch2_hunt_monstrosity"
+     ],
+     "text": [
+      "向行会交差：",
+      "",
+      "四种二阶必修火种，每种三十二个。",
+      "四个首领的猎获印记，每种一个。",
+      "一座点亮的二级灯塔。",
+      "",
+      "交齐以后拿到第二章的灯塔碎片。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_artisan_t2",
+       "count": 32
+      },
+      {
+       "submit": "everlit:kindling_nexus_t2",
+       "count": 32
+      },
+      {
+       "submit": "everlit:kindling_arcane_t2",
+       "count": 32
+      },
+      {
+       "submit": "everlit:kindling_expedition_t2",
+       "count": 32
+      },
+      {
+       "submit": "everlit:mark_wither",
+       "count": 1
+      },
+      {
+       "submit": "everlit:mark_elder_guardian",
+       "count": 1
+      },
+      {
+       "submit": "everlit:mark_frostmaw",
+       "count": 1
+      },
+      {
+       "submit": "everlit:mark_monstrosity",
+       "count": 1
+      },
+      {
+       "advancement": "everlit:beacon/lit_l2",
+       "name": "点亮一座二级灯塔"
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:beacon_shard_ch2",
+       "count": 1
+      },
+      {
+       "stage": "everlit_lit_ch2",
+       "name": "第二章通行"
+      },
+      {
+       "xp_levels": 15
+      }
+     ],
+     "icon": "everlit:beacon_shard_ch2",
+     "shape": "hexagon",
+     "size": 2.0
+    },
+    {
+     "key": "ch2_shard",
+     "title": "第二块碎片",
+     "pos": [
+      12.5,
+      0
+     ],
+     "deps": [
+      "ch2_light"
+     ],
+     "text": [
+      "第二章的灯塔碎片。和第一块一样要一直留着，合成时不消耗。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_shard_ch2",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch2_shard_reissue",
+     "title": "补领碎片",
+     "pos": [
+      12.5,
+      1.5
+     ],
+     "deps": [
+      "ch2_light"
+     ],
+     "text": [
+      "碎片弄丢了，在这里再领一个。可以反复领。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:beacon_shard_ch2",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:beacon_shard_ch2",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "ch2_tech_core",
+     "title": "第二章工艺核心",
+     "pos": [
+      14.5,
+      0
+     ],
+     "deps": [
+      "ch2_shard"
+     ],
+     "text": [
+      "工作台：第二章灯塔碎片加四种二阶必修火种各一个，随便怎么摆，出一个第二章工艺核心。碎片会留下。",
+      "",
+      "它是第三章锚点件的原料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:tech_core_ch2",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 8
+      }
+     ]
+    },
+    {
+     "key": "ch2_done",
+     "title": "第二章完",
+     "pos": [
+      16.5,
+      0
+     ],
+     "deps": [
+      "ch2_tech_core"
+     ],
+     "text": [
+      "灯塔升到了二级。",
+      "",
+      "下一章要去暮色森林和天境。交齐这一章的东西以后，这两个地方就进得去了。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:oak_sapling",
+     "shape": "hexagon",
+     "size": 1.5
+    }
+   ]
+  },
+  {
+   "key": "ch3",
+   "file": "ch3_steam",
+   "title": "第三章：蒸汽与远征",
+   "icon": "pneumaticcraft:pressure_tube",
+   "group": "main",
+   "subtitle": [
+    "两个新维度，每条线用两家的料，灯塔升到三级"
+   ],
+   "quests": [
+    {
+     "key": "ch3_start",
+     "title": "蒸汽与远征",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch2_done"
+     ],
+     "text": [
+      "第三章的终点是把灯塔升到三级。",
+      "",
+      "这一章有四件新事：",
+      "",
+      "一、两个新维度：暮色森林和天境。第二章点完灯才进得去。远征会的猎物和四个首领都在那里。",
+      "",
+      "二、新机器要用第二章工艺核心。这一章的锚点件见“锚点件”那个任务。",
+      "",
+      "三、每条产线要用两种别的行会的东西，不再是一种。工匠会出 Turbine Blade（涡轮扇叶），枢机会出逻辑处理器，秘法会出 Blank Slate（空白石板），远征会出铁木锭。每一家都要给另外两家供货。",
+      "",
+      "四、电压升到 MV。GregTech 这一步要先搭电力高炉炼铝。",
+      "",
+      "四个行会的详细步骤在左边各自那一页的第三排。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "twilightforest:twilight_portal_miniature_structure",
+     "shape": "hexagon",
+     "size": 2.0
+    },
+    {
+     "key": "ch3_cores",
+     "title": "备核心",
+     "pos": [
+      2,
+      -7.5
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "先做四个第二章工艺核心备着。",
+      "",
+      "做法：第二章灯塔碎片加四种二阶火种各一个，碎片不消耗。所以第二章的四条产线还得接着转。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:tech_core_ch2",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "ch3_anchors",
+     "title": "锚点件",
+     "pos": [
+      4,
+      -7.5
+     ],
+     "deps": [
+      "ch3_cores"
+     ],
+     "text": [
+      "这一章哪些东西要用第二章工艺核心：",
+      "",
+      "GregTech：MV 机器外壳。每台 MV 机器都要一个。",
+      "Thermal：机器框架。每台 Thermal 机器都要一个。",
+      "Ender IO：虚空框架。每台 Ender IO 机器都要一个。",
+      "PneumaticCraft：Pressure Tube（气压管道）。一个核心出八根。",
+      "应用能源：压印器、ME 控制器、ME 驱动器。",
+      "Blood Magic：Blood Altar（血之祭坛）、Hellfire Forge（狱火熔炉）、Alchemy Table（炼金台）。另外还要一个二阶符文火种。",
+      "Occultism：黄金献祭之碗。另外还要一个二阶符文火种。",
+      "",
+      "别的东西照旧。具体配方在物品列表里查。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:tech_core_ch2"
+    },
+    {
+     "key": "ch3_twilight",
+     "title": "暮色森林",
+     "pos": [
+      2,
+      6.75
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "传送门的做法：在地上挖一个两格见方、一格深的坑，灌满水，坑的四周种满花或别的植物，然后往水里丢一颗钻石。",
+      "",
+      "进去以后先挖几块活根：树根里发亮的那种。远征会的铁木锭要用它。",
+      "",
+      "暮色森林里的大型建筑有先后顺序：没打倒娜迦，巫妖塔周围是进不去的。"
+     ],
+     "tasks": [
+      {
+       "have": "twilightforest:liveroot",
+       "count": 4
+      }
+     ],
+     "icon": "twilightforest:twilight_oak_sapling"
+    },
+    {
+     "key": "ch3_aether",
+     "title": "天境",
+     "pos": [
+      2,
+      8.25
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "传送门的做法：用荧石搭一个和下界传送门一样的框，往里倒一桶水。",
+      "",
+      "天境是一片浮空岛，掉下去会落回主世界的高空。带一桶水，或者先做一顶云落伞。",
+      "",
+      "先挖些神能晶片：圣石里随处可见的黄色矿。"
+     ],
+     "tasks": [
+      {
+       "have": "aether:ambrosium_shard",
+       "count": 8
+      }
+     ],
+     "icon": "aether:holystone"
+    },
+    {
+     "key": "ch3_gear",
+     "title": "再换一次装",
+     "pos": [
+      4,
+      7.5
+     ],
+     "deps": [
+      "ch3_twilight",
+      "ch3_aether"
+     ],
+     "text": [
+      "这一章的四个首领都在别的维度里，打不过想跑也不好跑。去之前把能做的准备都做了：附魔的钻石甲、趁手的匠魂武器、够用的食物和药水。",
+      "",
+      "铁魔法的法术书到这里已经很有用了。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:diamond_chestplate"
+    },
+    {
+     "key": "ch3_hunt_naga",
+     "title": "娜迦",
+     "pos": [
+      6.5,
+      6.25
+     ],
+     "deps": [
+      "ch3_gear"
+     ],
+     "text": [
+      "娜迦盘踞在暮色森林的娜迦庭院里：一圈石墙围着的空地。",
+      "",
+      "它会绕着你转圈然后冲撞。举盾挡住冲撞，它会晕一小会儿，这时候上去打。",
+      "",
+      "它是暮色森林里的第一个首领。打倒它，巫妖塔才进得去。",
+      "",
+      "打倒以后必定掉两个猎获印记。找它的办法见远征会那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_naga",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch3_hunt_lich",
+     "title": "巫妖",
+     "pos": [
+      6.5,
+      7.75
+     ],
+     "deps": [
+      "ch3_gear"
+     ],
+     "text": [
+      "巫妖住在暮色森林的巫妖塔顶层。",
+      "",
+      "它身边有护盾，普通攻击打不动。它会朝你丢一种能弹回去的法球，把法球打回去，护盾才会破。",
+      "",
+      "要先打倒娜迦。",
+      "",
+      "打倒以后必定掉两个猎获印记。找它的办法见远征会那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_lich",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch3_hunt_slider",
+     "title": "滑行魔石",
+     "pos": [
+      6.5,
+      9.25
+     ],
+     "deps": [
+      "ch3_gear"
+     ],
+     "text": [
+      "滑行魔石守在天境的青铜地牢最里面的房间。",
+      "",
+      "它是一整块石头，只有镐子打得动。带一把好镐子去，别带剑。",
+      "",
+      "它沿直线撞人，被撞到墙上很疼。站在房间中间，等它停下再上去敲。",
+      "",
+      "打倒以后必定掉两个猎获印记。找它的办法见远征会那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_slider",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch3_hunt_valkyrie_queen",
+     "title": "武神女王",
+     "pos": [
+      6.5,
+      10.75
+     ],
+     "deps": [
+      "ch3_gear"
+     ],
+     "text": [
+      "武神女王在天境的白银地牢顶上。",
+      "",
+      "她不会主动和你打。地牢里的女武神打倒以后掉胜利奖牌，攒够十枚交给她，她才应战。",
+      "",
+      "这是这一章最难的一个，建议放到最后。",
+      "",
+      "打倒以后必定掉两个猎获印记。找它的办法见远征会那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_valkyrie_queen",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch3_artisan_door",
+     "title": "工匠会：第三步",
+     "pos": [
+      2,
+      -4.5
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "拿到工匠会这一章的第一件东西：Pressure Tube（气压管道）。",
+      "",
+      "详细步骤看左边「工匠会」那一页的第三排。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:pressure_tube",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch3_artisan_first",
+     "title": "第一批三阶锅炉火种",
+     "pos": [
+      4,
+      -4.5
+     ],
+     "deps": [
+      "ch3_artisan_door"
+     ],
+     "text": [
+      "做出第一批三阶锅炉火种。最后一步每做一次出四个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t3",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 8
+      }
+     ]
+    },
+    {
+     "key": "ch3_artisan_stock",
+     "title": "备足三阶锅炉火种",
+     "pos": [
+      7,
+      -4.5
+     ],
+     "deps": [
+      "ch3_artisan_first"
+     ],
+     "text": [
+      "点灯要上交六十四个三阶锅炉火种，又翻了一倍。",
+      "",
+      "加上灯塔部件和工艺核心，这一章每种三阶火种一共要八十个左右，也就是最后一步做二十次。到这个数量，不做自动化是很难熬的。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t3",
+       "count": 64
+      }
+     ]
+    },
+    {
+     "key": "ch3_brazier",
+     "title": "三档火盆",
+     "pos": [
+      5.5,
+      -3.5
+     ],
+     "deps": [
+      "ch3_blueprint",
+      "ch3_artisan_first"
+     ],
+     "text": [
+      "工作台：中间放二档火盆，上下左右四个三阶锅炉火种，四个角四个 Compressed Iron Ingot（压缩铁锭）。",
+      "",
+      "二档火盆会被用掉。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_brazier_t3",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch3_nexus_door",
+     "title": "枢机会：第三步",
+     "pos": [
+      2,
+      -1.5
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "拿到枢机会这一章的第一件东西：MV 机器外壳。",
+      "",
+      "详细步骤看左边「枢机会」那一页的第三排。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:mv_machine_hull",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch3_nexus_first",
+     "title": "第一批三阶电弧火种",
+     "pos": [
+      4,
+      -1.5
+     ],
+     "deps": [
+      "ch3_nexus_door"
+     ],
+     "text": [
+      "做出第一批三阶电弧火种。最后一步每做一次出四个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t3",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 8
+      }
+     ]
+    },
+    {
+     "key": "ch3_nexus_stock",
+     "title": "备足三阶电弧火种",
+     "pos": [
+      7,
+      -1.5
+     ],
+     "deps": [
+      "ch3_nexus_first"
+     ],
+     "text": [
+      "点灯要上交六十四个三阶电弧火种，又翻了一倍。",
+      "",
+      "加上灯塔部件和工艺核心，这一章每种三阶火种一共要八十个左右，也就是最后一步做二十次。到这个数量，不做自动化是很难熬的。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t3",
+       "count": 64
+      }
+     ]
+    },
+    {
+     "key": "ch3_coil",
+     "title": "三档线圈",
+     "pos": [
+      5.5,
+      -0.5
+     ],
+     "deps": [
+      "ch3_blueprint",
+      "ch3_nexus_first"
+     ],
+     "text": [
+      "工作台：八根 1x 白铜导线围一圈，中间放一个三阶电弧火种，一次出两个线圈。",
+      "",
+      "一共要八个，也就是做四次。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_coil_t3",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "key": "ch3_arcane_door",
+     "title": "秘法会：第三步",
+     "pos": [
+      2,
+      1.5
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "拿到秘法会这一章的第一件东西：Blood Altar（血之祭坛）。",
+      "",
+      "详细步骤看左边「秘法会」那一页的第三排。"
+     ],
+     "tasks": [
+      {
+       "have": "bloodmagic:altar",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch3_arcane_first",
+     "title": "第一批三阶符文火种",
+     "pos": [
+      4,
+      1.5
+     ],
+     "deps": [
+      "ch3_arcane_door"
+     ],
+     "text": [
+      "做出第一批三阶符文火种。最后一步每做一次出四个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t3",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 8
+      }
+     ]
+    },
+    {
+     "key": "ch3_arcane_stock",
+     "title": "备足三阶符文火种",
+     "pos": [
+      7,
+      1.5
+     ],
+     "deps": [
+      "ch3_arcane_first"
+     ],
+     "text": [
+      "点灯要上交六十四个三阶符文火种，又翻了一倍。",
+      "",
+      "加上灯塔部件和工艺核心，这一章每种三阶火种一共要八十个左右，也就是最后一步做二十次。到这个数量，不做自动化是很难熬的。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t3",
+       "count": 64
+      }
+     ]
+    },
+    {
+     "key": "ch3_lens",
+     "title": "三档透镜",
+     "pos": [
+      5.5,
+      2.5
+     ],
+     "deps": [
+      "ch3_blueprint",
+      "ch3_arcane_first"
+     ],
+     "text": [
+      "工作台：四块石英玻璃、一颗紫晶石、一个三阶符文火种，随便怎么摆，一次出两块。",
+      "",
+      "石英玻璃是应用能源的，紫晶石是天境的矿。一共要八块，也就是做四次。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_lens_t3",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "key": "ch3_expedition_door",
+     "title": "远征会：第三步",
+     "pos": [
+      2,
+      4.5
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "拿到远征会这一章的第一件东西：铁木锭。",
+      "",
+      "详细步骤看左边「远征会」那一页的第三排。"
+     ],
+     "tasks": [
+      {
+       "have": "twilightforest:ironwood_ingot",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch3_expedition_first",
+     "title": "第一批三阶狩猎火种",
+     "pos": [
+      4,
+      4.5
+     ],
+     "deps": [
+      "ch3_expedition_door"
+     ],
+     "text": [
+      "做出第一批三阶狩猎火种。最后一步每做一次出四个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t3",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 8
+      }
+     ]
+    },
+    {
+     "key": "ch3_expedition_stock",
+     "title": "备足三阶狩猎火种",
+     "pos": [
+      7,
+      4.5
+     ],
+     "deps": [
+      "ch3_expedition_first"
+     ],
+     "text": [
+      "点灯要上交六十四个三阶狩猎火种，又翻了一倍。",
+      "",
+      "加上灯塔部件和工艺核心，这一章每种三阶火种一共要八十个左右，也就是最后一步做二十次。到这个数量，不做自动化是很难熬的。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t3",
+       "count": 64
+      }
+     ]
+    },
+    {
+     "key": "ch3_wick",
+     "title": "三级灯芯",
+     "pos": [
+      5.5,
+      5.5
+     ],
+     "deps": [
+      "ch3_blueprint",
+      "ch3_expedition_first"
+     ],
+     "text": [
+      "工作台：中间放二级灯芯，上下左右四个三阶狩猎火种，四个角四块金琥珀。",
+      "",
+      "金琥珀是天境的金琥珀原木掉的，但要用天境自己的好斧头砍才掉；用别的斧头只会得到普通的天根木原木。哪几把斧头算数，在物品列表里搜标签 golden_amber_harvesters。",
+      "",
+      "二级灯芯会被用掉。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:wick_l3",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch3_blueprint",
+     "title": "三级图纸",
+     "pos": [
+      3,
+      0
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "三级灯塔还是占地三乘三，比二级再高一层，从下往上七层：",
+      "",
+      "第一层：九格铺满外壳，一条边正中间是核心座。",
+      "第二层到第四层：外圈八格外壳，中间留空。",
+      "第五层：外圈八格三档线圈，中间留空。",
+      "第六层：外圈八格三档透镜，中间放三档火盆。",
+      "第七层：九格铺满外壳。",
+      "",
+      "核心座用原来的。外壳比二级多八块，还是第一章那种。新做的是：三档线圈八个、三档透镜八块、三档火盆一个、三级灯芯一根。",
+      "",
+      "升级期间原来的灯塔一直算亮着。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:paper"
+    },
+    {
+     "key": "ch3_ignite",
+     "title": "升到三级",
+     "pos": [
+      8.5,
+      0
+     ],
+     "deps": [
+      "ch3_brazier",
+      "ch3_coil",
+      "ch3_lens",
+      "ch3_wick"
+     ],
+     "text": [
+      "搭好以后，手持三级灯芯右键核心座。",
+      "",
+      "三级灯塔的范围从三十二格扩大到四十格。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:beacon/lit_l3",
+       "name": "点亮一座三级灯塔"
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 10
+      }
+     ],
+     "icon": "everlit:wick_l3",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "ch3_fuel",
+     "title": "更耐烧的燃料",
+     "pos": [
+      8.5,
+      2
+     ],
+     "deps": [
+      "ch3_ignite"
+     ],
+     "text": [
+      "三阶的生活火种放进燃料箱，一个能管八十分钟。效果和以前一样。"
+     ],
+     "tasks": [
+      {
+       "have": "#everlit:kindling_life_t3",
+       "count": 3,
+       "name": "任意三阶生活火种"
+      }
+     ],
+     "icon": "everlit:kindling_harvest_t3",
+     "optional": true
+    },
+    {
+     "key": "ch3_light",
+     "title": "第三次点灯",
+     "pos": [
+      10.5,
+      0
+     ],
+     "deps": [
+      "ch3_ignite",
+      "ch3_artisan_stock",
+      "ch3_nexus_stock",
+      "ch3_arcane_stock",
+      "ch3_expedition_stock",
+      "ch3_hunt_naga",
+      "ch3_hunt_lich",
+      "ch3_hunt_slider",
+      "ch3_hunt_valkyrie_queen"
+     ],
+     "text": [
+      "向行会交差：",
+      "",
+      "四种三阶必修火种，每种六十四个。",
+      "四个首领的猎获印记，每种一个。",
+      "一座点亮的三级灯塔。",
+      "",
+      "交齐以后拿到第三章的灯塔碎片。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_artisan_t3",
+       "count": 64
+      },
+      {
+       "submit": "everlit:kindling_nexus_t3",
+       "count": 64
+      },
+      {
+       "submit": "everlit:kindling_arcane_t3",
+       "count": 64
+      },
+      {
+       "submit": "everlit:kindling_expedition_t3",
+       "count": 64
+      },
+      {
+       "submit": "everlit:mark_naga",
+       "count": 1
+      },
+      {
+       "submit": "everlit:mark_lich",
+       "count": 1
+      },
+      {
+       "submit": "everlit:mark_slider",
+       "count": 1
+      },
+      {
+       "submit": "everlit:mark_valkyrie_queen",
+       "count": 1
+      },
+      {
+       "advancement": "everlit:beacon/lit_l3",
+       "name": "点亮一座三级灯塔"
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:beacon_shard_ch3",
+       "count": 1
+      },
+      {
+       "stage": "everlit_lit_ch3",
+       "name": "第三章通行"
+      },
+      {
+       "xp_levels": 20
+      }
+     ],
+     "icon": "everlit:beacon_shard_ch3",
+     "shape": "hexagon",
+     "size": 2.0
+    },
+    {
+     "key": "ch3_shard",
+     "title": "第三块碎片",
+     "pos": [
+      12.5,
+      0
+     ],
+     "deps": [
+      "ch3_light"
+     ],
+     "text": [
+      "第三章的灯塔碎片。和前两块一样要一直留着，合成时不消耗。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_shard_ch3",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch3_shard_reissue",
+     "title": "补领碎片",
+     "pos": [
+      12.5,
+      1.5
+     ],
+     "deps": [
+      "ch3_light"
+     ],
+     "text": [
+      "碎片弄丢了，在这里再领一个。可以反复领。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:beacon_shard_ch3",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:beacon_shard_ch3",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "ch3_tech_core",
+     "title": "第三章工艺核心",
+     "pos": [
+      14.5,
+      0
+     ],
+     "deps": [
+      "ch3_shard"
+     ],
+     "text": [
+      "工作台：第三章灯塔碎片加四种三阶必修火种各一个，随便怎么摆，出一个第三章工艺核心。碎片会留下。",
+      "",
+      "它是第四章锚点件的原料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:tech_core_ch3",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 10
+      }
+     ]
+    },
+    {
+     "key": "ch3_done",
+     "title": "第三章完",
+     "pos": [
+      16.5,
+      0
+     ],
+     "deps": [
+      "ch3_tech_core"
+     ],
+     "text": [
+      "灯塔升到了三级。",
+      "",
+      "下一章电压升到 HV，要去深园和幽冥。交齐这一章的东西以后，这两个地方就进得去了。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:oak_sapling",
+     "shape": "hexagon",
+     "size": 1.5
+    }
+   ]
+  },
+  {
+   "key": "ch4",
+   "file": "ch4_electric",
+   "title": "第四章：电气时代",
+   "icon": "gtceu:hv_machine_hull",
+   "group": "main",
+   "subtitle": [
+    "HV 与 EV，两个更深的维度，灯塔升到四级"
+   ],
+   "quests": [
+    {
+     "key": "ch4_start",
+     "title": "电气时代",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch3_done"
+     ],
+     "text": [
+      "第四章的终点是把灯塔升到四级。这是目前的最后一章。",
+      "",
+      "这一章的事：",
+      "",
+      "一、两个新维度：深园和幽冥。第三章点完灯才进得去。",
+      "",
+      "二、新机器要用第三章工艺核心。这一章的锚点件见“锚点件”那个任务。",
+      "",
+      "三、每条产线还是用两种别的行会的东西。工匠会出塑料片，枢机会出灌注合金，秘法会出源质钢锭，远征会出扼塞锭。",
+      "",
+      "四、电压升到 HV，再到 EV。",
+      "",
+      "五、四级灯塔比前三级大一圈：占地五乘五，外壳也要换成新的。",
+      "",
+      "数量又翻了一倍。这一章不搭自动化是做不完的。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "gtceu:hv_machine_hull",
+     "shape": "hexagon",
+     "size": 2.0
+    },
+    {
+     "key": "ch4_cores",
+     "title": "备核心",
+     "pos": [
+      2,
+      -7.5
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "先做四个第三章工艺核心备着。",
+      "",
+      "做法：第三章灯塔碎片加四种三阶火种各一个，碎片不消耗。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:tech_core_ch3",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "ch4_anchors",
+     "title": "锚点件",
+     "pos": [
+      4,
+      -7.5
+     ],
+     "deps": [
+      "ch4_cores"
+     ],
+     "text": [
+      "这一章哪些东西要用第三章工艺核心：",
+      "",
+      "GregTech：HV 机器外壳、EV 机器外壳。",
+      "Mekanism：钢质机壳。",
+      "Industrial Foregoing：简陋机器框架。更高级的框架都是用它升上去的。",
+      "应用能源：分子装配室、合成单元。也就是自动合成。",
+      "Blood Magic：Alchemical Reaction Chamber（炼金反应室）。另外还要一个三阶符文火种。",
+      "植物魔法：泰拉凝聚板。另外还要一个三阶符文火种。",
+      "",
+      "别的东西照旧。具体配方在物品列表里查。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:tech_core_ch3"
+    },
+    {
+     "key": "ch4_undergarden",
+     "title": "深园",
+     "pos": [
+      2,
+      6.75
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "深园是主世界地底下的另一个世界。",
+      "",
+      "传送门：用石砖搭一个和下界传送门一样的框，拿深园催化石右键点亮。深园催化石是金锭、铁锭围着一颗钻石做的。",
+      "",
+      "进去以后先找扼塞矿，烧成扼塞锭。"
+     ],
+     "tasks": [
+      {
+       "have": "undergarden:catalyst",
+       "count": 1
+      },
+      {
+       "have": "undergarden:raw_cloggrum",
+       "count": 4
+      }
+     ],
+     "icon": "undergarden:catalyst"
+    },
+    {
+     "key": "ch4_otherside",
+     "title": "幽冥",
+     "pos": [
+      2,
+      8.25
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "幽冥的门在主世界的远古城市里：城市正中那个巨大的强化深板岩框。",
+      "",
+      "点亮它要一颗深渊之心。深渊之心只有监守者掉，所以要先打倒监守者。"
+     ],
+     "tasks": [
+      {
+       "have": "deeperdarker:heart_of_the_deep",
+       "count": 1
+      }
+     ],
+     "icon": "minecraft:reinforced_deepslate"
+    },
+    {
+     "key": "ch4_gear",
+     "title": "最后一次换装",
+     "pos": [
+      4,
+      7.5
+     ],
+     "deps": [
+      "ch4_undergarden",
+      "ch4_otherside"
+     ],
+     "text": [
+      "这一章的首领里有监守者。它两三下就能打死一个穿下界合金甲的人，而且隔着墙也打得到。",
+      "",
+      "把前三章攒下的东西都用上：匠魂的武器、铁魔法的法术、Blood Magic 的印记、Mekanism 和 GregTech 的装备。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:netherite_chestplate"
+    },
+    {
+     "key": "ch4_hunt_warden",
+     "title": "监守者",
+     "pos": [
+      6.5,
+      6.25
+     ],
+     "deps": [
+      "ch4_gear"
+     ],
+     "text": [
+      "监守者在主世界深处的远古城市里。弄出的动静太大，它就从地里钻出来。",
+      "",
+      "它看不见，靠听。它的近战和音波都极疼，音波还能穿墙。",
+      "",
+      "幽冥的门要它掉的深渊之心，所以这个首领要先打。",
+      "",
+      "打倒以后必定掉两个猎获印记。找它的办法见远征会那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_warden",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch4_hunt_forgotten_guardian",
+     "title": "遗忆守卫",
+     "pos": [
+      6.5,
+      7.75
+     ],
+     "deps": [
+      "ch4_gear"
+     ],
+     "text": [
+      "遗忆守卫守在深园的地下墓穴里。",
+      "",
+      "它是一尊会动的石像，动作慢，但是很硬，近身一下很重。",
+      "",
+      "打倒以后必定掉两个猎获印记。找它的办法见远征会那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_forgotten_guardian",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch4_hunt_stalker",
+     "title": "潜行者",
+     "pos": [
+      6.5,
+      9.25
+     ],
+     "deps": [
+      "ch4_gear"
+     ],
+     "text": [
+      "潜行者在幽冥的远古神殿里。",
+      "",
+      "先要打倒监守者、拿到深渊之心、点亮幽冥的门。",
+      "",
+      "打倒以后必定掉两个猎获印记。找它的办法见远征会那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_stalker",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch4_hunt_ignis",
+     "title": "焰魔",
+     "pos": [
+      6.5,
+      10.75
+     ],
+     "deps": [
+      "ch4_gear"
+     ],
+     "text": [
+      "焰魔在下界的燃烧竞技场里。",
+      "",
+      "它是这个整合包到目前为止最强的首领：会格挡、会回血、越打越快。建议放到最后，并且先把灯塔之外的装备都做到头。",
+      "",
+      "打倒以后必定掉两个猎获印记。找它的办法见远征会那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_ignis",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch4_artisan_door",
+     "title": "工匠会：第四步",
+     "pos": [
+      2,
+      -4.5
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "拿到工匠会这一章的第一件东西：简陋机器框架。",
+      "",
+      "详细步骤看左边「工匠会」那一页的第四排。"
+     ],
+     "tasks": [
+      {
+       "have": "industrialforegoing:machine_frame_pity",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch4_artisan_first",
+     "title": "第一批四阶锅炉火种",
+     "pos": [
+      4,
+      -4.5
+     ],
+     "deps": [
+      "ch4_artisan_door"
+     ],
+     "text": [
+      "做出第一批四阶锅炉火种。最后一步每做一次出四个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t4",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 10
+      }
+     ]
+    },
+    {
+     "key": "ch4_artisan_stock",
+     "title": "备足四阶锅炉火种",
+     "pos": [
+      7,
+      -4.5
+     ],
+     "deps": [
+      "ch4_artisan_first"
+     ],
+     "text": [
+      "点灯要上交一百二十八个四阶锅炉火种，两组。",
+      "",
+      "加上灯塔部件和工艺核心，这一章每种四阶火种一共要一百五十个左右，也就是最后一步做四十次上下。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t4",
+       "count": 128
+      }
+     ]
+    },
+    {
+     "key": "ch4_brazier",
+     "title": "四档火盆",
+     "pos": [
+      5.5,
+      -3.5
+     ],
+     "deps": [
+      "ch4_blueprint",
+      "ch4_artisan_first"
+     ],
+     "text": [
+      "工作台：中间放三档火盆，上下左右四个四阶锅炉火种，四个角四个不锈钢锭。",
+      "",
+      "三档火盆会被用掉。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_brazier_t4",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch4_nexus_door",
+     "title": "枢机会：第四步",
+     "pos": [
+      2,
+      -1.5
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "拿到枢机会这一章的第一件东西：HV 机器外壳。",
+      "",
+      "详细步骤看左边「枢机会」那一页的第四排。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:hv_machine_hull",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch4_nexus_first",
+     "title": "第一批四阶电弧火种",
+     "pos": [
+      4,
+      -1.5
+     ],
+     "deps": [
+      "ch4_nexus_door"
+     ],
+     "text": [
+      "做出第一批四阶电弧火种。最后一步每做一次出四个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t4",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 10
+      }
+     ]
+    },
+    {
+     "key": "ch4_nexus_stock",
+     "title": "备足四阶电弧火种",
+     "pos": [
+      7,
+      -1.5
+     ],
+     "deps": [
+      "ch4_nexus_first"
+     ],
+     "text": [
+      "点灯要上交一百二十八个四阶电弧火种，两组。",
+      "",
+      "加上灯塔部件和工艺核心，这一章每种四阶火种一共要一百五十个左右，也就是最后一步做四十次上下。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t4",
+       "count": 128
+      }
+     ]
+    },
+    {
+     "key": "ch4_coil",
+     "title": "四档线圈",
+     "pos": [
+      5.5,
+      -0.5
+     ],
+     "deps": [
+      "ch4_blueprint",
+      "ch4_nexus_first"
+     ],
+     "text": [
+      "工作台：八根 1x 坎塔尔合金导线围一圈，中间放一个四阶电弧火种，一次出两个线圈。",
+      "",
+      "四级灯塔的一圈是十六格，所以要十六个，也就是做八次。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_coil_t4",
+       "count": 16
+      }
+     ]
+    },
+    {
+     "key": "ch4_arcane_door",
+     "title": "秘法会：第四步",
+     "pos": [
+      2,
+      1.5
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "拿到秘法会这一章的第一件东西：源质钢锭。",
+      "",
+      "详细步骤看左边「秘法会」那一页的第四排。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:elementium_ingot",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch4_arcane_first",
+     "title": "第一批四阶符文火种",
+     "pos": [
+      4,
+      1.5
+     ],
+     "deps": [
+      "ch4_arcane_door"
+     ],
+     "text": [
+      "做出第一批四阶符文火种。最后一步每做一次出四个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t4",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 10
+      }
+     ]
+    },
+    {
+     "key": "ch4_arcane_stock",
+     "title": "备足四阶符文火种",
+     "pos": [
+      7,
+      1.5
+     ],
+     "deps": [
+      "ch4_arcane_first"
+     ],
+     "text": [
+      "点灯要上交一百二十八个四阶符文火种，两组。",
+      "",
+      "加上灯塔部件和工艺核心，这一章每种四阶火种一共要一百五十个左右，也就是最后一步做四十次上下。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t4",
+       "count": 128
+      }
+     ]
+    },
+    {
+     "key": "ch4_lens",
+     "title": "四档透镜",
+     "pos": [
+      5.5,
+      2.5
+     ],
+     "deps": [
+      "ch4_blueprint",
+      "ch4_arcane_first"
+     ],
+     "text": [
+      "工作台：四块聚能石英玻璃、一颗贵豪水晶、一个四阶符文火种，随便怎么摆，一次出两块。",
+      "",
+      "聚能石英玻璃是应用能源的，贵豪水晶是深园的矿。一共要十六块，也就是做八次。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_lens_t4",
+       "count": 16
+      }
+     ]
+    },
+    {
+     "key": "ch4_expedition_door",
+     "title": "远征会：第四步",
+     "pos": [
+      2,
+      4.5
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "拿到远征会这一章的第一件东西：扼塞锭。",
+      "",
+      "详细步骤看左边「远征会」那一页的第四排。"
+     ],
+     "tasks": [
+      {
+       "have": "undergarden:cloggrum_ingot",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch4_expedition_first",
+     "title": "第一批四阶狩猎火种",
+     "pos": [
+      4,
+      4.5
+     ],
+     "deps": [
+      "ch4_expedition_door"
+     ],
+     "text": [
+      "做出第一批四阶狩猎火种。最后一步每做一次出四个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t4",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 10
+      }
+     ]
+    },
+    {
+     "key": "ch4_expedition_stock",
+     "title": "备足四阶狩猎火种",
+     "pos": [
+      7,
+      4.5
+     ],
+     "deps": [
+      "ch4_expedition_first"
+     ],
+     "text": [
+      "点灯要上交一百二十八个四阶狩猎火种，两组。",
+      "",
+      "加上灯塔部件和工艺核心，这一章每种四阶火种一共要一百五十个左右，也就是最后一步做四十次上下。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t4",
+       "count": 128
+      }
+     ]
+    },
+    {
+     "key": "ch4_wick",
+     "title": "四级灯芯",
+     "pos": [
+      5.5,
+      5.5
+     ],
+     "deps": [
+      "ch4_blueprint",
+      "ch4_expedition_first"
+     ],
+     "text": [
+      "工作台：中间放三级灯芯，上下左右四个四阶狩猎火种，四个角四片回响碎片。",
+      "",
+      "回响碎片在远古城市的箱子里。三级灯芯会被用掉。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:wick_l4",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch4_casing",
+     "title": "二档外壳",
+     "pos": [
+      4.5,
+      -5.75
+     ],
+     "deps": [
+      "ch4_blueprint",
+      "ch4_artisan_first"
+     ],
+     "text": [
+      "四级灯塔的外壳要换成二档的。",
+      "",
+      "工作台：八块不锈钢板围一圈，中间放一个四阶锅炉火种，一次出八块。",
+      "",
+      "一共要一百一十三块，也就是做十五次。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_casing_t2",
+       "count": 113
+      }
+     ]
+    },
+    {
+     "key": "ch4_blueprint",
+     "title": "四级图纸",
+     "pos": [
+      3,
+      0
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "四级灯塔占地五乘五，高八层。从下往上：",
+      "",
+      "第一层：二十五格铺满二档外壳，一条边正中间是核心座。",
+      "第二层到第五层：外圈十六格二档外壳，里面留空。",
+      "第六层：外圈十六格四档线圈，里面留空。",
+      "第七层：外圈十六格四档透镜，正中间放四档火盆，其余留空。",
+      "第八层：二十五格铺满二档外壳。",
+      "",
+      "核心座用原来的，它还是在底层一条边的正中间，这回塔心离它两格。",
+      "",
+      "新做的是：二档外壳一百一十三块、四档线圈十六个、四档透镜十六块、四档火盆一个、四级灯芯一根。",
+      "",
+      "原来的三级塔比它小一圈，没法直接改。在核心座周围把新塔搭起来就行，期间原来的灯塔一直算亮着。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:paper"
+    },
+    {
+     "key": "ch4_ignite",
+     "title": "升到四级",
+     "pos": [
+      8.5,
+      0
+     ],
+     "deps": [
+      "ch4_brazier",
+      "ch4_coil",
+      "ch4_lens",
+      "ch4_wick",
+      "ch4_casing"
+     ],
+     "text": [
+      "搭好以后，手持四级灯芯右键核心座。",
+      "",
+      "四级灯塔的范围从四十格扩大到四十八格。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:beacon/lit_l4",
+       "name": "点亮一座四级灯塔"
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 15
+      }
+     ],
+     "icon": "everlit:wick_l4",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "ch4_fuel",
+     "title": "更耐烧的燃料",
+     "pos": [
+      8.5,
+      2
+     ],
+     "deps": [
+      "ch4_ignite"
+     ],
+     "text": [
+      "四阶的生活火种放进燃料箱，一个能管一百六十分钟。效果和以前一样。"
+     ],
+     "tasks": [
+      {
+       "have": "#everlit:kindling_life_t4",
+       "count": 3,
+       "name": "任意四阶生活火种"
+      }
+     ],
+     "icon": "everlit:kindling_harvest_t4",
+     "optional": true
+    },
+    {
+     "key": "ch4_light",
+     "title": "第四次点灯",
+     "pos": [
+      10.5,
+      0
+     ],
+     "deps": [
+      "ch4_ignite",
+      "ch4_artisan_stock",
+      "ch4_nexus_stock",
+      "ch4_arcane_stock",
+      "ch4_expedition_stock",
+      "ch4_hunt_warden",
+      "ch4_hunt_forgotten_guardian",
+      "ch4_hunt_stalker",
+      "ch4_hunt_ignis"
+     ],
+     "text": [
+      "向行会交差：",
+      "",
+      "四种四阶必修火种，每种一百二十八个。",
+      "四个首领的猎获印记，每种一个。",
+      "一座点亮的四级灯塔。",
+      "",
+      "交齐以后拿到第四章的灯塔碎片，末地也随之开放。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_artisan_t4",
+       "count": 128
+      },
+      {
+       "submit": "everlit:kindling_nexus_t4",
+       "count": 128
+      },
+      {
+       "submit": "everlit:kindling_arcane_t4",
+       "count": 128
+      },
+      {
+       "submit": "everlit:kindling_expedition_t4",
+       "count": 128
+      },
+      {
+       "submit": "everlit:mark_warden",
+       "count": 1
+      },
+      {
+       "submit": "everlit:mark_forgotten_guardian",
+       "count": 1
+      },
+      {
+       "submit": "everlit:mark_stalker",
+       "count": 1
+      },
+      {
+       "submit": "everlit:mark_ignis",
+       "count": 1
+      },
+      {
+       "advancement": "everlit:beacon/lit_l4",
+       "name": "点亮一座四级灯塔"
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:beacon_shard_ch4",
+       "count": 1
+      },
+      {
+       "stage": "everlit_lit_ch4",
+       "name": "末地通行"
+      },
+      {
+       "xp_levels": 30
+      }
+     ],
+     "icon": "everlit:beacon_shard_ch4",
+     "shape": "hexagon",
+     "size": 2.0
+    },
+    {
+     "key": "ch4_shard",
+     "title": "第四块碎片",
+     "pos": [
+      12.5,
+      0
+     ],
+     "deps": [
+      "ch4_light"
+     ],
+     "text": [
+      "第四章的灯塔碎片。和前三块一样要一直留着，合成时不消耗。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_shard_ch4",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch4_shard_reissue",
+     "title": "补领碎片",
+     "pos": [
+      12.5,
+      1.5
+     ],
+     "deps": [
+      "ch4_light"
+     ],
+     "text": [
+      "碎片弄丢了，在这里再领一个。可以反复领。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:beacon_shard_ch4",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:beacon_shard_ch4",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "ch4_tech_core",
+     "title": "第四章工艺核心",
+     "pos": [
+      14.5,
+      0
+     ],
+     "deps": [
+      "ch4_shard"
+     ],
+     "text": [
+      "工作台：第四章灯塔碎片加四种四阶必修火种各一个，随便怎么摆，出一个第四章工艺核心。碎片会留下。",
+      "",
+      "它是以后的章节要用的。现在还没有用处。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:tech_core_ch4",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 15
+      }
+     ]
+    },
+    {
+     "key": "ch4_done",
+     "title": "长明",
+     "pos": [
+      16.5,
+      0
+     ],
+     "deps": [
+      "ch4_tech_core"
+     ],
+     "text": [
+      "四盏灯都亮了。",
+      "",
+      "到这里，这个整合包现有的主线就走完了。末地的门已经打开，那边暂时没有任务，想去就去。",
+      "",
+      "后面的章节还在做。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:beacon_core",
+     "shape": "hexagon",
+     "size": 2.0
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "石磨磨砂砾出燧石",
+   "type": "create:milling",
+   "output": "minecraft:flint",
+   "input_any": [
+    "minecraft:gravel"
+   ],
+   "quests": [
+    "artisan_flint"
+   ]
+  },
+  {
+   "claim": "冲压机把铁锭压成铁板",
+   "type": "create:pressing",
+   "output": "gtceu:iron_plate",
+   "input_any": [
+    "minecraft:iron_ingot",
+    "forge:ingots/iron"
+   ],
+   "quests": [
+    "artisan_sheet"
+   ]
+  },
+  {
+   "claim": "工作台用安山岩和铁粒合出安山合金",
+   "type": "minecraft:crafting_shaped",
+   "output": "create:andesite_alloy",
+   "input_any": [
+    "minecraft:andesite"
+   ],
+   "quests": [
+    "artisan_alloy"
+   ]
+  },
+  {
+   "claim": "锻造锤把青铜锭打成青铜板",
+   "type": "gtceu:forge_hammer",
+   "output": "gtceu:bronze_plate",
+   "input_any": [
+    "gtceu:bronze_ingot",
+    "forge:ingots/bronze"
+   ],
+   "max_eut": 32,
+   "quests": [
+    "nexus_plate"
+   ]
+  },
+  {
+   "claim": "研钵在工作台里把铜锭磨成铜粉",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:copper_dust",
+   "input_any": [
+    "gtceu:tools/crafting_mortars"
+   ],
+   "quests": [
+    "nexus_bronze"
+   ]
+  },
+  {
+   "claim": "研钵在工作台里把锡锭磨成锡粉",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:tin_dust",
+   "input_any": [
+    "gtceu:tools/crafting_mortars"
+   ],
+   "quests": [
+    "nexus_bronze"
+   ]
+  },
+  {
+   "claim": "铜粉和锡粉在工作台里混成青铜粉",
+   "type": "minecraft:crafting_shapeless",
+   "output": "gtceu:bronze_dust",
+   "input_any": [
+    "forge:dusts/tin"
+   ],
+   "quests": [
+    "nexus_bronze"
+   ]
+  },
+  {
+   "claim": "熔炉把青铜粉烧成青铜锭",
+   "type": "minecraft:smelting",
+   "output": "gtceu:bronze_ingot",
+   "input_any": [
+    "forge:dusts/bronze"
+   ],
+   "quests": [
+    "nexus_bronze"
+   ]
+  },
+  {
+   "claim": "工作台里用锻造锤把青铜锭敲成青铜板",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:bronze_plate",
+   "input_any": [
+    "gtceu:tools/crafting_hammers"
+   ],
+   "quests": [
+    "nexus_plate"
+   ]
+  },
+  {
+   "claim": "合金炉用铜和红石炼红色合金锭",
+   "type": "gtceu:alloy_smelter",
+   "output": "gtceu:red_alloy_ingot",
+   "input_any": [
+    "minecraft:redstone",
+    "forge:dusts/redstone"
+   ],
+   "max_eut": 32,
+   "quests": [
+    "nexus_red_alloy"
+   ]
+  },
+  {
+   "claim": "白雏菊把石头变成活石",
+   "type": "botania:pure_daisy",
+   "output": "botania:livingrock",
+   "input_any": [
+    "minecraft:stone"
+   ],
+   "quests": [
+    "arcane_livingrock"
+   ]
+  },
+  {
+   "claim": "花药台用四片白色花瓣做白雏菊",
+   "type": "botania:petal_apothecary",
+   "output": "botania:pure_daisy",
+   "input_any": [
+    "botania:white_petal",
+    "botania:petals/white"
+   ],
+   "quests": [
+    "arcane_daisy"
+   ]
+  },
+  {
+   "claim": "魔力池把铁锭灌注成魔力钢锭",
+   "type": "botania:mana_infusion",
+   "output": "botania:manasteel_ingot",
+   "input_any": [
+    "minecraft:iron_ingot",
+    "forge:ingots/iron"
+   ],
+   "quests": [
+    "arcane_manasteel"
+   ]
+  },
+  {
+   "claim": "灌注室把青金石变成魔源宝石",
+   "type": "ars_nouveau:imbuement",
+   "output": "ars_nouveau:source_gem",
+   "input_any": [
+    "minecraft:lapis_lazuli",
+    "forge:gems/lapis"
+   ],
+   "quests": [
+    "arcane_gem"
+   ]
+  },
+  {
+   "claim": "灌注室把紫水晶碎片变成魔源宝石",
+   "type": "ars_nouveau:imbuement",
+   "output": "ars_nouveau:source_gem",
+   "input_any": [
+    "minecraft:amethyst_shard",
+    "forge:gems/amethyst"
+   ],
+   "quests": [
+    "arcane_gem"
+   ]
+  },
+  {
+   "claim": "厨锅做牛肉炖",
+   "type": "farmersdelight:cooking",
+   "output": "farmersdelight:beef_stew",
+   "quests": [
+    "harvest_beef_stew"
+   ]
+  },
+  {
+   "claim": "厨锅做蔬菜汤",
+   "type": "farmersdelight:cooking",
+   "output": "farmersdelight:vegetable_soup",
+   "quests": [
+    "harvest_vegetable_soup"
+   ]
+  },
+  {
+   "claim": "厨锅做炒饭",
+   "type": "farmersdelight:cooking",
+   "output": "farmersdelight:fried_rice",
+   "quests": [
+    "harvest_fried_rice"
+   ]
+  },
+  {
+   "claim": "厨锅做鱼肉炖",
+   "type": "farmersdelight:cooking",
+   "output": "farmersdelight:fish_stew",
+   "quests": [
+    "harvest_fish_stew"
+   ]
+  },
+  {
+   "claim": "加热的工作盆里铜锭加锌锭搅拌出黄铜锭",
+   "type": "create:mixing",
+   "output": "gtceu:brass_ingot",
+   "input_any": [
+    "forge:ingots/zinc"
+   ],
+   "quests": [
+    "artisan2_brass"
+   ]
+  },
+  {
+   "claim": "冲压机把黄铜锭压成黄铜板",
+   "type": "create:pressing",
+   "output": "gtceu:brass_plate",
+   "input_any": [
+    "forge:ingots/brass"
+   ],
+   "quests": [
+    "artisan2_sheet"
+   ]
+  },
+  {
+   "claim": "下界石英加红石合成玫瑰石英",
+   "type": "minecraft:crafting_shapeless",
+   "output": "create:rose_quartz",
+   "input_any": [
+    "forge:dusts/redstone"
+   ],
+   "quests": [
+    "artisan2_tube"
+   ]
+  },
+  {
+   "claim": "砂纸把玫瑰石英磨成磨制玫瑰石英",
+   "type": "create:sandpaper_polishing",
+   "output": "create:polished_rose_quartz",
+   "input_any": [
+    "forge:gems/rose_quartz"
+   ],
+   "quests": [
+    "artisan2_tube"
+   ]
+  },
+  {
+   "claim": "磨制玫瑰石英加铁板合成电子管",
+   "type": "minecraft:crafting_shaped",
+   "output": "create:electron_tube",
+   "input_any": [
+    "create:polished_rose_quartz"
+   ],
+   "quests": [
+    "artisan2_tube"
+   ]
+  },
+  {
+   "claim": "电子管、黄铜机壳、工作台合成动力合成器",
+   "type": "minecraft:crafting_shaped",
+   "output": "create:mechanical_crafter",
+   "input_any": [
+    "create:brass_casing"
+   ],
+   "quests": [
+    "artisan2_crafter"
+   ]
+  },
+  {
+   "claim": "精密构件由金板序列装配而成",
+   "type": "create:sequenced_assembly",
+   "output": "create:precision_mechanism",
+   "input_any": [
+    "forge:plates/gold"
+   ],
+   "quests": [
+    "artisan2_mechanism"
+   ]
+  },
+  {
+   "claim": "铁板和下界岩合成空的烈焰人燃烧室",
+   "type": "minecraft:crafting_shaped",
+   "output": "create:empty_blaze_burner",
+   "input_any": [
+    "forge:netherrack"
+   ],
+   "quests": [
+    "artisan2_burner"
+   ]
+  },
+  {
+   "claim": "黄铜机壳的配方要用第一章工艺核心",
+   "type": "minecraft:crafting_shapeless",
+   "output": "create:brass_casing",
+   "input_any": [
+    "everlit:tech_core_ch1"
+   ],
+   "quests": [
+    "artisan2_casing",
+    "ch2_anchors"
+   ]
+  },
+  {
+   "claim": "土高炉用锻铁锭炼钢",
+   "type": "gtceu:primitive_blast_furnace",
+   "output": "gtceu:steel_ingot",
+   "input_any": [
+    "forge:ingots/wrought_iron"
+   ],
+   "quests": [
+    "nexus2_steel"
+   ]
+  },
+  {
+   "claim": "土高炉用铁锭炼钢",
+   "type": "gtceu:primitive_blast_furnace",
+   "output": "gtceu:steel_ingot",
+   "input_any": [
+    "forge:ingots/iron",
+    "minecraft:iron_ingot"
+   ],
+   "quests": [
+    "nexus2_steel"
+   ]
+  },
+  {
+   "claim": "LV 机器外壳的工作台配方要用第一章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:lv_machine_hull",
+   "input_any": [
+    "everlit:tech_core_ch1"
+   ],
+   "quests": [
+    "nexus2_hull",
+    "ch2_anchors"
+   ]
+  },
+  {
+   "claim": "八块钢板加扳手合成 LV 机械方块",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:lv_machine_casing",
+   "input_any": [
+    "forge:plates/steel"
+   ],
+   "quests": [
+    "nexus2_hull"
+   ]
+  },
+  {
+   "claim": "基础蒸汽轮机要用 LV 机器外壳",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:lv_steam_turbine",
+   "input_any": [
+    "gtceu:lv_machine_hull"
+   ],
+   "quests": [
+    "nexus2_turbine"
+   ]
+  },
+  {
+   "claim": "真空管由钢螺栓、玻璃管、铜导线合成",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:vacuum_tube",
+   "input_any": [
+    "gtceu:glass_tube"
+   ],
+   "quests": [
+    "nexus2_tube"
+   ]
+  },
+  {
+   "claim": "基础电子电路由电阻、钢板、真空管、电路基板、红色合金线缆合成",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:basic_electronic_circuit",
+   "input_any": [
+    "gtceu:resin_printed_circuit_board"
+   ],
+   "quests": [
+    "nexus2_circuit"
+   ]
+  },
+  {
+   "claim": "基础组装机要用 LV 机器外壳、机械臂、传送带",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:lv_assembler",
+   "input_any": [
+    "gtceu:lv_robot_arm"
+   ],
+   "quests": [
+    "nexus2_assembler"
+   ]
+  },
+  {
+   "claim": "符文祭坛的配方要用第一章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "botania:runic_altar",
+   "input_any": [
+    "everlit:tech_core_ch1"
+   ],
+   "quests": [
+    "arcane2_altar",
+    "ch2_anchors"
+   ]
+  },
+  {
+   "claim": "符文祭坛用魔力尘、魔力钢、下界砖、火药、下界疣炼火之符文",
+   "type": "botania:runic_altar",
+   "output": "botania:rune_fire",
+   "input_any": [
+    "minecraft:nether_wart"
+   ],
+   "quests": [
+    "arcane2_rune"
+   ]
+  },
+  {
+   "claim": "灌注室配三个基座（打火石、火把、火药）做火之精华",
+   "type": "ars_nouveau:imbuement",
+   "output": "ars_nouveau:fire_essence",
+   "input_any": [
+    "minecraft:flint_and_steel"
+   ],
+   "quests": [
+    "arcane2_essence"
+   ]
+  },
+  {
+   "claim": "魔力池把火药变成魔力尘",
+   "type": "botania:mana_infusion",
+   "output": "botania:mana_powder",
+   "input_any": [
+    "minecraft:gunpowder"
+   ],
+   "quests": [
+    "arcane2_rune"
+   ]
+  },
+  {
+   "claim": "魔力池把末影珍珠变成魔力珍珠",
+   "type": "botania:mana_infusion",
+   "output": "botania:mana_pearl",
+   "input_any": [
+    "forge:gems/ender_pearl",
+    "minecraft:ender_pearl"
+   ],
+   "quests": [
+    "arcane2_altar"
+   ]
+  },
+  {
+   "claim": "附魔装置的配方要用第一章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "ars_nouveau:enchanting_apparatus",
+   "input_any": [
+    "everlit:tech_core_ch1"
+   ],
+   "quests": [
+    "arcane2_apparatus",
+    "ch2_anchors"
+   ]
+  },
+  {
+   "claim": "法术抄写台的配方要用第一章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "irons_spellbooks:inscription_table",
+   "input_any": [
+    "everlit:tech_core_ch1"
+   ],
+   "quests": [
+    "arcane2_spells",
+    "ch2_anchors"
+   ]
+  },
+  {
+   "claim": "轻型工程块的配方要用第一章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "immersiveengineering:light_engineering",
+   "input_any": [
+    "everlit:tech_core_ch1"
+   ],
+   "quests": [
+    "ch2_anchors"
+   ]
+  },
+  {
+   "claim": "铁杆加红石在工作台里做磁化铁杆",
+   "type": "minecraft:crafting_shapeless",
+   "output": "gtceu:magnetic_iron_rod",
+   "input_any": [
+    "forge:dusts/redstone"
+   ],
+   "quests": [
+    "nexus2_turbine"
+   ]
+  },
+  {
+   "claim": "烈焰棒拆成烈焰粉",
+   "type": "minecraft:crafting_shapeless",
+   "output": "minecraft:blaze_powder",
+   "input_any": [
+    "minecraft:blaze_rod"
+   ],
+   "quests": [
+    "expedition2_drops"
+   ]
+  },
+  {
+   "claim": "爆炸把铁锭变成压缩铁锭",
+   "type": "pneumaticcraft:explosion_crafting",
+   "output": "pneumaticcraft:ingot_iron_compressed",
+   "input_any": [
+    "forge:ingots/iron"
+   ],
+   "quests": [
+    "artisan3_iron"
+   ]
+  },
+  {
+   "claim": "压力室把铁锭压成压缩铁锭",
+   "type": "pneumaticcraft:pressure_chamber",
+   "output": "pneumaticcraft:ingot_iron_compressed",
+   "input_any": [
+    "forge:ingots/iron"
+   ],
+   "quests": [
+    "artisan3_iron"
+   ]
+  },
+  {
+   "claim": "气压管道的配方要用第二章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "pneumaticcraft:pressure_tube",
+   "input_any": [
+    "everlit:tech_core_ch2"
+   ],
+   "quests": [
+    "artisan3_tube",
+    "ch3_anchors"
+   ]
+  },
+  {
+   "claim": "压力室用金锭和红石粉压出涡轮扇叶",
+   "type": "pneumaticcraft:pressure_chamber",
+   "output": "pneumaticcraft:turbine_blade",
+   "input_any": [
+    "forge:ingots/gold"
+   ],
+   "quests": [
+    "artisan3_blade"
+   ]
+  },
+  {
+   "claim": "涡轮扇叶和压缩铁锭合成涡轮转子",
+   "type": "minecraft:crafting_shaped",
+   "output": "pneumaticcraft:turbine_rotor",
+   "input_any": [
+    "pneumaticcraft:turbine_blade"
+   ],
+   "quests": [
+    "artisan3_rotor"
+   ]
+  },
+  {
+   "claim": "感应炉用铁和镍炼殷钢锭",
+   "type": "thermal:smelter",
+   "output": "gtceu:invar_ingot",
+   "input_any": [
+    "forge:ingots/nickel"
+   ],
+   "quests": [
+    "artisan3_invar"
+   ]
+  },
+  {
+   "claim": "机器框架的配方要用第二章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "thermal:machine_frame",
+   "input_any": [
+    "everlit:tech_core_ch2"
+   ],
+   "quests": [
+    "artisan3_invar",
+    "ch3_anchors"
+   ]
+  },
+  {
+   "claim": "空气压缩机要用气压管道",
+   "type": "minecraft:crafting_shaped",
+   "output": "pneumaticcraft:air_compressor",
+   "input_any": [
+    "pneumaticcraft:pressure_tube"
+   ],
+   "quests": [
+    "artisan3_chamber"
+   ]
+  },
+  {
+   "claim": "电力高炉把铝粉炼成铝锭，耗电不超过 120",
+   "type": "gtceu:electric_blast_furnace",
+   "output": "gtceu:aluminium_ingot",
+   "input_any": [
+    "forge:dusts/aluminium"
+   ],
+   "max_eut": 120,
+   "quests": [
+    "nexus3_aluminium",
+    "nexus3_ebf"
+   ]
+  },
+  {
+   "claim": "MV 机器外壳的工作台配方要用第二章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:mv_machine_hull",
+   "input_any": [
+    "everlit:tech_core_ch2"
+   ],
+   "quests": [
+    "nexus3_hull",
+    "ch3_anchors"
+   ]
+  },
+  {
+   "claim": "八块铝板加扳手合成 MV 机械方块",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:mv_machine_casing",
+   "input_any": [
+    "forge:plates/aluminium"
+   ],
+   "quests": [
+    "nexus3_hull"
+   ]
+  },
+  {
+   "claim": "MV 组装机要用 MV 机器外壳和机械臂",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:mv_assembler",
+   "input_any": [
+    "gtceu:mv_robot_arm"
+   ],
+   "quests": [
+    "nexus3_assembler"
+   ]
+  },
+  {
+   "claim": "优质电子电路由基础电子电路、酚醛树脂印刷电路基板、二极管合成",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:good_electronic_circuit",
+   "input_any": [
+    "gtceu:phenolic_printed_circuit_board"
+   ],
+   "quests": [
+    "nexus3_circuit"
+   ]
+  },
+  {
+   "claim": "压印器的配方要用第二章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "ae2:inscriber",
+   "input_any": [
+    "everlit:tech_core_ch2"
+   ],
+   "quests": [
+    "nexus3_inscriber",
+    "ch3_anchors"
+   ]
+  },
+  {
+   "claim": "压印器用逻辑压印模板和金锭压出逻辑电路板",
+   "type": "ae2:inscriber",
+   "output": "ae2:printed_logic_processor",
+   "input_any": [
+    "forge:ingots/gold"
+   ],
+   "quests": [
+    "nexus3_processor"
+   ]
+  },
+  {
+   "claim": "压印器用硅压印模板和硅压出硅板",
+   "type": "ae2:inscriber",
+   "output": "ae2:printed_silicon",
+   "input_any": [
+    "forge:silicon"
+   ],
+   "quests": [
+    "nexus3_processor"
+   ]
+  },
+  {
+   "claim": "压印器把逻辑电路板、红石粉、硅板压成逻辑处理器",
+   "type": "ae2:inscriber",
+   "output": "ae2:logic_processor",
+   "input_any": [
+    "ae2:printed_silicon"
+   ],
+   "quests": [
+    "nexus3_processor"
+   ]
+  },
+  {
+   "claim": "压印器用铁块复制逻辑压印模板",
+   "type": "ae2:inscriber",
+   "output": "ae2:logic_processor_press",
+   "input_any": [
+    "forge:storage_blocks/iron",
+    "minecraft:iron_block"
+   ],
+   "quests": [
+    "nexus3_inscriber"
+   ]
+  },
+  {
+   "claim": "原始合金炉用无限粉、熔炉、深板岩合成",
+   "type": "minecraft:crafting_shaped",
+   "output": "enderio:primitive_alloy_smelter",
+   "input_any": [
+    "forge:dusts/grains_of_infinity"
+   ],
+   "quests": [
+    "nexus3_alloy"
+   ]
+  },
+  {
+   "claim": "合金炉用铁锭、煤粉、黑曜石炼玄钢锭",
+   "type": "enderio:alloy_smelting",
+   "output": "enderio:dark_steel_ingot",
+   "input_any": [
+    "forge:obsidian"
+   ],
+   "quests": [
+    "nexus3_alloy"
+   ]
+  },
+  {
+   "claim": "虚空框架的配方要用第二章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "enderio:void_chassis",
+   "input_any": [
+    "everlit:tech_core_ch2"
+   ],
+   "quests": [
+    "nexus3_alloy",
+    "ch3_anchors"
+   ]
+  },
+  {
+   "claim": "合金炉要用虚空框架和玄钢锭",
+   "type": "minecraft:crafting_shaped",
+   "output": "enderio:alloy_smelter",
+   "input_any": [
+    "enderio:void_chassis"
+   ],
+   "quests": [
+    "nexus3_alloy"
+   ]
+  },
+  {
+   "claim": "合金炉用铜合金锭、铁锭、红石粉炼导电合金锭",
+   "type": "enderio:alloy_smelting",
+   "output": "enderio:conductive_alloy_ingot",
+   "input_any": [
+    "forge:ingots/copper_alloy"
+   ],
+   "quests": [
+    "nexus3_alloy"
+   ]
+  },
+  {
+   "claim": "合金炉用铜锭和硅炼铜合金锭",
+   "type": "enderio:alloy_smelting",
+   "output": "enderio:copper_alloy_ingot",
+   "input_any": [
+    "forge:silicon"
+   ],
+   "quests": [
+    "nexus3_alloy"
+   ]
+  },
+  {
+   "claim": "血之祭坛的配方要用第二章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "bloodmagic:altar",
+   "input_any": [
+    "everlit:tech_core_ch2"
+   ],
+   "quests": [
+    "arcane3_altar",
+    "ch3_anchors"
+   ]
+  },
+  {
+   "claim": "血之祭坛把钻石变成虚弱气血宝珠",
+   "type": "bloodmagic:altar",
+   "output": "bloodmagic:weakbloodorb",
+   "input_any": [
+    "forge:gems/diamond"
+   ],
+   "quests": [
+    "arcane3_orb"
+   ]
+  },
+  {
+   "claim": "血之祭坛把石头变成空白石板",
+   "type": "bloodmagic:altar",
+   "output": "bloodmagic:blankslate",
+   "input_any": [
+    "forge:stone"
+   ],
+   "quests": [
+    "arcane3_slate"
+   ]
+  },
+  {
+   "claim": "空白符文由空白石板、气血宝珠、石头合成",
+   "type": "minecraft:crafting_shaped",
+   "output": "bloodmagic:blankrune",
+   "input_any": [
+    "bloodmagic:blankslate"
+   ],
+   "quests": [
+    "arcane3_tier2"
+   ]
+  },
+  {
+   "claim": "血之祭坛把红石块变成学徒气血宝珠",
+   "type": "bloodmagic:altar",
+   "output": "bloodmagic:apprenticebloodorb",
+   "input_any": [
+    "forge:storage_blocks/redstone"
+   ],
+   "quests": [
+    "arcane3_tier2"
+   ]
+  },
+  {
+   "claim": "血之祭坛把空白石板变成强化石板",
+   "type": "bloodmagic:altar",
+   "output": "bloodmagic:reinforcedslate",
+   "input_any": [
+    "bloodmagic:blankslate"
+   ],
+   "quests": [
+    "arcane3_reinforced"
+   ]
+  },
+  {
+   "claim": "灵火把安山岩变成异界石",
+   "type": "occultism:spirit_fire",
+   "output": "occultism:otherstone",
+   "input_any": [
+    "minecraft:andesite"
+   ],
+   "quests": [
+    "arcane3_otherstone"
+   ]
+  },
+  {
+   "claim": "黄金献祭之碗的配方要用第二章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "occultism:golden_sacrificial_bowl",
+   "input_any": [
+    "everlit:tech_core_ch2"
+   ],
+   "quests": [
+    "arcane3_bowl",
+    "ch3_anchors"
+   ]
+  },
+  {
+   "claim": "狱火熔炉的配方要用第二章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "bloodmagic:soulforge",
+   "input_any": [
+    "everlit:tech_core_ch2"
+   ],
+   "quests": [
+    "arcane3_forge",
+    "ch3_anchors"
+   ]
+  },
+  {
+   "claim": "活根、粗铁、金粒合成粗铁木",
+   "type": "minecraft:crafting_shapeless",
+   "output": "twilightforest:raw_ironwood",
+   "input_any": [
+    "twilightforest:liveroot"
+   ],
+   "quests": [
+    "expedition3_ironwood"
+   ]
+  },
+  {
+   "claim": "熔炉把粗铁木烧成铁木锭",
+   "type": "minecraft:smelting",
+   "output": "twilightforest:ironwood_ingot",
+   "input_any": [
+    "twilightforest:raw_ironwood"
+   ],
+   "quests": [
+    "expedition3_ironwood"
+   ]
+  },
+  {
+   "claim": "简陋机器框架的配方要用第三章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "industrialforegoing:machine_frame_pity",
+   "input_any": [
+    "everlit:tech_core_ch3"
+   ],
+   "quests": [
+    "artisan4_frame",
+    "ch4_anchors"
+   ]
+  },
+  {
+   "claim": "液体提取机要用简陋机器框架",
+   "type": "minecraft:crafting_shaped",
+   "output": "industrialforegoing:fluid_extractor",
+   "input_any": [
+    "industrialforegoing:machine_frame/pity"
+   ],
+   "quests": [
+    "artisan4_extractor"
+   ]
+  },
+  {
+   "claim": "胶乳加工机要用简陋机器框架",
+   "type": "minecraft:crafting_shaped",
+   "output": "industrialforegoing:latex_processing_unit",
+   "input_any": [
+    "industrialforegoing:machine_frame/pity"
+   ],
+   "quests": [
+    "artisan4_latex"
+   ]
+  },
+  {
+   "claim": "九个小块干橡胶合成一个干橡胶",
+   "type": "minecraft:crafting_shapeless",
+   "output": "industrialforegoing:dryrubber",
+   "input_any": [
+    "industrialforegoing:tinydryrubber"
+   ],
+   "quests": [
+    "artisan4_latex"
+   ]
+  },
+  {
+   "claim": "熔炉把干橡胶烧成塑料片",
+   "type": "minecraft:smelting",
+   "output": "industrialforegoing:plastic",
+   "input_any": [
+    "industrialforegoing:dryrubber"
+   ],
+   "quests": [
+    "artisan4_plastic"
+   ]
+  },
+  {
+   "claim": "溶解成型机要用简陋机器框架、塑料、钻石齿轮",
+   "type": "minecraft:crafting_shaped",
+   "output": "industrialforegoing:dissolution_chamber",
+   "input_any": [
+    "forge:gears/diamond"
+   ],
+   "quests": [
+    "artisan4_chamber"
+   ]
+  },
+  {
+   "claim": "电力高炉把不锈钢粉炼成不锈钢锭，耗电不超过 480",
+   "type": "gtceu:electric_blast_furnace",
+   "output": "gtceu:stainless_steel_ingot",
+   "input_any": [
+    "forge:dusts/stainless_steel"
+   ],
+   "max_eut": 480,
+   "quests": [
+    "nexus4_stainless"
+   ]
+  },
+  {
+   "claim": "HV 机器外壳的工作台配方要用第三章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:hv_machine_hull",
+   "input_any": [
+    "everlit:tech_core_ch3"
+   ],
+   "quests": [
+    "nexus4_hull",
+    "ch4_anchors"
+   ]
+  },
+  {
+   "claim": "EV 机器外壳的工作台配方要用第三章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:ev_machine_hull",
+   "input_any": [
+    "everlit:tech_core_ch3"
+   ],
+   "quests": [
+    "nexus4_hull",
+    "ch4_anchors"
+   ]
+  },
+  {
+   "claim": "八块不锈钢板加扳手合成 HV 机械方块",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:hv_machine_casing",
+   "input_any": [
+    "forge:plates/stainless_steel"
+   ],
+   "quests": [
+    "nexus4_hull"
+   ]
+  },
+  {
+   "claim": "进阶组装机 II 要用 HV 机器外壳和机械臂",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:hv_assembler",
+   "input_any": [
+    "gtceu:hv_robot_arm"
+   ],
+   "quests": [
+    "nexus4_assembler"
+   ]
+  },
+  {
+   "claim": "电路组装机用优质集成电路、IC 芯片、RAM 芯片做进阶集成电路",
+   "type": "gtceu:circuit_assembler",
+   "output": "gtceu:advanced_integrated_circuit",
+   "input_any": [
+    "gtceu:ram_chip"
+   ],
+   "quests": [
+    "nexus4_circuit"
+   ]
+  },
+  {
+   "claim": "钢质机壳的配方要用第三章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "mekanism:steel_casing",
+   "input_any": [
+    "everlit:tech_core_ch3"
+   ],
+   "quests": [
+    "nexus4_casing",
+    "ch4_anchors"
+   ]
+  },
+  {
+   "claim": "冶金灌注机由熔炉、铁锭、红石粉、锇锭合成",
+   "type": "minecraft:crafting_shaped",
+   "output": "mekanism:metallurgic_infuser",
+   "input_any": [
+    "forge:ingots/osmium"
+   ],
+   "quests": [
+    "nexus4_infuser"
+   ]
+  },
+  {
+   "claim": "富集仓把红石粉变成富集红石",
+   "type": "mekanism:enriching",
+   "output": "mekanism:enriched_redstone",
+   "input_any": [
+    "forge:dusts/redstone"
+   ],
+   "quests": [
+    "nexus4_infuser"
+   ]
+  },
+  {
+   "claim": "富集仓要用钢质机壳",
+   "type": "minecraft:crafting_shaped",
+   "output": "mekanism:enrichment_chamber",
+   "input_any": [
+    "mekanism:steel_casing"
+   ],
+   "quests": [
+    "nexus4_infuser"
+   ]
+  },
+  {
+   "claim": "冶金灌注机用铁锭和红石灌注物做灌注合金",
+   "type": "mekanism:metallurgic_infusing",
+   "output": "mekanism:alloy_infused",
+   "input_any": [
+    "forge:ingots/iron"
+   ],
+   "quests": [
+    "nexus4_alloy"
+   ]
+  },
+  {
+   "claim": "冶金灌注机用锇锭和红石灌注物做基础控制电路",
+   "type": "mekanism:metallurgic_infusing",
+   "output": "mekanism:basic_control_circuit",
+   "input_any": [
+    "forge:ingots/osmium"
+   ],
+   "quests": [
+    "nexus4_control"
+   ]
+  },
+  {
+   "claim": "灌注合金和基础控制电路合成高级控制电路",
+   "type": "minecraft:crafting_shaped",
+   "output": "mekanism:advanced_control_circuit",
+   "input_any": [
+    "mekanism:alloys/infused"
+   ],
+   "quests": [
+    "nexus4_control"
+   ]
+  },
+  {
+   "claim": "分子装配室的配方要用第三章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "ae2:molecular_assembler",
+   "input_any": [
+    "everlit:tech_core_ch3"
+   ],
+   "quests": [
+    "nexus4_done",
+    "ch4_anchors"
+   ]
+  },
+  {
+   "claim": "合成单元的配方要用第三章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "ae2:crafting_unit",
+   "input_any": [
+    "everlit:tech_core_ch3"
+   ],
+   "quests": [
+    "nexus4_done",
+    "ch4_anchors"
+   ]
+  },
+  {
+   "claim": "三级血之祭坛把金块变成魔术师气血宝珠",
+   "type": "bloodmagic:altar",
+   "output": "bloodmagic:magicianbloodorb",
+   "input_any": [
+    "forge:storage_blocks/gold"
+   ],
+   "quests": [
+    "arcane4_tier3"
+   ]
+  },
+  {
+   "claim": "三级血之祭坛把强化石板变成灌输石板",
+   "type": "bloodmagic:altar",
+   "output": "bloodmagic:infusedslate",
+   "input_any": [
+    "bloodmagic:reinforcedslate"
+   ],
+   "quests": [
+    "arcane4_imbued"
+   ]
+  },
+  {
+   "claim": "精灵门用两个魔力钢锭换一个源质钢锭",
+   "type": "botania:elven_trade",
+   "output": "botania:elementium_ingot",
+   "input_any": [
+    "botania:manasteel_ingots"
+   ],
+   "quests": [
+    "arcane4_elementium"
+   ]
+  },
+  {
+   "claim": "炼金反应室的配方要用第三章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "bloodmagic:alchemicalreactionchamber",
+   "input_any": [
+    "everlit:tech_core_ch3"
+   ],
+   "quests": [
+    "arcane4_arc",
+    "ch4_anchors"
+   ]
+  },
+  {
+   "claim": "泰拉凝聚板的配方要用第三章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "botania:terra_plate",
+   "input_any": [
+    "everlit:tech_core_ch3"
+   ],
+   "quests": [
+    "arcane4_terra",
+    "ch4_anchors"
+   ]
+  },
+  {
+   "claim": "泰拉凝聚板用魔力钢锭、魔力珍珠、魔力钻石做泰拉钢锭",
+   "type": "botania:terra_plate",
+   "output": "botania:terrasteel_ingot",
+   "input_any": [
+    "botania:mana_pearl"
+   ],
+   "quests": [
+    "arcane4_terra"
+   ]
+  },
+  {
+   "claim": "金锭、铁锭、钻石合成深园催化石",
+   "type": "minecraft:crafting_shaped",
+   "output": "undergarden:catalyst",
+   "input_any": [
+    "forge:gems/diamond",
+    "minecraft:diamond"
+   ],
+   "quests": [
+    "ch4_undergarden"
+   ]
+  },
+  {
+   "claim": "熔炉把粗扼塞烧成扼塞锭",
+   "type": "minecraft:smelting",
+   "output": "undergarden:cloggrum_ingot",
+   "input_any": [
+    "undergarden:raw_cloggrum"
+   ],
+   "quests": [
+    "expedition4_cloggrum",
+    "ch4_undergarden"
+   ]
+  }
+ ],
+ "trace_only": [
+  "gtceu:bronze_ingot",
+  "gtceu:bronze_dust",
+  "gtceu:lp_steam_solid_boiler",
+  "gtceu:lp_steam_forge_hammer",
+  "gtceu:lp_steam_alloy_smelter",
+  "create:water_wheel",
+  "create:millstone",
+  "create:mechanical_press",
+  "create:basin",
+  "create:mechanical_mixer",
+  "create:shaft",
+  "botania:mana_pool",
+  "botania:endoflame",
+  "botania:mana_spreader",
+  "botania:twig_wand",
+  "ars_nouveau:source_jar",
+  "ars_nouveau:imbuement_chamber",
+  "farmersdelight:cooking_pot",
+  "farmersdelight:cutting_board",
+  "farmersdelight:flint_knife",
+  "sophisticatedbackpacks:backpack",
+  "waystones:waystone",
+  "naturescompass:naturescompass",
+  "explorerscompass:explorerscompass",
+  "farmersdelight:pasta_with_meatballs",
+  "farmersdelight:ratatouille",
+  "farmersdelight:steak_and_potatoes",
+  "farmersdelight:grilled_salmon",
+  "gtceu:lv_electric_motor",
+  "gtceu:resistor",
+  "gtceu:resin_printed_circuit_board",
+  "gtceu:glass_tube",
+  "minecraft:magma_cream",
+  "ars_nouveau:arcane_pedestal",
+  "farmersdelight:roasted_mutton_chops",
+  "farmersdelight:mushroom_rice",
+  "farmersdelight:vegetable_noodles",
+  "farmersdelight:bacon_and_eggs",
+  "pneumaticcraft:pressure_chamber_wall",
+  "pneumaticcraft:pressure_chamber_valve",
+  "pneumaticcraft:pressure_chamber_interface",
+  "gtceu:electric_blast_furnace",
+  "gtceu:cupronickel_coil_block",
+  "gtceu:phenolic_printed_circuit_board",
+  "gtceu:diode",
+  "bloodmagic:sacrificialdagger",
+  "bloodmagic:daggerofsacrifice",
+  "ae2:meteorite_compass",
+  "aether:holystone_bricks",
+  "aether:quicksoil_glass",
+  "twilightforest:twilight_oak_planks",
+  "ae2:quartz_glass",
+  "farmersdelight:pumpkin_soup",
+  "farmersdelight:noodle_soup",
+  "farmersdelight:chicken_soup",
+  "farmersdelight:baked_cod_stew",
+  "botania:alfheim_portal",
+  "undergarden:depthrock_bricks",
+  "deeperdarker:sculk_stone_bricks",
+  "undergarden:smogstem_planks",
+  "ae2:quartz_vibrant_glass",
+  "gtceu:kanthal_single_wire",
+  "gtceu:stainless_steel_plate"
+ ],
+ "drops": [
+  {
+   "claim": "僵尸掉腐肉",
+   "entity": "minecraft:zombie",
+   "item": "minecraft:rotten_flesh",
+   "quests": [
+    "expedition_drops"
+   ]
+  },
+  {
+   "claim": "骷髅掉骨头",
+   "entity": "minecraft:skeleton",
+   "item": "minecraft:bone",
+   "quests": [
+    "expedition_drops",
+    "expedition2_drops"
+   ]
+  },
+  {
+   "claim": "蜘蛛掉蜘蛛眼",
+   "entity": "minecraft:spider",
+   "item": "minecraft:spider_eye",
+   "quests": [
+    "expedition_drops"
+   ]
+  },
+  {
+   "claim": "苦力怕掉火药",
+   "entity": "minecraft:creeper",
+   "item": "minecraft:gunpowder",
+   "quests": [
+    "expedition_drops"
+   ]
+  },
+  {
+   "claim": "烈焰人掉烈焰棒",
+   "entity": "minecraft:blaze",
+   "item": "minecraft:blaze_rod",
+   "quests": [
+    "expedition2_drops",
+    "ch2_nether"
+   ]
+  },
+  {
+   "claim": "岩浆怪掉岩浆膏",
+   "entity": "minecraft:magma_cube",
+   "item": "minecraft:magma_cream",
+   "quests": [
+    "expedition2_drops"
+   ]
+  },
+  {
+   "claim": "凋灵骷髅掉骨头",
+   "entity": "minecraft:wither_skeleton",
+   "item": "minecraft:bone",
+   "quests": [
+    "expedition2_drops"
+   ]
+  },
+  {
+   "claim": "凋灵骷髅掉头颅",
+   "entity": "minecraft:wither_skeleton",
+   "item": "minecraft:wither_skeleton_skull",
+   "quests": [
+    "ch2_hunt_wither"
+   ]
+  },
+  {
+   "claim": "渡鸦掉渡鸦羽毛",
+   "entity": "twilightforest:raven",
+   "item": "twilightforest:raven_feather",
+   "quests": [
+    "expedition3_twilight"
+   ]
+  },
+  {
+   "claim": "骷髅德鲁伊掉火炬浆果",
+   "entity": "twilightforest:skeleton_druid",
+   "item": "twilightforest:torchberries",
+   "quests": [
+    "expedition3_twilight"
+   ]
+  },
+  {
+   "claim": "天蓝史维特掉史维特球",
+   "entity": "aether:blue_swet",
+   "item": "aether:swet_ball",
+   "quests": [
+    "expedition3_aether"
+   ]
+  },
+  {
+   "claim": "箭毒花掉箭毒花瓣",
+   "entity": "aether:aechor_plant",
+   "item": "aether:aechor_petal",
+   "quests": [
+    "expedition3_aether"
+   ]
+  },
+  {
+   "claim": "金琥珀原木掉金琥珀",
+   "block": "aether:golden_oak_log",
+   "item": "aether:golden_amber",
+   "quests": [
+    "ch3_wick"
+   ]
+  },
+  {
+   "claim": "活根方块掉活根",
+   "block": "twilightforest:liveroot_block",
+   "item": "twilightforest:liveroot",
+   "quests": [
+    "ch3_twilight",
+    "expedition3_ironwood"
+   ]
+  },
+  {
+   "claim": "神能晶矿掉神能晶片",
+   "block": "aether:ambrosium_ore",
+   "item": "aether:ambrosium_shard",
+   "quests": [
+    "ch3_aether"
+   ]
+  },
+  {
+   "claim": "紫晶矿石掉紫晶石",
+   "block": "aether:zanite_ore",
+   "item": "aether:zanite_gemstone",
+   "quests": [
+    "ch3_lens"
+   ]
+  },
+  {
+   "claim": "神秘方块掉压印模板",
+   "block": "ae2:mysterious_cube",
+   "item": "ae2:logic_processor_press",
+   "via_tag": "ae2:inscriber_presses",
+   "quests": [
+    "nexus3_inscriber"
+   ]
+  },
+  {
+   "claim": "女武神掉胜利奖牌",
+   "entity": "aether:valkyrie",
+   "item": "aether:victory_medal",
+   "quests": [
+    "ch3_hunt_valkyrie_queen"
+   ]
+  },
+  {
+   "claim": "滑行魔石掉青铜钥匙",
+   "entity": "aether:slider",
+   "item": "aether:bronze_dungeon_key",
+   "quests": [
+    "expedition3_slider"
+   ]
+  },
+  {
+   "claim": "腐衰行者掉御腐破片",
+   "entity": "undergarden:rotwalker",
+   "item": "undergarden:utheric_shard",
+   "quests": [
+    "expedition4_undergarden"
+   ]
+  },
+  {
+   "claim": "粗野兽掉粗野兽牙",
+   "entity": "undergarden:brute",
+   "item": "undergarden:brute_tusk",
+   "quests": [
+    "expedition4_undergarden"
+   ]
+  },
+  {
+   "claim": "碎裂者掉幽匿骨头",
+   "entity": "deeperdarker:shattered",
+   "item": "deeperdarker:sculk_bone",
+   "quests": [
+    "expedition4_otherside"
+   ]
+  },
+  {
+   "claim": "幽匿水蛭掉灵魂粉尘",
+   "entity": "deeperdarker:sculk_leech",
+   "item": "deeperdarker:soul_dust",
+   "quests": [
+    "expedition4_otherside"
+   ]
+  },
+  {
+   "claim": "腐衰凶兽也掉御腐破片",
+   "entity": "undergarden:rotbeast",
+   "item": "undergarden:utheric_shard",
+   "quests": [
+    "expedition4_undergarden"
+   ]
+  },
+  {
+   "claim": "幽匿啃啮兽也掉灵魂粉尘",
+   "entity": "deeperdarker:sculk_snapper",
+   "item": "deeperdarker:soul_dust",
+   "quests": [
+    "expedition4_otherside"
+   ]
+  }
+ ]
+}

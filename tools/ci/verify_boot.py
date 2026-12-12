@@ -1,0 +1,233 @@
+#!/usr/bin/env python3
+"""启动测试之后的核对：源表里声明的东西，游戏里是不是真的有。
+
+用法: python tools/ci/verify_boot.py build/boot
+输出 Markdown 到标准输出；有任何一项不符时退出码为 1。
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import everlit_gen  # noqa: E402
+import everlit_quests  # noqa: E402
+
+NS = everlit_gen.NAMESPACE
+
+
+OUTPUT_KEYS = ("result", "results", "output", "outputs", "itemOutputs")
+
+
+def recipe_eut(recipe_json):
+    """GregTech 配方每刻耗电。读不出来返回 None。"""
+    try:
+        return int(recipe_json["tickInputs"]["eu"][0]["content"])
+    except (KeyError, IndexError, TypeError, ValueError):
+        return None
+
+
+def check_fact(fact, trace_items):
+    """返回 (是否成立, 说明)。"""
+    recipes = trace_items.get(fact["output"], [])
+    same_type = [r for r in recipes if r.get("type") == fact["type"]]
+    if not same_type:
+        seen = sorted({r.get("type", "?") for r in recipes})
+        return False, f"没有 {fact['type']} 类型的配方能做出 {fact['output']}；游戏里做它的配方类型：{seen or '无'}"
+    reasons = []
+    for recipe in same_type:
+        body = json.dumps({k: v for k, v in recipe["json"].items() if k not in OUTPUT_KEYS}, ensure_ascii=False)
+        wanted = fact.get("input_any") or []
+        if wanted and not any(f'"{x}"' in body for x in wanted):
+            reasons.append(f"{recipe['id']} 的原料里没有 {wanted}")
+            continue
+        if fact.get("max_eut") is not None:
+            eut = recipe_eut(recipe["json"])
+            if eut is None:
+                reasons.append(f"{recipe['id']} 读不出耗电")
+                continue
+            if eut > fact["max_eut"]:
+                reasons.append(f"{recipe['id']} 耗电 {eut}，超过 {fact['max_eut']}")
+                continue
+            return True, f"{recipe['id']}，耗电 {eut}"
+        return True, recipe["id"]
+    return False, "；".join(reasons[:3])
+
+
+def load(path: Path):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def main(out_dir: Path) -> int:
+    reg = out_dir / "registry"
+    sheets = ROOT / "design" / "sheets"
+    rows, failed = [], False
+
+    def report(name, ok, detail):
+        nonlocal failed
+        failed = failed or not ok
+        rows.append(f"| {name} | {'通过' if ok else '**不符**'} | {detail} |")
+
+    items = everlit_gen.read_csv(sheets / "items.csv")
+    dumped_items = load(reg / "items.json")
+    dumped_blocks = load(reg / "blocks.json")
+    if dumped_items is None:
+        report("注册表导出", False, "没有 items.json")
+    else:
+        have = set(dumped_items["ids"])
+        missing = [r["id"] for r in items if f"{NS}:{r['id']}" not in have]
+        report("自定义物品已注册", not missing, f"{len(items) - len(missing)}/{len(items)}" + (f"；缺 {missing}" if missing else ""))
+        if dumped_blocks is not None:
+            have_blocks = set(dumped_blocks["ids"])
+            blocks = [r for r in items if r["kind"] == "block"]
+            missing = [r["id"] for r in blocks if f"{NS}:{r['id']}" not in have_blocks]
+            report("自定义方块已注册", not missing, f"{len(blocks) - len(missing)}/{len(blocks)}" + (f"；缺 {missing}" if missing else ""))
+
+    recipes = everlit_gen.read_json(sheets / "recipes.json", [])
+    if recipes:
+        dumped = load(reg / "recipes_everlit.json")
+        if dumped is None:
+            report("配方导出", False, "没有 recipes_everlit.json")
+        else:
+            have = set(dumped["ids"])
+
+            def loaded(rid):
+                # GregTech 的配方编号形如 everlit:<机器>/<编号>
+                return f"{NS}:{rid}" in have or any(i.endswith("/" + rid) for i in have)
+
+            missing = [r["id"] for r in recipes if not loaded(r["id"])]
+            report("自定义配方已加载", not missing, f"{len(recipes) - len(missing)}/{len(recipes)}" + (f"；缺 {missing}" if missing else ""))
+
+    tags = [t for t in everlit_gen.read_csv(sheets / "tags.csv") if t["kind"] == "item"]
+    if tags:
+        dumped = load(reg / "item_tags_everlit.json")
+        if dumped is None:
+            report("标签导出", False, "没有 item_tags_everlit.json")
+        else:
+            bad = []
+            for t in tags:
+                want = {m.strip() for m in t["members"].split(";") if m.strip() and not m.strip().startswith("#")}
+                got = set(dumped.get(t["tag"], []))
+                if not want.issubset(got):
+                    bad.append(f"{t['tag']} 缺 {sorted(want - got)}")
+            report("物品标签成员齐全", not bad, f"{len(tags) - len(bad)}/{len(tags)}" + (f"；{'；'.join(bad)}" if bad else ""))
+
+    selftest = load(reg / "selftest.json")
+    if selftest is None:
+        report("脚本自测", False, "没有 selftest.json")
+    else:
+        results = selftest.get("results", [])
+        bad = [f"{r['name']}（{r['detail']}）" for r in results if not r.get("ok")]
+        finished = bool(selftest.get("finished"))
+        if not finished:
+            bad.append("自测没有跑到最后一步")
+        report("脚本自测", bool(results) and not bad, f"{len(results) - len([r for r in results if not r.get('ok')])}/{len(results)}" + (f"；未通过：{'；'.join(bad)}" if bad else ""))
+
+    second = load(reg / "selftest_second.json")
+    if second is None:
+        report("重启后自测", False, "没有 selftest_second.json")
+    else:
+        results = second.get("results", [])
+        bad = [f"{r['name']}（{r['detail']}）" for r in results if not r.get("ok")]
+        if not second.get("finished"):
+            bad.append("没有跑到最后一步")
+        report("重启后自测", bool(results) and not bad, f"{len(results) - len([r for r in results if not r.get('ok')])}/{len(results)}" + (f"；未通过：{'；'.join(bad)}" if bad else ""))
+
+    sheet = everlit_quests.load(ROOT)
+    extra_sections = []
+    if sheet:
+        tag_dump = load(reg / "item_tags_everlit.json") or {}
+        empty = [t for t in everlit_quests.tags_used(sheet) if not tag_dump.get(t)]
+        report("任务书用到的标签都有成员", not empty, f"{len(everlit_quests.tags_used(sheet)) - len(empty)}/{len(everlit_quests.tags_used(sheet))}" + (f"；空的：{empty}" if empty else ""))
+        trace = load(reg / "recipes_trace.json")
+        if trace is None:
+            report("任务书文字核对", False, "没有 recipes_trace.json")
+        else:
+            trace_items = trace.get("items", {})
+            lines = ["## 任务书文字核对", "", f"导出脚本看了 {trace.get('seen', '?')} 条配方（其中脚本新加的 {trace.get('added', '?')} 条），读不了 {trace.get('unreadable', '?')} 条。", "",
+                     "| 任务书里的说法 | 结果 | 依据 |", "| --- | --- | --- |"]
+            bad = 0
+            for fact in sheet.get("facts", []):
+                ok, detail = check_fact(fact, trace_items)
+                bad += 0 if ok else 1
+                lines.append(f"| {fact['claim']} | {'成立' if ok else '**不成立**'} | {detail} |")
+            facts = sheet.get("facts", [])
+            report("任务书写到的做法与游戏一致", bad == 0, f"{len(facts) - bad}/{len(facts)}，明细见下")
+            no_recipe = [i for i in sheet.get("trace_only", []) if not trace_items.get(i)]
+            report("任务要求持有的物品都有配方", not no_recipe, f"{len(sheet.get('trace_only', [])) - len(no_recipe)}/{len(sheet.get('trace_only', []))}" + (f"；没找到配方：{no_recipe}" if no_recipe else ""))
+            extra_sections.append("\n".join(lines))
+            # 配方归位：锚点件只能用本包改过的配方做。别的模组要是还留着一条能做出它的配方，门槛就是漏的。
+            homing = ROOT / "design" / "sheets" / "homing.csv"
+            if homing.exists():
+                anchors = [row["item"] for row in everlit_gen.read_csv(homing) if row["category"] == "锚点件"]
+                leaks, unmade = [], []
+                for item in anchors:
+                    producers = [r["id"] for r in trace_items.get(item, [])]
+                    leaks += [f"{item} ← {rid}" for rid in producers if not rid.startswith("everlit:")]
+                    if not any(rid.startswith("everlit:") for rid in producers):
+                        unmade.append(item)
+                report("锚点件没有绕过门槛的配方", not leaks, f"{len(anchors)} 个锚点件" + (f"；漏网的配方：{leaks}" if leaks else ""))
+                report("锚点件都还做得出来", not unmade, f"{len(anchors) - len(unmade)}/{len(anchors)}" + (f"；没有配方了：{unmade}" if unmade else ""))
+        drops = sheet.get("drops", [])
+        if drops:
+            tables = load(reg / "loot_tables.json")
+            if tables is None:
+                report("任务书写到的掉落与游戏一致", False, "没有 loot_tables.json")
+            else:
+                lines = ["## 任务书写到的掉落核对", "", "依据是数据包里的掉落表。", "", "| 任务书里的说法 | 结果 | 依据 |", "| --- | --- | --- |"]
+                bad = 0
+                for drop in drops:
+                    entry = tables.get(drop["entity"] if drop.get("entity") else "block:" + drop["block"], {})
+                    if "json" not in entry:
+                        ok, detail = False, entry.get("error", "没有导出它的掉落表")
+                    elif drop.get("via_tag"):
+                        # 掉落表里写的是标签：标签要在表里，物品要在标签里
+                        in_table = f'"{drop["via_tag"]}"' in entry["json"]
+                        in_tag = drop["item"] in (tag_dump.get(drop["via_tag"]) or [])
+                        ok = in_table and in_tag
+                        detail = entry["table"] + f"，经标签 {drop['via_tag']}" + ("" if in_table else "：表里没有这个标签") + ("" if in_tag else f"：标签里没有 {drop['item']}")
+                    else:
+                        ok = f'"{drop["item"]}"' in entry["json"]
+                        detail = entry["table"] + ("" if ok else f"：表里没有 {drop['item']}")
+                    bad += 0 if ok else 1
+                    lines.append(f"| {drop['claim']} | {'成立' if ok else '**不成立**'} | {detail} |")
+                report("任务书写到的掉落与游戏一致", bad == 0, f"{len(drops) - bad}/{len(drops)}，明细见下")
+                extra_sections.append("\n".join(lines))
+        log = out_dir / "latest.log"
+        if log.exists():
+            import re
+            m = re.search(r"Loaded (\d+) chapter groups, (\d+) chapters, (\d+) quests", log.read_text(encoding="utf-8", errors="replace"))
+            want = everlit_quests.counts(sheet)
+            if m:
+                got = (int(m.group(2)), int(m.group(3)))
+                report("FTB Quests 读到了任务书", got == (want["chapters"], want["quests"]), f"日志：{got[0]} 章、{got[1]} 个任务；源表：{want['chapters']} 章、{want['quests']} 个任务")
+            else:
+                report("FTB Quests 读到了任务书", False, "日志里没有 FTB Quests 的加载记录")
+    names = load(out_dir / "names_zh.json")
+    if names:
+        lines = ["## 任务书用到的物品在游戏里的中文名", "", "写任务文字时以这里为准。没有现成名字的（多为 GregTech 拼出来的名字）要人工对照。", "",
+                 "| 物品 | 中文名 |", "| --- | --- |"]
+        lines += [f"| `{k}` | {v or '（语言文件里没有现成条目）'} |" for k, v in sorted(names.items())]
+        extra_sections.append("\n".join(lines))
+    structures = load(reg / "structures.json")
+    if structures:
+        wanted = sorted({row["structure"] for row in everlit_gen.read_csv(ROOT / "design" / "sheets" / "loot.csv") if row.get("structure")})
+        absent = [s for s in wanted if s not in structures["ids"]]
+        report("首领住的结构都在游戏里", not absent, f"共 {structures['count']} 种结构；要用的 {len(wanted)} 种" + (f"；没有：{absent}" if absent else ""))
+
+    counts = load(reg / "recipe_counts.json")
+    if counts:
+        rows.append(f"| 游戏内配方总数 | 记录 | {counts['total']} |")
+
+    print("## 启动后核对\n")
+    print("| 项目 | 结果 | 说明 |")
+    print("| --- | --- | --- |")
+    print("\n".join(rows) if rows else "| （没有要核对的内容） | 通过 | |")
+    for section in extra_sections:
+        print()
+        print(section)
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(Path(sys.argv[1] if len(sys.argv) > 1 else "build/boot")))

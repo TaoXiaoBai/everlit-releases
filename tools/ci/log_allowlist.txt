@@ -1,0 +1,25 @@
+# 服务端总日志里允许出现的 ERROR 行。每行一个正则，井号开头的是说明。
+# 不在这里的 ERROR 行会让启动测试不通过。加一条之前先弄清它是什么。
+
+# KubeJS 的脚本引擎在扫描 GregTech 及其前置库的类时碰到了只在客户端存在的类，Forge 在服务端拦下并记一条。
+# 后果：服务端脚本里用不了 GregTech 的这几个类（GTItems、GTMaterialBlocks 等）。不影响游戏本身。
+RuntimeDistCleaner/DISTXFORM\]: Attempted to load class (net/minecraft/client|com/lowdragmc/lowdraglib/client)/
+
+# 世界生成的结构里，画和物品展示框落在了不合法的位置。原版也会出现，只是那一个装饰物不生成。
+HangingEntity/\]: Hanging entity at invalid position
+
+# 某个模组自带的进度引用了一个没装的模组 sob 的物品。只是那一条进度不加载。
+ServerAdvancementManager/\]: Parsing error loading custom advancement sob:
+
+# ChoiceTheorem's Overhauled Village 带了两个给 Wares 模组用的兼容标签。没装 Wares，这两个标签引用的物品不存在，载入失败。
+# 只是这两个标签是空的，村庄本身不受影响。
+TagLoader/\]: Couldn't load tag ctov:wares/
+
+# PneumaticCraft 的燃料表是按配方存的，要有世界才读得到。这几行出现在 GregTech 载入数据的那几秒里，那时世界还没建好。
+# 是谁在问、为什么问，日志里没有写。推测是 GregTech 在给各种可燃物生成锅炉配方时问到了 PneumaticCraft 的燃料桶。
+# 后果：那一次查询拿到的是空表。进世界以后 PneumaticCraft 自己的机器不受影响；GregTech 的锅炉烧不烧得了这些燃料，没有实测。
+pneumaticcraft/\]: detected someone trying to get recipes for PneumaticCraftRecipeType\[pneumaticcraft:fuel_quality\] with no world available
+
+# Industrial Foregoing 自带的一条“解锁配方”的进度把标签 forge:plastic 当成物品编号写了。是它自己的数据写错了。
+# 后果：只是这一条进度不加载，配方书里那一条不会自动解锁。配方本身不受影响。
+ServerAdvancementManager/\]: Parsing error loading custom advancement industrialforegoing:recipes/misc/simulated_hydroponic_bed

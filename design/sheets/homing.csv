@@ -1,0 +1,46 @@
+item,mod,chapter,category,magic,note
+gtceu:lv_machine_hull,GregTech,2,锚点件,,每台 LV 机器都要一个
+create:brass_casing,机械动力,2,锚点件,,黄铜阶段的机器大多要它；一个核心出两个
+immersiveengineering:light_engineering,沉浸工程,2,锚点件,,多方块机器的结构件；一个核心出四个
+immersiveengineering:heavy_engineering,沉浸工程,2,锚点件,,多方块机器的结构件；一个核心出四个
+immersiveengineering:rs_engineering,沉浸工程,2,锚点件,,多方块机器的结构件；一个核心出四个
+botania:runic_altar,植物魔法,2,锚点件,是,只做一次的设备，按 H-03 直接加在它自己身上
+ars_nouveau:enchanting_apparatus,新生魔艺,2,锚点件,是,同上
+ars_nouveau:scribes_table,新生魔艺,2,锚点件,是,同上
+irons_spellbooks:inscription_table,铁魔法,2,锚点件,是,同上
+irons_spellbooks:scroll_forge,铁魔法,2,锚点件,是,同上
+irons_spellbooks:arcane_anvil,铁魔法,2,锚点件,是,同上
+irons_spellbooks:alchemist_cauldron,铁魔法,2,锚点件,是,同上
+gtceu:lv_assembler,GregTech,2,机器,,靠 LV 机器外壳带门槛
+gtceu:lv_steam_turbine,GregTech,2,机器,,靠 LV 机器外壳带门槛
+create:mechanical_crafter,机械动力,2,机器,,靠黄铜机壳带门槛
+create:andesite_casing,机械动力,1,不归位,,第一章的东西，不设门槛
+create:copper_casing,机械动力,1,不归位,,第一章的东西，不设门槛
+tconstruct:smeltery_controller,匠魂,1,不归位,,第一章的东西，不设门槛
+gtceu:mv_machine_hull,GregTech,3,锚点件,,每台 MV 机器都要一个
+thermal:machine_frame,Thermal,3,锚点件,,Thermal 的每台机器都要一个
+enderio:void_chassis,Ender IO,3,锚点件,,Ender IO 的每台机器都要一个
+pneumaticcraft:pressure_tube,PneumaticCraft,3,锚点件,,气压机器大多要它，也是管道本身；一个核心出八根
+ae2:inscriber,Applied Energistics 2,3,锚点件,,只做一次的设备，按 H-03 直接加在它自己身上
+ae2:controller,Applied Energistics 2,3,锚点件,,同上
+ae2:drive,Applied Energistics 2,3,锚点件,,同上
+bloodmagic:altar,Blood Magic,3,锚点件,是,只做一次的设备
+bloodmagic:soulforge,Blood Magic,3,锚点件,是,同上
+bloodmagic:alchemytable,Blood Magic,3,锚点件,是,同上
+occultism:golden_sacrificial_bowl,Occultism,3,锚点件,是,每个仪式场地要一个
+gtceu:mv_assembler,GregTech,3,机器,,靠 MV 机器外壳带门槛
+enderio:alloy_smelter,Ender IO,3,机器,,靠虚空框架带门槛
+thermal:machine_smelter,Thermal,3,机器,,靠机器框架带门槛
+gtceu:hv_machine_hull,GregTech,4,锚点件,,每台 HV 机器都要一个
+gtceu:ev_machine_hull,GregTech,4,锚点件,,每台 EV 机器都要一个
+mekanism:steel_casing,Mekanism,4,锚点件,,Mekanism 的大多数机器都要一个
+industrialforegoing:machine_frame_pity,Industrial Foregoing,4,锚点件,,它的机器都从这个框架来，更高级的框架也是用它升上去的
+ae2:molecular_assembler,Applied Energistics 2,4,锚点件,,自动合成；只做一次的设备，按 H-03 直接加在它自己身上
+ae2:crafting_unit,Applied Energistics 2,4,锚点件,,自动合成的处理器从它升上去
+bloodmagic:alchemicalreactionchamber,Blood Magic,4,锚点件,是,只做一次的设备
+botania:terra_plate,Botania,4,锚点件,是,只做一次的设备
+gtceu:hv_assembler,GregTech,4,机器,,靠 HV 机器外壳带门槛
+mekanism:enrichment_chamber,Mekanism,4,机器,,靠钢质机壳带门槛
+mekanism:metallurgic_infuser,Mekanism,4,不归位,,它的配方不用钢质机壳，是 Mekanism 的入门机器，不设门槛
+industrialforegoing:dissolution_chamber,Industrial Foregoing,4,机器,,靠简陋机器框架带门槛
+ae2:pattern_provider,Applied Energistics 2,4,不归位,,它有方块和线缆两种形态可以互相转换，不好设门槛；靠分子装配室和合成单元把自动合成拦住

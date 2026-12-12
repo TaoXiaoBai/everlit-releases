@@ -1,0 +1,548 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_harvest"
+	group: "4541C4503DB78235"
+	icon: "farmersdelight:cooking_pot"
+	id: "2FA0E646D816B8A7"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.harvest_intro.text0}"
+				""
+				"{everlit.quest.harvest_intro.text2}"
+				""
+				"{everlit.quest.harvest_intro.text4}"
+			]
+			icon: "farmersdelight:cooking_pot"
+			id: "7207EDB84AFAB88C"
+			optional: true
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "44A2868DF0482446"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.harvest_intro.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7207EDB84AFAB88C"]
+			description: [
+				"{everlit.quest.harvest_tools.text0}"
+				""
+				"{everlit.quest.harvest_tools.text2}"
+			]
+			id: "16B191AA6A405989"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7BEF26094DD92B13"
+					item: "farmersdelight:cooking_pot"
+					type: "item"
+				}
+				{
+					id: "5DA49B7D7E45DF87"
+					item: "farmersdelight:cutting_board"
+					type: "item"
+				}
+				{
+					id: "77EEB991AE189912"
+					item: "farmersdelight:flint_knife"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest_tools.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["16B191AA6A405989"]
+			description: ["{everlit.quest.harvest_beef_stew.text0}"]
+			id: "48C95240FA82E2E8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "22C803AA450A7EC7"
+					item: "farmersdelight:beef_stew"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest_beef_stew.title}"
+			x: 4.0d
+			y: -2.25d
+		}
+		{
+			dependencies: ["16B191AA6A405989"]
+			description: ["{everlit.quest.harvest_vegetable_soup.text0}"]
+			id: "5AB657ECA889C149"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "012EA9B7F47563AF"
+					item: "farmersdelight:vegetable_soup"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest_vegetable_soup.title}"
+			x: 4.0d
+			y: -0.75d
+		}
+		{
+			dependencies: ["16B191AA6A405989"]
+			description: ["{everlit.quest.harvest_fried_rice.text0}"]
+			id: "5475D85E0B509112"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2DD76E9AC2BE0A84"
+					item: "farmersdelight:fried_rice"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest_fried_rice.title}"
+			x: 4.0d
+			y: 0.75d
+		}
+		{
+			dependencies: ["16B191AA6A405989"]
+			description: ["{everlit.quest.harvest_fish_stew.text0}"]
+			id: "5809BD9AC8862005"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4AA751B0E70262D4"
+					item: "farmersdelight:fish_stew"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest_fish_stew.title}"
+			x: 4.0d
+			y: 2.25d
+		}
+		{
+			dependencies: [
+				"48C95240FA82E2E8"
+				"5AB657ECA889C149"
+				"5475D85E0B509112"
+				"5809BD9AC8862005"
+			]
+			description: ["{everlit.quest.harvest_kindling.text0}"]
+			id: "20D4680DFA7BA7F5"
+			optional: true
+			rewards: [
+				{
+					id: "3B0A4CE2F5505A0E"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "6E3815A24EE22675"
+					item: "everlit:kindling_harvest_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest_kindling.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["20D4680DFA7BA7F5"]
+			description: [
+				"{everlit.quest.harvest_fuel.text0}"
+				""
+				"{everlit.quest.harvest_fuel.text2}"
+			]
+			icon: "minecraft:chest"
+			id: "1E88C8CF92A5C925"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "07BF808AEDA4E602"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.harvest_fuel.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.harvest2_intro.text0}"
+				""
+				"{everlit.quest.harvest2_intro.text2}"
+			]
+			icon: "farmersdelight:skillet"
+			id: "614B498327427552"
+			optional: true
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "10E9E09DBE10CF10"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.harvest2_intro.title}"
+			x: 0.0d
+			y: 6.75d
+		}
+		{
+			dependencies: ["614B498327427552"]
+			description: ["{everlit.quest.harvest2_pasta.text0}"]
+			id: "7B3ABDA51AAB8418"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3E48DCC070D4659C"
+					item: "farmersdelight:pasta_with_meatballs"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest2_pasta.title}"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["614B498327427552"]
+			description: ["{everlit.quest.harvest2_ratatouille.text0}"]
+			id: "3343775390EE6D5D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "13B1CC2A52480193"
+					item: "farmersdelight:ratatouille"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest2_ratatouille.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["614B498327427552"]
+			description: ["{everlit.quest.harvest2_steak.text0}"]
+			id: "26E5F8B0B4B8DAD2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "26DB27F795EAF963"
+					item: "farmersdelight:steak_and_potatoes"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest2_steak.title}"
+			x: 2.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["614B498327427552"]
+			description: ["{everlit.quest.harvest2_salmon.text0}"]
+			id: "5FA6B6941DB56DB4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4ACA1A8F26034E96"
+					item: "farmersdelight:grilled_salmon"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest2_salmon.title}"
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: [
+				"7B3ABDA51AAB8418"
+				"3343775390EE6D5D"
+				"26E5F8B0B4B8DAD2"
+				"5FA6B6941DB56DB4"
+			]
+			description: ["{everlit.quest.harvest2_kindling.text0}"]
+			id: "1CD41E492B3958CA"
+			optional: true
+			rewards: [
+				{
+					id: "5DF81D098538859A"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "3BA183B0CFDBD0B8"
+					item: "everlit:kindling_harvest_t2"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest2_kindling.title}"
+			x: 4.0d
+			y: 6.75d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.harvest3_intro.text0}"
+				""
+				"{everlit.quest.harvest3_intro.text2}"
+			]
+			icon: "farmersdelight:cooking_pot"
+			id: "12ECBCA3DFDDFFFD"
+			optional: true
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3E8EFAA44AC2F046"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.harvest3_intro.title}"
+			x: 0.0d
+			y: 12.75d
+		}
+		{
+			dependencies: ["12ECBCA3DFDDFFFD"]
+			description: ["{everlit.quest.harvest3_mutton.text0}"]
+			id: "661045A2D87F7EF1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "011DB902D7EDA815"
+					item: "farmersdelight:roasted_mutton_chops"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest3_mutton.title}"
+			x: 2.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["12ECBCA3DFDDFFFD"]
+			description: ["{everlit.quest.harvest3_rice.text0}"]
+			id: "061676D14A3E70D8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6EFFEE1011BA6EB6"
+					item: "farmersdelight:mushroom_rice"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest3_rice.title}"
+			x: 2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["12ECBCA3DFDDFFFD"]
+			description: ["{everlit.quest.harvest3_noodles.text0}"]
+			id: "578A6C5CD8EAE50F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6D13D0AC05277A36"
+					item: "farmersdelight:vegetable_noodles"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest3_noodles.title}"
+			x: 2.0d
+			y: 13.5d
+		}
+		{
+			dependencies: ["12ECBCA3DFDDFFFD"]
+			description: ["{everlit.quest.harvest3_bacon.text0}"]
+			id: "3C8D7B5055EC0C1D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "78216E9CC125F434"
+					item: "farmersdelight:bacon_and_eggs"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest3_bacon.title}"
+			x: 2.0d
+			y: 15.0d
+		}
+		{
+			dependencies: [
+				"661045A2D87F7EF1"
+				"061676D14A3E70D8"
+				"578A6C5CD8EAE50F"
+				"3C8D7B5055EC0C1D"
+			]
+			description: ["{everlit.quest.harvest3_kindling.text0}"]
+			id: "36F6A254FCF576E3"
+			optional: true
+			rewards: [
+				{
+					id: "227122D363531781"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "5CC652789E13D9D6"
+					item: "everlit:kindling_harvest_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest3_kindling.title}"
+			x: 4.0d
+			y: 12.75d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: [
+				"{everlit.quest.harvest4_intro.text0}"
+				""
+				"{everlit.quest.harvest4_intro.text2}"
+			]
+			icon: "farmersdelight:cooking_pot"
+			id: "3E44C236AC8C3304"
+			optional: true
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "2303A6E34D4194FC"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.harvest4_intro.title}"
+			x: 0.0d
+			y: 18.75d
+		}
+		{
+			dependencies: ["3E44C236AC8C3304"]
+			description: ["{everlit.quest.harvest4_pumpkin.text0}"]
+			id: "61A28B8D913F7FB0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2481BAE079F16157"
+					item: "farmersdelight:pumpkin_soup"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest4_pumpkin.title}"
+			x: 2.0d
+			y: 16.5d
+		}
+		{
+			dependencies: ["3E44C236AC8C3304"]
+			description: ["{everlit.quest.harvest4_noodle.text0}"]
+			id: "4C7889AA046621E6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "48265457B0614265"
+					item: "farmersdelight:noodle_soup"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest4_noodle.title}"
+			x: 2.0d
+			y: 18.0d
+		}
+		{
+			dependencies: ["3E44C236AC8C3304"]
+			description: ["{everlit.quest.harvest4_chicken.text0}"]
+			id: "68D6C99F7A8FBB6B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "74471493D1F21F5C"
+					item: "farmersdelight:chicken_soup"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest4_chicken.title}"
+			x: 2.0d
+			y: 19.5d
+		}
+		{
+			dependencies: ["3E44C236AC8C3304"]
+			description: ["{everlit.quest.harvest4_cod.text0}"]
+			id: "65AE2860BAA5DE48"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "73B33239F232CC47"
+					item: "farmersdelight:baked_cod_stew"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest4_cod.title}"
+			x: 2.0d
+			y: 21.0d
+		}
+		{
+			dependencies: [
+				"61A28B8D913F7FB0"
+				"4C7889AA046621E6"
+				"68D6C99F7A8FBB6B"
+				"65AE2860BAA5DE48"
+			]
+			description: ["{everlit.quest.harvest4_kindling.text0}"]
+			id: "1794625B42F06D02"
+			optional: true
+			rewards: [
+				{
+					id: "53E9DF0F60E2B621"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "4226BDC068825BAD"
+					item: "everlit:kindling_harvest_t4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest4_kindling.title}"
+			x: 4.0d
+			y: 18.75d
+		}
+	]
+	subtitle: ["{everlit.chapter.harvest.sub0}"]
+	title: "{everlit.chapter.harvest.title}"
+}

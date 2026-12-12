@@ -1,0 +1,422 @@
+"""任务书：从 design/sheets/quests.json 生成 FTB Quests 的任务文件，并校验源表。
+
+文件格式照 FTB Quests 2001.4.22 的源码写（Quest.writeData、ItemTask.writeData 等），
+键名、数值后缀（4L、1.5d）与它自己保存出来的文件一致。只用 Python 标准库。
+
+源表字段：
+  book      {title, icon}
+  groups    [{key, title}]
+  chapters  [{key, file, title, icon, group, subtitle[], quests[]}]
+  quest     {key, title, pos[x, y], deps[], text[], tasks[], rewards[], icon, optional, repeatable, shape, size}
+  task      {check: true}                         读完手动勾选
+            {have: 物品或#标签, count, name}       背包里有就算，不拿走
+            {submit: 物品, count}                  上交，会被收走
+            {advancement: 进度编号, name}          达成进度后自动完成
+  reward    {item, count} | {xp_levels} | {stage, name}
+  facts     任务文字里写到的模组做法，启动测试会拿游戏里的真实配方来核对：
+            {claim, type 配方类型, output 产物, input_any 原料里要出现的物品或标签（任一）, max_eut, quests[]}
+  trace_only 只要求持有、文字没写做法的物品：启动测试只确认游戏里有配方能做出它
+  drops     任务文字里写到的“谁掉什么”，启动测试会拿游戏里那个生物的掉落表来核对：
+            {claim, entity 生物编号 或 block 方块编号, item 掉落的物品, quests[]}
+            掉落表里写的是一个标签而不是具体物品时，加 via_tag 写那个标签：核对标签在表里、物品在标签里
+"""
+import hashlib
+import json
+from pathlib import Path
+
+QUEST_DIR = "pack/config/ftbquests/quests"
+SHEET = "design/sheets/quests.json"
+FILE_VERSION = 13  # BaseQuestFile.VERSION
+SHAPES = {"", "circle", "square", "rsquare", "diamond", "pentagon", "hexagon", "octagon", "heart", "gear", "none"}
+
+
+def load(root: Path):
+    path = root / SHEET
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def object_id(kind: str, key: str) -> str:
+    """稳定的 16 位十六进制编号：同一个 key 每次生成都一样，存档里的进度不会因为重新生成而丢。"""
+    digest = hashlib.sha1(f"everlit:{kind}:{key}".encode("utf-8")).hexdigest().upper()
+    value = digest[:16]
+    # 首位限制在 0-7，保证按有符号 64 位整数读也是正数
+    return "01234567"[int(value[0], 16) % 8] + value[1:]
+
+
+# ---------- SNBT ----------
+
+class Long(int):
+    pass
+
+
+def _string(value: str) -> str:
+    return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+# ---------- 任务书文字的翻译键 ----------
+# 任务书文件里不直接写文字，写的是形如 {everlit.quest.xxx.title} 的翻译键；
+# 文字本身放在语言文件里（中文来自源表，英文来自 design/sheets/quests_en.json）。
+# FTB Quests 显示时会把花括号里的键换成当前语言的文字。
+TEXTS = {}
+
+
+def _t(key: str, text: str) -> str:
+    """登记一条文字，返回写进任务书文件的翻译键。空行（说明里用来分段的）原样返回，不占键。"""
+    if not text.strip():
+        return text
+    TEXTS[key] = text
+    return "{" + key + "}"
+
+
+def lang_value(text: str) -> str:
+    """语言文件里的值会被当作格式串，百分号要写两个。"""
+    return text.replace("%", "%%")
+
+
+def _key(name: str) -> str:
+    return name if name.replace("_", "").isalnum() and name.isascii() else _string(name)
+
+
+def snbt(value, depth=0) -> str:
+    pad = "\t" * depth
+    inner = "\t" * (depth + 1)
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, Long):
+        return f"{int(value)}L"
+    if isinstance(value, int):
+        return str(value)
+    if isinstance(value, float):
+        return f"{value}d"
+    if isinstance(value, str):
+        return _string(value)
+    if isinstance(value, dict):
+        if not value:
+            return "{ }"
+        lines = [f"{inner}{_key(k)}: {snbt(v, depth + 1)}" for k, v in sorted(value.items())]
+        return "{\n" + "\n".join(lines) + f"\n{pad}}}"
+    if isinstance(value, list):
+        if not value:
+            return "[ ]"
+        if len(value) == 1 and isinstance(value[0], str):
+            return "[" + _string(value[0]) + "]"
+        lines = [f"{inner}{snbt(v, depth + 1)}" for v in value]
+        return "[\n" + "\n".join(lines) + f"\n{pad}]"
+    raise TypeError(f"不能写成 SNBT：{value!r}")
+
+
+# ---------- 源表 -> 任务文件 ----------
+
+def _item(ref: str):
+    """物品写成字符串；标签写成 Item Filters 的标签过滤器。"""
+    if ref.startswith("#"):
+        return {"Count": 1, "id": "itemfilters:tag", "tag": {"value": ref[1:]}}
+    return ref
+
+
+def _task(quest_key: str, index: int, task: dict) -> dict:
+    out = {"id": object_id("task", f"{quest_key}#{index}")}
+    if task.get("check"):
+        out["type"] = "checkmark"
+    elif "have" in task or "submit" in task:
+        ref = task.get("have") or task.get("submit")
+        out["type"] = "item"
+        out["item"] = _item(ref)
+        count = int(task.get("count", 1))
+        if count > 1:
+            out["count"] = Long(count)
+        if "submit" in task:
+            out["consume_items"] = True
+    elif "advancement" in task:
+        out["type"] = "advancement"
+        out["advancement"] = task["advancement"]
+        out["criterion"] = ""
+    else:
+        raise ValueError(f"任务 {quest_key} 的第 {index + 1} 个条件写法不认识：{task}")
+    if task.get("name"):
+        out["title"] = _t(f"everlit.quest.{quest_key}.task{index}", task["name"])
+    return out
+
+
+def _reward(quest_key: str, index: int, reward: dict) -> dict:
+    out = {"id": object_id("reward", f"{quest_key}#{index}")}
+    if "item" in reward:
+        out["type"] = "item"
+        out["item"] = reward["item"]
+        count = int(reward.get("count", 1))
+        if count > 1:
+            out["count"] = count
+    elif "xp_levels" in reward:
+        out["type"] = "xp_levels"
+        out["xp_levels"] = int(reward["xp_levels"])
+    elif "stage" in reward:
+        out["type"] = "gamestage"
+        out["stage"] = reward["stage"]
+        out["auto"] = "enabled"  # 阶段标记自动发，不用玩家点
+    else:
+        raise ValueError(f"任务 {quest_key} 的第 {index + 1} 个奖励写法不认识：{reward}")
+    if reward.get("name"):
+        out["title"] = _t(f"everlit.quest.{quest_key}.reward{index}", reward["name"])
+    return out
+
+
+def _quest(quest: dict) -> dict:
+    key = quest["key"]
+    out = {
+        "id": object_id("quest", key),
+        "title": _t(f"everlit.quest.{key}.title", quest["title"]),
+        "x": float(quest["pos"][0]),
+        "y": float(quest["pos"][1]),
+        "tasks": [_task(key, i, t) for i, t in enumerate(quest["tasks"])],
+    }
+    if quest.get("text"):
+        out["description"] = [_t(f"everlit.quest.{key}.text{i}", line) for i, line in enumerate(quest["text"])]
+    if quest.get("deps"):
+        out["dependencies"] = [object_id("quest", d) for d in quest["deps"]]
+    if quest.get("rewards"):
+        out["rewards"] = [_reward(key, i, r) for i, r in enumerate(quest["rewards"])]
+    if quest.get("icon"):
+        out["icon"] = quest["icon"]
+    if quest.get("optional"):
+        out["optional"] = True
+    if quest.get("repeatable"):
+        out["can_repeat"] = True
+    shape = quest.get("shape") or ("rsquare" if quest.get("optional") else "")
+    if shape:
+        out["shape"] = shape
+    if quest.get("size"):
+        out["size"] = float(quest["size"])
+    return out
+
+
+def build(sheet: dict) -> dict:
+    """返回 {相对路径: 文本}。"""
+    TEXTS.clear()
+    files = {}
+    book = sheet.get("book", {})
+    data = {
+        "default_autoclaim_rewards": "disabled",
+        "default_consume_items": False,
+        "default_quest_disable_jei": False,
+        "default_quest_shape": "circle",
+        "default_reward_team": False,
+        "detection_delay": 20,
+        "disable_gui": False,
+        "drop_book_on_death": False,
+        "drop_loot_crates": False,
+        "emergency_items_cooldown": 300,
+        "grid_scale": 0.5,
+        "hide_excluded_quests": False,
+        "lock_message": "",
+        "loot_crate_no_drop": {"boss": 0, "monster": 600, "passive": 4000},
+        "pause_game": False,
+        "progression_mode": "flexible",
+        "show_lock_icons": True,
+        "title": _t("everlit.book.title", book.get("title", "Everlit")),
+        "version": FILE_VERSION,
+    }
+    if book.get("icon"):
+        data["icon"] = book["icon"]
+    files[f"{QUEST_DIR}/data.snbt"] = snbt(data) + "\n"
+    groups = [{"id": object_id("group", g["key"]), "title": _t(f"everlit.group.{g['key']}", g["title"])} for g in sheet.get("groups", [])]
+    files[f"{QUEST_DIR}/chapter_groups.snbt"] = snbt({"chapter_groups": groups}) + "\n"
+    order = {}
+    for chapter in sheet.get("chapters", []):
+        index = order.get(chapter["group"], 0)
+        order[chapter["group"]] = index + 1
+        out = {
+            "default_hide_dependency_lines": False,
+            "default_quest_shape": "",
+            "filename": chapter["file"],
+            "group": object_id("group", chapter["group"]),
+            "icon": chapter["icon"],
+            "id": object_id("chapter", chapter["key"]),
+            "order_index": index,
+            "quest_links": [],
+            "quests": [_quest(q) for q in chapter["quests"]],
+            "title": _t(f"everlit.chapter.{chapter['key']}.title", chapter["title"]),
+        }
+        if chapter.get("subtitle"):
+            out["subtitle"] = [_t(f"everlit.chapter.{chapter['key']}.sub{i}", line) for i, line in enumerate(chapter["subtitle"])]
+        files[f"{QUEST_DIR}/chapters/{chapter['file']}.snbt"] = snbt(out) + "\n"
+    return files
+
+
+def lang_entries(sheet: dict, english: dict):
+    """返回 (中文条目, 英文条目, 还没有英文的键)。英文缺的先用中文顶上，不让玩家看到光秃秃的键。"""
+    build(sheet)
+    zh = {key: lang_value(text) for key, text in TEXTS.items()}
+    en, missing = {}, []
+    for key, text in TEXTS.items():
+        if english.get(key):
+            en[key] = lang_value(english[key])
+        else:
+            en[key] = lang_value(text)
+            missing.append(key)
+    return zh, en, missing
+
+
+# ---------- 给校验和 CI 用的汇总 ----------
+
+def all_quests(sheet: dict):
+    for chapter in sheet.get("chapters", []):
+        for quest in chapter["quests"]:
+            yield chapter, quest
+
+
+def counts(sheet: dict) -> dict:
+    return {
+        "groups": len(sheet.get("groups", [])),
+        "chapters": len(sheet.get("chapters", [])),
+        "quests": sum(len(c["quests"]) for c in sheet.get("chapters", [])),
+    }
+
+
+def item_refs(sheet: dict):
+    """任务书用到的全部物品和标签：[(任务 key, 引用)]。标签以 # 开头。"""
+    refs = []
+    for chapter in sheet.get("chapters", []):
+        refs.append((f"章节 {chapter['key']}", chapter["icon"]))
+        for quest in chapter["quests"]:
+            if quest.get("icon"):
+                refs.append((quest["key"], quest["icon"]))
+            for task in quest["tasks"]:
+                ref = task.get("have") or task.get("submit")
+                if ref:
+                    refs.append((quest["key"], ref))
+            for reward in quest.get("rewards", []):
+                if "item" in reward:
+                    refs.append((quest["key"], reward["item"]))
+    book_icon = sheet.get("book", {}).get("icon")
+    if book_icon:
+        refs.append(("任务书", book_icon))
+    return refs
+
+
+def tags_used(sheet: dict):
+    return sorted({ref[1:] for _, ref in item_refs(sheet) if ref.startswith("#")})
+
+
+def trace_items(sheet: dict):
+    """启动测试要导出“谁能做出它”的物品：事实核对用到的产物，加上只要求持有的物品。"""
+    wanted = {f["output"] for f in sheet.get("facts", [])}
+    wanted.update(sheet.get("trace_only", []))
+    return sorted(wanted)
+
+
+def validate(sheet: dict, known_items: set, have_snapshot: bool, own_tags: set, english: dict = None):
+    """返回 (级别, 编号, 说明) 列表。"""
+    out = []
+    if english is not None:
+        _, _, missing = lang_entries(sheet, english)
+        stale = sorted(set(english) - set(TEXTS))
+        if missing:
+            out.append(("FAIL", "Q-07", f"任务书有 {len(missing)} 条文字没有英文（共 {len(TEXTS)} 条）。在 design/sheets/quests_en.json 里补上，例如 {missing[0]}"))
+        if stale:
+            out.append(("FAIL", "Q-07", f"quests_en.json 里有 {len(stale)} 条对不上任何任务文字（任务改了或删了），删掉它们，例如 {stale[0]}"))
+        for key, text in english.items():
+            if "{" in text or "}" in text:
+                out.append(("FAIL", "Q-07", f"quests_en.json 的 {key} 里有花括号，FTB Quests 会把它当成翻译键"))
+    group_keys = [g["key"] for g in sheet.get("groups", [])]
+    if len(set(group_keys)) != len(group_keys):
+        out.append(("FAIL", "Q-01", "quests.json 的 groups 里有重复的 key"))
+    quests = {}
+    files = set()
+    for chapter in sheet.get("chapters", []):
+        if chapter["group"] not in group_keys:
+            out.append(("FAIL", "Q-01", f"章节 {chapter['key']} 的 group {chapter['group']} 不存在"))
+        if chapter["file"] in files:
+            out.append(("FAIL", "Q-01", f"章节文件名重复：{chapter['file']}"))
+        files.add(chapter["file"])
+        spots = {}
+        for quest in chapter["quests"]:
+            key = quest.get("key", "")
+            if not key or key in quests:
+                out.append(("FAIL", "Q-01", f"任务 key 为空或重复：{key!r}"))
+                continue
+            quests[key] = (chapter, quest)
+            if not quest.get("title") or not quest.get("text"):
+                out.append(("FAIL", "Q-02", f"任务 {key} 缺标题或说明文字"))
+            if not quest.get("tasks"):
+                out.append(("FAIL", "Q-02", f"任务 {key} 没有完成条件"))
+            if quest.get("shape", "") not in SHAPES:
+                out.append(("FAIL", "Q-02", f"任务 {key} 的 shape 不认识：{quest.get('shape')}"))
+            for line in quest.get("text", []):
+                if "&" in line:
+                    out.append(("FAIL", "Q-02", f"任务 {key} 的文字里有 &，FTB Quests 会把它当成颜色代码"))
+            pos = tuple(quest.get("pos", ()))
+            if len(pos) != 2:
+                out.append(("FAIL", "Q-03", f"任务 {key} 的 pos 要写成 [x, y]"))
+                continue
+            for other_key, other in spots.items():
+                if abs(other[0] - pos[0]) < 1.0 and abs(other[1] - pos[1]) < 1.0:
+                    out.append(("FAIL", "Q-03", f"任务 {key} 和 {other_key} 在画面上叠在一起了"))
+            spots[key] = pos
+            if not quest.get("icon") and not any(("have" in t or "submit" in t) for t in quest.get("tasks", [])):
+                out.append(("FAIL", "Q-02", f"任务 {key} 没有物品条件，需要自己指定 icon"))
+            for task in quest.get("tasks", []):
+                if not (task.get("check") or "have" in task or "submit" in task or "advancement" in task):
+                    out.append(("FAIL", "Q-02", f"任务 {key} 有不认识的完成条件：{task}"))
+                if str(task.get("submit", "")).startswith("#"):
+                    out.append(("FAIL", "Q-02", f"任务 {key}：上交不能用标签，写具体物品"))
+                if (task.get("have", "") or "").startswith("#") and not task.get("name"):
+                    out.append(("FAIL", "Q-02", f"任务 {key}：用标签的条件要写 name，告诉玩家要的是什么"))
+    for key, (chapter, quest) in quests.items():
+        for dep in quest.get("deps", []):
+            if dep not in quests:
+                out.append(("FAIL", "Q-04", f"任务 {key} 的前置 {dep} 不存在"))
+    # 环检查
+    state = {}
+
+    def visit(key, trail):
+        if state.get(key) == 2:
+            return
+        if state.get(key) == 1:
+            out.append(("FAIL", "Q-04", f"任务前置成环：{' -> '.join(trail + [key])}"))
+            return
+        state[key] = 1
+        for dep in quests[key][1].get("deps", []):
+            if dep in quests:
+                visit(dep, trail + [key])
+        state[key] = 2
+
+    for key in quests:
+        visit(key, [])
+    # 没有前置的任务只能有一个起点（序章第一个），其余都要能从它走到
+    roots = [k for k, (_, q) in quests.items() if not q.get("deps")]
+    if len(roots) > 1:
+        out.append(("FAIL", "Q-04", f"没有前置的任务应该只有一个，现在有 {roots}"))
+    # 物品与标签
+    for where, ref in item_refs(sheet):
+        if ref.startswith("#"):
+            tag = ref[1:]
+            if tag.startswith("everlit:") and tag not in own_tags:
+                out.append(("FAIL", "Q-05", f"{where} 用到的标签 {tag} 不在 tags.csv 里"))
+        elif have_snapshot and ref not in known_items:
+            out.append(("FAIL", "Q-05", f"{where} 用到的物品 {ref} 不在注册表快照里，也不是自定义物品"))
+    for n, fact in enumerate(sheet.get("facts", []), start=1):
+        for field in ("claim", "type", "output", "quests"):
+            if not fact.get(field):
+                out.append(("FAIL", "Q-06", f"facts 第 {n} 条缺 {field}"))
+        for key in fact.get("quests", []):
+            if key not in quests:
+                out.append(("FAIL", "Q-06", f"facts 第 {n} 条指向的任务 {key} 不存在"))
+        if fact.get("output") and have_snapshot and fact["output"] not in known_items:
+            out.append(("FAIL", "Q-06", f"facts 第 {n} 条的 output {fact['output']} 不在注册表快照里"))
+    for n, drop in enumerate(sheet.get("drops", []), start=1):
+        for field in ("claim", "item", "quests"):
+            if not drop.get(field):
+                out.append(("FAIL", "Q-06", f"drops 第 {n} 条缺 {field}"))
+        if bool(drop.get("entity")) == bool(drop.get("block")):
+            out.append(("FAIL", "Q-06", f"drops 第 {n} 条：entity 和 block 要写且只写一个"))
+        for key in drop.get("quests", []):
+            if key not in quests:
+                out.append(("FAIL", "Q-06", f"drops 第 {n} 条指向的任务 {key} 不存在"))
+        if have_snapshot and drop.get("item") and drop["item"] not in known_items:
+            out.append(("FAIL", "Q-06", f"drops 第 {n} 条的物品 {drop['item']} 不在注册表快照里"))
+    for item in sheet.get("trace_only", []):
+        if have_snapshot and item not in known_items:
+            out.append(("FAIL", "Q-06", f"trace_only 里的 {item} 不在注册表快照里"))
+    return out

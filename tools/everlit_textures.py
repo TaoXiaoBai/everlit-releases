@@ -1,0 +1,531 @@
+#!/usr/bin/env python3
+"""画自定义物品和方块的贴图。
+
+用法:
+    python tools/everlit_textures.py            # 重画 design/sheets/items.csv 里全部物品的贴图，覆盖原文件
+    python tools/everlit_textures.py --sheet build/textures.png   # 另外出一张放大的总览图，给人看
+
+贴图全部由这份脚本画出来：每一类物品一种形状，颜色取源表的 color 列，阶数用底座的金属色和小点表示。
+要改某一类的样子，改这里对应的函数，重新运行，把生成的 PNG 一起提交。
+只用标准库；总览图那一步需要 Pillow，没有装就跳过。
+"""
+import csv
+import math
+import sys
+import zlib
+import struct
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SHEET = ROOT / "design" / "sheets" / "items.csv"
+TEXTURES = ROOT / "pack" / "kubejs" / "assets" / "everlit" / "textures"
+N = 16
+CLEAR = (0, 0, 0, 0)
+
+# 阶数 -> 底座金属的 (暗, 中, 亮)
+TIER_METAL = {
+    1: ((104, 62, 30), (176, 112, 56), (222, 164, 104)),    # 青铜
+    2: ((78, 84, 96), (138, 146, 158), (204, 210, 218)),     # 钢
+    3: ((146, 102, 20), (228, 180, 54), (252, 228, 132)),    # 金
+    4: ((30, 116, 132), (84, 200, 208), (186, 244, 244)),    # 青色晶体
+}
+INK = (34, 26, 30)
+
+
+def png(pixels):
+    raw = b"".join(b"\x00" + bytes(c for px in row for c in px) for row in pixels)
+
+    def chunk(tag, data):
+        body = tag + data
+        return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+
+    ihdr = struct.pack(">IIBBBBB", N, N, 8, 6, 0, 0, 0)
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b"")
+
+
+def rgb(hex_color):
+    return tuple(int(hex_color[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def mix(a, b, t):
+    return tuple(int(round(a[i] + (b[i] - a[i]) * t)) for i in range(3))
+
+
+def tones(base):
+    """一种颜色的五个色阶：描边、暗、中、亮、高光。"""
+    return (mix(base, (20, 12, 24), 0.72), mix(base, (20, 12, 24), 0.38), base,
+            mix(base, (255, 250, 235), 0.38), mix(base, (255, 252, 240), 0.74))
+
+
+def noise(key, x, y):
+    return (zlib.crc32(f"{key}:{x}:{y}".encode()) & 0xFFFF) / 65535.0
+
+
+class Canvas:
+    def __init__(self):
+        self.px = [[CLEAR] * N for _ in range(N)]
+
+    def set(self, x, y, color):
+        if 0 <= x < N and 0 <= y < N:
+            self.px[y][x] = tuple(color[:3]) + (255,)
+
+    def get(self, x, y):
+        return self.px[y][x] if 0 <= x < N and 0 <= y < N else CLEAR
+
+    def filled(self, x, y):
+        return self.get(x, y)[3] != 0
+
+    def spans(self, table, shader):
+        """table: {行: (起, 止)} 或 {行: [(起, 止), ...]}；shader(x, y) 返回颜色。"""
+        for y, parts in table.items():
+            for x0, x1 in (parts if isinstance(parts, list) else [parts]):
+                for x in range(x0, x1 + 1):
+                    self.set(x, y, shader(x, y))
+
+    def rect(self, x0, y0, x1, y1, color):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                self.set(x, y, color)
+
+    def outline(self, color):
+        """给已经画上的形状描一圈边（往外扩一格）。"""
+        edge = []
+        for y in range(N):
+            for x in range(N):
+                if not self.filled(x, y) and any(self.filled(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                    edge.append((x, y))
+        for x, y in edge:
+            self.set(x, y, color)
+
+    def bytes(self):
+        return png(self.px)
+
+
+def glow_shader(base, cx, cy, radius, hot=(255, 250, 225)):
+    """从中心往外：白热、高光、亮、中、暗。"""
+    _, dark, mid, light, high = tones(base)
+
+    def shader(x, y):
+        d = math.hypot(x - cx, (y - cy) * 0.8) / radius
+        if d < 0.22:
+            return hot
+        if d < 0.45:
+            return high
+        if d < 0.7:
+            return light
+        if d < 0.95:
+            return mid
+        return dark
+    return shader
+
+
+# ---------- 火种 ----------
+
+FLAMES = {
+    # 锅炉火种：规整的水滴形火苗
+    "artisan": {1: (8, 8), 2: (7, 8), 3: (7, 9), 4: (6, 9), 5: (6, 10), 6: (5, 10), 7: (5, 11), 8: (5, 11), 9: (5, 11), 10: (6, 10)},
+    # 电弧火种：一道闪电
+    "nexus": {1: (9, 11), 2: (8, 10), 3: (7, 9), 4: (6, 8), 5: (5, 10), 6: (7, 11), 7: (8, 10), 8: (7, 9), 9: (6, 8), 10: (5, 7)},
+    # 符文火种：菱形的火，中间一个符文点
+    "arcane": {1: (8, 8), 2: (7, 9), 3: (6, 10), 4: (5, 11), 5: (5, 11), 6: (4, 12), 7: (5, 11), 8: (5, 11), 9: (6, 10), 10: (7, 9)},
+    # 狩猎火种：两个尖的火，像一对角
+    "expedition": {1: [(5, 5), (11, 11)], 2: [(5, 6), (10, 11)], 3: [(5, 7), (9, 11)], 4: (5, 11), 5: (5, 11), 6: (4, 12), 7: (4, 12), 8: (5, 11), 9: (5, 11), 10: (6, 10)},
+    # 灶台火种：矮而宽的火，三个火舌
+    "harvest": {3: [(5, 5), (8, 8), (11, 11)], 4: [(5, 6), (8, 8), (10, 11)], 5: [(4, 6), (7, 9), (10, 12)], 6: (4, 12), 7: (4, 12), 8: (4, 12), 9: (5, 11), 10: (6, 10)},
+    # 窑炉火种：砖拱里的火
+    "builder": {4: (8, 8), 5: (7, 9), 6: (7, 9), 7: (6, 10), 8: (6, 10), 9: (6, 10), 10: (6, 10)},
+}
+
+
+def draw_base(canvas, tier, y0=11):
+    """火种下面的小托盘：颜色表示阶数，上面的点数也是阶数。"""
+    dark, mid, light = TIER_METAL[tier]
+    canvas.spans({y0: (3, 12), y0 + 1: (4, 11), y0 + 2: (5, 10)}, lambda x, y: mid)
+    for x in range(3, 13):
+        canvas.set(x, y0, light if x < 8 else mid)
+    for x in range(5, 11):
+        canvas.set(x, y0 + 2, dark)
+    canvas.set(11, y0 + 1, dark)
+    start = 8 - tier
+    for i in range(tier):
+        canvas.set(start + i * 2, y0 + 1, (255, 248, 220))
+
+
+def draw_kindling(row, guild, tier, blank=False):
+    canvas = Canvas()
+    base = rgb(row["color"])
+    if blank:
+        base = mix(base, (120, 120, 128), 0.7)
+    flame = FLAMES[guild]
+    if guild == "builder":
+        brick, brick_dark = (150, 78, 58), (104, 50, 40)
+        canvas.spans({2: (5, 10), 3: (4, 11), 4: (3, 12), 5: (3, 12), 6: (3, 12), 7: (3, 12), 8: (3, 12), 9: (3, 12), 10: (3, 12)},
+                     lambda x, y: brick_dark if (y % 2 == 0 and x % 4 == 1) or (y % 2 == 1 and x % 4 == 3) else brick)
+        canvas.spans({4: (7, 8), 5: (6, 9), 6: (5, 10), 7: (5, 10), 8: (5, 10), 9: (5, 10), 10: (5, 10)}, lambda x, y: (40, 26, 26))
+    shader = glow_shader(base, 8.0, 8.2 if guild != "nexus" else 5.5, 4.6)
+    if blank:
+        _, dark, mid, light, _ = tones(base)
+        shader = lambda x, y: light if x + y < 13 else (mid if x + y < 17 else dark)  # noqa: E731
+    canvas.spans(flame, shader)
+    if guild == "arcane" and not blank:
+        for x, y in ((8, 5), (7, 6), (9, 6), (8, 7)):
+            canvas.set(x, y, mix(base, (40, 10, 70), 0.75))
+        canvas.set(8, 6, (255, 250, 225))
+    if blank:
+        for x, y in ((8, 5), (7, 6), (9, 6), (8, 7)):
+            canvas.set(x, y, mix(base, (30, 30, 40), 0.55))
+    draw_base(canvas, tier)
+    if guild == "harvest":
+        dark, mid, _ = TIER_METAL[tier]
+        canvas.set(2, 11, mid)
+        canvas.set(13, 11, dark)
+    canvas.outline(INK)
+    return canvas
+
+
+# ---------- 猎获印记 ----------
+
+def draw_mark(row):
+    canvas = Canvas()
+    base = rgb(row["color"])
+    ink, dark, mid, light, high = tones(base)
+    rim_dark, rim, rim_light = (120, 88, 30), (206, 164, 62), (248, 226, 140)
+    cx = cy = 7.5
+    for y in range(N):
+        for x in range(N):
+            d = math.hypot(x - cx, y - cy)
+            if d <= 6.2:
+                if d > 4.6:
+                    canvas.set(x, y, rim_light if x + y < 13 else (rim if x + y < 18 else rim_dark))
+                else:
+                    canvas.set(x, y, light if x + y < 12 else (mid if x + y < 17 else dark))
+    # 三道爪痕。底色深的用浅色刻，底色浅的用深色刻
+    luminance = 0.3 * base[0] + 0.59 * base[1] + 0.11 * base[2]
+    claw = high if luminance < 105 else ink
+    for x0 in (5, 7, 9):
+        for k in range(5):
+            canvas.set(x0 + (1 if k < 2 else 0), 5 + k, claw)
+    canvas.outline(INK)
+    return canvas
+
+
+# ---------- 许可证 ----------
+
+def draw_permit(row, tier):
+    canvas = Canvas()
+    paper = rgb(row["color"])
+    _, dark, mid, light, high = tones(paper)
+    canvas.spans({y: (3, 12) for y in range(2, 14)}, lambda x, y: high if x < 6 and y < 6 else (light if x + y < 20 else mid))
+    for x in range(3, 13):
+        canvas.set(x, 13, dark)
+    canvas.set(12, 2, dark)
+    canvas.set(11, 2, mid)
+    for y, (x0, x1) in ((4, (5, 10)), (6, (5, 9)), (8, (5, 10))):
+        for x in range(x0, x1 + 1):
+            canvas.set(x, y, (96, 78, 62))
+    seal_dark, seal, seal_light = TIER_METAL[tier]
+    canvas.spans({10: (9, 11), 11: (8, 12), 12: (9, 11)}, lambda x, y: seal)
+    canvas.set(9, 10, seal_light)
+    canvas.set(11, 12, seal_dark)
+    for i in range(tier):
+        canvas.set(4 + i, 11, seal_dark)
+    canvas.outline(INK)
+    return canvas
+
+
+# ---------- 灯塔碎片 ----------
+
+def draw_shard(row, chapter):
+    canvas = Canvas()
+    base = rgb(row["color"])
+    deep = mix(base, (214, 138, 18), 0.6)      # 背光面：更深的金色
+    shadow = mix(base, (130, 70, 10), 0.7)
+    table = {1: (9, 10), 2: (8, 10), 3: (7, 11), 4: (6, 11), 5: (6, 11), 6: (5, 11), 7: (5, 10), 8: (4, 10), 9: (4, 9),
+             10: (4, 9), 11: (5, 8), 12: (5, 7), 13: (6, 6)}
+
+    def shader(x, y):
+        ridge = 13.4 - y * 0.62      # 一条从右上到左下的棱，把晶体分成受光面和背光面
+        if x < ridge - 2.4:
+            return base
+        if x < ridge - 0.8:
+            return mix(base, (255, 255, 255), 0.55)
+        if x < ridge + 0.4:
+            return (255, 255, 244)
+        if x < ridge + 1.8:
+            return deep
+        return shadow
+    canvas.spans(table, shader)
+    # 横向的两道切面线
+    for x, y in ((6, 5), (7, 5), (5, 9), (6, 9)):
+        canvas.set(x, y, deep)
+    metal_dark, metal, _ = TIER_METAL[chapter]
+    for i in range(chapter):
+        canvas.set(11 + (i % 2) * 2, 11 + (i // 2) * 2, metal)
+        canvas.set(12 + (i % 2) * 2, 11 + (i // 2) * 2, metal_dark)
+    canvas.outline(INK)
+    return canvas
+
+
+# ---------- 工艺核心 ----------
+
+def draw_core(row, chapter):
+    canvas = Canvas()
+    glow = rgb(row["color"])
+    dark, mid, light = TIER_METAL[chapter]
+    canvas.rect(2, 2, 13, 13, mid)
+    for i in range(2, 14):
+        canvas.set(i, 2, light)
+        canvas.set(2, i, light)
+        canvas.set(i, 13, dark)
+        canvas.set(13, i, dark)
+    canvas.rect(4, 4, 11, 11, dark)
+    shader = glow_shader(glow, 7.5, 7.5, 3.6)
+    canvas.spans({y: (5, 10) for y in range(5, 11)}, shader)
+    for x, y in ((3, 3), (12, 3), (3, 12), (12, 12)):
+        canvas.set(x, y, INK)
+    # 四条从中心接到边框的导线
+    for x, y in ((7, 4), (8, 4), (7, 11), (8, 11), (4, 7), (4, 8), (11, 7), (11, 8)):
+        canvas.set(x, y, mix(glow, (255, 255, 255), 0.3))
+    canvas.outline(INK)
+    return canvas
+
+
+# ---------- 灯芯 ----------
+
+def draw_wick(row, tier):
+    canvas = Canvas()
+    rope = rgb(row["color"])
+    _, dark, mid, light, _ = tones(mix(rope, (150, 120, 80), 0.45))
+    metal_dark, metal, metal_light = TIER_METAL[tier]
+    # 斜着的一根绳：左下到右上
+    for i in range(9):
+        x, y = 3 + i, 13 - i
+        canvas.set(x, y, light if i % 2 == 0 else mid)
+        canvas.set(x + 1, y, mid if i % 2 == 0 else dark)
+    # 绳子下端的金属箍，颜色表示级别
+    for x, y in ((3, 12), (4, 13), (2, 13), (3, 14), (4, 12), (5, 13)):
+        canvas.set(x, y, metal)
+    canvas.set(3, 12, metal_light)
+    canvas.set(4, 14, metal_dark)
+    canvas.set(3, 13, metal_light)
+    # 上端的火苗
+    shader = glow_shader((244, 150, 40), 12.0, 3.4, 2.8)
+    canvas.spans({1: (12, 12), 2: (11, 13), 3: (11, 13), 4: (11, 13), 5: (12, 12)}, shader)
+    canvas.outline(INK)
+    return canvas
+
+
+# ---------- 方块 ----------
+
+def bevel(canvas, base, key, speckle=0.06):
+    ink, dark, mid, light, _ = tones(base)
+    for y in range(N):
+        for x in range(N):
+            c = mid
+            n = noise(key, x, y)
+            if n < speckle:
+                c = dark
+            elif n > 1 - speckle:
+                c = light
+            canvas.set(x, y, c)
+    for i in range(N):
+        canvas.set(i, 0, light)
+        canvas.set(0, i, light)
+        canvas.set(i, 15, dark)
+        canvas.set(15, i, dark)
+    return ink, dark, mid, light
+
+
+def draw_casing(row, tier):
+    canvas = Canvas()
+    ink, dark, mid, light = bevel(canvas, rgb(row["color"]), row["id"])
+    for i in range(1, 15):
+        canvas.set(i, 7, dark)
+        canvas.set(i, 8, light)
+    if tier >= 2:
+        for i in range(1, 15):
+            canvas.set(7, i, dark)
+            canvas.set(8, i, light)
+    for x, y in ((2, 2), (13, 2), (2, 13), (13, 13)):
+        canvas.set(x, y, ink)
+        canvas.set(x + 1 if x < 8 else x - 1, y, light)
+    return canvas
+
+
+def draw_lens(row, tier):
+    canvas = Canvas()
+    frame_dark, frame, frame_light = TIER_METAL[tier]
+    glass = rgb(row["color"])
+    _, dark, mid, light, high = tones(glass)
+    canvas.rect(0, 0, 15, 15, frame)
+    for i in range(N):
+        canvas.set(i, 0, frame_light)
+        canvas.set(0, i, frame_light)
+        canvas.set(i, 15, frame_dark)
+        canvas.set(15, i, frame_dark)
+    for y in range(2, 14):
+        for x in range(2, 14):
+            d = abs(x - 7.5) + abs(y - 7.5)
+            c = high if d < 1.5 else (light if d < 3.5 else (mid if d < 5.5 else (light if d < 6.5 else dark)))
+            canvas.set(x, y, c)
+    for i in range(4):
+        canvas.set(3 + i, 6 - i, (255, 255, 250))
+    for x, y in ((1, 1), (14, 1), (1, 14), (14, 14)):
+        canvas.set(x, y, INK)
+    return canvas
+
+
+def draw_brazier(row, tier):
+    canvas = Canvas()
+    frame_dark, frame, frame_light = TIER_METAL[tier]
+    canvas.rect(0, 0, 15, 15, frame)
+    for i in range(N):
+        canvas.set(i, 0, frame_light)
+        canvas.set(0, i, frame_light)
+        canvas.set(i, 15, frame_dark)
+        canvas.set(15, i, frame_dark)
+    ember = rgb(row["color"])
+    for y in range(3, 13):
+        for x in range(3, 13):
+            n = noise(row["id"], x, y)
+            if n < 0.3:
+                c = (58, 36, 32)
+            elif n < 0.6:
+                c = mix(ember, (120, 30, 16), 0.5)
+            elif n < 0.86:
+                c = ember
+            else:
+                c = (255, 236, 150)
+            canvas.set(x, y, c)
+    for i in range(2, 14):
+        canvas.set(i, 2, frame_dark)
+        canvas.set(2, i, frame_dark)
+        canvas.set(i, 13, frame_light)
+        canvas.set(13, i, frame_light)
+    # 炉栅：两横两竖
+    for k in (6, 9):
+        for i in range(3, 13):
+            canvas.set(k, i, frame_dark)
+            canvas.set(i, k, frame_dark)
+    return canvas
+
+
+def draw_coil(row, tier):
+    canvas = Canvas()
+    frame_dark, frame, frame_light = TIER_METAL[tier]
+    wire = rgb(row["color"])
+    ink, dark, mid, light, high = tones(wire)
+    # 一圈一圈横着绕的线：每圈三格高，上亮下暗，圈与圈之间一道暗缝
+    for y in range(N):
+        band = (y - 2) % 4
+        for x in range(N):
+            c = (light, mid, dark, ink)[band]
+            if band == 0 and (x + y // 4) % 5 == 1:
+                c = high
+            canvas.set(x, y, c)
+    # 两侧的立柱和上下的端板，颜色表示档次
+    for y in range(N):
+        for x in (0, 1, 14, 15):
+            canvas.set(x, y, frame_light if x == 0 else (frame_dark if x == 15 else frame))
+    for x in range(N):
+        canvas.set(x, 0, frame_light)
+        canvas.set(x, 1, frame)
+        canvas.set(x, 14, frame)
+        canvas.set(x, 15, frame_dark)
+    for x, y in ((1, 1), (14, 1), (1, 14), (14, 14)):
+        canvas.set(x, y, INK)
+    return canvas
+
+
+def draw_beacon_core(row):
+    canvas = Canvas()
+    ink, dark, mid, light = bevel(canvas, (92, 96, 110), row["id"], 0.05)
+    canvas.rect(3, 3, 12, 12, dark)
+    for i in range(3, 13):
+        canvas.set(i, 3, ink)
+        canvas.set(3, i, ink)
+        canvas.set(i, 12, light)
+        canvas.set(12, i, light)
+    shader = glow_shader(rgb(row["color"]), 7.5, 7.5, 3.4)
+    canvas.spans({y: (5, 10) for y in range(5, 11)}, shader)
+    for x, y in ((1, 1), (14, 1), (1, 14), (14, 14)):
+        canvas.set(x, y, ink)
+    for x, y in ((7, 1), (8, 1), (7, 14), (8, 14), (1, 7), (1, 8), (14, 7), (14, 8)):
+        canvas.set(x, y, (228, 180, 54))
+    return canvas
+
+
+# ---------- 分派 ----------
+
+def number_at_end(text, default=1):
+    digits = "".join(ch for ch in text.rsplit("_", 1)[-1] if ch.isdigit())
+    return int(digits) if digits else default
+
+
+def draw(row):
+    item_id = row["id"]
+    tier = max(1, min(4, number_at_end(item_id)))
+    if item_id.startswith("kindling_blank_"):
+        return draw_kindling(row, item_id.split("_")[2], tier, blank=True)
+    if item_id.startswith("kindling_"):
+        return draw_kindling(row, item_id.split("_")[1], tier)
+    if item_id.startswith("mark_"):
+        return draw_mark(row)
+    if item_id.startswith("permit_"):
+        return draw_permit(row, tier)
+    if item_id.startswith("beacon_shard_"):
+        return draw_shard(row, tier)
+    if item_id.startswith("tech_core_"):
+        return draw_core(row, tier)
+    if item_id.startswith("wick_"):
+        return draw_wick(row, tier)
+    if item_id.startswith("beacon_casing"):
+        return draw_casing(row, tier)
+    if item_id.startswith("beacon_lens"):
+        return draw_lens(row, tier)
+    if item_id.startswith("beacon_brazier"):
+        return draw_brazier(row, tier)
+    if item_id.startswith("beacon_coil"):
+        return draw_coil(row, tier)
+    if item_id == "beacon_core":
+        return draw_beacon_core(row)
+    return None
+
+
+def main(argv):
+    with SHEET.open(encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    drawn, skipped = [], []
+    for row in rows:
+        canvas = draw(row)
+        if canvas is None:
+            skipped.append(row["id"])
+            continue
+        folder = TEXTURES / ("block" if row["kind"] == "block" else "item")
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / f"{row['id']}.png").write_bytes(canvas.bytes())
+        drawn.append((row, canvas))
+    print(f"textures: 画了 {len(drawn)} 张，没有对应画法的 {len(skipped)} 个" + ("：" + "、".join(skipped) if skipped else ""))
+    if "--sheet" in argv:
+        out = Path(argv[argv.index("--sheet") + 1])
+        try:
+            from PIL import Image
+        except ImportError:
+            print("没有装 Pillow，跳过总览图")
+            return 1 if skipped else 0
+        scale, cols = 6, 12
+        cell = N * scale + 8
+        sheet = Image.new("RGBA", (cols * cell, ((len(drawn) + cols - 1) // cols) * cell), (139, 139, 139, 255))
+        for i, (row, canvas) in enumerate(drawn):
+            tile = Image.new("RGBA", (N, N))
+            tile.putdata([px for line in canvas.px for px in line])
+            tile = tile.resize((N * scale, N * scale), Image.NEAREST)
+            sheet.alpha_composite(tile, ((i % cols) * cell + 4, (i // cols) * cell + 4))
+        out.parent.mkdir(parents=True, exist_ok=True)
+        sheet.save(out)
+        print(f"总览图：{out}（顺序和 items.csv 一致，每行 {cols} 个）")
+    return 1 if skipped else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

@@ -1,0 +1,159 @@
+// 只在 CI 的客户端测试里拷进 kubejs/startup_scripts，不随整合包发布。
+// 这个脚本引用了只有客户端才有的类，不能放到服务端。
+// 做三件事：
+//   1. 记录客户端每一次切换界面：从哪个界面到哪个界面。测试卡在“没进世界”时，靠这份记录看是哪个界面挡住了。
+//   2. 创建世界时如果弹出确认界面（装了改地形的数据包会有“实验性设置”警告），替测试程序点“继续”。
+//      测试程序自己不会点。正常情况下这个警告已经被整合包里的模组去掉，
+//      所以记录里出现“自动点了”说明那个模组没起作用。
+//   3. 进世界以后先别退出。测试程序进世界约 5 秒就退，这时 EMI 还没载入完，真玩家自测也可能没跑完。
+//      办法是开着聊天界面：测试程序看到有界面开着就会等。等 EMI 载入完、真玩家自测结束，再关掉让它退出。
+//      最多等 4 分钟。
+
+var EverlitCiMinecraft = Java.loadClass('net.minecraft.client.Minecraft')
+var EverlitCiButton = Java.loadClass('net.minecraft.client.gui.components.Button')
+var EverlitCiChatScreen = Java.loadClass('net.minecraft.client.gui.screens.ChatScreen')
+var EVERLIT_CI_CONFIRM_FROM = ''
+var EVERLIT_CI_CONFIRM_PRESSED = false
+var EVERLIT_CI_HOLD_CALLS = 0
+var EVERLIT_CI_HOLD_RELEASED = false
+var EVERLIT_CI_HOLD_ANNOUNCED = false
+var EVERLIT_CI_HOLD_LIMIT_CALLS = 2 * 20 * 240 // 每刻触发两次，每秒 20 刻，240 秒
+var EVERLIT_CI_HOLD_MIN_CALLS = 2 * 20 * 5
+
+ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Opening', function (event) {
+  var from = event.getCurrentScreen()
+  var to = event.getNewScreen()
+  var fromName = from == null ? '无' : String(from.getClass().getName())
+  var toName = to == null ? '无' : String(to.getClass().getName())
+  console.info('[everlit-ci] screen: ' + fromName + ' -> ' + toName)
+  if (toName == 'net.minecraft.client.gui.screens.ConfirmScreen') {
+    EVERLIT_CI_CONFIRM_FROM = fromName
+  }
+})
+
+function everlitCiPressConfirm(mc) {
+  if (EVERLIT_CI_CONFIRM_PRESSED || EVERLIT_CI_CONFIRM_FROM.indexOf('CreateWorldScreen') < 0) {
+    return
+  }
+  var screen = mc.screen
+  if (screen == null || String(screen.getClass().getName()) != 'net.minecraft.client.gui.screens.ConfirmScreen') {
+    return
+  }
+  var children = screen.children()
+  for (var i = 0; i < children.size(); i++) {
+    var child = children.get(i)
+    if (child instanceof EverlitCiButton) {
+      EVERLIT_CI_CONFIRM_PRESSED = true
+      console.info('[everlit-ci] screen: 自动点了确认界面的第一个按钮')
+      child.onPress()
+      return
+    }
+  }
+}
+
+// EMI 是否载入完。拿不到这个信息时返回 null。
+var EverlitCiEmiManager = null
+var EVERLIT_CI_EMI_MISSING = false
+
+function everlitCiEmiLoaded() {
+  if (EVERLIT_CI_EMI_MISSING) {
+    return null
+  }
+  try {
+    if (EverlitCiEmiManager == null) {
+      EverlitCiEmiManager = Java.loadClass('dev.emi.emi.runtime.EmiReloadManager')
+    }
+    return EverlitCiEmiManager.isLoaded() ? true : false
+  } catch (error) {
+    EVERLIT_CI_EMI_MISSING = true
+    console.info('[everlit-ci] hold: 查不到 EMI 的载入状态：' + error)
+    return null
+  }
+}
+
+// 任务书的文字现在写的是翻译键。这里在真的客户端里把每个章节、每个任务的标题和说明取出来，
+// 看 FTB Quests 有没有把键换成文字：还留着 everlit. 开头的键、或者出现 Format error，都算没换成。
+function everlitCiProbeQuestText() {
+  try {
+    var ClientQuestFile = Java.loadClass('dev.ftb.mods.ftbquests.client.ClientQuestFile')
+    var ArrayList = Java.loadClass('java.util.ArrayList')
+    var file = ClientQuestFile.INSTANCE
+    if (file == null) {
+      console.info('[everlit-ci] questtext: 客户端还没有任务书')
+      return
+    }
+    var total = 0
+    var bad = 0
+    var blank = 0
+    var firstBad = ''
+    var sample = ''
+    var chapters = file.getAllChapters()
+    for (var i = 0; i < chapters.size(); i++) {
+      var chapter = chapters.get(i)
+      var texts = [String(chapter.getTitle().getString())]
+      var quests = chapter.getQuests()
+      for (var j = 0; j < quests.size(); j++) {
+        var quest = quests.get(j)
+        texts.push(String(quest.getTitle().getString()))
+        // 说明是一个不可变列表，Rhino 不能直接调它的方法（会报 IllegalAccessException），先倒进一个普通列表
+        var lines = new ArrayList(quest.getDescription())
+        for (var k = 0; k < lines.size(); k++) {
+          texts.push(String(lines.get(k).getString()))
+        }
+      }
+      for (var t = 0; t < texts.length; t++) {
+        // 说明里用来分段的空行本来就是空的，不算
+        if (texts[t].length == 0) {
+          blank++
+          continue
+        }
+        total++
+        if (texts[t].indexOf('everlit.') >= 0 || texts[t].indexOf('Format error') >= 0) {
+          bad++
+          if (firstBad == '') {
+            firstBad = texts[t]
+          }
+        } else if (sample == '' && t == 1) {
+          sample = texts[t]
+        }
+      }
+    }
+    console.info('[everlit-ci] questtext: 章节 ' + chapters.size() + '；文字 ' + total + ' 条（另有空行 ' + blank + ' 行）；没换成文字的 ' + bad + ' 条；例子：' + sample + (firstBad == '' ? '' : '；第一条有问题的：' + firstBad))
+  } catch (error) {
+    console.info('[everlit-ci] questtext: 取不到任务书的文字：' + error)
+  }
+}
+
+function everlitCiHold(mc) {
+  if (EVERLIT_CI_HOLD_RELEASED || mc.player == null || mc.level == null) {
+    return
+  }
+  EVERLIT_CI_HOLD_CALLS++
+  if (!EVERLIT_CI_HOLD_ANNOUNCED) {
+    EVERLIT_CI_HOLD_ANNOUNCED = true
+    console.info('[everlit-ci] hold: 进了世界，先不退出，等 EMI 载入和真玩家自测')
+  }
+  var emi = everlitCiEmiLoaded()
+  var tested = global.everlitCiPlayertestDone === true
+  var enough = EVERLIT_CI_HOLD_CALLS >= EVERLIT_CI_HOLD_MIN_CALLS
+  var timedOut = EVERLIT_CI_HOLD_CALLS >= EVERLIT_CI_HOLD_LIMIT_CALLS
+  if ((enough && emi !== false && tested) || timedOut) {
+    EVERLIT_CI_HOLD_RELEASED = true
+    everlitCiProbeQuestText()
+    console.info('[everlit-ci] hold: 放行。EMI 载入完=' + emi + '，真玩家自测结束=' + tested + '，超时=' + timedOut + '，等了约 ' + Math.round(EVERLIT_CI_HOLD_CALLS / 40) + ' 秒')
+    if (mc.screen != null && mc.screen instanceof EverlitCiChatScreen) {
+      mc.setScreen(null)
+    }
+    return
+  }
+  // 没有界面开着时（刚进世界，或者死后重生），开聊天界面把测试程序拦住
+  if (mc.screen == null) {
+    mc.setScreen(new EverlitCiChatScreen(''))
+  }
+}
+
+ForgeEvents.onEvent('net.minecraftforge.event.TickEvent$ClientTickEvent', function (event) {
+  var mc = EverlitCiMinecraft.getInstance()
+  everlitCiPressConfirm(mc)
+  everlitCiHold(mc)
+})

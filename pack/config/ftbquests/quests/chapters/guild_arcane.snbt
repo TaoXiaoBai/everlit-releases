@@ -1,0 +1,877 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_arcane"
+	group: "4541C4503DB78235"
+	icon: "botania:mana_pool"
+	id: "61AA880FBD13E1FF"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.arcane_intro.text0}"
+				""
+				"{everlit.quest.arcane_intro.text2}"
+				""
+				"{everlit.quest.arcane_intro.text4}"
+			]
+			icon: "botania:lexicon"
+			id: "05EA1981B3221991"
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "1C717C3771B2B77C"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.arcane_intro.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["05EA1981B3221991"]
+			description: [
+				"{everlit.quest.arcane_daisy.text0}"
+				""
+				"{everlit.quest.arcane_daisy.text2}"
+			]
+			id: "406BFE262CDE6C03"
+			tasks: [
+				{
+					id: "06C1A732257AD758"
+					item: "botania:pure_daisy"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane_daisy.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["406BFE262CDE6C03"]
+			description: ["{everlit.quest.arcane_livingrock.text0}"]
+			id: "44D902594ABCB2BE"
+			tasks: [
+				{
+					count: 2L
+					id: "31D59D5EF7E10EEF"
+					item: "botania:livingrock"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane_livingrock.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["44D902594ABCB2BE"]
+			description: ["{everlit.quest.arcane_pool.text0}"]
+			id: "13F12F1B91B1C9BF"
+			tasks: [
+				{
+					id: "4398038A9780D50B"
+					item: "botania:mana_pool"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane_pool.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["13F12F1B91B1C9BF"]
+			description: [
+				"{everlit.quest.arcane_flower.text0}"
+				""
+				"{everlit.quest.arcane_flower.text2}"
+				""
+				"{everlit.quest.arcane_flower.text4}"
+			]
+			id: "58AFE859CD57A994"
+			tasks: [
+				{
+					id: "5558F0AE8FBBD0CD"
+					item: "botania:endoflame"
+					type: "item"
+				}
+				{
+					id: "6C28E3210841FB06"
+					item: "botania:mana_spreader"
+					type: "item"
+				}
+				{
+					id: "27228C5E37B79865"
+					item: "botania:twig_wand"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane_flower.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["58AFE859CD57A994"]
+			description: ["{everlit.quest.arcane_manasteel.text0}"]
+			id: "57FFCC1072AFEEAA"
+			tasks: [
+				{
+					id: "6EB8B303BC0D80C5"
+					item: "botania:manasteel_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane_manasteel.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["57FFCC1072AFEEAA"]
+			description: [
+				"{everlit.quest.arcane_jar.text0}"
+				""
+				"{everlit.quest.arcane_jar.text2}"
+			]
+			id: "0344888AC84682DD"
+			tasks: [
+				{
+					id: "39A58BE6247B233B"
+					item: "ars_nouveau:source_jar"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane_jar.title}"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0344888AC84682DD"]
+			description: ["{everlit.quest.arcane_imbue.text0}"]
+			id: "6AC91F159D0223A2"
+			tasks: [
+				{
+					id: "65EE77F74C61F93A"
+					item: "ars_nouveau:imbuement_chamber"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane_imbue.title}"
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6AC91F159D0223A2"]
+			description: ["{everlit.quest.arcane_gem.text0}"]
+			id: "72F90E3AFCCC75DF"
+			tasks: [
+				{
+					id: "77F13CE3E4ADDF62"
+					item: "ars_nouveau:source_gem"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane_gem.title}"
+			x: 16.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["72F90E3AFCCC75DF"]
+			description: ["{everlit.quest.arcane_blank.text0}"]
+			id: "59E0DCC45FCBED31"
+			tasks: [
+				{
+					count: 4L
+					id: "0CCF185E2C873265"
+					item: "everlit:kindling_blank_arcane_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane_blank.title}"
+			x: 18.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["59E0DCC45FCBED31"]
+			description: [
+				"{everlit.quest.arcane_kindling.text0}"
+				""
+				"{everlit.quest.arcane_kindling.text2}"
+			]
+			id: "3B945C6277A70182"
+			rewards: [
+				{
+					id: "1DC9C7C91354BEE8"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "762C6A418ED7524D"
+					item: "everlit:kindling_arcane_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane_kindling.title}"
+			x: 20.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3B945C6277A70182"]
+			description: [
+				"{everlit.quest.arcane_done.text0}"
+				""
+				"{everlit.quest.arcane_done.text2}"
+			]
+			icon: "botania:mana_spreader"
+			id: "5E37C8CA940ADBE1"
+			tasks: [
+				{
+					id: "749CE19BEDE26080"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.arcane_done.title}"
+			x: 22.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.arcane2_intro.text0}"
+				""
+				"{everlit.quest.arcane2_intro.text2}"
+				""
+				"{everlit.quest.arcane2_intro.text4}"
+			]
+			icon: "botania:rune_fire"
+			id: "214F2AC026570605"
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "5BE699B4DC79A349"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.arcane2_intro.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["214F2AC026570605"]
+			description: [
+				"{everlit.quest.arcane2_altar.text0}"
+				""
+				"{everlit.quest.arcane2_altar.text2}"
+				"{everlit.quest.arcane2_altar.text3}"
+				"{everlit.quest.arcane2_altar.text4}"
+				"{everlit.quest.arcane2_altar.text5}"
+				""
+				"{everlit.quest.arcane2_altar.text7}"
+				""
+				"{everlit.quest.arcane2_altar.text9}"
+			]
+			id: "5B18C865CBC3E4B6"
+			tasks: [
+				{
+					id: "2E8420171DFC6527"
+					item: "botania:runic_altar"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane2_altar.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5B18C865CBC3E4B6"]
+			description: [
+				"{everlit.quest.arcane2_rune.text0}"
+				""
+				"{everlit.quest.arcane2_rune.text2}"
+				""
+				"{everlit.quest.arcane2_rune.text4}"
+			]
+			id: "5B97A08678CCA4A6"
+			tasks: [
+				{
+					count: 2L
+					id: "4806A9F4D920772E"
+					item: "botania:rune_fire"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane2_rune.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5B97A08678CCA4A6"]
+			description: [
+				"{everlit.quest.arcane2_essence.text0}"
+				""
+				"{everlit.quest.arcane2_essence.text2}"
+			]
+			id: "0AA7BC92CE35A6DB"
+			tasks: [
+				{
+					id: "4996DBA8AF351EE3"
+					item: "ars_nouveau:fire_essence"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane2_essence.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0AA7BC92CE35A6DB"]
+			description: [
+				"{everlit.quest.arcane2_kindling.text0}"
+				""
+				"{everlit.quest.arcane2_kindling.text2}"
+			]
+			id: "04525C730756C8A0"
+			rewards: [
+				{
+					id: "008E74944451E86E"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "69A4711652621775"
+					item: "everlit:kindling_arcane_t2"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane2_kindling.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["04525C730756C8A0"]
+			description: [
+				"{everlit.quest.arcane2_done.text0}"
+				""
+				"{everlit.quest.arcane2_done.text2}"
+			]
+			icon: "botania:mana_spreader"
+			id: "1DA181CDF41BDBD9"
+			tasks: [
+				{
+					id: "6F96EE17D7FE986D"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.arcane2_done.title}"
+			x: 10.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5B18C865CBC3E4B6"]
+			description: [
+				"{everlit.quest.arcane2_apparatus.text0}"
+				""
+				"{everlit.quest.arcane2_apparatus.text2}"
+			]
+			id: "70526C2DED6B96C4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4E44837520F557F1"
+					item: "ars_nouveau:enchanting_apparatus"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane2_apparatus.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5B18C865CBC3E4B6"]
+			description: [
+				"{everlit.quest.arcane2_spells.text0}"
+				""
+				"{everlit.quest.arcane2_spells.text2}"
+				""
+				"{everlit.quest.arcane2_spells.text4}"
+			]
+			id: "33B15871BFD483FE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5639666FEA81D42A"
+					item: "irons_spellbooks:inscription_table"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane2_spells.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.arcane3_intro.text0}"
+				""
+				"{everlit.quest.arcane3_intro.text2}"
+				""
+				"{everlit.quest.arcane3_intro.text4}"
+			]
+			icon: "bloodmagic:sacrificialdagger"
+			id: "429884BC59FC8A45"
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "7CC26B0BB10F746F"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.arcane3_intro.title}"
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["429884BC59FC8A45"]
+			description: [
+				"{everlit.quest.arcane3_altar.text0}"
+				""
+				"{everlit.quest.arcane3_altar.text2}"
+				""
+				"{everlit.quest.arcane3_altar.text4}"
+			]
+			id: "02FF088996BD652C"
+			tasks: [
+				{
+					id: "41BCE8FEC1124D2E"
+					item: "bloodmagic:altar"
+					type: "item"
+				}
+				{
+					id: "401D709FA908FD56"
+					item: "bloodmagic:sacrificialdagger"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_altar.title}"
+			x: 2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["02FF088996BD652C"]
+			description: [
+				"{everlit.quest.arcane3_orb.text0}"
+				""
+				"{everlit.quest.arcane3_orb.text2}"
+			]
+			id: "4054926E06048A4A"
+			tasks: [
+				{
+					id: "50B11C6B921FD97E"
+					item: "bloodmagic:weakbloodorb"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_orb.title}"
+			x: 4.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["4054926E06048A4A"]
+			description: [
+				"{everlit.quest.arcane3_slate.text0}"
+				""
+				"{everlit.quest.arcane3_slate.text2}"
+			]
+			id: "6551B0FDFAF92C98"
+			tasks: [
+				{
+					count: 2L
+					id: "7A76BB6A0B09265F"
+					item: "bloodmagic:blankslate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_slate.title}"
+			x: 6.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["6551B0FDFAF92C98"]
+			description: [
+				"{everlit.quest.arcane3_tier2.text0}"
+				""
+				"{everlit.quest.arcane3_tier2.text2}"
+				""
+				"{everlit.quest.arcane3_tier2.text4}"
+			]
+			id: "30357E2C57B5D143"
+			tasks: [
+				{
+					count: 8L
+					id: "34566D5864477ADB"
+					item: "bloodmagic:blankrune"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_tier2.title}"
+			x: 8.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["30357E2C57B5D143"]
+			description: ["{everlit.quest.arcane3_reinforced.text0}"]
+			id: "35CB52A54FCF06B9"
+			tasks: [
+				{
+					id: "35A85189AB0E3F96"
+					item: "bloodmagic:reinforcedslate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_reinforced.title}"
+			x: 10.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["35CB52A54FCF06B9"]
+			description: [
+				"{everlit.quest.arcane3_otherstone.text0}"
+				""
+				"{everlit.quest.arcane3_otherstone.text2}"
+				"{everlit.quest.arcane3_otherstone.text3}"
+				"{everlit.quest.arcane3_otherstone.text4}"
+			]
+			id: "5D827F2728C4D495"
+			tasks: [
+				{
+					count: 2L
+					id: "0BE5808C108ACC8C"
+					item: "occultism:otherstone"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_otherstone.title}"
+			x: 12.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["5D827F2728C4D495"]
+			description: ["{everlit.quest.arcane3_blank.text0}"]
+			id: "0CAB50CEB4E72C9B"
+			tasks: [
+				{
+					count: 4L
+					id: "4CCA344B7C0EAE72"
+					item: "everlit:kindling_blank_arcane_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_blank.title}"
+			x: 14.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["0CAB50CEB4E72C9B"]
+			description: ["{everlit.quest.arcane3_kindling.text0}"]
+			id: "3C29DDE417040FAA"
+			rewards: [
+				{
+					id: "4264F0FDAD67A11E"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "2C3769C59A5B4EDC"
+					item: "everlit:kindling_arcane_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_kindling.title}"
+			x: 16.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["3C29DDE417040FAA"]
+			description: [
+				"{everlit.quest.arcane3_done.text0}"
+				""
+				"{everlit.quest.arcane3_done.text2}"
+			]
+			icon: "bloodmagic:daggerofsacrifice"
+			id: "276BEF63A0D93B11"
+			tasks: [
+				{
+					id: "6CCAD9E9F21C2A8E"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.arcane3_done.title}"
+			x: 18.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["5D827F2728C4D495"]
+			description: [
+				"{everlit.quest.arcane3_bowl.text0}"
+				""
+				"{everlit.quest.arcane3_bowl.text2}"
+				""
+				"{everlit.quest.arcane3_bowl.text4}"
+			]
+			id: "1204F59E2E9F4698"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3CE2B99F82A90E77"
+					item: "occultism:golden_sacrificial_bowl"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_bowl.title}"
+			x: 4.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["6551B0FDFAF92C98"]
+			description: [
+				"{everlit.quest.arcane3_forge.text0}"
+				""
+				"{everlit.quest.arcane3_forge.text2}"
+			]
+			id: "2B987C396AE4D6A9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6DCFC0DBE2C6B0E3"
+					item: "bloodmagic:soulforge"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_forge.title}"
+			x: 6.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: [
+				"{everlit.quest.arcane4_intro.text0}"
+				""
+				"{everlit.quest.arcane4_intro.text2}"
+				""
+				"{everlit.quest.arcane4_intro.text4}"
+			]
+			icon: "botania:elementium_ingot"
+			id: "56B0EE24AC6BD36D"
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3F2F999AE1AA05B2"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.arcane4_intro.title}"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["56B0EE24AC6BD36D"]
+			description: [
+				"{everlit.quest.arcane4_tier3.text0}"
+				""
+				"{everlit.quest.arcane4_tier3.text2}"
+				""
+				"{everlit.quest.arcane4_tier3.text4}"
+			]
+			id: "38CA7E00144B16DF"
+			tasks: [
+				{
+					count: 28L
+					id: "40F69A7B6625A64D"
+					item: "bloodmagic:blankrune"
+					type: "item"
+				}
+				{
+					id: "7C203CB818D4F754"
+					item: "bloodmagic:magicianbloodorb"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane4_tier3.title}"
+			x: 2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["38CA7E00144B16DF"]
+			description: ["{everlit.quest.arcane4_imbued.text0}"]
+			id: "6AA46234F4BA48D6"
+			tasks: [
+				{
+					id: "48B9064B10FED705"
+					item: "bloodmagic:infusedslate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane4_imbued.title}"
+			x: 4.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["6AA46234F4BA48D6"]
+			description: [
+				"{everlit.quest.arcane4_gateway.text0}"
+				""
+				"{everlit.quest.arcane4_gateway.text2}"
+			]
+			id: "0E4F7C3A296C06E9"
+			tasks: [
+				{
+					id: "174AF7B2019BF574"
+					item: "botania:alfheim_portal"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane4_gateway.title}"
+			x: 6.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["0E4F7C3A296C06E9"]
+			description: [
+				"{everlit.quest.arcane4_elementium.text0}"
+				""
+				"{everlit.quest.arcane4_elementium.text2}"
+			]
+			id: "51D86686D3796C9C"
+			tasks: [
+				{
+					count: 4L
+					id: "3DA8B0C1B28A8AD0"
+					item: "botania:elementium_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane4_elementium.title}"
+			x: 8.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["51D86686D3796C9C"]
+			description: ["{everlit.quest.arcane4_blank.text0}"]
+			id: "444E3E2CE308CC7E"
+			tasks: [
+				{
+					count: 4L
+					id: "12F3275D7A068474"
+					item: "everlit:kindling_blank_arcane_t4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane4_blank.title}"
+			x: 10.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["444E3E2CE308CC7E"]
+			description: ["{everlit.quest.arcane4_kindling.text0}"]
+			id: "7B2F8A208239B48D"
+			rewards: [
+				{
+					id: "60EA84C69FD8F3CD"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "68771138F621C194"
+					item: "everlit:kindling_arcane_t4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane4_kindling.title}"
+			x: 12.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["7B2F8A208239B48D"]
+			description: [
+				"{everlit.quest.arcane4_done.text0}"
+				""
+				"{everlit.quest.arcane4_done.text2}"
+			]
+			icon: "bloodmagic:magicianbloodorb"
+			id: "10BAE5CC7070B2B3"
+			tasks: [
+				{
+					id: "5B32E72DA5879F99"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.arcane4_done.title}"
+			x: 14.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["6AA46234F4BA48D6"]
+			description: [
+				"{everlit.quest.arcane4_arc.text0}"
+				""
+				"{everlit.quest.arcane4_arc.text2}"
+			]
+			id: "10CBD6AEB198DB7C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "243B19B8C171C65B"
+					item: "bloodmagic:alchemicalreactionchamber"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane4_arc.title}"
+			x: 4.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["0E4F7C3A296C06E9"]
+			description: [
+				"{everlit.quest.arcane4_terra.text0}"
+				""
+				"{everlit.quest.arcane4_terra.text2}"
+			]
+			id: "13D703CED4F4CA72"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "601D05B50E26A243"
+					item: "botania:terra_plate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane4_terra.title}"
+			x: 6.0d
+			y: 14.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.arcane.sub0}"]
+	title: "{everlit.chapter.arcane.title}"
+}

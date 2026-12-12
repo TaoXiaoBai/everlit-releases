@@ -1,0 +1,1008 @@
+// 只在 CI 启动测试时由 boot_test.sh 拷进服务端，不随整合包发布。
+// 启动测试用同一个世界启动两次：
+//   第一次跑全部自测，最后留下一座点亮的灯塔（“探针”），结果写到 selftest.json；
+//   第二次只检查探针在重启后是否还在，结果写到 selftest_second.json。
+// 每一项测试单独捕获异常：一项写错了不影响其他项，异常本身记为不通过。
+// 写法：只用 var 和具名函数（Rhino 对回调里的 const 会报 redeclaration）。
+
+var EVERLIT_SELFTEST_OUT = 'kubejs/exported/everlit/'
+var EVERLIT_SELFTEST_RESULTS = []
+
+function everlitSelftestRecord(name, ok, detail) {
+  EVERLIT_SELFTEST_RESULTS.push({ name: name, ok: ok ? true : false, detail: String(detail) })
+}
+
+function everlitSelftestGroup(name, action) {
+  try {
+    action()
+  } catch (error) {
+    everlitSelftestRecord(name + '：没有抛异常', false, error)
+  }
+}
+
+function everlitSelftestWrite(file, finished) {
+  try {
+    JsonIO.write(EVERLIT_SELFTEST_OUT + file, { finished: finished, results: EVERLIT_SELFTEST_RESULTS })
+  } catch (error) {
+    console.warn('[everlit-ci] 写自测结果失败: ' + error)
+  }
+}
+
+// ---------- 任务书 ----------
+
+// JsonIO.read 读回来的值可能是普通的数和字符串，也可能包了一层。这两个函数两种都能处理。
+function everlitSelftestNum(value) {
+  return parseFloat(String(value).replace(/"/g, ''))
+}
+
+function everlitSelftestStr(value) {
+  return String(value).replace(/^"|"$/g, '')
+}
+
+function everlitSelftestQuests(server) {
+  var expected = JsonIO.read(EVERLIT_SELFTEST_OUT + 'quests_expected.json')
+  if (expected == null) {
+    everlitSelftestRecord('任务书：有期望值文件', false, '没有 quests_expected.json')
+    return
+  }
+  var ServerQuestFile = Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile')
+  var ItemTask = Java.loadClass('dev.ftb.mods.ftbquests.quest.task.ItemTask')
+  var file = ServerQuestFile.INSTANCE
+  var chapters = file.getAllChapters()
+  var quests = 0
+  var tasks = 0
+  var rewards = 0
+  var badItems = []
+  var unknown = []
+  var byId = {}
+  for (var ci = 0; ci < chapters.size(); ci++) {
+    var list = chapters.get(ci).getQuests()
+    for (var qi = 0; qi < list.size(); qi++) {
+      var quest = list.get(qi)
+      quests++
+      rewards += quest.getRewards().size()
+      var taskList = quest.getTasksAsList()
+      for (var ti = 0; ti < taskList.size(); ti++) {
+        var task = taskList.get(ti)
+        tasks++
+        byId[String(task.getCodeString())] = task
+        var title = String(task.getRawTitle())
+        if (title.indexOf('Unknown type') >= 0) {
+          unknown.push(String(quest.getRawTitle()) + '：' + title)
+        }
+        if (task instanceof ItemTask) {
+          var stack = task.getItemStack()
+          var id = String(stack.id)
+          if (stack.isEmpty() || id == 'ftbquests:missing_item' || id == 'minecraft:air') {
+            badItems.push(String(quest.getRawTitle()) + '：' + id)
+          }
+        }
+      }
+    }
+  }
+  everlitSelftestRecord('任务书：章节数对', chapters.size() == everlitSelftestNum(expected.get('chapters')), '读到 ' + chapters.size() + '，应有 ' + expected.get('chapters'))
+  everlitSelftestRecord('任务书：任务数对', quests == everlitSelftestNum(expected.get('quests')), '读到 ' + quests + '，应有 ' + expected.get('quests'))
+  everlitSelftestRecord('任务书：完成条件数对', tasks == everlitSelftestNum(expected.get('tasks')), '读到 ' + tasks + '，应有 ' + expected.get('tasks'))
+  everlitSelftestRecord('任务书：奖励数对', rewards == everlitSelftestNum(expected.get('rewards')), '读到 ' + rewards + '，应有 ' + expected.get('rewards'))
+  everlitSelftestRecord('任务书：没有不认识的条件类型', unknown.length == 0, unknown.join('；'))
+  everlitSelftestRecord('任务书：条件里的物品都存在', badItems.length == 0, badItems.join('；'))
+
+  // 按标签算的条件：标签里的物品要算数，不相干的物品不能算数
+  var tagTasks = expected.get('tag_tasks')
+  for (var k = 0; k < tagTasks.size(); k++) {
+    var entry = tagTasks.get(k)
+    var tag = everlitSelftestStr(entry.get('tag'))
+    var questKey = everlitSelftestStr(entry.get('quest'))
+    var found = byId[everlitSelftestStr(entry.get('task_id'))]
+    if (!found) {
+      everlitSelftestRecord('任务书：' + questKey + ' 的标签条件能找到', false, '没有编号 ' + entry.get('task_id'))
+      continue
+    }
+    var members = Ingredient.of('#' + tag).getItemIds()
+    var first = members.size() > 0 ? String(members.iterator().next()) : ''
+    var accepts = first != '' && found.test(Item.of(first))
+    var rejects = !found.test(Item.of('minecraft:bedrock'))
+    everlitSelftestRecord('任务书：' + questKey + ' 认 #' + tag + ' 里的物品', accepts && rejects, '成员 ' + members.size() + ' 个，拿 ' + first + ' 试：' + accepts + '；基岩不算：' + rejects)
+  }
+}
+
+// ---------- 首领的住处找不找得到 ----------
+
+// 第一章必须打两个首领。它们住在固定的结构里，这里用和 /locate 指令相同的办法从出生点找一次。
+// 找不到就说明玩家在这个世界里很难完成这一章，要回头改设计。
+function everlitSelftestLocate(server) {
+  var Registries = Java.loadClass('net.minecraft.core.registries.Registries')
+  var ResourceKey = Java.loadClass('net.minecraft.resources.ResourceKey')
+  var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var HolderSet = Java.loadClass('net.minecraft.core.HolderSet')
+  var ArrayList = Java.loadClass('java.util.ArrayList')
+  var registry = server.registryAccess().registryOrThrow(Registries.STRUCTURE)
+  // 要找哪些结构、在哪个维度找，来自首领清单（design/sheets/loot.csv）。自己召唤的首领没有住处，跳过。
+  var bosses = everlitSelftestBossList()
+  var targets = []
+  for (var b = 0; b < bosses.length; b++) {
+    if (bosses[b].structure != '') {
+      targets.push([bosses[b].structure, bosses[b].entity + ' 的住处', bosses[b].dimension])
+    }
+  }
+  for (var i = 0; i < targets.length; i++) {
+    var id = targets[i][0]
+    var label = targets[i][1]
+    var level = server.getLevel(targets[i][2])
+    if (level == null) {
+      everlitSelftestRecord('从出生点能找到' + label, false, '没有维度 ' + targets[i][2])
+      continue
+    }
+    var spawn = level.getSharedSpawnPos()
+    try {
+      var started = Date.now()
+      var holder = registry.getHolder(ResourceKey.create(Registries.STRUCTURE, new ResourceLocation(id)))
+      if (!holder.isPresent()) {
+        everlitSelftestRecord('从出生点能找到' + label, false, '结构注册表里没有 ' + id)
+        continue
+      }
+      var list = new ArrayList()
+      list.add(holder.get())
+      var found = level.getChunkSource().getGenerator().findNearestMapStructure(level, HolderSet.direct(list), spawn, 100, false)
+      var seconds = Math.round((Date.now() - started) / 100) / 10
+      if (found == null) {
+        everlitSelftestRecord('从出生点能找到' + label, false, id + '：搜索范围内没有，用时 ' + seconds + ' 秒')
+      } else {
+        var pos = found.getFirst()
+        var dx = pos.getX() - spawn.getX()
+        var dz = pos.getZ() - spawn.getZ()
+        var distance = Math.round(Math.sqrt(dx * dx + dz * dz))
+        everlitSelftestRecord('从出生点能找到' + label, true, id + '（' + targets[i][2] + '）：在 x=' + pos.getX() + ' z=' + pos.getZ() + '，离出生点约 ' + distance + ' 格，搜索用时 ' + seconds + ' 秒')
+      }
+    } catch (error) {
+      everlitSelftestRecord('从出生点能找到' + label, false, id + '：' + error)
+    }
+  }
+}
+
+// ---------- 搭灯塔 ----------
+
+function everlitSelftestBuild(level, x, y, z) {
+  // 核心座在 (x, y, z)，塔心在它北面一格 (x, z-1)。一级灯塔：3×3，高 5。
+  var cz = z - 1
+  for (var dy = 0; dy < 5; dy++) {
+    for (var dx = -1; dx <= 1; dx++) {
+      for (var dz = -1; dz <= 1; dz++) {
+        var id = 'minecraft:air'
+        var ring = dx != 0 || dz != 0
+        if (dy == 0 || dy == 4) {
+          id = 'everlit:beacon_casing_t1'
+        } else if (dy == 3) {
+          id = ring ? 'everlit:beacon_lens_t1' : 'everlit:beacon_brazier'
+        } else {
+          id = ring ? 'everlit:beacon_casing_t1' : 'minecraft:air'
+        }
+        level.getBlock(x + dx, y + dy, cz + dz).set(id)
+      }
+    }
+  }
+  level.getBlock(x, y, z).set('everlit:beacon_core')
+}
+
+function everlitSelftestClear(level, x, y, z) {
+  for (var dy = -1; dy < 5; dy++) {
+    for (var dx = -1; dx <= 1; dx++) {
+      for (var dz = -2; dz <= 0; dz++) {
+        level.getBlock(x + dx, y + dy, z + dz).set('minecraft:air')
+      }
+    }
+  }
+}
+
+function everlitSelftestFindBeacon(list, dim, x, y, z) {
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].dim == dim && list[i].x == x && list[i].y == y && list[i].z == z) {
+      return list[i]
+    }
+  }
+  return null
+}
+
+// ---------- 一、灯塔逻辑（不需要玩家） ----------
+
+function everlitSelftestBeacon(server) {
+  var api = global.everlitBeacon
+  if (!api) {
+    everlitSelftestRecord('灯塔脚本已加载', false, 'global.everlitBeacon 不存在')
+    return
+  }
+  everlitSelftestRecord('灯塔脚本已加载', true, '')
+  var level = server.getLevel('minecraft:overworld')
+  var spawn = level.getSharedSpawnPos()
+  var x = spawn.getX()
+  var y = 250
+  var z = spawn.getZ()
+  var dim = String(level.dimension)
+
+  everlitSelftestBuild(level, x, y, z)
+  var good = api.check(level, x, y, z, 1)
+  everlitSelftestRecord('结构正确时检查通过', good.ok, good.problems.length > 0 ? good.problems[0] : '')
+
+  level.getBlock(x + 1, y + 2, z - 1).set('minecraft:stone')
+  var bad = api.check(level, x, y, z, 1)
+  everlitSelftestRecord('错一块时检查不通过', !bad.ok && bad.problems.length == 1, bad.problems.length + ' 处：' + (bad.problems[0] || ''))
+  var refused = api.light(server, level, x, y, z, 1, null)
+  everlitSelftestRecord('结构不对时点不亮', !refused.ok, refused.message)
+  level.getBlock(x + 1, y + 2, z - 1).set('everlit:beacon_casing_t1')
+
+  var lit = api.light(server, level, x, y, z, 1, null)
+  everlitSelftestRecord('结构正确时能点亮', lit.ok, lit.message)
+  var found = everlitSelftestFindBeacon(api.load(server), dim, x, y, z)
+  everlitSelftestRecord('点亮后已登记', found != null && found.lit && found.level == 1, JSON.stringify(found))
+
+  everlitSelftestRecord('半径内被覆盖', api.covers(server, dim, x + 10, z + 10), '')
+  everlitSelftestRecord('半径外不被覆盖', !api.covers(server, dim, x + 200, z + 200), '')
+
+  server.runCommandSilent('setblock ' + x + ' ' + (y - 1) + ' ' + z + ' minecraft:chest{Items:[{Slot:0b,id:"everlit:kindling_harvest_t1",Count:3b},{Slot:1b,id:"minecraft:stone",Count:5b}]}')
+  var inventory = level.getBlock(x, y - 1, z).inventory
+  if (inventory == null || found == null) {
+    everlitSelftestRecord('燃料箱可读', false, 'inventory 为空或灯塔未登记')
+  } else {
+    everlitSelftestRecord('燃料箱可读', inventory.getStackInSlot(0).getCount() == 3, '第 0 格数量 ' + inventory.getStackInSlot(0).getCount())
+    var now = api.now(server)
+    var settled = api.fuelOnce(server, found, now)
+    var left = level.getBlock(x, y - 1, z).inventory.getStackInSlot(0).getCount()
+    everlitSelftestRecord('取走 1 个灶台火种', settled && left == 2, '结算 ' + settled + '，剩 ' + left)
+    everlitSelftestRecord('取到燃料后增益计时开始', found.harvestUntil > now, 'harvestUntil ' + found.harvestUntil + '，now ' + now)
+    everlitSelftestRecord('一阶火种管的时间正好是一个周期', found.harvestUntil == now + api.fuelPeriod, '到期 ' + found.harvestUntil + '，现在 ' + now + '，周期 ' + api.fuelPeriod)
+    everlitSelftestRecord('没有窑炉火种时不给营造增益', found.builderUntil <= now, 'builderUntil ' + found.builderUntil)
+    var stone = level.getBlock(x, y - 1, z).inventory.getStackInSlot(1).getCount()
+    everlitSelftestRecord('不是燃料的物品不被取走', stone == 5, '石头剩 ' + stone)
+    var again = api.fuelOnce(server, found, now + 100)
+    var leftAgain = level.getBlock(x, y - 1, z).inventory.getStackInSlot(0).getCount()
+    everlitSelftestRecord('增益没到期时不再取火种', !again && leftAgain == 2, '结算 ' + again + '，剩 ' + leftAgain)
+    var later = api.fuelOnce(server, found, found.harvestUntil + 1)
+    var leftLater = level.getBlock(x, y - 1, z).inventory.getStackInSlot(0).getCount()
+    everlitSelftestRecord('增益到期后取下一个火种', later && leftLater == 1, '结算 ' + later + '，剩 ' + leftLater)
+    server.runCommandSilent('setblock ' + x + ' ' + (y - 1) + ' ' + z + ' minecraft:air')
+    server.runCommandSilent('setblock ' + x + ' ' + (y - 1) + ' ' + z + ' minecraft:chest')
+    found.harvestUntil = 0
+    var empty = api.fuelOnce(server, found, now + 200)
+    // 这里不能再用 setblock：目标位置已经是同样的箱子，setblock 会判定“没有变化”而什么都不做
+    server.runCommandSilent('item replace block ' + x + ' ' + (y - 1) + ' ' + z + ' container.0 with everlit:kindling_builder_t1 1')
+    var refilled = api.fuelOnce(server, found, now + 300)
+    everlitSelftestRecord('空箱子不结算，后放进去的火种下一次就取', !empty && refilled && found.builderUntil > now + 300, '空箱 ' + empty + '，补放后 ' + refilled)
+  }
+
+  // 核心座不是被玩家挖掉（这里用指令换成石头，不会触发“方块被破坏”事件）时，登记也要能清掉。
+  var gx = x + 40
+  server.runCommandSilent('setblock ' + gx + ' ' + y + ' ' + z + ' everlit:beacon_core')
+  var ghostList = api.register(server, dim, gx, y, z)
+  var ghost = everlitSelftestFindBeacon(ghostList, dim, gx, y, z)
+  if (ghost == null) {
+    everlitSelftestRecord('核心座被指令换掉后登记被清除', false, '登记没建成')
+  } else {
+    ghost.lit = true
+    ghost.level = 1
+    var coveredBefore = api.covers(server, dim, gx + 5, z + 5)
+    var keptWhilePresent = api.sweep(server)
+    server.runCommandSilent('setblock ' + gx + ' ' + y + ' ' + z + ' minecraft:stone')
+    var removed = api.sweep(server)
+    var gone = everlitSelftestFindBeacon(api.load(server), dim, gx, y, z) == null
+    everlitSelftestRecord('核心座还在时不会被误删', coveredBefore && keptWhilePresent == 0, '覆盖=' + coveredBefore + '，删掉 ' + keptWhilePresent + ' 条')
+    everlitSelftestRecord('核心座被指令换掉后登记被清除', removed == 1 && gone && !api.covers(server, dim, gx + 5, z + 5), '删掉 ' + removed + ' 条，登记已无=' + gone)
+    server.runCommandSilent('setblock ' + gx + ' ' + y + ' ' + z + ' minecraft:air')
+    var stillThere = everlitSelftestFindBeacon(api.load(server), dim, x, y, z) != null
+    everlitSelftestRecord('清除时不影响别的灯塔', stillThere, '')
+  }
+
+  api.unregister(server, dim, x, y, z)
+  everlitSelftestRecord('注销后不再覆盖', !api.covers(server, dim, x + 10, z + 10), '')
+  everlitSelftestClear(level, x, y, z)
+}
+
+// ---------- 二、用假玩家触发真实事件 ----------
+
+function everlitSelftestPlayer(server) {
+  var api = global.everlitBeacon
+  var level = server.getLevel('minecraft:overworld')
+  var spawn = level.getSharedSpawnPos()
+  var x = spawn.getX() + 20
+  var y = 250
+  var z = spawn.getZ()
+  var dim = String(level.dimension)
+
+  var FakePlayerFactory = Java.loadClass('net.minecraftforge.common.util.FakePlayerFactory')
+  var InteractionHand = Java.loadClass('net.minecraft.world.InteractionHand')
+  var BlockHitResult = Java.loadClass('net.minecraft.world.phys.BlockHitResult')
+  var Vec3 = Java.loadClass('net.minecraft.world.phys.Vec3')
+  var Direction = Java.loadClass('net.minecraft.core.Direction')
+  var ForgeHooks = Java.loadClass('net.minecraftforge.common.ForgeHooks')
+  var LevelClass = Java.loadClass('net.minecraft.world.level.Level')
+  var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
+
+  everlitSelftestBuild(level, x, y, z)
+  var fake = FakePlayerFactory.getMinecraft(level)
+  fake.setPos(x + 0.5, y + 1, z + 2.5)
+  everlitSelftestRecord('假玩家已创建', fake != null, String(fake.username))
+  var pos = new BlockPos(x, y, z)
+  var hit = new BlockHitResult(new Vec3(x + 0.5, y + 0.5, z + 1.0), Direction.SOUTH, pos, false)
+
+  everlitSelftestGroup('右键点灯', function () {
+    fake.setItemInHand(InteractionHand.MAIN_HAND, Item.of('minecraft:stick'))
+    ForgeHooks.onRightClickBlock(fake, InteractionHand.MAIN_HAND, pos, hit)
+    var before = everlitSelftestFindBeacon(api.load(server), dim, x, y, z)
+    everlitSelftestRecord('拿着木棍右键核心座不会点亮', before == null || !before.lit, JSON.stringify(before))
+
+    fake.setItemInHand(InteractionHand.MAIN_HAND, Item.of('everlit:wick_l1'))
+    var clicked = ForgeHooks.onRightClickBlock(fake, InteractionHand.MAIN_HAND, pos, hit)
+    var after = everlitSelftestFindBeacon(api.load(server), dim, x, y, z)
+    everlitSelftestRecord('拿着灯芯右键核心座会点亮', after != null && after.lit && after.level == 1, JSON.stringify(after))
+    everlitSelftestRecord('点灯后右键事件被取消（不触发别的交互）', clicked.isCanceled(), '')
+    var held = fake.getItemInHand(InteractionHand.MAIN_HAND)
+    everlitSelftestRecord('点灯不消耗灯芯', String(held.id) == 'everlit:wick_l1' && held.getCount() == 1, String(held.id) + ' ×' + held.getCount())
+  })
+
+  // 留给困难版的开关：打开以后，一座塔第一次点亮扣一根灯芯，之后再点不扣。测完关回去。
+  everlitSelftestGroup('灯芯开关', function () {
+    everlitSelftestRecord('默认不消耗灯芯（开关是关的）', api.consumesWick() == false, String(api.consumesWick()))
+    try {
+      // 把这座塔退回“没点亮”的状态，结构还在
+      api.unregister(server, dim, x, y, z)
+      api.register(server, dim, x, y, z)
+      api.setConsumesWick(true)
+      fake.setItemInHand(InteractionHand.MAIN_HAND, Item.of('everlit:wick_l1'))
+      ForgeHooks.onRightClickBlock(fake, InteractionHand.MAIN_HAND, pos, hit)
+      var relit = everlitSelftestFindBeacon(api.load(server), dim, x, y, z)
+      var left = fake.getItemInHand(InteractionHand.MAIN_HAND)
+      everlitSelftestRecord('开关打开：点亮一座没亮过的塔，扣一根灯芯', relit != null && relit.lit && left.isEmpty(), JSON.stringify(relit) + ' 手里剩 ' + left.getCount())
+      fake.setItemInHand(InteractionHand.MAIN_HAND, Item.of('everlit:wick_l1'))
+      ForgeHooks.onRightClickBlock(fake, InteractionHand.MAIN_HAND, pos, hit)
+      var again = fake.getItemInHand(InteractionHand.MAIN_HAND)
+      everlitSelftestRecord('开关打开：已经亮着的塔再点一次，不再扣', String(again.id) == 'everlit:wick_l1' && again.getCount() == 1, String(again.id) + ' ×' + again.getCount())
+    } finally {
+      api.setConsumesWick(false)
+      fake.setItemInHand(InteractionHand.MAIN_HAND, Item.of('everlit:wick_l1'))
+    }
+    everlitSelftestRecord('测完开关已关回', api.consumesWick() == false, String(api.consumesWick()))
+  })
+
+  everlitSelftestGroup('进度', function () {
+    var advancement = server.getAdvancements().getAdvancement(new ResourceLocation('everlit', 'beacon/lit_l1'))
+    everlitSelftestRecord('进度 everlit:beacon/lit_l1 已加载', advancement != null, '')
+    everlitSelftestRecord('授予函数能找到进度并执行授予', api.grant(server, fake, 1) == true, '')
+    if (advancement != null) {
+      var done = fake.getAdvancements().getOrStartProgress(advancement).isDone()
+      everlitSelftestRecord('记录：假玩家身上进度是否显示为已完成', true, done + '（为 false 时说明假玩家拿不到进度，真玩家要进游戏确认）')
+    }
+  })
+
+  everlitSelftestGroup('燃料增益', function () {
+    var beacon = everlitSelftestFindBeacon(api.load(server), dim, x, y, z)
+    var now = api.now(server)
+    var none = api.buffPlayer(beacon, fake, now)
+    everlitSelftestRecord('没有燃料时不给增益', !none && !fake.potionEffects.isActive('minecraft:regeneration'), '')
+    beacon.harvestUntil = now + 1000
+    beacon.builderUntil = now + 1000
+    var given = api.buffPlayer(beacon, fake, now)
+    everlitSelftestRecord('烧灶台火种时半径内玩家得到生命恢复', given && fake.potionEffects.isActive('minecraft:regeneration'), '')
+    everlitSelftestRecord('烧窑炉火种时半径内玩家得到急迫', fake.potionEffects.isActive('minecraft:haste'), '')
+    fake.removeAllEffects()
+    fake.setPos(x + 300.5, y + 1, z + 0.5)
+    var far = api.buffPlayer(beacon, fake, now)
+    everlitSelftestRecord('半径外的玩家得不到增益', !far && !fake.potionEffects.isActive('minecraft:regeneration'), '')
+    fake.setPos(x + 0.5, y + 1, z + 2.5)
+  })
+
+  // 灶台火种的第二个增益：范围内的作物定期被催熟（相当于撒一次骨粉）。
+  everlitSelftestGroup('作物催熟', function () {
+    var beacon = everlitSelftestFindBeacon(api.load(server), dim, x, y, z)
+    var now = api.now(server)
+    function age(px, py, pz) {
+      return parseInt(String(level.getBlock(px, py, pz).properties.get('age')))
+    }
+    // 在灯塔旁边 6 格远的地方放一块耕地和一株刚种下的小麦，头顶上再盖一块玻璃：有顶的农田也要能催
+    var cx = x + 6
+    var cz = z + 1
+    level.getBlock(cx, y, cz).set('minecraft:farmland')
+    level.getBlock(cx, y + 1, cz).set('minecraft:wheat')
+    level.getBlock(cx, y + 3, cz).set('minecraft:glass')
+    var crop = level.getBlock(cx, y + 1, cz)
+    everlitSelftestRecord('小麦放上去了，是 0 级，头顶有玻璃', String(crop.id) == 'minecraft:wheat' && age(cx, y + 1, cz) == 0 && String(level.getBlock(cx, y + 3, cz).id) == 'minecraft:glass', String(crop.id) + ' age=' + age(cx, y + 1, cz))
+    var grew = api.growAt(level, cx, cz, y)
+    var first = age(cx, y + 1, cz)
+    everlitSelftestRecord('催一次，有顶的小麦也长（撒一次骨粉长 2 到 5 级）', grew == 1 && first >= 2 && first <= 5, '催了 ' + grew + ' 株，age=' + first)
+    everlitSelftestRecord('不是作物的位置不动', api.growAt(level, x + 6, z + 3, y) == 0, '')
+    beacon.harvestUntil = 0
+    everlitSelftestRecord('没烧灶台火种时不催熟', api.growCrops(server, beacon, now, 20000) == 0 && age(cx, y + 1, cz) == first, 'age=' + age(cx, y + 1, cz))
+    beacon.harvestUntil = now + 1000
+    // 随机取 100000 个位置。先把窑炉火种的范围加成关掉，范围就是 24 格：取样的方块是 48 乘 48，
+    // 这株小麦平均会被取到四十多次，一次都没取到的可能性可以忽略。
+    var builderBefore = beacon.builderUntil
+    beacon.builderUntil = 0
+    var grown = api.growCrops(server, beacon, now, 100000)
+    beacon.builderUntil = builderBefore
+    everlitSelftestRecord('烧灶台火种时，范围内的小麦被催到成熟', grown >= 1 && age(cx, y + 1, cz) == 7, '这一次范围内一共催了 ' + grown + ' 株次，小麦现在 age=' + age(cx, y + 1, cz))
+    everlitSelftestRecord('成熟以后不再动', api.growAt(level, cx, cz, y) == 0 && age(cx, y + 1, cz) == 7, 'age=' + age(cx, y + 1, cz))
+    // 模组作物：Farmer's Delight 的卷心菜。催到头，方块还得是卷心菜。
+    level.getBlock(cx, y + 1, cz).set('farmersdelight:cabbages')
+    var cabbageStart = String(level.getBlock(cx, y + 1, cz).id) + ' age=' + age(cx, y + 1, cz)
+    for (var k = 0; k < 8; k++) {
+      api.growAt(level, cx, cz, y)
+    }
+    var cabbage = level.getBlock(cx, y + 1, cz)
+    everlitSelftestRecord('模组作物（卷心菜）催到成熟，方块没变', String(cabbage.id) == 'farmersdelight:cabbages' && age(cx, y + 1, cz) == 7, '开始 ' + cabbageStart + '；结束 ' + String(cabbage.id) + ' age=' + age(cx, y + 1, cz))
+    // 带别的属性的模组作物：番茄藤的“绑了绳子”。只记录，不判对错：这种方块的属性名是照模组的通行写法写的。
+    try {
+      level.getBlock(cx, y + 1, cz).set('farmersdelight:tomatoes', { ropelogged: 'true' })
+      var before = String(level.getBlock(cx, y + 1, cz).properties)
+      var tomatoGrew = api.growAt(level, cx, cz, y)
+      everlitSelftestRecord('记录：带绳子的番茄藤催一次前后的属性', true, '催了 ' + tomatoGrew + ' 株；之前 ' + before + '；之后 ' + String(level.getBlock(cx, y + 1, cz).id) + ' ' + String(level.getBlock(cx, y + 1, cz).properties))
+    } catch (error) {
+      everlitSelftestRecord('记录：带绳子的番茄藤催一次前后的属性', true, '没放成：' + error)
+    }
+    for (var h = 1; h <= 4; h++) {
+      level.getBlock(cx, y + h, cz).set('minecraft:air')
+    }
+    level.getBlock(cx, y, cz).set('minecraft:air')
+    beacon.harvestUntil = now + 1000
+  })
+
+  everlitSelftestGroup('下界拦截', function () {
+    // 事件有没有接上：用假玩家触发真实的跨维度事件。
+    var blocked = ForgeHooks.onTravelToDimension(fake, LevelClass.NETHER)
+    everlitSelftestRecord('没有阶段标记时去下界被拦', blocked == false, '允许=' + blocked)
+    // 回主世界从来不设门槛。原先这里用的是末地，第四章给末地加了门槛以后就不能再拿它当例子了。
+    var home = ForgeHooks.onTravelToDimension(fake, LevelClass.OVERWORLD)
+    everlitSelftestRecord('没设门槛的维度不受影响', home == true, '允许=' + home)
+    // 有标记时放行：假玩家身上加不了阶段标记，所以用一个替身对象单测处理函数的两个分支。
+    // 真玩家身上的阶段标记，放在客户端测试里用真玩家测。
+    var actor = {
+      stage: false,
+      told: 0,
+      isPlayer: function () { return true },
+      tell: function (message) { actor.told++ }
+    }
+    actor.stages = { has: function (name) { return actor.stage && name == 'everlit_lit_ch1' } }
+    var makeEvent = function () {
+      return {
+        canceled: false,
+        getEntity: function () { return actor },
+        getDimension: function () { return LevelClass.NETHER },
+        setCanceled: function (value) { this.canceled = value }
+      }
+    }
+    var first = makeEvent()
+    global.everlitOnTravel(first)
+    everlitSelftestRecord('处理函数：没有标记时拦截并提示一次', first.canceled == true && actor.told == 1, '拦截=' + first.canceled + '，提示 ' + actor.told + ' 次')
+    actor.stage = true
+    var second = makeEvent()
+    global.everlitOnTravel(second)
+    everlitSelftestRecord('处理函数：有标记时放行且不提示', second.canceled == false && actor.told == 1, '拦截=' + second.canceled + '，提示 ' + actor.told + ' 次')
+    everlitSelftestRecord('记录：假玩家身上能否加阶段标记', true, 'add 返回 ' + fake.stages.add('everlit_lit_ch1') + '（false 说明假玩家不支持）')
+  })
+
+  everlitSelftestGroup('不刷怪', function () {
+    var ForgeEventFactory = Java.loadClass('net.minecraftforge.event.ForgeEventFactory')
+    var MobSpawnType = Java.loadClass('net.minecraft.world.entity.MobSpawnType')
+    var fire = function (entityId, dx, type) {
+      var mob = level.createEntity(entityId)
+      mob.setPos(x + dx + 0.5, y, z + 5.5)
+      ForgeEventFactory.onFinalizeSpawn(mob, level, level.getCurrentDifficultyAt(mob.blockPosition()), type, null, null)
+      return mob
+    }
+    var before = global.everlitSpawnChecks || 0
+    var inside = fire('minecraft:zombie', 5, MobSpawnType.NATURAL)
+    var after = global.everlitSpawnChecks || 0
+    // 至少多一次，不要求恰好一次：僵尸生成时有小概率带一只坐骑（鸡骑士），坐骑自己也会触发一次生成事件
+    everlitSelftestRecord('生成事件接到了本包的处理函数', after >= before + 1, '调用次数 ' + before + ' → ' + after)
+    everlitSelftestRecord('灯塔半径内的敌对生物自然生成被取消', inside.isSpawnCancelled() == true, 'isSpawnCancelled=' + inside.isSpawnCancelled())
+    var outside = fire('minecraft:zombie', 300, MobSpawnType.NATURAL)
+    everlitSelftestRecord('半径外的自然生成不受影响', outside.isSpawnCancelled() == false, '')
+    var cow = fire('minecraft:cow', 5, MobSpawnType.NATURAL)
+    everlitSelftestRecord('半径内的友好生物照常生成', cow.isSpawnCancelled() == false, '')
+    var fromSpawner = fire('minecraft:zombie', 5, MobSpawnType.SPAWNER)
+    everlitSelftestRecord('半径内刷怪笼刷出的怪不受影响', fromSpawner.isSpawnCancelled() == false, '')
+    api.unregister(server, dim, x, y, z)
+    var afterUnregister = fire('minecraft:zombie', 5, MobSpawnType.NATURAL)
+    everlitSelftestRecord('灯塔注销后同一位置恢复刷怪', afterUnregister.isSpawnCancelled() == false, '')
+    // 处理函数是直接挂在 Forge 事件上的。它要是抛了异常，不能把世界带崩。
+    // 这里把处理函数临时换成一个必定抛异常的，触发一次生成，再换回来。
+    var realHook = global.everlitSpawnHook
+    var errorsBefore = global.everlitHookErrors['不刷怪'] || 0
+    var survived = true
+    global.everlitHookQuiet = true
+    global.everlitSpawnHook = function () { throw new Error('自测故意抛出') }
+    try {
+      fire('minecraft:zombie', 5, MobSpawnType.NATURAL)
+    } catch (error) {
+      survived = false
+    }
+    global.everlitSpawnHook = realHook
+    global.everlitHookQuiet = false
+    var errorsAfter = global.everlitHookErrors['不刷怪'] || 0
+    everlitSelftestRecord('生成事件的处理函数抛异常时不会带崩世界', survived && errorsAfter > errorsBefore, '触发后没有异常外泄=' + survived + '，记下的出错次数 ' + errorsBefore + ' → ' + errorsAfter)
+  })
+
+  api.unregister(server, dim, x, y, z)
+  everlitSelftestClear(level, x, y, z)
+}
+
+// ---------- 二级及以上的灯塔 ----------
+
+// 各级灯塔用哪些方块来搭。高度和占地从脚本的规格表里读。
+var EVERLIT_SELFTEST_PARTS = {
+  1: { casing: 'everlit:beacon_casing_t1', lens: 'everlit:beacon_lens_t1', brazier: 'everlit:beacon_brazier', coil: null },
+  2: { casing: 'everlit:beacon_casing_t1', lens: 'everlit:beacon_lens_t2', brazier: 'everlit:beacon_brazier_t2', coil: 'everlit:beacon_coil_t2' },
+  3: { casing: 'everlit:beacon_casing_t1', lens: 'everlit:beacon_lens_t3', brazier: 'everlit:beacon_brazier_t3', coil: 'everlit:beacon_coil_t3' },
+  4: { casing: 'everlit:beacon_casing_t2', lens: 'everlit:beacon_lens_t4', brazier: 'everlit:beacon_brazier_t4', coil: 'everlit:beacon_coil_t4' }
+}
+
+// 核心座在 (x, y, z)，塔心在它北面 half 格。
+function everlitSelftestBuildLevel(level, x, y, z, n) {
+  var spec = global.everlitBeacon.levels[n]
+  var parts = EVERLIT_SELFTEST_PARTS[n]
+  var half = spec.half
+  var top = spec.height - 1
+  var cz = z - half
+  for (var dy = 0; dy <= top; dy++) {
+    for (var dx = -half; dx <= half; dx++) {
+      for (var dz = -half; dz <= half; dz++) {
+        var ring = Math.abs(dx) == half || Math.abs(dz) == half
+        var center = dx == 0 && dz == 0
+        var id = 'minecraft:air'
+        if (dy == 0 || dy == top) {
+          id = parts.casing
+        } else if (dy == top - 1) {
+          id = center ? parts.brazier : (ring ? parts.lens : 'minecraft:air')
+        } else if (ring) {
+          id = (parts.coil != null && dy == top - 2) ? parts.coil : parts.casing
+        }
+        level.getBlock(x + dx, y + dy, cz + dz).set(id)
+      }
+    }
+  }
+  level.getBlock(x, y, z).set('everlit:beacon_core')
+}
+
+function everlitSelftestClearLevel(level, x, y, z, n) {
+  var spec = global.everlitBeacon.levels[n]
+  for (var dy = -1; dy <= spec.height; dy++) {
+    for (var dx = -spec.half; dx <= spec.half; dx++) {
+      for (var dz = -2 * spec.half; dz <= 0; dz++) {
+        level.getBlock(x + dx, y + dy, z + dz).set('minecraft:air')
+      }
+    }
+  }
+}
+
+// 二级及以上的灯塔，每一级测同一套。各级用同一块地方，一级测完清干净再测下一级。
+// 位置都在出生点附近常驻加载的范围里：取燃料那一步要求区块已加载。
+function everlitSelftestBeaconLevel(server, n) {
+  var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var api = global.everlitBeacon
+  var level = server.getLevel('minecraft:overworld')
+  var dim = String(level.dimension)
+  var spawn = level.getSharedSpawnPos()
+  var label = n + ' 级：'
+  var spec = api.levels[n]
+  var parts = EVERLIT_SELFTEST_PARTS[n]
+  var lower = EVERLIT_SELFTEST_PARTS[n - 1]
+  var x = spawn.getX() + 60
+  var y = 250
+  var z = spawn.getZ()
+
+  everlitSelftestBuildLevel(level, x, y, z, n)
+  var check = api.check(level, x, y, z, n)
+  everlitSelftestRecord(label + '按规格搭好的塔通过检查', check.ok, check.problems.length > 0 ? check.problems[0] : '')
+  everlitSelftestRecord(label + n + ' 级的塔不能当 ' + (n - 1) + ' 级点', !api.check(level, x, y, z, n - 1).ok, '')
+
+  // 线圈层换成外壳、透镜和火盆换成低一档的，都应该不通过
+  var top = spec.height - 1
+  var rx = x + spec.half
+  var cz = z - spec.half
+  level.getBlock(rx, y + top - 2, z).set(parts.casing)
+  var noCoil = api.check(level, x, y, z, n)
+  everlitSelftestRecord(label + '线圈层少一个线圈时不通过', !noCoil.ok && noCoil.problems[0].indexOf('线圈') >= 0, noCoil.problems.length > 0 ? noCoil.problems[0] : '')
+  if (lower.coil != null) {
+    level.getBlock(rx, y + top - 2, z).set(lower.coil)
+    var oldCoil = api.check(level, x, y, z, n)
+    everlitSelftestRecord(label + '混进低一档的线圈时不通过', !oldCoil.ok && oldCoil.problems[0].indexOf('线圈') >= 0, oldCoil.problems.length > 0 ? oldCoil.problems[0] : '')
+  }
+  level.getBlock(rx, y + top - 2, z).set(parts.coil)
+  level.getBlock(rx, y + top - 1, z).set(lower.lens)
+  var oldLens = api.check(level, x, y, z, n)
+  everlitSelftestRecord(label + '混进低一档的透镜时不通过', !oldLens.ok && oldLens.problems[0].indexOf('透镜') >= 0, oldLens.problems.length > 0 ? oldLens.problems[0] : '')
+  level.getBlock(rx, y + top - 1, z).set(parts.lens)
+  level.getBlock(x, y + top - 1, cz).set(lower.brazier)
+  var oldBrazier = api.check(level, x, y, z, n)
+  everlitSelftestRecord(label + '用低一档的火盆时不通过', !oldBrazier.ok && oldBrazier.problems[0].indexOf('火盆') >= 0, oldBrazier.problems.length > 0 ? oldBrazier.problems[0] : '')
+  level.getBlock(x, y + top - 1, cz).set(parts.brazier)
+
+  if (lower.casing != parts.casing) {
+    level.getBlock(rx, y + 1, z).set(lower.casing)
+    var oldCasing = api.check(level, x, y, z, n)
+    everlitSelftestRecord(label + '混进低一档的外壳时不通过', !oldCasing.ok && oldCasing.problems[0].indexOf('外壳') >= 0, oldCasing.problems.length > 0 ? oldCasing.problems[0] : '')
+    level.getBlock(rx, y + 1, z).set(parts.casing)
+  }
+
+  var lit = api.light(server, level, x, y, z, n, null)
+  var entry = everlitSelftestFindBeacon(api.load(server), dim, x, y, z)
+  everlitSelftestRecord(label + '点亮后登记为 ' + n + ' 级', lit.ok && entry != null && entry.lit && entry.level == n, lit.message)
+  var r = spec.radius
+  everlitSelftestRecord(label + '范围是 ' + r + ' 格', api.covers(server, dim, x + r - 2, z) && !api.covers(server, dim, x + r + 2, z), (r - 2) + ' 格处=' + api.covers(server, dim, x + r - 2, z) + '，' + (r + 2) + ' 格处=' + api.covers(server, dim, x + r + 2, z))
+  everlitSelftestRecord(label + '进度 everlit:beacon/lit_l' + n + ' 已加载', server.getAdvancements().getAdvancement(new ResourceLocation('everlit', 'beacon/lit_l' + n)) != null, '')
+
+  // n 阶的生活火种管 2 的 n-1 次方个周期
+  server.runCommandSilent('setblock ' + x + ' ' + (y - 1) + ' ' + z + ' minecraft:chest{Items:[{Slot:0b,id:"everlit:kindling_harvest_t' + n + '",Count:1b},{Slot:1b,id:"everlit:kindling_builder_t1",Count:1b}]}')
+  if (entry != null) {
+    var now = api.now(server)
+    var fed = api.fuelOnce(server, entry, now)
+    var periods = Math.pow(2, n - 1)
+    everlitSelftestRecord(label + n + ' 阶灶台火种管 ' + periods + ' 个周期', fed && entry.harvestUntil == now + periods * api.fuelPeriod, '到期 ' + entry.harvestUntil + '，现在 ' + now)
+    everlitSelftestRecord(label + '同一个箱子里的一阶窑炉火种仍管一个周期', entry.builderUntil == now + api.fuelPeriod, '到期 ' + entry.builderUntil)
+    var wide = r * 1.5
+    everlitSelftestRecord(label + '烧窑炉火种时范围扩大到 ' + wide + ' 格', api.covers(server, dim, x + wide - 2, z) && !api.covers(server, dim, x + wide + 2, z), '')
+  }
+  server.runCommandSilent('setblock ' + x + ' ' + (y - 1) + ' ' + z + ' minecraft:air')
+  api.unregister(server, dim, x, y, z)
+  everlitSelftestClearLevel(level, x, y, z, n)
+
+  // 从低一级升上来：同一个核心座，先按低一级点亮，再改建成 n 级重新点
+  var ux = spawn.getX() - 100
+  var uz = spawn.getZ()
+  everlitSelftestBuildLevel(level, ux, y, uz, n - 1)
+  var first = api.light(server, level, ux, y, uz, n - 1, null)
+  everlitSelftestClearLevel(level, ux, y, uz, n - 1)
+  everlitSelftestBuildLevel(level, ux, y, uz, n)
+  var midway = everlitSelftestFindBeacon(api.load(server), dim, ux, y, uz)
+  everlitSelftestRecord(label + '改建期间原来的 ' + (n - 1) + ' 级灯塔仍然亮着', first.ok && midway != null && midway.lit && midway.level == n - 1, JSON.stringify(midway))
+  var second = api.light(server, level, ux, y, uz, n, null)
+  var upgraded = everlitSelftestFindBeacon(api.load(server), dim, ux, y, uz)
+  everlitSelftestRecord(label + '改建后重新点，等级变成 ' + n + ' 级', second.ok && upgraded != null && upgraded.level == n, second.message)
+  api.unregister(server, dim, ux, y, uz)
+  everlitSelftestClearLevel(level, ux, y, uz, n)
+}
+
+function everlitSelftestBeaconLevels(server) {
+  for (var n = 2; n <= 4; n++) {
+    if (EVERLIT_SELFTEST_PARTS[n]) {
+      everlitSelftestBeaconLevel(server, n)
+    }
+  }
+}
+
+// ---------- 三、配方按设计工作 ----------
+
+// 合成测试的清单由 tools/ci/ci_inputs.py 按 design/sheets/recipes.json 生成（crafts_expected.json）：
+// 每条工作台配方实际合成一次，核对产物、数量、留在格子里的物品；再各做一个少一样原料的反例。
+// 被替换的锚点件配方另有一个“不放工艺核心”的反例，也就是别的模组原来的摆法，确认它已经做不出来。
+
+// 格子里写的是物品编号；以 # 开头的是标签，换成标签里的第一个物品。
+function everlitSelftestResolve(cell) {
+  if (cell == '' || cell.charAt(0) != '#') {
+    return cell
+  }
+  var ids = Ingredient.of(cell).getItemIds()
+  return ids.size() > 0 ? String(ids.iterator().next()) : ''
+}
+
+function everlitSelftestCraftList() {
+  var raw = JsonIO.read(EVERLIT_SELFTEST_OUT + 'crafts_expected.json')
+  var out = []
+  if (raw == null) {
+    return out
+  }
+  var list = raw.get('crafts')
+  for (var i = 0; i < list.size(); i++) {
+    var entry = list.get(i)
+    var grid = []
+    var cells = entry.get('grid')
+    for (var c = 0; c < cells.size(); c++) {
+      grid.push(everlitSelftestResolve(everlitSelftestStr(cells.get(c))))
+    }
+    var remains = []
+    var kept = entry.get('remains')
+    for (var k = 0; k < kept.size(); k++) {
+      remains.push(everlitSelftestStr(kept.get(k)))
+    }
+    out.push([everlitSelftestStr(entry.get('name')), grid, everlitSelftestStr(entry.get('out')), everlitSelftestNum(entry.get('count')), remains, String(entry.get('negative')) == 'true'])
+  }
+  return out
+}
+
+function everlitSelftestCraftOne(server, level, test) {
+  var NonNullList = Java.loadClass('net.minecraft.core.NonNullList')
+  var ItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
+  var TransientCraftingContainer = Java.loadClass('net.minecraft.world.inventory.TransientCraftingContainer')
+  var RecipeType = Java.loadClass('net.minecraft.world.item.crafting.RecipeType')
+  var name = test[0]
+  var grid = test[1]
+  var stacks = NonNullList.withSize(9, ItemStack.EMPTY)
+  for (var i = 0; i < 9; i++) {
+    if (grid[i] != '') {
+      stacks.set(i, Item.of(grid[i]))
+    }
+  }
+  var container = new TransientCraftingContainer(null, 3, 3, stacks)
+  var match = server.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, container, level)
+  if (test[5]) {
+    // 反例：要么什么都做不出，要么做出来的不是这个东西
+    var made = match.isPresent() ? String(match.get().assemble(container, level.registryAccess()).id) : ''
+    everlitSelftestRecord('合成：' + name, made != test[2], made == '' ? '做不出任何东西' : '做出的是 ' + made + '（配方 ' + match.get().getId() + '）')
+    return
+  }
+  if (!match.isPresent()) {
+    everlitSelftestRecord('合成：' + name, false, '没有匹配到任何配方')
+    return
+  }
+  var recipe = match.get()
+  var result = recipe.assemble(container, level.registryAccess())
+  var remaining = recipe.getRemainingItems(container)
+  var kept = []
+  for (var j = 0; j < remaining.size(); j++) {
+    if (!remaining.get(j).isEmpty()) {
+      kept.push(String(remaining.get(j).id))
+    }
+  }
+  kept.sort()
+  var expected = test[4].slice().sort()
+  var keptOk = kept.join(',') == expected.join(',')
+  var ok = String(result.id) == test[2] && result.getCount() == test[3] && keptOk
+  everlitSelftestRecord('合成：' + name, ok, '产物 ' + result.id + ' ×' + result.getCount() + '；留下 [' + kept.join(', ') + ']；配方 ' + recipe.getId())
+}
+
+function everlitSelftestCrafting(server) {
+  var level = server.getLevel('minecraft:overworld')
+  var tests = everlitSelftestCraftList()
+  everlitSelftestRecord('合成：读到了测试清单', tests.length > 0, tests.length + ' 项')
+  for (var i = 0; i < tests.length; i++) {
+    var test = tests[i]
+    try {
+      everlitSelftestCraftOne(server, level, test)
+    } catch (error) {
+      everlitSelftestRecord('合成：' + test[0], false, error)
+    }
+  }
+}
+
+// 每条配方都要在游戏里，类型要对；被替换掉的旧配方都不能还在。清单是 recipes_expected.json。
+function everlitSelftestMachines(server) {
+  var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
+  var manager = server.getRecipeManager()
+  var raw = JsonIO.read(EVERLIT_SELFTEST_OUT + 'recipes_expected.json')
+  if (raw == null) {
+    everlitSelftestRecord('配方：读到了清单', false, '没有 recipes_expected.json')
+    return
+  }
+  var present = raw.get('present')
+  var missing = []
+  var wrongType = []
+  for (var i = 0; i < present.size(); i++) {
+    var id = everlitSelftestStr(present.get(i).get('id'))
+    var type = everlitSelftestStr(present.get(i).get('type'))
+    var found = manager.byKey(new ResourceLocation(id))
+    if (!found.isPresent()) {
+      missing.push(id)
+    } else if (type != '') {
+      // 多数模组的配方类型转成字符串就是编号；有的会带上类名，形如 某某类型[编号]；再不行就查注册表。
+      var text = String(found.get().getType())
+      var matches = text == type || text.indexOf('[' + type + ']') >= 0
+      if (!matches) {
+        var key = null
+        try {
+          key = ForgeRegistries.RECIPE_TYPES.getKey(found.get().getType())
+        } catch (error) {
+          key = null
+        }
+        matches = key != null && String(key) == type
+      }
+      if (!matches) {
+        wrongType.push(id + ' 是 ' + text + '，应为 ' + type)
+      }
+    }
+  }
+  everlitSelftestRecord('配方：源表里的 ' + present.size() + ' 条都在游戏里', missing.length == 0, missing.join('；'))
+  everlitSelftestRecord('配方：机器配方的类型都对', wrongType.length == 0, wrongType.join('；'))
+  var absent = raw.get('absent')
+  var still = []
+  for (var j = 0; j < absent.size(); j++) {
+    var oldId = everlitSelftestStr(absent.get(j))
+    if (manager.byKey(new ResourceLocation(oldId)).isPresent()) {
+      still.push(oldId)
+    }
+  }
+  everlitSelftestRecord('配方：被替换的 ' + absent.size() + ' 条旧配方都已经不在', still.length == 0, still.join('；'))
+  var nexus = manager.byKey(new ResourceLocation('everlit', 'alloy_smelter/kindling_nexus_t1'))
+  if (nexus.isPresent()) {
+    var raw1 = ''
+    try {
+      raw1 = String(nexus.get().tickInputs)
+    } catch (error) {
+      raw1 = '读不到 tickInputs：' + error
+    }
+    everlitSelftestRecord('记录：一阶电弧火种配方的每刻输入（含耗电）', true, raw1.substring(0, 200) + '；时长 ' + nexus.get().duration)
+  }
+}
+
+// ---------- 四、首领掉落 ----------
+
+// 召唤后立刻用指令杀死，过几秒再数地上的印记。只杀自己召唤的那一只。
+// 首领的清单由 ci_inputs.py 按 design/sheets/loot.csv 生成（bosses_expected.json）。
+function everlitSelftestBossList() {
+  var raw = JsonIO.read(EVERLIT_SELFTEST_OUT + 'bosses_expected.json')
+  var out = []
+  if (raw == null) {
+    return out
+  }
+  var list = raw.get('bosses')
+  for (var i = 0; i < list.size(); i++) {
+    var entry = list.get(i)
+    out.push({
+      entity: everlitSelftestStr(entry.get('entity')),
+      item: everlitSelftestStr(entry.get('item')),
+      count: everlitSelftestNum(entry.get('count')),
+      structure: everlitSelftestStr(entry.get('structure')),
+      dimension: everlitSelftestStr(entry.get('dimension'))
+    })
+  }
+  return out
+}
+
+function everlitSelftestCountEntities(level, entityId) {
+  var total = 0
+  var entities = level.getEntities()
+  for (var i = 0; i < entities.size(); i++) {
+    if (String(entities.get(i).type) == entityId) {
+      total++
+    }
+  }
+  return total
+}
+
+function everlitSelftestLootStart(server) {
+  var level = server.getLevel('minecraft:overworld')
+  var spawn = level.getSharedSpawnPos()
+  var bosses = everlitSelftestBossList()
+  everlitSelftestRecord('首领：读到了清单', bosses.length > 0, bosses.length + ' 个')
+  for (var i = 0; i < bosses.length; i++) {
+    var entityId = bosses[i].entity
+    var before = everlitSelftestCountEntities(level, entityId)
+    everlitSelftestRecord('记录：召唤前已加载的 ' + entityId + ' 数量', true, before)
+    server.runCommandSilent('summon ' + entityId + ' ' + (spawn.getX() + 4 + i * 4) + ' 240 ' + spawn.getZ() + ' {Tags:["everlit_selftest"]}')
+    server.runCommandSilent('kill @e[tag=everlit_selftest]')
+  }
+  // 有的首领自己挡掉了一切伤害，连 kill 指令也杀不死（要用特定的办法打）。
+  // 这里测的是“它死的时候掉不掉印记”，所以对还活着的，直接让它走一遍死亡流程，并记下来是哪几个。
+  var stubborn = []
+  var entities = level.getEntities()
+  for (var j = 0; j < entities.size(); j++) {
+    var entity = entities.get(j)
+    if (entity.getTags().contains('everlit_selftest') && entity.isLiving() && entity.isAlive()) {
+      stubborn.push(String(entity.type))
+      try {
+        entity.die(level.damageSources().genericKill())
+      } catch (error) {
+        stubborn.push('调用死亡流程出错：' + error)
+      }
+    }
+  }
+  everlitSelftestRecord('记录：kill 指令杀不死、改用直接触发死亡的首领', true, stubborn.length == 0 ? '没有' : stubborn.join('；'))
+}
+
+function everlitSelftestCountItems(level, itemId) {
+  var total = 0
+  var entities = level.getEntities()
+  for (var i = 0; i < entities.size(); i++) {
+    var entity = entities.get(i)
+    if (String(entity.type) == 'minecraft:item') {
+      var stack = entity.getItem()
+      if (String(stack.id) == itemId) {
+        total += stack.getCount()
+      }
+    }
+  }
+  return total
+}
+
+function everlitSelftestLootFinish(server) {
+  var level = server.getLevel('minecraft:overworld')
+  var bosses = everlitSelftestBossList()
+  for (var i = 0; i < bosses.length; i++) {
+    var count = everlitSelftestCountItems(level, bosses[i].item)
+    everlitSelftestRecord('首领掉落 ' + bosses[i].count + ' 个印记：' + bosses[i].entity, count == bosses[i].count, '地上有 ' + count + ' 个')
+  }
+  // 顺带记一笔：有些首领的关键掉落不在数据包的掉落表里，是模组用别的办法加的，只能这样看。
+  // 首领是用指令杀的，不算玩家击杀，所以这里是 0 也不说明玩家打不出来。
+  var extras = ['deeperdarker:heart_of_the_deep']
+  for (var e = 0; e < extras.length; e++) {
+    everlitSelftestRecord('记录：首领被指令击杀后地上的 ' + extras[e] + ' 数量', true, everlitSelftestCountItems(level, extras[e]))
+  }
+  server.runCommandSilent('kill @e[type=minecraft:item]')
+}
+
+// ---------- 五、重启后状态保留 ----------
+
+function everlitSelftestProbePlant(server) {
+  var api = global.everlitBeacon
+  var level = server.getLevel('minecraft:overworld')
+  var spawn = level.getSharedSpawnPos()
+  var x = spawn.getX() - 20
+  var y = 250
+  var z = spawn.getZ()
+  everlitSelftestBuild(level, x, y, z)
+  var lit = api.light(server, level, x, y, z, 1, null)
+  everlitSelftestRecord('探针灯塔已点亮并留在世界里', lit.ok, lit.message)
+  // 给探针灯塔喂一个火种，记下到期时间和当时灯塔时钟的读数。重启后核对剩余时长没有变长。
+  server.runCommandSilent('setblock ' + x + ' ' + (y - 1) + ' ' + z + ' minecraft:chest{Items:[{Slot:0b,id:"everlit:kindling_harvest_t1",Count:1b}]}')
+  var dim = String(level.dimension)
+  var list = api.load(server)
+  var entry = everlitSelftestFindBeacon(list, dim, x, y, z)
+  var now = api.now(server)
+  var fed = entry != null && api.fuelOnce(server, entry, now)
+  api.save(server, list)
+  everlitSelftestRecord('探针灯塔喂了一个火种', fed && entry.harvestUntil == now + api.fuelPeriod, '到期 ' + (entry == null ? '?' : entry.harvestUntil) + '，现在 ' + now)
+  JsonIO.write(EVERLIT_SELFTEST_OUT + 'persist_probe.json', { x: x, y: y, z: z, dim: dim, until: entry == null ? 0 : entry.harvestUntil, now: now })
+}
+
+function everlitSelftestProbeCheck(server, probe) {
+  var api = global.everlitBeacon
+  var x = parseInt(probe.get('x'))
+  var y = parseInt(probe.get('y'))
+  var z = parseInt(probe.get('z'))
+  var dim = String(probe.get('dim'))
+  var level = server.getLevel(dim)
+  var found = everlitSelftestFindBeacon(api.load(server), dim, x, y, z)
+  everlitSelftestRecord('重启后灯塔的登记还在，且仍是点亮状态', found != null && found.lit && found.level == 1, JSON.stringify(found))
+  everlitSelftestRecord('重启后核心座方块还在', String(level.getBlock(x, y, z).id) == 'everlit:beacon_core', String(level.getBlock(x, y, z).id))
+  var check = api.check(level, x, y, z, 1)
+  everlitSelftestRecord('重启后结构检查仍通过', check.ok, check.problems.length > 0 ? check.problems[0] : '')
+  everlitSelftestRecord('重启后半径内仍被覆盖', api.covers(server, dim, x + 10, z + 10), '')
+  // 增益的到期时间按灯塔自己的时钟算（存档保存），重启不该让剩余时长变长
+  var untilBefore = everlitSelftestNum(probe.get('until'))
+  var nowBefore = everlitSelftestNum(probe.get('now'))
+  var nowAfter = api.now(server)
+  var untilAfter = found == null ? -1 : found.harvestUntil
+  var remainBefore = untilBefore - nowBefore
+  var remainAfter = untilAfter - nowAfter
+  everlitSelftestRecord('重启后增益的到期时间没变', untilAfter == untilBefore, '重启前 ' + untilBefore + '，重启后 ' + untilAfter)
+  everlitSelftestRecord('重启后灯塔时钟接着走，剩余时长没有变长', nowAfter >= nowBefore && remainAfter <= remainBefore && remainAfter > 0, '重启前剩 ' + remainBefore + ' 刻（时钟 ' + nowBefore + '），重启后剩 ' + remainAfter + ' 刻（时钟 ' + nowAfter + '）')
+  api.unregister(server, dim, x, y, z)
+  server.runCommandSilent('setblock ' + x + ' ' + (y - 1) + ' ' + z + ' minecraft:air')
+  everlitSelftestClear(level, x, y, z)
+  JsonIO.write(EVERLIT_SELFTEST_OUT + 'persist_probe.json', null)
+}
+
+// ---------- 入口 ----------
+
+ServerEvents.loaded(function (event) {
+  var server = event.server
+  var probe = null
+  try {
+    probe = JsonIO.read(EVERLIT_SELFTEST_OUT + 'persist_probe.json')
+  } catch (error) {
+    probe = null
+  }
+
+  if (probe != null) {
+    everlitSelftestGroup('重启后状态', function () { everlitSelftestProbeCheck(server, probe) })
+    everlitSelftestWrite('selftest_second.json', true)
+    console.info('[everlit-ci] selftest finished: 第二次启动 ' + EVERLIT_SELFTEST_RESULTS.length + ' 项')
+    return
+  }
+
+  everlitSelftestGroup('灯塔逻辑', function () { everlitSelftestBeacon(server) })
+  everlitSelftestGroup('假玩家', function () { everlitSelftestPlayer(server) })
+  everlitSelftestGroup('二级以上的灯塔', function () { everlitSelftestBeaconLevels(server) })
+  everlitSelftestGroup('合成', function () { everlitSelftestCrafting(server) })
+  everlitSelftestGroup('机器配方', function () { everlitSelftestMachines(server) })
+  everlitSelftestGroup('首领掉落', function () { everlitSelftestLootStart(server) })
+  everlitSelftestWrite('selftest.json', false)
+  server.scheduleInTicks(160, function () {
+    everlitSelftestGroup('首领掉落', function () { everlitSelftestLootFinish(server) })
+    // FTB Quests 读任务文件的时机比这个脚本的加载事件晚，所以放在延后的这一段里测
+    everlitSelftestGroup('任务书', function () { everlitSelftestQuests(server) })
+    everlitSelftestGroup('探针', function () { everlitSelftestProbePlant(server) })
+    // 搜首领的住处可能很慢。先把前面的结果存一份，万一搜索卡住，前面的结果还在。
+    everlitSelftestWrite('selftest.json', false)
+    everlitSelftestGroup('首领的住处', function () { everlitSelftestLocate(server) })
+    everlitSelftestWrite('selftest.json', true)
+    console.info('[everlit-ci] selftest finished: 第一次启动 ' + EVERLIT_SELFTEST_RESULTS.length + ' 项')
+  })
+})

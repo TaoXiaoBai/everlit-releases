@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""启动测试的输入：把源表里要核对的东西写成 JSON，交给拷进游戏的导出脚本和自测脚本。
+
+用法: python tools/ci/ci_inputs.py <输出目录>
+写出：
+  tags_wanted.json      要导出成员的物品标签（自定义标签 + 任务书用到的标签）
+  recipes_wanted.json   要导出“谁能做出它”的物品（任务书文字依赖的，加上 recipe_dump.json 里点名的），
+                        以及要整份导出配方的模组命名空间
+  quests_expected.json  任务书应该有多少章、多少任务、多少条件和奖励，以及用到标签的条件
+  crafts_expected.json  每条工作台配方的九格摆法、应得的产物和留下的物品，外加一个少一样原料的反例
+  recipes_expected.json 每条配方在游戏里的编号和类型；被替换掉的旧配方的编号
+  bosses_expected.json  首领、它的印记、它住的结构和维度
+  loot_wanted.json      任务书写到“谁掉什么”的那些生物和方块，导出脚本据此导出它们的掉落表
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import everlit_gen  # noqa: E402
+import everlit_quests  # noqa: E402
+
+
+def _grid(recipe):
+    """把一条工作台配方摆成九格。标签保留 # 开头，由自测脚本换成标签里的第一个物品。"""
+    cells = [""] * 9
+    if recipe["type"] == "shaped":
+        for row, line in enumerate(recipe["pattern"]):
+            for col, char in enumerate(line):
+                if char != " ":
+                    cells[row * 3 + col] = recipe["key"][char]
+    else:
+        for i, ref in enumerate(everlit_gen.expand(recipe["ingredients"])):
+            cells[i] = ref
+    return cells
+
+
+def write_recipe_tests(out_dir: Path):
+    """按 recipes.json 生成自测要用的清单：每条工作台配方实际合成一次；每条配方都要在游戏里；被替换的旧配方都不在了。"""
+    recipes = everlit_gen.read_json(ROOT / "design" / "sheets" / "recipes.json", [])
+    crafts, present, absent = [], [], []
+    for r in recipes:
+        if r["type"] in ("shaped", "shapeless"):
+            grid = _grid(r)
+            remains = r.get("test_remains", r.get("keep", []))
+            crafts.append({"name": r["id"], "grid": grid, "out": r["output"], "count": int(r.get("count", 1)), "remains": remains, "negative": False})
+            # 反例：拿掉最后一样原料，就不该再做出这个东西
+            last = max(i for i, cell in enumerate(grid) if cell)
+            short = list(grid)
+            short[last] = ""
+            crafts.append({"name": r["id"] + "（少一样原料）", "grid": short, "out": r["output"], "count": 0, "remains": [], "negative": True})
+            # 反例：不消耗的那样东西（碎片、许可证）也必须在场
+            for kept in r.get("keep", []):
+                without = ["" if cell == kept else cell for cell in grid]
+                crafts.append({"name": f"{r['id']}（不放 {kept}）", "grid": without, "out": r["output"], "count": 0, "remains": [], "negative": True})
+            # 锚点件的反例：不放工艺核心和符文火种（也就是别的模组原来的摆法），不该再做得出来
+            if r.get("replaces"):
+                bare = ["" if cell.startswith(("everlit:tech_core_", "everlit:kindling_")) else cell for cell in grid]
+                if bare != grid:
+                    crafts.append({"name": r["id"] + "（不放工艺核心）", "grid": bare, "out": r["output"], "count": 0, "remains": [], "negative": True})
+            present.append({"id": f"everlit:{r['id']}", "type": ""})
+        elif r["type"] == "custom":
+            present.append({"id": f"everlit:{r['id']}", "type": r["json"]["type"]})
+        elif r["type"] == "gtceu":
+            present.append({"id": f"everlit:{r['machine']}/{r['id']}", "type": f"gtceu:{r['machine']}"})
+        absent += r.get("replaces", [])
+    bosses = []
+    for row in everlit_gen.read_csv(ROOT / "design" / "sheets" / "loot.csv"):
+        bosses.append({"entity": row["entity"], "item": row["item"], "count": int(row["count"]),
+                       "structure": row.get("structure", ""), "dimension": row.get("dimension", "")})
+    (out_dir / "crafts_expected.json").write_text(json.dumps({"crafts": crafts}, ensure_ascii=False), encoding="utf-8")
+    (out_dir / "recipes_expected.json").write_text(json.dumps({"present": present, "absent": absent}, ensure_ascii=False), encoding="utf-8")
+    (out_dir / "bosses_expected.json").write_text(json.dumps({"bosses": bosses}, ensure_ascii=False), encoding="utf-8")
+    print(f"ci_inputs: 合成测试 {len(crafts)} 项，配方 {len(present)} 条，被替换的旧配方 {len(absent)} 条，首领 {len(bosses)} 个")
+
+
+def main(out_dir: Path) -> int:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tags = [r["tag"] for r in everlit_gen.read_csv(ROOT / "design" / "sheets" / "tags.csv") if r["kind"] == "item"]
+    sheet = everlit_quests.load(ROOT)
+    items = []
+    expected = {"chapters": 0, "quests": 0, "tasks": 0, "rewards": 0, "tag_tasks": [], "ids": {}}
+    if sheet:
+        tags = sorted(set(tags) | set(everlit_quests.tags_used(sheet)) | {d["via_tag"] for d in sheet.get("drops", []) if d.get("via_tag")})
+        items = everlit_quests.trace_items(sheet)
+        counts = everlit_quests.counts(sheet)
+        expected["chapters"] = counts["chapters"]
+        expected["quests"] = counts["quests"]
+        for _, quest in everlit_quests.all_quests(sheet):
+            expected["tasks"] += len(quest["tasks"])
+            expected["rewards"] += len(quest.get("rewards", []))
+            expected["ids"][quest["key"]] = everlit_quests.object_id("quest", quest["key"])
+            for index, task in enumerate(quest["tasks"]):
+                ref = task.get("have", "")
+                if ref.startswith("#"):
+                    expected["tag_tasks"].append({
+                        "quest": quest["key"],
+                        "task_id": everlit_quests.object_id("task", f"{quest['key']}#{index}"),
+                        "tag": ref[1:],
+                    })
+    (out_dir / "tags_wanted.json").write_text(json.dumps({"tags": tags}), encoding="utf-8")
+    drops = (sheet or {}).get("drops", [])
+    drop_entities = {d["entity"] for d in drops if d.get("entity")}
+    # 另外：recipe_dump.json 的 loot_namespaces 里点名的模组，把它们全部生物的掉落表也导出来，写掉落之前先看
+    dump_cfg = ROOT / "design" / "sheets" / "recipe_dump.json"
+    snapshot = ROOT / "registry-snapshot" / "entity_types.json"
+    if dump_cfg.exists() and snapshot.exists():
+        wanted_ns = set(json.loads(dump_cfg.read_text(encoding="utf-8")).get("loot_namespaces", []))
+        drop_entities |= {e for e in json.loads(snapshot.read_text(encoding="utf-8")).get("ids", []) if e.split(":")[0] in wanted_ns}
+    drop_entities = sorted(drop_entities)
+    drop_blocks = sorted({d["block"] for d in drops if d.get("block")})
+    (out_dir / "loot_wanted.json").write_text(json.dumps({"entities": drop_entities, "blocks": drop_blocks}), encoding="utf-8")
+    write_recipe_tests(out_dir)
+    namespaces = []
+    dump_file = ROOT / "design" / "sheets" / "recipe_dump.json"
+    if dump_file.exists():
+        dump = json.loads(dump_file.read_text(encoding="utf-8"))
+        namespaces = dump.get("namespaces", [])
+        items = sorted(set(items) | set(dump.get("items", [])))
+    # 归位表里的锚点件也要追：核对除了本包改过的配方，再没有别的办法能做出它
+    homing = ROOT / "design" / "sheets" / "homing.csv"
+    if homing.exists():
+        items = sorted(set(items) | {row["item"] for row in everlit_gen.read_csv(homing) if row["category"] == "锚点件"})
+    (out_dir / "recipes_wanted.json").write_text(json.dumps({"items": items, "namespaces": namespaces}), encoding="utf-8")
+    (out_dir / "quests_expected.json").write_text(json.dumps(expected, ensure_ascii=False), encoding="utf-8")
+    print(f"ci_inputs: 标签 {len(tags)} 个，要追配方的物品 {len(items)} 个，任务 {expected['quests']} 个")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(Path(sys.argv[1])))

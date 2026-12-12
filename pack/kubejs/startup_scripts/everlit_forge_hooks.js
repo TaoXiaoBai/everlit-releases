@@ -1,0 +1,58 @@
+// 第一章起：直接监听 Forge 原生事件的入口。手写脚本。
+// Forge 原生事件只能在启动脚本里监听，而启动脚本不能热重载，
+// 所以这里只做转发，真正的逻辑挂在 global 上，服务端重载脚本时能更新。
+
+// ---------- 维度门槛（docs/DESIGN.md 第 5 节） ----------
+// 玩家没有对应的阶段标记时，取消跨维度传送并提示。
+
+// 维度编号以 registry-snapshot/dimensions.json 为准。
+global.everlitDimensionGates = {
+  'minecraft:the_nether': 'everlit_lit_ch1',
+  'twilightforest:twilight_forest': 'everlit_lit_ch2',
+  'aether:the_aether': 'everlit_lit_ch2',
+  'undergarden:undergarden': 'everlit_lit_ch3',
+  'deeperdarker:otherside': 'everlit_lit_ch3',
+  'minecraft:the_end': 'everlit_lit_ch4'
+}
+
+global.everlitOnTravel = function (event) {
+  var entity = event.getEntity()
+  if (!entity.isPlayer()) {
+    return
+  }
+  var target = String(event.getDimension().location())
+  var need = global.everlitDimensionGates[target]
+  if (need && !entity.stages.has(need)) {
+    event.setCanceled(true)
+    entity.tell('要先点亮灯塔，才能前往这个维度。')
+  }
+}
+
+// 这里的处理函数是直接挂在 Forge 事件上的，抛出的异常不会被 KubeJS 接住，会让整个世界崩溃。
+// 所以每个入口都包一层：出错时记一条日志，然后当作什么都没发生。同一个入口最多记 5 条，免得刷屏。
+global.everlitHookErrors = {}
+
+function everlitGuard(name, action) {
+  try {
+    action()
+  } catch (error) {
+    var count = (global.everlitHookErrors[name] || 0) + 1
+    global.everlitHookErrors[name] = count
+    if (count <= 5 && !global.everlitHookQuiet) {
+      console.error('[everlit] ' + name + ' 出错（第 ' + count + ' 次）: ' + error)
+    }
+  }
+}
+
+ForgeEvents.onEvent('net.minecraftforge.event.entity.EntityTravelToDimensionEvent', function (event) {
+  everlitGuard('维度门槛', function () { global.everlitOnTravel(event) })
+})
+
+// ---------- 灯塔半径内不刷敌对生物（docs/DESIGN.md 第 6 节） ----------
+// 处理函数 global.everlitSpawnHook 定义在服务端脚本 everlit_beacon.js 里。
+
+ForgeEvents.onEvent('net.minecraftforge.event.entity.living.MobSpawnEvent$FinalizeSpawn', function (event) {
+  if (global.everlitSpawnHook) {
+    everlitGuard('不刷怪', function () { global.everlitSpawnHook(event) })
+  }
+})
