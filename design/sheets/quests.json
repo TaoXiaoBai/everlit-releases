@@ -10171,7 +10171,7 @@
      "text": [
       "行会一直在收火种，多少都要。",
       "",
-      "每张委托要八个火种，交了就给行会声望币。阶数越高给得越多：一阶两枚，二阶四枚，三阶八枚，四阶十六枚。",
+      "每张委托要八个火种，交了就给行会声望币。阶数越高给得越多：一阶两枚，二阶四枚，三阶八枚，四阶十六枚，五阶三十二枚。",
       "委托可以反复接。生活行会的灶台火种和窑炉火种也收，价钱一样。",
       "",
       "声望币拿去行会商店换东西。"
@@ -11816,6 +11816,681 @@
      "repeatable": true
     }
    ]
+  },
+  {
+   "key": "challenge",
+   "file": "affairs_challenge",
+   "title": "挑战",
+   "icon": "minecraft:netherite_sword",
+   "group": "affairs",
+   "subtitle": [
+    "主线以后的事（全部可选）"
+   ],
+   "quests": [
+    {
+     "key": "challenge_intro",
+     "title": "挑战",
+     "pos": [
+      0,
+      3
+     ],
+     "deps": [
+      "ch5_done"
+     ],
+     "text": [
+      "主线已经走完。这一页的事没有人要求你做，做了也不开放任何新东西。",
+      "",
+      "分三排：上面是另外几个首领，中间是把产线推到头，下面是收集。",
+      "",
+      "奖励只有行会声望币。数量没有经过试玩校准。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:everlit_lamp",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "challenge_remnant",
+     "title": "远古遗魂",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "远古遗魂在主世界的结构 cursed_pyramid 里。结构罗盘里搜 cursed_pyramid。",
+      "",
+      "带回它掉的遗魂头骨。",
+      "",
+      "打法这里不写：没有人在这个整合包里打过它。"
+     ],
+     "tasks": [
+      {
+       "have": "cataclysm:remnant_skull",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 32
+      }
+     ]
+    },
+    {
+     "key": "challenge_maledictus",
+     "title": "咒翼灵骸",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "咒翼灵骸在主世界的结构 frosted_prison 里。结构罗盘里搜 frosted_prison。",
+      "",
+      "带回它掉的咒魂锭。",
+      "",
+      "打法这里不写：没有人在这个整合包里打过它。"
+     ],
+     "tasks": [
+      {
+       "have": "cataclysm:cursium_ingot",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 32
+      }
+     ]
+    },
+    {
+     "key": "challenge_scylla",
+     "title": "斯库拉",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "斯库拉在主世界的结构 acropolis 里。结构罗盘里搜 acropolis。",
+      "",
+      "带回它掉的风暴精华。",
+      "",
+      "打法这里不写：没有人在这个整合包里打过它。"
+     ],
+     "tasks": [
+      {
+       "have": "cataclysm:essence_of_the_storm",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 32
+      }
+     ]
+    },
+    {
+     "key": "challenge_gaia",
+     "title": "盖亚守护者",
+     "pos": [
+      8,
+      0
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "Botania 的首领。仪式要一座激活的信标、信标周围四座盖亚水晶，然后手持泰拉钢锭潜行右键信标。《植物魔法辞典》里有完整的说明。",
+      "",
+      "盖亚水晶是第五章的锚点件，每座要一个第四章工艺核心。",
+      "",
+      "带回八个盖亚之魂。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:life_essence",
+       "count": 8
+      }
+     ],
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 32
+      }
+     ]
+    },
+    {
+     "key": "challenge_all_bosses",
+     "title": "无一漏网",
+     "pos": [
+      10,
+      0
+     ],
+     "deps": [
+      "challenge_remnant",
+      "challenge_maledictus",
+      "challenge_scylla",
+      "challenge_gaia"
+     ],
+     "text": [
+      "这一排的四个首领都打过了。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 64
+      }
+     ],
+     "icon": "minecraft:netherite_sword",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "challenge_stock_artisan",
+     "title": "满仓：锅炉火种",
+     "pos": [
+      2,
+      3
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "手里同时有一千零二十四个五阶锅炉火种：十六组。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t5",
+       "count": 1024
+      }
+     ],
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 64
+      }
+     ]
+    },
+    {
+     "key": "challenge_stock_nexus",
+     "title": "满仓：电弧火种",
+     "pos": [
+      4,
+      3
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "手里同时有一千零二十四个五阶电弧火种：十六组。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t5",
+       "count": 1024
+      }
+     ],
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 64
+      }
+     ]
+    },
+    {
+     "key": "challenge_stock_arcane",
+     "title": "满仓：符文火种",
+     "pos": [
+      6,
+      3
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "手里同时有一千零二十四个五阶符文火种：十六组。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t5",
+       "count": 1024
+      }
+     ],
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 64
+      }
+     ]
+    },
+    {
+     "key": "challenge_stock_expedition",
+     "title": "满仓：狩猎火种",
+     "pos": [
+      8,
+      3
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "手里同时有一千零二十四个五阶狩猎火种：十六组。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t5",
+       "count": 1024
+      }
+     ],
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 64
+      }
+     ]
+    },
+    {
+     "key": "challenge_all_stock",
+     "title": "四线齐鸣",
+     "pos": [
+      10,
+      3
+     ],
+     "deps": [
+      "challenge_stock_artisan",
+      "challenge_stock_nexus",
+      "challenge_stock_arcane",
+      "challenge_stock_expedition"
+     ],
+     "text": [
+      "四条五阶产线都推到了头。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 64
+      }
+     ],
+     "icon": "everlit:tech_core_ch5",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "challenge_bridge",
+     "title": "量子桥",
+     "pos": [
+      2,
+      4.5
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "一座完整的量子桥的料：十六个 ME量子环，两个 ME量子链接仓。",
+      "",
+      "链接仓是第五章的锚点件。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:quantum_ring",
+       "count": 16
+      },
+      {
+       "have": "ae2:quantum_link",
+       "count": 2
+      }
+     ],
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 32
+      }
+     ]
+    },
+    {
+     "key": "challenge_ultimate",
+     "title": "终极控制电路",
+     "pos": [
+      4,
+      4.5
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "Mekanism 的最高一级电路。",
+      "",
+      "原子合金：冶金灌注机里，强化合金加精炼黑曜石灌注物。",
+      "终极控制电路：工作台里一横排三个：原子合金、精英控制电路、原子合金。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:ultimate_control_circuit",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 32
+      }
+     ]
+    },
+    {
+     "key": "challenge_gaia_ingot",
+     "title": "盖亚魂锭",
+     "pos": [
+      6,
+      4.5
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "工作台：泰拉钢锭放中间，上下左右各一个盖亚之魂。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:gaia_ingot",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 32
+      }
+     ]
+    },
+    {
+     "key": "challenge_archmage",
+     "title": "Archmage's Blood Orb",
+     "pos": [
+      8,
+      4.5
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "Blood Magic 的五级气血宝珠，要五级血之祭坛。做法见 Blood Magic 自带的书。"
+     ],
+     "tasks": [
+      {
+       "have": "bloodmagic:archmagebloodorb",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 32
+      }
+     ]
+    },
+    {
+     "key": "challenge_marks",
+     "title": "猎获全集",
+     "pos": [
+      2,
+      6.5
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "五章里所有首领的猎获印记各留一个，一共十七种。",
+      "",
+      "点灯时交掉的不算，要另外再打一次。每个首领一次掉两个，当时多留一个就行。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_wroughtnaut",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_umvuthi",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_wither",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_elder_guardian",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_frostmaw",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_monstrosity",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_naga",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_lich",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_slider",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_valkyrie_queen",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_warden",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_forgotten_guardian",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_stalker",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_ignis",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_ender_guardian",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_harbinger",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_leviathan",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 64
+      }
+     ],
+     "icon": "everlit:mark_ender_guardian"
+    },
+    {
+     "key": "challenge_discs",
+     "title": "首领唱片",
+     "pos": [
+      4,
+      6.5
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "Cataclysm 的首领各有一张自己的唱片，不是每次都掉。",
+      "",
+      "收齐这四张：焰魔、末影守卫、先驱者、利维坦。"
+     ],
+     "tasks": [
+      {
+       "have": "cataclysm:music_disc_ignis",
+       "count": 1,
+       "name": "焰魔的唱片"
+      },
+      {
+       "have": "cataclysm:music_disc_ender_guardian",
+       "count": 1,
+       "name": "末影守卫的唱片"
+      },
+      {
+       "have": "cataclysm:music_disc_the_harbinger",
+       "count": 1,
+       "name": "先驱者的唱片"
+      },
+      {
+       "have": "cataclysm:music_disc_the_leviathan",
+       "count": 1,
+       "name": "利维坦的唱片"
+      }
+     ],
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 64
+      }
+     ],
+     "icon": "cataclysm:music_disc_ignis"
+    },
+    {
+     "key": "challenge_shards",
+     "title": "五块碎片",
+     "pos": [
+      6,
+      6.5
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "五章的灯塔碎片都还在。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_shard_ch1",
+       "count": 1
+      },
+      {
+       "have": "everlit:beacon_shard_ch2",
+       "count": 1
+      },
+      {
+       "have": "everlit:beacon_shard_ch3",
+       "count": 1
+      },
+      {
+       "have": "everlit:beacon_shard_ch4",
+       "count": 1
+      },
+      {
+       "have": "everlit:beacon_shard_ch5",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "everlit:beacon_shard_ch5"
+    },
+    {
+     "key": "challenge_life",
+     "title": "灶与窑",
+     "pos": [
+      8,
+      6.5
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "生活行会的两种四阶火种各一组。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t4",
+       "count": 64
+      },
+      {
+       "have": "everlit:kindling_builder_t4",
+       "count": 64
+      }
+     ],
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 32
+      }
+     ]
+    }
+   ]
   }
  ],
  "facts": [
@@ -13200,6 +13875,39 @@
     "ch5_wick"
    ],
    "ch5": true
+  },
+  {
+   "claim": "盖亚魂锭用泰拉钢锭和盖亚之魂合成",
+   "type": "minecraft:crafting_shaped",
+   "output": "botania:gaia_ingot",
+   "input_any": [
+    "botania:life_essence"
+   ],
+   "quests": [
+    "challenge_gaia_ingot"
+   ]
+  },
+  {
+   "claim": "冶金灌注机把强化合金做成原子合金",
+   "type": "mekanism:metallurgic_infusing",
+   "output": "mekanism:alloy_atomic",
+   "input_any": [
+    "mekanism:alloys/reinforced"
+   ],
+   "quests": [
+    "challenge_ultimate"
+   ]
+  },
+  {
+   "claim": "原子合金和精英控制电路合成终极控制电路",
+   "type": "minecraft:crafting_shaped",
+   "output": "mekanism:ultimate_control_circuit",
+   "input_any": [
+    "mekanism:alloys/atomic"
+   ],
+   "quests": [
+    "challenge_ultimate"
+   ]
   }
  ],
  "trace_only": [
@@ -13494,6 +14202,62 @@
    "item": "minecraft:phantom_membrane",
    "quests": [
     "expedition5_prey"
+   ]
+  },
+  {
+   "claim": "远古遗魂掉遗魂头骨",
+   "entity": "cataclysm:ancient_remnant",
+   "item": "cataclysm:remnant_skull",
+   "quests": [
+    "challenge_remnant"
+   ]
+  },
+  {
+   "claim": "咒翼灵骸掉咒魂锭",
+   "entity": "cataclysm:maledictus",
+   "item": "cataclysm:cursium_ingot",
+   "quests": [
+    "challenge_maledictus"
+   ]
+  },
+  {
+   "claim": "斯库拉掉风暴精华",
+   "entity": "cataclysm:scylla",
+   "item": "cataclysm:essence_of_the_storm",
+   "quests": [
+    "challenge_scylla"
+   ]
+  },
+  {
+   "claim": "焰魔掉自己的唱片",
+   "entity": "cataclysm:ignis",
+   "item": "cataclysm:music_disc_ignis",
+   "quests": [
+    "challenge_discs"
+   ]
+  },
+  {
+   "claim": "末影守卫掉自己的唱片",
+   "entity": "cataclysm:ender_guardian",
+   "item": "cataclysm:music_disc_ender_guardian",
+   "quests": [
+    "challenge_discs"
+   ]
+  },
+  {
+   "claim": "先驱者掉自己的唱片",
+   "entity": "cataclysm:the_harbinger",
+   "item": "cataclysm:music_disc_the_harbinger",
+   "quests": [
+    "challenge_discs"
+   ]
+  },
+  {
+   "claim": "利维坦掉自己的唱片",
+   "entity": "cataclysm:the_leviathan",
+   "item": "cataclysm:music_disc_the_leviathan",
+   "quests": [
+    "challenge_discs"
    ]
   }
  ]

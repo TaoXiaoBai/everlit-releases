@@ -1,0 +1,699 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "affairs_challenge"
+	group: "7660FC59354EE71A"
+	icon: "minecraft:netherite_sword"
+	id: "6EAD4AFAEBBFBC92"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["2E31CC9674205B65"]
+			description: [
+				"{everlit.quest.challenge_intro.text0}"
+				""
+				"{everlit.quest.challenge_intro.text2}"
+				""
+				"{everlit.quest.challenge_intro.text4}"
+			]
+			icon: "everlit:everlit_lamp"
+			id: "4F7D7EF6DCA83401"
+			optional: true
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "6CB9F287BCB33CF7"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.challenge_intro.title}"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: [
+				"{everlit.quest.challenge_remnant.text0}"
+				""
+				"{everlit.quest.challenge_remnant.text2}"
+				""
+				"{everlit.quest.challenge_remnant.text4}"
+			]
+			id: "4EC32FC9A9720F17"
+			optional: true
+			rewards: [
+				{
+					count: 32
+					id: "0E98013D6AF7C6FB"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "19378C15ABB763F1"
+					item: "cataclysm:remnant_skull"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_remnant.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: [
+				"{everlit.quest.challenge_maledictus.text0}"
+				""
+				"{everlit.quest.challenge_maledictus.text2}"
+				""
+				"{everlit.quest.challenge_maledictus.text4}"
+			]
+			id: "1D03BC70E716E46C"
+			optional: true
+			rewards: [
+				{
+					count: 32
+					id: "4666819E551B243D"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "549FA6443C34ADF5"
+					item: "cataclysm:cursium_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_maledictus.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: [
+				"{everlit.quest.challenge_scylla.text0}"
+				""
+				"{everlit.quest.challenge_scylla.text2}"
+				""
+				"{everlit.quest.challenge_scylla.text4}"
+			]
+			id: "757CAEB9D2DD3655"
+			optional: true
+			rewards: [
+				{
+					count: 32
+					id: "6D48DA6D91A8E970"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3949578A835CE8DB"
+					item: "cataclysm:essence_of_the_storm"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_scylla.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: [
+				"{everlit.quest.challenge_gaia.text0}"
+				""
+				"{everlit.quest.challenge_gaia.text2}"
+				""
+				"{everlit.quest.challenge_gaia.text4}"
+			]
+			id: "6AA6632911884365"
+			optional: true
+			rewards: [
+				{
+					count: 32
+					id: "0DB929863E5DD66C"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 8L
+					id: "42D0F3BA8A8DA126"
+					item: "botania:life_essence"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_gaia.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"4EC32FC9A9720F17"
+				"1D03BC70E716E46C"
+				"757CAEB9D2DD3655"
+				"6AA6632911884365"
+			]
+			description: ["{everlit.quest.challenge_all_bosses.text0}"]
+			icon: "minecraft:netherite_sword"
+			id: "5BE97C65C42FE17B"
+			optional: true
+			rewards: [
+				{
+					count: 64
+					id: "34C7F43084E098C1"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "1252C5D26B1AF245"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.challenge_all_bosses.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: [
+				"{everlit.quest.challenge_stock_artisan.text0}"
+				""
+				"{everlit.quest.challenge_stock_artisan.text2}"
+			]
+			id: "27D7AF2E4950190B"
+			optional: true
+			rewards: [
+				{
+					count: 64
+					id: "4BBDFB616A89B10D"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 1024L
+					id: "30041020343256A1"
+					item: "everlit:kindling_artisan_t5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_stock_artisan.title}"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: [
+				"{everlit.quest.challenge_stock_nexus.text0}"
+				""
+				"{everlit.quest.challenge_stock_nexus.text2}"
+			]
+			id: "2A006D30260D96A9"
+			optional: true
+			rewards: [
+				{
+					count: 64
+					id: "66A853120E545197"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 1024L
+					id: "659EA8A9E707D1D8"
+					item: "everlit:kindling_nexus_t5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_stock_nexus.title}"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: [
+				"{everlit.quest.challenge_stock_arcane.text0}"
+				""
+				"{everlit.quest.challenge_stock_arcane.text2}"
+			]
+			id: "54BF2442F94E14D2"
+			optional: true
+			rewards: [
+				{
+					count: 64
+					id: "2664D04F2A74DBBE"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 1024L
+					id: "474D0BFA867FD4CD"
+					item: "everlit:kindling_arcane_t5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_stock_arcane.title}"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: [
+				"{everlit.quest.challenge_stock_expedition.text0}"
+				""
+				"{everlit.quest.challenge_stock_expedition.text2}"
+			]
+			id: "5DE87D20330D4ECC"
+			optional: true
+			rewards: [
+				{
+					count: 64
+					id: "39793BD2EE54B4C2"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 1024L
+					id: "353DE0BD7C0BF7E4"
+					item: "everlit:kindling_expedition_t5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_stock_expedition.title}"
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"27D7AF2E4950190B"
+				"2A006D30260D96A9"
+				"54BF2442F94E14D2"
+				"5DE87D20330D4ECC"
+			]
+			description: ["{everlit.quest.challenge_all_stock.text0}"]
+			icon: "everlit:tech_core_ch5"
+			id: "5C9D09862112B7ED"
+			optional: true
+			rewards: [
+				{
+					count: 64
+					id: "7F7541C8252B6110"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "647E358DA90A2801"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.challenge_all_stock.title}"
+			x: 10.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: [
+				"{everlit.quest.challenge_bridge.text0}"
+				""
+				"{everlit.quest.challenge_bridge.text2}"
+			]
+			id: "3976B4B3A5085904"
+			optional: true
+			rewards: [
+				{
+					count: 32
+					id: "009326F2CCF34B77"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 16L
+					id: "5DDDF634A3BEB14A"
+					item: "ae2:quantum_ring"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "01B9E06A96DFA735"
+					item: "ae2:quantum_link"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_bridge.title}"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: [
+				"{everlit.quest.challenge_ultimate.text0}"
+				""
+				"{everlit.quest.challenge_ultimate.text2}"
+				"{everlit.quest.challenge_ultimate.text3}"
+			]
+			id: "2F2CE1CB57621C13"
+			optional: true
+			rewards: [
+				{
+					count: 32
+					id: "51956DFAAB1E8E01"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "7E773CDC85079235"
+					item: "mekanism:ultimate_control_circuit"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_ultimate.title}"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: ["{everlit.quest.challenge_gaia_ingot.text0}"]
+			id: "1A9354F42E388222"
+			optional: true
+			rewards: [
+				{
+					count: 32
+					id: "3924319E1BC5B9CA"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "18D851CA1470EACA"
+					item: "botania:gaia_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_gaia_ingot.title}"
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: ["{everlit.quest.challenge_archmage.text0}"]
+			id: "0FB8D6F279658310"
+			optional: true
+			rewards: [
+				{
+					count: 32
+					id: "1EBBCAE418210C3E"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "083CDB6AD4C51146"
+					item: "bloodmagic:archmagebloodorb"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_archmage.title}"
+			x: 8.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: [
+				"{everlit.quest.challenge_marks.text0}"
+				""
+				"{everlit.quest.challenge_marks.text2}"
+			]
+			icon: "everlit:mark_ender_guardian"
+			id: "23B8FEE9786380AD"
+			optional: true
+			rewards: [
+				{
+					count: 64
+					id: "3DFFBE3D59D9A819"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3195CE4E673AB92E"
+					item: "everlit:mark_wroughtnaut"
+					type: "item"
+				}
+				{
+					id: "0702131D624BAFAE"
+					item: "everlit:mark_umvuthi"
+					type: "item"
+				}
+				{
+					id: "36927998C4E3F443"
+					item: "everlit:mark_wither"
+					type: "item"
+				}
+				{
+					id: "082C5936FE2A6D16"
+					item: "everlit:mark_elder_guardian"
+					type: "item"
+				}
+				{
+					id: "459386F5D13C775F"
+					item: "everlit:mark_frostmaw"
+					type: "item"
+				}
+				{
+					id: "50FD1E031C0E055A"
+					item: "everlit:mark_monstrosity"
+					type: "item"
+				}
+				{
+					id: "450CB3919F591F6E"
+					item: "everlit:mark_naga"
+					type: "item"
+				}
+				{
+					id: "5C662BB687AC5785"
+					item: "everlit:mark_lich"
+					type: "item"
+				}
+				{
+					id: "78A865B346F90E18"
+					item: "everlit:mark_slider"
+					type: "item"
+				}
+				{
+					id: "66C6E2B7DDF9B531"
+					item: "everlit:mark_valkyrie_queen"
+					type: "item"
+				}
+				{
+					id: "26517E8B01AAB014"
+					item: "everlit:mark_warden"
+					type: "item"
+				}
+				{
+					id: "20F563173208C404"
+					item: "everlit:mark_forgotten_guardian"
+					type: "item"
+				}
+				{
+					id: "734249372A36C50C"
+					item: "everlit:mark_stalker"
+					type: "item"
+				}
+				{
+					id: "21CF00437BAAC166"
+					item: "everlit:mark_ignis"
+					type: "item"
+				}
+				{
+					id: "02D61986816B9131"
+					item: "everlit:mark_ender_guardian"
+					type: "item"
+				}
+				{
+					id: "37F79B0565DBAEF1"
+					item: "everlit:mark_harbinger"
+					type: "item"
+				}
+				{
+					id: "04C48BE5F5A780AE"
+					item: "everlit:mark_leviathan"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_marks.title}"
+			x: 2.0d
+			y: 6.5d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: [
+				"{everlit.quest.challenge_discs.text0}"
+				""
+				"{everlit.quest.challenge_discs.text2}"
+			]
+			icon: "cataclysm:music_disc_ignis"
+			id: "1C4C94962931E430"
+			optional: true
+			rewards: [
+				{
+					count: 64
+					id: "3CA9ECB2D17BEC19"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "415D6EDB09FD394A"
+					item: "cataclysm:music_disc_ignis"
+					title: "{everlit.quest.challenge_discs.task0}"
+					type: "item"
+				}
+				{
+					id: "7F734B55F7F79CDC"
+					item: "cataclysm:music_disc_ender_guardian"
+					title: "{everlit.quest.challenge_discs.task1}"
+					type: "item"
+				}
+				{
+					id: "7101A53354960505"
+					item: "cataclysm:music_disc_the_harbinger"
+					title: "{everlit.quest.challenge_discs.task2}"
+					type: "item"
+				}
+				{
+					id: "057294D3706577DC"
+					item: "cataclysm:music_disc_the_leviathan"
+					title: "{everlit.quest.challenge_discs.task3}"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_discs.title}"
+			x: 4.0d
+			y: 6.5d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: ["{everlit.quest.challenge_shards.text0}"]
+			icon: "everlit:beacon_shard_ch5"
+			id: "13A786006C00BFD6"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "3D56F5D2BBCAD006"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6F9476581E136AFB"
+					item: "everlit:beacon_shard_ch1"
+					type: "item"
+				}
+				{
+					id: "5B313CAF6B6EC2B8"
+					item: "everlit:beacon_shard_ch2"
+					type: "item"
+				}
+				{
+					id: "64678CF8DBD3B082"
+					item: "everlit:beacon_shard_ch3"
+					type: "item"
+				}
+				{
+					id: "20236D7EF0231040"
+					item: "everlit:beacon_shard_ch4"
+					type: "item"
+				}
+				{
+					id: "2F7615A31972E0B0"
+					item: "everlit:beacon_shard_ch5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_shards.title}"
+			x: 6.0d
+			y: 6.5d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: ["{everlit.quest.challenge_life.text0}"]
+			id: "4820AED467E3059D"
+			optional: true
+			rewards: [
+				{
+					count: 32
+					id: "34EAB70E17D37550"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 64L
+					id: "41E51C9CB98F8A41"
+					item: "everlit:kindling_harvest_t4"
+					type: "item"
+				}
+				{
+					count: 64L
+					id: "69FA44F2678AE7F8"
+					item: "everlit:kindling_builder_t4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_life.title}"
+			x: 8.0d
+			y: 6.5d
+		}
+	]
+	subtitle: ["{everlit.chapter.challenge.sub0}"]
+	title: "{everlit.chapter.challenge.title}"
+}
