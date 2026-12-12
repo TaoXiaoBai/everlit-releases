@@ -1,0 +1,139 @@
+name: release
+
+# 发布：导出整合包压缩包，放到仓库的 Releases 里。
+# 触发方式：推送形如 v0.1.0 的标签；或者手动运行并填版本号（这时由工作流自己创建标签）。
+# 发布前会检查：版本号和 pack/pack.toml 一致、源表校验通过、这个提交的“启动测试”和“导出测试”是通过状态。
+# 任何一项不满足就不发布，原因写在提交状态“发布”和运行摘要里。
+# 和其他工作流一样不会以“失败”结束（失败的运行会给仓库所有者发邮件）。
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 版本号，不带 v，例如 0.1.0。要和 pack/pack.toml 里的一致
+        required: true
+
+permissions:
+  contents: write
+  statuses: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+          cache: false
+      - name: 安装 packwiz
+        run: go install github.com/packwiz/packwiz@latest
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 发布前检查
+        id: gate
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          set +e
+          mkdir -p build/release
+          python tools/ci/release_gate.py "${INPUT_VERSION:-${GITHUB_REF_NAME#v}}" "$GITHUB_SHA" > build/release/gate.md
+          rc=$?
+          cat build/release/gate.md
+          echo "version=$(grep -m1 '^version=' build/release/gate.md | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+          echo "ok=$([ "$rc" = "0" ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+          echo "desc=$(grep -m1 '^desc=' build/release/gate.md | cut -d= -f2- | cut -c1-120)" >> "$GITHUB_OUTPUT"
+          grep -vE '^(version|desc)=' build/release/gate.md >> "$GITHUB_STEP_SUMMARY"
+      - name: 导出压缩包
+        id: export
+        if: steps.gate.outputs.ok == 'yes'
+        env:
+          VERSION: ${{ steps.gate.outputs.version }}
+        run: |
+          set +e
+          # 先照常导出（模组文件直接打在包里），检查过后再换成只引用 CurseForge 文件的包；发布的是后者。
+          plain="build/release/plain.zip"
+          (cd pack && packwiz curseforge export -o "../$plain") > build/release/export.log 2>&1
+          if python tools/ci/inspect_export.py "$plain" build/release/export.log > build/release/export.md; then
+            bash tools/ci/cf_export.sh "$plain" build/release "Everlit-$VERSION.zip" > build/release/cf.out
+            grep -v '^embedded=' build/release/cf-export.md >> build/release/export.md || true
+            if [ -f "build/release/Everlit-$VERSION.zip" ] && [ "$(grep -m1 '^embedded=' build/release/cf.out | cut -d= -f2)" != "?" ]; then
+              echo "ok=yes" >> "$GITHUB_OUTPUT"
+            else
+              echo "ok=no" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "ok=no" >> "$GITHUB_OUTPUT"
+          fi
+          rm -f "$plain"
+          cat build/release/export.md >> "$GITHUB_STEP_SUMMARY"
+          (cd build/release && sha256sum "Everlit-$VERSION.zip" > "Everlit-$VERSION.zip.sha256") || true
+      # 压缩包里如果直接带着别人的模组文件，就不能放到公开的地方（D-44）。私有仓库里只用于自测，不拦。
+      - name: 公开仓库里不发布带着模组文件的包
+        id: embedded
+        if: steps.gate.outputs.ok == 'yes' && steps.export.outputs.ok == 'yes'
+        env:
+          VERSION: ${{ steps.gate.outputs.version }}
+          PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          n="$(unzip -Z1 "build/release/Everlit-$VERSION.zip" | grep -c '^overrides/mods/.*\.jar$' || true)"
+          echo "count=$n" >> "$GITHUB_OUTPUT"
+          if [ "$PRIVATE" != "true" ] && [ "$n" != "0" ]; then
+            echo "ok=no" >> "$GITHUB_OUTPUT"
+            echo "压缩包里直接带着 $n 个模组文件，公开仓库里不发布这样的包。" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "ok=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: 创建 Release
+        id: publish
+        if: steps.gate.outputs.ok == 'yes' && steps.export.outputs.ok == 'yes' && steps.embedded.outputs.ok == 'yes'
+        env:
+          VERSION: ${{ steps.gate.outputs.version }}
+        run: |
+          set +e
+          notes="docs/releases/$VERSION.md"
+          [ -f "$notes" ] || { echo "没有 $notes" > build/release/notes.md; notes=build/release/notes.md; }
+          if gh release view "v$VERSION" > /dev/null 2>&1; then
+            gh release upload "v$VERSION" "build/release/Everlit-$VERSION.zip" "build/release/Everlit-$VERSION.zip.sha256" --clobber
+            rc=$?
+          else
+            # 0.x 和候选版（带 -rc）标为预发布，其余是正式发布
+            pre=""
+            case "$VERSION" in 0.*|*-rc.*) pre="--prerelease" ;; esac
+            gh release create "v$VERSION" "build/release/Everlit-$VERSION.zip" "build/release/Everlit-$VERSION.zip.sha256" \
+              --target "$GITHUB_SHA" --title "Everlit $VERSION" --notes-file "$notes" $pre
+            rc=$?
+          fi
+          echo "ok=$([ "$rc" = "0" ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+      - name: 回报结果
+        if: always()
+        env:
+          GATE: ${{ steps.gate.outputs.ok || 'no' }}
+          GATE_DESC: ${{ steps.gate.outputs.desc || '发布前检查没有跑完' }}
+          EXPORT: ${{ steps.export.outputs.ok || 'no' }}
+          EMBEDDED: ${{ steps.embedded.outputs.ok || 'no' }}
+          EMBEDDED_COUNT: ${{ steps.embedded.outputs.count || '?' }}
+          PUBLISH: ${{ steps.publish.outputs.ok || 'no' }}
+          VERSION: ${{ steps.gate.outputs.version }}
+        run: |
+          if [ "$GATE" != "yes" ]; then state=failure; desc="没有发布：$GATE_DESC"
+          elif [ "$EXPORT" != "yes" ]; then state=failure; desc="没有发布：导出压缩包失败"
+          elif [ "$EMBEDDED" != "yes" ]; then state=failure; desc="没有发布：压缩包里带着 $EMBEDDED_COUNT 个模组文件，公开仓库不发这样的包"
+          elif [ "$PUBLISH" != "yes" ]; then state=failure; desc="没有发布：创建 Release 失败"
+          else state=success; desc="已发布 $VERSION"; fi
+          echo "$desc" >> "$GITHUB_STEP_SUMMARY"
+          gh api "repos/${{ github.repository }}/statuses/$GITHUB_SHA" -f state="$state" -f context="发布" \
+            -f description="$desc" -f target_url="$RUN_URL" > /dev/null || true

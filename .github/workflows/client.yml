@@ -1,0 +1,144 @@
+name: client
+
+# 无界面启动客户端，并进一次单人世界。用的是 HeadlessMC 和它的 mc-runtime-test。
+# 能查出：纯客户端模组能不能加载、资源（贴图、模型、语言文件）加载有没有报错、进世界会不会崩。
+# 查不出：画面实际长什么样、手感、排版。
+# 和其他工作流一样不会以“失败”结束，结果写在提交状态“客户端启动”里。
+
+# 什么时候跑：只在 dev 分支有推送时，或者手动运行；并且只在公开仓库里跑（私有仓库的时长有限额）。
+on:
+  push:
+    branches: [dev]
+    paths:
+      - "pack/**"
+      - "tools/ci/inspect_client.py"
+      - "tools/ci/client_watchdog.sh"
+      - "tools/ci/everlit_ci_playertest.js"
+      - "tools/ci/everlit_ci_screens.js"
+      - "tools/ci/ci_inputs.py"
+      - "design/sheets/quests.json"
+      - "design/sheets/mods.csv"
+      - ".github/workflows/client.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  statuses: write
+
+concurrency:
+  group: client-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+jobs:
+  client:
+    # 这个测试一次十分钟左右，私有仓库的 Actions 时长有限额，所以只在公开仓库里跑；私有仓库里只有手动运行才会跑。
+    if: ${{ github.event.repository.private == false || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+          cache: false
+      - name: 安装 packwiz
+        run: go install github.com/packwiz/packwiz@latest
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 把客户端一侧的文件装进 run/
+        run: |
+          set +e
+          mkdir -p run build/client
+          # 清单里有还没解析的行时先解析（例如刚改了某个模组的锁定版本），这样不用等另一个工作流
+          python tools/resolve_mods.py > build/client/resolve.log 2>&1
+          (cd pack && packwiz refresh) > build/client/refresh.log 2>&1
+          (cd pack && exec python3 -m http.server 8643 --bind 127.0.0.1) > build/client/http.log 2>&1 &
+          sleep 2
+          cd run
+          curl -fsSL --retry 3 -o packwiz-installer-bootstrap.jar https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest/download/packwiz-installer-bootstrap.jar
+          curl -fsSL --retry 3 -o packwiz-installer.jar https://github.com/packwiz/packwiz-installer/releases/latest/download/packwiz-installer.jar
+          java -jar packwiz-installer-bootstrap.jar --bootstrap-no-update --bootstrap-main-jar packwiz-installer.jar \
+            -g -s client http://127.0.0.1:8643/pack.toml > ../build/client/packwiz-install.log 2>&1
+          rm -f packwiz-installer-bootstrap.jar packwiz-installer.jar
+          printf 'lang:zh_cn\n' > options.txt
+          # Forge 的“早期窗口”在没有显卡的测试机上偶尔初始化超时，之后整个客户端卡住，白等 13 分钟。
+          # 测试里把它关掉，游戏窗口照常由 Minecraft 自己创建。整合包不带这个文件，玩家那边不受影响。
+          mkdir -p config && printf 'earlyWindowControl = false\n' > config/fml.toml
+          mkdir -p kubejs/server_scripts kubejs/startup_scripts kubejs/exported/everlit
+          cp ../tools/ci/everlit_ci_playertest.js kubejs/server_scripts/zz_everlit_ci_playertest.js
+          cp ../tools/ci/everlit_ci_screens.js kubejs/startup_scripts/zz_everlit_ci_screens.js
+          python ../tools/ci/ci_inputs.py kubejs/exported/everlit
+          (ls -1 mods 2>/dev/null | sort) > ../build/client/mods.txt
+          echo "客户端模组文件数：$(wc -l < ../build/client/mods.txt)"
+      - name: 加交换空间并记录内存
+        run: |
+          set +e
+          sudo fallocate -l 6G /everlit-swap && sudo chmod 600 /everlit-swap && sudo mkswap /everlit-swap > /dev/null && sudo swapon /everlit-swap
+          free -m | tee build/client/memory.txt
+          nproc | tee -a build/client/memory.txt
+          # 放一个看门的，三种情况下结束游戏进程，让下一步马上结束、结果照常回报：
+          # 一、出现崩溃报告。模组加载失败时游戏会停在报错界面不退出。
+          # 二、换出去的内存超过 4 GB。物理内存只有 8 GB，到这个地步整台机器会卡到连超时都触发不了：
+          #     有一次这一步卡了四十多分钟，步骤和任务的超时都没有生效。
+          # 三、过了 13 分钟还没结束。
+          # 每 5 秒记一行内存，留在产物里。
+          nohup bash tools/ci/client_watchdog.sh > /dev/null 2>&1 &
+      - name: 启动客户端并进单人世界
+        id: mc
+        continue-on-error: true
+        # 正常情况下几分钟就能进世界并退出。卡住时不必等太久。
+        timeout-minutes: 15
+        uses: headlesshq/mc-runtime-test@4.5.1
+        env:
+          # 没有这一行时，客户端在进世界处理配方时堆内存耗尽。
+          # headlessmc-command 里写的 -Xmx 没有生效，所以改用环境变量，它对所有 Java 进程都有效。
+          # 原来给的是 5500m。113 个模组时进程连堆外的部分超过了物理内存，开始大量换页。
+          # 降到 4608m：不够用时是干脆地报内存不足，而不是把机器拖死。
+          JAVA_TOOL_OPTIONS: -Xmx4608m
+        with:
+          mc: 1.20.1
+          modloader: forge
+          regex: .*forge.*
+          mc-runtime-test: lexforge
+          java: 17
+          xvfb: true
+          headlessmc-command: --jvm "-Djava.awt.headless=true"
+          cache-mc: false
+      - name: 整理结果
+        id: report
+        if: always()
+        run: |
+          set +e
+          cp -f run/logs/latest.log build/client/latest.log 2>/dev/null
+          mkdir -p build/client/kubejs-logs && cp -f run/logs/kubejs/*.log build/client/kubejs-logs/ 2>/dev/null
+          [ -d run/crash-reports ] && cp -r run/crash-reports build/client/crash-reports
+          cp -f run/kubejs/exported/everlit/selftest_player.json build/client/ 2>/dev/null
+          python tools/ci/inspect_client.py build/client "${{ steps.mc.outcome }}" > build/client/summary-raw.md
+          grep -vE '^(state|desc)=' build/client/summary-raw.md > build/client/summary.md
+          echo "state=$(grep -m1 '^state=' build/client/summary-raw.md | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+          echo "desc=$(grep -m1 '^desc=' build/client/summary-raw.md | cut -d= -f2- | cut -c1-120)" >> "$GITHUB_OUTPUT"
+          cat build/client/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: client-result
+          retention-days: 7
+          path: build/client/
+      - name: 回报结果
+        if: always()
+        env:
+          STATE: ${{ steps.report.outputs.state || 'error' }}
+          DESC: ${{ steps.report.outputs.desc || '客户端测试没有跑完' }}
+        run: |
+          gh api "repos/${{ github.repository }}/statuses/$HEAD_SHA" -f state="$STATE" -f context="客户端启动" \
+            -f description="$DESC" -f target_url="$RUN_URL" > /dev/null || true

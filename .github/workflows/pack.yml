@@ -1,0 +1,222 @@
+name: pack
+
+# 解析模组清单 -> 启动测试。
+# 这个工作流不会以“失败”结束：测试结果写在提交状态（“模组解析”“启动测试”）和运行摘要里。
+# 这样做是因为失败的运行会给仓库所有者发邮件，而调试期间失败很常见。
+# 产物：pack-resolved（解析后的 pack/ 和锁文件）、boot-result（日志、注册表导出、结果摘要）。
+
+# 什么时候跑：只在 dev 分支有推送时，或者手动运行。
+# 这几个任务很费时长，而私有仓库的 Actions 时长有限额，所以它们只在公开仓库里跑（那里不计时长）；
+# 私有仓库里只有手动运行才会跑。每个任务上的 if 就是这个闸。详见 docs/WORKFLOW.md 的“两个仓库”。
+on:
+  push:
+    branches: [dev]
+    paths:
+      - "pack/**"
+      - "design/**"
+      - "tools/**"
+      - ".github/workflows/pack.yml"
+  workflow_dispatch:
+    inputs:
+      heap:
+        description: 服务端堆内存上限
+        default: 4G
+      upload_pack:
+        description: 把导出的整合包压缩包作为产物上传（约几百 MB，只留 3 天；只在私有仓库里有效）
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  statuses: write
+
+concurrency:
+  group: pack-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+jobs:
+  resolve:
+    if: ${{ github.event.repository.private == false || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+          cache: false
+      - name: 安装 packwiz
+        run: go install github.com/packwiz/packwiz@latest
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 解析模组清单
+        id: resolve
+        run: |
+          set +e
+          if python tools/resolve_mods.py; then echo "state=success" >> "$GITHUB_OUTPUT"; else echo "state=failure" >> "$GITHUB_OUTPUT"; fi
+          echo "desc=$(sed -n '3p' build/resolve-report.md | sed 's/^- //' | cut -c1-120)" >> "$GITHUB_OUTPUT"
+      - name: 写入摘要
+        if: always()
+        run: cat build/resolve-report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pack-resolved
+          include-hidden-files: true
+          retention-days: 7
+          path: |
+            pack/
+            design/mods.lock.json
+            build/resolve-report.md
+      - name: 回报结果
+        if: always()
+        env:
+          STATE: ${{ steps.resolve.outputs.state || 'error' }}
+          DESC: ${{ steps.resolve.outputs.desc || '解析步骤没有跑完' }}
+        run: |
+          gh api "repos/${{ github.repository }}/statuses/$HEAD_SHA" -f state="$STATE" -f context="模组解析" \
+            -f description="$DESC" -f target_url="$RUN_URL" > /dev/null || true
+
+  boot:
+    needs: resolve
+    if: ${{ always() && (github.event.repository.private == false || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pack-resolved
+          path: .
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 启动测试
+        id: boot
+        env:
+          HEAP: ${{ inputs.heap || '4G' }}
+        run: |
+          set +e
+          if bash tools/ci/boot_test.sh; then echo "state=success" >> "$GITHUB_OUTPUT"; else echo "state=failure" >> "$GITHUB_OUTPUT"; fi
+          status="$(grep -m1 '^| 状态 ' build/boot/summary.md | cut -d'|' -f3 | xargs)"
+          seconds="$(grep -m1 '启动到 Done 的秒数' build/boot/summary.md | cut -d'|' -f3 | xargs)"
+          mods="$(grep -m1 '服务端模组文件数' build/boot/summary.md | cut -d'|' -f3 | xargs)"
+          echo "desc=${status}；${mods} 个模组；${seconds} 秒" >> "$GITHUB_OUTPUT"
+      - name: 写入摘要
+        if: always()
+        run: cat build/boot/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: boot-result
+          retention-days: 7
+          path: build/boot/
+      - name: 回报结果
+        if: always()
+        env:
+          STATE: ${{ steps.boot.outputs.state || 'error' }}
+          DESC: ${{ steps.boot.outputs.desc || '启动测试没有跑完' }}
+        run: |
+          gh api "repos/${{ github.repository }}/statuses/$HEAD_SHA" -f state="$STATE" -f context="启动测试" \
+            -f description="$DESC" -f target_url="$RUN_URL" > /dev/null || true
+
+  export:
+    # README 让人运行的导出命令，在这里真的跑一遍。
+    needs: resolve
+    if: ${{ always() && (github.event.repository.private == false || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pack-resolved
+          path: .
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+          cache: false
+      - name: 安装 packwiz
+        run: go install github.com/packwiz/packwiz@latest
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 导出 CurseForge 格式的压缩包
+        id: export
+        run: |
+          set +e
+          mkdir -p build/export
+          (cd pack && packwiz curseforge export -o ../build/export/Everlit-dev.zip) > build/export/export.log 2>&1
+          if python tools/ci/inspect_export.py build/export/Everlit-dev.zip build/export/export.log > build/export/summary.md; then
+            echo "state=success" >> "$GITHUB_OUTPUT"
+          else
+            echo "state=failure" >> "$GITHUB_OUTPUT"
+          fi
+          cat build/export/summary.md
+          echo "desc=$(grep -m1 '压缩包已生成' build/export/summary.md | cut -d'|' -f4 | xargs | cut -c1-100)" >> "$GITHUB_OUTPUT"
+      # 发布用的压缩包：模组只引用 CurseForge 上的文件，包里不带别人的模组文件。做法见脚本开头的说明。
+      - name: 做发布用的压缩包
+        id: cf
+        if: ${{ always() && steps.export.outputs.state == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          bash tools/ci/cf_export.sh build/export/Everlit-dev.zip build/export Everlit-curseforge.zip | tee build/export/cf.out
+          echo "embedded=$(grep -m1 '^embedded=' build/export/cf.out | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+          grep -v '^embedded=' build/export/cf-export.md >> build/export/summary.md || true
+      - name: 写入摘要
+        if: always()
+        run: cat build/export/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: export-result
+          retention-days: 7
+          path: |
+            build/export/summary.md
+            build/export/export.log
+            build/export/cf-export.md
+            build/export/cf-detect.log
+      # 发布用的压缩包里一个别人的模组文件都不带时，才留成产物（公开仓库里也可以）。
+      - uses: actions/upload-artifact@v4
+        if: ${{ steps.cf.outputs.embedded == '0' }}
+        continue-on-error: true
+        with:
+          name: Everlit-curseforge
+          retention-days: 14
+          compression-level: 0
+          path: build/export/Everlit-curseforge.zip
+      # 普通导出的压缩包里直接带着别人的模组文件，所以只在私有仓库里、手动运行并勾了选项时才留成产物。
+      # 公开仓库里永远不传（D-44）。
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.upload_pack == true && github.event.repository.private == true }}
+        with:
+          name: everlit-dev-pack
+          retention-days: 3
+          compression-level: 0
+          path: build/export/Everlit-dev.zip
+      - name: 回报结果
+        if: always()
+        env:
+          STATE: ${{ steps.export.outputs.state || 'error' }}
+          DESC: ${{ steps.export.outputs.desc || '导出没有跑完' }}
+          EMBEDDED: ${{ steps.cf.outputs.embedded || '?' }}
+        run: |
+          # 发布用的包还带着模组文件、或者没做出来，都写在说明里；这一项本身只看普通导出成不成功。
+          if [ "$STATE" = "success" ]; then
+            if [ "$EMBEDDED" = "0" ]; then DESC="$DESC；发布用的包不带模组文件"
+            elif [ "$EMBEDDED" = "?" ]; then DESC="$DESC；发布用的包没做出来"
+            else DESC="$DESC；发布用的包还带 $EMBEDDED 个模组文件"; fi
+          fi
+          gh api "repos/${{ github.repository }}/statuses/$HEAD_SHA" -f state="$STATE" -f context="导出测试" \
+            -f description="$DESC" -f target_url="$RUN_URL" > /dev/null || true

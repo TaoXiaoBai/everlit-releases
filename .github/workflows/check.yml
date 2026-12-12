@@ -1,0 +1,45 @@
+name: check
+
+# 校验源表。这个工作流不会以“失败”结束：结果写在提交状态“源表校验”和运行摘要里，
+# 原因同 pack 工作流：失败的运行会给仓库所有者发邮件。
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  statuses: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 校验源表
+        id: check
+        run: |
+          set +e
+          if python tools/run.py check > check-report.txt 2>&1; then echo "state=success" >> "$GITHUB_OUTPUT"; else echo "state=failure" >> "$GITHUB_OUTPUT"; fi
+          cat check-report.txt
+          echo "desc=$(tail -1 check-report.txt | cut -c1-120)" >> "$GITHUB_OUTPUT"
+          { echo '```'; cat check-report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: 回报结果
+        if: always()
+        env:
+          STATE: ${{ steps.check.outputs.state || 'error' }}
+          DESC: ${{ steps.check.outputs.desc || '校验没有跑完' }}
+        run: |
+          gh api "repos/${{ github.repository }}/statuses/$HEAD_SHA" -f state="$STATE" -f context="源表校验" \
+            -f description="$DESC" -f target_url="$RUN_URL" > /dev/null || true
