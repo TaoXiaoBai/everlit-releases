@@ -2198,6 +2198,73 @@
       }
      ],
      "icon": "industrialforegoing:fluid_extractor"
+    },
+    {
+     "key": "artisan5_intro",
+     "title": "工匠会：电路板",
+     "pos": [
+      0,
+      16
+     ],
+     "deps": [
+      "artisan4_done"
+     ],
+     "text": [
+      "这一章工匠会回到 PneumaticCraft，做它最费工夫的东西：Printed Circuit Board（印刷电路板）。",
+      "Printed Circuit Board 还要供给枢机会和秘法会；泰拉钢锭找秘法会拿，爆裂紫颂果找远征会拿。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "pneumaticcraft:printed_circuit_board"
+    },
+    {
+     "key": "artisan5_pcb",
+     "title": "Printed Circuit Board",
+     "pos": [
+      2,
+      16
+     ],
+     "deps": [
+      "artisan5_intro"
+     ],
+     "text": [
+      "先做 Unassembled PCB：空白电路板在紫外线灯箱里曝光，再放进蚀刻酸里泡出来。PneumaticCraft 自带的手册里有完整的流程。",
+      "",
+      "工作台：Unassembled PCB 放中间，上下各一个 Transistor，左右各一个 Capacitor。",
+      "",
+      "这一章它用得很多：自己的终合成每次两块，枢机会和秘法会的终合成每次各一块。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:printed_circuit_board",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "artisan5_kindling",
+     "title": "五阶锅炉火种",
+     "pos": [
+      4,
+      16
+     ],
+     "deps": [
+      "artisan5_pcb"
+     ],
+     "text": [
+      "往压力室里放：两块 Printed Circuit Board、一个精密构件、一个泰拉钢锭、一个爆裂紫颂果，加压到 4.5 巴。",
+      "",
+      "出十六个五阶锅炉火种。4.5 巴已经接近普通压力室的上限，盯紧压力表。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t5",
+       "count": 16
+      }
+     ]
     }
    ]
   },
@@ -3181,6 +3248,97 @@
       }
      ],
      "icon": "ae2:molecular_assembler"
+    },
+    {
+     "key": "nexus5_intro",
+     "title": "枢机会：EV 与 IV",
+     "pos": [
+      0,
+      16
+     ],
+     "deps": [
+      "nexus4_done"
+     ],
+     "text": [
+      "这一章枢机会用 EV 的机器干活，并且做出 IV 机器外壳。",
+      "强化合金还要供给秘法会和远征会；Printed Circuit Board 找工匠会拿，爆裂紫颂果找远征会拿。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "gtceu:iv_machine_hull"
+    },
+    {
+     "key": "nexus5_hull",
+     "title": "IV 机器外壳",
+     "pos": [
+      2,
+      16
+     ],
+     "deps": [
+      "nexus5_intro"
+     ],
+     "text": [
+      "IV 机器外壳是这一章 GregTech 的锚点件。",
+      "",
+      "先用八块钨钢板围着扳手合成 IV 机械方块。然后工作台：",
+      "第一行：中间放第四章工艺核心",
+      "第二行：聚四氟乙烯板、钨钢板、聚四氟乙烯板",
+      "第三行：1x 铂线缆、IV 机械方块、1x 铂线缆"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:iv_machine_hull",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus5_alloy",
+     "title": "强化合金",
+     "pos": [
+      4,
+      16
+     ],
+     "deps": [
+      "nexus5_intro"
+     ],
+     "text": [
+      "冶金灌注机：一个灌注合金加钻石灌注物，出一个强化合金。钻石放进左边的小格就是钻石灌注物。",
+      "",
+      "精英控制电路：工作台里一横排三个：强化合金、高级控制电路、强化合金。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:alloy_reinforced",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "nexus5_kindling",
+     "title": "五阶电弧火种",
+     "pos": [
+      6,
+      16
+     ],
+     "deps": [
+      "nexus5_hull",
+      "nexus5_alloy"
+     ],
+     "text": [
+      "往 EV 的组装机里放：一个微型处理器超级计算机、一个精英控制电路、两块钛板、一块 Printed Circuit Board、一个爆裂紫颂果。",
+      "",
+      "通电以后出十六个五阶电弧火种。每刻耗电 1920。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t5",
+       "count": 16
+      }
+     ]
     }
    ]
   },
@@ -4174,6 +4332,94 @@
       }
      ],
      "optional": true
+    },
+    {
+     "key": "arcane5_intro",
+     "title": "秘法会：泰拉钢与四级祭坛",
+     "pos": [
+      0,
+      18
+     ],
+     "deps": [
+      "arcane4_done"
+     ],
+     "text": [
+      "这一章秘法会做泰拉钢，并把血之祭坛升到四级。",
+      "泰拉钢锭还要供给工匠会和远征会；强化合金找枢机会拿，Printed Circuit Board 找工匠会拿。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "botania:terrasteel_ingot"
+    },
+    {
+     "key": "arcane5_terrasteel",
+     "title": "泰拉钢锭",
+     "pos": [
+      2,
+      18
+     ],
+     "deps": [
+      "arcane5_intro"
+     ],
+     "text": [
+      "泰拉凝聚板第四章已经做了。把魔力钢锭、魔力珍珠、魔力钻石各一个扔到板上，等它吸够五十万魔力。",
+      "",
+      "这一章它用得很多：自己的终合成每次一个，工匠会和远征会的终合成每次各一个。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:terrasteel_ingot",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane5_demon",
+     "title": "Demonic Slate",
+     "pos": [
+      4,
+      18
+     ],
+     "deps": [
+      "arcane5_intro"
+     ],
+     "text": [
+      "四级祭坛：在三级的基础上再往下一层、往外一圈铺符文，四个方向各立一根更高的柱子。Blood Magic 自带的书里有图。",
+      "",
+      "Demonic Slate：把 Imbued Slate 放上四级祭坛，耗 15000 LP。"
+     ],
+     "tasks": [
+      {
+       "have": "bloodmagic:demonslate",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane5_kindling",
+     "title": "五阶符文火种",
+     "pos": [
+      6,
+      18
+     ],
+     "deps": [
+      "arcane5_terrasteel",
+      "arcane5_demon"
+     ],
+     "text": [
+      "工作台：一块 Demonic Slate、一个泰拉钢锭、一个强化合金、一块 Printed Circuit Board，随便怎么摆，出十六个五阶符文火种胚。",
+      "",
+      "把胚一个个放上四级祭坛，每个耗 4000 LP，变成五阶符文火种。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t5",
+       "count": 16
+      }
+     ]
     }
    ]
   },
@@ -5081,6 +5327,140 @@
        "count": 1
       }
      ]
+    },
+    {
+     "key": "expedition5_intro",
+     "title": "远征会：末地",
+     "pos": [
+      0,
+      18
+     ],
+     "deps": [
+      "expedition4_done"
+     ],
+     "text": [
+      "五阶狩猎火种的猎物都在末地和夜空里。",
+      "爆裂紫颂果还要供给工匠会和枢机会；泰拉钢锭找秘法会拿，强化合金找枢机会拿。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:shulker_shell"
+    },
+    {
+     "key": "expedition5_prey",
+     "title": "末地的猎物",
+     "pos": [
+      2,
+      18
+     ],
+     "deps": [
+      "expedition5_intro"
+     ],
+     "text": [
+      "末影珍珠：末影人掉的，末地到处都是。",
+      "潜影壳：末地城里的潜影贝掉的。",
+      "幻翼膜：幻翼掉的。在主世界连着几个晚上不睡觉，它就会来找你。",
+      "爆裂紫颂果：紫颂果放进熔炉烧出来的。紫颂植可以种在末地石上。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:shulker_shell",
+       "count": 1
+      },
+      {
+       "have": "minecraft:phantom_membrane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition5_kindling",
+     "title": "五阶狩猎火种",
+     "pos": [
+      4,
+      18
+     ],
+     "deps": [
+      "expedition5_prey"
+     ],
+     "text": [
+      "工作台：两个末影珍珠、两个爆裂紫颂果、一个潜影壳、一个幻翼膜、一个泰拉钢锭、一个强化合金，随便怎么摆，出十六个五阶狩猎火种。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t5",
+       "count": 16
+      }
+     ]
+    },
+    {
+     "key": "expedition5_ender_guardian",
+     "title": "末影守卫",
+     "pos": [
+      6,
+      18
+     ],
+     "deps": [
+      "expedition5_intro"
+     ],
+     "text": [
+      "住处：末地的结构 ruined_citadel。在末地，结构罗盘里搜 ruined_citadel。",
+      "掉落：两个猎获印记。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_ender_guardian",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "expedition5_harbinger",
+     "title": "先驱者",
+     "pos": [
+      8,
+      18
+     ],
+     "deps": [
+      "expedition5_intro"
+     ],
+     "text": [
+      "住处：主世界的结构 ancient_factory。结构罗盘里搜 ancient_factory。",
+      "掉落：两个猎获印记。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_harbinger",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "expedition5_leviathan",
+     "title": "利维坦",
+     "pos": [
+      10,
+      18
+     ],
+     "deps": [
+      "expedition5_intro"
+     ],
+     "text": [
+      "住处：主世界的结构 sunken_city。结构罗盘里搜 sunken_city。",
+      "掉落：两个猎获印记。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_leviathan",
+       "count": 1
+      }
+     ],
+     "optional": true
     }
    ]
   },
@@ -8847,7 +9227,7 @@
      "text": [
       "工作台：第四章灯塔碎片加四种四阶必修火种各一个，随便怎么摆，出一个第四章工艺核心。碎片会留下。",
       "",
-      "它是以后的章节要用的。现在还没有用处。"
+      "它是第五章锚点件的原料，最后还要用它做长明灯。"
      ],
      "tasks": [
       {
@@ -8874,9 +9254,7 @@
      "text": [
       "四盏灯都亮了。",
       "",
-      "到这里，这个整合包现有的主线就走完了。末地的门已经打开，那边暂时没有任务，想去就去。",
-      "",
-      "后面的章节还在做。"
+      "末地的门已经打开。第五章「虚空边境」从那里开始，也是主线的最后一章。"
      ],
      "tasks": [
       {
@@ -8884,6 +9262,887 @@
       }
      ],
      "icon": "everlit:beacon_core",
+     "shape": "hexagon",
+     "size": 2.0
+    }
+   ]
+  },
+  {
+   "key": "ch5",
+   "file": "ch5_void",
+   "title": "第五章：虚空边境",
+   "icon": "minecraft:end_stone",
+   "group": "main",
+   "subtitle": [
+    "末地、五级灯塔，还有长明灯"
+   ],
+   "quests": [
+    {
+     "key": "ch5_start",
+     "title": "虚空边境",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch4_done"
+     ],
+     "text": [
+      "第五章的终点是把灯塔升到五级，然后合成长明灯。这是主线的最后一章。",
+      "",
+      "这一章有什么：",
+      "一、末地。第四章点完灯以后才进得去。",
+      "二、新机器要用第四章的工艺核心。这一章的锚点件见“锚点件”这个任务。",
+      "三、每条线仍然用两家的料。工匠会出 Printed Circuit Board，枢机会出强化合金，秘法会出泰拉钢锭，远征会出爆裂紫颂果。",
+      "四、电压到 EV，机器外壳到 IV。",
+      "五、五级灯塔比四级高一层。",
+      "",
+      "数量再翻一倍。这些数量没有经过试玩校准。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:end_portal_frame",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "ch5_cores",
+     "title": "备核心",
+     "pos": [
+      2,
+      -7.5
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "先做四个第四章工艺核心备着。",
+      "",
+      "做法：第四章灯塔碎片加四种四阶必修火种各一个，碎片不消耗。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:tech_core_ch4",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "ch5_anchors",
+     "title": "锚点件",
+     "pos": [
+      4,
+      -7.5
+     ],
+     "deps": [
+      "ch5_cores"
+     ],
+     "text": [
+      "这一章要用第四章工艺核心的东西：",
+      "",
+      "GregTech：IV 机器外壳。",
+      "应用能源：量子链接仓。一座量子桥两头各要一个，能把两个维度的网络连起来。",
+      "Mekanism：传送机。",
+      "Botania：盖亚水晶塔。另外还要一个四阶符文火种。盖亚仪式要四座。",
+      "Ender IO：灵魂机器框架。",
+      "",
+      "其他东西的做法不变。具体配方查物品列表。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:tech_core_ch3"
+    },
+    {
+     "key": "ch5_end",
+     "title": "末地",
+     "pos": [
+      2,
+      6.75
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "末地的门在主世界的要塞里。用末影之眼找要塞，把十二个末影之眼填进门框。",
+      "",
+      "打倒末影龙以后，外岛才去得了。紫颂果、潜影贝、末地城都在外岛。",
+      "",
+      "紫颂果放进熔炉烧成爆裂紫颂果，这一章四条线里有三条要用。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:popped_chorus_fruit",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "ch5_gear",
+     "title": "最后的准备",
+     "pos": [
+      4,
+      6.75
+     ],
+     "deps": [
+      "ch5_end"
+     ],
+     "text": [
+      "这一章的首领没有一个好对付。把四章攒下的家底都用上。",
+      "",
+      "掉进虚空什么都救不回来。去末地带上水桶、末影珍珠和搭路用的方块。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:netherite_chestplate"
+    },
+    {
+     "key": "ch5_hunt_dragon",
+     "title": "末影龙",
+     "pos": [
+      6.5,
+      5.5
+     ],
+     "deps": [
+      "ch5_gear"
+     ],
+     "text": [
+      "末影龙盘旋在末地主岛上空。先打掉黑曜石柱顶上的末地水晶，不然它会一直回血。",
+      "",
+      "它不掉印记：打倒它的那一刻就算数。"
+     ],
+     "tasks": [
+      {
+       "advancement": "minecraft:end/kill_dragon",
+       "name": "解放末地"
+      }
+     ],
+     "icon": "minecraft:dragon_head"
+    },
+    {
+     "key": "ch5_hunt_ender_guardian",
+     "title": "末影守卫",
+     "pos": [
+      6.5,
+      7.0
+     ],
+     "deps": [
+      "ch5_gear"
+     ],
+     "text": [
+      "末影守卫在末地外岛的废弃城堡里。",
+      "",
+      "它会把你拉过去、砸进地里。贴身打比远处躲要安全。",
+      "",
+      "打倒以后必定掉两个猎获印记。找它的办法见远征会那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_ender_guardian",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch5_hunt_harbinger",
+     "title": "先驱者",
+     "pos": [
+      6.5,
+      8.5
+     ],
+     "deps": [
+      "ch5_gear"
+     ],
+     "text": [
+      "先驱者在主世界的远古工厂里：一座埋在地下的大机器房。",
+      "",
+      "它会飞，会放激光和导弹。带上远程武器和足够的方块做掩体。",
+      "",
+      "打倒以后必定掉两个猎获印记。找它的办法见远征会那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_harbinger",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch5_hunt_leviathan",
+     "title": "利维坦",
+     "pos": [
+      6.5,
+      10.0
+     ],
+     "deps": [
+      "ch5_gear"
+     ],
+     "text": [
+      "利维坦在主世界深海的沉没之城里。",
+      "",
+      "整场都在水下打。水下呼吸、夜视、能在水里挥得动的武器，缺一样都很难。",
+      "",
+      "打倒以后必定掉两个猎获印记。找它的办法见远征会那一页。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_leviathan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch5_artisan_door",
+     "title": "工匠会：第四步",
+     "pos": [
+      2,
+      -4.5
+     ],
+     "deps": [
+      "ch5_start",
+      "artisan5_pcb"
+     ],
+     "text": [
+      "拿到工匠会这一章的第一样东西：一块 Printed Circuit Board。",
+      "",
+      "详细步骤在左边工匠会那一页的第五行。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:printed_circuit_board",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch5_artisan_first",
+     "title": "第一批五阶锅炉火种",
+     "pos": [
+      4,
+      -4.5
+     ],
+     "deps": [
+      "ch5_artisan_door"
+     ],
+     "text": [
+      "做出第一批五阶锅炉火种。最后一步每做一次出十六个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t5",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 10
+      }
+     ]
+    },
+    {
+     "key": "ch5_artisan_stock",
+     "title": "备足五阶锅炉火种",
+     "pos": [
+      7,
+      -4.5
+     ],
+     "deps": [
+      "ch5_artisan_first"
+     ],
+     "text": [
+      "点灯要上交二百五十六个五阶锅炉火种，四组。",
+      "",
+      "加上灯塔部件和工艺核心要用的，这一章每种五阶火种一共要二百七十个左右，也就是终合成做十七次。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t5",
+       "count": 256
+      }
+     ]
+    },
+    {
+     "key": "ch5_nexus_door",
+     "title": "枢机会：第四步",
+     "pos": [
+      2,
+      -1.5
+     ],
+     "deps": [
+      "ch5_start",
+      "nexus5_hull"
+     ],
+     "text": [
+      "拿到枢机会这一章的第一样东西：一个 IV 机器外壳。",
+      "",
+      "详细步骤在左边枢机会那一页的第五行。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:iv_machine_hull",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch5_nexus_first",
+     "title": "第一批五阶电弧火种",
+     "pos": [
+      4,
+      -1.5
+     ],
+     "deps": [
+      "ch5_nexus_door"
+     ],
+     "text": [
+      "做出第一批五阶电弧火种。最后一步每做一次出十六个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t5",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 10
+      }
+     ]
+    },
+    {
+     "key": "ch5_nexus_stock",
+     "title": "备足五阶电弧火种",
+     "pos": [
+      7,
+      -1.5
+     ],
+     "deps": [
+      "ch5_nexus_first"
+     ],
+     "text": [
+      "点灯要上交二百五十六个五阶电弧火种，四组。",
+      "",
+      "加上灯塔部件和工艺核心要用的，这一章每种五阶火种一共要二百七十个左右，也就是终合成做十七次。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t5",
+       "count": 256
+      }
+     ]
+    },
+    {
+     "key": "ch5_arcane_door",
+     "title": "秘法会：第四步",
+     "pos": [
+      2,
+      1.5
+     ],
+     "deps": [
+      "ch5_start",
+      "arcane5_terrasteel"
+     ],
+     "text": [
+      "拿到秘法会这一章的第一样东西：一个泰拉钢锭。",
+      "",
+      "详细步骤在左边秘法会那一页的第五行。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:terrasteel_ingot",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch5_arcane_first",
+     "title": "第一批五阶符文火种",
+     "pos": [
+      4,
+      1.5
+     ],
+     "deps": [
+      "ch5_arcane_door"
+     ],
+     "text": [
+      "做出第一批五阶符文火种。最后一步每做一次出十六个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t5",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 10
+      }
+     ]
+    },
+    {
+     "key": "ch5_arcane_stock",
+     "title": "备足五阶符文火种",
+     "pos": [
+      7,
+      1.5
+     ],
+     "deps": [
+      "ch5_arcane_first"
+     ],
+     "text": [
+      "点灯要上交二百五十六个五阶符文火种，四组。",
+      "",
+      "加上灯塔部件和工艺核心要用的，这一章每种五阶火种一共要二百七十个左右，也就是终合成做十七次。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t5",
+       "count": 256
+      }
+     ]
+    },
+    {
+     "key": "ch5_expedition_door",
+     "title": "远征会：第四步",
+     "pos": [
+      2,
+      4.5
+     ],
+     "deps": [
+      "ch5_start",
+      "expedition5_prey"
+     ],
+     "text": [
+      "拿到远征会这一章的第一样东西：一个潜影壳。",
+      "",
+      "详细步骤在左边远征会那一页的第五行。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:shulker_shell",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch5_expedition_first",
+     "title": "第一批五阶狩猎火种",
+     "pos": [
+      4,
+      4.5
+     ],
+     "deps": [
+      "ch5_expedition_door"
+     ],
+     "text": [
+      "做出第一批五阶狩猎火种。最后一步每做一次出十六个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t5",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 10
+      }
+     ]
+    },
+    {
+     "key": "ch5_expedition_stock",
+     "title": "备足五阶狩猎火种",
+     "pos": [
+      7,
+      4.5
+     ],
+     "deps": [
+      "ch5_expedition_first"
+     ],
+     "text": [
+      "点灯要上交二百五十六个五阶狩猎火种，四组。",
+      "",
+      "加上灯塔部件和工艺核心要用的，这一章每种五阶火种一共要二百七十个左右，也就是终合成做十七次。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t5",
+       "count": 256
+      }
+     ]
+    },
+    {
+     "key": "ch5_brazier",
+     "title": "五档火盆",
+     "pos": [
+      5.5,
+      -3.5
+     ],
+     "deps": [
+      "ch5_blueprint",
+      "ch5_artisan_first"
+     ],
+     "text": [
+      "工作台：中间放四档火盆，上下左右四个五阶锅炉火种，四个角四个钨钢锭。",
+      "",
+      "四档火盆会被用掉。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_brazier_t5",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch5_coil",
+     "title": "五档线圈",
+     "pos": [
+      5.5,
+      -0.5
+     ],
+     "deps": [
+      "ch5_blueprint",
+      "ch5_nexus_first"
+     ],
+     "text": [
+      "工作台：八根 1x 镍铬合金导线围一圈，中间一个五阶电弧火种，出两个线圈。",
+      "",
+      "一圈十六格，要十六个，做八次。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_coil_t5",
+       "count": 16
+      }
+     ]
+    },
+    {
+     "key": "ch5_lens",
+     "title": "五档透镜",
+     "pos": [
+      5.5,
+      2.5
+     ],
+     "deps": [
+      "ch5_blueprint",
+      "ch5_arcane_first"
+     ],
+     "text": [
+      "工作台：四块聚能石英玻璃、一个末影之眼、一个五阶符文火种，随便怎么摆，出两块。",
+      "",
+      "一共要十六块，做八次。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_lens_t5",
+       "count": 16
+      }
+     ]
+    },
+    {
+     "key": "ch5_wick",
+     "title": "五级灯芯",
+     "pos": [
+      5.5,
+      5.5
+     ],
+     "deps": [
+      "ch5_blueprint",
+      "ch5_expedition_first"
+     ],
+     "text": [
+      "工作台：中间放四级灯芯，上下左右四个五阶狩猎火种，四个角四根末地烛。",
+      "",
+      "末地烛在末地城里有，也可以用烈焰棒和爆裂紫颂果合成。四级灯芯会被用掉。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:wick_l5",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch5_blueprint",
+     "title": "五级图纸",
+     "pos": [
+      3,
+      0
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "五级灯塔占地还是五乘五，比四级高一层，一共九层。从下往上：",
+      "",
+      "第一层：二十五块二档外壳，其中一条边的正中那块换成核心座。",
+      "第二到六层：外圈十六块二档外壳，里面空着。",
+      "第七层：外圈十六个五档线圈，里面空着。",
+      "第八层：外圈十六块五档透镜，正中放五档火盆，其余空着。",
+      "第九层：二十五块二档外壳。",
+      "",
+      "外壳和核心座沿用四级那座塔的，外壳比四级多十六块。新做的是十六个五档线圈、十六块五档透镜、一个五档火盆、一根五级灯芯。",
+      "",
+      "改建过程中旧灯塔一直算亮着。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:paper"
+    },
+    {
+     "key": "ch5_ignite",
+     "title": "升到五级",
+     "pos": [
+      8.5,
+      0
+     ],
+     "deps": [
+      "ch5_brazier",
+      "ch5_coil",
+      "ch5_lens",
+      "ch5_wick",
+      "ch5_blueprint"
+     ],
+     "text": [
+      "搭好以后，手持五级灯芯右键核心座。",
+      "",
+      "五级灯塔的范围从四十八格扩大到五十六格。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:beacon/lit_l5",
+       "name": "点亮一座五级灯塔"
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 15
+      }
+     ],
+     "icon": "everlit:wick_l5",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "ch5_light",
+     "title": "第五次点灯",
+     "pos": [
+      10.5,
+      0
+     ],
+     "deps": [
+      "ch5_ignite",
+      "ch5_artisan_stock",
+      "ch5_nexus_stock",
+      "ch5_arcane_stock",
+      "ch5_expedition_stock",
+      "ch5_hunt_dragon",
+      "ch5_hunt_ender_guardian",
+      "ch5_hunt_harbinger",
+      "ch5_hunt_leviathan"
+     ],
+     "text": [
+      "向行会交差：",
+      "",
+      "四种五阶必修火种，每种二百五十六个。",
+      "三个首领的猎获印记，每种一个；另外要打倒过末影龙。",
+      "一座点亮的五级灯塔。",
+      "",
+      "交齐以后拿到第五章的灯塔碎片。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_artisan_t5",
+       "count": 256
+      },
+      {
+       "submit": "everlit:kindling_nexus_t5",
+       "count": 256
+      },
+      {
+       "submit": "everlit:kindling_arcane_t5",
+       "count": 256
+      },
+      {
+       "submit": "everlit:kindling_expedition_t5",
+       "count": 256
+      },
+      {
+       "submit": "everlit:mark_ender_guardian",
+       "count": 1
+      },
+      {
+       "submit": "everlit:mark_harbinger",
+       "count": 1
+      },
+      {
+       "submit": "everlit:mark_leviathan",
+       "count": 1
+      },
+      {
+       "advancement": "everlit:beacon/lit_l5",
+       "name": "点亮一座五级灯塔"
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:beacon_shard_ch5",
+       "count": 1
+      },
+      {
+       "stage": "everlit_lit_ch5",
+       "name": "第五盏灯"
+      },
+      {
+       "xp_levels": 30
+      }
+     ],
+     "icon": "everlit:beacon_shard_ch5",
+     "shape": "hexagon",
+     "size": 2.0
+    },
+    {
+     "key": "ch5_shard",
+     "title": "第五块碎片",
+     "pos": [
+      12.5,
+      0
+     ],
+     "deps": [
+      "ch5_light"
+     ],
+     "text": [
+      "第五章的灯塔碎片。和前四块一样要一直留着，合成时不消耗。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_shard_ch5",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch5_shard_reissue",
+     "title": "补领碎片",
+     "pos": [
+      12.5,
+      1.5
+     ],
+     "deps": [
+      "ch5_light"
+     ],
+     "text": [
+      "碎片弄丢了，在这里再领一个。可以反复领。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:beacon_shard_ch5",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:beacon_shard_ch5",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "ch5_tech_core",
+     "title": "第五章工艺核心",
+     "pos": [
+      14.5,
+      0
+     ],
+     "deps": [
+      "ch5_shard"
+     ],
+     "text": [
+      "工作台：第五章灯塔碎片加四种五阶必修火种各一个，随便怎么摆，出一个第五章工艺核心。碎片会留下。",
+      "",
+      "它只有一个用处：长明灯。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:tech_core_ch5",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 15
+      }
+     ]
+    },
+    {
+     "key": "ch5_lamp",
+     "title": "长明灯",
+     "pos": [
+      16.5,
+      0
+     ],
+     "deps": [
+      "ch5_tech_core"
+     ],
+     "text": [
+      "五章的工艺核心各一个，合在一起。",
+      "",
+      "工作台：",
+      "第一行：第一章工艺核心、下界之星、第二章工艺核心",
+      "第二行：第三章工艺核心、末地水晶、第四章工艺核心",
+      "第三行：泰拉钢锭、第五章工艺核心、泰拉钢锭",
+      "",
+      "前四章的工艺核心都要现做：碎片还在，各章的四条产线也都还在的话，每种各做一个就行。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:everlit_lamp",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 30
+      }
+     ]
+    },
+    {
+     "key": "ch5_done",
+     "title": "长明",
+     "pos": [
+      18.5,
+      0
+     ],
+     "deps": [
+      "ch5_lamp"
+     ],
+     "text": [
+      "五盏灯都亮着，长明灯在你手里。",
+      "",
+      "主线到这里走完了。",
+      "",
+      "世界还在。委托板和行会商店一直开着，左边“挑战”那一页还有些没人要求你做的事。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:everlit_lamp",
      "shape": "hexagon",
      "size": 2.0
     }
@@ -9644,6 +10903,126 @@
       }
      ],
      "icon": "everlit:kindling_builder_t4",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_artisan_t5",
+     "title": "工匠会：五阶委托",
+     "pos": [
+      10,
+      0.0
+     ],
+     "deps": [
+      "board_intro",
+      "artisan5_kindling"
+     ],
+     "text": [
+      "交八个五阶锅炉火种，换三十二枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_artisan_t5",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "everlit:kindling_artisan_t5",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_nexus_t5",
+     "title": "枢机会：五阶委托",
+     "pos": [
+      10,
+      1.5
+     ],
+     "deps": [
+      "board_intro",
+      "nexus5_kindling"
+     ],
+     "text": [
+      "交八个五阶电弧火种，换三十二枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_nexus_t5",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "everlit:kindling_nexus_t5",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_arcane_t5",
+     "title": "秘法会：五阶委托",
+     "pos": [
+      10,
+      3.0
+     ],
+     "deps": [
+      "board_intro",
+      "arcane5_kindling"
+     ],
+     "text": [
+      "交八个五阶符文火种，换三十二枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_arcane_t5",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "everlit:kindling_arcane_t5",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_expedition_t5",
+     "title": "远征会：五阶委托",
+     "pos": [
+      10,
+      4.5
+     ],
+     "deps": [
+      "board_intro",
+      "expedition5_kindling"
+     ],
+     "text": [
+      "交八个五阶狩猎火种，换三十二枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_expedition_t5",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "everlit:kindling_expedition_t5",
      "optional": true,
      "repeatable": true
     }
@@ -11675,6 +13054,127 @@
     "expedition4_cloggrum",
     "ch4_undergarden"
    ]
+  },
+  {
+   "claim": "IV 机器外壳的配方要用第四章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:iv_machine_hull",
+   "input_any": [
+    "everlit:tech_core_ch4"
+   ],
+   "quests": [
+    "nexus5_hull",
+    "ch5_anchors"
+   ],
+   "ch5": true
+  },
+  {
+   "claim": "量子链接仓的配方要用第四章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "ae2:quantum_link",
+   "input_any": [
+    "everlit:tech_core_ch4"
+   ],
+   "quests": [
+    "ch5_anchors"
+   ],
+   "ch5": true
+  },
+  {
+   "claim": "传送机的配方要用第四章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "mekanism:teleporter",
+   "input_any": [
+    "everlit:tech_core_ch4"
+   ],
+   "quests": [
+    "ch5_anchors"
+   ],
+   "ch5": true
+  },
+  {
+   "claim": "盖亚水晶塔的配方要用第四章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "botania:gaia_pylon",
+   "input_any": [
+    "everlit:tech_core_ch4"
+   ],
+   "quests": [
+    "ch5_anchors"
+   ],
+   "ch5": true
+  },
+  {
+   "claim": "灵魂机器框架的配方要用第四章工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "enderio:ensouled_chassis",
+   "input_any": [
+    "everlit:tech_core_ch4"
+   ],
+   "quests": [
+    "ch5_anchors"
+   ],
+   "ch5": true
+  },
+  {
+   "claim": "泰拉凝聚板把魔力钢锭、魔力珍珠、魔力钻石做成泰拉钢锭",
+   "type": "botania:terra_plate",
+   "output": "botania:terrasteel_ingot",
+   "input_any": [
+    "botania:manasteel_ingot"
+   ],
+   "quests": [
+    "arcane5_terrasteel"
+   ],
+   "ch5": true
+  },
+  {
+   "claim": "四级祭坛把 Imbued Slate 变成 Demonic Slate",
+   "type": "bloodmagic:altar",
+   "output": "bloodmagic:demonslate",
+   "input_any": [
+    "bloodmagic:infusedslate"
+   ],
+   "quests": [
+    "arcane5_demon"
+   ],
+   "ch5": true
+  },
+  {
+   "claim": "冶金灌注机把灌注合金做成强化合金",
+   "type": "mekanism:metallurgic_infusing",
+   "output": "mekanism:alloy_reinforced",
+   "input_any": [
+    "mekanism:alloys/infused"
+   ],
+   "quests": [
+    "nexus5_alloy"
+   ],
+   "ch5": true
+  },
+  {
+   "claim": "强化合金和高级控制电路合成精英控制电路",
+   "type": "minecraft:crafting_shaped",
+   "output": "mekanism:elite_control_circuit",
+   "input_any": [
+    "mekanism:alloys/reinforced"
+   ],
+   "quests": [
+    "nexus5_alloy"
+   ],
+   "ch5": true
+  },
+  {
+   "claim": "Printed Circuit Board 用 Unassembled PCB、Transistor、Capacitor 合成",
+   "type": "minecraft:crafting_shaped",
+   "output": "pneumaticcraft:printed_circuit_board",
+   "input_any": [
+    "pneumaticcraft:unassembled_pcb"
+   ],
+   "quests": [
+    "artisan5_pcb"
+   ],
+   "ch5": true
   }
  ],
  "trace_only": [

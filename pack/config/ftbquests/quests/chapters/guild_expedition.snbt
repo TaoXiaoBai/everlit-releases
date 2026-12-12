@@ -813,6 +813,125 @@
 			x: 8.0d
 			y: 14.0d
 		}
+		{
+			dependencies: ["27386332CA577DD4"]
+			description: [
+				"{everlit.quest.expedition5_intro.text0}"
+				"{everlit.quest.expedition5_intro.text1}"
+			]
+			icon: "minecraft:shulker_shell"
+			id: "46B1A5CFCE1CB1FC"
+			tasks: [
+				{
+					id: "74C7750D835F3673"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.expedition5_intro.title}"
+			x: 0.0d
+			y: 18.0d
+		}
+		{
+			dependencies: ["46B1A5CFCE1CB1FC"]
+			description: [
+				"{everlit.quest.expedition5_prey.text0}"
+				"{everlit.quest.expedition5_prey.text1}"
+				"{everlit.quest.expedition5_prey.text2}"
+				"{everlit.quest.expedition5_prey.text3}"
+			]
+			id: "071E82104489CA57"
+			tasks: [
+				{
+					id: "606AFCFF06A238BC"
+					item: "minecraft:shulker_shell"
+					type: "item"
+				}
+				{
+					id: "17F1402A0C8BEDEA"
+					item: "minecraft:phantom_membrane"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_prey.title}"
+			x: 2.0d
+			y: 18.0d
+		}
+		{
+			dependencies: ["071E82104489CA57"]
+			description: ["{everlit.quest.expedition5_kindling.text0}"]
+			id: "025DE078D1D0CD14"
+			tasks: [
+				{
+					count: 16L
+					id: "3E08AAC223A43FC9"
+					item: "everlit:kindling_expedition_t5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_kindling.title}"
+			x: 4.0d
+			y: 18.0d
+		}
+		{
+			dependencies: ["46B1A5CFCE1CB1FC"]
+			description: [
+				"{everlit.quest.expedition5_ender_guardian.text0}"
+				"{everlit.quest.expedition5_ender_guardian.text1}"
+			]
+			id: "4A1DE4A265D7A680"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "14BF20CDB86AE633"
+					item: "everlit:mark_ender_guardian"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_ender_guardian.title}"
+			x: 6.0d
+			y: 18.0d
+		}
+		{
+			dependencies: ["46B1A5CFCE1CB1FC"]
+			description: [
+				"{everlit.quest.expedition5_harbinger.text0}"
+				"{everlit.quest.expedition5_harbinger.text1}"
+			]
+			id: "707F67E66FED53E0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "01597894C8FC4F18"
+					item: "everlit:mark_harbinger"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_harbinger.title}"
+			x: 8.0d
+			y: 18.0d
+		}
+		{
+			dependencies: ["46B1A5CFCE1CB1FC"]
+			description: [
+				"{everlit.quest.expedition5_leviathan.text0}"
+				"{everlit.quest.expedition5_leviathan.text1}"
+			]
+			id: "44B49B107E65DF63"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3937B1585D2C15E5"
+					item: "everlit:mark_leviathan"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_leviathan.title}"
+			x: 10.0d
+			y: 18.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.expedition.sub0}"]
 	title: "{everlit.chapter.expedition.title}"

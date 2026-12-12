@@ -10,7 +10,7 @@ hash = "ef3f17569d1aa7b4f973a81bff509cfe02ed4301431ae32ec40122db24c1c155"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/affairs_board.snbt"
-hash = "291221efcf9e5e51d98bd801b73147d7bc2e5cfbebcd09cf88dd829561cb0f11"
+hash = "1041464e5a624532778bf237aef7f5cd2a5737661fe377c86ad7dd745adc5d8a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/affairs_shop.snbt"
@@ -34,15 +34,19 @@ hash = "4c08a00a16c652375aa5a3efa344f6cee659bf1e69638f76b20a9af241492b42"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch4_electric.snbt"
-hash = "4261f63fb6cd9fb7644d029434dc153966d347a6d4845630c1d75cf221d2b382"
+hash = "ee2f2c6cad21d8b94c4d286f47abaa4569170ffa33eb113cc24db997cc81c931"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/ch5_void.snbt"
+hash = "812a92aff2c7062be9fb41d9a8398604a738c415b8ec24f9bbc22ade3e165a39"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guild_arcane.snbt"
-hash = "544222d2eeeb481e28117c7bfeefabd6b7074673b87cdc4e0f54d1798ff0a56b"
+hash = "004394dd2539cb3bc2d89519f8d4b94fa284b7469ea22376f5ec8481040b1ef0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guild_artisan.snbt"
-hash = "8c84fdd90d62b229181d1a106043fe645b81a778c872174ec623b1aee4f820b8"
+hash = "0013fc0f596d91daf073009fad00648e971008345891b87cce62deb8c3219eee"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guild_builder.snbt"
@@ -50,7 +54,7 @@ hash = "0b4c859167e00129ac188c5b04a3e24843d555e77934a3edf339e7388fa3e3c3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guild_expedition.snbt"
-hash = "92845a9159bdf4cbad79ebce3f56dc851d8422df826c3b126ef13a84a371edc4"
+hash = "8e7ffe3941474dd673adffe6e7ba7d69213e23541f18ea88d493d8c40b01116b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guild_harvest.snbt"
@@ -58,7 +62,7 @@ hash = "6f86b1db0bbdd38f995795be3e425f473460739e7062ece9323b18b3d2913277"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guild_nexus.snbt"
-hash = "74d548a456ae0df9c7b34e5a929b1b95667d198e58f74b886b777a6cb9c0add6"
+hash = "23a91535b33141fd5e6f8cab9606034ae52737899c19d1c1b3cf35ffaa7e7022"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -66,11 +70,11 @@ hash = "6c26c1c4b27f305fd860d3777f73573d93b97f3a7115fac20d8d766f55a7b27d"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "8f4fe8d14abdc98a3405a7cd88ce1ff7d17a10fbbee9ee421ad5e0c011c34ef4"
+hash = "4984e3353986519100900f0599c41b3bc238640285f8160c9d5a53563cfcf065"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "632259983eddec6b0c8f6fa98818e5bbf564c1acb7d7d17039807d58a98aed1a"
+hash = "4902dd04d5038a9c6d0170f875847194ab1e55f1cb826da59536024fd7e09687"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -87,6 +91,10 @@ hash = "ee790929301da224f3c9fb07274ce3e2e62aeac045973c926feaa66b6a7bc635"
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier_t4.png"
 hash = "6e034b0f18572351ee35d0b3a1b5d18d9a3edfee76f07eaee5341ffc66b71655"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/beacon_brazier_t5.png"
+hash = "39674611e7731748aaf9e7b93cff9ce5b94a7ff47975ca81a3483d1c2028de07"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_casing_t1.png"
@@ -109,6 +117,10 @@ file = "kubejs/assets/everlit/textures/block/beacon_coil_t4.png"
 hash = "d5a7183e1ac2bcc72c6d88901341b12220653469aadf2cbad66ac0162284c697"
 
 [[files]]
+file = "kubejs/assets/everlit/textures/block/beacon_coil_t5.png"
+hash = "d184c5e3e03422881d9b8a479bd2aef803ae3469577070e9b62676a0493a3aa6"
+
+[[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_core.png"
 hash = "40350b5c6194b45a5857815b03fb348e9d93fe7b98691981a6e0238168318a63"
 
@@ -129,6 +141,14 @@ file = "kubejs/assets/everlit/textures/block/beacon_lens_t4.png"
 hash = "ddd06662c61e928b94d59ed03691dec75537c12b85cbf5b42ad61fed5a44c574"
 
 [[files]]
+file = "kubejs/assets/everlit/textures/block/beacon_lens_t5.png"
+hash = "3a317710fc6427a0742a6f7c6d768315da1a8a41777af70df26c7cc872f1e8df"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/everlit_lamp.png"
+hash = "5b56fe720d40ea0668c36740aba8722f16aece28f41da5188319e050c5f4dc57"
+
+[[files]]
 file = "kubejs/assets/everlit/textures/item/beacon_shard_ch1.png"
 hash = "381f943ddc96fe26ccf031d518ac1263a9218e408713780b7de1ed3104f02d8b"
 
@@ -143,6 +163,10 @@ hash = "591acca0f242f0b506894ac1698de1532ece9a60845028a52215943e12615308"
 [[files]]
 file = "kubejs/assets/everlit/textures/item/beacon_shard_ch4.png"
 hash = "aab88c94949b60c03d0fdc01922eb4110f8fe16032d2dcff0ec70f26037bb17b"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/beacon_shard_ch5.png"
+hash = "df16e05d0aca06d2a622e4398e08252e70dd9557d0e2077942ba62d576910f92"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/item/guild_coin.png"
@@ -165,6 +189,10 @@ file = "kubejs/assets/everlit/textures/item/kindling_arcane_t4.png"
 hash = "91536490669fc4231d5cd0ab4fb0b87ea6cfd949139533e56c93cca193cdae11"
 
 [[files]]
+file = "kubejs/assets/everlit/textures/item/kindling_arcane_t5.png"
+hash = "ac66d681cca03b0eee71b35c7932847b2b567a3b5beca226b941f7551ed951fa"
+
+[[files]]
 file = "kubejs/assets/everlit/textures/item/kindling_artisan_t1.png"
 hash = "c1b3d71f2d7cb96185e574ab1ba00af3fa23573a9861610910c6b2b3d5b41960"
 
@@ -181,6 +209,10 @@ file = "kubejs/assets/everlit/textures/item/kindling_artisan_t4.png"
 hash = "76d6df463cbfe0e2c34136e06f7f4ced1cef55f2fb863ea19a24eff7175468cb"
 
 [[files]]
+file = "kubejs/assets/everlit/textures/item/kindling_artisan_t5.png"
+hash = "385479887efbedebdf089bf721dc07631679ff314424369677912045429b3595"
+
+[[files]]
 file = "kubejs/assets/everlit/textures/item/kindling_blank_arcane_t1.png"
 hash = "e39008406fa6c7d9262ddc2ba5057f152229d3fb8345710f83b7652a68dc54d0"
 
@@ -191,6 +223,10 @@ hash = "bda27747fc2e648b196d3e985fda45dea6546dc5988160bdc799e8087e33f79d"
 [[files]]
 file = "kubejs/assets/everlit/textures/item/kindling_blank_arcane_t4.png"
 hash = "2bf8105c0309a43dc54c5245f6482a551873bb6fc7f206f67bf587bab84f8572"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/kindling_blank_arcane_t5.png"
+hash = "a7943061e52169e2fd0721da07b6a05774394d2c21a9669424234ed64f6c0ae9"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/item/kindling_builder_t1.png"
@@ -225,6 +261,10 @@ file = "kubejs/assets/everlit/textures/item/kindling_expedition_t4.png"
 hash = "9995f03a4c7bc20e6f43d84e862ad5cb841f7ff38ab116c847cfd19d75c068ac"
 
 [[files]]
+file = "kubejs/assets/everlit/textures/item/kindling_expedition_t5.png"
+hash = "ff97a3d8aafaf55f688bae7a51da046e44a70101c2dd89584e3290ce6dbd0c4f"
+
+[[files]]
 file = "kubejs/assets/everlit/textures/item/kindling_harvest_t1.png"
 hash = "6e938473eeaf2282428ffabe92276fd98a02dfa047b43aa7af29a4ac8255ac2d"
 
@@ -257,8 +297,16 @@ file = "kubejs/assets/everlit/textures/item/kindling_nexus_t4.png"
 hash = "2990e8286eb9da3550588770276bc75931867ef8189c24d051708235a225061d"
 
 [[files]]
+file = "kubejs/assets/everlit/textures/item/kindling_nexus_t5.png"
+hash = "64932ecea1386a909d5c943407eac99d37319b010efb6dd7e4a75de17dd9b1de"
+
+[[files]]
 file = "kubejs/assets/everlit/textures/item/mark_elder_guardian.png"
 hash = "a2a65aa64d2915a3b7e6087ea38ceb4a980903db3387d2d5fe59518776b7991c"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/mark_ender_guardian.png"
+hash = "f88241e3090c00a7302f2a415163b1e1427bed0381f87e861eb243449a7882db"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/item/mark_forgotten_guardian.png"
@@ -269,8 +317,16 @@ file = "kubejs/assets/everlit/textures/item/mark_frostmaw.png"
 hash = "aeae88ff65b28ebb8e6713d4c6b0e3fd64016ca6615f7b3532aec5390f1cc8c6"
 
 [[files]]
+file = "kubejs/assets/everlit/textures/item/mark_harbinger.png"
+hash = "34fdf6ccedd2b2668d8243b04553ed69a8448402af2216bc6c59eb23d2a5a1ec"
+
+[[files]]
 file = "kubejs/assets/everlit/textures/item/mark_ignis.png"
 hash = "1f08081e21bbadf94bdab237b50b09a18cb4e395b27d9f124b0263ee101a9f71"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/mark_leviathan.png"
+hash = "98148a91f819b9925ce4fd32a2df575c627e36034f6f78d976743b1dd2d9b12f"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/item/mark_lich.png"
@@ -345,6 +401,10 @@ file = "kubejs/assets/everlit/textures/item/tech_core_ch4.png"
 hash = "8ccfb653d4b741a817a4c7337d04cdc964f5826ab42d43c405a909efbd607f0f"
 
 [[files]]
+file = "kubejs/assets/everlit/textures/item/tech_core_ch5.png"
+hash = "e5ae0eeeb9a38c35697ac0b86bd435d4d461dd4453169a96d98eec8916ce8349"
+
+[[files]]
 file = "kubejs/assets/everlit/textures/item/wick_l1.png"
 hash = "15d54390bcdbf4e197799d97abe86ede6d3b3051e052db01b2e95820f08b0b58"
 
@@ -359,6 +419,10 @@ hash = "c9147bc51673f2499d106e8370be067ad043bd9505822625732e903947d61038"
 [[files]]
 file = "kubejs/assets/everlit/textures/item/wick_l4.png"
 hash = "6d82291f4728a978e956a2cd4674ce6ea61bba151dd312fa460c86020c154e84"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/wick_l5.png"
+hash = "7255f6931a33f1804e4dc99defc64b60b29821c4661c30c74f568c161553ba92"
 
 [[files]]
 file = "kubejs/config/everlit.json"
@@ -381,20 +445,24 @@ file = "kubejs/data/everlit/advancements/beacon/lit_l4.json"
 hash = "bc79a6f2ee6975249e414f2474a91f8365d26e343166bef1fe961aa4683e7b29"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/beacon/lit_l5.json"
+hash = "b54ee99b16016eaf91ef504e48bdc4efa8be09271a694c5ac0829cae0b8dafd4"
+
+[[files]]
 file = "kubejs/server_scripts/everlit_beacon.js"
-hash = "49024bdb4f945922d4f17c7ea9b67846133cc5758cf676595ea0cbd18d1dd237"
+hash = "0eafd51c2327683b1219617be842740f58cdc4b5aaaf9e351e4c75242a506e06"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_loot.js"
-hash = "46f7eb931c428339f654927faedbae475ae0a355ff93541599934cb33157e835"
+hash = "2a1d4d36efc92b8e2b10fe4c070d23f3f5f617b440b9797b5dce81a99f869032"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_recipes.js"
-hash = "29ca26f4c6ff0048c8c08f81d062d7ceadf2227c6e09ab226db454b8aabd0154"
+hash = "79a028457b17ef14cd0b46e951156e2991b743c435605fe159a12ed3731a0b02"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_tags.js"
-hash = "8146c66a90bc10efdebf0b0316299e060670190261e07e2589e0ed63730fda8b"
+hash = "ea8cef7a6729d6a48638405b3bc81d8059bbc7f9bba6e253a8775ed97058be66"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_welcome.js"
@@ -406,7 +474,7 @@ hash = "727cb24d084060b9f5853aee1769afb5787d7f9534f371cb8dcc08f01d11eade"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_generated_registry.js"
-hash = "9a65a1d9f4b5c9b28834d3ecfcf2ca73ba511456ec662c57d354780d248382ab"
+hash = "31b12053741a0d27c41b52047732a0f755a4c1b393ba6448d65f40cd72b3c0a9"
 
 [[files]]
 file = "mods/ae2.pw.toml"

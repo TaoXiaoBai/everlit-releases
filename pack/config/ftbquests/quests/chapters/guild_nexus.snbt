@@ -879,6 +879,89 @@
 			x: 20.0d
 			y: 12.0d
 		}
+		{
+			dependencies: ["62EBC110874AC846"]
+			description: [
+				"{everlit.quest.nexus5_intro.text0}"
+				"{everlit.quest.nexus5_intro.text1}"
+			]
+			icon: "gtceu:iv_machine_hull"
+			id: "2DA8E32B841D0826"
+			tasks: [
+				{
+					id: "0ED8265E102CC44D"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.nexus5_intro.title}"
+			x: 0.0d
+			y: 16.0d
+		}
+		{
+			dependencies: ["2DA8E32B841D0826"]
+			description: [
+				"{everlit.quest.nexus5_hull.text0}"
+				""
+				"{everlit.quest.nexus5_hull.text2}"
+				"{everlit.quest.nexus5_hull.text3}"
+				"{everlit.quest.nexus5_hull.text4}"
+				"{everlit.quest.nexus5_hull.text5}"
+			]
+			id: "41C298CF4150E880"
+			tasks: [
+				{
+					id: "6C1C81BF77205AE7"
+					item: "gtceu:iv_machine_hull"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus5_hull.title}"
+			x: 2.0d
+			y: 16.0d
+		}
+		{
+			dependencies: ["2DA8E32B841D0826"]
+			description: [
+				"{everlit.quest.nexus5_alloy.text0}"
+				""
+				"{everlit.quest.nexus5_alloy.text2}"
+			]
+			id: "60A764D4D41C7DC4"
+			tasks: [
+				{
+					count: 2L
+					id: "3F879EAC33EF9DE1"
+					item: "mekanism:alloy_reinforced"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus5_alloy.title}"
+			x: 4.0d
+			y: 16.0d
+		}
+		{
+			dependencies: [
+				"41C298CF4150E880"
+				"60A764D4D41C7DC4"
+			]
+			description: [
+				"{everlit.quest.nexus5_kindling.text0}"
+				""
+				"{everlit.quest.nexus5_kindling.text2}"
+			]
+			id: "0BA5992B86BD958D"
+			tasks: [
+				{
+					count: 16L
+					id: "44F6FA0F6CE49205"
+					item: "everlit:kindling_nexus_t5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus5_kindling.title}"
+			x: 6.0d
+			y: 16.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.nexus.sub0}"]
 	title: "{everlit.chapter.nexus.title}"

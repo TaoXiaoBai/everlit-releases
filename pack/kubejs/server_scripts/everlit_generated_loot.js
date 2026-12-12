@@ -139,3 +139,33 @@ EntityEvents.death("cataclysm:ignis", function (event) {
   entity.persistentData.putBoolean('everlit_drop_done', true)
   entity.block.popItem(Item.of("everlit:mark_ignis", 2))
 })
+
+// docs/ch5.md 第 4 节：首领必定掉 2 个印记
+EntityEvents.death("cataclysm:ender_guardian", function (event) {
+  var entity = event.entity
+  if (entity.persistentData.getBoolean('everlit_drop_done')) {
+    return
+  }
+  entity.persistentData.putBoolean('everlit_drop_done', true)
+  entity.block.popItem(Item.of("everlit:mark_ender_guardian", 2))
+})
+
+// docs/ch5.md 第 4 节：首领必定掉 2 个印记
+EntityEvents.death("cataclysm:the_harbinger", function (event) {
+  var entity = event.entity
+  if (entity.persistentData.getBoolean('everlit_drop_done')) {
+    return
+  }
+  entity.persistentData.putBoolean('everlit_drop_done', true)
+  entity.block.popItem(Item.of("everlit:mark_harbinger", 2))
+})
+
+// docs/ch5.md 第 4 节：首领必定掉 2 个印记
+EntityEvents.death("cataclysm:the_leviathan", function (event) {
+  var entity = event.entity
+  if (entity.persistentData.getBoolean('everlit_drop_done')) {
+    return
+  }
+  entity.persistentData.putBoolean('everlit_drop_done', true)
+  entity.block.popItem(Item.of("everlit:mark_leviathan", 2))
+})

@@ -1,87 +1,2052 @@
 [
-  {"id": "beacon_brazier", "type": "shaped", "output": "everlit:beacon_brazier", "count": 1, "pattern": ["SIS", "ICI", "SIS"], "key": {"S": "minecraft:stone_bricks", "I": "minecraft:iron_ingot", "C": "minecraft:campfire"}, "source": "docs/ch1.md 第 5 节"},
-  {"id": "beacon_casing_t1", "type": "shaped", "output": "everlit:beacon_casing_t1", "count": 8, "pattern": ["SSS", "SKS", "SSS"], "key": {"S": "minecraft:stone_bricks", "K": "everlit:kindling_artisan_t1"}, "source": "docs/ch1.md 第 5 节"},
-  {"id": "beacon_lens_t1", "type": "shapeless", "output": "everlit:beacon_lens_t1", "count": 2, "ingredients": ["4x minecraft:glass", "everlit:kindling_arcane_t1"], "source": "docs/ch1.md 第 5 节"},
-  {"id": "beacon_core", "type": "shaped", "output": "everlit:beacon_core", "count": 1, "pattern": ["SKS", "KBK", "SKS"], "key": {"S": "minecraft:stone_bricks", "K": "everlit:kindling_nexus_t1", "B": "minecraft:iron_block"}, "source": "docs/ch1.md 第 5 节"},
-  {"id": "wick_l1", "type": "shaped", "output": "everlit:wick_l1", "count": 1, "pattern": ["TKT", "KCK", "TKT"], "key": {"T": "minecraft:string", "K": "everlit:kindling_expedition_t1", "C": "minecraft:charcoal"}, "source": "docs/ch1.md 第 5 节"},
-  {"id": "tech_core_ch1", "type": "shapeless", "output": "everlit:tech_core_ch1", "count": 1, "ingredients": ["everlit:beacon_shard_ch1", "everlit:kindling_artisan_t1", "everlit:kindling_nexus_t1", "everlit:kindling_arcane_t1", "everlit:kindling_expedition_t1"], "keep": ["everlit:beacon_shard_ch1"], "source": "docs/ch1.md 第 5 节；DECISIONS D-15"},
-  {"id": "kindling_expedition_t1", "type": "shapeless", "output": "everlit:kindling_expedition_t1", "count": 4, "ingredients": ["2x minecraft:bone", "2x minecraft:rotten_flesh", "minecraft:spider_eye", "minecraft:gunpowder"], "source": "docs/ch1.md 第 3 节，远征会"},
-  {"id": "kindling_artisan_t1", "type": "custom", "output": "everlit:kindling_artisan_t1", "json": {"type": "create:mixing", "ingredients": [{"item": "create:iron_sheet"}, {"item": "create:iron_sheet"}, {"item": "minecraft:flint"}, {"item": "minecraft:flint"}, {"item": "minecraft:charcoal"}, {"item": "minecraft:charcoal"}, {"item": "create:andesite_alloy"}], "results": [{"item": "everlit:kindling_artisan_t1", "count": 4}]}, "refs": ["create:iron_sheet", "minecraft:flint", "minecraft:charcoal", "create:andesite_alloy"], "source": "docs/ch1.md 第 3 节，工匠会。Create 搅拌盆，不加热"},
-  {"id": "kindling_nexus_t1", "type": "gtceu", "machine": "alloy_smelter", "inputs": ["2x gtceu:bronze_plate", "gtceu:red_alloy_ingot"], "outputs": ["4x everlit:kindling_nexus_t1"], "duration": 200, "eut": 8, "source": "docs/ch1.md 第 3 节，枢机会。耗电定在 8，蒸汽合金炉能做"},
-  {"id": "kindling_blank_arcane_t1", "type": "shapeless", "output": "everlit:kindling_blank_arcane_t1", "count": 4, "ingredients": ["botania:manasteel_ingot", "ars_nouveau:source_gem", "2x botania:livingrock"], "source": "docs/ch1.md 第 3 节，秘法会"},
-  {"id": "kindling_arcane_t1", "type": "custom", "output": "everlit:kindling_arcane_t1", "json": {"type": "botania:mana_infusion", "input": {"item": "everlit:kindling_blank_arcane_t1"}, "output": {"item": "everlit:kindling_arcane_t1"}, "mana": 1000}, "refs": ["everlit:kindling_blank_arcane_t1"], "source": "docs/ch1.md 第 3 节，秘法会。魔力池灌注，每个耗魔力 1000"},
-  {"id": "kindling_harvest_t1", "type": "shapeless", "output": "everlit:kindling_harvest_t1", "count": 4, "ingredients": ["farmersdelight:beef_stew", "farmersdelight:vegetable_soup", "farmersdelight:fried_rice", "farmersdelight:fish_stew"], "source": "docs/ch1.md 第 4 节，丰饶会。四种料理主料各不相同：牛肉、蔬菜、米、鱼", "test_remains": ["minecraft:bowl", "minecraft:bowl", "minecraft:bowl", "minecraft:bowl"]},
-  {"id": "kindling_builder_t1", "type": "shapeless", "output": "everlit:kindling_builder_t1", "count": 4, "ingredients": ["3x #minecraft:stone_bricks", "3x #minecraft:planks", "2x #forge:glass", "everlit:permit_t1"], "keep": ["everlit:permit_t1"], "source": "docs/ch1.md 第 4 节，营造会。工作台只有九格，所以是 3、3、2 加许可证"},
-  {"id": "kindling_artisan_t2", "type": "custom", "output": "everlit:kindling_artisan_t2", "json": {"type": "create:mechanical_crafting", "acceptMirrored": false, "key": {"B": {"tag": "forge:plates/brass"}, "P": {"item": "minecraft:blaze_powder"}, "T": {"item": "create:electron_tube"}, "M": {"item": "create:precision_mechanism"}}, "pattern": ["BPB", "TMT", "BPB"], "result": {"item": "everlit:kindling_artisan_t2", "count": 4}}, "refs": ["create:brass_sheet", "minecraft:blaze_powder", "create:electron_tube", "create:precision_mechanism"], "source": "docs/ch2.md 第 3 节，工匠会。三乘三的动力合成器；烈焰粉来自远征会"},
-  {"id": "kindling_nexus_t2", "type": "gtceu", "machine": "assembler", "inputs": ["gtceu:basic_electronic_circuit", "2x create:electron_tube", "2x gtceu:steel_plate"], "outputs": ["4x everlit:kindling_nexus_t2"], "duration": 300, "eut": 30, "source": "docs/ch2.md 第 3 节，枢机会。LV 组装机，耗电 30；电子管来自工匠会"},
-  {"id": "kindling_arcane_t2", "type": "custom", "output": "everlit:kindling_arcane_t2", "json": {"type": "botania:runic_altar", "ingredients": [{"item": "botania:rune_fire"}, {"item": "ars_nouveau:fire_essence"}, {"item": "gtceu:vacuum_tube"}, {"item": "botania:manasteel_ingot"}, {"item": "botania:manasteel_ingot"}], "mana": 8000, "output": {"item": "everlit:kindling_arcane_t2", "count": 4}}, "refs": ["botania:rune_fire", "ars_nouveau:fire_essence", "gtceu:vacuum_tube", "botania:manasteel_ingot"], "source": "docs/ch2.md 第 3 节，秘法会。符文祭坛，耗魔力 8000；真空管来自枢机会"},
-  {"id": "kindling_expedition_t2", "type": "shapeless", "output": "everlit:kindling_expedition_t2", "count": 4, "ingredients": ["2x minecraft:blaze_powder", "2x minecraft:magma_cream", "2x minecraft:bone", "botania:rune_fire"], "source": "docs/ch2.md 第 3 节，远征会。火之符文来自秘法会"},
-  {"id": "kindling_harvest_t2", "type": "shapeless", "output": "everlit:kindling_harvest_t2", "count": 4, "ingredients": ["farmersdelight:pasta_with_meatballs", "farmersdelight:ratatouille", "farmersdelight:steak_and_potatoes", "farmersdelight:grilled_salmon"], "test_remains": ["minecraft:bowl", "minecraft:bowl", "minecraft:bowl", "minecraft:bowl"], "source": "docs/ch2.md 第 5 节，丰饶会"},
-  {"id": "kindling_builder_t2", "type": "shapeless", "output": "everlit:kindling_builder_t2", "count": 4, "ingredients": ["3x minecraft:nether_bricks", "3x #minecraft:terracotta", "2x minecraft:quartz_block", "everlit:permit_t2"], "keep": ["everlit:permit_t2"], "source": "docs/ch2.md 第 5 节，营造会"},
-  {"id": "beacon_brazier_t2", "type": "shaped", "output": "everlit:beacon_brazier_t2", "count": 1, "pattern": ["SKS", "KBK", "SKS"], "key": {"S": "create:brass_sheet", "K": "everlit:kindling_artisan_t2", "B": "everlit:beacon_brazier"}, "source": "docs/ch2.md 第 6 节"},
-  {"id": "beacon_coil_t2", "type": "shaped", "output": "everlit:beacon_coil_t2", "count": 2, "pattern": ["WWW", "WKW", "WWW"], "key": {"W": "gtceu:copper_single_wire", "K": "everlit:kindling_nexus_t2"}, "source": "docs/ch2.md 第 6 节"},
-  {"id": "beacon_lens_t2", "type": "shapeless", "output": "everlit:beacon_lens_t2", "count": 2, "ingredients": ["4x minecraft:glass", "minecraft:quartz", "everlit:kindling_arcane_t2"], "source": "docs/ch2.md 第 6 节"},
-  {"id": "wick_l2", "type": "shaped", "output": "everlit:wick_l2", "count": 1, "pattern": ["RKR", "KWK", "RKR"], "key": {"R": "minecraft:blaze_rod", "K": "everlit:kindling_expedition_t2", "W": "everlit:wick_l1"}, "source": "docs/ch2.md 第 6 节"},
-  {"id": "tech_core_ch2", "type": "shapeless", "output": "everlit:tech_core_ch2", "count": 1, "ingredients": ["everlit:beacon_shard_ch2", "everlit:kindling_artisan_t2", "everlit:kindling_nexus_t2", "everlit:kindling_arcane_t2", "everlit:kindling_expedition_t2"], "keep": ["everlit:beacon_shard_ch2"], "source": "docs/ch2.md 第 7 节；DECISIONS D-15"},
-  {"id": "home_lv_machine_hull", "type": "shaped", "output": "gtceu:lv_machine_hull", "count": 1, "pattern": [" X ", "PLP", "CHC"], "key": {"X": "everlit:tech_core_ch1", "P": "#forge:plates/wrought_iron", "L": "#forge:plates/steel", "C": "gtceu:tin_single_cable", "H": "gtceu:lv_machine_casing"}, "replaces": ["gtceu:shaped/lv_machine_hull"], "source": "docs/ch2.md 第 2 节；homing.csv。原配方上面加一行放工艺核心"},
-  {"id": "home_lv_machine_hull_assembler", "type": "gtceu", "machine": "assembler", "inputs": ["gtceu:lv_machine_casing", "2x gtceu:tin_single_cable", "everlit:tech_core_ch1"], "fluid_inputs": ["gtceu:polyethylene 288"], "outputs": ["gtceu:lv_machine_hull"], "duration": 50, "eut": 16, "replaces": ["gtceu:assembler/hull_lv"], "source": "docs/ch2.md 第 2 节；homing.csv。组装机做外壳的那条配方同样加工艺核心"},
-  {"id": "home_brass_casing", "type": "shapeless", "output": "create:brass_casing", "count": 2, "ingredients": ["2x #forge:stripped_logs", "2x #forge:ingots/brass", "everlit:tech_core_ch1"], "replaces": ["create:item_application/brass_casing_from_log", "create:item_application/brass_casing_from_wood"], "source": "docs/ch2.md 第 2 节；homing.csv。原来是拿黄铜锭右键去皮原木，改成工作台合成，一个核心出两个"},
-  {"id": "home_light_engineering", "type": "shaped", "output": "immersiveengineering:light_engineering", "count": 4, "pattern": ["igi", "gXg", "igi"], "key": {"X": "everlit:tech_core_ch1", "g": "immersiveengineering:component_iron", "i": "#forge:sheetmetals/iron"}, "replaces": ["immersiveengineering:crafting/light_engineering"], "source": "docs/ch2.md 第 2 节；homing.csv。中间的铜锭换成工艺核心"},
-  {"id": "home_heavy_engineering", "type": "shaped", "output": "immersiveengineering:heavy_engineering", "count": 4, "pattern": ["igi", "gXg", "igi"], "key": {"X": "everlit:tech_core_ch1", "g": "immersiveengineering:component_steel", "i": "#forge:sheetmetals/steel"}, "replaces": ["immersiveengineering:crafting/heavy_engineering"], "source": "docs/ch2.md 第 2 节；homing.csv。中间的琥珀金锭换成工艺核心"},
-  {"id": "home_rs_engineering", "type": "shaped", "output": "immersiveengineering:rs_engineering", "count": 4, "pattern": ["iri", "rXr", "iri"], "key": {"X": "everlit:tech_core_ch1", "r": "#forge:dusts/redstone", "i": "#forge:sheetmetals/iron"}, "replaces": ["immersiveengineering:crafting/rs_engineering"], "source": "docs/ch2.md 第 2 节；homing.csv。中间的铜锭换成工艺核心"},
-  {"id": "home_runic_altar", "type": "shaped", "output": "botania:runic_altar", "count": 1, "pattern": ["SSS", "SPS", "KX "], "key": {"X": "everlit:tech_core_ch1", "K": "everlit:kindling_arcane_t1", "S": "botania:livingrock", "P": "botania:mana_pearl"}, "replaces": ["botania:runic_altar"], "source": "docs/ch2.md 第 2 节；homing.csv。下面加一行放符文火种和工艺核心"},
-  {"id": "home_runic_altar_alt", "type": "shaped", "output": "botania:runic_altar", "count": 1, "pattern": ["SSS", "SPS", "KX "], "key": {"X": "everlit:tech_core_ch1", "K": "everlit:kindling_arcane_t1", "S": "botania:livingrock", "P": "#botania:mana_diamond_gems"}, "replaces": ["botania:runic_altar_alt"], "source": "docs/ch2.md 第 2 节；homing.csv。用魔力钻石的那条同样处理"},
-  {"id": "home_enchanting_apparatus", "type": "shaped", "output": "ars_nouveau:enchanting_apparatus", "count": 1, "pattern": ["nsn", "gdg", "KsX"], "key": {"X": "everlit:tech_core_ch1", "K": "everlit:kindling_arcane_t1", "d": "#forge:gems/diamond", "g": "#forge:ingots/gold", "n": "#forge:nuggets/gold", "s": "ars_nouveau:sourcestone"}, "replaces": ["ars_nouveau:enchanting_apparatus"], "source": "docs/ch2.md 第 2 节；homing.csv。下面两角的金粒换成符文火种和工艺核心"},
-  {"id": "home_scribes_table", "type": "shaped", "output": "ars_nouveau:scribes_table", "count": 1, "pattern": ["xxx", "yXy", "zKz"], "key": {"X": "everlit:tech_core_ch1", "K": "everlit:kindling_arcane_t1", "x": "ars_nouveau:archwood_slab", "y": "#forge:nuggets/gold", "z": "#forge:logs/archwood"}, "replaces": ["ars_nouveau:scribes_table"], "source": "docs/ch2.md 第 2 节；homing.csv。中间两格放工艺核心和符文火种"},
-  {"id": "home_inscription_table", "type": "shaped", "output": "irons_spellbooks:inscription_table", "count": 1, "pattern": ["X B", "TTT", "LKL"], "key": {"X": "everlit:tech_core_ch1", "K": "everlit:kindling_arcane_t1", "B": "minecraft:book", "T": "#minecraft:wooden_slabs", "L": "#minecraft:wooden_fences"}, "replaces": ["irons_spellbooks:inscription_table"], "source": "docs/ch2.md 第 2 节；homing.csv"},
-  {"id": "home_scroll_forge", "type": "shaped", "output": "irons_spellbooks:scroll_forge", "count": 1, "pattern": ["DDD", "XOK", "OOO"], "key": {"X": "everlit:tech_core_ch1", "K": "everlit:kindling_arcane_t1", "D": "minecraft:polished_deepslate", "O": "minecraft:crying_obsidian"}, "replaces": ["irons_spellbooks:scroll_forge"], "source": "docs/ch2.md 第 2 节；homing.csv"},
-  {"id": "home_arcane_anvil", "type": "shaped", "output": "irons_spellbooks:arcane_anvil", "count": 1, "pattern": ["AAA", "XDK", "SVS"], "key": {"X": "everlit:tech_core_ch1", "K": "everlit:kindling_arcane_t1", "D": "#forge:gems/diamond", "V": "minecraft:anvil", "S": "minecraft:polished_deepslate", "A": "minecraft:amethyst_block"}, "replaces": ["irons_spellbooks:arcane_anvil"], "source": "docs/ch2.md 第 2 节；homing.csv"},
-  {"id": "home_alchemist_cauldron", "type": "shaped", "output": "irons_spellbooks:alchemist_cauldron", "count": 1, "pattern": ["IXI", "KCI", "EFE"], "key": {"X": "everlit:tech_core_ch1", "K": "everlit:kindling_arcane_t1", "I": "#forge:ingots/iron", "E": "irons_spellbooks:arcane_essence", "F": "irons_spellbooks:cinder_essence", "C": "minecraft:cauldron"}, "replaces": ["irons_spellbooks:alchemist_cauldron"], "source": "docs/ch2.md 第 2 节；homing.csv"},
-  {"id": "kindling_artisan_t3", "type": "custom", "output": "everlit:kindling_artisan_t3", "json": {"type": "pneumaticcraft:pressure_chamber", "inputs": [{"item": "pneumaticcraft:turbine_rotor"}, {"type": "pneumaticcraft:stacked_item", "count": 2, "tag": "forge:ingots/invar"}, {"item": "twilightforest:ironwood_ingot"}, {"item": "bloodmagic:blankslate"}], "pressure": 3.0, "results": [{"item": "everlit:kindling_artisan_t3", "count": 4}]}, "refs": ["pneumaticcraft:turbine_rotor", "thermal:invar_ingot", "twilightforest:ironwood_ingot", "bloodmagic:blankslate"], "source": "docs/ch3.md 第 3 节，工匠会。压力室，3 巴；铁木锭来自远征会，Blank Slate 来自秘法会"},
-  {"id": "kindling_nexus_t3", "type": "gtceu", "machine": "assembler", "inputs": ["gtceu:good_electronic_circuit", "2x enderio:conductive_alloy_ingot", "ae2:logic_processor", "pneumaticcraft:turbine_blade", "twilightforest:ironwood_ingot"], "outputs": ["4x everlit:kindling_nexus_t3"], "duration": 400, "eut": 120, "source": "docs/ch3.md 第 3 节，枢机会。MV 组装机，耗电 120；Turbine Blade 来自工匠会，铁木锭来自远征会"},
-  {"id": "kindling_blank_arcane_t3", "type": "shapeless", "output": "everlit:kindling_blank_arcane_t3", "count": 4, "ingredients": ["bloodmagic:reinforcedslate", "2x occultism:otherstone", "ae2:logic_processor", "pneumaticcraft:turbine_blade"], "source": "docs/ch3.md 第 3 节，秘法会。逻辑处理器来自枢机会，Turbine Blade 来自工匠会"},
-  {"id": "kindling_arcane_t3", "type": "custom", "output": "everlit:kindling_arcane_t3", "json": {"type": "bloodmagic:altar", "altarSyphon": 1000, "consumptionRate": 20, "drainRate": 10, "input": {"item": "everlit:kindling_blank_arcane_t3"}, "output": {"item": "everlit:kindling_arcane_t3"}, "upgradeLevel": 1}, "refs": ["everlit:kindling_blank_arcane_t3"], "source": "docs/ch3.md 第 3 节，秘法会。二级血之祭坛，每个耗 1000 LP"},
-  {"id": "kindling_expedition_t3", "type": "shapeless", "output": "everlit:kindling_expedition_t3", "count": 4, "ingredients": ["2x aether:swet_ball", "2x twilightforest:raven_feather", "aether:aechor_petal", "twilightforest:torchberries", "bloodmagic:blankslate", "ae2:logic_processor"], "source": "docs/ch3.md 第 3 节，远征会。Blank Slate 来自秘法会，逻辑处理器来自枢机会"},
-  {"id": "kindling_harvest_t3", "type": "shapeless", "output": "everlit:kindling_harvest_t3", "count": 4, "ingredients": ["farmersdelight:roasted_mutton_chops", "farmersdelight:mushroom_rice", "farmersdelight:vegetable_noodles", "farmersdelight:bacon_and_eggs"], "test_remains": ["minecraft:bowl", "minecraft:bowl", "minecraft:bowl", "minecraft:bowl"], "source": "docs/ch3.md 第 5 节，丰饶会"},
-  {"id": "kindling_builder_t3", "type": "shapeless", "output": "everlit:kindling_builder_t3", "count": 4, "ingredients": ["3x aether:holystone_bricks", "3x twilightforest:twilight_oak_planks", "2x aether:quicksoil_glass", "everlit:permit_t3"], "keep": ["everlit:permit_t3"], "source": "docs/ch3.md 第 5 节，营造会"},
-  {"id": "beacon_brazier_t3", "type": "shaped", "output": "everlit:beacon_brazier_t3", "count": 1, "pattern": ["SKS", "KBK", "SKS"], "key": {"S": "#forge:ingots/compressed_iron", "K": "everlit:kindling_artisan_t3", "B": "everlit:beacon_brazier_t2"}, "source": "docs/ch3.md 第 6 节"},
-  {"id": "beacon_coil_t3", "type": "shaped", "output": "everlit:beacon_coil_t3", "count": 2, "pattern": ["WWW", "WKW", "WWW"], "key": {"W": "gtceu:cupronickel_single_wire", "K": "everlit:kindling_nexus_t3"}, "source": "docs/ch3.md 第 6 节"},
-  {"id": "beacon_lens_t3", "type": "shapeless", "output": "everlit:beacon_lens_t3", "count": 2, "ingredients": ["4x ae2:quartz_glass", "aether:zanite_gemstone", "everlit:kindling_arcane_t3"], "source": "docs/ch3.md 第 6 节"},
-  {"id": "wick_l3", "type": "shaped", "output": "everlit:wick_l3", "count": 1, "pattern": ["RKR", "KWK", "RKR"], "key": {"R": "aether:golden_amber", "K": "everlit:kindling_expedition_t3", "W": "everlit:wick_l2"}, "source": "docs/ch3.md 第 6 节"},
-  {"id": "tech_core_ch3", "type": "shapeless", "output": "everlit:tech_core_ch3", "count": 1, "ingredients": ["everlit:beacon_shard_ch3", "everlit:kindling_artisan_t3", "everlit:kindling_nexus_t3", "everlit:kindling_arcane_t3", "everlit:kindling_expedition_t3"], "keep": ["everlit:beacon_shard_ch3"], "source": "docs/ch3.md 第 7 节；DECISIONS D-15"},
-  {"id": "home_mv_machine_hull", "type": "shaped", "output": "gtceu:mv_machine_hull", "count": 1, "pattern": [" X ", "PLP", "CHC"], "key": {"X": "everlit:tech_core_ch2", "P": "#forge:plates/wrought_iron", "L": "#forge:plates/aluminium", "C": "gtceu:copper_single_cable", "H": "gtceu:mv_machine_casing"}, "replaces": ["gtceu:shaped/mv_machine_hull"], "source": "docs/ch3.md 第 2 节；homing.csv。原配方上面加一行放工艺核心"},
-  {"id": "home_mv_machine_hull_assembler", "type": "gtceu", "machine": "assembler", "inputs": ["gtceu:mv_machine_casing", "2x gtceu:copper_single_cable", "everlit:tech_core_ch2"], "fluid_inputs": ["gtceu:polyethylene 288"], "outputs": ["gtceu:mv_machine_hull"], "duration": 50, "eut": 16, "replaces": ["gtceu:assembler/hull_mv", "gtceu:assembler/hull_mv_annealed"], "source": "docs/ch3.md 第 2 节；homing.csv。组装机的两条（铜线缆、退火铜线缆）并成一条，加工艺核心"},
-  {"id": "home_machine_frame", "type": "shaped", "output": "thermal:machine_frame", "count": 1, "pattern": ["IGI", "GXG", "ITI"], "key": {"X": "everlit:tech_core_ch2", "I": "#forge:ingots/iron", "G": "#forge:glass", "T": "#forge:gears/tin"}, "replaces": ["thermal:machine_frame"], "source": "docs/ch3.md 第 2 节；homing.csv。中间的锡齿轮挪到下边，中间放工艺核心"},
-  {"id": "home_void_chassis", "type": "shaped", "output": "enderio:void_chassis", "count": 1, "pattern": ["BIB", "IXI", "BGB"], "key": {"X": "everlit:tech_core_ch2", "B": "minecraft:iron_bars", "I": "#forge:ingots/iron", "G": "#forge:dusts/grains_of_infinity"}, "replaces": ["enderio:void_chassis"], "source": "docs/ch3.md 第 2 节；homing.csv。中间的无限粉挪到下边，中间放工艺核心"},
-  {"id": "home_pressure_tube", "type": "shaped", "output": "pneumaticcraft:pressure_tube", "count": 8, "pattern": ["IGI", " X "], "key": {"X": "everlit:tech_core_ch2", "I": "#forge:ingots/compressed_iron", "G": "#forge:glass"}, "replaces": ["pneumaticcraft:pressure_tube"], "source": "docs/ch3.md 第 2 节；homing.csv。下面加一格放工艺核心，一次仍出八根"},
-  {"id": "home_inscriber", "type": "shaped", "output": "ae2:inscriber", "count": 1, "pattern": ["aba", "cXa", "aba"], "key": {"X": "everlit:tech_core_ch2", "a": "#forge:ingots/iron", "b": "minecraft:sticky_piston", "c": "#forge:ingots/copper"}, "replaces": ["ae2:network/blocks/inscribers"], "source": "docs/ch3.md 第 2 节；homing.csv。中间的空格放工艺核心"},
-  {"id": "home_me_controller", "type": "shaped", "output": "ae2:controller", "count": 1, "pattern": ["aba", "bcb", "aXa"], "key": {"X": "everlit:tech_core_ch2", "a": "ae2:smooth_sky_stone_block", "b": "ae2:fluix_crystal", "c": "ae2:engineering_processor"}, "replaces": ["ae2:network/blocks/controller"], "source": "docs/ch3.md 第 2 节；homing.csv。下边那颗福鲁伊克斯水晶换成工艺核心"},
-  {"id": "home_me_drive", "type": "shaped", "output": "ae2:drive", "count": 1, "pattern": ["aba", "cXc", "aba"], "key": {"X": "everlit:tech_core_ch2", "a": "#forge:ingots/iron", "b": "ae2:engineering_processor", "c": "ae2:fluix_glass_cable"}, "replaces": ["ae2:network/blocks/storage_drive"], "source": "docs/ch3.md 第 2 节；homing.csv。中间的空格放工艺核心"},
-  {"id": "home_blood_altar", "type": "shaped", "output": "bloodmagic:altar", "count": 1, "pattern": ["aXa", "aba", "cKc"], "key": {"X": "everlit:tech_core_ch2", "K": "everlit:kindling_arcane_t2", "a": "#forge:stone", "b": "minecraft:furnace", "c": "#forge:ingots/gold"}, "replaces": ["bloodmagic:blood_altar"], "source": "docs/ch3.md 第 2 节；homing.csv。上边的空格放工艺核心，下边中间的金锭换成符文火种"},
-  {"id": "home_soul_forge", "type": "shaped", "output": "bloodmagic:soulforge", "count": 1, "pattern": ["iXi", "sSs", "Kos"], "key": {"X": "everlit:tech_core_ch2", "K": "everlit:kindling_arcane_t2", "i": "#forge:ingots/iron", "s": "#forge:stone", "S": "bloodmagic:blankslate", "o": "#forge:storage_blocks/iron"}, "replaces": ["bloodmagic:soul_forge"], "source": "docs/ch3.md 第 2 节；homing.csv"},
-  {"id": "home_alchemy_table", "type": "shaped", "output": "bloodmagic:alchemytable", "count": 1, "pattern": ["sXs", "wbw", "Kog"], "key": {"X": "everlit:tech_core_ch2", "K": "everlit:kindling_arcane_t2", "s": "#forge:stone", "w": "#minecraft:planks", "b": "#forge:ingots/iron", "g": "#forge:ingots/gold", "o": "bloodmagic:blankslate"}, "replaces": ["bloodmagic:alchemy_table"], "source": "docs/ch3.md 第 2 节；homing.csv"},
-  {"id": "home_golden_sacrificial_bowl", "type": "shaped", "output": "occultism:golden_sacrificial_bowl", "count": 1, "pattern": ["gXg", "gbg", "gKg"], "key": {"X": "everlit:tech_core_ch2", "K": "everlit:kindling_arcane_t2", "g": "#forge:ingots/gold", "b": "occultism:sacrificial_bowl"}, "replaces": ["occultism:crafting/golden_sacrificial_bowl"], "source": "docs/ch3.md 第 2 节；homing.csv"},
-  {"id": "kindling_artisan_t4", "type": "custom", "output": "everlit:kindling_artisan_t4", "json": {"type": "industrialforegoing:dissolution_chamber", "input": [{"item": "industrialforegoing:plastic"}, {"item": "industrialforegoing:plastic"}, {"item": "create:precision_mechanism"}, {"item": "undergarden:cloggrum_ingot"}, {"item": "botania:elementium_ingot"}], "inputFluid": "{Amount:250,FluidName:\"industrialforegoing:latex\"}", "output": {"count": 4, "item": "everlit:kindling_artisan_t4"}, "processingTime": 300}, "refs": ["industrialforegoing:plastic", "create:precision_mechanism", "undergarden:cloggrum_ingot", "botania:elementium_ingot"], "source": "docs/ch4.md 第 3 节，工匠会。溶解成型机，胶乳 250；扼塞锭来自远征会，源质钢锭来自秘法会"},
-  {"id": "kindling_nexus_t4", "type": "gtceu", "machine": "assembler", "inputs": ["gtceu:advanced_integrated_circuit", "mekanism:advanced_control_circuit", "2x gtceu:stainless_steel_plate", "industrialforegoing:plastic", "undergarden:cloggrum_ingot"], "outputs": ["4x everlit:kindling_nexus_t4"], "duration": 400, "eut": 480, "source": "docs/ch4.md 第 3 节，枢机会。HV 组装机，耗电 480；塑料片来自工匠会，扼塞锭来自远征会"},
-  {"id": "kindling_blank_arcane_t4", "type": "shapeless", "output": "everlit:kindling_blank_arcane_t4", "count": 4, "ingredients": ["bloodmagic:infusedslate", "botania:elementium_ingot", "mekanism:alloy_infused", "industrialforegoing:plastic"], "source": "docs/ch4.md 第 3 节，秘法会。灌注合金来自枢机会，塑料片来自工匠会"},
-  {"id": "kindling_arcane_t4", "type": "custom", "output": "everlit:kindling_arcane_t4", "json": {"type": "bloodmagic:altar", "altarSyphon": 2000, "consumptionRate": 30, "drainRate": 15, "input": {"item": "everlit:kindling_blank_arcane_t4"}, "output": {"item": "everlit:kindling_arcane_t4"}, "upgradeLevel": 2}, "refs": ["everlit:kindling_blank_arcane_t4"], "source": "docs/ch4.md 第 3 节，秘法会。三级血之祭坛，每个耗 2000 LP"},
-  {"id": "kindling_expedition_t4", "type": "shapeless", "output": "everlit:kindling_expedition_t4", "count": 4, "ingredients": ["2x undergarden:utheric_shard", "2x deeperdarker:sculk_bone", "undergarden:brute_tusk", "deeperdarker:soul_dust", "botania:elementium_ingot", "mekanism:alloy_infused"], "source": "docs/ch4.md 第 3 节，远征会。源质钢锭来自秘法会，灌注合金来自枢机会"},
-  {"id": "kindling_harvest_t4", "type": "shapeless", "output": "everlit:kindling_harvest_t4", "count": 4, "ingredients": ["farmersdelight:pumpkin_soup", "farmersdelight:noodle_soup", "farmersdelight:chicken_soup", "farmersdelight:baked_cod_stew"], "test_remains": ["minecraft:bowl", "minecraft:bowl", "minecraft:bowl", "minecraft:bowl"], "source": "docs/ch4.md 第 5 节，丰饶会"},
-  {"id": "kindling_builder_t4", "type": "shapeless", "output": "everlit:kindling_builder_t4", "count": 4, "ingredients": ["3x undergarden:depthrock_bricks", "3x deeperdarker:sculk_stone_bricks", "2x undergarden:smogstem_planks", "everlit:permit_t4"], "keep": ["everlit:permit_t4"], "source": "docs/ch4.md 第 5 节，营造会"},
-  {"id": "beacon_casing_t2", "type": "shaped", "output": "everlit:beacon_casing_t2", "count": 8, "pattern": ["SSS", "SKS", "SSS"], "key": {"S": "#forge:plates/stainless_steel", "K": "everlit:kindling_artisan_t4"}, "source": "docs/ch4.md 第 6 节"},
-  {"id": "beacon_brazier_t4", "type": "shaped", "output": "everlit:beacon_brazier_t4", "count": 1, "pattern": ["SKS", "KBK", "SKS"], "key": {"S": "#forge:ingots/stainless_steel", "K": "everlit:kindling_artisan_t4", "B": "everlit:beacon_brazier_t3"}, "source": "docs/ch4.md 第 6 节"},
-  {"id": "beacon_coil_t4", "type": "shaped", "output": "everlit:beacon_coil_t4", "count": 2, "pattern": ["WWW", "WKW", "WWW"], "key": {"W": "gtceu:kanthal_single_wire", "K": "everlit:kindling_nexus_t4"}, "source": "docs/ch4.md 第 6 节"},
-  {"id": "beacon_lens_t4", "type": "shapeless", "output": "everlit:beacon_lens_t4", "count": 2, "ingredients": ["4x ae2:quartz_vibrant_glass", "undergarden:regalium_crystal", "everlit:kindling_arcane_t4"], "source": "docs/ch4.md 第 6 节"},
-  {"id": "wick_l4", "type": "shaped", "output": "everlit:wick_l4", "count": 1, "pattern": ["RKR", "KWK", "RKR"], "key": {"R": "minecraft:echo_shard", "K": "everlit:kindling_expedition_t4", "W": "everlit:wick_l3"}, "source": "docs/ch4.md 第 6 节"},
-  {"id": "tech_core_ch4", "type": "shapeless", "output": "everlit:tech_core_ch4", "count": 1, "ingredients": ["everlit:beacon_shard_ch4", "everlit:kindling_artisan_t4", "everlit:kindling_nexus_t4", "everlit:kindling_arcane_t4", "everlit:kindling_expedition_t4"], "keep": ["everlit:beacon_shard_ch4"], "source": "docs/ch4.md 第 7 节；DECISIONS D-15"},
-  {"id": "home_hv_machine_hull", "type": "shaped", "output": "gtceu:hv_machine_hull", "count": 1, "pattern": [" X ", "PLP", "CHC"], "key": {"X": "everlit:tech_core_ch3", "P": "#forge:plates/polyethylene", "L": "#forge:plates/stainless_steel", "C": "gtceu:gold_single_cable", "H": "gtceu:hv_machine_casing"}, "replaces": ["gtceu:shaped/hv_machine_hull"], "source": "docs/ch4.md 第 2 节；homing.csv。原配方上面加一行放工艺核心"},
-  {"id": "home_hv_machine_hull_assembler", "type": "gtceu", "machine": "assembler", "inputs": ["gtceu:hv_machine_casing", "2x gtceu:gold_single_cable", "everlit:tech_core_ch3"], "fluid_inputs": ["gtceu:polyethylene 288"], "outputs": ["gtceu:hv_machine_hull"], "duration": 50, "eut": 16, "replaces": ["gtceu:assembler/hull_hv"], "source": "docs/ch4.md 第 2 节；homing.csv"},
-  {"id": "home_ev_machine_hull", "type": "shaped", "output": "gtceu:ev_machine_hull", "count": 1, "pattern": [" X ", "PLP", "CHC"], "key": {"X": "everlit:tech_core_ch3", "P": "#forge:plates/polyethylene", "L": "#forge:plates/titanium", "C": "gtceu:aluminium_single_cable", "H": "gtceu:ev_machine_casing"}, "replaces": ["gtceu:shaped/ev_machine_hull"], "source": "docs/ch4.md 第 2 节；homing.csv"},
-  {"id": "home_ev_machine_hull_assembler", "type": "gtceu", "machine": "assembler", "inputs": ["gtceu:ev_machine_casing", "2x gtceu:aluminium_single_cable", "everlit:tech_core_ch3"], "fluid_inputs": ["gtceu:polyethylene 288"], "outputs": ["gtceu:ev_machine_hull"], "duration": 50, "eut": 16, "replaces": ["gtceu:assembler/hull_ev"], "source": "docs/ch4.md 第 2 节；homing.csv"},
-  {"id": "home_steel_casing", "type": "shaped", "output": "mekanism:steel_casing", "count": 1, "pattern": ["SGS", "GXG", "SOS"], "key": {"X": "everlit:tech_core_ch3", "S": "#forge:ingots/steel", "G": "#forge:glass/silica", "O": "#forge:ingots/osmium"}, "replaces": ["mekanism:steel_casing"], "source": "docs/ch4.md 第 2 节；homing.csv。中间的锇锭挪到下边，中间放工艺核心"},
-  {"id": "home_machine_frame_pity", "type": "shaped", "output": "industrialforegoing:machine_frame_pity", "count": 1, "pattern": ["WIW", "IXI", "WRW"], "key": {"X": "everlit:tech_core_ch3", "W": "#minecraft:logs", "I": "#forge:ingots/iron", "R": "#forge:storage_blocks/redstone"}, "replaces": ["industrialforegoing:machine_frame_pity"], "source": "docs/ch4.md 第 2 节；homing.csv。中间的红石块挪到下边，中间放工艺核心"},
-  {"id": "home_molecular_assembler", "type": "shaped", "output": "ae2:molecular_assembler", "count": 1, "pattern": ["aba", "cde", "aXa"], "key": {"X": "everlit:tech_core_ch3", "a": "#forge:ingots/iron", "b": "ae2:quartz_glass", "c": "ae2:annihilation_core", "d": "minecraft:crafting_table", "e": "ae2:formation_core"}, "replaces": ["ae2:network/crafting/molecular_assembler"], "source": "docs/ch4.md 第 2 节；homing.csv。下边那块石英玻璃换成工艺核心"},
-  {"id": "home_crafting_unit", "type": "shaped", "output": "ae2:crafting_unit", "count": 1, "pattern": ["aba", "cdc", "aXa"], "key": {"X": "everlit:tech_core_ch3", "a": "#forge:ingots/iron", "b": "ae2:calculation_processor", "c": "ae2:fluix_glass_cable", "d": "ae2:logic_processor"}, "replaces": ["ae2:network/crafting/cpu_crafting_unit"], "source": "docs/ch4.md 第 2 节；homing.csv。下边那个运算处理器换成工艺核心"},
-  {"id": "home_alchemical_reaction_chamber", "type": "custom", "output": "bloodmagic:alchemicalreactionchamber", "json": {"type": "minecraft:crafting_shaped", "category": "misc", "key": {"X": {"item": "everlit:tech_core_ch3"}, "K": {"item": "everlit:kindling_arcane_t3"}, "I": {"tag": "forge:storage_blocks/iron"}, "S": {"item": "bloodmagic:infusedslate"}, "f": {"item": "minecraft:furnace"}, "o": {"type": "bloodmagic:bloodorb", "orb_tier": 3}, "s": {"tag": "forge:stone"}}, "pattern": ["sXs", "SoS", "KfI"], "result": {"item": "bloodmagic:alchemicalreactionchamber"}}, "refs": ["everlit:tech_core_ch3", "everlit:kindling_arcane_t3", "bloodmagic:infusedslate", "minecraft:furnace"], "replaces": ["bloodmagic:arc"], "source": "docs/ch4.md 第 2 节；homing.csv。配方里的气血宝珠是 Blood Magic 自己的特殊原料，所以整条照它的写法写"},
-  {"id": "home_terra_plate", "type": "shaped", "output": "botania:terra_plate", "count": 1, "pattern": ["XLK", "0M1", "283"], "key": {"X": "everlit:tech_core_ch3", "K": "everlit:kindling_arcane_t3", "L": "minecraft:lapis_block", "0": "botania:rune_water", "1": "botania:rune_fire", "2": "botania:rune_earth", "3": "botania:rune_air", "8": "botania:rune_mana", "M": "#botania:manasteel_blocks"}, "replaces": ["botania:terra_plate"], "source": "docs/ch4.md 第 2 节；homing.csv。上面一排青金石块，两边换成工艺核心和符文火种"}
+ {
+  "id": "beacon_brazier",
+  "type": "shaped",
+  "output": "everlit:beacon_brazier",
+  "count": 1,
+  "pattern": [
+   "SIS",
+   "ICI",
+   "SIS"
+  ],
+  "key": {
+   "S": "minecraft:stone_bricks",
+   "I": "minecraft:iron_ingot",
+   "C": "minecraft:campfire"
+  },
+  "source": "docs/ch1.md 第 5 节"
+ },
+ {
+  "id": "beacon_casing_t1",
+  "type": "shaped",
+  "output": "everlit:beacon_casing_t1",
+  "count": 8,
+  "pattern": [
+   "SSS",
+   "SKS",
+   "SSS"
+  ],
+  "key": {
+   "S": "minecraft:stone_bricks",
+   "K": "everlit:kindling_artisan_t1"
+  },
+  "source": "docs/ch1.md 第 5 节"
+ },
+ {
+  "id": "beacon_lens_t1",
+  "type": "shapeless",
+  "output": "everlit:beacon_lens_t1",
+  "count": 2,
+  "ingredients": [
+   "4x minecraft:glass",
+   "everlit:kindling_arcane_t1"
+  ],
+  "source": "docs/ch1.md 第 5 节"
+ },
+ {
+  "id": "beacon_core",
+  "type": "shaped",
+  "output": "everlit:beacon_core",
+  "count": 1,
+  "pattern": [
+   "SKS",
+   "KBK",
+   "SKS"
+  ],
+  "key": {
+   "S": "minecraft:stone_bricks",
+   "K": "everlit:kindling_nexus_t1",
+   "B": "minecraft:iron_block"
+  },
+  "source": "docs/ch1.md 第 5 节"
+ },
+ {
+  "id": "wick_l1",
+  "type": "shaped",
+  "output": "everlit:wick_l1",
+  "count": 1,
+  "pattern": [
+   "TKT",
+   "KCK",
+   "TKT"
+  ],
+  "key": {
+   "T": "minecraft:string",
+   "K": "everlit:kindling_expedition_t1",
+   "C": "minecraft:charcoal"
+  },
+  "source": "docs/ch1.md 第 5 节"
+ },
+ {
+  "id": "tech_core_ch1",
+  "type": "shapeless",
+  "output": "everlit:tech_core_ch1",
+  "count": 1,
+  "ingredients": [
+   "everlit:beacon_shard_ch1",
+   "everlit:kindling_artisan_t1",
+   "everlit:kindling_nexus_t1",
+   "everlit:kindling_arcane_t1",
+   "everlit:kindling_expedition_t1"
+  ],
+  "keep": [
+   "everlit:beacon_shard_ch1"
+  ],
+  "source": "docs/ch1.md 第 5 节；DECISIONS D-15"
+ },
+ {
+  "id": "kindling_expedition_t1",
+  "type": "shapeless",
+  "output": "everlit:kindling_expedition_t1",
+  "count": 4,
+  "ingredients": [
+   "2x minecraft:bone",
+   "2x minecraft:rotten_flesh",
+   "minecraft:spider_eye",
+   "minecraft:gunpowder"
+  ],
+  "source": "docs/ch1.md 第 3 节，远征会"
+ },
+ {
+  "id": "kindling_artisan_t1",
+  "type": "custom",
+  "output": "everlit:kindling_artisan_t1",
+  "json": {
+   "type": "create:mixing",
+   "ingredients": [
+    {
+     "item": "create:iron_sheet"
+    },
+    {
+     "item": "create:iron_sheet"
+    },
+    {
+     "item": "minecraft:flint"
+    },
+    {
+     "item": "minecraft:flint"
+    },
+    {
+     "item": "minecraft:charcoal"
+    },
+    {
+     "item": "minecraft:charcoal"
+    },
+    {
+     "item": "create:andesite_alloy"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:kindling_artisan_t1",
+     "count": 4
+    }
+   ]
+  },
+  "refs": [
+   "create:iron_sheet",
+   "minecraft:flint",
+   "minecraft:charcoal",
+   "create:andesite_alloy"
+  ],
+  "source": "docs/ch1.md 第 3 节，工匠会。Create 搅拌盆，不加热"
+ },
+ {
+  "id": "kindling_nexus_t1",
+  "type": "gtceu",
+  "machine": "alloy_smelter",
+  "inputs": [
+   "2x gtceu:bronze_plate",
+   "gtceu:red_alloy_ingot"
+  ],
+  "outputs": [
+   "4x everlit:kindling_nexus_t1"
+  ],
+  "duration": 200,
+  "eut": 8,
+  "source": "docs/ch1.md 第 3 节，枢机会。耗电定在 8，蒸汽合金炉能做"
+ },
+ {
+  "id": "kindling_blank_arcane_t1",
+  "type": "shapeless",
+  "output": "everlit:kindling_blank_arcane_t1",
+  "count": 4,
+  "ingredients": [
+   "botania:manasteel_ingot",
+   "ars_nouveau:source_gem",
+   "2x botania:livingrock"
+  ],
+  "source": "docs/ch1.md 第 3 节，秘法会"
+ },
+ {
+  "id": "kindling_arcane_t1",
+  "type": "custom",
+  "output": "everlit:kindling_arcane_t1",
+  "json": {
+   "type": "botania:mana_infusion",
+   "input": {
+    "item": "everlit:kindling_blank_arcane_t1"
+   },
+   "output": {
+    "item": "everlit:kindling_arcane_t1"
+   },
+   "mana": 1000
+  },
+  "refs": [
+   "everlit:kindling_blank_arcane_t1"
+  ],
+  "source": "docs/ch1.md 第 3 节，秘法会。魔力池灌注，每个耗魔力 1000"
+ },
+ {
+  "id": "kindling_harvest_t1",
+  "type": "shapeless",
+  "output": "everlit:kindling_harvest_t1",
+  "count": 4,
+  "ingredients": [
+   "farmersdelight:beef_stew",
+   "farmersdelight:vegetable_soup",
+   "farmersdelight:fried_rice",
+   "farmersdelight:fish_stew"
+  ],
+  "source": "docs/ch1.md 第 4 节，丰饶会。四种料理主料各不相同：牛肉、蔬菜、米、鱼",
+  "test_remains": [
+   "minecraft:bowl",
+   "minecraft:bowl",
+   "minecraft:bowl",
+   "minecraft:bowl"
+  ]
+ },
+ {
+  "id": "kindling_builder_t1",
+  "type": "shapeless",
+  "output": "everlit:kindling_builder_t1",
+  "count": 4,
+  "ingredients": [
+   "3x #minecraft:stone_bricks",
+   "3x #minecraft:planks",
+   "2x #forge:glass",
+   "everlit:permit_t1"
+  ],
+  "keep": [
+   "everlit:permit_t1"
+  ],
+  "source": "docs/ch1.md 第 4 节，营造会。工作台只有九格，所以是 3、3、2 加许可证"
+ },
+ {
+  "id": "kindling_artisan_t2",
+  "type": "custom",
+  "output": "everlit:kindling_artisan_t2",
+  "json": {
+   "type": "create:mechanical_crafting",
+   "acceptMirrored": false,
+   "key": {
+    "B": {
+     "tag": "forge:plates/brass"
+    },
+    "P": {
+     "item": "minecraft:blaze_powder"
+    },
+    "T": {
+     "item": "create:electron_tube"
+    },
+    "M": {
+     "item": "create:precision_mechanism"
+    }
+   },
+   "pattern": [
+    "BPB",
+    "TMT",
+    "BPB"
+   ],
+   "result": {
+    "item": "everlit:kindling_artisan_t2",
+    "count": 4
+   }
+  },
+  "refs": [
+   "create:brass_sheet",
+   "minecraft:blaze_powder",
+   "create:electron_tube",
+   "create:precision_mechanism"
+  ],
+  "source": "docs/ch2.md 第 3 节，工匠会。三乘三的动力合成器；烈焰粉来自远征会"
+ },
+ {
+  "id": "kindling_nexus_t2",
+  "type": "gtceu",
+  "machine": "assembler",
+  "inputs": [
+   "gtceu:basic_electronic_circuit",
+   "2x create:electron_tube",
+   "2x gtceu:steel_plate"
+  ],
+  "outputs": [
+   "4x everlit:kindling_nexus_t2"
+  ],
+  "duration": 300,
+  "eut": 30,
+  "source": "docs/ch2.md 第 3 节，枢机会。LV 组装机，耗电 30；电子管来自工匠会"
+ },
+ {
+  "id": "kindling_arcane_t2",
+  "type": "custom",
+  "output": "everlit:kindling_arcane_t2",
+  "json": {
+   "type": "botania:runic_altar",
+   "ingredients": [
+    {
+     "item": "botania:rune_fire"
+    },
+    {
+     "item": "ars_nouveau:fire_essence"
+    },
+    {
+     "item": "gtceu:vacuum_tube"
+    },
+    {
+     "item": "botania:manasteel_ingot"
+    },
+    {
+     "item": "botania:manasteel_ingot"
+    }
+   ],
+   "mana": 8000,
+   "output": {
+    "item": "everlit:kindling_arcane_t2",
+    "count": 4
+   }
+  },
+  "refs": [
+   "botania:rune_fire",
+   "ars_nouveau:fire_essence",
+   "gtceu:vacuum_tube",
+   "botania:manasteel_ingot"
+  ],
+  "source": "docs/ch2.md 第 3 节，秘法会。符文祭坛，耗魔力 8000；真空管来自枢机会"
+ },
+ {
+  "id": "kindling_expedition_t2",
+  "type": "shapeless",
+  "output": "everlit:kindling_expedition_t2",
+  "count": 4,
+  "ingredients": [
+   "2x minecraft:blaze_powder",
+   "2x minecraft:magma_cream",
+   "2x minecraft:bone",
+   "botania:rune_fire"
+  ],
+  "source": "docs/ch2.md 第 3 节，远征会。火之符文来自秘法会"
+ },
+ {
+  "id": "kindling_harvest_t2",
+  "type": "shapeless",
+  "output": "everlit:kindling_harvest_t2",
+  "count": 4,
+  "ingredients": [
+   "farmersdelight:pasta_with_meatballs",
+   "farmersdelight:ratatouille",
+   "farmersdelight:steak_and_potatoes",
+   "farmersdelight:grilled_salmon"
+  ],
+  "test_remains": [
+   "minecraft:bowl",
+   "minecraft:bowl",
+   "minecraft:bowl",
+   "minecraft:bowl"
+  ],
+  "source": "docs/ch2.md 第 5 节，丰饶会"
+ },
+ {
+  "id": "kindling_builder_t2",
+  "type": "shapeless",
+  "output": "everlit:kindling_builder_t2",
+  "count": 4,
+  "ingredients": [
+   "3x minecraft:nether_bricks",
+   "3x #minecraft:terracotta",
+   "2x minecraft:quartz_block",
+   "everlit:permit_t2"
+  ],
+  "keep": [
+   "everlit:permit_t2"
+  ],
+  "source": "docs/ch2.md 第 5 节，营造会"
+ },
+ {
+  "id": "beacon_brazier_t2",
+  "type": "shaped",
+  "output": "everlit:beacon_brazier_t2",
+  "count": 1,
+  "pattern": [
+   "SKS",
+   "KBK",
+   "SKS"
+  ],
+  "key": {
+   "S": "create:brass_sheet",
+   "K": "everlit:kindling_artisan_t2",
+   "B": "everlit:beacon_brazier"
+  },
+  "source": "docs/ch2.md 第 6 节"
+ },
+ {
+  "id": "beacon_coil_t2",
+  "type": "shaped",
+  "output": "everlit:beacon_coil_t2",
+  "count": 2,
+  "pattern": [
+   "WWW",
+   "WKW",
+   "WWW"
+  ],
+  "key": {
+   "W": "gtceu:copper_single_wire",
+   "K": "everlit:kindling_nexus_t2"
+  },
+  "source": "docs/ch2.md 第 6 节"
+ },
+ {
+  "id": "beacon_lens_t2",
+  "type": "shapeless",
+  "output": "everlit:beacon_lens_t2",
+  "count": 2,
+  "ingredients": [
+   "4x minecraft:glass",
+   "minecraft:quartz",
+   "everlit:kindling_arcane_t2"
+  ],
+  "source": "docs/ch2.md 第 6 节"
+ },
+ {
+  "id": "wick_l2",
+  "type": "shaped",
+  "output": "everlit:wick_l2",
+  "count": 1,
+  "pattern": [
+   "RKR",
+   "KWK",
+   "RKR"
+  ],
+  "key": {
+   "R": "minecraft:blaze_rod",
+   "K": "everlit:kindling_expedition_t2",
+   "W": "everlit:wick_l1"
+  },
+  "source": "docs/ch2.md 第 6 节"
+ },
+ {
+  "id": "tech_core_ch2",
+  "type": "shapeless",
+  "output": "everlit:tech_core_ch2",
+  "count": 1,
+  "ingredients": [
+   "everlit:beacon_shard_ch2",
+   "everlit:kindling_artisan_t2",
+   "everlit:kindling_nexus_t2",
+   "everlit:kindling_arcane_t2",
+   "everlit:kindling_expedition_t2"
+  ],
+  "keep": [
+   "everlit:beacon_shard_ch2"
+  ],
+  "source": "docs/ch2.md 第 7 节；DECISIONS D-15"
+ },
+ {
+  "id": "home_lv_machine_hull",
+  "type": "shaped",
+  "output": "gtceu:lv_machine_hull",
+  "count": 1,
+  "pattern": [
+   " X ",
+   "PLP",
+   "CHC"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch1",
+   "P": "#forge:plates/wrought_iron",
+   "L": "#forge:plates/steel",
+   "C": "gtceu:tin_single_cable",
+   "H": "gtceu:lv_machine_casing"
+  },
+  "replaces": [
+   "gtceu:shaped/lv_machine_hull"
+  ],
+  "source": "docs/ch2.md 第 2 节；homing.csv。原配方上面加一行放工艺核心"
+ },
+ {
+  "id": "home_lv_machine_hull_assembler",
+  "type": "gtceu",
+  "machine": "assembler",
+  "inputs": [
+   "gtceu:lv_machine_casing",
+   "2x gtceu:tin_single_cable",
+   "everlit:tech_core_ch1"
+  ],
+  "fluid_inputs": [
+   "gtceu:polyethylene 288"
+  ],
+  "outputs": [
+   "gtceu:lv_machine_hull"
+  ],
+  "duration": 50,
+  "eut": 16,
+  "replaces": [
+   "gtceu:assembler/hull_lv"
+  ],
+  "source": "docs/ch2.md 第 2 节；homing.csv。组装机做外壳的那条配方同样加工艺核心"
+ },
+ {
+  "id": "home_brass_casing",
+  "type": "shapeless",
+  "output": "create:brass_casing",
+  "count": 2,
+  "ingredients": [
+   "2x #forge:stripped_logs",
+   "2x #forge:ingots/brass",
+   "everlit:tech_core_ch1"
+  ],
+  "replaces": [
+   "create:item_application/brass_casing_from_log",
+   "create:item_application/brass_casing_from_wood"
+  ],
+  "source": "docs/ch2.md 第 2 节；homing.csv。原来是拿黄铜锭右键去皮原木，改成工作台合成，一个核心出两个"
+ },
+ {
+  "id": "home_light_engineering",
+  "type": "shaped",
+  "output": "immersiveengineering:light_engineering",
+  "count": 4,
+  "pattern": [
+   "igi",
+   "gXg",
+   "igi"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch1",
+   "g": "immersiveengineering:component_iron",
+   "i": "#forge:sheetmetals/iron"
+  },
+  "replaces": [
+   "immersiveengineering:crafting/light_engineering"
+  ],
+  "source": "docs/ch2.md 第 2 节；homing.csv。中间的铜锭换成工艺核心"
+ },
+ {
+  "id": "home_heavy_engineering",
+  "type": "shaped",
+  "output": "immersiveengineering:heavy_engineering",
+  "count": 4,
+  "pattern": [
+   "igi",
+   "gXg",
+   "igi"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch1",
+   "g": "immersiveengineering:component_steel",
+   "i": "#forge:sheetmetals/steel"
+  },
+  "replaces": [
+   "immersiveengineering:crafting/heavy_engineering"
+  ],
+  "source": "docs/ch2.md 第 2 节；homing.csv。中间的琥珀金锭换成工艺核心"
+ },
+ {
+  "id": "home_rs_engineering",
+  "type": "shaped",
+  "output": "immersiveengineering:rs_engineering",
+  "count": 4,
+  "pattern": [
+   "iri",
+   "rXr",
+   "iri"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch1",
+   "r": "#forge:dusts/redstone",
+   "i": "#forge:sheetmetals/iron"
+  },
+  "replaces": [
+   "immersiveengineering:crafting/rs_engineering"
+  ],
+  "source": "docs/ch2.md 第 2 节；homing.csv。中间的铜锭换成工艺核心"
+ },
+ {
+  "id": "home_runic_altar",
+  "type": "shaped",
+  "output": "botania:runic_altar",
+  "count": 1,
+  "pattern": [
+   "SSS",
+   "SPS",
+   "KX "
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch1",
+   "K": "everlit:kindling_arcane_t1",
+   "S": "botania:livingrock",
+   "P": "botania:mana_pearl"
+  },
+  "replaces": [
+   "botania:runic_altar"
+  ],
+  "source": "docs/ch2.md 第 2 节；homing.csv。下面加一行放符文火种和工艺核心"
+ },
+ {
+  "id": "home_runic_altar_alt",
+  "type": "shaped",
+  "output": "botania:runic_altar",
+  "count": 1,
+  "pattern": [
+   "SSS",
+   "SPS",
+   "KX "
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch1",
+   "K": "everlit:kindling_arcane_t1",
+   "S": "botania:livingrock",
+   "P": "#botania:mana_diamond_gems"
+  },
+  "replaces": [
+   "botania:runic_altar_alt"
+  ],
+  "source": "docs/ch2.md 第 2 节；homing.csv。用魔力钻石的那条同样处理"
+ },
+ {
+  "id": "home_enchanting_apparatus",
+  "type": "shaped",
+  "output": "ars_nouveau:enchanting_apparatus",
+  "count": 1,
+  "pattern": [
+   "nsn",
+   "gdg",
+   "KsX"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch1",
+   "K": "everlit:kindling_arcane_t1",
+   "d": "#forge:gems/diamond",
+   "g": "#forge:ingots/gold",
+   "n": "#forge:nuggets/gold",
+   "s": "ars_nouveau:sourcestone"
+  },
+  "replaces": [
+   "ars_nouveau:enchanting_apparatus"
+  ],
+  "source": "docs/ch2.md 第 2 节；homing.csv。下面两角的金粒换成符文火种和工艺核心"
+ },
+ {
+  "id": "home_scribes_table",
+  "type": "shaped",
+  "output": "ars_nouveau:scribes_table",
+  "count": 1,
+  "pattern": [
+   "xxx",
+   "yXy",
+   "zKz"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch1",
+   "K": "everlit:kindling_arcane_t1",
+   "x": "ars_nouveau:archwood_slab",
+   "y": "#forge:nuggets/gold",
+   "z": "#forge:logs/archwood"
+  },
+  "replaces": [
+   "ars_nouveau:scribes_table"
+  ],
+  "source": "docs/ch2.md 第 2 节；homing.csv。中间两格放工艺核心和符文火种"
+ },
+ {
+  "id": "home_inscription_table",
+  "type": "shaped",
+  "output": "irons_spellbooks:inscription_table",
+  "count": 1,
+  "pattern": [
+   "X B",
+   "TTT",
+   "LKL"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch1",
+   "K": "everlit:kindling_arcane_t1",
+   "B": "minecraft:book",
+   "T": "#minecraft:wooden_slabs",
+   "L": "#minecraft:wooden_fences"
+  },
+  "replaces": [
+   "irons_spellbooks:inscription_table"
+  ],
+  "source": "docs/ch2.md 第 2 节；homing.csv"
+ },
+ {
+  "id": "home_scroll_forge",
+  "type": "shaped",
+  "output": "irons_spellbooks:scroll_forge",
+  "count": 1,
+  "pattern": [
+   "DDD",
+   "XOK",
+   "OOO"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch1",
+   "K": "everlit:kindling_arcane_t1",
+   "D": "minecraft:polished_deepslate",
+   "O": "minecraft:crying_obsidian"
+  },
+  "replaces": [
+   "irons_spellbooks:scroll_forge"
+  ],
+  "source": "docs/ch2.md 第 2 节；homing.csv"
+ },
+ {
+  "id": "home_arcane_anvil",
+  "type": "shaped",
+  "output": "irons_spellbooks:arcane_anvil",
+  "count": 1,
+  "pattern": [
+   "AAA",
+   "XDK",
+   "SVS"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch1",
+   "K": "everlit:kindling_arcane_t1",
+   "D": "#forge:gems/diamond",
+   "V": "minecraft:anvil",
+   "S": "minecraft:polished_deepslate",
+   "A": "minecraft:amethyst_block"
+  },
+  "replaces": [
+   "irons_spellbooks:arcane_anvil"
+  ],
+  "source": "docs/ch2.md 第 2 节；homing.csv"
+ },
+ {
+  "id": "home_alchemist_cauldron",
+  "type": "shaped",
+  "output": "irons_spellbooks:alchemist_cauldron",
+  "count": 1,
+  "pattern": [
+   "IXI",
+   "KCI",
+   "EFE"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch1",
+   "K": "everlit:kindling_arcane_t1",
+   "I": "#forge:ingots/iron",
+   "E": "irons_spellbooks:arcane_essence",
+   "F": "irons_spellbooks:cinder_essence",
+   "C": "minecraft:cauldron"
+  },
+  "replaces": [
+   "irons_spellbooks:alchemist_cauldron"
+  ],
+  "source": "docs/ch2.md 第 2 节；homing.csv"
+ },
+ {
+  "id": "kindling_artisan_t3",
+  "type": "custom",
+  "output": "everlit:kindling_artisan_t3",
+  "json": {
+   "type": "pneumaticcraft:pressure_chamber",
+   "inputs": [
+    {
+     "item": "pneumaticcraft:turbine_rotor"
+    },
+    {
+     "type": "pneumaticcraft:stacked_item",
+     "count": 2,
+     "tag": "forge:ingots/invar"
+    },
+    {
+     "item": "twilightforest:ironwood_ingot"
+    },
+    {
+     "item": "bloodmagic:blankslate"
+    }
+   ],
+   "pressure": 3.0,
+   "results": [
+    {
+     "item": "everlit:kindling_artisan_t3",
+     "count": 4
+    }
+   ]
+  },
+  "refs": [
+   "pneumaticcraft:turbine_rotor",
+   "thermal:invar_ingot",
+   "twilightforest:ironwood_ingot",
+   "bloodmagic:blankslate"
+  ],
+  "source": "docs/ch3.md 第 3 节，工匠会。压力室，3 巴；铁木锭来自远征会，Blank Slate 来自秘法会"
+ },
+ {
+  "id": "kindling_nexus_t3",
+  "type": "gtceu",
+  "machine": "assembler",
+  "inputs": [
+   "gtceu:good_electronic_circuit",
+   "2x enderio:conductive_alloy_ingot",
+   "ae2:logic_processor",
+   "pneumaticcraft:turbine_blade",
+   "twilightforest:ironwood_ingot"
+  ],
+  "outputs": [
+   "4x everlit:kindling_nexus_t3"
+  ],
+  "duration": 400,
+  "eut": 120,
+  "source": "docs/ch3.md 第 3 节，枢机会。MV 组装机，耗电 120；Turbine Blade 来自工匠会，铁木锭来自远征会"
+ },
+ {
+  "id": "kindling_blank_arcane_t3",
+  "type": "shapeless",
+  "output": "everlit:kindling_blank_arcane_t3",
+  "count": 4,
+  "ingredients": [
+   "bloodmagic:reinforcedslate",
+   "2x occultism:otherstone",
+   "ae2:logic_processor",
+   "pneumaticcraft:turbine_blade"
+  ],
+  "source": "docs/ch3.md 第 3 节，秘法会。逻辑处理器来自枢机会，Turbine Blade 来自工匠会"
+ },
+ {
+  "id": "kindling_arcane_t3",
+  "type": "custom",
+  "output": "everlit:kindling_arcane_t3",
+  "json": {
+   "type": "bloodmagic:altar",
+   "altarSyphon": 1000,
+   "consumptionRate": 20,
+   "drainRate": 10,
+   "input": {
+    "item": "everlit:kindling_blank_arcane_t3"
+   },
+   "output": {
+    "item": "everlit:kindling_arcane_t3"
+   },
+   "upgradeLevel": 1
+  },
+  "refs": [
+   "everlit:kindling_blank_arcane_t3"
+  ],
+  "source": "docs/ch3.md 第 3 节，秘法会。二级血之祭坛，每个耗 1000 LP"
+ },
+ {
+  "id": "kindling_expedition_t3",
+  "type": "shapeless",
+  "output": "everlit:kindling_expedition_t3",
+  "count": 4,
+  "ingredients": [
+   "2x aether:swet_ball",
+   "2x twilightforest:raven_feather",
+   "aether:aechor_petal",
+   "twilightforest:torchberries",
+   "bloodmagic:blankslate",
+   "ae2:logic_processor"
+  ],
+  "source": "docs/ch3.md 第 3 节，远征会。Blank Slate 来自秘法会，逻辑处理器来自枢机会"
+ },
+ {
+  "id": "kindling_harvest_t3",
+  "type": "shapeless",
+  "output": "everlit:kindling_harvest_t3",
+  "count": 4,
+  "ingredients": [
+   "farmersdelight:roasted_mutton_chops",
+   "farmersdelight:mushroom_rice",
+   "farmersdelight:vegetable_noodles",
+   "farmersdelight:bacon_and_eggs"
+  ],
+  "test_remains": [
+   "minecraft:bowl",
+   "minecraft:bowl",
+   "minecraft:bowl",
+   "minecraft:bowl"
+  ],
+  "source": "docs/ch3.md 第 5 节，丰饶会"
+ },
+ {
+  "id": "kindling_builder_t3",
+  "type": "shapeless",
+  "output": "everlit:kindling_builder_t3",
+  "count": 4,
+  "ingredients": [
+   "3x aether:holystone_bricks",
+   "3x twilightforest:twilight_oak_planks",
+   "2x aether:quicksoil_glass",
+   "everlit:permit_t3"
+  ],
+  "keep": [
+   "everlit:permit_t3"
+  ],
+  "source": "docs/ch3.md 第 5 节，营造会"
+ },
+ {
+  "id": "beacon_brazier_t3",
+  "type": "shaped",
+  "output": "everlit:beacon_brazier_t3",
+  "count": 1,
+  "pattern": [
+   "SKS",
+   "KBK",
+   "SKS"
+  ],
+  "key": {
+   "S": "#forge:ingots/compressed_iron",
+   "K": "everlit:kindling_artisan_t3",
+   "B": "everlit:beacon_brazier_t2"
+  },
+  "source": "docs/ch3.md 第 6 节"
+ },
+ {
+  "id": "beacon_coil_t3",
+  "type": "shaped",
+  "output": "everlit:beacon_coil_t3",
+  "count": 2,
+  "pattern": [
+   "WWW",
+   "WKW",
+   "WWW"
+  ],
+  "key": {
+   "W": "gtceu:cupronickel_single_wire",
+   "K": "everlit:kindling_nexus_t3"
+  },
+  "source": "docs/ch3.md 第 6 节"
+ },
+ {
+  "id": "beacon_lens_t3",
+  "type": "shapeless",
+  "output": "everlit:beacon_lens_t3",
+  "count": 2,
+  "ingredients": [
+   "4x ae2:quartz_glass",
+   "aether:zanite_gemstone",
+   "everlit:kindling_arcane_t3"
+  ],
+  "source": "docs/ch3.md 第 6 节"
+ },
+ {
+  "id": "wick_l3",
+  "type": "shaped",
+  "output": "everlit:wick_l3",
+  "count": 1,
+  "pattern": [
+   "RKR",
+   "KWK",
+   "RKR"
+  ],
+  "key": {
+   "R": "aether:golden_amber",
+   "K": "everlit:kindling_expedition_t3",
+   "W": "everlit:wick_l2"
+  },
+  "source": "docs/ch3.md 第 6 节"
+ },
+ {
+  "id": "tech_core_ch3",
+  "type": "shapeless",
+  "output": "everlit:tech_core_ch3",
+  "count": 1,
+  "ingredients": [
+   "everlit:beacon_shard_ch3",
+   "everlit:kindling_artisan_t3",
+   "everlit:kindling_nexus_t3",
+   "everlit:kindling_arcane_t3",
+   "everlit:kindling_expedition_t3"
+  ],
+  "keep": [
+   "everlit:beacon_shard_ch3"
+  ],
+  "source": "docs/ch3.md 第 7 节；DECISIONS D-15"
+ },
+ {
+  "id": "home_mv_machine_hull",
+  "type": "shaped",
+  "output": "gtceu:mv_machine_hull",
+  "count": 1,
+  "pattern": [
+   " X ",
+   "PLP",
+   "CHC"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch2",
+   "P": "#forge:plates/wrought_iron",
+   "L": "#forge:plates/aluminium",
+   "C": "gtceu:copper_single_cable",
+   "H": "gtceu:mv_machine_casing"
+  },
+  "replaces": [
+   "gtceu:shaped/mv_machine_hull"
+  ],
+  "source": "docs/ch3.md 第 2 节；homing.csv。原配方上面加一行放工艺核心"
+ },
+ {
+  "id": "home_mv_machine_hull_assembler",
+  "type": "gtceu",
+  "machine": "assembler",
+  "inputs": [
+   "gtceu:mv_machine_casing",
+   "2x gtceu:copper_single_cable",
+   "everlit:tech_core_ch2"
+  ],
+  "fluid_inputs": [
+   "gtceu:polyethylene 288"
+  ],
+  "outputs": [
+   "gtceu:mv_machine_hull"
+  ],
+  "duration": 50,
+  "eut": 16,
+  "replaces": [
+   "gtceu:assembler/hull_mv",
+   "gtceu:assembler/hull_mv_annealed"
+  ],
+  "source": "docs/ch3.md 第 2 节；homing.csv。组装机的两条（铜线缆、退火铜线缆）并成一条，加工艺核心"
+ },
+ {
+  "id": "home_machine_frame",
+  "type": "shaped",
+  "output": "thermal:machine_frame",
+  "count": 1,
+  "pattern": [
+   "IGI",
+   "GXG",
+   "ITI"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch2",
+   "I": "#forge:ingots/iron",
+   "G": "#forge:glass",
+   "T": "#forge:gears/tin"
+  },
+  "replaces": [
+   "thermal:machine_frame"
+  ],
+  "source": "docs/ch3.md 第 2 节；homing.csv。中间的锡齿轮挪到下边，中间放工艺核心"
+ },
+ {
+  "id": "home_void_chassis",
+  "type": "shaped",
+  "output": "enderio:void_chassis",
+  "count": 1,
+  "pattern": [
+   "BIB",
+   "IXI",
+   "BGB"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch2",
+   "B": "minecraft:iron_bars",
+   "I": "#forge:ingots/iron",
+   "G": "#forge:dusts/grains_of_infinity"
+  },
+  "replaces": [
+   "enderio:void_chassis"
+  ],
+  "source": "docs/ch3.md 第 2 节；homing.csv。中间的无限粉挪到下边，中间放工艺核心"
+ },
+ {
+  "id": "home_pressure_tube",
+  "type": "shaped",
+  "output": "pneumaticcraft:pressure_tube",
+  "count": 8,
+  "pattern": [
+   "IGI",
+   " X "
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch2",
+   "I": "#forge:ingots/compressed_iron",
+   "G": "#forge:glass"
+  },
+  "replaces": [
+   "pneumaticcraft:pressure_tube"
+  ],
+  "source": "docs/ch3.md 第 2 节；homing.csv。下面加一格放工艺核心，一次仍出八根"
+ },
+ {
+  "id": "home_inscriber",
+  "type": "shaped",
+  "output": "ae2:inscriber",
+  "count": 1,
+  "pattern": [
+   "aba",
+   "cXa",
+   "aba"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch2",
+   "a": "#forge:ingots/iron",
+   "b": "minecraft:sticky_piston",
+   "c": "#forge:ingots/copper"
+  },
+  "replaces": [
+   "ae2:network/blocks/inscribers"
+  ],
+  "source": "docs/ch3.md 第 2 节；homing.csv。中间的空格放工艺核心"
+ },
+ {
+  "id": "home_me_controller",
+  "type": "shaped",
+  "output": "ae2:controller",
+  "count": 1,
+  "pattern": [
+   "aba",
+   "bcb",
+   "aXa"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch2",
+   "a": "ae2:smooth_sky_stone_block",
+   "b": "ae2:fluix_crystal",
+   "c": "ae2:engineering_processor"
+  },
+  "replaces": [
+   "ae2:network/blocks/controller"
+  ],
+  "source": "docs/ch3.md 第 2 节；homing.csv。下边那颗福鲁伊克斯水晶换成工艺核心"
+ },
+ {
+  "id": "home_me_drive",
+  "type": "shaped",
+  "output": "ae2:drive",
+  "count": 1,
+  "pattern": [
+   "aba",
+   "cXc",
+   "aba"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch2",
+   "a": "#forge:ingots/iron",
+   "b": "ae2:engineering_processor",
+   "c": "ae2:fluix_glass_cable"
+  },
+  "replaces": [
+   "ae2:network/blocks/storage_drive"
+  ],
+  "source": "docs/ch3.md 第 2 节；homing.csv。中间的空格放工艺核心"
+ },
+ {
+  "id": "home_blood_altar",
+  "type": "shaped",
+  "output": "bloodmagic:altar",
+  "count": 1,
+  "pattern": [
+   "aXa",
+   "aba",
+   "cKc"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch2",
+   "K": "everlit:kindling_arcane_t2",
+   "a": "#forge:stone",
+   "b": "minecraft:furnace",
+   "c": "#forge:ingots/gold"
+  },
+  "replaces": [
+   "bloodmagic:blood_altar"
+  ],
+  "source": "docs/ch3.md 第 2 节；homing.csv。上边的空格放工艺核心，下边中间的金锭换成符文火种"
+ },
+ {
+  "id": "home_soul_forge",
+  "type": "shaped",
+  "output": "bloodmagic:soulforge",
+  "count": 1,
+  "pattern": [
+   "iXi",
+   "sSs",
+   "Kos"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch2",
+   "K": "everlit:kindling_arcane_t2",
+   "i": "#forge:ingots/iron",
+   "s": "#forge:stone",
+   "S": "bloodmagic:blankslate",
+   "o": "#forge:storage_blocks/iron"
+  },
+  "replaces": [
+   "bloodmagic:soul_forge"
+  ],
+  "source": "docs/ch3.md 第 2 节；homing.csv"
+ },
+ {
+  "id": "home_alchemy_table",
+  "type": "shaped",
+  "output": "bloodmagic:alchemytable",
+  "count": 1,
+  "pattern": [
+   "sXs",
+   "wbw",
+   "Kog"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch2",
+   "K": "everlit:kindling_arcane_t2",
+   "s": "#forge:stone",
+   "w": "#minecraft:planks",
+   "b": "#forge:ingots/iron",
+   "g": "#forge:ingots/gold",
+   "o": "bloodmagic:blankslate"
+  },
+  "replaces": [
+   "bloodmagic:alchemy_table"
+  ],
+  "source": "docs/ch3.md 第 2 节；homing.csv"
+ },
+ {
+  "id": "home_golden_sacrificial_bowl",
+  "type": "shaped",
+  "output": "occultism:golden_sacrificial_bowl",
+  "count": 1,
+  "pattern": [
+   "gXg",
+   "gbg",
+   "gKg"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch2",
+   "K": "everlit:kindling_arcane_t2",
+   "g": "#forge:ingots/gold",
+   "b": "occultism:sacrificial_bowl"
+  },
+  "replaces": [
+   "occultism:crafting/golden_sacrificial_bowl"
+  ],
+  "source": "docs/ch3.md 第 2 节；homing.csv"
+ },
+ {
+  "id": "kindling_artisan_t4",
+  "type": "custom",
+  "output": "everlit:kindling_artisan_t4",
+  "json": {
+   "type": "industrialforegoing:dissolution_chamber",
+   "input": [
+    {
+     "item": "industrialforegoing:plastic"
+    },
+    {
+     "item": "industrialforegoing:plastic"
+    },
+    {
+     "item": "create:precision_mechanism"
+    },
+    {
+     "item": "undergarden:cloggrum_ingot"
+    },
+    {
+     "item": "botania:elementium_ingot"
+    }
+   ],
+   "inputFluid": "{Amount:250,FluidName:\"industrialforegoing:latex\"}",
+   "output": {
+    "count": 4,
+    "item": "everlit:kindling_artisan_t4"
+   },
+   "processingTime": 300
+  },
+  "refs": [
+   "industrialforegoing:plastic",
+   "create:precision_mechanism",
+   "undergarden:cloggrum_ingot",
+   "botania:elementium_ingot"
+  ],
+  "source": "docs/ch4.md 第 3 节，工匠会。溶解成型机，胶乳 250；扼塞锭来自远征会，源质钢锭来自秘法会"
+ },
+ {
+  "id": "kindling_nexus_t4",
+  "type": "gtceu",
+  "machine": "assembler",
+  "inputs": [
+   "gtceu:advanced_integrated_circuit",
+   "mekanism:advanced_control_circuit",
+   "2x gtceu:stainless_steel_plate",
+   "industrialforegoing:plastic",
+   "undergarden:cloggrum_ingot"
+  ],
+  "outputs": [
+   "4x everlit:kindling_nexus_t4"
+  ],
+  "duration": 400,
+  "eut": 480,
+  "source": "docs/ch4.md 第 3 节，枢机会。HV 组装机，耗电 480；塑料片来自工匠会，扼塞锭来自远征会"
+ },
+ {
+  "id": "kindling_blank_arcane_t4",
+  "type": "shapeless",
+  "output": "everlit:kindling_blank_arcane_t4",
+  "count": 4,
+  "ingredients": [
+   "bloodmagic:infusedslate",
+   "botania:elementium_ingot",
+   "mekanism:alloy_infused",
+   "industrialforegoing:plastic"
+  ],
+  "source": "docs/ch4.md 第 3 节，秘法会。灌注合金来自枢机会，塑料片来自工匠会"
+ },
+ {
+  "id": "kindling_arcane_t4",
+  "type": "custom",
+  "output": "everlit:kindling_arcane_t4",
+  "json": {
+   "type": "bloodmagic:altar",
+   "altarSyphon": 2000,
+   "consumptionRate": 30,
+   "drainRate": 15,
+   "input": {
+    "item": "everlit:kindling_blank_arcane_t4"
+   },
+   "output": {
+    "item": "everlit:kindling_arcane_t4"
+   },
+   "upgradeLevel": 2
+  },
+  "refs": [
+   "everlit:kindling_blank_arcane_t4"
+  ],
+  "source": "docs/ch4.md 第 3 节，秘法会。三级血之祭坛，每个耗 2000 LP"
+ },
+ {
+  "id": "kindling_expedition_t4",
+  "type": "shapeless",
+  "output": "everlit:kindling_expedition_t4",
+  "count": 4,
+  "ingredients": [
+   "2x undergarden:utheric_shard",
+   "2x deeperdarker:sculk_bone",
+   "undergarden:brute_tusk",
+   "deeperdarker:soul_dust",
+   "botania:elementium_ingot",
+   "mekanism:alloy_infused"
+  ],
+  "source": "docs/ch4.md 第 3 节，远征会。源质钢锭来自秘法会，灌注合金来自枢机会"
+ },
+ {
+  "id": "kindling_harvest_t4",
+  "type": "shapeless",
+  "output": "everlit:kindling_harvest_t4",
+  "count": 4,
+  "ingredients": [
+   "farmersdelight:pumpkin_soup",
+   "farmersdelight:noodle_soup",
+   "farmersdelight:chicken_soup",
+   "farmersdelight:baked_cod_stew"
+  ],
+  "test_remains": [
+   "minecraft:bowl",
+   "minecraft:bowl",
+   "minecraft:bowl",
+   "minecraft:bowl"
+  ],
+  "source": "docs/ch4.md 第 5 节，丰饶会"
+ },
+ {
+  "id": "kindling_builder_t4",
+  "type": "shapeless",
+  "output": "everlit:kindling_builder_t4",
+  "count": 4,
+  "ingredients": [
+   "3x undergarden:depthrock_bricks",
+   "3x deeperdarker:sculk_stone_bricks",
+   "2x undergarden:smogstem_planks",
+   "everlit:permit_t4"
+  ],
+  "keep": [
+   "everlit:permit_t4"
+  ],
+  "source": "docs/ch4.md 第 5 节，营造会"
+ },
+ {
+  "id": "beacon_casing_t2",
+  "type": "shaped",
+  "output": "everlit:beacon_casing_t2",
+  "count": 8,
+  "pattern": [
+   "SSS",
+   "SKS",
+   "SSS"
+  ],
+  "key": {
+   "S": "#forge:plates/stainless_steel",
+   "K": "everlit:kindling_artisan_t4"
+  },
+  "source": "docs/ch4.md 第 6 节"
+ },
+ {
+  "id": "beacon_brazier_t4",
+  "type": "shaped",
+  "output": "everlit:beacon_brazier_t4",
+  "count": 1,
+  "pattern": [
+   "SKS",
+   "KBK",
+   "SKS"
+  ],
+  "key": {
+   "S": "#forge:ingots/stainless_steel",
+   "K": "everlit:kindling_artisan_t4",
+   "B": "everlit:beacon_brazier_t3"
+  },
+  "source": "docs/ch4.md 第 6 节"
+ },
+ {
+  "id": "beacon_coil_t4",
+  "type": "shaped",
+  "output": "everlit:beacon_coil_t4",
+  "count": 2,
+  "pattern": [
+   "WWW",
+   "WKW",
+   "WWW"
+  ],
+  "key": {
+   "W": "gtceu:kanthal_single_wire",
+   "K": "everlit:kindling_nexus_t4"
+  },
+  "source": "docs/ch4.md 第 6 节"
+ },
+ {
+  "id": "beacon_lens_t4",
+  "type": "shapeless",
+  "output": "everlit:beacon_lens_t4",
+  "count": 2,
+  "ingredients": [
+   "4x ae2:quartz_vibrant_glass",
+   "undergarden:regalium_crystal",
+   "everlit:kindling_arcane_t4"
+  ],
+  "source": "docs/ch4.md 第 6 节"
+ },
+ {
+  "id": "wick_l4",
+  "type": "shaped",
+  "output": "everlit:wick_l4",
+  "count": 1,
+  "pattern": [
+   "RKR",
+   "KWK",
+   "RKR"
+  ],
+  "key": {
+   "R": "minecraft:echo_shard",
+   "K": "everlit:kindling_expedition_t4",
+   "W": "everlit:wick_l3"
+  },
+  "source": "docs/ch4.md 第 6 节"
+ },
+ {
+  "id": "tech_core_ch4",
+  "type": "shapeless",
+  "output": "everlit:tech_core_ch4",
+  "count": 1,
+  "ingredients": [
+   "everlit:beacon_shard_ch4",
+   "everlit:kindling_artisan_t4",
+   "everlit:kindling_nexus_t4",
+   "everlit:kindling_arcane_t4",
+   "everlit:kindling_expedition_t4"
+  ],
+  "keep": [
+   "everlit:beacon_shard_ch4"
+  ],
+  "source": "docs/ch4.md 第 7 节；DECISIONS D-15"
+ },
+ {
+  "id": "home_hv_machine_hull",
+  "type": "shaped",
+  "output": "gtceu:hv_machine_hull",
+  "count": 1,
+  "pattern": [
+   " X ",
+   "PLP",
+   "CHC"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch3",
+   "P": "#forge:plates/polyethylene",
+   "L": "#forge:plates/stainless_steel",
+   "C": "gtceu:gold_single_cable",
+   "H": "gtceu:hv_machine_casing"
+  },
+  "replaces": [
+   "gtceu:shaped/hv_machine_hull"
+  ],
+  "source": "docs/ch4.md 第 2 节；homing.csv。原配方上面加一行放工艺核心"
+ },
+ {
+  "id": "home_hv_machine_hull_assembler",
+  "type": "gtceu",
+  "machine": "assembler",
+  "inputs": [
+   "gtceu:hv_machine_casing",
+   "2x gtceu:gold_single_cable",
+   "everlit:tech_core_ch3"
+  ],
+  "fluid_inputs": [
+   "gtceu:polyethylene 288"
+  ],
+  "outputs": [
+   "gtceu:hv_machine_hull"
+  ],
+  "duration": 50,
+  "eut": 16,
+  "replaces": [
+   "gtceu:assembler/hull_hv"
+  ],
+  "source": "docs/ch4.md 第 2 节；homing.csv"
+ },
+ {
+  "id": "home_ev_machine_hull",
+  "type": "shaped",
+  "output": "gtceu:ev_machine_hull",
+  "count": 1,
+  "pattern": [
+   " X ",
+   "PLP",
+   "CHC"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch3",
+   "P": "#forge:plates/polyethylene",
+   "L": "#forge:plates/titanium",
+   "C": "gtceu:aluminium_single_cable",
+   "H": "gtceu:ev_machine_casing"
+  },
+  "replaces": [
+   "gtceu:shaped/ev_machine_hull"
+  ],
+  "source": "docs/ch4.md 第 2 节；homing.csv"
+ },
+ {
+  "id": "home_ev_machine_hull_assembler",
+  "type": "gtceu",
+  "machine": "assembler",
+  "inputs": [
+   "gtceu:ev_machine_casing",
+   "2x gtceu:aluminium_single_cable",
+   "everlit:tech_core_ch3"
+  ],
+  "fluid_inputs": [
+   "gtceu:polyethylene 288"
+  ],
+  "outputs": [
+   "gtceu:ev_machine_hull"
+  ],
+  "duration": 50,
+  "eut": 16,
+  "replaces": [
+   "gtceu:assembler/hull_ev"
+  ],
+  "source": "docs/ch4.md 第 2 节；homing.csv"
+ },
+ {
+  "id": "home_steel_casing",
+  "type": "shaped",
+  "output": "mekanism:steel_casing",
+  "count": 1,
+  "pattern": [
+   "SGS",
+   "GXG",
+   "SOS"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch3",
+   "S": "#forge:ingots/steel",
+   "G": "#forge:glass/silica",
+   "O": "#forge:ingots/osmium"
+  },
+  "replaces": [
+   "mekanism:steel_casing"
+  ],
+  "source": "docs/ch4.md 第 2 节；homing.csv。中间的锇锭挪到下边，中间放工艺核心"
+ },
+ {
+  "id": "home_machine_frame_pity",
+  "type": "shaped",
+  "output": "industrialforegoing:machine_frame_pity",
+  "count": 1,
+  "pattern": [
+   "WIW",
+   "IXI",
+   "WRW"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch3",
+   "W": "#minecraft:logs",
+   "I": "#forge:ingots/iron",
+   "R": "#forge:storage_blocks/redstone"
+  },
+  "replaces": [
+   "industrialforegoing:machine_frame_pity"
+  ],
+  "source": "docs/ch4.md 第 2 节；homing.csv。中间的红石块挪到下边，中间放工艺核心"
+ },
+ {
+  "id": "home_molecular_assembler",
+  "type": "shaped",
+  "output": "ae2:molecular_assembler",
+  "count": 1,
+  "pattern": [
+   "aba",
+   "cde",
+   "aXa"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch3",
+   "a": "#forge:ingots/iron",
+   "b": "ae2:quartz_glass",
+   "c": "ae2:annihilation_core",
+   "d": "minecraft:crafting_table",
+   "e": "ae2:formation_core"
+  },
+  "replaces": [
+   "ae2:network/crafting/molecular_assembler"
+  ],
+  "source": "docs/ch4.md 第 2 节；homing.csv。下边那块石英玻璃换成工艺核心"
+ },
+ {
+  "id": "home_crafting_unit",
+  "type": "shaped",
+  "output": "ae2:crafting_unit",
+  "count": 1,
+  "pattern": [
+   "aba",
+   "cdc",
+   "aXa"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch3",
+   "a": "#forge:ingots/iron",
+   "b": "ae2:calculation_processor",
+   "c": "ae2:fluix_glass_cable",
+   "d": "ae2:logic_processor"
+  },
+  "replaces": [
+   "ae2:network/crafting/cpu_crafting_unit"
+  ],
+  "source": "docs/ch4.md 第 2 节；homing.csv。下边那个运算处理器换成工艺核心"
+ },
+ {
+  "id": "home_alchemical_reaction_chamber",
+  "type": "custom",
+  "output": "bloodmagic:alchemicalreactionchamber",
+  "json": {
+   "type": "minecraft:crafting_shaped",
+   "category": "misc",
+   "key": {
+    "X": {
+     "item": "everlit:tech_core_ch3"
+    },
+    "K": {
+     "item": "everlit:kindling_arcane_t3"
+    },
+    "I": {
+     "tag": "forge:storage_blocks/iron"
+    },
+    "S": {
+     "item": "bloodmagic:infusedslate"
+    },
+    "f": {
+     "item": "minecraft:furnace"
+    },
+    "o": {
+     "type": "bloodmagic:bloodorb",
+     "orb_tier": 3
+    },
+    "s": {
+     "tag": "forge:stone"
+    }
+   },
+   "pattern": [
+    "sXs",
+    "SoS",
+    "KfI"
+   ],
+   "result": {
+    "item": "bloodmagic:alchemicalreactionchamber"
+   }
+  },
+  "refs": [
+   "everlit:tech_core_ch3",
+   "everlit:kindling_arcane_t3",
+   "bloodmagic:infusedslate",
+   "minecraft:furnace"
+  ],
+  "replaces": [
+   "bloodmagic:arc"
+  ],
+  "source": "docs/ch4.md 第 2 节；homing.csv。配方里的气血宝珠是 Blood Magic 自己的特殊原料，所以整条照它的写法写"
+ },
+ {
+  "id": "home_terra_plate",
+  "type": "shaped",
+  "output": "botania:terra_plate",
+  "count": 1,
+  "pattern": [
+   "XLK",
+   "0M1",
+   "283"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch3",
+   "K": "everlit:kindling_arcane_t3",
+   "L": "minecraft:lapis_block",
+   "0": "botania:rune_water",
+   "1": "botania:rune_fire",
+   "2": "botania:rune_earth",
+   "3": "botania:rune_air",
+   "8": "botania:rune_mana",
+   "M": "#botania:manasteel_blocks"
+  },
+  "replaces": [
+   "botania:terra_plate"
+  ],
+  "source": "docs/ch4.md 第 2 节；homing.csv。上面一排青金石块，两边换成工艺核心和符文火种"
+ },
+ {
+  "id": "kindling_artisan_t5",
+  "type": "custom",
+  "output": "everlit:kindling_artisan_t5",
+  "json": {
+   "type": "pneumaticcraft:pressure_chamber",
+   "inputs": [
+    {
+     "type": "pneumaticcraft:stacked_item",
+     "count": 2,
+     "item": "pneumaticcraft:printed_circuit_board"
+    },
+    {
+     "item": "create:precision_mechanism"
+    },
+    {
+     "item": "botania:terrasteel_ingot"
+    },
+    {
+     "item": "minecraft:popped_chorus_fruit"
+    }
+   ],
+   "pressure": 4.5,
+   "results": [
+    {
+     "item": "everlit:kindling_artisan_t5",
+     "count": 16
+    }
+   ]
+  },
+  "refs": [
+   "pneumaticcraft:printed_circuit_board",
+   "create:precision_mechanism",
+   "botania:terrasteel_ingot",
+   "minecraft:popped_chorus_fruit"
+  ],
+  "source": "docs/ch5.md 第 3 节，工匠会。压力室，4.5 巴；泰拉钢锭来自秘法会，爆裂紫颂果来自远征会"
+ },
+ {
+  "id": "kindling_nexus_t5",
+  "type": "gtceu",
+  "machine": "assembler",
+  "inputs": [
+   "gtceu:micro_processor_computer",
+   "mekanism:elite_control_circuit",
+   "2x gtceu:titanium_plate",
+   "pneumaticcraft:printed_circuit_board",
+   "minecraft:popped_chorus_fruit"
+  ],
+  "outputs": [
+   "16x everlit:kindling_nexus_t5"
+  ],
+  "duration": 400,
+  "eut": 1920,
+  "source": "docs/ch5.md 第 3 节，枢机会。EV 组装机，耗电 1920；Printed Circuit Board 来自工匠会，爆裂紫颂果来自远征会"
+ },
+ {
+  "id": "kindling_blank_arcane_t5",
+  "type": "shapeless",
+  "output": "everlit:kindling_blank_arcane_t5",
+  "count": 16,
+  "ingredients": [
+   "bloodmagic:demonslate",
+   "botania:terrasteel_ingot",
+   "mekanism:alloy_reinforced",
+   "pneumaticcraft:printed_circuit_board"
+  ],
+  "source": "docs/ch5.md 第 3 节，秘法会。强化合金来自枢机会，Printed Circuit Board 来自工匠会"
+ },
+ {
+  "id": "kindling_arcane_t5",
+  "type": "custom",
+  "output": "everlit:kindling_arcane_t5",
+  "json": {
+   "type": "bloodmagic:altar",
+   "altarSyphon": 4000,
+   "consumptionRate": 40,
+   "drainRate": 20,
+   "input": {
+    "item": "everlit:kindling_blank_arcane_t5"
+   },
+   "output": {
+    "item": "everlit:kindling_arcane_t5"
+   },
+   "upgradeLevel": 3
+  },
+  "refs": [
+   "everlit:kindling_blank_arcane_t5"
+  ],
+  "source": "docs/ch5.md 第 3 节，秘法会。四级血之祭坛，每个耗 4000 LP"
+ },
+ {
+  "id": "kindling_expedition_t5",
+  "type": "shapeless",
+  "output": "everlit:kindling_expedition_t5",
+  "count": 16,
+  "ingredients": [
+   "2x minecraft:ender_pearl",
+   "2x minecraft:popped_chorus_fruit",
+   "minecraft:shulker_shell",
+   "minecraft:phantom_membrane",
+   "botania:terrasteel_ingot",
+   "mekanism:alloy_reinforced"
+  ],
+  "source": "docs/ch5.md 第 3 节，远征会。泰拉钢锭来自秘法会，强化合金来自枢机会"
+ },
+ {
+  "id": "beacon_brazier_t5",
+  "type": "shaped",
+  "output": "everlit:beacon_brazier_t5",
+  "count": 1,
+  "pattern": [
+   "SKS",
+   "KBK",
+   "SKS"
+  ],
+  "key": {
+   "S": "#forge:ingots/tungsten_steel",
+   "K": "everlit:kindling_artisan_t5",
+   "B": "everlit:beacon_brazier_t4"
+  },
+  "source": "docs/ch5.md 第 6 节"
+ },
+ {
+  "id": "beacon_coil_t5",
+  "type": "shaped",
+  "output": "everlit:beacon_coil_t5",
+  "count": 2,
+  "pattern": [
+   "WWW",
+   "WKW",
+   "WWW"
+  ],
+  "key": {
+   "W": "gtceu:nichrome_single_wire",
+   "K": "everlit:kindling_nexus_t5"
+  },
+  "source": "docs/ch5.md 第 6 节"
+ },
+ {
+  "id": "beacon_lens_t5",
+  "type": "shapeless",
+  "output": "everlit:beacon_lens_t5",
+  "count": 2,
+  "ingredients": [
+   "4x ae2:quartz_vibrant_glass",
+   "minecraft:ender_eye",
+   "everlit:kindling_arcane_t5"
+  ],
+  "source": "docs/ch5.md 第 6 节"
+ },
+ {
+  "id": "wick_l5",
+  "type": "shaped",
+  "output": "everlit:wick_l5",
+  "count": 1,
+  "pattern": [
+   "RKR",
+   "KWK",
+   "RKR"
+  ],
+  "key": {
+   "R": "minecraft:end_rod",
+   "K": "everlit:kindling_expedition_t5",
+   "W": "everlit:wick_l4"
+  },
+  "source": "docs/ch5.md 第 6 节"
+ },
+ {
+  "id": "tech_core_ch5",
+  "type": "shapeless",
+  "output": "everlit:tech_core_ch5",
+  "count": 1,
+  "ingredients": [
+   "everlit:beacon_shard_ch5",
+   "everlit:kindling_artisan_t5",
+   "everlit:kindling_nexus_t5",
+   "everlit:kindling_arcane_t5",
+   "everlit:kindling_expedition_t5"
+  ],
+  "keep": [
+   "everlit:beacon_shard_ch5"
+  ],
+  "source": "docs/ch5.md 第 7 节；DECISIONS D-15"
+ },
+ {
+  "id": "everlit_lamp",
+  "type": "shaped",
+  "output": "everlit:everlit_lamp",
+  "count": 1,
+  "pattern": [
+   "1N2",
+   "3E4",
+   "T5T"
+  ],
+  "key": {
+   "1": "everlit:tech_core_ch1",
+   "2": "everlit:tech_core_ch2",
+   "3": "everlit:tech_core_ch3",
+   "4": "everlit:tech_core_ch4",
+   "5": "everlit:tech_core_ch5",
+   "N": "minecraft:nether_star",
+   "E": "minecraft:end_crystal",
+   "T": "botania:terrasteel_ingot"
+  },
+  "source": "docs/ch5.md 第 8 节：终章"
+ },
+ {
+  "id": "home5_iv_machine_hull",
+  "type": "shaped",
+  "output": "gtceu:iv_machine_hull",
+  "count": 1,
+  "pattern": [
+   " X ",
+   "PLP",
+   "CHC"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch4",
+   "P": "#forge:plates/polytetrafluoroethylene",
+   "L": "#forge:plates/tungsten_steel",
+   "C": "gtceu:platinum_single_cable",
+   "H": "gtceu:iv_machine_casing"
+  },
+  "replaces": [
+   "gtceu:shaped/iv_machine_hull"
+  ],
+  "source": "docs/ch5.md 第 2 节；homing.csv。原配方上面加一行放工艺核心"
+ },
+ {
+  "id": "home5_iv_machine_hull_assembler",
+  "type": "gtceu",
+  "machine": "assembler",
+  "inputs": [
+   "gtceu:iv_machine_casing",
+   "2x gtceu:platinum_single_cable",
+   "everlit:tech_core_ch4"
+  ],
+  "fluid_inputs": [
+   "gtceu:polytetrafluoroethylene 288"
+  ],
+  "outputs": [
+   "gtceu:iv_machine_hull"
+  ],
+  "duration": 50,
+  "eut": 16,
+  "replaces": [
+   "gtceu:assembler/hull_iv"
+  ],
+  "source": "docs/ch5.md 第 2 节；homing.csv"
+ },
+ {
+  "id": "home5_quantum_link",
+  "type": "shaped",
+  "output": "ae2:quantum_link",
+  "count": 1,
+  "pattern": [
+   "aba",
+   "bXb",
+   "aba"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch4",
+   "a": "ae2:quartz_glass",
+   "b": "ae2:fluix_pearl"
+  },
+  "replaces": [
+   "ae2:network/blocks/quantum_link"
+  ],
+  "source": "docs/ch5.md 第 2 节；homing.csv。中间的空格放工艺核心"
+ },
+ {
+  "id": "home5_teleporter",
+  "type": "shaped",
+  "output": "mekanism:teleporter",
+  "count": 1,
+  "pattern": [
+   "CSC",
+   "STS",
+   "CXC"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch4",
+   "C": "#forge:circuits/basic",
+   "T": "mekanism:teleportation_core",
+   "S": "mekanism:steel_casing"
+  },
+  "replaces": [
+   "mekanism:teleporter"
+  ],
+  "source": "docs/ch5.md 第 2 节；homing.csv。下边那个钢质机壳换成工艺核心"
+ },
+ {
+  "id": "home5_gaia_pylon",
+  "type": "shaped",
+  "output": "botania:gaia_pylon",
+  "count": 1,
+  "pattern": [
+   "XDK",
+   "EPE",
+   " D "
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch4",
+   "K": "everlit:kindling_arcane_t4",
+   "D": "botania:pixie_dust",
+   "E": "#botania:elementium_ingots",
+   "P": "botania:mana_pylon"
+  },
+  "replaces": [
+   "botania:gaia_pylon"
+  ],
+  "source": "docs/ch5.md 第 2 节；homing.csv。上面一排两边加上工艺核心和符文火种"
+ },
+ {
+  "id": "home5_ensouled_chassis",
+  "type": "shaped",
+  "output": "enderio:ensouled_chassis",
+  "count": 1,
+  "pattern": [
+   "CIC",
+   "IXI",
+   "CQC"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch4",
+   "C": "enderio:soul_chain",
+   "I": "#forge:ingots/soularium",
+   "Q": "#forge:gems/quartz"
+  },
+  "replaces": [
+   "enderio:ensouled_chassis"
+  ],
+  "source": "docs/ch5.md 第 2 节；homing.csv。中间的石英挪到下边，中间放工艺核心"
+ }
 ]

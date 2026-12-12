@@ -28,6 +28,7 @@ TIER_METAL = {
     2: ((78, 84, 96), (138, 146, 158), (204, 210, 218)),     # 钢
     3: ((146, 102, 20), (228, 180, 54), (252, 228, 132)),    # 金
     4: ((30, 116, 132), (84, 200, 208), (186, 244, 244)),    # 青色晶体
+    5: ((84, 52, 128), (160, 112, 216), (226, 200, 250)),    # 末地紫
 }
 INK = (34, 26, 30)
 
@@ -455,6 +456,32 @@ def draw_beacon_core(row):
     return canvas
 
 
+# ---------- 长明灯 ----------
+
+def draw_lamp(row):
+    """提灯：金色的顶和底，四根立柱，中间一团光；五个小点是五章的颜色。"""
+    canvas = Canvas()
+    gold_dark, gold, gold_light = TIER_METAL[3]
+    canvas.rect(0, 0, 15, 15, (46, 40, 52))
+    shader = glow_shader(rgb(row["color"]), 7.5, 7.5, 5.6)
+    canvas.spans({y: (2, 13) for y in range(3, 13)}, shader)
+    for i in range(N):
+        canvas.set(i, 0, gold_light if i < 8 else gold)
+        canvas.set(i, 1, gold)
+        canvas.set(i, 2, gold_dark)
+        canvas.set(i, 13, gold)
+        canvas.set(i, 14, gold)
+        canvas.set(i, 15, gold_dark)
+    for y in range(3, 13):
+        canvas.set(0, y, gold_light)
+        canvas.set(1, y, gold_dark)
+        canvas.set(14, y, gold)
+        canvas.set(15, y, gold_dark)
+    for i, tier in enumerate((1, 2, 3, 4, 5)):
+        canvas.set(3 + i * 2 + (1 if i > 1 else 0), 14, TIER_METAL[tier][2] if tier != 3 else (255, 248, 220))
+    return canvas
+
+
 # ---------- 声望币 ----------
 
 def draw_coin(row):
@@ -485,7 +512,7 @@ def number_at_end(text, default=1):
 
 def draw(row):
     item_id = row["id"]
-    tier = max(1, min(4, number_at_end(item_id)))
+    tier = max(1, min(5, number_at_end(item_id)))
     if item_id.startswith("kindling_blank_"):
         return draw_kindling(row, item_id.split("_")[2], tier, blank=True)
     if item_id.startswith("kindling_"):
@@ -512,6 +539,8 @@ def draw(row):
         return draw_coil(row, tier)
     if item_id == "beacon_core":
         return draw_beacon_core(row)
+    if item_id == "everlit_lamp":
+        return draw_lamp(row)
     return None
 
 

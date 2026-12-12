@@ -871,6 +871,85 @@
 			x: 6.0d
 			y: 14.0d
 		}
+		{
+			dependencies: ["10BAE5CC7070B2B3"]
+			description: [
+				"{everlit.quest.arcane5_intro.text0}"
+				"{everlit.quest.arcane5_intro.text1}"
+			]
+			icon: "botania:terrasteel_ingot"
+			id: "0777D2BCAF5599D2"
+			tasks: [
+				{
+					id: "5A28787E9383B5C0"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.arcane5_intro.title}"
+			x: 0.0d
+			y: 18.0d
+		}
+		{
+			dependencies: ["0777D2BCAF5599D2"]
+			description: [
+				"{everlit.quest.arcane5_terrasteel.text0}"
+				""
+				"{everlit.quest.arcane5_terrasteel.text2}"
+			]
+			id: "52FD90A3A8997F0A"
+			tasks: [
+				{
+					id: "22965E9524C922FC"
+					item: "botania:terrasteel_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane5_terrasteel.title}"
+			x: 2.0d
+			y: 18.0d
+		}
+		{
+			dependencies: ["0777D2BCAF5599D2"]
+			description: [
+				"{everlit.quest.arcane5_demon.text0}"
+				""
+				"{everlit.quest.arcane5_demon.text2}"
+			]
+			id: "7ACD3A564DB80186"
+			tasks: [
+				{
+					id: "1DF70FDF0FDC3281"
+					item: "bloodmagic:demonslate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane5_demon.title}"
+			x: 4.0d
+			y: 18.0d
+		}
+		{
+			dependencies: [
+				"52FD90A3A8997F0A"
+				"7ACD3A564DB80186"
+			]
+			description: [
+				"{everlit.quest.arcane5_kindling.text0}"
+				""
+				"{everlit.quest.arcane5_kindling.text2}"
+			]
+			id: "052E5CF0056A39B8"
+			tasks: [
+				{
+					count: 16L
+					id: "1E46AF7D6DB7F578"
+					item: "everlit:kindling_arcane_t5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane5_kindling.title}"
+			x: 6.0d
+			y: 18.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.arcane.sub0}"]
 	title: "{everlit.chapter.arcane.title}"

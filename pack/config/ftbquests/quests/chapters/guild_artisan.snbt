@@ -818,6 +818,66 @@
 			x: 16.0d
 			y: 12.0d
 		}
+		{
+			dependencies: ["3965174002F2E6FA"]
+			description: [
+				"{everlit.quest.artisan5_intro.text0}"
+				"{everlit.quest.artisan5_intro.text1}"
+			]
+			icon: "pneumaticcraft:printed_circuit_board"
+			id: "72F0DD38638AB067"
+			tasks: [
+				{
+					id: "184BA4ED4631ADA4"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.artisan5_intro.title}"
+			x: 0.0d
+			y: 16.0d
+		}
+		{
+			dependencies: ["72F0DD38638AB067"]
+			description: [
+				"{everlit.quest.artisan5_pcb.text0}"
+				""
+				"{everlit.quest.artisan5_pcb.text2}"
+				""
+				"{everlit.quest.artisan5_pcb.text4}"
+			]
+			id: "0D9DE3F43B61308B"
+			tasks: [
+				{
+					count: 2L
+					id: "018934E9C54035F8"
+					item: "pneumaticcraft:printed_circuit_board"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan5_pcb.title}"
+			x: 2.0d
+			y: 16.0d
+		}
+		{
+			dependencies: ["0D9DE3F43B61308B"]
+			description: [
+				"{everlit.quest.artisan5_kindling.text0}"
+				""
+				"{everlit.quest.artisan5_kindling.text2}"
+			]
+			id: "086AA245CFA56D79"
+			tasks: [
+				{
+					count: 16L
+					id: "68B11025E0C2DAE9"
+					item: "everlit:kindling_artisan_t5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan5_kindling.title}"
+			x: 4.0d
+			y: 16.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.artisan.sub0}"]
 	title: "{everlit.chapter.artisan.title}"

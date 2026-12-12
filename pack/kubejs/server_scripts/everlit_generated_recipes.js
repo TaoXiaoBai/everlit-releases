@@ -209,4 +209,44 @@ ServerEvents.recipes(function (event) {
   // home_terra_plate：docs/ch4.md 第 2 节；homing.csv。上面一排青金石块，两边换成工艺核心和符文火种
   event.remove({ id: "botania:terra_plate" })
   event.shaped(Item.of("botania:terra_plate", 1), ["XLK", "0M1", "283"], {"X": "everlit:tech_core_ch3", "K": "everlit:kindling_arcane_t3", "L": "minecraft:lapis_block", "0": "botania:rune_water", "1": "botania:rune_fire", "2": "botania:rune_earth", "3": "botania:rune_air", "8": "botania:rune_mana", "M": "#botania:manasteel_blocks"}).id("everlit:home_terra_plate")
+  // kindling_artisan_t5：docs/ch5.md 第 3 节，工匠会。压力室，4.5 巴；泰拉钢锭来自秘法会，爆裂紫颂果来自远征会
+  event.custom({"type": "pneumaticcraft:pressure_chamber", "inputs": [{"type": "pneumaticcraft:stacked_item", "count": 2, "item": "pneumaticcraft:printed_circuit_board"}, {"item": "create:precision_mechanism"}, {"item": "botania:terrasteel_ingot"}, {"item": "minecraft:popped_chorus_fruit"}], "pressure": 4.5, "results": [{"item": "everlit:kindling_artisan_t5", "count": 16}]}).id("everlit:kindling_artisan_t5")
+  // kindling_nexus_t5：docs/ch5.md 第 3 节，枢机会。EV 组装机，耗电 1920；Printed Circuit Board 来自工匠会，爆裂紫颂果来自远征会
+  event.recipes.gtceu.assembler("everlit:kindling_nexus_t5").itemInputs("gtceu:micro_processor_computer", "mekanism:elite_control_circuit", "2x gtceu:titanium_plate", "pneumaticcraft:printed_circuit_board", "minecraft:popped_chorus_fruit").itemOutputs("16x everlit:kindling_nexus_t5").duration(400).EUt(1920)
+  // kindling_blank_arcane_t5：docs/ch5.md 第 3 节，秘法会。强化合金来自枢机会，Printed Circuit Board 来自工匠会
+  event.shapeless(Item.of("everlit:kindling_blank_arcane_t5", 16), ["bloodmagic:demonslate", "botania:terrasteel_ingot", "mekanism:alloy_reinforced", "pneumaticcraft:printed_circuit_board"]).id("everlit:kindling_blank_arcane_t5")
+  // kindling_arcane_t5：docs/ch5.md 第 3 节，秘法会。四级血之祭坛，每个耗 4000 LP
+  event.custom({"type": "bloodmagic:altar", "altarSyphon": 4000, "consumptionRate": 40, "drainRate": 20, "input": {"item": "everlit:kindling_blank_arcane_t5"}, "output": {"item": "everlit:kindling_arcane_t5"}, "upgradeLevel": 3}).id("everlit:kindling_arcane_t5")
+  // kindling_expedition_t5：docs/ch5.md 第 3 节，远征会。泰拉钢锭来自秘法会，强化合金来自枢机会
+  event.shapeless(Item.of("everlit:kindling_expedition_t5", 16), ["minecraft:ender_pearl", "minecraft:ender_pearl", "minecraft:popped_chorus_fruit", "minecraft:popped_chorus_fruit", "minecraft:shulker_shell", "minecraft:phantom_membrane", "botania:terrasteel_ingot", "mekanism:alloy_reinforced"]).id("everlit:kindling_expedition_t5")
+  // beacon_brazier_t5：docs/ch5.md 第 6 节
+  event.shaped(Item.of("everlit:beacon_brazier_t5", 1), ["SKS", "KBK", "SKS"], {"S": "#forge:ingots/tungsten_steel", "K": "everlit:kindling_artisan_t5", "B": "everlit:beacon_brazier_t4"}).id("everlit:beacon_brazier_t5")
+  // beacon_coil_t5：docs/ch5.md 第 6 节
+  event.shaped(Item.of("everlit:beacon_coil_t5", 2), ["WWW", "WKW", "WWW"], {"W": "gtceu:nichrome_single_wire", "K": "everlit:kindling_nexus_t5"}).id("everlit:beacon_coil_t5")
+  // beacon_lens_t5：docs/ch5.md 第 6 节
+  event.shapeless(Item.of("everlit:beacon_lens_t5", 2), ["ae2:quartz_vibrant_glass", "ae2:quartz_vibrant_glass", "ae2:quartz_vibrant_glass", "ae2:quartz_vibrant_glass", "minecraft:ender_eye", "everlit:kindling_arcane_t5"]).id("everlit:beacon_lens_t5")
+  // wick_l5：docs/ch5.md 第 6 节
+  event.shaped(Item.of("everlit:wick_l5", 1), ["RKR", "KWK", "RKR"], {"R": "minecraft:end_rod", "K": "everlit:kindling_expedition_t5", "W": "everlit:wick_l4"}).id("everlit:wick_l5")
+  // tech_core_ch5：docs/ch5.md 第 7 节；DECISIONS D-15
+  event.shapeless(Item.of("everlit:tech_core_ch5", 1), ["everlit:beacon_shard_ch5", "everlit:kindling_artisan_t5", "everlit:kindling_nexus_t5", "everlit:kindling_arcane_t5", "everlit:kindling_expedition_t5"]).keepIngredient("everlit:beacon_shard_ch5").id("everlit:tech_core_ch5")
+  // everlit_lamp：docs/ch5.md 第 8 节：终章
+  event.shaped(Item.of("everlit:everlit_lamp", 1), ["1N2", "3E4", "T5T"], {"1": "everlit:tech_core_ch1", "2": "everlit:tech_core_ch2", "3": "everlit:tech_core_ch3", "4": "everlit:tech_core_ch4", "5": "everlit:tech_core_ch5", "N": "minecraft:nether_star", "E": "minecraft:end_crystal", "T": "botania:terrasteel_ingot"}).id("everlit:everlit_lamp")
+  // home5_iv_machine_hull：docs/ch5.md 第 2 节；homing.csv。原配方上面加一行放工艺核心
+  event.remove({ id: "gtceu:shaped/iv_machine_hull" })
+  event.shaped(Item.of("gtceu:iv_machine_hull", 1), [" X ", "PLP", "CHC"], {"X": "everlit:tech_core_ch4", "P": "#forge:plates/polytetrafluoroethylene", "L": "#forge:plates/tungsten_steel", "C": "gtceu:platinum_single_cable", "H": "gtceu:iv_machine_casing"}).id("everlit:home5_iv_machine_hull")
+  // home5_iv_machine_hull_assembler：docs/ch5.md 第 2 节；homing.csv
+  event.remove({ id: "gtceu:assembler/hull_iv" })
+  event.recipes.gtceu.assembler("everlit:home5_iv_machine_hull_assembler").itemInputs("gtceu:iv_machine_casing", "2x gtceu:platinum_single_cable", "everlit:tech_core_ch4").inputFluids("gtceu:polytetrafluoroethylene 288").itemOutputs("gtceu:iv_machine_hull").duration(50).EUt(16)
+  // home5_quantum_link：docs/ch5.md 第 2 节；homing.csv。中间的空格放工艺核心
+  event.remove({ id: "ae2:network/blocks/quantum_link" })
+  event.shaped(Item.of("ae2:quantum_link", 1), ["aba", "bXb", "aba"], {"X": "everlit:tech_core_ch4", "a": "ae2:quartz_glass", "b": "ae2:fluix_pearl"}).id("everlit:home5_quantum_link")
+  // home5_teleporter：docs/ch5.md 第 2 节；homing.csv。下边那个钢质机壳换成工艺核心
+  event.remove({ id: "mekanism:teleporter" })
+  event.shaped(Item.of("mekanism:teleporter", 1), ["CSC", "STS", "CXC"], {"X": "everlit:tech_core_ch4", "C": "#forge:circuits/basic", "T": "mekanism:teleportation_core", "S": "mekanism:steel_casing"}).id("everlit:home5_teleporter")
+  // home5_gaia_pylon：docs/ch5.md 第 2 节；homing.csv。上面一排两边加上工艺核心和符文火种
+  event.remove({ id: "botania:gaia_pylon" })
+  event.shaped(Item.of("botania:gaia_pylon", 1), ["XDK", "EPE", " D "], {"X": "everlit:tech_core_ch4", "K": "everlit:kindling_arcane_t4", "D": "botania:pixie_dust", "E": "#botania:elementium_ingots", "P": "botania:mana_pylon"}).id("everlit:home5_gaia_pylon")
+  // home5_ensouled_chassis：docs/ch5.md 第 2 节；homing.csv。中间的石英挪到下边，中间放工艺核心
+  event.remove({ id: "enderio:ensouled_chassis" })
+  event.shaped(Item.of("enderio:ensouled_chassis", 1), ["CIC", "IXI", "CQC"], {"X": "everlit:tech_core_ch4", "C": "enderio:soul_chain", "I": "#forge:ingots/soularium", "Q": "#forge:gems/quartz"}).id("everlit:home5_ensouled_chassis")
 })

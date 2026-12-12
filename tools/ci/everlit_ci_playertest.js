@@ -44,7 +44,7 @@ function everlitPlayertestRun(server, player) {
   })
 
   everlitPlayertestGroup('每一道维度门槛', function () { everlitPlayertestGates(player) })
-  for (var n = 1; n <= 4; n++) {
+  for (var n = 1; n <= 5; n++) {
     if (EVERLIT_PLAYERTEST_PARTS[n]) {
       everlitPlayertestLightGroup(server, player, n)
     }
@@ -82,7 +82,8 @@ var EVERLIT_PLAYERTEST_PARTS = {
   1: { casing: 'everlit:beacon_casing_t1', lens: 'everlit:beacon_lens_t1', brazier: 'everlit:beacon_brazier', coil: null, wick: 'everlit:wick_l1' },
   2: { casing: 'everlit:beacon_casing_t1', lens: 'everlit:beacon_lens_t2', brazier: 'everlit:beacon_brazier_t2', coil: 'everlit:beacon_coil_t2', wick: 'everlit:wick_l2' },
   3: { casing: 'everlit:beacon_casing_t1', lens: 'everlit:beacon_lens_t3', brazier: 'everlit:beacon_brazier_t3', coil: 'everlit:beacon_coil_t3', wick: 'everlit:wick_l3' },
-  4: { casing: 'everlit:beacon_casing_t2', lens: 'everlit:beacon_lens_t4', brazier: 'everlit:beacon_brazier_t4', coil: 'everlit:beacon_coil_t4', wick: 'everlit:wick_l4' }
+  4: { casing: 'everlit:beacon_casing_t2', lens: 'everlit:beacon_lens_t4', brazier: 'everlit:beacon_brazier_t4', coil: 'everlit:beacon_coil_t4', wick: 'everlit:wick_l4' },
+  5: { casing: 'everlit:beacon_casing_t2', lens: 'everlit:beacon_lens_t5', brazier: 'everlit:beacon_brazier_t5', coil: 'everlit:beacon_coil_t5', wick: 'everlit:wick_l5' }
 }
 
 // 搭一座 n 级灯塔，让真玩家拿着对应的灯芯右键核心座，看登记、进度和增益。
