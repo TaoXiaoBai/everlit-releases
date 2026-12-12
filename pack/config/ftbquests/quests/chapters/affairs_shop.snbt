@@ -1,0 +1,823 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "affairs_shop"
+	group: "7660FC59354EE71A"
+	icon: "minecraft:emerald"
+	id: "60D6FB5019562A4B"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["1D8DED735D6CDA4D"]
+			description: [
+				"{everlit.quest.shop_intro.text0}"
+				""
+				"{everlit.quest.shop_intro.text2}"
+				""
+				"{everlit.quest.shop_intro.text4}"
+			]
+			icon: "everlit:guild_coin"
+			id: "7AC4141C0F6E6CA3"
+			optional: true
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "668D8D223B861663"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.shop_intro.title}"
+			x: 0.0d
+			y: 2.25d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"095663093F98233E"
+			]
+			description: ["{everlit.quest.shop_ender_pearl.text0}"]
+			icon: "minecraft:ender_pearl"
+			id: "75D5FB7E180A5ABE"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "4EEBF9E2B9DA856A"
+					item: "minecraft:ender_pearl"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 4L
+					id: "0988D51ECFC742FD"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_ender_pearl.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"095663093F98233E"
+			]
+			description: ["{everlit.quest.shop_name_tag.text0}"]
+			icon: "minecraft:name_tag"
+			id: "03D1716657B32CE2"
+			optional: true
+			rewards: [
+				{
+					id: "3A5679BDF77C1F3B"
+					item: "minecraft:name_tag"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 4L
+					id: "20342A3A2FD85928"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_name_tag.title}"
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"095663093F98233E"
+			]
+			description: ["{everlit.quest.shop_saddle.text0}"]
+			icon: "minecraft:saddle"
+			id: "610CEC2720D8EA4C"
+			optional: true
+			rewards: [
+				{
+					id: "2B49A37593FDC032"
+					item: "minecraft:saddle"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 4L
+					id: "76F0114C84F05D3F"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_saddle.title}"
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"095663093F98233E"
+			]
+			description: ["{everlit.quest.shop_experience_bottle.text0}"]
+			icon: "minecraft:experience_bottle"
+			id: "604A1E090301BE35"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "621F0913EFDCDCCD"
+					item: "minecraft:experience_bottle"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 6L
+					id: "14BFB6B2C5E08B2B"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_experience_bottle.title}"
+			x: 6.5d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"095663093F98233E"
+			]
+			description: ["{everlit.quest.shop_return_scroll.text0}"]
+			icon: "waystones:return_scroll"
+			id: "107EC1386C262B50"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "527BAEEAAB9755F1"
+					item: "waystones:return_scroll"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 4L
+					id: "0A1302C643C34647"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_return_scroll.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"095663093F98233E"
+			]
+			description: ["{everlit.quest.shop_lantern.text0}"]
+			icon: "minecraft:lantern"
+			id: "3A8E4220375F8166"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "2E26AEF05188137F"
+					item: "minecraft:lantern"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 2L
+					id: "717227EF9E0A37B4"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_lantern.title}"
+			x: 9.5d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"095663093F98233E"
+			]
+			description: ["{everlit.quest.shop_flag_white.text0}"]
+			icon: "supplementaries:flag_white"
+			id: "2C6F0E43752AB5A2"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "53AD179B38BF019B"
+					item: "supplementaries:flag_white"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 2L
+					id: "08BE3F5BB26997FC"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_flag_white.title}"
+			x: 11.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"095663093F98233E"
+			]
+			description: ["{everlit.quest.shop_globe.text0}"]
+			icon: "supplementaries:globe"
+			id: "7C8A5109F1FFC965"
+			optional: true
+			rewards: [
+				{
+					id: "4A91CE41F285EC4F"
+					item: "supplementaries:globe"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "30660F08FB6D9FA3"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_globe.title}"
+			x: 12.5d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"095663093F98233E"
+			]
+			description: ["{everlit.quest.shop_clock_block.text0}"]
+			icon: "supplementaries:clock_block"
+			id: "5699437E224E15E8"
+			optional: true
+			rewards: [
+				{
+					id: "27837180651D2435"
+					item: "supplementaries:clock_block"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 6L
+					id: "52BE3B2E8150C425"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_clock_block.title}"
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"42A02738B7A4E4CA"
+			]
+			description: ["{everlit.quest.shop_golden_apple.text0}"]
+			icon: "minecraft:golden_apple"
+			id: "1ACD5656669C9DE1"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "01632C9E7850CB65"
+					item: "minecraft:golden_apple"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "62EEA66D6A30FE15"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_golden_apple.title}"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"42A02738B7A4E4CA"
+			]
+			description: ["{everlit.quest.shop_warp_stone.text0}"]
+			icon: "waystones:warp_stone"
+			id: "76708500F21CCA44"
+			optional: true
+			rewards: [
+				{
+					id: "39A12785555B7FA5"
+					item: "waystones:warp_stone"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "3C67E6C6BA77CC41"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_warp_stone.title}"
+			x: 3.5d
+			y: 1.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"42A02738B7A4E4CA"
+			]
+			description: ["{everlit.quest.shop_magnet_upgrade.text0}"]
+			icon: "sophisticatedbackpacks:magnet_upgrade"
+			id: "321041A359620055"
+			optional: true
+			rewards: [
+				{
+					id: "79C8AB9DCD3A3EBF"
+					item: "sophisticatedbackpacks:magnet_upgrade"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "39681B946D4DD612"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_magnet_upgrade.title}"
+			x: 5.0d
+			y: 1.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"42A02738B7A4E4CA"
+			]
+			description: ["{everlit.quest.shop_stack_upgrade_tier_1.text0}"]
+			icon: "sophisticatedbackpacks:stack_upgrade_tier_1"
+			id: "306178C20D4B9A3C"
+			optional: true
+			rewards: [
+				{
+					id: "173A01AA0E3B687C"
+					item: "sophisticatedbackpacks:stack_upgrade_tier_1"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "0C56AC2FC54B7AF0"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_stack_upgrade_tier_1.title}"
+			x: 6.5d
+			y: 1.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"42A02738B7A4E4CA"
+			]
+			description: ["{everlit.quest.shop_music_disc_pigstep.text0}"]
+			icon: "minecraft:music_disc_pigstep"
+			id: "0DCC513373E0DBF9"
+			optional: true
+			rewards: [
+				{
+					id: "495E3A1BB9FB29B6"
+					item: "minecraft:music_disc_pigstep"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "2162BAA9129A0D10"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_music_disc_pigstep.title}"
+			x: 8.0d
+			y: 1.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"42A02738B7A4E4CA"
+			]
+			description: ["{everlit.quest.shop_sea_lantern.text0}"]
+			icon: "minecraft:sea_lantern"
+			id: "46796B7B230CF03A"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "575EC54D2CAAF9AF"
+					item: "minecraft:sea_lantern"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "774FB0A6FDD6B5AE"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_sea_lantern.title}"
+			x: 9.5d
+			y: 1.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"42A02738B7A4E4CA"
+			]
+			description: ["{everlit.quest.shop_statue.text0}"]
+			icon: "supplementaries:statue"
+			id: "785ACC18FD1878DD"
+			optional: true
+			rewards: [
+				{
+					id: "7C8996596B7F2BBC"
+					item: "supplementaries:statue"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "5273D991B5AC6F21"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_statue.title}"
+			x: 11.0d
+			y: 1.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"75D6B57102F233CA"
+			]
+			description: ["{everlit.quest.shop_totem_of_undying.text0}"]
+			icon: "minecraft:totem_of_undying"
+			id: "314A7387949D5ECC"
+			optional: true
+			rewards: [
+				{
+					id: "6444F06ABBA23188"
+					item: "minecraft:totem_of_undying"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 48L
+					id: "49BE1A5F59FCB287"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_totem_of_undying.title}"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"75D6B57102F233CA"
+			]
+			description: ["{everlit.quest.shop_trident.text0}"]
+			icon: "minecraft:trident"
+			id: "19A429377F22F38B"
+			optional: true
+			rewards: [
+				{
+					id: "4154D440B68A6442"
+					item: "minecraft:trident"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 48L
+					id: "55250E9984851208"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_trident.title}"
+			x: 3.5d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"75D6B57102F233CA"
+			]
+			description: ["{everlit.quest.shop_heart_of_the_sea.text0}"]
+			icon: "minecraft:heart_of_the_sea"
+			id: "06C334A5B239EF1A"
+			optional: true
+			rewards: [
+				{
+					id: "7A91EF90DE437A59"
+					item: "minecraft:heart_of_the_sea"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 48L
+					id: "6BF7321F986DB88A"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_heart_of_the_sea.title}"
+			x: 5.0d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"75D6B57102F233CA"
+			]
+			description: ["{everlit.quest.shop_shulker_shell.text0}"]
+			icon: "minecraft:shulker_shell"
+			id: "41EF7A2286AB674C"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "535468843506753C"
+					item: "minecraft:shulker_shell"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 48L
+					id: "718B697E4EE6C513"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_shulker_shell.title}"
+			x: 6.5d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"75D6B57102F233CA"
+			]
+			description: ["{everlit.quest.shop_music_disc_otherside.text0}"]
+			icon: "minecraft:music_disc_otherside"
+			id: "10489CD74C7D4BA2"
+			optional: true
+			rewards: [
+				{
+					id: "65AE32AF46D693F9"
+					item: "minecraft:music_disc_otherside"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "4824560AFD4A281C"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_music_disc_otherside.title}"
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"75D6B57102F233CA"
+			]
+			description: ["{everlit.quest.shop_sponge.text0}"]
+			icon: "minecraft:sponge"
+			id: "6BEEDAAA3576B572"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "2E86D90E7D9B58AA"
+					item: "minecraft:sponge"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "6ECCB81C2388912E"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_sponge.title}"
+			x: 9.5d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"7DEE47B11D837029"
+			]
+			description: ["{everlit.quest.shop_elytra.text0}"]
+			icon: "minecraft:elytra"
+			id: "2627C26D11CB1FEA"
+			optional: true
+			rewards: [
+				{
+					id: "11AD5B395ADE5968"
+					item: "minecraft:elytra"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 160L
+					id: "0278766DC065C7C7"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_elytra.title}"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"7DEE47B11D837029"
+			]
+			description: ["{everlit.quest.shop_enchanted_golden_apple.text0}"]
+			icon: "minecraft:enchanted_golden_apple"
+			id: "1E53684A3213A490"
+			optional: true
+			rewards: [
+				{
+					id: "7072385E6AD22FEB"
+					item: "minecraft:enchanted_golden_apple"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 96L
+					id: "19811815E4F78B80"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_enchanted_golden_apple.title}"
+			x: 3.5d
+			y: 4.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"7DEE47B11D837029"
+			]
+			description: ["{everlit.quest.shop_netherite_scrap.text0}"]
+			icon: "minecraft:netherite_scrap"
+			id: "6900F0C31E0D0194"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "7D9A1C476A4DE454"
+					item: "minecraft:netherite_scrap"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 96L
+					id: "0D5158DAAE638E6F"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_netherite_scrap.title}"
+			x: 5.0d
+			y: 4.5d
+		}
+	]
+	subtitle: ["{everlit.chapter.shop.sub0}"]
+	title: "{everlit.chapter.shop.title}"
+}

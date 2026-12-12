@@ -58,6 +58,7 @@ StartupEvents.registry('item', function (event) {
   event.create('everlit:beacon_shard_ch4')
   event.create('everlit:tech_core_ch4')
   event.create('everlit:wick_l4')
+  event.create('everlit:guild_coin')
 })
 
 StartupEvents.registry('block', function (event) {

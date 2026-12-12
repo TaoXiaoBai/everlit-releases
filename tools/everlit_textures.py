@@ -455,6 +455,27 @@ def draw_beacon_core(row):
     return canvas
 
 
+# ---------- 声望币 ----------
+
+def draw_coin(row):
+    canvas = Canvas()
+    base = rgb(row["color"])
+    ink, dark, mid, light, high = tones(base)
+    for y in range(N):
+        for x in range(N):
+            d = math.hypot(x - 7.5, y - 7.5)
+            if d <= 5.6:
+                if d > 4.2:
+                    canvas.set(x, y, light if x + y < 13 else (mid if x + y < 18 else dark))
+                else:
+                    canvas.set(x, y, high if x + y < 11 else (light if x + y < 15 else mid))
+    # 币面上一朵小火苗
+    for x, y in ((8, 4), (7, 5), (8, 5), (7, 6), (8, 6), (9, 6), (6, 7), (7, 7), (8, 7), (9, 7), (6, 8), (7, 8), (8, 8), (9, 8), (7, 9), (8, 9)):
+        canvas.set(x, y, (196, 84, 28) if (x, y) not in ((7, 7), (8, 7), (8, 8), (7, 8)) else (255, 214, 96))
+    canvas.outline(INK)
+    return canvas
+
+
 # ---------- 分派 ----------
 
 def number_at_end(text, default=1):
@@ -477,6 +498,8 @@ def draw(row):
         return draw_shard(row, tier)
     if item_id.startswith("tech_core_"):
         return draw_core(row, tier)
+    if item_id == "guild_coin":
+        return draw_coin(row)
     if item_id.startswith("wick_"):
         return draw_wick(row, tier)
     if item_id.startswith("beacon_casing"):

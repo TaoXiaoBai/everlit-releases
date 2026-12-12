@@ -1,0 +1,807 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "affairs_board"
+	group: "7660FC59354EE71A"
+	icon: "everlit:guild_coin"
+	id: "7D4E71E1830354B0"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["095663093F98233E"]
+			description: [
+				"{everlit.quest.board_intro.text0}"
+				""
+				"{everlit.quest.board_intro.text2}"
+				"{everlit.quest.board_intro.text3}"
+				""
+				"{everlit.quest.board_intro.text5}"
+			]
+			icon: "everlit:guild_coin"
+			id: "1D8DED735D6CDA4D"
+			optional: true
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "4204831A9D2AFBDA"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.board_intro.title}"
+			x: 0.0d
+			y: 3.75d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"5566E741678C492E"
+			]
+			description: ["{everlit.quest.board_artisan_t1.text0}"]
+			icon: "everlit:kindling_artisan_t1"
+			id: "7113BF49EB9B40E1"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "7CB7688096A90DF2"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "043B101E4AE5D50C"
+					item: "everlit:kindling_artisan_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_artisan_t1.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"395841473F1F8C4A"
+			]
+			description: ["{everlit.quest.board_artisan_t2.text0}"]
+			icon: "everlit:kindling_artisan_t2"
+			id: "2443F51A533C9EC3"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "03334B6CCC344376"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "4EDA36EBE0433F15"
+					item: "everlit:kindling_artisan_t2"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_artisan_t2.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"2A2CFCD6E4B06D5E"
+			]
+			description: ["{everlit.quest.board_artisan_t3.text0}"]
+			icon: "everlit:kindling_artisan_t3"
+			id: "26F27DBFDF02F983"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "625C60FC52C701F8"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "352B17CAB1444050"
+					item: "everlit:kindling_artisan_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_artisan_t3.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"15C350C34084740C"
+			]
+			description: ["{everlit.quest.board_artisan_t4.text0}"]
+			icon: "everlit:kindling_artisan_t4"
+			id: "629B02CF26ECCE6A"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "319E22DA3337B17F"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "375F3C5D3C7BA9E0"
+					item: "everlit:kindling_artisan_t4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_artisan_t4.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"1656475D23019BE4"
+			]
+			description: ["{everlit.quest.board_nexus_t1.text0}"]
+			icon: "everlit:kindling_nexus_t1"
+			id: "7EDD14B6596EBFF8"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "38B18EA1C537B7CA"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "61D45F910E9FF141"
+					item: "everlit:kindling_nexus_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_nexus_t1.title}"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"6725044EA5965F8E"
+			]
+			description: ["{everlit.quest.board_nexus_t2.text0}"]
+			icon: "everlit:kindling_nexus_t2"
+			id: "5BC7A372D0B579E5"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "3C012315CD476D78"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "506786C9B9E2251A"
+					item: "everlit:kindling_nexus_t2"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_nexus_t2.title}"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"1AEE099B3C822747"
+			]
+			description: ["{everlit.quest.board_nexus_t3.text0}"]
+			icon: "everlit:kindling_nexus_t3"
+			id: "51555A8AF6594D3E"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "437E8A7DC6D2A660"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "7995F8E36C084AEC"
+					item: "everlit:kindling_nexus_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_nexus_t3.title}"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"19363D7C67BB0D8D"
+			]
+			description: ["{everlit.quest.board_nexus_t4.text0}"]
+			icon: "everlit:kindling_nexus_t4"
+			id: "29277A0719AE3971"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "09764A2FEBC01F1C"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "2DA11854FE4AB709"
+					item: "everlit:kindling_nexus_t4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_nexus_t4.title}"
+			x: 8.0d
+			y: 1.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"3B945C6277A70182"
+			]
+			description: ["{everlit.quest.board_arcane_t1.text0}"]
+			icon: "everlit:kindling_arcane_t1"
+			id: "0EE82364CD1E506C"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "1D6EFB8B2CAA4977"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "762D5C109168D4E2"
+					item: "everlit:kindling_arcane_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_arcane_t1.title}"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"04525C730756C8A0"
+			]
+			description: ["{everlit.quest.board_arcane_t2.text0}"]
+			icon: "everlit:kindling_arcane_t2"
+			id: "6F35CC6CA3FEC4C3"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "169D81D5C244EA07"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "12354990AF5272A2"
+					item: "everlit:kindling_arcane_t2"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_arcane_t2.title}"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"3C29DDE417040FAA"
+			]
+			description: ["{everlit.quest.board_arcane_t3.text0}"]
+			icon: "everlit:kindling_arcane_t3"
+			id: "57FF76ADB9B0F479"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "01805B693E236263"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "5E48532667C1ABB8"
+					item: "everlit:kindling_arcane_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_arcane_t3.title}"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"7B2F8A208239B48D"
+			]
+			description: ["{everlit.quest.board_arcane_t4.text0}"]
+			icon: "everlit:kindling_arcane_t4"
+			id: "29FA77E8A49996A2"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "42FC67C52726CF14"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "568FD77E9241C370"
+					item: "everlit:kindling_arcane_t4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_arcane_t4.title}"
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"2BF7C21C8F620F86"
+			]
+			description: ["{everlit.quest.board_expedition_t1.text0}"]
+			icon: "everlit:kindling_expedition_t1"
+			id: "4DEF6834778242B4"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "671FAE77559730EE"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "08460F098E535CD3"
+					item: "everlit:kindling_expedition_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_expedition_t1.title}"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"56BC97677A2FE938"
+			]
+			description: ["{everlit.quest.board_expedition_t2.text0}"]
+			icon: "everlit:kindling_expedition_t2"
+			id: "77710A6B63FDF4C1"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "4320C792B7858335"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "35918C3F348C30FE"
+					item: "everlit:kindling_expedition_t2"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_expedition_t2.title}"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"1B1118834ABDADD5"
+			]
+			description: ["{everlit.quest.board_expedition_t3.text0}"]
+			icon: "everlit:kindling_expedition_t3"
+			id: "6735D858888EB3EC"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "71CD41A58445F046"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "3D817C4AB248BA9A"
+					item: "everlit:kindling_expedition_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_expedition_t3.title}"
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"2B906F910FF333FA"
+			]
+			description: ["{everlit.quest.board_expedition_t4.text0}"]
+			icon: "everlit:kindling_expedition_t4"
+			id: "2FE572822B3ECBF8"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "2F4DD4A39A4DBB60"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "7000426B37598E09"
+					item: "everlit:kindling_expedition_t4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_expedition_t4.title}"
+			x: 8.0d
+			y: 4.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"20D4680DFA7BA7F5"
+			]
+			description: ["{everlit.quest.board_harvest_t1.text0}"]
+			icon: "everlit:kindling_harvest_t1"
+			id: "0C461555C41A725D"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "6F599F3BEEC5D75A"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "14686F1BEE87E2B0"
+					item: "everlit:kindling_harvest_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_harvest_t1.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"1CD41E492B3958CA"
+			]
+			description: ["{everlit.quest.board_harvest_t2.text0}"]
+			icon: "everlit:kindling_harvest_t2"
+			id: "69F4166B0FA2E99C"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "0B54386D23CB9B04"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "0D91BD4A0FC1D5B2"
+					item: "everlit:kindling_harvest_t2"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_harvest_t2.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"36F6A254FCF576E3"
+			]
+			description: ["{everlit.quest.board_harvest_t3.text0}"]
+			icon: "everlit:kindling_harvest_t3"
+			id: "108BFB797E059818"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "6F9C3E43F8376BB3"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "2B2FBDDBED91841D"
+					item: "everlit:kindling_harvest_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_harvest_t3.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"1794625B42F06D02"
+			]
+			description: ["{everlit.quest.board_harvest_t4.text0}"]
+			icon: "everlit:kindling_harvest_t4"
+			id: "15DAC7B18B0A8E75"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "2D099C37A25AEB5B"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "19AA67888531F724"
+					item: "everlit:kindling_harvest_t4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_harvest_t4.title}"
+			x: 8.0d
+			y: 6.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"657666AF7F38708F"
+			]
+			description: ["{everlit.quest.board_builder_t1.text0}"]
+			icon: "everlit:kindling_builder_t1"
+			id: "30165A7972AA66D2"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "71CD20042C4BCBA5"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "2EC42D6666ABBE84"
+					item: "everlit:kindling_builder_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_builder_t1.title}"
+			x: 2.0d
+			y: 7.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"10720C0113DB19B2"
+			]
+			description: ["{everlit.quest.board_builder_t2.text0}"]
+			icon: "everlit:kindling_builder_t2"
+			id: "6E77704E8D459860"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "041D8D3C5EFD0412"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "4635D101DCDB7EFC"
+					item: "everlit:kindling_builder_t2"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_builder_t2.title}"
+			x: 4.0d
+			y: 7.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"733048C634C2A641"
+			]
+			description: ["{everlit.quest.board_builder_t3.text0}"]
+			icon: "everlit:kindling_builder_t3"
+			id: "17D92C08F020DBDF"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "28DF33697EDBF03E"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "3D5726324514A9AF"
+					item: "everlit:kindling_builder_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_builder_t3.title}"
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"40BBCED8258C50FC"
+			]
+			description: ["{everlit.quest.board_builder_t4.text0}"]
+			icon: "everlit:kindling_builder_t4"
+			id: "3635AED8C9030438"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "5A66A950330A70E5"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "421898703F0C087F"
+					item: "everlit:kindling_builder_t4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_builder_t4.title}"
+			x: 8.0d
+			y: 7.5d
+		}
+	]
+	subtitle: ["{everlit.chapter.board.sub0}"]
+	title: "{everlit.chapter.board.title}"
+}

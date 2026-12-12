@@ -12,6 +12,10 @@
   {
    "key": "guild",
    "title": "行会"
+  },
+  {
+   "key": "affairs",
+   "title": "行会事务"
   }
  ],
  "chapters": [
@@ -8882,6 +8886,1555 @@
      "icon": "everlit:beacon_core",
      "shape": "hexagon",
      "size": 2.0
+    }
+   ]
+  },
+  {
+   "key": "board",
+   "file": "affairs_board",
+   "title": "委托板",
+   "icon": "everlit:guild_coin",
+   "group": "affairs",
+   "subtitle": [
+    "交火种，换声望币（可选，可以反复做）"
+   ],
+   "quests": [
+    {
+     "key": "board_intro",
+     "title": "委托板",
+     "pos": [
+      0,
+      3.75
+     ],
+     "deps": [
+      "ch1_light"
+     ],
+     "text": [
+      "行会一直在收火种，多少都要。",
+      "",
+      "每张委托要八个火种，交了就给行会声望币。阶数越高给得越多：一阶两枚，二阶四枚，三阶八枚，四阶十六枚。",
+      "委托可以反复接。生活行会的灶台火种和窑炉火种也收，价钱一样。",
+      "",
+      "声望币拿去行会商店换东西。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:guild_coin",
+     "shape": "hexagon",
+     "size": 1.5,
+     "optional": true
+    },
+    {
+     "key": "board_artisan_t1",
+     "title": "工匠会：一阶委托",
+     "pos": [
+      2,
+      0.0
+     ],
+     "deps": [
+      "board_intro",
+      "artisan_kindling"
+     ],
+     "text": [
+      "交八个一阶锅炉火种，换两枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_artisan_t1",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 2
+      }
+     ],
+     "icon": "everlit:kindling_artisan_t1",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_artisan_t2",
+     "title": "工匠会：二阶委托",
+     "pos": [
+      4,
+      0.0
+     ],
+     "deps": [
+      "board_intro",
+      "artisan2_kindling"
+     ],
+     "text": [
+      "交八个二阶锅炉火种，换四枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_artisan_t2",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 4
+      }
+     ],
+     "icon": "everlit:kindling_artisan_t2",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_artisan_t3",
+     "title": "工匠会：三阶委托",
+     "pos": [
+      6,
+      0.0
+     ],
+     "deps": [
+      "board_intro",
+      "artisan3_kindling"
+     ],
+     "text": [
+      "交八个三阶锅炉火种，换八枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_artisan_t3",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "everlit:kindling_artisan_t3",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_artisan_t4",
+     "title": "工匠会：四阶委托",
+     "pos": [
+      8,
+      0.0
+     ],
+     "deps": [
+      "board_intro",
+      "artisan4_kindling"
+     ],
+     "text": [
+      "交八个四阶锅炉火种，换十六枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_artisan_t4",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "everlit:kindling_artisan_t4",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_nexus_t1",
+     "title": "枢机会：一阶委托",
+     "pos": [
+      2,
+      1.5
+     ],
+     "deps": [
+      "board_intro",
+      "nexus_kindling"
+     ],
+     "text": [
+      "交八个一阶电弧火种，换两枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_nexus_t1",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 2
+      }
+     ],
+     "icon": "everlit:kindling_nexus_t1",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_nexus_t2",
+     "title": "枢机会：二阶委托",
+     "pos": [
+      4,
+      1.5
+     ],
+     "deps": [
+      "board_intro",
+      "nexus2_kindling"
+     ],
+     "text": [
+      "交八个二阶电弧火种，换四枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_nexus_t2",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 4
+      }
+     ],
+     "icon": "everlit:kindling_nexus_t2",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_nexus_t3",
+     "title": "枢机会：三阶委托",
+     "pos": [
+      6,
+      1.5
+     ],
+     "deps": [
+      "board_intro",
+      "nexus3_kindling"
+     ],
+     "text": [
+      "交八个三阶电弧火种，换八枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_nexus_t3",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "everlit:kindling_nexus_t3",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_nexus_t4",
+     "title": "枢机会：四阶委托",
+     "pos": [
+      8,
+      1.5
+     ],
+     "deps": [
+      "board_intro",
+      "nexus4_kindling"
+     ],
+     "text": [
+      "交八个四阶电弧火种，换十六枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_nexus_t4",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "everlit:kindling_nexus_t4",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_arcane_t1",
+     "title": "秘法会：一阶委托",
+     "pos": [
+      2,
+      3.0
+     ],
+     "deps": [
+      "board_intro",
+      "arcane_kindling"
+     ],
+     "text": [
+      "交八个一阶符文火种，换两枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_arcane_t1",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 2
+      }
+     ],
+     "icon": "everlit:kindling_arcane_t1",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_arcane_t2",
+     "title": "秘法会：二阶委托",
+     "pos": [
+      4,
+      3.0
+     ],
+     "deps": [
+      "board_intro",
+      "arcane2_kindling"
+     ],
+     "text": [
+      "交八个二阶符文火种，换四枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_arcane_t2",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 4
+      }
+     ],
+     "icon": "everlit:kindling_arcane_t2",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_arcane_t3",
+     "title": "秘法会：三阶委托",
+     "pos": [
+      6,
+      3.0
+     ],
+     "deps": [
+      "board_intro",
+      "arcane3_kindling"
+     ],
+     "text": [
+      "交八个三阶符文火种，换八枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_arcane_t3",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "everlit:kindling_arcane_t3",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_arcane_t4",
+     "title": "秘法会：四阶委托",
+     "pos": [
+      8,
+      3.0
+     ],
+     "deps": [
+      "board_intro",
+      "arcane4_kindling"
+     ],
+     "text": [
+      "交八个四阶符文火种，换十六枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_arcane_t4",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "everlit:kindling_arcane_t4",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_expedition_t1",
+     "title": "远征会：一阶委托",
+     "pos": [
+      2,
+      4.5
+     ],
+     "deps": [
+      "board_intro",
+      "expedition_kindling"
+     ],
+     "text": [
+      "交八个一阶狩猎火种，换两枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_expedition_t1",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 2
+      }
+     ],
+     "icon": "everlit:kindling_expedition_t1",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_expedition_t2",
+     "title": "远征会：二阶委托",
+     "pos": [
+      4,
+      4.5
+     ],
+     "deps": [
+      "board_intro",
+      "expedition2_kindling"
+     ],
+     "text": [
+      "交八个二阶狩猎火种，换四枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_expedition_t2",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 4
+      }
+     ],
+     "icon": "everlit:kindling_expedition_t2",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_expedition_t3",
+     "title": "远征会：三阶委托",
+     "pos": [
+      6,
+      4.5
+     ],
+     "deps": [
+      "board_intro",
+      "expedition3_kindling"
+     ],
+     "text": [
+      "交八个三阶狩猎火种，换八枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_expedition_t3",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "everlit:kindling_expedition_t3",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_expedition_t4",
+     "title": "远征会：四阶委托",
+     "pos": [
+      8,
+      4.5
+     ],
+     "deps": [
+      "board_intro",
+      "expedition4_kindling"
+     ],
+     "text": [
+      "交八个四阶狩猎火种，换十六枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_expedition_t4",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "everlit:kindling_expedition_t4",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_harvest_t1",
+     "title": "丰饶会：一阶委托",
+     "pos": [
+      2,
+      6.0
+     ],
+     "deps": [
+      "board_intro",
+      "harvest_kindling"
+     ],
+     "text": [
+      "交八个一阶灶台火种，换两枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_harvest_t1",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 2
+      }
+     ],
+     "icon": "everlit:kindling_harvest_t1",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_harvest_t2",
+     "title": "丰饶会：二阶委托",
+     "pos": [
+      4,
+      6.0
+     ],
+     "deps": [
+      "board_intro",
+      "harvest2_kindling"
+     ],
+     "text": [
+      "交八个二阶灶台火种，换四枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_harvest_t2",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 4
+      }
+     ],
+     "icon": "everlit:kindling_harvest_t2",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_harvest_t3",
+     "title": "丰饶会：三阶委托",
+     "pos": [
+      6,
+      6.0
+     ],
+     "deps": [
+      "board_intro",
+      "harvest3_kindling"
+     ],
+     "text": [
+      "交八个三阶灶台火种，换八枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_harvest_t3",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "everlit:kindling_harvest_t3",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_harvest_t4",
+     "title": "丰饶会：四阶委托",
+     "pos": [
+      8,
+      6.0
+     ],
+     "deps": [
+      "board_intro",
+      "harvest4_kindling"
+     ],
+     "text": [
+      "交八个四阶灶台火种，换十六枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_harvest_t4",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "everlit:kindling_harvest_t4",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_builder_t1",
+     "title": "营造会：一阶委托",
+     "pos": [
+      2,
+      7.5
+     ],
+     "deps": [
+      "board_intro",
+      "builder_kindling"
+     ],
+     "text": [
+      "交八个一阶窑炉火种，换两枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_builder_t1",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 2
+      }
+     ],
+     "icon": "everlit:kindling_builder_t1",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_builder_t2",
+     "title": "营造会：二阶委托",
+     "pos": [
+      4,
+      7.5
+     ],
+     "deps": [
+      "board_intro",
+      "builder2_kindling"
+     ],
+     "text": [
+      "交八个二阶窑炉火种，换四枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_builder_t2",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 4
+      }
+     ],
+     "icon": "everlit:kindling_builder_t2",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_builder_t3",
+     "title": "营造会：三阶委托",
+     "pos": [
+      6,
+      7.5
+     ],
+     "deps": [
+      "board_intro",
+      "builder3_kindling"
+     ],
+     "text": [
+      "交八个三阶窑炉火种，换八枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_builder_t3",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "everlit:kindling_builder_t3",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_builder_t4",
+     "title": "营造会：四阶委托",
+     "pos": [
+      8,
+      7.5
+     ],
+     "deps": [
+      "board_intro",
+      "builder4_kindling"
+     ],
+     "text": [
+      "交八个四阶窑炉火种，换十六枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_builder_t4",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "everlit:kindling_builder_t4",
+     "optional": true,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "key": "shop",
+   "file": "affairs_shop",
+   "title": "行会商店",
+   "icon": "minecraft:emerald",
+   "group": "affairs",
+   "subtitle": [
+    "用声望币换补给、升级和摆设（可选）"
+   ],
+   "quests": [
+    {
+     "key": "shop_intro",
+     "title": "行会商店",
+     "pos": [
+      0,
+      2.25
+     ],
+     "deps": [
+      "board_intro"
+     ],
+     "text": [
+      "行会商店只收声望币。卖的东西分四档，每点亮一级灯塔开一档。",
+      "",
+      "都是省事的和好看的东西：补给、背包升级、摆设、唱片，后面有几样难找的稀罕物。做主线要用的零件这里不卖。",
+      "",
+      "每样都可以反复买。价钱没有经过试玩校准，以后会调。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:guild_coin",
+     "shape": "hexagon",
+     "size": 1.5,
+     "optional": true
+    },
+    {
+     "key": "shop_ender_pearl",
+     "title": "末影珍珠",
+     "pos": [
+      2.0,
+      0.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch1_light"
+     ],
+     "text": [
+      "4 枚声望币换 4 个末影珍珠。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "item": "minecraft:ender_pearl",
+       "count": 4
+      }
+     ],
+     "icon": "minecraft:ender_pearl",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_name_tag",
+     "title": "命名牌",
+     "pos": [
+      3.5,
+      0.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch1_light"
+     ],
+     "text": [
+      "4 枚声望币换一个命名牌。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "item": "minecraft:name_tag",
+       "count": 1
+      }
+     ],
+     "icon": "minecraft:name_tag",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_saddle",
+     "title": "鞍",
+     "pos": [
+      5.0,
+      0.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch1_light"
+     ],
+     "text": [
+      "4 枚声望币换一个鞍。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "item": "minecraft:saddle",
+       "count": 1
+      }
+     ],
+     "icon": "minecraft:saddle",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_experience_bottle",
+     "title": "附魔之瓶",
+     "pos": [
+      6.5,
+      0.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch1_light"
+     ],
+     "text": [
+      "6 枚声望币换 16 个附魔之瓶。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 6
+      }
+     ],
+     "rewards": [
+      {
+       "item": "minecraft:experience_bottle",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:experience_bottle",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_return_scroll",
+     "title": "回程卷轴",
+     "pos": [
+      8.0,
+      0.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch1_light"
+     ],
+     "text": [
+      "4 枚声望币换 4 个回程卷轴。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "item": "waystones:return_scroll",
+       "count": 4
+      }
+     ],
+     "icon": "waystones:return_scroll",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_lantern",
+     "title": "灯笼",
+     "pos": [
+      9.5,
+      0.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch1_light"
+     ],
+     "text": [
+      "2 枚声望币换 16 个灯笼。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "minecraft:lantern",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:lantern",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_flag_white",
+     "title": "旗帜",
+     "pos": [
+      11.0,
+      0.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch1_light"
+     ],
+     "text": [
+      "2 枚声望币换 4 个旗帜。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "supplementaries:flag_white",
+       "count": 4
+      }
+     ],
+     "icon": "supplementaries:flag_white",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_globe",
+     "title": "地球仪",
+     "pos": [
+      12.5,
+      0.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch1_light"
+     ],
+     "text": [
+      "8 枚声望币换一个地球仪。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "supplementaries:globe",
+       "count": 1
+      }
+     ],
+     "icon": "supplementaries:globe",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_clock_block",
+     "title": "座钟",
+     "pos": [
+      14.0,
+      0.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch1_light"
+     ],
+     "text": [
+      "6 枚声望币换一个座钟。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 6
+      }
+     ],
+     "rewards": [
+      {
+       "item": "supplementaries:clock_block",
+       "count": 1
+      }
+     ],
+     "icon": "supplementaries:clock_block",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_golden_apple",
+     "title": "金苹果",
+     "pos": [
+      2.0,
+      1.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch2_light"
+     ],
+     "text": [
+      "8 枚声望币换 2 个金苹果。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "minecraft:golden_apple",
+       "count": 2
+      }
+     ],
+     "icon": "minecraft:golden_apple",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_warp_stone",
+     "title": "传送石",
+     "pos": [
+      3.5,
+      1.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch2_light"
+     ],
+     "text": [
+      "24 枚声望币换一个传送石。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "rewards": [
+      {
+       "item": "waystones:warp_stone",
+       "count": 1
+      }
+     ],
+     "icon": "waystones:warp_stone",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_magnet_upgrade",
+     "title": "背包磁铁升级",
+     "pos": [
+      5.0,
+      1.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch2_light"
+     ],
+     "text": [
+      "24 枚声望币换一个背包磁铁升级。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "rewards": [
+      {
+       "item": "sophisticatedbackpacks:magnet_upgrade",
+       "count": 1
+      }
+     ],
+     "icon": "sophisticatedbackpacks:magnet_upgrade",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_stack_upgrade_tier_1",
+     "title": "背包堆叠升级",
+     "pos": [
+      6.5,
+      1.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch2_light"
+     ],
+     "text": [
+      "24 枚声望币换一个背包堆叠升级。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "rewards": [
+      {
+       "item": "sophisticatedbackpacks:stack_upgrade_tier_1",
+       "count": 1
+      }
+     ],
+     "icon": "sophisticatedbackpacks:stack_upgrade_tier_1",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_music_disc_pigstep",
+     "title": "唱片 Pigstep",
+     "pos": [
+      8.0,
+      1.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch2_light"
+     ],
+     "text": [
+      "16 枚声望币换一个唱片 Pigstep。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "item": "minecraft:music_disc_pigstep",
+       "count": 1
+      }
+     ],
+     "icon": "minecraft:music_disc_pigstep",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_sea_lantern",
+     "title": "海晶灯",
+     "pos": [
+      9.5,
+      1.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch2_light"
+     ],
+     "text": [
+      "8 枚声望币换 16 个海晶灯。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "minecraft:sea_lantern",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:sea_lantern",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_statue",
+     "title": "雕像",
+     "pos": [
+      11.0,
+      1.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch2_light"
+     ],
+     "text": [
+      "8 枚声望币换一个雕像。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "supplementaries:statue",
+       "count": 1
+      }
+     ],
+     "icon": "supplementaries:statue",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_totem_of_undying",
+     "title": "不死图腾",
+     "pos": [
+      2.0,
+      3.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch3_light"
+     ],
+     "text": [
+      "48 枚声望币换一个不死图腾。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 48
+      }
+     ],
+     "rewards": [
+      {
+       "item": "minecraft:totem_of_undying",
+       "count": 1
+      }
+     ],
+     "icon": "minecraft:totem_of_undying",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_trident",
+     "title": "三叉戟",
+     "pos": [
+      3.5,
+      3.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch3_light"
+     ],
+     "text": [
+      "48 枚声望币换一个三叉戟。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 48
+      }
+     ],
+     "rewards": [
+      {
+       "item": "minecraft:trident",
+       "count": 1
+      }
+     ],
+     "icon": "minecraft:trident",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_heart_of_the_sea",
+     "title": "海洋之心",
+     "pos": [
+      5.0,
+      3.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch3_light"
+     ],
+     "text": [
+      "48 枚声望币换一个海洋之心。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 48
+      }
+     ],
+     "rewards": [
+      {
+       "item": "minecraft:heart_of_the_sea",
+       "count": 1
+      }
+     ],
+     "icon": "minecraft:heart_of_the_sea",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_shulker_shell",
+     "title": "潜影壳",
+     "pos": [
+      6.5,
+      3.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch3_light"
+     ],
+     "text": [
+      "48 枚声望币换 2 个潜影壳。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 48
+      }
+     ],
+     "rewards": [
+      {
+       "item": "minecraft:shulker_shell",
+       "count": 2
+      }
+     ],
+     "icon": "minecraft:shulker_shell",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_music_disc_otherside",
+     "title": "唱片 otherside",
+     "pos": [
+      8.0,
+      3.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch3_light"
+     ],
+     "text": [
+      "24 枚声望币换一个唱片 otherside。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "rewards": [
+      {
+       "item": "minecraft:music_disc_otherside",
+       "count": 1
+      }
+     ],
+     "icon": "minecraft:music_disc_otherside",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_sponge",
+     "title": "海绵",
+     "pos": [
+      9.5,
+      3.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch3_light"
+     ],
+     "text": [
+      "24 枚声望币换 4 个海绵。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "rewards": [
+      {
+       "item": "minecraft:sponge",
+       "count": 4
+      }
+     ],
+     "icon": "minecraft:sponge",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_elytra",
+     "title": "鞘翅",
+     "pos": [
+      2.0,
+      4.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch4_light"
+     ],
+     "text": [
+      "160 枚声望币换一个鞘翅。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 160
+      }
+     ],
+     "rewards": [
+      {
+       "item": "minecraft:elytra",
+       "count": 1
+      }
+     ],
+     "icon": "minecraft:elytra",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_enchanted_golden_apple",
+     "title": "附魔金苹果",
+     "pos": [
+      3.5,
+      4.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch4_light"
+     ],
+     "text": [
+      "96 枚声望币换一个附魔金苹果。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 96
+      }
+     ],
+     "rewards": [
+      {
+       "item": "minecraft:enchanted_golden_apple",
+       "count": 1
+      }
+     ],
+     "icon": "minecraft:enchanted_golden_apple",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_netherite_scrap",
+     "title": "下界合金碎片",
+     "pos": [
+      5.0,
+      4.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch4_light"
+     ],
+     "text": [
+      "96 枚声望币换 4 个下界合金碎片。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 96
+      }
+     ],
+     "rewards": [
+      {
+       "item": "minecraft:netherite_scrap",
+       "count": 4
+      }
+     ],
+     "icon": "minecraft:netherite_scrap",
+     "optional": true,
+     "repeatable": true
     }
    ]
   }

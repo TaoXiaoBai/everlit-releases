@@ -276,6 +276,31 @@ function everlitPlayertestQuestbook(server, player) {
     server.runCommandSilent('clear ' + player.username + ' ' + shard)
     note(label + '重置后“点灯”回到未完成', !data.isCompleted(quest), '')
   }
+  // 委托板和行会商店各抽一个：用指令标成完成，领奖，看背包里是不是多了该给的东西。
+  // 这样测的是“奖励接对了”；“交上去的东西被收走”这一步指令会跳过，没有测到。
+  var trades = [['board_artisan_t1', 'everlit:guild_coin', 2], ['shop_ender_pearl', 'minecraft:ender_pearl', 4]]
+  for (var ti = 0; ti < trades.length; ti++) {
+    var tradeRaw = expected.get('ids').get(trades[ti][0])
+    if (tradeRaw == null) {
+      continue
+    }
+    var tradeId = everlitPlayertestStr(tradeRaw)
+    var trade = byCode[tradeId]
+    if (trade == null) {
+      note(trades[ti][0] + '：找到任务', false, '没有编号 ' + tradeId)
+      continue
+    }
+    var before = everlitPlayertestCount(player, trades[ti][1])
+    server.runCommandSilent('ftbquests change_progress ' + player.username + ' complete ' + tradeId)
+    var tradeRewards = trade.getRewards().toArray()
+    for (var tr = 0; tr < tradeRewards.length; tr++) {
+      data.claimReward(player, tradeRewards[tr], false)
+    }
+    var after = everlitPlayertestCount(player, trades[ti][1])
+    note(trades[ti][0] + '：完成并领奖后多了 ' + trades[ti][2] + ' 个 ' + trades[ti][1], after == before + trades[ti][2], before + ' -> ' + after)
+    server.runCommandSilent('ftbquests change_progress ' + player.username + ' reset ' + tradeId)
+    server.runCommandSilent('clear ' + player.username + ' ' + trades[ti][1])
+  }
   return records
 }
 
