@@ -211,9 +211,9 @@ ServerEvents.recipes(function (event) {
   event.shaped(Item.of("botania:terra_plate", 1), ["XLK", "0M1", "283"], {"X": "everlit:tech_core_ch3", "K": "everlit:kindling_arcane_t3", "L": "minecraft:lapis_block", "0": "botania:rune_water", "1": "botania:rune_fire", "2": "botania:rune_earth", "3": "botania:rune_air", "8": "botania:rune_mana", "M": "#botania:manasteel_blocks"}).id("everlit:home_terra_plate")
   // kindling_artisan_t5：docs/ch5.md 第 3 节，工匠会。压力室，4.5 巴；泰拉钢锭来自秘法会，爆裂紫颂果来自远征会
   event.custom({"type": "pneumaticcraft:pressure_chamber", "inputs": [{"type": "pneumaticcraft:stacked_item", "count": 2, "item": "pneumaticcraft:printed_circuit_board"}, {"item": "create:precision_mechanism"}, {"item": "botania:terrasteel_ingot"}, {"item": "minecraft:popped_chorus_fruit"}], "pressure": 4.5, "results": [{"item": "everlit:kindling_artisan_t5", "count": 16}]}).id("everlit:kindling_artisan_t5")
-  // kindling_nexus_t5：docs/ch5.md 第 3 节，枢机会。EV 组装机，耗电 1920；Printed Circuit Board 来自工匠会，爆裂紫颂果来自远征会
+  // kindling_nexus_t5：docs/ch5.md 第 3 节，枢机会。EV 组装机，耗电 1920；Finished PCB 来自工匠会，爆裂紫颂果来自远征会
   event.recipes.gtceu.assembler("everlit:kindling_nexus_t5").itemInputs("gtceu:micro_processor_computer", "mekanism:elite_control_circuit", "2x gtceu:titanium_plate", "pneumaticcraft:printed_circuit_board", "minecraft:popped_chorus_fruit").itemOutputs("16x everlit:kindling_nexus_t5").duration(400).EUt(1920)
-  // kindling_blank_arcane_t5：docs/ch5.md 第 3 节，秘法会。强化合金来自枢机会，Printed Circuit Board 来自工匠会
+  // kindling_blank_arcane_t5：docs/ch5.md 第 3 节，秘法会。强化合金来自枢机会，Finished PCB 来自工匠会
   event.shapeless(Item.of("everlit:kindling_blank_arcane_t5", 16), ["bloodmagic:demonslate", "botania:terrasteel_ingot", "mekanism:alloy_reinforced", "pneumaticcraft:printed_circuit_board"]).id("everlit:kindling_blank_arcane_t5")
   // kindling_arcane_t5：docs/ch5.md 第 3 节，秘法会。四级血之祭坛，每个耗 4000 LP
   event.custom({"type": "bloodmagic:altar", "altarSyphon": 4000, "consumptionRate": 40, "drainRate": 20, "input": {"item": "everlit:kindling_blank_arcane_t5"}, "output": {"item": "everlit:kindling_arcane_t5"}, "upgradeLevel": 3}).id("everlit:kindling_arcane_t5")

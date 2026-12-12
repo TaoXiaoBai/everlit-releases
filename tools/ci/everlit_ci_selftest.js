@@ -629,13 +629,14 @@ function everlitSelftestBeaconLevel(server, n) {
   everlitSelftestRecord(label + '范围是 ' + r + ' 格', api.covers(server, dim, x + r - 2, z) && !api.covers(server, dim, x + r + 2, z), (r - 2) + ' 格处=' + api.covers(server, dim, x + r - 2, z) + '，' + (r + 2) + ' 格处=' + api.covers(server, dim, x + r + 2, z))
   everlitSelftestRecord(label + '进度 everlit:beacon/lit_l' + n + ' 已加载', server.getAdvancements().getAdvancement(new ResourceLocation('everlit', 'beacon/lit_l' + n)) != null, '')
 
-  // n 阶的生活火种管 2 的 n-1 次方个周期
-  server.runCommandSilent('setblock ' + x + ' ' + (y - 1) + ' ' + z + ' minecraft:chest{Items:[{Slot:0b,id:"everlit:kindling_harvest_t' + n + '",Count:1b},{Slot:1b,id:"everlit:kindling_builder_t1",Count:1b}]}')
+  // t 阶的生活火种管 2 的 t-1 次方个周期。生活行会最高四阶（D-51），五级塔用四阶的来测。
+  var lifeTier = Math.min(n, 4)
+  server.runCommandSilent('setblock ' + x + ' ' + (y - 1) + ' ' + z + ' minecraft:chest{Items:[{Slot:0b,id:"everlit:kindling_harvest_t' + lifeTier + '",Count:1b},{Slot:1b,id:"everlit:kindling_builder_t1",Count:1b}]}')
   if (entry != null) {
     var now = api.now(server)
     var fed = api.fuelOnce(server, entry, now)
-    var periods = Math.pow(2, n - 1)
-    everlitSelftestRecord(label + n + ' 阶灶台火种管 ' + periods + ' 个周期', fed && entry.harvestUntil == now + periods * api.fuelPeriod, '到期 ' + entry.harvestUntil + '，现在 ' + now)
+    var periods = Math.pow(2, lifeTier - 1)
+    everlitSelftestRecord(label + lifeTier + ' 阶灶台火种管 ' + periods + ' 个周期', fed && entry.harvestUntil == now + periods * api.fuelPeriod, '到期 ' + entry.harvestUntil + '，现在 ' + now)
     everlitSelftestRecord(label + '同一个箱子里的一阶窑炉火种仍管一个周期', entry.builderUntil == now + api.fuelPeriod, '到期 ' + entry.builderUntil)
     var wide = r * 1.5
     everlitSelftestRecord(label + '烧窑炉火种时范围扩大到 ' + wide + ' 格', api.covers(server, dim, x + wide - 2, z) && !api.covers(server, dim, x + wide + 2, z), '')

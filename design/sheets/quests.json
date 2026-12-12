@@ -2210,8 +2210,8 @@
       "artisan4_done"
      ],
      "text": [
-      "这一章工匠会回到 PneumaticCraft，做它最费工夫的东西：Printed Circuit Board（印刷电路板）。",
-      "Printed Circuit Board 还要供给枢机会和秘法会；泰拉钢锭找秘法会拿，爆裂紫颂果找远征会拿。"
+      "这一章工匠会回到 PneumaticCraft，做它最费工夫的东西：Finished PCB（做好的电路板）。",
+      "Finished PCB 还要供给枢机会和秘法会；泰拉钢锭找秘法会拿，爆裂紫颂果找远征会拿。"
      ],
      "tasks": [
       {
@@ -2222,7 +2222,7 @@
     },
     {
      "key": "artisan5_pcb",
-     "title": "Printed Circuit Board",
+     "title": "Finished PCB",
      "pos": [
       2,
       16
@@ -2255,7 +2255,7 @@
       "artisan5_pcb"
      ],
      "text": [
-      "往压力室里放：两块 Printed Circuit Board、一个精密构件、一个泰拉钢锭、一个爆裂紫颂果，加压到 4.5 巴。",
+      "往压力室里放：两块 Finished PCB、一个精密构件、一个泰拉钢锭、一个爆裂紫颂果，加压到 4.5 巴。",
       "",
       "出十六个五阶锅炉火种。4.5 巴已经接近普通压力室的上限，盯紧压力表。"
      ],
@@ -3261,7 +3261,7 @@
      ],
      "text": [
       "这一章枢机会用 EV 的机器干活，并且做出 IV 机器外壳。",
-      "强化合金还要供给秘法会和远征会；Printed Circuit Board 找工匠会拿，爆裂紫颂果找远征会拿。"
+      "强化合金还要供给秘法会和远征会；Finished PCB 找工匠会拿，爆裂紫颂果找远征会拿。"
      ],
      "tasks": [
       {
@@ -3329,7 +3329,7 @@
       "nexus5_alloy"
      ],
      "text": [
-      "往 EV 的组装机里放：一个微型处理器超级计算机、一个精英控制电路、两块钛板、一块 Printed Circuit Board、一个爆裂紫颂果。",
+      "往 EV 的组装机里放：一个微型处理器超级计算机、一个精英控制电路、两块钛板、一块 Finished PCB、一个爆裂紫颂果。",
       "",
       "通电以后出十六个五阶电弧火种。每刻耗电 1920。"
      ],
@@ -4345,7 +4345,7 @@
      ],
      "text": [
       "这一章秘法会做泰拉钢，并把血之祭坛升到四级。",
-      "泰拉钢锭还要供给工匠会和远征会；强化合金找枢机会拿，Printed Circuit Board 找工匠会拿。"
+      "泰拉钢锭还要供给工匠会和远征会；强化合金找枢机会拿，Finished PCB 找工匠会拿。"
      ],
      "tasks": [
       {
@@ -4410,7 +4410,7 @@
       "arcane5_demon"
      ],
      "text": [
-      "工作台：一块 Demonic Slate、一个泰拉钢锭、一个强化合金、一块 Printed Circuit Board，随便怎么摆，出十六个五阶符文火种胚。",
+      "工作台：一块 Demonic Slate、一个泰拉钢锭、一个强化合金、一块 Finished PCB，随便怎么摆，出十六个五阶符文火种胚。",
       "",
       "把胚一个个放上四级祭坛，每个耗 4000 LP，变成五阶符文火种。"
      ],
@@ -9293,7 +9293,7 @@
       "这一章有什么：",
       "一、末地。第四章点完灯以后才进得去。",
       "二、新机器要用第四章的工艺核心。这一章的锚点件见“锚点件”这个任务。",
-      "三、每条线仍然用两家的料。工匠会出 Printed Circuit Board，枢机会出强化合金，秘法会出泰拉钢锭，远征会出爆裂紫颂果。",
+      "三、每条线仍然用两家的料。工匠会出 Finished PCB，枢机会出强化合金，秘法会出泰拉钢锭，远征会出爆裂紫颂果。",
       "四、电压到 EV，机器外壳到 IV。",
       "五、五级灯塔比四级高一层。",
       "",
@@ -9344,10 +9344,10 @@
       "这一章要用第四章工艺核心的东西：",
       "",
       "GregTech：IV 机器外壳。",
-      "应用能源：量子链接仓。一座量子桥两头各要一个，能把两个维度的网络连起来。",
+      "应用能源：ME量子链接仓。一座量子桥两头各要一个，能把两个维度的网络连起来。",
       "Mekanism：传送机。",
-      "Botania：盖亚水晶塔。另外还要一个四阶符文火种。盖亚仪式要四座。",
-      "Ender IO：灵魂机器框架。",
+      "Botania：盖亚水晶。另外还要一个四阶符文火种。盖亚仪式要四座。",
+      "Ender IO：注魂框架。",
       "",
       "其他东西的做法不变。具体配方查物品列表。"
      ],
@@ -9511,7 +9511,7 @@
       "artisan5_pcb"
      ],
      "text": [
-      "拿到工匠会这一章的第一样东西：一块 Printed Circuit Board。",
+      "拿到工匠会这一章的第一样东西：一块 Finished PCB。",
       "",
       "详细步骤在左边工匠会那一页的第五行。"
      ],
@@ -13069,7 +13069,7 @@
    "ch5": true
   },
   {
-   "claim": "量子链接仓的配方要用第四章工艺核心",
+   "claim": "ME量子链接仓的配方要用第四章工艺核心",
    "type": "minecraft:crafting_shaped",
    "output": "ae2:quantum_link",
    "input_any": [
@@ -13093,7 +13093,7 @@
    "ch5": true
   },
   {
-   "claim": "盖亚水晶塔的配方要用第四章工艺核心",
+   "claim": "盖亚水晶的配方要用第四章工艺核心",
    "type": "minecraft:crafting_shaped",
    "output": "botania:gaia_pylon",
    "input_any": [
@@ -13105,7 +13105,7 @@
    "ch5": true
   },
   {
-   "claim": "灵魂机器框架的配方要用第四章工艺核心",
+   "claim": "注魂框架的配方要用第四章工艺核心",
    "type": "minecraft:crafting_shaped",
    "output": "enderio:ensouled_chassis",
    "input_any": [
@@ -13165,7 +13165,7 @@
    "ch5": true
   },
   {
-   "claim": "Printed Circuit Board 用 Unassembled PCB、Transistor、Capacitor 合成",
+   "claim": "Finished PCB 用 Unassembled PCB、Transistor、Capacitor 合成",
    "type": "minecraft:crafting_shaped",
    "output": "pneumaticcraft:printed_circuit_board",
    "input_any": [
@@ -13173,6 +13173,31 @@
    ],
    "quests": [
     "artisan5_pcb"
+   ],
+   "ch5": true
+  },
+  {
+   "claim": "熔炉把紫颂果烧成爆裂紫颂果",
+   "type": "minecraft:smelting",
+   "output": "minecraft:popped_chorus_fruit",
+   "input_any": [
+    "minecraft:chorus_fruit"
+   ],
+   "quests": [
+    "ch5_end",
+    "expedition5_prey"
+   ],
+   "ch5": true
+  },
+  {
+   "claim": "末地烛用烈焰棒和爆裂紫颂果合成",
+   "type": "minecraft:crafting_shaped",
+   "output": "minecraft:end_rod",
+   "input_any": [
+    "minecraft:popped_chorus_fruit"
+   ],
+   "quests": [
+    "ch5_wick"
    ],
    "ch5": true
   }
@@ -13445,6 +13470,30 @@
    "item": "deeperdarker:soul_dust",
    "quests": [
     "expedition4_otherside"
+   ]
+  },
+  {
+   "claim": "末影人掉末影珍珠",
+   "entity": "minecraft:enderman",
+   "item": "minecraft:ender_pearl",
+   "quests": [
+    "expedition5_prey"
+   ]
+  },
+  {
+   "claim": "潜影贝掉潜影壳",
+   "entity": "minecraft:shulker",
+   "item": "minecraft:shulker_shell",
+   "quests": [
+    "expedition5_prey"
+   ]
+  },
+  {
+   "claim": "幻翼掉幻翼膜",
+   "entity": "minecraft:phantom",
+   "item": "minecraft:phantom_membrane",
+   "quests": [
+    "expedition5_prey"
    ]
   }
  ]
