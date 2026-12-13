@@ -884,6 +884,76 @@
 			x: 4.0d
 			y: 16.0d
 		}
+		{
+			dependencies: [
+				"086AA245CFA56D79"
+				"56E8A87199AC149A"
+			]
+			description: [
+				"{everlit.quest.artisan6_intro.text0}"
+				"{everlit.quest.artisan6_intro.text1}"
+			]
+			icon: "ad_astra:desh_plate"
+			id: "08EE701ED3AC4311"
+			tasks: [
+				{
+					id: "52702DEF20C365AA"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.artisan6_intro.title}"
+			x: 0.0d
+			y: 20.0d
+		}
+		{
+			dependencies: ["08EE701ED3AC4311"]
+			description: [
+				"{everlit.quest.artisan6_desh.text0}"
+				""
+				"{everlit.quest.artisan6_desh.text2}"
+			]
+			id: "3122C5453E4DA389"
+			tasks: [
+				{
+					count: 2L
+					id: "115CDEB5E17F13B4"
+					item: "ad_astra:desh_plate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan6_desh.title}"
+			x: 2.0d
+			y: 20.0d
+		}
+		{
+			dependencies: ["3122C5453E4DA389"]
+			description: [
+				"{everlit.quest.artisan6_kindling.text0}"
+				""
+				"{everlit.quest.artisan6_kindling.text2}"
+				""
+				"{everlit.quest.artisan6_kindling.text4}"
+			]
+			id: "50FEA1444BAC5C81"
+			rewards: [
+				{
+					id: "3AEF91F8D2C246E4"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "61269D7D50E54145"
+					item: "everlit:kindling_artisan_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan6_kindling.title}"
+			x: 4.0d
+			y: 20.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.artisan.sub0}"]
 	title: "{everlit.chapter.artisan.title}"

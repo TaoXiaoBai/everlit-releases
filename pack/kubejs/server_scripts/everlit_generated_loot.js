@@ -169,3 +169,33 @@ EntityEvents.death("cataclysm:the_leviathan", function (event) {
   entity.persistentData.putBoolean('everlit_drop_done', true)
   entity.block.popItem(Item.of("everlit:mark_leviathan", 2))
 })
+
+// docs/ch6.md 第 4 节：首领必定掉 2 个印记
+EntityEvents.death("cataclysm:ancient_remnant", function (event) {
+  var entity = event.entity
+  if (entity.persistentData.getBoolean('everlit_drop_done')) {
+    return
+  }
+  entity.persistentData.putBoolean('everlit_drop_done', true)
+  entity.block.popItem(Item.of("everlit:mark_ancient_remnant", 2))
+})
+
+// docs/ch6.md 第 4 节：首领必定掉 2 个印记
+EntityEvents.death("cataclysm:maledictus", function (event) {
+  var entity = event.entity
+  if (entity.persistentData.getBoolean('everlit_drop_done')) {
+    return
+  }
+  entity.persistentData.putBoolean('everlit_drop_done', true)
+  entity.block.popItem(Item.of("everlit:mark_maledictus", 2))
+})
+
+// docs/ch6.md 第 4 节：首领必定掉 2 个印记
+EntityEvents.death("cataclysm:scylla", function (event) {
+  var entity = event.entity
+  if (entity.persistentData.getBoolean('everlit_drop_done')) {
+    return
+  }
+  entity.persistentData.putBoolean('everlit_drop_done', true)
+  entity.block.popItem(Item.of("everlit:mark_scylla", 2))
+})

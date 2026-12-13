@@ -1069,6 +1069,162 @@
 			x: 4.0d
 			y: 16.5d
 		}
+		{
+			dependencies: [
+				"025DE078D1D0CD14"
+				"56E8A87199AC149A"
+			]
+			description: [
+				"{everlit.quest.expedition6_intro.text0}"
+				"{everlit.quest.expedition6_intro.text1}"
+			]
+			icon: "ad_astra:calorite_ingot"
+			id: "5C71BC7171F32C25"
+			tasks: [
+				{
+					id: "15D35E138E6A6B72"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.expedition6_intro.title}"
+			x: 0.0d
+			y: 22.0d
+		}
+		{
+			dependencies: ["5C71BC7171F32C25"]
+			description: [
+				"{everlit.quest.expedition6_prey.text0}"
+				"{everlit.quest.expedition6_prey.text1}"
+				"{everlit.quest.expedition6_prey.text2}"
+			]
+			id: "53A69E688DEB8455"
+			tasks: [
+				{
+					count: 2L
+					id: "104AB3ADD11901F6"
+					item: "ad_astra:calorite_ingot"
+					type: "item"
+				}
+				{
+					id: "2A3C18CA1422A37A"
+					item: "ad_astra:ice_shard"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition6_prey.title}"
+			x: 2.0d
+			y: 22.0d
+		}
+		{
+			dependencies: ["5C71BC7171F32C25"]
+			description: [
+				"{everlit.quest.expedition6_ancient_remnant.text0}"
+				"{everlit.quest.expedition6_ancient_remnant.text1}"
+			]
+			id: "1951D0C94E26FA71"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "25BEC1FB7656EB4D"
+					item: "everlit:mark_ancient_remnant"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition6_ancient_remnant.title}"
+			x: 6.0d
+			y: 22.0d
+		}
+		{
+			dependencies: ["5C71BC7171F32C25"]
+			description: [
+				"{everlit.quest.expedition6_maledictus.text0}"
+				"{everlit.quest.expedition6_maledictus.text1}"
+			]
+			id: "6DD7524833F5CD7A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4673CEC552ED4B89"
+					item: "everlit:mark_maledictus"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition6_maledictus.title}"
+			x: 8.0d
+			y: 22.0d
+		}
+		{
+			dependencies: ["5C71BC7171F32C25"]
+			description: [
+				"{everlit.quest.expedition6_scylla.text0}"
+				"{everlit.quest.expedition6_scylla.text1}"
+			]
+			id: "5FA1AC6DD5743D11"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "14B4247B9AC09300"
+					item: "everlit:mark_scylla"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition6_scylla.title}"
+			x: 10.0d
+			y: 22.0d
+		}
+		{
+			dependencies: [
+				"1951D0C94E26FA71"
+				"6DD7524833F5CD7A"
+				"5FA1AC6DD5743D11"
+			]
+			description: [
+				"{everlit.quest.expedition6_license.text0}"
+				""
+				"{everlit.quest.expedition6_license.text2}"
+			]
+			icon: "everlit:hunt_license_ch6"
+			id: "18840FAF9FE593EF"
+			tasks: [
+				{
+					id: "7B6E53501A68E35E"
+					item: "everlit:hunt_license_ch6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition6_license.title}"
+			x: 4.0d
+			y: 20.5d
+		}
+		{
+			dependencies: [
+				"53A69E688DEB8455"
+				"18840FAF9FE593EF"
+			]
+			description: ["{everlit.quest.expedition6_kindling.text0}"]
+			id: "5C74B268F00A1EB6"
+			rewards: [
+				{
+					id: "24630FA4465AC902"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "476CF31DF2060DC4"
+					item: "everlit:kindling_expedition_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition6_kindling.title}"
+			x: 4.0d
+			y: 22.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.expedition.sub0}"]
 	title: "{everlit.chapter.expedition.title}"

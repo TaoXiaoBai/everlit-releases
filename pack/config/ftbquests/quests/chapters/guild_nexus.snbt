@@ -962,6 +962,97 @@
 			x: 6.0d
 			y: 16.0d
 		}
+		{
+			dependencies: [
+				"0BA5992B86BD958D"
+				"56E8A87199AC149A"
+			]
+			description: [
+				"{everlit.quest.nexus6_intro.text0}"
+				"{everlit.quest.nexus6_intro.text1}"
+			]
+			icon: "gtceu:iv_assembler"
+			id: "5CA79BB199B29F0B"
+			tasks: [
+				{
+					id: "6F4CA73D42FFF892"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.nexus6_intro.title}"
+			x: 0.0d
+			y: 20.0d
+		}
+		{
+			dependencies: ["5CA79BB199B29F0B"]
+			description: [
+				"{everlit.quest.nexus6_ultimate.text0}"
+				""
+				"{everlit.quest.nexus6_ultimate.text2}"
+			]
+			id: "0A69F89AF2313923"
+			tasks: [
+				{
+					count: 2L
+					id: "0BF0967F8455C444"
+					item: "mekanism:ultimate_control_circuit"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus6_ultimate.title}"
+			x: 2.0d
+			y: 20.0d
+		}
+		{
+			dependencies: ["5CA79BB199B29F0B"]
+			description: [
+				"{everlit.quest.nexus6_hssg.text0}"
+				""
+				"{everlit.quest.nexus6_hssg.text2}"
+			]
+			id: "76E3B7C52622E528"
+			tasks: [
+				{
+					count: 2L
+					id: "3C45B7E715F0DEB2"
+					item: "gtceu:hssg_plate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus6_hssg.title}"
+			x: 4.0d
+			y: 20.0d
+		}
+		{
+			dependencies: [
+				"0A69F89AF2313923"
+				"76E3B7C52622E528"
+			]
+			description: [
+				"{everlit.quest.nexus6_kindling.text0}"
+				""
+				"{everlit.quest.nexus6_kindling.text2}"
+			]
+			id: "65B7E46E7D8F732B"
+			rewards: [
+				{
+					id: "001743E87206D576"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "77FDF9115A67B78B"
+					item: "everlit:kindling_nexus_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus6_kindling.title}"
+			x: 6.0d
+			y: 20.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.nexus.sub0}"]
 	title: "{everlit.chapter.nexus.title}"

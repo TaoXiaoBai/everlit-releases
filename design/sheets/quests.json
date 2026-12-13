@@ -2401,6 +2401,79 @@
        "count": 16
       }
      ]
+    },
+    {
+     "key": "artisan6_intro",
+     "title": "工匠会：戴斯与压力",
+     "pos": [
+      0,
+      20
+     ],
+     "deps": [
+      "artisan5_kindling",
+      "ch6_start"
+     ],
+     "text": [
+      "这一章工匠会把月球的戴斯压成板，再把 PneumaticCraft 的压力室开到极限。",
+      "戴斯板还要供给枢机会、秘法会和营造会；终极控制电路找枢机会拿，盖亚之魂找秘法会拿。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "ad_astra:desh_plate"
+    },
+    {
+     "key": "artisan6_desh",
+     "title": "戴斯板",
+     "pos": [
+      2,
+      20
+     ],
+     "deps": [
+      "artisan6_intro"
+     ],
+     "text": [
+      "戴斯矿在月球上。烧成戴斯锭，放进 Ad Astra 的压缩机压成戴斯板。",
+      "",
+      "这一章它用得很多：自己的终合成每次两块，别家的也要。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:desh_plate",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "artisan6_kindling",
+     "title": "六阶锅炉火种",
+     "pos": [
+      4,
+      20
+     ],
+     "deps": [
+      "artisan6_desh"
+     ],
+     "text": [
+      "往压力室里放：两块戴斯板、两块 Finished PCB、一个终极控制电路、一个盖亚之魂，加压到 4.9 巴。",
+      "",
+      "出十六个六阶锅炉火种。4.9 巴几乎顶到压力室的上限，一点也不能漏气。",
+      "",
+      "每次还多出一块 Failed PCB，和第五章一样烧回空电路板。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t6",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 15
+      }
+     ]
     }
    ]
   },
@@ -3473,6 +3546,100 @@
       {
        "have": "everlit:kindling_nexus_t5",
        "count": 16
+      }
+     ]
+    },
+    {
+     "key": "nexus6_intro",
+     "title": "枢机会：IV",
+     "pos": [
+      0,
+      20
+     ],
+     "deps": [
+      "nexus5_kindling",
+      "ch6_start"
+     ],
+     "text": [
+      "这一章枢机会用 IV 的机器干活。",
+      "终极控制电路还要供给工匠会、秘法会和远征会；戴斯板找工匠会拿，耐热金属锭找远征会拿。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "gtceu:iv_assembler"
+    },
+    {
+     "key": "nexus6_ultimate",
+     "title": "终极控制电路",
+     "pos": [
+      2,
+      20
+     ],
+     "deps": [
+      "nexus6_intro"
+     ],
+     "text": [
+      "原子合金：冶金灌注机里，强化合金加精炼黑曜石灌注物。",
+      "",
+      "终极控制电路：工作台里一横排三个：原子合金、精英控制电路、原子合金。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:ultimate_control_circuit",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "nexus6_hssg",
+     "title": "HSS-G",
+     "pos": [
+      4,
+      20
+     ],
+     "deps": [
+      "nexus6_intro"
+     ],
+     "text": [
+      "HSS-G 在电力高炉里炼，要四千五百度：镍铬合金线圈够用。出来是热锭，进真空冷冻机冷却。",
+      "",
+      "板、导线、杆都从它做。灯塔的线圈和灯芯也要。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:hssg_plate",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "nexus6_kindling",
+     "title": "六阶电弧火种",
+     "pos": [
+      6,
+      20
+     ],
+     "deps": [
+      "nexus6_ultimate",
+      "nexus6_hssg"
+     ],
+     "text": [
+      "往 IV 的组装机里放：一个纳米处理器超级计算机、一个终极控制电路、两块 HSS-G 板、一块戴斯板、一个耐热金属锭。",
+      "",
+      "通电以后出十六个六阶电弧火种。每刻耗电 7680。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t6",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 15
       }
      ]
     }
@@ -4554,6 +4721,100 @@
       {
        "have": "everlit:kindling_arcane_t5",
        "count": 16
+      }
+     ]
+    },
+    {
+     "key": "arcane6_intro",
+     "title": "秘法会：盖亚与五级祭坛",
+     "pos": [
+      0,
+      22
+     ],
+     "deps": [
+      "arcane5_kindling",
+      "ch6_start"
+     ],
+     "text": [
+      "这一章秘法会要和盖亚守护者再打一场硬仗，并把血之祭坛升到五级。",
+      "盖亚之魂还要供给工匠会和远征会；终极控制电路找枢机会拿，戴斯板找工匠会拿。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "botania:life_essence"
+    },
+    {
+     "key": "arcane6_gaia",
+     "title": "盖亚之魂",
+     "pos": [
+      2,
+      22
+     ],
+     "deps": [
+      "arcane6_intro"
+     ],
+     "text": [
+      "盖亚守护者第二形态：仪式里用盖亚之魂锭代替泰拉钢锭召唤。它比第一形态狠得多，每次掉一把盖亚之魂。",
+      "",
+      "第一枚盖亚之魂锭要先打第一形态攒魂。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:life_essence",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "arcane6_ethereal",
+     "title": "Ethereal Slate",
+     "pos": [
+      4,
+      22
+     ],
+     "deps": [
+      "arcane6_intro"
+     ],
+     "text": [
+      "五级祭坛：在四级的基础上再往外一圈铺符文，四个角各放一座信标。Blood Magic 自带的书里有图。",
+      "",
+      "Ethereal Slate：把 Demonic Slate 放上五级祭坛，耗 30000 LP。"
+     ],
+     "tasks": [
+      {
+       "have": "bloodmagic:etherealslate",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane6_kindling",
+     "title": "六阶符文火种",
+     "pos": [
+      6,
+      22
+     ],
+     "deps": [
+      "arcane6_gaia",
+      "arcane6_ethereal"
+     ],
+     "text": [
+      "工作台：一块 Ethereal Slate、一个盖亚之魂、一个终极控制电路、一块戴斯板，随便怎么摆，出十六个六阶符文火种胚。",
+      "",
+      "把胚一个个放上五级祭坛，每个耗 8000 LP，变成六阶符文火种。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t6",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 15
       }
      ]
     }
@@ -5729,6 +5990,171 @@
       }
      ],
      "icon": "everlit:hunt_license_ch5"
+    },
+    {
+     "key": "expedition6_intro",
+     "title": "远征会：星球",
+     "pos": [
+      0,
+      22
+     ],
+     "deps": [
+      "expedition5_kindling",
+      "ch6_start"
+     ],
+     "text": [
+      "六阶狩猎火种的料散在几颗星球上，首领在主世界。",
+      "耐热金属锭还要供给枢机会和丰饶会；盖亚之魂找秘法会拿，终极控制电路找枢机会拿，月球奶酪找丰饶会拿。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "ad_astra:calorite_ingot"
+    },
+    {
+     "key": "expedition6_prey",
+     "title": "星球上的收获",
+     "pos": [
+      2,
+      22
+     ],
+     "deps": [
+      "expedition6_intro"
+     ],
+     "text": [
+      "耐热金属锭：金星上的耐热金属矿烧出来的。要三阶火箭。",
+      "冰晶碎片：月球和火星的冰晶矿烧出来的。",
+      "月球奶酪：月球上的奶酪矿烧出来的。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:calorite_ingot",
+       "count": 2
+      },
+      {
+       "have": "ad_astra:ice_shard",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition6_ancient_remnant",
+     "title": "远古遗魂",
+     "pos": [
+      6,
+      22
+     ],
+     "deps": [
+      "expedition6_intro"
+     ],
+     "text": [
+      "住处：主世界的结构 cursed_pyramid。结构罗盘里搜 cursed_pyramid。",
+      "掉落：两个猎获印记。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_ancient_remnant",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "expedition6_maledictus",
+     "title": "咒翼灵骸",
+     "pos": [
+      8,
+      22
+     ],
+     "deps": [
+      "expedition6_intro"
+     ],
+     "text": [
+      "住处：主世界的结构 frosted_prison。结构罗盘里搜 frosted_prison。",
+      "掉落：两个猎获印记。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_maledictus",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "expedition6_scylla",
+     "title": "斯库拉",
+     "pos": [
+      10,
+      22
+     ],
+     "deps": [
+      "expedition6_intro"
+     ],
+     "text": [
+      "住处：主世界的结构 acropolis。结构罗盘里搜 acropolis。",
+      "掉落：两个猎获印记。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_scylla",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "expedition6_license",
+     "title": "六阶猎证",
+     "pos": [
+      4,
+      20.5
+     ],
+     "deps": [
+      "expedition6_ancient_remnant",
+      "expedition6_maledictus",
+      "expedition6_scylla"
+     ],
+     "text": [
+      "工作台：本章每个首领的猎获印记各一个，加一张纸，出一张六阶猎证。",
+      "",
+      "做六阶狩猎火种时要放上它，它不会被用掉。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:hunt_license_ch6",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:hunt_license_ch6"
+    },
+    {
+     "key": "expedition6_kindling",
+     "title": "六阶狩猎火种",
+     "pos": [
+      4,
+      22
+     ],
+     "deps": [
+      "expedition6_prey",
+      "expedition6_license"
+     ],
+     "text": [
+      "工作台：两个耐热金属锭、一个冰晶碎片、一块月球奶酪、一个盖亚之魂、一个终极控制电路，再放上六阶猎证（不消耗），随便怎么摆，出十六个六阶狩猎火种。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t6",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 15
+      }
+     ]
     }
    ]
   },
@@ -6416,6 +6842,36 @@
        "xp_levels": 15
       }
      ]
+    },
+    {
+     "key": "harvest6_kindling",
+     "title": "六阶灶台火种",
+     "pos": [
+      0,
+      24.25
+     ],
+     "deps": [
+      "harvest5_kindling",
+      "ch6_start"
+     ],
+     "text": [
+      "机械动力工作盆，超级加热，搅拌器搅：两块月球奶酪、一个浮空菇、一个斯特罗法菇、两个觉醒至尊精华、一个耐热金属锭，再加一个六阶营造构件，出十六个六阶灶台火种。",
+      "",
+      "奶酪来自月球的奶酪矿；两种蘑菇长在火星上。觉醒至尊精华在神秘农业的觉醒祭坛上做。",
+      "",
+      "每次还多出四个下级精华，和第五章一样喂回精华线。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t6",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 15
+      }
+     ]
     }
    ]
   },
@@ -7070,6 +7526,121 @@
      "tasks": [
       {
        "have": "everlit:kindling_builder_t5",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 15
+      }
+     ]
+    },
+    {
+     "key": "builder6_permit",
+     "title": "六阶营造许可证",
+     "pos": [
+      0,
+      20
+     ],
+     "deps": [
+      "ch6_start",
+      "builder5_permit"
+     ],
+     "text": [
+      "这一次要证明你在别的星球上也能盖房子：月石砖、火星石砖、金星石砖各十六块。",
+      "",
+      "完成以后领一张六阶营造许可证，合成时不会被用掉。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:moon_stone_bricks",
+       "count": 16
+      },
+      {
+       "have": "ad_astra:mars_stone_bricks",
+       "count": 16
+      },
+      {
+       "have": "ad_astra:venus_stone_bricks",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:permit_t6",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:permit_t6",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "builder6_permit_reissue",
+     "title": "补领六阶许可证",
+     "pos": [
+      0,
+      21.5
+     ],
+     "deps": [
+      "builder6_permit"
+     ],
+     "text": [
+      "许可证弄丢了，在这里再领一张。可以反复领。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:permit_t6",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:permit_t6",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "builder6_panel",
+     "title": "六阶营造构件",
+     "pos": [
+      2,
+      18.5
+     ],
+     "deps": [
+      "builder6_permit"
+     ],
+     "text": [
+      "工作盆里放：月石砖、火星石砖、金星石砖各两块，一枚下界合金币，一块戴斯板，一个至尊精华，辊压机压一次出两个六阶营造构件。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:builder_panel_t6",
+       "count": 2
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "builder6_kindling",
+     "title": "六阶窑炉火种",
+     "pos": [
+      2,
+      20
+     ],
+     "deps": [
+      "builder6_permit",
+      "builder6_panel"
+     ],
+     "text": [
+      "工作台：四个六阶营造构件、两块月球奶酪，再放上六阶许可证，随便怎么摆，出十六个六阶窑炉火种。许可证会留下。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t6",
        "count": 16
       }
      ],
@@ -10972,7 +11543,7 @@
      "text": [
       "工作台：第五章灯塔碎片加任意三个五阶火种（哪个行会的都行，也可以是同一种），随便怎么摆，出一个第五章工艺核心。碎片会留下。",
       "",
-      "它是第六章锚点件的原料。第六章还没有做，现在它没有用处；碎片留好。"
+      "它是第六章锚点件的原料。"
      ],
      "tasks": [
       {
@@ -10999,9 +11570,7 @@
      "text": [
       "五盏灯都亮了。",
       "",
-      "主线还没有完：后面是第六章「群星」和终章「长明」，这两章还没有做。",
-      "",
-      "在那之前，委托板和行会商店一直开着，左边“挑战”那一页还有些没人要求你做的事。"
+      "下一章是第六章「群星」：火箭和星球。"
      ],
      "tasks": [
       {
@@ -11149,6 +11718,743 @@
       }
      ],
      "optional": true
+    }
+   ]
+  },
+  {
+   "key": "ch6",
+   "file": "ch6_stars",
+   "title": "第六章：群星",
+   "icon": "ad_astra:tier_1_rocket",
+   "group": "main",
+   "subtitle": [
+    "火箭、星球与六级灯塔"
+   ],
+   "quests": [
+    {
+     "key": "ch6_start",
+     "title": "群星",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch5_done"
+     ],
+     "text": [
+      "第六章的终点是把灯塔升到六级。",
+      "",
+      "这一章有什么：",
+      "一、星球。坐火箭去月球、火星、金星、水星。第五章点完灯以后才去得了。",
+      "二、新机器要用第五章的工艺核心。这一章的锚点件见“锚点件”这个任务。",
+      "三、每条线仍然用两家的料。工匠会出戴斯板，枢机会出终极控制电路，秘法会出盖亚之魂，远征会出耐热金属锭，丰饶会出月球奶酪，营造会出六阶营造构件。点灯要交齐任意五家。",
+      "四、电压到 IV，机器外壳到 LuV。",
+      "五、六级灯塔比五级高一层。",
+      "",
+      "数量再翻一倍：每家交五百一十二个。这些数量没有经过试玩校准。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "ad_astra:tier_1_rocket",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "ch6_cores",
+     "title": "备核心",
+     "pos": [
+      2,
+      -7.5
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "先做四个第五章工艺核心备着。",
+      "",
+      "做法：第五章灯塔碎片加任意三个五阶火种，碎片不消耗。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:tech_core_ch5",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "ch6_anchors",
+     "title": "锚点件",
+     "pos": [
+      4,
+      -7.5
+     ],
+     "deps": [
+      "ch6_cores"
+     ],
+     "text": [
+      "这一章要用第五章工艺核心的东西：",
+      "",
+      "Ad Astra：NASA 工作台。火箭都在它上面拼。",
+      "Ad Astra：发射台。火箭要立在上面才能起飞。",
+      "Mekanism：反质子核合成器。",
+      "",
+      "其他东西的做法不变。具体配方查物品列表。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:tech_core_ch5"
+    },
+    {
+     "key": "ch6_supply",
+     "title": "这一章谁供谁",
+     "pos": [
+      6,
+      -7.5
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "工匠会：戴斯板，给枢机会、秘法会、营造会。",
+      "枢机会：终极控制电路，给工匠会、秘法会、远征会。",
+      "秘法会：盖亚之魂，给工匠会、远征会。",
+      "远征会：耐热金属锭，给枢机会、丰饶会。",
+      "丰饶会：月球奶酪，给营造会、远征会。",
+      "营造会：六阶营造构件，给丰饶会。",
+      "",
+      "你只选五家，没选的那家的料就得自己去弄：各行会那一页写了做法。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "ad_astra:desh_plate"
+    },
+    {
+     "key": "ch6_rocket",
+     "title": "第一枚火箭",
+     "pos": [
+      2,
+      -10
+     ],
+     "deps": [
+      "ch6_anchors"
+     ],
+     "text": [
+      "一阶火箭在 NASA 工作台上拼：火箭鼻锥、六块钢块、四片火箭尾翼、两个钢燃料罐、一台钢引擎。",
+      "",
+      "火箭要加燃料。燃料在燃料精炼机里用原油炼出来。",
+      "上天之前穿好一整套太空服，并且灌满氧气。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:tier_1_rocket",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch6_moon",
+     "title": "月球",
+     "pos": [
+      4,
+      -10
+     ],
+     "deps": [
+      "ch6_rocket"
+     ],
+     "text": [
+      "坐上火箭，选月球。",
+      "",
+      "月球上有戴斯矿和奶酪矿。戴斯锭在压缩机里压成戴斯板，二阶火箭也要用它。"
+     ],
+     "tasks": [
+      {
+       "advancement": "ad_astra:moon",
+       "name": "登上月球"
+      }
+     ],
+     "icon": "ad_astra:moon_stone_bricks"
+    },
+    {
+     "key": "ch6_planets",
+     "title": "更远的星球",
+     "pos": [
+      6,
+      -10
+     ],
+     "deps": [
+      "ch6_moon"
+     ],
+     "text": [
+      "二阶火箭（戴斯）去火星，火星上有紫金矿。三阶火箭（紫金）去金星和水星，金星上有耐热金属矿。四阶火箭（耐热金属）去霜原星。",
+      "",
+      "金星和水星很热，普通太空服扛不住，要换下界合金太空服。"
+     ],
+     "tasks": [
+      {
+       "advancement": "ad_astra:mars",
+       "name": "登上火星"
+      },
+      {
+       "advancement": "ad_astra:venus",
+       "name": "登上金星"
+      },
+      {
+       "advancement": "ad_astra:mercury",
+       "name": "登上水星"
+      }
+     ],
+     "icon": "ad_astra:tier_3_rocket"
+    },
+    {
+     "key": "ch6_gear",
+     "title": "远行之前",
+     "pos": [
+      2,
+      7.5
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "这一章的三个首领都在主世界。挑战页里也有它们。",
+      "",
+      "找它们的办法见远征会那一页。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:netherite_sword"
+    },
+    {
+     "key": "ch6_hunt_ancient_remnant",
+     "title": "远古遗魂",
+     "pos": [
+      4.0,
+      7.5
+     ],
+     "deps": [
+      "ch6_gear"
+     ],
+     "text": [
+      "远古遗魂住在主世界的结构 cursed_pyramid。",
+      "",
+      "打法这里不写：没有人在这个整合包里打过它。",
+      "",
+      "打倒以后必定掉两个猎获印记。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_ancient_remnant",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch6_hunt_maledictus",
+     "title": "咒翼灵骸",
+     "pos": [
+      5.5,
+      7.5
+     ],
+     "deps": [
+      "ch6_gear"
+     ],
+     "text": [
+      "咒翼灵骸住在主世界的结构 frosted_prison。",
+      "",
+      "打法这里不写：没有人在这个整合包里打过它。",
+      "",
+      "打倒以后必定掉两个猎获印记。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_maledictus",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch6_hunt_scylla",
+     "title": "斯库拉",
+     "pos": [
+      7.0,
+      7.5
+     ],
+     "deps": [
+      "ch6_gear"
+     ],
+     "text": [
+      "斯库拉住在主世界的结构 acropolis。",
+      "",
+      "打法这里不写：没有人在这个整合包里打过它。",
+      "",
+      "打倒以后必定掉两个猎获印记。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_scylla",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch6_blueprint",
+     "title": "六级图纸",
+     "pos": [
+      3,
+      0
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "六级灯塔占地还是五乘五，比五级高一层，一共十层。从下往上：",
+      "",
+      "第一层：二十五块二档外壳，其中一条边的正中那块换成核心座。",
+      "第二到七层：外圈十六块二档外壳，里面空着。",
+      "第八层：外圈十六个六档线圈，里面空着。",
+      "第九层：外圈十六块六档透镜，正中放六档火盆，其余空着。",
+      "第十层：二十五块二档外壳。",
+      "",
+      "外壳和核心座沿用五级那座塔的，外壳比五级多十六块。新做的是十六个六档线圈、十六块六档透镜、一个六档火盆、一根六级灯芯。",
+      "",
+      "改建过程中旧灯塔一直算亮着。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:paper"
+    },
+    {
+     "key": "ch6_brazier",
+     "title": "六档火盆",
+     "pos": [
+      5.5,
+      -3.5
+     ],
+     "deps": [
+      "ch6_blueprint"
+     ],
+     "text": [
+      "工作台：中间放五档火盆，上下左右四个六阶火种，四个角四块耐热金属板。",
+      "",
+      "五档火盆会被用掉。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_brazier_t6",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch6_coil",
+     "title": "六档线圈",
+     "pos": [
+      5.5,
+      -0.5
+     ],
+     "deps": [
+      "ch6_blueprint"
+     ],
+     "text": [
+      "工作台：八根 1x HSS-G 导线围一圈，中间一个六阶火种，出两个线圈。",
+      "",
+      "一圈十六格，要十六个，做八次。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_coil_t6",
+       "count": 16
+      }
+     ]
+    },
+    {
+     "key": "ch6_lens",
+     "title": "六档透镜",
+     "pos": [
+      5.5,
+      2.5
+     ],
+     "deps": [
+      "ch6_blueprint"
+     ],
+     "text": [
+      "工作台：四块聚能石英玻璃、一块紫金板、一个六阶火种，随便怎么摆，出两块。",
+      "",
+      "一共要十六块，做八次。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_lens_t6",
+       "count": 16
+      }
+     ]
+    },
+    {
+     "key": "ch6_wick",
+     "title": "六级灯芯",
+     "pos": [
+      5.5,
+      5.5
+     ],
+     "deps": [
+      "ch6_blueprint"
+     ],
+     "text": [
+      "工作台：中间放五级灯芯，上下左右四个六阶火种，四个角四根 HSS-G 杆。",
+      "",
+      "五级灯芯会被用掉。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:wick_l6",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch6_ignite",
+     "title": "升到六级",
+     "pos": [
+      8.5,
+      0
+     ],
+     "deps": [
+      "ch6_brazier",
+      "ch6_coil",
+      "ch6_lens",
+      "ch6_wick",
+      "ch6_blueprint"
+     ],
+     "text": [
+      "搭好以后，手持六级灯芯右键核心座。",
+      "",
+      "六级灯塔的范围从五十六格扩大到六十四格。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:beacon/lit_l6",
+       "name": "点亮一座六级灯塔"
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 20
+      }
+     ],
+     "icon": "everlit:wick_l6",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "ch6_tribute_artisan",
+     "title": "交差：工匠会",
+     "pos": [
+      10.5,
+      -3.75
+     ],
+     "deps": [
+      "ch6_ignite"
+     ],
+     "text": [
+      "上交五百一十二个六阶锅炉火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_artisan_t6",
+       "count": 512
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch6_tribute_nexus",
+     "title": "交差：枢机会",
+     "pos": [
+      10.5,
+      -2.25
+     ],
+     "deps": [
+      "ch6_ignite"
+     ],
+     "text": [
+      "上交五百一十二个六阶电弧火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_nexus_t6",
+       "count": 512
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch6_tribute_arcane",
+     "title": "交差：秘法会",
+     "pos": [
+      10.5,
+      -0.75
+     ],
+     "deps": [
+      "ch6_ignite"
+     ],
+     "text": [
+      "上交五百一十二个六阶符文火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_arcane_t6",
+       "count": 512
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch6_tribute_expedition",
+     "title": "交差：远征会",
+     "pos": [
+      10.5,
+      0.75
+     ],
+     "deps": [
+      "ch6_ignite"
+     ],
+     "text": [
+      "上交五百一十二个六阶狩猎火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_expedition_t6",
+       "count": 512
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch6_tribute_harvest",
+     "title": "交差：丰饶会",
+     "pos": [
+      10.5,
+      2.25
+     ],
+     "deps": [
+      "ch6_ignite"
+     ],
+     "text": [
+      "上交五百一十二个六阶灶台火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_harvest_t6",
+       "count": 512
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch6_tribute_builder",
+     "title": "交差：营造会",
+     "pos": [
+      10.5,
+      3.75
+     ],
+     "deps": [
+      "ch6_ignite"
+     ],
+     "text": [
+      "上交五百一十二个六阶窑炉火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_builder_t6",
+       "count": 512
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch6_light",
+     "title": "第六次点灯",
+     "pos": [
+      12.5,
+      0
+     ],
+     "deps": [
+      "ch6_tribute_artisan",
+      "ch6_tribute_nexus",
+      "ch6_tribute_arcane",
+      "ch6_tribute_expedition",
+      "ch6_tribute_harvest",
+      "ch6_tribute_builder"
+     ],
+     "text": [
+      "向行会交差：六个行会里任选五家，各交五百一十二个六阶火种，就是左边那一列“交差”。",
+      "",
+      "再加一座点亮的六级灯塔。",
+      "",
+      "交齐以后拿到第六章的灯塔碎片。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:beacon/lit_l6",
+       "name": "点亮一座六级灯塔"
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:beacon_shard_ch6",
+       "count": 1
+      },
+      {
+       "stage": "everlit_lit_ch6",
+       "name": "第六盏灯"
+      },
+      {
+       "xp_levels": 30
+      }
+     ],
+     "icon": "everlit:beacon_shard_ch6",
+     "shape": "hexagon",
+     "size": 2.0,
+     "min_deps": 5
+    },
+    {
+     "key": "ch6_shard",
+     "title": "第六块碎片",
+     "pos": [
+      14.5,
+      0
+     ],
+     "deps": [
+      "ch6_light"
+     ],
+     "text": [
+      "第六章的灯塔碎片。和前五块一样要一直留着，合成时不消耗。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:beacon_shard_ch6",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch6_shard_reissue",
+     "title": "补领碎片",
+     "pos": [
+      14.5,
+      1.5
+     ],
+     "deps": [
+      "ch6_light"
+     ],
+     "text": [
+      "碎片弄丢了，在这里再领一个。可以反复领。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:beacon_shard_ch6",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:beacon_shard_ch6",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "ch6_tech_core",
+     "title": "第六章工艺核心",
+     "pos": [
+      16.5,
+      0
+     ],
+     "deps": [
+      "ch6_shard"
+     ],
+     "text": [
+      "工作台：第六章灯塔碎片加任意三个六阶火种（哪个行会的都行，也可以是同一种），随便怎么摆，出一个第六章工艺核心。碎片会留下。",
+      "",
+      "它是终章锚点件的原料。终章还没有做，现在它没有用处；碎片留好。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:tech_core_ch6",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 15
+      }
+     ]
+    },
+    {
+     "key": "ch6_done",
+     "title": "第六盏灯",
+     "pos": [
+      18.5,
+      0
+     ],
+     "deps": [
+      "ch6_tech_core"
+     ],
+     "text": [
+      "六盏灯都亮了。",
+      "",
+      "主线还剩终章「长明」，这一章还没有做。",
+      "",
+      "在那之前，委托板和行会商店一直开着，左边“挑战”那一页还有些没人要求你做的事。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:beacon_shard_ch6",
+     "shape": "hexagon",
+     "size": 1.5
     }
    ]
   },
@@ -12027,6 +13333,186 @@
       }
      ],
      "icon": "everlit:kindling_expedition_t5",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_artisan_t6",
+     "title": "工匠会：六阶委托",
+     "pos": [
+      12,
+      0.0
+     ],
+     "deps": [
+      "board_intro",
+      "artisan6_kindling"
+     ],
+     "text": [
+      "交八个六阶锅炉火种，换六十四枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_artisan_t6",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 64
+      }
+     ],
+     "icon": "everlit:kindling_artisan_t6",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_nexus_t6",
+     "title": "枢机会：六阶委托",
+     "pos": [
+      12,
+      1.5
+     ],
+     "deps": [
+      "board_intro",
+      "nexus6_kindling"
+     ],
+     "text": [
+      "交八个六阶电弧火种，换六十四枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_nexus_t6",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 64
+      }
+     ],
+     "icon": "everlit:kindling_nexus_t6",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_arcane_t6",
+     "title": "秘法会：六阶委托",
+     "pos": [
+      12,
+      3.0
+     ],
+     "deps": [
+      "board_intro",
+      "arcane6_kindling"
+     ],
+     "text": [
+      "交八个六阶符文火种，换六十四枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_arcane_t6",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 64
+      }
+     ],
+     "icon": "everlit:kindling_arcane_t6",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_expedition_t6",
+     "title": "远征会：六阶委托",
+     "pos": [
+      12,
+      4.5
+     ],
+     "deps": [
+      "board_intro",
+      "expedition6_kindling"
+     ],
+     "text": [
+      "交八个六阶狩猎火种，换六十四枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_expedition_t6",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 64
+      }
+     ],
+     "icon": "everlit:kindling_expedition_t6",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_harvest_t6",
+     "title": "丰饶会：六阶委托",
+     "pos": [
+      12,
+      6.0
+     ],
+     "deps": [
+      "board_intro",
+      "harvest6_kindling"
+     ],
+     "text": [
+      "交八个六阶灶台火种，换六十四枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_harvest_t6",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 64
+      }
+     ],
+     "icon": "everlit:kindling_harvest_t6",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_builder_t6",
+     "title": "营造会：六阶委托",
+     "pos": [
+      12,
+      7.5
+     ],
+     "deps": [
+      "board_intro",
+      "builder6_kindling"
+     ],
+     "text": [
+      "交八个六阶窑炉火种，换六十四枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_builder_t6",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 64
+      }
+     ],
+     "icon": "everlit:kindling_builder_t6",
      "optional": true,
      "repeatable": true
     }

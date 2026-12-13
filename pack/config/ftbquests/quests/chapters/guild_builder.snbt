@@ -665,6 +665,120 @@
 			x: 2.0d
 			y: 16.0d
 		}
+		{
+			dependencies: [
+				"56E8A87199AC149A"
+				"3A8A83497E134FC2"
+			]
+			description: [
+				"{everlit.quest.builder6_permit.text0}"
+				""
+				"{everlit.quest.builder6_permit.text2}"
+			]
+			icon: "everlit:permit_t6"
+			id: "209BF2309513C805"
+			rewards: [
+				{
+					id: "79E40688A6A2E150"
+					item: "everlit:permit_t6"
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					count: 16L
+					id: "0BC17E58A25021EA"
+					item: "ad_astra:moon_stone_bricks"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "513ED053754D06E2"
+					item: "ad_astra:mars_stone_bricks"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "08A48F4D582A4674"
+					item: "ad_astra:venus_stone_bricks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder6_permit.title}"
+			x: 0.0d
+			y: 20.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["209BF2309513C805"]
+			description: ["{everlit.quest.builder6_permit_reissue.text0}"]
+			icon: "everlit:permit_t6"
+			id: "31B968FB082FAD56"
+			optional: true
+			rewards: [
+				{
+					id: "5C30BD02DAF064E2"
+					item: "everlit:permit_t6"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3D6455E191ED164E"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.builder6_permit_reissue.title}"
+			x: 0.0d
+			y: 21.5d
+		}
+		{
+			dependencies: ["209BF2309513C805"]
+			description: ["{everlit.quest.builder6_panel.text0}"]
+			id: "7B23EE6E3E4AF862"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "5EE6EB4BF8CC50EC"
+					item: "everlit:builder_panel_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder6_panel.title}"
+			x: 2.0d
+			y: 18.5d
+		}
+		{
+			dependencies: [
+				"209BF2309513C805"
+				"7B23EE6E3E4AF862"
+			]
+			description: ["{everlit.quest.builder6_kindling.text0}"]
+			id: "1C8BCFA6540E7459"
+			rewards: [
+				{
+					id: "6716CF475D555554"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "75D8FFE575A31E6E"
+					item: "everlit:kindling_builder_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder6_kindling.title}"
+			x: 2.0d
+			y: 20.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.builder.sub0}"]
 	title: "{everlit.chapter.builder.title}"

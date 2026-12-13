@@ -12,7 +12,18 @@ global.everlitDimensionGates = {
   'aether:the_aether': 'everlit_lit_ch2',
   'undergarden:undergarden': 'everlit_lit_ch3',
   'deeperdarker:otherside': 'everlit_lit_ch3',
-  'minecraft:the_end': 'everlit_lit_ch4'
+  'minecraft:the_end': 'everlit_lit_ch4',
+  'ad_astra:moon': 'everlit_lit_ch5',
+  'ad_astra:moon_orbit': 'everlit_lit_ch5',
+  'ad_astra:mars': 'everlit_lit_ch5',
+  'ad_astra:mars_orbit': 'everlit_lit_ch5',
+  'ad_astra:venus': 'everlit_lit_ch5',
+  'ad_astra:venus_orbit': 'everlit_lit_ch5',
+  'ad_astra:mercury': 'everlit_lit_ch5',
+  'ad_astra:mercury_orbit': 'everlit_lit_ch5',
+  'ad_astra:glacio': 'everlit_lit_ch5',
+  'ad_astra:glacio_orbit': 'everlit_lit_ch5',
+  'ad_astra:earth_orbit': 'everlit_lit_ch5'
 }
 
 global.everlitOnTravel = function (event) {

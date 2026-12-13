@@ -65,13 +65,14 @@ function everlitBeaconSetConsumesWick(on) {
 // 等级 -> 规格。half 是占地边长的一半（3×3 为 1，5×5 为 2）。
 // casing、lens、brazier、coil 都是方块标签：标签里放“这一级认可的方块”，高档的部件可以用在低级的塔上。
 // coil 是线圈层：二级起，灯室正下方那一层塔身要换成线圈；一级没有。
-// 这里列出全部五级的规格。某一级的灯芯和部件还没做出来时，那一级自然点不了。
+// 这里列出全部六级的规格。某一级的灯芯和部件还没做出来时，那一级自然点不了。
 var EVERLIT_BEACON_LEVELS = {
   1: { height: 5, half: 1, radius: 24, casing: 'everlit:beacon_casing', lens: 'everlit:beacon_lens', brazier: 'everlit:beacon_brazier_l1', coil: null, wick: 'everlit:wick_l1' },
   2: { height: 6, half: 1, radius: 32, casing: 'everlit:beacon_casing', lens: 'everlit:beacon_lens_l2', brazier: 'everlit:beacon_brazier_l2', coil: 'everlit:beacon_coil_l2', wick: 'everlit:wick_l2' },
   3: { height: 7, half: 1, radius: 40, casing: 'everlit:beacon_casing', lens: 'everlit:beacon_lens_l3', brazier: 'everlit:beacon_brazier_l3', coil: 'everlit:beacon_coil_l3', wick: 'everlit:wick_l3' },
   4: { height: 8, half: 2, radius: 48, casing: 'everlit:beacon_casing_l4', lens: 'everlit:beacon_lens_l4', brazier: 'everlit:beacon_brazier_l4', coil: 'everlit:beacon_coil_l4', wick: 'everlit:wick_l4' },
-  5: { height: 9, half: 2, radius: 56, casing: 'everlit:beacon_casing_l4', lens: 'everlit:beacon_lens_l5', brazier: 'everlit:beacon_brazier_l5', coil: 'everlit:beacon_coil_l5', wick: 'everlit:wick_l5' }
+  5: { height: 9, half: 2, radius: 56, casing: 'everlit:beacon_casing_l4', lens: 'everlit:beacon_lens_l5', brazier: 'everlit:beacon_brazier_l5', coil: 'everlit:beacon_coil_l5', wick: 'everlit:wick_l5' },
+  6: { height: 10, half: 2, radius: 64, casing: 'everlit:beacon_casing_l4', lens: 'everlit:beacon_lens_l6', brazier: 'everlit:beacon_brazier_l6', coil: 'everlit:beacon_coil_l6', wick: 'everlit:wick_l6' }
 }
 
 var EVERLIT_DIRECTIONS = [[0, -1], [0, 1], [-1, 0], [1, 0]]

@@ -531,7 +531,8 @@ var EVERLIT_SELFTEST_PARTS = {
   2: { casing: 'everlit:beacon_casing_t1', lens: 'everlit:beacon_lens_t2', brazier: 'everlit:beacon_brazier_t2', coil: 'everlit:beacon_coil_t2' },
   3: { casing: 'everlit:beacon_casing_t1', lens: 'everlit:beacon_lens_t3', brazier: 'everlit:beacon_brazier_t3', coil: 'everlit:beacon_coil_t3' },
   4: { casing: 'everlit:beacon_casing_t2', lens: 'everlit:beacon_lens_t4', brazier: 'everlit:beacon_brazier_t4', coil: 'everlit:beacon_coil_t4' },
-  5: { casing: 'everlit:beacon_casing_t2', lens: 'everlit:beacon_lens_t5', brazier: 'everlit:beacon_brazier_t5', coil: 'everlit:beacon_coil_t5' }
+  5: { casing: 'everlit:beacon_casing_t2', lens: 'everlit:beacon_lens_t5', brazier: 'everlit:beacon_brazier_t5', coil: 'everlit:beacon_coil_t5' },
+  6: { casing: 'everlit:beacon_casing_t2', lens: 'everlit:beacon_lens_t6', brazier: 'everlit:beacon_brazier_t6', coil: 'everlit:beacon_coil_t6' }
 }
 
 // 核心座在 (x, y, z)，塔心在它北面 half 格。
@@ -662,7 +663,7 @@ function everlitSelftestBeaconLevel(server, n) {
 }
 
 function everlitSelftestBeaconLevels(server) {
-  for (var n = 2; n <= 5; n++) {
+  for (var n = 2; n <= 6; n++) {
     if (EVERLIT_SELFTEST_PARTS[n]) {
       everlitSelftestBeaconLevel(server, n)
     }

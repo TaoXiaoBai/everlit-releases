@@ -121,7 +121,7 @@ jobs:
       - name: 注册表导出印进日志
         if: always()
         run: |
-          files="$(python3 -c "import json,pathlib;d=json.load(open('design/sheets/recipe_dump.json',encoding='utf-8'));print(' '.join(sorted(p.name for p in pathlib.Path('registry-snapshot').glob('*.json'))+['recipes_ns_'+n+'.json' for n in d.get('log_bundle',[])]+['recipes_trace.json']))")"
+          files="$(python3 -c "import json,pathlib;d=json.load(open('design/sheets/recipe_dump.json',encoding='utf-8'));print(' '.join(sorted(p.name for p in pathlib.Path('registry-snapshot').glob('*.json'))+['recipes_ns_'+n+'.json' for n in d.get('log_bundle',[])]+['recipes_trace.json','../names_zh.json']))")"
           bash tools/ci/log_bundle.sh registry build/boot/registry $files
       - uses: actions/upload-artifact@v4
         if: always()
