@@ -978,6 +978,7 @@ function everlitSelftestProbeCheck(server, probe) {
 // 每台机器一个“台子”：setup 摆好机器、放材料；feed 每 10 刻补一次动力；check 看产物出来没有。
 // 结果记成“机器实跑：配方编号”。没跑出来时，detail 里写机器里还剩什么、机器的状态，供下一轮调试。
 var EVERLIT_RIGS = []
+var EVERLIT_RIG_AREA = null
 var EVERLIT_RIG_LIMIT = 2000
 
 function everlitRigPos(x, y, z) {
@@ -1053,23 +1054,29 @@ function everlitRigFluid(id, amount) {
   return FluidStack.loadFluidStackFromNBT(tag)
 }
 
+var EVERLIT_RIG_FLUID_NOTES = {}
+
 function everlitRigFill(be, id, amount) {
   var Action = Java.loadClass('net.minecraftforge.fluids.capability.IFluidHandler$FluidAction')
   var sides = everlitRigSides()
   var caps = everlitRigCaps()
   var best = 0
+  var stack = everlitRigFluid(id, amount)
+  var seen = []
   for (var s = 0; s < sides.length; s++) {
     var opt = be.getCapability(caps.FLUID_HANDLER, sides[s])
     if (opt == null || !opt.isPresent()) {
       continue
     }
     var handler = opt.orElse(null)
-    var can = handler.fill(everlitRigFluid(id, amount), Action.SIMULATE)
+    var can = handler.fill(stack.copy(), Action.SIMULATE)
+    seen.push(String(sides[s]) + ' ' + handler.getTanks() + ' 个罐，能灌 ' + can)
     if (can >= amount) {
-      return handler.fill(everlitRigFluid(id, amount), Action.EXECUTE)
+      return handler.fill(stack.copy(), Action.EXECUTE)
     }
     best = Math.max(best, can)
   }
+  EVERLIT_RIG_FLUID_NOTES[id] = '流体 ' + stack.getFluid() + ' ' + stack.getAmount() + '（空=' + stack.isEmpty() + '）；' + (seen.length ? seen.join('，') : '没有流体接口')
   return best
 }
 
@@ -1245,7 +1252,11 @@ function everlitRigGtceu(level, rig, run) {
   rig.be = be
   rig.feed = function () {
     if (rig.steam) {
-      everlitRigFill(rig.be, 'gtceu:steam', 4000)
+      var got = everlitRigFill(rig.be, 'gtceu:steam', 1000)
+      if (got <= 0 && !rig.steamNoted) {
+        rig.steamNoted = true
+        rig.notes.push('灌不进蒸汽（' + EVERLIT_RIG_FLUID_NOTES['gtceu:steam'] + '）')
+      }
       return
     }
     var GTCapability = Java.loadClass('com.gregtechceu.gtceu.api.capability.forge.GTCapability')
@@ -1272,7 +1283,7 @@ function everlitRigGtceu(level, rig, run) {
   for (var f = 0; f < fluids.length; f++) {
     var filled = everlitRigFill(be, fluids[f].id, fluids[f].amount)
     if (filled < fluids[f].amount) {
-      refused.push(fluids[f].id + ' 只灌进 ' + filled)
+      refused.push(fluids[f].id + ' 只灌进 ' + filled + '（' + EVERLIT_RIG_FLUID_NOTES[fluids[f].id] + '）')
     }
   }
   rig.notes.push(refused.length ? '没放进去：' + refused.join('；') : '材料都放进去了')
@@ -1303,6 +1314,7 @@ function everlitRigMixing(level, rig, run) {
   everlitRigPlace(level, x, y + 2, z, 'create:mechanical_mixer')
   everlitRigPlace(level, x, y + 3, z, 'create:creative_motor[facing=down]')
   rig.notes.push('马达 ' + everlitRigState(level, x, y + 3, z) + '；搅拌器 ' + everlitRigState(level, x, y + 2, z))
+  rig.kick = [[x, y + 3, z]]
   var be = level.getBlockEntity(everlitRigPos(x, y, z))
   rig.be = be
   var inputs = everlitRigInputs(run)
@@ -1346,6 +1358,7 @@ function everlitRigCrafter(level, rig, run) {
   }
   everlitRigPlace(level, x + 1, y + 1, z + 1, 'create:creative_motor[facing=north]')
   rig.notes.push('马达 ' + everlitRigState(level, x + 1, y + 1, z + 1) + '；左上合成器 ' + everlitRigState(level, x, y + 2, z))
+  rig.kick = [[x + 1, y + 1, z + 1]]
   var refused = []
   for (var i = 0; i < 9; i++) {
     var cell = everlitSelftestStr(grid.get(i))
@@ -1544,7 +1557,8 @@ function everlitRigPressure(level, rig, run) {
     if (p.ok && p.value < rig.pressure + 0.3) {
       everlitRigCall(be, ['addAir'], [2000])
     }
-    if (rig.age == 30) {
+    // 首领测试在第 160 刻左右清掉地上所有掉落物，所以等它过去再放
+    if (rig.age == 200) {
       // 先试阀门自己的室内物品栏；不行就把物品放在室内，看它会不会收进去
       var inv = everlitRigCall(be, ['getItemsInChamber', 'getChamberItems'], [])
       var inserted = false
@@ -1607,7 +1621,7 @@ function everlitRigDissolution(level, rig, run) {
   for (var f = 0; f < fluids.length; f++) {
     var filled = everlitRigFill(be, fluids[f].id, fluids[f].amount)
     if (filled < fluids[f].amount) {
-      refused.push(fluids[f].id + ' 只灌进 ' + filled)
+      refused.push(fluids[f].id + ' 只灌进 ' + filled + '（' + EVERLIT_RIG_FLUID_NOTES[fluids[f].id] + '）')
     }
   }
   rig.notes.push(refused.length ? '没放进去：' + refused.join('；') : '材料和流体都放进去了')
@@ -1670,6 +1684,10 @@ function everlitSelftestMachineRunsStart(server) {
   var baseY = 200
   var baseZ = spawn.getZ() + 48
   var total = runs.size() + 1
+  // 没有玩家在线时，世界空了 300 刻以后就不再让方块实体和实体动（原版的规则），机器会停在半路。
+  // 强制加载台子所在的区块，世界就一直在动。测完再取消。
+  server.runCommandSilent('forceload add ' + (baseX - 8) + ' ' + (baseZ - 8) + ' ' + (baseX + 10 * 12 + 8) + ' ' + (baseZ + 3 * 12 + 8))
+  EVERLIT_RIG_AREA = [baseX - 8, baseZ - 8, baseX + 10 * 12 + 8, baseZ + 3 * 12 + 8]
   for (var i = 0; i < total; i++) {
     var rig = { x: baseX + (i % 10) * 12, y: baseY, z: baseZ + Math.floor(i / 10) * 12, age: 0, notes: [], timeline: [], done: false, be: null }
     everlitRigFloor(level, rig.x, rig.y, rig.z)
@@ -1699,6 +1717,20 @@ function everlitSelftestMachineRunsStart(server) {
       }
     }
     EVERLIT_RIGS.push(rig)
+  }
+}
+
+function everlitRigKick(level, rig) {
+  try {
+    var Propagator = Java.loadClass('com.simibubi.create.content.kinetics.RotationPropagator')
+    for (var i = 0; i < rig.kick.length; i++) {
+      var p = rig.kick[i]
+      var be = level.getBlockEntity(everlitRigPos(p[0], p[1], p[2]))
+      Propagator.handleAdded(level, everlitRigPos(p[0], p[1], p[2]), be)
+    }
+    rig.notes.push('第 20 刻手动传了一次转速')
+  } catch (error) {
+    rig.notes.push('手动传转速出错：' + error)
   }
 }
 
@@ -1748,6 +1780,10 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
       if (rig.feed) {
         rig.feed()
       }
+      // Create：第 20 刻手动让马达把转速传出去一次（方块是用指令放的，没有走玩家放置的那一套）
+      if (rig.kick && elapsed == 20) {
+        everlitRigKick(level, rig)
+      }
       // 每 200 刻记一次机器状态，没跑出来时看得出是哪一段卡住的
       if (rig.status && elapsed % 200 == 0) {
         try {
@@ -1782,6 +1818,10 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
     }
     pending++
   }
+  if (pending == 0 && EVERLIT_RIG_AREA != null) {
+    server.runCommandSilent('forceload remove ' + EVERLIT_RIG_AREA.join(' '))
+    EVERLIT_RIG_AREA = null
+  }
   return pending == 0
 }
 
@@ -1811,7 +1851,8 @@ function everlitSelftestRepairScan(server) {
     } catch (error) {
       ing = null
     }
-    if (ing != null && ing.isEmpty()) {
+    // 原料本身不是空的（写了标签），但标签里一个物品都没有：EMI 取第一个物品时就出错。原料写成空的，EMI 会自己跳过
+    if (ing != null && !ing.isEmpty() && ing.getItemIds().size() == 0) {
       var id = String(ForgeRegistries.ITEMS.getKey(item))
       var ns = id.split(':')[0]
       byNs[ns] = (byNs[ns] || 0) + 1
@@ -1822,7 +1863,7 @@ function everlitSelftestRepairScan(server) {
   for (var key in byNs) {
     summary.push(key + ' ' + byNs[key])
   }
-  everlitSelftestRecord('记录：修理材料为空的工具和盔甲', true, empty.length + ' 种；' + summary.join('，') + '；' + empty.join('；'))
+  everlitSelftestRecord('记录：修理材料写了标签、但标签是空的工具和盔甲', true, empty.length + ' 种；' + summary.join('，') + '；' + empty.join('；'))
 }
 
 // ---------- 入口 ----------

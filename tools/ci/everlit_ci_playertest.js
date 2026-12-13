@@ -324,40 +324,48 @@ function everlitPlayertestSubmitStart(server, player, key, spec, id, quest, data
   for (var d = 0; d < deps.size(); d++) {
     server.runCommandSilent('ftbquests change_progress ' + name + ' complete ' + everlitPlayertestStr(deps.get(d)))
   }
-  var submits = spec.get('submit')
-  var wanted = []
-  for (var i = 0; i < submits.size(); i++) {
-    var item = everlitPlayertestStr(submits.get(i).get(0))
-    var count = parseInt(everlitPlayertestStr(submits.get(i).get(1)))
-    server.runCommandSilent('clear ' + name + ' ' + item)
-    // 多给 3 个，看上交是不是只收走要求的数量
-    player.give(Item.of(item, count + 3))
-    wanted.push({ item: item, count: count, before: everlitPlayertestCount(player, item) })
-  }
   everlitPlayertestRecord(label + '前置都已完成，可以开始交', data.canStartTasks(quest), 'canStartTasks=' + data.canStartTasks(quest))
+  // 一种一种地交：后面几章一种就要两三百个，一起发会把背包撑满
+  var submits = spec.get('submit')
   var tasks = everlitPlayertestTasks(quest)
   var submitted = []
   var advTasks = []
+  var wanted = []
+  var taken = []
+  var wrong = []
+  var si = 0
   for (var t = 0; t < tasks.length; t++) {
     var task = tasks[t]
     var kind = String(task.getClass().getSimpleName())
-    if (kind == 'ItemTask') {
-      task.submitTask(data, player, ItemStack.EMPTY)
-      submitted.push(task)
-    } else {
+    if (kind != 'ItemTask') {
       advTasks.push(task)
+      continue
     }
-  }
-  var taken = []
-  var wrong = []
-  for (var w = 0; w < wanted.length; w++) {
-    var left = everlitPlayertestCount(player, wanted[w].item)
-    taken.push(wanted[w].item + ' ' + wanted[w].before + '→' + left)
-    if (wanted[w].before - left != wanted[w].count) {
-      wrong.push(wanted[w].item + ' 收走 ' + (wanted[w].before - left) + '，应为 ' + wanted[w].count)
+    if (si >= submits.size()) {
+      wrong.push('任务里的上交条目比源表多')
+      continue
     }
+    var item = everlitPlayertestStr(submits.get(si).get(0))
+    var count = parseInt(everlitPlayertestStr(submits.get(si).get(1)))
+    si++
+    server.runCommandSilent('clear ' + name + ' ' + item)
+    // 多给 3 个，看上交是不是只收走要求的数量
+    player.give(Item.of(item, count + 3))
+    var before = everlitPlayertestCount(player, item)
+    task.submitTask(data, player, ItemStack.EMPTY)
+    submitted.push(task)
+    var left = everlitPlayertestCount(player, item)
+    wanted.push({ item: item, count: count })
+    taken.push(item + ' ' + before + '→' + left)
+    if (before - left != count) {
+      wrong.push(item + ' 收走 ' + (before - left) + '，应为 ' + count)
+    }
+    server.runCommandSilent('clear ' + name + ' ' + item)
   }
-  everlitPlayertestRecord(label + '点上交后物品按要求的数量被收走', wrong.length == 0 && wanted.length == submitted.length, wrong.length == 0 ? taken.join('；') : wrong.join('；'))
+  if (si != submits.size()) {
+    wrong.push('源表里有 ' + submits.size() + ' 种要上交，任务里只有 ' + si + ' 个上交条目')
+  }
+  everlitPlayertestRecord(label + '点上交后物品按要求的数量被收走', wrong.length == 0, wrong.length == 0 ? taken.join('；') : wrong.join('；'))
   var notDone = []
   for (var s = 0; s < submitted.length; s++) {
     if (!data.isCompleted(submitted[s])) {
@@ -391,11 +399,21 @@ function everlitPlayertestSubmitFinish(server, player, entry) {
   everlitPlayertestRecord(label + '任务完成后得到阶段标记 ' + stage, player.stages.has(stage), 'has=' + player.stages.has(stage))
   var before = everlitPlayertestCount(player, shard)
   var rewards = entry.quest.getRewards().toArray()
+  var claimedInfo = []
+  for (var c = 0; c < rewards.length; c++) {
+    var claimed = '?'
+    try {
+      claimed = data.isRewardClaimed(player.getUUID(), rewards[c])
+    } catch (error) {
+      claimed = '查不了'
+    }
+    claimedInfo.push(String(rewards[c].getClass().getSimpleName()) + ' 已领=' + claimed)
+  }
   for (var r = 0; r < rewards.length; r++) {
     data.claimReward(player, rewards[r], false)
   }
   var after = everlitPlayertestCount(player, shard)
-  everlitPlayertestRecord(label + '领奖后多了一个灯塔碎片', after == before + 1, before + ' -> ' + after)
+  everlitPlayertestRecord(label + '领奖后多了一个灯塔碎片', after == before + 1, before + ' -> ' + after + '；领奖前：' + claimedInfo.join('，'))
   // 复原
   server.runCommandSilent('ftbquests change_progress ' + name + ' reset ' + entry.id)
   var deps = entry.spec.get('deps')
@@ -413,11 +431,13 @@ function everlitPlayertestSubmitFinish(server, player, entry) {
   server.runCommandSilent('clear ' + name + ' ' + shard)
 }
 
-function everlitPlayertestSubmitAll(server, player) {
+// 一章一章地来：上一章检查完、复原以后，再开始下一章
+function everlitPlayertestSubmitAll(server, player, done) {
   var expected = JsonIO.read('kubejs/exported/everlit/quests_expected.json')
   var light = expected == null ? null : expected.get('light')
   if (light == null) {
     everlitPlayertestRecord('真实上交：有“点灯”任务的清单', false, 'quests_expected.json 里没有 light')
+    done()
     return
   }
   var ServerQuestFile = Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile')
@@ -425,44 +445,58 @@ function everlitPlayertestSubmitAll(server, player) {
   var file = ServerQuestFile.INSTANCE
   var data = TeamData.get(player)
   var keys = light.keySet().toArray()
+  var list = []
   for (var k = 0; k < keys.length; k++) {
-    var key = String(keys[k])
-    var id = everlitPlayertestStr(expected.get('ids').get(key))
-    var quest = null
-    var chapters = file.getAllChapters()
-    for (var ci = 0; ci < chapters.size() && quest == null; ci++) {
-      var list = chapters.get(ci).getQuests()
-      for (var qi = 0; qi < list.size(); qi++) {
-        if (String(list.get(qi).getCodeString()) == id) {
-          quest = list.get(qi)
-          break
-        }
-      }
-    }
-    if (quest == null) {
-      everlitPlayertestRecord(key + ' 真实上交：找到任务', false, '没有编号 ' + id)
-      continue
-    }
-    var spec = light.get(key)
-    var startKey = key
-    try {
-      everlitPlayertestSubmitStart(server, player, startKey, spec, id, quest, data)
-    } catch (error) {
-      everlitPlayertestRecord(startKey + ' 真实上交：第一段没有抛异常', false, error)
-    }
+    list.push(String(keys[k]))
   }
+  list.sort()
+  everlitPlayertestSubmitStep(server, player, file, data, expected, light, list, 0, done)
 }
 
-function everlitPlayertestSubmitCheck(server, player) {
-  for (var i = 0; i < EVERLIT_PLAYERTEST_SUBMIT.length; i++) {
-    var entry = EVERLIT_PLAYERTEST_SUBMIT[i]
-    try {
-      everlitPlayertestSubmitFinish(server, player, entry)
-    } catch (error) {
-      everlitPlayertestRecord(entry.key + ' 真实上交：第二段没有抛异常', false, error)
+function everlitPlayertestSubmitStep(server, player, file, data, expected, light, list, index, done) {
+  if (index >= list.length) {
+    everlitPlayertestRecord('记录：真实上交测了几章的“点灯”', true, EVERLIT_PLAYERTEST_SUBMIT.length)
+    done()
+    return
+  }
+  var key = list[index]
+  var id = everlitPlayertestStr(expected.get('ids').get(key))
+  var quest = null
+  var chapters = file.getAllChapters()
+  for (var ci = 0; ci < chapters.size() && quest == null; ci++) {
+    var quests = chapters.get(ci).getQuests()
+    for (var qi = 0; qi < quests.size(); qi++) {
+      if (String(quests.get(qi).getCodeString()) == id) {
+        quest = quests.get(qi)
+        break
+      }
     }
   }
-  everlitPlayertestRecord('记录：真实上交测了几章的“点灯”', true, EVERLIT_PLAYERTEST_SUBMIT.length)
+  if (quest == null) {
+    everlitPlayertestRecord(key + ' 真实上交：找到任务', false, '没有编号 ' + id)
+    everlitPlayertestSubmitStep(server, player, file, data, expected, light, list, index + 1, done)
+    return
+  }
+  var before = EVERLIT_PLAYERTEST_SUBMIT.length
+  try {
+    everlitPlayertestSubmitStart(server, player, key, light.get(key), id, quest, data)
+  } catch (error) {
+    everlitPlayertestRecord(key + ' 真实上交：第一段没有抛异常', false, error)
+  }
+  server.scheduleInTicks(60, function () {
+    if (EVERLIT_PLAYERTEST_SUBMIT.length > before) {
+      var entry = EVERLIT_PLAYERTEST_SUBMIT[EVERLIT_PLAYERTEST_SUBMIT.length - 1]
+      try {
+        everlitPlayertestSubmitFinish(server, player, entry)
+      } catch (error) {
+        everlitPlayertestRecord(key + ' 真实上交：第二段没有抛异常', false, error)
+      }
+    }
+    everlitPlayertestWrite()
+    server.scheduleInTicks(10, function () {
+      everlitPlayertestSubmitStep(server, player, file, data, expected, light, list, index + 1, done)
+    })
+  })
 }
 
 var EVERLIT_PLAYERTEST_QUESTBOOK_DONE = false
@@ -513,23 +547,19 @@ PlayerEvents.loggedIn(function (event) {
   server.scheduleInTicks(100, function () {
     everlitPlayertestQuestbookAttempt(server, player, 4, true)
   })
-  // 指令那一段跑完、复原以后，再走一遍真实上交
+  // 指令那一段跑完、复原以后，再一章一章地走一遍真实上交；全部结束才让客户端退出
   server.scheduleInTicks(140, function () {
     try {
-      everlitPlayertestSubmitAll(server, player)
+      everlitPlayertestSubmitAll(server, player, function () {
+        EVERLIT_PLAYERTEST_SUBMIT_DONE = true
+        everlitPlayertestWrite()
+        global.everlitCiPlayertestDone = true
+      })
     } catch (error) {
       everlitPlayertestRecord('真实上交没有抛异常', false, error)
+      EVERLIT_PLAYERTEST_SUBMIT_DONE = true
+      everlitPlayertestWrite()
+      global.everlitCiPlayertestDone = true
     }
-    everlitPlayertestWrite()
-  })
-  server.scheduleInTicks(200, function () {
-    try {
-      everlitPlayertestSubmitCheck(server, player)
-    } catch (error) {
-      everlitPlayertestRecord('真实上交的检查没有抛异常', false, error)
-    }
-    EVERLIT_PLAYERTEST_SUBMIT_DONE = true
-    everlitPlayertestWrite()
-    global.everlitCiPlayertestDone = true
   })
 })

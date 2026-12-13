@@ -239,6 +239,7 @@ function everlitCiEdges(parsed) {
 // 服务器加载完以后，用配方对象自己的接口再拆一遍（getIngredients / getResultItem）。
 // 多数模组的配方这样拆得准（每个格子的可选项都对）；拆不出来的再用上面 JSON 的结果。
 function everlitCiDumpRecipeObjects(server) {
+  var ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
   var access = server.registryAccess()
   var all = server.getRecipeManager().getRecipes().toArray()
   var out = {}
@@ -267,7 +268,13 @@ function everlitCiDumpRecipeObjects(server) {
       if (slots.length == 0) {
         continue
       }
-      out[String(recipe.getId())] = [['i:' + String(result.id)], slots]
+      var rtype = ''
+      try {
+        rtype = String(ForgeRegistries.RECIPE_TYPES.getKey(recipe.getType()))
+      } catch (error) {
+        rtype = '?'
+      }
+      out[String(recipe.getId())] = [['i:' + String(result.id)], slots, rtype, result.getCount()]
       ok++
     } catch (error) {
       continue

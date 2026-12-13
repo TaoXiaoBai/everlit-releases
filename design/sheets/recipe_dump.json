@@ -1,5 +1,5 @@
 {
- "说明": "启动测试额外导出的配方。namespaces：这些模组的全部配方各导出一份（boot-result 产物里的 recipes_ns_<名字>.json）。items：另外点名要查“谁能做出它”的物品。做配方归位和写产线之前先看导出的文件。 loot_namespaces：这些模组的全部生物的掉落表各导出一份（boot-result 产物里的 loot_tables.json），写“谁掉什么”之前先看。",
+ "说明": "启动测试额外导出的配方。namespaces：这些模组的全部配方各导出一份（boot-result 产物里的 recipes_ns_<名字>.json）。items：另外点名要查“谁能做出它”的物品。做配方归位和写产线之前先看导出的文件。 loot_namespaces：这些模组的全部生物的掉落表各导出一份（boot-result 产物里的 loot_tables.json），写“谁掉什么”之前先看。 show：可达性校验的摘要里直接列出这些物品在游戏里的全部做法（以服务器加载完以后的配方为准），用来核对 GregTech 等模组改掉的开局配方。",
  "namespaces": [
   "create",
   "immersiveengineering",
@@ -232,5 +232,17 @@
   "undergarden",
   "deeperdarker",
   "cataclysm"
+ ],
+ "show": [
+  "minecraft:charcoal",
+  "minecraft:glass",
+  "minecraft:iron_block",
+  "minecraft:flint_and_steel",
+  "minecraft:bucket",
+  "minecraft:torch",
+  "minecraft:paper",
+  "minecraft:stone_bricks",
+  "minecraft:furnace",
+  "minecraft:iron_ingot"
  ]
 }

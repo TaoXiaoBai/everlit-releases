@@ -5,6 +5,10 @@
 # 后果：服务端脚本里用不了 GregTech 的这几个类（GTItems、GTMaterialBlocks 等）。不影响游戏本身。
 RuntimeDistCleaner/DISTXFORM\]: Attempted to load class (net/minecraft/client|com/lowdragmc/lowdraglib/client)/
 
+# 同一类：自测的“机器实跑”在脚本里调用几个模组方块实体的方法时，脚本引擎要先把这个类的全部公开方法过一遍，
+# 其中有方法的参数是只在客户端存在的 PoseStack（渲染用），Forge 在服务端拦下并记一条。只在 CI 的自测里出现，整合包本身不会。
+RuntimeDistCleaner/DISTXFORM\]: Attempted to load class com/mojang/blaze3d/vertex/PoseStack for invalid dist
+
 # 世界生成的结构里，画和物品展示框落在了不合法的位置。原版也会出现，只是那一个装饰物不生成。
 HangingEntity/\]: Hanging entity at invalid position
 

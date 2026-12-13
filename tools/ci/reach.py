@@ -69,7 +69,7 @@ def main(out_dir: Path) -> int:
     unusable = Counter()
     for rid, (rtype, outs, ins) in js.items():
         if rid in obj:
-            outs2, ins2 = obj[rid]
+            outs2, ins2 = obj[rid][0], obj[rid][1]
             recipes.append((rid, rtype, outs2, ins2))
             source["配方对象"] += 1
         elif outs and ins:
@@ -77,9 +77,9 @@ def main(out_dir: Path) -> int:
             source["配方 JSON"] += 1
         else:
             unusable[rtype] += 1
-    for rid, (outs2, ins2) in obj.items():
+    for rid, entry in obj.items():
         if rid not in js:
-            recipes.append((rid, "?", outs2, ins2))
+            recipes.append((rid, entry[2] if len(entry) > 2 else "?", entry[0], entry[1]))
             source["配方对象（JSON 里没有）"] += 1
 
     # 手工补的做法
@@ -210,6 +210,22 @@ def main(out_dir: Path) -> int:
             print("| 物品 | 能产出它的配方，以及缺的格子 |\n| --- | --- |")
             for t, reasons in details[n][:60]:
                 print(f"| `{t}` | {'；'.join(reasons)} |")
+    # 点名的几样开局物品：服务器加载完以后，游戏里到底有哪些做法
+    show = load(ROOT / "design" / "sheets" / "recipe_dump.json", {}).get("show", [])
+    if show:
+        print("\n### 开局物品在游戏里的做法（服务器加载完以后的配方）\n")
+        print("| 物品 | 做法 |\n| --- | --- |")
+        for item in show:
+            ways = []
+            for rid, entry in obj.items():
+                if "i:" + item in entry[0]:
+                    rtype = entry[2] if len(entry) > 2 else "?"
+                    ins = " + ".join(alts[0][2:] + (f" 等 {len(alts)} 种" if len(alts) > 1 else "") for alts in entry[1])
+                    ways.append(f"`{rid}`（{rtype}）：{ins}")
+            for rid, (rtype, outs, ins) in js.items():
+                if rid not in obj and "i:" + item in outs:
+                    ways.append(f"`{rid}`（{rtype}，JSON）：" + " + ".join(alts[0][2:] for alts in ins))
+            print(f"| `{item}` | {'<br>'.join(ways[:12]) if ways else '**没有任何做法**'}{'<br>……共 ' + str(len(ways)) + ' 种' if len(ways) > 12 else ''} |")
     (out_dir / "reach.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
 
