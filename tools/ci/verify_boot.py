@@ -112,6 +112,7 @@ def main(out_dir: Path) -> int:
                     bad.append(f"{t['tag']} 缺 {sorted(want - got)}")
             report("物品标签成员齐全", not bad, f"{len(tags) - len(bad)}/{len(tags)}" + (f"；{'；'.join(bad)}" if bad else ""))
 
+    selftest_notes = []
     selftest = load(reg / "selftest.json")
     if selftest is None:
         report("脚本自测", False, "没有 selftest.json")
@@ -121,6 +122,14 @@ def main(out_dir: Path) -> int:
         finished = bool(selftest.get("finished"))
         if not finished:
             bad.append("自测没有跑到最后一步")
+        # 机器实跑和各条“记录”的明细直接打进摘要：产物下载不方便时，日志里也看得到
+        notes = [r for r in results if r["name"].startswith(("机器实跑", "记录："))]
+        if notes:
+            lines = ["## 自测明细：机器实跑与记录", "", "| 项目 | 结果 | 说明 |", "| --- | --- | --- |"]
+            for r in notes:
+                detail = str(r.get("detail", "")).replace("|", "/").replace("\n", " ")
+                lines.append(f"| {r['name']} | {'通过' if r.get('ok') else '**不符**'} | {detail[:1500]} |")
+            selftest_notes.append("\n".join(lines))
         report("脚本自测", bool(results) and not bad, f"{len(results) - len([r for r in results if not r.get('ok')])}/{len(results)}" + (f"；未通过：{'；'.join(bad)}" if bad else ""))
 
     second = load(reg / "selftest_second.json")
@@ -134,7 +143,7 @@ def main(out_dir: Path) -> int:
         report("重启后自测", bool(results) and not bad, f"{len(results) - len([r for r in results if not r.get('ok')])}/{len(results)}" + (f"；未通过：{'；'.join(bad)}" if bad else ""))
 
     sheet = everlit_quests.load(ROOT)
-    extra_sections = []
+    extra_sections = list(selftest_notes)
     if sheet:
         tag_dump = load(reg / "item_tags_everlit.json") or {}
         empty = [t for t in everlit_quests.tags_used(sheet) if not tag_dump.get(t)]

@@ -971,6 +971,835 @@ function everlitSelftestProbeCheck(server, probe) {
   JsonIO.write(EVERLIT_SELFTEST_OUT + 'persist_probe.json', null)
 }
 
+// ---------- 六、机器配方实跑 ----------
+
+// 每条机器配方在世界里摆一台真的机器，放进材料，给它动力（蒸汽、电、转速、魔力、血、气压），等产物出来。
+// 清单由 ci_inputs.py 按 recipes.json 生成（machines_expected.json），所以加一条机器配方，这里就多测一台机器。
+// 每台机器一个“台子”：setup 摆好机器、放材料；feed 每 10 刻补一次动力；check 看产物出来没有。
+// 结果记成“机器实跑：配方编号”。没跑出来时，detail 里写机器里还剩什么、机器的状态，供下一轮调试。
+var EVERLIT_RIGS = []
+var EVERLIT_RIG_LIMIT = 1400
+
+function everlitRigPos(x, y, z) {
+  var BlockPosClass = Java.loadClass('net.minecraft.core.BlockPos')
+  return new BlockPosClass(x, y, z)
+}
+
+function everlitRigCaps() {
+  return Java.loadClass('net.minecraftforge.common.capabilities.ForgeCapabilities')
+}
+
+function everlitRigSides() {
+  var Direction = Java.loadClass('net.minecraft.core.Direction')
+  return [null, Direction.UP, Direction.DOWN, Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST]
+}
+
+function everlitRigCap(be, cap) {
+  var sides = everlitRigSides()
+  for (var i = 0; i < sides.length; i++) {
+    var opt = be.getCapability(cap, sides[i])
+    if (opt != null && opt.isPresent()) {
+      return opt.orElse(null)
+    }
+  }
+  return null
+}
+
+// 标签换成标签里的第一个物品
+function everlitRigItem(id) {
+  if (id.charAt(0) != '#') {
+    return id
+  }
+  var ids = Ingredient.of(id).getItemIds()
+  return ids.size() > 0 ? String(ids.iterator().next()) : ''
+}
+
+function everlitRigStack(id, count) {
+  return Item.of(everlitRigItem(id), count)
+}
+
+// 往方块实体的物品接口里塞，换着面试，直到能整个塞进去
+function everlitRigInsert(be, stack) {
+  var sides = everlitRigSides()
+  var caps = everlitRigCaps()
+  for (var s = 0; s < sides.length; s++) {
+    var opt = be.getCapability(caps.ITEM_HANDLER, sides[s])
+    if (opt == null || !opt.isPresent()) {
+      continue
+    }
+    var handler = opt.orElse(null)
+    var rest = stack.copy()
+    for (var i = 0; i < handler.getSlots() && !rest.isEmpty(); i++) {
+      rest = handler.insertItem(i, rest, true)
+    }
+    if (rest.isEmpty()) {
+      rest = stack.copy()
+      for (var j = 0; j < handler.getSlots() && !rest.isEmpty(); j++) {
+        rest = handler.insertItem(j, rest, false)
+      }
+      return true
+    }
+  }
+  return false
+}
+
+function everlitRigFluid(id, amount) {
+  var FluidStack = Java.loadClass('net.minecraftforge.fluids.FluidStack')
+  var ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
+  var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  return new FluidStack(ForgeRegistries.FLUIDS.getValue(new ResourceLocation(id)), amount)
+}
+
+function everlitRigFill(be, id, amount) {
+  var Action = Java.loadClass('net.minecraftforge.fluids.capability.IFluidHandler$FluidAction')
+  var sides = everlitRigSides()
+  var caps = everlitRigCaps()
+  var best = 0
+  for (var s = 0; s < sides.length; s++) {
+    var opt = be.getCapability(caps.FLUID_HANDLER, sides[s])
+    if (opt == null || !opt.isPresent()) {
+      continue
+    }
+    var handler = opt.orElse(null)
+    var can = handler.fill(everlitRigFluid(id, amount), Action.SIMULATE)
+    if (can >= amount) {
+      return handler.fill(everlitRigFluid(id, amount), Action.EXECUTE)
+    }
+    best = Math.max(best, can)
+  }
+  return best
+}
+
+// 物品接口里现在有什么（调试用，也用来找产物）
+function everlitRigContents(be) {
+  var out = []
+  if (be == null) {
+    return out
+  }
+  var handler = everlitRigCap(be, everlitRigCaps().ITEM_HANDLER)
+  if (handler == null) {
+    return out
+  }
+  for (var i = 0; i < handler.getSlots(); i++) {
+    var stack = handler.getStackInSlot(i)
+    if (!stack.isEmpty()) {
+      out.push({ id: String(stack.id), count: stack.getCount() })
+    }
+  }
+  return out
+}
+
+function everlitRigCountIn(list, id) {
+  var total = 0
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].id == id) {
+      total += list[i].count
+    }
+  }
+  return total
+}
+
+function everlitRigShow(list) {
+  var parts = []
+  for (var i = 0; i < list.length; i++) {
+    parts.push(list[i].id + '×' + list[i].count)
+  }
+  return parts.length ? parts.join(', ') : '空'
+}
+
+// 台子周围掉在地上的物品
+function everlitRigDropped(level, x, y, z, r) {
+  var AABB = Java.loadClass('net.minecraft.world.phys.AABB')
+  var ItemEntity = Java.loadClass('net.minecraft.world.entity.item.ItemEntity')
+  var list = level.getEntitiesOfClass(ItemEntity, new AABB(x - r, y - r, z - r, x + r + 1, y + r + 1, z + r + 1))
+  var out = []
+  for (var i = 0; i < list.size(); i++) {
+    var stack = list.get(i).getItem()
+    out.push({ id: String(stack.id), count: stack.getCount() })
+  }
+  return out
+}
+
+function everlitRigDrop(level, x, y, z, stack) {
+  var ItemEntity = Java.loadClass('net.minecraft.world.entity.item.ItemEntity')
+  var entity = new ItemEntity(level, x, y, z, stack)
+  entity.setDeltaMovement(0, 0, 0)
+  entity.setPickUpDelay(32767)
+  level.addFreshEntity(entity)
+  return entity
+}
+
+// 用反射列出某个对象的方法名里带某些字样的，调试下一轮用
+function everlitRigMethods(obj, pattern) {
+  try {
+    var methods = obj.getClass().getMethods()
+    var names = {}
+    for (var i = 0; i < methods.length; i++) {
+      var name = String(methods[i].getName())
+      if (pattern.test(name)) {
+        names[name] = true
+      }
+    }
+    return String(obj.getClass().getName()) + ' 的方法：' + Object.keys(names).sort().join(',')
+  } catch (error) {
+    return '列不出方法：' + error
+  }
+}
+
+// 按名字调一个方法；不存在就试下一个名字。Rhino 里 Java 方法不能 apply，只能按参数个数直接调。
+function everlitRigCall(obj, names, args) {
+  for (var i = 0; i < names.length; i++) {
+    var name = names[i]
+    try {
+      if (obj[name] == null) {
+        continue
+      }
+      var value
+      if (args.length == 0) {
+        value = obj[name]()
+      } else if (args.length == 1) {
+        value = obj[name](args[0])
+      } else if (args.length == 2) {
+        value = obj[name](args[0], args[1])
+      } else {
+        value = obj[name](args[0], args[1], args[2])
+      }
+      return { ok: true, value: value, via: name }
+    } catch (error) {
+      return { ok: false, error: name + ' 出错：' + error }
+    }
+  }
+  return { ok: false, error: '没有这些方法：' + names.join('/') }
+}
+
+function everlitRigPlace(level, x, y, z, id) {
+  level.getBlock(x, y, z).set(id)
+}
+
+function everlitRigFloor(level, x, y, z) {
+  // 台子底下铺一层玻璃，四周留空：掉出来的东西落在玻璃上，好数
+  for (var dx = -3; dx <= 5; dx++) {
+    for (var dz = -3; dz <= 5; dz++) {
+      level.getBlock(x + dx, y - 1, z + dz).set('minecraft:glass')
+    }
+  }
+}
+
+function everlitRigOutputs(run) {
+  var outs = []
+  var list = run.get('outputs')
+  for (var i = 0; i < list.size(); i++) {
+    outs.push({ id: everlitRigItem(everlitSelftestStr(list.get(i).get(0))), count: everlitSelftestNum(list.get(i).get(1)) })
+  }
+  return outs
+}
+
+function everlitRigInputs(run) {
+  var ins = []
+  var list = run.get('inputs')
+  for (var i = 0; i < list.size(); i++) {
+    ins.push({ id: everlitSelftestStr(list.get(i).get(0)), count: everlitSelftestNum(list.get(i).get(1)) })
+  }
+  return ins
+}
+
+function everlitRigFluids(run) {
+  var fl = []
+  var list = run.get('fluids')
+  for (var i = 0; i < list.size(); i++) {
+    fl.push({ id: everlitSelftestStr(list.get(i).get(0)), amount: everlitSelftestNum(list.get(i).get(1)) })
+  }
+  return fl
+}
+
+// 产物在机器里或者地上，数量够了就算出来了
+function everlitRigFound(rig, contents) {
+  for (var i = 0; i < rig.outputs.length; i++) {
+    if (everlitRigCountIn(contents, rig.outputs[i].id) < rig.outputs[i].count) {
+      return false
+    }
+  }
+  return true
+}
+
+// ---- 各种机器的台子 ----
+
+// GregTech：低压蒸汽机器灌蒸汽；电动机器直接往它的电量里加电
+function everlitRigGtceu(level, rig, run) {
+  var x = rig.x
+  var y = rig.y
+  var z = rig.z
+  rig.block = everlitSelftestStr(run.get('block'))
+  rig.steam = String(run.get('steam')) == 'true'
+  everlitRigPlace(level, x, y, z, rig.block)
+  var be = level.getBlockEntity(everlitRigPos(x, y, z))
+  if (be == null) {
+    rig.setupError = '摆不出 ' + rig.block
+    return
+  }
+  rig.be = be
+  var inputs = everlitRigInputs(run)
+  var refused = []
+  for (var i = 0; i < inputs.length; i++) {
+    if (!everlitRigInsert(be, everlitRigStack(inputs[i].id, inputs[i].count))) {
+      refused.push(inputs[i].id)
+    }
+  }
+  var fluids = everlitRigFluids(run)
+  for (var f = 0; f < fluids.length; f++) {
+    var filled = everlitRigFill(be, fluids[f].id, fluids[f].amount)
+    if (filled < fluids[f].amount) {
+      refused.push(fluids[f].id + ' 只灌进 ' + filled)
+    }
+  }
+  rig.notes.push(refused.length ? '没放进去：' + refused.join('；') : '材料都放进去了')
+  rig.feed = function () {
+    if (rig.steam) {
+      everlitRigFill(rig.be, 'gtceu:steam', 4000)
+      return
+    }
+    var GTCapability = Java.loadClass('com.gregtechceu.gtceu.api.capability.forge.GTCapability')
+    var energy = everlitRigCap(rig.be, GTCapability.CAPABILITY_ENERGY_CONTAINER)
+    if (energy == null) {
+      rig.feedError = '拿不到电量接口'
+      return
+    }
+    var room = energy.getEnergyCanBeInserted()
+    if (room > 0) {
+      energy.changeEnergy(room)
+    }
+  }
+  rig.status = function () {
+    var text = ''
+    try {
+      var machine = rig.be.getMetaMachine()
+      var logic = machine.getRecipeLogic()
+      text = '机器状态 ' + logic.getStatus() + '；进度 ' + logic.getProgress() + '/' + logic.getMaxProgress()
+    } catch (error) {
+      text = '读不到机器状态：' + error
+    }
+    return text
+  }
+}
+
+// Create 搅拌：工作盆、上面隔一格放搅拌器、搅拌器上面放创造马达（朝下）
+function everlitRigMixing(level, rig, run) {
+  var x = rig.x
+  var y = rig.y
+  var z = rig.z
+  everlitRigPlace(level, x, y, z, 'create:basin')
+  level.getBlock(x, y + 2, z).set('create:mechanical_mixer')
+  level.getBlock(x, y + 3, z).set('create:creative_motor', { facing: 'down' })
+  var be = level.getBlockEntity(everlitRigPos(x, y, z))
+  rig.be = be
+  var inputs = everlitRigInputs(run)
+  var refused = []
+  for (var i = 0; i < inputs.length; i++) {
+    if (!everlitRigInsert(be, everlitRigStack(inputs[i].id, inputs[i].count))) {
+      refused.push(inputs[i].id)
+    }
+  }
+  rig.notes.push(refused.length ? '没放进去：' + refused.join('；') : '材料都放进了工作盆')
+  rig.status = function () {
+    var mixer = level.getBlockEntity(everlitRigPos(x, y + 2, z))
+    var speed = '?'
+    try {
+      speed = mixer.getSpeed()
+    } catch (error) {
+      speed = '读不到：' + error
+    }
+    return '搅拌器转速 ' + speed
+  }
+}
+
+// Create 动力合成器：三乘三竖着摆，朝北；上两排箭头朝下，最下一排朝同一侧，最后一台就是出口。背后放创造马达。
+function everlitRigCrafter(level, rig, run) {
+  var x = rig.x
+  var y = rig.y
+  var z = rig.z
+  var grid = run.get('grid')
+  var positions = []
+  for (var row = 0; row < 3; row++) {
+    for (var col = 0; col < 3; col++) {
+      var px = x + col
+      var py = y + 2 - row
+      var pointing = row < 2 ? 'down' : 'right'
+      level.getBlock(px, py, z).set('create:mechanical_crafter', { facing: 'north', pointing: pointing })
+      positions.push([px, py, z])
+    }
+  }
+  level.getBlock(x + 1, y + 1, z + 1).set('create:creative_motor', { facing: 'north' })
+  var refused = []
+  for (var i = 0; i < 9; i++) {
+    var cell = everlitSelftestStr(grid.get(i))
+    if (cell == '') {
+      continue
+    }
+    var be = level.getBlockEntity(everlitRigPos(positions[i][0], positions[i][1], positions[i][2]))
+    if (be == null || !everlitRigInsert(be, everlitRigStack(cell, 1))) {
+      refused.push((i + 1) + ' 号格 ' + cell)
+    }
+  }
+  rig.notes.push(refused.length ? '没放进去：' + refused.join('；') : '九台合成器都放了材料')
+  rig.be = null
+  rig.extraContents = function () {
+    var all = []
+    for (var j = 0; j < positions.length; j++) {
+      var c = everlitRigContents(level.getBlockEntity(everlitRigPos(positions[j][0], positions[j][1], positions[j][2])))
+      for (var k = 0; k < c.length; k++) {
+        all.push(c[k])
+      }
+    }
+    return all
+  }
+  rig.status = function () {
+    var states = []
+    for (var j = 0; j < positions.length; j++) {
+      var be2 = level.getBlockEntity(everlitRigPos(positions[j][0], positions[j][1], positions[j][2]))
+      try {
+        states.push(String(be2.phase) + '@' + be2.getSpeed())
+      } catch (error) {
+        states.push('?')
+      }
+    }
+    return '各合成器 阶段@转速：' + states.join(' ')
+  }
+}
+
+// Botania 魔力灌注：创造魔力池，把材料扔进池子里
+function everlitRigManaPool(level, rig, run) {
+  var x = rig.x
+  var y = rig.y
+  var z = rig.z
+  everlitRigPlace(level, x, y, z, 'botania:creative_pool')
+  var inputs = everlitRigInputs(run)
+  rig.dropLater = []
+  for (var i = 0; i < inputs.length; i++) {
+    rig.dropLater.push(everlitRigStack(inputs[i].id, inputs[i].count))
+  }
+  rig.be = level.getBlockEntity(everlitRigPos(x, y, z))
+  rig.feed = function () {
+    // 魔力池第一刻还没准备好，过一会儿再扔
+    if (rig.dropLater.length > 0 && rig.age >= 20) {
+      for (var j = 0; j < rig.dropLater.length; j++) {
+        everlitRigDrop(level, x + 0.5, y + 0.3, z + 0.5, rig.dropLater[j])
+      }
+      rig.dropLater = []
+      rig.notes.push('第 ' + rig.age + ' 刻把材料扔进了池子')
+    }
+  }
+}
+
+// Botania 符文祭坛：放材料、充魔力、扔一块活石、用法杖点
+function everlitRigRunicAltar(level, rig, run) {
+  var x = rig.x
+  var y = rig.y
+  var z = rig.z
+  everlitRigPlace(level, x, y, z, 'botania:runic_altar')
+  var be = level.getBlockEntity(everlitRigPos(x, y, z))
+  rig.be = be
+  var inputs = everlitRigInputs(run)
+  var added = 0
+  for (var i = 0; i < inputs.length; i++) {
+    for (var c = 0; c < inputs[i].count; c++) {
+      var res = everlitRigCall(be, ['addItem'], [null, everlitRigStack(inputs[i].id, 1), null])
+      if (res.ok && res.value) {
+        added++
+      } else {
+        rig.notes.push('addItem ' + inputs[i].id + '：' + (res.ok ? res.value : res.error))
+      }
+    }
+  }
+  rig.notes.push('放进祭坛 ' + added + ' 件')
+  rig.mana = everlitSelftestNum(run.get('mana'))
+  rig.waved = 0
+  rig.feed = function () {
+    everlitRigCall(be, ['receiveMana'], [rig.mana])
+    if (rig.age >= 40 && rig.age % 40 == 0 && rig.waved < 5) {
+      rig.waved++
+      everlitRigDrop(level, x + 0.5, y + 1.0, z + 0.5, Item.of('botania:livingrock'))
+      var FakePlayerFactory = Java.loadClass('net.minecraftforge.common.util.FakePlayerFactory')
+      var Direction = Java.loadClass('net.minecraft.core.Direction')
+      var fake = FakePlayerFactory.getMinecraft(level)
+      var res2 = everlitRigCall(be, ['onUsedByWand'], [fake, Item.of('botania:twig_wand'), Direction.UP])
+      rig.notes.push('第 ' + rig.age + ' 刻用法杖点：' + (res2.ok ? res2.value : res2.error))
+    }
+  }
+  rig.status = function () {
+    var mana = everlitRigCall(be, ['getCurrentMana'], [])
+    return '祭坛魔力 ' + (mana.ok ? mana.value : mana.error) + '；' + everlitRigMethods(be, /mana|Mana|item|Item|wand|Wand/)
+  }
+}
+
+// Blood Magic 血之祭坛：按祭坛等级的结构表摆符文和柱子，灌生命源质，放材料
+function everlitRigBloodAltar(level, rig, run) {
+  var x = rig.x
+  var y = rig.y + 2
+  var z = rig.z
+  rig.y = y
+  everlitRigPlace(level, x, y, z, 'bloodmagic:altar')
+  var level2 = parseInt(everlitSelftestNum(run.get('level')))
+  var AltarTier = Java.loadClass('wayoftime.bloodmagic.altar.AltarTier')
+  var tiers = AltarTier.values()
+  var blocks = { GLOWSTONE: 'minecraft:glowstone', BLOODSTONE: 'bloodmagic:largebloodstonebrick', BEACON: 'minecraft:beacon', BLOODRUNE: 'bloodmagic:blankrune', NOTAIR: 'minecraft:stone_bricks' }
+  var placed = 0
+  for (var t = 1; t <= level2 && t < tiers.length; t++) {
+    var comps = tiers[t].getAltarComponents()
+    for (var i = 0; i < comps.size(); i++) {
+      var comp = comps.get(i)
+      var off = comp.getOffset()
+      var type = String(comp.getComponent())
+      var id = blocks[type]
+      if (id == null) {
+        rig.notes.push('不认识的祭坛部件 ' + type)
+        continue
+      }
+      level.getBlock(x + off.getX(), y + off.getY(), z + off.getZ()).set(id)
+      placed++
+    }
+  }
+  rig.notes.push('摆了 ' + placed + ' 个祭坛部件（到第 ' + (level2 + 1) + ' 级）')
+  var be = level.getBlockEntity(everlitRigPos(x, y, z))
+  rig.be = be
+  rig.lp = everlitSelftestNum(run.get('lp'))
+  var inputs = everlitRigInputs(run)
+  rig.inputStack = everlitRigStack(inputs[0].id, inputs[0].count)
+  rig.feed = function () {
+    var res = everlitRigCall(be, ['fillMainTank'], [5000])
+    if (!res.ok) {
+      everlitRigFill(be, 'bloodmagic:life_essence_fluid', 5000)
+    }
+    if (rig.age == 40) {
+      everlitRigCall(be, ['checkTier'], [])
+      var set = everlitRigCall(be, ['setItem'], [0, rig.inputStack])
+      rig.notes.push('第 40 刻放入材料：' + (set.ok ? '好' : set.error))
+    }
+  }
+  rig.extraContents = function () {
+    var res = everlitRigCall(be, ['getItem'], [0])
+    if (res.ok && res.value != null && !res.value.isEmpty()) {
+      return [{ id: String(res.value.id), count: res.value.getCount() }]
+    }
+    return []
+  }
+  rig.status = function () {
+    var tier = everlitRigCall(be, ['getTier'], [])
+    var blood = everlitRigCall(be, ['getCurrentBlood'], [])
+    return '祭坛等级 ' + (tier.ok ? tier.value : tier.error) + '；血量 ' + (blood.ok ? blood.value : blood.error)
+  }
+}
+
+// PneumaticCraft 压力室：三乘三乘三的墙，北面中间一个阀门，中间一格是空的。成型后加气，把材料放进室内。
+function everlitRigPressure(level, rig, run) {
+  var x = rig.x
+  var y = rig.y
+  var z = rig.z
+  for (var dx = 0; dx < 3; dx++) {
+    for (var dy = 0; dy < 3; dy++) {
+      for (var dz = 0; dz < 3; dz++) {
+        if (dx == 1 && dy == 1 && dz == 1) {
+          level.getBlock(x + dx, y + dy, z + dz).set('minecraft:air')
+        } else {
+          level.getBlock(x + dx, y + dy, z + dz).set('pneumaticcraft:pressure_chamber_wall')
+        }
+      }
+    }
+  }
+  level.getBlock(x + 1, y + 1, z).set('pneumaticcraft:pressure_chamber_valve')
+  var pos = everlitRigPos(x + 1, y + 1, z)
+  rig.notes.push('阀门方块状态 ' + level.getBlockState(pos))
+  try {
+    var Valve = Java.loadClass('me.desht.pneumaticcraft.common.block.entity.PressureChamberValveBlockEntity')
+    rig.notes.push('成型检查：' + Valve.checkIfProperlyFormed(level, pos))
+  } catch (error) {
+    rig.notes.push('成型检查出错：' + error)
+  }
+  var be = level.getBlockEntity(pos)
+  rig.be = be
+  rig.pressure = everlitSelftestNum(run.get('pressure'))
+  var inputs = everlitRigInputs(run)
+  rig.items = []
+  for (var i = 0; i < inputs.length; i++) {
+    rig.items.push(everlitRigStack(inputs[i].id, inputs[i].count))
+  }
+  rig.feed = function () {
+    var p = everlitRigCall(be, ['getPressure'], [])
+    if (p.ok && p.value < rig.pressure + 0.3) {
+      everlitRigCall(be, ['addAir'], [2000])
+    }
+    if (rig.age == 30) {
+      // 先试阀门自己的室内物品栏；不行就把物品放在室内，看它会不会收进去
+      var inv = everlitRigCall(be, ['getItemsInChamber', 'getChamberItems'], [])
+      var inserted = false
+      if (inv.ok && inv.value != null) {
+        inserted = true
+        for (var j = 0; j < rig.items.length; j++) {
+          var rest = rig.items[j].copy()
+          for (var k = 0; k < inv.value.getSlots() && !rest.isEmpty(); k++) {
+            rest = inv.value.insertItem(k, rest, false)
+          }
+          if (!rest.isEmpty()) {
+            inserted = false
+          }
+        }
+        rig.notes.push('用 ' + inv.via + ' 放进室内：' + inserted)
+      } else {
+        rig.notes.push('没有室内物品栏的方法（' + inv.error + '）；改为把物品放在室内')
+        for (var m = 0; m < rig.items.length; m++) {
+          everlitRigDrop(level, x + 1.5, y + 1.2, z + 1.5, rig.items[m])
+        }
+      }
+      rig.chamberInv = inv.ok ? inv.value : null
+    }
+  }
+  rig.extraContents = function () {
+    var all = everlitRigDropped(level, x + 1, y + 1, z + 1, 0)
+    if (rig.chamberInv != null) {
+      for (var n = 0; n < rig.chamberInv.getSlots(); n++) {
+        var st = rig.chamberInv.getStackInSlot(n)
+        if (!st.isEmpty()) {
+          all.push({ id: String(st.id), count: st.getCount() })
+        }
+      }
+    }
+    return all
+  }
+  rig.status = function () {
+    var p = everlitRigCall(be, ['getPressure'], [])
+    var formed = everlitRigCall(be, ['isPrimaryValve'], [])
+    return '气压 ' + (p.ok ? p.value : p.error) + '；主阀门 ' + (formed.ok ? formed.value : formed.error) + '；' + everlitRigMethods(be, /item|Item|chamber|Chamber|form|Form|air|Air/)
+  }
+}
+
+// Industrial Foregoing 溶解成型机：通电，放材料，灌流体
+function everlitRigDissolution(level, rig, run) {
+  var x = rig.x
+  var y = rig.y
+  var z = rig.z
+  everlitRigPlace(level, x, y, z, 'industrialforegoing:dissolution_chamber')
+  var be = level.getBlockEntity(everlitRigPos(x, y, z))
+  rig.be = be
+  var inputs = everlitRigInputs(run)
+  var refused = []
+  for (var i = 0; i < inputs.length; i++) {
+    if (!everlitRigInsert(be, everlitRigStack(inputs[i].id, inputs[i].count))) {
+      refused.push(inputs[i].id)
+    }
+  }
+  var fluids = everlitRigFluids(run)
+  for (var f = 0; f < fluids.length; f++) {
+    var filled = everlitRigFill(be, fluids[f].id, fluids[f].amount)
+    if (filled < fluids[f].amount) {
+      refused.push(fluids[f].id + ' 只灌进 ' + filled)
+    }
+  }
+  rig.notes.push(refused.length ? '没放进去：' + refused.join('；') : '材料和流体都放进去了')
+  rig.feed = function () {
+    var energy = everlitRigCap(be, everlitRigCaps().ENERGY)
+    if (energy != null) {
+      energy.receiveEnergy(100000, false)
+    } else {
+      rig.feedError = '拿不到能量接口'
+    }
+  }
+  rig.status = function () {
+    var energy = everlitRigCap(be, everlitRigCaps().ENERGY)
+    return '电量 ' + (energy == null ? '?' : energy.getEnergyStored())
+  }
+}
+
+var EVERLIT_RIG_BUILDERS = {
+  'gtceu': everlitRigGtceu,
+  'create:mixing': everlitRigMixing,
+  'create:mechanical_crafting': everlitRigCrafter,
+  'botania:mana_infusion': everlitRigManaPool,
+  'botania:runic_altar': everlitRigRunicAltar,
+  'bloodmagic:altar': everlitRigBloodAltar,
+  'pneumaticcraft:pressure_chamber': everlitRigPressure,
+  'industrialforegoing:dissolution_chamber': everlitRigDissolution
+}
+
+// 附带看一件试玩才能回答的事（issue #31 的评论）：胶乳加工机吐的是干橡胶还是小块干橡胶
+function everlitRigLatex(level, rig) {
+  var x = rig.x
+  var y = rig.y
+  var z = rig.z
+  everlitRigPlace(level, x, y, z, 'industrialforegoing:latex_processing_unit')
+  var be = level.getBlockEntity(everlitRigPos(x, y, z))
+  rig.be = be
+  rig.observe = true
+  rig.outputs = []
+  rig.feed = function () {
+    everlitRigFill(be, 'industrialforegoing:latex', 1000)
+    everlitRigFill(be, 'minecraft:water', 1000)
+    var energy = everlitRigCap(be, everlitRigCaps().ENERGY)
+    if (energy != null) {
+      energy.receiveEnergy(100000, false)
+    }
+  }
+}
+
+function everlitSelftestMachineRunsStart(server) {
+  var level = server.getLevel('minecraft:overworld')
+  var spawn = level.getSharedSpawnPos()
+  var raw = JsonIO.read(EVERLIT_SELFTEST_OUT + 'machines_expected.json')
+  if (raw == null) {
+    everlitSelftestRecord('机器实跑：读到了清单', false, '没有 machines_expected.json')
+    return
+  }
+  var runs = raw.get('runs')
+  everlitSelftestRecord('机器实跑：读到了清单', runs.size() > 0, runs.size() + ' 条')
+  var baseX = spawn.getX() - 60
+  var baseY = 200
+  var baseZ = spawn.getZ() + 48
+  var total = runs.size() + 1
+  for (var i = 0; i < total; i++) {
+    var rig = { x: baseX + (i % 10) * 12, y: baseY, z: baseZ + Math.floor(i / 10) * 12, age: 0, notes: [], done: false, be: null }
+    everlitRigFloor(level, rig.x, rig.y, rig.z)
+    if (i == runs.size()) {
+      rig.id = '记录：胶乳加工机实际吐出的东西'
+      rig.kind = 'industrialforegoing:latex_processing_unit'
+      try {
+        everlitRigLatex(level, rig)
+      } catch (error) {
+        rig.setupError = String(error)
+      }
+      EVERLIT_RIGS.push(rig)
+      continue
+    }
+    var run = runs.get(i)
+    rig.id = everlitSelftestStr(run.get('id'))
+    rig.kind = everlitSelftestStr(run.get('kind'))
+    rig.outputs = everlitRigOutputs(run)
+    var builder = EVERLIT_RIG_BUILDERS[rig.kind]
+    if (builder == null) {
+      rig.setupError = '还没有 ' + rig.kind + ' 的台子'
+    } else {
+      try {
+        builder(level, rig, run)
+      } catch (error) {
+        rig.setupError = '摆台子出错：' + error
+      }
+    }
+    EVERLIT_RIGS.push(rig)
+  }
+}
+
+function everlitRigLook(level, rig) {
+  var contents = everlitRigContents(rig.be)
+  if (rig.extraContents) {
+    var extra = rig.extraContents()
+    for (var i = 0; i < extra.length; i++) {
+      contents.push(extra[i])
+    }
+  }
+  var dropped = everlitRigDropped(level, rig.x, rig.y, rig.z, 4)
+  for (var j = 0; j < dropped.length; j++) {
+    contents.push(dropped[j])
+  }
+  return contents
+}
+
+function everlitRigFinish(rig, ok, detail) {
+  rig.done = true
+  if (rig.observe) {
+    everlitSelftestRecord(rig.id, true, detail)
+    return
+  }
+  var outs = []
+  for (var i = 0; i < rig.outputs.length; i++) {
+    outs.push(rig.outputs[i].id + '×' + rig.outputs[i].count)
+  }
+  everlitSelftestRecord('机器实跑：' + rig.id + '（' + rig.kind + (rig.block ? ' ' + rig.block : '') + '，等 ' + outs.join('、') + '）', ok, detail)
+}
+
+// 每 10 刻调一次：补动力、看产物。全部结束返回 true。
+function everlitSelftestMachineRunsTick(server, elapsed) {
+  var level = server.getLevel('minecraft:overworld')
+  var pending = 0
+  for (var i = 0; i < EVERLIT_RIGS.length; i++) {
+    var rig = EVERLIT_RIGS[i]
+    if (rig.done) {
+      continue
+    }
+    rig.age = elapsed
+    if (rig.setupError) {
+      everlitRigFinish(rig, false, rig.setupError + '；' + rig.notes.join('；'))
+      continue
+    }
+    try {
+      if (rig.feed) {
+        rig.feed()
+      }
+      var contents = everlitRigLook(level, rig)
+      if (rig.observe) {
+        if (contents.length > 0 && elapsed >= 600) {
+          everlitRigFinish(rig, true, '第 ' + elapsed + ' 刻：' + everlitRigShow(contents))
+          continue
+        }
+      } else if (everlitRigFound(rig, contents)) {
+        everlitRigFinish(rig, true, '第 ' + elapsed + ' 刻出来了：' + everlitRigShow(contents) + '；' + rig.notes.join('；'))
+        continue
+      }
+      if (elapsed >= EVERLIT_RIG_LIMIT) {
+        var status = ''
+        try {
+          status = rig.status ? rig.status() : ''
+        } catch (error) {
+          status = '读状态出错：' + error
+        }
+        everlitRigFinish(rig, false, '等了 ' + elapsed + ' 刻没出来。现在有：' + everlitRigShow(contents) + '；' + rig.notes.join('；') + (rig.feedError ? '；' + rig.feedError : '') + '；' + status)
+        continue
+      }
+    } catch (error) {
+      everlitRigFinish(rig, false, '出错：' + error + '；' + rig.notes.join('；'))
+      continue
+    }
+    pending++
+  }
+  return pending == 0
+}
+
+
+// ---------- 七、修理材料为空的工具（issue #29） ----------
+
+// EMI 给每种有耐久的工具和盔甲生成“用材料修理”的条目；修理材料是空的时它报错跳过。这里把这些工具列出来。
+function everlitSelftestRepairScan(server) {
+  var ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
+  var TieredItem = Java.loadClass('net.minecraft.world.item.TieredItem')
+  var ArmorItem = Java.loadClass('net.minecraft.world.item.ArmorItem')
+  var items = ForgeRegistries.ITEMS.getValues().toArray()
+  var empty = []
+  var byNs = {}
+  for (var i = 0; i < items.length; i++) {
+    var item = items[i]
+    var ing = null
+    var kind = ''
+    try {
+      if (item instanceof TieredItem) {
+        ing = item.getTier().getRepairIngredient()
+        kind = '工具等级 ' + item.getTier()
+      } else if (item instanceof ArmorItem) {
+        ing = item.getMaterial().getRepairIngredient()
+        kind = '盔甲材料 ' + item.getMaterial().getName()
+      }
+    } catch (error) {
+      ing = null
+    }
+    if (ing != null && ing.getItems().length == 0) {
+      var id = String(ForgeRegistries.ITEMS.getKey(item))
+      var ns = id.split(':')[0]
+      byNs[ns] = (byNs[ns] || 0) + 1
+      empty.push(id + '（' + kind + '；材料 ' + String(ing.toJson()).substring(0, 80) + '）')
+    }
+  }
+  var summary = []
+  for (var key in byNs) {
+    summary.push(key + ' ' + byNs[key])
+  }
+  everlitSelftestRecord('记录：修理材料为空的工具和盔甲', true, empty.length + ' 种；' + summary.join('，') + '；' + empty.join('；'))
+}
+
 // ---------- 入口 ----------
 
 ServerEvents.loaded(function (event) {
@@ -995,7 +1824,10 @@ ServerEvents.loaded(function (event) {
   everlitSelftestGroup('合成', function () { everlitSelftestCrafting(server) })
   everlitSelftestGroup('机器配方', function () { everlitSelftestMachines(server) })
   everlitSelftestGroup('首领掉落', function () { everlitSelftestLootStart(server) })
+  everlitSelftestGroup('机器实跑', function () { everlitSelftestMachineRunsStart(server) })
+  everlitSelftestGroup('修理材料', function () { everlitSelftestRepairScan(server) })
   everlitSelftestWrite('selftest.json', false)
+  everlitSelftestMachineLoop(server, 10)
   server.scheduleInTicks(160, function () {
     everlitSelftestGroup('首领掉落', function () { everlitSelftestLootFinish(server) })
     // FTB Quests 读任务文件的时机比这个脚本的加载事件晚，所以放在延后的这一段里测
@@ -1004,7 +1836,36 @@ ServerEvents.loaded(function (event) {
     // 搜首领的住处可能很慢。先把前面的结果存一份，万一搜索卡住，前面的结果还在。
     everlitSelftestWrite('selftest.json', false)
     everlitSelftestGroup('首领的住处', function () { everlitSelftestLocate(server) })
-    everlitSelftestWrite('selftest.json', true)
-    console.info('[everlit-ci] selftest finished: 第一次启动 ' + EVERLIT_SELFTEST_RESULTS.length + ' 项')
+    everlitSelftestPartDone()
   })
 })
+
+// 第一次启动的两条线（首领住处那一段、机器实跑）都结束了才写“跑完了”
+var EVERLIT_SELFTEST_PARTS_LEFT = 2
+
+function everlitSelftestPartDone() {
+  EVERLIT_SELFTEST_PARTS_LEFT--
+  if (EVERLIT_SELFTEST_PARTS_LEFT > 0) {
+    everlitSelftestWrite('selftest.json', false)
+    return
+  }
+  everlitSelftestWrite('selftest.json', true)
+  console.info('[everlit-ci] selftest finished: 第一次启动 ' + EVERLIT_SELFTEST_RESULTS.length + ' 项')
+}
+
+function everlitSelftestMachineLoop(server, elapsed) {
+  server.scheduleInTicks(10, function () {
+    var finished = true
+    try {
+      finished = everlitSelftestMachineRunsTick(server, elapsed)
+    } catch (error) {
+      everlitSelftestRecord('机器实跑：没有抛异常', false, error)
+      finished = true
+    }
+    if (finished) {
+      everlitSelftestPartDone()
+    } else {
+      everlitSelftestMachineLoop(server, elapsed + 10)
+    }
+  })
+}

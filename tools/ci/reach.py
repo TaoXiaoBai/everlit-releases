@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""可达性校验（DESIGN.md H-07，issue #16）。现在只作警告，不让启动测试失败。
+
+用法: python tools/ci/reach.py build/boot
+读启动测试导出的全量配方（recipes_all_obj.json、recipes_all_json.json）、全部标签（tags_all.json）、
+注册表（items.json、fluids.json），以及两张源表：
+  design/sheets/reach_gates.csv    天然物品从第几章起才拿得到（按维度门槛）
+  design/sheets/manual_edges.csv   导出的配方里看不到、但游戏里确实有的做法（机器写死在代码里的、首领掉落等）
+对第 1 到第 5 章各算一遍：从“这一章拿得到的天然物品”出发，反复用配方，能做出哪些东西。
+然后看任务书里这一章要求持有或上交的物品，有哪些做不出来。
+
+“天然物品”的认定是近似的：
+  一、游戏里没有任何配方能做出来的物品和流体；
+  二、只能由“它自己压成的块”之类做回来的物品（两步成环：粗铁和粗铁块、钻石和钻石块）。
+这两条以外，在世界里挖得到、但恰好也有配方的东西，要写进 manual_edges.csv，否则会被误报为做不出来。
+"""
+import csv
+import json
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+CHAPTERS = [1, 2, 3, 4, 5]
+
+
+def load(path: Path, default=None):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def read_csv(path: Path):
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8", newline="") as fh:
+        return [{k: (v or "").strip() for k, v in row.items()} for row in csv.DictReader(fh) if any((v or "").strip() for v in row.values())]
+
+
+def quest_chapter(key: str) -> int | None:
+    """任务属于第几章：主线 chN（序章算第 1 章）；行会页 名字+数字（没有数字是第 1 章）。委托板、商店、挑战不算。"""
+    m = re.match(r"ch(\d)_", key)
+    if m:
+        return max(1, int(m.group(1)))
+    m = re.match(r"(artisan|nexus|arcane|expedition|harvest|builder)(\d?)_", key)
+    if m:
+        return int(m.group(2) or 1)
+    return None
+
+
+def main(out_dir: Path) -> int:
+    reg = out_dir / "registry"
+    obj = load(reg / "recipes_all_obj.json")
+    js = load(reg / "recipes_all_json.json")
+    tags = load(reg / "tags_all.json")
+    items = load(reg / "items.json")
+    fluids = load(reg / "fluids.json", {"ids": []})
+    print("## 可达性校验（警告，不影响结果）\n")
+    if obj is None or js is None or tags is None or items is None:
+        missing = [n for n, v in (("recipes_all_obj.json", obj), ("recipes_all_json.json", js), ("tags_all.json", tags), ("items.json", items)) if v is None]
+        print(f"缺导出文件，没有算：{missing}")
+        return 0
+    item_tags = {"#i:" + k: ["i:" + x for x in v] for k, v in tags.get("items", {}).items()}
+    fluid_tags = {"#f:" + k: ["f:" + x for x in v] for k, v in tags.get("fluids", {}).items()}
+    tag_members = {**item_tags, **fluid_tags}
+
+    # 合并两种拆法：配方对象拆得出的用它，拆不出的用 JSON 的
+    recipes = []
+    source = Counter()
+    unusable = Counter()
+    for rid, (rtype, outs, ins) in js.items():
+        if rid in obj:
+            outs2, ins2 = obj[rid]
+            recipes.append((rid, rtype, outs2, ins2))
+            source["配方对象"] += 1
+        elif outs and ins:
+            recipes.append((rid, rtype, outs, ins))
+            source["配方 JSON"] += 1
+        else:
+            unusable[rtype] += 1
+    for rid, (outs2, ins2) in obj.items():
+        if rid not in js:
+            recipes.append((rid, "?", outs2, ins2))
+            source["配方对象（JSON 里没有）"] += 1
+
+    # 手工补的做法
+    manual = []
+    for row in read_csv(ROOT / "design" / "sheets" / "manual_edges.csv"):
+        ins = [[t.strip()] for t in row["inputs"].split(";") if t.strip()]
+        manual.append((f"manual:{row['output']}", "manual", [row["output"]], ins, int(row.get("chapter") or 1)))
+
+    produced = {t for _, _, outs, _ in recipes for t in outs}
+    universe = {"i:" + x for x in items.get("ids", [])} | {"f:" + x for x in fluids.get("ids", [])}
+
+    # 两步成环的：X 的每条配方都要用某个 Y，而 Y 的每条配方又都要用 X
+    makers = defaultdict(list)
+    for _, _, outs, ins in recipes:
+        for o in outs:
+            makers[o].append(ins)
+
+    def only_from(x, y):
+        return all(any(y in alts or x in alts for alts in ins) for ins in makers.get(x, []))
+
+    cyclic = set()
+    for x, lists in makers.items():
+        partners = set()
+        for ins in lists:
+            for alts in ins:
+                for a in alts:
+                    if not a.startswith("#"):
+                        partners.add(a)
+        if any(only_from(x, y) and only_from(y, x) for y in partners if y != x):
+            cyclic.add(x)
+    natural = (universe - produced) | cyclic
+
+    gates = []
+    for row in read_csv(ROOT / "design" / "sheets" / "reach_gates.csv"):
+        gates.append((row["pattern"], int(row["chapter"])))
+
+    def gate_of(token):
+        name = token.split(":", 1)[1]
+        chapter = 1
+        for pattern, ch in gates:
+            if pattern.endswith(":*") and name.startswith(pattern[:-1]):
+                chapter = max(chapter, ch)
+            elif pattern == name:
+                chapter = max(chapter, ch)
+        return chapter
+
+    # 任务书要求的东西
+    sheet = load(ROOT / "design" / "sheets" / "quests.json", {"chapters": []})
+    required = defaultdict(set)
+    for chapter in sheet.get("chapters", []):
+        for quest in chapter["quests"]:
+            n = quest_chapter(quest["key"])
+            if n is None:
+                continue
+            for task in quest["tasks"]:
+                ref = task.get("have") or task.get("submit")
+                if not ref:
+                    continue
+                required[n].add(("#i:" + ref[1:]) if ref.startswith("#") else ("i:" + ref))
+
+    print(f"配方共 {len(js)} 条（脚本删掉的不算）。拆法：" + "，".join(f"{k} {v}" for k, v in source.items()) + f"；手工补的 {len(manual)} 条。")
+    print(f"天然物品 {len(natural)} 种（其中两步成环的 {len(cyclic)} 种）。\n")
+    if unusable:
+        print("拆不出原料或产物的配方类型（前 15 种；这些做法在计算里看不到，必要时登记到 design/sheets/manual_edges.csv）：\n")
+        print("| 配方类型 | 条数 |\n| --- | --- |")
+        for t, c in unusable.most_common(15):
+            print(f"| `{t}` | {c} |")
+        print()
+
+    print("| 章 | 这一章拿得到的天然物品 | 能做出的 | 任务要求的 | 做不出来的 |\n| --- | --- | --- | --- | --- |")
+    details = {}
+    report = {}
+    for n in CHAPTERS:
+        have = {t for t in natural if gate_of(t) <= n}
+        for _, _, outs, ins, ch in manual:
+            if ch <= n and not ins:
+                have.update(outs)
+        usable = [(outs, ins) for _, _, outs, ins in recipes] + [(outs, ins) for _, _, outs, ins, ch in manual if ch <= n and ins]
+        tag_ok = set()
+
+        def ok(alt):
+            if alt.startswith("#"):
+                if alt in tag_ok:
+                    return True
+                if any(m in have for m in tag_members.get(alt, [])):
+                    tag_ok.add(alt)
+                    return True
+                return False
+            return alt in have
+
+        pending = list(usable)
+        changed = True
+        while changed:
+            changed = False
+            rest = []
+            for outs, ins in pending:
+                if all(any(ok(a) for a in alts) for alts in ins):
+                    new = [o for o in outs if o not in have]
+                    if new:
+                        have.update(new)
+                        changed = True
+                else:
+                    rest.append((outs, ins))
+            pending = rest
+        need = sorted(required.get(n, set()))
+        bad = [t for t in need if not ok(t)]
+        details[n] = bad
+        report[n] = {"natural": len([t for t in natural if gate_of(t) <= n]), "reachable": len(have), "required": len(need), "unreachable": bad}
+        print(f"| {n} | {report[n]['natural']} | {len(have)} | {len(need)} | {len(bad)} |")
+    for n in CHAPTERS:
+        if details[n]:
+            print(f"\n第 {n} 章做不出来的（{len(details[n])} 种）：" + "、".join(f"`{t}`" for t in details[n][:80]))
+    (out_dir / "reach.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(Path(sys.argv[1] if len(sys.argv) > 1 else "build/boot")))

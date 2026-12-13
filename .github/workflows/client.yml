@@ -80,6 +80,32 @@ jobs:
           python ../tools/ci/ci_inputs.py kubejs/exported/everlit
           (ls -1 mods 2>/dev/null | sort) > ../build/client/mods.txt
           echo "客户端模组文件数：$(wc -l < ../build/client/mods.txt)"
+      - name: 预装整合包写明的 Forge
+        # 测试用的动作只在没有装过 1.20.1 时才装 Forge，并且装的是最新版。
+        # 这里先按 pack/pack.toml 写的版本装好，动作就不会再装别的版本（issue #30）。
+        run: |
+          set +e
+          FORGE="$(grep -m1 '^forge' pack/pack.toml | cut -d'"' -f2)"
+          echo "pack.toml 写的 Forge：$FORGE"
+          mkdir -p HeadlessMC "$HOME/.minecraft"
+          cat <<EOF >> HeadlessMC/config.properties
+          hmc.java.versions=$JAVA_HOME/bin/java
+          hmc.gamedir=$PWD/run
+          hmc.mcdir=$HOME/.minecraft
+          hmc.offline=true
+          EOF
+          curl -fsSL --retry 3 -o headlessmc-launcher-2.10.0.jar https://github.com/3arthqu4ke/headlessmc/releases/download/2.10.0/headlessmc-launcher-2.10.0.jar
+          java -jar headlessmc-launcher-2.10.0.jar --command download 1.20.1
+          java -jar headlessmc-launcher-2.10.0.jar --command forge 1.20.1 --uid "$FORGE" --java 17
+          if ! ls "$HOME/.minecraft/versions" | grep -q "$FORGE"; then
+            echo "HeadlessMC 没有装上 $FORGE，改用 Forge 的安装器"
+            [ -f "$HOME/.minecraft/launcher_profiles.json" ] || echo '{"profiles":{}}' > "$HOME/.minecraft/launcher_profiles.json"
+            curl -fsSL --retry 3 -o forge-installer.jar "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-${FORGE}/forge-1.20.1-${FORGE}-installer.jar"
+            java -jar forge-installer.jar --installClient "$HOME/.minecraft" > build/client/forge-install.log 2>&1
+            tail -5 build/client/forge-install.log
+          fi
+          echo "装好的版本："
+          ls "$HOME/.minecraft/versions"
       - name: 加交换空间并记录内存
         run: |
           set +e
@@ -123,6 +149,10 @@ jobs:
           mkdir -p build/client/kubejs-logs && cp -f run/logs/kubejs/*.log build/client/kubejs-logs/ 2>/dev/null
           [ -d run/crash-reports ] && cp -r run/crash-reports build/client/crash-reports
           cp -f run/kubejs/exported/everlit/selftest_player.json build/client/ 2>/dev/null
+          cp -f run/config/supplementaries-client.toml build/client/ 2>/dev/null
+          echo "== Supplementaries 客户端配置里和提示界面有关的项"
+          grep -n -i -B2 "welcome\|warn\|message\|screen\|amendments" run/config/supplementaries-client.toml 2>/dev/null | head -60
+          grep -n -i -B2 "welcome\|warn\|amendments" run/config/supplementaries-common.toml 2>/dev/null | head -30
           python tools/ci/inspect_client.py build/client "${{ steps.mc.outcome }}" > build/client/summary-raw.md
           grep -vE '^(state|desc)=' build/client/summary-raw.md > build/client/summary.md
           echo "state=$(grep -m1 '^state=' build/client/summary-raw.md | cut -d= -f2)" >> "$GITHUB_OUTPUT"

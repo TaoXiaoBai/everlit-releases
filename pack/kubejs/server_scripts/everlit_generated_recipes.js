@@ -247,4 +247,7 @@ ServerEvents.recipes(function (event) {
   // home5_ensouled_chassis：docs/ch5.md 第 2 节；homing.csv。中间的石英挪到下边，中间放工艺核心
   event.remove({ id: "enderio:ensouled_chassis" })
   event.shaped(Item.of("enderio:ensouled_chassis", 1), ["CIC", "IXI", "CQC"], {"X": "everlit:tech_core_ch4", "C": "enderio:soul_chain", "I": "#forge:ingots/soularium", "Q": "#forge:gems/quartz"}).id("everlit:home5_ensouled_chassis")
+  // createdeco_cracked_red_bricks：issue #27。Create Deco 和 Twigs 都用熔炉把砖块烧成裂纹砖，原料相同，熔炉里只有 Twigs 那条生效。Create Deco 的那种改成切石机切
+  event.remove({ id: "createdeco:cracked_red_bricks_from_bricks_smelting" })
+  event.custom({"type": "minecraft:stonecutting", "ingredient": {"item": "minecraft:bricks"}, "result": "createdeco:cracked_red_bricks", "count": 1}).id("everlit:createdeco_cracked_red_bricks")
 })

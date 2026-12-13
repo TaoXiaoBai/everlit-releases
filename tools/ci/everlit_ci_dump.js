@@ -147,6 +147,157 @@ function everlitCiTry(label, action) {
   }
 }
 
+
+// ---------- 全量配方：供可达性校验（issue #16，DESIGN.md H-07） ----------
+
+// 从配方 JSON 里拆出“产物”和“原料格子”。不认得具体模组的写法，只认通用的形状：
+// 名字像 result/output 的键底下的都是产物；其余的叶子（带 item、tag、fluid 的对象）每个算一个原料格子。
+// 一个原料格子里可以有几种可选的东西（例如原版的 ingredient 写成数组）。
+// 写法：物品 i:编号，物品标签 #i:标签，流体 f:编号，流体标签 #f:标签。
+var EVERLIT_CI_OUT_KEYS = { result: true, results: true, output: true, outputs: true, itemOutputs: true, fluidOutputs: true, fluid_output: true, outputFluid: true, outputItems: true, byproducts: true, secondary: true, secondaryOutput: true, mainOutput: true }
+var EVERLIT_CI_SKIP_KEYS = { conditions: true, 'forge:conditions': true, type: true, tickInputs: true, tickOutputs: true, nbt: true, data: true }
+var EVERLIT_CI_ONE_SLOT_KEYS = { ingredient: true, input: true, base: true, addition: true, template: true, catalyst: true }
+
+function everlitCiEdgeToken(node, fluid) {
+  if (typeof node.item === 'string') {
+    return 'i:' + node.item
+  }
+  if (typeof node.fluid === 'string') {
+    return 'f:' + node.fluid
+  }
+  if (typeof node.fluidTag === 'string') {
+    return '#f:' + node.fluidTag
+  }
+  if (typeof node.tag === 'string') {
+    return (fluid ? '#f:' : '#i:') + node.tag
+  }
+  if (typeof node.id === 'string' && node.id.indexOf(':') > 0 && (node.Count !== undefined || node.count !== undefined)) {
+    return 'i:' + node.id
+  }
+  return null
+}
+
+function everlitCiEdgeWalk(node, out, fluid, acc, depth, oneSlot) {
+  if (node === null || node === undefined || depth > 10) {
+    return
+  }
+  if (typeof node === 'string') {
+    // 1.20 的切石机、锻造台等把产物直接写成字符串
+    if (out && node.indexOf(':') > 0 && node.indexOf(' ') < 0) {
+      acc.outs.push((fluid ? 'f:' : 'i:') + node)
+    }
+    return
+  }
+  if (typeof node !== 'object') {
+    return
+  }
+  if (Array.isArray(node)) {
+    if (!out && oneSlot) {
+      // 同一个格子的几种可选
+      var alts = []
+      for (var a = 0; a < node.length; a++) {
+        var t = node[a] !== null && typeof node[a] === 'object' ? everlitCiEdgeToken(node[a], fluid) : null
+        if (t != null) {
+          alts.push(t)
+        }
+      }
+      if (alts.length == node.length && alts.length > 0) {
+        acc.ins.push(alts)
+        return
+      }
+    }
+    for (var i = 0; i < node.length; i++) {
+      everlitCiEdgeWalk(node[i], out, fluid, acc, depth + 1, false)
+    }
+    return
+  }
+  var token = everlitCiEdgeToken(node, fluid)
+  if (token != null) {
+    if (out) {
+      acc.outs.push(token)
+    } else {
+      acc.ins.push([token])
+    }
+    return
+  }
+  for (var key in node) {
+    if (EVERLIT_CI_SKIP_KEYS[key] === true) {
+      continue
+    }
+    var isOut = out || EVERLIT_CI_OUT_KEYS[key] === true
+    var isFluid = fluid || key.toLowerCase().indexOf('fluid') >= 0
+    everlitCiEdgeWalk(node[key], isOut, isFluid, acc, depth + 1, EVERLIT_CI_ONE_SLOT_KEYS[key] === true)
+  }
+}
+
+function everlitCiEdges(parsed) {
+  var acc = { outs: [], ins: [] }
+  everlitCiEdgeWalk(parsed, false, false, acc, 0, false)
+  return acc
+}
+
+// 服务器加载完以后，用配方对象自己的接口再拆一遍（getIngredients / getResultItem）。
+// 多数模组的配方这样拆得准（每个格子的可选项都对）；拆不出来的再用上面 JSON 的结果。
+function everlitCiDumpRecipeObjects(server) {
+  var access = server.registryAccess()
+  var all = server.getRecipeManager().getRecipes().toArray()
+  var out = {}
+  var ok = 0
+  for (var i = 0; i < all.length; i++) {
+    var recipe = all[i]
+    try {
+      var result = recipe.getResultItem(access)
+      if (result == null || result.isEmpty()) {
+        continue
+      }
+      var ings = recipe.getIngredients()
+      var slots = []
+      for (var j = 0; j < ings.size(); j++) {
+        var items = ings.get(j).getItems()
+        if (items.length == 0) {
+          continue
+        }
+        var alts = []
+        for (var k = 0; k < items.length && k < 64; k++) {
+          alts.push('i:' + String(items[k].id))
+        }
+        slots.push(alts)
+      }
+      if (slots.length == 0) {
+        continue
+      }
+      out[String(recipe.getId())] = [['i:' + String(result.id)], slots]
+      ok++
+    } catch (error) {
+      continue
+    }
+  }
+  JsonIO.write(EVERLIT_CI_OUT + 'recipes_all_obj.json', out)
+  console.info('[everlit-ci] recipe objects: ' + all.length + ' 条，拆得出的 ' + ok + ' 条')
+}
+
+// 全部物品标签和流体标签的成员
+function everlitCiDumpAllTags() {
+  var ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
+  var out = { items: {}, fluids: {} }
+  var pairs = [['items', ForgeRegistries.ITEMS], ['fluids', ForgeRegistries.FLUIDS]]
+  for (var p = 0; p < pairs.length; p++) {
+    // 不用 getTagNames() 和 stream()：Rhino 调不了 Java 流对象上的方法。标签管理器和每个标签本身都能逐个遍历。
+    var bucket = out[pairs[p][0]]
+    var tagIter = pairs[p][1].tags().iterator()
+    while (tagIter.hasNext()) {
+      var tag = tagIter.next()
+      var ids = []
+      var memberIter = tag.iterator()
+      while (memberIter.hasNext()) {
+        ids.push(String(pairs[p][1].getKey(memberIter.next())))
+      }
+      bucket[String(tag.getKey().location())] = ids
+    }
+  }
+  JsonIO.write(EVERLIT_CI_OUT + 'tags_all.json', out)
+}
+
 ServerEvents.loaded(function (event) {
   var registries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
   var targets = [
@@ -167,6 +318,8 @@ ServerEvents.loaded(function (event) {
   everlitCiTry('structures', function () { everlitCiDumpStructures(event.server) })
   everlitCiTry('dimensions', function () { everlitCiDumpDimensions(event.server) })
   everlitCiTry('loot tables', function () { everlitCiDumpLoot(event.server) })
+  everlitCiTry('recipe objects', function () { everlitCiDumpRecipeObjects(event.server) })
+  everlitCiTry('all tags', function () { everlitCiDumpAllTags() })
   console.info('[everlit-ci] dump finished')
 })
 
@@ -244,6 +397,8 @@ ServerEvents.recipes(function (event) {
   var unreadable = 0
   var added = 0
   var cooking = {}
+  var allEdges = {}
+  var unparsed = 0
   // fresh 为 true 表示这条配方是脚本新加的：它的 JSON 要先让 KubeJS 写出来才读得到。
   function everlitCiTraceVisit(recipe, fresh) {
     seen++
@@ -271,6 +426,15 @@ ServerEvents.recipes(function (event) {
       } catch (error) {
         parsed = null
       }
+    }
+    try {
+      if (parsed == null) {
+        parsed = JSON.parse(text)
+      }
+      var edge = everlitCiEdges(parsed)
+      allEdges[recipeId] = [everlitCiTraceType(parsed, recipe), edge.outs, edge.ins]
+    } catch (error) {
+      unparsed++
     }
     var bucket = byNamespace[recipeId.split(':')[0]]
     if (bucket !== undefined && bucket.length < 8000) {
@@ -316,6 +480,8 @@ ServerEvents.recipes(function (event) {
   console.info('[everlit-ci] recipe trace: 原有 ' + (seen - added) + ' 条，脚本新加 ' + added + ' 条')
   JsonIO.write(EVERLIT_CI_OUT + 'recipes_trace.json', { seen: seen, added: added, unreadable: unreadable, items: out })
   JsonIO.write(EVERLIT_CI_OUT + 'cooking_index.json', cooking)
+  JsonIO.write(EVERLIT_CI_OUT + 'recipes_all_json.json', allEdges)
+  console.info('[everlit-ci] recipe edges: 解析不了 ' + unparsed + ' 条')
   for (var namespace in byNamespace) {
     JsonIO.write(EVERLIT_CI_OUT + 'recipes_ns_' + namespace + '.json', { namespace: namespace, count: byNamespace[namespace].length, recipes: byNamespace[namespace] })
     console.info('[everlit-ci] recipe dump: ' + namespace + ' ' + byNamespace[namespace].length + ' 条')

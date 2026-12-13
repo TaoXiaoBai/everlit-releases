@@ -71,6 +71,8 @@ finish() {
   if [ "$STATUS" = "done" ]; then
     { echo; python3 "$ROOT/tools/ci/verify_boot.py" "$OUT"; } >> "$OUT/summary.md" 2>&1 || verify_rc=1
     { echo; python3 "$ROOT/tools/ci/audit_log.py" "$OUT"; } >> "$OUT/summary.md" 2>&1 || audit_rc=1
+    # 可达性校验只作警告（DESIGN.md H-07），不影响结果
+    { echo; python3 "$ROOT/tools/ci/reach.py" "$OUT"; } >> "$OUT/summary.md" 2>&1 || true
   fi
   cat "$OUT/summary.md"
   [ -n "${HTTP_PID:-}" ] && kill "$HTTP_PID" 2>/dev/null
@@ -122,6 +124,13 @@ run_server() {
     cp -f "$console" "$OUT/console.log"
     cp -f "$SERVER/logs/latest.log" "$OUT/latest.log" 2>/dev/null
     mkdir -p "$OUT/kubejs-logs" && cp -f "$SERVER"/logs/kubejs/*.log "$OUT/kubejs-logs/" 2>/dev/null
+    # GregTech 的配置（issue #12）：第一次启动时按默认值生成。收进产物，也整份打进运行日志，方便不下载产物就能看
+    if [ -f "$SERVER/config/gtceu.yaml" ]; then
+      cp -f "$SERVER/config/gtceu.yaml" "$OUT/gtceu.yaml"
+      echo "== GregTech 配置 config/gtceu.yaml（第一次启动生成的默认值）"
+      cat "$SERVER/config/gtceu.yaml"
+      echo "== GregTech 配置结束"
+    fi
     [ -d "$SERVER/logs/almostunified" ] && cp -r "$SERVER/logs/almostunified" "$OUT/almostunified" 2>/dev/null
   else
     cp -f "$SERVER/logs/latest.log" "$OUT/latest-second.log" 2>/dev/null

@@ -84,12 +84,25 @@ def main(argv):
             bad = [f"{r['name']}（{r['detail'][:120]}）" for r in results if not r.get("ok")]
             if not player_data.get("questbook_done"):
                 bad.append("任务书那一段没有跑完（可能还没轮到就退出了）")
+            if not player_data.get("submit_done"):
+                bad.append("真实上交那一段没有跑完（可能还没轮到就退出了）")
             player_ok = bool(results) and not bad
             print(f"| 真玩家自测 | {'通过' if player_ok else '**不符**'} | {len(results) - len(bad)}/{len(results)}" + (f"；未通过：{'；'.join(bad)}" if bad else "") + " |")
     forge = next((m.group(1) for m in (re.search(r"--version, ([^,\]]+)", line) for line in text[:5]) if m), None)
-    if forge:
+    # 客户端测试要用整合包写明的那个 Forge（issue #30）。玩家导入时启动器装的就是它。
+    wanted = None
+    pack_toml = Path(__file__).resolve().parents[2] / "pack" / "pack.toml"
+    if pack_toml.exists():
+        m = re.search(r'^forge\s*=\s*"([^"]+)"', pack_toml.read_text(encoding="utf-8"), re.M)
+        wanted = m.group(1) if m else None
+    forge_ok = True
+    if wanted:
+        forge_ok = bool(forge) and forge.endswith(wanted)
+        print(f"| 实际启动的 Forge 与 pack.toml 一致 | {'通过' if forge_ok else '**不符**'} | 实际 {forge or '没查到'}；pack.toml 写的 {wanted} |")
+    elif forge:
         print(f"| 实际启动的版本 | 记录 | {forge} |")
     screens = [line.split("[everlit-ci] screen: ", 1)[1].strip() for line in text if "[everlit-ci] screen: " in line]
+    popup_ok = True
     startup_log = out / "kubejs-logs" / "startup.log"
     if not screens and startup_log.exists():
         screens = [line.split("[everlit-ci] screen: ", 1)[1].strip()
@@ -100,6 +113,10 @@ def main(argv):
         confirm = any(s.endswith("ConfirmScreen") for s in screens)
         print(f"| 界面切换记录 | 记录 | 共 {len(screens)} 次；最后停在：{short[-1].split(' -> ')[-1]} |")
         print(f"| 创建世界时的确认界面 | 记录 | {'出现过，由测试脚本代点' if pressed else ('出现过，没有被点掉' if confirm else '没有出现')} |")
+    # 第一次启动时别的模组自己弹的欢迎、提示界面。整合包的配置应当把它们关掉（issue #32）。
+    popups = sorted({part for s in screens for part in s.split(" -> ") if re.search(r"Welcome|Warning|Notice|Changelog", part.rsplit(".", 1)[-1])})
+    popup_ok = not popups
+    print(f"| 第一次启动没有别的模组弹出的提示界面 | {'通过' if popup_ok else '**不符**'} | {'没有' if popup_ok else '；'.join(popups)} |")
     hold = [line.split("[everlit-ci] hold: ", 1)[1].strip() for line in text if "[everlit-ci] hold: 放行" in line]
     if hold:
         print(f"| 在世界里停留 | 记录 | {hold[-1]} |")
@@ -142,7 +159,7 @@ def main(argv):
         print("\n日志末尾：\n\n```")
         print("\n".join(x[:300] for x in text[-60:]))
         print("```")
-    ok = outcome == "success" and joined and not crashes and not resource_own and player_ok and not oom and emi_ok and text_ok
+    ok = outcome == "success" and joined and not crashes and not resource_own and player_ok and not oom and emi_ok and text_ok and forge_ok and popup_ok
     desc = f"{'进了世界' if joined else '没进世界'}；ERROR {levels['ERROR']}；本包资源报错 {len(resource_own)}"
     print(f"\nstate={'success' if ok else 'failure'}\ndesc={desc}")
     return 0 if ok else 1

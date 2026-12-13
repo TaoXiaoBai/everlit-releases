@@ -2026,5 +2026,26 @@
    "enderio:ensouled_chassis"
   ],
   "source": "docs/ch5.md 第 2 节；homing.csv。中间的石英挪到下边，中间放工艺核心"
+ },
+ {
+  "id": "createdeco_cracked_red_bricks",
+  "type": "custom",
+  "output": "createdeco:cracked_red_bricks",
+  "json": {
+   "type": "minecraft:stonecutting",
+   "ingredient": {
+    "item": "minecraft:bricks"
+   },
+   "result": "createdeco:cracked_red_bricks",
+   "count": 1
+  },
+  "refs": [
+   "minecraft:bricks",
+   "createdeco:cracked_red_bricks"
+  ],
+  "replaces": [
+   "createdeco:cracked_red_bricks_from_bricks_smelting"
+  ],
+  "source": "issue #27。Create Deco 和 Twigs 都用熔炉把砖块烧成裂纹砖，原料相同，熔炉里只有 Twigs 那条生效。Create Deco 的那种改成切石机切"
  }
 ]

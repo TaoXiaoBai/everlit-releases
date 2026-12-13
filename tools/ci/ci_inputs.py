@@ -71,8 +71,95 @@ def write_recipe_tests(out_dir: Path):
                        "structure": row.get("structure", ""), "dimension": row.get("dimension", "")})
     (out_dir / "crafts_expected.json").write_text(json.dumps({"crafts": crafts}, ensure_ascii=False), encoding="utf-8")
     (out_dir / "recipes_expected.json").write_text(json.dumps({"present": present, "absent": absent}, ensure_ascii=False), encoding="utf-8")
+    (out_dir / "machines_expected.json").write_text(json.dumps({"runs": machine_runs(recipes)}, ensure_ascii=False), encoding="utf-8")
     (out_dir / "bosses_expected.json").write_text(json.dumps({"bosses": bosses}, ensure_ascii=False), encoding="utf-8")
     print(f"ci_inputs: 合成测试 {len(crafts)} 项，配方 {len(present)} 条，被替换的旧配方 {len(absent)} 条，首领 {len(bosses)} 个")
+
+
+# ---------- 机器配方实跑 ----------
+
+GT_TIERS = [("lv", 32), ("mv", 128), ("hv", 512), ("ev", 2048), ("iv", 8192)]
+
+
+def _ing(obj, count=1):
+    """配方 JSON 里的一个原料 -> [物品或 #标签, 数量]。"""
+    count = int(obj.get("count", count))
+    if obj.get("tag"):
+        return ["#" + obj["tag"], count]
+    return [obj["item"], count]
+
+
+def _counted(spec):
+    """'2x gtceu:steel_plate' -> ['gtceu:steel_plate', 2]。"""
+    if "x " in spec and spec.split("x ", 1)[0].isdigit():
+        return [spec.split("x ", 1)[1], int(spec.split("x ", 1)[0])]
+    return [spec, 1]
+
+
+def machine_runs(recipes):
+    """每条机器配方整理成自测能直接用的样子：放进机器的东西、要等出来的东西、机器要的条件。"""
+    runs = []
+    for r in recipes:
+        rid = r["id"]
+        if r["type"] == "gtceu":
+            eut = int(r["eut"])
+            if r["machine"] == "alloy_smelter" and eut <= 8:
+                block, steam = "gtceu:lp_steam_alloy_smelter", True
+            else:
+                tier = next(t for t, v in GT_TIERS if eut <= v)
+                block, steam = f"gtceu:{tier}_{r['machine']}", False
+            fluids = []
+            for spec in r.get("fluid_inputs", []):
+                fid, amount = spec.rsplit(" ", 1)
+                fluids.append([fid, int(amount)])
+            runs.append({"id": rid, "kind": "gtceu", "block": block, "steam": steam, "eut": eut,
+                         "inputs": [_counted(x) for x in r["inputs"]], "fluids": fluids,
+                         "outputs": [_counted(x) for x in r["outputs"]], "ticks": int(r["duration"])})
+            continue
+        if r["type"] != "custom":
+            continue
+        j = r["json"]
+        kind = j["type"]
+        run = {"id": rid, "kind": kind, "inputs": [], "fluids": [], "outputs": []}
+        if kind == "create:mixing":
+            run["inputs"] = [_ing(x) for x in j["ingredients"]]
+            run["outputs"] = [_ing(x) for x in j["results"]]
+        elif kind == "create:mechanical_crafting":
+            # 九个格子，从上到下、从左到右；空格写空字符串
+            grid = []
+            for row in j["pattern"]:
+                for ch in row.ljust(3):
+                    grid.append(_ing(j["key"][ch])[0] if ch != " " else "")
+            run["grid"] = grid
+            run["outputs"] = [_ing(j["result"])]
+        elif kind == "botania:mana_infusion":
+            run["inputs"] = [_ing(j["input"])]
+            run["outputs"] = [_ing(j["output"])]
+            run["mana"] = int(j.get("mana", 0))
+        elif kind == "botania:runic_altar":
+            run["inputs"] = [_ing(x) for x in j["ingredients"]]
+            run["outputs"] = [_ing(j["output"])]
+            run["mana"] = int(j.get("mana", 0))
+        elif kind == "bloodmagic:altar":
+            run["inputs"] = [_ing(j["input"])]
+            run["outputs"] = [_ing(j["output"])]
+            run["level"] = int(j.get("upgradeLevel", 0))
+            run["lp"] = int(j.get("altarSyphon", 0))
+        elif kind == "pneumaticcraft:pressure_chamber":
+            run["inputs"] = [_ing(x) for x in j["inputs"]]
+            run["outputs"] = [_ing(x) for x in j["results"]]
+            run["pressure"] = float(j["pressure"])
+        elif kind == "industrialforegoing:dissolution_chamber":
+            run["inputs"] = [_ing(x) for x in j["input"]]
+            fluid = j["inputFluid"]
+            name = fluid.split('FluidName:"', 1)[1].split('"', 1)[0]
+            amount = int(fluid.split("Amount:", 1)[1].split(",", 1)[0])
+            run["fluids"] = [[name, amount]]
+            run["outputs"] = [_ing(j["output"])]
+        else:
+            continue
+        runs.append(run)
+    return runs
 
 
 def main(out_dir: Path) -> int:
@@ -91,6 +178,13 @@ def main(out_dir: Path) -> int:
             expected["tasks"] += len(quest["tasks"])
             expected["rewards"] += len(quest.get("rewards", []))
             expected["ids"][quest["key"]] = everlit_quests.object_id("quest", quest["key"])
+            # 各章的“点灯”任务：真玩家测试要照实上交一次，所以把要交的东西、要达成的进度、前置都列出来
+            if quest["key"].endswith("_light"):
+                expected.setdefault("light", {})[quest["key"]] = {
+                    "submit": [[t["submit"], int(t.get("count", 1))] for t in quest["tasks"] if t.get("submit")],
+                    "advancement": [t["advancement"] for t in quest["tasks"] if t.get("advancement")],
+                    "deps": [everlit_quests.object_id("quest", d) for d in quest.get("deps", [])],
+                }
             for index, task in enumerate(quest["tasks"]):
                 ref = task.get("have", "")
                 if ref.startswith("#"):
