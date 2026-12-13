@@ -98,8 +98,8 @@ ServerEvents.recipes(function (event) {
   event.shaped(Item.of("irons_spellbooks:alchemist_cauldron", 1), ["IXI", "KCI", "EFE"], {"X": "everlit:tech_core_ch1", "K": "#everlit:kindling_t1", "I": "#forge:ingots/iron", "E": "irons_spellbooks:arcane_essence", "F": "irons_spellbooks:cinder_essence", "C": "minecraft:cauldron"}).id("everlit:home_alchemist_cauldron")
   // kindling_artisan_t3：docs/ch3.md 第 3 节，工匠会。压力室，3 巴；铁木锭来自远征会，Blank Slate 来自秘法会。副产物：一份炉渣，去向：机械动力粉碎轮碾碎，或切石机切成炉渣砖
   event.custom({"type": "pneumaticcraft:pressure_chamber", "inputs": [{"item": "pneumaticcraft:turbine_rotor"}, {"type": "pneumaticcraft:stacked_item", "count": 2, "tag": "forge:ingots/invar"}, {"item": "twilightforest:ironwood_ingot"}, {"item": "bloodmagic:blankslate"}], "pressure": 3.0, "results": [{"item": "everlit:kindling_artisan_t3", "count": 4}, {"item": "immersiveengineering:slag"}]}).id("everlit:kindling_artisan_t3")
-  // kindling_nexus_t3：docs/ch3.md 第 3 节，枢机会。MV 组装机，耗电 120；Turbine Blade 来自工匠会，铁木锭来自远征会。副产物：一份灰烬粉，去向：离心机分离
-  event.recipes.gtceu.assembler("everlit:kindling_nexus_t3").itemInputs("gtceu:good_electronic_circuit", "2x enderio:conductive_alloy_ingot", "ae2:logic_processor", "pneumaticcraft:turbine_blade", "twilightforest:ironwood_ingot").itemOutputs("4x everlit:kindling_nexus_t3", "gtceu:ash_dust").duration(400).EUt(120)
+  // kindling_nexus_t3：docs/ch3.md 第 3 节，枢机会。MV 组装机，耗电 120；Turbine Blade 来自工匠会，铁木锭来自远征会
+  event.recipes.gtceu.assembler("everlit:kindling_nexus_t3").itemInputs("gtceu:good_electronic_circuit", "2x enderio:conductive_alloy_ingot", "ae2:logic_processor", "pneumaticcraft:turbine_blade", "twilightforest:ironwood_ingot").itemOutputs("4x everlit:kindling_nexus_t3").duration(400).EUt(120)
   // kindling_blank_arcane_t3：docs/ch3.md 第 3 节，秘法会。逻辑处理器来自枢机会，Turbine Blade 来自工匠会
   event.shapeless(Item.of("everlit:kindling_blank_arcane_t3", 4), ["bloodmagic:reinforcedslate", "occultism:otherstone", "occultism:otherstone", "ae2:logic_processor", "pneumaticcraft:turbine_blade"]).id("everlit:kindling_blank_arcane_t3")
   // kindling_arcane_t3：docs/ch3.md 第 3 节，秘法会。二级血之祭坛，每个耗 1000 LP
@@ -161,8 +161,8 @@ ServerEvents.recipes(function (event) {
   event.shaped(Item.of("occultism:golden_sacrificial_bowl", 1), ["gXg", "gbg", "gKg"], {"X": "everlit:tech_core_ch2", "K": "#everlit:kindling_t2", "g": "#forge:ingots/gold", "b": "occultism:sacrificial_bowl"}).id("everlit:home_golden_sacrificial_bowl")
   // kindling_artisan_t4：docs/ch4.md 第 3 节，工匠会。溶解成型机，胶乳 250；扼塞锭来自远征会，源质钢锭来自秘法会。副产物：250 毫桶污泥，去向：污泥精炼机（Sludge Refiner）；不抽走会堵住溶解成型机的输出槽
   event.custom({"type": "industrialforegoing:dissolution_chamber", "input": [{"item": "industrialforegoing:plastic"}, {"item": "industrialforegoing:plastic"}, {"item": "create:precision_mechanism"}, {"item": "undergarden:cloggrum_ingot"}, {"item": "botania:elementium_ingot"}], "inputFluid": "{Amount:250,FluidName:\"industrialforegoing:latex\"}", "output": {"count": 4, "item": "everlit:kindling_artisan_t4"}, "processingTime": 300, "outputFluid": "{Amount:250,FluidName:\"industrialforegoing:sludge\"}"}).id("everlit:kindling_artisan_t4")
-  // kindling_nexus_t4：docs/ch4.md 第 3 节，枢机会。HV 组装机，耗电 480；塑料片来自工匠会，扼塞锭来自远征会。副产物：一份暗灰粉，去向：离心机分离
-  event.recipes.gtceu.assembler("everlit:kindling_nexus_t4").itemInputs("gtceu:advanced_integrated_circuit", "mekanism:advanced_control_circuit", "2x gtceu:stainless_steel_plate", "industrialforegoing:plastic", "undergarden:cloggrum_ingot").itemOutputs("4x everlit:kindling_nexus_t4", "gtceu:dark_ash_dust").duration(400).EUt(480)
+  // kindling_nexus_t4：docs/ch4.md 第 3 节，枢机会。HV 组装机，耗电 480；塑料片来自工匠会，扼塞锭来自远征会
+  event.recipes.gtceu.assembler("everlit:kindling_nexus_t4").itemInputs("gtceu:advanced_integrated_circuit", "mekanism:advanced_control_circuit", "2x gtceu:stainless_steel_plate", "industrialforegoing:plastic", "undergarden:cloggrum_ingot").itemOutputs("4x everlit:kindling_nexus_t4").duration(400).EUt(480)
   // kindling_blank_arcane_t4：docs/ch4.md 第 3 节，秘法会。灌注合金来自枢机会，塑料片来自工匠会
   event.shapeless(Item.of("everlit:kindling_blank_arcane_t4", 4), ["bloodmagic:infusedslate", "botania:elementium_ingot", "mekanism:alloy_infused", "industrialforegoing:plastic"]).id("everlit:kindling_blank_arcane_t4")
   // kindling_arcane_t4：docs/ch4.md 第 3 节，秘法会。三级血之祭坛，每个耗 2000 LP
@@ -219,8 +219,8 @@ ServerEvents.recipes(function (event) {
   event.shaped(Item.of("botania:terra_plate", 1), ["XLK", "0M1", "283"], {"X": "everlit:tech_core_ch3", "K": "#everlit:kindling_t3", "L": "minecraft:lapis_block", "0": "botania:rune_water", "1": "botania:rune_fire", "2": "botania:rune_earth", "3": "botania:rune_air", "8": "botania:rune_mana", "M": "#botania:manasteel_blocks"}).id("everlit:home_terra_plate")
   // kindling_artisan_t5：docs/ch5.md 第 3 节，工匠会。压力室，4.5 巴；泰拉钢锭来自秘法会，爆裂紫颂果来自远征会。副产物：一块废电路板，去向：高炉烧回空电路板，再进 UV 光箱
   event.custom({"type": "pneumaticcraft:pressure_chamber", "inputs": [{"type": "pneumaticcraft:stacked_item", "count": 2, "item": "pneumaticcraft:printed_circuit_board"}, {"item": "create:precision_mechanism"}, {"item": "botania:terrasteel_ingot"}, {"item": "minecraft:popped_chorus_fruit"}], "pressure": 4.5, "results": [{"item": "everlit:kindling_artisan_t5", "count": 16}, {"item": "pneumaticcraft:failed_pcb"}]}).id("everlit:kindling_artisan_t5")
-  // kindling_nexus_t5：docs/ch5.md 第 3 节，枢机会。EV 组装机，耗电 1920；Finished PCB 来自工匠会，爆裂紫颂果来自远征会。副产物：两份暗灰粉，去向：离心机分离
-  event.recipes.gtceu.assembler("everlit:kindling_nexus_t5").itemInputs("gtceu:micro_processor_computer", "mekanism:elite_control_circuit", "2x gtceu:titanium_plate", "pneumaticcraft:printed_circuit_board", "minecraft:popped_chorus_fruit").itemOutputs("16x everlit:kindling_nexus_t5", "2x gtceu:dark_ash_dust").duration(400).EUt(1920)
+  // kindling_nexus_t5：docs/ch5.md 第 3 节，枢机会。EV 组装机，耗电 1920；Finished PCB 来自工匠会，爆裂紫颂果来自远征会
+  event.recipes.gtceu.assembler("everlit:kindling_nexus_t5").itemInputs("gtceu:micro_processor_computer", "mekanism:elite_control_circuit", "2x gtceu:titanium_plate", "pneumaticcraft:printed_circuit_board", "minecraft:popped_chorus_fruit").itemOutputs("16x everlit:kindling_nexus_t5").duration(400).EUt(1920)
   // kindling_blank_arcane_t5：docs/ch5.md 第 3 节，秘法会。强化合金来自枢机会，Finished PCB 来自工匠会
   event.shapeless(Item.of("everlit:kindling_blank_arcane_t5", 16), ["bloodmagic:demonslate", "botania:terrasteel_ingot", "mekanism:alloy_reinforced", "pneumaticcraft:printed_circuit_board"]).id("everlit:kindling_blank_arcane_t5")
   // kindling_arcane_t5：docs/ch5.md 第 3 节，秘法会。四级血之祭坛，每个耗 4000 LP
