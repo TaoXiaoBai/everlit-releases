@@ -124,6 +124,7 @@ def machine_runs(recipes):
         if kind == "create:mixing":
             run["inputs"] = [_ing(x) for x in j["ingredients"]]
             run["outputs"] = [_ing(x) for x in j["results"]]
+            run["heat"] = j.get("heatRequirement", "")
         elif kind == "create:mechanical_crafting":
             # 九个格子，从上到下、从左到右；空格写空字符串
             grid = []

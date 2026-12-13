@@ -1388,6 +1388,13 @@ function everlitRigMixing(level, rig, run) {
   everlitRigPlace(level, x + 1, y + 2, z, 'create:cogwheel[axis=y]')
   everlitRigPlace(level, x, y + 2, z, 'create:mechanical_mixer')
   everlitRigPlace(level, x, y, z, 'create:basin')
+  // 要加热的配方：工作盆下面放烈焰人燃烧室。燃料等级 1 是加热，2 是超级加热（烈焰蛋糕），燃烧时间给足
+  if (run.heat == 'heated' || run.heat == 'superheated') {
+    var fuel = run.heat == 'superheated' ? 2 : 1
+    var blaze = run.heat == 'superheated' ? 'seething' : 'kindled'
+    everlitRigPlace(level, x, y - 1, z, 'create:blaze_burner[blaze=' + blaze + ']{fuelLevel:' + fuel + ',burnTimeRemaining:20000}')
+    rig.notes.push('燃烧室 ' + everlitRigState(level, x, y - 1, z))
+  }
   rig.notes.push('马达 ' + everlitRigState(level, x + 1, y + 3, z) + '；齿轮 ' + everlitRigState(level, x + 1, y + 2, z) + '；搅拌器 ' + everlitRigState(level, x, y + 2, z))
   rig.kick = [[x + 1, y + 3, z]]
   var be = level.getBlockEntity(everlitRigPos(x, y, z))

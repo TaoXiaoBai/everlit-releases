@@ -6051,9 +6051,9 @@
       "harvest2_intro"
      ],
      "text": [
-      "面包坊（Bakery）：先在和面碗里和出面团和甜面团，再进烤炉，加酵母烤出法棍。",
+      "法棍是面包坊（Bakery）的面包，材料和做法查物品列表。",
       "",
-      "烤炉要架在热源上。"
+      "面包坊的烤炉要架在热源上。"
      ],
      "tasks": [
       {
@@ -6195,9 +6195,9 @@
       "harvest3_intro"
      ],
      "text": [
-      "多产蜜蜂（Productive Bees）的离心机：放进蜂巢，甩出蜂蜡和蜂蜜。",
+      "机械动力工作盆下面放烈焰人燃烧室加热，搅拌蜂巢，分出蜂蜡和蜂蜜。",
       "",
-      "离心机靠手摇不了，要用漏斗喂，或者换带电的那种。"
+      "多产蜜蜂（Productive Bees）的蜂箱产蜂巢更快。"
      ],
      "tasks": [
       {
@@ -6363,7 +6363,7 @@
      "text": [
       "机械动力工作盆，下面放烈焰人燃烧室加热，搅拌器搅：南瓜汤、面条汤、鸡肉汤、烘焙鳕鱼炖、水晶葡萄酒、巧克力蛋糕各一份，再加一个四阶营造构件，出四个四阶灶台火种。",
       "",
-      "水晶葡萄酒（Cristel Wine）要烈焰棒发酵，巧克力蛋糕在面包坊的烘焙台上做。量大了可以装切片模组（Create Slice and Dice）的切片机，让机械动力替你切菜。"
+      "水晶葡萄酒（Cristel Wine）要烈焰棒发酵，巧克力蛋糕是面包坊的，做法查物品列表。量大了可以装切片模组（Create Slice and Dice）的切片机，让机械动力替你切菜。"
      ],
      "tasks": [
       {
@@ -6694,7 +6694,7 @@
      "text": [
       "工作台：四个二阶营造构件、一根法棍，再放上二阶许可证，随便怎么摆，出四个二阶窑炉火种。许可证会留下。",
       "",
-      "法棍是面包坊（Bakery）的烤炉做的，丰饶会那一页有做法。",
+      "法棍是面包坊（Bakery）的面包，丰饶会那一页有它。",
       "",
       "放进灯塔的燃料箱，一个管四十分钟。"
      ],
@@ -14972,14 +14972,6 @@
    ]
   },
   {
-   "claim": "烤炉烤出法棍",
-   "type": "bakery:stove",
-   "output": "bakery:baguette",
-   "quests": [
-    "harvest2_baguette"
-   ]
-  },
-  {
    "claim": "厨锅做二阶灶台火种",
    "type": "farmersdelight:cooking",
    "output": "everlit:kindling_harvest_t2",
@@ -14996,8 +14988,8 @@
    ]
   },
   {
-   "claim": "离心机把蜂巢甩出蜂蜡",
-   "type": "productivebees:centrifuge",
+   "claim": "加热的工作盆里搅拌蜂巢分出蜂蜡",
+   "type": "create:mixing",
    "output": "productivebees:wax",
    "input_any": [
     "minecraft:honeycomb"
@@ -15028,6 +15020,17 @@
    "output": "everlit:kindling_harvest_t5",
    "quests": [
     "harvest5_kindling"
+   ]
+  },
+  {
+   "claim": "发酵桶用烈焰棒酿出水晶葡萄酒",
+   "type": "vinery:wine_fermentation",
+   "output": "vinery:cristel_wine",
+   "input_any": [
+    "minecraft:blaze_rod"
+   ],
+   "quests": [
+    "harvest4_kindling"
    ]
   }
  ],
