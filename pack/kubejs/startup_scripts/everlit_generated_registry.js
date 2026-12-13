@@ -90,5 +90,4 @@ StartupEvents.registry('block', function (event) {
   event.create('everlit:beacon_lens_t5').glassSoundType().hardness(0.6).resistance(0.6)
   event.create('everlit:beacon_brazier_t5').stoneSoundType().hardness(2.0).resistance(6.0).requiresTool(true).tagBlock('minecraft:mineable/pickaxe')
   event.create('everlit:beacon_coil_t5').stoneSoundType().hardness(2.0).resistance(6.0).requiresTool(true).tagBlock('minecraft:mineable/pickaxe')
-  event.create('everlit:everlit_lamp').glassSoundType().hardness(1.0).resistance(1200.0).lightLevel(1.0)
 })

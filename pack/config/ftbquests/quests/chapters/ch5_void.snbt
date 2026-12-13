@@ -793,47 +793,16 @@
 		{
 			dependencies: ["2DCF6C617803EC83"]
 			description: [
-				"{everlit.quest.ch5_lamp.text0}"
-				""
-				"{everlit.quest.ch5_lamp.text2}"
-				"{everlit.quest.ch5_lamp.text3}"
-				"{everlit.quest.ch5_lamp.text4}"
-				"{everlit.quest.ch5_lamp.text5}"
-				""
-				"{everlit.quest.ch5_lamp.text7}"
-			]
-			id: "63BB2DAC04FC5E4A"
-			rewards: [
-				{
-					id: "28C90B529CE97FA2"
-					type: "xp_levels"
-					xp_levels: 30
-				}
-			]
-			tasks: [
-				{
-					id: "41981E937497BDEB"
-					item: "everlit:everlit_lamp"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.ch5_lamp.title}"
-			x: 16.5d
-			y: 0.0d
-		}
-		{
-			dependencies: ["63BB2DAC04FC5E4A"]
-			description: [
 				"{everlit.quest.ch5_done.text0}"
 				""
 				"{everlit.quest.ch5_done.text2}"
 				""
 				"{everlit.quest.ch5_done.text4}"
 			]
-			icon: "everlit:everlit_lamp"
+			icon: "everlit:beacon_shard_ch5"
 			id: "2E31CC9674205B65"
 			shape: "hexagon"
-			size: 2.0d
+			size: 1.5d
 			tasks: [
 				{
 					id: "07E940049D37C344"
@@ -841,7 +810,7 @@
 				}
 			]
 			title: "{everlit.quest.ch5_done.title}"
-			x: 18.5d
+			x: 16.5d
 			y: 0.0d
 		}
 	]

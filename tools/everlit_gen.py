@@ -19,8 +19,6 @@ BLOCK_PROPS = {
     "beacon_lens": ".glassSoundType().hardness(0.6).resistance(0.6)",
     # 核心座抗爆和黑曜石一样：灯塔点亮是永久的，不该被一只苦力怕炸没
     "beacon_core": ".stoneSoundType().hardness(3.0).resistance(1200.0).requiresTool(true).tagBlock('minecraft:mineable/pickaxe')",
-    # 长明灯：会发光，徒手也挖得下来
-    "everlit_lamp": ".glassSoundType().hardness(1.0).resistance(1200.0).lightLevel(1.0)",
     "": ".stoneSoundType().hardness(2.0).resistance(6.0).requiresTool(true).tagBlock('minecraft:mineable/pickaxe')",
 }
 

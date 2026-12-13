@@ -661,26 +661,12 @@ function everlitSelftestBeaconLevel(server, n) {
   everlitSelftestClearLevel(level, ux, y, uz, n)
 }
 
-// 长明灯：放得下去，而且发光。
-function everlitSelftestLamp(server) {
-  var level = server.getLevel('minecraft:overworld')
-  var spawn = level.getSharedSpawnPos()
-  var block = level.getBlock(spawn.getX() + 90, 250, spawn.getZ())
-  block.set('everlit:everlit_lamp')
-  var placed = String(block.id) == 'everlit:everlit_lamp'
-  var light = -1
-  try { light = block.blockState.getLightEmission() } catch (error) { light = 'err ' + error }
-  everlitSelftestRecord('长明灯能放下，亮度是 15', placed && light == 15, '方块=' + block.id + ' 亮度=' + light)
-  block.set('minecraft:air')
-}
-
 function everlitSelftestBeaconLevels(server) {
   for (var n = 2; n <= 5; n++) {
     if (EVERLIT_SELFTEST_PARTS[n]) {
       everlitSelftestBeaconLevel(server, n)
     }
   }
-  everlitSelftestLamp(server)
 }
 
 // ---------- 三、配方按设计工作 ----------

@@ -229,8 +229,6 @@ ServerEvents.recipes(function (event) {
   event.shaped(Item.of("everlit:wick_l5", 1), ["RKR", "KWK", "RKR"], {"R": "minecraft:end_rod", "K": "everlit:kindling_expedition_t5", "W": "everlit:wick_l4"}).id("everlit:wick_l5")
   // tech_core_ch5：docs/ch5.md 第 7 节；DECISIONS D-15
   event.shapeless(Item.of("everlit:tech_core_ch5", 1), ["everlit:beacon_shard_ch5", "everlit:kindling_artisan_t5", "everlit:kindling_nexus_t5", "everlit:kindling_arcane_t5", "everlit:kindling_expedition_t5"]).keepIngredient("everlit:beacon_shard_ch5").id("everlit:tech_core_ch5")
-  // everlit_lamp：docs/ch5.md 第 8 节：终章
-  event.shaped(Item.of("everlit:everlit_lamp", 1), ["1N2", "3E4", "T5T"], {"1": "everlit:tech_core_ch1", "2": "everlit:tech_core_ch2", "3": "everlit:tech_core_ch3", "4": "everlit:tech_core_ch4", "5": "everlit:tech_core_ch5", "N": "minecraft:nether_star", "E": "minecraft:end_crystal", "T": "botania:terrasteel_ingot"}).id("everlit:everlit_lamp")
   // home5_iv_machine_hull：docs/ch5.md 第 2 节；homing.csv。原配方上面加一行放工艺核心
   event.remove({ id: "gtceu:shaped/iv_machine_hull" })
   event.shaped(Item.of("gtceu:iv_machine_hull", 1), [" X ", "PLP", "CHC"], {"X": "everlit:tech_core_ch4", "P": "#forge:plates/polytetrafluoroethylene", "L": "#forge:plates/tungsten_steel", "C": "gtceu:platinum_single_cable", "H": "gtceu:iv_machine_casing"}).id("everlit:home5_iv_machine_hull")
