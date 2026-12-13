@@ -11,6 +11,7 @@ import sys
 import tarfile
 from pathlib import Path
 
+BASE64 = re.compile(r"[A-Za-z0-9+/=]+")
 STAMP = re.compile(r"^\S+Z ")
 
 
@@ -24,7 +25,8 @@ def main():
             chunks, inside = [], True
         elif line == end:
             inside = False
-        elif inside:
+        elif inside and BASE64.fullmatch(line):
+            # tar 的提示（stderr）会混进日志，只收 base64 行
             chunks.append(line)
     if not chunks:
         sys.exit(f"日志里没有 {name} 这个包")

@@ -2559,7 +2559,7 @@
      "item": "botania:life_essence"
     }
    ],
-   "pressure": 4.9,
+   "pressure": 4.5,
    "results": [
     {
      "item": "everlit:kindling_artisan_t6",
@@ -2578,7 +2578,7 @@
    "everlit:kindling_artisan_t6",
    "pneumaticcraft:failed_pcb"
   ],
-  "source": "docs/ch6.md 第 3 节，工匠会。压力室 4.9 巴：两块戴斯板、两块 Finished PCB、一个终极控制电路（枢机会）、一个盖亚之魂（秘法会）。副产物 Failed PCB，去向同第五章"
+  "source": "docs/ch6.md 第 3 节，工匠会。压力室 4.5 巴：两块戴斯板、两块 Finished PCB、一个终极控制电路（枢机会）、一个盖亚之魂（秘法会）。副产物 Failed PCB，去向同第五章"
  },
  {
   "id": "kindling_nexus_t6",
@@ -2626,12 +2626,12 @@
    "output": {
     "item": "everlit:kindling_arcane_t6"
    },
-   "upgradeLevel": 4
+   "upgradeLevel": 3
   },
   "refs": [
    "everlit:kindling_blank_arcane_t6"
   ],
-  "source": "docs/ch6.md 第 3 节，秘法会。五级血之祭坛，每个耗 8000 LP"
+  "source": "docs/ch6.md 第 3 节，秘法会。四级以上的血之祭坛，每个耗 8000 LP（Ethereal Slate 本身要五级祭坛）"
  },
  {
   "id": "kindling_expedition_t6",
@@ -2927,5 +2927,49 @@
    "mekanism:antiprotonic_nucleosynthesizer"
   ],
   "source": "docs/ch6.md 第 2 节；homing.csv。正中的钢制机壳换成工艺核心"
+ },
+ {
+  "id": "home6_luv_machine_hull",
+  "type": "shaped",
+  "output": "gtceu:luv_machine_hull",
+  "count": 1,
+  "pattern": [
+   " X ",
+   "PLP",
+   "CHC"
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch5",
+   "P": "#forge:plates/polytetrafluoroethylene",
+   "L": "#forge:plates/rhodium_plated_palladium",
+   "C": "gtceu:niobium_titanium_single_cable",
+   "H": "gtceu:luv_machine_casing"
+  },
+  "replaces": [
+   "gtceu:shaped/luv_machine_hull"
+  ],
+  "source": "docs/ch6.md 第 2 节；homing.csv。原配方上面加一行放工艺核心"
+ },
+ {
+  "id": "home6_luv_machine_hull_assembler",
+  "type": "gtceu",
+  "machine": "assembler",
+  "inputs": [
+   "gtceu:luv_machine_casing",
+   "2x gtceu:niobium_titanium_single_cable",
+   "everlit:tech_core_ch5"
+  ],
+  "fluid_inputs": [
+   "gtceu:polytetrafluoroethylene 288"
+  ],
+  "outputs": [
+   "gtceu:luv_machine_hull"
+  ],
+  "duration": 50,
+  "eut": 16,
+  "replaces": [
+   "gtceu:assembler/hull_luv"
+  ],
+  "source": "docs/ch6.md 第 2 节；homing.csv"
  }
 ]

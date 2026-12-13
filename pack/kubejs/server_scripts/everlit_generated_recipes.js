@@ -274,14 +274,14 @@ ServerEvents.recipes(function (event) {
   event.custom({"type": "create:compacting", "ingredients": [{"item": "minecraft:purpur_block"}, {"item": "minecraft:purpur_block"}, {"item": "minecraft:end_stone_bricks"}, {"item": "minecraft:end_stone_bricks"}, {"item": "minecraft:end_rod"}, {"item": "minecraft:end_rod"}, {"item": "lightmanscurrency:coin_diamond"}, {"item": "lightmanscurrency:coin_diamond"}, {"item": "mysticalagriculture:imperium_essence"}], "results": [{"item": "everlit:builder_panel_t5", "count": 2}]}).id("everlit:builder_panel_t5")
   // kindling_builder_t5：docs/ch5.md（2.0 产线加深），营造会：四个构件、一瓶紫颂酒（丰饶会供给）加许可证
   event.shapeless(Item.of("everlit:kindling_builder_t5", 16), ["everlit:builder_panel_t5", "everlit:builder_panel_t5", "everlit:builder_panel_t5", "everlit:builder_panel_t5", "vinery:chorus_wine", "everlit:permit_t5"]).keepIngredient("everlit:permit_t5").id("everlit:kindling_builder_t5")
-  // kindling_artisan_t6：docs/ch6.md 第 3 节，工匠会。压力室 4.9 巴：两块戴斯板、两块 Finished PCB、一个终极控制电路（枢机会）、一个盖亚之魂（秘法会）。副产物 Failed PCB，去向同第五章
-  event.custom({"type": "pneumaticcraft:pressure_chamber", "inputs": [{"type": "pneumaticcraft:stacked_item", "count": 2, "item": "ad_astra:desh_plate"}, {"type": "pneumaticcraft:stacked_item", "count": 2, "item": "pneumaticcraft:printed_circuit_board"}, {"item": "mekanism:ultimate_control_circuit"}, {"item": "botania:life_essence"}], "pressure": 4.9, "results": [{"item": "everlit:kindling_artisan_t6", "count": 16}, {"item": "pneumaticcraft:failed_pcb"}]}).id("everlit:kindling_artisan_t6")
+  // kindling_artisan_t6：docs/ch6.md 第 3 节，工匠会。压力室 4.5 巴：两块戴斯板、两块 Finished PCB、一个终极控制电路（枢机会）、一个盖亚之魂（秘法会）。副产物 Failed PCB，去向同第五章
+  event.custom({"type": "pneumaticcraft:pressure_chamber", "inputs": [{"type": "pneumaticcraft:stacked_item", "count": 2, "item": "ad_astra:desh_plate"}, {"type": "pneumaticcraft:stacked_item", "count": 2, "item": "pneumaticcraft:printed_circuit_board"}, {"item": "mekanism:ultimate_control_circuit"}, {"item": "botania:life_essence"}], "pressure": 4.5, "results": [{"item": "everlit:kindling_artisan_t6", "count": 16}, {"item": "pneumaticcraft:failed_pcb"}]}).id("everlit:kindling_artisan_t6")
   // kindling_nexus_t6：docs/ch6.md 第 3 节，枢机会。IV 组装机，耗电 7680；戴斯板来自工匠会，耐热金属锭来自远征会
   event.recipes.gtceu.assembler("everlit:kindling_nexus_t6").itemInputs("gtceu:nano_processor_computer", "mekanism:ultimate_control_circuit", "2x gtceu:hssg_plate", "ad_astra:desh_plate", "ad_astra:calorite_ingot").itemOutputs("16x everlit:kindling_nexus_t6").duration(400).EUt(7680)
   // kindling_blank_arcane_t6：docs/ch6.md 第 3 节，秘法会。终极控制电路来自枢机会，戴斯板来自工匠会
   event.shapeless(Item.of("everlit:kindling_blank_arcane_t6", 16), ["bloodmagic:etherealslate", "botania:life_essence", "mekanism:ultimate_control_circuit", "ad_astra:desh_plate"]).id("everlit:kindling_blank_arcane_t6")
-  // kindling_arcane_t6：docs/ch6.md 第 3 节，秘法会。五级血之祭坛，每个耗 8000 LP
-  event.custom({"type": "bloodmagic:altar", "altarSyphon": 8000, "consumptionRate": 50, "drainRate": 25, "input": {"item": "everlit:kindling_blank_arcane_t6"}, "output": {"item": "everlit:kindling_arcane_t6"}, "upgradeLevel": 4}).id("everlit:kindling_arcane_t6")
+  // kindling_arcane_t6：docs/ch6.md 第 3 节，秘法会。四级以上的血之祭坛，每个耗 8000 LP（Ethereal Slate 本身要五级祭坛）
+  event.custom({"type": "bloodmagic:altar", "altarSyphon": 8000, "consumptionRate": 50, "drainRate": 25, "input": {"item": "everlit:kindling_blank_arcane_t6"}, "output": {"item": "everlit:kindling_arcane_t6"}, "upgradeLevel": 3}).id("everlit:kindling_arcane_t6")
   // kindling_expedition_t6：docs/ch6.md 第 3 节，远征会。盖亚之魂来自秘法会，终极控制电路来自枢机会；六阶猎证不消耗
   event.shapeless(Item.of("everlit:kindling_expedition_t6", 16), ["ad_astra:calorite_ingot", "ad_astra:calorite_ingot", "ad_astra:ice_shard", "ad_astra:cheese", "botania:life_essence", "mekanism:ultimate_control_circuit", "everlit:hunt_license_ch6"]).keepIngredient("everlit:hunt_license_ch6").id("everlit:kindling_expedition_t6")
   // kindling_harvest_t6：docs/ch6.md 第 3 节，丰饶会：超级加热搅拌。月球奶酪、两种星球蘑菇、觉醒至尊精华，加耐热金属锭（远征会）和营造构件（营造会）。副产物同第五章
@@ -311,4 +311,10 @@ ServerEvents.recipes(function (event) {
   // home6_antiprotonic_nucleosynthesizer：docs/ch6.md 第 2 节；homing.csv。正中的钢制机壳换成工艺核心
   event.remove({ id: "mekanism:antiprotonic_nucleosynthesizer" })
   event.shaped(Item.of("mekanism:antiprotonic_nucleosynthesizer", 1), ["#C#", "AXA", "#C#"], {"X": "everlit:tech_core_ch5", "#": "mekanism:alloy_atomic", "A": "#forge:pellets/antimatter", "C": "#forge:circuits/ultimate"}).id("everlit:home6_antiprotonic_nucleosynthesizer")
+  // home6_luv_machine_hull：docs/ch6.md 第 2 节；homing.csv。原配方上面加一行放工艺核心
+  event.remove({ id: "gtceu:shaped/luv_machine_hull" })
+  event.shaped(Item.of("gtceu:luv_machine_hull", 1), [" X ", "PLP", "CHC"], {"X": "everlit:tech_core_ch5", "P": "#forge:plates/polytetrafluoroethylene", "L": "#forge:plates/rhodium_plated_palladium", "C": "gtceu:niobium_titanium_single_cable", "H": "gtceu:luv_machine_casing"}).id("everlit:home6_luv_machine_hull")
+  // home6_luv_machine_hull_assembler：docs/ch6.md 第 2 节；homing.csv
+  event.remove({ id: "gtceu:assembler/hull_luv" })
+  event.recipes.gtceu.assembler("everlit:home6_luv_machine_hull_assembler").itemInputs("gtceu:luv_machine_casing", "2x gtceu:niobium_titanium_single_cable", "everlit:tech_core_ch5").inputFluids("gtceu:polytetrafluoroethylene 288").itemOutputs("gtceu:luv_machine_hull").duration(50).EUt(16)
 })
