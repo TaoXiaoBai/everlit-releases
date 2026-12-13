@@ -238,6 +238,17 @@ def main(out_dir: Path) -> int:
             for t, reasons in details[n][:60]:
                 print(f"| `{t}` | {'；'.join(reasons)} |")
     # 点名的几样开局物品：服务器加载完以后，游戏里到底有哪些做法
+    # 从配方查询里藏起来的物品（tags.csv 的 c:hidden_from_recipe_viewers）：确认它们确实没有任何配方能做出来
+    hidden = []
+    for row in read_csv(ROOT / "design" / "sheets" / "tags.csv"):
+        if row.get("tag") == "c:hidden_from_recipe_viewers":
+            hidden += [m.strip() for m in row.get("members", "").split(";") if m.strip()]
+    if hidden:
+        print("\n### 藏起来的物品有没有配方（应当都没有）\n")
+        print("| 物品 | 能产出它的配方 |\n| --- | --- |")
+        for h in hidden:
+            makers = [rid for rid, _, outs, _ in recipes if "i:" + h in outs][:3]
+            print(f"| `{h}` | {'、'.join(makers) if makers else '没有'} |")
     show = load(ROOT / "design" / "sheets" / "recipe_dump.json", {}).get("show", [])
     if show:
         print("\n### 开局物品在游戏里的做法（服务器加载完以后的配方）\n")

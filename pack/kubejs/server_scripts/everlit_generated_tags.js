@@ -23,6 +23,7 @@ ServerEvents.tags('item', function (event) {
   event.add('everlit:fuel_builder_t4', ['everlit:kindling_builder_t4'])
   event.add('everlit:kindling_t5', ['everlit:kindling_artisan_t5', 'everlit:kindling_nexus_t5', 'everlit:kindling_arcane_t5', 'everlit:kindling_expedition_t5'])
   event.add('everlit:kindling_core_t5', ['everlit:kindling_artisan_t5', 'everlit:kindling_nexus_t5', 'everlit:kindling_arcane_t5', 'everlit:kindling_expedition_t5'])
+  event.add('c:hidden_from_recipe_viewers', ['delightful:mythril_knife', 'delightful:adamantium_knife', 'delightful:onyx_knife', 'delightful:thyrium_knife', 'delightful:sinisite_knife', 'delightful:pearlescent_knife', 'delightful:allthemodium_knife', 'delightful:enderite_knife', 'delightful:draco_arcanus_knife', 'delightful:obsidian_infused_enderite_knife', 'delightful:black_opal_knife', 'delightful:netherite_opal_knife', 'delightful:large_amethyst_knife', 'delightful:experience_knife', 'delightful:leaf_knife', 'delightful:kiwano_knife', 'delightful:necronium_knife', 'delightful:alf_knife', 'delightful:valkyrum_knife'])
 })
 
 ServerEvents.tags('block', function (event) {
