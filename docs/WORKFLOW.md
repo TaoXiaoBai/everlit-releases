@@ -92,6 +92,7 @@
 
 - 已经在锁文件里的模组不会被重新解析，所以版本不会悄悄变。要升级某个模组，删掉锁文件里它那一条再跑。
 - 开发环境访问不了模组下载站，所以解析和启动只能在 CI 里做。
+- 开发环境也下载不了 Actions 产物。解析结果（`pack/` 和锁文件）和注册表导出会另外打包印进任务日志：取日志 `gh api repos/<公开仓库>/actions/jobs/<编号>/logs > job.log`，再用 `python tools/read_bundle.py job.log pack-resolved .` 或 `... registry <目录>` 还原。要连带还原某个模组的配方导出，把它的命名空间写进 `recipe_dump.json` 的 `log_bundle`。
 
 ## 启动测试
 
