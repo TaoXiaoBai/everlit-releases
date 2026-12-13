@@ -182,6 +182,8 @@ jobs:
           bash tools/ci/cf_export.sh build/export/Everlit-dev.zip build/export Everlit-curseforge.zip | tee build/export/cf.out
           echo "embedded=$(grep -m1 '^embedded=' build/export/cf.out | cut -d= -f2)" >> "$GITHUB_OUTPUT"
           grep -v '^embedded=' build/export/cf-export.md >> build/export/summary.md || true
+          # 开发环境下载不了产物：把还带在包里的模组文件名也印进日志
+          cat build/export/cf-export.md || true
       - name: 写入摘要
         if: always()
         run: cat build/export/summary.md >> "$GITHUB_STEP_SUMMARY" || true

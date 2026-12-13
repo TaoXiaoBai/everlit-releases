@@ -34,3 +34,6 @@ ForgeHooks/\]: Couldn't parse element loot_tables:lightmanscurrency:chest/villag
 
 # Structurize（殖民地的前置库）启动时用 ERROR 级别打一行横线当分隔，横线本身没有内容。
 \[structurize/\]: -+\s*$
+
+# Iron's Lib（法术模组的前置库）启动时联网拉赞助者名单，连不上时记一条。后果：没有，只是拿不到赞助者外观。
+iron431-patreon-service/ERROR\] \[io\.redspace\.ironslib\.IronsLib/\]: Failed to handle Data response: java\.net\.http\.Http(Connect)?TimeoutException
