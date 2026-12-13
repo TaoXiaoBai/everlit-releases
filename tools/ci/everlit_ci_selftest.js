@@ -1666,6 +1666,7 @@ function everlitRigPressure(level, rig, run) {
           everlitRigDrop(level, x + 1.5, y + 1.2, z + 1.5, rig.items[m])
         }
       }
+      rig.chamberInv = inv.ok ? inv.value : null
     }
     // 压力室只在“成型”那一刻把室内的掉落物收进去（PressureChamberValveBlockEntity.checkIfProperlyFormed 末尾）。
     // 上一轮物品放进去以后一直躺在地上。所以放完再强制重新成型一次
@@ -1676,7 +1677,6 @@ function everlitRigPressure(level, rig, run) {
       } catch (error) {
         rig.notes.push('第 210 刻重新成型出错：' + error)
       }
-      rig.chamberInv = inv.ok ? inv.value : null
     }
   }
   rig.extraContents = function () {
@@ -2033,6 +2033,13 @@ function everlitSelftestRepairScan(server) {
     tagLines.push(tk + ' ×' + byTag[tk].n + '（例 ' + byTag[tk].first + '；现查 ' + fresh + '）')
   }
   everlitSelftestRecord('记录：修理材料按标签归并', true, tagLines.join('；'))
+  var delightful = []
+  for (var e = 0; e < empty.length; e++) {
+    if (empty[e].indexOf('delightful:') == 0) {
+      delightful.push(empty[e].split('（')[0].substring(11))
+    }
+  }
+  everlitSelftestRecord('记录：修理材料标签为空的 Delightful 刀', true, delightful.length + ' 把：' + delightful.join(','))
   var summary = []
   for (var key in byNs) {
     summary.push(key + ' ' + byNs[key])
