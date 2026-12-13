@@ -978,7 +978,7 @@ function everlitSelftestProbeCheck(server, probe) {
 // 每台机器一个“台子”：setup 摆好机器、放材料；feed 每 10 刻补一次动力；check 看产物出来没有。
 // 结果记成“机器实跑：配方编号”。没跑出来时，detail 里写机器里还剩什么、机器的状态，供下一轮调试。
 var EVERLIT_RIGS = []
-var EVERLIT_RIG_LIMIT = 1400
+var EVERLIT_RIG_LIMIT = 2000
 
 function everlitRigPos(x, y, z) {
   var BlockPosClass = Java.loadClass('net.minecraft.core.BlockPos')
@@ -1043,11 +1043,14 @@ function everlitRigInsert(be, stack) {
   return false
 }
 
+// 不直接 new FluidStack：它有两个两参数的构造函数，Rhino 分不清。改从 NBT 读出来。
 function everlitRigFluid(id, amount) {
   var FluidStack = Java.loadClass('net.minecraftforge.fluids.FluidStack')
-  var ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
-  var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
-  return new FluidStack(ForgeRegistries.FLUIDS.getValue(new ResourceLocation(id)), amount)
+  var CompoundTag = Java.loadClass('net.minecraft.nbt.CompoundTag')
+  var tag = new CompoundTag()
+  tag.putString('FluidName', id)
+  tag.putInt('Amount', amount)
+  return FluidStack.loadFluidStackFromNBT(tag)
 }
 
 function everlitRigFill(be, id, amount) {
@@ -1122,28 +1125,25 @@ function everlitRigDropped(level, x, y, z, r) {
 
 function everlitRigDrop(level, x, y, z, stack) {
   var ItemEntity = Java.loadClass('net.minecraft.world.entity.item.ItemEntity')
-  var entity = new ItemEntity(level, x, y, z, stack)
-  entity.setDeltaMovement(0, 0, 0)
-  entity.setPickUpDelay(32767)
+  // 用带速度的构造函数把速度设成 0：setDeltaMovement 有两个重载，Rhino 找不到
+  var entity = new ItemEntity(level, x, y, z, stack, 0.0, 0.0, 0.0)
   level.addFreshEntity(entity)
   return entity
 }
 
-// 用反射列出某个对象的方法名里带某些字样的，调试下一轮用
-function everlitRigMethods(obj, pattern) {
-  try {
-    var methods = obj.getClass().getMethods()
-    var names = {}
-    for (var i = 0; i < methods.length; i++) {
-      var name = String(methods[i].getName())
-      if (pattern.test(name)) {
-        names[name] = true
+// 看一个对象上有哪些候选的方法名（调试下一轮用）。不用反射：反射会把只在客户端的类也加载一遍，日志里报错。
+function everlitRigMethods(obj, names) {
+  var have = []
+  for (var i = 0; i < names.length; i++) {
+    try {
+      if (obj[names[i]] != null) {
+        have.push(names[i])
       }
+    } catch (error) {
+      continue
     }
-    return String(obj.getClass().getName()) + ' 的方法：' + Object.keys(names).sort().join(',')
-  } catch (error) {
-    return '列不出方法：' + error
   }
+  return String(obj.getClass().getSimpleName()) + ' 有：' + (have.length ? have.join(',') : '（都没有）')
 }
 
 // 按名字调一个方法；不存在就试下一个名字。Rhino 里 Java 方法不能 apply，只能按参数个数直接调。
@@ -1172,8 +1172,13 @@ function everlitRigCall(obj, names, args) {
   return { ok: false, error: '没有这些方法：' + names.join('/') }
 }
 
+// 方块状态（朝向之类）用 setblock 指令写，比 KubeJS 的 set 可靠
 function everlitRigPlace(level, x, y, z, id) {
-  level.getBlock(x, y, z).set(id)
+  level.getServer().runCommandSilent('setblock ' + x + ' ' + y + ' ' + z + ' ' + id + ' replace')
+}
+
+function everlitRigState(level, x, y, z) {
+  return String(level.getBlockState(everlitRigPos(x, y, z)))
 }
 
 function everlitRigFloor(level, x, y, z) {
@@ -1238,21 +1243,6 @@ function everlitRigGtceu(level, rig, run) {
     return
   }
   rig.be = be
-  var inputs = everlitRigInputs(run)
-  var refused = []
-  for (var i = 0; i < inputs.length; i++) {
-    if (!everlitRigInsert(be, everlitRigStack(inputs[i].id, inputs[i].count))) {
-      refused.push(inputs[i].id)
-    }
-  }
-  var fluids = everlitRigFluids(run)
-  for (var f = 0; f < fluids.length; f++) {
-    var filled = everlitRigFill(be, fluids[f].id, fluids[f].amount)
-    if (filled < fluids[f].amount) {
-      refused.push(fluids[f].id + ' 只灌进 ' + filled)
-    }
-  }
-  rig.notes.push(refused.length ? '没放进去：' + refused.join('；') : '材料都放进去了')
   rig.feed = function () {
     if (rig.steam) {
       everlitRigFill(rig.be, 'gtceu:steam', 4000)
@@ -1269,12 +1259,34 @@ function everlitRigGtceu(level, rig, run) {
       energy.changeEnergy(room)
     }
   }
+  // 先给动力，再放材料：机器一收到材料就开始找配方
+  rig.feed()
+  var inputs = everlitRigInputs(run)
+  var refused = []
+  for (var i = 0; i < inputs.length; i++) {
+    if (!everlitRigInsert(be, everlitRigStack(inputs[i].id, inputs[i].count))) {
+      refused.push(inputs[i].id)
+    }
+  }
+  var fluids = everlitRigFluids(run)
+  for (var f = 0; f < fluids.length; f++) {
+    var filled = everlitRigFill(be, fluids[f].id, fluids[f].amount)
+    if (filled < fluids[f].amount) {
+      refused.push(fluids[f].id + ' 只灌进 ' + filled)
+    }
+  }
+  rig.notes.push(refused.length ? '没放进去：' + refused.join('；') : '材料都放进去了')
   rig.status = function () {
     var text = ''
     try {
       var machine = rig.be.getMetaMachine()
       var logic = machine.getRecipeLogic()
       text = '机器状态 ' + logic.getStatus() + '；进度 ' + logic.getProgress() + '/' + logic.getMaxProgress()
+      var GTCap = Java.loadClass('com.gregtechceu.gtceu.api.capability.forge.GTCapability')
+      var en = everlitRigCap(rig.be, GTCap.CAPABILITY_ENERGY_CONTAINER)
+      if (en != null) {
+        text += '；电量 ' + en.getEnergyStored() + '/' + en.getEnergyCapacity()
+      }
     } catch (error) {
       text = '读不到机器状态：' + error
     }
@@ -1288,8 +1300,9 @@ function everlitRigMixing(level, rig, run) {
   var y = rig.y
   var z = rig.z
   everlitRigPlace(level, x, y, z, 'create:basin')
-  level.getBlock(x, y + 2, z).set('create:mechanical_mixer')
-  level.getBlock(x, y + 3, z).set('create:creative_motor', { facing: 'down' })
+  everlitRigPlace(level, x, y + 2, z, 'create:mechanical_mixer')
+  everlitRigPlace(level, x, y + 3, z, 'create:creative_motor[facing=down]')
+  rig.notes.push('马达 ' + everlitRigState(level, x, y + 3, z) + '；搅拌器 ' + everlitRigState(level, x, y + 2, z))
   var be = level.getBlockEntity(everlitRigPos(x, y, z))
   rig.be = be
   var inputs = everlitRigInputs(run)
@@ -1302,13 +1315,16 @@ function everlitRigMixing(level, rig, run) {
   rig.notes.push(refused.length ? '没放进去：' + refused.join('；') : '材料都放进了工作盆')
   rig.status = function () {
     var mixer = level.getBlockEntity(everlitRigPos(x, y + 2, z))
+    var motor = level.getBlockEntity(everlitRigPos(x, y + 3, z))
     var speed = '?'
+    var gen = '?'
     try {
       speed = mixer.getSpeed()
+      gen = motor.getGeneratedSpeed() + '，马达转速 ' + motor.getSpeed()
     } catch (error) {
-      speed = '读不到：' + error
+      speed = speed + '；读不到：' + error
     }
-    return '搅拌器转速 ' + speed
+    return '搅拌器转速 ' + speed + '；马达产生 ' + gen
   }
 }
 
@@ -1324,11 +1340,12 @@ function everlitRigCrafter(level, rig, run) {
       var px = x + col
       var py = y + 2 - row
       var pointing = row < 2 ? 'down' : 'right'
-      level.getBlock(px, py, z).set('create:mechanical_crafter', { facing: 'north', pointing: pointing })
+      everlitRigPlace(level, px, py, z, 'create:mechanical_crafter[facing=north,pointing=' + pointing + ']')
       positions.push([px, py, z])
     }
   }
-  level.getBlock(x + 1, y + 1, z + 1).set('create:creative_motor', { facing: 'north' })
+  everlitRigPlace(level, x + 1, y + 1, z + 1, 'create:creative_motor[facing=north]')
+  rig.notes.push('马达 ' + everlitRigState(level, x + 1, y + 1, z + 1) + '；左上合成器 ' + everlitRigState(level, x, y + 2, z))
   var refused = []
   for (var i = 0; i < 9; i++) {
     var cell = everlitSelftestStr(grid.get(i))
@@ -1357,7 +1374,7 @@ function everlitRigCrafter(level, rig, run) {
     for (var j = 0; j < positions.length; j++) {
       var be2 = level.getBlockEntity(everlitRigPos(positions[j][0], positions[j][1], positions[j][2]))
       try {
-        states.push(String(be2.phase) + '@' + be2.getSpeed())
+        states.push(String(be2.getClass().getSimpleName()) + '@' + be2.getSpeed())
       } catch (error) {
         states.push('?')
       }
@@ -1427,7 +1444,7 @@ function everlitRigRunicAltar(level, rig, run) {
   }
   rig.status = function () {
     var mana = everlitRigCall(be, ['getCurrentMana'], [])
-    return '祭坛魔力 ' + (mana.ok ? mana.value : mana.error) + '；' + everlitRigMethods(be, /mana|Mana|item|Item|wand|Wand/)
+    return '祭坛魔力 ' + (mana.ok ? mana.value : mana.error) + '；' + everlitRigMethods(be, ['getCurrentMana', 'receiveMana', 'addItem', 'onUsedByWand', 'getItemHandler', 'manaToGet', 'getManaToGet'])
   }
 }
 
@@ -1454,7 +1471,7 @@ function everlitRigBloodAltar(level, rig, run) {
         rig.notes.push('不认识的祭坛部件 ' + type)
         continue
       }
-      level.getBlock(x + off.getX(), y + off.getY(), z + off.getZ()).set(id)
+      everlitRigPlace(level, x + off.getX(), y + off.getY(), z + off.getZ(), id)
       placed++
     }
   }
@@ -1498,14 +1515,14 @@ function everlitRigPressure(level, rig, run) {
     for (var dy = 0; dy < 3; dy++) {
       for (var dz = 0; dz < 3; dz++) {
         if (dx == 1 && dy == 1 && dz == 1) {
-          level.getBlock(x + dx, y + dy, z + dz).set('minecraft:air')
+          everlitRigPlace(level, x + dx, y + dy, z + dz, 'minecraft:air')
         } else {
-          level.getBlock(x + dx, y + dy, z + dz).set('pneumaticcraft:pressure_chamber_wall')
+          everlitRigPlace(level, x + dx, y + dy, z + dz, 'pneumaticcraft:pressure_chamber_wall')
         }
       }
     }
   }
-  level.getBlock(x + 1, y + 1, z).set('pneumaticcraft:pressure_chamber_valve')
+  everlitRigPlace(level, x + 1, y + 1, z, 'pneumaticcraft:pressure_chamber_valve[facing=north]')
   var pos = everlitRigPos(x + 1, y + 1, z)
   rig.notes.push('阀门方块状态 ' + level.getBlockState(pos))
   try {
@@ -1567,7 +1584,7 @@ function everlitRigPressure(level, rig, run) {
   rig.status = function () {
     var p = everlitRigCall(be, ['getPressure'], [])
     var formed = everlitRigCall(be, ['isPrimaryValve'], [])
-    return '气压 ' + (p.ok ? p.value : p.error) + '；主阀门 ' + (formed.ok ? formed.value : formed.error) + '；' + everlitRigMethods(be, /item|Item|chamber|Chamber|form|Form|air|Air/)
+    return '气压 ' + (p.ok ? p.value : p.error) + '；主阀门 ' + (formed.ok ? formed.value : formed.error) + '；' + everlitRigMethods(be, ['getPressure', 'addAir', 'isPrimaryValve', 'getPrimaryValve', 'getItemsInChamber', 'getChamberItems', 'craftingGrid', 'itemsInChamber', 'getAirHandler', 'multiBlockSize', 'accessoryValves'])
   }
 }
 
@@ -1654,7 +1671,7 @@ function everlitSelftestMachineRunsStart(server) {
   var baseZ = spawn.getZ() + 48
   var total = runs.size() + 1
   for (var i = 0; i < total; i++) {
-    var rig = { x: baseX + (i % 10) * 12, y: baseY, z: baseZ + Math.floor(i / 10) * 12, age: 0, notes: [], done: false, be: null }
+    var rig = { x: baseX + (i % 10) * 12, y: baseY, z: baseZ + Math.floor(i / 10) * 12, age: 0, notes: [], timeline: [], done: false, be: null }
     everlitRigFloor(level, rig.x, rig.y, rig.z)
     if (i == runs.size()) {
       rig.id = '记录：胶乳加工机实际吐出的东西'
@@ -1731,6 +1748,14 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
       if (rig.feed) {
         rig.feed()
       }
+      // 每 200 刻记一次机器状态，没跑出来时看得出是哪一段卡住的
+      if (rig.status && elapsed % 200 == 0) {
+        try {
+          rig.timeline.push(elapsed + ' 刻：' + String(rig.status()).substring(0, 160))
+        } catch (error) {
+          rig.timeline.push(elapsed + ' 刻：读状态出错 ' + error)
+        }
+      }
       var contents = everlitRigLook(level, rig)
       if (rig.observe) {
         if (contents.length > 0 && elapsed >= 600) {
@@ -1748,7 +1773,7 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
         } catch (error) {
           status = '读状态出错：' + error
         }
-        everlitRigFinish(rig, false, '等了 ' + elapsed + ' 刻没出来。现在有：' + everlitRigShow(contents) + '；' + rig.notes.join('；') + (rig.feedError ? '；' + rig.feedError : '') + '；' + status)
+        everlitRigFinish(rig, false, '等了 ' + elapsed + ' 刻没出来。现在有：' + everlitRigShow(contents) + '；' + rig.notes.join('；') + (rig.feedError ? '；' + rig.feedError : '') + '；' + status + '；过程：' + rig.timeline.join(' / '))
         continue
       }
     } catch (error) {
@@ -1786,7 +1811,7 @@ function everlitSelftestRepairScan(server) {
     } catch (error) {
       ing = null
     }
-    if (ing != null && ing.getItems().length == 0) {
+    if (ing != null && ing.isEmpty()) {
       var id = String(ForgeRegistries.ITEMS.getKey(item))
       var ns = id.split(':')[0]
       byNs[ns] = (byNs[ns] || 0) + 1

@@ -186,12 +186,30 @@ def main(out_dir: Path) -> int:
             pending = rest
         need = sorted(required.get(n, set()))
         bad = [t for t in need if not ok(t)]
-        details[n] = bad
-        report[n] = {"natural": len([t for t in natural if gate_of(t) <= n]), "reachable": len(have), "required": len(need), "unreachable": bad}
+        # 每个做不出来的东西：列出能产出它的配方，和每条配方里第一个凑不齐的格子
+        why = {}
+        for t in bad:
+            targets = tag_members.get(t, [])[:3] if t.startswith("#") else [t]
+            reasons = []
+            for target in targets:
+                for rid, rtype, outs, ins in recipes:
+                    if target in outs:
+                        missing = next((alts for alts in ins if not any(ok(a) for a in alts)), None)
+                        reasons.append(f"{rid}（{rtype}）缺 {'/'.join(missing[:3]) if missing else '?'}")
+                        if len(reasons) >= 3:
+                            break
+                if len(reasons) >= 3:
+                    break
+            why[t] = reasons or ["没有任何配方产出它，也不算天然物品"]
+        details[n] = [(t, why[t]) for t in bad]
+        report[n] = {"natural": len([t for t in natural if gate_of(t) <= n]), "reachable": len(have), "required": len(need), "unreachable": details[n]}
         print(f"| {n} | {report[n]['natural']} | {len(have)} | {len(need)} | {len(bad)} |")
     for n in CHAPTERS:
         if details[n]:
-            print(f"\n第 {n} 章做不出来的（{len(details[n])} 种）：" + "、".join(f"`{t}`" for t in details[n][:80]))
+            print(f"\n第 {n} 章做不出来的（{len(details[n])} 种）：\n")
+            print("| 物品 | 能产出它的配方，以及缺的格子 |\n| --- | --- |")
+            for t, reasons in details[n][:60]:
+                print(f"| `{t}` | {'；'.join(reasons)} |")
     (out_dir / "reach.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
 

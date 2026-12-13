@@ -158,6 +158,8 @@ jobs:
           echo "state=$(grep -m1 '^state=' build/client/summary-raw.md | cut -d= -f2)" >> "$GITHUB_OUTPUT"
           echo "desc=$(grep -m1 '^desc=' build/client/summary-raw.md | cut -d= -f2- | cut -c1-120)" >> "$GITHUB_OUTPUT"
           cat build/client/summary.md >> "$GITHUB_STEP_SUMMARY"
+          # 摘要也打进运行日志：不下载产物也能看到结果
+          cat build/client/summary.md
       - uses: actions/upload-artifact@v4
         if: always()
         with:

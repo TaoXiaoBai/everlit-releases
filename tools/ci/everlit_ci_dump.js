@@ -253,13 +253,14 @@ function everlitCiDumpRecipeObjects(server) {
       var ings = recipe.getIngredients()
       var slots = []
       for (var j = 0; j < ings.size(); j++) {
-        var items = ings.get(j).getItems()
-        if (items.length == 0) {
+        // 不用 getItems()：KubeJS 里调不到。用 KubeJS 给原料加的 getItemIds()
+        var ids = ings.get(j).getItemIds().toArray()
+        if (ids.length == 0) {
           continue
         }
         var alts = []
-        for (var k = 0; k < items.length && k < 64; k++) {
-          alts.push('i:' + String(items[k].id))
+        for (var k = 0; k < ids.length && k < 64; k++) {
+          alts.push('i:' + String(ids[k]))
         }
         slots.push(alts)
       }
