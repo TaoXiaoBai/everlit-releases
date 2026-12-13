@@ -10,6 +10,7 @@
   T-01 标签成员都存在
   L-01 掉落表里的实体和物品都存在
   H-01 配方归位：homing.csv 里的锚点件都有一条带上一章工艺核心的配方；魔法类另带上一章的符文火种
+  S-02 版本：pack.toml 里的版本有发布说明，README 写的是同一个版本
   Q-01 任务书：章节和任务的 key、文件名不重复
   Q-02 任务书：每个任务有标题、说明、完成条件，写法认得
   Q-03 任务书：同一章里的任务在画面上不重叠
@@ -40,6 +41,20 @@ def rule_structure(root: Path):
     for rel in ("pack", "design/sheets", "docs", "tools", "registry-snapshot"):
         if not (root / rel).is_dir():
             out.append(("FAIL", "S-01", f"缺少目录 {rel}"))
+    return out
+
+
+def rule_version(root: Path):
+    """pack.toml 的版本、发布说明、README 三处要对得上。"""
+    match = re.search(r'^version\s*=\s*"([^"]+)"', (root / "pack" / "pack.toml").read_text(encoding="utf-8"), re.M)
+    if not match:
+        return [("FAIL", "S-02", "pack/pack.toml 里读不到 version")]
+    version, out = match.group(1), []
+    if not (root / "docs" / "releases" / f"{version}.md").exists():
+        out.append(("FAIL", "S-02", f"pack.toml 的版本是 {version}，但没有 docs/releases/{version}.md"))
+    readme = root / "README.md"
+    if readme.exists() and f"`{version}`" not in readme.read_text(encoding="utf-8"):
+        out.append(("FAIL", "S-02", f"pack.toml 的版本是 {version}，README 的状态表里写的不是它"))
     return out
 
 
@@ -305,7 +320,7 @@ def rule_generated(root: Path):
     return out
 
 
-RULES = [rule_structure, rule_mods, rule_items, rule_textures, rule_recipes, rule_tags, rule_loot, rule_homing, rule_quests, rule_generated]
+RULES = [rule_structure, rule_version, rule_mods, rule_items, rule_textures, rule_recipes, rule_tags, rule_loot, rule_homing, rule_quests, rule_generated]
 
 
 def run(root: Path) -> int:
