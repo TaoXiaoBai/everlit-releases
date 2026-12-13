@@ -28,9 +28,9 @@
   ],
   "key": {
    "S": "minecraft:stone_bricks",
-   "K": "everlit:kindling_artisan_t1"
+   "K": "#everlit:kindling_t1"
   },
-  "source": "docs/ch1.md 第 5 节"
+  "source": "docs/ch1.md 第 5 节；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "beacon_lens_t1",
@@ -39,9 +39,9 @@
   "count": 2,
   "ingredients": [
    "4x minecraft:glass",
-   "everlit:kindling_arcane_t1"
+   "#everlit:kindling_t1"
   ],
-  "source": "docs/ch1.md 第 5 节"
+  "source": "docs/ch1.md 第 5 节；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "beacon_core",
@@ -55,10 +55,10 @@
   ],
   "key": {
    "S": "minecraft:stone_bricks",
-   "K": "everlit:kindling_nexus_t1",
+   "K": "#everlit:kindling_t1",
    "B": "minecraft:iron_block"
   },
-  "source": "docs/ch1.md 第 5 节"
+  "source": "docs/ch1.md 第 5 节；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "wick_l1",
@@ -72,10 +72,10 @@
   ],
   "key": {
    "T": "minecraft:string",
-   "K": "everlit:kindling_expedition_t1",
+   "K": "#everlit:kindling_t1",
    "C": "minecraft:charcoal"
   },
-  "source": "docs/ch1.md 第 5 节"
+  "source": "docs/ch1.md 第 5 节；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "tech_core_ch1",
@@ -84,15 +84,12 @@
   "count": 1,
   "ingredients": [
    "everlit:beacon_shard_ch1",
-   "everlit:kindling_artisan_t1",
-   "everlit:kindling_nexus_t1",
-   "everlit:kindling_arcane_t1",
-   "everlit:kindling_expedition_t1"
+   "3x #everlit:kindling_t1"
   ],
   "keep": [
    "everlit:beacon_shard_ch1"
   ],
-  "source": "docs/ch1.md 第 5 节；DECISIONS D-15"
+  "source": "docs/DESIGN.md 第 3 节（2.0 六选三）：碎片加任意三个一阶火种"
  },
  {
   "id": "kindling_expedition_t1",
@@ -103,9 +100,13 @@
    "2x minecraft:bone",
    "2x minecraft:rotten_flesh",
    "minecraft:spider_eye",
-   "minecraft:gunpowder"
+   "minecraft:gunpowder",
+   "everlit:hunt_license_ch1"
   ],
-  "source": "docs/ch1.md 第 3 节，远征会"
+  "source": "docs/ch1.md 第 3 节，远征会；2.0：加一阶猎证，不消耗",
+  "keep": [
+   "everlit:hunt_license_ch1"
+  ]
  },
  {
   "id": "kindling_artisan_t1",
@@ -333,9 +334,13 @@
    "2x minecraft:blaze_powder",
    "2x minecraft:magma_cream",
    "2x minecraft:bone",
-   "botania:rune_fire"
+   "botania:rune_fire",
+   "everlit:hunt_license_ch2"
   ],
-  "source": "docs/ch2.md 第 3 节，远征会。火之符文来自秘法会"
+  "source": "docs/ch2.md 第 3 节，远征会。火之符文来自秘法会；2.0：加二阶猎证，不消耗",
+  "keep": [
+   "everlit:hunt_license_ch2"
+  ]
  },
  {
   "id": "kindling_harvest_t2",
@@ -384,10 +389,10 @@
   ],
   "key": {
    "S": "create:brass_sheet",
-   "K": "everlit:kindling_artisan_t2",
+   "K": "#everlit:kindling_t2",
    "B": "everlit:beacon_brazier"
   },
-  "source": "docs/ch2.md 第 6 节"
+  "source": "docs/ch2.md 第 6 节；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "beacon_coil_t2",
@@ -401,9 +406,9 @@
   ],
   "key": {
    "W": "gtceu:copper_single_wire",
-   "K": "everlit:kindling_nexus_t2"
+   "K": "#everlit:kindling_t2"
   },
-  "source": "docs/ch2.md 第 6 节"
+  "source": "docs/ch2.md 第 6 节；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "beacon_lens_t2",
@@ -413,9 +418,9 @@
   "ingredients": [
    "4x minecraft:glass",
    "minecraft:quartz",
-   "everlit:kindling_arcane_t2"
+   "#everlit:kindling_t2"
   ],
-  "source": "docs/ch2.md 第 6 节"
+  "source": "docs/ch2.md 第 6 节；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "wick_l2",
@@ -429,10 +434,10 @@
   ],
   "key": {
    "R": "minecraft:blaze_rod",
-   "K": "everlit:kindling_expedition_t2",
+   "K": "#everlit:kindling_t2",
    "W": "everlit:wick_l1"
   },
-  "source": "docs/ch2.md 第 6 节"
+  "source": "docs/ch2.md 第 6 节；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "tech_core_ch2",
@@ -441,15 +446,12 @@
   "count": 1,
   "ingredients": [
    "everlit:beacon_shard_ch2",
-   "everlit:kindling_artisan_t2",
-   "everlit:kindling_nexus_t2",
-   "everlit:kindling_arcane_t2",
-   "everlit:kindling_expedition_t2"
+   "3x #everlit:kindling_t2"
   ],
   "keep": [
    "everlit:beacon_shard_ch2"
   ],
-  "source": "docs/ch2.md 第 7 节；DECISIONS D-15"
+  "source": "docs/DESIGN.md 第 3 节（2.0 六选三）：碎片加任意三个二阶火种"
  },
  {
   "id": "home_lv_machine_hull",
@@ -583,14 +585,14 @@
   ],
   "key": {
    "X": "everlit:tech_core_ch1",
-   "K": "everlit:kindling_arcane_t1",
+   "K": "#everlit:kindling_t1",
    "S": "botania:livingrock",
    "P": "botania:mana_pearl"
   },
   "replaces": [
    "botania:runic_altar"
   ],
-  "source": "docs/ch2.md 第 2 节；homing.csv。下面加一行放符文火种和工艺核心"
+  "source": "docs/ch2.md 第 2 节；homing.csv。下面加一行放符文火种和工艺核心；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "home_runic_altar_alt",
@@ -604,14 +606,14 @@
   ],
   "key": {
    "X": "everlit:tech_core_ch1",
-   "K": "everlit:kindling_arcane_t1",
+   "K": "#everlit:kindling_t1",
    "S": "botania:livingrock",
    "P": "#botania:mana_diamond_gems"
   },
   "replaces": [
    "botania:runic_altar_alt"
   ],
-  "source": "docs/ch2.md 第 2 节；homing.csv。用魔力钻石的那条同样处理"
+  "source": "docs/ch2.md 第 2 节；homing.csv。用魔力钻石的那条同样处理；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "home_enchanting_apparatus",
@@ -625,7 +627,7 @@
   ],
   "key": {
    "X": "everlit:tech_core_ch1",
-   "K": "everlit:kindling_arcane_t1",
+   "K": "#everlit:kindling_t1",
    "d": "#forge:gems/diamond",
    "g": "#forge:ingots/gold",
    "n": "#forge:nuggets/gold",
@@ -634,7 +636,7 @@
   "replaces": [
    "ars_nouveau:enchanting_apparatus"
   ],
-  "source": "docs/ch2.md 第 2 节；homing.csv。下面两角的金粒换成符文火种和工艺核心"
+  "source": "docs/ch2.md 第 2 节；homing.csv。下面两角的金粒换成符文火种和工艺核心；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "home_scribes_table",
@@ -648,7 +650,7 @@
   ],
   "key": {
    "X": "everlit:tech_core_ch1",
-   "K": "everlit:kindling_arcane_t1",
+   "K": "#everlit:kindling_t1",
    "x": "ars_nouveau:archwood_slab",
    "y": "#forge:nuggets/gold",
    "z": "#forge:logs/archwood"
@@ -656,7 +658,7 @@
   "replaces": [
    "ars_nouveau:scribes_table"
   ],
-  "source": "docs/ch2.md 第 2 节；homing.csv。中间两格放工艺核心和符文火种"
+  "source": "docs/ch2.md 第 2 节；homing.csv。中间两格放工艺核心和符文火种；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "home_inscription_table",
@@ -670,7 +672,7 @@
   ],
   "key": {
    "X": "everlit:tech_core_ch1",
-   "K": "everlit:kindling_arcane_t1",
+   "K": "#everlit:kindling_t1",
    "B": "minecraft:book",
    "T": "#minecraft:wooden_slabs",
    "L": "#minecraft:wooden_fences"
@@ -678,7 +680,7 @@
   "replaces": [
    "irons_spellbooks:inscription_table"
   ],
-  "source": "docs/ch2.md 第 2 节；homing.csv"
+  "source": "docs/ch2.md 第 2 节；homing.csv；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "home_scroll_forge",
@@ -692,14 +694,14 @@
   ],
   "key": {
    "X": "everlit:tech_core_ch1",
-   "K": "everlit:kindling_arcane_t1",
+   "K": "#everlit:kindling_t1",
    "D": "minecraft:polished_deepslate",
    "O": "minecraft:crying_obsidian"
   },
   "replaces": [
    "irons_spellbooks:scroll_forge"
   ],
-  "source": "docs/ch2.md 第 2 节；homing.csv"
+  "source": "docs/ch2.md 第 2 节；homing.csv；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "home_arcane_anvil",
@@ -713,7 +715,7 @@
   ],
   "key": {
    "X": "everlit:tech_core_ch1",
-   "K": "everlit:kindling_arcane_t1",
+   "K": "#everlit:kindling_t1",
    "D": "#forge:gems/diamond",
    "V": "minecraft:anvil",
    "S": "minecraft:polished_deepslate",
@@ -722,7 +724,7 @@
   "replaces": [
    "irons_spellbooks:arcane_anvil"
   ],
-  "source": "docs/ch2.md 第 2 节；homing.csv"
+  "source": "docs/ch2.md 第 2 节；homing.csv；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "home_alchemist_cauldron",
@@ -736,7 +738,7 @@
   ],
   "key": {
    "X": "everlit:tech_core_ch1",
-   "K": "everlit:kindling_arcane_t1",
+   "K": "#everlit:kindling_t1",
    "I": "#forge:ingots/iron",
    "E": "irons_spellbooks:arcane_essence",
    "F": "irons_spellbooks:cinder_essence",
@@ -745,7 +747,7 @@
   "replaces": [
    "irons_spellbooks:alchemist_cauldron"
   ],
-  "source": "docs/ch2.md 第 2 节；homing.csv"
+  "source": "docs/ch2.md 第 2 节；homing.csv；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "kindling_artisan_t3",
@@ -849,9 +851,13 @@
    "aether:aechor_petal",
    "twilightforest:torchberries",
    "bloodmagic:blankslate",
-   "ae2:logic_processor"
+   "ae2:logic_processor",
+   "everlit:hunt_license_ch3"
   ],
-  "source": "docs/ch3.md 第 3 节，远征会。Blank Slate 来自秘法会，逻辑处理器来自枢机会"
+  "source": "docs/ch3.md 第 3 节，远征会。Blank Slate 来自秘法会，逻辑处理器来自枢机会；2.0：加三阶猎证，不消耗",
+  "keep": [
+   "everlit:hunt_license_ch3"
+  ]
  },
  {
   "id": "kindling_harvest_t3",
@@ -900,10 +906,10 @@
   ],
   "key": {
    "S": "#forge:ingots/compressed_iron",
-   "K": "everlit:kindling_artisan_t3",
+   "K": "#everlit:kindling_t3",
    "B": "everlit:beacon_brazier_t2"
   },
-  "source": "docs/ch3.md 第 6 节"
+  "source": "docs/ch3.md 第 6 节；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "beacon_coil_t3",
@@ -917,9 +923,9 @@
   ],
   "key": {
    "W": "gtceu:cupronickel_single_wire",
-   "K": "everlit:kindling_nexus_t3"
+   "K": "#everlit:kindling_t3"
   },
-  "source": "docs/ch3.md 第 6 节"
+  "source": "docs/ch3.md 第 6 节；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "beacon_lens_t3",
@@ -929,9 +935,9 @@
   "ingredients": [
    "4x ae2:quartz_glass",
    "aether:zanite_gemstone",
-   "everlit:kindling_arcane_t3"
+   "#everlit:kindling_t3"
   ],
-  "source": "docs/ch3.md 第 6 节"
+  "source": "docs/ch3.md 第 6 节；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "wick_l3",
@@ -945,10 +951,10 @@
   ],
   "key": {
    "R": "aether:golden_amber",
-   "K": "everlit:kindling_expedition_t3",
+   "K": "#everlit:kindling_t3",
    "W": "everlit:wick_l2"
   },
-  "source": "docs/ch3.md 第 6 节"
+  "source": "docs/ch3.md 第 6 节；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "tech_core_ch3",
@@ -957,15 +963,12 @@
   "count": 1,
   "ingredients": [
    "everlit:beacon_shard_ch3",
-   "everlit:kindling_artisan_t3",
-   "everlit:kindling_nexus_t3",
-   "everlit:kindling_arcane_t3",
-   "everlit:kindling_expedition_t3"
+   "3x #everlit:kindling_t3"
   ],
   "keep": [
    "everlit:beacon_shard_ch3"
   ],
-  "source": "docs/ch3.md 第 7 节；DECISIONS D-15"
+  "source": "docs/DESIGN.md 第 3 节（2.0 六选三）：碎片加任意三个三阶火种"
  },
  {
   "id": "home_mv_machine_hull",
@@ -1148,7 +1151,7 @@
   ],
   "key": {
    "X": "everlit:tech_core_ch2",
-   "K": "everlit:kindling_arcane_t2",
+   "K": "#everlit:kindling_t2",
    "a": "#forge:stone",
    "b": "minecraft:furnace",
    "c": "#forge:ingots/gold"
@@ -1156,7 +1159,7 @@
   "replaces": [
    "bloodmagic:blood_altar"
   ],
-  "source": "docs/ch3.md 第 2 节；homing.csv。上边的空格放工艺核心，下边中间的金锭换成符文火种"
+  "source": "docs/ch3.md 第 2 节；homing.csv。上边的空格放工艺核心，下边中间的金锭换成符文火种；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "home_soul_forge",
@@ -1170,7 +1173,7 @@
   ],
   "key": {
    "X": "everlit:tech_core_ch2",
-   "K": "everlit:kindling_arcane_t2",
+   "K": "#everlit:kindling_t2",
    "i": "#forge:ingots/iron",
    "s": "#forge:stone",
    "S": "bloodmagic:blankslate",
@@ -1179,7 +1182,7 @@
   "replaces": [
    "bloodmagic:soul_forge"
   ],
-  "source": "docs/ch3.md 第 2 节；homing.csv"
+  "source": "docs/ch3.md 第 2 节；homing.csv；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "home_alchemy_table",
@@ -1193,7 +1196,7 @@
   ],
   "key": {
    "X": "everlit:tech_core_ch2",
-   "K": "everlit:kindling_arcane_t2",
+   "K": "#everlit:kindling_t2",
    "s": "#forge:stone",
    "w": "#minecraft:planks",
    "b": "#forge:ingots/iron",
@@ -1203,7 +1206,7 @@
   "replaces": [
    "bloodmagic:alchemy_table"
   ],
-  "source": "docs/ch3.md 第 2 节；homing.csv"
+  "source": "docs/ch3.md 第 2 节；homing.csv；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "home_golden_sacrificial_bowl",
@@ -1217,14 +1220,14 @@
   ],
   "key": {
    "X": "everlit:tech_core_ch2",
-   "K": "everlit:kindling_arcane_t2",
+   "K": "#everlit:kindling_t2",
    "g": "#forge:ingots/gold",
    "b": "occultism:sacrificial_bowl"
   },
   "replaces": [
    "occultism:crafting/golden_sacrificial_bowl"
   ],
-  "source": "docs/ch3.md 第 2 节；homing.csv"
+  "source": "docs/ch3.md 第 2 节；homing.csv；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "kindling_artisan_t4",
@@ -1328,9 +1331,13 @@
    "undergarden:brute_tusk",
    "deeperdarker:soul_dust",
    "botania:elementium_ingot",
-   "mekanism:alloy_infused"
+   "mekanism:alloy_infused",
+   "everlit:hunt_license_ch4"
   ],
-  "source": "docs/ch4.md 第 3 节，远征会。源质钢锭来自秘法会，灌注合金来自枢机会"
+  "source": "docs/ch4.md 第 3 节，远征会。源质钢锭来自秘法会，灌注合金来自枢机会；2.0：加四阶猎证，不消耗",
+  "keep": [
+   "everlit:hunt_license_ch4"
+  ]
  },
  {
   "id": "kindling_harvest_t4",
@@ -1379,9 +1386,9 @@
   ],
   "key": {
    "S": "#forge:plates/stainless_steel",
-   "K": "everlit:kindling_artisan_t4"
+   "K": "#everlit:kindling_t4"
   },
-  "source": "docs/ch4.md 第 6 节"
+  "source": "docs/ch4.md 第 6 节；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "beacon_brazier_t4",
@@ -1395,10 +1402,10 @@
   ],
   "key": {
    "S": "#forge:ingots/stainless_steel",
-   "K": "everlit:kindling_artisan_t4",
+   "K": "#everlit:kindling_t4",
    "B": "everlit:beacon_brazier_t3"
   },
-  "source": "docs/ch4.md 第 6 节"
+  "source": "docs/ch4.md 第 6 节；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "beacon_coil_t4",
@@ -1412,9 +1419,9 @@
   ],
   "key": {
    "W": "gtceu:kanthal_single_wire",
-   "K": "everlit:kindling_nexus_t4"
+   "K": "#everlit:kindling_t4"
   },
-  "source": "docs/ch4.md 第 6 节"
+  "source": "docs/ch4.md 第 6 节；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "beacon_lens_t4",
@@ -1424,9 +1431,9 @@
   "ingredients": [
    "4x ae2:quartz_vibrant_glass",
    "undergarden:regalium_crystal",
-   "everlit:kindling_arcane_t4"
+   "#everlit:kindling_t4"
   ],
-  "source": "docs/ch4.md 第 6 节"
+  "source": "docs/ch4.md 第 6 节；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "wick_l4",
@@ -1440,10 +1447,10 @@
   ],
   "key": {
    "R": "minecraft:echo_shard",
-   "K": "everlit:kindling_expedition_t4",
+   "K": "#everlit:kindling_t4",
    "W": "everlit:wick_l3"
   },
-  "source": "docs/ch4.md 第 6 节"
+  "source": "docs/ch4.md 第 6 节；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "tech_core_ch4",
@@ -1452,15 +1459,12 @@
   "count": 1,
   "ingredients": [
    "everlit:beacon_shard_ch4",
-   "everlit:kindling_artisan_t4",
-   "everlit:kindling_nexus_t4",
-   "everlit:kindling_arcane_t4",
-   "everlit:kindling_expedition_t4"
+   "3x #everlit:kindling_t4"
   ],
   "keep": [
    "everlit:beacon_shard_ch4"
   ],
-  "source": "docs/ch4.md 第 7 节；DECISIONS D-15"
+  "source": "docs/DESIGN.md 第 3 节（2.0 六选三）：碎片加任意三个四阶火种"
  },
  {
   "id": "home_hv_machine_hull",
@@ -1649,7 +1653,7 @@
      "item": "everlit:tech_core_ch3"
     },
     "K": {
-     "item": "everlit:kindling_arcane_t3"
+     "tag": "everlit:kindling_t3"
     },
     "I": {
      "tag": "forge:storage_blocks/iron"
@@ -1679,14 +1683,14 @@
   },
   "refs": [
    "everlit:tech_core_ch3",
-   "everlit:kindling_arcane_t3",
+   "#everlit:kindling_t3",
    "bloodmagic:infusedslate",
    "minecraft:furnace"
   ],
   "replaces": [
    "bloodmagic:arc"
   ],
-  "source": "docs/ch4.md 第 2 节；homing.csv。配方里的气血宝珠是 Blood Magic 自己的特殊原料，所以整条照它的写法写"
+  "source": "docs/ch4.md 第 2 节；homing.csv。配方里的气血宝珠是 Blood Magic 自己的特殊原料，所以整条照它的写法写；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "home_terra_plate",
@@ -1700,7 +1704,7 @@
   ],
   "key": {
    "X": "everlit:tech_core_ch3",
-   "K": "everlit:kindling_arcane_t3",
+   "K": "#everlit:kindling_t3",
    "L": "minecraft:lapis_block",
    "0": "botania:rune_water",
    "1": "botania:rune_fire",
@@ -1712,7 +1716,7 @@
   "replaces": [
    "botania:terra_plate"
   ],
-  "source": "docs/ch4.md 第 2 节；homing.csv。上面一排青金石块，两边换成工艺核心和符文火种"
+  "source": "docs/ch4.md 第 2 节；homing.csv。上面一排青金石块，两边换成工艺核心和符文火种；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "kindling_artisan_t5",
@@ -1816,9 +1820,13 @@
    "minecraft:shulker_shell",
    "minecraft:phantom_membrane",
    "botania:terrasteel_ingot",
-   "mekanism:alloy_reinforced"
+   "mekanism:alloy_reinforced",
+   "everlit:hunt_license_ch5"
   ],
-  "source": "docs/ch5.md 第 3 节，远征会。泰拉钢锭来自秘法会，强化合金来自枢机会"
+  "source": "docs/ch5.md 第 3 节，远征会。泰拉钢锭来自秘法会，强化合金来自枢机会；2.0：加五阶猎证，不消耗",
+  "keep": [
+   "everlit:hunt_license_ch5"
+  ]
  },
  {
   "id": "beacon_brazier_t5",
@@ -1832,10 +1840,10 @@
   ],
   "key": {
    "S": "#forge:ingots/tungsten_steel",
-   "K": "everlit:kindling_artisan_t5",
+   "K": "#everlit:kindling_t5",
    "B": "everlit:beacon_brazier_t4"
   },
-  "source": "docs/ch5.md 第 6 节"
+  "source": "docs/ch5.md 第 6 节；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "beacon_coil_t5",
@@ -1849,9 +1857,9 @@
   ],
   "key": {
    "W": "gtceu:nichrome_single_wire",
-   "K": "everlit:kindling_nexus_t5"
+   "K": "#everlit:kindling_t5"
   },
-  "source": "docs/ch5.md 第 6 节"
+  "source": "docs/ch5.md 第 6 节；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "beacon_lens_t5",
@@ -1861,9 +1869,9 @@
   "ingredients": [
    "4x ae2:quartz_vibrant_glass",
    "minecraft:ender_eye",
-   "everlit:kindling_arcane_t5"
+   "#everlit:kindling_t5"
   ],
-  "source": "docs/ch5.md 第 6 节"
+  "source": "docs/ch5.md 第 6 节；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "wick_l5",
@@ -1877,10 +1885,10 @@
   ],
   "key": {
    "R": "minecraft:end_rod",
-   "K": "everlit:kindling_expedition_t5",
+   "K": "#everlit:kindling_t5",
    "W": "everlit:wick_l4"
   },
-  "source": "docs/ch5.md 第 6 节"
+  "source": "docs/ch5.md 第 6 节；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "tech_core_ch5",
@@ -1889,15 +1897,12 @@
   "count": 1,
   "ingredients": [
    "everlit:beacon_shard_ch5",
-   "everlit:kindling_artisan_t5",
-   "everlit:kindling_nexus_t5",
-   "everlit:kindling_arcane_t5",
-   "everlit:kindling_expedition_t5"
+   "3x #everlit:kindling_t5"
   ],
   "keep": [
    "everlit:beacon_shard_ch5"
   ],
-  "source": "docs/ch5.md 第 7 节；DECISIONS D-15"
+  "source": "docs/DESIGN.md 第 3 节（2.0 六选三）：碎片加任意三个五阶火种"
  },
  {
   "id": "home5_iv_machine_hull",
@@ -1996,7 +2001,7 @@
   ],
   "key": {
    "X": "everlit:tech_core_ch4",
-   "K": "everlit:kindling_arcane_t4",
+   "K": "#everlit:kindling_t4",
    "D": "botania:pixie_dust",
    "E": "#botania:elementium_ingots",
    "P": "botania:mana_pylon"
@@ -2004,7 +2009,7 @@
   "replaces": [
    "botania:gaia_pylon"
   ],
-  "source": "docs/ch5.md 第 2 节；homing.csv。上面一排两边加上工艺核心和符文火种"
+  "source": "docs/ch5.md 第 2 节；homing.csv。上面一排两边加上工艺核心和符文火种；2.0：火种改为任意行会的同阶火种"
  },
  {
   "id": "home5_ensouled_chassis",
@@ -2047,5 +2052,102 @@
    "createdeco:cracked_red_bricks_from_bricks_smelting"
   ],
   "source": "issue #27。Create Deco 和 Twigs 都用熔炉把砖块烧成裂纹砖，原料相同，熔炉里只有 Twigs 那条生效。Create Deco 的那种改成切石机切"
+ },
+ {
+  "id": "hunt_license_ch1",
+  "type": "shapeless",
+  "output": "everlit:hunt_license_ch1",
+  "count": 1,
+  "ingredients": [
+   "everlit:mark_wroughtnaut",
+   "everlit:mark_umvuthi",
+   "minecraft:paper"
+  ],
+  "source": "docs/DESIGN.md 第 4.1 节（2.0）：本章每个首领的印记各一个加一张纸"
+ },
+ {
+  "id": "hunt_license_ch2",
+  "type": "shapeless",
+  "output": "everlit:hunt_license_ch2",
+  "count": 1,
+  "ingredients": [
+   "everlit:mark_wither",
+   "everlit:mark_elder_guardian",
+   "everlit:mark_frostmaw",
+   "everlit:mark_monstrosity",
+   "minecraft:paper"
+  ],
+  "source": "docs/DESIGN.md 第 4.1 节（2.0）：本章每个首领的印记各一个加一张纸"
+ },
+ {
+  "id": "hunt_license_ch3",
+  "type": "shapeless",
+  "output": "everlit:hunt_license_ch3",
+  "count": 1,
+  "ingredients": [
+   "everlit:mark_naga",
+   "everlit:mark_lich",
+   "everlit:mark_slider",
+   "everlit:mark_valkyrie_queen",
+   "minecraft:paper"
+  ],
+  "source": "docs/DESIGN.md 第 4.1 节（2.0）：本章每个首领的印记各一个加一张纸"
+ },
+ {
+  "id": "hunt_license_ch4",
+  "type": "shapeless",
+  "output": "everlit:hunt_license_ch4",
+  "count": 1,
+  "ingredients": [
+   "everlit:mark_warden",
+   "everlit:mark_forgotten_guardian",
+   "everlit:mark_stalker",
+   "everlit:mark_ignis",
+   "minecraft:paper"
+  ],
+  "source": "docs/DESIGN.md 第 4.1 节（2.0）：本章每个首领的印记各一个加一张纸"
+ },
+ {
+  "id": "hunt_license_ch5",
+  "type": "shapeless",
+  "output": "everlit:hunt_license_ch5",
+  "count": 1,
+  "ingredients": [
+   "everlit:mark_ender_guardian",
+   "everlit:mark_harbinger",
+   "everlit:mark_leviathan",
+   "minecraft:paper"
+  ],
+  "source": "docs/DESIGN.md 第 4.1 节（2.0）：本章每个首领的印记各一个加一张纸"
+ },
+ {
+  "id": "kindling_harvest_t5",
+  "type": "shapeless",
+  "output": "everlit:kindling_harvest_t5",
+  "count": 16,
+  "ingredients": [
+   "farmersdelight:honey_glazed_ham_block",
+   "farmersdelight:shepherds_pie_block",
+   "farmersdelight:roast_chicken_block",
+   "farmersdelight:stuffed_pumpkin_block",
+   "2x minecraft:popped_chorus_fruit"
+  ],
+  "source": "docs/ch5.md 第 5 节（2.0），丰饶会：四种宴席加爆裂紫颂果"
+ },
+ {
+  "id": "kindling_builder_t5",
+  "type": "shapeless",
+  "output": "everlit:kindling_builder_t5",
+  "count": 16,
+  "ingredients": [
+   "3x minecraft:purpur_block",
+   "3x minecraft:end_stone_bricks",
+   "2x minecraft:end_rod",
+   "everlit:permit_t5"
+  ],
+  "keep": [
+   "everlit:permit_t5"
+  ],
+  "source": "docs/ch5.md 第 5 节（2.0），营造会"
  }
 ]

@@ -86,7 +86,10 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["2EA597F3E28FFA51"]
+			dependencies: [
+				"2EA597F3E28FFA51"
+				"60655892F156451B"
+			]
 			description: ["{everlit.quest.expedition_kindling.text0}"]
 			id: "2BF7C21C8F620F86"
 			rewards: [
@@ -266,7 +269,10 @@
 			y: 4.0d
 		}
 		{
-			dependencies: ["1E3801E7967F8460"]
+			dependencies: [
+				"1E3801E7967F8460"
+				"645845D936A32BAD"
+			]
 			description: ["{everlit.quest.expedition2_kindling.text0}"]
 			id: "56BC97677A2FE938"
 			rewards: [
@@ -483,7 +489,10 @@
 			y: 8.0d
 		}
 		{
-			dependencies: ["141E34D0EEECE0EE"]
+			dependencies: [
+				"141E34D0EEECE0EE"
+				"6D77FF566A4D13F2"
+			]
 			description: ["{everlit.quest.expedition3_kindling.text0}"]
 			id: "1B1118834ABDADD5"
 			rewards: [
@@ -696,7 +705,10 @@
 			y: 12.0d
 		}
 		{
-			dependencies: ["136C0BB5A6DA5850"]
+			dependencies: [
+				"136C0BB5A6DA5850"
+				"6F41B7FFE33E1A82"
+			]
 			description: ["{everlit.quest.expedition4_kindling.text0}"]
 			id: "2B906F910FF333FA"
 			rewards: [
@@ -857,7 +869,10 @@
 			y: 18.0d
 		}
 		{
-			dependencies: ["071E82104489CA57"]
+			dependencies: [
+				"071E82104489CA57"
+				"774A2631A209EBC3"
+			]
 			description: ["{everlit.quest.expedition5_kindling.text0}"]
 			id: "025DE078D1D0CD14"
 			tasks: [
@@ -931,6 +946,128 @@
 			title: "{everlit.quest.expedition5_leviathan.title}"
 			x: 10.0d
 			y: 18.0d
+		}
+		{
+			dependencies: [
+				"367A64EA64946981"
+				"6D6DE0366FC0A2A5"
+			]
+			description: [
+				"{everlit.quest.expedition_license.text0}"
+				""
+				"{everlit.quest.expedition_license.text2}"
+			]
+			icon: "everlit:hunt_license_ch1"
+			id: "60655892F156451B"
+			tasks: [
+				{
+					id: "75728A58D8360B20"
+					item: "everlit:hunt_license_ch1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition_license.title}"
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"4B4A7AD8C9A2F2AD"
+				"0BE27DD063C4BEC7"
+				"1FFFEA7796BC4988"
+				"14869BA5AEBFDDAD"
+			]
+			description: [
+				"{everlit.quest.expedition2_license.text0}"
+				""
+				"{everlit.quest.expedition2_license.text2}"
+			]
+			icon: "everlit:hunt_license_ch2"
+			id: "645845D936A32BAD"
+			tasks: [
+				{
+					id: "27F1E5E1BEDF3449"
+					item: "everlit:hunt_license_ch2"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition2_license.title}"
+			x: 7.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"144F22375560D676"
+				"378FF3D0350D3BFA"
+				"244A58456647C9B8"
+				"6B3B859E871D9669"
+			]
+			description: [
+				"{everlit.quest.expedition3_license.text0}"
+				""
+				"{everlit.quest.expedition3_license.text2}"
+			]
+			icon: "everlit:hunt_license_ch3"
+			id: "6D77FF566A4D13F2"
+			tasks: [
+				{
+					id: "17275C31D98A427E"
+					item: "everlit:hunt_license_ch3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_license.title}"
+			x: 9.5d
+			y: 6.5d
+		}
+		{
+			dependencies: [
+				"791DB0BA964BE1FF"
+				"30C27578D6C72025"
+				"6CB868F89077849A"
+				"5F7BC704CF4096FF"
+			]
+			description: [
+				"{everlit.quest.expedition4_license.text0}"
+				""
+				"{everlit.quest.expedition4_license.text2}"
+			]
+			icon: "everlit:hunt_license_ch4"
+			id: "6F41B7FFE33E1A82"
+			tasks: [
+				{
+					id: "391116F4970BB968"
+					item: "everlit:hunt_license_ch4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition4_license.title}"
+			x: 9.5d
+			y: 10.5d
+		}
+		{
+			dependencies: [
+				"4A1DE4A265D7A680"
+				"707F67E66FED53E0"
+				"44B49B107E65DF63"
+			]
+			description: [
+				"{everlit.quest.expedition5_license.text0}"
+				""
+				"{everlit.quest.expedition5_license.text2}"
+			]
+			icon: "everlit:hunt_license_ch5"
+			id: "774A2631A209EBC3"
+			tasks: [
+				{
+					id: "740947205D92335E"
+					item: "everlit:hunt_license_ch5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_license.title}"
+			x: 4.0d
+			y: 16.5d
 		}
 	]
 	subtitle: ["{everlit.chapter.expedition.sub0}"]

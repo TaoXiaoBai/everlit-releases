@@ -237,6 +237,45 @@ def main(out_dir: Path) -> int:
             print("| 物品 | 能产出它的配方，以及缺的格子 |\n| --- | --- |")
             for t, reasons in details[n][:60]:
                 print(f"| `{t}` | {'；'.join(reasons)} |")
+    # 六选三（2.0）：不搭科技机器也要能点亮前两座灯塔。
+    # 去掉科技模组自己的机器配方（按配方类型的命名空间），工作台、熔炉、魔法和料理的配方照用，
+    # 看秘法、远征、丰饶、营造四家的火种、灯塔部件、工艺核心能不能做出来。
+    print("\n### 不搭科技机器能不能点亮第一、二座灯塔（2.0 六选三）\n")
+    tech_ns = {"gtceu", "create", "immersiveengineering", "pneumaticcraft", "thermal", "enderio", "ae2", "mekanism", "industrialforegoing", "tconstruct"}
+    no_tech = [(outs, ins) for _, rtype, outs, ins in recipes if str(rtype).split(":")[0] not in tech_ns]
+    no_tech += [(outs, ins) for _, _, outs, ins, ch in manual if ins]
+    beacon_parts = {1: ["beacon_casing_t1", "beacon_lens_t1", "beacon_core", "wick_l1"],
+                    2: ["beacon_brazier_t2", "beacon_coil_t2", "beacon_lens_t2", "wick_l2"]}
+    print("| 章 | 要的 | 做不出来的 |\n| --- | --- | --- |")
+    no_tech_report = {}
+    for n in (1, 2):
+        have = {t for t in natural if gate_of(t) <= n}
+        for _, _, outs, ins, ch in manual:
+            if ch <= n and not ins:
+                have.update(outs)
+        if n == 2:
+            have.add("i:everlit:beacon_shard_ch1")
+        have.add(f"i:everlit:beacon_shard_ch{n}")
+        pending = [(o, i) for o, i in no_tech]
+        changed = True
+        while changed:
+            changed = False
+            rest = []
+            for outs, ins in pending:
+                if all(any((a in have) if not a.startswith("#") else any(m in have for m in tag_members.get(a, [])) for a in alts) for alts in ins):
+                    new_items = [o for o in outs if o not in have]
+                    if new_items:
+                        have.update(new_items)
+                        changed = True
+                else:
+                    rest.append((outs, ins))
+            pending = rest
+        want = ["i:everlit:" + x for x in beacon_parts[n]] + [f"i:everlit:tech_core_ch{n}"]
+        want += [f"i:everlit:kindling_{g}_t{n}" for g in ("arcane", "expedition", "harvest", "builder")]
+        bad = [w for w in want if w not in have]
+        no_tech_report[n] = bad
+        print(f"| {n} | {len(want)} | {'、'.join('`' + b[2:] + '`' for b in bad) if bad else '没有'} |")
+    report["no_tech"] = no_tech_report
     # 点名的几样开局物品：服务器加载完以后，游戏里到底有哪些做法
     # 从配方查询里藏起来的物品（tags.csv 的 c:hidden_from_recipe_viewers）：确认它们确实没有任何配方能做出来
     hidden = []

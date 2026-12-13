@@ -7,7 +7,8 @@
   book      {title, icon}
   groups    [{key, title}]
   chapters  [{key, file, title, icon, group, subtitle[], quests[]}]
-  quest     {key, title, pos[x, y], deps[], text[], tasks[], rewards[], icon, optional, repeatable, shape, size}
+  quest     {key, title, pos[x, y], deps[], min_deps, text[], tasks[], rewards[], icon, optional, repeatable, shape, size}
+            min_deps：前置里完成任意这么多个就能开始（不写就是全部）
   task      {check: true}                         读完手动勾选
             {have: 物品或#标签, count, name}       背包里有就算，不拿走
             {submit: 物品, count}                  上交，会被收走
@@ -175,6 +176,9 @@ def _quest(quest: dict) -> dict:
         out["description"] = [_t(f"everlit.quest.{key}.text{i}", line) for i, line in enumerate(quest["text"])]
     if quest.get("deps"):
         out["dependencies"] = [object_id("quest", d) for d in quest["deps"]]
+    if quest.get("min_deps"):
+        # 前置里完成任意这么多个就行（六选三的点灯）
+        out["min_required_dependencies"] = int(quest["min_deps"])
     if quest.get("rewards"):
         out["rewards"] = [_reward(key, i, r) for i, r in enumerate(quest["rewards"])]
     if quest.get("icon"):
@@ -356,6 +360,9 @@ def validate(sheet: dict, known_items: set, have_snapshot: bool, own_tags: set, 
             spots[key] = pos
             if not quest.get("icon") and not any(("have" in t or "submit" in t) for t in quest.get("tasks", [])):
                 out.append(("FAIL", "Q-02", f"任务 {key} 没有物品条件，需要自己指定 icon"))
+            if quest.get("min_deps") is not None:
+                if not isinstance(quest["min_deps"], int) or not 1 <= quest["min_deps"] < len(quest.get("deps", [])):
+                    out.append(("FAIL", "Q-02", f"任务 {key} 的 min_deps 要是 1 到前置数减一之间的整数"))
             for task in quest.get("tasks", []):
                 if not (task.get("check") or "have" in task or "submit" in task or "advancement" in task):
                     out.append(("FAIL", "Q-02", f"任务 {key} 有不认识的完成条件：{task}"))

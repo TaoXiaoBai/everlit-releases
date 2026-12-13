@@ -152,16 +152,16 @@
      "text": [
       "灯塔烧的是火种。火种不是挖出来的，是六个行会各自的手艺做出来的。",
       "",
-      "四个必修行会，每一章都要用到，缺一个塔就建不起来：",
       "工匠会：动力机械，出锅炉火种。",
       "枢机会：蒸汽和电，出电弧火种。",
       "秘法会：花与魔力，出符文火种。",
       "远征会：狩猎和首领，出狩猎火种。",
-      "",
-      "两个生活行会，想做才做：",
       "丰饶会：料理，出灶台火种。",
       "营造会：建材，出窑炉火种。",
-      "生活火种不卡主线。把它们放进灯塔的燃料箱，灯塔会多给你一些好处。",
+      "",
+      "不用六家都做。点灯时，第一、二章交齐任意三家的火种就行，第三、四章四家，第五章五家。挑你喜欢的玩法起步，以后再慢慢学别的。",
+      "",
+      "灶台火种和窑炉火种还可以放进灯塔的燃料箱，换一些额外的好处。",
       "",
       "每个行会在左边有自己的一页，从第一章开始用得上。"
      ],
@@ -479,13 +479,13 @@
      "text": [
       "第一章的终点是一座点亮的一级灯塔。",
       "",
-      "一级灯塔占地三乘三，高五格，要用到四种必修火种。所以这一章要做四件事：",
-      "一、四个必修行会各入门一次，做出各自的第一批火种。",
-      "二、用火种做灯塔部件，把塔立起来，点上火。",
-      "三、每种火种再备足十六个，打倒两个首领，拿到它们的印记。",
-      "四、把这些交上来，完成点灯。点灯之后才能进下界。",
+      "一级灯塔占地三乘三，高五格。所以这一章要做四件事：",
+      "一、六个行会里挑至少三个入门，做出各自的第一批火种。",
+      "二、用火种做灯塔部件，把塔立起来，点上火。部件用哪个行会的火种都行。",
+      "三、挑三个行会，每家备足十六个火种。",
+      "四、去交差，完成点灯。点灯之后才能进下界。",
       "",
-      "四个行会没有先后，可以同时推进。每个行会的详细步骤在左边它自己那一页。"
+      "行会没有先后，可以同时推进。每个行会的详细步骤在左边它自己那一页。远征会要打两个首领，不选远征会可以不打。"
      ],
      "tasks": [
       {
@@ -616,7 +616,8 @@
        "have": "everlit:mark_wroughtnaut",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch1_hunt_umvuthi",
@@ -642,7 +643,8 @@
        "have": "everlit:mark_umvuthi",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch1_artisan_door",
@@ -664,7 +666,8 @@
        "have": "create:basin",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch1_artisan_first",
@@ -691,7 +694,8 @@
       {
        "xp_levels": 3
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch1_artisan_stock",
@@ -713,7 +717,8 @@
        "have": "everlit:kindling_artisan_t1",
        "count": 16
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch1_casing",
@@ -723,13 +728,14 @@
       -3.5
      ],
      "deps": [
-      "ch1_blueprint",
-      "ch1_artisan_first"
+      "ch1_blueprint"
      ],
      "text": [
-      "工作台：八块石砖围一圈，中间放一个锅炉火种，一次出八块外壳。",
+      "工作台：八块石砖围一圈，中间放一个火种，一次出八块外壳。",
       "",
-      "一共要三十三块，也就是做五次，用掉五个锅炉火种、四十块石砖。"
+      "一共要三十三块，也就是做五次，用掉五个火种、四十块石砖。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
      ],
      "tasks": [
       {
@@ -758,7 +764,8 @@
        "have": "gtceu:lp_steam_solid_boiler",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch1_nexus_first",
@@ -785,7 +792,8 @@
       {
        "xp_levels": 3
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch1_nexus_stock",
@@ -807,7 +815,8 @@
        "have": "everlit:kindling_nexus_t1",
        "count": 16
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch1_core",
@@ -817,13 +826,14 @@
       -0.5
      ],
      "deps": [
-      "ch1_blueprint",
-      "ch1_nexus_first"
+      "ch1_blueprint"
      ],
      "text": [
-      "工作台：中间放铁块，上下左右四个电弧火种，四个角四块石砖。",
+      "工作台：中间放铁块，上下左右四个火种，四个角四块石砖。",
       "",
-      "核心座是整座塔的开关，点火、查结构都对着它右键。"
+      "核心座是整座塔的开关，点火、查结构都对着它右键。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
      ],
      "tasks": [
       {
@@ -852,7 +862,8 @@
        "have": "botania:mana_pool",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch1_arcane_first",
@@ -879,7 +890,8 @@
       {
        "xp_levels": 3
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch1_arcane_stock",
@@ -901,7 +913,8 @@
        "have": "everlit:kindling_arcane_t1",
        "count": 16
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch1_lens",
@@ -911,13 +924,14 @@
       2.5
      ],
      "deps": [
-      "ch1_blueprint",
-      "ch1_arcane_first"
+      "ch1_blueprint"
      ],
      "text": [
-      "工作台：四块玻璃加一个符文火种，随便怎么摆，一次出两块透镜。",
+      "工作台：四块玻璃加一个火种，随便怎么摆，一次出两块透镜。",
       "",
-      "一共要八块，也就是做四次，用掉四个符文火种、十六块玻璃。"
+      "一共要八块，也就是做四次，用掉四个火种、十六块玻璃。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
      ],
      "tasks": [
       {
@@ -946,7 +960,8 @@
        "have": "minecraft:iron_sword",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch1_expedition_first",
@@ -973,7 +988,8 @@
       {
        "xp_levels": 3
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch1_expedition_stock",
@@ -995,7 +1011,8 @@
        "have": "everlit:kindling_expedition_t1",
        "count": 16
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch1_wick",
@@ -1005,13 +1022,14 @@
       5.5
      ],
      "deps": [
-      "ch1_blueprint",
-      "ch1_expedition_first"
+      "ch1_blueprint"
      ],
      "text": [
-      "工作台：中间放木炭，上下左右四个狩猎火种，四个角四根线。",
+      "工作台：中间放木炭，上下左右四个火种，四个角四根线。",
       "",
-      "灯芯用来点火，点完还在手里，不会被用掉。"
+      "灯芯用来点火，点完还在手里，不会被用掉。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
      ],
      "tasks": [
       {
@@ -1088,54 +1106,25 @@
      "key": "ch1_light",
      "title": "点灯",
      "pos": [
-      10.5,
+      12.5,
       0
      ],
      "deps": [
-      "ch1_ignite",
-      "ch1_artisan_stock",
-      "ch1_nexus_stock",
-      "ch1_arcane_stock",
-      "ch1_expedition_stock",
-      "ch1_hunt_wroughtnaut",
-      "ch1_hunt_umvuthi"
+      "ch1_tribute_artisan",
+      "ch1_tribute_nexus",
+      "ch1_tribute_arcane",
+      "ch1_tribute_expedition",
+      "ch1_tribute_harvest",
+      "ch1_tribute_builder"
      ],
      "text": [
-      "塔亮了，但还不算数。点灯人要向行会交差：",
+      "向行会交差：六个行会里任选三家，各交十六个一阶火种，就是左边那一列“交差”。",
       "",
-      "四种必修火种，每种十六个。",
-      "两个首领的猎获印记，每种一个。",
-      "一座点亮的一级灯塔。",
-      "",
-      "火种和印记要上交，点一下对应的条目就会被收走。",
+      "再加一座点亮的一级灯塔。",
       "",
       "交齐以后你会拿到第一章的灯塔碎片，并且可以进入下界。"
      ],
      "tasks": [
-      {
-       "submit": "everlit:kindling_artisan_t1",
-       "count": 16
-      },
-      {
-       "submit": "everlit:kindling_nexus_t1",
-       "count": 16
-      },
-      {
-       "submit": "everlit:kindling_arcane_t1",
-       "count": 16
-      },
-      {
-       "submit": "everlit:kindling_expedition_t1",
-       "count": 16
-      },
-      {
-       "submit": "everlit:mark_wroughtnaut",
-       "count": 1
-      },
-      {
-       "submit": "everlit:mark_umvuthi",
-       "count": 1
-      },
       {
        "advancement": "everlit:beacon/lit_l1",
        "name": "点亮一座一级灯塔"
@@ -1156,13 +1145,14 @@
      ],
      "icon": "everlit:beacon_shard_ch1",
      "shape": "hexagon",
-     "size": 2.0
+     "size": 2.0,
+     "min_deps": 3
     },
     {
      "key": "ch1_shard",
      "title": "碎片",
      "pos": [
-      12.5,
+      14.5,
       0
      ],
      "deps": [
@@ -1184,7 +1174,7 @@
      "key": "ch1_shard_reissue",
      "title": "补领碎片",
      "pos": [
-      12.5,
+      14.5,
       1.5
      ],
      "deps": [
@@ -1212,7 +1202,7 @@
      "key": "ch1_nether_prep",
      "title": "下界准备",
      "pos": [
-      12.5,
+      14.5,
       -1.5
      ],
      "deps": [
@@ -1238,14 +1228,14 @@
      "key": "ch1_tech_core",
      "title": "工艺核心",
      "pos": [
-      14.5,
+      16.5,
       0
      ],
      "deps": [
       "ch1_shard"
      ],
      "text": [
-      "工作台：灯塔碎片加四种必修火种各一个，随便怎么摆，出一个第一章工艺核心。碎片会留下。",
+      "工作台：第一章灯塔碎片加任意三个一阶火种（哪个行会的都行，也可以是同一种），随便怎么摆，出一个第一章工艺核心。碎片会留下。",
       "",
       "工艺核心是下一章机器里的关键零件。每多造一台那样的机器，就要再做一个。",
       "",
@@ -1267,7 +1257,7 @@
      "key": "ch1_done",
      "title": "第一章完",
      "pos": [
-      16.5,
+      18.5,
       0
      ],
      "deps": [
@@ -1289,6 +1279,144 @@
      "icon": "minecraft:netherrack",
      "shape": "hexagon",
      "size": 1.5
+    },
+    {
+     "key": "ch1_tribute_artisan",
+     "title": "交差：工匠会",
+     "pos": [
+      10.5,
+      -3.75
+     ],
+     "deps": [
+      "ch1_ignite"
+     ],
+     "text": [
+      "上交十六个一阶锅炉火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_artisan_t1",
+       "count": 16
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch1_tribute_nexus",
+     "title": "交差：枢机会",
+     "pos": [
+      10.5,
+      -2.25
+     ],
+     "deps": [
+      "ch1_ignite"
+     ],
+     "text": [
+      "上交十六个一阶电弧火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_nexus_t1",
+       "count": 16
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch1_tribute_arcane",
+     "title": "交差：秘法会",
+     "pos": [
+      10.5,
+      -0.75
+     ],
+     "deps": [
+      "ch1_ignite"
+     ],
+     "text": [
+      "上交十六个一阶符文火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_arcane_t1",
+       "count": 16
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch1_tribute_expedition",
+     "title": "交差：远征会",
+     "pos": [
+      10.5,
+      0.75
+     ],
+     "deps": [
+      "ch1_ignite"
+     ],
+     "text": [
+      "上交十六个一阶狩猎火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_expedition_t1",
+       "count": 16
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch1_tribute_harvest",
+     "title": "交差：丰饶会",
+     "pos": [
+      10.5,
+      2.25
+     ],
+     "deps": [
+      "ch1_ignite"
+     ],
+     "text": [
+      "上交十六个一阶灶台火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_harvest_t1",
+       "count": 16
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch1_tribute_builder",
+     "title": "交差：营造会",
+     "pos": [
+      10.5,
+      3.75
+     ],
+     "deps": [
+      "ch1_ignite"
+     ],
+     "text": [
+      "上交十六个一阶窑炉火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_builder_t1",
+       "count": 16
+      }
+     ],
+     "optional": true
     }
    ]
   },
@@ -4525,10 +4653,11 @@
       0
      ],
      "deps": [
-      "expedition_drops"
+      "expedition_drops",
+      "expedition_license"
      ],
      "text": [
-      "工作台：骨头两根、腐肉两块、蜘蛛眼一个、火药一份，随便怎么摆，出四个一阶狩猎火种。"
+      "工作台：骨头两根、腐肉两块、蜘蛛眼一个、火药一份，随便怎么摆，出四个一阶狩猎火种，再放上一阶猎证（不消耗）。"
      ],
      "tasks": [
       {
@@ -4723,10 +4852,11 @@
       4
      ],
      "deps": [
-      "expedition2_rune"
+      "expedition2_rune",
+      "expedition2_license"
      ],
      "text": [
-      "工作台：烈焰粉两份、岩浆膏两个、骨头两根、火之符文一个，随便怎么摆，出四个二阶狩猎火种。"
+      "工作台：烈焰粉两份、岩浆膏两个、骨头两根、火之符文一个，随便怎么摆，出四个二阶狩猎火种，再放上二阶猎证（不消耗）。"
      ],
      "tasks": [
       {
@@ -4964,10 +5094,11 @@
       8
      ],
      "deps": [
-      "expedition3_ironwood"
+      "expedition3_ironwood",
+      "expedition3_license"
      ],
      "text": [
-      "工作台：史维特球两个、渡鸦羽毛两根、箭毒花瓣一片、火炬浆果一颗、Blank Slate 一块、逻辑处理器一个，随便怎么摆，出四个三阶狩猎火种。"
+      "工作台：史维特球两个、渡鸦羽毛两根、箭毒花瓣一片、火炬浆果一颗、Blank Slate 一块、逻辑处理器一个，随便怎么摆，出四个三阶狩猎火种，再放上三阶猎证（不消耗）。"
      ],
      "tasks": [
       {
@@ -5203,10 +5334,11 @@
       12
      ],
      "deps": [
-      "expedition4_cloggrum"
+      "expedition4_cloggrum",
+      "expedition4_license"
      ],
      "text": [
-      "工作台：御腐破片两片、幽匿骨头两根、粗野兽牙一颗、灵魂粉尘一份、源质钢锭一个、灌注合金一个，随便怎么摆，出四个四阶狩猎火种。"
+      "工作台：御腐破片两片、幽匿骨头两根、粗野兽牙一颗、灵魂粉尘一份、源质钢锭一个、灌注合金一个，随便怎么摆，出四个四阶狩猎火种，再放上四阶猎证（不消耗）。"
      ],
      "tasks": [
       {
@@ -5386,10 +5518,11 @@
       18
      ],
      "deps": [
-      "expedition5_prey"
+      "expedition5_prey",
+      "expedition5_license"
      ],
      "text": [
-      "工作台：两个末影珍珠、两个爆裂紫颂果、一个潜影壳、一个幻翼膜、一个泰拉钢锭、一个强化合金，随便怎么摆，出十六个五阶狩猎火种。"
+      "工作台：两个末影珍珠、两个爆裂紫颂果、一个潜影壳、一个幻翼膜、一个泰拉钢锭、一个强化合金，随便怎么摆，出十六个五阶狩猎火种，再放上五阶猎证（不消耗）。"
      ],
      "tasks": [
       {
@@ -5463,6 +5596,133 @@
       }
      ],
      "optional": true
+    },
+    {
+     "key": "expedition_license",
+     "title": "一阶猎证",
+     "pos": [
+      6,
+      -1.5
+     ],
+     "deps": [
+      "expedition_wroughtnaut",
+      "expedition_umvuthi"
+     ],
+     "text": [
+      "工作台：本章每个首领的猎获印记各一个，加一张纸，出一张一阶猎证。",
+      "",
+      "做一阶狩猎火种时要放上它，它不会被用掉。丢了就再打一轮首领：每个首领一次掉两个印记，多留一个就不怕。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:hunt_license_ch1",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:hunt_license_ch1"
+    },
+    {
+     "key": "expedition2_license",
+     "title": "二阶猎证",
+     "pos": [
+      7.5,
+      2.5
+     ],
+     "deps": [
+      "expedition2_wither",
+      "expedition2_elder_guardian",
+      "expedition2_frostmaw",
+      "expedition2_monstrosity"
+     ],
+     "text": [
+      "工作台：本章每个首领的猎获印记各一个，加一张纸，出一张二阶猎证。",
+      "",
+      "做二阶狩猎火种时要放上它，它不会被用掉。丢了就再打一轮首领：每个首领一次掉两个印记，多留一个就不怕。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:hunt_license_ch2",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:hunt_license_ch2"
+    },
+    {
+     "key": "expedition3_license",
+     "title": "三阶猎证",
+     "pos": [
+      9.5,
+      6.5
+     ],
+     "deps": [
+      "expedition3_naga",
+      "expedition3_lich",
+      "expedition3_slider",
+      "expedition3_valkyrie_queen"
+     ],
+     "text": [
+      "工作台：本章每个首领的猎获印记各一个，加一张纸，出一张三阶猎证。",
+      "",
+      "做三阶狩猎火种时要放上它，它不会被用掉。丢了就再打一轮首领：每个首领一次掉两个印记，多留一个就不怕。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:hunt_license_ch3",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:hunt_license_ch3"
+    },
+    {
+     "key": "expedition4_license",
+     "title": "四阶猎证",
+     "pos": [
+      9.5,
+      10.5
+     ],
+     "deps": [
+      "expedition4_warden",
+      "expedition4_forgotten_guardian",
+      "expedition4_stalker",
+      "expedition4_ignis"
+     ],
+     "text": [
+      "工作台：本章每个首领的猎获印记各一个，加一张纸，出一张四阶猎证。",
+      "",
+      "做四阶狩猎火种时要放上它，它不会被用掉。丢了就再打一轮首领：每个首领一次掉两个印记，多留一个就不怕。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:hunt_license_ch4",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:hunt_license_ch4"
+    },
+    {
+     "key": "expedition5_license",
+     "title": "五阶猎证",
+     "pos": [
+      4,
+      16.5
+     ],
+     "deps": [
+      "expedition5_ender_guardian",
+      "expedition5_harbinger",
+      "expedition5_leviathan"
+     ],
+     "text": [
+      "工作台：本章每个首领的猎获印记各一个，加一张纸，出一张五阶猎证。",
+      "",
+      "做五阶狩猎火种时要放上它，它不会被用掉。丢了就再打一轮首领：每个首领一次掉两个印记，多留一个就不怕。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:hunt_license_ch5",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:hunt_license_ch5"
     }
    ]
   },
@@ -5644,8 +5904,7 @@
       {
        "xp_levels": 3
       }
-     ],
-     "optional": true
+     ]
     },
     {
      "key": "harvest_fuel",
@@ -5805,8 +6064,7 @@
       {
        "xp_levels": 5
       }
-     ],
-     "optional": true
+     ]
     },
     {
      "key": "harvest3_intro",
@@ -5943,8 +6201,7 @@
       {
        "xp_levels": 8
       }
-     ],
-     "optional": true
+     ]
     },
     {
      "key": "harvest4_intro",
@@ -6081,8 +6338,35 @@
       {
        "xp_levels": 10
       }
+     ]
+    },
+    {
+     "key": "harvest5_kindling",
+     "title": "五阶灶台火种",
+     "pos": [
+      0,
+      22.75
      ],
-     "optional": true
+     "deps": [
+      "harvest4_kindling",
+      "ch5_start"
+     ],
+     "text": [
+      "工作台：蜂蜜烤火腿、牧羊人派、烤鸡、填馅南瓜四种宴席各一整份，加两个爆裂紫颂果，随便怎么摆，出十六个五阶灶台火种。",
+      "",
+      "宴席是放在地上一份份切着吃的那种，合成时要整块的。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t5",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 15
+      }
+     ]
     }
    ]
   },
@@ -6219,8 +6503,7 @@
       {
        "xp_levels": 3
       }
-     ],
-     "optional": true
+     ]
     },
     {
      "key": "builder_fuel",
@@ -6339,8 +6622,7 @@
       {
        "xp_levels": 5
       }
-     ],
-     "optional": true
+     ]
     },
     {
      "key": "builder3_permit",
@@ -6437,8 +6719,7 @@
       {
        "xp_levels": 8
       }
-     ],
-     "optional": true
+     ]
     },
     {
      "key": "builder4_permit",
@@ -6535,8 +6816,100 @@
       {
        "xp_levels": 10
       }
+     ]
+    },
+    {
+     "key": "builder5_permit",
+     "title": "五阶营造许可证",
+     "pos": [
+      0,
+      16
      ],
-     "optional": true
+     "deps": [
+      "ch5_start",
+      "builder4_permit"
+     ],
+     "text": [
+      "这一次要证明你用得上末地的建材：紫珀块十六块、末地石砖十六块、末地烛八根。",
+      "",
+      "完成以后领一张五阶营造许可证，合成时不会被用掉。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:purpur_block",
+       "count": 16
+      },
+      {
+       "have": "minecraft:end_stone_bricks",
+       "count": 16
+      },
+      {
+       "have": "minecraft:end_rod",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:permit_t5",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:permit_t5",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "builder5_permit_reissue",
+     "title": "补领五阶许可证",
+     "pos": [
+      0,
+      17.5
+     ],
+     "deps": [
+      "builder5_permit"
+     ],
+     "text": [
+      "许可证弄丢了，在这里再领一张。可以反复领。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:permit_t5",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:permit_t5",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "builder5_kindling",
+     "title": "五阶窑炉火种",
+     "pos": [
+      2,
+      16
+     ],
+     "deps": [
+      "builder5_permit"
+     ],
+     "text": [
+      "工作台：紫珀块三块、末地石砖三块、末地烛两根，再放上五阶许可证，随便怎么摆，出十六个五阶窑炉火种。许可证会留下。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t5",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 15
+      }
+     ]
     }
    ]
   },
@@ -6565,11 +6938,11 @@
       "",
       "和第一章相比，有三件事不一样：",
       "",
-      "一、新机器要用工艺核心。这一章每个模组都有一两种“锚点件”：机器外壳、机壳、工程块、祭坛这类东西。它们的配方里多了一个第一章工艺核心。每造一台新机器，就要多一个核心，也就是四种一阶火种各一个。所以第一章的产线还得接着转。",
+      "一、新机器要用工艺核心。这一章每个模组都有一两种“锚点件”：机器外壳、机壳、工程块、祭坛这类东西。它们的配方里多了一个第一章工艺核心。每造一台新机器，就要多一个核心，也就是三个一阶火种。所以第一章的产线还得接着转。",
       "",
-      "二、四条产线互相供料。工匠会的电子管给枢机会，枢机会的真空管给秘法会，秘法会的火之符文给远征会，远征会的烈焰粉给工匠会。缺一环，四条线都停。",
+      "二、产线之间互相用料。工匠会的电子管给枢机会，枢机会的真空管给秘法会，秘法会的火之符文给远征会，远征会的烈焰粉给工匠会。这些都是模组里现成的东西：没选那一家，就照那个模组的做法自己做一点。",
       "",
-      "三、要去下界，要打四个首领。",
+      "三、要去下界。远征会这一章有四个首领。",
       "",
       "四个行会的详细步骤还是在左边各自那一页，接在第一章的内容下面。"
      ],
@@ -6595,7 +6968,7 @@
      "text": [
       "先做四个第一章工艺核心备着。",
       "",
-      "做法和第一章结尾一样：灯塔碎片加四种一阶火种各一个，碎片不消耗。"
+      "做法：第一章灯塔碎片加任意三个一阶火种，碎片不消耗。所以你选的那几条产线还得接着转。"
      ],
      "tasks": [
       {
@@ -6705,7 +7078,8 @@
        "have": "everlit:mark_wither",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch2_hunt_elder_guardian",
@@ -6731,7 +7105,8 @@
        "have": "everlit:mark_elder_guardian",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch2_hunt_frostmaw",
@@ -6755,7 +7130,8 @@
        "have": "everlit:mark_frostmaw",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch2_hunt_monstrosity",
@@ -6781,7 +7157,8 @@
        "have": "everlit:mark_monstrosity",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch2_artisan_door",
@@ -6803,7 +7180,8 @@
        "have": "create:blaze_burner",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch2_artisan_first",
@@ -6828,7 +7206,8 @@
       {
        "xp_levels": 5
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch2_artisan_stock",
@@ -6850,7 +7229,8 @@
        "have": "everlit:kindling_artisan_t2",
        "count": 32
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch2_brazier",
@@ -6860,13 +7240,14 @@
       -3.5
      ],
      "deps": [
-      "ch2_blueprint",
-      "ch2_artisan_first"
+      "ch2_blueprint"
      ],
      "text": [
-      "工作台：中间放原来的火盆，上下左右四个二阶锅炉火种，四个角四块黄铜板。",
+      "工作台：中间放原来的火盆，上下左右四个二阶火种，四个角四块黄铜板。",
       "",
-      "原来的火盆会被用掉。"
+      "原来的火盆会被用掉。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
      ],
      "tasks": [
       {
@@ -6895,7 +7276,8 @@
        "have": "gtceu:lv_machine_hull",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch2_nexus_first",
@@ -6920,7 +7302,8 @@
       {
        "xp_levels": 5
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch2_nexus_stock",
@@ -6942,7 +7325,8 @@
        "have": "everlit:kindling_nexus_t2",
        "count": 32
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch2_coil",
@@ -6952,13 +7336,14 @@
       -0.5
      ],
      "deps": [
-      "ch2_blueprint",
-      "ch2_nexus_first"
+      "ch2_blueprint"
      ],
      "text": [
-      "工作台：八根 1x 铜导线围一圈，中间放一个二阶电弧火种，一次出两个线圈。",
+      "工作台：八根 1x 铜导线围一圈，中间放一个二阶火种，一次出两个线圈。",
       "",
-      "一共要八个，也就是做四次。"
+      "一共要八个，也就是做四次。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
      ],
      "tasks": [
       {
@@ -6987,7 +7372,8 @@
        "have": "botania:runic_altar",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch2_arcane_first",
@@ -7012,7 +7398,8 @@
       {
        "xp_levels": 5
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch2_arcane_stock",
@@ -7034,7 +7421,8 @@
        "have": "everlit:kindling_arcane_t2",
        "count": 32
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch2_lens",
@@ -7044,13 +7432,14 @@
       2.5
      ],
      "deps": [
-      "ch2_blueprint",
-      "ch2_arcane_first"
+      "ch2_blueprint"
      ],
      "text": [
-      "工作台：四块玻璃、一个下界石英、一个二阶符文火种，随便怎么摆，一次出两块。",
+      "工作台：四块玻璃、一个下界石英、一个二阶火种，随便怎么摆，一次出两块。",
       "",
-      "一共要八块，也就是做四次。"
+      "一共要八块，也就是做四次。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
      ],
      "tasks": [
       {
@@ -7079,7 +7468,8 @@
        "have": "minecraft:blaze_rod",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch2_expedition_first",
@@ -7104,7 +7494,8 @@
       {
        "xp_levels": 5
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch2_expedition_stock",
@@ -7126,7 +7517,8 @@
        "have": "everlit:kindling_expedition_t2",
        "count": 32
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch2_wick",
@@ -7136,13 +7528,14 @@
       5.5
      ],
      "deps": [
-      "ch2_blueprint",
-      "ch2_expedition_first"
+      "ch2_blueprint"
      ],
      "text": [
-      "工作台：中间放一级灯芯，上下左右四个二阶狩猎火种，四个角四根烈焰棒。",
+      "工作台：中间放一级灯芯，上下左右四个二阶火种，四个角四根烈焰棒。",
       "",
-      "一级灯芯会被用掉。二级灯芯同样是点完还在手里。"
+      "一级灯芯会被用掉。二级灯芯同样是点完还在手里。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
      ],
      "tasks": [
       {
@@ -7243,62 +7636,25 @@
      "key": "ch2_light",
      "title": "第二次点灯",
      "pos": [
-      10.5,
+      12.5,
       0
      ],
      "deps": [
-      "ch2_ignite",
-      "ch2_artisan_stock",
-      "ch2_nexus_stock",
-      "ch2_arcane_stock",
-      "ch2_expedition_stock",
-      "ch2_hunt_wither",
-      "ch2_hunt_elder_guardian",
-      "ch2_hunt_frostmaw",
-      "ch2_hunt_monstrosity"
+      "ch2_tribute_artisan",
+      "ch2_tribute_nexus",
+      "ch2_tribute_arcane",
+      "ch2_tribute_expedition",
+      "ch2_tribute_harvest",
+      "ch2_tribute_builder"
      ],
      "text": [
-      "向行会交差：",
+      "向行会交差：六个行会里任选三家，各交三十二个二阶火种，就是左边那一列“交差”。",
       "",
-      "四种二阶必修火种，每种三十二个。",
-      "四个首领的猎获印记，每种一个。",
-      "一座点亮的二级灯塔。",
+      "再加一座点亮的二级灯塔。",
       "",
       "交齐以后拿到第二章的灯塔碎片。"
      ],
      "tasks": [
-      {
-       "submit": "everlit:kindling_artisan_t2",
-       "count": 32
-      },
-      {
-       "submit": "everlit:kindling_nexus_t2",
-       "count": 32
-      },
-      {
-       "submit": "everlit:kindling_arcane_t2",
-       "count": 32
-      },
-      {
-       "submit": "everlit:kindling_expedition_t2",
-       "count": 32
-      },
-      {
-       "submit": "everlit:mark_wither",
-       "count": 1
-      },
-      {
-       "submit": "everlit:mark_elder_guardian",
-       "count": 1
-      },
-      {
-       "submit": "everlit:mark_frostmaw",
-       "count": 1
-      },
-      {
-       "submit": "everlit:mark_monstrosity",
-       "count": 1
-      },
       {
        "advancement": "everlit:beacon/lit_l2",
        "name": "点亮一座二级灯塔"
@@ -7319,13 +7675,14 @@
      ],
      "icon": "everlit:beacon_shard_ch2",
      "shape": "hexagon",
-     "size": 2.0
+     "size": 2.0,
+     "min_deps": 3
     },
     {
      "key": "ch2_shard",
      "title": "第二块碎片",
      "pos": [
-      12.5,
+      14.5,
       0
      ],
      "deps": [
@@ -7345,7 +7702,7 @@
      "key": "ch2_shard_reissue",
      "title": "补领碎片",
      "pos": [
-      12.5,
+      14.5,
       1.5
      ],
      "deps": [
@@ -7373,14 +7730,14 @@
      "key": "ch2_tech_core",
      "title": "第二章工艺核心",
      "pos": [
-      14.5,
+      16.5,
       0
      ],
      "deps": [
       "ch2_shard"
      ],
      "text": [
-      "工作台：第二章灯塔碎片加四种二阶必修火种各一个，随便怎么摆，出一个第二章工艺核心。碎片会留下。",
+      "工作台：第二章灯塔碎片加任意三个二阶火种（哪个行会的都行，也可以是同一种），随便怎么摆，出一个第二章工艺核心。碎片会留下。",
       "",
       "它是第三章锚点件的原料。"
      ],
@@ -7400,7 +7757,7 @@
      "key": "ch2_done",
      "title": "第二章完",
      "pos": [
-      16.5,
+      18.5,
       0
      ],
      "deps": [
@@ -7419,6 +7776,144 @@
      "icon": "minecraft:oak_sapling",
      "shape": "hexagon",
      "size": 1.5
+    },
+    {
+     "key": "ch2_tribute_artisan",
+     "title": "交差：工匠会",
+     "pos": [
+      10.5,
+      -3.75
+     ],
+     "deps": [
+      "ch2_ignite"
+     ],
+     "text": [
+      "上交三十二个二阶锅炉火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_artisan_t2",
+       "count": 32
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch2_tribute_nexus",
+     "title": "交差：枢机会",
+     "pos": [
+      10.5,
+      -2.25
+     ],
+     "deps": [
+      "ch2_ignite"
+     ],
+     "text": [
+      "上交三十二个二阶电弧火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_nexus_t2",
+       "count": 32
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch2_tribute_arcane",
+     "title": "交差：秘法会",
+     "pos": [
+      10.5,
+      -0.75
+     ],
+     "deps": [
+      "ch2_ignite"
+     ],
+     "text": [
+      "上交三十二个二阶符文火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_arcane_t2",
+       "count": 32
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch2_tribute_expedition",
+     "title": "交差：远征会",
+     "pos": [
+      10.5,
+      0.75
+     ],
+     "deps": [
+      "ch2_ignite"
+     ],
+     "text": [
+      "上交三十二个二阶狩猎火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_expedition_t2",
+       "count": 32
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch2_tribute_harvest",
+     "title": "交差：丰饶会",
+     "pos": [
+      10.5,
+      2.25
+     ],
+     "deps": [
+      "ch2_ignite"
+     ],
+     "text": [
+      "上交三十二个二阶灶台火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_harvest_t2",
+       "count": 32
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch2_tribute_builder",
+     "title": "交差：营造会",
+     "pos": [
+      10.5,
+      3.75
+     ],
+     "deps": [
+      "ch2_ignite"
+     ],
+     "text": [
+      "上交三十二个二阶窑炉火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_builder_t2",
+       "count": 32
+      }
+     ],
+     "optional": true
     }
    ]
   },
@@ -7451,7 +7946,7 @@
       "",
       "二、新机器要用第二章工艺核心。这一章的锚点件见“锚点件”那个任务。",
       "",
-      "三、每条产线要用两种别的行会的东西，不再是一种。工匠会出 Turbine Blade（涡轮扇叶），枢机会出逻辑处理器，秘法会出 Blank Slate（空白石板），远征会出铁木锭。每一家都要给另外两家供货。",
+      "三、每条产线要用两种别的行会的东西。工匠会出 Turbine Blade（涡轮扇叶），枢机会出逻辑处理器，秘法会出 Blank Slate（空白石板），远征会出铁木锭。没选的那几家，照模组的做法自己做。点灯要交齐任意四家。",
       "",
       "四、电压升到 MV。GregTech 这一步要先搭电力高炉炼铝。",
       "",
@@ -7479,7 +7974,7 @@
      "text": [
       "先做四个第二章工艺核心备着。",
       "",
-      "做法：第二章灯塔碎片加四种二阶火种各一个，碎片不消耗。所以第二章的四条产线还得接着转。"
+      "做法：第二章灯塔碎片加任意三个二阶火种，碎片不消耗。所以你选的那几条产线还得接着转。"
      ],
      "tasks": [
       {
@@ -7615,7 +8110,8 @@
        "have": "everlit:mark_naga",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch3_hunt_lich",
@@ -7641,7 +8137,8 @@
        "have": "everlit:mark_lich",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch3_hunt_slider",
@@ -7667,7 +8164,8 @@
        "have": "everlit:mark_slider",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch3_hunt_valkyrie_queen",
@@ -7693,7 +8191,8 @@
        "have": "everlit:mark_valkyrie_queen",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch3_artisan_door",
@@ -7715,7 +8214,8 @@
        "have": "pneumaticcraft:pressure_tube",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch3_artisan_first",
@@ -7740,7 +8240,8 @@
       {
        "xp_levels": 8
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch3_artisan_stock",
@@ -7762,7 +8263,8 @@
        "have": "everlit:kindling_artisan_t3",
        "count": 64
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch3_brazier",
@@ -7772,13 +8274,14 @@
       -3.5
      ],
      "deps": [
-      "ch3_blueprint",
-      "ch3_artisan_first"
+      "ch3_blueprint"
      ],
      "text": [
-      "工作台：中间放二档火盆，上下左右四个三阶锅炉火种，四个角四个 Compressed Iron Ingot（压缩铁锭）。",
+      "工作台：中间放二档火盆，上下左右四个三阶火种，四个角四个 Compressed Iron Ingot（压缩铁锭）。",
       "",
-      "二档火盆会被用掉。"
+      "二档火盆会被用掉。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
      ],
      "tasks": [
       {
@@ -7807,7 +8310,8 @@
        "have": "gtceu:mv_machine_hull",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch3_nexus_first",
@@ -7832,7 +8336,8 @@
       {
        "xp_levels": 8
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch3_nexus_stock",
@@ -7854,7 +8359,8 @@
        "have": "everlit:kindling_nexus_t3",
        "count": 64
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch3_coil",
@@ -7864,13 +8370,14 @@
       -0.5
      ],
      "deps": [
-      "ch3_blueprint",
-      "ch3_nexus_first"
+      "ch3_blueprint"
      ],
      "text": [
-      "工作台：八根 1x 白铜导线围一圈，中间放一个三阶电弧火种，一次出两个线圈。",
+      "工作台：八根 1x 白铜导线围一圈，中间放一个三阶火种，一次出两个线圈。",
       "",
-      "一共要八个，也就是做四次。"
+      "一共要八个，也就是做四次。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
      ],
      "tasks": [
       {
@@ -7899,7 +8406,8 @@
        "have": "bloodmagic:altar",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch3_arcane_first",
@@ -7924,7 +8432,8 @@
       {
        "xp_levels": 8
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch3_arcane_stock",
@@ -7946,7 +8455,8 @@
        "have": "everlit:kindling_arcane_t3",
        "count": 64
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch3_lens",
@@ -7956,13 +8466,14 @@
       2.5
      ],
      "deps": [
-      "ch3_blueprint",
-      "ch3_arcane_first"
+      "ch3_blueprint"
      ],
      "text": [
-      "工作台：四块石英玻璃、一颗紫晶石、一个三阶符文火种，随便怎么摆，一次出两块。",
+      "工作台：四块石英玻璃、一颗紫晶石、一个三阶火种，随便怎么摆，一次出两块。",
       "",
-      "石英玻璃是应用能源的，紫晶石是天境的矿。一共要八块，也就是做四次。"
+      "石英玻璃是应用能源的，紫晶石是天境的矿。一共要八块，也就是做四次。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
      ],
      "tasks": [
       {
@@ -7991,7 +8502,8 @@
        "have": "twilightforest:ironwood_ingot",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch3_expedition_first",
@@ -8016,7 +8528,8 @@
       {
        "xp_levels": 8
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch3_expedition_stock",
@@ -8038,7 +8551,8 @@
        "have": "everlit:kindling_expedition_t3",
        "count": 64
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch3_wick",
@@ -8048,15 +8562,16 @@
       5.5
      ],
      "deps": [
-      "ch3_blueprint",
-      "ch3_expedition_first"
+      "ch3_blueprint"
      ],
      "text": [
-      "工作台：中间放二级灯芯，上下左右四个三阶狩猎火种，四个角四块金琥珀。",
+      "工作台：中间放二级灯芯，上下左右四个三阶火种，四个角四块金琥珀。",
       "",
       "金琥珀是天境的金琥珀原木掉的，但要用天境自己的好斧头砍才掉；用别的斧头只会得到普通的天根木原木。哪几把斧头算数，在物品列表里搜标签 golden_amber_harvesters。",
       "",
-      "二级灯芯会被用掉。"
+      "二级灯芯会被用掉。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
      ],
      "tasks": [
       {
@@ -8155,62 +8670,25 @@
      "key": "ch3_light",
      "title": "第三次点灯",
      "pos": [
-      10.5,
+      12.5,
       0
      ],
      "deps": [
-      "ch3_ignite",
-      "ch3_artisan_stock",
-      "ch3_nexus_stock",
-      "ch3_arcane_stock",
-      "ch3_expedition_stock",
-      "ch3_hunt_naga",
-      "ch3_hunt_lich",
-      "ch3_hunt_slider",
-      "ch3_hunt_valkyrie_queen"
+      "ch3_tribute_artisan",
+      "ch3_tribute_nexus",
+      "ch3_tribute_arcane",
+      "ch3_tribute_expedition",
+      "ch3_tribute_harvest",
+      "ch3_tribute_builder"
      ],
      "text": [
-      "向行会交差：",
+      "向行会交差：六个行会里任选四家，各交六十四个三阶火种，就是左边那一列“交差”。",
       "",
-      "四种三阶必修火种，每种六十四个。",
-      "四个首领的猎获印记，每种一个。",
-      "一座点亮的三级灯塔。",
+      "再加一座点亮的三级灯塔。",
       "",
       "交齐以后拿到第三章的灯塔碎片。"
      ],
      "tasks": [
-      {
-       "submit": "everlit:kindling_artisan_t3",
-       "count": 64
-      },
-      {
-       "submit": "everlit:kindling_nexus_t3",
-       "count": 64
-      },
-      {
-       "submit": "everlit:kindling_arcane_t3",
-       "count": 64
-      },
-      {
-       "submit": "everlit:kindling_expedition_t3",
-       "count": 64
-      },
-      {
-       "submit": "everlit:mark_naga",
-       "count": 1
-      },
-      {
-       "submit": "everlit:mark_lich",
-       "count": 1
-      },
-      {
-       "submit": "everlit:mark_slider",
-       "count": 1
-      },
-      {
-       "submit": "everlit:mark_valkyrie_queen",
-       "count": 1
-      },
       {
        "advancement": "everlit:beacon/lit_l3",
        "name": "点亮一座三级灯塔"
@@ -8231,13 +8709,14 @@
      ],
      "icon": "everlit:beacon_shard_ch3",
      "shape": "hexagon",
-     "size": 2.0
+     "size": 2.0,
+     "min_deps": 4
     },
     {
      "key": "ch3_shard",
      "title": "第三块碎片",
      "pos": [
-      12.5,
+      14.5,
       0
      ],
      "deps": [
@@ -8257,7 +8736,7 @@
      "key": "ch3_shard_reissue",
      "title": "补领碎片",
      "pos": [
-      12.5,
+      14.5,
       1.5
      ],
      "deps": [
@@ -8285,14 +8764,14 @@
      "key": "ch3_tech_core",
      "title": "第三章工艺核心",
      "pos": [
-      14.5,
+      16.5,
       0
      ],
      "deps": [
       "ch3_shard"
      ],
      "text": [
-      "工作台：第三章灯塔碎片加四种三阶必修火种各一个，随便怎么摆，出一个第三章工艺核心。碎片会留下。",
+      "工作台：第三章灯塔碎片加任意三个三阶火种（哪个行会的都行，也可以是同一种），随便怎么摆，出一个第三章工艺核心。碎片会留下。",
       "",
       "它是第四章锚点件的原料。"
      ],
@@ -8312,7 +8791,7 @@
      "key": "ch3_done",
      "title": "第三章完",
      "pos": [
-      16.5,
+      18.5,
       0
      ],
      "deps": [
@@ -8331,6 +8810,144 @@
      "icon": "minecraft:oak_sapling",
      "shape": "hexagon",
      "size": 1.5
+    },
+    {
+     "key": "ch3_tribute_artisan",
+     "title": "交差：工匠会",
+     "pos": [
+      10.5,
+      -3.75
+     ],
+     "deps": [
+      "ch3_ignite"
+     ],
+     "text": [
+      "上交六十四个三阶锅炉火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_artisan_t3",
+       "count": 64
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch3_tribute_nexus",
+     "title": "交差：枢机会",
+     "pos": [
+      10.5,
+      -2.25
+     ],
+     "deps": [
+      "ch3_ignite"
+     ],
+     "text": [
+      "上交六十四个三阶电弧火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_nexus_t3",
+       "count": 64
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch3_tribute_arcane",
+     "title": "交差：秘法会",
+     "pos": [
+      10.5,
+      -0.75
+     ],
+     "deps": [
+      "ch3_ignite"
+     ],
+     "text": [
+      "上交六十四个三阶符文火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_arcane_t3",
+       "count": 64
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch3_tribute_expedition",
+     "title": "交差：远征会",
+     "pos": [
+      10.5,
+      0.75
+     ],
+     "deps": [
+      "ch3_ignite"
+     ],
+     "text": [
+      "上交六十四个三阶狩猎火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_expedition_t3",
+       "count": 64
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch3_tribute_harvest",
+     "title": "交差：丰饶会",
+     "pos": [
+      10.5,
+      2.25
+     ],
+     "deps": [
+      "ch3_ignite"
+     ],
+     "text": [
+      "上交六十四个三阶灶台火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_harvest_t3",
+       "count": 64
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch3_tribute_builder",
+     "title": "交差：营造会",
+     "pos": [
+      10.5,
+      3.75
+     ],
+     "deps": [
+      "ch3_ignite"
+     ],
+     "text": [
+      "上交六十四个三阶窑炉火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_builder_t3",
+       "count": 64
+      }
+     ],
+     "optional": true
     }
    ]
   },
@@ -8363,7 +8980,7 @@
       "",
       "二、新机器要用第三章工艺核心。这一章的锚点件见“锚点件”那个任务。",
       "",
-      "三、每条产线还是用两种别的行会的东西。工匠会出塑料片，枢机会出灌注合金，秘法会出源质钢锭，远征会出扼塞锭。",
+      "三、每条产线还是用两种别的行会的东西。工匠会出塑料片，枢机会出灌注合金，秘法会出源质钢锭，远征会出扼塞锭。点灯要交齐任意四家。",
       "",
       "四、电压升到 HV，再到 EV。",
       "",
@@ -8393,7 +9010,7 @@
      "text": [
       "先做四个第三章工艺核心备着。",
       "",
-      "做法：第三章灯塔碎片加四种三阶火种各一个，碎片不消耗。"
+      "做法：第三章灯塔碎片加任意三个三阶火种，碎片不消耗。所以你选的那几条产线还得接着转。"
      ],
      "tasks": [
       {
@@ -8530,7 +9147,8 @@
        "have": "everlit:mark_warden",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch4_hunt_forgotten_guardian",
@@ -8554,7 +9172,8 @@
        "have": "everlit:mark_forgotten_guardian",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch4_hunt_stalker",
@@ -8578,7 +9197,8 @@
        "have": "everlit:mark_stalker",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch4_hunt_ignis",
@@ -8602,7 +9222,8 @@
        "have": "everlit:mark_ignis",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch4_artisan_door",
@@ -8624,7 +9245,8 @@
        "have": "industrialforegoing:machine_frame_pity",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch4_artisan_first",
@@ -8649,7 +9271,8 @@
       {
        "xp_levels": 10
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch4_artisan_stock",
@@ -8671,7 +9294,8 @@
        "have": "everlit:kindling_artisan_t4",
        "count": 128
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch4_brazier",
@@ -8681,13 +9305,14 @@
       -3.5
      ],
      "deps": [
-      "ch4_blueprint",
-      "ch4_artisan_first"
+      "ch4_blueprint"
      ],
      "text": [
-      "工作台：中间放三档火盆，上下左右四个四阶锅炉火种，四个角四个不锈钢锭。",
+      "工作台：中间放三档火盆，上下左右四个四阶火种，四个角四个不锈钢锭。",
       "",
-      "三档火盆会被用掉。"
+      "三档火盆会被用掉。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
      ],
      "tasks": [
       {
@@ -8716,7 +9341,8 @@
        "have": "gtceu:hv_machine_hull",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch4_nexus_first",
@@ -8741,7 +9367,8 @@
       {
        "xp_levels": 10
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch4_nexus_stock",
@@ -8763,7 +9390,8 @@
        "have": "everlit:kindling_nexus_t4",
        "count": 128
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch4_coil",
@@ -8773,13 +9401,14 @@
       -0.5
      ],
      "deps": [
-      "ch4_blueprint",
-      "ch4_nexus_first"
+      "ch4_blueprint"
      ],
      "text": [
-      "工作台：八根 1x 坎塔尔合金导线围一圈，中间放一个四阶电弧火种，一次出两个线圈。",
+      "工作台：八根 1x 坎塔尔合金导线围一圈，中间放一个四阶火种，一次出两个线圈。",
       "",
-      "四级灯塔的一圈是十六格，所以要十六个，也就是做八次。"
+      "四级灯塔的一圈是十六格，所以要十六个，也就是做八次。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
      ],
      "tasks": [
       {
@@ -8808,7 +9437,8 @@
        "have": "botania:elementium_ingot",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch4_arcane_first",
@@ -8833,7 +9463,8 @@
       {
        "xp_levels": 10
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch4_arcane_stock",
@@ -8855,7 +9486,8 @@
        "have": "everlit:kindling_arcane_t4",
        "count": 128
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch4_lens",
@@ -8865,13 +9497,14 @@
       2.5
      ],
      "deps": [
-      "ch4_blueprint",
-      "ch4_arcane_first"
+      "ch4_blueprint"
      ],
      "text": [
-      "工作台：四块聚能石英玻璃、一颗贵豪水晶、一个四阶符文火种，随便怎么摆，一次出两块。",
+      "工作台：四块聚能石英玻璃、一颗贵豪水晶、一个四阶火种，随便怎么摆，一次出两块。",
       "",
-      "聚能石英玻璃是应用能源的，贵豪水晶是深园的矿。一共要十六块，也就是做八次。"
+      "聚能石英玻璃是应用能源的，贵豪水晶是深园的矿。一共要十六块，也就是做八次。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
      ],
      "tasks": [
       {
@@ -8900,7 +9533,8 @@
        "have": "undergarden:cloggrum_ingot",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch4_expedition_first",
@@ -8925,7 +9559,8 @@
       {
        "xp_levels": 10
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch4_expedition_stock",
@@ -8947,7 +9582,8 @@
        "have": "everlit:kindling_expedition_t4",
        "count": 128
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch4_wick",
@@ -8957,13 +9593,14 @@
       5.5
      ],
      "deps": [
-      "ch4_blueprint",
-      "ch4_expedition_first"
+      "ch4_blueprint"
      ],
      "text": [
-      "工作台：中间放三级灯芯，上下左右四个四阶狩猎火种，四个角四片回响碎片。",
+      "工作台：中间放三级灯芯，上下左右四个四阶火种，四个角四片回响碎片。",
       "",
-      "回响碎片在远古城市的箱子里。三级灯芯会被用掉。"
+      "回响碎片在远古城市的箱子里。三级灯芯会被用掉。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
      ],
      "tasks": [
       {
@@ -8980,15 +9617,16 @@
       -5.75
      ],
      "deps": [
-      "ch4_blueprint",
-      "ch4_artisan_first"
+      "ch4_blueprint"
      ],
      "text": [
       "四级灯塔的外壳要换成二档的。",
       "",
-      "工作台：八块不锈钢板围一圈，中间放一个四阶锅炉火种，一次出八块。",
+      "工作台：八块不锈钢板围一圈，中间放一个四阶火种，一次出八块。",
       "",
-      "一共要一百一十三块，也就是做十五次。"
+      "一共要一百一十三块，也就是做十五次。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
      ],
      "tasks": [
       {
@@ -9090,62 +9728,25 @@
      "key": "ch4_light",
      "title": "第四次点灯",
      "pos": [
-      10.5,
+      12.5,
       0
      ],
      "deps": [
-      "ch4_ignite",
-      "ch4_artisan_stock",
-      "ch4_nexus_stock",
-      "ch4_arcane_stock",
-      "ch4_expedition_stock",
-      "ch4_hunt_warden",
-      "ch4_hunt_forgotten_guardian",
-      "ch4_hunt_stalker",
-      "ch4_hunt_ignis"
+      "ch4_tribute_artisan",
+      "ch4_tribute_nexus",
+      "ch4_tribute_arcane",
+      "ch4_tribute_expedition",
+      "ch4_tribute_harvest",
+      "ch4_tribute_builder"
      ],
      "text": [
-      "向行会交差：",
+      "向行会交差：六个行会里任选四家，各交一百二十八个四阶火种，就是左边那一列“交差”。",
       "",
-      "四种四阶必修火种，每种一百二十八个。",
-      "四个首领的猎获印记，每种一个。",
-      "一座点亮的四级灯塔。",
+      "再加一座点亮的四级灯塔。",
       "",
       "交齐以后拿到第四章的灯塔碎片，末地也随之开放。"
      ],
      "tasks": [
-      {
-       "submit": "everlit:kindling_artisan_t4",
-       "count": 128
-      },
-      {
-       "submit": "everlit:kindling_nexus_t4",
-       "count": 128
-      },
-      {
-       "submit": "everlit:kindling_arcane_t4",
-       "count": 128
-      },
-      {
-       "submit": "everlit:kindling_expedition_t4",
-       "count": 128
-      },
-      {
-       "submit": "everlit:mark_warden",
-       "count": 1
-      },
-      {
-       "submit": "everlit:mark_forgotten_guardian",
-       "count": 1
-      },
-      {
-       "submit": "everlit:mark_stalker",
-       "count": 1
-      },
-      {
-       "submit": "everlit:mark_ignis",
-       "count": 1
-      },
       {
        "advancement": "everlit:beacon/lit_l4",
        "name": "点亮一座四级灯塔"
@@ -9166,13 +9767,14 @@
      ],
      "icon": "everlit:beacon_shard_ch4",
      "shape": "hexagon",
-     "size": 2.0
+     "size": 2.0,
+     "min_deps": 4
     },
     {
      "key": "ch4_shard",
      "title": "第四块碎片",
      "pos": [
-      12.5,
+      14.5,
       0
      ],
      "deps": [
@@ -9192,7 +9794,7 @@
      "key": "ch4_shard_reissue",
      "title": "补领碎片",
      "pos": [
-      12.5,
+      14.5,
       1.5
      ],
      "deps": [
@@ -9220,14 +9822,14 @@
      "key": "ch4_tech_core",
      "title": "第四章工艺核心",
      "pos": [
-      14.5,
+      16.5,
       0
      ],
      "deps": [
       "ch4_shard"
      ],
      "text": [
-      "工作台：第四章灯塔碎片加四种四阶必修火种各一个，随便怎么摆，出一个第四章工艺核心。碎片会留下。",
+      "工作台：第四章灯塔碎片加任意三个四阶火种（哪个行会的都行，也可以是同一种），随便怎么摆，出一个第四章工艺核心。碎片会留下。",
       "",
       "它是第五章锚点件的原料。"
      ],
@@ -9247,7 +9849,7 @@
      "key": "ch4_done",
      "title": "长明",
      "pos": [
-      16.5,
+      18.5,
       0
      ],
      "deps": [
@@ -9266,6 +9868,144 @@
      "icon": "everlit:beacon_core",
      "shape": "hexagon",
      "size": 2.0
+    },
+    {
+     "key": "ch4_tribute_artisan",
+     "title": "交差：工匠会",
+     "pos": [
+      10.5,
+      -3.75
+     ],
+     "deps": [
+      "ch4_ignite"
+     ],
+     "text": [
+      "上交一百二十八个四阶锅炉火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_artisan_t4",
+       "count": 128
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch4_tribute_nexus",
+     "title": "交差：枢机会",
+     "pos": [
+      10.5,
+      -2.25
+     ],
+     "deps": [
+      "ch4_ignite"
+     ],
+     "text": [
+      "上交一百二十八个四阶电弧火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_nexus_t4",
+       "count": 128
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch4_tribute_arcane",
+     "title": "交差：秘法会",
+     "pos": [
+      10.5,
+      -0.75
+     ],
+     "deps": [
+      "ch4_ignite"
+     ],
+     "text": [
+      "上交一百二十八个四阶符文火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_arcane_t4",
+       "count": 128
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch4_tribute_expedition",
+     "title": "交差：远征会",
+     "pos": [
+      10.5,
+      0.75
+     ],
+     "deps": [
+      "ch4_ignite"
+     ],
+     "text": [
+      "上交一百二十八个四阶狩猎火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_expedition_t4",
+       "count": 128
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch4_tribute_harvest",
+     "title": "交差：丰饶会",
+     "pos": [
+      10.5,
+      2.25
+     ],
+     "deps": [
+      "ch4_ignite"
+     ],
+     "text": [
+      "上交一百二十八个四阶灶台火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_harvest_t4",
+       "count": 128
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch4_tribute_builder",
+     "title": "交差：营造会",
+     "pos": [
+      10.5,
+      3.75
+     ],
+     "deps": [
+      "ch4_ignite"
+     ],
+     "text": [
+      "上交一百二十八个四阶窑炉火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_builder_t4",
+       "count": 128
+      }
+     ],
+     "optional": true
     }
    ]
   },
@@ -9295,7 +10035,7 @@
       "这一章有什么：",
       "一、末地。第四章点完灯以后才进得去。",
       "二、新机器要用第四章的工艺核心。这一章的锚点件见“锚点件”这个任务。",
-      "三、每条线仍然用两家的料。工匠会出 Finished PCB，枢机会出强化合金，秘法会出泰拉钢锭，远征会出爆裂紫颂果。",
+      "三、每条线仍然用两家的料。工匠会出 Finished PCB，枢机会出强化合金，秘法会出泰拉钢锭，远征会出爆裂紫颂果。点灯要交齐任意五家。",
       "四、电压到 EV，机器外壳到 IV。",
       "五、五级灯塔比四级高一层。",
       "",
@@ -9323,7 +10063,7 @@
      "text": [
       "先做四个第四章工艺核心备着。",
       "",
-      "做法：第四章灯塔碎片加四种四阶必修火种各一个，碎片不消耗。"
+      "做法：第四章灯塔碎片加任意三个四阶火种，碎片不消耗。所以你选的那几条产线还得接着转。"
      ],
      "tasks": [
       {
@@ -9419,7 +10159,7 @@
      "text": [
       "末影龙盘旋在末地主岛上空。先打掉黑曜石柱顶上的末地水晶，不然它会一直回血。",
       "",
-      "它不掉印记：打倒它的那一刻就算数。"
+      "它不掉印记，也不是点灯的条件。"
      ],
      "tasks": [
       {
@@ -9427,7 +10167,8 @@
        "name": "解放末地"
       }
      ],
-     "icon": "minecraft:dragon_head"
+     "icon": "minecraft:dragon_head",
+     "optional": true
     },
     {
      "key": "ch5_hunt_ender_guardian",
@@ -9451,7 +10192,8 @@
        "have": "everlit:mark_ender_guardian",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch5_hunt_harbinger",
@@ -9475,7 +10217,8 @@
        "have": "everlit:mark_harbinger",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch5_hunt_leviathan",
@@ -9499,7 +10242,8 @@
        "have": "everlit:mark_leviathan",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch5_artisan_door",
@@ -9522,7 +10266,8 @@
        "have": "pneumaticcraft:printed_circuit_board",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch5_artisan_first",
@@ -9547,7 +10292,8 @@
       {
        "xp_levels": 10
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch5_artisan_stock",
@@ -9569,7 +10315,8 @@
        "have": "everlit:kindling_artisan_t5",
        "count": 256
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch5_nexus_door",
@@ -9592,7 +10339,8 @@
        "have": "gtceu:iv_machine_hull",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch5_nexus_first",
@@ -9617,7 +10365,8 @@
       {
        "xp_levels": 10
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch5_nexus_stock",
@@ -9639,7 +10388,8 @@
        "have": "everlit:kindling_nexus_t5",
        "count": 256
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch5_arcane_door",
@@ -9662,7 +10412,8 @@
        "have": "botania:terrasteel_ingot",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch5_arcane_first",
@@ -9687,7 +10438,8 @@
       {
        "xp_levels": 10
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch5_arcane_stock",
@@ -9709,7 +10461,8 @@
        "have": "everlit:kindling_arcane_t5",
        "count": 256
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch5_expedition_door",
@@ -9732,7 +10485,8 @@
        "have": "minecraft:shulker_shell",
        "count": 1
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch5_expedition_first",
@@ -9757,7 +10511,8 @@
       {
        "xp_levels": 10
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch5_expedition_stock",
@@ -9779,7 +10534,8 @@
        "have": "everlit:kindling_expedition_t5",
        "count": 256
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "key": "ch5_brazier",
@@ -9789,13 +10545,14 @@
       -3.5
      ],
      "deps": [
-      "ch5_blueprint",
-      "ch5_artisan_first"
+      "ch5_blueprint"
      ],
      "text": [
-      "工作台：中间放四档火盆，上下左右四个五阶锅炉火种，四个角四个钨钢锭。",
+      "工作台：中间放四档火盆，上下左右四个五阶火种，四个角四个钨钢锭。",
       "",
-      "四档火盆会被用掉。"
+      "四档火盆会被用掉。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
      ],
      "tasks": [
       {
@@ -9812,13 +10569,14 @@
       -0.5
      ],
      "deps": [
-      "ch5_blueprint",
-      "ch5_nexus_first"
+      "ch5_blueprint"
      ],
      "text": [
-      "工作台：八根 1x 镍铬合金导线围一圈，中间一个五阶电弧火种，出两个线圈。",
+      "工作台：八根 1x 镍铬合金导线围一圈，中间一个五阶火种，出两个线圈。",
       "",
-      "一圈十六格，要十六个，做八次。"
+      "一圈十六格，要十六个，做八次。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
      ],
      "tasks": [
       {
@@ -9835,13 +10593,14 @@
       2.5
      ],
      "deps": [
-      "ch5_blueprint",
-      "ch5_arcane_first"
+      "ch5_blueprint"
      ],
      "text": [
-      "工作台：四块聚能石英玻璃、一个末影之眼、一个五阶符文火种，随便怎么摆，出两块。",
+      "工作台：四块聚能石英玻璃、一个末影之眼、一个五阶火种，随便怎么摆，出两块。",
       "",
-      "一共要十六块，做八次。"
+      "一共要十六块，做八次。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
      ],
      "tasks": [
       {
@@ -9858,13 +10617,14 @@
       5.5
      ],
      "deps": [
-      "ch5_blueprint",
-      "ch5_expedition_first"
+      "ch5_blueprint"
      ],
      "text": [
-      "工作台：中间放四级灯芯，上下左右四个五阶狩猎火种，四个角四根末地烛。",
+      "工作台：中间放四级灯芯，上下左右四个五阶火种，四个角四根末地烛。",
       "",
-      "末地烛在末地城里有，也可以用烈焰棒和爆裂紫颂果合成。四级灯芯会被用掉。"
+      "末地烛在末地城里有，也可以用烈焰棒和爆裂紫颂果合成。四级灯芯会被用掉。",
+      "",
+      "火种哪个行会的都行，只要阶数对。"
      ],
      "tasks": [
       {
@@ -9941,58 +10701,25 @@
      "key": "ch5_light",
      "title": "第五次点灯",
      "pos": [
-      10.5,
+      12.5,
       0
      ],
      "deps": [
-      "ch5_ignite",
-      "ch5_artisan_stock",
-      "ch5_nexus_stock",
-      "ch5_arcane_stock",
-      "ch5_expedition_stock",
-      "ch5_hunt_dragon",
-      "ch5_hunt_ender_guardian",
-      "ch5_hunt_harbinger",
-      "ch5_hunt_leviathan"
+      "ch5_tribute_artisan",
+      "ch5_tribute_nexus",
+      "ch5_tribute_arcane",
+      "ch5_tribute_expedition",
+      "ch5_tribute_harvest",
+      "ch5_tribute_builder"
      ],
      "text": [
-      "向行会交差：",
+      "向行会交差：六个行会里任选五家，各交二百五十六个五阶火种，就是左边那一列“交差”。",
       "",
-      "四种五阶必修火种，每种二百五十六个。",
-      "三个首领的猎获印记，每种一个；另外要打倒过末影龙。",
-      "一座点亮的五级灯塔。",
+      "再加一座点亮的五级灯塔。",
       "",
       "交齐以后拿到第五章的灯塔碎片。"
      ],
      "tasks": [
-      {
-       "submit": "everlit:kindling_artisan_t5",
-       "count": 256
-      },
-      {
-       "submit": "everlit:kindling_nexus_t5",
-       "count": 256
-      },
-      {
-       "submit": "everlit:kindling_arcane_t5",
-       "count": 256
-      },
-      {
-       "submit": "everlit:kindling_expedition_t5",
-       "count": 256
-      },
-      {
-       "submit": "everlit:mark_ender_guardian",
-       "count": 1
-      },
-      {
-       "submit": "everlit:mark_harbinger",
-       "count": 1
-      },
-      {
-       "submit": "everlit:mark_leviathan",
-       "count": 1
-      },
       {
        "advancement": "everlit:beacon/lit_l5",
        "name": "点亮一座五级灯塔"
@@ -10013,13 +10740,14 @@
      ],
      "icon": "everlit:beacon_shard_ch5",
      "shape": "hexagon",
-     "size": 2.0
+     "size": 2.0,
+     "min_deps": 5
     },
     {
      "key": "ch5_shard",
      "title": "第五块碎片",
      "pos": [
-      12.5,
+      14.5,
       0
      ],
      "deps": [
@@ -10039,7 +10767,7 @@
      "key": "ch5_shard_reissue",
      "title": "补领碎片",
      "pos": [
-      12.5,
+      14.5,
       1.5
      ],
      "deps": [
@@ -10067,14 +10795,14 @@
      "key": "ch5_tech_core",
      "title": "第五章工艺核心",
      "pos": [
-      14.5,
+      16.5,
       0
      ],
      "deps": [
       "ch5_shard"
      ],
      "text": [
-      "工作台：第五章灯塔碎片加四种五阶必修火种各一个，随便怎么摆，出一个第五章工艺核心。碎片会留下。",
+      "工作台：第五章灯塔碎片加任意三个五阶火种（哪个行会的都行，也可以是同一种），随便怎么摆，出一个第五章工艺核心。碎片会留下。",
       "",
       "它是第六章锚点件的原料。第六章还没有做，现在它没有用处；碎片留好。"
      ],
@@ -10094,7 +10822,7 @@
      "key": "ch5_done",
      "title": "第五盏灯",
      "pos": [
-      16.5,
+      18.5,
       0
      ],
      "deps": [
@@ -10115,6 +10843,144 @@
      "icon": "everlit:beacon_shard_ch5",
      "shape": "hexagon",
      "size": 1.5
+    },
+    {
+     "key": "ch5_tribute_artisan",
+     "title": "交差：工匠会",
+     "pos": [
+      10.5,
+      -3.75
+     ],
+     "deps": [
+      "ch5_ignite"
+     ],
+     "text": [
+      "上交二百五十六个五阶锅炉火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_artisan_t5",
+       "count": 256
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch5_tribute_nexus",
+     "title": "交差：枢机会",
+     "pos": [
+      10.5,
+      -2.25
+     ],
+     "deps": [
+      "ch5_ignite"
+     ],
+     "text": [
+      "上交二百五十六个五阶电弧火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_nexus_t5",
+       "count": 256
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch5_tribute_arcane",
+     "title": "交差：秘法会",
+     "pos": [
+      10.5,
+      -0.75
+     ],
+     "deps": [
+      "ch5_ignite"
+     ],
+     "text": [
+      "上交二百五十六个五阶符文火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_arcane_t5",
+       "count": 256
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch5_tribute_expedition",
+     "title": "交差：远征会",
+     "pos": [
+      10.5,
+      0.75
+     ],
+     "deps": [
+      "ch5_ignite"
+     ],
+     "text": [
+      "上交二百五十六个五阶狩猎火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_expedition_t5",
+       "count": 256
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch5_tribute_harvest",
+     "title": "交差：丰饶会",
+     "pos": [
+      10.5,
+      2.25
+     ],
+     "deps": [
+      "ch5_ignite"
+     ],
+     "text": [
+      "上交二百五十六个五阶灶台火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_harvest_t5",
+       "count": 256
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "ch5_tribute_builder",
+     "title": "交差：营造会",
+     "pos": [
+      10.5,
+      3.75
+     ],
+     "deps": [
+      "ch5_ignite"
+     ],
+     "text": [
+      "上交二百五十六个五阶窑炉火种。",
+      "",
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_builder_t5",
+       "count": 256
+      }
+     ],
+     "optional": true
     }
    ]
   },
@@ -12258,7 +13124,7 @@
      "text": [
       "五章里所有首领的猎获印记各留一个，一共十七种。",
       "",
-      "点灯时交掉的不算，要另外再打一次。每个首领一次掉两个，当时多留一个就行。"
+      "做猎证时用掉的不算，要另外再打一次。每个首领一次掉两个，当时多留一个就行。"
      ],
      "tasks": [
       {

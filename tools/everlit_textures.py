@@ -493,7 +493,7 @@ def draw(row):
         return draw_kindling(row, item_id.split("_")[1], tier)
     if item_id.startswith("mark_"):
         return draw_mark(row)
-    if item_id.startswith("permit_"):
+    if item_id.startswith("permit_") or item_id.startswith("hunt_license_"):
         return draw_permit(row, tier)
     if item_id.startswith("beacon_shard_"):
         return draw_shard(row, tier)

@@ -180,11 +180,19 @@ def main(out_dir: Path) -> int:
             expected["ids"][quest["key"]] = everlit_quests.object_id("quest", quest["key"])
             # 各章的“点灯”任务：真玩家测试要照实上交一次，所以把要交的东西、要达成的进度、前置都列出来
             if quest["key"].endswith("_light"):
-                expected.setdefault("light", {})[quest["key"]] = {
+                spec = {
                     "submit": [[t["submit"], int(t.get("count", 1))] for t in quest["tasks"] if t.get("submit")],
                     "advancement": [t["advancement"] for t in quest["tasks"] if t.get("advancement")],
                     "deps": [everlit_quests.object_id("quest", d) for d in quest.get("deps", [])],
                 }
+                if quest.get("min_deps"):
+                    # 六选三：只真实上交前 min_deps 个“交差”，看点灯是不是就能开始了。
+                    # deps 改成“交差”自己的前置，tributes 是要真实上交的那几个
+                    by_key = dict((q["key"], q) for _, q in everlit_quests.all_quests(sheet))
+                    picked = [by_key[d] for d in quest["deps"][: quest["min_deps"]]]
+                    spec["deps"] = sorted({everlit_quests.object_id("quest", d) for t in picked for d in t.get("deps", [])})
+                    spec["tributes"] = [[everlit_quests.object_id("quest", t["key"]), t["tasks"][0]["submit"], int(t["tasks"][0].get("count", 1))] for t in picked]
+                expected.setdefault("light", {})[quest["key"]] = spec
             for index, task in enumerate(quest["tasks"]):
                 ref = task.get("have", "")
                 if ref.startswith("#"):

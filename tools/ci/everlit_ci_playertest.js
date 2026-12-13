@@ -316,6 +316,61 @@ function everlitPlayertestTasks(quest) {
   return raw.toArray ? raw.toArray() : raw
 }
 
+// 六选三：一家一家真实上交“交差”任务。交到差一家时点灯还不能开始，交够了才能开始。
+function everlitPlayertestFindQuest(id) {
+  var ServerQuestFile = Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile')
+  var chapters = ServerQuestFile.INSTANCE.getAllChapters()
+  for (var ci = 0; ci < chapters.size(); ci++) {
+    var quests = chapters.get(ci).getQuests()
+    for (var qi = 0; qi < quests.size(); qi++) {
+      if (String(quests.get(qi).getCodeString()) == id) {
+        return quests.get(qi)
+      }
+    }
+  }
+  return null
+}
+
+function everlitPlayertestTributes(server, player, label, quest, data, tributes) {
+  var ItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
+  var name = player.username
+  var problems = []
+  for (var i = 0; i < tributes.size(); i++) {
+    var entry = tributes.get(i)
+    var tid = everlitPlayertestStr(entry.get(0))
+    var item = everlitPlayertestStr(entry.get(1))
+    var count = parseInt(everlitPlayertestStr(entry.get(2)))
+    if (i == tributes.size() - 1) {
+      everlitPlayertestRecord(label + '只交了 ' + i + ' 家时点灯还不能开始', !data.canStartTasks(quest), 'canStartTasks=' + data.canStartTasks(quest))
+    }
+    var tq = everlitPlayertestFindQuest(tid)
+    if (tq == null) {
+      problems.push('找不到交差任务 ' + tid)
+      continue
+    }
+    if (!data.canStartTasks(tq)) {
+      problems.push(item + ' 的交差任务还不能开始')
+    }
+    server.runCommandSilent('clear ' + name + ' ' + item)
+    player.give(Item.of(item, count + 3))
+    var before = everlitPlayertestCount(player, item)
+    var tasks = everlitPlayertestTasks(tq)
+    for (var t = 0; t < tasks.length; t++) {
+      tasks[t].submitTask(data, player, ItemStack.EMPTY)
+    }
+    var left = everlitPlayertestCount(player, item)
+    if (before - left != count) {
+      problems.push(item + ' 收走 ' + (before - left) + '，应为 ' + count)
+    }
+    if (!data.isCompleted(tq)) {
+      problems.push(item + ' 交完以后交差任务没有完成')
+    }
+    server.runCommandSilent('clear ' + name + ' ' + item)
+  }
+  everlitPlayertestRecord(label + '交差任务按要求的数量收走并完成', problems.length == 0, problems.join('；'))
+  everlitPlayertestRecord(label + '交够 ' + tributes.size() + ' 家以后点灯可以开始', data.canStartTasks(quest), 'canStartTasks=' + data.canStartTasks(quest))
+}
+
 function everlitPlayertestSubmitStart(server, player, key, spec, id, quest, data) {
   var ItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
   var name = player.username
@@ -324,7 +379,12 @@ function everlitPlayertestSubmitStart(server, player, key, spec, id, quest, data
   for (var d = 0; d < deps.size(); d++) {
     server.runCommandSilent('ftbquests change_progress ' + name + ' complete ' + everlitPlayertestStr(deps.get(d)))
   }
-  everlitPlayertestRecord(label + '前置都已完成，可以开始交', data.canStartTasks(quest), 'canStartTasks=' + data.canStartTasks(quest))
+  var tributes = spec.get('tributes')
+  if (tributes != null) {
+    everlitPlayertestTributes(server, player, label, quest, data, tributes)
+  } else {
+    everlitPlayertestRecord(label + '前置都已完成，可以开始交', data.canStartTasks(quest), 'canStartTasks=' + data.canStartTasks(quest))
+  }
   // 一种一种地交：后面几章一种就要两三百个，一起发会把背包撑满
   var submits = spec.get('submit')
   var tasks = everlitPlayertestTasks(quest)
@@ -419,6 +479,12 @@ function everlitPlayertestSubmitFinish(server, player, entry) {
   var deps = entry.spec.get('deps')
   for (var d = 0; d < deps.size(); d++) {
     server.runCommandSilent('ftbquests change_progress ' + name + ' reset ' + everlitPlayertestStr(deps.get(d)))
+  }
+  var tribs = entry.spec.get('tributes')
+  if (tribs != null) {
+    for (var tr = 0; tr < tribs.size(); tr++) {
+      server.runCommandSilent('ftbquests change_progress ' + name + ' reset ' + everlitPlayertestStr(tribs.get(tr).get(0)))
+    }
   }
   var advs = entry.spec.get('advancement')
   for (var v = 0; v < advs.size(); v++) {

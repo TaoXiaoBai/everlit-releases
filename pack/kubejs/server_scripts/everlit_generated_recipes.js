@@ -3,18 +3,18 @@
 ServerEvents.recipes(function (event) {
   // beacon_brazier：docs/ch1.md 第 5 节
   event.shaped(Item.of("everlit:beacon_brazier", 1), ["SIS", "ICI", "SIS"], {"S": "minecraft:stone_bricks", "I": "minecraft:iron_ingot", "C": "minecraft:campfire"}).id("everlit:beacon_brazier")
-  // beacon_casing_t1：docs/ch1.md 第 5 节
-  event.shaped(Item.of("everlit:beacon_casing_t1", 8), ["SSS", "SKS", "SSS"], {"S": "minecraft:stone_bricks", "K": "everlit:kindling_artisan_t1"}).id("everlit:beacon_casing_t1")
-  // beacon_lens_t1：docs/ch1.md 第 5 节
-  event.shapeless(Item.of("everlit:beacon_lens_t1", 2), ["minecraft:glass", "minecraft:glass", "minecraft:glass", "minecraft:glass", "everlit:kindling_arcane_t1"]).id("everlit:beacon_lens_t1")
-  // beacon_core：docs/ch1.md 第 5 节
-  event.shaped(Item.of("everlit:beacon_core", 1), ["SKS", "KBK", "SKS"], {"S": "minecraft:stone_bricks", "K": "everlit:kindling_nexus_t1", "B": "minecraft:iron_block"}).id("everlit:beacon_core")
-  // wick_l1：docs/ch1.md 第 5 节
-  event.shaped(Item.of("everlit:wick_l1", 1), ["TKT", "KCK", "TKT"], {"T": "minecraft:string", "K": "everlit:kindling_expedition_t1", "C": "minecraft:charcoal"}).id("everlit:wick_l1")
-  // tech_core_ch1：docs/ch1.md 第 5 节；DECISIONS D-15
-  event.shapeless(Item.of("everlit:tech_core_ch1", 1), ["everlit:beacon_shard_ch1", "everlit:kindling_artisan_t1", "everlit:kindling_nexus_t1", "everlit:kindling_arcane_t1", "everlit:kindling_expedition_t1"]).keepIngredient("everlit:beacon_shard_ch1").id("everlit:tech_core_ch1")
-  // kindling_expedition_t1：docs/ch1.md 第 3 节，远征会
-  event.shapeless(Item.of("everlit:kindling_expedition_t1", 4), ["minecraft:bone", "minecraft:bone", "minecraft:rotten_flesh", "minecraft:rotten_flesh", "minecraft:spider_eye", "minecraft:gunpowder"]).id("everlit:kindling_expedition_t1")
+  // beacon_casing_t1：docs/ch1.md 第 5 节；2.0：火种改为任意行会的同阶火种
+  event.shaped(Item.of("everlit:beacon_casing_t1", 8), ["SSS", "SKS", "SSS"], {"S": "minecraft:stone_bricks", "K": "#everlit:kindling_t1"}).id("everlit:beacon_casing_t1")
+  // beacon_lens_t1：docs/ch1.md 第 5 节；2.0：火种改为任意行会的同阶火种
+  event.shapeless(Item.of("everlit:beacon_lens_t1", 2), ["minecraft:glass", "minecraft:glass", "minecraft:glass", "minecraft:glass", "#everlit:kindling_t1"]).id("everlit:beacon_lens_t1")
+  // beacon_core：docs/ch1.md 第 5 节；2.0：火种改为任意行会的同阶火种
+  event.shaped(Item.of("everlit:beacon_core", 1), ["SKS", "KBK", "SKS"], {"S": "minecraft:stone_bricks", "K": "#everlit:kindling_t1", "B": "minecraft:iron_block"}).id("everlit:beacon_core")
+  // wick_l1：docs/ch1.md 第 5 节；2.0：火种改为任意行会的同阶火种
+  event.shaped(Item.of("everlit:wick_l1", 1), ["TKT", "KCK", "TKT"], {"T": "minecraft:string", "K": "#everlit:kindling_t1", "C": "minecraft:charcoal"}).id("everlit:wick_l1")
+  // tech_core_ch1：docs/DESIGN.md 第 3 节（2.0 六选三）：碎片加任意三个一阶火种
+  event.shapeless(Item.of("everlit:tech_core_ch1", 1), ["everlit:beacon_shard_ch1", "#everlit:kindling_t1", "#everlit:kindling_t1", "#everlit:kindling_t1"]).keepIngredient("everlit:beacon_shard_ch1").id("everlit:tech_core_ch1")
+  // kindling_expedition_t1：docs/ch1.md 第 3 节，远征会；2.0：加一阶猎证，不消耗
+  event.shapeless(Item.of("everlit:kindling_expedition_t1", 4), ["minecraft:bone", "minecraft:bone", "minecraft:rotten_flesh", "minecraft:rotten_flesh", "minecraft:spider_eye", "minecraft:gunpowder", "everlit:hunt_license_ch1"]).keepIngredient("everlit:hunt_license_ch1").id("everlit:kindling_expedition_t1")
   // kindling_artisan_t1：docs/ch1.md 第 3 节，工匠会。Create 搅拌盆，不加热
   event.custom({"type": "create:mixing", "ingredients": [{"item": "create:iron_sheet"}, {"item": "create:iron_sheet"}, {"item": "minecraft:flint"}, {"item": "minecraft:flint"}, {"item": "minecraft:charcoal"}, {"item": "minecraft:charcoal"}, {"item": "create:andesite_alloy"}], "results": [{"item": "everlit:kindling_artisan_t1", "count": 4}]}).id("everlit:kindling_artisan_t1")
   // kindling_nexus_t1：docs/ch1.md 第 3 节，枢机会。耗电定在 8，蒸汽合金炉能做
@@ -33,22 +33,22 @@ ServerEvents.recipes(function (event) {
   event.recipes.gtceu.assembler("everlit:kindling_nexus_t2").itemInputs("gtceu:basic_electronic_circuit", "2x create:electron_tube", "2x gtceu:steel_plate").itemOutputs("4x everlit:kindling_nexus_t2").duration(300).EUt(30)
   // kindling_arcane_t2：docs/ch2.md 第 3 节，秘法会。符文祭坛，耗魔力 8000；真空管来自枢机会
   event.custom({"type": "botania:runic_altar", "ingredients": [{"item": "botania:rune_fire"}, {"item": "ars_nouveau:fire_essence"}, {"item": "gtceu:vacuum_tube"}, {"item": "botania:manasteel_ingot"}, {"item": "botania:manasteel_ingot"}], "mana": 8000, "output": {"item": "everlit:kindling_arcane_t2", "count": 4}}).id("everlit:kindling_arcane_t2")
-  // kindling_expedition_t2：docs/ch2.md 第 3 节，远征会。火之符文来自秘法会
-  event.shapeless(Item.of("everlit:kindling_expedition_t2", 4), ["minecraft:blaze_powder", "minecraft:blaze_powder", "minecraft:magma_cream", "minecraft:magma_cream", "minecraft:bone", "minecraft:bone", "botania:rune_fire"]).id("everlit:kindling_expedition_t2")
+  // kindling_expedition_t2：docs/ch2.md 第 3 节，远征会。火之符文来自秘法会；2.0：加二阶猎证，不消耗
+  event.shapeless(Item.of("everlit:kindling_expedition_t2", 4), ["minecraft:blaze_powder", "minecraft:blaze_powder", "minecraft:magma_cream", "minecraft:magma_cream", "minecraft:bone", "minecraft:bone", "botania:rune_fire", "everlit:hunt_license_ch2"]).keepIngredient("everlit:hunt_license_ch2").id("everlit:kindling_expedition_t2")
   // kindling_harvest_t2：docs/ch2.md 第 5 节，丰饶会
   event.shapeless(Item.of("everlit:kindling_harvest_t2", 4), ["farmersdelight:pasta_with_meatballs", "farmersdelight:ratatouille", "farmersdelight:steak_and_potatoes", "farmersdelight:grilled_salmon"]).id("everlit:kindling_harvest_t2")
   // kindling_builder_t2：docs/ch2.md 第 5 节，营造会
   event.shapeless(Item.of("everlit:kindling_builder_t2", 4), ["minecraft:nether_bricks", "minecraft:nether_bricks", "minecraft:nether_bricks", "#minecraft:terracotta", "#minecraft:terracotta", "#minecraft:terracotta", "minecraft:quartz_block", "minecraft:quartz_block", "everlit:permit_t2"]).keepIngredient("everlit:permit_t2").id("everlit:kindling_builder_t2")
-  // beacon_brazier_t2：docs/ch2.md 第 6 节
-  event.shaped(Item.of("everlit:beacon_brazier_t2", 1), ["SKS", "KBK", "SKS"], {"S": "create:brass_sheet", "K": "everlit:kindling_artisan_t2", "B": "everlit:beacon_brazier"}).id("everlit:beacon_brazier_t2")
-  // beacon_coil_t2：docs/ch2.md 第 6 节
-  event.shaped(Item.of("everlit:beacon_coil_t2", 2), ["WWW", "WKW", "WWW"], {"W": "gtceu:copper_single_wire", "K": "everlit:kindling_nexus_t2"}).id("everlit:beacon_coil_t2")
-  // beacon_lens_t2：docs/ch2.md 第 6 节
-  event.shapeless(Item.of("everlit:beacon_lens_t2", 2), ["minecraft:glass", "minecraft:glass", "minecraft:glass", "minecraft:glass", "minecraft:quartz", "everlit:kindling_arcane_t2"]).id("everlit:beacon_lens_t2")
-  // wick_l2：docs/ch2.md 第 6 节
-  event.shaped(Item.of("everlit:wick_l2", 1), ["RKR", "KWK", "RKR"], {"R": "minecraft:blaze_rod", "K": "everlit:kindling_expedition_t2", "W": "everlit:wick_l1"}).id("everlit:wick_l2")
-  // tech_core_ch2：docs/ch2.md 第 7 节；DECISIONS D-15
-  event.shapeless(Item.of("everlit:tech_core_ch2", 1), ["everlit:beacon_shard_ch2", "everlit:kindling_artisan_t2", "everlit:kindling_nexus_t2", "everlit:kindling_arcane_t2", "everlit:kindling_expedition_t2"]).keepIngredient("everlit:beacon_shard_ch2").id("everlit:tech_core_ch2")
+  // beacon_brazier_t2：docs/ch2.md 第 6 节；2.0：火种改为任意行会的同阶火种
+  event.shaped(Item.of("everlit:beacon_brazier_t2", 1), ["SKS", "KBK", "SKS"], {"S": "create:brass_sheet", "K": "#everlit:kindling_t2", "B": "everlit:beacon_brazier"}).id("everlit:beacon_brazier_t2")
+  // beacon_coil_t2：docs/ch2.md 第 6 节；2.0：火种改为任意行会的同阶火种
+  event.shaped(Item.of("everlit:beacon_coil_t2", 2), ["WWW", "WKW", "WWW"], {"W": "gtceu:copper_single_wire", "K": "#everlit:kindling_t2"}).id("everlit:beacon_coil_t2")
+  // beacon_lens_t2：docs/ch2.md 第 6 节；2.0：火种改为任意行会的同阶火种
+  event.shapeless(Item.of("everlit:beacon_lens_t2", 2), ["minecraft:glass", "minecraft:glass", "minecraft:glass", "minecraft:glass", "minecraft:quartz", "#everlit:kindling_t2"]).id("everlit:beacon_lens_t2")
+  // wick_l2：docs/ch2.md 第 6 节；2.0：火种改为任意行会的同阶火种
+  event.shaped(Item.of("everlit:wick_l2", 1), ["RKR", "KWK", "RKR"], {"R": "minecraft:blaze_rod", "K": "#everlit:kindling_t2", "W": "everlit:wick_l1"}).id("everlit:wick_l2")
+  // tech_core_ch2：docs/DESIGN.md 第 3 节（2.0 六选三）：碎片加任意三个二阶火种
+  event.shapeless(Item.of("everlit:tech_core_ch2", 1), ["everlit:beacon_shard_ch2", "#everlit:kindling_t2", "#everlit:kindling_t2", "#everlit:kindling_t2"]).keepIngredient("everlit:beacon_shard_ch2").id("everlit:tech_core_ch2")
   // home_lv_machine_hull：docs/ch2.md 第 2 节；homing.csv。原配方上面加一行放工艺核心
   event.remove({ id: "gtceu:shaped/lv_machine_hull" })
   event.shaped(Item.of("gtceu:lv_machine_hull", 1), [" X ", "PLP", "CHC"], {"X": "everlit:tech_core_ch1", "P": "#forge:plates/wrought_iron", "L": "#forge:plates/steel", "C": "gtceu:tin_single_cable", "H": "gtceu:lv_machine_casing"}).id("everlit:home_lv_machine_hull")
@@ -68,30 +68,30 @@ ServerEvents.recipes(function (event) {
   // home_rs_engineering：docs/ch2.md 第 2 节；homing.csv。中间的铜锭换成工艺核心
   event.remove({ id: "immersiveengineering:crafting/rs_engineering" })
   event.shaped(Item.of("immersiveengineering:rs_engineering", 4), ["iri", "rXr", "iri"], {"X": "everlit:tech_core_ch1", "r": "#forge:dusts/redstone", "i": "#forge:sheetmetals/iron"}).id("everlit:home_rs_engineering")
-  // home_runic_altar：docs/ch2.md 第 2 节；homing.csv。下面加一行放符文火种和工艺核心
+  // home_runic_altar：docs/ch2.md 第 2 节；homing.csv。下面加一行放符文火种和工艺核心；2.0：火种改为任意行会的同阶火种
   event.remove({ id: "botania:runic_altar" })
-  event.shaped(Item.of("botania:runic_altar", 1), ["SSS", "SPS", "KX "], {"X": "everlit:tech_core_ch1", "K": "everlit:kindling_arcane_t1", "S": "botania:livingrock", "P": "botania:mana_pearl"}).id("everlit:home_runic_altar")
-  // home_runic_altar_alt：docs/ch2.md 第 2 节；homing.csv。用魔力钻石的那条同样处理
+  event.shaped(Item.of("botania:runic_altar", 1), ["SSS", "SPS", "KX "], {"X": "everlit:tech_core_ch1", "K": "#everlit:kindling_t1", "S": "botania:livingrock", "P": "botania:mana_pearl"}).id("everlit:home_runic_altar")
+  // home_runic_altar_alt：docs/ch2.md 第 2 节；homing.csv。用魔力钻石的那条同样处理；2.0：火种改为任意行会的同阶火种
   event.remove({ id: "botania:runic_altar_alt" })
-  event.shaped(Item.of("botania:runic_altar", 1), ["SSS", "SPS", "KX "], {"X": "everlit:tech_core_ch1", "K": "everlit:kindling_arcane_t1", "S": "botania:livingrock", "P": "#botania:mana_diamond_gems"}).id("everlit:home_runic_altar_alt")
-  // home_enchanting_apparatus：docs/ch2.md 第 2 节；homing.csv。下面两角的金粒换成符文火种和工艺核心
+  event.shaped(Item.of("botania:runic_altar", 1), ["SSS", "SPS", "KX "], {"X": "everlit:tech_core_ch1", "K": "#everlit:kindling_t1", "S": "botania:livingrock", "P": "#botania:mana_diamond_gems"}).id("everlit:home_runic_altar_alt")
+  // home_enchanting_apparatus：docs/ch2.md 第 2 节；homing.csv。下面两角的金粒换成符文火种和工艺核心；2.0：火种改为任意行会的同阶火种
   event.remove({ id: "ars_nouveau:enchanting_apparatus" })
-  event.shaped(Item.of("ars_nouveau:enchanting_apparatus", 1), ["nsn", "gdg", "KsX"], {"X": "everlit:tech_core_ch1", "K": "everlit:kindling_arcane_t1", "d": "#forge:gems/diamond", "g": "#forge:ingots/gold", "n": "#forge:nuggets/gold", "s": "ars_nouveau:sourcestone"}).id("everlit:home_enchanting_apparatus")
-  // home_scribes_table：docs/ch2.md 第 2 节；homing.csv。中间两格放工艺核心和符文火种
+  event.shaped(Item.of("ars_nouveau:enchanting_apparatus", 1), ["nsn", "gdg", "KsX"], {"X": "everlit:tech_core_ch1", "K": "#everlit:kindling_t1", "d": "#forge:gems/diamond", "g": "#forge:ingots/gold", "n": "#forge:nuggets/gold", "s": "ars_nouveau:sourcestone"}).id("everlit:home_enchanting_apparatus")
+  // home_scribes_table：docs/ch2.md 第 2 节；homing.csv。中间两格放工艺核心和符文火种；2.0：火种改为任意行会的同阶火种
   event.remove({ id: "ars_nouveau:scribes_table" })
-  event.shaped(Item.of("ars_nouveau:scribes_table", 1), ["xxx", "yXy", "zKz"], {"X": "everlit:tech_core_ch1", "K": "everlit:kindling_arcane_t1", "x": "ars_nouveau:archwood_slab", "y": "#forge:nuggets/gold", "z": "#forge:logs/archwood"}).id("everlit:home_scribes_table")
-  // home_inscription_table：docs/ch2.md 第 2 节；homing.csv
+  event.shaped(Item.of("ars_nouveau:scribes_table", 1), ["xxx", "yXy", "zKz"], {"X": "everlit:tech_core_ch1", "K": "#everlit:kindling_t1", "x": "ars_nouveau:archwood_slab", "y": "#forge:nuggets/gold", "z": "#forge:logs/archwood"}).id("everlit:home_scribes_table")
+  // home_inscription_table：docs/ch2.md 第 2 节；homing.csv；2.0：火种改为任意行会的同阶火种
   event.remove({ id: "irons_spellbooks:inscription_table" })
-  event.shaped(Item.of("irons_spellbooks:inscription_table", 1), ["X B", "TTT", "LKL"], {"X": "everlit:tech_core_ch1", "K": "everlit:kindling_arcane_t1", "B": "minecraft:book", "T": "#minecraft:wooden_slabs", "L": "#minecraft:wooden_fences"}).id("everlit:home_inscription_table")
-  // home_scroll_forge：docs/ch2.md 第 2 节；homing.csv
+  event.shaped(Item.of("irons_spellbooks:inscription_table", 1), ["X B", "TTT", "LKL"], {"X": "everlit:tech_core_ch1", "K": "#everlit:kindling_t1", "B": "minecraft:book", "T": "#minecraft:wooden_slabs", "L": "#minecraft:wooden_fences"}).id("everlit:home_inscription_table")
+  // home_scroll_forge：docs/ch2.md 第 2 节；homing.csv；2.0：火种改为任意行会的同阶火种
   event.remove({ id: "irons_spellbooks:scroll_forge" })
-  event.shaped(Item.of("irons_spellbooks:scroll_forge", 1), ["DDD", "XOK", "OOO"], {"X": "everlit:tech_core_ch1", "K": "everlit:kindling_arcane_t1", "D": "minecraft:polished_deepslate", "O": "minecraft:crying_obsidian"}).id("everlit:home_scroll_forge")
-  // home_arcane_anvil：docs/ch2.md 第 2 节；homing.csv
+  event.shaped(Item.of("irons_spellbooks:scroll_forge", 1), ["DDD", "XOK", "OOO"], {"X": "everlit:tech_core_ch1", "K": "#everlit:kindling_t1", "D": "minecraft:polished_deepslate", "O": "minecraft:crying_obsidian"}).id("everlit:home_scroll_forge")
+  // home_arcane_anvil：docs/ch2.md 第 2 节；homing.csv；2.0：火种改为任意行会的同阶火种
   event.remove({ id: "irons_spellbooks:arcane_anvil" })
-  event.shaped(Item.of("irons_spellbooks:arcane_anvil", 1), ["AAA", "XDK", "SVS"], {"X": "everlit:tech_core_ch1", "K": "everlit:kindling_arcane_t1", "D": "#forge:gems/diamond", "V": "minecraft:anvil", "S": "minecraft:polished_deepslate", "A": "minecraft:amethyst_block"}).id("everlit:home_arcane_anvil")
-  // home_alchemist_cauldron：docs/ch2.md 第 2 节；homing.csv
+  event.shaped(Item.of("irons_spellbooks:arcane_anvil", 1), ["AAA", "XDK", "SVS"], {"X": "everlit:tech_core_ch1", "K": "#everlit:kindling_t1", "D": "#forge:gems/diamond", "V": "minecraft:anvil", "S": "minecraft:polished_deepslate", "A": "minecraft:amethyst_block"}).id("everlit:home_arcane_anvil")
+  // home_alchemist_cauldron：docs/ch2.md 第 2 节；homing.csv；2.0：火种改为任意行会的同阶火种
   event.remove({ id: "irons_spellbooks:alchemist_cauldron" })
-  event.shaped(Item.of("irons_spellbooks:alchemist_cauldron", 1), ["IXI", "KCI", "EFE"], {"X": "everlit:tech_core_ch1", "K": "everlit:kindling_arcane_t1", "I": "#forge:ingots/iron", "E": "irons_spellbooks:arcane_essence", "F": "irons_spellbooks:cinder_essence", "C": "minecraft:cauldron"}).id("everlit:home_alchemist_cauldron")
+  event.shaped(Item.of("irons_spellbooks:alchemist_cauldron", 1), ["IXI", "KCI", "EFE"], {"X": "everlit:tech_core_ch1", "K": "#everlit:kindling_t1", "I": "#forge:ingots/iron", "E": "irons_spellbooks:arcane_essence", "F": "irons_spellbooks:cinder_essence", "C": "minecraft:cauldron"}).id("everlit:home_alchemist_cauldron")
   // kindling_artisan_t3：docs/ch3.md 第 3 节，工匠会。压力室，3 巴；铁木锭来自远征会，Blank Slate 来自秘法会
   event.custom({"type": "pneumaticcraft:pressure_chamber", "inputs": [{"item": "pneumaticcraft:turbine_rotor"}, {"type": "pneumaticcraft:stacked_item", "count": 2, "tag": "forge:ingots/invar"}, {"item": "twilightforest:ironwood_ingot"}, {"item": "bloodmagic:blankslate"}], "pressure": 3.0, "results": [{"item": "everlit:kindling_artisan_t3", "count": 4}]}).id("everlit:kindling_artisan_t3")
   // kindling_nexus_t3：docs/ch3.md 第 3 节，枢机会。MV 组装机，耗电 120；Turbine Blade 来自工匠会，铁木锭来自远征会
@@ -100,22 +100,22 @@ ServerEvents.recipes(function (event) {
   event.shapeless(Item.of("everlit:kindling_blank_arcane_t3", 4), ["bloodmagic:reinforcedslate", "occultism:otherstone", "occultism:otherstone", "ae2:logic_processor", "pneumaticcraft:turbine_blade"]).id("everlit:kindling_blank_arcane_t3")
   // kindling_arcane_t3：docs/ch3.md 第 3 节，秘法会。二级血之祭坛，每个耗 1000 LP
   event.custom({"type": "bloodmagic:altar", "altarSyphon": 1000, "consumptionRate": 20, "drainRate": 10, "input": {"item": "everlit:kindling_blank_arcane_t3"}, "output": {"item": "everlit:kindling_arcane_t3"}, "upgradeLevel": 1}).id("everlit:kindling_arcane_t3")
-  // kindling_expedition_t3：docs/ch3.md 第 3 节，远征会。Blank Slate 来自秘法会，逻辑处理器来自枢机会
-  event.shapeless(Item.of("everlit:kindling_expedition_t3", 4), ["aether:swet_ball", "aether:swet_ball", "twilightforest:raven_feather", "twilightforest:raven_feather", "aether:aechor_petal", "twilightforest:torchberries", "bloodmagic:blankslate", "ae2:logic_processor"]).id("everlit:kindling_expedition_t3")
+  // kindling_expedition_t3：docs/ch3.md 第 3 节，远征会。Blank Slate 来自秘法会，逻辑处理器来自枢机会；2.0：加三阶猎证，不消耗
+  event.shapeless(Item.of("everlit:kindling_expedition_t3", 4), ["aether:swet_ball", "aether:swet_ball", "twilightforest:raven_feather", "twilightforest:raven_feather", "aether:aechor_petal", "twilightforest:torchberries", "bloodmagic:blankslate", "ae2:logic_processor", "everlit:hunt_license_ch3"]).keepIngredient("everlit:hunt_license_ch3").id("everlit:kindling_expedition_t3")
   // kindling_harvest_t3：docs/ch3.md 第 5 节，丰饶会
   event.shapeless(Item.of("everlit:kindling_harvest_t3", 4), ["farmersdelight:roasted_mutton_chops", "farmersdelight:mushroom_rice", "farmersdelight:vegetable_noodles", "farmersdelight:bacon_and_eggs"]).id("everlit:kindling_harvest_t3")
   // kindling_builder_t3：docs/ch3.md 第 5 节，营造会
   event.shapeless(Item.of("everlit:kindling_builder_t3", 4), ["aether:holystone_bricks", "aether:holystone_bricks", "aether:holystone_bricks", "twilightforest:twilight_oak_planks", "twilightforest:twilight_oak_planks", "twilightforest:twilight_oak_planks", "aether:quicksoil_glass", "aether:quicksoil_glass", "everlit:permit_t3"]).keepIngredient("everlit:permit_t3").id("everlit:kindling_builder_t3")
-  // beacon_brazier_t3：docs/ch3.md 第 6 节
-  event.shaped(Item.of("everlit:beacon_brazier_t3", 1), ["SKS", "KBK", "SKS"], {"S": "#forge:ingots/compressed_iron", "K": "everlit:kindling_artisan_t3", "B": "everlit:beacon_brazier_t2"}).id("everlit:beacon_brazier_t3")
-  // beacon_coil_t3：docs/ch3.md 第 6 节
-  event.shaped(Item.of("everlit:beacon_coil_t3", 2), ["WWW", "WKW", "WWW"], {"W": "gtceu:cupronickel_single_wire", "K": "everlit:kindling_nexus_t3"}).id("everlit:beacon_coil_t3")
-  // beacon_lens_t3：docs/ch3.md 第 6 节
-  event.shapeless(Item.of("everlit:beacon_lens_t3", 2), ["ae2:quartz_glass", "ae2:quartz_glass", "ae2:quartz_glass", "ae2:quartz_glass", "aether:zanite_gemstone", "everlit:kindling_arcane_t3"]).id("everlit:beacon_lens_t3")
-  // wick_l3：docs/ch3.md 第 6 节
-  event.shaped(Item.of("everlit:wick_l3", 1), ["RKR", "KWK", "RKR"], {"R": "aether:golden_amber", "K": "everlit:kindling_expedition_t3", "W": "everlit:wick_l2"}).id("everlit:wick_l3")
-  // tech_core_ch3：docs/ch3.md 第 7 节；DECISIONS D-15
-  event.shapeless(Item.of("everlit:tech_core_ch3", 1), ["everlit:beacon_shard_ch3", "everlit:kindling_artisan_t3", "everlit:kindling_nexus_t3", "everlit:kindling_arcane_t3", "everlit:kindling_expedition_t3"]).keepIngredient("everlit:beacon_shard_ch3").id("everlit:tech_core_ch3")
+  // beacon_brazier_t3：docs/ch3.md 第 6 节；2.0：火种改为任意行会的同阶火种
+  event.shaped(Item.of("everlit:beacon_brazier_t3", 1), ["SKS", "KBK", "SKS"], {"S": "#forge:ingots/compressed_iron", "K": "#everlit:kindling_t3", "B": "everlit:beacon_brazier_t2"}).id("everlit:beacon_brazier_t3")
+  // beacon_coil_t3：docs/ch3.md 第 6 节；2.0：火种改为任意行会的同阶火种
+  event.shaped(Item.of("everlit:beacon_coil_t3", 2), ["WWW", "WKW", "WWW"], {"W": "gtceu:cupronickel_single_wire", "K": "#everlit:kindling_t3"}).id("everlit:beacon_coil_t3")
+  // beacon_lens_t3：docs/ch3.md 第 6 节；2.0：火种改为任意行会的同阶火种
+  event.shapeless(Item.of("everlit:beacon_lens_t3", 2), ["ae2:quartz_glass", "ae2:quartz_glass", "ae2:quartz_glass", "ae2:quartz_glass", "aether:zanite_gemstone", "#everlit:kindling_t3"]).id("everlit:beacon_lens_t3")
+  // wick_l3：docs/ch3.md 第 6 节；2.0：火种改为任意行会的同阶火种
+  event.shaped(Item.of("everlit:wick_l3", 1), ["RKR", "KWK", "RKR"], {"R": "aether:golden_amber", "K": "#everlit:kindling_t3", "W": "everlit:wick_l2"}).id("everlit:wick_l3")
+  // tech_core_ch3：docs/DESIGN.md 第 3 节（2.0 六选三）：碎片加任意三个三阶火种
+  event.shapeless(Item.of("everlit:tech_core_ch3", 1), ["everlit:beacon_shard_ch3", "#everlit:kindling_t3", "#everlit:kindling_t3", "#everlit:kindling_t3"]).keepIngredient("everlit:beacon_shard_ch3").id("everlit:tech_core_ch3")
   // home_mv_machine_hull：docs/ch3.md 第 2 节；homing.csv。原配方上面加一行放工艺核心
   event.remove({ id: "gtceu:shaped/mv_machine_hull" })
   event.shaped(Item.of("gtceu:mv_machine_hull", 1), [" X ", "PLP", "CHC"], {"X": "everlit:tech_core_ch2", "P": "#forge:plates/wrought_iron", "L": "#forge:plates/aluminium", "C": "gtceu:copper_single_cable", "H": "gtceu:mv_machine_casing"}).id("everlit:home_mv_machine_hull")
@@ -141,18 +141,18 @@ ServerEvents.recipes(function (event) {
   // home_me_drive：docs/ch3.md 第 2 节；homing.csv。中间的空格放工艺核心
   event.remove({ id: "ae2:network/blocks/storage_drive" })
   event.shaped(Item.of("ae2:drive", 1), ["aba", "cXc", "aba"], {"X": "everlit:tech_core_ch2", "a": "#forge:ingots/iron", "b": "ae2:engineering_processor", "c": "ae2:fluix_glass_cable"}).id("everlit:home_me_drive")
-  // home_blood_altar：docs/ch3.md 第 2 节；homing.csv。上边的空格放工艺核心，下边中间的金锭换成符文火种
+  // home_blood_altar：docs/ch3.md 第 2 节；homing.csv。上边的空格放工艺核心，下边中间的金锭换成符文火种；2.0：火种改为任意行会的同阶火种
   event.remove({ id: "bloodmagic:blood_altar" })
-  event.shaped(Item.of("bloodmagic:altar", 1), ["aXa", "aba", "cKc"], {"X": "everlit:tech_core_ch2", "K": "everlit:kindling_arcane_t2", "a": "#forge:stone", "b": "minecraft:furnace", "c": "#forge:ingots/gold"}).id("everlit:home_blood_altar")
-  // home_soul_forge：docs/ch3.md 第 2 节；homing.csv
+  event.shaped(Item.of("bloodmagic:altar", 1), ["aXa", "aba", "cKc"], {"X": "everlit:tech_core_ch2", "K": "#everlit:kindling_t2", "a": "#forge:stone", "b": "minecraft:furnace", "c": "#forge:ingots/gold"}).id("everlit:home_blood_altar")
+  // home_soul_forge：docs/ch3.md 第 2 节；homing.csv；2.0：火种改为任意行会的同阶火种
   event.remove({ id: "bloodmagic:soul_forge" })
-  event.shaped(Item.of("bloodmagic:soulforge", 1), ["iXi", "sSs", "Kos"], {"X": "everlit:tech_core_ch2", "K": "everlit:kindling_arcane_t2", "i": "#forge:ingots/iron", "s": "#forge:stone", "S": "bloodmagic:blankslate", "o": "#forge:storage_blocks/iron"}).id("everlit:home_soul_forge")
-  // home_alchemy_table：docs/ch3.md 第 2 节；homing.csv
+  event.shaped(Item.of("bloodmagic:soulforge", 1), ["iXi", "sSs", "Kos"], {"X": "everlit:tech_core_ch2", "K": "#everlit:kindling_t2", "i": "#forge:ingots/iron", "s": "#forge:stone", "S": "bloodmagic:blankslate", "o": "#forge:storage_blocks/iron"}).id("everlit:home_soul_forge")
+  // home_alchemy_table：docs/ch3.md 第 2 节；homing.csv；2.0：火种改为任意行会的同阶火种
   event.remove({ id: "bloodmagic:alchemy_table" })
-  event.shaped(Item.of("bloodmagic:alchemytable", 1), ["sXs", "wbw", "Kog"], {"X": "everlit:tech_core_ch2", "K": "everlit:kindling_arcane_t2", "s": "#forge:stone", "w": "#minecraft:planks", "b": "#forge:ingots/iron", "g": "#forge:ingots/gold", "o": "bloodmagic:blankslate"}).id("everlit:home_alchemy_table")
-  // home_golden_sacrificial_bowl：docs/ch3.md 第 2 节；homing.csv
+  event.shaped(Item.of("bloodmagic:alchemytable", 1), ["sXs", "wbw", "Kog"], {"X": "everlit:tech_core_ch2", "K": "#everlit:kindling_t2", "s": "#forge:stone", "w": "#minecraft:planks", "b": "#forge:ingots/iron", "g": "#forge:ingots/gold", "o": "bloodmagic:blankslate"}).id("everlit:home_alchemy_table")
+  // home_golden_sacrificial_bowl：docs/ch3.md 第 2 节；homing.csv；2.0：火种改为任意行会的同阶火种
   event.remove({ id: "occultism:crafting/golden_sacrificial_bowl" })
-  event.shaped(Item.of("occultism:golden_sacrificial_bowl", 1), ["gXg", "gbg", "gKg"], {"X": "everlit:tech_core_ch2", "K": "everlit:kindling_arcane_t2", "g": "#forge:ingots/gold", "b": "occultism:sacrificial_bowl"}).id("everlit:home_golden_sacrificial_bowl")
+  event.shaped(Item.of("occultism:golden_sacrificial_bowl", 1), ["gXg", "gbg", "gKg"], {"X": "everlit:tech_core_ch2", "K": "#everlit:kindling_t2", "g": "#forge:ingots/gold", "b": "occultism:sacrificial_bowl"}).id("everlit:home_golden_sacrificial_bowl")
   // kindling_artisan_t4：docs/ch4.md 第 3 节，工匠会。溶解成型机，胶乳 250；扼塞锭来自远征会，源质钢锭来自秘法会
   event.custom({"type": "industrialforegoing:dissolution_chamber", "input": [{"item": "industrialforegoing:plastic"}, {"item": "industrialforegoing:plastic"}, {"item": "create:precision_mechanism"}, {"item": "undergarden:cloggrum_ingot"}, {"item": "botania:elementium_ingot"}], "inputFluid": "{Amount:250,FluidName:\"industrialforegoing:latex\"}", "output": {"count": 4, "item": "everlit:kindling_artisan_t4"}, "processingTime": 300}).id("everlit:kindling_artisan_t4")
   // kindling_nexus_t4：docs/ch4.md 第 3 节，枢机会。HV 组装机，耗电 480；塑料片来自工匠会，扼塞锭来自远征会
@@ -161,24 +161,24 @@ ServerEvents.recipes(function (event) {
   event.shapeless(Item.of("everlit:kindling_blank_arcane_t4", 4), ["bloodmagic:infusedslate", "botania:elementium_ingot", "mekanism:alloy_infused", "industrialforegoing:plastic"]).id("everlit:kindling_blank_arcane_t4")
   // kindling_arcane_t4：docs/ch4.md 第 3 节，秘法会。三级血之祭坛，每个耗 2000 LP
   event.custom({"type": "bloodmagic:altar", "altarSyphon": 2000, "consumptionRate": 30, "drainRate": 15, "input": {"item": "everlit:kindling_blank_arcane_t4"}, "output": {"item": "everlit:kindling_arcane_t4"}, "upgradeLevel": 2}).id("everlit:kindling_arcane_t4")
-  // kindling_expedition_t4：docs/ch4.md 第 3 节，远征会。源质钢锭来自秘法会，灌注合金来自枢机会
-  event.shapeless(Item.of("everlit:kindling_expedition_t4", 4), ["undergarden:utheric_shard", "undergarden:utheric_shard", "deeperdarker:sculk_bone", "deeperdarker:sculk_bone", "undergarden:brute_tusk", "deeperdarker:soul_dust", "botania:elementium_ingot", "mekanism:alloy_infused"]).id("everlit:kindling_expedition_t4")
+  // kindling_expedition_t4：docs/ch4.md 第 3 节，远征会。源质钢锭来自秘法会，灌注合金来自枢机会；2.0：加四阶猎证，不消耗
+  event.shapeless(Item.of("everlit:kindling_expedition_t4", 4), ["undergarden:utheric_shard", "undergarden:utheric_shard", "deeperdarker:sculk_bone", "deeperdarker:sculk_bone", "undergarden:brute_tusk", "deeperdarker:soul_dust", "botania:elementium_ingot", "mekanism:alloy_infused", "everlit:hunt_license_ch4"]).keepIngredient("everlit:hunt_license_ch4").id("everlit:kindling_expedition_t4")
   // kindling_harvest_t4：docs/ch4.md 第 5 节，丰饶会
   event.shapeless(Item.of("everlit:kindling_harvest_t4", 4), ["farmersdelight:pumpkin_soup", "farmersdelight:noodle_soup", "farmersdelight:chicken_soup", "farmersdelight:baked_cod_stew"]).id("everlit:kindling_harvest_t4")
   // kindling_builder_t4：docs/ch4.md 第 5 节，营造会
   event.shapeless(Item.of("everlit:kindling_builder_t4", 4), ["undergarden:depthrock_bricks", "undergarden:depthrock_bricks", "undergarden:depthrock_bricks", "deeperdarker:sculk_stone_bricks", "deeperdarker:sculk_stone_bricks", "deeperdarker:sculk_stone_bricks", "undergarden:smogstem_planks", "undergarden:smogstem_planks", "everlit:permit_t4"]).keepIngredient("everlit:permit_t4").id("everlit:kindling_builder_t4")
-  // beacon_casing_t2：docs/ch4.md 第 6 节
-  event.shaped(Item.of("everlit:beacon_casing_t2", 8), ["SSS", "SKS", "SSS"], {"S": "#forge:plates/stainless_steel", "K": "everlit:kindling_artisan_t4"}).id("everlit:beacon_casing_t2")
-  // beacon_brazier_t4：docs/ch4.md 第 6 节
-  event.shaped(Item.of("everlit:beacon_brazier_t4", 1), ["SKS", "KBK", "SKS"], {"S": "#forge:ingots/stainless_steel", "K": "everlit:kindling_artisan_t4", "B": "everlit:beacon_brazier_t3"}).id("everlit:beacon_brazier_t4")
-  // beacon_coil_t4：docs/ch4.md 第 6 节
-  event.shaped(Item.of("everlit:beacon_coil_t4", 2), ["WWW", "WKW", "WWW"], {"W": "gtceu:kanthal_single_wire", "K": "everlit:kindling_nexus_t4"}).id("everlit:beacon_coil_t4")
-  // beacon_lens_t4：docs/ch4.md 第 6 节
-  event.shapeless(Item.of("everlit:beacon_lens_t4", 2), ["ae2:quartz_vibrant_glass", "ae2:quartz_vibrant_glass", "ae2:quartz_vibrant_glass", "ae2:quartz_vibrant_glass", "undergarden:regalium_crystal", "everlit:kindling_arcane_t4"]).id("everlit:beacon_lens_t4")
-  // wick_l4：docs/ch4.md 第 6 节
-  event.shaped(Item.of("everlit:wick_l4", 1), ["RKR", "KWK", "RKR"], {"R": "minecraft:echo_shard", "K": "everlit:kindling_expedition_t4", "W": "everlit:wick_l3"}).id("everlit:wick_l4")
-  // tech_core_ch4：docs/ch4.md 第 7 节；DECISIONS D-15
-  event.shapeless(Item.of("everlit:tech_core_ch4", 1), ["everlit:beacon_shard_ch4", "everlit:kindling_artisan_t4", "everlit:kindling_nexus_t4", "everlit:kindling_arcane_t4", "everlit:kindling_expedition_t4"]).keepIngredient("everlit:beacon_shard_ch4").id("everlit:tech_core_ch4")
+  // beacon_casing_t2：docs/ch4.md 第 6 节；2.0：火种改为任意行会的同阶火种
+  event.shaped(Item.of("everlit:beacon_casing_t2", 8), ["SSS", "SKS", "SSS"], {"S": "#forge:plates/stainless_steel", "K": "#everlit:kindling_t4"}).id("everlit:beacon_casing_t2")
+  // beacon_brazier_t4：docs/ch4.md 第 6 节；2.0：火种改为任意行会的同阶火种
+  event.shaped(Item.of("everlit:beacon_brazier_t4", 1), ["SKS", "KBK", "SKS"], {"S": "#forge:ingots/stainless_steel", "K": "#everlit:kindling_t4", "B": "everlit:beacon_brazier_t3"}).id("everlit:beacon_brazier_t4")
+  // beacon_coil_t4：docs/ch4.md 第 6 节；2.0：火种改为任意行会的同阶火种
+  event.shaped(Item.of("everlit:beacon_coil_t4", 2), ["WWW", "WKW", "WWW"], {"W": "gtceu:kanthal_single_wire", "K": "#everlit:kindling_t4"}).id("everlit:beacon_coil_t4")
+  // beacon_lens_t4：docs/ch4.md 第 6 节；2.0：火种改为任意行会的同阶火种
+  event.shapeless(Item.of("everlit:beacon_lens_t4", 2), ["ae2:quartz_vibrant_glass", "ae2:quartz_vibrant_glass", "ae2:quartz_vibrant_glass", "ae2:quartz_vibrant_glass", "undergarden:regalium_crystal", "#everlit:kindling_t4"]).id("everlit:beacon_lens_t4")
+  // wick_l4：docs/ch4.md 第 6 节；2.0：火种改为任意行会的同阶火种
+  event.shaped(Item.of("everlit:wick_l4", 1), ["RKR", "KWK", "RKR"], {"R": "minecraft:echo_shard", "K": "#everlit:kindling_t4", "W": "everlit:wick_l3"}).id("everlit:wick_l4")
+  // tech_core_ch4：docs/DESIGN.md 第 3 节（2.0 六选三）：碎片加任意三个四阶火种
+  event.shapeless(Item.of("everlit:tech_core_ch4", 1), ["everlit:beacon_shard_ch4", "#everlit:kindling_t4", "#everlit:kindling_t4", "#everlit:kindling_t4"]).keepIngredient("everlit:beacon_shard_ch4").id("everlit:tech_core_ch4")
   // home_hv_machine_hull：docs/ch4.md 第 2 节；homing.csv。原配方上面加一行放工艺核心
   event.remove({ id: "gtceu:shaped/hv_machine_hull" })
   event.shaped(Item.of("gtceu:hv_machine_hull", 1), [" X ", "PLP", "CHC"], {"X": "everlit:tech_core_ch3", "P": "#forge:plates/polyethylene", "L": "#forge:plates/stainless_steel", "C": "gtceu:gold_single_cable", "H": "gtceu:hv_machine_casing"}).id("everlit:home_hv_machine_hull")
@@ -203,12 +203,12 @@ ServerEvents.recipes(function (event) {
   // home_crafting_unit：docs/ch4.md 第 2 节；homing.csv。下边那个运算处理器换成工艺核心
   event.remove({ id: "ae2:network/crafting/cpu_crafting_unit" })
   event.shaped(Item.of("ae2:crafting_unit", 1), ["aba", "cdc", "aXa"], {"X": "everlit:tech_core_ch3", "a": "#forge:ingots/iron", "b": "ae2:calculation_processor", "c": "ae2:fluix_glass_cable", "d": "ae2:logic_processor"}).id("everlit:home_crafting_unit")
-  // home_alchemical_reaction_chamber：docs/ch4.md 第 2 节；homing.csv。配方里的气血宝珠是 Blood Magic 自己的特殊原料，所以整条照它的写法写
+  // home_alchemical_reaction_chamber：docs/ch4.md 第 2 节；homing.csv。配方里的气血宝珠是 Blood Magic 自己的特殊原料，所以整条照它的写法写；2.0：火种改为任意行会的同阶火种
   event.remove({ id: "bloodmagic:arc" })
-  event.custom({"type": "minecraft:crafting_shaped", "category": "misc", "key": {"X": {"item": "everlit:tech_core_ch3"}, "K": {"item": "everlit:kindling_arcane_t3"}, "I": {"tag": "forge:storage_blocks/iron"}, "S": {"item": "bloodmagic:infusedslate"}, "f": {"item": "minecraft:furnace"}, "o": {"type": "bloodmagic:bloodorb", "orb_tier": 3}, "s": {"tag": "forge:stone"}}, "pattern": ["sXs", "SoS", "KfI"], "result": {"item": "bloodmagic:alchemicalreactionchamber"}}).id("everlit:home_alchemical_reaction_chamber")
-  // home_terra_plate：docs/ch4.md 第 2 节；homing.csv。上面一排青金石块，两边换成工艺核心和符文火种
+  event.custom({"type": "minecraft:crafting_shaped", "category": "misc", "key": {"X": {"item": "everlit:tech_core_ch3"}, "K": {"tag": "everlit:kindling_t3"}, "I": {"tag": "forge:storage_blocks/iron"}, "S": {"item": "bloodmagic:infusedslate"}, "f": {"item": "minecraft:furnace"}, "o": {"type": "bloodmagic:bloodorb", "orb_tier": 3}, "s": {"tag": "forge:stone"}}, "pattern": ["sXs", "SoS", "KfI"], "result": {"item": "bloodmagic:alchemicalreactionchamber"}}).id("everlit:home_alchemical_reaction_chamber")
+  // home_terra_plate：docs/ch4.md 第 2 节；homing.csv。上面一排青金石块，两边换成工艺核心和符文火种；2.0：火种改为任意行会的同阶火种
   event.remove({ id: "botania:terra_plate" })
-  event.shaped(Item.of("botania:terra_plate", 1), ["XLK", "0M1", "283"], {"X": "everlit:tech_core_ch3", "K": "everlit:kindling_arcane_t3", "L": "minecraft:lapis_block", "0": "botania:rune_water", "1": "botania:rune_fire", "2": "botania:rune_earth", "3": "botania:rune_air", "8": "botania:rune_mana", "M": "#botania:manasteel_blocks"}).id("everlit:home_terra_plate")
+  event.shaped(Item.of("botania:terra_plate", 1), ["XLK", "0M1", "283"], {"X": "everlit:tech_core_ch3", "K": "#everlit:kindling_t3", "L": "minecraft:lapis_block", "0": "botania:rune_water", "1": "botania:rune_fire", "2": "botania:rune_earth", "3": "botania:rune_air", "8": "botania:rune_mana", "M": "#botania:manasteel_blocks"}).id("everlit:home_terra_plate")
   // kindling_artisan_t5：docs/ch5.md 第 3 节，工匠会。压力室，4.5 巴；泰拉钢锭来自秘法会，爆裂紫颂果来自远征会
   event.custom({"type": "pneumaticcraft:pressure_chamber", "inputs": [{"type": "pneumaticcraft:stacked_item", "count": 2, "item": "pneumaticcraft:printed_circuit_board"}, {"item": "create:precision_mechanism"}, {"item": "botania:terrasteel_ingot"}, {"item": "minecraft:popped_chorus_fruit"}], "pressure": 4.5, "results": [{"item": "everlit:kindling_artisan_t5", "count": 16}]}).id("everlit:kindling_artisan_t5")
   // kindling_nexus_t5：docs/ch5.md 第 3 节，枢机会。EV 组装机，耗电 1920；Finished PCB 来自工匠会，爆裂紫颂果来自远征会
@@ -217,18 +217,18 @@ ServerEvents.recipes(function (event) {
   event.shapeless(Item.of("everlit:kindling_blank_arcane_t5", 16), ["bloodmagic:demonslate", "botania:terrasteel_ingot", "mekanism:alloy_reinforced", "pneumaticcraft:printed_circuit_board"]).id("everlit:kindling_blank_arcane_t5")
   // kindling_arcane_t5：docs/ch5.md 第 3 节，秘法会。四级血之祭坛，每个耗 4000 LP
   event.custom({"type": "bloodmagic:altar", "altarSyphon": 4000, "consumptionRate": 40, "drainRate": 20, "input": {"item": "everlit:kindling_blank_arcane_t5"}, "output": {"item": "everlit:kindling_arcane_t5"}, "upgradeLevel": 3}).id("everlit:kindling_arcane_t5")
-  // kindling_expedition_t5：docs/ch5.md 第 3 节，远征会。泰拉钢锭来自秘法会，强化合金来自枢机会
-  event.shapeless(Item.of("everlit:kindling_expedition_t5", 16), ["minecraft:ender_pearl", "minecraft:ender_pearl", "minecraft:popped_chorus_fruit", "minecraft:popped_chorus_fruit", "minecraft:shulker_shell", "minecraft:phantom_membrane", "botania:terrasteel_ingot", "mekanism:alloy_reinforced"]).id("everlit:kindling_expedition_t5")
-  // beacon_brazier_t5：docs/ch5.md 第 6 节
-  event.shaped(Item.of("everlit:beacon_brazier_t5", 1), ["SKS", "KBK", "SKS"], {"S": "#forge:ingots/tungsten_steel", "K": "everlit:kindling_artisan_t5", "B": "everlit:beacon_brazier_t4"}).id("everlit:beacon_brazier_t5")
-  // beacon_coil_t5：docs/ch5.md 第 6 节
-  event.shaped(Item.of("everlit:beacon_coil_t5", 2), ["WWW", "WKW", "WWW"], {"W": "gtceu:nichrome_single_wire", "K": "everlit:kindling_nexus_t5"}).id("everlit:beacon_coil_t5")
-  // beacon_lens_t5：docs/ch5.md 第 6 节
-  event.shapeless(Item.of("everlit:beacon_lens_t5", 2), ["ae2:quartz_vibrant_glass", "ae2:quartz_vibrant_glass", "ae2:quartz_vibrant_glass", "ae2:quartz_vibrant_glass", "minecraft:ender_eye", "everlit:kindling_arcane_t5"]).id("everlit:beacon_lens_t5")
-  // wick_l5：docs/ch5.md 第 6 节
-  event.shaped(Item.of("everlit:wick_l5", 1), ["RKR", "KWK", "RKR"], {"R": "minecraft:end_rod", "K": "everlit:kindling_expedition_t5", "W": "everlit:wick_l4"}).id("everlit:wick_l5")
-  // tech_core_ch5：docs/ch5.md 第 7 节；DECISIONS D-15
-  event.shapeless(Item.of("everlit:tech_core_ch5", 1), ["everlit:beacon_shard_ch5", "everlit:kindling_artisan_t5", "everlit:kindling_nexus_t5", "everlit:kindling_arcane_t5", "everlit:kindling_expedition_t5"]).keepIngredient("everlit:beacon_shard_ch5").id("everlit:tech_core_ch5")
+  // kindling_expedition_t5：docs/ch5.md 第 3 节，远征会。泰拉钢锭来自秘法会，强化合金来自枢机会；2.0：加五阶猎证，不消耗
+  event.shapeless(Item.of("everlit:kindling_expedition_t5", 16), ["minecraft:ender_pearl", "minecraft:ender_pearl", "minecraft:popped_chorus_fruit", "minecraft:popped_chorus_fruit", "minecraft:shulker_shell", "minecraft:phantom_membrane", "botania:terrasteel_ingot", "mekanism:alloy_reinforced", "everlit:hunt_license_ch5"]).keepIngredient("everlit:hunt_license_ch5").id("everlit:kindling_expedition_t5")
+  // beacon_brazier_t5：docs/ch5.md 第 6 节；2.0：火种改为任意行会的同阶火种
+  event.shaped(Item.of("everlit:beacon_brazier_t5", 1), ["SKS", "KBK", "SKS"], {"S": "#forge:ingots/tungsten_steel", "K": "#everlit:kindling_t5", "B": "everlit:beacon_brazier_t4"}).id("everlit:beacon_brazier_t5")
+  // beacon_coil_t5：docs/ch5.md 第 6 节；2.0：火种改为任意行会的同阶火种
+  event.shaped(Item.of("everlit:beacon_coil_t5", 2), ["WWW", "WKW", "WWW"], {"W": "gtceu:nichrome_single_wire", "K": "#everlit:kindling_t5"}).id("everlit:beacon_coil_t5")
+  // beacon_lens_t5：docs/ch5.md 第 6 节；2.0：火种改为任意行会的同阶火种
+  event.shapeless(Item.of("everlit:beacon_lens_t5", 2), ["ae2:quartz_vibrant_glass", "ae2:quartz_vibrant_glass", "ae2:quartz_vibrant_glass", "ae2:quartz_vibrant_glass", "minecraft:ender_eye", "#everlit:kindling_t5"]).id("everlit:beacon_lens_t5")
+  // wick_l5：docs/ch5.md 第 6 节；2.0：火种改为任意行会的同阶火种
+  event.shaped(Item.of("everlit:wick_l5", 1), ["RKR", "KWK", "RKR"], {"R": "minecraft:end_rod", "K": "#everlit:kindling_t5", "W": "everlit:wick_l4"}).id("everlit:wick_l5")
+  // tech_core_ch5：docs/DESIGN.md 第 3 节（2.0 六选三）：碎片加任意三个五阶火种
+  event.shapeless(Item.of("everlit:tech_core_ch5", 1), ["everlit:beacon_shard_ch5", "#everlit:kindling_t5", "#everlit:kindling_t5", "#everlit:kindling_t5"]).keepIngredient("everlit:beacon_shard_ch5").id("everlit:tech_core_ch5")
   // home5_iv_machine_hull：docs/ch5.md 第 2 节；homing.csv。原配方上面加一行放工艺核心
   event.remove({ id: "gtceu:shaped/iv_machine_hull" })
   event.shaped(Item.of("gtceu:iv_machine_hull", 1), [" X ", "PLP", "CHC"], {"X": "everlit:tech_core_ch4", "P": "#forge:plates/polytetrafluoroethylene", "L": "#forge:plates/tungsten_steel", "C": "gtceu:platinum_single_cable", "H": "gtceu:iv_machine_casing"}).id("everlit:home5_iv_machine_hull")
@@ -241,13 +241,27 @@ ServerEvents.recipes(function (event) {
   // home5_teleporter：docs/ch5.md 第 2 节；homing.csv。下边那个钢质机壳换成工艺核心
   event.remove({ id: "mekanism:teleporter" })
   event.shaped(Item.of("mekanism:teleporter", 1), ["CSC", "STS", "CXC"], {"X": "everlit:tech_core_ch4", "C": "#forge:circuits/basic", "T": "mekanism:teleportation_core", "S": "mekanism:steel_casing"}).id("everlit:home5_teleporter")
-  // home5_gaia_pylon：docs/ch5.md 第 2 节；homing.csv。上面一排两边加上工艺核心和符文火种
+  // home5_gaia_pylon：docs/ch5.md 第 2 节；homing.csv。上面一排两边加上工艺核心和符文火种；2.0：火种改为任意行会的同阶火种
   event.remove({ id: "botania:gaia_pylon" })
-  event.shaped(Item.of("botania:gaia_pylon", 1), ["XDK", "EPE", " D "], {"X": "everlit:tech_core_ch4", "K": "everlit:kindling_arcane_t4", "D": "botania:pixie_dust", "E": "#botania:elementium_ingots", "P": "botania:mana_pylon"}).id("everlit:home5_gaia_pylon")
+  event.shaped(Item.of("botania:gaia_pylon", 1), ["XDK", "EPE", " D "], {"X": "everlit:tech_core_ch4", "K": "#everlit:kindling_t4", "D": "botania:pixie_dust", "E": "#botania:elementium_ingots", "P": "botania:mana_pylon"}).id("everlit:home5_gaia_pylon")
   // home5_ensouled_chassis：docs/ch5.md 第 2 节；homing.csv。中间的石英挪到下边，中间放工艺核心
   event.remove({ id: "enderio:ensouled_chassis" })
   event.shaped(Item.of("enderio:ensouled_chassis", 1), ["CIC", "IXI", "CQC"], {"X": "everlit:tech_core_ch4", "C": "enderio:soul_chain", "I": "#forge:ingots/soularium", "Q": "#forge:gems/quartz"}).id("everlit:home5_ensouled_chassis")
   // createdeco_cracked_red_bricks：issue #27。Create Deco 和 Twigs 都用熔炉把砖块烧成裂纹砖，原料相同，熔炉里只有 Twigs 那条生效。Create Deco 的那种改成切石机切
   event.remove({ id: "createdeco:cracked_red_bricks_from_bricks_smelting" })
   event.custom({"type": "minecraft:stonecutting", "ingredient": {"item": "minecraft:bricks"}, "result": "createdeco:cracked_red_bricks", "count": 1}).id("everlit:createdeco_cracked_red_bricks")
+  // hunt_license_ch1：docs/DESIGN.md 第 4.1 节（2.0）：本章每个首领的印记各一个加一张纸
+  event.shapeless(Item.of("everlit:hunt_license_ch1", 1), ["everlit:mark_wroughtnaut", "everlit:mark_umvuthi", "minecraft:paper"]).id("everlit:hunt_license_ch1")
+  // hunt_license_ch2：docs/DESIGN.md 第 4.1 节（2.0）：本章每个首领的印记各一个加一张纸
+  event.shapeless(Item.of("everlit:hunt_license_ch2", 1), ["everlit:mark_wither", "everlit:mark_elder_guardian", "everlit:mark_frostmaw", "everlit:mark_monstrosity", "minecraft:paper"]).id("everlit:hunt_license_ch2")
+  // hunt_license_ch3：docs/DESIGN.md 第 4.1 节（2.0）：本章每个首领的印记各一个加一张纸
+  event.shapeless(Item.of("everlit:hunt_license_ch3", 1), ["everlit:mark_naga", "everlit:mark_lich", "everlit:mark_slider", "everlit:mark_valkyrie_queen", "minecraft:paper"]).id("everlit:hunt_license_ch3")
+  // hunt_license_ch4：docs/DESIGN.md 第 4.1 节（2.0）：本章每个首领的印记各一个加一张纸
+  event.shapeless(Item.of("everlit:hunt_license_ch4", 1), ["everlit:mark_warden", "everlit:mark_forgotten_guardian", "everlit:mark_stalker", "everlit:mark_ignis", "minecraft:paper"]).id("everlit:hunt_license_ch4")
+  // hunt_license_ch5：docs/DESIGN.md 第 4.1 节（2.0）：本章每个首领的印记各一个加一张纸
+  event.shapeless(Item.of("everlit:hunt_license_ch5", 1), ["everlit:mark_ender_guardian", "everlit:mark_harbinger", "everlit:mark_leviathan", "minecraft:paper"]).id("everlit:hunt_license_ch5")
+  // kindling_harvest_t5：docs/ch5.md 第 5 节（2.0），丰饶会：四种宴席加爆裂紫颂果
+  event.shapeless(Item.of("everlit:kindling_harvest_t5", 16), ["farmersdelight:honey_glazed_ham_block", "farmersdelight:shepherds_pie_block", "farmersdelight:roast_chicken_block", "farmersdelight:stuffed_pumpkin_block", "minecraft:popped_chorus_fruit", "minecraft:popped_chorus_fruit"]).id("everlit:kindling_harvest_t5")
+  // kindling_builder_t5：docs/ch5.md 第 5 节（2.0），营造会
+  event.shapeless(Item.of("everlit:kindling_builder_t5", 16), ["minecraft:purpur_block", "minecraft:purpur_block", "minecraft:purpur_block", "minecraft:end_stone_bricks", "minecraft:end_stone_bricks", "minecraft:end_stone_bricks", "minecraft:end_rod", "minecraft:end_rod", "everlit:permit_t5"]).keepIngredient("everlit:permit_t5").id("everlit:kindling_builder_t5")
 })

@@ -9,7 +9,7 @@
   R-02 配方编号唯一，输出是存在的物品
   T-01 标签成员都存在
   L-01 掉落表里的实体和物品都存在
-  H-01 配方归位：homing.csv 里的锚点件都有一条带上一章工艺核心的配方；魔法类另带上一章的符文火种
+  H-01 配方归位：homing.csv 里的锚点件都有一条带上一章工艺核心的配方；魔法类另带任意行会的上一阶火种（D-55）
   S-02 版本：pack.toml 里的版本有发布说明，README 写的是同一个版本
   Q-01 任务书：章节和任务的 key、文件名不重复
   Q-02 任务书：每个任务有标题、说明、完成条件，写法认得
@@ -282,7 +282,7 @@ def rule_homing(root: Path):
         if category != "锚点件" or chapter < 2:
             continue
         core = f"everlit:tech_core_ch{chapter - 1}"
-        rune = f"everlit:kindling_arcane_t{chapter - 1}"
+        rune = f"#everlit:kindling_t{chapter - 1}"  # 2.0：任意行会的上一阶火种，不再要求符文火种
         found = by_output.get(item, [])
         if not found:
             out.append(("FAIL", "H-01", f"homing.csv 第 {n} 行：{item} 是锚点件，但 recipes.json 里没有产出它的配方"))
@@ -292,7 +292,7 @@ def rule_homing(root: Path):
             if core not in refs:
                 out.append(("FAIL", "H-01", f"配方 {r['id']} 产出锚点件 {item}，但原料里没有 {core}"))
             if row.get("magic", "").strip() == "是" and rune not in refs:
-                out.append(("FAIL", "H-01", f"配方 {r['id']} 产出魔法类锚点件 {item}，但原料里没有 {rune}"))
+                out.append(("FAIL", "H-01", f"配方 {r['id']} 产出魔法类锚点件 {item}，但原料里没有任意行会的上一阶火种 {rune}"))
             if not r.get("replaces"):
                 out.append(("FAIL", "H-01", f"配方 {r['id']} 产出锚点件 {item}，但没有用 replaces 写明它替换了原来的哪条配方"))
     return out

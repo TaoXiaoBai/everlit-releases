@@ -70,6 +70,14 @@ StartupEvents.registry('item', function (event) {
   event.create('everlit:beacon_shard_ch5')
   event.create('everlit:tech_core_ch5')
   event.create('everlit:wick_l5')
+  event.create('everlit:kindling_harvest_t5')
+  event.create('everlit:kindling_builder_t5')
+  event.create('everlit:permit_t5')
+  event.create('everlit:hunt_license_ch1')
+  event.create('everlit:hunt_license_ch2')
+  event.create('everlit:hunt_license_ch3')
+  event.create('everlit:hunt_license_ch4')
+  event.create('everlit:hunt_license_ch5')
 })
 
 StartupEvents.registry('block', function (event) {

@@ -140,7 +140,6 @@
 			]
 			description: ["{everlit.quest.harvest_kindling.text0}"]
 			id: "20D4680DFA7BA7F5"
-			optional: true
 			rewards: [
 				{
 					id: "3B0A4CE2F5505A0E"
@@ -148,7 +147,6 @@
 					xp_levels: 3
 				}
 			]
-			shape: "rsquare"
 			tasks: [
 				{
 					count: 4L
@@ -281,7 +279,6 @@
 			]
 			description: ["{everlit.quest.harvest2_kindling.text0}"]
 			id: "1CD41E492B3958CA"
-			optional: true
 			rewards: [
 				{
 					id: "5DF81D098538859A"
@@ -289,7 +286,6 @@
 					xp_levels: 5
 				}
 			]
-			shape: "rsquare"
 			tasks: [
 				{
 					count: 4L
@@ -401,7 +397,6 @@
 			]
 			description: ["{everlit.quest.harvest3_kindling.text0}"]
 			id: "36F6A254FCF576E3"
-			optional: true
 			rewards: [
 				{
 					id: "227122D363531781"
@@ -409,7 +404,6 @@
 					xp_levels: 8
 				}
 			]
-			shape: "rsquare"
 			tasks: [
 				{
 					count: 4L
@@ -521,7 +515,6 @@
 			]
 			description: ["{everlit.quest.harvest4_kindling.text0}"]
 			id: "1794625B42F06D02"
-			optional: true
 			rewards: [
 				{
 					id: "53E9DF0F60E2B621"
@@ -529,7 +522,6 @@
 					xp_levels: 10
 				}
 			]
-			shape: "rsquare"
 			tasks: [
 				{
 					count: 4L
@@ -541,6 +533,36 @@
 			title: "{everlit.quest.harvest4_kindling.title}"
 			x: 4.0d
 			y: 18.75d
+		}
+		{
+			dependencies: [
+				"1794625B42F06D02"
+				"6B08441E2D9AB83D"
+			]
+			description: [
+				"{everlit.quest.harvest5_kindling.text0}"
+				""
+				"{everlit.quest.harvest5_kindling.text2}"
+			]
+			id: "6FFBB815B2A9F56D"
+			rewards: [
+				{
+					id: "426E5ECDF7FF3A50"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "2DE2735DD7CF72EC"
+					item: "everlit:kindling_harvest_t5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest5_kindling.title}"
+			x: 0.0d
+			y: 22.75d
 		}
 	]
 	subtitle: ["{everlit.chapter.harvest.sub0}"]
