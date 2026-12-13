@@ -1,1 +1,9 @@
 output,inputs,chapter,note
+minecraft:salmon,,1,钓鱼和杀鲑鱼得到。另有模组配方能产出它，所以不算“天然物品”，要在这里补上
+ae2:silicon_press,,1,应用能源的压印模板只在陨石里找到（世界生成）。第三章才用到，但第一章就能找到
+ae2:logic_processor_press,,1,同上
+ae2:calculation_processor_press,,1,同上
+ae2:engineering_processor_press,,1,同上
+deeperdarker:cobbled_sculk_stone,,4,彼方的幽匿石挖下来就是它。另有配方能产出它，所以要在这里补上
+mekanism:alloy_infused,minecraft:copper_ingot;minecraft:redstone,1,冶金灌注机：铜锭加红石。红石在这台机器里是“灌注类型”而不是物品，导出的配方里认不出来
+mekanism:alloy_reinforced,mekanism:alloy_infused;minecraft:diamond,1,冶金灌注机：合金加钻石。理由同上

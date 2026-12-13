@@ -127,9 +127,17 @@ run_server() {
     # GregTech 的配置（issue #12）：第一次启动时按默认值生成。收进产物，也整份打进运行日志，方便不下载产物就能看
     if [ -f "$SERVER/config/gtceu.yaml" ]; then
       cp -f "$SERVER/config/gtceu.yaml" "$OUT/gtceu.yaml"
-      echo "== GregTech 配置 config/gtceu.yaml（第一次启动生成的默认值）"
-      cat "$SERVER/config/gtceu.yaml"
-      echo "== GregTech 配置结束"
+      if [ -f "$ROOT/pack/config/gtceu.yaml" ]; then
+        # 整合包自带这份配置（design/modfacts/gtceu-config.md）。只打出游戏改过的地方：空的就说明游戏原样读进去了
+        echo "== GregTech 配置：整合包自带的和游戏启动后的差别（空=一致）"
+        diff "$ROOT/pack/config/gtceu.yaml" "$SERVER/config/gtceu.yaml" || true
+        grep -nE "disableManualCompression|harderCharcoalRecipe|hardGlassRecipes|flintAndSteelRequireSteel|hardIronRecipes|removeVanillaOreGen" "$SERVER/config/gtceu.yaml" || true
+        echo "== GregTech 配置结束"
+      else
+        echo "== GregTech 配置 config/gtceu.yaml（第一次启动生成的默认值）"
+        cat "$SERVER/config/gtceu.yaml"
+        echo "== GregTech 配置结束"
+      fi
     fi
     [ -d "$SERVER/logs/almostunified" ] && cp -r "$SERVER/logs/almostunified" "$OUT/almostunified" 2>/dev/null
   else

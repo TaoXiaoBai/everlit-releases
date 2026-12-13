@@ -83,10 +83,15 @@ def main(out_dir: Path) -> int:
             source["配方对象（JSON 里没有）"] += 1
 
     # 手工补的做法
+    def token(text):
+        # 表里写物品编号就行；流体写 f:编号，标签写 #i:标签
+        text = text.strip()
+        return text if text.startswith(("i:", "f:", "#i:", "#f:")) else "i:" + text
+
     manual = []
     for row in read_csv(ROOT / "design" / "sheets" / "manual_edges.csv"):
-        ins = [[t.strip()] for t in row["inputs"].split(";") if t.strip()]
-        manual.append((f"manual:{row['output']}", "manual", [row["output"]], ins, int(row.get("chapter") or 1)))
+        ins = [[token(t)] for t in row["inputs"].split(";") if t.strip()]
+        manual.append((f"manual:{row['output']}", "manual", [token(row["output"])], ins, int(row.get("chapter") or 1)))
 
     produced = {t for _, _, outs, _ in recipes for t in outs}
     universe = {"i:" + x for x in items.get("ids", [])} | {"f:" + x for x in fluids.get("ids", [])}
