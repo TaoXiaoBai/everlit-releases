@@ -31,3 +31,6 @@ ServerAdvancementManager/\]: Parsing error loading custom advancement industrial
 # Lightman's Currency 带了给 IDAS（结构模组）村庄银行用的箱子战利品表。没装 IDAS，这张表引用的东西不存在，载入失败。
 # 只是这一张表不加载，没有别的影响。
 ForgeHooks/\]: Couldn't parse element loot_tables:lightmanscurrency:chest/village/idas_
+
+# Structurize（殖民地的前置库）启动时用 ERROR 级别打一行横线当分隔，横线本身没有内容。
+\[structurize/\]: -+\s*$

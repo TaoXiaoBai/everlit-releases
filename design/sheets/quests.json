@@ -6018,8 +6018,8 @@
      "optional": true
     },
     {
-     "key": "harvest2_salmon",
-     "title": "香烤鲑鱼",
+     "key": "harvest2_wine",
+     "title": "红葡萄酒",
      "pos": [
       2,
       9
@@ -6028,11 +6028,36 @@
       "harvest2_intro"
      ],
      "text": [
-      "材料和做法查物品列表。"
+      "葡萄酒模组（Vinery）：红葡萄放进葡萄踩桶（Grapevine Pot）里踩出葡萄汁，葡萄汁加糖倒进发酵桶，放酒瓶，等它酿好。",
+      "",
+      "葡萄藤要搭在架子上种，野外能找到野生葡萄。"
      ],
      "tasks": [
       {
-       "have": "farmersdelight:grilled_salmon",
+       "have": "vinery:red_wine",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "harvest2_baguette",
+     "title": "法棍",
+     "pos": [
+      3,
+      5.25
+     ],
+     "deps": [
+      "harvest2_intro"
+     ],
+     "text": [
+      "面包坊（Bakery）：先在和面碗里和出面团和甜面团，再进烤炉，加酵母烤出法棍。",
+      "",
+      "烤炉要架在热源上。"
+     ],
+     "tasks": [
+      {
+       "have": "bakery:baguette",
        "count": 1
       }
      ],
@@ -6049,10 +6074,13 @@
       "harvest2_pasta",
       "harvest2_ratatouille",
       "harvest2_steak",
-      "harvest2_salmon"
+      "harvest2_wine",
+      "harvest2_baguette"
      ],
      "text": [
-      "工作台：肉丸意面、蔬菜杂烩、牛排配马铃薯、香烤鲑鱼各一份，随便怎么摆，出四个二阶灶台火种。四个碗会还给你。"
+      "厨锅：红葡萄酒、法棍、肉丸意面、蔬菜杂烩、牛排配马铃薯各一份，再加一个二阶营造构件，出四个二阶灶台火种。",
+      "",
+      "营造构件是营造会的东西，那一页有做法，不选营造会也能自己压。"
      ],
      "tasks": [
       {
@@ -6134,8 +6162,8 @@
      "optional": true
     },
     {
-     "key": "harvest3_noodles",
-     "title": "蔬菜面",
+     "key": "harvest3_mead",
+     "title": "蜂蜜酒",
      "pos": [
       2,
       13.5
@@ -6144,19 +6172,21 @@
       "harvest3_intro"
      ],
      "text": [
-      "材料和做法查物品列表。"
+      "发酵桶：苹果汁加蜂蜜瓶和糖，酿出蜂蜜酒。",
+      "",
+      "蜂蜜从蜂箱里收。四季模组装上以后，冬天花不开，蜜蜂也歇着，提前多存一些。"
      ],
      "tasks": [
       {
-       "have": "farmersdelight:vegetable_noodles",
+       "have": "vinery:mead",
        "count": 1
       }
      ],
      "optional": true
     },
     {
-     "key": "harvest3_bacon",
-     "title": "培根蛋",
+     "key": "harvest3_wax",
+     "title": "蜂蜡",
      "pos": [
       2,
       15
@@ -6165,12 +6195,15 @@
       "harvest3_intro"
      ],
      "text": [
-      "材料和做法查物品列表。"
+      "多产蜜蜂（Productive Bees）的离心机：放进蜂巢，甩出蜂蜡和蜂蜜。",
+      "",
+      "离心机靠手摇不了，要用漏斗喂，或者换带电的那种。"
      ],
      "tasks": [
       {
-       "have": "farmersdelight:bacon_and_eggs",
-       "count": 1
+       "have": "#forge:wax",
+       "count": 1,
+       "name": "蜂蜡"
       }
      ],
      "optional": true
@@ -6185,11 +6218,13 @@
      "deps": [
       "harvest3_mutton",
       "harvest3_rice",
-      "harvest3_noodles",
-      "harvest3_bacon"
+      "harvest3_mead",
+      "harvest3_wax"
      ],
      "text": [
-      "工作台：烤羊排、蘑菇饭、蔬菜面、培根蛋各一份，随便怎么摆，出四个三阶灶台火种。四个碗会还给你。"
+      "厨锅：蜂蜜酒、蜂蜜糖、蜂蜡、烤羊排、蘑菇饭各一份，再加一个三阶营造构件，出四个三阶灶台火种。",
+      "",
+      "蜂蜜糖用蜂巢加蜂蜜瓶在工作台上合成。"
      ],
      "tasks": [
       {
@@ -6326,7 +6361,9 @@
       "harvest4_cod"
      ],
      "text": [
-      "工作台：南瓜汤、面条汤、鸡肉汤、烘焙鳕鱼炖各一份，随便怎么摆，出四个四阶灶台火种。四个碗会还给你。"
+      "机械动力工作盆，下面放烈焰人燃烧室加热，搅拌器搅：南瓜汤、面条汤、鸡肉汤、烘焙鳕鱼炖、水晶葡萄酒、巧克力蛋糕各一份，再加一个四阶营造构件，出四个四阶灶台火种。",
+      "",
+      "水晶葡萄酒（Cristel Wine）要烈焰棒发酵，巧克力蛋糕在面包坊的烘焙台上做。量大了可以装切片模组（Create Slice and Dice）的切片机，让机械动力替你切菜。"
      ],
      "tasks": [
       {
@@ -6352,9 +6389,9 @@
       "ch5_start"
      ],
      "text": [
-      "工作台：蜂蜜烤火腿、牧羊人派、烤鸡、填馅南瓜四种宴席各一整份，加两个爆裂紫颂果，随便怎么摆，出十六个五阶灶台火种。",
+      "机械动力工作盆，烈焰人燃烧室要喂烈焰蛋糕超级加热，搅拌器搅：蜂蜜烤火腿、牧羊人派、烤鸡、填馅南瓜四种宴席各一整份，爆裂紫颂果两个，至尊精华两个，再加一个五阶营造构件，出十六个五阶灶台火种。",
       "",
-      "宴席是放在地上一份份切着吃的那种，合成时要整块的。"
+      "宴席是放在地上一份份切着吃的那种，合成时要整块的。至尊精华是神秘农业的最高一级精华，从下面四级一路灌注上来。"
      ],
      "tasks": [
       {
@@ -6479,8 +6516,8 @@
      "repeatable": true
     },
     {
-     "key": "builder_kindling",
-     "title": "窑炉火种",
+     "key": "builder_panel",
+     "title": "一阶营造构件",
      "pos": [
       4,
       0
@@ -6489,9 +6526,31 @@
       "builder_permit"
      ],
      "text": [
-      "工作台：石砖类三块、木板类三块、玻璃类两块，再放上许可证，随便怎么摆，出四个一阶窑炉火种。许可证会留下。",
+      "动力辊压机架在机械动力工作盆上方，盆里放：石砖类四块、木板类四块、玻璃类四块。压一次出两个一阶营造构件。",
       "",
-      "石砖、木板、玻璃各自的各种变体都算数。"
+      "石砖、木板、玻璃各自的各种变体都算数。工作盆和辊压机的做法看工匠会那一页的前几步。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:builder_panel_t1",
+       "count": 2
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "builder_kindling",
+     "title": "窑炉火种",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "builder_permit",
+      "builder_panel"
+     ],
+     "text": [
+      "工作台：四个一阶营造构件，再放上许可证，随便怎么摆，出四个一阶窑炉火种。许可证会留下。"
      ],
      "tasks": [
       {
@@ -6509,7 +6568,7 @@
      "key": "builder_fuel",
      "title": "喂给灯塔",
      "pos": [
-      6,
+      8,
       0
      ],
      "deps": [
@@ -6539,23 +6598,24 @@
       "ch2_start"
      ],
      "text": [
-      "这一次要证明你用得上下界的建材：下界砖块十六块、石英块八块、任意陶瓦十六块。",
+      "这一次要证明你建起了一个殖民地：放下市政厅，等建筑工把它盖好，再让殖民地住满五个人。",
+      "",
+      "殖民地模组（MineColonies）的入门指南会一步步带你做。另外做一台铸币机，二阶构件要用它铸的铁币。",
       "",
       "完成以后领一张二阶营造许可证，合成时不会被用掉。"
      ],
      "tasks": [
       {
-       "have": "minecraft:nether_bricks",
-       "count": 16
+       "advancement": "minecolonies:minecolonies/build_town_hall",
+       "name": "盖好市政厅"
       },
       {
-       "have": "minecraft:quartz_block",
-       "count": 8
+       "advancement": "minecolonies:minecolonies/colony_population_5",
+       "name": "殖民地住满五人"
       },
       {
-       "have": "#minecraft:terracotta",
-       "count": 16,
-       "name": "任意陶瓦"
+       "have": "lightmanscurrency:coinmint",
+       "count": 1
       }
      ],
      "rewards": [
@@ -6598,6 +6658,29 @@
      "repeatable": true
     },
     {
+     "key": "builder2_panel",
+     "title": "二阶营造构件",
+     "pos": [
+      2,
+      2.5
+     ],
+     "deps": [
+      "builder2_permit"
+     ],
+     "text": [
+      "工作盆里放：下界砖块三块、任意陶瓦三块、石英块两块、铁币两枚，辊压机压一次出两个二阶营造构件。",
+      "",
+      "铁币用货币模组的铸币机（Coin Mint）铸，一块铁锭一枚。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:builder_panel_t2",
+       "count": 2
+      }
+     ],
+     "optional": true
+    },
+    {
      "key": "builder2_kindling",
      "title": "二阶窑炉火种",
      "pos": [
@@ -6605,10 +6688,13 @@
       4
      ],
      "deps": [
-      "builder2_permit"
+      "builder2_permit",
+      "builder2_panel"
      ],
      "text": [
-      "工作台：下界砖块三块、任意陶瓦三块、石英块两块，再放上二阶许可证，随便怎么摆，出四个二阶窑炉火种。许可证会留下。",
+      "工作台：四个二阶营造构件、一根法棍，再放上二阶许可证，随便怎么摆，出四个二阶窑炉火种。许可证会留下。",
+      "",
+      "法棍是面包坊（Bakery）的烤炉做的，丰饶会那一页有做法。",
       "",
       "放进灯塔的燃料箱，一个管四十分钟。"
      ],
@@ -6695,6 +6781,29 @@
      "repeatable": true
     },
     {
+     "key": "builder3_panel",
+     "title": "三阶营造构件",
+     "pos": [
+      2,
+      6.5
+     ],
+     "deps": [
+      "builder3_permit"
+     ],
+     "text": [
+      "工作盆里放：圣石砖两块、暮色橡木木板两块、速沙玻璃两块、混凝土两块、列车机壳一块，辊压机压一次出两个三阶营造构件。",
+      "",
+      "混凝土是沉浸工程的，列车机壳是机械动力的。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:builder_panel_t3",
+       "count": 2
+      }
+     ],
+     "optional": true
+    },
+    {
      "key": "builder3_kindling",
      "title": "三阶窑炉火种",
      "pos": [
@@ -6702,10 +6811,11 @@
       8
      ],
      "deps": [
-      "builder3_permit"
+      "builder3_permit",
+      "builder3_panel"
      ],
      "text": [
-      "工作台：圣石砖三块、暮色橡木木板三块、速沙玻璃两块，再放上三阶许可证，随便怎么摆，出四个三阶窑炉火种。许可证会留下。",
+      "工作台：四个三阶营造构件、一块蜂蜜糖，再放上三阶许可证，随便怎么摆，出四个三阶窑炉火种。许可证会留下。",
       "",
       "放进灯塔的燃料箱，一个管八十分钟。"
      ],
@@ -6732,24 +6842,22 @@
       "ch4_start"
      ],
      "text": [
-      "这一次要证明你用得上两个更深的维度的建材：渊邃石砖十六块、幽匿石砖十六块、烟梗木板八块。",
-      "",
-      "渊邃石砖和烟梗木板是深园的，幽匿石砖是幽冥的。",
+      "这一次殖民地要像个镇子：住满十个人，盖好仓库，并把建筑工小屋升到二级。",
       "",
       "完成以后领一张四阶营造许可证，合成时不会被用掉。"
      ],
      "tasks": [
       {
-       "have": "undergarden:depthrock_bricks",
-       "count": 16
+       "advancement": "minecolonies:minecolonies/colony_population_10",
+       "name": "殖民地住满十人"
       },
       {
-       "have": "deeperdarker:sculk_stone_bricks",
-       "count": 16
+       "advancement": "minecolonies:production/build_warehouse",
+       "name": "盖好仓库"
       },
       {
-       "have": "undergarden:smogstem_planks",
-       "count": 8
+       "advancement": "minecolonies:minecolonies/build_builder_2",
+       "name": "建筑工小屋二级"
       }
      ],
      "rewards": [
@@ -6792,6 +6900,29 @@
      "repeatable": true
     },
     {
+     "key": "builder4_panel",
+     "title": "四阶营造构件",
+     "pos": [
+      2,
+      10.5
+     ],
+     "deps": [
+      "builder4_permit"
+     ],
+     "text": [
+      "工作盆里放：渊邃石砖两块、幽匿石砖两块、烟梗木板两块、金币两枚，辊压机压一次出两个四阶营造构件。",
+      "",
+      "金币也是铸币机铸的，一块金锭一枚。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:builder_panel_t4",
+       "count": 2
+      }
+     ],
+     "optional": true
+    },
+    {
      "key": "builder4_kindling",
      "title": "四阶窑炉火种",
      "pos": [
@@ -6799,10 +6930,11 @@
       12
      ],
      "deps": [
-      "builder4_permit"
+      "builder4_permit",
+      "builder4_panel"
      ],
      "text": [
-      "工作台：渊邃石砖三块、幽匿石砖三块、烟梗木板两块，再放上四阶许可证，随便怎么摆，出四个四阶窑炉火种。许可证会留下。",
+      "工作台：四个四阶营造构件、一瓶红葡萄酒，再放上四阶许可证，随便怎么摆，出四个四阶窑炉火种。许可证会留下。",
       "",
       "放进灯塔的燃料箱，一个管一百六十分钟。"
      ],
@@ -6887,6 +7019,29 @@
      "repeatable": true
     },
     {
+     "key": "builder5_panel",
+     "title": "五阶营造构件",
+     "pos": [
+      2,
+      14.5
+     ],
+     "deps": [
+      "builder5_permit"
+     ],
+     "text": [
+      "工作盆里放：紫珀块两块、末地石砖两块、末地烛两根、钻石币两枚、帝国精华一个，辊压机压一次出两个五阶营造构件。",
+      "",
+      "帝国精华是神秘农业的第四级精华。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:builder_panel_t5",
+       "count": 2
+      }
+     ],
+     "optional": true
+    },
+    {
      "key": "builder5_kindling",
      "title": "五阶窑炉火种",
      "pos": [
@@ -6894,10 +7049,11 @@
       16
      ],
      "deps": [
-      "builder5_permit"
+      "builder5_permit",
+      "builder5_panel"
      ],
      "text": [
-      "工作台：紫珀块三块、末地石砖三块、末地烛两根，再放上五阶许可证，随便怎么摆，出十六个五阶窑炉火种。许可证会留下。"
+      "工作台：四个五阶营造构件、一瓶紫颂酒，再放上五阶许可证，随便怎么摆，出十六个五阶窑炉火种。许可证会留下。"
      ],
      "tasks": [
       {
@@ -14743,6 +14899,135 @@
    ],
    "quests": [
     "challenge_ultimate"
+   ]
+  },
+  {
+   "claim": "工作盆里压出一阶营造构件",
+   "type": "create:compacting",
+   "output": "everlit:builder_panel_t1",
+   "quests": [
+    "builder_panel"
+   ]
+  },
+  {
+   "claim": "工作盆里压出二阶营造构件",
+   "type": "create:compacting",
+   "output": "everlit:builder_panel_t2",
+   "quests": [
+    "builder2_panel"
+   ]
+  },
+  {
+   "claim": "工作盆里压出三阶营造构件",
+   "type": "create:compacting",
+   "output": "everlit:builder_panel_t3",
+   "quests": [
+    "builder3_panel"
+   ]
+  },
+  {
+   "claim": "工作盆里压出四阶营造构件",
+   "type": "create:compacting",
+   "output": "everlit:builder_panel_t4",
+   "quests": [
+    "builder4_panel"
+   ]
+  },
+  {
+   "claim": "工作盆里压出五阶营造构件",
+   "type": "create:compacting",
+   "output": "everlit:builder_panel_t5",
+   "quests": [
+    "builder5_panel"
+   ]
+  },
+  {
+   "claim": "铸币机把铁锭铸成铁币",
+   "type": "lightmanscurrency:coin_mint",
+   "output": "lightmanscurrency:coin_iron",
+   "input_any": [
+    "forge:ingots/iron"
+   ],
+   "quests": [
+    "builder2_panel"
+   ]
+  },
+  {
+   "claim": "铸币机把金锭铸成金币",
+   "type": "lightmanscurrency:coin_mint",
+   "output": "lightmanscurrency:coin_gold",
+   "input_any": [
+    "forge:ingots/gold"
+   ],
+   "quests": [
+    "builder4_panel"
+   ]
+  },
+  {
+   "claim": "发酵桶酿出红葡萄酒",
+   "type": "vinery:wine_fermentation",
+   "output": "vinery:red_wine",
+   "quests": [
+    "harvest2_wine"
+   ]
+  },
+  {
+   "claim": "烤炉烤出法棍",
+   "type": "bakery:stove",
+   "output": "bakery:baguette",
+   "quests": [
+    "harvest2_baguette"
+   ]
+  },
+  {
+   "claim": "厨锅做二阶灶台火种",
+   "type": "farmersdelight:cooking",
+   "output": "everlit:kindling_harvest_t2",
+   "quests": [
+    "harvest2_kindling"
+   ]
+  },
+  {
+   "claim": "发酵桶酿出蜂蜜酒",
+   "type": "vinery:wine_fermentation",
+   "output": "vinery:mead",
+   "quests": [
+    "harvest3_mead"
+   ]
+  },
+  {
+   "claim": "离心机把蜂巢甩出蜂蜡",
+   "type": "productivebees:centrifuge",
+   "output": "productivebees:wax",
+   "input_any": [
+    "minecraft:honeycomb"
+   ],
+   "quests": [
+    "harvest3_wax"
+   ]
+  },
+  {
+   "claim": "厨锅做三阶灶台火种",
+   "type": "farmersdelight:cooking",
+   "output": "everlit:kindling_harvest_t3",
+   "quests": [
+    "harvest3_kindling"
+   ]
+  },
+  {
+   "claim": "加热搅拌做四阶灶台火种",
+   "type": "create:mixing",
+   "output": "everlit:kindling_harvest_t4",
+   "quests": [
+    "harvest4_kindling"
+   ]
+  },
+  {
+   "claim": "超级加热搅拌做五阶灶台火种",
+   "type": "create:mixing",
+   "output": "everlit:kindling_harvest_t5",
+   "quests": [
+    "harvest5_kindling"
    ]
   }
  ],

@@ -255,29 +255,59 @@
 		}
 		{
 			dependencies: ["614B498327427552"]
-			description: ["{everlit.quest.harvest2_salmon.text0}"]
-			id: "5FA6B6941DB56DB4"
+			description: [
+				"{everlit.quest.harvest2_wine.text0}"
+				""
+				"{everlit.quest.harvest2_wine.text2}"
+			]
+			id: "7693F0E1CE4AD303"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					id: "4ACA1A8F26034E96"
-					item: "farmersdelight:grilled_salmon"
+					id: "06DA5E7F59E0D204"
+					item: "vinery:red_wine"
 					type: "item"
 				}
 			]
-			title: "{everlit.quest.harvest2_salmon.title}"
+			title: "{everlit.quest.harvest2_wine.title}"
 			x: 2.0d
 			y: 9.0d
+		}
+		{
+			dependencies: ["614B498327427552"]
+			description: [
+				"{everlit.quest.harvest2_baguette.text0}"
+				""
+				"{everlit.quest.harvest2_baguette.text2}"
+			]
+			id: "285D2338242DE263"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "614FC7CF1FB86A2C"
+					item: "bakery:baguette"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest2_baguette.title}"
+			x: 3.0d
+			y: 5.25d
 		}
 		{
 			dependencies: [
 				"7B3ABDA51AAB8418"
 				"3343775390EE6D5D"
 				"26E5F8B0B4B8DAD2"
-				"5FA6B6941DB56DB4"
+				"7693F0E1CE4AD303"
+				"285D2338242DE263"
 			]
-			description: ["{everlit.quest.harvest2_kindling.text0}"]
+			description: [
+				"{everlit.quest.harvest2_kindling.text0}"
+				""
+				"{everlit.quest.harvest2_kindling.text2}"
+			]
 			id: "1CD41E492B3958CA"
 			rewards: [
 				{
@@ -356,35 +386,50 @@
 		}
 		{
 			dependencies: ["12ECBCA3DFDDFFFD"]
-			description: ["{everlit.quest.harvest3_noodles.text0}"]
-			id: "578A6C5CD8EAE50F"
+			description: [
+				"{everlit.quest.harvest3_mead.text0}"
+				""
+				"{everlit.quest.harvest3_mead.text2}"
+			]
+			id: "17117F59E57924FE"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					id: "6D13D0AC05277A36"
-					item: "farmersdelight:vegetable_noodles"
+					id: "39F00D371497CF7A"
+					item: "vinery:mead"
 					type: "item"
 				}
 			]
-			title: "{everlit.quest.harvest3_noodles.title}"
+			title: "{everlit.quest.harvest3_mead.title}"
 			x: 2.0d
 			y: 13.5d
 		}
 		{
 			dependencies: ["12ECBCA3DFDDFFFD"]
-			description: ["{everlit.quest.harvest3_bacon.text0}"]
-			id: "3C8D7B5055EC0C1D"
+			description: [
+				"{everlit.quest.harvest3_wax.text0}"
+				""
+				"{everlit.quest.harvest3_wax.text2}"
+			]
+			id: "21F1B397F952235E"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					id: "78216E9CC125F434"
-					item: "farmersdelight:bacon_and_eggs"
+					id: "273C947B2FE6CC85"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "forge:wax"
+						}
+					}
+					title: "{everlit.quest.harvest3_wax.task0}"
 					type: "item"
 				}
 			]
-			title: "{everlit.quest.harvest3_bacon.title}"
+			title: "{everlit.quest.harvest3_wax.title}"
 			x: 2.0d
 			y: 15.0d
 		}
@@ -392,10 +437,14 @@
 			dependencies: [
 				"661045A2D87F7EF1"
 				"061676D14A3E70D8"
-				"578A6C5CD8EAE50F"
-				"3C8D7B5055EC0C1D"
+				"17117F59E57924FE"
+				"21F1B397F952235E"
 			]
-			description: ["{everlit.quest.harvest3_kindling.text0}"]
+			description: [
+				"{everlit.quest.harvest3_kindling.text0}"
+				""
+				"{everlit.quest.harvest3_kindling.text2}"
+			]
 			id: "36F6A254FCF576E3"
 			rewards: [
 				{
@@ -513,7 +562,11 @@
 				"68D6C99F7A8FBB6B"
 				"65AE2860BAA5DE48"
 			]
-			description: ["{everlit.quest.harvest4_kindling.text0}"]
+			description: [
+				"{everlit.quest.harvest4_kindling.text0}"
+				""
+				"{everlit.quest.harvest4_kindling.text2}"
+			]
 			id: "1794625B42F06D02"
 			rewards: [
 				{

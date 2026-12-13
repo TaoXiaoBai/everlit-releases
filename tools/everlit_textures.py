@@ -503,7 +503,7 @@ def draw(row):
         return draw_coin(row)
     if item_id.startswith("wick_"):
         return draw_wick(row, tier)
-    if item_id.startswith("beacon_casing"):
+    if item_id.startswith("beacon_casing") or item_id.startswith("builder_panel_"):
         return draw_casing(row, tier)
     if item_id.startswith("beacon_lens"):
         return draw_lens(row, tier)

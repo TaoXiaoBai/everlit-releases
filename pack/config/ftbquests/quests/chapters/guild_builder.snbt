@@ -111,10 +111,31 @@
 		{
 			dependencies: ["5BFD6A36016579A5"]
 			description: [
-				"{everlit.quest.builder_kindling.text0}"
+				"{everlit.quest.builder_panel.text0}"
 				""
-				"{everlit.quest.builder_kindling.text2}"
+				"{everlit.quest.builder_panel.text2}"
 			]
+			id: "5BF795E00E226EF4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "73941EEBE096D4A5"
+					item: "everlit:builder_panel_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder_panel.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5BFD6A36016579A5"
+				"5BF795E00E226EF4"
+			]
+			description: ["{everlit.quest.builder_kindling.text0}"]
 			id: "657666AF7F38708F"
 			rewards: [
 				{
@@ -132,7 +153,7 @@
 				}
 			]
 			title: "{everlit.quest.builder_kindling.title}"
-			x: 4.0d
+			x: 6.0d
 			y: 0.0d
 		}
 		{
@@ -153,7 +174,7 @@
 				}
 			]
 			title: "{everlit.quest.builder_fuel.title}"
-			x: 6.0d
+			x: 8.0d
 			y: 0.0d
 		}
 		{
@@ -162,6 +183,8 @@
 				"{everlit.quest.builder2_permit.text0}"
 				""
 				"{everlit.quest.builder2_permit.text2}"
+				""
+				"{everlit.quest.builder2_permit.text4}"
 			]
 			icon: "everlit:permit_t2"
 			id: "4EDEB9873B92A1B3"
@@ -177,28 +200,22 @@
 			size: 1.5d
 			tasks: [
 				{
-					count: 16L
+					advancement: "minecolonies:minecolonies/build_town_hall"
+					criterion: ""
 					id: "1872D930935DF123"
-					item: "minecraft:nether_bricks"
-					type: "item"
+					title: "{everlit.quest.builder2_permit.task0}"
+					type: "advancement"
 				}
 				{
-					count: 8L
+					advancement: "minecolonies:minecolonies/colony_population_5"
+					criterion: ""
 					id: "3C7892821BF05C53"
-					item: "minecraft:quartz_block"
-					type: "item"
+					title: "{everlit.quest.builder2_permit.task1}"
+					type: "advancement"
 				}
 				{
-					count: 16L
 					id: "67F159269DBD2423"
-					item: {
-						Count: 1
-						id: "itemfilters:tag"
-						tag: {
-							value: "minecraft:terracotta"
-						}
-					}
-					title: "{everlit.quest.builder2_permit.task2}"
+					item: "lightmanscurrency:coinmint"
 					type: "item"
 				}
 			]
@@ -234,9 +251,36 @@
 		{
 			dependencies: ["4EDEB9873B92A1B3"]
 			description: [
+				"{everlit.quest.builder2_panel.text0}"
+				""
+				"{everlit.quest.builder2_panel.text2}"
+			]
+			id: "5F232A0B3AC78D9F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "28CA4E35B29515F0"
+					item: "everlit:builder_panel_t2"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder2_panel.title}"
+			x: 2.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"4EDEB9873B92A1B3"
+				"5F232A0B3AC78D9F"
+			]
+			description: [
 				"{everlit.quest.builder2_kindling.text0}"
 				""
 				"{everlit.quest.builder2_kindling.text2}"
+				""
+				"{everlit.quest.builder2_kindling.text4}"
 			]
 			id: "10720C0113DB19B2"
 			rewards: [
@@ -331,6 +375,31 @@
 		{
 			dependencies: ["6959A569E5239858"]
 			description: [
+				"{everlit.quest.builder3_panel.text0}"
+				""
+				"{everlit.quest.builder3_panel.text2}"
+			]
+			id: "5CE9DAF684322031"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "21007BE377BFF7F0"
+					item: "everlit:builder_panel_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder3_panel.title}"
+			x: 2.0d
+			y: 6.5d
+		}
+		{
+			dependencies: [
+				"6959A569E5239858"
+				"5CE9DAF684322031"
+			]
+			description: [
 				"{everlit.quest.builder3_kindling.text0}"
 				""
 				"{everlit.quest.builder3_kindling.text2}"
@@ -361,8 +430,6 @@
 				"{everlit.quest.builder4_permit.text0}"
 				""
 				"{everlit.quest.builder4_permit.text2}"
-				""
-				"{everlit.quest.builder4_permit.text4}"
 			]
 			icon: "everlit:permit_t4"
 			id: "36ABFE43D1078841"
@@ -378,22 +445,25 @@
 			size: 1.5d
 			tasks: [
 				{
-					count: 16L
+					advancement: "minecolonies:minecolonies/colony_population_10"
+					criterion: ""
 					id: "042BBCA3497F03DF"
-					item: "undergarden:depthrock_bricks"
-					type: "item"
+					title: "{everlit.quest.builder4_permit.task0}"
+					type: "advancement"
 				}
 				{
-					count: 16L
+					advancement: "minecolonies:production/build_warehouse"
+					criterion: ""
 					id: "7D1410B5D4EC9022"
-					item: "deeperdarker:sculk_stone_bricks"
-					type: "item"
+					title: "{everlit.quest.builder4_permit.task1}"
+					type: "advancement"
 				}
 				{
-					count: 8L
+					advancement: "minecolonies:minecolonies/build_builder_2"
+					criterion: ""
 					id: "7304BCE4F4521314"
-					item: "undergarden:smogstem_planks"
-					type: "item"
+					title: "{everlit.quest.builder4_permit.task2}"
+					type: "advancement"
 				}
 			]
 			title: "{everlit.quest.builder4_permit.title}"
@@ -427,6 +497,31 @@
 		}
 		{
 			dependencies: ["36ABFE43D1078841"]
+			description: [
+				"{everlit.quest.builder4_panel.text0}"
+				""
+				"{everlit.quest.builder4_panel.text2}"
+			]
+			id: "6E234E9AF0AA1005"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "35668EE8995CB4E8"
+					item: "everlit:builder_panel_t4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder4_panel.title}"
+			x: 2.0d
+			y: 10.5d
+		}
+		{
+			dependencies: [
+				"36ABFE43D1078841"
+				"6E234E9AF0AA1005"
+			]
 			description: [
 				"{everlit.quest.builder4_kindling.text0}"
 				""
@@ -524,6 +619,31 @@
 		}
 		{
 			dependencies: ["3A8A83497E134FC2"]
+			description: [
+				"{everlit.quest.builder5_panel.text0}"
+				""
+				"{everlit.quest.builder5_panel.text2}"
+			]
+			id: "3635B7A82A1C366A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "028F8F93712D1E1E"
+					item: "everlit:builder_panel_t5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder5_panel.title}"
+			x: 2.0d
+			y: 14.5d
+		}
+		{
+			dependencies: [
+				"3A8A83497E134FC2"
+				"3635B7A82A1C366A"
+			]
 			description: ["{everlit.quest.builder5_kindling.text0}"]
 			id: "09382C0312D80100"
 			rewards: [

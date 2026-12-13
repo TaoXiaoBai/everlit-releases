@@ -218,20 +218,72 @@
   ]
  },
  {
+  "id": "builder_panel_t1",
+  "type": "custom",
+  "output": "everlit:builder_panel_t1",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "tag": "minecraft:stone_bricks"
+    },
+    {
+     "tag": "minecraft:stone_bricks"
+    },
+    {
+     "tag": "minecraft:stone_bricks"
+    },
+    {
+     "tag": "minecraft:stone_bricks"
+    },
+    {
+     "tag": "minecraft:planks"
+    },
+    {
+     "tag": "minecraft:planks"
+    },
+    {
+     "tag": "minecraft:planks"
+    },
+    {
+     "tag": "minecraft:planks"
+    },
+    {
+     "tag": "forge:glass"
+    },
+    {
+     "tag": "forge:glass"
+    },
+    {
+     "tag": "forge:glass"
+    },
+    {
+     "tag": "forge:glass"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:builder_panel_t1",
+     "count": 2
+    }
+   ]
+  },
+  "refs": [],
+  "source": "docs/ch1.md（2.0 产线加深），营造会：石砖、木板、玻璃在机械动力工作盆里压成构件"
+ },
+ {
   "id": "kindling_builder_t1",
   "type": "shapeless",
   "output": "everlit:kindling_builder_t1",
   "count": 4,
   "ingredients": [
-   "3x #minecraft:stone_bricks",
-   "3x #minecraft:planks",
-   "2x #forge:glass",
+   "4x everlit:builder_panel_t1",
    "everlit:permit_t1"
   ],
   "keep": [
    "everlit:permit_t1"
   ],
-  "source": "docs/ch1.md 第 4 节，营造会。工作台只有九格，所以是 3、3、2 加许可证"
+  "source": "docs/ch1.md（2.0 产线加深），营造会：四个构件加许可证"
  },
  {
   "id": "kindling_artisan_t2",
@@ -344,22 +396,99 @@
  },
  {
   "id": "kindling_harvest_t2",
-  "type": "shapeless",
+  "type": "custom",
   "output": "everlit:kindling_harvest_t2",
-  "count": 4,
-  "ingredients": [
+  "json": {
+   "type": "farmersdelight:cooking",
+   "recipe_book_tab": "meals",
+   "ingredients": [
+    {
+     "item": "vinery:red_wine"
+    },
+    {
+     "item": "bakery:baguette"
+    },
+    {
+     "item": "farmersdelight:pasta_with_meatballs"
+    },
+    {
+     "item": "farmersdelight:ratatouille"
+    },
+    {
+     "item": "farmersdelight:steak_and_potatoes"
+    },
+    {
+     "item": "everlit:builder_panel_t2"
+    }
+   ],
+   "result": {
+    "item": "everlit:kindling_harvest_t2",
+    "count": 4
+   },
+   "experience": 1.0,
+   "cookingtime": 400
+  },
+  "refs": [
+   "vinery:red_wine",
+   "bakery:baguette",
    "farmersdelight:pasta_with_meatballs",
    "farmersdelight:ratatouille",
    "farmersdelight:steak_and_potatoes",
-   "farmersdelight:grilled_salmon"
+   "everlit:builder_panel_t2"
   ],
-  "test_remains": [
-   "minecraft:bowl",
-   "minecraft:bowl",
-   "minecraft:bowl",
-   "minecraft:bowl"
+  "source": "docs/ch2.md（2.0 产线加深），丰饶会：厨锅。红葡萄酒、法棍、三道正餐，加一个营造构件（营造会供给）"
+ },
+ {
+  "id": "builder_panel_t2",
+  "type": "custom",
+  "output": "everlit:builder_panel_t2",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "minecraft:nether_bricks"
+    },
+    {
+     "item": "minecraft:nether_bricks"
+    },
+    {
+     "item": "minecraft:nether_bricks"
+    },
+    {
+     "tag": "minecraft:terracotta"
+    },
+    {
+     "tag": "minecraft:terracotta"
+    },
+    {
+     "tag": "minecraft:terracotta"
+    },
+    {
+     "item": "minecraft:quartz_block"
+    },
+    {
+     "item": "minecraft:quartz_block"
+    },
+    {
+     "item": "lightmanscurrency:coin_iron"
+    },
+    {
+     "item": "lightmanscurrency:coin_iron"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:builder_panel_t2",
+     "count": 2
+    }
+   ]
+  },
+  "refs": [
+   "minecraft:nether_bricks",
+   "minecraft:quartz_block",
+   "lightmanscurrency:coin_iron"
   ],
-  "source": "docs/ch2.md 第 5 节，丰饶会"
+  "source": "docs/ch2.md（2.0 产线加深），营造会：下界建材加铸币机铸的铁币"
  },
  {
   "id": "kindling_builder_t2",
@@ -367,15 +496,14 @@
   "output": "everlit:kindling_builder_t2",
   "count": 4,
   "ingredients": [
-   "3x minecraft:nether_bricks",
-   "3x #minecraft:terracotta",
-   "2x minecraft:quartz_block",
+   "4x everlit:builder_panel_t2",
+   "bakery:baguette",
    "everlit:permit_t2"
   ],
   "keep": [
    "everlit:permit_t2"
   ],
-  "source": "docs/ch2.md 第 5 节，营造会"
+  "source": "docs/ch2.md（2.0 产线加深），营造会：四个构件、一根法棍（丰饶会供给）加许可证"
  },
  {
   "id": "beacon_brazier_t2",
@@ -861,22 +989,97 @@
  },
  {
   "id": "kindling_harvest_t3",
-  "type": "shapeless",
+  "type": "custom",
   "output": "everlit:kindling_harvest_t3",
-  "count": 4,
-  "ingredients": [
+  "json": {
+   "type": "farmersdelight:cooking",
+   "recipe_book_tab": "meals",
+   "ingredients": [
+    {
+     "item": "vinery:mead"
+    },
+    {
+     "item": "productivebees:honey_treat"
+    },
+    {
+     "tag": "forge:wax"
+    },
+    {
+     "item": "farmersdelight:roasted_mutton_chops"
+    },
+    {
+     "item": "farmersdelight:mushroom_rice"
+    },
+    {
+     "item": "everlit:builder_panel_t3"
+    }
+   ],
+   "result": {
+    "item": "everlit:kindling_harvest_t3",
+    "count": 4
+   },
+   "experience": 1.0,
+   "cookingtime": 400
+  },
+  "refs": [
+   "vinery:mead",
+   "productivebees:honey_treat",
    "farmersdelight:roasted_mutton_chops",
    "farmersdelight:mushroom_rice",
-   "farmersdelight:vegetable_noodles",
-   "farmersdelight:bacon_and_eggs"
+   "everlit:builder_panel_t3"
   ],
-  "test_remains": [
-   "minecraft:bowl",
-   "minecraft:bowl",
-   "minecraft:bowl",
-   "minecraft:bowl"
+  "source": "docs/ch3.md（2.0 产线加深），丰饶会：厨锅。蜂蜜酒、蜂蜜糖、蜂蜡（离心机）、两道菜，加一个营造构件"
+ },
+ {
+  "id": "builder_panel_t3",
+  "type": "custom",
+  "output": "everlit:builder_panel_t3",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "aether:holystone_bricks"
+    },
+    {
+     "item": "aether:holystone_bricks"
+    },
+    {
+     "item": "twilightforest:twilight_oak_planks"
+    },
+    {
+     "item": "twilightforest:twilight_oak_planks"
+    },
+    {
+     "item": "aether:quicksoil_glass"
+    },
+    {
+     "item": "aether:quicksoil_glass"
+    },
+    {
+     "item": "immersiveengineering:concrete"
+    },
+    {
+     "item": "immersiveengineering:concrete"
+    },
+    {
+     "item": "create:railway_casing"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:builder_panel_t3",
+     "count": 2
+    }
+   ]
+  },
+  "refs": [
+   "aether:holystone_bricks",
+   "twilightforest:twilight_oak_planks",
+   "aether:quicksoil_glass",
+   "immersiveengineering:concrete",
+   "create:railway_casing"
   ],
-  "source": "docs/ch3.md 第 5 节，丰饶会"
+  "source": "docs/ch3.md（2.0 产线加深），营造会：两个新维度的建材加沉浸工程混凝土和机械动力列车机壳"
  },
  {
   "id": "kindling_builder_t3",
@@ -884,15 +1087,14 @@
   "output": "everlit:kindling_builder_t3",
   "count": 4,
   "ingredients": [
-   "3x aether:holystone_bricks",
-   "3x twilightforest:twilight_oak_planks",
-   "2x aether:quicksoil_glass",
+   "4x everlit:builder_panel_t3",
+   "productivebees:honey_treat",
    "everlit:permit_t3"
   ],
   "keep": [
    "everlit:permit_t3"
   ],
-  "source": "docs/ch3.md 第 5 节，营造会"
+  "source": "docs/ch3.md（2.0 产线加深），营造会：四个构件、一块蜂蜜糖（丰饶会供给）加许可证"
  },
  {
   "id": "beacon_brazier_t3",
@@ -1341,22 +1543,98 @@
  },
  {
   "id": "kindling_harvest_t4",
-  "type": "shapeless",
+  "type": "custom",
   "output": "everlit:kindling_harvest_t4",
-  "count": 4,
-  "ingredients": [
+  "json": {
+   "type": "create:mixing",
+   "ingredients": [
+    {
+     "item": "farmersdelight:pumpkin_soup"
+    },
+    {
+     "item": "farmersdelight:noodle_soup"
+    },
+    {
+     "item": "farmersdelight:chicken_soup"
+    },
+    {
+     "item": "farmersdelight:baked_cod_stew"
+    },
+    {
+     "item": "vinery:cristel_wine"
+    },
+    {
+     "item": "bakery:chocolate_gateau"
+    },
+    {
+     "item": "everlit:builder_panel_t4"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:kindling_harvest_t4",
+     "count": 4
+    }
+   ],
+   "heatRequirement": "heated"
+  },
+  "refs": [
    "farmersdelight:pumpkin_soup",
    "farmersdelight:noodle_soup",
    "farmersdelight:chicken_soup",
-   "farmersdelight:baked_cod_stew"
+   "farmersdelight:baked_cod_stew",
+   "vinery:cristel_wine",
+   "bakery:chocolate_gateau",
+   "everlit:builder_panel_t4"
   ],
-  "test_remains": [
-   "minecraft:bowl",
-   "minecraft:bowl",
-   "minecraft:bowl",
-   "minecraft:bowl"
+  "source": "docs/ch4.md（2.0 产线加深），丰饶会：机械动力搅拌盆加热。四道汤、水晶葡萄酒、巧克力蛋糕，加一个营造构件"
+ },
+ {
+  "id": "builder_panel_t4",
+  "type": "custom",
+  "output": "everlit:builder_panel_t4",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "undergarden:depthrock_bricks"
+    },
+    {
+     "item": "undergarden:depthrock_bricks"
+    },
+    {
+     "item": "deeperdarker:sculk_stone_bricks"
+    },
+    {
+     "item": "deeperdarker:sculk_stone_bricks"
+    },
+    {
+     "item": "undergarden:smogstem_planks"
+    },
+    {
+     "item": "undergarden:smogstem_planks"
+    },
+    {
+     "item": "lightmanscurrency:coin_gold"
+    },
+    {
+     "item": "lightmanscurrency:coin_gold"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:builder_panel_t4",
+     "count": 2
+    }
+   ]
+  },
+  "refs": [
+   "undergarden:depthrock_bricks",
+   "deeperdarker:sculk_stone_bricks",
+   "undergarden:smogstem_planks",
+   "lightmanscurrency:coin_gold"
   ],
-  "source": "docs/ch4.md 第 5 节，丰饶会"
+  "source": "docs/ch4.md（2.0 产线加深），营造会：深层维度建材加金币"
  },
  {
   "id": "kindling_builder_t4",
@@ -1364,15 +1642,14 @@
   "output": "everlit:kindling_builder_t4",
   "count": 4,
   "ingredients": [
-   "3x undergarden:depthrock_bricks",
-   "3x deeperdarker:sculk_stone_bricks",
-   "2x undergarden:smogstem_planks",
+   "4x everlit:builder_panel_t4",
+   "vinery:red_wine",
    "everlit:permit_t4"
   ],
   "keep": [
    "everlit:permit_t4"
   ],
-  "source": "docs/ch4.md 第 5 节，营造会"
+  "source": "docs/ch4.md（2.0 产线加深），营造会：四个构件、一瓶红葡萄酒（丰饶会供给）加许可证"
  },
  {
   "id": "beacon_casing_t2",
@@ -2122,17 +2399,108 @@
  },
  {
   "id": "kindling_harvest_t5",
-  "type": "shapeless",
+  "type": "custom",
   "output": "everlit:kindling_harvest_t5",
-  "count": 16,
-  "ingredients": [
+  "json": {
+   "type": "create:mixing",
+   "ingredients": [
+    {
+     "item": "farmersdelight:honey_glazed_ham_block"
+    },
+    {
+     "item": "farmersdelight:shepherds_pie_block"
+    },
+    {
+     "item": "farmersdelight:roast_chicken_block"
+    },
+    {
+     "item": "farmersdelight:stuffed_pumpkin_block"
+    },
+    {
+     "item": "minecraft:popped_chorus_fruit"
+    },
+    {
+     "item": "minecraft:popped_chorus_fruit"
+    },
+    {
+     "item": "mysticalagriculture:supremium_essence"
+    },
+    {
+     "item": "mysticalagriculture:supremium_essence"
+    },
+    {
+     "item": "everlit:builder_panel_t5"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:kindling_harvest_t5",
+     "count": 16
+    }
+   ],
+   "heatRequirement": "superheated"
+  },
+  "refs": [
    "farmersdelight:honey_glazed_ham_block",
    "farmersdelight:shepherds_pie_block",
    "farmersdelight:roast_chicken_block",
    "farmersdelight:stuffed_pumpkin_block",
-   "2x minecraft:popped_chorus_fruit"
+   "minecraft:popped_chorus_fruit",
+   "mysticalagriculture:supremium_essence",
+   "everlit:builder_panel_t5"
   ],
-  "source": "docs/ch5.md 第 5 节（2.0），丰饶会：四种宴席加爆裂紫颂果"
+  "source": "docs/ch5.md（2.0 产线加深），丰饶会：机械动力搅拌盆超级加热。四种宴席、爆裂紫颂果、神秘农业至尊精华，加一个营造构件"
+ },
+ {
+  "id": "builder_panel_t5",
+  "type": "custom",
+  "output": "everlit:builder_panel_t5",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "minecraft:purpur_block"
+    },
+    {
+     "item": "minecraft:purpur_block"
+    },
+    {
+     "item": "minecraft:end_stone_bricks"
+    },
+    {
+     "item": "minecraft:end_stone_bricks"
+    },
+    {
+     "item": "minecraft:end_rod"
+    },
+    {
+     "item": "minecraft:end_rod"
+    },
+    {
+     "item": "lightmanscurrency:coin_diamond"
+    },
+    {
+     "item": "lightmanscurrency:coin_diamond"
+    },
+    {
+     "item": "mysticalagriculture:imperium_essence"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:builder_panel_t5",
+     "count": 2
+    }
+   ]
+  },
+  "refs": [
+   "minecraft:purpur_block",
+   "minecraft:end_stone_bricks",
+   "minecraft:end_rod",
+   "lightmanscurrency:coin_diamond",
+   "mysticalagriculture:imperium_essence"
+  ],
+  "source": "docs/ch5.md（2.0 产线加深），营造会：末地建材加钻石币和神秘农业的帝国精华"
  },
  {
   "id": "kindling_builder_t5",
@@ -2140,14 +2508,13 @@
   "output": "everlit:kindling_builder_t5",
   "count": 16,
   "ingredients": [
-   "3x minecraft:purpur_block",
-   "3x minecraft:end_stone_bricks",
-   "2x minecraft:end_rod",
+   "4x everlit:builder_panel_t5",
+   "vinery:chorus_wine",
    "everlit:permit_t5"
   ],
   "keep": [
    "everlit:permit_t5"
   ],
-  "source": "docs/ch5.md 第 5 节（2.0），营造会"
+  "source": "docs/ch5.md（2.0 产线加深），营造会：四个构件、一瓶紫颂酒（丰饶会供给）加许可证"
  }
 ]
