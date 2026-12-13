@@ -306,6 +306,17 @@ function everlitCiDumpAllTags() {
   JsonIO.write(EVERLIT_CI_OUT + 'tags_all.json', out)
 }
 
+// 全部进度的编号。任务用进度做条件（例如殖民地建筑升级）之前先在这里查。
+function everlitCiDumpAdvancements(server) {
+  var ids = []
+  server.getAdvancements().getAllAdvancements().forEach(function (adv) {
+    ids.push(String(adv.getId()))
+  })
+  ids.sort()
+  JsonIO.write(EVERLIT_CI_OUT + 'advancements.json', { count: ids.length, ids: ids })
+  console.info('[everlit-ci] dumped advancements: ' + ids.length)
+}
+
 ServerEvents.loaded(function (event) {
   var registries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
   var targets = [
@@ -325,6 +336,7 @@ ServerEvents.loaded(function (event) {
   everlitCiTry('item tags', function () { everlitCiDumpItemTags() })
   everlitCiTry('structures', function () { everlitCiDumpStructures(event.server) })
   everlitCiTry('dimensions', function () { everlitCiDumpDimensions(event.server) })
+  everlitCiTry('advancements', function () { everlitCiDumpAdvancements(event.server) })
   everlitCiTry('loot tables', function () { everlitCiDumpLoot(event.server) })
   everlitCiTry('recipe objects', function () { everlitCiDumpRecipeObjects(event.server) })
   everlitCiTry('all tags', function () { everlitCiDumpAllTags() })
