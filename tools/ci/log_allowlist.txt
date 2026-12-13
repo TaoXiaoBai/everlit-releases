@@ -27,3 +27,7 @@ pneumaticcraft/\]: detected someone trying to get recipes for PneumaticCraftReci
 # Industrial Foregoing 自带的一条“解锁配方”的进度把标签 forge:plastic 当成物品编号写了。是它自己的数据写错了。
 # 后果：只是这一条进度不加载，配方书里那一条不会自动解锁。配方本身不受影响。
 ServerAdvancementManager/\]: Parsing error loading custom advancement industrialforegoing:recipes/misc/simulated_hydroponic_bed
+
+# Lightman's Currency 带了给 IDAS（结构模组）村庄银行用的箱子战利品表。没装 IDAS，这张表引用的东西不存在，载入失败。
+# 只是这一张表不加载，没有别的影响。
+ForgeHooks/\]: Couldn't parse element loot_tables:lightmanscurrency:chest/village/idas_
