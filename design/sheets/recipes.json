@@ -904,6 +904,9 @@
     {
      "item": "everlit:kindling_artisan_t3",
      "count": 4
+    },
+    {
+     "item": "immersiveengineering:slag"
     }
    ]
   },
@@ -911,9 +914,10 @@
    "pneumaticcraft:turbine_rotor",
    "thermal:invar_ingot",
    "twilightforest:ironwood_ingot",
-   "bloodmagic:blankslate"
+   "bloodmagic:blankslate",
+   "immersiveengineering:slag"
   ],
-  "source": "docs/ch3.md 第 3 节，工匠会。压力室，3 巴；铁木锭来自远征会，Blank Slate 来自秘法会"
+  "source": "docs/ch3.md 第 3 节，工匠会。压力室，3 巴；铁木锭来自远征会，Blank Slate 来自秘法会。副产物：一份炉渣，去向：机械动力粉碎轮碾碎，或切石机切成炉渣砖"
  },
  {
   "id": "kindling_nexus_t3",
@@ -927,11 +931,12 @@
    "twilightforest:ironwood_ingot"
   ],
   "outputs": [
-   "4x everlit:kindling_nexus_t3"
+   "4x everlit:kindling_nexus_t3",
+   "gtceu:ash_dust"
   ],
   "duration": 400,
   "eut": 120,
-  "source": "docs/ch3.md 第 3 节，枢机会。MV 组装机，耗电 120；Turbine Blade 来自工匠会，铁木锭来自远征会"
+  "source": "docs/ch3.md 第 3 节，枢机会。MV 组装机，耗电 120；Turbine Blade 来自工匠会，铁木锭来自远征会。副产物：一份灰烬粉，去向：离心机分离"
  },
  {
   "id": "kindling_blank_arcane_t3",
@@ -1459,7 +1464,8 @@
     "count": 4,
     "item": "everlit:kindling_artisan_t4"
    },
-   "processingTime": 300
+   "processingTime": 300,
+   "outputFluid": "{Amount:250,FluidName:\"industrialforegoing:sludge\"}"
   },
   "refs": [
    "industrialforegoing:plastic",
@@ -1467,7 +1473,7 @@
    "undergarden:cloggrum_ingot",
    "botania:elementium_ingot"
   ],
-  "source": "docs/ch4.md 第 3 节，工匠会。溶解成型机，胶乳 250；扼塞锭来自远征会，源质钢锭来自秘法会"
+  "source": "docs/ch4.md 第 3 节，工匠会。溶解成型机，胶乳 250；扼塞锭来自远征会，源质钢锭来自秘法会。副产物：250 毫桶污泥，去向：污泥精炼机（Sludge Refiner）；不抽走会堵住溶解成型机的输出槽"
  },
  {
   "id": "kindling_nexus_t4",
@@ -1481,11 +1487,12 @@
    "undergarden:cloggrum_ingot"
   ],
   "outputs": [
-   "4x everlit:kindling_nexus_t4"
+   "4x everlit:kindling_nexus_t4",
+   "gtceu:dark_ash_dust"
   ],
   "duration": 400,
   "eut": 480,
-  "source": "docs/ch4.md 第 3 节，枢机会。HV 组装机，耗电 480；塑料片来自工匠会，扼塞锭来自远征会"
+  "source": "docs/ch4.md 第 3 节，枢机会。HV 组装机，耗电 480；塑料片来自工匠会，扼塞锭来自远征会。副产物：一份暗灰粉，去向：离心机分离"
  },
  {
   "id": "kindling_blank_arcane_t4",
@@ -1574,6 +1581,9 @@
     {
      "item": "everlit:kindling_harvest_t4",
      "count": 4
+    },
+    {
+     "item": "farmersdelight:organic_compost"
     }
    ],
    "heatRequirement": "heated"
@@ -1585,9 +1595,10 @@
    "farmersdelight:baked_cod_stew",
    "vinery:cristel_wine",
    "bakery:chocolate_gateau",
-   "everlit:builder_panel_t4"
+   "everlit:builder_panel_t4",
+   "farmersdelight:organic_compost"
   ],
-  "source": "docs/ch4.md（2.0 产线加深），丰饶会：机械动力搅拌盆加热。四道汤、水晶葡萄酒、巧克力蛋糕，加一个营造构件"
+  "source": "docs/ch4.md（2.0 产线加深），丰饶会：机械动力搅拌盆加热。四道汤、水晶葡萄酒、巧克力蛋糕，加一个营造构件。副产物：一块有机堆肥，去向：切片模组的搅拌配方做肥料，或直接铺地"
  },
  {
   "id": "builder_panel_t4",
@@ -2022,6 +2033,9 @@
     {
      "item": "everlit:kindling_artisan_t5",
      "count": 16
+    },
+    {
+     "item": "pneumaticcraft:failed_pcb"
     }
    ]
   },
@@ -2029,9 +2043,10 @@
    "pneumaticcraft:printed_circuit_board",
    "create:precision_mechanism",
    "botania:terrasteel_ingot",
-   "minecraft:popped_chorus_fruit"
+   "minecraft:popped_chorus_fruit",
+   "pneumaticcraft:failed_pcb"
   ],
-  "source": "docs/ch5.md 第 3 节，工匠会。压力室，4.5 巴；泰拉钢锭来自秘法会，爆裂紫颂果来自远征会"
+  "source": "docs/ch5.md 第 3 节，工匠会。压力室，4.5 巴；泰拉钢锭来自秘法会，爆裂紫颂果来自远征会。副产物：一块废电路板，去向：高炉烧回空电路板，再进 UV 光箱"
  },
  {
   "id": "kindling_nexus_t5",
@@ -2045,11 +2060,12 @@
    "minecraft:popped_chorus_fruit"
   ],
   "outputs": [
-   "16x everlit:kindling_nexus_t5"
+   "16x everlit:kindling_nexus_t5",
+   "2x gtceu:dark_ash_dust"
   ],
   "duration": 400,
   "eut": 1920,
-  "source": "docs/ch5.md 第 3 节，枢机会。EV 组装机，耗电 1920；Finished PCB 来自工匠会，爆裂紫颂果来自远征会"
+  "source": "docs/ch5.md 第 3 节，枢机会。EV 组装机，耗电 1920；Finished PCB 来自工匠会，爆裂紫颂果来自远征会。副产物：两份暗灰粉，去向：离心机分离"
  },
  {
   "id": "kindling_blank_arcane_t5",
@@ -2436,6 +2452,10 @@
     {
      "item": "everlit:kindling_harvest_t5",
      "count": 16
+    },
+    {
+     "item": "mysticalagriculture:inferium_essence",
+     "count": 4
     }
    ],
    "heatRequirement": "superheated"
@@ -2447,9 +2467,10 @@
    "farmersdelight:stuffed_pumpkin_block",
    "minecraft:popped_chorus_fruit",
    "mysticalagriculture:supremium_essence",
-   "everlit:builder_panel_t5"
+   "everlit:builder_panel_t5",
+   "mysticalagriculture:inferium_essence"
   ],
-  "source": "docs/ch5.md（2.0 产线加深），丰饶会：机械动力搅拌盆超级加热。四种宴席、爆裂紫颂果、神秘农业至尊精华，加一个营造构件"
+  "source": "docs/ch5.md（2.0 产线加深），丰饶会：机械动力搅拌盆超级加热。四种宴席、爆裂紫颂果、神秘农业至尊精华，加一个营造构件。副产物：四个下级精华，去向：灌注升阶成上一级精华"
  },
  {
   "id": "builder_panel_t5",
