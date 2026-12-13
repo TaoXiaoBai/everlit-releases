@@ -206,6 +206,28 @@ def main(out_dir: Path) -> int:
                 if len(reasons) >= 3:
                     break
             why[t] = reasons or ["没有任何配方产出它，也不算天然物品"]
+            # 顺着“第一个凑不齐的格子”往下追，直到追到一个根本没有配方的东西：那里才是该补的地方
+            chain = []
+            cur = targets[0] if targets else t
+            seen = set()
+            while cur and cur not in seen and len(chain) < 8:
+                seen.add(cur)
+                nxt = None
+                for rid, rtype, outs, ins in recipes:
+                    if cur in outs:
+                        m = next((alts for alts in ins if not any(ok(a) for a in alts)), None)
+                        if m:
+                            nxt = m[0]
+                            if nxt.startswith("#"):
+                                members = tag_members.get(nxt, [])
+                                nxt = members[0] if members else nxt
+                            break
+                if nxt is None:
+                    break
+                chain.append(nxt)
+                cur = nxt
+            if chain:
+                why[t].append("追到底：" + " ← ".join(chain))
         details[n] = [(t, why[t]) for t in bad]
         report[n] = {"natural": len([t for t in natural if gate_of(t) <= n]), "reachable": len(have), "required": len(need), "unreachable": details[n]}
         print(f"| {n} | {report[n]['natural']} | {len(have)} | {len(need)} | {len(bad)} |")

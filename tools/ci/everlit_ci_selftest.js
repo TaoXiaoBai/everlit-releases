@@ -1382,12 +1382,14 @@ function everlitRigMixing(level, rig, run) {
   var x = rig.x
   var y = rig.y
   var z = rig.z
-  // 上一轮先摆工作盆再摆马达，搅拌器一直不转。这轮倒过来：先马达，再搅拌器，最后工作盆，跟玩家摆的顺序一样
-  everlitRigPlace(level, x, y + 3, z, 'create:creative_motor[facing=down]')
+  // 搅拌器没有传动轴（MechanicalMixerBlock.hasShaftTowards 一律 false），只能靠旁边的齿轮带。
+  // 所以在搅拌器旁边放一个竖轴小齿轮，马达从上面带齿轮。搅拌器最低要中速，创造马达默认 16 转不够，设成 64 转
+  everlitRigPlace(level, x + 1, y + 3, z, 'create:creative_motor[facing=down]{ScrollValue:64}')
+  everlitRigPlace(level, x + 1, y + 2, z, 'create:cogwheel[axis=y]')
   everlitRigPlace(level, x, y + 2, z, 'create:mechanical_mixer')
   everlitRigPlace(level, x, y, z, 'create:basin')
-  rig.notes.push('马达 ' + everlitRigState(level, x, y + 3, z) + '；搅拌器 ' + everlitRigState(level, x, y + 2, z))
-  rig.kick = [[x, y + 3, z], [x, y + 2, z]]
+  rig.notes.push('马达 ' + everlitRigState(level, x + 1, y + 3, z) + '；齿轮 ' + everlitRigState(level, x + 1, y + 2, z) + '；搅拌器 ' + everlitRigState(level, x, y + 2, z))
+  rig.kick = [[x + 1, y + 3, z]]
   var be = level.getBlockEntity(everlitRigPos(x, y, z))
   rig.be = be
   var inputs = everlitRigInputs(run)
@@ -1400,7 +1402,7 @@ function everlitRigMixing(level, rig, run) {
   rig.notes.push(refused.length ? '没放进去：' + refused.join('；') : '材料都放进了工作盆')
   rig.status = function () {
     var mixer = level.getBlockEntity(everlitRigPos(x, y + 2, z))
-    var motor = level.getBlockEntity(everlitRigPos(x, y + 3, z))
+    var motor = level.getBlockEntity(everlitRigPos(x + 1, y + 3, z))
     var speed = '?'
     var gen = '?'
     try {
@@ -1420,7 +1422,9 @@ function everlitRigCrafter(level, rig, run) {
   var z = rig.z
   var grid = run.get('grid')
   var positions = []
-  everlitRigPlace(level, x + 1, y + 1, z + 1, 'create:creative_motor[facing=north]')
+  // 动力合成器也没有传动轴，只能靠齿轮：在左边中间那台旁边放一个朝南北轴的小齿轮，马达在齿轮后面
+  everlitRigPlace(level, x - 1, y + 1, z + 1, 'create:creative_motor[facing=north]{ScrollValue:64}')
+  everlitRigPlace(level, x - 1, y + 1, z, 'create:cogwheel[axis=z]')
   for (var row = 0; row < 3; row++) {
     for (var col = 0; col < 3; col++) {
       var px = x + col
@@ -1430,8 +1434,8 @@ function everlitRigCrafter(level, rig, run) {
       positions.push([px, py, z])
     }
   }
-  rig.notes.push('马达 ' + everlitRigState(level, x + 1, y + 1, z + 1) + '；左上合成器 ' + everlitRigState(level, x, y + 2, z))
-  rig.kick = [[x + 1, y + 1, z + 1], [x + 1, y + 1, z]]
+  rig.notes.push('马达 ' + everlitRigState(level, x - 1, y + 1, z + 1) + '；齿轮 ' + everlitRigState(level, x - 1, y + 1, z) + '；左上合成器 ' + everlitRigState(level, x, y + 2, z))
+  rig.kick = [[x - 1, y + 1, z + 1]]
   var refused = []
   for (var i = 0; i < 9; i++) {
     var cell = everlitSelftestStr(grid.get(i))
@@ -1446,7 +1450,8 @@ function everlitRigCrafter(level, rig, run) {
   rig.notes.push(refused.length ? '没放进去：' + refused.join('；') : '九台合成器都放了材料')
   rig.be = null
   rig.extraContents = function () {
-    var all = []
+    // 最后一台（右下，箭头朝右）把成品往右边吐出来，落在玻璃地板上
+    var all = everlitRigDropped(level, x + 3, y, z, 3)
     for (var j = 0; j < positions.length; j++) {
       var c = everlitRigContents(level.getBlockEntity(everlitRigPos(positions[j][0], positions[j][1], positions[j][2])))
       for (var k = 0; k < c.length; k++) {
@@ -1465,7 +1470,7 @@ function everlitRigCrafter(level, rig, run) {
         states.push('?')
       }
     }
-    return '各合成器 阶段@转速：' + states.join(' ') + '；中间那台 ' + everlitRigKinetic(level.getBlockEntity(everlitRigPos(x + 1, y + 1, z))) + '；马达 ' + everlitRigKinetic(level.getBlockEntity(everlitRigPos(x + 1, y + 1, z + 1)))
+    return '各合成器 阶段@转速：' + states.join(' ') + '；左中那台 ' + everlitRigKinetic(level.getBlockEntity(everlitRigPos(x, y + 1, z))) + '；马达 ' + everlitRigKinetic(level.getBlockEntity(everlitRigPos(x - 1, y + 1, z + 1)))
   }
 }
 
@@ -1661,11 +1666,25 @@ function everlitRigPressure(level, rig, run) {
           everlitRigDrop(level, x + 1.5, y + 1.2, z + 1.5, rig.items[m])
         }
       }
+    }
+    // 压力室只在“成型”那一刻把室内的掉落物收进去（PressureChamberValveBlockEntity.checkIfProperlyFormed 末尾）。
+    // 上一轮物品放进去以后一直躺在地上。所以放完再强制重新成型一次
+    if (rig.age == 210) {
+      try {
+        var Valve3 = Java.loadClass('me.desht.pneumaticcraft.common.block.entity.PressureChamberValveBlockEntity')
+        rig.notes.push('第 210 刻重新成型：' + Valve3.checkIfProperlyFormed(level, pos, true) + '；室内 ' + everlitRigShow(everlitRigChamberItems(be, 'itemsInChamber')))
+      } catch (error) {
+        rig.notes.push('第 210 刻重新成型出错：' + error)
+      }
       rig.chamberInv = inv.ok ? inv.value : null
     }
   }
   rig.extraContents = function () {
     var all = everlitRigDropped(level, x + 1, y + 1, z + 1, 0)
+    var crafted = everlitRigChamberItems(be, 'craftedItems')
+    for (var c = 0; c < crafted.length; c++) {
+      all.push(crafted[c])
+    }
     if (rig.chamberInv != null) {
       for (var n = 0; n < rig.chamberInv.getSlots(); n++) {
         var st = rig.chamberInv.getStackInSlot(n)
@@ -1680,6 +1699,22 @@ function everlitRigPressure(level, rig, run) {
     var p = everlitRigCall(be, ['getPressure'], [])
     return '气压 ' + (p.ok ? p.value : p.error) + '；' + everlitRigChamber(be) + '；阀门状态 ' + level.getBlockState(pos)
   }
+}
+
+// 压力室里的物品（字段是私有的，从方块实体存档里读）：itemsInChamber 是放进去的，craftedItems 是做出来的
+function everlitRigChamberItems(be, key) {
+  var out = []
+  try {
+    var tag = be.saveWithoutMetadata()
+    var list = tag.getCompound(key).getList('Items', 10)
+    for (var i = 0; i < list.size(); i++) {
+      var t = list.getCompound(i)
+      out.push({ id: String(t.getString('id')), count: t.getInt('Count') })
+    }
+  } catch (error) {
+    out.push({ id: '读不到 ' + key + '：' + error, count: 0 })
+  }
+  return out
 }
 
 // 压力室阀门的多方块信息（这些是公开字段）
@@ -1940,6 +1975,7 @@ function everlitSelftestRepairScan(server) {
   var items = ForgeRegistries.ITEMS.getValues().toArray()
   var empty = []
   var byNs = {}
+  var byTag = {}
   for (var i = 0; i < items.length; i++) {
     var item = items[i]
     var ing = null
@@ -1973,8 +2009,30 @@ function everlitSelftestRepairScan(server) {
       var ns = id.split(':')[0]
       byNs[ns] = (byNs[ns] || 0) + 1
       empty.push(id + '（' + kind + '；材料 ' + String(ing.toJson()).substring(0, 80) + '）')
+      var key = String(ing.toJson())
+      if (byTag[key] == null) {
+        byTag[key] = { n: 0, first: id }
+      }
+      byTag[key].n++
     }
   }
+  // 按修理材料归并，再用同一个标签现查一次：现查有东西，说明是那件工具缓存了旧的空结果；现查也没有，才是标签真的空
+  var tagLines = []
+  for (var tk in byTag) {
+    var fresh = '?'
+    try {
+      var parsed = JSON.parse(tk)
+      if (parsed.tag) {
+        fresh = String(Ingredient.of('#' + parsed.tag).getItemIds())
+      } else if (parsed.item) {
+        fresh = String(Ingredient.of(parsed.item).getItemIds())
+      }
+    } catch (error) {
+      fresh = '查不了：' + error
+    }
+    tagLines.push(tk + ' ×' + byTag[tk].n + '（例 ' + byTag[tk].first + '；现查 ' + fresh + '）')
+  }
+  everlitSelftestRecord('记录：修理材料按标签归并', true, tagLines.join('；'))
   var summary = []
   for (var key in byNs) {
     summary.push(key + ' ' + byNs[key])
