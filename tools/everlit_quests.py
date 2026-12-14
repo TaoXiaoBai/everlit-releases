@@ -8,7 +8,7 @@
   groups    [{key, title}]
   chapters  [{key, file, title, icon, group, subtitle[], quests[]}]
   quest     {key, title, pos[x, y], deps[], min_deps, text[], tasks[], rewards[], icon, optional, repeatable, shape, size}
-            min_deps：前置里完成任意这么多个就能开始（不写就是全部）。带它的任务按 linear 模式生成，前置才拦得住
+            min_deps：前置里完成任意这么多个就能开始（不写就是全部）。带它的任务、以及所有“点灯”（*_light）任务按 linear 模式生成，前置才拦得住
   task      {check: true}                         读完手动勾选
             {have: 物品或#标签, count, name}       背包里有就算，不拿走
             {submit: 物品, count}                  上交，会被收走
@@ -181,6 +181,9 @@ def _quest(quest: dict) -> dict:
         # 整本书是 flexible 模式：这种模式下前置根本不拦任务（TeamData.canStartTasks 直接放行，
         # Quest.isCompletedRaw 也只看自己的条件），所以带 min_deps 的任务单独改成 linear，前置才真的起作用。
         out["min_required_dependencies"] = int(quest["min_deps"])
+        out["progression_mode"] = "linear"
+    elif quest.get("deps") and key.endswith("_light"):
+        # 点灯任务要求前置全部完成（终章六家全交）：同样要 linear，不然点亮灯塔时它会和“升级”任务一起打勾（issue #74）
         out["progression_mode"] = "linear"
     if quest.get("rewards"):
         out["rewards"] = [_reward(key, i, r) for i, r in enumerate(quest["rewards"])]

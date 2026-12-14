@@ -186,11 +186,12 @@ def main(out_dir: Path) -> int:
                     "advancement": [t["advancement"] for t in quest["tasks"] if t.get("advancement")],
                     "deps": [everlit_quests.object_id("quest", d) for d in quest.get("deps", [])],
                 }
-                if quest.get("min_deps"):
-                    # 六选三：只真实上交前 min_deps 个“交差”，看点灯是不是就能开始了。
+                by_key = dict((q["key"], q) for _, q in everlit_quests.all_quests(sheet))
+                tribute_deps = [d for d in quest.get("deps", []) if any(t.get("submit") for t in by_key[d]["tasks"])]
+                if quest.get("min_deps") or tribute_deps:
+                    # 六选三：只真实上交前 min_deps 个“交差”（终章不写 min_deps，就是全部），看点灯是不是就能开始了。
                     # deps 改成“交差”自己的前置，tributes 是要真实上交的那几个
-                    by_key = dict((q["key"], q) for _, q in everlit_quests.all_quests(sheet))
-                    picked = [by_key[d] for d in quest["deps"][: quest["min_deps"]]]
+                    picked = [by_key[d] for d in quest["deps"][: quest.get("min_deps") or len(quest["deps"])]]
                     spec["deps"] = sorted({everlit_quests.object_id("quest", d) for t in picked for d in t.get("deps", [])})
                     spec["tributes"] = [[everlit_quests.object_id("quest", t["key"]), t["tasks"][0]["submit"], int(t["tasks"][0].get("count", 1))] for t in picked]
                 expected.setdefault("light", {})[quest["key"]] = spec

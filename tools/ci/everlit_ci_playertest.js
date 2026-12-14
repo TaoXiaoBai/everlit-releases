@@ -342,6 +342,7 @@ function everlitPlayertestTributes(server, player, label, quest, data, tributes)
     var count = parseInt(everlitPlayertestStr(entry.get(2)))
     if (i == tributes.size() - 1) {
       everlitPlayertestRecord(label + '只交了 ' + i + ' 家时点灯还不能开始', !data.canStartTasks(quest), 'canStartTasks=' + data.canStartTasks(quest))
+      everlitPlayertestRecord(label + '只交了 ' + i + ' 家时点灯任务没有完成', !data.isCompleted(quest), 'isCompleted=' + data.isCompleted(quest))
     }
     var tq = everlitPlayertestFindQuest(tid)
     if (tq == null) {
@@ -380,6 +381,14 @@ function everlitPlayertestSubmitStart(server, player, key, spec, id, quest, data
     server.runCommandSilent('ftbquests change_progress ' + name + ' complete ' + everlitPlayertestStr(deps.get(d)))
   }
   var tributes = spec.get('tributes')
+  // 终章的“长明”只看进度，玩家多半是先点亮灯塔、后交差（issue #74）：先给进度，确认交差没完时它不会完成，交完后能自己补勾
+  var advFirst = tributes != null && spec.get('submit').size() == 0
+  if (advFirst) {
+    var preAdvs = spec.get('advancement')
+    for (var pa = 0; pa < preAdvs.size(); pa++) {
+      server.runCommandSilent('advancement grant ' + name + ' only ' + everlitPlayertestStr(preAdvs.get(pa)))
+    }
+  }
   if (tributes != null) {
     everlitPlayertestTributes(server, player, label, quest, data, tributes)
   } else {
@@ -433,7 +442,9 @@ function everlitPlayertestSubmitStart(server, player, key, spec, id, quest, data
     }
   }
   everlitPlayertestRecord(label + '上交的 ' + submitted.length + ' 个条目都打了勾', notDone.length == 0, notDone.join('；'))
-  everlitPlayertestRecord(label + '上交完、还没给进度时任务没有完成', !data.isCompleted(quest), '')
+  if (!advFirst) {
+    everlitPlayertestRecord(label + '上交完、还没给进度时任务没有完成', !data.isCompleted(quest), '')
+  }
   var advs = spec.get('advancement')
   for (var a = 0; a < advs.size(); a++) {
     server.runCommandSilent('advancement grant ' + name + ' only ' + everlitPlayertestStr(advs.get(a)))
