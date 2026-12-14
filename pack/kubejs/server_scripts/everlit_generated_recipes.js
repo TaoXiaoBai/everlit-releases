@@ -321,7 +321,7 @@ ServerEvents.recipes(function (event) {
   event.custom({"type": "pneumaticcraft:pressure_chamber", "inputs": [{"type": "pneumaticcraft:stacked_item", "count": 2, "item": "everlit:kindling_artisan_t6"}, {"item": "everlit:kindling_nexus_t6"}, {"item": "everlit:kindling_arcane_t6"}, {"type": "pneumaticcraft:stacked_item", "count": 2, "item": "ad_astra:ostrum_plate"}], "pressure": 4.5, "results": [{"item": "everlit:kindling_artisan_t7", "count": 16}]}).id("everlit:kindling_artisan_t7")
   // kindling_nexus_t7：docs/final.md 第 2 节，枢机会：IV 组装机，自家六阶火种 ×2、工匠会和远征会的六阶火种各一、IV 力场发生器、耐热金属板
   event.recipes.gtceu.assembler("everlit:kindling_nexus_t7").itemInputs("2x everlit:kindling_nexus_t6", "everlit:kindling_artisan_t6", "everlit:kindling_expedition_t6", "gtceu:iv_field_generator", "ad_astra:calorite_plate").itemOutputs("16x everlit:kindling_nexus_t7").duration(600).EUt(7680)
-  // kindling_blank_arcane_t7：docs/final.md 第 2 节，秘法会：自家六阶火种 ×2、枢机会和丰饶会的六阶火种各一、盖亚之魂锭
+  // kindling_blank_arcane_t7：docs/final.md 第 2 节，秘法会：自家六阶火种 ×2、枢机会和丰饶会的六阶火种各一、盖亚魂锭
   event.shapeless(Item.of("everlit:kindling_blank_arcane_t7", 16), ["everlit:kindling_arcane_t6", "everlit:kindling_arcane_t6", "everlit:kindling_nexus_t6", "everlit:kindling_harvest_t6", "botania:gaia_ingot"]).id("everlit:kindling_blank_arcane_t7")
   // kindling_arcane_t7：docs/final.md 第 2 节，秘法会：四级以上的血之祭坛，每个耗 12000 LP
   event.custom({"type": "bloodmagic:altar", "altarSyphon": 12000, "consumptionRate": 50, "drainRate": 25, "input": {"item": "everlit:kindling_blank_arcane_t7"}, "output": {"item": "everlit:kindling_arcane_t7"}, "upgradeLevel": 3}).id("everlit:kindling_arcane_t7")

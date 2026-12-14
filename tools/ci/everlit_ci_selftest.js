@@ -602,16 +602,19 @@ function everlitSelftestBeaconLevel(server, n) {
   level.getBlock(rx, y + top - 2, z).set(parts.casing)
   var noCoil = api.check(level, x, y, z, n)
   everlitSelftestRecord(label + '线圈层少一个线圈时不通过', !noCoil.ok && noCoil.problems[0].indexOf('线圈') >= 0, noCoil.problems.length > 0 ? noCoil.problems[0] : '')
-  if (lower.coil != null) {
+  // 七级（终章）沿用六档的线圈和透镜，这两项没有“低一档”可比
+  if (lower.coil != null && lower.coil != parts.coil) {
     level.getBlock(rx, y + top - 2, z).set(lower.coil)
     var oldCoil = api.check(level, x, y, z, n)
     everlitSelftestRecord(label + '混进低一档的线圈时不通过', !oldCoil.ok && oldCoil.problems[0].indexOf('线圈') >= 0, oldCoil.problems.length > 0 ? oldCoil.problems[0] : '')
   }
   level.getBlock(rx, y + top - 2, z).set(parts.coil)
-  level.getBlock(rx, y + top - 1, z).set(lower.lens)
-  var oldLens = api.check(level, x, y, z, n)
-  everlitSelftestRecord(label + '混进低一档的透镜时不通过', !oldLens.ok && oldLens.problems[0].indexOf('透镜') >= 0, oldLens.problems.length > 0 ? oldLens.problems[0] : '')
-  level.getBlock(rx, y + top - 1, z).set(parts.lens)
+  if (lower.lens != parts.lens) {
+    level.getBlock(rx, y + top - 1, z).set(lower.lens)
+    var oldLens = api.check(level, x, y, z, n)
+    everlitSelftestRecord(label + '混进低一档的透镜时不通过', !oldLens.ok && oldLens.problems[0].indexOf('透镜') >= 0, oldLens.problems.length > 0 ? oldLens.problems[0] : '')
+    level.getBlock(rx, y + top - 1, z).set(parts.lens)
+  }
   level.getBlock(x, y + top - 1, cz).set(lower.brazier)
   var oldBrazier = api.check(level, x, y, z, n)
   everlitSelftestRecord(label + '用低一档的火盆时不通过', !oldBrazier.ok && oldBrazier.problems[0].indexOf('火盆') >= 0, oldBrazier.problems.length > 0 ? oldBrazier.problems[0] : '')

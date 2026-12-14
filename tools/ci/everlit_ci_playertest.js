@@ -444,9 +444,11 @@ function everlitPlayertestSubmitStart(server, player, key, spec, id, quest, data
 function everlitPlayertestSubmitFinish(server, player, entry) {
   var name = player.username
   var label = entry.key + ' 真实上交：'
+  // 终章（final_light）的阶段标记是 everlit_lit_final，不发碎片
+  var isFinal = entry.key.indexOf('final') == 0
   var n = parseInt(entry.key.substring(2))
-  var stage = 'everlit_lit_ch' + n
-  var shard = 'everlit:beacon_shard_ch' + n
+  var stage = isFinal ? 'everlit_lit_final' : 'everlit_lit_ch' + n
+  var shard = isFinal ? 'everlit:beacon_shard_ch6' : 'everlit:beacon_shard_ch' + n
   var data = entry.data
   var unchecked = []
   for (var a = 0; a < entry.advTasks.length; a++) {
@@ -473,7 +475,7 @@ function everlitPlayertestSubmitFinish(server, player, entry) {
     data.claimReward(player, rewards[r], false)
   }
   var after = everlitPlayertestCount(player, shard)
-  everlitPlayertestRecord(label + '领奖后多了一个灯塔碎片', after == before + 1, before + ' -> ' + after + '；领奖前：' + claimedInfo.join('，'))
+  everlitPlayertestRecord(label + (isFinal ? '领奖后没有多出碎片' : '领奖后多了一个灯塔碎片'), after == before + (isFinal ? 0 : 1), before + ' -> ' + after + '；领奖前：' + claimedInfo.join('，'))
   // 复原
   server.runCommandSilent('ftbquests change_progress ' + name + ' reset ' + entry.id)
   var deps = entry.spec.get('deps')
