@@ -317,4 +317,25 @@ ServerEvents.recipes(function (event) {
   // home6_luv_machine_hull_assembler：docs/ch6.md 第 2 节；homing.csv
   event.remove({ id: "gtceu:assembler/hull_luv" })
   event.recipes.gtceu.assembler("everlit:home6_luv_machine_hull_assembler").itemInputs("gtceu:luv_machine_casing", "2x gtceu:niobium_titanium_single_cable", "everlit:tech_core_ch5").inputFluids("gtceu:polytetrafluoroethylene 288").itemOutputs("gtceu:luv_machine_hull").duration(50).EUt(16)
+  // kindling_artisan_t7：docs/final.md 第 2 节，工匠会：压力室 4.5 巴，自家六阶火种 ×2、枢机会和秘法会的六阶火种各一、紫金板 ×2
+  event.custom({"type": "pneumaticcraft:pressure_chamber", "inputs": [{"type": "pneumaticcraft:stacked_item", "count": 2, "item": "everlit:kindling_artisan_t6"}, {"item": "everlit:kindling_nexus_t6"}, {"item": "everlit:kindling_arcane_t6"}, {"type": "pneumaticcraft:stacked_item", "count": 2, "item": "ad_astra:ostrum_plate"}], "pressure": 4.5, "results": [{"item": "everlit:kindling_artisan_t7", "count": 16}]}).id("everlit:kindling_artisan_t7")
+  // kindling_nexus_t7：docs/final.md 第 2 节，枢机会：IV 组装机，自家六阶火种 ×2、工匠会和远征会的六阶火种各一、IV 力场发生器、耐热金属板
+  event.recipes.gtceu.assembler("everlit:kindling_nexus_t7").itemInputs("2x everlit:kindling_nexus_t6", "everlit:kindling_artisan_t6", "everlit:kindling_expedition_t6", "gtceu:iv_field_generator", "ad_astra:calorite_plate").itemOutputs("16x everlit:kindling_nexus_t7").duration(600).EUt(7680)
+  // kindling_blank_arcane_t7：docs/final.md 第 2 节，秘法会：自家六阶火种 ×2、枢机会和丰饶会的六阶火种各一、盖亚之魂锭
+  event.shapeless(Item.of("everlit:kindling_blank_arcane_t7", 16), ["everlit:kindling_arcane_t6", "everlit:kindling_arcane_t6", "everlit:kindling_nexus_t6", "everlit:kindling_harvest_t6", "botania:gaia_ingot"]).id("everlit:kindling_blank_arcane_t7")
+  // kindling_arcane_t7：docs/final.md 第 2 节，秘法会：四级以上的血之祭坛，每个耗 12000 LP
+  event.custom({"type": "bloodmagic:altar", "altarSyphon": 12000, "consumptionRate": 50, "drainRate": 25, "input": {"item": "everlit:kindling_blank_arcane_t7"}, "output": {"item": "everlit:kindling_arcane_t7"}, "upgradeLevel": 3}).id("everlit:kindling_arcane_t7")
+  // kindling_expedition_t7：docs/final.md 第 2 节，远征会：自家六阶火种 ×2、秘法会和营造会的六阶火种各一、下界之星、冰原羊的毛；六阶猎证不消耗
+  event.shapeless(Item.of("everlit:kindling_expedition_t7", 16), ["everlit:kindling_expedition_t6", "everlit:kindling_expedition_t6", "everlit:kindling_arcane_t6", "everlit:kindling_builder_t6", "minecraft:nether_star", "ad_astra:glacian_fur", "everlit:hunt_license_ch6"]).keepIngredient("everlit:hunt_license_ch6").id("everlit:kindling_expedition_t7")
+  // kindling_harvest_t7：docs/final.md 第 2 节，丰饶会：超级加热搅拌，自家六阶火种 ×2、远征会和营造会的六阶火种各一、奶酪块、觉醒精华 ×2。副产物同第五章
+  event.custom({"type": "create:mixing", "ingredients": [{"item": "everlit:kindling_harvest_t6"}, {"item": "everlit:kindling_harvest_t6"}, {"item": "everlit:kindling_expedition_t6"}, {"item": "everlit:kindling_builder_t6"}, {"item": "ad_astra:cheese_block"}, {"item": "mysticalagriculture:awakened_supremium_essence"}, {"item": "mysticalagriculture:awakened_supremium_essence"}], "results": [{"item": "everlit:kindling_harvest_t7", "count": 16}, {"item": "mysticalagriculture:inferium_essence", "count": 4}], "heatRequirement": "superheated"}).id("everlit:kindling_harvest_t7")
+  // kindling_builder_t7：docs/final.md 第 2 节，营造会：自家六阶火种 ×2、工匠会和丰饶会的六阶火种各一、霜原星石砖 ×2，七阶许可证不消耗
+  event.shapeless(Item.of("everlit:kindling_builder_t7", 16), ["everlit:kindling_builder_t6", "everlit:kindling_builder_t6", "everlit:kindling_artisan_t6", "everlit:kindling_harvest_t6", "ad_astra:glacio_stone_bricks", "ad_astra:glacio_stone_bricks", "everlit:permit_t7"]).keepIngredient("everlit:permit_t7").id("everlit:kindling_builder_t7")
+  // everlit_lamp：docs/final.md 第 3 节：一到六章的工艺核心各一个、六档火盆、一个七阶火种、一颗下界之星
+  event.shaped(Item.of("everlit:everlit_lamp", 1), ["ABC", "DLE", "FKN"], {"A": "everlit:tech_core_ch1", "B": "everlit:tech_core_ch2", "C": "everlit:tech_core_ch3", "D": "everlit:tech_core_ch4", "E": "everlit:tech_core_ch5", "F": "everlit:tech_core_ch6", "L": "everlit:beacon_brazier_t6", "K": "#everlit:kindling_t7", "N": "minecraft:nether_star"}).id("everlit:everlit_lamp")
+  // wick_l7：docs/final.md 第 3 节
+  event.shaped(Item.of("everlit:wick_l7", 1), ["RKR", "KWK", "RKR"], {"R": "ad_astra:calorite_plate", "K": "#everlit:kindling_t7", "W": "everlit:wick_l6"}).id("everlit:wick_l7")
+  // home7_sps_port：docs/final.md 第 4 节；homing.csv。左上角的空格放工艺核心
+  event.remove({ id: "mekanism:sps_port" })
+  event.shaped(Item.of("mekanism:sps_port", 1), ["X# ", "#C#", " # "], {"X": "everlit:tech_core_ch6", "#": "mekanism:sps_casing", "C": "#forge:circuits/ultimate"}).id("everlit:home7_sps_port")
 })

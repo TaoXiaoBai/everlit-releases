@@ -99,6 +99,15 @@ StartupEvents.registry('item', function (event) {
   event.create('everlit:permit_t6')
   event.create('everlit:builder_panel_t6')
   event.create('everlit:hunt_license_ch6')
+  event.create('everlit:kindling_artisan_t7')
+  event.create('everlit:kindling_nexus_t7')
+  event.create('everlit:kindling_arcane_t7')
+  event.create('everlit:kindling_expedition_t7')
+  event.create('everlit:kindling_harvest_t7')
+  event.create('everlit:kindling_builder_t7')
+  event.create('everlit:kindling_blank_arcane_t7')
+  event.create('everlit:permit_t7')
+  event.create('everlit:wick_l7')
 })
 
 StartupEvents.registry('block', function (event) {
@@ -122,4 +131,5 @@ StartupEvents.registry('block', function (event) {
   event.create('everlit:beacon_lens_t6').glassSoundType().hardness(0.6).resistance(0.6)
   event.create('everlit:beacon_brazier_t6').stoneSoundType().hardness(2.0).resistance(6.0).requiresTool(true).tagBlock('minecraft:mineable/pickaxe')
   event.create('everlit:beacon_coil_t6').stoneSoundType().hardness(2.0).resistance(6.0).requiresTool(true).tagBlock('minecraft:mineable/pickaxe')
+  event.create('everlit:everlit_lamp').stoneSoundType().hardness(2.0).resistance(6.0).requiresTool(true).tagBlock('minecraft:mineable/pickaxe')
 })

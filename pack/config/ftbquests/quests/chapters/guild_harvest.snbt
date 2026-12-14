@@ -655,6 +655,36 @@
 			x: 0.0d
 			y: 24.25d
 		}
+		{
+			dependencies: [
+				"7BD0974E3A6967CD"
+				"0DDD2178F20523B1"
+			]
+			description: [
+				"{everlit.quest.harvest7_kindling.text0}"
+				""
+				"{everlit.quest.harvest7_kindling.text2}"
+			]
+			id: "139CB9C3E3BE8477"
+			rewards: [
+				{
+					id: "554DC14DD8568D57"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "69EFAA817504FC73"
+					item: "everlit:kindling_harvest_t7"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest7_kindling.title}"
+			x: 0.0d
+			y: 25.75d
+		}
 	]
 	subtitle: ["{everlit.chapter.harvest.sub0}"]
 	title: "{everlit.chapter.harvest.title}"

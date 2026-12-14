@@ -1053,6 +1053,36 @@
 			x: 6.0d
 			y: 20.0d
 		}
+		{
+			dependencies: [
+				"65B7E46E7D8F732B"
+				"0DDD2178F20523B1"
+			]
+			description: [
+				"{everlit.quest.nexus7_kindling.text0}"
+				""
+				"{everlit.quest.nexus7_kindling.text2}"
+			]
+			id: "56762C1E27B4ADC8"
+			rewards: [
+				{
+					id: "3BF3433F3D6366EC"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "4F8A1CC69BCCB67D"
+					item: "everlit:kindling_nexus_t7"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus7_kindling.title}"
+			x: 0.0d
+			y: 24.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.nexus.sub0}"]
 	title: "{everlit.chapter.nexus.title}"

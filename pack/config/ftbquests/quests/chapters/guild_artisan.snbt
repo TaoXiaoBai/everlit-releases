@@ -954,6 +954,36 @@
 			x: 4.0d
 			y: 20.0d
 		}
+		{
+			dependencies: [
+				"50FEA1444BAC5C81"
+				"0DDD2178F20523B1"
+			]
+			description: [
+				"{everlit.quest.artisan7_kindling.text0}"
+				""
+				"{everlit.quest.artisan7_kindling.text2}"
+			]
+			id: "7A11409289F0E020"
+			rewards: [
+				{
+					id: "5E95E072B17AC7F7"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "72DBD74874E83680"
+					item: "everlit:kindling_artisan_t7"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan7_kindling.title}"
+			x: 0.0d
+			y: 24.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.artisan.sub0}"]
 	title: "{everlit.chapter.artisan.title}"

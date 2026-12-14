@@ -2474,6 +2474,34 @@
        "xp_levels": 15
       }
      ]
+    },
+    {
+     "key": "artisan7_kindling",
+     "title": "七阶锅炉火种",
+     "pos": [
+      0,
+      24
+     ],
+     "deps": [
+      "artisan6_kindling",
+      "final_start"
+     ],
+     "text": [
+      "往压力室里放：两个六阶锅炉火种、一个六阶电弧火种、一个六阶符文火种、两块紫金板，加压到 4.5 巴，出十六个七阶锅炉火种。",
+      "",
+      "紫金板来自火星的紫金矿，在压缩机里压。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t7",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 20
+      }
+     ]
     }
    ]
   },
@@ -3640,6 +3668,34 @@
      "rewards": [
       {
        "xp_levels": 15
+      }
+     ]
+    },
+    {
+     "key": "nexus7_kindling",
+     "title": "七阶电弧火种",
+     "pos": [
+      0,
+      24
+     ],
+     "deps": [
+      "nexus6_kindling",
+      "final_start"
+     ],
+     "text": [
+      "往 IV 的组装机里放：两个六阶电弧火种、一个六阶锅炉火种、一个六阶狩猎火种、一个 IV 力场发生器、一块耐热金属板。",
+      "",
+      "通电以后出十六个七阶电弧火种，每刻耗电 7680，30 秒。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t7",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 20
       }
      ]
     }
@@ -4815,6 +4871,34 @@
      "rewards": [
       {
        "xp_levels": 15
+      }
+     ]
+    },
+    {
+     "key": "arcane7_kindling",
+     "title": "七阶符文火种",
+     "pos": [
+      0,
+      26
+     ],
+     "deps": [
+      "arcane6_kindling",
+      "final_start"
+     ],
+     "text": [
+      "工作台：两个六阶符文火种、一个六阶电弧火种、一个六阶灶台火种、一个盖亚之魂锭，出十六个七阶符文火种胚。",
+      "",
+      "把胚放上祭坛（四级以上），每个耗 12000 LP。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t7",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 20
       }
      ]
     }
@@ -6155,6 +6239,34 @@
        "xp_levels": 15
       }
      ]
+    },
+    {
+     "key": "expedition7_kindling",
+     "title": "七阶狩猎火种",
+     "pos": [
+      0,
+      26
+     ],
+     "deps": [
+      "expedition6_kindling",
+      "final_start"
+     ],
+     "text": [
+      "工作台：两个六阶狩猎火种、一个六阶符文火种、一个六阶窑炉火种、一颗下界之星、一块冰原羊的毛，再放上六阶猎证（不消耗），出十六个七阶狩猎火种。",
+      "",
+      "冰原羊在霜原星上，要四阶火箭。下界之星来自凋灵。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t7",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 20
+      }
+     ]
     }
    ]
   },
@@ -6870,6 +6982,34 @@
      "rewards": [
       {
        "xp_levels": 15
+      }
+     ]
+    },
+    {
+     "key": "harvest7_kindling",
+     "title": "七阶灶台火种",
+     "pos": [
+      0,
+      25.75
+     ],
+     "deps": [
+      "harvest6_kindling",
+      "final_start"
+     ],
+     "text": [
+      "机械动力工作盆，超级加热，搅拌器搅：两个六阶灶台火种、一个六阶狩猎火种、一个六阶窑炉火种、一块奶酪块、两个觉醒精华，出十六个七阶灶台火种。",
+      "",
+      "每次还多出四个下级精华。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t7",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 20
       }
      ]
     }
@@ -7647,6 +7787,100 @@
      "rewards": [
       {
        "xp_levels": 15
+      }
+     ]
+    },
+    {
+     "key": "builder7_permit",
+     "title": "七阶营造许可证",
+     "pos": [
+      0,
+      24
+     ],
+     "deps": [
+      "final_start",
+      "builder6_permit"
+     ],
+     "text": [
+      "最后一张许可证：霜原星石砖、水星石砖、永冻土砖各十六块。",
+      "",
+      "完成以后领一张七阶营造许可证，合成时不会被用掉。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:glacio_stone_bricks",
+       "count": 16
+      },
+      {
+       "have": "ad_astra:mercury_stone_bricks",
+       "count": 16
+      },
+      {
+       "have": "ad_astra:permafrost_bricks",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:permit_t7",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:permit_t7",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "builder7_permit_reissue",
+     "title": "补领七阶许可证",
+     "pos": [
+      0,
+      25.5
+     ],
+     "deps": [
+      "builder7_permit"
+     ],
+     "text": [
+      "许可证弄丢了，在这里再领一张。可以反复领。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:permit_t7",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:permit_t7",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "builder7_kindling",
+     "title": "七阶窑炉火种",
+     "pos": [
+      2,
+      24
+     ],
+     "deps": [
+      "builder7_permit",
+      "builder6_kindling"
+     ],
+     "text": [
+      "工作台：两个六阶窑炉火种、一个六阶锅炉火种、一个六阶灶台火种、两块霜原星石砖，再放上七阶许可证，出十六个七阶窑炉火种。许可证会留下。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t7",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 20
       }
      ]
     }
@@ -12417,7 +12651,7 @@
      "text": [
       "工作台：第六章灯塔碎片加任意三个六阶火种（哪个行会的都行，也可以是同一种），随便怎么摆，出一个第六章工艺核心。碎片会留下。",
       "",
-      "它是终章锚点件的原料。终章还没有做，现在它没有用处；碎片留好。"
+      "它是长明灯的原料，也是终章锚点件的原料。"
      ],
      "tasks": [
       {
@@ -12444,9 +12678,7 @@
      "text": [
       "六盏灯都亮了。",
       "",
-      "主线还剩终章「长明」，这一章还没有做。",
-      "",
-      "在那之前，委托板和行会商店一直开着，左边“挑战”那一页还有些没人要求你做的事。"
+      "最后一章是终章「长明」。"
      ],
      "tasks": [
       {
@@ -12456,6 +12688,420 @@
      "icon": "everlit:beacon_shard_ch6",
      "shape": "hexagon",
      "size": 1.5
+    }
+   ]
+  },
+  {
+   "key": "final",
+   "file": "final_everlit",
+   "title": "终章：长明",
+   "icon": "everlit:everlit_lamp",
+   "group": "main",
+   "subtitle": [
+    "六家合力，点亮长明灯"
+   ],
+   "quests": [
+    {
+     "key": "final_start",
+     "title": "长明",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch6_done"
+     ],
+     "text": [
+      "这是最后一章。终点是一座七级灯塔，正中放着长明灯。",
+      "",
+      "和前面几章不一样的地方：",
+      "一、六个行会全都要交，没有可以跳过的。每家一千零二十四个七阶火种。",
+      "二、七阶火种用别家的六阶火种当零件：每家的终合成要两个自家的六阶火种，另外两家的各一个。",
+      "三、长明灯要一到六章的工艺核心各一个。前面的碎片都还留着的话，现在用得上。",
+      "",
+      "这些数量没有经过试玩校准。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:everlit_lamp",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "final_supply",
+     "title": "谁用谁的火种",
+     "pos": [
+      2,
+      -6
+     ],
+     "deps": [
+      "final_start"
+     ],
+     "text": [
+      "工匠会：用枢机会、秘法会的六阶火种。",
+      "枢机会：用工匠会、远征会的。",
+      "秘法会：用枢机会、丰饶会的。",
+      "远征会：用秘法会、营造会的。",
+      "丰饶会：用远征会、营造会的。",
+      "营造会：用工匠会、丰饶会的。",
+      "",
+      "每家的六阶火种一共要两百五十个左右：自家用一百二十八个，另外两家各用六十四个。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:kindling_nexus_t6"
+    },
+    {
+     "key": "final_cores",
+     "title": "六个核心",
+     "pos": [
+      2,
+      6
+     ],
+     "deps": [
+      "final_start"
+     ],
+     "text": [
+      "长明灯要一到六章的工艺核心各一个。",
+      "",
+      "每个都是那一章的灯塔碎片加三个那一章的火种。碎片弄丢了，各章都有“补领碎片”。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:tech_core_ch1",
+       "count": 1
+      },
+      {
+       "have": "everlit:tech_core_ch2",
+       "count": 1
+      },
+      {
+       "have": "everlit:tech_core_ch3",
+       "count": 1
+      },
+      {
+       "have": "everlit:tech_core_ch4",
+       "count": 1
+      },
+      {
+       "have": "everlit:tech_core_ch5",
+       "count": 1
+      },
+      {
+       "have": "everlit:tech_core_ch6",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:tech_core_ch6"
+    },
+    {
+     "key": "final_anchor",
+     "title": "最后的锚点件",
+     "pos": [
+      4,
+      -6
+     ],
+     "deps": [
+      "final_start"
+     ],
+     "text": [
+      "Mekanism：超临界移相器的端口要第六章工艺核心，放在左上角的空格里。一座移相器要两个端口。",
+      "",
+      "移相器不是主线要求，做反物质才用得到。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "mekanism:sps_port"
+    },
+    {
+     "key": "final_lamp",
+     "title": "长明灯",
+     "pos": [
+      5.5,
+      3
+     ],
+     "deps": [
+      "final_cores"
+     ],
+     "text": [
+      "工作台：",
+      "第一行：第一、二、三章工艺核心",
+      "第二行：第四章工艺核心、六档火盆、第五章工艺核心",
+      "第三行：第六章工艺核心、一个七阶火种（哪家的都行）、一颗下界之星",
+      "",
+      "只要做一盏。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:everlit_lamp",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:everlit_lamp"
+    },
+    {
+     "key": "final_blueprint",
+     "title": "七级图纸",
+     "pos": [
+      3,
+      0
+     ],
+     "deps": [
+      "final_start"
+     ],
+     "text": [
+      "七级灯塔占地还是五乘五，比六级高一层，一共十一层：",
+      "",
+      "第一层：二十五块二档外壳，一条边正中换成核心座。",
+      "第二到八层：外圈十六块二档外壳，里面空着。",
+      "第九层：外圈十六个六档线圈。",
+      "第十层：外圈十六块六档透镜，正中放长明灯，其余空着。",
+      "第十一层：二十五块二档外壳。",
+      "",
+      "线圈和透镜沿用六级那座塔的；长明灯换下六档火盆。外壳比六级多十六块。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:paper"
+    },
+    {
+     "key": "final_wick",
+     "title": "七级灯芯",
+     "pos": [
+      5.5,
+      -3
+     ],
+     "deps": [
+      "final_blueprint"
+     ],
+     "text": [
+      "工作台：中间放六级灯芯，上下左右四个七阶火种，四个角四块耐热金属板。",
+      "",
+      "六级灯芯会被用掉。火种哪家的都行。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:wick_l7",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "final_ignite",
+     "title": "升到七级",
+     "pos": [
+      8.5,
+      0
+     ],
+     "deps": [
+      "final_lamp",
+      "final_wick",
+      "final_blueprint"
+     ],
+     "text": [
+      "搭好以后，手持七级灯芯右键核心座。",
+      "",
+      "七级灯塔的范围是八十格。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:beacon/lit_l7",
+       "name": "点亮一座七级灯塔"
+      }
+     ],
+     "rewards": [
+      {
+       "xp_levels": 30
+      }
+     ],
+     "icon": "everlit:wick_l7",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "final_tribute_artisan",
+     "title": "交差：工匠会",
+     "pos": [
+      10.5,
+      -3.75
+     ],
+     "deps": [
+      "final_ignite"
+     ],
+     "text": [
+      "上交一千零二十四个七阶锅炉火种。",
+      "",
+      "这一章六家都要交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_artisan_t7",
+       "count": 1024
+      }
+     ]
+    },
+    {
+     "key": "final_tribute_nexus",
+     "title": "交差：枢机会",
+     "pos": [
+      10.5,
+      -2.25
+     ],
+     "deps": [
+      "final_ignite"
+     ],
+     "text": [
+      "上交一千零二十四个七阶电弧火种。",
+      "",
+      "这一章六家都要交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_nexus_t7",
+       "count": 1024
+      }
+     ]
+    },
+    {
+     "key": "final_tribute_arcane",
+     "title": "交差：秘法会",
+     "pos": [
+      10.5,
+      -0.75
+     ],
+     "deps": [
+      "final_ignite"
+     ],
+     "text": [
+      "上交一千零二十四个七阶符文火种。",
+      "",
+      "这一章六家都要交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_arcane_t7",
+       "count": 1024
+      }
+     ]
+    },
+    {
+     "key": "final_tribute_expedition",
+     "title": "交差：远征会",
+     "pos": [
+      10.5,
+      0.75
+     ],
+     "deps": [
+      "final_ignite"
+     ],
+     "text": [
+      "上交一千零二十四个七阶狩猎火种。",
+      "",
+      "这一章六家都要交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_expedition_t7",
+       "count": 1024
+      }
+     ]
+    },
+    {
+     "key": "final_tribute_harvest",
+     "title": "交差：丰饶会",
+     "pos": [
+      10.5,
+      2.25
+     ],
+     "deps": [
+      "final_ignite"
+     ],
+     "text": [
+      "上交一千零二十四个七阶灶台火种。",
+      "",
+      "这一章六家都要交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_harvest_t7",
+       "count": 1024
+      }
+     ]
+    },
+    {
+     "key": "final_tribute_builder",
+     "title": "交差：营造会",
+     "pos": [
+      10.5,
+      3.75
+     ],
+     "deps": [
+      "final_ignite"
+     ],
+     "text": [
+      "上交一千零二十四个七阶窑炉火种。",
+      "",
+      "这一章六家都要交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_builder_t7",
+       "count": 1024
+      }
+     ]
+    },
+    {
+     "key": "final_light",
+     "title": "长明",
+     "pos": [
+      13,
+      0
+     ],
+     "deps": [
+      "final_tribute_artisan",
+      "final_tribute_nexus",
+      "final_tribute_arcane",
+      "final_tribute_expedition",
+      "final_tribute_harvest",
+      "final_tribute_builder"
+     ],
+     "text": [
+      "六个行会都交齐了，七级灯塔也亮着。",
+      "",
+      "这片土地上的夜晚第一次不再属于怪物。你点的这盏灯不会再熄灭。",
+      "",
+      "主线到这里结束。委托板、行会商店和挑战页一直开着。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:beacon/lit_l7",
+       "name": "点亮一座七级灯塔"
+      }
+     ],
+     "rewards": [
+      {
+       "stage": "everlit_lit_final",
+       "name": "长明"
+      },
+      {
+       "xp_levels": 50
+      }
+     ],
+     "icon": "everlit:everlit_lamp",
+     "shape": "hexagon",
+     "size": 2.5
     }
    ]
   },
@@ -13514,6 +14160,186 @@
       }
      ],
      "icon": "everlit:kindling_builder_t6",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_artisan_t7",
+     "title": "工匠会：七阶委托",
+     "pos": [
+      14,
+      0.0
+     ],
+     "deps": [
+      "board_intro",
+      "artisan7_kindling"
+     ],
+     "text": [
+      "交八个七阶锅炉火种，换一百二十八枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_artisan_t7",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 128
+      }
+     ],
+     "icon": "everlit:kindling_artisan_t7",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_nexus_t7",
+     "title": "枢机会：七阶委托",
+     "pos": [
+      14,
+      1.5
+     ],
+     "deps": [
+      "board_intro",
+      "nexus7_kindling"
+     ],
+     "text": [
+      "交八个七阶电弧火种，换一百二十八枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_nexus_t7",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 128
+      }
+     ],
+     "icon": "everlit:kindling_nexus_t7",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_arcane_t7",
+     "title": "秘法会：七阶委托",
+     "pos": [
+      14,
+      3.0
+     ],
+     "deps": [
+      "board_intro",
+      "arcane7_kindling"
+     ],
+     "text": [
+      "交八个七阶符文火种，换一百二十八枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_arcane_t7",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 128
+      }
+     ],
+     "icon": "everlit:kindling_arcane_t7",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_expedition_t7",
+     "title": "远征会：七阶委托",
+     "pos": [
+      14,
+      4.5
+     ],
+     "deps": [
+      "board_intro",
+      "expedition7_kindling"
+     ],
+     "text": [
+      "交八个七阶狩猎火种，换一百二十八枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_expedition_t7",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 128
+      }
+     ],
+     "icon": "everlit:kindling_expedition_t7",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_harvest_t7",
+     "title": "丰饶会：七阶委托",
+     "pos": [
+      14,
+      6.0
+     ],
+     "deps": [
+      "board_intro",
+      "harvest7_kindling"
+     ],
+     "text": [
+      "交八个七阶灶台火种，换一百二十八枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_harvest_t7",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 128
+      }
+     ],
+     "icon": "everlit:kindling_harvest_t7",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "board_builder_t7",
+     "title": "营造会：七阶委托",
+     "pos": [
+      14,
+      7.5
+     ],
+     "deps": [
+      "board_intro",
+      "builder7_kindling"
+     ],
+     "text": [
+      "交八个七阶窑炉火种，换一百二十八枚行会声望币。可以反复交。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:kindling_builder_t7",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 128
+      }
+     ],
+     "icon": "everlit:kindling_builder_t7",
      "optional": true,
      "repeatable": true
     }

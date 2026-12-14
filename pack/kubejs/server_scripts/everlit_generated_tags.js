@@ -29,6 +29,9 @@ ServerEvents.tags('item', function (event) {
   event.add('everlit:kindling_t6', ['everlit:kindling_artisan_t6', 'everlit:kindling_nexus_t6', 'everlit:kindling_arcane_t6', 'everlit:kindling_expedition_t6', 'everlit:kindling_harvest_t6', 'everlit:kindling_builder_t6'])
   event.add('everlit:kindling_core_t6', ['everlit:kindling_artisan_t6', 'everlit:kindling_nexus_t6', 'everlit:kindling_arcane_t6', 'everlit:kindling_expedition_t6', 'everlit:kindling_harvest_t6', 'everlit:kindling_builder_t6'])
   event.add('everlit:kindling_life_t6', ['everlit:kindling_harvest_t6', 'everlit:kindling_builder_t6'])
+  event.add('everlit:kindling_t7', ['everlit:kindling_artisan_t7', 'everlit:kindling_nexus_t7', 'everlit:kindling_arcane_t7', 'everlit:kindling_expedition_t7', 'everlit:kindling_harvest_t7', 'everlit:kindling_builder_t7'])
+  event.add('everlit:kindling_core_t7', ['everlit:kindling_artisan_t7', 'everlit:kindling_nexus_t7', 'everlit:kindling_arcane_t7', 'everlit:kindling_expedition_t7', 'everlit:kindling_harvest_t7', 'everlit:kindling_builder_t7'])
+  event.add('everlit:kindling_life_t7', ['everlit:kindling_harvest_t7', 'everlit:kindling_builder_t7'])
 })
 
 ServerEvents.tags('block', function (event) {
@@ -51,4 +54,7 @@ ServerEvents.tags('block', function (event) {
   event.add('everlit:beacon_lens_l6', ['everlit:beacon_lens_t6'])
   event.add('everlit:beacon_brazier_l6', ['everlit:beacon_brazier_t6'])
   event.add('everlit:beacon_coil_l6', ['everlit:beacon_coil_t6'])
+  event.add('everlit:beacon_lens_l7', ['everlit:beacon_lens_t6'])
+  event.add('everlit:beacon_brazier_l7', ['everlit:everlit_lamp'])
+  event.add('everlit:beacon_coil_l7', ['everlit:beacon_coil_t6'])
 })

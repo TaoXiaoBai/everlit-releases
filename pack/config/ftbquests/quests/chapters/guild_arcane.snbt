@@ -1040,6 +1040,36 @@
 			x: 6.0d
 			y: 22.0d
 		}
+		{
+			dependencies: [
+				"3720C1DA85A1F0F3"
+				"0DDD2178F20523B1"
+			]
+			description: [
+				"{everlit.quest.arcane7_kindling.text0}"
+				""
+				"{everlit.quest.arcane7_kindling.text2}"
+			]
+			id: "71B29E8F478CFA1B"
+			rewards: [
+				{
+					id: "15AD48B8887E3B0A"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "0A7588F54C3458DC"
+					item: "everlit:kindling_arcane_t7"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane7_kindling.title}"
+			x: 0.0d
+			y: 26.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.arcane.sub0}"]
 	title: "{everlit.chapter.arcane.title}"
