@@ -27,10 +27,16 @@ def recipe_eut(recipe_json):
         return None
 
 
+def recipe_type_id(name):
+    """原版命名空间可以省略，例如季节日历的配方只写 crafting_shaped。"""
+    return f"minecraft:{name}" if name and ":" not in name else name
+
+
 def check_fact(fact, trace_items):
     """返回 (是否成立, 说明)。"""
     recipes = trace_items.get(fact["output"], [])
-    same_type = [r for r in recipes if r.get("type") == fact["type"]]
+    expected_type = recipe_type_id(fact["type"])
+    same_type = [r for r in recipes if recipe_type_id(r.get("type")) == expected_type]
     if not same_type:
         seen = sorted({r.get("type", "?") for r in recipes})
         return False, f"没有 {fact['type']} 类型的配方能做出 {fact['output']}；游戏里做它的配方类型：{seen or '无'}"

@@ -1635,16 +1635,24 @@ function everlitRigPressure(level, rig, run) {
       }
     }
   }
-  everlitRigPlace(level, x + 1, y + 1, z, 'pneumaticcraft:pressure_chamber_valve[facing=north]')
-  var pos = everlitRigPos(x + 1, y + 1, z)
-  rig.notes.push('阀门方块状态 ' + level.getBlockState(pos))
+  // 冲压机是水平轴方块，不能套用齿轮的 axis 属性。读取实际轴向再接马达。
+  everlitRigPlace(level, x, y + 2, z, 'create:mechanical_press')
+  var pos = everlitRigPos(x, y + 2, z)
+  var state = level.getBlockState(pos)
+  var press = level.getBlockEntity(pos)
+  if (press == null) throw Error('冲压机放置失败：' + String(state))
+  var alongX = String(state).indexOf('axis=x') >= 0
   try {
-    var Valve = Java.loadClass('me.desht.pneumaticcraft.common.block.entity.PressureChamberValveBlockEntity')
-    rig.notes.push('成型检查：' + Valve.checkIfProperlyFormed(level, pos))
-  } catch (error) {
-    rig.notes.push('成型检查出错：' + error)
+    alongX = String(state.getBlock().getRotationAxis(state)).toLowerCase() == 'x'
+  } catch (err) {
+    rig.notes.push('按方块状态读轴向：' + String(err))
   }
-  var be = level.getBlockEntity(pos)
+  var mx = x + (alongX ? 1 : 0), mz = z + (alongX ? 0 : 1)
+  var facing = alongX ? 'west' : 'north'
+  everlitRigPlace(level, mx, y + 2, mz, 'create:creative_motor[facing=' + facing + ']{ScrollValue:64}')
+  everlitRigPlace(level, x, y, z, 'create:basin')
+  rig.notes.push('冲压机 ' + String(state) + '；马达 ' + everlitRigState(level, mx, y + 2, mz))
+  rig.kick = [[mx, y + 2, mz]]
   rig.be = be
   rig.pressure = everlitSelftestNum(run.get('pressure'))
   var inputs = everlitRigInputs(run)
@@ -1819,7 +1827,7 @@ function everlitRigPress(level, rig, run) {
       throw Error('工作盆拒收 ' + item)
     }
   }
-  rig.status = function () { return everlitRigState(level, x, y + 2, z) }
+  rig.status = function () { return String(state) + '，转速 ' + press.getSpeed() }
 }
 
 function everlitRigHeat(level, rig, run) {
@@ -1831,7 +1839,27 @@ function everlitRigHeat(level, rig, run) {
       '],CookingTimes:[I;0,0,0,0],CookingTotalTimes:[I;' + ticks + ',0,0,0]}')
   } else {
     var block = rig.kind == 'minecraft:smoking' ? 'minecraft:smoker' : 'minecraft:furnace'
-    everlitRigPlace(level, rig.x, rig.y, rig.z, block + '{Items:[' + input + ',{Slot:1b,id:"minecraft:coal",Count:1b}]}')
+    // 走原版容器投料流程，让熔炉自己初始化 CookTimeTotal，不能只写 Items。
+    everlitRigPlace(level, rig.x, rig.y, rig.z, block)
+    var replace = 'item replace block ' + rig.x + ' ' + rig.y + ' ' + rig.z + ' container.'
+    var server = level.getServer()
+    if (!server.runCommandSilent(replace + '0 with ' + item + ' 1') ||
+        !server.runCommandSilent(replace + '1 with minecraft:coal 1')) {
+      throw Error('投料失败：' + block + ' ' + item)
+    }
+    // 普通物品接口可能只露出上方的原料格。成品只从底部读。
+    rig.readOutput = function () {
+      var down = Java.loadClass('net.minecraft.core.Direction').DOWN
+      var inv = rig.be.getCapability(everlitRigCaps().ITEM_HANDLER, down).orElse(null)
+      if (inv == null) return everlitRigContents(rig.be)
+      var out = []
+      for (var i = 0; i < inv.getSlots(); i++) {
+        var stack = inv.getStackInSlot(i)
+        if (!stack.isEmpty()) out.push({ id: String(stack.id), count: stack.getCount() })
+      }
+      return out
+    }
+    rig.status = function () { return String(level.getBlock(rig.x, rig.y, rig.z).entityData) }
   }
   rig.be = level.getBlockEntity(everlitRigPos(rig.x, rig.y, rig.z))
 }
@@ -1965,7 +1993,7 @@ function everlitRigKick(level, rig) {
 }
 
 function everlitRigLook(level, rig) {
-  var contents = everlitRigContents(rig.be)
+  var contents = rig.readOutput ? rig.readOutput() : everlitRigContents(rig.be)
   if (rig.extraContents) {
     var extra = rig.extraContents()
     for (var i = 0; i < extra.length; i++) {
