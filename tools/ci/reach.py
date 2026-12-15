@@ -115,9 +115,11 @@ def main(out_dir: Path) -> int:
                 for a in alts:
                     if not a.startswith("#"):
                         partners.add(a)
-        # Y 自己得有配方才算成环：许可证、猎证这类没有配方的东西本来就算天然有，
-        # 要是把它们也当成环的另一半，用到它们的东西（营造会、远征会的火种）就会被误算成天然有
-        if any(makers.get(y) and only_from(x, y) and only_from(y, x) for y in partners if y != x):
+        # 本包自己的物品（i:everlit:）要求 Y 自己有配方才算成环：许可证、猎证这类没有配方的东西本来就算天然有，
+        # 把它们当成环的另一半，用到它们的营造会、远征会火种会被误算成天然有。
+        # 别的模组的物品照旧，原木、塑料这几种多步成环的要靠这条放宽才算得出来。
+        strict = x.startswith("i:everlit:")
+        if any((makers.get(y) or not strict) and only_from(x, y) and only_from(y, x) for y in partners if y != x):
             cyclic.add(x)
     natural = (universe - produced) | cyclic
 
