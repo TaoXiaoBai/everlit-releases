@@ -121,7 +121,17 @@ def machine_runs(recipes):
         j = r["json"]
         kind = j["type"]
         run = {"id": rid, "kind": kind, "inputs": [], "fluids": [], "outputs": []}
-        if kind == "create:mixing":
+        if rid.endswith("_t1") and kind in ("minecraft:smoking", "minecraft:smelting", "minecraft:campfire_cooking"):
+            run["inputs"] = [_ing(j["ingredient"])]
+            run["outputs"] = [[j["result"], 1]]
+            run["ticks"] = int(j["cookingtime"])
+        elif rid.endswith("_t1") and kind == "farmersdelight:cutting":
+            run["inputs"] = [_ing(x) for x in j["ingredients"]]
+            run["outputs"] = [_ing(x) for x in j["result"]]
+        elif rid.endswith("_t1") and kind == "farmersdelight:cooking":
+            run["inputs"] = [_ing(x) for x in j["ingredients"]]
+            run["outputs"] = [_ing(j["result"])]
+        elif kind == "create:mixing" or (kind == "create:compacting" and rid.endswith("_t1")):
             run["inputs"] = [_ing(x) for x in j["ingredients"]]
             run["outputs"] = [_ing(x) for x in j["results"]]
             run["heat"] = j.get("heatRequirement", "")
