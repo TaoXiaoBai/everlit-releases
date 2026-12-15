@@ -16,7 +16,7 @@ ServerEvents.recipes(function (event) {
   // kindling_expedition_t1：docs/ch1.md 第 3 节，远征会；2.0：加一阶猎证，不消耗
   event.shapeless(Item.of("everlit:kindling_expedition_t1", 4), ["minecraft:bone", "minecraft:bone", "minecraft:rotten_flesh", "minecraft:rotten_flesh", "minecraft:spider_eye", "minecraft:gunpowder", "everlit:hunt_license_ch1"]).keepIngredient("everlit:hunt_license_ch1").id("everlit:kindling_expedition_t1")
   // kindling_artisan_t1：docs/ch1.md 第 3 节，工匠会。Create 搅拌盆，不加热
-  event.custom({"type": "create:mixing", "ingredients": [{"item": "create:iron_sheet"}, {"item": "create:iron_sheet"}, {"item": "minecraft:flint"}, {"item": "minecraft:flint"}, {"item": "minecraft:charcoal"}, {"item": "minecraft:charcoal"}, {"item": "create:andesite_alloy"}], "results": [{"item": "everlit:kindling_artisan_t1", "count": 4}]}).id("everlit:kindling_artisan_t1")
+  event.custom({"type": "create:mixing", "ingredients": [{"item": "gtceu:iron_plate"}, {"item": "gtceu:iron_plate"}, {"item": "minecraft:flint"}, {"item": "minecraft:flint"}, {"item": "minecraft:charcoal"}, {"item": "minecraft:charcoal"}, {"item": "create:andesite_alloy"}], "results": [{"item": "everlit:kindling_artisan_t1", "count": 4}]}).id("everlit:kindling_artisan_t1")
   // kindling_nexus_t1：docs/ch1.md 第 3 节，枢机会。耗电定在 8，蒸汽合金炉能做
   event.recipes.gtceu.alloy_smelter("everlit:kindling_nexus_t1").itemInputs("2x gtceu:bronze_plate", "gtceu:red_alloy_ingot").itemOutputs("4x everlit:kindling_nexus_t1").duration(200).EUt(8)
   // kindling_blank_arcane_t1：docs/ch1.md 第 3 节，秘法会
@@ -44,7 +44,7 @@ ServerEvents.recipes(function (event) {
   // kindling_builder_t2：docs/ch2.md（2.0 产线加深），营造会：四个构件、一根法棍（丰饶会供给）加许可证
   event.shapeless(Item.of("everlit:kindling_builder_t2", 4), ["everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "bakery:baguette", "everlit:permit_t2"]).keepIngredient("everlit:permit_t2").id("everlit:kindling_builder_t2")
   // beacon_brazier_t2：docs/ch2.md 第 6 节；2.0：火种改为任意行会的同阶火种
-  event.shaped(Item.of("everlit:beacon_brazier_t2", 1), ["SKS", "KBK", "SKS"], {"S": "create:brass_sheet", "K": "#everlit:kindling_t2", "B": "everlit:beacon_brazier"}).id("everlit:beacon_brazier_t2")
+  event.shaped(Item.of("everlit:beacon_brazier_t2", 1), ["SKS", "KBK", "SKS"], {"S": "gtceu:brass_plate", "K": "#everlit:kindling_t2", "B": "everlit:beacon_brazier"}).id("everlit:beacon_brazier_t2")
   // beacon_coil_t2：docs/ch2.md 第 6 节；2.0：火种改为任意行会的同阶火种
   event.shaped(Item.of("everlit:beacon_coil_t2", 2), ["WWW", "WKW", "WWW"], {"W": "gtceu:copper_single_wire", "K": "#everlit:kindling_t2"}).id("everlit:beacon_coil_t2")
   // beacon_lens_t2：docs/ch2.md 第 6 节；2.0：火种改为任意行会的同阶火种

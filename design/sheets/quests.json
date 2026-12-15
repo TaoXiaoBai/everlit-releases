@@ -16,6 +16,10 @@
   {
    "key": "affairs",
    "title": "行会事务"
+  },
+  {
+   "key": "guide",
+   "title": "指南"
   }
  ],
  "chapters": [
@@ -15808,6 +15812,467 @@
      ]
     }
    ]
+  },
+  {
+   "key": "guide1",
+   "file": "guide_ch1",
+   "title": "指南：拓荒时期",
+   "icon": "tconstruct:materials_and_you",
+   "group": "guide",
+   "subtitle": [
+    "第一章用到的模组怎么上手（全部可选）"
+   ],
+   "quests": [
+    {
+     "key": "guide_tc_intro",
+     "title": "匠魂",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch0_questbook"
+     ],
+     "text": [
+      "匠魂（Tinkers' Construct）的工具是用部件拼起来的。每个部件可以用不同的材料，材料决定工具的属性。工具用坏了不会消失，修好还能接着用。",
+      "",
+      "这一页带你从砖泥走到第一把匠魂工具。整页可选，不做也不影响点灯。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "icon": "tconstruct:pickaxe",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "guide_tc_grout",
+     "title": "砖泥",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "guide_tc_intro"
+     ],
+     "text": [
+      "沙子、沙砾和黏土球放在一起无序合成，一次出 2 个砖泥。"
+     ],
+     "tasks": [
+      {
+       "have": "tconstruct:grout",
+       "count": 8
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "guide_tc_brick",
+     "title": "焦黑砖",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "guide_tc_grout"
+     ],
+     "text": [
+      "把砖泥放进熔炉烧，就是焦黑砖。熔化炉、加热器、浇注口、铸件台都用它合成。"
+     ],
+     "tasks": [
+      {
+       "have": "tconstruct:seared_brick",
+       "count": 24
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "guide_tc_puny",
+     "title": "入门熔炼术",
+     "pos": [
+      6,
+      -1.5
+     ],
+     "deps": [
+      "guide_tc_brick"
+     ],
+     "text": [
+      "一本书加一个砖泥，合出《入门熔炼术》。熔化炉和冶炼炉怎么搭，书里有图。"
+     ],
+     "tasks": [
+      {
+       "advancement": "tconstruct:smeltery/puny_smelting",
+       "name": "合成《入门熔炼术》"
+      }
+     ],
+     "optional": true,
+     "icon": "tconstruct:puny_smelting"
+    },
+    {
+     "key": "guide_tc_melter",
+     "title": "第一次熔炼",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "guide_tc_brick"
+     ],
+     "text": [
+      "焦黑熔化炉放在焦黑加热器上面，加热器里烧普通燃料。熔化炉侧面装焦黑浇注口，浇注口下面放焦黑铸件台，熔化的金属就会浇进去。",
+      "",
+      "这四样都用焦黑砖合成，做法在 EMI 里查得到。"
+     ],
+     "tasks": [
+      {
+       "advancement": "tconstruct:smeltery/melter",
+       "name": "完成一次基础熔炼"
+      }
+     ],
+     "optional": true,
+     "icon": "tconstruct:seared_melter"
+    },
+    {
+     "key": "guide_tc_pattern",
+     "title": "模具",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "guide_tc_intro"
+     ],
+     "text": [
+      "木板和木棍斜着摆成两排，一次出 6 个空白模具。部件制造台和工匠站都要用到它。"
+     ],
+     "tasks": [
+      {
+       "have": "tconstruct:pattern",
+       "count": 8
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "guide_tc_mny",
+     "title": "材料与你",
+     "pos": [
+      4,
+      3.5
+     ],
+     "deps": [
+      "guide_tc_pattern"
+     ],
+     "text": [
+      "一本书加一个模具，合出《材料与你》。每种材料做成部件以后是什么属性，查这本书。"
+     ],
+     "tasks": [
+      {
+       "advancement": "tconstruct:tools/materials_and_you",
+       "name": "合成《材料与你》"
+      }
+     ],
+     "optional": true,
+     "icon": "tconstruct:materials_and_you"
+    },
+    {
+     "key": "guide_tc_part",
+     "title": "第一个部件",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "guide_tc_pattern"
+     ],
+     "text": [
+      "做一个部件制造台，放进模具和材料，选要做的部件。木头、石头、燧石都能当材料，先用手边的练手。"
+     ],
+     "tasks": [
+      {
+       "advancement": "tconstruct:tools/part_builder",
+       "name": "做一个部件制造台"
+      },
+      {
+       "advancement": "tconstruct:tools/make_part",
+       "name": "做出一个工具部件"
+      }
+     ],
+     "optional": true,
+     "icon": "tconstruct:part_builder"
+    },
+    {
+     "key": "guide_tc_tool",
+     "title": "第一把匠魂工具",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "guide_tc_part"
+     ],
+     "text": [
+      "镐要镐头、工具手柄和绑定结三个部件。做一个工匠站，把三个部件放进去就组装好了。"
+     ],
+     "tasks": [
+      {
+       "advancement": "tconstruct:tools/tinker_station",
+       "name": "做一个工匠站"
+      },
+      {
+       "advancement": "tconstruct:tools/tinker_tool",
+       "name": "组装出一件匠魂工具"
+      }
+     ],
+     "optional": true,
+     "icon": "tconstruct:pickaxe"
+    },
+    {
+     "key": "guide_tc_smeltery",
+     "title": "冶炼炉",
+     "pos": [
+      8,
+      1
+     ],
+     "deps": [
+      "guide_tc_melter",
+      "guide_tc_tool"
+     ],
+     "text": [
+      "熔化炉一次只能化一点东西。冶炼炉是更大的多方块结构，能一次化很多东西，也能做合金。",
+      "",
+      "控制器怎么做、炉体怎么搭，看熔炼的指南书。"
+     ],
+     "tasks": [
+      {
+       "advancement": "tconstruct:smeltery/structure",
+       "name": "搭好冶炼炉并打开它"
+      }
+     ],
+     "optional": true,
+     "icon": "tconstruct:smeltery_controller"
+    },
+    {
+     "key": "guide_create_intro",
+     "title": "机械动力",
+     "pos": [
+      0,
+      5.5
+     ],
+     "deps": [
+      "ch0_questbook"
+     ],
+     "text": [
+      "机械动力（Create）的机器靠转速和应力运行。工匠会页带你做了水车和几台机器，这里补几个上手技巧。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "icon": "create:water_wheel",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "guide_create_ponder",
+     "title": "看演示",
+     "pos": [
+      2,
+      5.5
+     ],
+     "deps": [
+      "guide_create_intro"
+     ],
+     "text": [
+      "在物品栏或 EMI 里把鼠标停在机械动力的方块上，按住 W，会播放这个方块怎么用的动画。不知道一台机器怎么接，先看演示。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "icon": "create:cogwheel"
+    },
+    {
+     "key": "guide_create_goggles",
+     "title": "工程师护目镜",
+     "pos": [
+      4,
+      5.5
+     ],
+     "deps": [
+      "guide_create_ponder"
+     ],
+     "text": [
+      "戴上以后看向机器，能看到转速和应力。机器不转，多半是应力不够，加一个动力源或者少接几台机器。"
+     ],
+     "tasks": [
+      {
+       "have": "create:goggles",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "guide_create_wrench",
+     "title": "扳手",
+     "pos": [
+      6,
+      5.5
+     ],
+     "deps": [
+      "guide_create_ponder"
+     ],
+     "text": [
+      "拿扳手右键可以旋转方块，潜行右键直接把方块拆下来。调整传动杆和机器朝向时很方便。"
+     ],
+     "tasks": [
+      {
+       "have": "create:wrench",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "guide_gt_intro",
+     "title": "GregTech",
+     "pos": [
+      0,
+      7.5
+     ],
+     "deps": [
+      "ch0_questbook"
+     ],
+     "text": [
+      "GregTech 的机器会一路用到最后一章。蒸汽阶段的机器靠锅炉供汽，枢机会页带你走了一遍。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "icon": "gtceu:lp_steam_solid_boiler",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "guide_gt_vent",
+     "title": "排汽口",
+     "pos": [
+      2,
+      7.5
+     ],
+     "deps": [
+      "guide_gt_intro"
+     ],
+     "text": [
+      "蒸汽机器有一面是排汽口，工作时会往外喷汽。排汽口被方块挡住，机器就会停下来。摆机器时给排汽口留出空位。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "icon": "gtceu:lp_steam_forge_hammer"
+    },
+    {
+     "key": "guide_life_intro",
+     "title": "生活小技巧",
+     "pos": [
+      0,
+      9.5
+     ],
+     "deps": [
+      "ch0_questbook"
+     ],
+     "text": [
+      "几个能省事的小技巧，跟主线无关。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:lantern",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "guide_life_carry",
+     "title": "搬箱子",
+     "pos": [
+      2,
+      9.5
+     ],
+     "deps": [
+      "guide_life_intro"
+     ],
+     "text": [
+      "空手潜行右键，可以把装着东西的箱子整个搬起来，再右键放到别处。搬家时不用一格一格倒。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:chest"
+    },
+    {
+     "key": "guide_life_drawers",
+     "title": "抽屉",
+     "pos": [
+      4,
+      9.5
+     ],
+     "deps": [
+      "guide_life_intro"
+     ],
+     "text": [
+      "抽屉的一个格子只放一种东西，但能放很多。火种和原料堆多了，用它收比箱子清楚。"
+     ],
+     "tasks": [
+      {
+       "have": "storagedrawers:oak_full_drawers_1",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "guide_life_food",
+     "title": "料理的增益",
+     "pos": [
+      6,
+      9.5
+     ],
+     "deps": [
+      "guide_life_intro"
+     ],
+     "text": [
+      "农夫乐事（Farmer's Delight）的料理吃下去会带增益效果，鼠标停在料理上能看到是哪种。下矿、打首领之前先吃一顿。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "icon": "farmersdelight:beef_stew"
+    }
+   ]
   }
  ],
  "facts": [
@@ -17354,6 +17819,110 @@
    "quests": [
     "harvest4_kindling"
    ]
+  },
+  {
+   "claim": "沙子、沙砾和黏土球无序合成砖泥",
+   "type": "minecraft:crafting_shapeless",
+   "output": "tconstruct:grout",
+   "input_any": [
+    "minecraft:gravel"
+   ],
+   "quests": [
+    "guide_tc_grout"
+   ]
+  },
+  {
+   "claim": "熔炉把砖泥烧成焦黑砖",
+   "type": "minecraft:smelting",
+   "output": "tconstruct:seared_brick",
+   "input_any": [
+    "tconstruct:grout"
+   ],
+   "quests": [
+    "guide_tc_brick"
+   ]
+  },
+  {
+   "claim": "一本书加一个砖泥合出《入门熔炼术》",
+   "type": "minecraft:crafting_shapeless",
+   "output": "tconstruct:puny_smelting",
+   "input_any": [
+    "tconstruct:grout"
+   ],
+   "quests": [
+    "guide_tc_puny"
+   ]
+  },
+  {
+   "claim": "焦黑熔化炉用焦黑砖合成",
+   "type": "minecraft:crafting_shaped",
+   "output": "tconstruct:seared_melter",
+   "input_any": [
+    "tconstruct:seared_brick"
+   ],
+   "quests": [
+    "guide_tc_melter",
+    "guide_tc_brick"
+   ]
+  },
+  {
+   "claim": "焦黑加热器用焦黑砖合成",
+   "type": "minecraft:crafting_shaped",
+   "output": "tconstruct:seared_heater",
+   "input_any": [
+    "tconstruct:seared_brick"
+   ],
+   "quests": [
+    "guide_tc_melter",
+    "guide_tc_brick"
+   ]
+  },
+  {
+   "claim": "焦黑浇注口用焦黑砖合成",
+   "type": "minecraft:crafting_shaped",
+   "output": "tconstruct:seared_faucet",
+   "input_any": [
+    "tconstruct:seared_brick"
+   ],
+   "quests": [
+    "guide_tc_melter",
+    "guide_tc_brick"
+   ]
+  },
+  {
+   "claim": "焦黑铸件台用焦黑砖合成",
+   "type": "minecraft:crafting_shaped",
+   "output": "tconstruct:seared_table",
+   "input_any": [
+    "tconstruct:seared_brick"
+   ],
+   "quests": [
+    "guide_tc_melter",
+    "guide_tc_brick"
+   ]
+  },
+  {
+   "claim": "木板和木棍合出模具",
+   "type": "minecraft:crafting_shaped",
+   "output": "tconstruct:pattern",
+   "input_any": [
+    "minecraft:planks",
+    "forge:rods/wooden"
+   ],
+   "quests": [
+    "guide_tc_pattern"
+   ]
+  },
+  {
+   "claim": "一本书加一个模具合出《材料与你》",
+   "type": "minecraft:crafting_shapeless",
+   "output": "tconstruct:materials_and_you",
+   "input_any": [
+    "tconstruct:pattern"
+   ],
+   "quests": [
+    "guide_tc_mny"
+   ]
   }
  ],
  "trace_only": [
@@ -17419,7 +17988,10 @@
   "undergarden:smogstem_planks",
   "ae2:quartz_vibrant_glass",
   "gtceu:kanthal_single_wire",
-  "gtceu:stainless_steel_plate"
+  "gtceu:stainless_steel_plate",
+  "create:goggles",
+  "create:wrench",
+  "storagedrawers:oak_full_drawers_1"
  ],
  "drops": [
   {

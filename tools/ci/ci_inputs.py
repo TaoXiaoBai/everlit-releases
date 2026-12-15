@@ -163,6 +163,12 @@ def machine_runs(recipes):
     return runs
 
 
+# 抽几个要被前置拦住的任务（打勾补发、殖民地许可证补发、商店、挑战总奖励），测前置真的拦得住
+EARLY_CHECK = ("ch1_shard_reissue", "builder2_permit_reissue", "shop_elytra", "challenge_all_bosses")
+# 再抽两个故意不拦的（委托板、单项挑战），测它们前置没完成也能做
+FREE_CHECK = ("board_artisan_t1", "challenge_remnant")
+
+
 def main(out_dir: Path) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     tags = [r["tag"] for r in everlit_gen.read_csv(ROOT / "design" / "sheets" / "tags.csv") if r["kind"] == "item"]
@@ -195,6 +201,19 @@ def main(out_dir: Path) -> int:
                     spec["deps"] = sorted({everlit_quests.object_id("quest", d) for t in picked for d in t.get("deps", [])})
                     spec["tributes"] = [[everlit_quests.object_id("quest", t["key"]), t["tasks"][0]["submit"], int(t["tasks"][0].get("count", 1))] for t in picked]
                 expected.setdefault("light", {})[quest["key"]] = spec
+            if quest["key"] in FREE_CHECK and quest.get("deps"):
+                expected.setdefault("ungated", []).append([
+                    quest["key"],
+                    everlit_quests.object_id("quest", quest["key"]),
+                    [everlit_quests.object_id("quest", d) for d in quest["deps"]],
+                ])
+            # 要被前置拦住的任务（linear）：真玩家测试看前置没完成时它确实不能开始，完成后才能开始
+            if quest["key"] in EARLY_CHECK and quest.get("deps"):
+                expected.setdefault("gated", []).append([
+                    quest["key"],
+                    everlit_quests.object_id("quest", quest["key"]),
+                    [everlit_quests.object_id("quest", d) for d in quest["deps"]],
+                ])
             for index, task in enumerate(quest["tasks"]):
                 ref = task.get("have", "")
                 if ref.startswith("#"):

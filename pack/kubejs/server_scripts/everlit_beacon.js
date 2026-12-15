@@ -76,6 +76,11 @@ var EVERLIT_BEACON_LEVELS = {
   7: { height: 11, half: 2, radius: 80, casing: 'everlit:beacon_casing_l4', lens: 'everlit:beacon_lens_l7', brazier: 'everlit:beacon_brazier_l7', coil: 'everlit:beacon_coil_l7', wick: 'everlit:wick_l7' }
 }
 
+// 塔里该空着的格子：洞穴里的空气是 cave_air，世界边缘是 void_air，都算空气
+function everlitBeaconIsAir(id) {
+  return id == 'minecraft:air' || id == 'minecraft:cave_air' || id == 'minecraft:void_air'
+}
+
 var EVERLIT_DIRECTIONS = [[0, -1], [0, 1], [-1, 0], [1, 0]]
 
 // 登记表存在服务器的持久数据里，内存里留一份缓存。刷怪检查调用很频繁，不能每次都解析。
@@ -180,7 +185,7 @@ function everlitBeaconMismatches(level, coreX, coreY, coreZ, cx, cz, spec) {
             ok = block.hasTag(spec.lens)
           } else {
             want = '空气'
-            ok = id == 'minecraft:air'
+            ok = everlitBeaconIsAir(id)
           }
         } else {
           if (onRing && spec.coil != null && dy == top - 2) {
@@ -191,7 +196,7 @@ function everlitBeaconMismatches(level, coreX, coreY, coreZ, cx, cz, spec) {
             ok = block.hasTag(spec.casing)
           } else {
             want = '空气'
-            ok = id == 'minecraft:air'
+            ok = everlitBeaconIsAir(id)
           }
         }
         if (!ok) {

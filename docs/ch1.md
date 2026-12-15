@@ -1,24 +1,22 @@
-# 序章与第一章规格（0.1 的内容）
+# 序章与第一章规格
 
-> 2.0 改了点灯规则（`docs/DECISIONS.md` D-54 到 D-57）：点灯交齐六家里任意三家的本阶火种；印记不再上交，改做本章猎证，做狩猎火种时放上（不消耗）；工艺核心是碎片加任意三个本阶火种；灯塔部件的火种哪家的都行。下文里“四条必修产线”“上交印记”的说法是 1.x 的。
+本文件按 2.0 的实际做法写（六选三，`docs/DECISIONS.md` D-54 到 D-58）。1.x 的写法（四个必修行会各交 16 个、上交猎获印记、工艺核心要四种火种）见本文件的提交历史。物品只写显示名的地方，ID 一律从 `registry-snapshot/` 里查；查不到就按 `docs/WORKFLOW.md` 停下来。数字全部是设计值，没有试玩过。
 
-> 2.0 产线加深（D-58）：丰饶会、营造会的火种改了做法，以任务书和 `design/sheets/recipes.json` 为准。营造会先在工作盆里压营造构件再合火种；丰饶会二阶起用厨锅或加热搅拌盆，并要一个营造构件。
+内容以源表为准：任务在 `design/sheets/quests.json`，配方在 `design/sheets/recipes.json`，物品在 `design/sheets/items.csv`，标签在 `design/sheets/tags.csv`。本文件和源表不一致时以源表为准，并回来改这里。
 
-本文件把 0.1 要做的东西定到可以填表的程度。物品只写显示名的地方，ID 一律从 `registry-snapshot/` 里查；查不到就按 `docs/WORKFLOW.md` 停下来。数字全部是设计值。
+## 1. 第一章要回答的问题
 
-## 1. 0.1 要回答的问题
-
-0.1 只给仓库所有者玩。它的目的不是内容多，而是把循环完整走通一遍并回答下面的问题。
+0.1 起，序章和第一章的目的是把循环完整走通一遍并回答下面的问题。到 2.0 为止还没有人试玩过，这些问题都还没有答案（issue #6、#19、#20）。
 
 | 问题 | 怎么判断 | 答案是否定时 |
 | --- | --- | --- |
-| “做四种火种、建塔、点灯”好玩吗 | 玩完第一章后想不想接着玩 | 停下后续章节，回到设计层面 |
-| 第一章四门手艺都必修，会不会太重 | 记录每条线各花了多久、哪条线让人想放弃 | 把最重的那条线的步数或数量调低 |
+| “做火种、建塔、点灯”好玩吗 | 玩完第一章后想不想接着玩 | 停下后续章节，回到设计层面 |
+| 第一章挑三家交差，会不会太重或太轻 | 记录每条线各花了多久、哪条线让人想放弃、有没有只挑最省事的三家 | 调那条线的步数或数量 |
 | 火种的数量够不够让人想搭自动化 | 第几次终合成时开始觉得该自动化了 | 调终合成的产出数 |
-| 两个首领的难度和距离对这个阶段合适吗 | 找到并击败各花了多久，当时的装备 | 换目标 |
+| 两个首领的难度和距离对这个阶段合适吗 | 找到并击败各花了多久，当时的装备（issue #42：乌姆武提可能在 3000 格外） | 换目标或调结构密度 |
 | 任务书能不能把人带到终点 | 有多少次卡住超过 20 分钟 | 重写那一段任务 |
 
-## 2. 自定义物品（17 个）
+## 2. 自定义物品（19 个）
 
 | ID | 显示名 | 类型 |
 | --- | --- | --- |
@@ -29,8 +27,10 @@
 | `everlit:kindling_harvest_t1` | 一阶灶台火种 | 物品 |
 | `everlit:kindling_builder_t1` | 一阶窑炉火种 | 物品 |
 | `everlit:kindling_blank_arcane_t1` | 一阶符文火种胚 | 物品 |
+| `everlit:builder_panel_t1` | 一阶营造构件 | 物品 |
 | `everlit:mark_wroughtnaut` | 猎获印记：钢铁守护者 | 物品 |
 | `everlit:mark_umvuthi` | 猎获印记：乌姆武提 | 物品 |
+| `everlit:hunt_license_ch1` | 一阶猎证 | 物品 |
 | `everlit:permit_t1` | 一阶营造许可证 | 物品 |
 | `everlit:beacon_shard_ch1` | 第一章灯塔碎片 | 物品 |
 | `everlit:tech_core_ch1` | 第一章工艺核心 | 物品 |
@@ -40,43 +40,41 @@
 | `everlit:beacon_brazier` | 灯塔火盆 | 方块 |
 | `everlit:beacon_core` | 灯塔核心座 | 方块 |
 
-物品标签：`everlit:kindling_t1` 包含六种一阶火种；`everlit:fuel_harvest` 和 `everlit:fuel_builder` 分别包含两种生活火种。
+物品标签：`everlit:kindling_t1` 包含六种一阶火种，灯塔部件和工艺核心都认它；`everlit:kindling_life_t1` 包含灶台、窑炉两种火种（“添燃料”任务用）；`everlit:fuel_harvest`、`everlit:fuel_builder` 分别是灯塔认的两类燃料。
 
-## 3. 四条必修产线（一阶）
+## 3. 六条产线（一阶）
 
-每条线的终合成一次产出 4 个火种。第一章每个行会大约需要 21 个：点灯上交 16 个，灯塔部件约 4 个，自用工艺核心 1 个。
+六个行会地位相同，点灯时挑任意三家交差（第 6 节）。每条线的终合成一次产出 4 个火种。按挑中的三家算，每家大约需要 21 个：交差 16 个，灯塔部件和工艺核心合计约 5 个，分摊到三家。
 
 | 行会 | 用到的模组和设备 | 步骤 | 终合成 |
 | --- | --- | --- | --- |
 | 工匠会 | Create：水车、石磨、动力冲压机、工作盆和动力搅拌器 | ①石磨磨砂砾出燧石 ②冲压机压铁板 ③工作台合安山合金 ④工作盆终合成 | 工作盆（不加热）：铁板 ×2、燧石 ×2、木炭 ×2、安山合金 ×1 |
 | 枢机会 | GregTech 蒸汽阶段：低压蒸汽固体燃料锅炉、低压蒸汽锻造锤、低压蒸汽合金炉 | ①合成青铜 ②锻造锤打青铜板 ③合金炉炼红色合金 ④合金炉终合成 | 低压蒸汽合金炉：青铜板 ×2、红色合金锭 ×1 |
-| 秘法会 | Botania：白雏菊、产能花、魔力池；Ars Nouveau：魔源罐、灌注室 | ①白雏菊转化出活石 ②魔力池灌注出魔力钢 ③灌注室做魔源宝石 ④工作台做火种胚 ⑤魔力池灌注火种胚 | 工作台：魔力钢锭 ×1、魔源宝石 ×1、活石 ×2，出火种胚 ×4；每个火种胚在魔力池里灌注成 1 个火种 |
-| 远征会 | 主世界的敌对生物；可以用刷怪设施 | ①取得骨头、腐肉、蛛眼、火药 ②工作台终合成 | 工作台无序合成：骨头 ×2、腐肉 ×2、蛛眼 ×1、火药 ×1 |
+| 秘法会 | Botania：白雏菊、产能花、魔力池；Ars Nouveau：魔源罐、灌注室 | ①白雏菊转化出活石 ②魔力池灌注出魔力钢 ③灌注室做魔源宝石 ④工作台做火种胚 ⑤魔力池灌注火种胚 | 工作台：魔力钢锭 ×1、魔源宝石 ×1、活石 ×2，出火种胚 ×4；每个火种胚在魔力池里灌注成 1 个火种（耗魔力 1000） |
+| 远征会 | 主世界的敌对生物；可以用刷怪设施 | ①取得骨头、腐肉、蛛眼、火药 ②打两个首领做一阶猎证 ③工作台终合成 | 工作台无序合成：骨头 ×2、腐肉 ×2、蛛眼 ×1、火药 ×1，加一阶猎证（不消耗） |
+| 丰饶会 | Farmer's Delight：厨锅、砧板 | ①做厨具 ②四道料理 ③工作台终合成 | 工作台无序合成：牛肉炖、蔬菜汤、炒饭、鱼肉炖各 1 份 |
+| 营造会 | Create：工作盆和动力辊压机 | ①持有床、箱子、熔炉、工作台各 1 个，领一阶营造许可证 ②工作盆压营造构件 ③工作台终合成 | 构件：工作盆压缩，石砖类 ×4、木板类 ×4、玻璃类 ×4，出 2 个；火种：工作台无序合成，构件 ×4 加许可证（不消耗） |
 
+- 铁板写 GregTech 的铁板（`gtceu:iron_plate`）：材料统一（D-46）以后冲压机压出来的就是它。
 - 秘法会选“魔力池灌注”做最后一步，是因为它消耗魔力，量一大就逼着玩家认真做产魔力的花；而且往池子里丢物品很容易自动化。
-- 枢机会的终合成是新增的 GregTech 配方，其余步骤用 GregTech 自带的配方。
+- 枢机会的终合成是新增的 GregTech 配方，耗电 8，蒸汽合金炉能做；其余步骤用 GregTech 自带的配方。
+- 营造会的建材按类计，用现成的标签：`minecraft:stone_bricks`、`minecraft:planks`、`forge:glass`。许可证是营造会任务的奖励，丢了可以补领。
+- 第一章各条线互不供料，用来上手（DESIGN 第 4.1 节）。
 - 物品的中文名以各模组自己的语言文件为准。启动测试会把任务书用到的物品在游戏里的中文名导出到 `names_zh.json`，写任务文字时照着它写。
 
-### 首领与印记
+### 首领与猎证
 
 | 目标 | 来源模组 | 所在 | 掉落 |
 | --- | --- | --- | --- |
 | 钢铁守护者 | Mowzie's Mobs | 主世界地下的石室 | `everlit:mark_wroughtnaut` ×2，必定掉落 |
 | 乌姆武提 | Mowzie's Mobs | 主世界热带草原的部落 | `everlit:mark_umvuthi` ×2，必定掉落 |
 
-- 印记只用于点灯，每种上交 1 个。多出的 1 个留作备用。
-- 这两个目标的实体 ID、所在结构能否用结构罗盘定位，都要在快照和启动测试里确认。
+- 两种印记各一个加一张纸，工作台合成一阶猎证（D-56）。做狩猎火种时放上猎证，不消耗。印记不再上交点灯；不选远征会可以不打首领。
+- 多出的印记留作备用（再做一张猎证）。
 
-## 4. 两条生活产线（一阶，可选）
+## 4. 灯塔燃料
 
-| 行会 | 终合成 | 产出 |
-| --- | --- | --- |
-| 丰饶会 | 工作台无序合成：四种指定的 Farmer's Delight 料理各 1 份 | 灶台火种 ×4 |
-| 营造会 | 工作台无序合成：石砖类 ×3、木板类 ×3、玻璃类 ×2、一阶营造许可证（不消耗） | 窑炉火种 ×4 |
-
-- 建材按类计，一阶直接用现成的标签：`minecraft:stone_bricks`、`minecraft:planks`、`forge:glass`。工作台只有九格，所以数量是 3、3、2。
-- 四种指定料理定为：牛肉炖、蔬菜汤、炒饭、鱼肉炖。
-- 许可证是营造会任务的奖励，条件是持有床、箱子、熔炉、工作台各 1 个。
+一级灯塔点亮后，可以往核心座下面的箱子里放灶台火种或窑炉火种换增益（DESIGN 第 6 节）。“添燃料”是可选任务，持有任意 3 个一阶生活火种即可。
 
 ## 5. 一级灯塔
 
@@ -85,109 +83,132 @@
 | 产物 | 配方（工作台） | 一次产出 |
 | --- | --- | --- |
 | 火盆 | 营火 ×1 在中间，四边铁锭 ×4，四角石砖 ×4 | 1 |
-| 一档外壳 | 石砖 ×8 围一圈，中间锅炉火种 ×1 | 8 |
-| 一档透镜 | 玻璃 ×4、符文火种 ×1，无序合成 | 2 |
-| 核心座 | 铁块 ×1 在中间，四边电弧火种 ×4，四角石砖 ×4 | 1 |
-| 一级灯芯 | 线 ×4、狩猎火种 ×4、木炭 ×1 | 1 |
-| 第一章工艺核心 | 第一章碎片（不消耗）加四种必修火种各 1 个，无序合成 | 1 |
+| 一档外壳 | 石砖 ×8 围一圈，中间任意一阶火种 ×1 | 8 |
+| 一档透镜 | 玻璃 ×4、任意一阶火种 ×1，无序合成 | 2 |
+| 核心座 | 铁块 ×1 在中间，四边任意一阶火种 ×4，四角石砖 ×4 | 1 |
+| 一级灯芯 | 四角线 ×4，四边任意一阶火种 ×4，中间木炭 ×1 | 1 |
+| 第一章工艺核心 | 第一章碎片（不消耗）加任意三个一阶火种，无序合成 | 1 |
 
-第一座一级灯塔消耗：锅炉火种 5、符文火种 4、电弧火种 4、狩猎火种 4。四门手艺各出一份力，缺一门塔就建不起来。
+第一座一级灯塔一共消耗 17 个一阶火种：外壳 5、透镜 4、核心座 4、灯芯 4，哪家的都行（D-55）。
 
-灯芯是工具，点灯不消耗，可以拿去点别的塔。所以从第二座塔起不再需要狩猎火种，其余三种照旧。普通版就按这个规则。另外留了一个给以后困难版用的开关：开关在 `pack/kubejs/config/everlit.json` 的 `beaconConsumesWick`，默认关；打开以后，每座塔第一次点亮扣一根手里的灯芯（创造模式不扣），已经亮着的塔再点、升级都不扣。二级起的灯芯是由上一级升级来的，开关打开后升级配方要不要跟着调，留到做困难版时再定（issue #38）。
+灯芯是工具，点灯不消耗，可以拿去点别的塔。所以从第二座塔起只要 13 个火种。另外留了一个给以后困难版用的开关：开关在 `pack/kubejs/config/everlit.json` 的 `beaconConsumesWick`，默认关；打开以后，每座塔第一次点亮扣一根手里的灯芯（创造模式不扣），已经亮着的塔再点、升级都不扣。二级起的灯芯是由上一级升级来的，开关打开后升级配方要不要跟着调，留到做困难版时再定（issue #38）。
 
 ## 6. 点灯
 
-一个任务，全部条件满足才完成：
+点灯分两部分：
 
-- 上交四种必修火种各 16 个。
-- 上交两种猎获印记各 1 个。
-- 玩家拥有进度 `everlit:beacon/lit_l1`。
+- 六个“交差”任务，每家上交本家一阶火种 16 个。前置是“点火”。
+- “点灯”任务：交差完成任意三个以后才能开始（`min_required_dependencies` 为 3，linear 模式），条件是玩家拥有进度 `everlit:beacon/lit_l1`。
 
-奖励：第一章灯塔碎片 ×1；阶段标记 `everlit_lit_ch1`。有了这个标记才能进下界。
+奖励：第一章灯塔碎片 ×1；阶段标记 `everlit_lit_ch1`（自动发放）；经验 10 级。有了这个标记才能进下界。碎片要玩家自己点领取，丢了可以在“补领碎片”任务里再领（这个任务要点灯完成后才能开始）。
 
 ## 7. 任务骨架
 
-用词：“持有”指背包里有就算、不拿走；“上交”指被任务消耗；“勾选”指读完手动点完成；“进度”指达成游戏进度后自动完成。
+用词：“持有”指背包里有就算、不拿走；“上交”指被任务消耗；“勾选”指读完手动点完成；“进度”指达成游戏进度后自动完成。下表由源表整理，前置一列写的是任务标识符。
 
-### 序章「醒火」
+### 序章「醒火」（16 个）
 
 | 标识符 | 标题 | 完成条件 | 前置 |
 | --- | --- | --- | --- |
 | ch0_wake | 醒来 | 勾选 | 无 |
 | ch0_questbook | 任务书 | 勾选 | ch0_wake |
 | ch0_emi | 查配方 | 勾选 | ch0_questbook |
-| ch0_wood | 原木 | 持有任意原木 ×16 | ch0_wake |
-| ch0_tools | 工具 | 持有石镐 ×1、石斧 ×1 | ch0_wood |
-| ch0_food | 口粮 | 持有面包 ×8 | ch0_wake |
-| ch0_bed | 过夜 | 持有任意床 ×1 | ch0_wood |
-| ch0_campfire | 生火 | 持有营火 ×1 | ch0_wood |
-| ch0_iron | 第一炉铁 | 持有铁锭 ×8 | ch0_tools |
-| ch0_home | 安家 | 持有箱子 ×2、熔炉 ×1、工作台 ×1 | ch0_tools |
-| ch0_backpack | 背包（可选） | 持有基础背包 ×1 | ch0_home |
-| ch0_waystone | 传送石碑（可选） | 勾选 | ch0_home |
 | ch0_map | 地图（可选） | 勾选 | ch0_emi |
-| ch0_guilds | 六个行会 | 勾选。讲清四个必修、两个生活 | ch0_questbook |
-| ch0_brazier | 火盆 | 持有灯塔火盆 ×1 | ch0_campfire、ch0_iron |
+| ch0_guilds | 六个行会 | 勾选 | ch0_questbook |
+| ch0_wood | 原木 | 持有 #minecraft:logs ×16 | ch0_wake |
+| ch0_tools | 工具 | 持有 minecraft:stone_pickaxe ×1；持有 minecraft:stone_axe ×1 | ch0_wood |
+| ch0_iron | 第一炉铁 | 持有 minecraft:iron_ingot ×8 | ch0_tools |
+| ch0_food | 口粮 | 持有 minecraft:bread ×8 | ch0_wake |
+| ch0_bed | 过夜 | 持有 #minecraft:beds ×1 | ch0_wood |
+| ch0_campfire | 生火 | 持有 minecraft:campfire ×1 | ch0_wood |
+| ch0_home | 安家 | 持有 minecraft:chest ×2；持有 minecraft:furnace ×1；持有 minecraft:crafting_table ×1 | ch0_tools |
+| ch0_backpack | 背包（可选） | 持有 sophisticatedbackpacks:backpack ×1 | ch0_home |
+| ch0_waystone | 传送石碑（可选） | 勾选 | ch0_home |
+| ch0_brazier | 火盆 | 持有 everlit:beacon_brazier ×1 | ch0_campfire、ch0_iron |
 | ch0_done | 醒火 | 勾选 | ch0_brazier、ch0_guilds、ch0_home |
 
-### 第一章「拓荒」主线
+### 第一章「拓荒」主线（37 个）
 
 | 标识符 | 标题 | 完成条件 | 前置 |
 | --- | --- | --- | --- |
 | ch1_start | 拓荒 | 勾选 | ch0_done |
-| ch1_iron_stock | 备铁 | 持有铁锭 ×32 | ch1_start |
-| ch1_stone_bricks | 备石 | 持有石砖 ×64 | ch1_start |
-| ch1_armor | 防身 | 持有铁胸甲 ×1、盾牌 ×1 | ch1_iron_stock |
-| ch1_<行会>_door | 入门（四个） | 持有该行会的第一台设备，见下表 | ch1_start |
-| ch1_<行会>_first | 第一批火种（四个） | 持有该行会一阶火种 ×4 | ch1_<行会>_door |
-| ch1_<行会>_stock | 备足（四个） | 持有该行会一阶火种 ×16 | ch1_<行会>_first |
-| ch1_hunt_wroughtnaut | 钢铁守护者 | 持有对应印记 ×1 | ch1_armor |
-| ch1_hunt_umvuthi | 乌姆武提 | 持有对应印记 ×1 | ch1_armor |
-| ch1_blueprint | 图纸 | 勾选。写明五层结构和用料合计 | ch1_start |
-| ch1_casing | 外壳 | 持有一档外壳 ×33 | ch1_blueprint、ch1_artisan_first |
-| ch1_lens | 透镜 | 持有一档透镜 ×8 | ch1_blueprint、ch1_arcane_first |
-| ch1_core | 核心座 | 持有核心座 ×1 | ch1_blueprint、ch1_nexus_first |
-| ch1_wick | 灯芯 | 持有一级灯芯 ×1 | ch1_blueprint、ch1_expedition_first |
-| ch1_ignite | 点火 | 进度 `everlit:beacon/lit_l1` | ch1_casing、ch1_lens、ch1_core、ch1_wick、ch0_brazier |
-| ch1_fuel | 添燃料（可选） | 持有任意生活火种 ×3 | ch1_ignite |
-| ch1_light | 点灯 | 见第 6 节 | ch1_ignite、四个 stock、两个 hunt |
-| ch1_shard | 碎片 | 持有第一章碎片 ×1 | ch1_light |
-| ch1_shard_reissue | 补领碎片（可选，可重复） | 勾选。奖励：第一章碎片 ×1 | ch1_light |
-| ch1_tech_core | 工艺核心 | 持有第一章工艺核心 ×1 | ch1_shard |
-| ch1_nether_prep | 下界准备 | 持有黑曜石 ×10、打火石 ×1 | ch1_light |
+| ch1_blueprint | 图纸 | 勾选 | ch1_start |
+| ch1_iron_stock | 备铁 | 持有 minecraft:iron_ingot ×32 | ch1_start |
+| ch1_stone_bricks | 备石 | 持有 minecraft:stone_bricks ×64 | ch1_start |
+| ch1_armor | 防身 | 持有 minecraft:iron_chestplate ×1；持有 minecraft:shield ×1 | ch1_iron_stock |
+| ch1_hunt_wroughtnaut | 钢铁守护者（可选） | 持有 everlit:mark_wroughtnaut ×1 | ch1_armor |
+| ch1_hunt_umvuthi | 乌姆武提（可选） | 持有 everlit:mark_umvuthi ×1 | ch1_armor |
+| ch1_artisan_door | 工匠会入门（可选） | 持有 create:basin ×1 | ch1_start |
+| ch1_artisan_first | 第一批锅炉火种（可选） | 持有 everlit:kindling_artisan_t1 ×4 | ch1_artisan_door |
+| ch1_artisan_stock | 备足锅炉火种（可选） | 持有 everlit:kindling_artisan_t1 ×16 | ch1_artisan_first |
+| ch1_casing | 外壳 | 持有 everlit:beacon_casing_t1 ×33 | ch1_blueprint |
+| ch1_nexus_door | 枢机会入门（可选） | 持有 gtceu:lp_steam_solid_boiler ×1 | ch1_start |
+| ch1_nexus_first | 第一批电弧火种（可选） | 持有 everlit:kindling_nexus_t1 ×4 | ch1_nexus_door |
+| ch1_nexus_stock | 备足电弧火种（可选） | 持有 everlit:kindling_nexus_t1 ×16 | ch1_nexus_first |
+| ch1_core | 核心座 | 持有 everlit:beacon_core ×1 | ch1_blueprint |
+| ch1_arcane_door | 秘法会入门（可选） | 持有 botania:mana_pool ×1 | ch1_start |
+| ch1_arcane_first | 第一批符文火种（可选） | 持有 everlit:kindling_arcane_t1 ×4 | ch1_arcane_door |
+| ch1_arcane_stock | 备足符文火种（可选） | 持有 everlit:kindling_arcane_t1 ×16 | ch1_arcane_first |
+| ch1_lens | 透镜 | 持有 everlit:beacon_lens_t1 ×8 | ch1_blueprint |
+| ch1_expedition_door | 远征会入门（可选） | 持有 minecraft:iron_sword ×1 | ch1_start |
+| ch1_expedition_first | 第一批狩猎火种（可选） | 持有 everlit:kindling_expedition_t1 ×4 | ch1_expedition_door |
+| ch1_expedition_stock | 备足狩猎火种（可选） | 持有 everlit:kindling_expedition_t1 ×16 | ch1_expedition_first |
+| ch1_wick | 灯芯 | 持有 everlit:wick_l1 ×1 | ch1_blueprint |
+| ch1_ignite | 点火 | 进度 everlit:beacon/lit_l1 | ch1_casing、ch1_lens、ch1_core、ch1_wick、ch0_brazier |
+| ch1_fuel | 添燃料（可选） | 持有 #everlit:kindling_life_t1 ×3 | ch1_ignite |
+| ch1_light | 点灯 | 进度 everlit:beacon/lit_l1 | 3 / 6：ch1_tribute_artisan、ch1_tribute_nexus、ch1_tribute_arcane、ch1_tribute_expedition、ch1_tribute_harvest、ch1_tribute_builder |
+| ch1_shard | 碎片 | 持有 everlit:beacon_shard_ch1 ×1 | ch1_light |
+| ch1_shard_reissue | 补领碎片（可选） | 勾选 | ch1_light |
+| ch1_nether_prep | 下界准备 | 持有 minecraft:obsidian ×10；持有 minecraft:flint_and_steel ×1 | ch1_light |
+| ch1_tech_core | 工艺核心 | 持有 everlit:tech_core_ch1 ×1 | ch1_shard |
 | ch1_done | 第一章完 | 勾选 | ch1_tech_core、ch1_nether_prep |
+| ch1_tribute_artisan | 交差：工匠会（可选） | 上交 everlit:kindling_artisan_t1 ×16 | ch1_ignite |
+| ch1_tribute_nexus | 交差：枢机会（可选） | 上交 everlit:kindling_nexus_t1 ×16 | ch1_ignite |
+| ch1_tribute_arcane | 交差：秘法会（可选） | 上交 everlit:kindling_arcane_t1 ×16 | ch1_ignite |
+| ch1_tribute_expedition | 交差：远征会（可选） | 上交 everlit:kindling_expedition_t1 ×16 | ch1_ignite |
+| ch1_tribute_harvest | 交差：丰饶会（可选） | 上交 everlit:kindling_harvest_t1 ×16 | ch1_ignite |
+| ch1_tribute_builder | 交差：营造会（可选） | 上交 everlit:kindling_builder_t1 ×16 | ch1_ignite |
 
-四个入门任务的设备：
+- 四个必修行会的“入门、第一批、备足”在 2.0 变成可选，只是给各家一条带路的线；真正卡点灯的是“交差”。
+- 外壳、透镜、核心座、灯芯只要求“图纸”，不再要求某一家的第一批火种（D-55）。
 
-| 行会 | 入门设备 |
-| --- | --- |
-| 工匠会 | Create 的工作盆 ×1 |
-| 枢机会 | GregTech 的低压蒸汽固体燃料锅炉 ×1 |
-| 秘法会 | Botania 的魔力池 ×1 |
-| 远征会 | 铁剑 ×1 |
+### 行会页（一阶部分）
 
-### 行会页
+每个行会一页，把一阶产线从头到尾带一遍。同一页往下接着是二阶到七阶。
 
-每个必修行会一页，把一条产线从头到尾带一遍：一个入会说明、每台关键设备一个任务、产线的每一步一个任务、一个收尾任务。两个生活行会各一页，全部是可选任务。
-
-| 页 | 任务数 | 走向 |
+| 页 | 一阶任务数 | 走向 |
 | --- | --- | --- |
 | 工匠会 | 10 | 说明 → 安山合金 → 水车 → 石磨 → 燧石 → 冲压机 → 铁板 → 工作盆 → 火种 → 收尾 |
 | 枢机会 | 9 | 说明 → 青铜 → 锅炉 → 锻造锤 → 青铜板 → 合金炉 → 红色合金 → 火种 → 收尾 |
 | 秘法会 | 12 | 说明 → 白雏菊 → 活石 → 魔力池 → 产能花和发射器 → 魔力钢 → 魔源罐 → 灌注室 → 魔源宝石 → 火种胚 → 火种 → 收尾 |
-| 远征会 | 8 | 说明 → 装备 → 战利品 → 火种 → 收尾；从“装备”分出：两个罗盘（可选）、钢铁守护者、乌姆武提 |
+| 远征会 | 9 | 说明 → 装备 → 战利品 → 火种 → 收尾；从“装备”分出：两个罗盘（可选）、钢铁守护者、乌姆武提 → 一阶猎证 |
 | 丰饶会 | 8 | 说明 → 厨具 → 四道菜 → 火种 → 喂给灯塔 |
-| 营造会 | 5 | 说明 → 许可证（另有补领）→ 火种 → 喂给灯塔 |
+| 营造会 | 6 | 说明 → 许可证（另有补领）→ 营造构件 → 火种 → 喂给灯塔 |
+
+合计：序章 16 个，第一章主线 37 个，六个行会页的一阶部分 54 个，共 107 个。
+
+### 指南页「拓荒时期」（20 个，全部可选）
+
+“指南”分组下的一页，讲第一章用到的模组怎么上手，不拦主线、不发奖励，不改难度（LONGTERM 1.2 的“每章补模组指南页”，先做第一章）。
+
+| 行 | 内容 |
+| --- | --- |
+| 匠魂 | 砖泥 → 焦黑砖 → 《入门熔炼术》、第一次熔炼（熔化炉、加热器、浇注口、铸件台）；模具 → 《材料与你》、部件制造台和第一个部件 → 工匠站和第一把工具 → 冶炼炉。后几步用匠魂自带的进度判定 |
+| 机械动力 | 看演示（按住 W）、工程师护目镜、扳手 |
+| GregTech | 蒸汽机器的排汽口不能挡 |
+| 生活小技巧 | 搬箱子、抽屉、料理的增益 |
+
+匠魂这一行写到的配方都登记在源表的 `facts` 里，启动测试会核对；部件制造台、工匠站、冶炼炉控制器的做法没有写进文字，只让玩家去 EMI 和指南书里查。
 
 ### 任务书的实现
 
-- 任务的全部内容（标题、文字、条件、奖励、位置、前置）写在 `design/sheets/quests.json`，由 `python tools/run.py gen` 生成 `pack/config/ftbquests/quests/` 下的文件。本节的表是骨架；两边不一致时以源表为准，并回来改这里。
-- 序章 16 个任务，第一章主线 31 个，六个行会页 52 个，合计 99 个。
+- 任务的全部内容（标题、文字、条件、奖励、位置、前置）写在 `design/sheets/quests.json`，由 `python tools/run.py gen` 生成 `pack/config/ftbquests/quests/` 下的文件。
+- 整本书是 flexible 模式：前置只决定显示和连线，不拦任务。要真的拦住的任务单独生成 linear：点灯（要求交差）、打勾领东西的补领任务、商店。
 - “任意原木”“任意床”“任意生活火种”这类按标签算的条件，靠 Item Filters 模组的标签过滤器实现。
 - “点灯”的阶段标记奖励自动发放；灯塔碎片要玩家自己点领取。
 - 第一次进入世界时，脚本发一本任务书并提示从“醒来”开始。
 - 任务文字里写到的模组做法（例如“石磨磨砂砾出燧石”）都登记在源表的 `facts` 里，启动测试拿游戏里的真实配方逐条核对。
 
-## 8. 0.1 用的模组
+## 8. 用到的模组
 
-以 `design/sheets/mods.csv` 里 `since` 为 0.1 的行为准。分十组：框架、性能、界面与存储、工匠会、枢机会、秘法会、远征会、丰饶会、营造会、世界生成。
+以 `design/sheets/mods.csv` 里 `since` 为 0.1 的行为准，2.0 加的丰饶会、营造会模组见 D-58。分十组：框架、性能、界面与存储、工匠会、枢机会、秘法会、远征会、丰饶会、营造会、世界生成。

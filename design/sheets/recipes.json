@@ -116,10 +116,10 @@
    "type": "create:mixing",
    "ingredients": [
     {
-     "item": "create:iron_sheet"
+     "item": "gtceu:iron_plate"
     },
     {
-     "item": "create:iron_sheet"
+     "item": "gtceu:iron_plate"
     },
     {
      "item": "minecraft:flint"
@@ -145,7 +145,7 @@
    ]
   },
   "refs": [
-   "create:iron_sheet",
+   "gtceu:iron_plate",
    "minecraft:flint",
    "minecraft:charcoal",
    "create:andesite_alloy"
@@ -317,7 +317,7 @@
    }
   },
   "refs": [
-   "create:brass_sheet",
+   "gtceu:brass_plate",
    "minecraft:blaze_powder",
    "create:electron_tube",
    "create:precision_mechanism"
@@ -516,7 +516,7 @@
    "SKS"
   ],
   "key": {
-   "S": "create:brass_sheet",
+   "S": "gtceu:brass_plate",
    "K": "#everlit:kindling_t2",
    "B": "everlit:beacon_brazier"
   },

@@ -106,16 +106,18 @@ function everlitPlayertestLight(server, player, n) {
   var half = spec.half
   var top = spec.height - 1
   var cz = z - half
+  // 一级塔里面填洞穴空气（cave_air），测在洞里搭的塔也能点亮
+  var inside = n == 1 ? 'minecraft:cave_air' : 'minecraft:air'
   for (var dy = 0; dy <= top; dy++) {
     for (var dx = -half; dx <= half; dx++) {
       for (var dz = -half; dz <= half; dz++) {
         var ring = Math.abs(dx) == half || Math.abs(dz) == half
         var center = dx == 0 && dz == 0
-        var id = 'minecraft:air'
+        var id = inside
         if (dy == 0 || dy == top) {
           id = parts.casing
         } else if (dy == top - 1) {
-          id = center ? parts.brazier : (ring ? parts.lens : 'minecraft:air')
+          id = center ? parts.brazier : (ring ? parts.lens : inside)
         } else if (ring) {
           id = (parts.coil != null && dy == top - 2) ? parts.coil : parts.casing
         }
@@ -301,6 +303,61 @@ function everlitPlayertestQuestbook(server, player) {
     note(trades[ti][0] + '：完成并领奖后多了 ' + trades[ti][2] + ' 个 ' + trades[ti][1], after == before + trades[ti][2], before + ' -> ' + after)
     server.runCommandSilent('ftbquests change_progress ' + player.username + ' reset ' + tradeId)
     server.runCommandSilent('clear ' + player.username + ' ' + trades[ti][1])
+  }
+  // 故意不拦的任务（委托板、单项挑战）：前置没完成也能开始
+  var ungated = expected.get('ungated')
+  if (ungated != null) {
+    for (var ui = 0; ui < ungated.size(); ui++) {
+      var uKey = everlitPlayertestStr(ungated.get(ui).get(0))
+      var uQuest = byCode[everlitPlayertestStr(ungated.get(ui).get(1))]
+      if (uQuest == null) {
+        note(uKey + '：找到任务', false, '没有编号')
+        continue
+      }
+      var uDeps = ungated.get(ui).get(2)
+      for (var ud = 0; ud < uDeps.size(); ud++) {
+        server.runCommandSilent('ftbquests change_progress ' + player.username + ' reset ' + everlitPlayertestStr(uDeps.get(ud)))
+      }
+      note(uKey + '：前置没完成也能开始（不拦）', data.canStartTasks(uQuest), 'canStartTasks=' + data.canStartTasks(uQuest))
+    }
+  }
+  // 要拦的任务（打勾补发、商店等）：前置没完成时不能开始（不然打勾任务第一天就能领），前置完成后才能开始
+  var gated = expected.get('gated')
+  if (gated != null) {
+    var stagesBefore = {}
+    var allStages = player.stages.getAll().toArray()
+    for (var si = 0; si < allStages.length; si++) {
+      stagesBefore[String(allStages[si])] = true
+    }
+    for (var gi = 0; gi < gated.size(); gi++) {
+      var gKey = everlitPlayertestStr(gated.get(gi).get(0))
+      var gId = everlitPlayertestStr(gated.get(gi).get(1))
+      var gDeps = gated.get(gi).get(2)
+      var gQuest = byCode[gId]
+      if (gQuest == null) {
+        note(gKey + '：找到任务', false, '没有编号 ' + gId)
+        continue
+      }
+      server.runCommandSilent('ftbquests change_progress ' + player.username + ' reset ' + gId)
+      for (var gd = 0; gd < gDeps.size(); gd++) {
+        server.runCommandSilent('ftbquests change_progress ' + player.username + ' reset ' + everlitPlayertestStr(gDeps.get(gd)))
+      }
+      note(gKey + '：前置没完成时不能开始', !data.canStartTasks(gQuest), 'canStartTasks=' + data.canStartTasks(gQuest))
+      for (var gc = 0; gc < gDeps.size(); gc++) {
+        server.runCommandSilent('ftbquests change_progress ' + player.username + ' complete ' + everlitPlayertestStr(gDeps.get(gc)))
+      }
+      note(gKey + '：前置都完成后可以开始', data.canStartTasks(gQuest), 'canStartTasks=' + data.canStartTasks(gQuest))
+      // 复原：前置重置，前置自动发的阶段标记收回
+      for (var gr = 0; gr < gDeps.size(); gr++) {
+        server.runCommandSilent('ftbquests change_progress ' + player.username + ' reset ' + everlitPlayertestStr(gDeps.get(gr)))
+      }
+      var nowStages = player.stages.getAll().toArray()
+      for (var ns = 0; ns < nowStages.length; ns++) {
+        if (!stagesBefore[String(nowStages[ns])]) {
+          player.stages.remove(String(nowStages[ns]))
+        }
+      }
+    }
   }
   return records
 }
