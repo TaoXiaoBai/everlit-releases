@@ -1635,24 +1635,16 @@ function everlitRigPressure(level, rig, run) {
       }
     }
   }
-  // 冲压机是水平轴方块，不能套用齿轮的 axis 属性。读取实际轴向再接马达。
-  everlitRigPlace(level, x, y + 2, z, 'create:mechanical_press')
-  var pos = everlitRigPos(x, y + 2, z)
-  var state = level.getBlockState(pos)
-  var press = level.getBlockEntity(pos)
-  if (press == null) throw Error('冲压机放置失败：' + String(state))
-  var alongX = String(state).indexOf('axis=x') >= 0
+  everlitRigPlace(level, x + 1, y + 1, z, 'pneumaticcraft:pressure_chamber_valve[facing=north]')
+  var pos = everlitRigPos(x + 1, y + 1, z)
+  rig.notes.push('阀门方块状态 ' + level.getBlockState(pos))
   try {
-    alongX = String(state.getBlock().getRotationAxis(state)).toLowerCase() == 'x'
-  } catch (err) {
-    rig.notes.push('按方块状态读轴向：' + String(err))
+    var Valve = Java.loadClass('me.desht.pneumaticcraft.common.block.entity.PressureChamberValveBlockEntity')
+    rig.notes.push('成型检查：' + Valve.checkIfProperlyFormed(level, pos))
+  } catch (error) {
+    rig.notes.push('成型检查出错：' + error)
   }
-  var mx = x + (alongX ? 1 : 0), mz = z + (alongX ? 0 : 1)
-  var facing = alongX ? 'west' : 'north'
-  everlitRigPlace(level, mx, y + 2, mz, 'create:creative_motor[facing=' + facing + ']{ScrollValue:64}')
-  everlitRigPlace(level, x, y, z, 'create:basin')
-  rig.notes.push('冲压机 ' + String(state) + '；马达 ' + everlitRigState(level, mx, y + 2, mz))
-  rig.kick = [[mx, y + 2, mz]]
+  var be = level.getBlockEntity(pos)
   rig.be = be
   rig.pressure = everlitSelftestNum(run.get('pressure'))
   var inputs = everlitRigInputs(run)
@@ -1811,10 +1803,24 @@ function everlitRigDissolution(level, rig, run) {
 // 只喂材料和动力。输出一律由原机器生成，沿用统一的超时和掉落物检查。
 function everlitRigPress(level, rig, run) {
   var x = rig.x, y = rig.y, z = rig.z
-  everlitRigPlace(level, x + 1, y + 2, z, 'create:creative_motor[facing=west]{ScrollValue:64}')
-  everlitRigPlace(level, x, y + 2, z, 'create:mechanical_press[axis=x]')
+  // 冲压机是水平轴方块，不能套用齿轮的 axis 属性。读取实际轴向再接马达。
+  everlitRigPlace(level, x, y + 2, z, 'create:mechanical_press')
+  var pos = everlitRigPos(x, y + 2, z)
+  var state = level.getBlockState(pos)
+  var press = level.getBlockEntity(pos)
+  if (press == null) throw Error('冲压机放置失败：' + String(state))
+  var alongX = /axis=x|facing=east|facing=west/.test(String(state))
+  try {
+    alongX = String(state.getBlock().getRotationAxis(state)).toLowerCase() == 'x'
+  } catch (err) {
+    rig.notes.push('按方块状态读轴向：' + String(err))
+  }
+  var mx = x + (alongX ? 1 : 0), mz = z + (alongX ? 0 : 1)
+  var facing = alongX ? 'west' : 'north'
+  everlitRigPlace(level, mx, y + 2, mz, 'create:creative_motor[facing=' + facing + ']{ScrollValue:64}')
   everlitRigPlace(level, x, y, z, 'create:basin')
-  rig.kick = [[x + 1, y + 2, z]]
+  rig.notes.push('冲压机 ' + String(state) + '；马达 ' + everlitRigState(level, mx, y + 2, mz))
+  rig.kick = [[mx, y + 2, mz]]
   rig.be = level.getBlockEntity(everlitRigPos(x, y, z))
   var inputs = everlitRigInputs(run)
   for (var i = 0; i < inputs.length; i++) {
