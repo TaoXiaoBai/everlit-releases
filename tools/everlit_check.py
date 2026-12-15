@@ -315,7 +315,20 @@ def rule_quests(root: Path):
     own_tags = {row["tag"] for row in _csv(root / "design" / "sheets" / "tags.csv") if row["kind"] == "item"}
     english_path = root / "design" / "sheets" / "quests_en.json"
     english = json.loads(english_path.read_text(encoding="utf-8")) if english_path.exists() else {}
-    return everlit_quests.validate(sheet, known, have_snapshot, own_tags, english)
+    return everlit_quests.validate(sheet, known, have_snapshot, own_tags, english, _known_advancements(root))
+
+
+def _known_advancements(root: Path):
+    """进度编号：注册表快照里的，加上 pack/kubejs/data/<命名空间>/advancements 下自己写的。没有快照就不查（返回 None）。"""
+    snap = root / "registry-snapshot" / "advancements.json"
+    if not snap.exists():
+        return None
+    known = set(json.loads(snap.read_text(encoding="utf-8")).get("ids", []))
+    data = root / "pack" / "kubejs" / "data"
+    for f in data.glob("*/advancements/**/*.json"):
+        ns = f.relative_to(data).parts[0]
+        known.add(f"{ns}:" + f.relative_to(data / ns / "advancements").with_suffix("").as_posix())
+    return known
 
 
 def rule_generated(root: Path):

@@ -1,0 +1,377 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guide_ch1_magic"
+	group: "077C3C352C5F6793"
+	icon: "botania:lexicon"
+	id: "4066A3895C00052B"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.guide_bot_intro.text0}"
+				""
+				"{everlit.quest.guide_bot_intro.text2}"
+			]
+			icon: "botania:white_mystical_flower"
+			id: "4FE05AF87E40B14A"
+			optional: true
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "31DEC1D1A6767488"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.guide_bot_intro.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4FE05AF87E40B14A"]
+			description: ["{everlit.quest.guide_bot_lexicon.text0}"]
+			id: "35711F23C79052C4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7A3505B5EF452DF4"
+					item: "botania:lexicon"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_bot_lexicon.title}"
+			x: 2.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["4FE05AF87E40B14A"]
+			description: ["{everlit.quest.guide_bot_flower.text0}"]
+			id: "1A26E834B3DD7D76"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/flower_pickup"
+					criterion: ""
+					id: "2F7E3BB02158C222"
+					title: "{everlit.quest.guide_bot_flower.task0}"
+					type: "advancement"
+				}
+				{
+					count: 2L
+					id: "6C0FE19E13A3FBED"
+					item: "botania:white_petal"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_bot_flower.title}"
+			x: 2.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["1A26E834B3DD7D76"]
+			description: ["{everlit.quest.guide_bot_apothecary.text0}"]
+			icon: "botania:apothecary_default"
+			id: "7BFFADF7F2CD4403"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/apothecary_pickup"
+					criterion: ""
+					id: "18A49A5012A384C4"
+					title: "{everlit.quest.guide_bot_apothecary.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.guide_bot_apothecary.title}"
+			x: 4.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["7BFFADF7F2CD4403"]
+			description: ["{everlit.quest.guide_bot_gen.text0}"]
+			icon: "botania:endoflame"
+			id: "2C6CAF983DECBE66"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/generating_flower"
+					criterion: ""
+					id: "3144D7D849987C61"
+					title: "{everlit.quest.guide_bot_gen.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.guide_bot_gen.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7BFFADF7F2CD4403"]
+			description: ["{everlit.quest.guide_bot_func.text0}"]
+			icon: "botania:hopperhock"
+			id: "317FFCD37A0CB2FE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/functional_flower"
+					criterion: ""
+					id: "3A0B809B6A948568"
+					title: "{everlit.quest.guide_bot_func.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.guide_bot_func.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4FE05AF87E40B14A"]
+			description: ["{everlit.quest.guide_bot_pearl.text0}"]
+			id: "3F05AA7FA0D2D6D4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5FAF3FD32DF05108"
+					item: "botania:mana_pearl"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_bot_pearl.title}"
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["3F05AA7FA0D2D6D4"]
+			description: ["{everlit.quest.guide_bot_tablet.text0}"]
+			id: "5FD1A36059C1B063"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1A9629758A794C4D"
+					item: "botania:mana_tablet"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_bot_tablet.title}"
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["5FD1A36059C1B063"]
+			description: ["{everlit.quest.guide_bot_tools.text0}"]
+			icon: "botania:manasteel_pick"
+			id: "38813EFD5E22A5EE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1B27B60161D3C5B7"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.guide_bot_tools.title}"
+			x: 8.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["4FE05AF87E40B14A"]
+			description: ["{everlit.quest.guide_bot_potato.text0}"]
+			icon: "botania:tiny_potato"
+			id: "540A80FE34F8C65A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/tiny_potato_pet"
+					criterion: ""
+					id: "0D849791587F561A"
+					title: "{everlit.quest.guide_bot_potato.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.guide_bot_potato.title}"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.guide_ars_intro.text0}"
+				""
+				"{everlit.quest.guide_ars_intro.text2}"
+			]
+			icon: "ars_nouveau:novice_spell_book"
+			id: "7AFB25E74A3CF0D8"
+			optional: true
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "14BE4EAA08737293"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.guide_ars_intro.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7AFB25E74A3CF0D8"]
+			description: ["{everlit.quest.guide_ars_notebook.text0}"]
+			id: "561F1C24A41BF9FD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0BDE7598B02FAC92"
+					item: "ars_nouveau:worn_notebook"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_ars_notebook.title}"
+			x: 2.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["7AFB25E74A3CF0D8"]
+			description: ["{everlit.quest.guide_ars_book.text0}"]
+			icon: "ars_nouveau:novice_spell_book"
+			id: "0D0E341C31086ABC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:novice_spell_book"
+					criterion: ""
+					id: "783A6D666AB1939B"
+					title: "{everlit.quest.guide_ars_book.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.guide_ars_book.title}"
+			x: 2.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["0D0E341C31086ABC"]
+			description: ["{everlit.quest.guide_ars_cast.text0}"]
+			icon: "ars_nouveau:glyph_projectile"
+			id: "499076C0ACBF86F8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5C733D1453B4D6B5"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.guide_ars_cast.title}"
+			x: 4.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["7AFB25E74A3CF0D8"]
+			description: ["{everlit.quest.guide_ars_archwood.text0}"]
+			id: "46C4715CFA3EE366"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "6A7169D626381841"
+					item: "ars_nouveau:blue_archwood_log"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_ars_archwood.title}"
+			x: 4.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["46C4715CFA3EE366"]
+			description: ["{everlit.quest.guide_ars_starby.text0}"]
+			icon: "ars_nouveau:starbuncle_charm"
+			id: "677A64DB08E10F06"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:starby_charm"
+					criterion: ""
+					id: "400E0A4E0FE64957"
+					title: "{everlit.quest.guide_ars_starby.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.guide_ars_starby.title}"
+			x: 6.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["499076C0ACBF86F8"]
+			description: ["{everlit.quest.guide_ars_volcanic.text0}"]
+			id: "7635D8976BC4739A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "20F05B6D52E68758"
+					item: "ars_nouveau:volcanic_sourcelink"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_ars_volcanic.title}"
+			x: 6.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["7635D8976BC4739A"]
+			description: ["{everlit.quest.guide_ars_agronomic.text0}"]
+			id: "2A603D82B19A6D91"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2B94183F9FD1BB9F"
+					item: "ars_nouveau:agronomic_sourcelink"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_ars_agronomic.title}"
+			x: 8.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["677A64DB08E10F06"]
+			description: ["{everlit.quest.guide_ars_magebloom.text0}"]
+			icon: "ars_nouveau:magebloom"
+			id: "2F8D843D7F499681"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:magebloom_crop"
+					criterion: ""
+					id: "279C10934202CA20"
+					title: "{everlit.quest.guide_ars_magebloom.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.guide_ars_magebloom.title}"
+			x: 8.0d
+			y: 5.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.guide1_magic.sub0}"]
+	title: "{everlit.chapter.guide1_magic.title}"
+}

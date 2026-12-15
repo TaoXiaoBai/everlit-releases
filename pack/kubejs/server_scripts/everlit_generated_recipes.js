@@ -27,11 +27,11 @@ ServerEvents.recipes(function (event) {
   event.recipes.gtceu.alloy_smelter("everlit:kindling_blank_nexus_t1").itemInputs("2x gtceu:bronze_plate", "gtceu:red_alloy_ingot").itemOutputs("4x everlit:kindling_blank_nexus_t1").duration(200).EUt(8)
   // kindling_nexus_t1：D-62，枢机会第 7 步。蒸汽合金炉能做；焦炭来自焦炉，焦炉同时出杂酚油（副产物，不抽走会占满焦炉的液体槽）
   event.recipes.gtceu.alloy_smelter("everlit:kindling_nexus_t1").itemInputs("4x everlit:kindling_blank_nexus_t1", "gtceu:coke_gem").itemOutputs("4x everlit:kindling_nexus_t1").duration(200).EUt(8)
-  // kindling_blank_arcane_t1：D-62，秘法会第 5 步。魔力钢锭合成后留下一个魔力钢粒（副产物）
+  // kindling_blank_arcane_t1：D-62，秘法会第 5 步。魔力钢锭合成后留下一个魔钢粒（副产物）
   event.shapeless(Item.of("everlit:kindling_blank_arcane_t1", 4), ["botania:manasteel_ingot", "ars_nouveau:source_gem", "botania:livingrock", "botania:livingrock", "botania:mana_powder"]).replaceIngredient("botania:manasteel_ingot", "botania:manasteel_nugget").id("everlit:kindling_blank_arcane_t1")
   // kindling_arcane_t1：docs/ch1.md 第 3 节，秘法会。魔力池灌注，每个耗魔力 1000
   event.custom({"type": "botania:mana_infusion", "input": {"item": "everlit:kindling_blank_arcane_t1"}, "output": {"item": "everlit:kindling_arcane_t1"}, "mana": 1000}).id("everlit:kindling_arcane_t1")
-  // kindling_blank_harvest_t1：D-62，丰饶会第 5 步。厨锅：四道菜加一块帆布；四道菜的碗由厨锅退出来
+  // kindling_blank_harvest_t1：D-62，丰饶会第 5 步。厨锅：四道菜加一块粗布；四道菜的碗由厨锅退出来
   event.custom({"type": "farmersdelight:cooking", "recipe_book_tab": "meals", "ingredients": [{"item": "farmersdelight:beef_stew"}, {"item": "farmersdelight:vegetable_soup"}, {"item": "farmersdelight:fried_rice"}, {"item": "farmersdelight:fish_stew"}, {"item": "farmersdelight:canvas"}], "result": {"item": "everlit:kindling_blank_harvest_t1", "count": 4}, "experience": 0.5, "cookingtime": 200}).id("everlit:kindling_blank_harvest_t1")
   // kindling_harvest_t1：D-62，丰饶会第 6 步。营火或者炉灶上烤，一个火种胚出一个火种
   event.custom({"type": "minecraft:campfire_cooking", "ingredient": {"item": "everlit:kindling_blank_harvest_t1"}, "result": "everlit:kindling_harvest_t1", "experience": 0.35, "cookingtime": 600}).id("everlit:kindling_harvest_t1")

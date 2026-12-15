@@ -1,0 +1,663 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guide_ch1_tech"
+	group: "077C3C352C5F6793"
+	icon: "create:gearbox"
+	id: "6FCC4E3D74F5696D"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6F8E60075CE36550"]
+			description: [
+				"{everlit.quest.guide_create_more.text0}"
+				""
+				"{everlit.quest.guide_create_more.text2}"
+			]
+			icon: "create:gearbox"
+			id: "51880DE660CBA4A4"
+			optional: true
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3F7499317A7960C4"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.guide_create_more.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["51880DE660CBA4A4"]
+			description: ["{everlit.quest.guide_create_crank.text0}"]
+			id: "26847DFABEB100AE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "210BEF9790869C52"
+					item: "create:hand_crank"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_create_crank.title}"
+			x: 2.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["51880DE660CBA4A4"]
+			description: ["{everlit.quest.guide_create_casing.text0}"]
+			id: "720AD93CB08A5340"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "75C347319A03E0E6"
+					item: "create:andesite_casing"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_create_casing.title}"
+			x: 2.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["26847DFABEB100AE"]
+			description: ["{everlit.quest.guide_create_bigcog.text0}"]
+			id: "298683F91A29E401"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0A71CE851B7E3E3F"
+					item: "create:large_cogwheel"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_create_bigcog.title}"
+			x: 4.0d
+			y: -1.0d
+		}
+		{
+			dependencies: [
+				"298683F91A29E401"
+				"720AD93CB08A5340"
+			]
+			description: ["{everlit.quest.guide_create_gearbox.text0}"]
+			id: "71CFCF3B5F36DC7F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "015FEB3C4EBB7775"
+					item: "create:gearbox"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_create_gearbox.title}"
+			x: 6.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["71CFCF3B5F36DC7F"]
+			description: ["{everlit.quest.guide_create_meter.text0}"]
+			id: "2DDF3BFB0E0CD56C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1EA028C2A634804F"
+					item: "create:speedometer"
+					type: "item"
+				}
+				{
+					id: "73507765BBEA26AE"
+					item: "create:stressometer"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_create_meter.title}"
+			x: 8.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["720AD93CB08A5340"]
+			description: ["{everlit.quest.guide_create_drill.text0}"]
+			id: "7B4605F2CBEE3F90"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6EB2442B924EA26F"
+					item: "create:mechanical_drill"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_create_drill.title}"
+			x: 4.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["720AD93CB08A5340"]
+			description: ["{everlit.quest.guide_create_windmill.text0}"]
+			icon: "create:windmill_bearing"
+			id: "6B67631A0D2DBD84"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:windmill"
+					criterion: ""
+					id: "7E8185198714E533"
+					title: "{everlit.quest.guide_create_windmill.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.guide_create_windmill.title}"
+			x: 6.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["51880DE660CBA4A4"]
+			description: ["{everlit.quest.guide_create_belt.text0}"]
+			id: "77866F3969385FF7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "57D5E24DA9AF7B4B"
+					item: "create:belt_connector"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_create_belt.title}"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["77866F3969385FF7"]
+			description: ["{everlit.quest.guide_create_funnel.text0}"]
+			id: "4EB0F53B04DF93CA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "42C0AA69BDFD7A14"
+					item: "create:andesite_funnel"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_create_funnel.title}"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"4EB0F53B04DF93CA"
+				"720AD93CB08A5340"
+			]
+			description: ["{everlit.quest.guide_create_depot.text0}"]
+			id: "74A3D9B502540AB9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "08DDE13AF362E7C6"
+					item: "create:depot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_create_depot.title}"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["4EB0F53B04DF93CA"]
+			description: ["{everlit.quest.guide_create_tunnel.text0}"]
+			id: "589F4BF88C73C312"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3701138CFC6CE005"
+					item: "create:andesite_tunnel"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_create_tunnel.title}"
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["77866F3969385FF7"]
+			description: ["{everlit.quest.guide_create_chute.text0}"]
+			id: "07B60AD82D5899CB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "7FF06B479AAEA9B4"
+					item: "create:chute"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_create_chute.title}"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["51880DE660CBA4A4"]
+			description: ["{everlit.quest.guide_create_coppercasing.text0}"]
+			id: "35BDF6C9FBA3C268"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "41E8DF2FC165AF6B"
+					item: "create:copper_casing"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_create_coppercasing.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["35BDF6C9FBA3C268"]
+			description: ["{everlit.quest.guide_create_pump.text0}"]
+			id: "5D4E486BB663929E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "76EF99970E2D8F23"
+					item: "create:fluid_pipe"
+					type: "item"
+				}
+				{
+					id: "7CB8F47208242FBB"
+					item: "create:mechanical_pump"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_create_pump.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5D4E486BB663929E"]
+			description: ["{everlit.quest.guide_create_tank.text0}"]
+			id: "38AC97A0EC801C57"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "42CABB8A896C49F3"
+					item: "create:fluid_tank"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_create_tank.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"38AC97A0EC801C57"
+				"74A3D9B502540AB9"
+			]
+			description: ["{everlit.quest.guide_create_spout.text0}"]
+			id: "666AF7D2370362CC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "469EB55951108717"
+					item: "create:spout"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_create_spout.title}"
+			x: 8.0d
+			y: 5.25d
+		}
+		{
+			dependencies: ["38AC97A0EC801C57"]
+			description: ["{everlit.quest.guide_create_drain.text0}"]
+			id: "0201A80D8526614A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "047544B14ACD3A2E"
+					item: "create:item_drain"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_create_drain.title}"
+			x: 8.0d
+			y: 6.75d
+		}
+		{
+			dependencies: ["6B8718CCB82B5714"]
+			description: ["{everlit.quest.guide_tc_station.text0}"]
+			icon: "tconstruct:crafting_station"
+			id: "732D0554CCDF9EA4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "tconstruct:internal/crafting_station"
+					criterion: ""
+					id: "0C7F90652B297A7C"
+					title: "{everlit.quest.guide_tc_station.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.guide_tc_station.title}"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["5D114FADBEEAA559"]
+			description: ["{everlit.quest.guide_tc_sand.text0}"]
+			icon: "tconstruct:ingot_sand_cast"
+			id: "2C7FDD9A2FFE071A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "tconstruct:smeltery/sand_casting"
+					criterion: ""
+					id: "229B4190D3B02BEA"
+					title: "{everlit.quest.guide_tc_sand.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.guide_tc_sand.title}"
+			x: 2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["2C7FDD9A2FFE071A"]
+			description: ["{everlit.quest.guide_tc_gold.text0}"]
+			icon: "tconstruct:ingot_cast"
+			id: "21EF41E68B47562F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "tconstruct:smeltery/gold_casting"
+					criterion: ""
+					id: "4C87F2A0B03B707E"
+					title: "{everlit.quest.guide_tc_gold.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.guide_tc_gold.title}"
+			x: 4.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["21EF41E68B47562F"]
+			description: ["{everlit.quest.guide_tc_ingotcast.text0}"]
+			id: "67C0F734AE27EEDA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7C99C6E862A2671A"
+					item: "tconstruct:ingot_cast"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_tc_ingotcast.title}"
+			x: 6.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["67C0F734AE27EEDA"]
+			description: ["{everlit.quest.guide_tc_basin.text0}"]
+			id: "7DB76A68484AE0B0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "36A1829D6BE9B393"
+					item: "tconstruct:seared_basin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_tc_basin.title}"
+			x: 8.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["0FDAA74DD1614ED1"]
+			description: ["{everlit.quest.guide_tc_alloy.text0}"]
+			id: "2505BFAA271B1CAC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "1F39EE64857E339D"
+					item: "tconstruct:rose_gold_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_tc_alloy.title}"
+			x: 4.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["4E148A5C29AAF3BE"]
+			description: ["{everlit.quest.guide_tc_modified.text0}"]
+			icon: "minecraft:redstone"
+			id: "7F1F64CE1D3EDC27"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "tconstruct:tools/modified"
+					criterion: ""
+					id: "71BA9F8F30527638"
+					title: "{everlit.quest.guide_tc_modified.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.guide_tc_modified.title}"
+			x: 2.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["4E148A5C29AAF3BE"]
+			description: ["{everlit.quest.guide_tc_repair.text0}"]
+			icon: "tconstruct:tinker_station"
+			id: "691E6BCC4654A5A2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "61B78568A27B468D"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.guide_tc_repair.title}"
+			x: 0.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["5EA327D561D286B4"]
+			description: ["{everlit.quest.guide_gt_tools.text0}"]
+			id: "08A2B4F6E1EAD145"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "053C315837622A8F"
+					item: "gtceu:iron_hammer"
+					type: "item"
+				}
+				{
+					id: "2CEA61B8FC9C0D05"
+					item: "gtceu:iron_file"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_gt_tools.title}"
+			x: 0.0d
+			y: 13.0d
+		}
+		{
+			dependencies: ["08A2B4F6E1EAD145"]
+			description: ["{everlit.quest.guide_gt_mortar.text0}"]
+			id: "62EC46ABF3F7C06F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "69558496390310E2"
+					item: "gtceu:flint_mortar"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_gt_mortar.title}"
+			x: 2.0d
+			y: 13.0d
+		}
+		{
+			dependencies: ["5EA327D561D286B4"]
+			description: ["{everlit.quest.guide_gt_veins.text0}"]
+			icon: "gtceu:raw_cassiterite"
+			id: "21478B1EB6766350"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2A43188A81759174"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.guide_gt_veins.title}"
+			x: 0.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["21478B1EB6766350"]
+			description: ["{everlit.quest.guide_gt_tin.text0}"]
+			id: "64C248D55F7D8559"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "74A9C8C33BBBFC63"
+					item: "gtceu:raw_cassiterite"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_gt_tin.title}"
+			x: 2.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["21478B1EB6766350"]
+			description: ["{everlit.quest.guide_gt_copper.text0}"]
+			id: "46DCD819015EFE73"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "02A82BDE45FF620B"
+					item: "gtceu:raw_chalcopyrite"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_gt_copper.title}"
+			x: 2.0d
+			y: 16.5d
+		}
+		{
+			dependencies: ["64C248D55F7D8559"]
+			description: ["{everlit.quest.guide_gt_crushed.text0}"]
+			id: "33678A8A649E795A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "147561EB7269950E"
+					item: "gtceu:crushed_cassiterite_ore"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_gt_crushed.title}"
+			x: 4.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["33678A8A649E795A"]
+			description: ["{everlit.quest.guide_gt_macerator.text0}"]
+			id: "555E61403020AADC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0A0696BC0A5CC986"
+					item: "gtceu:lp_steam_macerator"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_gt_macerator.title}"
+			x: 6.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["555E61403020AADC"]
+			description: ["{everlit.quest.guide_gt_furnace.text0}"]
+			id: "1669D5ECE580D240"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2A87CBECBD88FC84"
+					item: "gtceu:lp_steam_furnace"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.guide_gt_furnace.title}"
+			x: 6.0d
+			y: 16.5d
+		}
+		{
+			dependencies: ["5EA327D561D286B4"]
+			description: ["{everlit.quest.guide_gt_boiler.text0}"]
+			icon: "gtceu:lp_steam_solid_boiler"
+			id: "2618815115396079"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "129D7D5BC5DC3288"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.guide_gt_boiler.title}"
+			x: 2.0d
+			y: 12.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.guide1_tech.sub0}"]
+	title: "{everlit.chapter.guide1_tech.title}"
+}

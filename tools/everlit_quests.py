@@ -331,7 +331,7 @@ def trace_items(sheet: dict):
     return sorted(wanted)
 
 
-def validate(sheet: dict, known_items: set, have_snapshot: bool, own_tags: set, english: dict = None):
+def validate(sheet: dict, known_items: set, have_snapshot: bool, own_tags: set, english: dict = None, known_advancements: set = None):
     """返回 (级别, 编号, 说明) 列表。"""
     out = []
     if english is not None:
@@ -391,6 +391,8 @@ def validate(sheet: dict, known_items: set, have_snapshot: bool, own_tags: set, 
                     out.append(("FAIL", "Q-02", f"任务 {key}：上交不能用标签，写具体物品"))
                 if (task.get("have", "") or "").startswith("#") and not task.get("name"):
                     out.append(("FAIL", "Q-02", f"任务 {key}：用标签的条件要写 name，告诉玩家要的是什么"))
+                if known_advancements is not None and task.get("advancement") and task["advancement"] not in known_advancements:
+                    out.append(("FAIL", "Q-08", f"任务 {key} 要的进度 {task['advancement']} 不存在（不在 registry-snapshot/advancements.json 里，也不是 pack/kubejs/data 下自己写的进度）"))
     for key, (chapter, quest) in quests.items():
         for dep in quest.get("deps", []):
             if dep not in quests:

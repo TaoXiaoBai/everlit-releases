@@ -138,7 +138,7 @@ GregTech 把熔炉类配方也收进查找表，几个模组给同一种原料�
 
 1. 改 `design/sheets/quests.json`。字段说明在 `tools/everlit_quests.py` 开头。
 2. 运行 `python tools/run.py gen`，它会重写 `pack/config/ftbquests/quests/` 下的文件。不要手改生成出来的文件，也不要在游戏里用任务书的编辑模式改完直接提交。
-3. 运行 `python tools/run.py check`。规则 Q-01 到 Q-07 会查：key 重复、缺标题或文字、任务在画面上重叠、前置不存在或成环、用到的物品不在注册表快照里。
+3. 运行 `python tools/run.py check`。规则 Q-01 到 Q-08 会查：key 重复、缺标题或文字、任务在画面上重叠、前置不存在或成环、用到的物品不在注册表快照里、要求达成的进度不存在。
 4. 在 `pack/` 下运行 `packwiz refresh`，把新文件登记进索引。
 5. 推上去看启动测试和客户端测试。
 

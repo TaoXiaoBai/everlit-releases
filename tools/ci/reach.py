@@ -44,6 +44,8 @@ def quest_chapter(key: str) -> int | None:
     m = re.match(r"(artisan|nexus|arcane|expedition|harvest|builder)(\d?)_", key)
     if m:
         return int(m.group(2) or 1)
+    if key.startswith("guide_"):
+        return 1  # 指南页现在都是第一章的内容
     return None
 
 
