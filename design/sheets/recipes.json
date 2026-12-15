@@ -559,6 +559,46 @@
   "source": "docs/ch2.md 第 3 节，秘法会。符文祭坛，耗魔力 8000；真空管来自枢机会"
  },
  {
+  "id": "kindling_arcane_t2_rune",
+  "type": "custom",
+  "output": "everlit:kindling_arcane_t2",
+  "json": {
+   "type": "botania:runic_altar",
+   "ingredients": [
+    {
+     "item": "botania:rune_fire"
+    },
+    {
+     "item": "botania:rune_fire"
+    },
+    {
+     "item": "ars_nouveau:fire_essence"
+    },
+    {
+     "item": "botania:mana_pearl"
+    },
+    {
+     "item": "botania:manasteel_ingot"
+    },
+    {
+     "item": "botania:manasteel_ingot"
+    }
+   ],
+   "mana": 8000,
+   "output": {
+    "item": "everlit:kindling_arcane_t2",
+    "count": 2
+   }
+  },
+  "refs": [
+   "botania:rune_fire",
+   "ars_nouveau:fire_essence",
+   "botania:mana_pearl",
+   "botania:manasteel_ingot"
+  ],
+  "source": "D-63，秘法会不靠科技的做法：用第二个火之符文和一颗魔力珍珠代替真空管，一次只出 2 个；有真空管的做法一次出 4 个"
+ },
+ {
   "id": "kindling_expedition_t2",
   "type": "shapeless",
   "output": "everlit:kindling_expedition_t2",
@@ -618,6 +658,50 @@
    "everlit:builder_panel_t2"
   ],
   "source": "docs/ch2.md（2.0 产线加深），丰饶会：厨锅。红葡萄酒、法棍、三道正餐，加一个营造构件（营造会供给）"
+ },
+ {
+  "id": "kindling_harvest_t2_straw",
+  "type": "custom",
+  "output": "everlit:kindling_harvest_t2",
+  "json": {
+   "type": "farmersdelight:cooking",
+   "recipe_book_tab": "meals",
+   "ingredients": [
+    {
+     "item": "vinery:red_wine"
+    },
+    {
+     "item": "bakery:baguette"
+    },
+    {
+     "item": "farmersdelight:pasta_with_meatballs"
+    },
+    {
+     "item": "farmersdelight:ratatouille"
+    },
+    {
+     "item": "farmersdelight:steak_and_potatoes"
+    },
+    {
+     "item": "farmersdelight:straw"
+    }
+   ],
+   "result": {
+    "item": "everlit:kindling_harvest_t2",
+    "count": 2
+   },
+   "experience": 0.5,
+   "cookingtime": 400
+  },
+  "refs": [
+   "vinery:red_wine",
+   "bakery:baguette",
+   "farmersdelight:pasta_with_meatballs",
+   "farmersdelight:ratatouille",
+   "farmersdelight:steak_and_potatoes",
+   "farmersdelight:straw"
+  ],
+  "source": "D-63，丰饶会不靠科技的做法：营造构件换成一把草秆，一次只出 2 个；有营造构件的做法一次出 4 个"
  },
  {
   "id": "builder_panel_t2",

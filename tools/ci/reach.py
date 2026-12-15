@@ -115,7 +115,9 @@ def main(out_dir: Path) -> int:
                 for a in alts:
                     if not a.startswith("#"):
                         partners.add(a)
-        if any(only_from(x, y) and only_from(y, x) for y in partners if y != x):
+        # Y 自己得有配方才算成环：许可证、猎证这类没有配方的东西本来就算天然有，
+        # 要是把它们也当成环的另一半，用到它们的东西（营造会、远征会的火种）就会被误算成天然有
+        if any(makers.get(y) and only_from(x, y) and only_from(y, x) for y in partners if y != x):
             cyclic.add(x)
     natural = (universe - produced) | cyclic
 
@@ -249,7 +251,7 @@ def main(out_dir: Path) -> int:
     no_tech = [(outs, ins) for _, outs, ins in no_tech_r]
     beacon_parts = {1: ["beacon_casing_t1", "beacon_lens_t1", "beacon_core", "wick_l1"],
                     2: ["beacon_brazier_t2", "beacon_coil_t2", "beacon_lens_t2", "wick_l2"]}
-    print("| 章 | 要的 | 做不出来的 |\n| --- | --- | --- |")
+    print("| 章 | 要的 | 做不出来的 | 够不够点灯 |\n| --- | --- | --- | --- |")
     no_tech_report = {}
     no_tech_trace = []
     for n in (1, 2):
@@ -274,11 +276,15 @@ def main(out_dir: Path) -> int:
                 else:
                     rest.append((outs, ins))
             pending = rest
-        want = ["i:everlit:" + x for x in beacon_parts[n]] + [f"i:everlit:tech_core_ch{n}"]
-        want += [f"i:everlit:kindling_{g}_t{n}" for g in ("arcane", "expedition", "harvest", "builder")]
-        bad = [w for w in want if w not in have]
-        no_tech_report[n] = bad
-        print(f"| {n} | {len(want)} | {'、'.join('`' + b[2:] + '`' for b in bad) if bad else '没有'} |")
+        parts = ["i:everlit:" + x for x in beacon_parts[n]] + [f"i:everlit:tech_core_ch{n}"]
+        guilds = [f"i:everlit:kindling_{g}_t{n}" for g in ("arcane", "expedition", "harvest", "builder")]
+        bad_parts = [w for w in parts if w not in have]
+        bad_guilds = [w for w in guilds if w not in have]
+        # 点灯交任意三家（D-54）：部件和核心都要做得出，四家火种里至少三家做得出
+        enough = not bad_parts and len(guilds) - len(bad_guilds) >= 3
+        bad = bad_parts + bad_guilds
+        no_tech_report[n] = {"enough": enough, "missing": bad}
+        print(f"| {n} | 部件和核心 {len(parts)} 样、四家火种至少三家 | {'、'.join('`' + b[2:] + '`' for b in bad) if bad else '没有'} | {'够' if enough else '**不够**'} |")
         # 顺着“第一个凑不齐的格子”往下追（只看非科技配方），找到卡住的那样东西
         def ok_nt(a, have=have):
             return any(m in have for m in tag_members.get(a, [])) if a.startswith("#") else a in have
