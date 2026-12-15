@@ -65,6 +65,66 @@
 		}
 		{
 			dependencies: ["16B191AA6A405989"]
+			description: [
+				"{everlit.quest.harvest_rice.text0}"
+				""
+				"{everlit.quest.harvest_rice.text2}"
+			]
+			id: "76A0BA30234192BB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "50ECE0DA64CF84D3"
+					item: "farmersdelight:straw"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest_rice.title}"
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["16B191AA6A405989"]
+			description: [
+				"{everlit.quest.harvest_sauce.text0}"
+				""
+				"{everlit.quest.harvest_sauce.text2}"
+			]
+			id: "67AD5F495E5C7872"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2CF2757E287A8DFC"
+					item: "farmersdelight:tomato_sauce"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest_sauce.title}"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["76A0BA30234192BB"]
+			description: ["{everlit.quest.harvest_canvas.text0}"]
+			id: "1B360EDB4525EE45"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "607408AFDE9E98A3"
+					item: "farmersdelight:canvas"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest_canvas.title}"
+			x: 6.0d
+			y: -3.75d
+		}
+		{
+			dependencies: ["16B191AA6A405989"]
 			description: ["{everlit.quest.harvest_beef_stew.text0}"]
 			id: "48C95240FA82E2E8"
 			optional: true
@@ -77,7 +137,7 @@
 				}
 			]
 			title: "{everlit.quest.harvest_beef_stew.title}"
-			x: 4.0d
+			x: 6.0d
 			y: -2.25d
 		}
 		{
@@ -94,11 +154,11 @@
 				}
 			]
 			title: "{everlit.quest.harvest_vegetable_soup.title}"
-			x: 4.0d
+			x: 6.0d
 			y: -0.75d
 		}
 		{
-			dependencies: ["16B191AA6A405989"]
+			dependencies: ["76A0BA30234192BB"]
 			description: ["{everlit.quest.harvest_fried_rice.text0}"]
 			id: "5475D85E0B509112"
 			optional: true
@@ -111,11 +171,11 @@
 				}
 			]
 			title: "{everlit.quest.harvest_fried_rice.title}"
-			x: 4.0d
+			x: 6.0d
 			y: 0.75d
 		}
 		{
-			dependencies: ["16B191AA6A405989"]
+			dependencies: ["67AD5F495E5C7872"]
 			description: ["{everlit.quest.harvest_fish_stew.text0}"]
 			id: "5809BD9AC8862005"
 			optional: true
@@ -128,16 +188,39 @@
 				}
 			]
 			title: "{everlit.quest.harvest_fish_stew.title}"
-			x: 4.0d
+			x: 6.0d
 			y: 2.25d
 		}
 		{
 			dependencies: [
+				"1B360EDB4525EE45"
 				"48C95240FA82E2E8"
 				"5AB657ECA889C149"
 				"5475D85E0B509112"
 				"5809BD9AC8862005"
 			]
+			description: [
+				"{everlit.quest.harvest_blank.text0}"
+				""
+				"{everlit.quest.harvest_blank.text2}"
+			]
+			id: "0DBDB53F054EA11F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "1CAA1B9B14448F87"
+					item: "everlit:kindling_blank_harvest_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest_blank.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0DBDB53F054EA11F"]
 			description: ["{everlit.quest.harvest_kindling.text0}"]
 			id: "20D4680DFA7BA7F5"
 			rewards: [
@@ -156,7 +239,7 @@
 				}
 			]
 			title: "{everlit.quest.harvest_kindling.title}"
-			x: 6.0d
+			x: 10.0d
 			y: 0.0d
 		}
 		{
@@ -177,7 +260,7 @@
 				}
 			]
 			title: "{everlit.quest.harvest_fuel.title}"
-			x: 8.0d
+			x: 12.0d
 			y: 0.0d
 		}
 		{

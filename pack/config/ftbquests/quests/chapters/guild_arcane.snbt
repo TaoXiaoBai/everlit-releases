@@ -129,6 +129,21 @@
 		}
 		{
 			dependencies: ["57FFCC1072AFEEAA"]
+			description: ["{everlit.quest.arcane_powder.text0}"]
+			id: "7DFFDA6978E36F5D"
+			tasks: [
+				{
+					id: "5427A60F7A173DE0"
+					item: "botania:mana_powder"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane_powder.title}"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7DFFDA6978E36F5D"]
 			description: [
 				"{everlit.quest.arcane_jar.text0}"
 				""
@@ -143,7 +158,7 @@
 				}
 			]
 			title: "{everlit.quest.arcane_jar.title}"
-			x: 12.0d
+			x: 14.0d
 			y: 0.0d
 		}
 		{
@@ -158,7 +173,7 @@
 				}
 			]
 			title: "{everlit.quest.arcane_imbue.title}"
-			x: 14.0d
+			x: 16.0d
 			y: 0.0d
 		}
 		{
@@ -173,12 +188,16 @@
 				}
 			]
 			title: "{everlit.quest.arcane_gem.title}"
-			x: 16.0d
+			x: 18.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["72F90E3AFCCC75DF"]
-			description: ["{everlit.quest.arcane_blank.text0}"]
+			description: [
+				"{everlit.quest.arcane_blank.text0}"
+				""
+				"{everlit.quest.arcane_blank.text2}"
+			]
 			id: "59E0DCC45FCBED31"
 			tasks: [
 				{
@@ -189,7 +208,7 @@
 				}
 			]
 			title: "{everlit.quest.arcane_blank.title}"
-			x: 18.0d
+			x: 20.0d
 			y: 0.0d
 		}
 		{
@@ -216,7 +235,7 @@
 				}
 			]
 			title: "{everlit.quest.arcane_kindling.title}"
-			x: 20.0d
+			x: 22.0d
 			y: 0.0d
 		}
 		{
@@ -235,7 +254,7 @@
 				}
 			]
 			title: "{everlit.quest.arcane_done.title}"
-			x: 22.0d
+			x: 24.0d
 			y: 0.0d
 		}
 		{

@@ -16,6 +16,8 @@
 				"{everlit.quest.builder_intro.text2}"
 				""
 				"{everlit.quest.builder_intro.text4}"
+				""
+				"{everlit.quest.builder_intro.text6}"
 			]
 			icon: "minecraft:bricks"
 			id: "3D2FD86FE3EAB1A0"
@@ -112,6 +114,87 @@
 		{
 			dependencies: ["5BFD6A36016579A5"]
 			description: [
+				"{everlit.quest.builder_saw.text0}"
+				""
+				"{everlit.quest.builder_saw.text2}"
+			]
+			id: "5D5DB50E900AF0A9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "77258CCCB9D2D905"
+					item: "create:mechanical_saw"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "595562299893F3A7"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "minecraft:planks"
+						}
+					}
+					title: "{everlit.quest.builder_saw.task1}"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder_saw.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5D5DB50E900AF0A9"]
+			description: [
+				"{everlit.quest.builder_kiln.text0}"
+				""
+				"{everlit.quest.builder_kiln.text2}"
+			]
+			id: "2FFB936F3C0A8600"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "1CED454A78F2B80D"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "minecraft:stone_bricks"
+						}
+					}
+					title: "{everlit.quest.builder_kiln.task0}"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "68DF305442E22A75"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "forge:glass"
+						}
+					}
+					title: "{everlit.quest.builder_kiln.task1}"
+					type: "item"
+				}
+				{
+					id: "73F7C299D0486F37"
+					item: "minecraft:bricks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder_kiln.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2FFB936F3C0A8600"]
+			description: [
 				"{everlit.quest.builder_panel.text0}"
 				""
 				"{everlit.quest.builder_panel.text2}"
@@ -128,14 +211,32 @@
 				}
 			]
 			title: "{everlit.quest.builder_panel.title}"
-			x: 4.0d
+			x: 8.0d
 			y: 0.0d
 		}
 		{
 			dependencies: [
-				"5BFD6A36016579A5"
 				"5BF795E00E226EF4"
+				"5BFD6A36016579A5"
 			]
+			description: ["{everlit.quest.builder_blank.text0}"]
+			id: "2BF1D0947BB96D7D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "711EA56A0C1BC611"
+					item: "everlit:kindling_blank_builder_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder_blank.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2BF1D0947BB96D7D"]
 			description: ["{everlit.quest.builder_kindling.text0}"]
 			id: "657666AF7F38708F"
 			rewards: [
@@ -154,7 +255,7 @@
 				}
 			]
 			title: "{everlit.quest.builder_kindling.title}"
-			x: 6.0d
+			x: 12.0d
 			y: 0.0d
 		}
 		{
@@ -175,7 +276,7 @@
 				}
 			]
 			title: "{everlit.quest.builder_fuel.title}"
-			x: 8.0d
+			x: 14.0d
 			y: 0.0d
 		}
 		{

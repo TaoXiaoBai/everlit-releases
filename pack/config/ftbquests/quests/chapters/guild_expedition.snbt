@@ -65,7 +65,6 @@
 					type: "item"
 				}
 				{
-					count: 2L
 					id: "0744A6C2A930EF7A"
 					item: "minecraft:rotten_flesh"
 					type: "item"
@@ -86,11 +85,70 @@
 			y: 0.0d
 		}
 		{
+			dependencies: ["2EA597F3E28FFA51"]
+			description: [
+				"{everlit.quest.expedition_smoke.text0}"
+				""
+				"{everlit.quest.expedition_smoke.text2}"
+			]
+			id: "31183F6BA33C3B97"
+			tasks: [
+				{
+					id: "0637FF552ACF5FB8"
+					item: "minecraft:smoker"
+					type: "item"
+				}
+				{
+					id: "6E350BDA266E0695"
+					item: "minecraft:leather"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition_smoke.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["31183F6BA33C3B97"]
+			description: ["{everlit.quest.expedition_eye.text0}"]
+			id: "312F53578104E321"
+			tasks: [
+				{
+					id: "307B58CDF69BAA5F"
+					item: "minecraft:fermented_spider_eye"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition_eye.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
 			dependencies: [
-				"2EA597F3E28FFA51"
+				"312F53578104E321"
 				"60655892F156451B"
 			]
-			description: ["{everlit.quest.expedition_kindling.text0}"]
+			description: ["{everlit.quest.expedition_blank.text0}"]
+			id: "316534F326E177FE"
+			tasks: [
+				{
+					count: 4L
+					id: "610F5666D4DD83F7"
+					item: "everlit:kindling_blank_expedition_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition_blank.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["316534F326E177FE"]
+			description: [
+				"{everlit.quest.expedition_kindling.text0}"
+				""
+				"{everlit.quest.expedition_kindling.text2}"
+			]
 			id: "2BF7C21C8F620F86"
 			rewards: [
 				{
@@ -108,7 +166,7 @@
 				}
 			]
 			title: "{everlit.quest.expedition_kindling.title}"
-			x: 6.0d
+			x: 12.0d
 			y: 0.0d
 		}
 		{
@@ -127,7 +185,7 @@
 				}
 			]
 			title: "{everlit.quest.expedition_farm.title}"
-			x: 8.0d
+			x: 14.0d
 			y: 0.0d
 		}
 		{
@@ -197,6 +255,29 @@
 			title: "{everlit.quest.expedition_umvuthi.title}"
 			x: 6.0d
 			y: 2.0d
+		}
+		{
+			dependencies: [
+				"367A64EA64946981"
+				"6D6DE0366FC0A2A5"
+			]
+			description: [
+				"{everlit.quest.expedition_license.text0}"
+				""
+				"{everlit.quest.expedition_license.text2}"
+			]
+			icon: "everlit:hunt_license_ch1"
+			id: "60655892F156451B"
+			tasks: [
+				{
+					id: "75728A58D8360B20"
+					item: "everlit:hunt_license_ch1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition_license.title}"
+			x: 8.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
@@ -946,29 +1027,6 @@
 			title: "{everlit.quest.expedition5_leviathan.title}"
 			x: 10.0d
 			y: 18.0d
-		}
-		{
-			dependencies: [
-				"367A64EA64946981"
-				"6D6DE0366FC0A2A5"
-			]
-			description: [
-				"{everlit.quest.expedition_license.text0}"
-				""
-				"{everlit.quest.expedition_license.text2}"
-			]
-			icon: "everlit:hunt_license_ch1"
-			id: "60655892F156451B"
-			tasks: [
-				{
-					id: "75728A58D8360B20"
-					item: "everlit:hunt_license_ch1"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.expedition_license.title}"
-			x: 6.0d
-			y: -1.5d
 		}
 		{
 			dependencies: [

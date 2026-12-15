@@ -34,11 +34,31 @@
 		{
 			dependencies: ["4D66D841D9A22411"]
 			description: [
+				"{everlit.quest.nexus_dust.text0}"
+				""
+				"{everlit.quest.nexus_dust.text2}"
+				""
+				"{everlit.quest.nexus_dust.text4}"
+			]
+			id: "65BB0D798BD4A930"
+			tasks: [
+				{
+					count: 3L
+					id: "7A75E758F3857DC9"
+					item: "gtceu:bronze_dust"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus_dust.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["65BB0D798BD4A930"]
+			description: [
 				"{everlit.quest.nexus_bronze.text0}"
 				""
 				"{everlit.quest.nexus_bronze.text2}"
-				""
-				"{everlit.quest.nexus_bronze.text4}"
 			]
 			id: "5C72DA88A1D3E45B"
 			tasks: [
@@ -50,7 +70,7 @@
 				}
 			]
 			title: "{everlit.quest.nexus_bronze.title}"
-			x: 2.0d
+			x: 4.0d
 			y: 0.0d
 		}
 		{
@@ -71,7 +91,7 @@
 				}
 			]
 			title: "{everlit.quest.nexus_boiler.title}"
-			x: 4.0d
+			x: 6.0d
 			y: 0.0d
 		}
 		{
@@ -86,7 +106,7 @@
 				}
 			]
 			title: "{everlit.quest.nexus_hammer.title}"
-			x: 6.0d
+			x: 8.0d
 			y: 0.0d
 		}
 		{
@@ -106,7 +126,7 @@
 				}
 			]
 			title: "{everlit.quest.nexus_plate.title}"
-			x: 8.0d
+			x: 10.0d
 			y: 0.0d
 		}
 		{
@@ -121,7 +141,7 @@
 				}
 			]
 			title: "{everlit.quest.nexus_smelter.title}"
-			x: 10.0d
+			x: 12.0d
 			y: 0.0d
 		}
 		{
@@ -136,11 +156,69 @@
 				}
 			]
 			title: "{everlit.quest.nexus_red_alloy.title}"
-			x: 12.0d
+			x: 14.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["698AD304AF417FAA"]
+			description: [
+				"{everlit.quest.nexus_blank.text0}"
+				""
+				"{everlit.quest.nexus_blank.text2}"
+			]
+			id: "266B2136691A333F"
+			tasks: [
+				{
+					count: 4L
+					id: "0998A766895CA89A"
+					item: "everlit:kindling_blank_nexus_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus_blank.title}"
+			x: 16.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["266B2136691A333F"]
+			description: [
+				"{everlit.quest.nexus_coke_oven.text0}"
+				""
+				"{everlit.quest.nexus_coke_oven.text2}"
+			]
+			id: "715A654F061789B8"
+			tasks: [
+				{
+					id: "5917437951969F35"
+					item: "gtceu:coke_oven"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus_coke_oven.title}"
+			x: 18.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["715A654F061789B8"]
+			description: [
+				"{everlit.quest.nexus_coke.text0}"
+				""
+				"{everlit.quest.nexus_coke.text2}"
+			]
+			id: "7DDBE64C9AE8E639"
+			tasks: [
+				{
+					id: "0855893756342DC9"
+					item: "gtceu:coke_gem"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus_coke.title}"
+			x: 20.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7DDBE64C9AE8E639"]
 			description: [
 				"{everlit.quest.nexus_kindling.text0}"
 				""
@@ -163,7 +241,7 @@
 				}
 			]
 			title: "{everlit.quest.nexus_kindling.title}"
-			x: 14.0d
+			x: 22.0d
 			y: 0.0d
 		}
 		{
@@ -184,7 +262,7 @@
 				}
 			]
 			title: "{everlit.quest.nexus_done.title}"
-			x: 16.0d
+			x: 24.0d
 			y: 0.0d
 		}
 		{

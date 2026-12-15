@@ -137,6 +137,8 @@ def _recipe_refs(recipe):
     elif recipe["type"] == "gtceu":
         refs += everlit_gen.expand(recipe.get("inputs", []) + recipe.get("outputs", []))
     refs += recipe.get("keep", [])
+    for pair in recipe.get("leave", []):
+        refs += list(pair)
     refs += recipe.get("refs", [])  # custom 类型的配方在这里手工列出用到的 ID
     return refs
 
@@ -195,6 +197,13 @@ def rule_recipes(root: Path):
         for kept in r.get("test_remains", []):
             if have_snapshot and kept not in known:
                 out.append(("FAIL", "R-01", f"配方 {rid} 的 test_remains 里的 {kept} 不在注册表快照里"))
+        if r.get("leave") and r["type"] not in ("shaped", "shapeless"):
+            out.append(("FAIL", "R-02", f"配方 {rid} 不是工作台配方，不能写 leave"))
+        for pair in r.get("leave", []):
+            if not (isinstance(pair, list) and len(pair) == 2):
+                out.append(("FAIL", "R-02", f"配方 {rid} 的 leave 每项要写成 [原料, 留下的物品]：{pair!r}"))
+            elif pair[1] not in r.get("test_remains", []):
+                out.append(("FAIL", "R-02", f"配方 {rid} 合成后会留下 {pair[1]}，test_remains 里要写上它"))
         if r.get("test_remains") and r["type"] not in ("shaped", "shapeless"):
             out.append(("FAIL", "R-02", f"配方 {rid} 不是工作台配方，不能写 test_remains"))
         for ref in refs:

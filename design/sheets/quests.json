@@ -880,7 +880,7 @@
       "ch1_arcane_door"
      ],
      "text": [
-      "做出第一批符文火种。最后一步每做一次出四个。",
+      "做出第一批符文火种。一批火种胚出四个，每个火种胚变成一个火种。",
       "",
       "有了这四个，就能开始做对应的灯塔部件了。"
      ],
@@ -978,7 +978,7 @@
       "ch1_expedition_door"
      ],
      "text": [
-      "做出第一批狩猎火种。最后一步每做一次出四个。",
+      "做出第一批狩猎火种。一批火种胚出四个，每个火种胚变成一个火种。",
       "",
       "有了这四个，就能开始做对应的灯塔部件了。"
      ],
@@ -1447,7 +1447,7 @@
      "text": [
       "工匠会靠的是转起来的东西：水车带轴，轴带机器。",
       "",
-      "这一页带你做出一阶锅炉火种。一共四步：磨燧石、压铁板、做安山合金、在工作盆里合到一起。"
+      "这一页带你做出一阶锅炉火种。一共七步：做安山合金、磨砂砾、磨燧石、压铁板、在工作盆上压出火种胚、用鼓风机烧木炭、在工作盆里把火种胚和木炭搅成火种。"
      ],
      "tasks": [
       {
@@ -1527,14 +1527,34 @@
      ]
     },
     {
-     "key": "artisan_flint",
-     "title": "磨燧石",
-     "pos": [
-      8,
-      0
+     "key": "artisan_gravel",
+     "title": "磨砂砾",
+     "text": [
+      "把圆石丢进石磨，磨出砂砾。下一步的燧石就从这些砂砾里磨。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:gravel",
+       "count": 4
+      }
      ],
      "deps": [
       "artisan_millstone"
+     ],
+     "pos": [
+      8,
+      0
+     ]
+    },
+    {
+     "key": "artisan_flint",
+     "title": "磨燧石",
+     "pos": [
+      10,
+      0
+     ],
+     "deps": [
+      "artisan_gravel"
      ],
      "text": [
       "把砂砾丢进石磨，磨出燧石。",
@@ -1552,7 +1572,7 @@
      "key": "artisan_press",
      "title": "动力冲压机",
      "pos": [
-      10,
+      12,
       0
      ],
      "deps": [
@@ -1572,7 +1592,7 @@
      "key": "artisan_sheet",
      "title": "压铁板",
      "pos": [
-      12,
+      14,
       0
      ],
      "deps": [
@@ -1592,16 +1612,16 @@
      "key": "artisan_basin",
      "title": "工作盆",
      "pos": [
-      14,
+      16,
       0
      ],
      "deps": [
       "artisan_sheet"
      ],
      "text": [
-      "工作盆上面隔一格架一台动力搅拌器，就能把几样东西混成一样。",
+      "工作盆是这条线的中心：冲压机架在它上面是压，搅拌器架在它上面是搅。",
       "",
-      "火种这个配方不用加热，盆底下什么都不用放。"
+      "这两步都不用加热，盆底下什么都不用放。"
      ],
      "tasks": [
       {
@@ -1615,19 +1635,67 @@
      ]
     },
     {
-     "key": "artisan_kindling",
-     "title": "锅炉火种",
-     "pos": [
-      16,
-      0
+     "key": "artisan_blank",
+     "title": "压火种胚",
+     "text": [
+      "把冲压机挪到工作盆上方，中间空一格，它就会往盆里压东西。",
+      "",
+      "往工作盆里放：铁板两块、燧石两个、安山合金一个。压一下出四个一阶锅炉火种胚。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_blank_artisan_t1",
+       "count": 4
+      }
      ],
      "deps": [
       "artisan_basin"
      ],
+     "pos": [
+      18,
+      0
+     ]
+    },
+    {
+     "key": "artisan_fan",
+     "title": "鼓风机烧木炭",
      "text": [
-      "往工作盆里放：铁板两块、燧石两个、木炭两个、安山合金一个。",
+      "鼓风机接上动力就往前吹风。让风先穿过一格岩浆，吹到的东西就会被烧：原木丢在风里，烧出来就是木炭。",
       "",
-      "搅拌器转起来以后，出四个一阶锅炉火种。"
+      "风的方向反了就把传动反过来。木炭也能直接用熔炉烧，鼓风机是为了以后接产线。"
+     ],
+     "tasks": [
+      {
+       "have": "create:encased_fan",
+       "count": 1
+      },
+      {
+       "have": "minecraft:charcoal",
+       "count": 2
+      }
+     ],
+     "deps": [
+      "artisan_blank"
+     ],
+     "pos": [
+      20,
+      0
+     ]
+    },
+    {
+     "key": "artisan_kindling",
+     "title": "锅炉火种",
+     "pos": [
+      22,
+      0
+     ],
+     "deps": [
+      "artisan_fan"
+     ],
+     "text": [
+      "把冲压机换成动力搅拌器，往工作盆里放：火种胚四个、木炭两个。",
+      "",
+      "搅拌器转起来以后，出四个一阶锅炉火种，同时多出一份灰烬。灰烬留在盆里不取走，盆的出口满了就不再搅，用漏斗从盆下面接走。"
      ],
      "tasks": [
       {
@@ -1645,16 +1713,16 @@
      "key": "artisan_done",
      "title": "让它自己转",
      "pos": [
-      18,
+      24,
       0
      ],
      "deps": [
       "artisan_kindling"
      ],
      "text": [
-      "这一章一共要二十一个左右的锅炉火种，也就是这个配方做六次。",
+      "这一章一共要二十一个左右的锅炉火种，也就是最后一步做六次。",
       "",
-      "石磨、冲压机、工作盆都能用漏斗、溜槽和传送带接起来。接好以后，往头上丢铁锭、砂砾和木炭，火种自己从尾巴出来。",
+      "石磨、冲压机、鼓风机、工作盆都能用漏斗、溜槽和传送带接起来。冲压和搅拌要两个工作盆，各架一台机器。接好以后，往头上丢圆石、铁锭和原木，火种自己从尾巴出来，灰烬另走一条漏斗。",
       "",
       "不想接也行，手动做六次也能过关。"
      ],
@@ -2532,7 +2600,7 @@
      "text": [
       "枢机会玩的是 GregTech：先烧蒸汽，以后用电。它是六个行会里最讲究的一个，材料分得细，机器一环扣一环。",
       "",
-      "这一页带你做出一阶电弧火种。一共四步：合出青铜、打成青铜板、炼红色合金、在低压蒸汽合金炉里合到一起。",
+      "这一页带你做出一阶电弧火种。一共七步：磨出青铜粉、烧成青铜锭、打成青铜板、炼红色合金、合出火种胚、用焦炉炼焦炭、把火种胚和焦炭炼成火种。",
       "",
       "GregTech 的配方大多要用到锻造锤、扳手、锉、研钵这类工具，它们是合成的一部分，会掉耐久。先各做一把。"
      ],
@@ -2546,19 +2614,41 @@
      "size": 1.5
     },
     {
-     "key": "nexus_bronze",
-     "title": "青铜",
-     "pos": [
-      2,
-      0
+     "key": "nexus_dust",
+     "title": "青铜粉",
+     "text": [
+      "青铜是铜和锡合出来的。铜到处都有，锡要找矿脉。",
+      "",
+      "先做一个研钵，在工作台里把铜锭、锡锭磨成粉。三份铜粉加一份锡粉，在工作台里混成三份青铜粉。",
+      "",
+      "以后有了低压蒸汽粉碎机，磨粉就交给它，不用再一个个手磨。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:bronze_dust",
+       "count": 3
+      }
      ],
      "deps": [
       "nexus_intro"
      ],
+     "pos": [
+      2,
+      0
+     ]
+    },
+    {
+     "key": "nexus_bronze",
+     "title": "青铜",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "nexus_dust"
+     ],
      "text": [
-      "青铜是铜和锡合出来的。铜到处都有，锡要找矿脉。",
-      "",
-      "蒸汽阶段的做法：先做一个研钵，在工作台里把铜锭、锡锭磨成粉。三份铜粉加一份锡粉，在工作台里混成三份青铜粉，再放进熔炉烧成青铜锭。",
+      "把青铜粉放进熔炉，烧成青铜锭。",
       "",
       "先攒八个，后面的机器会用掉更多。"
      ],
@@ -2573,7 +2663,7 @@
      "key": "nexus_boiler",
      "title": "低压蒸汽固体燃料锅炉",
      "pos": [
-      4,
+      6,
       0
      ],
      "deps": [
@@ -2597,7 +2687,7 @@
      "key": "nexus_hammer",
      "title": "蒸汽锻造锤",
      "pos": [
-      6,
+      8,
       0
      ],
      "deps": [
@@ -2617,7 +2707,7 @@
      "key": "nexus_plate",
      "title": "青铜板",
      "pos": [
-      8,
+      10,
       0
      ],
      "deps": [
@@ -2639,7 +2729,7 @@
      "key": "nexus_smelter",
      "title": "蒸汽合金炉",
      "pos": [
-      10,
+      12,
       0
      ],
      "deps": [
@@ -2659,7 +2749,7 @@
      "key": "nexus_red_alloy",
      "title": "红色合金",
      "pos": [
-      12,
+      14,
       0
      ],
      "deps": [
@@ -2676,17 +2766,83 @@
      ]
     },
     {
-     "key": "nexus_kindling",
-     "title": "电弧火种",
-     "pos": [
-      14,
-      0
+     "key": "nexus_blank",
+     "title": "电弧火种胚",
+     "text": [
+      "往低压蒸汽合金炉里放：青铜板两块、红色合金锭一个。",
+      "",
+      "炼完出四个一阶电弧火种胚。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_blank_nexus_t1",
+       "count": 4
+      }
      ],
      "deps": [
       "nexus_red_alloy"
      ],
+     "pos": [
+      16,
+      0
+     ]
+    },
+    {
+     "key": "nexus_coke_oven",
+     "title": "焦炉",
      "text": [
-      "往低压蒸汽合金炉里放：青铜板两块、红色合金锭一个。",
+      "焦炉是一个多方块结构：用焦炉砖围成三格见方、中间空心的一圈，正面中间放焦炉本体。摆法在物品列表里焦炉的结构预览里能看到。",
+      "",
+      "焦炉不用蒸汽，自己烧。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:coke_oven",
+       "count": 1
+      }
+     ],
+     "deps": [
+      "nexus_blank"
+     ],
+     "pos": [
+      18,
+      0
+     ]
+    },
+    {
+     "key": "nexus_coke",
+     "title": "炼焦炭",
+     "text": [
+      "往焦炉里放煤，慢慢炼成焦炭，同时出杂酚油。",
+      "",
+      "杂酚油存在焦炉自己的液体槽里。槽满了焦炉就停，要用桶或者管道把它抽走。杂酚油能当燃料，也能做防腐木板。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:coke_gem",
+       "count": 1
+      }
+     ],
+     "deps": [
+      "nexus_coke_oven"
+     ],
+     "pos": [
+      20,
+      0
+     ]
+    },
+    {
+     "key": "nexus_kindling",
+     "title": "电弧火种",
+     "pos": [
+      22,
+      0
+     ],
+     "deps": [
+      "nexus_coke"
+     ],
+     "text": [
+      "往低压蒸汽合金炉里放：火种胚四个、焦炭一个。",
       "",
       "炼完出四个一阶电弧火种。"
      ],
@@ -2706,16 +2862,16 @@
      "key": "nexus_done",
      "title": "蒸汽不能断",
      "pos": [
-      16,
+      24,
       0
      ],
      "deps": [
       "nexus_kindling"
      ],
      "text": [
-      "这一章一共要二十一个左右的电弧火种，也就是这个配方做六次。",
+      "这一章一共要二十一个左右的电弧火种，也就是最后一步做六次，要六块焦炭。",
       "",
-      "锅炉边上放个水源，接上管道，水就不用操心了。燃料可以用木炭。",
+      "锅炉边上放个水源，接上管道，水就不用操心了。燃料可以用木炭，也可以烧焦炉的杂酚油。",
       "",
       "这条线到了第二章会换成用电的机器，蒸汽这一套先凑合着用。"
      ],
@@ -3728,7 +3884,7 @@
      "text": [
       "秘法会用两套学问：植物魔法的花与魔力，新生魔艺的魔源。",
       "",
-      "这一页带你做出一阶符文火种。一共五步：转化活石、灌注魔力钢、做魔源宝石、合成火种胚、把胚丢进魔力池。",
+      "这一页带你做出一阶符文火种。一共六步：转化活石、灌注魔力钢、灌注魔力尘、做魔源宝石、合成火种胚、把胚丢进魔力池。",
       "",
       "两套学问各有一本书：《植物魔法辞典》和《残破的宝典》，遇到不懂的先翻书。"
      ],
@@ -3856,14 +4012,34 @@
      ]
     },
     {
-     "key": "arcane_jar",
-     "title": "魔源罐",
-     "pos": [
-      12,
-      0
+     "key": "arcane_powder",
+     "title": "魔力尘",
+     "text": [
+      "把火药、红石、荧石粉或者糖丢进魔力池，每个吃一点魔力，变成魔力尘。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:mana_powder",
+       "count": 1
+      }
      ],
      "deps": [
       "arcane_manasteel"
+     ],
+     "pos": [
+      12,
+      0
+     ]
+    },
+    {
+     "key": "arcane_jar",
+     "title": "魔源罐",
+     "pos": [
+      14,
+      0
+     ],
+     "deps": [
+      "arcane_powder"
      ],
      "text": [
       "新生魔艺这边，魔力叫魔源，存在魔源罐里。",
@@ -3881,7 +4057,7 @@
      "key": "arcane_imbue",
      "title": "灌注室",
      "pos": [
-      14,
+      16,
       0
      ],
      "deps": [
@@ -3901,7 +4077,7 @@
      "key": "arcane_gem",
      "title": "魔源宝石",
      "pos": [
-      16,
+      18,
       0
      ],
      "deps": [
@@ -3921,14 +4097,16 @@
      "key": "arcane_blank",
      "title": "火种胚",
      "pos": [
-      18,
+      20,
       0
      ],
      "deps": [
       "arcane_gem"
      ],
      "text": [
-      "工作台：魔力钢锭一个、魔源宝石一个、活石两块，随便怎么摆，出四个一阶符文火种胚。"
+      "工作台：魔力钢锭一个、魔源宝石一个、活石两块、魔力尘一份，随便怎么摆，出四个一阶符文火种胚。",
+      "",
+      "魔力钢锭不会全用掉，格子里会留下一个魔力钢粒。九个粒能合回一个锭。"
      ],
      "tasks": [
       {
@@ -3941,7 +4119,7 @@
      "key": "arcane_kindling",
      "title": "符文火种",
      "pos": [
-      20,
+      22,
       0
      ],
      "deps": [
@@ -3968,7 +4146,7 @@
      "key": "arcane_done",
      "title": "多种几朵花",
      "pos": [
-      22,
+      24,
       0
      ],
      "deps": [
@@ -4931,7 +5109,7 @@
      "text": [
       "远征会不造机器。他们的火种是从怪物身上来的，他们的本事是把首领的印记带回来。",
       "",
-      "这一页带你做出一阶狩猎火种，再去找这一章的两个首领。"
+      "这一页带你做出一阶狩猎火种。一共七步：打战利品、打这一章的两个首领拿印记、做猎证、把腐肉熏成皮革、做发酵蛛眼、合出火种胚、在砧板上把火种胚切成火种。"
      ],
      "tasks": [
       {
@@ -4988,7 +5166,7 @@
       },
       {
        "have": "minecraft:rotten_flesh",
-       "count": 2
+       "count": 1
       },
       {
        "have": "minecraft:spider_eye",
@@ -5001,18 +5179,86 @@
      ]
     },
     {
-     "key": "expedition_kindling",
-     "title": "狩猎火种",
+     "key": "expedition_smoke",
+     "title": "熏皮革",
      "pos": [
       6,
       0
      ],
      "deps": [
-      "expedition_drops",
+      "expedition_drops"
+     ],
+     "text": [
+      "做一个烟熏炉，把腐肉放进去，熏出来就是皮革。",
+      "",
+      "不想养牛的话，这是皮革最稳的来路。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:smoker",
+       "count": 1
+      },
+      {
+       "have": "minecraft:leather",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition_eye",
+     "title": "发酵蛛眼",
+     "pos": [
+      8,
+      0
+     ],
+     "deps": [
+      "expedition_smoke"
+     ],
+     "text": [
+      "工作台：蜘蛛眼、棕色蘑菇、糖各一个，合成发酵蛛眼。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:fermented_spider_eye",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition_blank",
+     "title": "狩猎火种胚",
+     "pos": [
+      10,
+      0
+     ],
+     "deps": [
+      "expedition_eye",
       "expedition_license"
      ],
      "text": [
-      "工作台：骨头两根、腐肉两块、蜘蛛眼一个、火药一份，随便怎么摆，出四个一阶狩猎火种，再放上一阶猎证（不消耗）。"
+      "工作台：皮革一张、发酵蛛眼一个、骨头两根、火药一份，再放上一阶猎证，随便怎么摆，出四个一阶狩猎火种胚。猎证不会被用掉。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_blank_expedition_t1",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "expedition_kindling",
+     "title": "狩猎火种",
+     "pos": [
+      12,
+      0
+     ],
+     "deps": [
+      "expedition_blank"
+     ],
+     "text": [
+      "把火种胚放上砧板，拿刀对着它右键，切出一个一阶狩猎火种，同时掉出一份骨粉。",
+      "",
+      "砧板和燧石刀的做法在丰饶会那一页。骨粉可以拿去催庄稼。"
      ],
      "tasks": [
       {
@@ -5030,14 +5276,14 @@
      "key": "expedition_farm",
      "title": "刷怪塔也算",
      "pos": [
-      8,
+      14,
       0
      ],
      "deps": [
       "expedition_kindling"
      ],
      "text": [
-      "这一章一共要二十一个左右的狩猎火种，也就是这个配方做六次。",
+      "这一章一共要二十一个左右的狩猎火种，也就是火种胚做六次。",
       "",
       "灯塔亮了以后家附近不刷怪，材料要到塔的范围外面去打。找到刷怪笼的话，围起来做个刷怪塔是最省事的：刷怪笼不受灯塔影响。"
      ],
@@ -5122,6 +5368,30 @@
        "count": 1
       }
      ]
+    },
+    {
+     "key": "expedition_license",
+     "title": "一阶猎证",
+     "pos": [
+      8,
+      -1.5
+     ],
+     "deps": [
+      "expedition_wroughtnaut",
+      "expedition_umvuthi"
+     ],
+     "text": [
+      "工作台：本章每个首领的猎获印记各一个，加一张纸，出一张一阶猎证。",
+      "",
+      "做一阶狩猎火种时要放上它，它不会被用掉。丢了就再打一轮首领：每个首领一次掉两个印记，多留一个就不怕。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:hunt_license_ch1",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:hunt_license_ch1"
     },
     {
      "key": "expedition2_intro",
@@ -5953,30 +6223,6 @@
      "optional": true
     },
     {
-     "key": "expedition_license",
-     "title": "一阶猎证",
-     "pos": [
-      6,
-      -1.5
-     ],
-     "deps": [
-      "expedition_wroughtnaut",
-      "expedition_umvuthi"
-     ],
-     "text": [
-      "工作台：本章每个首领的猎获印记各一个，加一张纸，出一张一阶猎证。",
-      "",
-      "做一阶狩猎火种时要放上它，它不会被用掉。丢了就再打一轮首领：每个首领一次掉两个印记，多留一个就不怕。"
-     ],
-     "tasks": [
-      {
-       "have": "everlit:hunt_license_ch1",
-       "count": 1
-      }
-     ],
-     "icon": "everlit:hunt_license_ch1"
-    },
-    {
      "key": "expedition2_license",
      "title": "二阶猎证",
      "pos": [
@@ -6299,7 +6545,7 @@
       "",
       "他们的灶台火种是灯塔的燃料：放进燃料箱以后，塔的范围内所有人会缓慢回血，地里的作物也长得快一些。",
       "",
-      "这一页带你做四道菜，再把它们合成火种。"
+      "这一页带你做出一阶灶台火种。一共六步：切稻穗出稻米和稻草、熬番茄酱、做四道菜、用稻草编帆布、在厨锅里把四道菜和帆布煮成火种胚、在营火上把火种胚烤成火种。"
      ],
      "tasks": [
       {
@@ -6343,10 +6589,77 @@
      "optional": true
     },
     {
+     "key": "harvest_rice",
+     "title": "切稻穗",
+     "pos": [
+      4,
+      -1.5
+     ],
+     "deps": [
+      "harvest_tools"
+     ],
+     "optional": true,
+     "text": [
+      "稻米种在浅水里，成熟以后收下来是稻穗。野生稻米长在河边和沼泽。",
+      "",
+      "把稻穗放上砧板用刀切，出稻米，同时出一份稻草。稻草别扔，后面编帆布要用。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:straw",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "harvest_sauce",
+     "title": "番茄酱",
+     "pos": [
+      4,
+      1.5
+     ],
+     "deps": [
+      "harvest_tools"
+     ],
+     "optional": true,
+     "text": [
+      "厨锅里放两个番茄，熬出番茄酱。鱼肉炖要用它。",
+      "",
+      "野外能找到野生的番茄，采回来可以种。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:tomato_sauce",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest_canvas",
+     "title": "帆布",
+     "pos": [
+      6,
+      -3.75
+     ],
+     "deps": [
+      "harvest_rice"
+     ],
+     "optional": true,
+     "text": [
+      "工作台里四份稻草拼成田字，出一块帆布。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:canvas",
+       "count": 1
+      }
+     ]
+    },
+    {
      "key": "harvest_beef_stew",
      "title": "牛肉炖",
      "pos": [
-      4,
+      6,
       -2.25
      ],
      "deps": [
@@ -6367,14 +6680,14 @@
      "key": "harvest_vegetable_soup",
      "title": "蔬菜汤",
      "pos": [
-      4,
+      6,
       -0.75
      ],
      "deps": [
       "harvest_tools"
      ],
      "text": [
-      "野外能找到野生的卷心菜、番茄、洋葱，采回来可以种。"
+      "野外能找到野生的卷心菜、洋葱，采回来可以种。"
      ],
      "tasks": [
       {
@@ -6388,14 +6701,14 @@
      "key": "harvest_fried_rice",
      "title": "炒饭",
      "pos": [
-      4,
+      6,
       0.75
      ],
      "deps": [
-      "harvest_tools"
+      "harvest_rice"
      ],
      "text": [
-      "稻米种在浅水里。野生稻米长在河边和沼泽，割回来就有种子。"
+      "炒饭要用切稻穗得到的稻米。"
      ],
      "tasks": [
       {
@@ -6409,14 +6722,14 @@
      "key": "harvest_fish_stew",
      "title": "鱼肉炖",
      "pos": [
-      4,
+      6,
       2.25
      ],
      "deps": [
-      "harvest_tools"
+      "harvest_sauce"
      ],
      "text": [
-      "先去钓几条鱼。"
+      "先去钓几条鱼，再配上番茄酱和洋葱。"
      ],
      "tasks": [
       {
@@ -6427,20 +6740,44 @@
      "optional": true
     },
     {
-     "key": "harvest_kindling",
-     "title": "灶台火种",
+     "key": "harvest_blank",
+     "title": "灶台火种胚",
      "pos": [
-      6,
+      8,
       0
      ],
      "deps": [
+      "harvest_canvas",
       "harvest_beef_stew",
       "harvest_vegetable_soup",
       "harvest_fried_rice",
       "harvest_fish_stew"
      ],
+     "optional": true,
      "text": [
-      "工作台：牛肉炖、蔬菜汤、炒饭、鱼肉炖各一份，随便怎么摆，出四个一阶灶台火种。四个碗会还给你。"
+      "厨锅：牛肉炖、蔬菜汤、炒饭、鱼肉炖各一份，加一块帆布，煮好出四个一阶灶台火种胚。",
+      "",
+      "四道菜的碗会从锅里退出来。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_blank_harvest_t1",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "harvest_kindling",
+     "title": "灶台火种",
+     "pos": [
+      10,
+      0
+     ],
+     "deps": [
+      "harvest_blank"
+     ],
+     "text": [
+      "把火种胚放到营火或者炉灶上烤，一次能放四个，烤好掉下来就是一阶灶台火种。"
      ],
      "tasks": [
       {
@@ -6458,7 +6795,7 @@
      "key": "harvest_fuel",
      "title": "喂给灯塔",
      "pos": [
-      8,
+      12,
       0
      ],
      "deps": [
@@ -7044,6 +7381,8 @@
       "",
       "他们的窑炉火种是灯塔的燃料：放进燃料箱以后，塔的范围内所有人挖掘加快，而且塔的范围扩大一半。",
       "",
+      "这一页带你做出一阶窑炉火种。一共七步：用动力锯锯木板、烧石头拼石砖、烧玻璃、烧砖、在工作盆里压出营造构件、拼火种胚、放进熔炉烧成火种。",
+      "",
       "这个整合包里有很多装饰方块和家具。营造会的任务不逼你用它们，但是盖好看了自己住着舒服。"
      ],
      "tasks": [
@@ -7128,8 +7467,8 @@
      "repeatable": true
     },
     {
-     "key": "builder_panel",
-     "title": "一阶营造构件",
+     "key": "builder_saw",
+     "title": "动力锯",
      "pos": [
       4,
       0
@@ -7137,10 +7476,71 @@
      "deps": [
       "builder_permit"
      ],
+     "optional": true,
      "text": [
-      "动力辊压机架在机械动力工作盆上方，盆里放：石砖类四块、木板类四块、玻璃类四块。压一次出两个一阶营造构件。",
+      "动力锯接上动力，让原木从锯前面过（放在传送带或者置物台上）。它先把原木剥皮，再锯成六块木板，比工作台多两块。",
       "",
-      "石砖、木板、玻璃各自的各种变体都算数。工作盆和辊压机的做法看工匠会那一页的前几步。"
+      "水车、传动杆的做法看工匠会那一页的前几步。"
+     ],
+     "tasks": [
+      {
+       "have": "create:mechanical_saw",
+       "count": 1
+      },
+      {
+       "have": "#minecraft:planks",
+       "count": 4,
+       "name": "任意木板"
+      }
+     ]
+    },
+    {
+     "key": "builder_kiln",
+     "title": "烧窑",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "builder_saw"
+     ],
+     "optional": true,
+     "text": [
+      "圆石烧成石头，四块石头在工作台里拼成石砖，切石机也行。",
+      "",
+      "沙子烧成玻璃。黏土球烧成红砖，四块红砖拼成一个红砖块。"
+     ],
+     "tasks": [
+      {
+       "have": "#minecraft:stone_bricks",
+       "count": 4,
+       "name": "任意石砖"
+      },
+      {
+       "have": "#forge:glass",
+       "count": 4,
+       "name": "任意玻璃"
+      },
+      {
+       "have": "minecraft:bricks",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder_panel",
+     "title": "一阶营造构件",
+     "pos": [
+      8,
+      0
+     ],
+     "deps": [
+      "builder_kiln"
+     ],
+     "text": [
+      "动力冲压机架在工作盆上方，中间空一格，盆里放：石砖类四块、木板类四块、玻璃类四块、红砖块一个。压一次出两个一阶营造构件，同时出一份沙砾。",
+      "",
+      "沙砾留在盆里不取走，盆的出口满了就不再压，用漏斗从盆下面接走。石砖、木板、玻璃各自的各种变体都算数。工作盆和冲压机的做法看工匠会那一页。"
      ],
      "tasks": [
       {
@@ -7151,18 +7551,39 @@
      "optional": true
     },
     {
-     "key": "builder_kindling",
-     "title": "窑炉火种",
+     "key": "builder_blank",
+     "title": "窑炉火种胚",
      "pos": [
-      6,
+      10,
       0
      ],
      "deps": [
-      "builder_permit",
-      "builder_panel"
+      "builder_panel",
+      "builder_permit"
+     ],
+     "optional": true,
+     "text": [
+      "工作台：四个一阶营造构件，再放上许可证，随便怎么摆，出四个一阶窑炉火种胚。许可证会留下。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_blank_builder_t1",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "builder_kindling",
+     "title": "窑炉火种",
+     "pos": [
+      12,
+      0
+     ],
+     "deps": [
+      "builder_blank"
      ],
      "text": [
-      "工作台：四个一阶营造构件，再放上许可证，随便怎么摆，出四个一阶窑炉火种。许可证会留下。"
+      "把火种胚放进熔炉烧，一个出一个一阶窑炉火种。"
      ],
      "tasks": [
       {
@@ -7180,7 +7601,7 @@
      "key": "builder_fuel",
      "title": "喂给灯塔",
      "pos": [
-      8,
+      14,
       0
      ],
      "deps": [
@@ -16331,7 +16752,7 @@
     "gtceu:tools/crafting_mortars"
    ],
    "quests": [
-    "nexus_bronze"
+    "nexus_dust"
    ]
   },
   {
@@ -16342,7 +16763,7 @@
     "gtceu:tools/crafting_mortars"
    ],
    "quests": [
-    "nexus_bronze"
+    "nexus_dust"
    ]
   },
   {
@@ -16353,7 +16774,7 @@
     "forge:dusts/tin"
    ],
    "quests": [
-    "nexus_bronze"
+    "nexus_dust"
    ]
   },
   {
@@ -16714,7 +17135,8 @@
     "minecraft:gunpowder"
    ],
    "quests": [
-    "arcane2_rune"
+    "arcane2_rune",
+    "arcane_powder"
    ]
   },
   {
@@ -17923,6 +18345,84 @@
    "quests": [
     "guide_tc_mny"
    ]
+  },
+  {
+   "claim": "石磨把圆石磨成砂砾",
+   "type": "create:milling",
+   "output": "minecraft:gravel",
+   "input_any": [
+    "minecraft:cobblestone"
+   ],
+   "quests": [
+    "artisan_gravel"
+   ]
+  },
+  {
+   "claim": "原木烧成木炭",
+   "type": "minecraft:smelting",
+   "output": "minecraft:charcoal",
+   "input_any": [
+    "minecraft:logs_that_burn"
+   ],
+   "quests": [
+    "artisan_fan"
+   ]
+  },
+  {
+   "claim": "焦炉把煤炼成焦炭",
+   "type": "gtceu:coke_oven",
+   "output": "gtceu:coke_gem",
+   "input_any": [
+    "minecraft:coal",
+    "forge:gems/coal"
+   ],
+   "quests": [
+    "nexus_coke"
+   ]
+  },
+  {
+   "claim": "砧板用刀把稻穗切成稻米和稻草",
+   "type": "farmersdelight:cutting",
+   "output": "farmersdelight:straw",
+   "input_any": [
+    "farmersdelight:rice_panicle"
+   ],
+   "quests": [
+    "harvest_rice"
+   ]
+  },
+  {
+   "claim": "厨锅用番茄熬番茄酱",
+   "type": "farmersdelight:cooking",
+   "output": "farmersdelight:tomato_sauce",
+   "input_any": [
+    "forge:crops/tomato"
+   ],
+   "quests": [
+    "harvest_sauce"
+   ]
+  },
+  {
+   "claim": "四份稻草合成帆布",
+   "type": "minecraft:crafting_shaped",
+   "output": "farmersdelight:canvas",
+   "input_any": [
+    "farmersdelight:straw"
+   ],
+   "quests": [
+    "harvest_canvas"
+   ]
+  },
+  {
+   "claim": "动力锯把去皮橡木原木锯成六块木板",
+   "type": "create:cutting",
+   "output": "minecraft:oak_planks",
+   "input_any": [
+    "minecraft:stripped_oak_log"
+   ],
+   "quests": [
+    "builder_saw"
+   ]
   }
  ],
  "trace_only": [
@@ -17991,7 +18491,17 @@
   "gtceu:stainless_steel_plate",
   "create:goggles",
   "create:wrench",
-  "storagedrawers:oak_full_drawers_1"
+  "storagedrawers:oak_full_drawers_1",
+  "create:encased_fan",
+  "create:propeller",
+  "gtceu:coke_oven",
+  "gtceu:coke_oven_bricks",
+  "gtceu:lp_steam_macerator",
+  "botania:manasteel_nugget",
+  "create:mechanical_saw",
+  "minecraft:smoker",
+  "farmersdelight:stove",
+  "minecraft:fermented_spider_eye"
  ],
  "drops": [
   {

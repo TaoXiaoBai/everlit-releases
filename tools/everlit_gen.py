@@ -177,6 +177,9 @@ def build_recipes(recipes):
             raise ValueError(f"配方 {r['id']} 的 type 不认识：{r['type']}")
         for keep in r.get("keep", []):
             call += f".keepIngredient({js(keep)})"
+        # 合成后在格子里留下的副产物：[原料, 换成的物品]
+        for used, left in r.get("leave", []):
+            call += f".replaceIngredient({js(used)}, {js(left)})"
         lines.append(f"  {call}.id({js(rid)})")
     lines.append("})")
     return "\n".join(lines) + "\n"

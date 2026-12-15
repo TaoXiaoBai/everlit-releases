@@ -92,28 +92,82 @@
   "source": "docs/DESIGN.md 第 3 节（2.0 六选三）：碎片加任意三个一阶火种"
  },
  {
-  "id": "kindling_expedition_t1",
+  "id": "leather_from_flesh_t1",
+  "type": "custom",
+  "output": "minecraft:leather",
+  "json": {
+   "type": "minecraft:smoking",
+   "ingredient": {
+    "item": "minecraft:rotten_flesh"
+   },
+   "result": "minecraft:leather",
+   "experience": 0.1,
+   "cookingtime": 200
+  },
+  "refs": [
+   "minecraft:rotten_flesh",
+   "minecraft:leather"
+  ],
+  "source": "D-62，远征会第 4 步。烟熏炉把腐肉熏成皮革"
+ },
+ {
+  "id": "kindling_blank_expedition_t1",
   "type": "shapeless",
-  "output": "everlit:kindling_expedition_t1",
+  "output": "everlit:kindling_blank_expedition_t1",
   "count": 4,
   "ingredients": [
+   "minecraft:leather",
+   "minecraft:fermented_spider_eye",
    "2x minecraft:bone",
-   "2x minecraft:rotten_flesh",
-   "minecraft:spider_eye",
    "minecraft:gunpowder",
    "everlit:hunt_license_ch1"
   ],
-  "source": "docs/ch1.md 第 3 节，远征会；2.0：加一阶猎证，不消耗",
   "keep": [
    "everlit:hunt_license_ch1"
-  ]
+  ],
+  "source": "D-62，远征会第 6 步。一阶猎证不消耗（D-56）"
  },
  {
-  "id": "kindling_artisan_t1",
+  "id": "kindling_expedition_t1",
   "type": "custom",
-  "output": "everlit:kindling_artisan_t1",
+  "output": "everlit:kindling_expedition_t1",
   "json": {
-   "type": "create:mixing",
+   "type": "farmersdelight:cutting",
+   "ingredients": [
+    {
+     "item": "everlit:kindling_blank_expedition_t1"
+    }
+   ],
+   "tool": [
+    {
+     "type": "farmersdelight:tool_action",
+     "action": "knife_dig"
+    },
+    {
+     "tag": "forge:tools/knives"
+    }
+   ],
+   "result": [
+    {
+     "item": "everlit:kindling_expedition_t1"
+    },
+    {
+     "item": "minecraft:bone_meal"
+    }
+   ]
+  },
+  "refs": [
+   "everlit:kindling_blank_expedition_t1",
+   "minecraft:bone_meal"
+  ],
+  "source": "D-62，远征会第 7 步。砧板用刀切，每个火种胚出一个火种和一份骨粉（副产物）"
+ },
+ {
+  "id": "kindling_blank_artisan_t1",
+  "type": "custom",
+  "output": "everlit:kindling_blank_artisan_t1",
+  "json": {
+   "type": "create:compacting",
    "ingredients": [
     {
      "item": "gtceu:iron_plate"
@@ -128,18 +182,12 @@
      "item": "minecraft:flint"
     },
     {
-     "item": "minecraft:charcoal"
-    },
-    {
-     "item": "minecraft:charcoal"
-    },
-    {
      "item": "create:andesite_alloy"
     }
    ],
    "results": [
     {
-     "item": "everlit:kindling_artisan_t1",
+     "item": "everlit:kindling_blank_artisan_t1",
      "count": 4
     }
    ]
@@ -147,13 +195,55 @@
   "refs": [
    "gtceu:iron_plate",
    "minecraft:flint",
-   "minecraft:charcoal",
    "create:andesite_alloy"
   ],
-  "source": "docs/ch1.md 第 3 节，工匠会。Create 搅拌盆，不加热"
+  "source": "D-62，工匠会第 6 步。动力冲压机压在工作盆上，不加热"
  },
  {
-  "id": "kindling_nexus_t1",
+  "id": "kindling_artisan_t1",
+  "type": "custom",
+  "output": "everlit:kindling_artisan_t1",
+  "json": {
+   "type": "create:mixing",
+   "ingredients": [
+    {
+     "item": "everlit:kindling_blank_artisan_t1"
+    },
+    {
+     "item": "everlit:kindling_blank_artisan_t1"
+    },
+    {
+     "item": "everlit:kindling_blank_artisan_t1"
+    },
+    {
+     "item": "everlit:kindling_blank_artisan_t1"
+    },
+    {
+     "item": "minecraft:charcoal"
+    },
+    {
+     "item": "minecraft:charcoal"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:kindling_artisan_t1",
+     "count": 4
+    },
+    {
+     "item": "gtceu:ash_dust"
+    }
+   ]
+  },
+  "refs": [
+   "everlit:kindling_blank_artisan_t1",
+   "minecraft:charcoal",
+   "gtceu:ash_dust"
+  ],
+  "source": "D-62，工匠会第 7 步。搅拌盆不加热；副产物灰烬，不取走会占满工作盆的输出"
+ },
+ {
+  "id": "kindling_blank_nexus_t1",
   "type": "gtceu",
   "machine": "alloy_smelter",
   "inputs": [
@@ -161,11 +251,26 @@
    "gtceu:red_alloy_ingot"
   ],
   "outputs": [
+   "4x everlit:kindling_blank_nexus_t1"
+  ],
+  "duration": 200,
+  "eut": 8,
+  "source": "D-62，枢机会第 6 步。蒸汽合金炉能做"
+ },
+ {
+  "id": "kindling_nexus_t1",
+  "type": "gtceu",
+  "machine": "alloy_smelter",
+  "inputs": [
+   "4x everlit:kindling_blank_nexus_t1",
+   "gtceu:coke_gem"
+  ],
+  "outputs": [
    "4x everlit:kindling_nexus_t1"
   ],
   "duration": 200,
   "eut": 8,
-  "source": "docs/ch1.md 第 3 节，枢机会。耗电定在 8，蒸汽合金炉能做"
+  "source": "D-62，枢机会第 7 步。蒸汽合金炉能做；焦炭来自焦炉，焦炉同时出杂酚油（副产物，不抽走会占满焦炉的液体槽）"
  },
  {
   "id": "kindling_blank_arcane_t1",
@@ -175,9 +280,19 @@
   "ingredients": [
    "botania:manasteel_ingot",
    "ars_nouveau:source_gem",
-   "2x botania:livingrock"
+   "2x botania:livingrock",
+   "botania:mana_powder"
   ],
-  "source": "docs/ch1.md 第 3 节，秘法会"
+  "source": "D-62，秘法会第 5 步。魔力钢锭合成后留下一个魔力钢粒（副产物）",
+  "leave": [
+   [
+    "botania:manasteel_ingot",
+    "botania:manasteel_nugget"
+   ]
+  ],
+  "test_remains": [
+   "botania:manasteel_nugget"
+  ]
  },
  {
   "id": "kindling_arcane_t1",
@@ -199,23 +314,62 @@
   "source": "docs/ch1.md 第 3 节，秘法会。魔力池灌注，每个耗魔力 1000"
  },
  {
-  "id": "kindling_harvest_t1",
-  "type": "shapeless",
-  "output": "everlit:kindling_harvest_t1",
-  "count": 4,
-  "ingredients": [
+  "id": "kindling_blank_harvest_t1",
+  "type": "custom",
+  "output": "everlit:kindling_blank_harvest_t1",
+  "json": {
+   "type": "farmersdelight:cooking",
+   "recipe_book_tab": "meals",
+   "ingredients": [
+    {
+     "item": "farmersdelight:beef_stew"
+    },
+    {
+     "item": "farmersdelight:vegetable_soup"
+    },
+    {
+     "item": "farmersdelight:fried_rice"
+    },
+    {
+     "item": "farmersdelight:fish_stew"
+    },
+    {
+     "item": "farmersdelight:canvas"
+    }
+   ],
+   "result": {
+    "item": "everlit:kindling_blank_harvest_t1",
+    "count": 4
+   },
+   "experience": 0.5,
+   "cookingtime": 200
+  },
+  "refs": [
    "farmersdelight:beef_stew",
    "farmersdelight:vegetable_soup",
    "farmersdelight:fried_rice",
-   "farmersdelight:fish_stew"
+   "farmersdelight:fish_stew",
+   "farmersdelight:canvas"
   ],
-  "source": "docs/ch1.md 第 4 节，丰饶会。四种料理主料各不相同：牛肉、蔬菜、米、鱼",
-  "test_remains": [
-   "minecraft:bowl",
-   "minecraft:bowl",
-   "minecraft:bowl",
-   "minecraft:bowl"
-  ]
+  "source": "D-62，丰饶会第 5 步。厨锅：四道菜加一块帆布；四道菜的碗由厨锅退出来"
+ },
+ {
+  "id": "kindling_harvest_t1",
+  "type": "custom",
+  "output": "everlit:kindling_harvest_t1",
+  "json": {
+   "type": "minecraft:campfire_cooking",
+   "ingredient": {
+    "item": "everlit:kindling_blank_harvest_t1"
+   },
+   "result": "everlit:kindling_harvest_t1",
+   "experience": 0.35,
+   "cookingtime": 600
+  },
+  "refs": [
+   "everlit:kindling_blank_harvest_t1"
+  ],
+  "source": "D-62，丰饶会第 6 步。营火或者炉灶上烤，一个火种胚出一个火种"
  },
  {
   "id": "builder_panel_t1",
@@ -259,22 +413,31 @@
     },
     {
      "tag": "forge:glass"
+    },
+    {
+     "item": "minecraft:bricks"
     }
    ],
    "results": [
     {
      "item": "everlit:builder_panel_t1",
      "count": 2
+    },
+    {
+     "item": "minecraft:gravel"
     }
    ]
   },
-  "refs": [],
-  "source": "docs/ch1.md（2.0 产线加深），营造会：石砖、木板、玻璃在机械动力工作盆里压成构件"
+  "refs": [
+   "minecraft:bricks",
+   "minecraft:gravel"
+  ],
+  "source": "D-62，营造会第 5 步。工作盆压：石砖、木板、玻璃各四块，加一个红砖块；副产物沙砾，不取走会占满工作盆的输出"
  },
  {
-  "id": "kindling_builder_t1",
+  "id": "kindling_blank_builder_t1",
   "type": "shapeless",
-  "output": "everlit:kindling_builder_t1",
+  "output": "everlit:kindling_blank_builder_t1",
   "count": 4,
   "ingredients": [
    "4x everlit:builder_panel_t1",
@@ -283,7 +446,25 @@
   "keep": [
    "everlit:permit_t1"
   ],
-  "source": "docs/ch1.md（2.0 产线加深），营造会：四个构件加许可证"
+  "source": "D-62，营造会第 6 步。许可证不消耗"
+ },
+ {
+  "id": "kindling_builder_t1",
+  "type": "custom",
+  "output": "everlit:kindling_builder_t1",
+  "json": {
+   "type": "minecraft:smelting",
+   "ingredient": {
+    "item": "everlit:kindling_blank_builder_t1"
+   },
+   "result": "everlit:kindling_builder_t1",
+   "experience": 0.35,
+   "cookingtime": 200
+  },
+  "refs": [
+   "everlit:kindling_blank_builder_t1"
+  ],
+  "source": "D-62，营造会第 7 步。熔炉烧，一个火种胚出一个火种"
  },
  {
   "id": "kindling_artisan_t2",

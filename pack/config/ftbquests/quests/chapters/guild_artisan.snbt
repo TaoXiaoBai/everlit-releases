@@ -91,6 +91,22 @@
 		}
 		{
 			dependencies: ["3D688F603BA03D18"]
+			description: ["{everlit.quest.artisan_gravel.text0}"]
+			id: "4C3F6CBED0D958F7"
+			tasks: [
+				{
+					count: 4L
+					id: "3E604F9DB9F8F44D"
+					item: "minecraft:gravel"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan_gravel.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C3F6CBED0D958F7"]
 			description: [
 				"{everlit.quest.artisan_flint.text0}"
 				""
@@ -106,7 +122,7 @@
 				}
 			]
 			title: "{everlit.quest.artisan_flint.title}"
-			x: 8.0d
+			x: 10.0d
 			y: 0.0d
 		}
 		{
@@ -121,7 +137,7 @@
 				}
 			]
 			title: "{everlit.quest.artisan_press.title}"
-			x: 10.0d
+			x: 12.0d
 			y: 0.0d
 		}
 		{
@@ -137,7 +153,7 @@
 				}
 			]
 			title: "{everlit.quest.artisan_sheet.title}"
-			x: 12.0d
+			x: 14.0d
 			y: 0.0d
 		}
 		{
@@ -161,11 +177,56 @@
 				}
 			]
 			title: "{everlit.quest.artisan_basin.title}"
-			x: 14.0d
+			x: 16.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["7DAFCB68B6367CA8"]
+			description: [
+				"{everlit.quest.artisan_blank.text0}"
+				""
+				"{everlit.quest.artisan_blank.text2}"
+			]
+			id: "3B92E401BFFF6D89"
+			tasks: [
+				{
+					count: 4L
+					id: "0A92B3E3852735B6"
+					item: "everlit:kindling_blank_artisan_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan_blank.title}"
+			x: 18.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3B92E401BFFF6D89"]
+			description: [
+				"{everlit.quest.artisan_fan.text0}"
+				""
+				"{everlit.quest.artisan_fan.text2}"
+			]
+			id: "0CDCB7F686555417"
+			tasks: [
+				{
+					id: "1D40465BDE32B16D"
+					item: "create:encased_fan"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "0B6DCFCCCE04C488"
+					item: "minecraft:charcoal"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan_fan.title}"
+			x: 20.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0CDCB7F686555417"]
 			description: [
 				"{everlit.quest.artisan_kindling.text0}"
 				""
@@ -188,7 +249,7 @@
 				}
 			]
 			title: "{everlit.quest.artisan_kindling.title}"
-			x: 16.0d
+			x: 22.0d
 			y: 0.0d
 		}
 		{
@@ -209,7 +270,7 @@
 				}
 			]
 			title: "{everlit.quest.artisan_done.title}"
-			x: 18.0d
+			x: 24.0d
 			y: 0.0d
 		}
 		{
