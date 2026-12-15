@@ -245,7 +245,17 @@ function everlitSelftestBeacon(server) {
   } else {
     everlitSelftestRecord('燃料箱可读', inventory.getStackInSlot(0).getCount() == 3, '第 0 格数量 ' + inventory.getStackInSlot(0).getCount())
     var now = api.now(server)
+    var blocked = { getBlock: function () {
+      return { inventory: {
+        getSlots: function () { return 1 },
+        getStackInSlot: function () { return Item.of('everlit:kindling_harvest_t1') },
+        extractItem: function () { return Item.of('minecraft:air') }
+      } }
+    } }
+    everlitSelftestRecord('拒绝提取时不给增益', api.takeFuel(blocked, found, 'everlit:fuel_harvest') == 0, '')
     var settled = api.fuelOnce(server, found, now)
+    var summary = api.status(level, found, now)
+    everlitSelftestRecord('查状态显示半径、箱子和时间', summary.indexOf('24 格') >= 0 && summary.indexOf('已连接') >= 0 && summary.indexOf('20 分') >= 0, summary)
     var left = level.getBlock(x, y - 1, z).inventory.getStackInSlot(0).getCount()
     everlitSelftestRecord('取走 1 个灶台火种', settled && left == 2, '结算 ' + settled + '，剩 ' + left)
     everlitSelftestRecord('取到燃料后增益计时开始', found.harvestUntil > now, 'harvestUntil ' + found.harvestUntil + '，now ' + now)
@@ -1790,7 +1800,75 @@ function everlitRigDissolution(level, rig, run) {
   }
 }
 
+// 只喂材料和动力。输出一律由原机器生成，沿用统一的超时和掉落物检查。
+function everlitRigPress(level, rig, run) {
+  var x = rig.x, y = rig.y, z = rig.z
+  everlitRigPlace(level, x + 1, y + 2, z, 'create:creative_motor[facing=west]{ScrollValue:64}')
+  everlitRigPlace(level, x, y + 2, z, 'create:mechanical_press[axis=x]')
+  everlitRigPlace(level, x, y, z, 'create:basin')
+  rig.kick = [[x + 1, y + 2, z]]
+  rig.be = level.getBlockEntity(everlitRigPos(x, y, z))
+  var inputs = everlitRigInputs(run)
+  for (var i = 0; i < inputs.length; i++) {
+    var item = inputs[i].id
+    // 同类材料用同一种，避免标签顺序改变导致工作盆被不同变体占满。
+    if (item == '#minecraft:stone_bricks') item = 'minecraft:stone_bricks'
+    if (item == '#minecraft:planks') item = 'minecraft:oak_planks'
+    if (item == '#forge:glass') item = 'minecraft:glass'
+    if (!everlitRigInsert(rig.be, everlitRigStack(item, inputs[i].count))) {
+      throw Error('工作盆拒收 ' + item)
+    }
+  }
+  rig.status = function () { return everlitRigState(level, x, y + 2, z) }
+}
+
+function everlitRigHeat(level, rig, run) {
+  var item = everlitRigInputs(run)[0].id
+  var input = '{Slot:0b,id:"' + item + '",Count:1b}'
+  if (rig.kind == 'minecraft:campfire_cooking') {
+    var ticks = everlitSelftestNum(run.get('ticks'))
+    everlitRigPlace(level, rig.x, rig.y, rig.z, 'minecraft:campfire[lit=true]{Items:[' + input +
+      '],CookingTimes:[I;0,0,0,0],CookingTotalTimes:[I;' + ticks + ',0,0,0]}')
+  } else {
+    var block = rig.kind == 'minecraft:smoking' ? 'minecraft:smoker' : 'minecraft:furnace'
+    everlitRigPlace(level, rig.x, rig.y, rig.z, block + '{Items:[' + input + ',{Slot:1b,id:"minecraft:coal",Count:1b}]}')
+  }
+  rig.be = level.getBlockEntity(everlitRigPos(rig.x, rig.y, rig.z))
+}
+
+function everlitRigKitchen(level, rig, run) {
+  var cutting = rig.kind == 'farmersdelight:cutting'
+  var x = rig.x, y = rig.y, z = rig.z
+  if (!cutting) everlitRigPlace(level, x, y - 1, z, 'minecraft:campfire[lit=true]')
+  everlitRigPlace(level, x, y, z, cutting ? 'farmersdelight:cutting_board' : 'farmersdelight:cooking_pot')
+  var be = level.getBlockEntity(everlitRigPos(x, y, z))
+  rig.be = be
+  var inputs = everlitRigInputs(run)
+  for (var i = 0; i < inputs.length; i++) {
+    if (!everlitRigInsert(be, everlitRigStack(inputs[i].id, inputs[i].count))) {
+      throw Error('厨具拒收 ' + inputs[i].id)
+    }
+  }
+  if (cutting) {
+    if (!be.processStoredItemUsingTool(Item.of('farmersdelight:flint_knife'), null)) {
+      throw Error('砧板未匹配燧石刀和火种胚')
+    }
+  } else {
+    // 厨锅的默认接口只显示原料，向下的接口才是成品。
+    rig.extraContents = function () {
+      var out = be.getInventory().getStackInSlot(8)
+      return out.isEmpty() ? [] : [{ id: String(out.id), count: out.getCount() }]
+    }
+  }
+}
+
 var EVERLIT_RIG_BUILDERS = {
+  'create:compacting': everlitRigPress,
+  'minecraft:smelting': everlitRigHeat,
+  'minecraft:smoking': everlitRigHeat,
+  'minecraft:campfire_cooking': everlitRigHeat,
+  'farmersdelight:cooking': everlitRigKitchen,
+  'farmersdelight:cutting': everlitRigKitchen,
   'gtceu': everlitRigGtceu,
   'create:mixing': everlitRigMixing,
   'create:mechanical_crafting': everlitRigCrafter,
@@ -1835,10 +1913,11 @@ function everlitSelftestMachineRunsStart(server) {
   var baseY = 200
   var baseZ = spawn.getZ() + 48
   var total = runs.size() + 1
+  var lastZ = baseZ + Math.floor((total - 1) / 10) * 12 + 8
   // 没有玩家在线时，世界空了 300 刻以后就不再让方块实体和实体动（原版的规则），机器会停在半路。
   // 强制加载台子所在的区块，世界就一直在动。测完再取消。
-  server.runCommandSilent('forceload add ' + (baseX - 8) + ' ' + (baseZ - 8) + ' ' + (baseX + 10 * 12 + 8) + ' ' + (baseZ + 3 * 12 + 8))
-  EVERLIT_RIG_AREA = [baseX - 8, baseZ - 8, baseX + 10 * 12 + 8, baseZ + 3 * 12 + 8]
+  server.runCommandSilent('forceload add ' + (baseX - 8) + ' ' + (baseZ - 8) + ' ' + (baseX + 10 * 12 + 8) + ' ' + (lastZ))
+  EVERLIT_RIG_AREA = [baseX - 8, baseZ - 8, baseX + 10 * 12 + 8, lastZ]
   for (var i = 0; i < total; i++) {
     var rig = { x: baseX + (i % 10) * 12, y: baseY, z: baseZ + Math.floor(i / 10) * 12, age: 0, notes: [], timeline: [], done: false, be: null }
     everlitRigFloor(level, rig.x, rig.y, rig.z)

@@ -140,6 +140,18 @@ function everlitCiHold(mc) {
   if ((enough && emi !== false && tested) || timedOut) {
     EVERLIT_CI_HOLD_RELEASED = true
     everlitCiProbeQuestText()
+    try {
+      var samples = [['pneumaticcraft:pressure_tube', '气压管道'], ['bloodmagic:altar', '血之祭坛'],
+                     ['thermal:machine_smelter', '感应炉'], ['bloodmagic:blankslate', '空白石板']]
+      var wrong = []
+      for (var i = 0; i < samples.length; i++) {
+        var actual = String(Item.of(samples[i][0]).getHoverName().getString())
+        if (actual != samples[i][1]) wrong.push(samples[i][0] + '=' + actual)
+      }
+      console.info('[everlit-ci] modlang: ' + (wrong.length ? wrong.join(', ') : 'OK'))
+    } catch (error) {
+      console.info('[everlit-ci] modlang: ' + error)
+    }
     console.info('[everlit-ci] hold: 放行。EMI 载入完=' + emi + '，真玩家自测结束=' + tested + '，超时=' + timedOut + '，等了约 ' + Math.round(EVERLIT_CI_HOLD_CALLS / 40) + ' 秒')
     if (mc.screen != null && mc.screen instanceof EverlitCiChatScreen) {
       mc.setScreen(null)

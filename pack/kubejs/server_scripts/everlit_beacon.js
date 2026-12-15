@@ -1,4 +1,4 @@
-// 灯塔。手写脚本，规格见 docs/DESIGN.md 第 6 节。四级灯塔共用这一份逻辑。
+// 灯塔。手写脚本，规格见 docs/DESIGN.md 第 6 节。七级灯塔共用这一份逻辑。
 // 写法约定：只用 var 和具名函数（Rhino 对回调里的 const 会报 redeclaration）。
 // 对外的函数都挂在 global.everlitBeacon 上，CI 自测脚本会直接调用它们。
 
@@ -304,14 +304,18 @@ function everlitBeaconTakeFuel(level, beacon, tag) {
   for (var slot = 0; slot < slots; slot++) {
     var stack = inventory.getStackInSlot(slot)
     if (!stack.isEmpty() && stack.hasTag(tag)) {
+      // 模组容器可以展示物品却禁止提取。仅按实际取到的物品结算。
+      var taken = inventory.extractItem(slot, 1, false)
+      if (taken == null || taken.isEmpty() || taken.getCount() != 1 || !taken.hasTag(tag)) {
+        continue
+      }
       var tier = 1
       for (var t = EVERLIT_FUEL_MAX_TIER; t >= 2; t--) {
-        if (stack.hasTag(tag + '_t' + t)) {
+        if (taken.hasTag(tag + '_t' + t)) {
           tier = t
           break
         }
       }
-      inventory.extractItem(slot, 1, false)
       return tier
     }
   }
@@ -509,7 +513,28 @@ function everlitBeaconCovers(server, dim, x, z) {
   return false
 }
 
+function everlitFuelTime(until, now) {
+  if (until <= now) {
+    return '未生效'
+  }
+  var seconds = Math.ceil((until - now) / 20)
+  return Math.floor(seconds / 60) + ' 分 ' + (seconds % 60) + ' 秒'
+}
+
+// 查看状态不结算燃料，也不改动库存或保存的时钟。
+function everlitBeaconStatus(level, beacon, now) {
+  var box = level.getBlock(beacon.x, beacon.y - 1, beacon.z).inventory
+  var harvest = beacon.harvestUntil > now ? '回血、作物催熟，剩余 ' : ''
+  var builder = beacon.builderUntil > now ? '急迫、范围扩大，剩余 ' : ''
+  return beacon.level + ' 级灯塔 · 防自然刷怪半径 ' + everlitBeaconRadius(beacon, now) +
+    ' 格 · 燃料箱' + (box == null ? '未连接' : '已连接') +
+    '\n灶台火种 · ' + harvest + everlitFuelTime(beacon.harvestUntil, now) +
+    '\n窑炉火种 · ' + builder + everlitFuelTime(beacon.builderUntil, now)
+}
+
 global.everlitBeacon = {
+  takeFuel: everlitBeaconTakeFuel,
+  status: everlitBeaconStatus,
   load: everlitBeaconLoad,
   register: everlitBeaconRegister,
   unregister: everlitBeaconUnregister,
@@ -551,7 +576,7 @@ BlockEvents.rightClicked('everlit:beacon_core', function (event) {
     var list = everlitBeaconLoad(event.server)
     var index = everlitBeaconFind(list, String(event.level.dimension), block.x, block.y, block.z)
     if (index >= 0 && list[index].lit) {
-      player.tell('这座 ' + parseInt(list[index].level) + ' 级灯塔亮着。把丰饶会或营造会的火种放进核心座正下方的箱子，可以换增益。')
+      player.tell(everlitBeaconStatus(event.level, list[index], everlitBeaconNow(event.server)))
     } else {
       player.tell('这座灯塔还没点亮。搭好结构后，手持灯芯右键核心座。')
     }
