@@ -244,12 +244,14 @@ def main(out_dir: Path) -> int:
     # 看秘法、远征、丰饶、营造四家的火种、灯塔部件、工艺核心能不能做出来。
     print("\n### 不搭科技机器能不能点亮第一、二座灯塔（2.0 六选三）\n")
     tech_ns = {"gtceu", "create", "immersiveengineering", "pneumaticcraft", "thermal", "enderio", "ae2", "mekanism", "industrialforegoing", "tconstruct"}
-    no_tech = [(outs, ins) for _, rtype, outs, ins in recipes if str(rtype).split(":")[0] not in tech_ns]
-    no_tech += [(outs, ins) for _, _, outs, ins, ch in manual if ins]
+    no_tech_r = [(rid, outs, ins) for rid, rtype, outs, ins in recipes if str(rtype).split(":")[0] not in tech_ns]
+    no_tech_r += [("manual_edges", outs, ins) for _, _, outs, ins, ch in manual if ins]
+    no_tech = [(outs, ins) for _, outs, ins in no_tech_r]
     beacon_parts = {1: ["beacon_casing_t1", "beacon_lens_t1", "beacon_core", "wick_l1"],
                     2: ["beacon_brazier_t2", "beacon_coil_t2", "beacon_lens_t2", "wick_l2"]}
     print("| 章 | 要的 | 做不出来的 |\n| --- | --- | --- |")
     no_tech_report = {}
+    no_tech_trace = []
     for n in (1, 2):
         have = {t for t in natural if gate_of(t) <= n}
         for _, _, outs, ins, ch in manual:
@@ -277,6 +279,33 @@ def main(out_dir: Path) -> int:
         bad = [w for w in want if w not in have]
         no_tech_report[n] = bad
         print(f"| {n} | {len(want)} | {'、'.join('`' + b[2:] + '`' for b in bad) if bad else '没有'} |")
+        # 顺着“第一个凑不齐的格子”往下追（只看非科技配方），找到卡住的那样东西
+        def ok_nt(a, have=have):
+            return any(m in have for m in tag_members.get(a, [])) if a.startswith("#") else a in have
+        for b in bad:
+            chain, cur, seen = [], b, set()
+            while cur and cur not in seen and len(chain) < 10:
+                seen.add(cur)
+                # 产出它的配方里挑缺得最少的一条，跟它第一个缺的格子
+                best = None
+                for rid, outs, ins in no_tech_r:
+                    if cur in outs:
+                        miss = [alts for alts in ins if not any(ok_nt(a) for a in alts)]
+                        if miss and (best is None or len(miss) < len(best[1])):
+                            best = (rid, miss)
+                if best is None:
+                    break
+                nxt = best[1][0][0]
+                if nxt.startswith("#"):
+                    members = tag_members.get(nxt, [])
+                    nxt = members[0] if members else nxt
+                chain.append(f"{nxt}（{best[0]}，缺 {len(best[1])} 格）")
+                cur = nxt
+            no_tech_trace.append(f"第 {n} 章 `{b[2:]}`：" + (" ← ".join(chain) if chain else "没有非科技配方产出它"))
+    if no_tech_trace:
+        print("\n不搭科技机器做不出来的，顺着第一个凑不齐的格子追（括号里是卡住的那条配方）：\n")
+        for line in no_tech_trace:
+            print(f"- {line}")
     report["no_tech"] = no_tech_report
     # 点名的几样开局物品：服务器加载完以后，游戏里到底有哪些做法
     # 从配方查询里藏起来的物品（tags.csv 的 c:hidden_from_recipe_viewers）：确认它们确实没有任何配方能做出来
