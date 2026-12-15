@@ -1,0 +1,802 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "atlas_overworld"
+	group: "077C3C352C5F6793"
+	icon: "minecraft:filled_map"
+	id: "5DDC53CD4E5FC9F1"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.atlas_intro.text0}"
+				""
+				"{everlit.quest.atlas_intro.text2}"
+			]
+			icon: "minecraft:filled_map"
+			id: "66C51986165C4463"
+			optional: true
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "41539CC7CFC45F4B"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.atlas_intro.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["66C51986165C4463"]
+			description: ["{everlit.quest.atlas_dungeon_small.text0}"]
+			icon: "minecraft:mossy_cobblestone"
+			id: "7352BE1DBFF8F130"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "betterdungeons:small_dungeon"
+					criterion: ""
+					id: "68DF60852E2875DC"
+					title: "{everlit.quest.atlas_dungeon_small.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_dungeon_small.title}"
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["7352BE1DBFF8F130"]
+			description: ["{everlit.quest.atlas_dungeon_zombie.text0}"]
+			icon: "minecraft:rotten_flesh"
+			id: "79B9ED8048E7836C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "betterdungeons:zombie_dungeon"
+					criterion: ""
+					id: "7A1E7079537C0F0C"
+					title: "{everlit.quest.atlas_dungeon_zombie.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_dungeon_zombie.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7352BE1DBFF8F130"]
+			description: ["{everlit.quest.atlas_dungeon_skeleton.text0}"]
+			icon: "minecraft:bone"
+			id: "2D4C5FF8A92C322D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "betterdungeons:skeleton_dungeon"
+					criterion: ""
+					id: "65B2C7D9FE535570"
+					title: "{everlit.quest.atlas_dungeon_skeleton.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_dungeon_skeleton.title}"
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["7352BE1DBFF8F130"]
+			description: ["{everlit.quest.atlas_dungeon_spider.text0}"]
+			icon: "minecraft:cobweb"
+			id: "5F83219094FB1B3C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "betterdungeons:spider_dungeon"
+					criterion: ""
+					id: "03932CDF8DA0F8E9"
+					title: "{everlit.quest.atlas_dungeon_spider.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_dungeon_spider.title}"
+			x: 4.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["66C51986165C4463"]
+			description: ["{everlit.quest.atlas_desert_entry.text0}"]
+			icon: "minecraft:chiseled_sandstone"
+			id: "04295AD016B784A2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "betterdeserttemples:temple_entry"
+					criterion: ""
+					id: "077CDFA271CF5740"
+					title: "{everlit.quest.atlas_desert_entry.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_desert_entry.title}"
+			x: 2.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["04295AD016B784A2"]
+			description: ["{everlit.quest.atlas_desert_clear.text0}"]
+			icon: "minecraft:gold_ingot"
+			id: "2F722FD3D0B0C2FF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "betterdeserttemples:temple_clear"
+					criterion: ""
+					id: "1AFA7B1E66B894AA"
+					title: "{everlit.quest.atlas_desert_clear.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_desert_clear.title}"
+			x: 4.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["66C51986165C4463"]
+			description: ["{everlit.quest.atlas_tavern.text0}"]
+			icon: "minecraft:barrel"
+			id: "5C0245AFAF75ACD4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "nova_structures:adventure/find_tavern"
+					criterion: ""
+					id: "66DD539C0D279021"
+					title: "{everlit.quest.atlas_tavern.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_tavern.title}"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["5C0245AFAF75ACD4"]
+			description: ["{everlit.quest.atlas_swamp_village.text0}"]
+			icon: "minecraft:lily_pad"
+			id: "5A0EB8414D7CE3C9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "nova_structures:adventure/find_swamp_village"
+					criterion: ""
+					id: "7A80B4496E118100"
+					title: "{everlit.quest.atlas_swamp_village.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_swamp_village.title}"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["5A0EB8414D7CE3C9"]
+			description: ["{everlit.quest.atlas_witch_villa.text0}"]
+			icon: "minecraft:cauldron"
+			id: "2F3689E4C0B32051"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "nova_structures:adventure/find_witch_villa"
+					criterion: ""
+					id: "7A4AFB32DF7BDB1D"
+					title: "{everlit.quest.atlas_witch_villa.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_witch_villa.title}"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["5C0245AFAF75ACD4"]
+			description: ["{everlit.quest.atlas_miner_outpost.text0}"]
+			icon: "minecraft:iron_pickaxe"
+			id: "22DF5920F0CB42FE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "nova_structures:adventure/conquer_miner_outpost"
+					criterion: ""
+					id: "1A567BA847AA1A94"
+					title: "{everlit.quest.atlas_miner_outpost.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_miner_outpost.title}"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["22DF5920F0CB42FE"]
+			description: ["{everlit.quest.atlas_illager_hideout.text0}"]
+			icon: "minecraft:crossbow"
+			id: "2F1BF8DB7628570E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "nova_structures:adventure/loot_illager_hideout"
+					criterion: ""
+					id: "4727F5FAB68194C4"
+					title: "{everlit.quest.atlas_illager_hideout.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_illager_hideout.title}"
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["2F1BF8DB7628570E"]
+			description: ["{everlit.quest.atlas_illager_manor.text0}"]
+			icon: "minecraft:iron_axe"
+			id: "62EE1D0359E37DD6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "nova_structures:adventure/find_illager_manor"
+					criterion: ""
+					id: "5D18092F5BAA7241"
+					title: "{everlit.quest.atlas_illager_manor.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_illager_manor.title}"
+			x: 8.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["66C51986165C4463"]
+			description: ["{everlit.quest.atlas_wda_well.text0}"]
+			icon: "minecraft:water_bucket"
+			id: "7378A465A1F0317E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_wishing_well"
+					criterion: ""
+					id: "287005AB5EDF7E41"
+					title: "{everlit.quest.atlas_wda_well.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_well.title}"
+			x: 2.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["7378A465A1F0317E"]
+			description: ["{everlit.quest.atlas_wda_fishing.text0}"]
+			icon: "minecraft:fishing_rod"
+			id: "55354EF2406FF3E8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_fishing_hut"
+					criterion: ""
+					id: "37FAECEDF10122BC"
+					title: "{everlit.quest.atlas_wda_fishing.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_fishing.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7378A465A1F0317E"]
+			description: ["{everlit.quest.atlas_wda_prairie.text0}"]
+			icon: "minecraft:hay_block"
+			id: "3EBC6AF335AF36F1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_small_prairie_house"
+					criterion: ""
+					id: "6C22BE4A64EA620B"
+					title: "{everlit.quest.atlas_wda_prairie.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_prairie.title}"
+			x: 4.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["7378A465A1F0317E"]
+			description: ["{everlit.quest.atlas_wda_merchant.text0}"]
+			icon: "minecraft:emerald"
+			id: "68BB45211D474937"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_merchant_campsite"
+					criterion: ""
+					id: "11E710DB3145A64F"
+					title: "{everlit.quest.atlas_wda_merchant.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_merchant.title}"
+			x: 4.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["55354EF2406FF3E8"]
+			description: ["{everlit.quest.atlas_wda_pub.text0}"]
+			icon: "minecraft:oak_log"
+			id: "4CDD05051BECBCA3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_greenwood_pub"
+					criterion: ""
+					id: "702688E1EC0E0E2F"
+					title: "{everlit.quest.atlas_wda_pub.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_pub.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3EBC6AF335AF36F1"]
+			description: ["{everlit.quest.atlas_wda_lighthouse.text0}"]
+			icon: "minecraft:lantern"
+			id: "50F7F8B11B116513"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_lighthouse"
+					criterion: ""
+					id: "36AEC57C98991766"
+					title: "{everlit.quest.atlas_wda_lighthouse.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_lighthouse.title}"
+			x: 6.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["68BB45211D474937"]
+			description: ["{everlit.quest.atlas_wda_mushroom.text0}"]
+			icon: "minecraft:red_mushroom_block"
+			id: "292F4D4AB93A17C7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_mushroom_house"
+					criterion: ""
+					id: "4C39FAAD5331D1C3"
+					title: "{everlit.quest.atlas_wda_mushroom.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_mushroom.title}"
+			x: 6.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["292F4D4AB93A17C7"]
+			description: ["{everlit.quest.atlas_wda_mushroom_village.text0}"]
+			icon: "minecraft:brown_mushroom_block"
+			id: "62BEEBB5A35DAC1D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_mushroom_village"
+					criterion: ""
+					id: "547D5C44FF8BEF38"
+					title: "{everlit.quest.atlas_wda_mushroom_village.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_mushroom_village.title}"
+			x: 8.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["66C51986165C4463"]
+			description: ["{everlit.quest.atlas_wda_windmill.text0}"]
+			icon: "minecraft:wheat"
+			id: "40F46EBA5AD4B238"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_illager_windmill"
+					criterion: ""
+					id: "5FDD7D04C3ED0EB8"
+					title: "{everlit.quest.atlas_wda_windmill.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_windmill.title}"
+			x: 2.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["40F46EBA5AD4B238"]
+			description: ["{everlit.quest.atlas_wda_campsite.text0}"]
+			icon: "minecraft:white_banner"
+			id: "11E006AF87592555"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_illager_campsite"
+					criterion: ""
+					id: "1959C8E2867A8640"
+					title: "{everlit.quest.atlas_wda_campsite.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_campsite.title}"
+			x: 4.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["40F46EBA5AD4B238"]
+			description: ["{everlit.quest.atlas_wda_bandit_village.text0}"]
+			icon: "minecraft:crossbow"
+			id: "54A72D15169FB34B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_bandit_village"
+					criterion: ""
+					id: "331EE74005F9D5F2"
+					title: "{everlit.quest.atlas_wda_bandit_village.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_bandit_village.title}"
+			x: 4.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["54A72D15169FB34B"]
+			description: ["{everlit.quest.atlas_wda_bandit_towers.text0}"]
+			icon: "minecraft:arrow"
+			id: "017B3FAB37972241"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_bandit_towers"
+					criterion: ""
+					id: "000194F3F11EE72F"
+					title: "{everlit.quest.atlas_wda_bandit_towers.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_bandit_towers.title}"
+			x: 6.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["11E006AF87592555"]
+			description: ["{everlit.quest.atlas_wda_fort.text0}"]
+			icon: "minecraft:iron_chestplate"
+			id: "2139D77EA9E4DE72"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_illager_fort"
+					criterion: ""
+					id: "07E501204184BBEF"
+					title: "{everlit.quest.atlas_wda_fort.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_fort.title}"
+			x: 6.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["66C51986165C4463"]
+			description: ["{everlit.quest.atlas_wda_abandoned.text0}"]
+			icon: "minecraft:cracked_stone_bricks"
+			id: "54767E8A74829FA9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_abandoned_temple"
+					criterion: ""
+					id: "0392BF2AB7A0D0B0"
+					title: "{everlit.quest.atlas_wda_abandoned.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_abandoned.title}"
+			x: 2.0d
+			y: 13.5d
+		}
+		{
+			dependencies: ["54767E8A74829FA9"]
+			description: ["{everlit.quest.atlas_wda_infested.text0}"]
+			icon: "minecraft:infested_stone_bricks"
+			id: "23FDDA76F98703AC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_infested_temple"
+					criterion: ""
+					id: "6B8BD471B0E24BE6"
+					title: "{everlit.quest.atlas_wda_infested.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_infested.title}"
+			x: 4.0d
+			y: 13.0d
+		}
+		{
+			dependencies: ["54767E8A74829FA9"]
+			description: ["{everlit.quest.atlas_wda_mining.text0}"]
+			icon: "minecraft:rail"
+			id: "24FA2001D752FEFC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_mining_system"
+					criterion: ""
+					id: "09A383C6F2AE5DF5"
+					title: "{everlit.quest.atlas_wda_mining.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_mining.title}"
+			x: 4.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["23FDDA76F98703AC"]
+			description: ["{everlit.quest.atlas_wda_monastery.text0}"]
+			icon: "minecraft:bell"
+			id: "758234627247B57F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_monasteries"
+					criterion: ""
+					id: "61C8B096662B1FA9"
+					title: "{everlit.quest.atlas_wda_monastery.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_monastery.title}"
+			x: 6.0d
+			y: 13.0d
+		}
+		{
+			dependencies: ["24FA2001D752FEFC"]
+			description: ["{everlit.quest.atlas_wda_bathhouse.text0}"]
+			icon: "minecraft:prismarine_bricks"
+			id: "7A8DE37C0E2ECC23"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_bathhouse"
+					criterion: ""
+					id: "5F353E5CE557481C"
+					title: "{everlit.quest.atlas_wda_bathhouse.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_bathhouse.title}"
+			x: 6.0d
+			y: 14.0d
+		}
+		{
+			dependencies: [
+				"758234627247B57F"
+				"7A8DE37C0E2ECC23"
+			]
+			description: ["{everlit.quest.atlas_wda_coliseum.text0}"]
+			icon: "minecraft:iron_sword"
+			id: "0CFE51D1B65E19BC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_coliseum"
+					criterion: ""
+					id: "7A059846A1271628"
+					title: "{everlit.quest.atlas_wda_coliseum.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_coliseum.title}"
+			x: 8.0d
+			y: 13.5d
+		}
+		{
+			dependencies: ["66C51986165C4463"]
+			description: ["{everlit.quest.atlas_wda_pirate.text0}"]
+			icon: "minecraft:oak_boat"
+			id: "338BEB4110C4AD12"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_undead_pirate_ship"
+					criterion: ""
+					id: "035B204E0C7E992F"
+					title: "{everlit.quest.atlas_wda_pirate.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_pirate.title}"
+			x: 2.0d
+			y: 16.5d
+		}
+		{
+			dependencies: ["338BEB4110C4AD12"]
+			description: ["{everlit.quest.atlas_wda_corsair.text0}"]
+			icon: "minecraft:spruce_boat"
+			id: "3D1CB6F3BBCB823F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_illager_corsair_or_illager_galley"
+					criterion: ""
+					id: "6BF5B3DDCA966CBF"
+					title: "{everlit.quest.atlas_wda_corsair.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_corsair.title}"
+			x: 4.0d
+			y: 16.5d
+		}
+		{
+			dependencies: ["66C51986165C4463"]
+			description: ["{everlit.quest.atlas_wda_blimp.text0}"]
+			icon: "minecraft:white_wool"
+			id: "47E0F0B7FA022D20"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_small_blimp"
+					criterion: ""
+					id: "7AE417112C3F4930"
+					title: "{everlit.quest.atlas_wda_blimp.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_blimp.title}"
+			x: 2.0d
+			y: 18.0d
+		}
+		{
+			dependencies: ["47E0F0B7FA022D20"]
+			description: ["{everlit.quest.atlas_wda_aviary.text0}"]
+			icon: "minecraft:feather"
+			id: "535580F5C2499329"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_aviary"
+					criterion: ""
+					id: "25FE4F90E86382F0"
+					title: "{everlit.quest.atlas_wda_aviary.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_wda_aviary.title}"
+			x: 4.0d
+			y: 18.0d
+		}
+		{
+			dependencies: [
+				"66C51986165C4463"
+				"6B8718CCB82B5714"
+			]
+			description: ["{everlit.quest.atlas_tc_earth.text0}"]
+			icon: "minecraft:slime_ball"
+			id: "0949CBD713C19CB7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "tconstruct:world/earth_island"
+					criterion: ""
+					id: "2750D4BD097BD7CA"
+					title: "{everlit.quest.atlas_tc_earth.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_tc_earth.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0949CBD713C19CB7"]
+			description: ["{everlit.quest.atlas_tc_sky.text0}"]
+			icon: "tconstruct:sky_slime_ball"
+			id: "1331AA610D0B21F9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "tconstruct:world/sky_island"
+					criterion: ""
+					id: "5E9B386838FC8059"
+					title: "{everlit.quest.atlas_tc_sky.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_tc_sky.title}"
+			x: 10.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["0949CBD713C19CB7"]
+			description: ["{everlit.quest.atlas_tc_clay.text0}"]
+			icon: "minecraft:clay_ball"
+			id: "7DFA6B1212B3BA1D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "tconstruct:world/clay_island"
+					criterion: ""
+					id: "3D5DB70F88668BBB"
+					title: "{everlit.quest.atlas_tc_clay.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.atlas_tc_clay.title}"
+			x: 10.0d
+			y: -1.5d
+		}
+	]
+	subtitle: ["{everlit.chapter.atlas1.sub0}"]
+	title: "{everlit.chapter.atlas1.title}"
+}

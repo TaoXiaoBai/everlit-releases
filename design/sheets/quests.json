@@ -18602,6 +18602,881 @@
      "optional": true
     }
    ]
+  },
+  {
+   "key": "atlas1",
+   "file": "atlas_overworld",
+   "title": "图鉴：主世界",
+   "icon": "minecraft:filled_map",
+   "group": "guide",
+   "subtitle": [
+    "主世界里能找到的地牢和遗迹（全部可选，找到就自动完成）"
+   ],
+   "quests": [
+    {
+     "key": "atlas_intro",
+     "title": "图鉴：主世界",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch0_questbook"
+     ],
+     "text": [
+      "主世界里散落着很多模组加的结构：地牢、营地、神殿、要塞。这一页记着它们，走进去就自动完成。",
+      "",
+      "找不到某个结构，可以用远征会页的探险家罗盘直接搜它的名字。越往下的越危险，准备好装备再去。整页可选，不影响点灯。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:filled_map",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "atlas_dungeon_small",
+     "title": "小地牢",
+     "pos": [
+      2,
+      -2
+     ],
+     "deps": [
+      "atlas_intro"
+     ],
+     "text": [
+      "地下的小型刷怪笼地牢，比原版的大一点，箱子也多一点。"
+     ],
+     "tasks": [
+      {
+       "advancement": "betterdungeons:small_dungeon",
+       "name": "找到一座小地牢"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:mossy_cobblestone"
+    },
+    {
+     "key": "atlas_dungeon_zombie",
+     "title": "僵尸地牢",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "atlas_dungeon_small"
+     ],
+     "text": [
+      "墓穴一样的地牢，里面是僵尸。"
+     ],
+     "tasks": [
+      {
+       "advancement": "betterdungeons:zombie_dungeon",
+       "name": "找到一座僵尸地牢"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:rotten_flesh"
+    },
+    {
+     "key": "atlas_dungeon_skeleton",
+     "title": "骷髅地牢",
+     "pos": [
+      4,
+      -2
+     ],
+     "deps": [
+      "atlas_dungeon_small"
+     ],
+     "text": [
+      "深层的大地牢，骷髅很多，带上盾牌。"
+     ],
+     "tasks": [
+      {
+       "advancement": "betterdungeons:skeleton_dungeon",
+       "name": "找到一座骷髅地牢"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:bone"
+    },
+    {
+     "key": "atlas_dungeon_spider",
+     "title": "蜘蛛地牢",
+     "pos": [
+      4,
+      -1
+     ],
+     "deps": [
+      "atlas_dungeon_small"
+     ],
+     "text": [
+      "挂满蜘蛛网的洞穴，里面都是蜘蛛。"
+     ],
+     "tasks": [
+      {
+       "advancement": "betterdungeons:spider_dungeon",
+       "name": "找到一座蜘蛛地牢"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:cobweb"
+    },
+    {
+     "key": "atlas_desert_entry",
+     "title": "沙漠神殿",
+     "pos": [
+      2,
+      1
+     ],
+     "deps": [
+      "atlas_intro"
+     ],
+     "text": [
+      "改造过的沙漠神殿，地下有好几层，到处是陷阱。"
+     ],
+     "tasks": [
+      {
+       "advancement": "betterdeserttemples:temple_entry",
+       "name": "走进沙漠神殿"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:chiseled_sandstone"
+    },
+    {
+     "key": "atlas_desert_clear",
+     "title": "清空神殿",
+     "pos": [
+      4,
+      1
+     ],
+     "deps": [
+      "atlas_desert_entry"
+     ],
+     "text": [
+      "一路打到神殿最深处，把它彻底清空。"
+     ],
+     "tasks": [
+      {
+       "advancement": "betterdeserttemples:temple_clear",
+       "name": "清空一座沙漠神殿"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:gold_ingot"
+    },
+    {
+     "key": "atlas_tavern",
+     "title": "酒馆",
+     "pos": [
+      2,
+      3
+     ],
+     "deps": [
+      "atlas_intro"
+     ],
+     "text": [
+      "路边的酒馆，可以歇歇脚。"
+     ],
+     "tasks": [
+      {
+       "advancement": "nova_structures:adventure/find_tavern",
+       "name": "找到一家酒馆"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:barrel"
+    },
+    {
+     "key": "atlas_swamp_village",
+     "title": "沼泽村庄",
+     "pos": [
+      4,
+      3
+     ],
+     "deps": [
+      "atlas_tavern"
+     ],
+     "text": [
+      "建在沼泽里的村庄。"
+     ],
+     "tasks": [
+      {
+       "advancement": "nova_structures:adventure/find_swamp_village",
+       "name": "找到一座沼泽村庄"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:lily_pad"
+    },
+    {
+     "key": "atlas_witch_villa",
+     "title": "女巫别墅",
+     "pos": [
+      6,
+      3
+     ],
+     "deps": [
+      "atlas_swamp_village"
+     ],
+     "text": [
+      "女巫住的大房子。"
+     ],
+     "tasks": [
+      {
+       "advancement": "nova_structures:adventure/find_witch_villa",
+       "name": "找到一座女巫别墅"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:cauldron"
+    },
+    {
+     "key": "atlas_miner_outpost",
+     "title": "矿工哨所",
+     "pos": [
+      4,
+      4.5
+     ],
+     "deps": [
+      "atlas_tavern"
+     ],
+     "text": [
+      "恶地里被占了的矿工哨所，打下它。"
+     ],
+     "tasks": [
+      {
+       "advancement": "nova_structures:adventure/conquer_miner_outpost",
+       "name": "攻下一座矿工哨所"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:iron_pickaxe"
+    },
+    {
+     "key": "atlas_illager_hideout",
+     "title": "灾厄村民藏身处",
+     "pos": [
+      6,
+      4.5
+     ],
+     "deps": [
+      "atlas_miner_outpost"
+     ],
+     "text": [
+      "灾厄村民藏东西的地方，搜一搜它的箱子。"
+     ],
+     "tasks": [
+      {
+       "advancement": "nova_structures:adventure/loot_illager_hideout",
+       "name": "搜过一处灾厄村民藏身处"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:crossbow"
+    },
+    {
+     "key": "atlas_illager_manor",
+     "title": "灾厄村民庄园",
+     "pos": [
+      8,
+      4.5
+     ],
+     "deps": [
+      "atlas_illager_hideout"
+     ],
+     "text": [
+      "灾厄村民住的宅子，守卫不少。"
+     ],
+     "tasks": [
+      {
+       "advancement": "nova_structures:adventure/find_illager_manor",
+       "name": "找到一座灾厄村民庄园"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:iron_axe"
+    },
+    {
+     "key": "atlas_wda_well",
+     "title": "许愿井",
+     "pos": [
+      2,
+      7
+     ],
+     "deps": [
+      "atlas_intro"
+     ],
+     "text": [
+      "一口井。往下看看。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_wishing_well",
+       "name": "找到一口许愿井"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:water_bucket"
+    },
+    {
+     "key": "atlas_wda_fishing",
+     "title": "渔屋",
+     "pos": [
+      4,
+      6
+     ],
+     "deps": [
+      "atlas_wda_well"
+     ],
+     "text": [
+      "水边的小渔屋。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_fishing_hut",
+       "name": "找到一座渔屋"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:fishing_rod"
+    },
+    {
+     "key": "atlas_wda_prairie",
+     "title": "草原小屋",
+     "pos": [
+      4,
+      7
+     ],
+     "deps": [
+      "atlas_wda_well"
+     ],
+     "text": [
+      "平原上的小房子。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_small_prairie_house",
+       "name": "找到一座草原小屋"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:hay_block"
+    },
+    {
+     "key": "atlas_wda_merchant",
+     "title": "商人营地",
+     "pos": [
+      4,
+      8
+     ],
+     "deps": [
+      "atlas_wda_well"
+     ],
+     "text": [
+      "商人歇脚的营地。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_merchant_campsite",
+       "name": "找到一处商人营地"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:emerald"
+    },
+    {
+     "key": "atlas_wda_pub",
+     "title": "林中酒馆",
+     "pos": [
+      6,
+      6
+     ],
+     "deps": [
+      "atlas_wda_fishing"
+     ],
+     "text": [
+      "森林里的酒馆。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_greenwood_pub",
+       "name": "找到一家林中酒馆"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:oak_log"
+    },
+    {
+     "key": "atlas_wda_lighthouse",
+     "title": "灯塔",
+     "pos": [
+      6,
+      7
+     ],
+     "deps": [
+      "atlas_wda_prairie"
+     ],
+     "text": [
+      "海边的灯塔。和你点的灯塔不是一回事，但值得爬上去看看。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_lighthouse",
+       "name": "找到一座灯塔"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:lantern"
+    },
+    {
+     "key": "atlas_wda_mushroom",
+     "title": "蘑菇屋",
+     "pos": [
+      6,
+      8
+     ],
+     "deps": [
+      "atlas_wda_merchant"
+     ],
+     "text": [
+      "住在大蘑菇里的人家。附近也许还有蘑菇村和巨型蘑菇。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_mushroom_house",
+       "name": "找到一座蘑菇屋"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:red_mushroom_block"
+    },
+    {
+     "key": "atlas_wda_mushroom_village",
+     "title": "蘑菇村",
+     "pos": [
+      8,
+      8
+     ],
+     "deps": [
+      "atlas_wda_mushroom"
+     ],
+     "text": [
+      "一整片蘑菇房子组成的村子。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_mushroom_village",
+       "name": "找到一座蘑菇村"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:brown_mushroom_block"
+    },
+    {
+     "key": "atlas_wda_windmill",
+     "title": "灾厄风车",
+     "pos": [
+      2,
+      10.5
+     ],
+     "deps": [
+      "atlas_intro"
+     ],
+     "text": [
+      "灾厄村民占着的风车。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_illager_windmill",
+       "name": "找到一座灾厄风车"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:wheat"
+    },
+    {
+     "key": "atlas_wda_campsite",
+     "title": "灾厄营地",
+     "pos": [
+      4,
+      10
+     ],
+     "deps": [
+      "atlas_wda_windmill"
+     ],
+     "text": [
+      "灾厄村民的野外营地。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_illager_campsite",
+       "name": "找到一处灾厄营地"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:white_banner"
+    },
+    {
+     "key": "atlas_wda_bandit_village",
+     "title": "强盗村",
+     "pos": [
+      4,
+      11
+     ],
+     "deps": [
+      "atlas_wda_windmill"
+     ],
+     "text": [
+      "强盗聚居的村子，进去之前先想好退路。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_bandit_village",
+       "name": "找到一座强盗村"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:crossbow"
+    },
+    {
+     "key": "atlas_wda_bandit_towers",
+     "title": "强盗塔",
+     "pos": [
+      6,
+      11
+     ],
+     "deps": [
+      "atlas_wda_bandit_village"
+     ],
+     "text": [
+      "强盗守着的高塔。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_bandit_towers",
+       "name": "找到强盗塔"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:arrow"
+    },
+    {
+     "key": "atlas_wda_fort",
+     "title": "灾厄要塞",
+     "pos": [
+      6,
+      10
+     ],
+     "deps": [
+      "atlas_wda_campsite"
+     ],
+     "text": [
+      "灾厄村民的大要塞，人多，最好带上好装备。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_illager_fort",
+       "name": "找到一座灾厄要塞"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:iron_chestplate"
+    },
+    {
+     "key": "atlas_wda_abandoned",
+     "title": "废弃神殿",
+     "pos": [
+      2,
+      13.5
+     ],
+     "deps": [
+      "atlas_intro"
+     ],
+     "text": [
+      "荒废的神殿，里面还有东西守着。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_abandoned_temple",
+       "name": "找到一座废弃神殿"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:cracked_stone_bricks"
+    },
+    {
+     "key": "atlas_wda_infested",
+     "title": "虫蚀神殿",
+     "pos": [
+      4,
+      13
+     ],
+     "deps": [
+      "atlas_wda_abandoned"
+     ],
+     "text": [
+      "被虫子占了的神殿。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_infested_temple",
+       "name": "找到一座虫蚀神殿"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:infested_stone_bricks"
+    },
+    {
+     "key": "atlas_wda_mining",
+     "title": "矿道系统",
+     "pos": [
+      4,
+      14
+     ],
+     "deps": [
+      "atlas_wda_abandoned"
+     ],
+     "text": [
+      "一大片废弃矿道，很容易迷路。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_mining_system",
+       "name": "找到矿道系统"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:rail"
+    },
+    {
+     "key": "atlas_wda_monastery",
+     "title": "修道院",
+     "pos": [
+      6,
+      13
+     ],
+     "deps": [
+      "atlas_wda_infested"
+     ],
+     "text": [
+      "一座修道院。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_monasteries",
+       "name": "找到一座修道院"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:bell"
+    },
+    {
+     "key": "atlas_wda_bathhouse",
+     "title": "浴场",
+     "pos": [
+      6,
+      14
+     ],
+     "deps": [
+      "atlas_wda_mining"
+     ],
+     "text": [
+      "一座大浴场。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_bathhouse",
+       "name": "找到一座浴场"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:prismarine_bricks"
+    },
+    {
+     "key": "atlas_wda_coliseum",
+     "title": "斗兽场",
+     "pos": [
+      8,
+      13.5
+     ],
+     "deps": [
+      "atlas_wda_monastery",
+      "atlas_wda_bathhouse"
+     ],
+     "text": [
+      "一整座斗兽场，里面怪物很多。打不过就先跑。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_coliseum",
+       "name": "找到斗兽场"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:iron_sword"
+    },
+    {
+     "key": "atlas_wda_pirate",
+     "title": "亡灵海盗船",
+     "pos": [
+      2,
+      16.5
+     ],
+     "deps": [
+      "atlas_intro"
+     ],
+     "text": [
+      "海上漂着的海盗船，船员已经不是活人了。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_undead_pirate_ship",
+       "name": "找到一艘亡灵海盗船"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:oak_boat"
+    },
+    {
+     "key": "atlas_wda_corsair",
+     "title": "灾厄战船",
+     "pos": [
+      4,
+      16.5
+     ],
+     "deps": [
+      "atlas_wda_pirate"
+     ],
+     "text": [
+      "灾厄村民的船，在海上巡逻。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_illager_corsair_or_illager_galley",
+       "name": "找到一艘灾厄战船"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:spruce_boat"
+    },
+    {
+     "key": "atlas_wda_blimp",
+     "title": "小飞艇",
+     "pos": [
+      2,
+      18
+     ],
+     "deps": [
+      "atlas_intro"
+     ],
+     "text": [
+      "天上飘着的小飞艇。抬头看。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_small_blimp",
+       "name": "找到一艘小飞艇"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:white_wool"
+    },
+    {
+     "key": "atlas_wda_aviary",
+     "title": "鸟舍",
+     "pos": [
+      4,
+      18
+     ],
+     "deps": [
+      "atlas_wda_blimp"
+     ],
+     "text": [
+      "高处的大鸟舍。"
+     ],
+     "tasks": [
+      {
+       "advancement": "dungeons_arise:find_aviary",
+       "name": "找到一座鸟舍"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:feather"
+    },
+    {
+     "key": "atlas_tc_earth",
+     "title": "大地史莱姆岛",
+     "pos": [
+      10,
+      0
+     ],
+     "deps": [
+      "atlas_intro",
+      "guide_tc_intro"
+     ],
+     "text": [
+      "匠魂的史莱姆岛，长在海里，上面有绿色的史莱姆树。"
+     ],
+     "tasks": [
+      {
+       "advancement": "tconstruct:world/earth_island",
+       "name": "找到大地史莱姆岛"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:slime_ball"
+    },
+    {
+     "key": "atlas_tc_sky",
+     "title": "天空史莱姆岛",
+     "pos": [
+      10,
+      1.5
+     ],
+     "deps": [
+      "atlas_tc_earth"
+     ],
+     "text": [
+      "飘在天上的史莱姆岛，蓝色的天空史莱姆就住在这里。"
+     ],
+     "tasks": [
+      {
+       "advancement": "tconstruct:world/sky_island",
+       "name": "找到天空史莱姆岛"
+      }
+     ],
+     "optional": true,
+     "icon": "tconstruct:sky_slime_ball"
+    },
+    {
+     "key": "atlas_tc_clay",
+     "title": "黏土岛",
+     "pos": [
+      10,
+      -1.5
+     ],
+     "deps": [
+      "atlas_tc_earth"
+     ],
+     "text": [
+      "匠魂在主世界还会生成一种黏土小岛，遇到了就算完成。"
+     ],
+     "tasks": [
+      {
+       "advancement": "tconstruct:world/clay_island",
+       "name": "找到黏土岛"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:clay_ball"
+    }
+   ]
   }
  ],
  "facts": [
