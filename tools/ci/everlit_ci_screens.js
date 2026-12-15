@@ -142,7 +142,8 @@ function everlitCiHold(mc) {
     everlitCiProbeQuestText()
     try {
       var samples = [['pneumaticcraft:pressure_tube', '气压管道'], ['bloodmagic:altar', '血之祭坛'],
-                     ['thermal:machine_smelter', '感应炉'], ['bloodmagic:blankslate', '空白石板']]
+                     ['thermal:machine_smelter', '感应炉'], ['bloodmagic:blankslate', '空白石板'],
+                     ['productivebees:bee_cage', '蜂笼']]
       var wrong = []
       for (var i = 0; i < samples.length; i++) {
         var actual = String(Item.of(samples[i][0]).getHoverName().getString())
