@@ -66,6 +66,9 @@ def main(mods_dir: Path, out_path: Path) -> int:
                 read_jar(zf, jar.name)
         except zipfile.BadZipFile:
             print(f"不是压缩包：{jar.name}")
+    # KubeJS 的资源在客户端覆盖模组默认名称。和实际分发的语言文件一起核对。
+    for translation in sorted((ROOT / "pack/kubejs/assets").glob("*/lang/zh_cn.json")):
+        lang.update(json.loads(translation.read_text(encoding="utf-8")))
     names = {}
     for ref in sorted(wanted):
         ns, _, path = ref.partition(":")
