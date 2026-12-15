@@ -16235,6 +16235,655 @@
    ]
   },
   {
+   "key": "auto1",
+   "file": "affairs_auto_ch1",
+   "title": "里程碑：一阶产线",
+   "icon": "everlit:kindling_artisan_t1",
+   "group": "affairs",
+   "subtitle": [
+    "把第一章的产线攒出量（全部可选）"
+   ],
+   "quests": [
+    {
+     "key": "auto1_intro",
+     "title": "里程碑：一阶产线",
+     "pos": [
+      0,
+      3.75
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "第一章交差只要每家 16 个火种。这一页给想把产线搭得更大、更自动的人：同一种火种攒到一组、四组、十六组。",
+      "",
+      "只看你手里有没有，不收走，也不发奖励。数量没有经过试玩校准。没挑的行会不用管，整页可选，不影响点灯。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:kindling_artisan_t1",
+     "shape": "hexagon",
+     "size": 1.5
+    },
+    {
+     "key": "auto1_artisan_blank",
+     "title": "一组锅炉火种胚",
+     "pos": [
+      2,
+      0.0
+     ],
+     "deps": [
+      "auto1_intro",
+      "artisan_kindling"
+     ],
+     "text": [
+      "手里同时有一组（64 个）一阶锅炉火种胚。",
+      "",
+      "工作盆做好的东西要从旁边接出来，搅拌出的灰烬也要一起取走，不然工作盆会堵。怎么接按住 W 看工作盆的演示。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_blank_artisan_t1",
+       "count": 64
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_artisan_64",
+     "title": "一组锅炉火种",
+     "pos": [
+      3.5,
+      0.0
+     ],
+     "deps": [
+      "auto1_artisan_blank"
+     ],
+     "text": [
+      "手里同时有一组（64 个）一阶锅炉火种。工匠会交差要 16 个，这是四次的量。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t1",
+       "count": 64
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_artisan_256",
+     "title": "四组锅炉火种",
+     "pos": [
+      5,
+      0.0
+     ],
+     "deps": [
+      "auto1_artisan_64"
+     ],
+     "text": [
+      "手里同时有 256 个一阶锅炉火种：四组。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t1",
+       "count": 256
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_artisan_1024",
+     "title": "满仓：一阶锅炉火种",
+     "pos": [
+      6.5,
+      0.0
+     ],
+     "deps": [
+      "auto1_artisan_256"
+     ],
+     "text": [
+      "手里同时有一千零二十四个一阶锅炉火种：十六组。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t1",
+       "count": 1024
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_nexus_blank",
+     "title": "一组电弧火种胚",
+     "pos": [
+      2,
+      1.5
+     ],
+     "deps": [
+      "auto1_intro",
+      "nexus_kindling"
+     ],
+     "text": [
+      "手里同时有一组（64 个）一阶电弧火种胚。",
+      "",
+      "焦炉的杂酚油要接出去或者定期清掉，焦炉的液体槽满了就会停。锅炉别烧干：加大产量之前先把水接稳。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_blank_nexus_t1",
+       "count": 64
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_nexus_64",
+     "title": "一组电弧火种",
+     "pos": [
+      3.5,
+      1.5
+     ],
+     "deps": [
+      "auto1_nexus_blank"
+     ],
+     "text": [
+      "手里同时有一组（64 个）一阶电弧火种。枢机会交差要 16 个，这是四次的量。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t1",
+       "count": 64
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_nexus_256",
+     "title": "四组电弧火种",
+     "pos": [
+      5,
+      1.5
+     ],
+     "deps": [
+      "auto1_nexus_64"
+     ],
+     "text": [
+      "手里同时有 256 个一阶电弧火种：四组。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t1",
+       "count": 256
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_nexus_1024",
+     "title": "满仓：一阶电弧火种",
+     "pos": [
+      6.5,
+      1.5
+     ],
+     "deps": [
+      "auto1_nexus_256"
+     ],
+     "text": [
+      "手里同时有一千零二十四个一阶电弧火种：十六组。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t1",
+       "count": 1024
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_arcane_blank",
+     "title": "一组符文火种胚",
+     "pos": [
+      2,
+      3.0
+     ],
+     "deps": [
+      "auto1_intro",
+      "arcane_kindling"
+     ],
+     "text": [
+      "手里同时有一组（64 个）一阶符文火种胚。",
+      "",
+      "每个火种在魔力池里耗 1000 魔力，一组就是六万四千。量大了先多种产能花，再让火种胚自己掉进池子。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_blank_arcane_t1",
+       "count": 64
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_arcane_64",
+     "title": "一组符文火种",
+     "pos": [
+      3.5,
+      3.0
+     ],
+     "deps": [
+      "auto1_arcane_blank"
+     ],
+     "text": [
+      "手里同时有一组（64 个）一阶符文火种。秘法会交差要 16 个，这是四次的量。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t1",
+       "count": 64
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_arcane_256",
+     "title": "四组符文火种",
+     "pos": [
+      5,
+      3.0
+     ],
+     "deps": [
+      "auto1_arcane_64"
+     ],
+     "text": [
+      "手里同时有 256 个一阶符文火种：四组。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t1",
+       "count": 256
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_arcane_1024",
+     "title": "满仓：一阶符文火种",
+     "pos": [
+      6.5,
+      3.0
+     ],
+     "deps": [
+      "auto1_arcane_256"
+     ],
+     "text": [
+      "手里同时有一千零二十四个一阶符文火种：十六组。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t1",
+       "count": 1024
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_expedition_blank",
+     "title": "一组狩猎火种胚",
+     "pos": [
+      2,
+      4.5
+     ],
+     "deps": [
+      "auto1_intro",
+      "expedition_kindling"
+     ],
+     "text": [
+      "手里同时有一组（64 个）一阶狩猎火种胚。",
+      "",
+      "骨头、腐肉、蛛眼、火药都来自敌对生物，搭一个刷怪设施就不用天天出门。猎证不消耗，做一张就够。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_blank_expedition_t1",
+       "count": 64
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_expedition_64",
+     "title": "一组狩猎火种",
+     "pos": [
+      3.5,
+      4.5
+     ],
+     "deps": [
+      "auto1_expedition_blank"
+     ],
+     "text": [
+      "手里同时有一组（64 个）一阶狩猎火种。远征会交差要 16 个，这是四次的量。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t1",
+       "count": 64
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_expedition_256",
+     "title": "四组狩猎火种",
+     "pos": [
+      5,
+      4.5
+     ],
+     "deps": [
+      "auto1_expedition_64"
+     ],
+     "text": [
+      "手里同时有 256 个一阶狩猎火种：四组。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t1",
+       "count": 256
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_expedition_1024",
+     "title": "满仓：一阶狩猎火种",
+     "pos": [
+      6.5,
+      4.5
+     ],
+     "deps": [
+      "auto1_expedition_256"
+     ],
+     "text": [
+      "手里同时有一千零二十四个一阶狩猎火种：十六组。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t1",
+       "count": 1024
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_harvest_blank",
+     "title": "一组灶台火种胚",
+     "pos": [
+      2,
+      6.0
+     ],
+     "deps": [
+      "auto1_intro",
+      "harvest_kindling"
+     ],
+     "text": [
+      "手里同时有一组（64 个）一阶灶台火种胚。",
+      "",
+      "四道料理要的作物和肉最好都有农场。切稻穗出的草秆正好拿去合粗布，别扔。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_blank_harvest_t1",
+       "count": 64
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_harvest_64",
+     "title": "一组灶台火种",
+     "pos": [
+      3.5,
+      6.0
+     ],
+     "deps": [
+      "auto1_harvest_blank"
+     ],
+     "text": [
+      "手里同时有一组（64 个）一阶灶台火种。丰饶会交差要 16 个，这是四次的量。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t1",
+       "count": 64
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_harvest_256",
+     "title": "四组灶台火种",
+     "pos": [
+      5,
+      6.0
+     ],
+     "deps": [
+      "auto1_harvest_64"
+     ],
+     "text": [
+      "手里同时有 256 个一阶灶台火种：四组。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t1",
+       "count": 256
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_harvest_1024",
+     "title": "满仓：一阶灶台火种",
+     "pos": [
+      6.5,
+      6.0
+     ],
+     "deps": [
+      "auto1_harvest_256"
+     ],
+     "text": [
+      "手里同时有一千零二十四个一阶灶台火种：十六组。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t1",
+       "count": 1024
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_builder_blank",
+     "title": "一组窑炉火种胚",
+     "pos": [
+      2,
+      7.5
+     ],
+     "deps": [
+      "auto1_intro",
+      "builder_kindling"
+     ],
+     "text": [
+      "手里同时有一组（64 个）一阶窑炉火种胚。",
+      "",
+      "石砖、木板、玻璃、红砖块用得最多，先把这几样做成批量。工作盆压构件出的沙砾要取走，不然会堵。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_blank_builder_t1",
+       "count": 64
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_builder_64",
+     "title": "一组窑炉火种",
+     "pos": [
+      3.5,
+      7.5
+     ],
+     "deps": [
+      "auto1_builder_blank"
+     ],
+     "text": [
+      "手里同时有一组（64 个）一阶窑炉火种。营造会交差要 16 个，这是四次的量。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t1",
+       "count": 64
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_builder_256",
+     "title": "四组窑炉火种",
+     "pos": [
+      5,
+      7.5
+     ],
+     "deps": [
+      "auto1_builder_64"
+     ],
+     "text": [
+      "手里同时有 256 个一阶窑炉火种：四组。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t1",
+       "count": 256
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_builder_1024",
+     "title": "满仓：一阶窑炉火种",
+     "pos": [
+      6.5,
+      7.5
+     ],
+     "deps": [
+      "auto1_builder_256"
+     ],
+     "text": [
+      "手里同时有一千零二十四个一阶窑炉火种：十六组。",
+      "",
+      "只看你有没有，不收走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t1",
+       "count": 1024
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "auto1_all64",
+     "title": "六家各一组",
+     "pos": [
+      5,
+      9.5
+     ],
+     "deps": [
+      "auto1_artisan_64",
+      "auto1_nexus_64",
+      "auto1_arcane_64",
+      "auto1_expedition_64",
+      "auto1_harvest_64",
+      "auto1_builder_64"
+     ],
+     "text": [
+      "六家的一阶火种都各攒到了一组。只挑了三家的话，这个可以不做。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:kindling_harvest_t1"
+    },
+    {
+     "key": "auto1_all1024",
+     "title": "一阶满仓",
+     "pos": [
+      8,
+      3.75
+     ],
+     "deps": [
+      "auto1_artisan_1024",
+      "auto1_nexus_1024",
+      "auto1_arcane_1024",
+      "auto1_expedition_1024",
+      "auto1_harvest_1024",
+      "auto1_builder_1024"
+     ],
+     "text": [
+      "六家的一阶产线都推到了一千零二十四个。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:kindling_builder_t1",
+     "shape": "hexagon",
+     "size": 1.5
+    }
+   ]
+  },
+  {
    "key": "guide1",
    "file": "guide_ch1",
    "title": "指南：拓荒时期",

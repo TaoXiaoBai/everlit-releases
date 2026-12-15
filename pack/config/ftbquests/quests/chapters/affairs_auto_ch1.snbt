@@ -1,0 +1,631 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "affairs_auto_ch1"
+	group: "7660FC59354EE71A"
+	icon: "everlit:kindling_artisan_t1"
+	id: "673F39356C9232CA"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.auto1_intro.text0}"
+				""
+				"{everlit.quest.auto1_intro.text2}"
+			]
+			icon: "everlit:kindling_artisan_t1"
+			id: "690EA5794BE77E80"
+			optional: true
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "1247CB4A88C41838"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.auto1_intro.title}"
+			x: 0.0d
+			y: 3.75d
+		}
+		{
+			dependencies: [
+				"690EA5794BE77E80"
+				"5566E741678C492E"
+			]
+			description: [
+				"{everlit.quest.auto1_artisan_blank.text0}"
+				""
+				"{everlit.quest.auto1_artisan_blank.text2}"
+			]
+			id: "0153E798E5C53624"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 64L
+					id: "617D8E5B639264B5"
+					item: "everlit:kindling_blank_artisan_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_artisan_blank.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0153E798E5C53624"]
+			description: [
+				"{everlit.quest.auto1_artisan_64.text0}"
+				""
+				"{everlit.quest.auto1_artisan_64.text2}"
+			]
+			id: "0FD4F49C1DAB0626"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 64L
+					id: "6F9A4C1A30D54CCB"
+					item: "everlit:kindling_artisan_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_artisan_64.title}"
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0FD4F49C1DAB0626"]
+			description: [
+				"{everlit.quest.auto1_artisan_256.text0}"
+				""
+				"{everlit.quest.auto1_artisan_256.text2}"
+			]
+			id: "61F38DF0BDEDB3CD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 256L
+					id: "0FBE1A1D1450D8C9"
+					item: "everlit:kindling_artisan_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_artisan_256.title}"
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61F38DF0BDEDB3CD"]
+			description: [
+				"{everlit.quest.auto1_artisan_1024.text0}"
+				""
+				"{everlit.quest.auto1_artisan_1024.text2}"
+			]
+			id: "3238581C33082677"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 1024L
+					id: "614FEA4C0891D902"
+					item: "everlit:kindling_artisan_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_artisan_1024.title}"
+			x: 6.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"690EA5794BE77E80"
+				"1656475D23019BE4"
+			]
+			description: [
+				"{everlit.quest.auto1_nexus_blank.text0}"
+				""
+				"{everlit.quest.auto1_nexus_blank.text2}"
+			]
+			id: "0B8586B8DBD21DD6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 64L
+					id: "6143BFBDB18FE1B2"
+					item: "everlit:kindling_blank_nexus_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_nexus_blank.title}"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["0B8586B8DBD21DD6"]
+			description: [
+				"{everlit.quest.auto1_nexus_64.text0}"
+				""
+				"{everlit.quest.auto1_nexus_64.text2}"
+			]
+			id: "5A5E99402CD0E5D4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 64L
+					id: "5EE78957C93520B5"
+					item: "everlit:kindling_nexus_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_nexus_64.title}"
+			x: 3.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["5A5E99402CD0E5D4"]
+			description: [
+				"{everlit.quest.auto1_nexus_256.text0}"
+				""
+				"{everlit.quest.auto1_nexus_256.text2}"
+			]
+			id: "16EC946868078A46"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 256L
+					id: "5AE56EAF4D4FF4E1"
+					item: "everlit:kindling_nexus_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_nexus_256.title}"
+			x: 5.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["16EC946868078A46"]
+			description: [
+				"{everlit.quest.auto1_nexus_1024.text0}"
+				""
+				"{everlit.quest.auto1_nexus_1024.text2}"
+			]
+			id: "724726D7B324D77B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 1024L
+					id: "0E1D49D31DB11F89"
+					item: "everlit:kindling_nexus_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_nexus_1024.title}"
+			x: 6.5d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"690EA5794BE77E80"
+				"3B945C6277A70182"
+			]
+			description: [
+				"{everlit.quest.auto1_arcane_blank.text0}"
+				""
+				"{everlit.quest.auto1_arcane_blank.text2}"
+			]
+			id: "25AB448339DE002C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 64L
+					id: "08C39935A31F4D2E"
+					item: "everlit:kindling_blank_arcane_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_arcane_blank.title}"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["25AB448339DE002C"]
+			description: [
+				"{everlit.quest.auto1_arcane_64.text0}"
+				""
+				"{everlit.quest.auto1_arcane_64.text2}"
+			]
+			id: "1E10F804D8FD87CF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 64L
+					id: "3EF1EB98CC5B64FA"
+					item: "everlit:kindling_arcane_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_arcane_64.title}"
+			x: 3.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["1E10F804D8FD87CF"]
+			description: [
+				"{everlit.quest.auto1_arcane_256.text0}"
+				""
+				"{everlit.quest.auto1_arcane_256.text2}"
+			]
+			id: "53C110E2967E2DE7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 256L
+					id: "5BF75A8D3DE304A5"
+					item: "everlit:kindling_arcane_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_arcane_256.title}"
+			x: 5.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["53C110E2967E2DE7"]
+			description: [
+				"{everlit.quest.auto1_arcane_1024.text0}"
+				""
+				"{everlit.quest.auto1_arcane_1024.text2}"
+			]
+			id: "59E750ED226B1EC5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 1024L
+					id: "52B49E5661EB0612"
+					item: "everlit:kindling_arcane_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_arcane_1024.title}"
+			x: 6.5d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"690EA5794BE77E80"
+				"2BF7C21C8F620F86"
+			]
+			description: [
+				"{everlit.quest.auto1_expedition_blank.text0}"
+				""
+				"{everlit.quest.auto1_expedition_blank.text2}"
+			]
+			id: "2BBB3376C4227214"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 64L
+					id: "34390C527D0D9133"
+					item: "everlit:kindling_blank_expedition_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_expedition_blank.title}"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["2BBB3376C4227214"]
+			description: [
+				"{everlit.quest.auto1_expedition_64.text0}"
+				""
+				"{everlit.quest.auto1_expedition_64.text2}"
+			]
+			id: "18664BC67B0E3037"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 64L
+					id: "2D7075EA3FF8D292"
+					item: "everlit:kindling_expedition_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_expedition_64.title}"
+			x: 3.5d
+			y: 4.5d
+		}
+		{
+			dependencies: ["18664BC67B0E3037"]
+			description: [
+				"{everlit.quest.auto1_expedition_256.text0}"
+				""
+				"{everlit.quest.auto1_expedition_256.text2}"
+			]
+			id: "2E0FD75469778BE2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 256L
+					id: "2558D33398690880"
+					item: "everlit:kindling_expedition_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_expedition_256.title}"
+			x: 5.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["2E0FD75469778BE2"]
+			description: [
+				"{everlit.quest.auto1_expedition_1024.text0}"
+				""
+				"{everlit.quest.auto1_expedition_1024.text2}"
+			]
+			id: "777ADBA47F6F744B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 1024L
+					id: "44FEDBF7E59DF1EF"
+					item: "everlit:kindling_expedition_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_expedition_1024.title}"
+			x: 6.5d
+			y: 4.5d
+		}
+		{
+			dependencies: [
+				"690EA5794BE77E80"
+				"20D4680DFA7BA7F5"
+			]
+			description: [
+				"{everlit.quest.auto1_harvest_blank.text0}"
+				""
+				"{everlit.quest.auto1_harvest_blank.text2}"
+			]
+			id: "7ACF8A0B61C1ABE1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 64L
+					id: "2C0F8E0B8BB71300"
+					item: "everlit:kindling_blank_harvest_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_harvest_blank.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7ACF8A0B61C1ABE1"]
+			description: [
+				"{everlit.quest.auto1_harvest_64.text0}"
+				""
+				"{everlit.quest.auto1_harvest_64.text2}"
+			]
+			id: "7FEC9998AB74B87D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 64L
+					id: "17880F7407B57F56"
+					item: "everlit:kindling_harvest_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_harvest_64.title}"
+			x: 3.5d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7FEC9998AB74B87D"]
+			description: [
+				"{everlit.quest.auto1_harvest_256.text0}"
+				""
+				"{everlit.quest.auto1_harvest_256.text2}"
+			]
+			id: "48D9D280E32AC4BD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 256L
+					id: "64DBEA0EE7C61D25"
+					item: "everlit:kindling_harvest_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_harvest_256.title}"
+			x: 5.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["48D9D280E32AC4BD"]
+			description: [
+				"{everlit.quest.auto1_harvest_1024.text0}"
+				""
+				"{everlit.quest.auto1_harvest_1024.text2}"
+			]
+			id: "316B22EB3911AB1C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 1024L
+					id: "0AB9859E9CB7A735"
+					item: "everlit:kindling_harvest_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_harvest_1024.title}"
+			x: 6.5d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"690EA5794BE77E80"
+				"657666AF7F38708F"
+			]
+			description: [
+				"{everlit.quest.auto1_builder_blank.text0}"
+				""
+				"{everlit.quest.auto1_builder_blank.text2}"
+			]
+			id: "6895F26015DEA429"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 64L
+					id: "334B4A279D21CB76"
+					item: "everlit:kindling_blank_builder_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_builder_blank.title}"
+			x: 2.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["6895F26015DEA429"]
+			description: [
+				"{everlit.quest.auto1_builder_64.text0}"
+				""
+				"{everlit.quest.auto1_builder_64.text2}"
+			]
+			id: "6398CFB556EF5CCC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 64L
+					id: "430FD40E6DECEBA5"
+					item: "everlit:kindling_builder_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_builder_64.title}"
+			x: 3.5d
+			y: 7.5d
+		}
+		{
+			dependencies: ["6398CFB556EF5CCC"]
+			description: [
+				"{everlit.quest.auto1_builder_256.text0}"
+				""
+				"{everlit.quest.auto1_builder_256.text2}"
+			]
+			id: "7C93333F02732608"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 256L
+					id: "0B75FD7ED73711BE"
+					item: "everlit:kindling_builder_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_builder_256.title}"
+			x: 5.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["7C93333F02732608"]
+			description: [
+				"{everlit.quest.auto1_builder_1024.text0}"
+				""
+				"{everlit.quest.auto1_builder_1024.text2}"
+			]
+			id: "708F3EE5CD53ACE8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 1024L
+					id: "255AF9382882395F"
+					item: "everlit:kindling_builder_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.auto1_builder_1024.title}"
+			x: 6.5d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"0FD4F49C1DAB0626"
+				"5A5E99402CD0E5D4"
+				"1E10F804D8FD87CF"
+				"18664BC67B0E3037"
+				"7FEC9998AB74B87D"
+				"6398CFB556EF5CCC"
+			]
+			description: ["{everlit.quest.auto1_all64.text0}"]
+			icon: "everlit:kindling_harvest_t1"
+			id: "5DDA8DCF5DA8B83E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3E33CBF7BD8581B9"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.auto1_all64.title}"
+			x: 5.0d
+			y: 9.5d
+		}
+		{
+			dependencies: [
+				"3238581C33082677"
+				"724726D7B324D77B"
+				"59E750ED226B1EC5"
+				"777ADBA47F6F744B"
+				"316B22EB3911AB1C"
+				"708F3EE5CD53ACE8"
+			]
+			description: ["{everlit.quest.auto1_all1024.text0}"]
+			icon: "everlit:kindling_builder_t1"
+			id: "3E32A72F2E31A9E1"
+			optional: true
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "747FC1EF02FDCB0F"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.auto1_all1024.title}"
+			x: 8.0d
+			y: 3.75d
+		}
+	]
+	subtitle: ["{everlit.chapter.auto1.sub0}"]
+	title: "{everlit.chapter.auto1.title}"
+}
