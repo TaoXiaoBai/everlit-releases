@@ -911,16 +911,15 @@
 			y: 14.0d
 		}
 		{
-			dependencies: [
-				"27386332CA577DD4"
-				"6B08441E2D9AB83D"
-			]
+			dependencies: ["6B08441E2D9AB83D"]
 			description: [
 				"{everlit.quest.expedition5_intro.text0}"
 				"{everlit.quest.expedition5_intro.text1}"
 			]
+			hide_until_deps_complete: true
 			icon: "minecraft:shulker_shell"
 			id: "46B1A5CFCE1CB1FC"
+			progression_mode: "linear"
 			tasks: [
 				{
 					id: "74C7750D835F3673"

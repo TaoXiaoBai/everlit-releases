@@ -24,8 +24,10 @@
 				""
 				"{everlit.quest.ch5_start.text11}"
 			]
+			hide_until_deps_complete: true
 			icon: "minecraft:end_portal_frame"
 			id: "6B08441E2D9AB83D"
+			progression_mode: "linear"
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [

@@ -13,6 +13,8 @@ from unittest.mock import patch
 import cf_export
 import ci_inputs
 import inspect_export
+import everlit_check
+import everlit_gen
 import everlit_quests
 import reach
 import verify_boot
@@ -206,6 +208,93 @@ class PhaseOne(unittest.TestCase):
         recipe["type"] = "minecraft:crafting_shaped"
         recipe["json"] = {"result": {"item": "minecraft:clock"}}
         self.assertFalse(verify_boot.check_fact(fact, trace)[0])
+
+    def test_shop_excludes_progression_materials(self):
+        root = ci_inputs.ROOT
+        sheet = everlit_quests.load(root)
+        recipes = json.loads((root / "design/sheets/recipes.json").read_text(encoding="utf-8"))
+        materials = {item for recipe in recipes for item in everlit_check._recipe_refs(recipe)}
+        stock = {}
+        for chapter, quest in everlit_quests.all_quests(sheet):
+            if chapter["group"] in ("main", "guild"):
+                for task in quest["tasks"]:
+                    materials.update(task[k] for k in ("have", "submit") if k in task)
+            if chapter["key"] == "shop" and quest.get("rewards"):
+                for reward in quest["rewards"]:
+                    stock[reward["item"]] = quest["key"]
+        self.assertFalse(materials.intersection(stock), sorted(materials.intersection(stock)))
+        # The two legacy keys identify slots in existing saves.
+        self.assertEqual("shop_ender_pearl", stock["minecraft:glow_item_frame"])
+        self.assertEqual("shop_shulker_shell", stock["minecraft:spore_blossom"])
+
+    def test_commissions_and_full_stores(self):
+        sheet = everlit_quests.load(ci_inputs.ROOT)
+        quests = {q["key"]: q for _, q in everlit_quests.all_quests(sheet)}
+        for guild in reach.GUILDS:
+            for tier in range(1, 8):
+                order = quests[f"board_{guild}_t{tier}"]
+                self.assertTrue(order["repeatable"])
+                self.assertEqual([{"submit": f"everlit:kindling_{guild}_t{tier}", "count": 8}], order["tasks"])
+                self.assertEqual([{"item": "everlit:guild_coin", "count": 2 ** tier}], order["rewards"])
+            stock = quests[f"challenge_stock_{guild}"]
+            self.assertTrue(stock["optional"])
+            self.assertEqual([{"have": f"everlit:kindling_{guild}_t5", "count": 1024}], stock["tasks"])
+        summary = quests["challenge_all_stock"]
+        self.assertCountEqual([f"challenge_stock_{g}" for g in reach.GUILDS], summary["deps"])
+        self.assertNotIn("min_deps", summary)
+        self.assertEqual("linear", everlit_quests._quest(summary)["progression_mode"])
+        marks = [q["have"] for q in quests["challenge_marks"]["tasks"]]
+        self.assertCountEqual([x["id"] for x in everlit_gen.read_csv(
+            ci_inputs.ROOT / "design/sheets/items.csv") if x["id"].startswith("mark_")],
+            [m.removeprefix("everlit:") for m in marks])
+
+    def test_fifth_chapter_entries(self):
+        sheet = everlit_quests.load(ci_inputs.ROOT)
+        quests = {q["key"]: q for _, q in everlit_quests.all_quests(sheet)}
+        gates = {"ch5_start": "ch4_done"}
+        gates.update({g + "5_intro": "ch5_start" for g in ("artisan", "nexus", "arcane", "expedition")})
+        for key, dep in gates.items():
+            quest = everlit_quests._quest(quests[key])
+            self.assertEqual([everlit_quests.object_id("quest", dep)], quest["dependencies"])
+            self.assertTrue(quest["hide_until_deps_complete"])
+            self.assertEqual("linear", quest["progression_mode"])
+        for n in (5, 6):
+            for boss in quests[f"expedition{n}_license"]["deps"]:
+                self.assertFalse(quests[boss].get("optional"), boss)
+
+    def test_cassiterite_counts(self):
+        sheet = everlit_quests.load(ci_inputs.ROOT)
+        item = "gtceu:crushed_cassiterite_ore"
+        facts = {f["type"]: f for f in sheet["facts"] if f["output"] == item}
+        for kind, count in (("gtceu:forge_hammer", 2), ("gtceu:macerator", 4)):
+            fact = facts[kind]
+            raw = {"content": {"count": 1, "ingredient": {"tag": "forge:raw_materials/cassiterite"}}}
+            crushed = {"content": {"count": count, "ingredient": {"item": item}}}
+            recipe = {"inputs": {"item": [raw]}, "outputs": {"item": [crushed]}}
+            trace = {item: [{"type": kind, "id": "test", "json": recipe}]}
+            self.assertTrue(verify_boot.check_fact(fact, trace)[0])
+            raw["content"]["count"] = 2
+            self.assertFalse(verify_boot.check_fact(fact, trace)[0])
+            raw["content"]["count"] = 1
+            crushed["chance"] = 1400
+            self.assertFalse(verify_boot.check_fact(fact, trace)[0])
+            crushed.pop("chance")
+            crushed["content"]["count"] = 1
+            self.assertFalse(verify_boot.check_fact(fact, trace)[0])
+
+    def test_bilingual_prompts_and_guide_labels(self):
+        root = ci_inputs.ROOT
+        lang = json.loads((root / "design/sheets/lang_extra.json").read_text(encoding="utf-8"))
+        zh, en = lang["zh_cn"], lang["en_us"]
+        for key in ("everlit.welcome", "everlit.beacon.status", "everlit.beacon.mismatch",
+                    "everlit.beacon.wrong", "everlit.beacon.lit", "everlit.beacon.unlit"):
+            self.assertNotEqual(zh[key], en[key])
+            self.assertEqual(zh[key].count("%s"), en[key].count("%s"))
+        sheet = everlit_quests.load(root)
+        quests = {q["key"]: q for _, q in everlit_quests.all_quests(sheet)}
+        for key in ("guide_tc_station", "guide_tc_gold", "guide_ars_book",
+                    "guide_ars_starby", "guide_ars_magebloom"):
+            self.assertIn(quests[key]["title"], quests[key]["tasks"][0]["name"])
 
     def test_story_contract(self):
         sheet = everlit_quests.load(ci_inputs.ROOT)

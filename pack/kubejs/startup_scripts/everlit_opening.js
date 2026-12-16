@@ -37,7 +37,7 @@ function everlitInstallOpening() {
       }
       if (!mc.player.isAlive() || mc.player.hurtTime > 0) return end()
       if (!state.frames) {
-        state.english = String(mc.getLanguageManager().getSelected()).indexOf('zh_') != 0
+        state.english = String(mc.getLanguageManager().getSelected()) != 'zh_cn'
         if (!mc.getResourceManager().getResource(atlas).isPresent()) throw Error('wake.png')
       } else {
         state.elapsed += Math.max(0, now - state.last)

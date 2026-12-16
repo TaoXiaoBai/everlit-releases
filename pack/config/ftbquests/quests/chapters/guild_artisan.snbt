@@ -884,16 +884,15 @@
 			y: 12.0d
 		}
 		{
-			dependencies: [
-				"3965174002F2E6FA"
-				"6B08441E2D9AB83D"
-			]
+			dependencies: ["6B08441E2D9AB83D"]
 			description: [
 				"{everlit.quest.artisan5_intro.text0}"
 				"{everlit.quest.artisan5_intro.text1}"
 			]
+			hide_until_deps_complete: true
 			icon: "pneumaticcraft:printed_circuit_board"
 			id: "72F0DD38638AB067"
+			progression_mode: "linear"
 			tasks: [
 				{
 					id: "184BA4ED4631ADA4"

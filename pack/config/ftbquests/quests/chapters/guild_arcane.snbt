@@ -893,16 +893,15 @@
 			y: 14.0d
 		}
 		{
-			dependencies: [
-				"10BAE5CC7070B2B3"
-				"6B08441E2D9AB83D"
-			]
+			dependencies: ["6B08441E2D9AB83D"]
 			description: [
 				"{everlit.quest.arcane5_intro.text0}"
 				"{everlit.quest.arcane5_intro.text1}"
 			]
+			hide_until_deps_complete: true
 			icon: "botania:terrasteel_ingot"
 			id: "0777D2BCAF5599D2"
+			progression_mode: "linear"
 			tasks: [
 				{
 					id: "5A28787E9383B5C0"

@@ -8,6 +8,7 @@
   groups    [{key, title}]
   chapters  [{key, file, title, icon, group, subtitle[], quests[]}]
   quest     {key, title, pos[x, y], deps[], min_deps, text[], tasks[], rewards[], icon, optional, repeatable, shape, size}
+            hide_until_deps_complete：前置完成前隐藏并禁止勾选该任务，不改变其他任务的自由顺序。
             min_deps：前置里完成任意这么多个就能开始（不写就是全部）。带它的任务、所有“点灯”（*_light）任务、各章收尾、行会交差、渡口工程、只有打勾条件又发东西的任务、商店（shop_*）任务按 linear 模式生成，前置才拦得住；其余任务前置不拦
   task      {check: true}                         读完手动勾选
             {have: 物品或#标签, count, name}       背包里有就算，不拿走
@@ -15,7 +16,7 @@
             {advancement: 进度编号, name}          达成进度后自动完成
   reward    {item, count} | {xp_levels} | {stage, name}
   facts     任务文字里写到的模组做法，启动测试会拿游戏里的真实配方来核对：
-            {claim, type 配方类型, output 产物, input_any 原料里要出现的物品或标签（任一）, max_eut, quests[]}
+            {claim, type 配方类型, output 产物, input_any 原料里要出现的物品或标签（任一）, max_eut, quests[]}。GT 单原料配方可用 input_count 和 output_count 核对数量。
   trace_only 只要求持有、文字没写做法的物品：启动测试只确认游戏里有配方能做出它
   drops     任务文字里写到的“谁掉什么”，启动测试会拿游戏里那个生物的掉落表来核对：
             {claim, entity 生物编号 或 block 方块编号, item 掉落的物品, quests[]}
@@ -191,6 +192,9 @@ def _quest(quest: dict) -> dict:
         out["description"] = [_t(f"everlit.quest.{key}.text{i}", line) for i, line in enumerate(quest["text"])]
     if quest.get("deps"):
         out["dependencies"] = [object_id("quest", d) for d in quest["deps"]]
+    if quest.get("hide_until_deps_complete"):
+        out["hide_until_deps_complete"] = True
+        out["progression_mode"] = "linear"
     if quest.get("min_deps"):
         # 前置里完成任意这么多个就行（六选三的点灯）。
         # 整本书是 flexible 模式：这种模式下前置根本不拦任务（TeamData.canStartTasks 直接放行，
@@ -389,6 +393,8 @@ def validate(sheet: dict, known_items: set, have_snapshot: bool, own_tags: set, 
             spots[key] = pos
             if not quest.get("icon") and not any(("have" in t or "submit" in t) for t in quest.get("tasks", [])):
                 out.append(("FAIL", "Q-02", f"任务 {key} 没有物品条件，需要自己指定 icon"))
+            if quest.get("hide_until_deps_complete") and not quest.get("deps"):
+                out.append(("FAIL", "Q-02", f"任务 {key} 要求隐藏至前置完成，却没有前置"))
             if quest.get("min_deps") is not None:
                 if not isinstance(quest["min_deps"], int) or not 1 <= quest["min_deps"] < len(quest.get("deps", [])):
                     out.append(("FAIL", "Q-02", f"任务 {key} 的 min_deps 要是 1 到前置数减一之间的整数"))
@@ -438,6 +444,10 @@ def validate(sheet: dict, known_items: set, have_snapshot: bool, own_tags: set, 
         for field in ("claim", "type", "output", "quests"):
             if not fact.get(field):
                 out.append(("FAIL", "Q-06", f"facts 第 {n} 条缺 {field}"))
+        if "input_count" in fact or "output_count" in fact:
+            if (not fact.get("input_any") or not fact.get("type", "").startswith("gtceu:")
+                    or any(type(fact.get(k)) is not int or fact[k] < 1 for k in ("input_count", "output_count"))):
+                out.append(("FAIL", "Q-06", f"facts 第 {n} 条需要 GT 配方、原料及正整数输入和输出数量"))
         for key in fact.get("quests", []):
             if key not in quests:
                 out.append(("FAIL", "Q-06", f"facts 第 {n} 条指向的任务 {key} 不存在"))
