@@ -140,6 +140,7 @@ function everlitCiHold(mc) {
   if ((enough && emi !== false && tested) || timedOut) {
     EVERLIT_CI_HOLD_RELEASED = true
     everlitCiProbeQuestText()
+    try { everlitCiFieldNames() } catch (error) { console.info('[everlit-ci] field-name: ' + error) }
     try {
       var samples = [['pneumaticcraft:pressure_tube', '气压管道'], ['bloodmagic:altar', '血之祭坛'],
                      ['thermal:machine_smelter', '感应炉'], ['bloodmagic:blankslate', '空白石板'],
@@ -170,3 +171,31 @@ ForgeEvents.onEvent('net.minecraftforge.event.TickEvent$ClientTickEvent', functi
   everlitCiPressConfirm(mc)
   everlitCiHold(mc)
 })
+
+// 静态语言表查不到的第一阶段物品。用真实显示名区分动态名称和漏译。
+function everlitCiFieldNames() {
+  var ids = [
+    'ars_nouveau:glyph_projectile',
+    'chipped:carpenters_table',
+    'chipped:mason_table',
+    'gtceu:bronze_dust',
+    'gtceu:bronze_ingot',
+    'gtceu:bronze_plate',
+    'gtceu:bronze_wrench',
+    'gtceu:coke_gem',
+    'gtceu:crushed_cassiterite_ore',
+    'gtceu:flint_mortar',
+    'gtceu:iron_file',
+    'gtceu:iron_hammer',
+    'gtceu:iron_plate',
+    'gtceu:raw_cassiterite',
+    'gtceu:raw_chalcopyrite',
+    'gtceu:red_alloy_ingot',
+    'naturalist:bug_net',
+    'storagedrawers:oak_full_drawers_1'
+  ]
+  for (var i = 0; i < ids.length; i++) {
+    var stack = Item.of(ids[i])
+    console.info('[everlit-ci] field-name: ' + ids[i] + ' | ' + stack.getDescriptionId() + ' | ' + stack.getHoverName().getString())
+  }
+}

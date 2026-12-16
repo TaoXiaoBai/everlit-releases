@@ -44,12 +44,27 @@ def main(mods_dir: Path, out_path: Path) -> int:
     entities = {row["entity"] for row in everlit_gen.read_csv(ROOT / "design" / "sheets" / "loot.csv")}
     lang = {}
     english = {}
+    # 记录矿物注入项及手册链接标识符，供跨版本复查，不复制书页、资源或模组文件。
+    import re
+    features, links, entries = {}, {}, []
     def read_jar(zf, label, depth=0):
         for name in zf.namelist():
+            if name.startswith("data/") and "/forge/biome_modifier/" in name and name.endswith(".json"):
+                data = zf.read(name).decode(errors="replace")
+                if re.search("ore|tin|lead|silver|nickel|zinc|copper", name + data):
+                    features[name] = re.findall(r'"([a-z_]+:[a-z_/0-9.-]+)"', data)
+            if name.startswith("data/occultism/") and "modonomicon" in name and name.endswith(".json"):
+                entries.append(name)
             if name.startswith("assets/") and name.endswith(("/lang/zh_cn.json", "/lang/en_us.json")):
                 try:
                     target = lang if name.endswith("zh_cn.json") else english
-                    target.update(json.loads(zf.read(name).decode("utf-8", errors="replace"), strict=False))
+                    strings = json.loads(zf.read(name).decode("utf-8", errors="replace"), strict=False)
+                    target.update(strings)
+                    if name.startswith("assets/occultism/"):
+                        for key, value in strings.items():
+                            ids = re.findall(r'[a-z_]+/[a-z_0-9]+', str(value))
+                            if ids:
+                                links[name + ":" + key] = ids
                 except Exception as exc:  # noqa: BLE001
                     print(f"读不了 {label}:{name}: {exc}")
             elif name.startswith("META-INF/jarjar/") and name.endswith(".jar") and depth < 2:
@@ -66,6 +81,8 @@ def main(mods_dir: Path, out_path: Path) -> int:
                 read_jar(zf, jar.name)
         except zipfile.BadZipFile:
             print(f"不是压缩包：{jar.name}")
+    out_path.with_name('field_data.json').write_text(json.dumps(
+        dict(features=features, links=links, entries=entries), sort_keys=True), encoding='utf-8')
     # KubeJS 的资源在客户端覆盖模组默认名称。和实际分发的语言文件一起核对。
     for translation in sorted((ROOT / "pack/kubejs/assets").glob("*/lang/zh_cn.json")):
         lang.update(json.loads(translation.read_text(encoding="utf-8")))

@@ -108,9 +108,33 @@ function everlitSelftestQuests(server) {
 
 // ---------- 首领的住处找不找得到 ----------
 
-// 第一章必须打两个首领。它们住在固定的结构里，这里用和 /locate 指令相同的办法从出生点找一次。
+// 第一章只有远征会需要打两个首领。它们住在固定的结构里，这里用和 /locate 指令相同的办法从出生点找一次。
 // 找不到就说明玩家在这个世界里很难完成这一章，要回头改设计。
+// 只在 CI 已加载的出生区块取样。按原始注册名计数，不能从统一后的掉落倒推矿脉。
+function everlitSurveyOres(server) {
+  var level = server.getLevel('minecraft:overworld')
+  var spawn = level.getSharedSpawnPos()
+  var blocks = {}
+  var columns = 0
+  var p = Java.loadClass('net.minecraft.core.BlockPos')
+  for (var dx = -96; dx <= 96; dx += 6) {
+    for (var dz = -96; dz <= 96; dz += 6) {
+      var x = spawn.getX() + dx
+      var z = spawn.getZ() + dz
+      if (!level.hasChunkAt(new p(x, 64, z))) continue
+      columns++
+      for (var y = -60; y <= 96; y += 2) {
+        var id = String(level.getBlock(x, y, z).id)
+        if (id.indexOf('_ore') >= 0 || id.indexOf(':ore_') >= 0) blocks[id] = (blocks[id] || 0) + 1
+      }
+    }
+  }
+  JsonIO.write(EVERLIT_SELFTEST_OUT + 'ore_survey.json', {columns: columns, blocks: blocks, samples: columns * 79})
+  everlitSelftestRecord('出生区矿物取样', columns > 0 && Object.keys(blocks).length > 0, columns + ' 列，矿物方块 ' + Object.keys(blocks).length + ' 种')
+}
+
 function everlitSelftestLocate(server) {
+  everlitSelftestGroup('出生区矿物', function () { everlitSurveyOres(server) })
   var Registries = Java.loadClass('net.minecraft.core.registries.Registries')
   var ResourceKey = Java.loadClass('net.minecraft.resources.ResourceKey')
   var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
