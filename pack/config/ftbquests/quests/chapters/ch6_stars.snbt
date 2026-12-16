@@ -25,8 +25,10 @@
 				"{everlit.quest.ch6_start.text11}"
 				"{everlit.quest.ch6_start.text12}"
 			]
+			hide_until_deps_complete: true
 			icon: "ad_astra:tier_1_rocket"
 			id: "56E8A87199AC149A"
+			progression_mode: "linear"
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -1201,7 +1203,10 @@
 			y: 14.0d
 		}
 		{
-			dependencies: ["72375B21EE22D71B"]
+			dependencies: [
+				"72375B21EE22D71B"
+				"37A3746BBF0CC918"
+			]
 			description: ["{everlit.quest.ch6_dock_0.text0}"]
 			hide_until_deps_complete: true
 			id: "6CD1A521CE87F21D"
@@ -1355,7 +1360,10 @@
 		}
 		{
 			dependencies: ["6F38600C11D93335"]
-			description: ["{everlit.quest.ch6_dock_8.text0}"]
+			description: [
+				"{everlit.quest.ch6_dock_8.text0}"
+				"{everlit.quest.ch6_dock_8.text1}"
+			]
 			hide_until_deps_complete: true
 			id: "4CB71851FE66DA55"
 			progression_mode: "linear"

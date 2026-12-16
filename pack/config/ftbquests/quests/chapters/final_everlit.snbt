@@ -20,8 +20,10 @@
 				""
 				"{everlit.quest.final_start.text7}"
 			]
+			hide_until_deps_complete: true
 			icon: "everlit:everlit_lamp"
 			id: "0DDD2178F20523B1"
+			progression_mode: "linear"
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -199,6 +201,7 @@
 				"{everlit.quest.final_ignite.text0}"
 				""
 				"{everlit.quest.final_ignite.text2}"
+				"{everlit.quest.final_ignite.text3}"
 			]
 			icon: "everlit:wick_l7"
 			id: "1E7B12853AA5F913"
@@ -225,13 +228,18 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["1E7B12853AA5F913"]
+			dependencies: [
+				"1E7B12853AA5F913"
+				"6D9D82A1599503D8"
+			]
 			description: [
 				"{everlit.quest.final_tribute_artisan.text0}"
 				""
 				"{everlit.quest.final_tribute_artisan.text2}"
 			]
+			hide_until_deps_complete: true
 			id: "0E07B739A53A5CE8"
+			progression_mode: "linear"
 			tasks: [
 				{
 					consume_items: true
@@ -246,13 +254,18 @@
 			y: -3.75d
 		}
 		{
-			dependencies: ["1E7B12853AA5F913"]
+			dependencies: [
+				"1E7B12853AA5F913"
+				"6D9D82A1599503D8"
+			]
 			description: [
 				"{everlit.quest.final_tribute_nexus.text0}"
 				""
 				"{everlit.quest.final_tribute_nexus.text2}"
 			]
+			hide_until_deps_complete: true
 			id: "5A1125A32272FD73"
+			progression_mode: "linear"
 			tasks: [
 				{
 					consume_items: true
@@ -267,13 +280,18 @@
 			y: -2.25d
 		}
 		{
-			dependencies: ["1E7B12853AA5F913"]
+			dependencies: [
+				"1E7B12853AA5F913"
+				"6D9D82A1599503D8"
+			]
 			description: [
 				"{everlit.quest.final_tribute_arcane.text0}"
 				""
 				"{everlit.quest.final_tribute_arcane.text2}"
 			]
+			hide_until_deps_complete: true
 			id: "00C6815B4EF33BAD"
+			progression_mode: "linear"
 			tasks: [
 				{
 					consume_items: true
@@ -288,13 +306,18 @@
 			y: -0.75d
 		}
 		{
-			dependencies: ["1E7B12853AA5F913"]
+			dependencies: [
+				"1E7B12853AA5F913"
+				"6D9D82A1599503D8"
+			]
 			description: [
 				"{everlit.quest.final_tribute_expedition.text0}"
 				""
 				"{everlit.quest.final_tribute_expedition.text2}"
 			]
+			hide_until_deps_complete: true
 			id: "3A142862A984108D"
+			progression_mode: "linear"
 			tasks: [
 				{
 					consume_items: true
@@ -309,13 +332,18 @@
 			y: 0.75d
 		}
 		{
-			dependencies: ["1E7B12853AA5F913"]
+			dependencies: [
+				"1E7B12853AA5F913"
+				"6D9D82A1599503D8"
+			]
 			description: [
 				"{everlit.quest.final_tribute_harvest.text0}"
 				""
 				"{everlit.quest.final_tribute_harvest.text2}"
 			]
+			hide_until_deps_complete: true
 			id: "4698D19433F09CA9"
+			progression_mode: "linear"
 			tasks: [
 				{
 					consume_items: true
@@ -330,13 +358,18 @@
 			y: 2.25d
 		}
 		{
-			dependencies: ["1E7B12853AA5F913"]
+			dependencies: [
+				"1E7B12853AA5F913"
+				"6D9D82A1599503D8"
+			]
 			description: [
 				"{everlit.quest.final_tribute_builder.text0}"
 				""
 				"{everlit.quest.final_tribute_builder.text2}"
 			]
+			hide_until_deps_complete: true
 			id: "7F11B40482AC1EC3"
+			progression_mode: "linear"
 			tasks: [
 				{
 					consume_items: true

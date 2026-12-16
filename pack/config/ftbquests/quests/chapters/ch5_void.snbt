@@ -1432,7 +1432,10 @@
 			y: 14.0d
 		}
 		{
-			dependencies: ["2DCF6C617803EC83"]
+			dependencies: [
+				"2DCF6C617803EC83"
+				"735224A267C7B83F"
+			]
 			description: ["{everlit.quest.ch5_dock_0.text0}"]
 			hide_until_deps_complete: true
 			id: "494E1DFA9F5F2BD7"

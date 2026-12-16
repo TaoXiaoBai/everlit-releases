@@ -28,7 +28,7 @@ hash = "20db40b5fe1abf7cb3465a569c8a4e1459e41e18617afb18db8e4d1efbce0ed9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/affairs_challenge.snbt"
-hash = "1855cebf861a4d3c05c80a65aabee7fb3e8ec0f803f5f15de5734e48efaa5a53"
+hash = "061fb2a2b2e62ad900614c62fe4731c08b573ed6e9e9995a2ab2a64d4944a854"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/affairs_shop.snbt"
@@ -72,11 +72,11 @@ hash = "fafff49fe3932458d9bde7f9c8e32d9ede47ef4dec1a388df23def1fedac2dbf"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch5_void.snbt"
-hash = "e7a581ecf5e51640406ce48e187e63f860c8e494800c9f3e3334c501e3c3bad9"
+hash = "cdaad079036422a46bd8d77972037503c7cf2c7ec71169a756b3d16337cddceb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch6_stars.snbt"
-hash = "a9b429d3de22bb9f608d1fea0ada9994e0e8c003b4c3d5d66abe69df3a16b941"
+hash = "3252ee3501f99527b3e0d769378f53eb4336d318fbc03c8e8e72e6720f3e4b5a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/crew.snbt"
@@ -120,7 +120,7 @@ hash = "0a78688ca952cc609aac7774c5ec11e33ea48598da96402ee4100b085b40d899"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/final_everlit.snbt"
-hash = "3a10b170ee359864df1acec67dc705658f58302fe53cd699f3a02b486948695f"
+hash = "0d81c1aebbde8f00ce20d3d2feabfe1e0422659631550acff17b33bb9f5fce5f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/frameyard.snbt"
@@ -364,11 +364,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "6cfd6fa0a26f215ec450e404a2f596ac08538552007789e1dbde4d68c8d124c5"
+hash = "fc7f858625d5d9a7a651032cb1781df5b76d41a881fe9a178f3c768ceaf78d2a"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "bb3935db059fb9fca337ac6ca8f32d54b1b0f0386187bb2144a849be2b409313"
+hash = "5c72008cc2ff3597f942495833e43b4c02f818ee87ba97ef32f9704c2edb4a2d"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -1187,6 +1187,34 @@ file = "kubejs/data/everlit/advancements/dispatch/nexus.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/exhibit/arcane.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/exhibit/artisan.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/exhibit/builder.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/exhibit/expedition.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/exhibit/harvest.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/exhibit/nexus.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/exhibit/observatory.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/advancements/freight/ch5_freight_1_land.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
@@ -1456,7 +1484,7 @@ hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_beacon.js"
-hash = "e08fcba3daaea8b950fe5a4e4ec35a8318e11e0d2787d0a4589314110ade1f12"
+hash = "a9d77d657b1d3c47a54f681739c93a57d73cb23a7e97e9ecaeb79264319076f4"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_freight.js"
@@ -1469,6 +1497,10 @@ hash = "6929da799038bdf721e533c8c74e4c10e36b85d59f9861e81c0f91936312cbd0"
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_dispatch.js"
 hash = "76c270bf14bb219015e38fda8bb36d2a8715b1a23b25e97b64f0285c9880075a"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_generated_exhibit.js"
+hash = "3f4d9aad9eae9080dca767d726ab1ddf999ae33f7d4ad75348565d845a542bae"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_freight.js"
@@ -1508,11 +1540,15 @@ hash = "087298e3a7105de1e89696a34fd08e8f1f3270bb2eab8f25c5b3dd98f7add009"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_work.js"
-hash = "24ce8e53073171aea9b84bc5793afc0530da3b9f6d0aaa93fceedd830075af9e"
+hash = "33bc81f89e4f25879c01d225b9aef6647df492cd5d7348323089ae1a39843241"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_harbor.js"
 hash = "1fdf957d8dd65fd9c14e2224c83647c47dbc45df77feca6cf7dee1d76c6e541f"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_observatory.js"
+hash = "b382e1ba7bd60e7cfd68b76e80f6ad060a6a7086a0a711e2b89c162def5c8891"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_optional_data.js"

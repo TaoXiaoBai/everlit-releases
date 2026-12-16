@@ -175,7 +175,7 @@ def machine_runs(recipes):
 
 
 # 抽几个要被前置拦住的任务（打勾补发、殖民地许可证补发、商店、挑战总奖励），测前置真的拦得住
-EARLY_CHECK = ("ch5_dock_0", "ch5_dock_8", "ch5_done", "ch6_dock_0", "ch6_dock_8", "ch6_done", "ch0_done", "ch1_done", "ch1_tribute_artisan", "ch1_tribute_harvest", "ch1_tribute_builder", "ch1_shard_reissue", "builder2_permit_reissue", "shop_elytra", "challenge_all_bosses")
+EARLY_CHECK = ("ch6_start", "final_start", "final_tribute_artisan", "ch5_dock_0", "ch5_dock_8", "ch5_done", "ch6_dock_0", "ch6_dock_8", "ch6_done", "ch0_done", "ch1_done", "ch1_tribute_artisan", "ch1_tribute_harvest", "ch1_tribute_builder", "ch1_shard_reissue", "builder2_permit_reissue", "shop_elytra", "challenge_all_bosses")
 # 再抽两个故意不拦的（委托板、单项挑战），测它们前置没完成也能做
 FREE_CHECK = ("board_artisan_t1", "challenge_remnant")
 

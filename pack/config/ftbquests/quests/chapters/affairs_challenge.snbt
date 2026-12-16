@@ -1005,6 +1005,209 @@
 			x: 12.0d
 			y: 9.0d
 		}
+		{
+			dependencies: ["791EBB5133AC1FCD"]
+			description: ["{everlit.quest.challenge_work_artisan.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:gold_ingot"
+			id: "0CC1A261095B37AC"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "28E226F928D7604A"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:exhibit/artisan"
+					criterion: ""
+					id: "1392E31025BCD3D7"
+					title: "{everlit.quest.challenge_work_artisan.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.challenge_work_artisan.title}"
+			x: 2.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["0CFFBAB4C3FB8944"]
+			description: ["{everlit.quest.challenge_work_nexus.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:piston"
+			id: "605081BED5EC54C0"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "2AE8E36A384F70B5"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:exhibit/nexus"
+					criterion: ""
+					id: "7B6AA69B12ECFC54"
+					title: "{everlit.quest.challenge_work_nexus.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.challenge_work_nexus.title}"
+			x: 4.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["24C9F3758A6C3F35"]
+			description: ["{everlit.quest.challenge_work_arcane.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:spectral_arrow"
+			id: "06366A0A7B173A23"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "24DB5A26682AEC60"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:exhibit/arcane"
+					criterion: ""
+					id: "7C630EE8C60C10C4"
+					title: "{everlit.quest.challenge_work_arcane.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.challenge_work_arcane.title}"
+			x: 6.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["20A1C545ECB94104"]
+			description: ["{everlit.quest.challenge_work_expedition.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:fishing_rod"
+			id: "2686B4A7EE1C1DD8"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "1794B09D08CC02D4"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:exhibit/expedition"
+					criterion: ""
+					id: "4053F0851A116C8E"
+					title: "{everlit.quest.challenge_work_expedition.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.challenge_work_expedition.title}"
+			x: 8.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["59A9687D114A4598"]
+			description: ["{everlit.quest.challenge_work_harvest.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:pumpkin_pie"
+			id: "67515E46BCB137B1"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "1FBB9587D12F5362"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:exhibit/harvest"
+					criterion: ""
+					id: "25D29ACD815A9828"
+					title: "{everlit.quest.challenge_work_harvest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.challenge_work_harvest.title}"
+			x: 10.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["3AC1FA32983EFD0D"]
+			description: ["{everlit.quest.challenge_work_builder.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:polished_diorite"
+			id: "3923CECC9682DDB0"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "31CCD956F358088B"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:exhibit/builder"
+					criterion: ""
+					id: "12CDC914A2410F1D"
+					title: "{everlit.quest.challenge_work_builder.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.challenge_work_builder.title}"
+			x: 12.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["68A7DFFB58489366"]
+			description: ["{everlit.quest.challenge_work_observatory.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:dock_star"
+			id: "3ED43A4A49109D73"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "14B96F66EE557EC6"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:exhibit/observatory"
+					criterion: ""
+					id: "2B9EA6F2724C33F5"
+					title: "{everlit.quest.challenge_work_observatory.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.challenge_work_observatory.title}"
+			x: 2.0d
+			y: 13.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.challenge.sub0}"]
 	title: "{everlit.chapter.challenge.title}"

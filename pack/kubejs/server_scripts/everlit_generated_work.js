@@ -58,7 +58,8 @@ global.everlitTowerWork = [
     "amount": 4,
     "bonus": "minecraft:gold_nugget",
     "stage": "everlit_master_artisan_gold_ingot_",
-    "level": 6
+    "level": 6,
+    "exhibit": "artisan"
   },
   {
     "stamp": "minecraft:yellow_dye",
@@ -118,7 +119,8 @@ global.everlitTowerWork = [
     "amount": 1,
     "bonus": "minecraft:stone_button",
     "stage": "everlit_master_nexus_piston_",
-    "level": 6
+    "level": 6,
+    "exhibit": "nexus"
   },
   {
     "stamp": "minecraft:purple_dye",
@@ -178,7 +180,8 @@ global.everlitTowerWork = [
     "amount": 4,
     "bonus": "minecraft:torch",
     "stage": "everlit_master_arcane_spectral_arrow_",
-    "level": 6
+    "level": 6,
+    "exhibit": "arcane"
   },
   {
     "stamp": "minecraft:light_blue_dye",
@@ -238,7 +241,8 @@ global.everlitTowerWork = [
     "amount": 1,
     "bonus": "minecraft:tripwire_hook",
     "stage": "everlit_master_expedition_fishing_rod_",
-    "level": 6
+    "level": 6,
+    "exhibit": "expedition"
   },
   {
     "stamp": "minecraft:green_dye",
@@ -298,7 +302,8 @@ global.everlitTowerWork = [
     "amount": 2,
     "bonus": "minecraft:pumpkin_seeds",
     "stage": "everlit_master_harvest_pumpkin_pie_",
-    "level": 6
+    "level": 6,
+    "exhibit": "harvest"
   },
   {
     "stamp": "minecraft:brown_dye",
@@ -358,6 +363,7 @@ global.everlitTowerWork = [
     "amount": 4,
     "bonus": "minecraft:diorite_slab",
     "stage": "everlit_master_builder_polished_diorite_",
-    "level": 6
+    "level": 6,
+    "exhibit": "builder"
   }
 ]
