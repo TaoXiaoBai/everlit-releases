@@ -207,6 +207,102 @@ class PhaseOne(unittest.TestCase):
         recipe["json"] = {"result": {"item": "minecraft:clock"}}
         self.assertFalse(verify_boot.check_fact(fact, trace)[0])
 
+    def test_story_contract(self):
+        sheet = everlit_quests.load(ci_inputs.ROOT)
+        quests = {q["key"]: q for _, q in everlit_quests.all_quests(sheet)}
+        for n in reach.CHAPTERS:
+            prefix = f"ch{n}" if n < 7 else "final"
+            light = quests[prefix + "_light"]
+            self.assertEqual(n, reach.quest_chapter(light["key"]))
+            self.assertIn({"stage": "everlit_lit_" + prefix}, [
+                {"stage": r["stage"]} for r in light["rewards"] if "stage" in r])
+            self.assertEqual(reach.TRIBUTES[n], light.get("min_deps", len(light["deps"])))
+            self.assertEqual({(f"everlit:kindling_{g}_t{n}", 16 << (n-1)) for g in reach.GUILDS},
+                             {(t["submit"], t["count"]) for key in light["deps"] for t in quests[key]["tasks"]})
+            if n > 1:
+                self.assertIn(f"ch{n-1}_done", quests[prefix + "_start"]["deps"])
+        for n in range(5, 8):
+            self.assertIn(f"builder{n-1}_permit", quests[f"builder{n}_permit"]["deps"])
+        zh, en, missing = everlit_quests.lang_entries(sheet, json.loads(
+            (ci_inputs.ROOT / "design/sheets/quests_en.json").read_text(encoding="utf-8")))
+        self.assertFalse(missing)
+        for n, tier in enumerate(("I", "II", "III", "IV"), 2):
+            keys = [k for k in zh if k.startswith(f"everlit.quest.ch{n}_anchors.text")]
+            self.assertTrue(any("任意行会" in zh[k] and f"tier {tier} kindling from any guild" in en[k]
+                                for k in keys))
+            self.assertFalse(any("符文火种" in zh[k] or "Rune Kindling" in en[k] for k in keys))
+
+    def test_late_game_deadlocks(self):
+        # 同一份任务源表，替换成最小配方图。只检查主线点灯，不要求可选任务都可达。
+        with tempfile.TemporaryDirectory() as directory, patch.object(reach, "ROOT", Path(directory)):
+            root = Path(directory)
+            reg, sheets = root / "registry", root / "design/sheets"
+            reg.mkdir()
+            sheets.mkdir(parents=True)
+            (sheets / "quests.json").write_bytes((ci_inputs.ROOT / "design/sheets/quests.json").read_bytes())
+            (sheets / "loot.csv").write_text("entity,item,chapter\nminecraft:wither,everlit:mark_wither,2\n")
+            ingredients = ["stone", "obsidian", "flint_and_steel", "soul_sand", "wither_skeleton_skull"]
+            (reg / "tags_all.json").write_text("{}")
+            (reg / "recipes_all_obj.json").write_text("{}")
+            recipes = {}
+
+            def make(name, item="i:minecraft:stone"):
+                recipes[name] = ["minecraft:crafting_shaped", ["i:everlit:" + name], [[item]]]
+
+            def result():
+                (reg / "items.json").write_text(json.dumps({"ids": ["minecraft:" + i for i in ingredients]}))
+                (reg / "recipes_all_json.json").write_text(json.dumps(recipes))
+                with contextlib.redirect_stdout(io.StringIO()):
+                    reach.main(root)
+                return json.loads((root / "reach.json").read_text(encoding="utf-8"))
+
+            for name in ("beacon_core", "beacon_brazier", "beacon_casing_t1", "beacon_casing_t2", "wick_l7"):
+                make(name)
+            for n in range(1, 7):
+                make(f"tech_core_ch{n}", f"i:everlit:beacon_shard_ch{n}")
+                make(f"wick_l{n}")
+                make(f"beacon_lens_t{n}")
+                if n > 1:
+                    make(f"beacon_coil_t{n}")
+                    make(f"beacon_brazier_t{n}")
+            for n in range(1, 8):
+                for guild in reach.GUILDS[:reach.TRIBUTES[n]]:
+                    make(f"kindling_{guild}_t{n}")
+            make("everlit_lamp", "i:minecraft:nether_star")
+            self.assertTrue(result()["7"]["complete"])
+            ingredients.remove("wither_skeleton_skull")
+            self.assertFalse(result()["7"]["complete"])
+            ingredients.append("wither_skeleton_skull")
+            del recipes["kindling_builder_t7"]
+            self.assertFalse(result()["7"]["lit"])
+            make("kindling_builder_t7")
+            make("kindling_harvest_t6", "i:everlit:beacon_shard_ch6")
+            blocked = result()
+            self.assertFalse(blocked["6"]["lit"])
+            self.assertFalse(blocked["7"]["previous_complete"])
+            make("kindling_harvest_t6")
+            make("wick_l3", "i:everlit:tech_core_ch3")
+            blocked = result()
+            self.assertTrue(blocked["2"]["complete"])
+            self.assertFalse(blocked["3"]["lit"])
+            self.assertFalse(blocked["6"]["complete"])
+
+    def test_infusion_requires_conversion(self):
+        conversion = "mekanism:infusion_conversion"
+        infuser = "mekanism:metallurgic_infusing"
+        name = "mekanism:refined_obsidian"
+        raw = {"recipes": [
+            {"id": "dust", "type": conversion, "json": {"output": {"infuse_type": name}}},
+            {"id": "atomic", "type": infuser, "json": {"chemicalInput": {"tag": name}}}]}
+        dust = ("dust", conversion, ["i:" + name], [["i:mekanism:dust_refined_obsidian"]])
+        alloy = ("atomic", infuser, ["i:mekanism:alloy_atomic"],
+                 [["#i:" + name], ["#i:mekanism:alloys/reinforced"]])
+        converted, crafted = reach.infusion_recipes([dust, alloy], raw)
+        self.assertEqual(["infusion:" + name], converted[2])
+        self.assertEqual(converted[2], crafted[3][0])
+        self.assertEqual(alloy[3][1], crafted[3][1])
+        self.assertEqual([alloy], list(reach.infusion_recipes([alloy], raw)))
+
     def test_missing_recipe_is_not_natural(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(reach, "ROOT", Path(directory)):
             root = Path(directory)

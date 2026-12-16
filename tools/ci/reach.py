@@ -6,7 +6,7 @@
 注册表（items.json、fluids.json），以及两张源表：
   design/sheets/reach_gates.csv    天然物品从第几章起才拿得到（按维度门槛）
   design/sheets/manual_edges.csv   导出的配方里看不到、但游戏里确实有的做法（机器写死在代码里的、首领掉落等）
-对第 1 到第 5 章各算一遍：从“这一章拿得到的天然物品”出发，反复用配方，能做出哪些东西。
+对第一至六章及终章各算一遍：从“这一章拿得到的天然物品”出发，反复用配方，能做出哪些东西。
 然后看任务书里这一章要求持有或上交的物品，有哪些做不出来。
 
 本包物品只认明确的配方、掉落、任务和手工来源。外部模组的“天然物品”是近似值：
@@ -22,7 +22,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CHAPTERS = [1, 2, 3, 4, 5]
+CHAPTERS = range(1, 8)
+GUILDS = ("artisan", "nexus", "arcane", "expedition", "harvest", "builder")
+TRIBUTES = {1: 3, 2: 3, 3: 4, 4: 4, 5: 5, 6: 5, 7: 6}
 
 
 def load(path: Path, default=None):
@@ -38,6 +40,8 @@ def read_csv(path: Path):
 
 def quest_chapter(key: str) -> int | None:
     """任务属于第几章：主线 chN（序章算第 1 章）；行会页 名字+数字（没有数字是第 1 章）。委托板、商店、挑战不算。"""
+    if key.startswith("final_"):
+        return 7
     m = re.match(r"ch(\d)_", key)
     if m:
         return max(1, int(m.group(1)))
@@ -47,6 +51,30 @@ def quest_chapter(key: str) -> int | None:
     if key.startswith(("guide_", "auto1_", "watch_", "seeds_", "atlas_")):
         return 1  # 指南页现在都是第一章的内容
     return None
+
+
+def infusion_recipes(recipes, dump):
+    """冶金灌注的化学输入不是物品标签。只连接有对应转换配方的同名灌注类型。"""
+    raw = {r["id"]: r["json"] for r in dump.get("recipes", [])
+           if r.get("type") in ("mekanism:infusion_conversion", "mekanism:metallurgic_infusing")
+           and isinstance(r.get("json"), dict)}
+    types = set()
+    for rid, kind, outs, ins in recipes:
+        if kind == "mekanism:infusion_conversion" and ins:
+            name = raw.get(rid, {}).get("output", {}).get("infuse_type")
+            if name and outs == ["i:" + name]:
+                types.add(name)
+    for rid, kind, outs, ins in recipes:
+        data = raw.get(rid, {})
+        if kind == "mekanism:infusion_conversion":
+            name = data.get("output", {}).get("infuse_type")
+            if name in types and outs == ["i:" + name]:
+                outs = ["infusion:" + name]
+        elif kind == "mekanism:metallurgic_infusing":
+            name = data.get("chemicalInput", {}).get("tag")
+            if name in types and len(ins) == 2 and ins[0] == ["#i:" + name]:
+                ins = [["infusion:" + name], ins[1]]
+        yield rid, kind, outs, ins
 
 
 def main(out_dir: Path) -> int:
@@ -84,6 +112,8 @@ def main(out_dir: Path) -> int:
             recipes.append((rid, entry[2] if len(entry) > 2 else "?", entry[0], entry[1]))
             source["配方对象（JSON 里没有）"] += 1
 
+    recipes = list(infusion_recipes(recipes, load(reg / "recipes_ns_mekanism.json", {})))
+
     # 手工补的做法
     def token(text):
         # 表里写物品编号就行；流体写 f:编号，标签写 #i:标签
@@ -116,12 +146,19 @@ def main(out_dir: Path) -> int:
                     if not a.startswith("#"):
                         partners.add(a)
         # 只给外部材料保留原有的成环近似。火种、胚等缺配方时必须报缺。
-        if not x.startswith("i:everlit:") and any(
+        if not x.startswith(("i:everlit:", "infusion:")) and any(
                 only_from(x, y) and only_from(y, x) for y in partners if y != x):
             cyclic.add(x)
     natural = {t for t in universe - produced if not t.startswith("i:everlit:")} | cyclic
     for row in read_csv(ROOT / "design" / "sheets" / "loot.csv"):
-        manual.append((row["entity"], "loot", [token(row["item"])], [], int(row["chapter"])))
+        needs = []
+        if row["entity"] == "minecraft:wither":
+            # 凋灵的下界之星是实体掉落，不能只看 GT 的星粉往返配方。
+            # 和猎获印记共用章节、召唤物品条件。这里不估算击杀次数。
+            needs = [[token("minecraft:soul_sand"), token("minecraft:soul_soil")],
+                     [token("minecraft:wither_skeleton_skull")]]
+            manual.append((row["entity"], "loot", [token("minecraft:nether_star")], needs, int(row["chapter"])))
+        manual.append((row["entity"], "loot", [token(row["item"])], needs, int(row["chapter"])))
 
     gates = []
     for row in read_csv(ROOT / "design" / "sheets" / "reach_gates.csv"):
@@ -140,36 +177,55 @@ def main(out_dir: Path) -> int:
     beacon_parts = {1: ["beacon_brazier", "beacon_casing_t1", "beacon_lens_t1", "beacon_core", "wick_l1"],
                     2: ["beacon_brazier_t2", "beacon_coil_t2", "beacon_lens_t2", "wick_l2"]}
 
+    for tier in range(3, 7):
+        beacon_parts[tier] = [f"beacon_brazier_t{tier}", f"beacon_coil_t{tier}",
+                              f"beacon_lens_t{tier}", f"wick_l{tier}"]
+    beacon_parts[4].append("beacon_casing_t2")
+    # 七级沿用六级的线圈、透镜和二档外壳，长明灯替换火盆。
+    beacon_parts[7] = ["everlit_lamp", "wick_l7"]
+
     def can_light(have, n, guilds):
         if n > 1 and f"i:everlit:beacon_shard_ch{n - 1}" not in have:
             return False
-        return (n in shard_rewards and all("i:everlit:" + part in have for part in beacon_parts[n])
-                and sum(g in have for g in guilds) >= 3)
+        return ((n in shard_rewards if n < 7 else final_reward)
+                and all("i:everlit:" + part in have for part in beacon_parts[n])
+                and sum(g in have for g in guilds) >= TRIBUTES[n])
 
     # 任务书要求的东西
     sheet = load(ROOT / "design" / "sheets" / "quests.json", {"chapters": []})
     required = defaultdict(set)
     shard_rewards = set()
+    final_reward = False
+    nether_prep = set()
     for chapter in sheet.get("chapters", []):
         for quest in chapter["quests"]:
             n = quest_chapter(quest["key"])
             if n is None:
                 continue
             # 补领不能充当第一张凭证的来源。进度类任务只校验奖励存在，
-            # 具体进度由游戏测试覆盖。前两章碎片延迟到能做出部件和至少三家火种时。
+            # 具体进度由游戏测试覆盖。许可证只检查物品和上级许可证，不模拟殖民地建设。
             for reward in quest.get("rewards", []):
                 item = reward.get("item", "")
+                if quest["key"] == "final_light" and reward.get("stage") == "everlit_lit_final":
+                    final_reward = True
                 if quest["key"] == f"ch{n}_light" and item == f"everlit:beacon_shard_ch{n}":
                     shard_rewards.add(n)
                 if re.fullmatch(r"builder[2-7]?_permit", quest["key"]) and item == f"everlit:permit_t{n}":
                     needs = [[token(t["have"]) if not t["have"].startswith("#") else "#i:" + t["have"][1:]]
                              for t in quest["tasks"] if t.get("have")]
+                    for dep in quest.get("deps", []):
+                        match = re.fullmatch(r"builder([2-7]?)_permit", dep)
+                        if match:
+                            needs.append([token("everlit:permit_t" + (match[1] or "1"))])
                     manual.append((quest["key"], "quest", [token(item)], needs, n))
             for task in quest["tasks"]:
                 ref = task.get("have") or task.get("submit")
                 if not ref:
                     continue
-                required[n].add(("#i:" + ref[1:]) if ref.startswith("#") else ("i:" + ref))
+                dep = "#i:" + ref[1:] if ref.startswith("#") else token(ref)
+                required[n].add(dep)
+                if quest["key"] == "ch1_nether_prep":
+                    nether_prep.add(dep)
 
     print(f"配方共 {len(js)} 条（脚本删掉的不算）。拆法：" + "，".join(f"{k} {v}" for k, v in source.items()) + f"；手工补的 {len(manual)} 条。")
     print(f"天然物品 {len(natural)} 种（其中两步成环的 {len(cyclic)} 种）。\n")
@@ -183,12 +239,17 @@ def main(out_dir: Path) -> int:
     print("| 章 | 这一章拿得到的天然物品 | 能做出的 | 任务要求的 | 做不出来的 |\n| --- | --- | --- | --- | --- |")
     details = {}
     report = {}
+    # 上章缺关键物品时，不能用本章解锁的新维度倒推补齐上章。
+    earned = set()
+    previous_complete = True
     for n in CHAPTERS:
         have = {t for t in natural if gate_of(t) <= n}
         for _, _, outs, ins, ch in manual:
             if ch <= n and not ins:
                 have.update(outs)
-        have.update(f"i:everlit:beacon_shard_ch{i}" for i in shard_rewards if 2 < i <= n)
+        have.update(earned)
+        guilds = [f"i:everlit:kindling_{g}_t{n}" for g in GUILDS]
+        lit = False
         usable = [(outs, ins) for _, _, outs, ins in recipes] + [(outs, ins) for _, _, outs, ins, ch in manual if ch <= n and ins]
         tag_ok = set()
 
@@ -216,14 +277,17 @@ def main(out_dir: Path) -> int:
                 else:
                     rest.append((outs, ins))
             pending = rest
-            # 不可把点灯奖励当作造塔或首次交差的原料。另三家先交则可解锁。
-            for stage in range(1, min(n, 2) + 1):
-                shard = f"i:everlit:beacon_shard_ch{stage}"
-                guilds = (f"i:everlit:kindling_{g}_t{stage}" for g in
-                          ("artisan", "nexus", "arcane", "expedition", "harvest", "builder"))
-                if shard not in have and can_light(have, stage, guilds):
+            # 只发本章挣到的首枚碎片。终章只授予阶段标记，不产生第七枚碎片。
+            if not lit and previous_complete and can_light(have, n, guilds):
+                lit = True
+                if n < 7:
+                    shard = f"i:everlit:beacon_shard_ch{n}"
+                    earned.add(shard)
                     have.add(shard)
                     changed = True
+        complete = lit and (n == 7 or f"i:everlit:tech_core_ch{n}" in have)
+        if n == 1:
+            complete = complete and all(item in have for item in nether_prep)
         need = sorted(required.get(n, set()))
         bad = [t for t in need if not ok(t)]
         # 每个做不出来的东西：列出能产出它的配方，和每条配方里第一个凑不齐的格子
@@ -265,7 +329,15 @@ def main(out_dir: Path) -> int:
                 why[t].append("追到底：" + " ← ".join(chain))
         details[n] = [(t, why[t]) for t in bad]
         report[n] = {"natural": len([t for t in natural if gate_of(t) <= n]), "reachable": len(have), "required": len(need), "unreachable": details[n]}
+        report[n].update(previous_complete=previous_complete, lit=lit, complete=complete)
+        previous_complete = complete
         print(f"| {n} | {report[n]['natural']} | {len(have)} | {len(need)} | {len(bad)} |")
+    print("\n按物品推算的主线（不模拟数量、进度触发、能源或实地探索）：\n")
+    for n in CHAPTERS:
+        row = report[n]
+        status = ("满足" if row["complete"] else "上章未通过" if not row["previous_complete"]
+                  else "缺工艺核心或下界准备" if row["lit"] else "未满足点灯条件")
+        print(f"- {'终章' if n == 7 else f'第 {n} 章'}（交 {TRIBUTES[n]} 家）：{status}")
     for n in CHAPTERS:
         if details[n]:
             print(f"\n第 {n} 章做不出来的（{len(details[n])} 种）：\n")
