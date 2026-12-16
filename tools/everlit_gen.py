@@ -243,6 +243,7 @@ def outputs(root: Path):
         for section, field, group, name in (("quay", "inspections", "everlitQuays", "key"),
                                             ("freight", "freight", "everlitFreightRoutes", "key"),
                                             ("station", "stations", "everlitStations", "key"),
+                                            ("crew", "crew", "everlitCrewRecords", "key"),
                                             ("dispatch", "dispatch", "everlitDispatchDesks", "guild")):
             entries = quests.get(field, [])
             if not entries:
@@ -256,6 +257,12 @@ def outputs(root: Path):
                 path = f"{kjs}/data/everlit/advancements/{section}/{key}.json"
                 criteria = {"criteria": {"record": {"trigger": "minecraft:impossible"}}}
                 files[path] = (json.dumps(criteria, indent=2) + "\n").encode("utf-8")
+        receipts = [r["id"] for _, q in everlit_quests.all_quests(quests)
+                    if not q.get("repeatable")
+                    for r in everlit_quests._quest(q).get("rewards", []) if r.get("team_reward")]
+        header = HEADER.format(source="design/sheets/quests.json (rewards)")
+        source = header + "global.everlitOldSharedRewards = " + json.dumps(receipts, indent=2) + "\n"
+        files[f"{kjs}/server_scripts/everlit_generated_receipts.js"] = source.encode("utf-8")
         leaves = quests.get("leaves", [])
         if leaves:
             lines = [HEADER.format(source="design/sheets/quests.json (leaves)"),

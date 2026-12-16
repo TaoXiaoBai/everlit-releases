@@ -1,0 +1,386 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "crew"
+	group: "28462CCB54C9EA46"
+	icon: "minecraft:chain"
+	id: "4FE60B5D362051E6"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: ["{everlit.quest.crew_0.text0}"]
+			hide_until_deps_complete: true
+			id: "3E88E88DE82FDA5D"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "64E155ACFE76A5D5"
+					item: "minecraft:paper"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.crew_0.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3E88E88DE82FDA5D"]
+			description: ["{everlit.quest.crew_1.text0}"]
+			hide_until_deps_complete: true
+			id: "6A61B85758FD2813"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5F283670935E7690"
+					item: "minecraft:chest"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.crew_1.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6A61B85758FD2813"]
+			description: ["{everlit.quest.crew_2.text0}"]
+			hide_until_deps_complete: true
+			id: "4F017AEFA1E5D9C1"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6A186C0A860A8AF6"
+					item: "minecraft:book"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.crew_2.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4F017AEFA1E5D9C1"]
+			description: ["{everlit.quest.crew_3.text0}"]
+			hide_until_deps_complete: true
+			id: "28A100B7868374BB"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "31B72FF78F79A6F2"
+					item: "minecraft:clock"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.crew_3.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.crew_4.text0}"]
+			hide_until_deps_complete: true
+			id: "6790DCBF7AE3F00B"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "68C20F1D795C1F5A"
+					item: "minecraft:barrel"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.crew_4.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6790DCBF7AE3F00B"]
+			description: ["{everlit.quest.crew_5.text0}"]
+			hide_until_deps_complete: true
+			id: "3FA2A228065BC393"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7BF2576C1BF131FE"
+					item: "minecraft:crafting_table"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.crew_5.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3FA2A228065BC393"]
+			description: ["{everlit.quest.crew_6.text0}"]
+			hide_until_deps_complete: true
+			id: "511BD06E04FB1410"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "7A56FC4A25E3FD16"
+					item: "minecraft:torch"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.crew_6.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["511BD06E04FB1410"]
+			description: ["{everlit.quest.crew_7.text0}"]
+			hide_until_deps_complete: true
+			id: "53231C852A2027C8"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "25F6091BB7E7B639"
+					item: "minecraft:compass"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.crew_7.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.crew_8.text0}"]
+			hide_until_deps_complete: true
+			id: "2037DE861E8F09B6"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5C7C876D41249838"
+					item: "minecraft:feather"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.crew_8.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["2037DE861E8F09B6"]
+			description: ["{everlit.quest.crew_9.text0}"]
+			hide_until_deps_complete: true
+			id: "58EE31EA0C90D852"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 24L
+					id: "2B709F681BA3F15C"
+					item: "minecraft:end_stone_bricks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.crew_9.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["58EE31EA0C90D852"]
+			description: ["{everlit.quest.crew_10.text0}"]
+			hide_until_deps_complete: true
+			id: "6E3CF1AA63531340"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5E825B1E78EBC33A"
+					item: "minecraft:barrel"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.crew_10.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6E3CF1AA63531340"]
+			description: ["{everlit.quest.crew_11.text0}"]
+			hide_until_deps_complete: true
+			id: "5BE8F3C4CF8B4770"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "526EBD48588988F0"
+					item: "minecraft:paper"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.crew_11.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["68A7DFFB58489366"]
+			description: ["{everlit.quest.crew_12.text0}"]
+			hide_until_deps_complete: true
+			id: "3F334F7AA496121C"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "20354557915A6C76"
+					item: "minecraft:chain"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.crew_12.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3F334F7AA496121C"]
+			description: ["{everlit.quest.crew_13.text0}"]
+			hide_until_deps_complete: true
+			id: "29FA3A28628DF0C6"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "17B6CBD1FF8F5228"
+					item: "everlit:kindling_harvest_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.crew_13.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["29FA3A28628DF0C6"]
+			description: ["{everlit.quest.crew_14.text0}"]
+			hide_until_deps_complete: true
+			id: "1BA5B52B58D21EBC"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0CAB33946E44E16A"
+					item: "everlit:kindling_builder_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.crew_14.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["1BA5B52B58D21EBC"]
+			description: ["{everlit.quest.crew_15.text0}"]
+			hide_until_deps_complete: true
+			id: "050B21B1BA2B9AEB"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "26263BCDC6759EA1"
+					item: "minecraft:ender_eye"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.crew_15.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.crew_handoff.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:feather"
+			id: "3D05F1B4592E0120"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:crew/handoff"
+					criterion: ""
+					id: "0161995C0A0E188F"
+					title: "{everlit.quest.crew_handoff.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.crew_handoff.title}"
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["68A7DFFB58489366"]
+			description: ["{everlit.quest.crew_link.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:chain"
+			id: "498675C314274D39"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:crew/link"
+					criterion: ""
+					id: "59705489B5AC344F"
+					title: "{everlit.quest.crew_link.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.crew_link.title}"
+			x: 2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["68A7DFFB58489366"]
+			description: ["{everlit.quest.crew_supply.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:kindling_builder_t1"
+			id: "4D5BC5AA15882387"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:crew/supply"
+					criterion: ""
+					id: "4160C0FF6795A7DF"
+					title: "{everlit.quest.crew_supply.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.crew_supply.title}"
+			x: 4.0d
+			y: 8.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.crew.sub0}"]
+	title: "{everlit.chapter.crew.title}"
+}

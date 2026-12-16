@@ -301,7 +301,7 @@ function everlitBeaconLight(server, level, x, y, z, beaconLevel, player) {
     return { ok: false, text: Text.translate('everlit.grid.downgrade') }
   }
   var fresh = !list[index].lit
-  // 第一次点亮，或者升到了新的等级，都给附近的玩家发进度
+  // 第一次点亮，或者升到了新的等级，只给范围内的本队成员补发进度
   var first = fresh || list[index].level != beaconLevel
   list[index].lit = true
   list[index].level = beaconLevel
@@ -309,12 +309,14 @@ function everlitBeaconLight(server, level, x, y, z, beaconLevel, player) {
   if (player != null) {
     everlitBeaconGrant(server, player, beaconLevel)
   }
-  if (first) {
+  if (first && player != null) {
+    var party = global.everlitParty(player)
     var radius = EVERLIT_BEACON_LEVELS[beaconLevel].radius
     var players = server.players
     for (var i = 0; i < players.size(); i++) {
       var p = players.get(i)
-      if (String(p.level.dimension) == dim && everlitBeaconWithin(p.x, p.z, x, z, radius)) {
+      if (party && !p.isSpectator() && party.has(global.everlitAccountId(p)) &&
+          String(p.level.dimension) == dim && everlitBeaconWithin(p.x, p.z, x, z, radius)) {
         everlitBeaconGrant(server, p, beaconLevel)
       }
     }
@@ -411,8 +413,15 @@ function everlitBeaconFuelOnce(server, beacon, now) {
 }
 
 // 每名玩家一份双路储备，存于服务器而非区块。只在已加载的接收塔结算，每次最多补一段。
+function everlitGridRetired(id) {
+  if (!id || id.indexOf('party_') != 0) return false
+  var api = Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI')
+  var uuid = Java.loadClass('java.util.UUID')
+  return !api.api().getManager().getTeamByID(uuid.fromString(id.slice(6))).isPresent()
+}
+
 function everlitGridDraw(server, beacon, now) {
-  if (!beacon.grid || !beacon.lit) return false
+  if (!beacon.grid || !beacon.lit || everlitGridRetired(beacon.grid)) return false
   var changed = false
   var data = server.persistentData
   var lanes = ['harvest', 'builder']
@@ -448,16 +457,24 @@ function everlitGridUse(event) {
   function msg(key) { p.tell(Text.translate('everlit.grid.' + key)) }
   if (index < 0 || !list[index].lit || !p.stages.has('everlit_lit_final')) return msg('locked')
   var b = list[index]
-  var owner = global.everlitAccountId(p)
+  var shared = String(event.item.id) == 'minecraft:chain'
+  var party = shared ? global.everlitParty(p) : null
+  if (shared && !party) return msg('solo')
+  var owner = shared ? 'party_' + party.id : global.everlitAccountId(p)
   var data = server.persistentData
   var prefix = 'everlit_oil_' + owner + '_'
   if (off.isEmpty()) {
+    if (shared && !party.owner) return msg('leader')
+    // 旧队已解散才允许清除失效连接，不把旧余额转给新队。
+    if (everlitGridRetired(b.grid)) b.grid = ''
     if (b.grid && b.grid != owner) return msg('other')
     b.grid = b.grid ? '' : owner
     everlitBeaconSave(server, list)
-    msg(b.grid ? 'on' : 'off')
+    if (b.grid && shared) global.everlitCrewStamp(server, p, 'link')
+    msg(b.grid ? (shared ? 'shared' : 'on') : 'off')
   } else {
     if (b.level < 8) return msg('source')
+    if (shared && b.grid != owner) return msg('link')
     var match = /^everlit:kindling_(harvest|builder)_t([1-4])$/.exec(String(off.id))
     if (!match || off.nbt != null) return msg('type')
     var amount = Math.pow(2, Number(match[2]) - 1)
@@ -465,7 +482,8 @@ function everlitGridUse(event) {
     if (data.getInt(key) + amount > 128) return msg('full')
     off.shrink(1)
     data.putInt(key, data.getInt(key) + amount)
-    msg('deposit')
+    if (shared && !party.owner) global.everlitCrewStamp(server, p, 'supply')
+    msg(shared ? 'contribute' : 'deposit')
   }
   p.tell(Text.translate('everlit.grid.balance', String(data.getInt(prefix + 'harvest')), String(data.getInt(prefix + 'builder'))))
 }
@@ -680,6 +698,7 @@ function everlitBeaconStatusLines(level, beacon, now) {
 
 global.everlitBeacon = {
   gridDraw: everlitGridDraw,
+  gridUse: everlitGridUse,
   takeFuel: everlitBeaconTakeFuel,
   status: everlitBeaconStatus,
   statusLines: everlitBeaconStatusLines,
@@ -720,7 +739,7 @@ BlockEvents.rightClicked('everlit:beacon_core', function (event) {
   var block = event.block
   var player = event.player
   if (player.isSpectator()) return
-  if (player.isShiftKeyDown() && String(event.item.id) == 'minecraft:ender_eye') {
+  if (player.isShiftKeyDown() && (String(event.item.id) == 'minecraft:ender_eye' || String(event.item.id) == 'minecraft:chain')) {
     everlitGridUse(event)
     event.cancel()
     return

@@ -1,0 +1,242 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "scriptorium"
+	group: "077C3C352C5F6793"
+	icon: "create_enchantment_industry:mechanical_grindstone"
+	id: "560C80CE5D65CCBB"
+	order_index: 21
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.scriptorium_0.text0}"]
+			hide_until_deps_complete: true
+			id: "4409EC1BC6FD8B83"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4948E78FB1069900"
+					item: "create_enchantment_industry:mechanical_grindstone"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.scriptorium_0.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4409EC1BC6FD8B83"]
+			description: ["{everlit.quest.scriptorium_1.text0}"]
+			hide_until_deps_complete: true
+			id: "629218593B2CCCE7"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "31C9EC544EBE9E45"
+					item: "create_enchantment_industry:experience_hatch"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.scriptorium_1.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["629218593B2CCCE7"]
+			description: ["{everlit.quest.scriptorium_2.text0}"]
+			hide_until_deps_complete: true
+			id: "10C75665C7649E2D"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "04961372F1D5ABA1"
+					item: "create_enchantment_industry:experience_lantern"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.scriptorium_2.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["10C75665C7649E2D"]
+			description: ["{everlit.quest.scriptorium_3.text0}"]
+			hide_until_deps_complete: true
+			id: "148F0DE5D979F765"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2AD996CF8A7987DA"
+					item: "create_enchantment_industry:printer"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.scriptorium_3.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.scriptorium_4.text0}"]
+			hide_until_deps_complete: true
+			id: "59BE00BB5ECD3323"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0439A0FFE0ACB12C"
+					item: "create_enchantment_industry:enchanting_template"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.scriptorium_4.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["59BE00BB5ECD3323"]
+			description: ["{everlit.quest.scriptorium_5.text0}"]
+			hide_until_deps_complete: true
+			id: "73B307F93929DDB1"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "245F43000E4B4317"
+					item: "create_enchantment_industry:blaze_enchanter"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.scriptorium_5.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["73B307F93929DDB1"]
+			description: ["{everlit.quest.scriptorium_6.text0}"]
+			hide_until_deps_complete: true
+			id: "29561F4FB6C713C6"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1F8AF92A87D90D63"
+					item: "create_enchantment_industry:blaze_forger"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.scriptorium_6.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["29561F4FB6C713C6"]
+			description: ["{everlit.quest.scriptorium_7.text0}"]
+			hide_until_deps_complete: true
+			id: "5C818835423993C5"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1D9FF4091F2CA788"
+					item: "create_enchantment_industry:super_enchanting_template"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.scriptorium_7.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.scriptorium_8.text0}"]
+			hide_until_deps_complete: true
+			id: "27AE7929F37F861C"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "57D19CD2C705298E"
+					item: "create_enchantment_industry:experience_cake_base"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.scriptorium_8.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["27AE7929F37F861C"]
+			description: ["{everlit.quest.scriptorium_9.text0}"]
+			hide_until_deps_complete: true
+			id: "40239CC7535FF615"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "620103F0F9F9601D"
+					item: "create_enchantment_industry:experience_cake"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.scriptorium_9.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["40239CC7535FF615"]
+			description: ["{everlit.quest.scriptorium_10.text0}"]
+			hide_until_deps_complete: true
+			id: "56095F365ACE1019"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7FE1D804E5390206"
+					item: "create_enchantment_industry:experience_cake_slice"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.scriptorium_10.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["56095F365ACE1019"]
+			description: ["{everlit.quest.scriptorium_11.text0}"]
+			hide_until_deps_complete: true
+			id: "57F704068A58220F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2A4EEDF88942AF1B"
+					item: "create_enchantment_industry:super_experience_nugget"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.scriptorium_11.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.scriptorium.sub0}"]
+	title: "{everlit.chapter.scriptorium.title}"
+}

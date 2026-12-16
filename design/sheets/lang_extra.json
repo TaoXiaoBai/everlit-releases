@@ -89,7 +89,7 @@
     "everlit.beacon.kiln.off": "窑炉火种 · 未生效",
     "everlit.beacon.time": "%s 分 %s 秒",
     "everlit.grid.locked": "先完成长明，再操作已点亮的塔。",
-    "everlit.grid.other": "此塔已接入其他人的油路。",
+    "everlit.grid.other": "灯塔已有其他油路，请原持有人或原队长先解除。",
     "everlit.grid.on": "已接入你的灯油网。本地燃料先用，缺料再补。",
     "everlit.grid.off": "已脱网，已点的油照常燃尽。",
     "everlit.grid.source": "存油要用八级或九级塔。空副手可切换接收。",
@@ -128,7 +128,15 @@
     "everlit.timer.reset": "本段计时已清除。纸张保留。",
     "everlit.timer.begin": "开始计时。按服务器运行时间计算，离线时服务器继续运行也计时。",
     "everlit.timer.elapsed": "本段累计 %s 分 %s 秒。",
-    "everlit.timer.sample": "本次读数 · %s × %s（不扣物品）"
+    "everlit.timer.sample": "本次读数 · %s × %s（不扣物品）",
+    "everlit.grid.solo": "队伍油路需要先加入 FTB 队伍。个人油路用末影之眼。",
+    "everlit.grid.leader": "仅队长能接通或断开队伍油路。队员可向已接通的高塔存油。",
+    "everlit.grid.shared": "已接通队伍油路。本地燃料先用。",
+    "everlit.grid.link": "请队长先用锁链将这座高塔接入本队。",
+    "everlit.grid.contribute": "已投入队伍储备，离队不退。",
+    "everlit.freight.share": "队伍已登记。仍在本队的成员均可带货回港。",
+    "everlit.freight.pending": "队友已登记，不必重复装船。带货回主世界亮塔处交付即可。",
+    "everlit.freight.rebook": "队伍已变化，需回出发地重新登记。货物保留。"
   },
   "en_us": {
     "advancements.everlit.beacon.lit_l1.title": "The First Light",
@@ -220,7 +228,7 @@
     "everlit.beacon.kiln.off": "Kiln Kindling · inactive",
     "everlit.beacon.time": "%s min %s s",
     "everlit.grid.locked": "Complete Everlit first and use a lit tower.",
-    "everlit.grid.other": "This tower is on another keeper's network.",
+    "everlit.grid.other": "Already linked. Ask the original keeper or party owner to disconnect first.",
     "everlit.grid.on": "Connected. Local fuel is used before reserve oil.",
     "everlit.grid.off": "Disconnected. Active effects will run their course.",
     "everlit.grid.source": "Deposit oil at a tier VIII or IX tower. Empty off hand toggles reception.",
@@ -259,6 +267,14 @@
     "everlit.timer.reset": "Timer cleared. Keep the paper.",
     "everlit.timer.begin": "Timer started. Server time includes time away while the server runs.",
     "everlit.timer.elapsed": "Elapsed server time: %s min %s s.",
-    "everlit.timer.sample": "Sample: %s × %s (kept)"
+    "everlit.timer.sample": "Sample: %s × %s (kept)",
+    "everlit.grid.solo": "Join an FTB party to use shared oil. Use an Eye of Ender for your personal reserve.",
+    "everlit.grid.leader": "Only the party owner can link or unlink towers. Members can supply linked high towers.",
+    "everlit.grid.shared": "Party reserve connected. Local fuel comes first.",
+    "everlit.grid.link": "Have the owner link this high tower with a Chain first.",
+    "everlit.grid.contribute": "Added to party reserves. Contributions stay with the party.",
+    "everlit.freight.share": "Party manifest signed. A current member can carry the load home.",
+    "everlit.freight.pending": "A teammate has signed. Take the cargo to an Overworld beacon.",
+    "everlit.freight.rebook": "Party changed. Sign again at the origin. Cargo kept."
   }
 }

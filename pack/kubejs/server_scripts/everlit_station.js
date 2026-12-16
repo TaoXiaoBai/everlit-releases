@@ -6,7 +6,6 @@ function everlitStationVisit(event) {
   var level = p.level
   var dim = String(level.dimension)
   var routes = global.everlitStations
-  var status = 'unknown'
   for (var i = 0; i < routes.length; i++) {
     var r = routes[i]
     if (String(off.id) != r.item) continue
@@ -25,7 +24,7 @@ function everlitStationVisit(event) {
     p.potionEffects.add(r.effect, r.tower ? 6000 : 2400, 0, true, false)
     return repeat ? 'again' : 'stamp'
   }
-  return status
+  return 'unknown'
 }
 
 BlockEvents.rightClicked('minecraft:barrel', function (event) {
@@ -41,7 +40,11 @@ BlockEvents.rightClicked('minecraft:crafting_table', function (event) {
   if (String(event.hand) != 'MAIN_HAND' || String(event.item.id) != 'minecraft:clock') return
   var p = event.player
   if (!p.isShiftKeyDown() || p.isSpectator()) return
+  everlitReadTimer(event, p)
   event.cancel()
+})
+
+function everlitReadTimer(event, p) {
   var data = event.server.persistentData
   var key = 'everlit_stopwatch_' + global.everlitAccountId(p)
   var old = Number(data.getLong(key))
@@ -60,4 +63,4 @@ BlockEvents.rightClicked('minecraft:crafting_table', function (event) {
   var seconds = Math.max(0, Math.floor((now + 1 - old) / 20))
   p.tell(Text.translate('everlit.timer.elapsed', String(Math.floor(seconds / 60)), String(seconds % 60)))
   if (!off.isEmpty()) p.tell(Text.translate('everlit.timer.sample', off.getHoverName(), String(off.getCount())))
-})
+}

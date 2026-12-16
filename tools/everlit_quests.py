@@ -147,6 +147,9 @@ def _reward(quest_key: str, index: int, reward: dict) -> dict:
     if "item" in reward:
         out["type"] = "item"
         out["item"] = reward["item"]
+        # FTB 按队交付。交易产物和任务书发放的声望币每队只领一份。
+        if quest_key.startswith("shop_") or reward["item"] == "everlit:guild_coin":
+            out["team_reward"] = True
         count = int(reward.get("count", 1))
         if count > 1:
             out["count"] = count
