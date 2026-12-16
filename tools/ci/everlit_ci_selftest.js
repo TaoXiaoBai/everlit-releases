@@ -1878,10 +1878,15 @@ function everlitRigHeat(level, rig, run) {
     everlitRigPlace(level, rig.x, rig.y, rig.z, block)
     var replace = 'item replace block ' + rig.x + ' ' + rig.y + ' ' + rig.z + ' container.'
     var server = level.getServer()
+    // 烟熏炉一块煤燃烧 800 刻，普通熔炉 1600 刻。续料时也有间隔，按整批备煤。
+    var burn = rig.kind == 'minecraft:smoking' ? 800 : 1600
+    var batches = rig.batches || 1
+    var fuel = Math.ceil((everlitSelftestNum(run.get('ticks')) * batches + 10 * (batches - 1)) / burn)
     if (!server.runCommandSilent(replace + '0 with ' + item + ' 1') ||
-        !server.runCommandSilent(replace + '1 with minecraft:coal 1')) {
+        !server.runCommandSilent(replace + '1 with minecraft:coal ' + fuel)) {
       throw Error('投料失败：' + block + ' ' + item)
     }
+    rig.notes.push('预放煤 ' + fuel + ' 块')
     if (rig.id == 'kindling_builder_t1') {
       // 先用整组异物堵住出料槽，清空后必须由同一台炉恢复生产。
       if (!server.runCommandSilent(replace + '2 with minecraft:cobblestone 64')) throw Error('未能堵塞出料槽')
@@ -1890,7 +1895,7 @@ function everlitRigHeat(level, rig, run) {
         var outputStack = rig.be.getItem(2)
         var held = String(inputStack.id) == item && inputStack.getCount() == 1 &&
           String(outputStack.id) == 'minecraft:cobblestone' && outputStack.getCount() == 64 &&
-          rig.be.getItem(1).getCount() == 1
+          String(rig.be.getItem(1).id) == 'minecraft:coal' && rig.be.getItem(1).getCount() == fuel
         if (!held || !server.runCommandSilent(replace + '2 with minecraft:air')) throw Error('出料堵塞时状态异常')
         rig.notes.push('出料槽堵塞 220 刻未消耗材料或燃料，已清空')
       }
