@@ -234,6 +234,56 @@ function everlitSelftestFindBeacon(list, dim, x, y, z) {
 
 // ---------- 一、灯塔逻辑（不需要玩家） ----------
 
+// 只在本次同步测试里借用缓存，不放方块、不加载远处区块。结束时原样恢复。
+function everlitSelftestBeaconGrid(server) {
+  var api = global.everlitBeacon
+  var list = api.load(server)
+  var original = list.length
+  var now = api.now(server)
+  var dim = 'everlit:test_grid'
+  try {
+    for (var i = 0; i < 128; i++) {
+      list.push({ dim: dim, x: (i - 64) * 512 - 1, z: -128, y: 64, level: 1, lit: true, builderUntil: 0, harvestUntil: 0 })
+    }
+    var b = list[original + 64]
+    var x = b.x + 0.5
+    var z = b.z + 0.5
+    var count = 0
+    for (var j = original; j < list.length; j++) {
+      var px = list[j].x + 0.5
+      if (api.covers(server, dim, px + 24, z) && !api.covers(server, dim, px + 24.01, z)) count++
+    }
+    everlitSelftestRecord('多塔查询跨过负坐标网格仍按圆形判定', count == 128 && !api.covers(server, dim, x + 20, z + 20) && !api.covers(server, 'everlit:other_grid', x, z), count + '/128')
+    b.level = 7
+    b.builderUntil = now + 100
+    var extended = api.covers(server, dim, x + 120, z) && api.covers(server, dim, x, z - 120) && !api.covers(server, dim, x + 120.01, z)
+    b.builderUntil = now
+    var expired = !api.covers(server, dim, x + 81, z) && api.covers(server, dim, x - 80, z)
+    b.lit = false
+    everlitSelftestRecord('索引不缓存点亮状态和到期半径', extended && expired && !api.covers(server, dim, x, z), '')
+    list.pop()
+    everlitSelftestRecord('减少一座塔后远端保护消失', !api.covers(server, dim, 63 * 512 - 0.5, z), '')
+  } finally {
+    list.splice(original, list.length - original)
+    api.save(server, list)
+  }
+  var reads = 0
+  var boxes = 0
+  var empty = Item.of('minecraft:air')
+  var inventory = {
+    getSlots: function () { return 54 },
+    getStackInSlot: function () { reads++; return empty }
+  }
+  var emptyLevel = {
+    isLoaded: function () { return true },
+    getBlock: function () { boxes++; return { inventory: inventory } }
+  }
+  var noFuel = !api.fuelOnce({getLevel: function () { return emptyLevel }}, {
+    x: 0, y: 64, z: 0, dim: dim, harvestUntil: 0, builderUntil: 0
+  }, now)
+  everlitSelftestRecord('双路缺料只读一次空箱', noFuel && reads == 54 && boxes == 1, '箱子 ' + boxes + ' 次，槽位 ' + reads + ' 次')
+}
+
 function everlitSelftestBeacon(server) {
   var api = global.everlitBeacon
   if (!api) {
@@ -2265,6 +2315,7 @@ ServerEvents.loaded(function (event) {
   }
 
   everlitSelftestGroup('灯塔逻辑', function () { everlitSelftestBeacon(server) })
+  everlitSelftestGroup('多塔与空箱', function () { everlitSelftestBeaconGrid(server) })
   everlitSelftestGroup('假玩家', function () { everlitSelftestPlayer(server) })
   everlitSelftestGroup('二级以上的灯塔', function () { everlitSelftestBeaconLevels(server) })
   everlitSelftestGroup('合成', function () { everlitSelftestCrafting(server) })

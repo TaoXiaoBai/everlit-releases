@@ -115,7 +115,41 @@ function everlitBeaconLoad(server) {
   return list
 }
 
+// 只在多塔时按维度和 128 格网格索引。保存、重新加载后按需重建，不把索引写入存档。
+// 每座塔按最大增益半径放入可能覆盖的格子，查询时仍按当刻的燃料、等级和圆形边界判定。
+var EVERLIT_COVER_INDEX = null
+var EVERLIT_COVER_CELL = 128
+var EVERLIT_COVER_THRESHOLD = 8
+var EVERLIT_COVER_MAX = 0
+for (var everlitTier in EVERLIT_BEACON_LEVELS) {
+  EVERLIT_COVER_MAX = Math.max(EVERLIT_COVER_MAX, EVERLIT_BEACON_LEVELS[everlitTier].radius * 1.5)
+}
+
+function everlitBeaconCandidates(list, dim, x, z) {
+  if (list.length < EVERLIT_COVER_THRESHOLD) return list
+  if (EVERLIT_COVER_INDEX == null || EVERLIT_COVER_INDEX.source !== list || EVERLIT_COVER_INDEX.count != list.length) {
+    var cells = {}
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i]
+      var left = Math.floor((b.x + 0.5 - EVERLIT_COVER_MAX) / EVERLIT_COVER_CELL)
+      var right = Math.floor((b.x + 0.5 + EVERLIT_COVER_MAX) / EVERLIT_COVER_CELL)
+      var front = Math.floor((b.z + 0.5 - EVERLIT_COVER_MAX) / EVERLIT_COVER_CELL)
+      var back = Math.floor((b.z + 0.5 + EVERLIT_COVER_MAX) / EVERLIT_COVER_CELL)
+      for (var cx = left; cx <= right; cx++) {
+        for (var cz = front; cz <= back; cz++) {
+          var key = b.dim + '/' + cx + '/' + cz
+          if (!cells[key]) cells[key] = []
+          cells[key].push(b)
+        }
+      }
+    }
+    EVERLIT_COVER_INDEX = { source: list, count: list.length, cells: cells }
+  }
+  return EVERLIT_COVER_INDEX.cells[dim + '/' + Math.floor(x / EVERLIT_COVER_CELL) + '/' + Math.floor(z / EVERLIT_COVER_CELL)]
+}
+
 function everlitBeaconSave(server, list) {
+  EVERLIT_COVER_INDEX = null
   EVERLIT_BEACON_CACHE = list
   server.persistentData.putString(EVERLIT_BEACON_KEY, JSON.stringify(list))
 }
@@ -149,7 +183,7 @@ function everlitBeaconUnregister(server, dim, x, y, z) {
 }
 
 // 以 (cx, cz) 为塔心检查结构，返回不符之处的说明列表。空列表表示结构正确。
-function everlitBeaconMismatches(level, coreX, coreY, coreZ, cx, cz, spec) {
+function everlitBeaconMismatches(level, coreX, coreY, coreZ, cx, cz, spec, limit) {
   var problems = []
   var half = spec.half
   var top = spec.height - 1
@@ -160,7 +194,6 @@ function everlitBeaconMismatches(level, coreX, coreY, coreZ, cx, cz, spec) {
         var y = coreY + dy
         var z = cz + dz
         var block = level.getBlock(x, y, z)
-        var id = String(block.id)
         var onRing = Math.abs(dx) == half || Math.abs(dz) == half
         var isCenter = dx == 0 && dz == 0
         var want = ''
@@ -168,7 +201,7 @@ function everlitBeaconMismatches(level, coreX, coreY, coreZ, cx, cz, spec) {
         if (dy == 0) {
           if (x == coreX && z == coreZ) {
             want = '核心座'
-            ok = id == 'everlit:beacon_core'
+            ok = String(block.id) == 'everlit:beacon_core'
           } else {
             want = '外壳'
             ok = block.hasTag(spec.casing)
@@ -185,7 +218,7 @@ function everlitBeaconMismatches(level, coreX, coreY, coreZ, cx, cz, spec) {
             ok = block.hasTag(spec.lens)
           } else {
             want = '空气'
-            ok = everlitBeaconIsAir(id)
+            ok = everlitBeaconIsAir(String(block.id))
           }
         } else {
           if (onRing && spec.coil != null && dy == top - 2) {
@@ -196,10 +229,12 @@ function everlitBeaconMismatches(level, coreX, coreY, coreZ, cx, cz, spec) {
             ok = block.hasTag(spec.casing)
           } else {
             want = '空气'
-            ok = everlitBeaconIsAir(id)
+            ok = everlitBeaconIsAir(String(block.id))
           }
         }
         if (!ok) {
+          // 相同错数时保留原来的方向，后面的方向已经不可能更好。
+          if (limit != null && problems.length + 1 >= limit) return null
           problems.push('第 ' + (dy + 1) + ' 层 (' + x + ', ' + y + ', ' + z + ') 应该是' + want)
         }
       }
@@ -217,7 +252,8 @@ function everlitBeaconCheck(level, x, y, z, beaconLevel) {
   var best = null
   for (var i = 0; i < EVERLIT_DIRECTIONS.length; i++) {
     var dir = EVERLIT_DIRECTIONS[i]
-    var problems = everlitBeaconMismatches(level, x, y, z, x + dir[0] * spec.half, z + dir[1] * spec.half, spec)
+    var problems = everlitBeaconMismatches(level, x, y, z, x + dir[0] * spec.half, z + dir[1] * spec.half, spec, best == null ? null : best.length)
+    if (problems == null) continue
     if (best == null || problems.length < best.length) {
       best = problems
     }
@@ -295,16 +331,23 @@ function everlitBeaconRadius(beacon, now) {
 // 从核心座正下方的容器里取 1 个带指定标签的物品。返回取到的火种的阶数（1 到 4），没取到返回 0。
 // 阶数看标签：带 <tag>_t2 的算二阶，以此类推；都不带的算一阶。
 function everlitBeaconTakeFuel(level, beacon, tag) {
-  var below = level.getBlock(beacon.x, beacon.y - 1, beacon.z)
-  var inventory = below.inventory
+  return everlitBeaconReadFuel(level.getBlock(beacon.x, beacon.y - 1, beacon.z).inventory, tag, null)
+}
+
+// 双路同时缺料时顺便记录有没有窑炉火种。空箱、杂物箱只遍历一次。
+// 取过物品后容器可能移动堆叠，因此仍从头检查第二路。
+function everlitBeaconReadFuel(inventory, tag, other) {
   if (inventory == null) {
     return 0
   }
   var slots = inventory.getSlots()
   for (var slot = 0; slot < slots; slot++) {
     var stack = inventory.getStackInSlot(slot)
-    if (!stack.isEmpty() && stack.hasTag(tag)) {
+    if (stack.isEmpty()) continue
+    if (other != null && !other.checkBuilder && stack.hasTag('everlit:fuel_builder')) other.checkBuilder = true
+    if (stack.hasTag(tag)) {
       // 模组容器可以展示物品却禁止提取。仅按实际取到的物品结算。
+      if (other != null) other.checkBuilder = true // 即使提取失败也重新读取第二路
       var taken = inventory.extractItem(slot, 1, false)
       if (taken == null || taken.isEmpty() || taken.getCount() != 1 || !taken.hasTag(tag)) {
         continue
@@ -329,16 +372,20 @@ function everlitBeaconFuelOnce(server, beacon, now) {
   if (level == null || !level.isLoaded(new BlockPos(beacon.x, beacon.y, beacon.z))) {
     return false
   }
+  if (beacon.harvestUntil > now && beacon.builderUntil > now) return false
+  var inventory = level.getBlock(beacon.x, beacon.y - 1, beacon.z).inventory
+  if (inventory == null) return false
   var taken = false
+  var other = beacon.builderUntil <= now && beacon.harvestUntil <= now ? { checkBuilder: false } : null
   if (beacon.harvestUntil <= now) {
-    var harvestTier = everlitBeaconTakeFuel(level, beacon, 'everlit:fuel_harvest')
+    var harvestTier = everlitBeaconReadFuel(inventory, 'everlit:fuel_harvest', other)
     if (harvestTier > 0) {
       beacon.harvestUntil = now + EVERLIT_FUEL_PERIOD_TICKS * Math.pow(2, harvestTier - 1)
       taken = true
     }
   }
-  if (beacon.builderUntil <= now) {
-    var builderTier = everlitBeaconTakeFuel(level, beacon, 'everlit:fuel_builder')
+  if (beacon.builderUntil <= now && (other == null || other.checkBuilder)) {
+    var builderTier = everlitBeaconReadFuel(inventory, 'everlit:fuel_builder', null)
     if (builderTier > 0) {
       beacon.builderUntil = now + EVERLIT_FUEL_PERIOD_TICKS * Math.pow(2, builderTier - 1)
       taken = true
@@ -421,20 +468,27 @@ var EVERLIT_CROP_COLUMN_PERIOD = 144 // 每一格平均隔多少次结算被取�
 var EVERLIT_CROP_SCAN_DOWN = 6
 var EVERLIT_CROP_SCAN_UP = 12
 
-// 替 (x, y, z) 上的作物撒一次骨粉。那里不是作物、已经长不动了，返回 false。
+// 一列要读 19 个方块，空气无需查类，其他位置复用当前脚本环境的类引用。
+var EVERLIT_BONEMEAL_CLASS = null
+var EVERLIT_CROP_CLASS = null
+
 function everlitBeaconGrowBlock(level, x, y, z) {
-  var BonemealableBlock = Java.loadClass('net.minecraft.world.level.block.BonemealableBlock')
-  var CropBlock = Java.loadClass('net.minecraft.world.level.block.CropBlock')
   var pos = new BlockPos(x, y, z)
   var state = level.getBlockState(pos)
   if (state.isAir()) {
     return false
   }
+  if (EVERLIT_BONEMEAL_CLASS == null) {
+    EVERLIT_BONEMEAL_CLASS = Java.loadClass('net.minecraft.world.level.block.BonemealableBlock')
+  }
   var block = state.getBlock()
-  if (!(block instanceof BonemealableBlock)) {
+  if (!(block instanceof EVERLIT_BONEMEAL_CLASS)) {
     return false
   }
-  if (!(block instanceof CropBlock) && !level.getBlock(x, y, z).hasTag('minecraft:crops')) {
+  if (EVERLIT_CROP_CLASS == null) {
+    EVERLIT_CROP_CLASS = Java.loadClass('net.minecraft.world.level.block.CropBlock')
+  }
+  if (!(block instanceof EVERLIT_CROP_CLASS) && !level.getBlock(x, y, z).hasTag('minecraft:crops')) {
     return false
   }
   if (!block.isValidBonemealTarget(level, pos, state, false)) {
@@ -502,7 +556,8 @@ function everlitBeaconBuffPlayer(beacon, p, now) {
 
 // 某个位置是否处在任意一座已点亮灯塔的半径内。
 function everlitBeaconCovers(server, dim, x, z) {
-  var list = everlitBeaconLoad(server)
+  var list = everlitBeaconCandidates(everlitBeaconLoad(server), dim, x, z)
+  if (!list || list.length == 0) return false
   var now = everlitBeaconNow(server)
   for (var i = 0; i < list.length; i++) {
     var beacon = list[i]
@@ -600,6 +655,7 @@ ServerEvents.tick(function (event) {
 global.everlitSpawnChecks = 0
 global.everlitSpawnHook = function (event) {
   global.everlitSpawnChecks++
+  if (EVERLIT_BEACON_CACHE != null && EVERLIT_BEACON_CACHE.length == 0) return
   if (String(event.getSpawnType()) != 'NATURAL') {
     return
   }
