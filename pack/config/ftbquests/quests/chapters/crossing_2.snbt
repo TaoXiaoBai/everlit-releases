@@ -1,0 +1,324 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "crossing_2"
+	group: "787C3C32880C583C"
+	icon: "minecraft:campfire"
+	id: "547E11FAA2AE7124"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["1EC199702A0F64B2"]
+			description: [
+				"{everlit.quest.ch2_route_a1.text0}"
+				""
+				"{everlit.quest.ch2_route_a1.text2}"
+			]
+			id: "48821399FF007791"
+			progression_mode: "linear"
+			tasks: [
+				{
+					count: 6L
+					id: "312447CEA6305A4D"
+					item: "create:belt_connector"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "1D6F46D358282BF4"
+					item: "create:depot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch2_route_a1.title}"
+			x: -2.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["48821399FF007791"]
+			description: ["{everlit.quest.ch2_route_a2.text0}"]
+			id: "76D9DC91988F2837"
+			progression_mode: "linear"
+			tasks: [
+				{
+					count: 4L
+					id: "0FB0DC94F6133EAD"
+					item: "create:brass_funnel"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "625200B499CF05E1"
+					item: "create:smart_chute"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch2_route_a2.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["76D9DC91988F2837"]
+			description: ["{everlit.quest.ch2_route_a3.text0}"]
+			id: "2CF74857E76FED1B"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "43E1C0CED5B934B1"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "007A2D82D96B465D"
+					item: "create:mechanical_arm"
+					type: "item"
+				}
+				{
+					count: 3L
+					id: "4DBBE5A33025D5B9"
+					item: "create:precision_mechanism"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch2_route_a3.title}"
+			x: 2.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["1EC199702A0F64B2"]
+			description: [
+				"{everlit.quest.ch2_route_b1.text0}"
+				""
+				"{everlit.quest.ch2_route_b1.text2}"
+			]
+			icon: "minecraft:campfire"
+			id: "03C9EAB0FC3DEB63"
+			progression_mode: "linear"
+			tasks: [
+				{
+					advancement: "minecraft:nether/ride_strider"
+					criterion: ""
+					id: "4B5854E99E029F29"
+					title: "{everlit.quest.ch2_route_b1.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch2_route_b1.title}"
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["03C9EAB0FC3DEB63"]
+			description: ["{everlit.quest.ch2_route_b2.text0}"]
+			icon: "minecraft:blaze_rod"
+			id: "64944959A2279670"
+			progression_mode: "linear"
+			tasks: [
+				{
+					advancement: "minecraft:nether/find_fortress"
+					criterion: ""
+					id: "41532F4BF4E0D7C4"
+					title: "{everlit.quest.ch2_route_b2.task0}"
+					type: "advancement"
+				}
+				{
+					count: 6L
+					id: "7FD57333CD138178"
+					item: "minecraft:blaze_rod"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch2_route_b2.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["64944959A2279670"]
+			description: ["{everlit.quest.ch2_route_b3.text0}"]
+			icon: "minecraft:blackstone"
+			id: "248AFF14840033C1"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "32BC34715CE79962"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					advancement: "minecraft:nether/find_bastion"
+					criterion: ""
+					id: "2E8EC229DE3D1E52"
+					title: "{everlit.quest.ch2_route_b3.task0}"
+					type: "advancement"
+				}
+				{
+					count: 32L
+					id: "7AB1C4FE67C58424"
+					item: "minecraft:blackstone"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch2_route_b3.title}"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1EC199702A0F64B2"]
+			description: [
+				"{everlit.quest.ch2_route_c1.text0}"
+				""
+				"{everlit.quest.ch2_route_c1.text2}"
+			]
+			id: "6EA8B93BEA149368"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "4192ADB4B85DB8E5"
+					item: "farmersdelight:onion_crate"
+					type: "item"
+				}
+				{
+					id: "218E9C727A69D612"
+					item: "farmersdelight:tomato_crate"
+					type: "item"
+				}
+				{
+					id: "7F8ECA71BB15C029"
+					item: "farmersdelight:cabbage_crate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch2_route_c1.title}"
+			x: -2.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["6EA8B93BEA149368"]
+			description: ["{everlit.quest.ch2_route_c2.text0}"]
+			id: "203781DA1CAD3296"
+			progression_mode: "linear"
+			tasks: [
+				{
+					count: 8L
+					id: "75039EAD52880F73"
+					item: "farmersdelight:cabbage_rolls"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "7F108823D2FCE12B"
+					item: "farmersdelight:steak_and_potatoes"
+					type: "item"
+				}
+				{
+					id: "1AAC6902E773CCB2"
+					item: "farmersdelight:apple_pie"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch2_route_c2.title}"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["203781DA1CAD3296"]
+			description: ["{everlit.quest.ch2_route_c3.text0}"]
+			id: "76488DC679B06D08"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "16066B81AC8B40AC"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "05749B62A8432989"
+					item: "farmersdelight:roast_chicken_block"
+					type: "item"
+				}
+				{
+					id: "603FFCE10680A66D"
+					item: "farmersdelight:stuffed_pumpkin_block"
+					type: "item"
+				}
+				{
+					id: "42075CCD6CCD3B64"
+					item: "farmersdelight:honey_glazed_ham_block"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch2_route_c3.title}"
+			x: 2.5d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"2CF74857E76FED1B"
+				"248AFF14840033C1"
+				"76488DC679B06D08"
+			]
+			description: ["{everlit.quest.ch2_project.text0}"]
+			icon: "minecraft:writable_book"
+			id: "1B8385ECC2B58927"
+			min_required_dependencies: 2
+			progression_mode: "linear"
+			shape: "diamond"
+			size: 1.35d
+			tasks: [
+				{
+					id: "0B352FDF978B0F1F"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.ch2_project.title}"
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2CF74857E76FED1B"
+				"248AFF14840033C1"
+				"76488DC679B06D08"
+			]
+			description: [
+				"{everlit.quest.ch2_keepsake.text0}"
+				""
+				"{everlit.quest.ch2_keepsake.text2}"
+			]
+			hide_dependency_lines: true
+			icon: "minecraft:shelter_pottery_sherd"
+			id: "753AFC62C09A9280"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "244CC385C3A2557E"
+					item: "minecraft:shelter_pottery_sherd"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "50A7F1193E918C9E"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.ch2_keepsake.title}"
+			x: 5.0d
+			y: 3.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.crossing2.sub0}"]
+	title: "{everlit.chapter.crossing2.title}"
+}

@@ -26,6 +26,8 @@
 				"{everlit.quest.ch4_start.text12}"
 				""
 				"{everlit.quest.ch4_start.text14}"
+				""
+				"{everlit.quest.ch4_start.text16}"
 			]
 			icon: "gtceu:hv_machine_hull"
 			id: "781DB55A0F7D388F"
@@ -674,6 +676,8 @@
 				"{everlit.quest.ch4_ignite.text0}"
 				""
 				"{everlit.quest.ch4_ignite.text2}"
+				""
+				"{everlit.quest.ch4_ignite.text4}"
 			]
 			icon: "everlit:wick_l4"
 			id: "11F883D077FA29AD"
@@ -847,7 +851,10 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["2FA54E35876D8FAF"]
+			dependencies: [
+				"2FA54E35876D8FAF"
+				"7DEE47B11D837029"
+			]
 			description: [
 				"{everlit.quest.ch4_done.text0}"
 				""
@@ -855,6 +862,7 @@
 			]
 			icon: "everlit:beacon_core"
 			id: "740203F4294C6910"
+			progression_mode: "linear"
 			shape: "hexagon"
 			size: 2.0d
 			tasks: [
@@ -868,14 +876,20 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["11F883D077FA29AD"]
+			dependencies: [
+				"11F883D077FA29AD"
+				"3D2BD3A87E4B0DD0"
+			]
 			description: [
 				"{everlit.quest.ch4_tribute_artisan.text0}"
 				""
 				"{everlit.quest.ch4_tribute_artisan.text2}"
+				""
+				"{everlit.quest.ch4_tribute_artisan.text4}"
 			]
 			id: "6F54CA8E30ED5791"
 			optional: true
+			progression_mode: "linear"
 			shape: "rsquare"
 			tasks: [
 				{
@@ -891,14 +905,20 @@
 			y: -3.75d
 		}
 		{
-			dependencies: ["11F883D077FA29AD"]
+			dependencies: [
+				"11F883D077FA29AD"
+				"3D2BD3A87E4B0DD0"
+			]
 			description: [
 				"{everlit.quest.ch4_tribute_nexus.text0}"
 				""
 				"{everlit.quest.ch4_tribute_nexus.text2}"
+				""
+				"{everlit.quest.ch4_tribute_nexus.text4}"
 			]
 			id: "1EB7E27046A75CAF"
 			optional: true
+			progression_mode: "linear"
 			shape: "rsquare"
 			tasks: [
 				{
@@ -914,14 +934,20 @@
 			y: -2.25d
 		}
 		{
-			dependencies: ["11F883D077FA29AD"]
+			dependencies: [
+				"11F883D077FA29AD"
+				"3D2BD3A87E4B0DD0"
+			]
 			description: [
 				"{everlit.quest.ch4_tribute_arcane.text0}"
 				""
 				"{everlit.quest.ch4_tribute_arcane.text2}"
+				""
+				"{everlit.quest.ch4_tribute_arcane.text4}"
 			]
 			id: "1F43ACBD3ECE28B9"
 			optional: true
+			progression_mode: "linear"
 			shape: "rsquare"
 			tasks: [
 				{
@@ -937,14 +963,20 @@
 			y: -0.75d
 		}
 		{
-			dependencies: ["11F883D077FA29AD"]
+			dependencies: [
+				"11F883D077FA29AD"
+				"3D2BD3A87E4B0DD0"
+			]
 			description: [
 				"{everlit.quest.ch4_tribute_expedition.text0}"
 				""
 				"{everlit.quest.ch4_tribute_expedition.text2}"
+				""
+				"{everlit.quest.ch4_tribute_expedition.text4}"
 			]
 			id: "497DA26D2E4BB429"
 			optional: true
+			progression_mode: "linear"
 			shape: "rsquare"
 			tasks: [
 				{
@@ -960,14 +992,20 @@
 			y: 0.75d
 		}
 		{
-			dependencies: ["11F883D077FA29AD"]
+			dependencies: [
+				"11F883D077FA29AD"
+				"3D2BD3A87E4B0DD0"
+			]
 			description: [
 				"{everlit.quest.ch4_tribute_harvest.text0}"
 				""
 				"{everlit.quest.ch4_tribute_harvest.text2}"
+				""
+				"{everlit.quest.ch4_tribute_harvest.text4}"
 			]
 			id: "2D215FFF9EEAF9D6"
 			optional: true
+			progression_mode: "linear"
 			shape: "rsquare"
 			tasks: [
 				{
@@ -983,14 +1021,20 @@
 			y: 2.25d
 		}
 		{
-			dependencies: ["11F883D077FA29AD"]
+			dependencies: [
+				"11F883D077FA29AD"
+				"3D2BD3A87E4B0DD0"
+			]
 			description: [
 				"{everlit.quest.ch4_tribute_builder.text0}"
 				""
 				"{everlit.quest.ch4_tribute_builder.text2}"
+				""
+				"{everlit.quest.ch4_tribute_builder.text4}"
 			]
 			id: "4B2C3A801F29EA2A"
 			optional: true
+			progression_mode: "linear"
 			shape: "rsquare"
 			tasks: [
 				{

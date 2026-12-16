@@ -1,0 +1,341 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "crossing_4"
+	group: "787C3C32880C583C"
+	icon: "minecraft:lantern"
+	id: "0D1723730874ADE8"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["7B87625F0AD87C79"]
+			description: [
+				"{everlit.quest.ch4_route_a1.text0}"
+				""
+				"{everlit.quest.ch4_route_a1.text2}"
+			]
+			id: "7433BF0482A6697A"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "3F32DE50AF1BB6D3"
+					item: "mekanism:logistical_sorter"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "198AD0D51A396F97"
+					item: "mekanism:basic_logistical_transporter"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch4_route_a1.title}"
+			x: -2.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7433BF0482A6697A"]
+			description: ["{everlit.quest.ch4_route_a2.text0}"]
+			id: "2560A5E8E9C917C7"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "04E044DDA506190D"
+					item: "mekanism:enrichment_chamber"
+					type: "item"
+				}
+				{
+					id: "7F67F391F4894B91"
+					item: "mekanism:crusher"
+					type: "item"
+				}
+				{
+					id: "2B6E921B929E2920"
+					item: "mekanism:energized_smelter"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch4_route_a2.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["2560A5E8E9C917C7"]
+			description: ["{everlit.quest.ch4_route_a3.text0}"]
+			id: "1DD0591509BD7E73"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "5307ED93ADB200BD"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "488C894C50FA7649"
+					item: "mekanism:electrolytic_separator"
+					type: "item"
+				}
+				{
+					id: "228BAE416695E2E6"
+					item: "mekanism:purification_chamber"
+					type: "item"
+				}
+				{
+					id: "45F760DD27971DF3"
+					item: "mekanism:advanced_energy_cube"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch4_route_a3.title}"
+			x: 2.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7B87625F0AD87C79"]
+			description: [
+				"{everlit.quest.ch4_route_b1.text0}"
+				""
+				"{everlit.quest.ch4_route_b1.text2}"
+			]
+			icon: "undergarden:cloggrum_ingot"
+			id: "6E0890DCDA370774"
+			progression_mode: "linear"
+			tasks: [
+				{
+					advancement: "undergarden:undergarden/enter_undergarden"
+					criterion: ""
+					id: "38EAEB00634E0A36"
+					title: "{everlit.quest.ch4_route_b1.task0}"
+					type: "advancement"
+				}
+				{
+					count: 12L
+					id: "29538927EDE5407F"
+					item: "undergarden:cloggrum_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch4_route_b1.title}"
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6E0890DCDA370774"]
+			description: ["{everlit.quest.ch4_route_b2.text0}"]
+			icon: "undergarden:froststeel_ingot"
+			id: "0F0ED317EF782441"
+			progression_mode: "linear"
+			tasks: [
+				{
+					advancement: "undergarden:undergarden/stoneborn_trade"
+					criterion: ""
+					id: "723B9A3FFB196079"
+					title: "{everlit.quest.ch4_route_b2.task0}"
+					type: "advancement"
+				}
+				{
+					count: 4L
+					id: "215D440CFEE3A980"
+					item: "undergarden:froststeel_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch4_route_b2.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F0ED317EF782441"]
+			description: ["{everlit.quest.ch4_route_b3.text0}"]
+			icon: "deeperdarker:echo_planks"
+			id: "03FDED9CA340596B"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "4B438500D9122BEA"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					advancement: "deeperdarker:main/enter_otherside"
+					criterion: ""
+					id: "1639C61F08235F94"
+					title: "{everlit.quest.ch4_route_b3.task0}"
+					type: "advancement"
+				}
+				{
+					count: 16L
+					id: "1BF70D03167AEB7B"
+					item: "deeperdarker:echo_planks"
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "3B631B265B940DB1"
+					item: "deeperdarker:cobbled_sculk_stone"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch4_route_b3.title}"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7B87625F0AD87C79"]
+			description: [
+				"{everlit.quest.ch4_route_c1.text0}"
+				""
+				"{everlit.quest.ch4_route_c1.text2}"
+			]
+			id: "3DCDB27F5B075D31"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "7D3E9DFBFEFEA796"
+					item: "industrialforegoing:plant_sower"
+					type: "item"
+				}
+				{
+					id: "7B1C24E56259453F"
+					item: "industrialforegoing:plant_gatherer"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch4_route_c1.title}"
+			x: -2.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["3DCDB27F5B075D31"]
+			description: ["{everlit.quest.ch4_route_c2.text0}"]
+			id: "79AFD8FC23DC387A"
+			progression_mode: "linear"
+			tasks: [
+				{
+					count: 4L
+					id: "37306A70FE294D33"
+					item: "farmersdelight:rice_bale"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "0C8B68461AE7504A"
+					item: "farmersdelight:tomato_crate"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "06E5CF07FF6FE57B"
+					item: "farmersdelight:onion_crate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch4_route_c2.title}"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["79AFD8FC23DC387A"]
+			description: ["{everlit.quest.ch4_route_c3.text0}"]
+			id: "1BC1C9DB98E84970"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "14DD556E482F6B2F"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					count: 2L
+					id: "3A13C16F5ECCF960"
+					item: "farmersdelight:shepherds_pie_block"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "39C2205C4B87597D"
+					item: "farmersdelight:stuffed_pumpkin_block"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "7921EFD3035FF30E"
+					item: "farmersdelight:sweet_berry_cheesecake"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch4_route_c3.title}"
+			x: 2.5d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"1DD0591509BD7E73"
+				"03FDED9CA340596B"
+				"1BC1C9DB98E84970"
+			]
+			description: ["{everlit.quest.ch4_project.text0}"]
+			icon: "minecraft:writable_book"
+			id: "3D2BD3A87E4B0DD0"
+			min_required_dependencies: 2
+			progression_mode: "linear"
+			shape: "diamond"
+			size: 1.35d
+			tasks: [
+				{
+					id: "0008708F29F62EBB"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.ch4_project.title}"
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"1DD0591509BD7E73"
+				"03FDED9CA340596B"
+				"1BC1C9DB98E84970"
+			]
+			description: [
+				"{everlit.quest.ch4_keepsake.text0}"
+				""
+				"{everlit.quest.ch4_keepsake.text2}"
+			]
+			hide_dependency_lines: true
+			icon: "minecraft:miner_pottery_sherd"
+			id: "567DE77CAC34ABF6"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "6B41516BC04F3F02"
+					item: "minecraft:miner_pottery_sherd"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "691AB392E6692D86"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.ch4_keepsake.title}"
+			x: 5.0d
+			y: 3.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.crossing4.sub0}"]
+	title: "{everlit.chapter.crossing4.title}"
+}

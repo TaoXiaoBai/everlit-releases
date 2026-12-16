@@ -232,6 +232,49 @@ class PhaseOne(unittest.TestCase):
                                 for k in keys))
             self.assertFalse(any("符文火种" in zh[k] or "Rune Kindling" in en[k] for k in keys))
 
+    def test_crossing_routes(self):
+        sheet = everlit_quests.load(ci_inputs.ROOT)
+        quests = {q["key"]: q for _, q in everlit_quests.all_quests(sheet)}
+        pages = {c["key"]: c for c in sheet["chapters"] if c["group"] == "crossing"}
+        self.assertEqual({f"crossing{n}" for n in range(2, 7)}, set(pages))
+
+        def check(key, deps, minimum=None):
+            q = quests[key]
+            self.assertEqual(deps, q["deps"], key)
+            out = everlit_quests._quest(q)
+            self.assertEqual("linear", out.get("progression_mode"), key)
+            self.assertEqual(minimum, out.get("min_required_dependencies"), key)
+            return q
+
+        memories = []
+        for n in range(2, 7):
+            prefix = f"ch{n}_"
+            ends = []
+            page = {q["key"] for q in pages[f"crossing{n}"]["quests"]}
+            for row in "abc":
+                last = f"ch{n-1}_done"
+                for step in range(1, 4):
+                    key = f"{prefix}route_{row}{step}"
+                    self.assertIn(key, page)
+                    q = check(key, [last])
+                    self.assertTrue(q["tasks"])
+                    for t in q["tasks"]:
+                        self.assertTrue(t.get("have") or t.get("advancement"))
+                        self.assertFalse(t.get("submit") or t.get("check"))
+                    last = key
+                ends.append(last)
+            seal = prefix + "project"
+            self.assertEqual([{"check": True}], check(seal, ends, 2)["tasks"])
+            memories.append(prefix + "keepsake")
+            self.assertTrue(check(memories[-1], ends)["optional"])
+            self.assertTrue({seal, memories[-1]} <= page)
+            light = prefix + "light"
+            self.assertEqual(6, len(quests[light]["deps"]))
+            for key in quests[light]["deps"]:
+                check(key, [prefix + "ignite", seal])
+            check(prefix + "done", [prefix + "tech_core", light])
+        self.assertTrue(check("crossing_epilogue", memories + ["final_light"])["optional"])
+
     def test_late_game_deadlocks(self):
         # 同一份任务源表，替换成最小配方图。只检查主线点灯，不要求可选任务都可达。
         with tempfile.TemporaryDirectory() as directory, patch.object(reach, "ROOT", Path(directory)):
@@ -239,7 +282,12 @@ class PhaseOne(unittest.TestCase):
             reg, sheets = root / "registry", root / "design/sheets"
             reg.mkdir()
             sheets.mkdir(parents=True)
-            (sheets / "quests.json").write_bytes((ci_inputs.ROOT / "design/sheets/quests.json").read_bytes())
+            sheet = everlit_quests.load(ci_inputs.ROOT)
+            # 为三行分别造一个来源。可使其中一项依赖本章碎片，检验会不会提前放行。
+            for _, q in everlit_quests.all_quests(sheet):
+                if "_route_" in q["key"]:
+                    q["tasks"] = [{"have": "everlit:kit_" + q["key"][:-1]}]
+            (sheets / "quests.json").write_text(json.dumps(sheet))
             (sheets / "loot.csv").write_text("entity,item,chapter\nminecraft:wither,everlit:mark_wither,2\n")
             ingredients = ["stone", "obsidian", "flint_and_steel", "soul_sand", "wither_skeleton_skull"]
             (reg / "tags_all.json").write_text("{}")
@@ -263,13 +311,29 @@ class PhaseOne(unittest.TestCase):
                 make(f"wick_l{n}")
                 make(f"beacon_lens_t{n}")
                 if n > 1:
+                    for row in "abc":
+                        make(f"kit_ch{n}_route_{row}")
                     make(f"beacon_coil_t{n}")
                     make(f"beacon_brazier_t{n}")
             for n in range(1, 8):
                 for guild in reach.GUILDS[:reach.TRIBUTES[n]]:
                     make(f"kindling_{guild}_t{n}")
             make("everlit_lamp", "i:minecraft:nether_star")
+            for n in (1, 2):
+                make(f"kindling_harvest_t{n}")
+                make(f"kindling_expedition_t{n}")
             self.assertTrue(result()["7"]["complete"])
+            make("kit_ch2_route_a", "i:everlit:beacon_shard_ch2")
+            pair = result()
+            self.assertTrue(pair["7"]["complete"])
+            self.assertEqual(["b", "c"], pair["2"]["project_routes"])
+            self.assertTrue(pair["no_tech"]["2"]["enough"])
+            make("kit_ch2_route_c", "i:everlit:beacon_shard_ch2")
+            one = result()
+            self.assertFalse(one["no_tech"]["2"]["enough"])
+            self.assertFalse(one["2"]["lit"])
+            self.assertFalse(one["7"]["complete"])
+            make("kit_ch2_route_c")
             ingredients.remove("wither_skeleton_skull")
             self.assertFalse(result()["7"]["complete"])
             ingredients.append("wither_skeleton_skull")

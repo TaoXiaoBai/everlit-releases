@@ -359,6 +359,57 @@ function everlitPlayertestQuestbook(server, player) {
       }
     }
   }
+  // 独立检查三选二与六家交差的交集。只模拟路线末项完成状态，不替代实际物品和进度测试。
+  var ids = expected.get('ids')
+  function projectId(key) {
+    return everlitPlayertestStr(ids.get(key))
+  }
+  function progress(key, done) {
+    server.runCommandSilent('ftbquests change_progress ' + player.username + (done ? ' complete ' : ' reset ') + projectId(key))
+  }
+  function available(key) {
+    return data.canStartTasks(byCode[projectId(key)])
+  }
+  var guilds = ['artisan', 'nexus', 'arcane', 'expedition', 'harvest', 'builder']
+  function openCount(prefix) {
+    var total = 0
+    for (var j = 0; j < guilds.length; j++) {
+      if (available(prefix + 'tribute_' + guilds[j])) total++
+    }
+    return total
+  }
+  for (var chapter = 2; chapter <= 6; chapter++) {
+    var prefix = 'ch' + chapter + '_'
+    var seal = prefix + 'project'
+    var memory = prefix + 'keepsake'
+    var ignition = prefix + 'ignite'
+    var ends = [prefix + 'route_a3', prefix + 'route_b3', prefix + 'route_c3']
+    var title = '渡口工程第 ' + chapter + ' 章 '
+    progress(seal, false)
+    progress(memory, false)
+    progress(ignition, false)
+    for (var e = 0; e < 3; e++) progress(ends[e], false)
+    note(title + '空白不能签收', !available(seal), '')
+    for (var i = 0; i < 3; i++) {
+      var next = (i + 1) % 3
+      progress(ends[i], true)
+      note(title + ends[i] + ' 单路不能签收', !available(seal), '')
+      progress(ends[next], true)
+      note(title + ends[i] + ' 和 ' + ends[next] + ' 可签收但不能留念', available(seal) && !available(memory), '')
+      progress(ends[next], false)
+      progress(ends[i], false)
+    }
+    for (var all = 0; all < 3; all++) progress(ends[all], true)
+    note(title + '三路可以留念', available(memory), '')
+    progress(ignition, true)
+    note(title + '只点火不能交差', openCount(prefix) == 0, '')
+    progress(seal, true)
+    note(title + '签收和点火后六家都能交差', openCount(prefix) == 6, '')
+    progress(ignition, false)
+    note(title + '只签收不能交差', openCount(prefix) == 0, '')
+    progress(seal, false)
+    for (var clean = 0; clean < 3; clean++) progress(ends[clean], false)
+  }
   return records
 }
 

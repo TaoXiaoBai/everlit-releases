@@ -20,6 +20,10 @@
   {
    "key": "guide",
    "title": "指南"
+  },
+  {
+   "key": "crossing",
+   "title": "渡口工程"
   }
  ],
  "chapters": [
@@ -8510,7 +8514,9 @@
       "",
       "三、要去下界。远征会这一章有四个首领。",
       "",
-      "仍然任选三家。不搭科技机器可以选秘法、远征、丰饶。想走营造线，先看营造会的二阶许可证。即使这章跳过营造，终章也要沿着四阶许可证补上殖民地建设。"
+      "仍然任选三家。不搭科技机器可以选秘法、远征、丰饶。想走营造线，先看营造会的二阶许可证。即使这章跳过营造，终章也要沿着四阶许可证补上殖民地建设。",
+      "",
+      "交差前，打开「渡口工程」第 2 页《渡口复航》。三条路线任选两条，每条从左向右完成三步，再点签收。物品只检查持有，不收走。 不搭科技机器可以走中间的下界线和下方的料理线。"
      ],
      "tasks": [
       {
@@ -9158,7 +9164,9 @@
      "text": [
       "搭好以后，手持二级灯芯右键核心座。",
       "",
-      "二级灯塔的范围从二十四格扩大到三十二格。"
+      "二级灯塔的范围从二十四格扩大到三十二格。",
+      "",
+      "交差前，打开「渡口工程」第 2 页《渡口复航》。三条路线任选两条，每条从左向右完成三步，再点签收。物品只检查持有，不收走。 不搭科技机器可以走中间的下界线和下方的料理线。"
      ],
      "tasks": [
       {
@@ -9327,7 +9335,8 @@
       0
      ],
      "deps": [
-      "ch2_tech_core"
+      "ch2_tech_core",
+      "ch2_light"
      ],
      "text": [
       "渡口来了第一条船。船夫把两张沾满花粉的地图摊在桌上，一张画着密林，另一张的岛屿浮在云上。",
@@ -9351,12 +9360,15 @@
       -3.75
      ],
      "deps": [
-      "ch2_ignite"
+      "ch2_ignite",
+      "ch2_project"
      ],
      "text": [
       "上交三十二个二阶锅炉火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 2 页的两路签收。"
      ],
      "tasks": [
       {
@@ -9374,12 +9386,15 @@
       -2.25
      ],
      "deps": [
-      "ch2_ignite"
+      "ch2_ignite",
+      "ch2_project"
      ],
      "text": [
       "上交三十二个二阶电弧火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 2 页的两路签收。"
      ],
      "tasks": [
       {
@@ -9397,12 +9412,15 @@
       -0.75
      ],
      "deps": [
-      "ch2_ignite"
+      "ch2_ignite",
+      "ch2_project"
      ],
      "text": [
       "上交三十二个二阶符文火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 2 页的两路签收。"
      ],
      "tasks": [
       {
@@ -9420,12 +9438,15 @@
       0.75
      ],
      "deps": [
-      "ch2_ignite"
+      "ch2_ignite",
+      "ch2_project"
      ],
      "text": [
       "上交三十二个二阶狩猎火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 2 页的两路签收。"
      ],
      "tasks": [
       {
@@ -9443,12 +9464,15 @@
       2.25
      ],
      "deps": [
-      "ch2_ignite"
+      "ch2_ignite",
+      "ch2_project"
      ],
      "text": [
       "上交三十二个二阶灶台火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 2 页的两路签收。"
      ],
      "tasks": [
       {
@@ -9466,12 +9490,15 @@
       3.75
      ],
      "deps": [
-      "ch2_ignite"
+      "ch2_ignite",
+      "ch2_project"
      ],
      "text": [
       "上交三十二个二阶窑炉火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意三家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 2 页的两路签收。"
      ],
      "tasks": [
       {
@@ -9516,7 +9543,9 @@
       "",
       "四、电压升到 MV。GregTech 这一步要先搭电力高炉炼铝。",
       "",
-      "四个行会的详细步骤在左边各自那一页的第三排。"
+      "四个行会的详细步骤在左边各自那一页的第三排。",
+      "",
+      "交差前，打开「渡口工程」第 3 页《云上驿站》。三条路线任选两条，每条从左向右完成三步，再点签收。物品只检查持有，不收走。"
      ],
      "tasks": [
       {
@@ -10192,7 +10221,9 @@
      "text": [
       "搭好以后，手持三级灯芯右键核心座。",
       "",
-      "三级灯塔的范围从三十二格扩大到四十格。"
+      "三级灯塔的范围从三十二格扩大到四十格。",
+      "",
+      "交差前，打开「渡口工程」第 3 页《云上驿站》。三条路线任选两条，每条从左向右完成三步，再点签收。物品只检查持有，不收走。"
      ],
      "tasks": [
       {
@@ -10361,7 +10392,8 @@
       0
      ],
      "deps": [
-      "ch3_tech_core"
+      "ch3_tech_core",
+      "ch3_light"
      ],
      "text": [
       "船夫在值夜簿里夹了一张招工单。河对岸要建仓库，正缺一位能带工人的建筑师。",
@@ -10385,12 +10417,15 @@
       -3.75
      ],
      "deps": [
-      "ch3_ignite"
+      "ch3_ignite",
+      "ch3_project"
      ],
      "text": [
       "上交六十四个三阶锅炉火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 3 页的两路签收。"
      ],
      "tasks": [
       {
@@ -10408,12 +10443,15 @@
       -2.25
      ],
      "deps": [
-      "ch3_ignite"
+      "ch3_ignite",
+      "ch3_project"
      ],
      "text": [
       "上交六十四个三阶电弧火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 3 页的两路签收。"
      ],
      "tasks": [
       {
@@ -10431,12 +10469,15 @@
       -0.75
      ],
      "deps": [
-      "ch3_ignite"
+      "ch3_ignite",
+      "ch3_project"
      ],
      "text": [
       "上交六十四个三阶符文火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 3 页的两路签收。"
      ],
      "tasks": [
       {
@@ -10454,12 +10495,15 @@
       0.75
      ],
      "deps": [
-      "ch3_ignite"
+      "ch3_ignite",
+      "ch3_project"
      ],
      "text": [
       "上交六十四个三阶狩猎火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 3 页的两路签收。"
      ],
      "tasks": [
       {
@@ -10477,12 +10521,15 @@
       2.25
      ],
      "deps": [
-      "ch3_ignite"
+      "ch3_ignite",
+      "ch3_project"
      ],
      "text": [
       "上交六十四个三阶灶台火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 3 页的两路签收。"
      ],
      "tasks": [
       {
@@ -10500,12 +10547,15 @@
       3.75
      ],
      "deps": [
-      "ch3_ignite"
+      "ch3_ignite",
+      "ch3_project"
      ],
      "text": [
       "上交六十四个三阶窑炉火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 3 页的两路签收。"
      ],
      "tasks": [
       {
@@ -10552,7 +10602,9 @@
       "",
       "五、四级灯塔比前三级大一圈：占地五乘五，外壳也要换成新的。",
       "",
-      "数量又翻了一倍。这一章不搭自动化是做不完的。"
+      "数量又翻了一倍。这一章不搭自动化是做不完的。",
+      "",
+      "交差前，打开「渡口工程」第 4 页《地下水道》。三条路线任选两条，每条从左向右完成三步，再点签收。物品只检查持有，不收走。"
      ],
      "tasks": [
       {
@@ -11250,7 +11302,9 @@
      "text": [
       "搭好以后，手持四级灯芯右键核心座。",
       "",
-      "四级灯塔的范围从四十格扩大到四十八格。"
+      "四级灯塔的范围从四十格扩大到四十八格。",
+      "",
+      "交差前，打开「渡口工程」第 4 页《地下水道》。三条路线任选两条，每条从左向右完成三步，再点签收。物品只检查持有，不收走。"
      ],
      "tasks": [
       {
@@ -11419,7 +11473,8 @@
       0
      ],
      "deps": [
-      "ch4_tech_core"
+      "ch4_tech_core",
+      "ch4_light"
      ],
      "text": [
       "渡口的货船排到了河湾。值夜人给你腾出第五栏货位，问下趟船该收哪五家的货。",
@@ -11443,12 +11498,15 @@
       -3.75
      ],
      "deps": [
-      "ch4_ignite"
+      "ch4_ignite",
+      "ch4_project"
      ],
      "text": [
       "上交一百二十八个四阶锅炉火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 4 页的两路签收。"
      ],
      "tasks": [
       {
@@ -11466,12 +11524,15 @@
       -2.25
      ],
      "deps": [
-      "ch4_ignite"
+      "ch4_ignite",
+      "ch4_project"
      ],
      "text": [
       "上交一百二十八个四阶电弧火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 4 页的两路签收。"
      ],
      "tasks": [
       {
@@ -11489,12 +11550,15 @@
       -0.75
      ],
      "deps": [
-      "ch4_ignite"
+      "ch4_ignite",
+      "ch4_project"
      ],
      "text": [
       "上交一百二十八个四阶符文火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 4 页的两路签收。"
      ],
      "tasks": [
       {
@@ -11512,12 +11576,15 @@
       0.75
      ],
      "deps": [
-      "ch4_ignite"
+      "ch4_ignite",
+      "ch4_project"
      ],
      "text": [
       "上交一百二十八个四阶狩猎火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 4 页的两路签收。"
      ],
      "tasks": [
       {
@@ -11535,12 +11602,15 @@
       2.25
      ],
      "deps": [
-      "ch4_ignite"
+      "ch4_ignite",
+      "ch4_project"
      ],
      "text": [
       "上交一百二十八个四阶灶台火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 4 页的两路签收。"
      ],
      "tasks": [
       {
@@ -11558,12 +11628,15 @@
       3.75
      ],
      "deps": [
-      "ch4_ignite"
+      "ch4_ignite",
+      "ch4_project"
      ],
      "text": [
       "上交一百二十八个四阶窑炉火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意四家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 4 页的两路签收。"
      ],
      "tasks": [
       {
@@ -11605,7 +11678,9 @@
       "四、电压到 EV，机器外壳到 IV。",
       "五、五级灯塔比四级高一层。",
       "",
-      "数量再翻一倍。这些数量没有经过试玩校准。"
+      "数量再翻一倍。这些数量没有经过试玩校准。",
+      "",
+      "交差前，打开「渡口工程」第 5 页《跨界货运》。三条路线任选两条，每条从左向右完成三步，再点签收。物品只检查持有，不收走。"
      ],
      "tasks": [
       {
@@ -12246,7 +12321,9 @@
      "text": [
       "搭好以后，手持五级灯芯右键核心座。",
       "",
-      "五级灯塔的范围从四十八格扩大到五十六格。"
+      "五级灯塔的范围从四十八格扩大到五十六格。",
+      "",
+      "交差前，打开「渡口工程」第 5 页《跨界货运》。三条路线任选两条，每条从左向右完成三步，再点签收。物品只检查持有，不收走。"
      ],
      "tasks": [
       {
@@ -12392,7 +12469,8 @@
       0
      ],
      "deps": [
-      "ch5_tech_core"
+      "ch5_tech_core",
+      "ch5_light"
      ],
      "text": [
       "有人在渡口的航图上添了一条线。它越过河岸，笔直地指向月亮。",
@@ -12416,12 +12494,15 @@
       -3.75
      ],
      "deps": [
-      "ch5_ignite"
+      "ch5_ignite",
+      "ch5_project"
      ],
      "text": [
       "上交二百五十六个五阶锅炉火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 5 页的两路签收。"
      ],
      "tasks": [
       {
@@ -12439,12 +12520,15 @@
       -2.25
      ],
      "deps": [
-      "ch5_ignite"
+      "ch5_ignite",
+      "ch5_project"
      ],
      "text": [
       "上交二百五十六个五阶电弧火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 5 页的两路签收。"
      ],
      "tasks": [
       {
@@ -12462,12 +12546,15 @@
       -0.75
      ],
      "deps": [
-      "ch5_ignite"
+      "ch5_ignite",
+      "ch5_project"
      ],
      "text": [
       "上交二百五十六个五阶符文火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 5 页的两路签收。"
      ],
      "tasks": [
       {
@@ -12485,12 +12572,15 @@
       0.75
      ],
      "deps": [
-      "ch5_ignite"
+      "ch5_ignite",
+      "ch5_project"
      ],
      "text": [
       "上交二百五十六个五阶狩猎火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 5 页的两路签收。"
      ],
      "tasks": [
       {
@@ -12508,12 +12598,15 @@
       2.25
      ],
      "deps": [
-      "ch5_ignite"
+      "ch5_ignite",
+      "ch5_project"
      ],
      "text": [
       "上交二百五十六个五阶灶台火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 5 页的两路签收。"
      ],
      "tasks": [
       {
@@ -12531,12 +12624,15 @@
       3.75
      ],
      "deps": [
-      "ch5_ignite"
+      "ch5_ignite",
+      "ch5_project"
      ],
      "text": [
       "上交二百五十六个五阶窑炉火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 5 页的两路签收。"
      ],
      "tasks": [
       {
@@ -12578,7 +12674,9 @@
       "四、电压到 IV，机器外壳到 LuV。",
       "五、六级灯塔比五级高一层。",
       "",
-      "数量再翻一倍：每家交五百一十二个。这些数量没有经过试玩校准。"
+      "数量再翻一倍：每家交五百一十二个。这些数量没有经过试玩校准。",
+      "",
+      "交差前，打开「渡口工程」第 6 页《群星补给线》。三条路线任选两条，每条从左向右完成三步，再点签收。物品只检查持有，不收走。"
      ],
      "tasks": [
       {
@@ -12982,7 +13080,9 @@
      "text": [
       "搭好以后，手持六级灯芯右键核心座。",
       "",
-      "六级灯塔的范围从五十六格扩大到六十四格。"
+      "六级灯塔的范围从五十六格扩大到六十四格。",
+      "",
+      "交差前，打开「渡口工程」第 6 页《群星补给线》。三条路线任选两条，每条从左向右完成三步，再点签收。物品只检查持有，不收走。"
      ],
      "tasks": [
       {
@@ -13007,12 +13107,15 @@
       -3.75
      ],
      "deps": [
-      "ch6_ignite"
+      "ch6_ignite",
+      "ch6_project"
      ],
      "text": [
       "上交五百一十二个六阶锅炉火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 6 页的两路签收。"
      ],
      "tasks": [
       {
@@ -13030,12 +13133,15 @@
       -2.25
      ],
      "deps": [
-      "ch6_ignite"
+      "ch6_ignite",
+      "ch6_project"
      ],
      "text": [
       "上交五百一十二个六阶电弧火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 6 页的两路签收。"
      ],
      "tasks": [
       {
@@ -13053,12 +13159,15 @@
       -0.75
      ],
      "deps": [
-      "ch6_ignite"
+      "ch6_ignite",
+      "ch6_project"
      ],
      "text": [
       "上交五百一十二个六阶符文火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 6 页的两路签收。"
      ],
      "tasks": [
       {
@@ -13076,12 +13185,15 @@
       0.75
      ],
      "deps": [
-      "ch6_ignite"
+      "ch6_ignite",
+      "ch6_project"
      ],
      "text": [
       "上交五百一十二个六阶狩猎火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 6 页的两路签收。"
      ],
      "tasks": [
       {
@@ -13099,12 +13211,15 @@
       2.25
      ],
      "deps": [
-      "ch6_ignite"
+      "ch6_ignite",
+      "ch6_project"
      ],
      "text": [
       "上交五百一十二个六阶灶台火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 6 页的两路签收。"
      ],
      "tasks": [
       {
@@ -13122,12 +13237,15 @@
       3.75
      ],
      "deps": [
-      "ch6_ignite"
+      "ch6_ignite",
+      "ch6_project"
      ],
      "text": [
       "上交五百一十二个六阶窑炉火种。",
       "",
-      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。"
+      "六个行会不用都交：这一章交齐其中任意五家，就可以点灯。多交的不退。",
+      "",
+      "需要完成本章点火和「渡口工程」第 6 页的两路签收。"
      ],
      "tasks": [
       {
@@ -13266,7 +13384,8 @@
       0
      ],
      "deps": [
-      "ch6_tech_core"
+      "ch6_tech_core",
+      "ch6_light"
      ],
      "text": [
       "六家把各自的印章盖回最初那张纸上。翻到背面，河对岸那句留言还在。",
@@ -21366,6 +21485,1666 @@
      ],
      "optional": true,
      "icon": "minecraft:wheat"
+    }
+   ]
+  },
+  {
+   "key": "crossing2",
+   "file": "crossing_2",
+   "title": "2 · 渡口复航",
+   "icon": "minecraft:campfire",
+   "group": "crossing",
+   "subtitle": [
+    "完成任意两条线后签收。第三条可随时补做。"
+   ],
+   "quests": [
+    {
+     "key": "ch2_route_a1",
+     "title": "码头工坊",
+     "pos": [
+      -2.5,
+      -3
+     ],
+     "deps": [
+      "ch1_done"
+     ],
+     "text": [
+      "让两条一阶产线共用一条运料带。先在背包里备好皮带和置物台，再铺到码头。",
+      "",
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+     ],
+     "tasks": [
+      {
+       "have": "create:belt_connector",
+       "count": 6
+      },
+      {
+       "have": "create:depot",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "ch2_route_a2",
+     "title": "分拣闸口",
+     "pos": [
+      0.0,
+      -3
+     ],
+     "deps": [
+      "ch2_route_a1"
+     ],
+     "text": [
+      "把成品和副产物分开，灰烬和沙砾各留一个去处。备好四个漏斗和两条智能溜槽。"
+     ],
+     "tasks": [
+      {
+       "have": "create:brass_funnel",
+       "count": 4
+      },
+      {
+       "have": "create:smart_chute",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "ch2_route_a3",
+     "title": "夜班装卸",
+     "pos": [
+      2.5,
+      -3
+     ],
+     "deps": [
+      "ch2_route_a2"
+     ],
+     "text": [
+      "备一只机械臂和三枚备用精密构件。装好后故意堵一次出料，再看清空后能否续作。"
+     ],
+     "tasks": [
+      {
+       "have": "create:mechanical_arm",
+       "count": 1
+      },
+      {
+       "have": "create:precision_mechanism",
+       "count": 3
+      }
+     ],
+     "shape": "hexagon",
+     "rewards": [
+      {
+       "xp_levels": 2
+      }
+     ]
+    },
+    {
+     "key": "ch2_route_b1",
+     "title": "熔岩渡口",
+     "pos": [
+      -2.5,
+      0
+     ],
+     "deps": [
+      "ch1_done"
+     ],
+     "text": [
+      "从下界的熔岩湖开辟渡线，带好鞍和诡异菌钓竿。",
+      "",
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+     ],
+     "tasks": [
+      {
+       "advancement": "minecraft:nether/ride_strider",
+       "name": "乘骑炽足兽"
+      }
+     ],
+     "icon": "minecraft:campfire"
+    },
+    {
+     "key": "ch2_route_b2",
+     "title": "要塞航标",
+     "pos": [
+      0.0,
+      0
+     ],
+     "deps": [
+      "ch2_route_b1"
+     ],
+     "text": [
+      "记下要塞与传送门的坐标。带六根烈焰棒回来，留给酿造和灯芯。"
+     ],
+     "tasks": [
+      {
+       "advancement": "minecraft:nether/find_fortress",
+       "name": "找到下界要塞"
+      },
+      {
+       "have": "minecraft:blaze_rod",
+       "count": 6
+      }
+     ],
+     "icon": "minecraft:blaze_rod"
+    },
+    {
+     "key": "ch2_route_b3",
+     "title": "战利品之外",
+     "pos": [
+      2.5,
+      0
+     ],
+     "deps": [
+      "ch2_route_b2"
+     ],
+     "text": [
+      "再找一座堡垒遗迹，带回三十二块黑石，给下一队铺通往渡口的台阶。"
+     ],
+     "tasks": [
+      {
+       "advancement": "minecraft:nether/find_bastion",
+       "name": "找到堡垒遗迹"
+      },
+      {
+       "have": "minecraft:blackstone",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:blackstone",
+     "shape": "hexagon",
+     "rewards": [
+      {
+       "xp_levels": 2
+      }
+     ]
+    },
+    {
+     "key": "ch2_route_c1",
+     "title": "渡口菜仓",
+     "pos": [
+      -2.5,
+      3
+     ],
+     "deps": [
+      "ch1_done"
+     ],
+     "text": [
+      "洋葱、番茄、卷心菜各备一箱。验收后拆箱留种，下一批给厨房。",
+      "",
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:onion_crate",
+       "count": 1
+      },
+      {
+       "have": "farmersdelight:tomato_crate",
+       "count": 1
+      },
+      {
+       "have": "farmersdelight:cabbage_crate",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch2_route_c2",
+     "title": "值夜人的热饭",
+     "pos": [
+      0.0,
+      3
+     ],
+     "deps": [
+      "ch2_route_c1"
+     ],
+     "text": [
+      "把能随身吃的、装盘的和整只苹果派分开备齐。路上吃卷心菜卷，留派等船。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:cabbage_rolls",
+       "count": 8
+      },
+      {
+       "have": "farmersdelight:steak_and_potatoes",
+       "count": 4
+      },
+      {
+       "have": "farmersdelight:apple_pie",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch2_route_c3",
+     "title": "开船宴",
+     "pos": [
+      2.5,
+      3
+     ],
+     "deps": [
+      "ch2_route_c2"
+     ],
+     "text": [
+      "三道大餐都要整盘，先验收再摆桌。这条线和熔岩渡线可以一起走，全程不用科技机器。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:roast_chicken_block",
+       "count": 1
+      },
+      {
+       "have": "farmersdelight:stuffed_pumpkin_block",
+       "count": 1
+      },
+      {
+       "have": "farmersdelight:honey_glazed_ham_block",
+       "count": 1
+      }
+     ],
+     "shape": "hexagon",
+     "rewards": [
+      {
+       "xp_levels": 2
+      }
+     ]
+    },
+    {
+     "key": "ch2_project",
+     "title": "两路签收",
+     "pos": [
+      5,
+      0
+     ],
+     "deps": [
+      "ch2_route_a3",
+      "ch2_route_b3",
+      "ch2_route_c3"
+     ],
+     "text": [
+      "任意两行的六角标记亮起后，在这里签收。再确认主线的点火任务已完成，就能向行会交差。第三行留到以后也行。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:writable_book",
+     "min_deps": 2,
+     "shape": "diamond",
+     "size": 1.35
+    },
+    {
+     "key": "ch2_keepsake",
+     "title": "三路留念",
+     "pos": [
+      5,
+      3
+     ],
+     "deps": [
+      "ch2_route_a3",
+      "ch2_route_b3",
+      "ch2_route_c3"
+     ],
+     "text": [
+      "三行全部完成后，领取一片纪念陶片。五处工程都留念并完成终章后，回第六页看最后一封信。旧档可补做，不必再交火种。",
+      "",
+      "船夫正在拆码头的栅栏。“明天有船靠岸，这排木头得改成靠椅。”"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:shelter_pottery_sherd",
+     "rewards": [
+      {
+       "item": "minecraft:shelter_pottery_sherd",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_dependency_lines": true
+    }
+   ]
+  },
+  {
+   "key": "crossing3",
+   "file": "crossing_3",
+   "title": "3 · 云上驿站",
+   "icon": "minecraft:map",
+   "group": "crossing",
+   "subtitle": [
+    "完成任意两条线后签收。第三条可随时补做。"
+   ],
+   "quests": [
+    {
+     "key": "ch3_route_a1",
+     "title": "仓库通电",
+     "pos": [
+      -2.5,
+      -3
+     ],
+     "deps": [
+      "ch2_done"
+     ],
+     "text": [
+      "备齐充能器、压印器和能源接收器。把仓库电源与生产线分开，停机时也能取料。",
+      "",
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:charger",
+       "count": 1
+      },
+      {
+       "have": "ae2:inscriber",
+       "count": 1
+      },
+      {
+       "have": "ae2:energy_acceptor",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch3_route_a2",
+     "title": "零件归仓",
+     "pos": [
+      0.0,
+      -3
+     ],
+     "deps": [
+      "ch3_route_a1"
+     ],
+     "text": [
+      "把零件、矿物和食物分三只存储元件。验收后装入驱动器。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:drive",
+       "count": 1
+      },
+      {
+       "have": "ae2:item_storage_cell_1k",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "key": "ch3_route_a3",
+     "title": "柜台出货",
+     "pos": [
+      2.5,
+      -3
+     ],
+     "deps": [
+      "ch3_route_a2"
+     ],
+     "text": [
+      "为杂项备一个大点的元件。接好合成终端后，用库存补一份灯塔部件试试。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:crafting_terminal",
+       "count": 1
+      },
+      {
+       "have": "ae2:item_storage_cell_4k",
+       "count": 1
+      }
+     ],
+     "shape": "hexagon",
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ]
+    },
+    {
+     "key": "ch3_route_b1",
+     "title": "暮色测绘",
+     "pos": [
+      -2.5,
+      0
+     ],
+     "deps": [
+      "ch2_done"
+     ],
+     "text": [
+      "在暮色森林画出第一张魔法地图，带回八块铁木锭，给驿站标记返回点。",
+      "",
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+     ],
+     "tasks": [
+      {
+       "advancement": "twilightforest:magic_map",
+       "name": "完成暮色魔法地图进度"
+      },
+      {
+       "have": "twilightforest:ironwood_ingot",
+       "count": 8
+      }
+     ],
+     "icon": "twilightforest:ironwood_ingot"
+    },
+    {
+     "key": "ch3_route_b2",
+     "title": "浮岛泊位",
+     "pos": [
+      0.0,
+      0
+     ],
+     "deps": [
+      "ch3_route_b1"
+     ],
+     "text": [
+      "在浮岛入口备一座带窗的小站。先收齐石砖和玻璃，记下传送门位置。"
+     ],
+     "tasks": [
+      {
+       "advancement": "aether:enter_aether",
+       "name": "进入天境"
+      },
+      {
+       "have": "aether:holystone_bricks",
+       "count": 32
+      },
+      {
+       "have": "aether:quicksoil_glass",
+       "count": 8
+      }
+     ],
+     "icon": "aether:holystone_bricks"
+    },
+    {
+     "key": "ch3_route_b3",
+     "title": "高空育场",
+     "pos": [
+      2.5,
+      0
+     ],
+     "deps": [
+      "ch3_route_b2"
+     ],
+     "text": [
+      "给新生的恐鸟留一块围起来的空地。完成天境孵化进度后回来报到。"
+     ],
+     "tasks": [
+      {
+       "advancement": "aether:incubate_moa",
+       "name": "孵化恐鸟"
+      }
+     ],
+     "icon": "minecraft:map",
+     "shape": "hexagon",
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ]
+    },
+    {
+     "key": "ch3_route_c1",
+     "title": "农田供魔",
+     "pos": [
+      -2.5,
+      3
+     ],
+     "deps": [
+      "ch2_done"
+     ],
+     "text": [
+      "给农田准备一个农艺魔源通道和三只魔源罐，预留一只罐给远行的队伍。",
+      "",
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+     ],
+     "tasks": [
+      {
+       "have": "ars_nouveau:agronomic_sourcelink",
+       "count": 1
+      },
+      {
+       "have": "ars_nouveau:source_jar",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "key": "ch3_route_c2",
+     "title": "符文轮作",
+     "pos": [
+      0.0,
+      3
+     ],
+     "deps": [
+      "ch3_route_c1"
+     ],
+     "text": [
+      "把水、春、夏三种符文各备两枚。记下哪种材料最先断供。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:rune_water",
+       "count": 2
+      },
+      {
+       "have": "botania:rune_spring",
+       "count": 2
+      },
+      {
+       "have": "botania:rune_summer",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "ch3_route_c3",
+     "title": "林间装配台",
+     "pos": [
+      2.5,
+      3
+     ],
+     "deps": [
+      "ch3_route_c2"
+     ],
+     "text": [
+      "备好附魔装置、八座基座和护符。先查护符用料，验收前别把它用掉。"
+     ],
+     "tasks": [
+      {
+       "have": "ars_nouveau:enchanting_apparatus",
+       "count": 1
+      },
+      {
+       "have": "ars_nouveau:arcane_pedestal",
+       "count": 8
+      },
+      {
+       "have": "ars_nouveau:whirlisprig_charm",
+       "count": 1
+      }
+     ],
+     "shape": "hexagon",
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ]
+    },
+    {
+     "key": "ch3_project",
+     "title": "两路签收",
+     "pos": [
+      5,
+      0
+     ],
+     "deps": [
+      "ch3_route_a3",
+      "ch3_route_b3",
+      "ch3_route_c3"
+     ],
+     "text": [
+      "任意两行的六角标记亮起后，在这里签收。再确认主线的点火任务已完成，就能向行会交差。第三行留到以后也行。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:writable_book",
+     "min_deps": 2,
+     "shape": "diamond",
+     "size": 1.35
+    },
+    {
+     "key": "ch3_keepsake",
+     "title": "三路留念",
+     "pos": [
+      5,
+      3
+     ],
+     "deps": [
+      "ch3_route_a3",
+      "ch3_route_b3",
+      "ch3_route_c3"
+     ],
+     "text": [
+      "三行全部完成后，领取一片纪念陶片。五处工程都留念并完成终章后，回第六页看最后一封信。旧档可补做，不必再交火种。",
+      "",
+      "驿站窗沿上多了一枚暖乎乎的蛋。随蛋来的纸条只写了一句：“这位乘客还没起床。”"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:explorer_pottery_sherd",
+     "rewards": [
+      {
+       "item": "minecraft:explorer_pottery_sherd",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_dependency_lines": true
+    }
+   ]
+  },
+  {
+   "key": "crossing4",
+   "file": "crossing_4",
+   "title": "4 · 地下水道",
+   "icon": "minecraft:lantern",
+   "group": "crossing",
+   "subtitle": [
+    "完成任意两条线后签收。第三条可随时补做。"
+   ],
+   "quests": [
+    {
+     "key": "ch4_route_a1",
+     "title": "分流管廊",
+     "pos": [
+      -2.5,
+      -3
+     ],
+     "deps": [
+      "ch3_done"
+     ],
+     "text": [
+      "准备分拣机和十六段管道，给不同矿物留下独立出口。",
+      "",
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:logistical_sorter",
+       "count": 1
+      },
+      {
+       "have": "mekanism:basic_logistical_transporter",
+       "count": 16
+      }
+     ]
+    },
+    {
+     "key": "ch4_route_a2",
+     "title": "矿物预处理",
+     "pos": [
+      0.0,
+      -3
+     ],
+     "deps": [
+      "ch4_route_a1"
+     ],
+     "text": [
+      "备齐富集、粉碎和熔炼三台设备。接线前给输入和输出各留一面。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:enrichment_chamber",
+       "count": 1
+      },
+      {
+       "have": "mekanism:crusher",
+       "count": 1
+      },
+      {
+       "have": "mekanism:energized_smelter",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch4_route_a3",
+     "title": "供氧与缓冲",
+     "pos": [
+      2.5,
+      -3
+     ],
+     "deps": [
+      "ch4_route_a2"
+     ],
+     "text": [
+      "备齐供氧、净化与储能设备。验收后试送一批矿，留意气体输出。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:electrolytic_separator",
+       "count": 1
+      },
+      {
+       "have": "mekanism:purification_chamber",
+       "count": 1
+      },
+      {
+       "have": "mekanism:advanced_energy_cube",
+       "count": 1
+      }
+     ],
+     "shape": "hexagon",
+     "rewards": [
+      {
+       "xp_levels": 4
+      }
+     ]
+    },
+    {
+     "key": "ch4_route_b1",
+     "title": "深园勘探",
+     "pos": [
+      -2.5,
+      0
+     ],
+     "deps": [
+      "ch3_done"
+     ],
+     "text": [
+      "找到返回路线后，带回十二块扼塞锭。",
+      "",
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+     ],
+     "tasks": [
+      {
+       "advancement": "undergarden:undergarden/enter_undergarden",
+       "name": "进入深园"
+      },
+      {
+       "have": "undergarden:cloggrum_ingot",
+       "count": 12
+      }
+     ],
+     "icon": "undergarden:cloggrum_ingot"
+    },
+    {
+     "key": "ch4_route_b2",
+     "title": "地下商路",
+     "pos": [
+      0.0,
+      0
+     ],
+     "deps": [
+      "ch4_route_b1"
+     ],
+     "text": [
+      "完成一次当地交易，另备四块霜钢锭。记下商人的位置方便回访。"
+     ],
+     "tasks": [
+      {
+       "advancement": "undergarden:undergarden/stoneborn_trade",
+       "name": "与石生者交易"
+      },
+      {
+       "have": "undergarden:froststeel_ingot",
+       "count": 4
+      }
+     ],
+     "icon": "undergarden:froststeel_ingot"
+    },
+    {
+     "key": "ch4_route_b3",
+     "title": "穿过幽冥",
+     "pos": [
+      2.5,
+      0
+     ],
+     "deps": [
+      "ch4_route_b2"
+     ],
+     "text": [
+      "从另一片地下世界带回两种建材，给两端的门楼各留一半。"
+     ],
+     "tasks": [
+      {
+       "advancement": "deeperdarker:main/enter_otherside",
+       "name": "进入幽冥"
+      },
+      {
+       "have": "deeperdarker:echo_planks",
+       "count": 16
+      },
+      {
+       "have": "deeperdarker:cobbled_sculk_stone",
+       "count": 32
+      }
+     ],
+     "icon": "deeperdarker:echo_planks",
+     "shape": "hexagon",
+     "rewards": [
+      {
+       "xp_levels": 4
+      }
+     ]
+    },
+    {
+     "key": "ch4_route_c1",
+     "title": "地下温室",
+     "pos": [
+      -2.5,
+      3
+     ],
+     "deps": [
+      "ch3_done"
+     ],
+     "text": [
+      "准备播种和收获设备。把种子回流的通道留出来，先试一小块地。",
+      "",
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+     ],
+     "tasks": [
+      {
+       "have": "industrialforegoing:plant_sower",
+       "count": 1
+      },
+      {
+       "have": "industrialforegoing:plant_gatherer",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch4_route_c2",
+     "title": "温室货架",
+     "pos": [
+      0.0,
+      3
+     ],
+     "deps": [
+      "ch4_route_c1"
+     ],
+     "text": [
+      "备齐三种作物的库存。种子留在机旁，只把多余收成送到货架。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:rice_bale",
+       "count": 4
+      },
+      {
+       "have": "farmersdelight:tomato_crate",
+       "count": 4
+      },
+      {
+       "have": "farmersdelight:onion_crate",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "ch4_route_c3",
+     "title": "矿工食堂",
+     "pos": [
+      2.5,
+      3
+     ],
+     "deps": [
+      "ch4_route_c2"
+     ],
+     "text": [
+      "三种大餐各备两份，先保持完整，验收后分给两个地下驿站。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:shepherds_pie_block",
+       "count": 2
+      },
+      {
+       "have": "farmersdelight:stuffed_pumpkin_block",
+       "count": 2
+      },
+      {
+       "have": "farmersdelight:sweet_berry_cheesecake",
+       "count": 2
+      }
+     ],
+     "shape": "hexagon",
+     "rewards": [
+      {
+       "xp_levels": 4
+      }
+     ]
+    },
+    {
+     "key": "ch4_project",
+     "title": "两路签收",
+     "pos": [
+      5,
+      0
+     ],
+     "deps": [
+      "ch4_route_a3",
+      "ch4_route_b3",
+      "ch4_route_c3"
+     ],
+     "text": [
+      "任意两行的六角标记亮起后，在这里签收。再确认主线的点火任务已完成，就能向行会交差。第三行留到以后也行。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:writable_book",
+     "min_deps": 2,
+     "shape": "diamond",
+     "size": 1.35
+    },
+    {
+     "key": "ch4_keepsake",
+     "title": "三路留念",
+     "pos": [
+      5,
+      3
+     ],
+     "deps": [
+      "ch4_route_a3",
+      "ch4_route_b3",
+      "ch4_route_c3"
+     ],
+     "text": [
+      "三行全部完成后，领取一片纪念陶片。五处工程都留念并完成终章后，回第六页看最后一封信。旧档可补做，不必再交火种。",
+      "",
+      "矿工用粉笔在洞口标了三道白线。最后一班车回来时，他擦掉了第三道。“齐了，开饭。”"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:miner_pottery_sherd",
+     "rewards": [
+      {
+       "item": "minecraft:miner_pottery_sherd",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_dependency_lines": true
+    }
+   ]
+  },
+  {
+   "key": "crossing5",
+   "file": "crossing_5",
+   "title": "5 · 跨界货运",
+   "icon": "minecraft:ender_chest",
+   "group": "crossing",
+   "subtitle": [
+    "完成任意两条线后签收。第三条可随时补做。"
+   ],
+   "quests": [
+    {
+     "key": "ch5_route_a1",
+     "title": "样板车间",
+     "pos": [
+      -2.5,
+      -3
+     ],
+     "deps": [
+      "ch4_done"
+     ],
+     "text": [
+      "给灯塔、行会和日常备料各留一对样板供应器和分子装配室。",
+      "",
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:pattern_provider",
+       "count": 3
+      },
+      {
+       "have": "ae2:molecular_assembler",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "key": "ch5_route_a2",
+     "title": "并行订单",
+     "pos": [
+      0.0,
+      -3
+     ],
+     "deps": [
+      "ch5_route_a1"
+     ],
+     "text": [
+      "备一个合成存储器和三个协处理器。验收后下两种常用订单，检查有没有堵料。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:16k_crafting_storage",
+       "count": 1
+      },
+      {
+       "have": "ae2:crafting_accelerator",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "key": "ch5_route_a3",
+     "title": "跨界桥头",
+     "pos": [
+      2.5,
+      -3
+     ],
+     "deps": [
+      "ch5_route_a2"
+     ],
+     "text": [
+      "两头的桥环和链接仓一起备齐。通电前给两端各留一份本地物资，避免断电拿不到零件。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:quantum_ring",
+       "count": 16
+      },
+      {
+       "have": "ae2:quantum_link",
+       "count": 2
+      }
+     ],
+     "shape": "hexagon",
+     "rewards": [
+      {
+       "xp_levels": 5
+      }
+     ]
+    },
+    {
+     "key": "ch5_route_b1",
+     "title": "外岛落脚点",
+     "pos": [
+      -2.5,
+      0
+     ],
+     "deps": [
+      "ch4_done"
+     ],
+     "text": [
+      "在外岛找一处能安全落脚的地方，留足修路石砖。",
+      "",
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+     ],
+     "tasks": [
+      {
+       "advancement": "minecraft:end/enter_end_gateway",
+       "name": "穿过末地折跃门"
+      },
+      {
+       "have": "minecraft:end_stone_bricks",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:end_stone_bricks"
+    },
+    {
+     "key": "ch5_route_b2",
+     "title": "末地城货舱",
+     "pos": [
+      0.0,
+      0
+     ],
+     "deps": [
+      "ch5_route_b1"
+     ],
+     "text": [
+      "带三只未染色的潜影盒回到货站，分别留给工具、建材和补给。"
+     ],
+     "tasks": [
+      {
+       "advancement": "minecraft:end/find_end_city",
+       "name": "找到末地城"
+      },
+      {
+       "have": "minecraft:shulker_box",
+       "count": 3
+      }
+     ],
+     "icon": "minecraft:shulker_box"
+    },
+    {
+     "key": "ch5_route_b3",
+     "title": "返航试飞",
+     "pos": [
+      2.5,
+      0
+     ],
+     "deps": [
+      "ch5_route_b2"
+     ],
+     "text": [
+      "备好返航烟花。没有找到浮空船时，可以先做另外两条路线，日后再来。"
+     ],
+     "tasks": [
+      {
+       "advancement": "minecraft:end/elytra",
+       "name": "取得鞘翅"
+      },
+      {
+       "have": "minecraft:firework_rocket",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:firework_rocket",
+     "shape": "hexagon",
+     "rewards": [
+      {
+       "xp_levels": 5
+      }
+     ]
+    },
+    {
+     "key": "ch5_route_c1",
+     "title": "泰拉钢储备",
+     "pos": [
+      -2.5,
+      3
+     ],
+     "deps": [
+      "ch4_done"
+     ],
+     "text": [
+      "为下一批精灵贸易准备泰拉凝聚板和四块泰拉钢。已铺好的设备可以临时收回验收。",
+      "",
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:terra_plate",
+       "count": 1
+      },
+      {
+       "have": "botania:terrasteel_ingot",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "ch5_route_c2",
+     "title": "精灵贸易站",
+     "pos": [
+      0.0,
+      3
+     ],
+     "deps": [
+      "ch5_route_c1"
+     ],
+     "text": [
+      "把门和两座自然水晶先收进背包。布置贸易站时给魔力池补足储备。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:alfheim_portal",
+       "count": 1
+      },
+      {
+       "have": "botania:natura_pylon",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "ch5_route_c3",
+     "title": "异界回单",
+     "pos": [
+      2.5,
+      3
+     ],
+     "deps": [
+      "ch5_route_c2"
+     ],
+     "text": [
+      "把精灵金属、精灵尘和梦境木带回来。到货后给盖亚仪式留一批。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:elementium_ingot",
+       "count": 12
+      },
+      {
+       "have": "botania:pixie_dust",
+       "count": 6
+      },
+      {
+       "have": "botania:dreamwood",
+       "count": 16
+      }
+     ],
+     "shape": "hexagon",
+     "rewards": [
+      {
+       "xp_levels": 5
+      }
+     ]
+    },
+    {
+     "key": "ch5_project",
+     "title": "两路签收",
+     "pos": [
+      5,
+      0
+     ],
+     "deps": [
+      "ch5_route_a3",
+      "ch5_route_b3",
+      "ch5_route_c3"
+     ],
+     "text": [
+      "任意两行的六角标记亮起后，在这里签收。再确认主线的点火任务已完成，就能向行会交差。第三行留到以后也行。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:writable_book",
+     "min_deps": 2,
+     "shape": "diamond",
+     "size": 1.35
+    },
+    {
+     "key": "ch5_keepsake",
+     "title": "三路留念",
+     "pos": [
+      5,
+      3
+     ],
+     "deps": [
+      "ch5_route_a3",
+      "ch5_route_b3",
+      "ch5_route_c3"
+     ],
+     "text": [
+      "三行全部完成后，领取一片纪念陶片。五处工程都留念并完成终章后，回第六页看最后一封信。旧档可补做，不必再交火种。",
+      "",
+      "货单上有一箱标着“空”。打开一看，里面放着一张折好的星图。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:friend_pottery_sherd",
+     "rewards": [
+      {
+       "item": "minecraft:friend_pottery_sherd",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_dependency_lines": true
+    }
+   ]
+  },
+  {
+   "key": "crossing6",
+   "file": "crossing_6",
+   "title": "6 · 群星补给线",
+   "icon": "ad_astra:tier_1_rocket",
+   "group": "crossing",
+   "subtitle": [
+    "完成任意两条线后签收。第三条可随时补做。"
+   ],
+   "quests": [
+    {
+     "key": "ch6_route_a1",
+     "title": "月面供电",
+     "pos": [
+      -2.5,
+      -3
+     ],
+     "deps": [
+      "ch5_done"
+     ],
+     "text": [
+      "备好太阳能板与供氧设备。着陆后先检查供电，再离开火箭。",
+      "",
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:solar_panel",
+       "count": 4
+      },
+      {
+       "have": "ad_astra:oxygen_loader",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "ch6_route_a2",
+     "title": "加压舱备件",
+     "pos": [
+      0.0,
+      -3
+     ],
+     "deps": [
+      "ch6_route_a1"
+     ],
+     "text": [
+      "为气闸准备两扇门、氧气分配机和传感器。验收后穿着太空服先试一次密封。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:oxygen_distributor",
+       "count": 1
+      },
+      {
+       "have": "ad_astra:oxygen_sensor",
+       "count": 1
+      },
+      {
+       "have": "ad_astra:steel_sliding_door",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "ch6_route_a3",
+     "title": "长期驻地",
+     "pos": [
+      2.5,
+      -3
+     ],
+     "deps": [
+      "ch6_route_a2"
+     ],
+     "text": [
+      "重力与低温设备到齐，就能把临时基地扩成长期驻地。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:gravity_normalizer",
+       "count": 1
+      },
+      {
+       "have": "ad_astra:cryo_freezer",
+       "count": 1
+      }
+     ],
+     "shape": "hexagon",
+     "rewards": [
+      {
+       "xp_levels": 6
+      }
+     ]
+    },
+    {
+     "key": "ch6_route_b1",
+     "title": "两站测绘",
+     "pos": [
+      -2.5,
+      0
+     ],
+     "deps": [
+      "ch5_done"
+     ],
+     "text": [
+      "到月球和火星分别走一趟，带回戴斯板给下趟飞行补库存。",
+      "",
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+     ],
+     "tasks": [
+      {
+       "advancement": "ad_astra:moon",
+       "name": "登上月球"
+      },
+      {
+       "advancement": "ad_astra:mars",
+       "name": "登上火星"
+      },
+      {
+       "have": "ad_astra:desh_plate",
+       "count": 8
+      }
+     ],
+     "icon": "ad_astra:desh_plate"
+    },
+    {
+     "key": "ch6_route_b2",
+     "title": "高温航路",
+     "pos": [
+      0.0,
+      0
+     ],
+     "deps": [
+      "ch6_route_b1"
+     ],
+     "text": [
+      "检查防热装备，去金星和水星，再带回耐热金属板。"
+     ],
+     "tasks": [
+      {
+       "advancement": "ad_astra:venus",
+       "name": "登上金星"
+      },
+      {
+       "advancement": "ad_astra:mercury",
+       "name": "登上水星"
+      },
+      {
+       "have": "ad_astra:calorite_plate",
+       "count": 6
+      }
+     ],
+     "icon": "ad_astra:calorite_plate"
+    },
+    {
+     "key": "ch6_route_b3",
+     "title": "霜原哨所",
+     "pos": [
+      2.5,
+      0
+     ],
+     "deps": [
+      "ch6_route_b2"
+     ],
+     "text": [
+      "提前替终章探路。把霜原石砖带回来，验收后留给营造会。"
+     ],
+     "tasks": [
+      {
+       "advancement": "ad_astra:tier_4_rocket",
+       "name": "取得四阶火箭"
+      },
+      {
+       "have": "ad_astra:glacio_stone_bricks",
+       "count": 32
+      }
+     ],
+     "icon": "ad_astra:glacio_stone_bricks",
+     "shape": "hexagon",
+     "rewards": [
+      {
+       "xp_levels": 6
+      }
+     ]
+    },
+    {
+     "key": "ch6_route_c1",
+     "title": "轨道仓储",
+     "pos": [
+      -2.5,
+      3
+     ],
+     "deps": [
+      "ch5_done"
+     ],
+     "text": [
+      "给四颗星球分配独立存储，预留两只致密能源元件作缓冲。",
+      "",
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:item_storage_cell_16k",
+       "count": 4
+      },
+      {
+       "have": "ae2:dense_energy_cell",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "ch6_route_c2",
+     "title": "星际调度",
+     "pos": [
+      0.0,
+      3
+     ],
+     "deps": [
+      "ch6_route_c1"
+     ],
+     "text": [
+      "准备大容量合成存储器和协处理器，把复杂零件调度留在主基地。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:64k_crafting_storage",
+       "count": 1
+      },
+      {
+       "have": "ae2:crafting_accelerator",
+       "count": 6
+      }
+     ]
+    },
+    {
+     "key": "ch6_route_c3",
+     "title": "末班货船",
+     "pos": [
+      2.5,
+      3
+     ],
+     "deps": [
+      "ch6_route_c2"
+     ],
+     "text": [
+      "三种星际金属和一批奶酪同时到仓。分好类，留给终章持续运行的六条线。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:desh_plate",
+       "count": 16
+      },
+      {
+       "have": "ad_astra:ostrum_plate",
+       "count": 16
+      },
+      {
+       "have": "ad_astra:calorite_plate",
+       "count": 16
+      },
+      {
+       "have": "ad_astra:cheese_block",
+       "count": 4
+      }
+     ],
+     "shape": "hexagon",
+     "rewards": [
+      {
+       "xp_levels": 6
+      }
+     ]
+    },
+    {
+     "key": "ch6_project",
+     "title": "两路签收",
+     "pos": [
+      5,
+      0
+     ],
+     "deps": [
+      "ch6_route_a3",
+      "ch6_route_b3",
+      "ch6_route_c3"
+     ],
+     "text": [
+      "任意两行的六角标记亮起后，在这里签收。再确认主线的点火任务已完成，就能向行会交差。第三行留到以后也行。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:writable_book",
+     "min_deps": 2,
+     "shape": "diamond",
+     "size": 1.35
+    },
+    {
+     "key": "ch6_keepsake",
+     "title": "三路留念",
+     "pos": [
+      5,
+      3
+     ],
+     "deps": [
+      "ch6_route_a3",
+      "ch6_route_b3",
+      "ch6_route_c3"
+     ],
+     "text": [
+      "三行全部完成后，领取一片纪念陶片。五处工程都留念并完成终章后，回第六页看最后一封信。旧档可补做，不必再交火种。",
+      "",
+      "电台里传来熟悉的报站声。船夫念完一长串星名，最后一站还是你出发的渡口。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:prize_pottery_sherd",
+     "rewards": [
+      {
+       "item": "minecraft:prize_pottery_sherd",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_dependency_lines": true
+    },
+    {
+     "key": "crossing_epilogue",
+     "title": "最后一班渡船",
+     "pos": [
+      7.5,
+      3
+     ],
+     "deps": [
+      "ch2_keepsake",
+      "ch3_keepsake",
+      "ch4_keepsake",
+      "ch5_keepsake",
+      "ch6_keepsake",
+      "final_light"
+     ],
+     "text": [
+      "五处工程的三路留念都盖了章，长明灯也亮了。船夫将一本新簿子推到你面前。第一页写着你的名字，第二页是空的。“明晚我来值夜。你去看看，哪儿还想添一盏灯？”"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:bell",
+     "optional": true,
+     "shape": "heart",
+     "rewards": [
+      {
+       "item": "minecraft:bell",
+       "count": 1
+      },
+      {
+       "xp_levels": 12
+      }
+     ]
     }
    ]
   }

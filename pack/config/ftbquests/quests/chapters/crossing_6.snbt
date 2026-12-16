@@ -1,0 +1,383 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "crossing_6"
+	group: "787C3C32880C583C"
+	icon: "ad_astra:tier_1_rocket"
+	id: "30588DC1A88CD99C"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["2E31CC9674205B65"]
+			description: [
+				"{everlit.quest.ch6_route_a1.text0}"
+				""
+				"{everlit.quest.ch6_route_a1.text2}"
+			]
+			id: "7C4744B9956E10A4"
+			progression_mode: "linear"
+			tasks: [
+				{
+					count: 4L
+					id: "5F1CD306E346BAA8"
+					item: "ad_astra:solar_panel"
+					type: "item"
+				}
+				{
+					id: "0C409AAF110790B3"
+					item: "ad_astra:oxygen_loader"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_route_a1.title}"
+			x: -2.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7C4744B9956E10A4"]
+			description: ["{everlit.quest.ch6_route_a2.text0}"]
+			id: "0FEDB340517169FF"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "7C52F6EE2B1E0B25"
+					item: "ad_astra:oxygen_distributor"
+					type: "item"
+				}
+				{
+					id: "4995B09A27AB2E1D"
+					item: "ad_astra:oxygen_sensor"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3036B5E6ECB6B95C"
+					item: "ad_astra:steel_sliding_door"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_route_a2.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["0FEDB340517169FF"]
+			description: ["{everlit.quest.ch6_route_a3.text0}"]
+			id: "4E469FD193EC9A5A"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "753E433B7F8CE00A"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "589E3A93B2425378"
+					item: "ad_astra:gravity_normalizer"
+					type: "item"
+				}
+				{
+					id: "2BFA7504E7D81E31"
+					item: "ad_astra:cryo_freezer"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_route_a3.title}"
+			x: 2.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["2E31CC9674205B65"]
+			description: [
+				"{everlit.quest.ch6_route_b1.text0}"
+				""
+				"{everlit.quest.ch6_route_b1.text2}"
+			]
+			icon: "ad_astra:desh_plate"
+			id: "2604575797F1A769"
+			progression_mode: "linear"
+			tasks: [
+				{
+					advancement: "ad_astra:moon"
+					criterion: ""
+					id: "0AFE111D9CCB5EF0"
+					title: "{everlit.quest.ch6_route_b1.task0}"
+					type: "advancement"
+				}
+				{
+					advancement: "ad_astra:mars"
+					criterion: ""
+					id: "7920E0B2AEEFCE15"
+					title: "{everlit.quest.ch6_route_b1.task1}"
+					type: "advancement"
+				}
+				{
+					count: 8L
+					id: "0462ED2354E6C927"
+					item: "ad_astra:desh_plate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_route_b1.title}"
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2604575797F1A769"]
+			description: ["{everlit.quest.ch6_route_b2.text0}"]
+			icon: "ad_astra:calorite_plate"
+			id: "4931372A663FD49F"
+			progression_mode: "linear"
+			tasks: [
+				{
+					advancement: "ad_astra:venus"
+					criterion: ""
+					id: "2D60CF05C4B33DA5"
+					title: "{everlit.quest.ch6_route_b2.task0}"
+					type: "advancement"
+				}
+				{
+					advancement: "ad_astra:mercury"
+					criterion: ""
+					id: "73202E2EA40654D7"
+					title: "{everlit.quest.ch6_route_b2.task1}"
+					type: "advancement"
+				}
+				{
+					count: 6L
+					id: "7B34839593ECB61E"
+					item: "ad_astra:calorite_plate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_route_b2.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4931372A663FD49F"]
+			description: ["{everlit.quest.ch6_route_b3.text0}"]
+			icon: "ad_astra:glacio_stone_bricks"
+			id: "3C903DED897EC24F"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "27BC457A889AD206"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					advancement: "ad_astra:tier_4_rocket"
+					criterion: ""
+					id: "53EAD08207DC0C08"
+					title: "{everlit.quest.ch6_route_b3.task0}"
+					type: "advancement"
+				}
+				{
+					count: 32L
+					id: "68CACAAE5DCA8DB2"
+					item: "ad_astra:glacio_stone_bricks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_route_b3.title}"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2E31CC9674205B65"]
+			description: [
+				"{everlit.quest.ch6_route_c1.text0}"
+				""
+				"{everlit.quest.ch6_route_c1.text2}"
+			]
+			id: "3D0E6B0C2DCE8348"
+			progression_mode: "linear"
+			tasks: [
+				{
+					count: 4L
+					id: "4B35AF32E9AE53B2"
+					item: "ae2:item_storage_cell_16k"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "74D899D6CBE81FB7"
+					item: "ae2:dense_energy_cell"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_route_c1.title}"
+			x: -2.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["3D0E6B0C2DCE8348"]
+			description: ["{everlit.quest.ch6_route_c2.text0}"]
+			id: "6AB1348FD9747090"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "6AA21593159CA874"
+					item: "ae2:64k_crafting_storage"
+					type: "item"
+				}
+				{
+					count: 6L
+					id: "31D6E4174E097401"
+					item: "ae2:crafting_accelerator"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_route_c2.title}"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["6AB1348FD9747090"]
+			description: ["{everlit.quest.ch6_route_c3.text0}"]
+			id: "553A99BDBECFEDFD"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "0A97AC3770DD52B3"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					count: 16L
+					id: "5D79BF4D90E712A1"
+					item: "ad_astra:desh_plate"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "73D973503ABEF253"
+					item: "ad_astra:ostrum_plate"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "650F3EACF3ED1D0A"
+					item: "ad_astra:calorite_plate"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "1112248793461CD8"
+					item: "ad_astra:cheese_block"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_route_c3.title}"
+			x: 2.5d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"4E469FD193EC9A5A"
+				"3C903DED897EC24F"
+				"553A99BDBECFEDFD"
+			]
+			description: ["{everlit.quest.ch6_project.text0}"]
+			icon: "minecraft:writable_book"
+			id: "28B6EEEE8CD1510F"
+			min_required_dependencies: 2
+			progression_mode: "linear"
+			shape: "diamond"
+			size: 1.35d
+			tasks: [
+				{
+					id: "654932ACFD3E0520"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.ch6_project.title}"
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"4E469FD193EC9A5A"
+				"3C903DED897EC24F"
+				"553A99BDBECFEDFD"
+			]
+			description: [
+				"{everlit.quest.ch6_keepsake.text0}"
+				""
+				"{everlit.quest.ch6_keepsake.text2}"
+			]
+			hide_dependency_lines: true
+			icon: "minecraft:prize_pottery_sherd"
+			id: "1E1FB63B88E462A3"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "526708CA8D1F5270"
+					item: "minecraft:prize_pottery_sherd"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6AA548E85E2D0222"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.ch6_keepsake.title}"
+			x: 5.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"753AFC62C09A9280"
+				"554F3ECF9E049698"
+				"567DE77CAC34ABF6"
+				"4D79ADBD7CF22EA1"
+				"1E1FB63B88E462A3"
+				"68A7DFFB58489366"
+			]
+			description: ["{everlit.quest.crossing_epilogue.text0}"]
+			icon: "minecraft:bell"
+			id: "64560A09FC3767BA"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "00EACC4E044D7598"
+					item: "minecraft:bell"
+					type: "item"
+				}
+				{
+					id: "76EB779E69CB3F17"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+			]
+			shape: "heart"
+			tasks: [
+				{
+					id: "490FD13EB6684C55"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.crossing_epilogue.title}"
+			x: 7.5d
+			y: 3.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.crossing6.sub0}"]
+	title: "{everlit.chapter.crossing6.title}"
+}
