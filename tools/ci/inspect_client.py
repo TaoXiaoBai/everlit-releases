@@ -41,10 +41,15 @@ def profile_client(out):
             values[name] = [s.strip() for s in p.read_text().splitlines()
                             if re.fullmatch(r"#?\s*[\w.-]+\s*=\s*(true|false|[0-9]+)", s.strip(), re.I)]
     (out / "profile.json").write_text(json.dumps(dict(values=values), indent=2))
+    # packwiz refresh 之后仍需保留已有实例的个人配置。
+    import tomllib
+    from cf_export import PLAYER_CONFIGS
+    index = tomllib.loads(Path("pack/index.toml").read_text(encoding="utf-8"))
+    preserved = {e["file"] for e in index["files"] if e.get("preserve") is True}
     expected = {"embeddium-options.json": {"quality.weather_quality": "FAST",
                                            "advanced.cpu_render_ahead_limit": 2},
-                "entityculling.json": {"sleepDelay": 15, "safeMode": True, "tickCulling": True}}
-    errors = []
+                "entityculling.json": {"configVersion": 9, "sleepDelay": 15, "safeMode": True, "tickCulling": True}}
+    errors = [f"{p} 缺少 preserve" for p in PLAYER_CONFIGS if p not in preserved]
     for name, settings in expected.items():
         for key, target in settings.items():
             actual = values.get(name)
@@ -65,7 +70,7 @@ def main(argv):
     print("| --- | --- | --- |")
     print(f"| 启动步骤 | {'通过' if outcome == 'success' else '**不符**'} | {outcome} |")
     if resets or (Path("run/mods").is_dir() and out == Path("build/client")):
-        print(f"| 客户端调优参数 | {'**不符**' if resets else '通过'} | {'；'.join(resets) or '渲染及实体配置未被重置'} |")
+        print(f"| 客户端调优参数 | {'**不符**' if resets else '通过'} | {'；'.join(resets) or 'packwiz 新实例默认值、配置版本与索引保护标记正常'} |")
     crashes = sorted((out / "crash-reports").glob("*.txt")) if (out / "crash-reports").is_dir() else []
     print(f"| 崩溃报告 | {'通过' if not crashes else '**不符**'} | {len(crashes)} 份 |")
     if not log.exists():

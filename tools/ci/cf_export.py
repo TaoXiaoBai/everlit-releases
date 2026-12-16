@@ -15,7 +15,22 @@ import zipfile
 from pathlib import Path
 
 
+# packwiz 只在初装时提供默认值。CurseForge 的 overrides 没有 preserve 语义。
+PLAYER_CONFIGS = ("config/embeddium-options.json", "config/entityculling.json")
+
+
+def player_files(names):
+    excluded = {"overrides/" + config for config in PLAYER_CONFIGS}
+    return {name for name in names if name.replace("\\", "/").casefold().removeprefix("./")
+            in excluded}
+
+
 def prepare(pack: Path, jars: Path) -> int:
+    # 只操作 cf_export.sh 的临时副本。下一步 packwiz refresh 会重建副本索引。
+    if pack.resolve() == (Path(__file__).resolve().parents[2] / "pack").resolve():
+        raise ValueError("请在导出副本上运行 prepare")
+    for config in PLAYER_CONFIGS:
+        (pack / config).unlink(missing_ok=True)
     by_name = {}
     for meta in sorted((pack / "mods").glob("*.pw.toml")):
         data = tomllib.loads(meta.read_text(encoding="utf-8"))
@@ -66,7 +81,9 @@ def report(work: Path, plain_zip: Path, cf_zip: Path) -> int:
         print("\n还直接带在包里的模组文件（公开仓库里不会发布这样的包）：\n")
         for name in cf_jars:
             print(f"- `{name}`")
-    ok = plain_refs + len(plain_jars) == cf_refs + len(cf_jars) and plain_rest == cf_rest
+    leaked = player_files(cf_rest)
+    print(f"| 发布包不覆盖玩家画面设置 | {'否' if leaked else '是'} |")
+    ok = not leaked and plain_refs + len(plain_jars) == cf_refs + len(cf_jars) and plain_rest == cf_rest
     print(f"\nembedded={len(cf_jars) if ok else '?'}")
     return 0
 
