@@ -81,6 +81,8 @@
 				"{everlit.quest.nexus_boiler.text2}"
 				""
 				"{everlit.quest.nexus_boiler.text4}"
+				""
+				"{everlit.quest.nexus_boiler.text6}"
 			]
 			id: "6CA879C26D9FAA00"
 			tasks: [
@@ -960,7 +962,10 @@
 			y: 12.0d
 		}
 		{
-			dependencies: ["62EBC110874AC846"]
+			dependencies: [
+				"62EBC110874AC846"
+				"6B08441E2D9AB83D"
+			]
 			description: [
 				"{everlit.quest.nexus5_intro.text0}"
 				"{everlit.quest.nexus5_intro.text1}"

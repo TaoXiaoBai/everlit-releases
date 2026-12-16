@@ -236,11 +236,23 @@ function everlitBeaconMismatches(level, coreX, coreY, coreZ, cx, cz, spec, limit
           // 相同错数时保留原来的方向，后面的方向已经不可能更好。
           if (limit != null && problems.length + 1 >= limit) return null
           problems.push('第 ' + (dy + 1) + ' 层 (' + x + ', ' + y + ', ' + z + ') 应该是' + want)
+          // 给玩家看的消息走语言文件；problems 里的中文字符串留给自测和日志。
+          if (problems.length == 1) problems.first = { layer: dy + 1, x: x, y: y, z: z, part: EVERLIT_BEACON_PART_KEYS[want] }
         }
       }
     }
   }
   return problems
+}
+
+var EVERLIT_BEACON_PART_KEYS = { '核心座': 'core', '外壳': 'casing', '火盆': 'brazier', '透镜': 'lens', '空气': 'air', '线圈': 'coil' }
+
+// 结构不对时给玩家看的消息（按客户端语言显示）。
+function everlitBeaconWrongText(problems, beaconLevel) {
+  var f = problems.first
+  if (f == null) return Text.translate('everlit.beacon.nospec', String(beaconLevel))
+  var where = Text.translate('everlit.beacon.mismatch', String(f.layer), String(f.x), String(f.y), String(f.z), Text.translate('everlit.beacon.part.' + f.part))
+  return Text.translate('everlit.beacon.wrong', where, String(problems.length))
 }
 
 // 核心座在底座一条边的正中，塔心在它四个方向之一。四个方向都试，取不符最少的。
@@ -277,7 +289,7 @@ function everlitBeaconLevelForWick(itemId) {
 function everlitBeaconLight(server, level, x, y, z, beaconLevel, player) {
   var result = everlitBeaconCheck(level, x, y, z, beaconLevel)
   if (!result.ok) {
-    return { ok: false, message: '结构不对：' + result.problems[0] + '（共 ' + result.problems.length + ' 处）' }
+    return { ok: false, message: '结构不对：' + result.problems[0] + '（共 ' + result.problems.length + ' 处）', text: everlitBeaconWrongText(result.problems, beaconLevel) }
   }
   var dim = String(level.dimension)
   var list = everlitBeaconRegister(server, dim, x, y, z)
@@ -302,7 +314,7 @@ function everlitBeaconLight(server, level, x, y, z, beaconLevel, player) {
       }
     }
   }
-  return { ok: true, fresh: fresh, message: beaconLevel + ' 级灯塔已点亮' }
+  return { ok: true, fresh: fresh, message: beaconLevel + ' 级灯塔已点亮', text: Text.translate('everlit.beacon.lit', String(beaconLevel)) }
 }
 
 // 授予“点亮 n 级灯塔”的进度。找不到进度时返回 false。
@@ -587,9 +599,25 @@ function everlitBeaconStatus(level, beacon, now) {
     '\n窑炉火种 · ' + builder + everlitFuelTime(beacon.builderUntil, now)
 }
 
+// 给玩家看的状态，三行，按客户端语言显示。上面的 everlitBeaconStatus 是同样内容的中文字符串，留给自测和日志。
+function everlitFuelTimeText(until, now) {
+  var seconds = Math.ceil((until - now) / 20)
+  return Text.translate('everlit.beacon.time', String(Math.floor(seconds / 60)), String(seconds % 60))
+}
+
+function everlitBeaconStatusLines(level, beacon, now) {
+  var box = level.getBlock(beacon.x, beacon.y - 1, beacon.z).inventory
+  var lines = [Text.translate('everlit.beacon.status', String(beacon.level), String(everlitBeaconRadius(beacon, now)),
+    Text.translate(box == null ? 'everlit.beacon.box.off' : 'everlit.beacon.box.on'))]
+  lines.push(beacon.harvestUntil > now ? Text.translate('everlit.beacon.hearth.on', everlitFuelTimeText(beacon.harvestUntil, now)) : Text.translate('everlit.beacon.hearth.off'))
+  lines.push(beacon.builderUntil > now ? Text.translate('everlit.beacon.kiln.on', everlitFuelTimeText(beacon.builderUntil, now)) : Text.translate('everlit.beacon.kiln.off'))
+  return lines
+}
+
 global.everlitBeacon = {
   takeFuel: everlitBeaconTakeFuel,
   status: everlitBeaconStatus,
+  statusLines: everlitBeaconStatusLines,
   load: everlitBeaconLoad,
   register: everlitBeaconRegister,
   unregister: everlitBeaconUnregister,
@@ -631,9 +659,10 @@ BlockEvents.rightClicked('everlit:beacon_core', function (event) {
     var list = everlitBeaconLoad(event.server)
     var index = everlitBeaconFind(list, String(event.level.dimension), block.x, block.y, block.z)
     if (index >= 0 && list[index].lit) {
-      player.tell(everlitBeaconStatus(event.level, list[index], everlitBeaconNow(event.server)))
+      var lines = everlitBeaconStatusLines(event.level, list[index], everlitBeaconNow(event.server))
+      for (var i = 0; i < lines.length; i++) player.tell(lines[i])
     } else {
-      player.tell('这座灯塔还没点亮。搭好结构后，手持灯芯右键核心座。')
+      player.tell(Text.translate('everlit.beacon.unlit'))
     }
     return
   }
@@ -641,7 +670,7 @@ BlockEvents.rightClicked('everlit:beacon_core', function (event) {
   if (result.ok && result.fresh && EVERLIT_BEACON_CONSUMES_WICK && !player.isCreative()) {
     player.getMainHandItem().shrink(1)
   }
-  player.tell(result.message)
+  player.tell(result.text != null ? result.text : result.message)
   event.cancel()
 })
 
