@@ -184,8 +184,16 @@ def main(out_dir: Path) -> int:
     # 七级沿用六级的线圈、透镜和二档外壳，长明灯替换火盆。
     beacon_parts[7] = ["everlit_lamp", "wick_l7"]
 
-    def can_light(have, n, guilds):
+    # 在发本章碎片之前计算。进度触发另测，这里只核对每条路线的物品。
+    projects = defaultdict(lambda: defaultdict(set))
+
+    def ready_routes(have, n):
+        return sorted(row for row, needs in projects[n].items() if needs <= have)
+
+    def can_light(have, n, guilds, rows):
         if n > 1 and f"i:everlit:beacon_shard_ch{n - 1}" not in have:
+            return False
+        if 2 <= n <= 6 and len(rows) < 2:
             return False
         return ((n in shard_rewards if n < 7 else final_reward)
                 and all("i:everlit:" + part in have for part in beacon_parts[n])
@@ -218,12 +226,17 @@ def main(out_dir: Path) -> int:
                         if match:
                             needs.append([token("everlit:permit_t" + (match[1] or "1"))])
                     manual.append((quest["key"], "quest", [token(item)], needs, n))
+            route = re.fullmatch(r"ch[2-6]_route_([abc])[1-3]", quest["key"])
+            if route:
+                needs = projects[n][route[1]]
             for task in quest["tasks"]:
                 ref = task.get("have") or task.get("submit")
                 if not ref:
                     continue
                 dep = "#i:" + ref[1:] if ref.startswith("#") else token(ref)
                 required[n].add(dep)
+                if route:
+                    needs.add(dep)
                 if quest["key"] == "ch1_nether_prep":
                     nether_prep.add(dep)
 
@@ -278,7 +291,9 @@ def main(out_dir: Path) -> int:
                     rest.append((outs, ins))
             pending = rest
             # 只发本章挣到的首枚碎片。终章只授予阶段标记，不产生第七枚碎片。
-            if not lit and previous_complete and can_light(have, n, guilds):
+            if not lit:
+                rows = ready_routes(have, n)
+            if not changed and not lit and previous_complete and can_light(have, n, guilds, rows):
                 lit = True
                 if n < 7:
                     shard = f"i:everlit:beacon_shard_ch{n}"
@@ -329,7 +344,7 @@ def main(out_dir: Path) -> int:
                 why[t].append("追到底：" + " ← ".join(chain))
         details[n] = [(t, why[t]) for t in bad]
         report[n] = {"natural": len([t for t in natural if gate_of(t) <= n]), "reachable": len(have), "required": len(need), "unreachable": details[n]}
-        report[n].update(previous_complete=previous_complete, lit=lit, complete=complete)
+        report[n].update(project_routes=rows, previous_complete=previous_complete, lit=lit, complete=complete)
         previous_complete = complete
         print(f"| {n} | {report[n]['natural']} | {len(have)} | {len(need)} | {len(bad)} |")
     print("\n按物品推算的主线（不模拟数量、进度触发、能源或实地探索）：\n")
@@ -337,6 +352,8 @@ def main(out_dir: Path) -> int:
         row = report[n]
         status = ("满足" if row["complete"] else "上章未通过" if not row["previous_complete"]
                   else "缺工艺核心或下界准备" if row["lit"] else "未满足点灯条件")
+        if 2 <= n <= 6:
+            status += "，签收前有物品来源的工程路线 " + ("、".join(row["project_routes"]) or "无")
         print(f"- {'终章' if n == 7 else f'第 {n} 章'}（交 {TRIBUTES[n]} 家）：{status}")
     for n in CHAPTERS:
         if details[n]:
@@ -363,6 +380,7 @@ def main(out_dir: Path) -> int:
             (rid, outs, ins) for rid, source_kind, outs, ins, ch in manual
             if ins and ch <= n and (source_kind == "quest" or outs[0].split(":")[1] not in tech_ns)]
         previous_ok = n == 1 or no_tech_report[n - 1]["enough"]
+        rows = []
         if n == 2 and previous_ok:
             have.add("i:everlit:beacon_shard_ch1")
         pending = [(o, i) for _, o, i in no_tech_r]
@@ -382,7 +400,9 @@ def main(out_dir: Path) -> int:
                 else:
                     rest.append((outs, ins))
             pending = rest
-            if shard not in have and previous_ok and can_light(have, n, guilds):
+            if shard not in have:
+                rows = ready_routes(have, n)
+            if not changed and shard not in have and previous_ok and can_light(have, n, guilds, rows):
                 have.add(shard)
                 changed = True
         parts.extend([shard, f"i:everlit:tech_core_ch{n}"])
@@ -391,8 +411,10 @@ def main(out_dir: Path) -> int:
         # 点灯交任意三家（D-54）：部件和核心都要做得出，四家火种里至少三家做得出
         enough = not bad_parts and len(guilds) - len(bad_guilds) >= 3
         bad = bad_parts + bad_guilds
-        no_tech_report[n] = {"enough": enough, "missing": bad}
+        no_tech_report[n] = {"enough": enough, "missing": bad, "project_routes": rows}
         print(f"| {n} | 部件、碎片和核心 {len(parts)} 样、四家火种至少三家 | {'、'.join('`' + b[2:] + '`' for b in bad) if bad else '没有'} | {'够' if enough else '**不够**'} |")
+        if n == 2:
+            print("\n第二章不搭科技机器可备齐物品的工程路线：" + ("、".join(rows) or "无"))
         # 顺着“第一个凑不齐的格子”往下追（只看非科技配方），找到卡住的那样东西
         def ok_nt(a, have=have):
             return any(m in have for m in tag_members.get(a, [])) if a.startswith("#") else a in have

@@ -1,0 +1,323 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "crossing_5"
+	group: "787C3C32880C583C"
+	icon: "minecraft:ender_chest"
+	id: "5C901208A7D8306F"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["740203F4294C6910"]
+			description: [
+				"{everlit.quest.ch5_route_a1.text0}"
+				""
+				"{everlit.quest.ch5_route_a1.text2}"
+			]
+			id: "10C660A54F8FCE0E"
+			progression_mode: "linear"
+			tasks: [
+				{
+					count: 3L
+					id: "2E607980DA9F82BF"
+					item: "ae2:pattern_provider"
+					type: "item"
+				}
+				{
+					count: 3L
+					id: "35EC42E26371FC2B"
+					item: "ae2:molecular_assembler"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_route_a1.title}"
+			x: -2.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["10C660A54F8FCE0E"]
+			description: ["{everlit.quest.ch5_route_a2.text0}"]
+			id: "443CACD81544A3BF"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "35C35642AF9789F2"
+					item: "ae2:16k_crafting_storage"
+					type: "item"
+				}
+				{
+					count: 3L
+					id: "74C94E6E081E3A14"
+					item: "ae2:crafting_accelerator"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_route_a2.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["443CACD81544A3BF"]
+			description: ["{everlit.quest.ch5_route_a3.text0}"]
+			id: "06C9AC9B183477A4"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "7D674F3540A70200"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					count: 16L
+					id: "1A9BEBA78B032041"
+					item: "ae2:quantum_ring"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "72DE36F8B110863D"
+					item: "ae2:quantum_link"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_route_a3.title}"
+			x: 2.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["740203F4294C6910"]
+			description: [
+				"{everlit.quest.ch5_route_b1.text0}"
+				""
+				"{everlit.quest.ch5_route_b1.text2}"
+			]
+			icon: "minecraft:end_stone_bricks"
+			id: "195B6B5405AAB776"
+			progression_mode: "linear"
+			tasks: [
+				{
+					advancement: "minecraft:end/enter_end_gateway"
+					criterion: ""
+					id: "46F6ED871E9C2252"
+					title: "{everlit.quest.ch5_route_b1.task0}"
+					type: "advancement"
+				}
+				{
+					count: 32L
+					id: "7F864C1FB3630F00"
+					item: "minecraft:end_stone_bricks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_route_b1.title}"
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["195B6B5405AAB776"]
+			description: ["{everlit.quest.ch5_route_b2.text0}"]
+			icon: "minecraft:shulker_box"
+			id: "7F931FD940134CA7"
+			progression_mode: "linear"
+			tasks: [
+				{
+					advancement: "minecraft:end/find_end_city"
+					criterion: ""
+					id: "3216AFB2DE7C4CC3"
+					title: "{everlit.quest.ch5_route_b2.task0}"
+					type: "advancement"
+				}
+				{
+					count: 3L
+					id: "70583C6099757D1E"
+					item: "minecraft:shulker_box"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_route_b2.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7F931FD940134CA7"]
+			description: ["{everlit.quest.ch5_route_b3.text0}"]
+			icon: "minecraft:firework_rocket"
+			id: "20539E94B786A5E6"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "5D56F69A4B5DF6E3"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					advancement: "minecraft:end/elytra"
+					criterion: ""
+					id: "5DB32C35E0777D9E"
+					title: "{everlit.quest.ch5_route_b3.task0}"
+					type: "advancement"
+				}
+				{
+					count: 32L
+					id: "77E4C0C1FA5F4287"
+					item: "minecraft:firework_rocket"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_route_b3.title}"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["740203F4294C6910"]
+			description: [
+				"{everlit.quest.ch5_route_c1.text0}"
+				""
+				"{everlit.quest.ch5_route_c1.text2}"
+			]
+			id: "545C2D67C102518C"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "60D1DB61883318D8"
+					item: "botania:terra_plate"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "105D7D20CE24058F"
+					item: "botania:terrasteel_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_route_c1.title}"
+			x: -2.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["545C2D67C102518C"]
+			description: ["{everlit.quest.ch5_route_c2.text0}"]
+			id: "6F75FAE1CEA4D524"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "2F4D41CE12E0530F"
+					item: "botania:alfheim_portal"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "3F56C46993D760D5"
+					item: "botania:natura_pylon"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_route_c2.title}"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["6F75FAE1CEA4D524"]
+			description: ["{everlit.quest.ch5_route_c3.text0}"]
+			id: "2E299A15D00F8C7F"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "41AE9C1A9E7FC546"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					count: 12L
+					id: "59870A1AF3CE4BD2"
+					item: "botania:elementium_ingot"
+					type: "item"
+				}
+				{
+					count: 6L
+					id: "53D700A338D49B03"
+					item: "botania:pixie_dust"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "297D84F4E0FCF84E"
+					item: "botania:dreamwood"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_route_c3.title}"
+			x: 2.5d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"06C9AC9B183477A4"
+				"20539E94B786A5E6"
+				"2E299A15D00F8C7F"
+			]
+			description: ["{everlit.quest.ch5_project.text0}"]
+			icon: "minecraft:writable_book"
+			id: "51AFDFAA3B1BD328"
+			min_required_dependencies: 2
+			progression_mode: "linear"
+			shape: "diamond"
+			size: 1.35d
+			tasks: [
+				{
+					id: "6E999F478DCC8854"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.ch5_project.title}"
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"06C9AC9B183477A4"
+				"20539E94B786A5E6"
+				"2E299A15D00F8C7F"
+			]
+			description: [
+				"{everlit.quest.ch5_keepsake.text0}"
+				""
+				"{everlit.quest.ch5_keepsake.text2}"
+			]
+			hide_dependency_lines: true
+			icon: "minecraft:friend_pottery_sherd"
+			id: "4D79ADBD7CF22EA1"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "62B5D3F96DF39D10"
+					item: "minecraft:friend_pottery_sherd"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1634227166D3AEFB"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.ch5_keepsake.title}"
+			x: 5.0d
+			y: 3.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.crossing5.sub0}"]
+	title: "{everlit.chapter.crossing5.title}"
+}
