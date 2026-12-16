@@ -156,7 +156,9 @@ def main(argv):
         print(f"| 第一阶段物品实际中文名 | {'通过' if names_ok else '**不符**'} | {len(names)-len(bad_names)}/18，{'、'.join(bad_names) or '无英文回退'} |")
         print(f"| 手册链接 | {'通过' if not broken else '**不符**'} | 失效链接相关报错 {len(broken)} 行 |")
     emi_present = any("[EMI]" in line for line in text)
-    emi_ok = True
+    emi_ok = not joined
+    if joined and not emi_present:
+        print("| EMI 载入全部插件 | **不符** | 没有 EMI 载入记录 |")
     if emi_present and joined:
         reloaded = [line for line in text if "[EMI] Reloaded EMI in" in line]
         bad_plugins = sorted({m.group(1) for m in (re.search(r"Exception loading plugin provided by (\S+)", line) for line in text) if m})
@@ -167,7 +169,8 @@ def main(argv):
             detail += f"；载入出错的插件：{bad_plugins}"
         print(f"| EMI 载入全部插件 | {'通过' if emi_ok else '**不符**'} | {detail} |")
         if repair:
-            print(f"| EMI 的修理配方报错 | 记录 | {repair} 条（基线为天境 28 件战利品的空修理标签，超过基线需排查） |")
+            print(f"| EMI 的修理配方报错 | {'记录' if repair <= 28 else '**不符**'} | {repair} 条（天境空修理标签基线 28 条） |")
+            emi_ok = emi_ok and repair <= 28
     if errors:
         top = "；".join(f"{k} {v}" for k, v in errors.most_common(6))
         print(f"| ERROR 最多的来源 | 记录 | {top} |")
