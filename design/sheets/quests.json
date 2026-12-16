@@ -48,7 +48,9 @@
       "",
       "这本任务书会一步一步带你走到第一座灯塔。先活过今晚。",
       "",
-      "死了也别慌：身上的东西会留在一块墓碑里，回去挖开就能拿回来。"
+      "死了也别慌：身上的东西会留在一块墓碑里，回去挖开就能拿回来。",
+      "",
+      "封底夹着一张对折的纸。纸上有六个深浅不一的指印，边上写着：“要是你捡到了这本书，给河对岸留一盏灯。”"
      ],
      "tasks": [
       {
@@ -82,7 +84,7 @@
      "text": [
       "任务书随时能打开：点背包界面左上角的任务按钮，或者手持任务书右键。",
       "",
-      "任务有三种完成方式：",
+      "任务有四种常见完成方式。部分进度任务会在你完成相应操作后自动打勾。",
       "持有：背包里有这些东西就算完成，东西不会被拿走。",
       "上交：点一下任务条目，东西会被收走。",
       "勾选：读完以后自己点一下。",
@@ -148,7 +150,7 @@
      "title": "六个行会",
      "pos": [
       6,
-      -1.5
+      -2
      ],
      "deps": [
       "ch0_questbook"
@@ -227,7 +229,7 @@
      "title": "第一炉铁",
      "pos": [
       6,
-      0
+      0.5
      ],
      "deps": [
       "ch0_tools"
@@ -255,8 +257,8 @@
      "key": "ch0_food",
      "title": "口粮",
      "pos": [
-      2,
-      1.5
+      1,
+      2
      ],
      "deps": [
       "ch0_wake"
@@ -277,8 +279,8 @@
      "key": "ch0_bed",
      "title": "过夜",
      "pos": [
-      4,
-      1.5
+      3.5,
+      1.75
      ],
      "deps": [
       "ch0_wood"
@@ -301,8 +303,8 @@
      "key": "ch0_campfire",
      "title": "生火",
      "pos": [
-      6,
-      1.5
+      4,
+      -1
      ],
      "deps": [
       "ch0_wood"
@@ -321,8 +323,8 @@
      "key": "ch0_home",
      "title": "安家",
      "pos": [
-      6,
-      3
+      7,
+      2.5
      ],
      "deps": [
       "ch0_tools"
@@ -330,7 +332,9 @@
      "text": [
       "找个地方定下来：两个箱子、一个熔炉、一个工作台。",
       "",
-      "灯塔以后就建在家旁边，所以挑一块平整、够宽敞的地方。"
+      "灯塔以后就建在家旁边，所以挑一块平整、够宽敞的地方。",
+      "",
+      "在地图上给家留个记号。有人把这儿叫作「渡口」，就算你把家安在山顶也没关系。"
      ],
      "tasks": [
       {
@@ -357,8 +361,8 @@
      "key": "ch0_backpack",
      "title": "背包",
      "pos": [
-      8,
-      3
+      8.5,
+      3.5
      ],
      "deps": [
       "ch0_home"
@@ -378,7 +382,7 @@
      "key": "ch0_waystone",
      "title": "传送石碑",
      "pos": [
-      8,
+      7,
       4.5
      ],
      "deps": [
@@ -442,7 +446,9 @@
      "text": [
       "火盆有了，家有了，六个行会你也认识了。",
       "",
-      "接下来，从六个行会里挑三家。先各做一批火种，再搭起第一座灯塔。"
+      "接下来，从六个行会里挑三家。先各做一批火种，再搭起第一座灯塔。",
+      "",
+      "你把纸举到火边，背面浮出一行小字。“船还在。雾太大，我们看不见岸。” 指印旁各有一枚行会印章。去「指南」翻翻「渡口值夜簿」，挑自己用得上的几页。"
      ],
      "tasks": [
       {
@@ -481,15 +487,15 @@
       "ch0_done"
      ],
      "text": [
-      "第一章的终点是一座点亮的一级灯塔。",
+      "这一章先点亮一级灯塔，再做出第一枚工艺核心，备好下界门。",
       "",
-      "一级灯塔占地三乘三，高五格。所以这一章要做四件事：",
-      "一、六个行会里挑至少三个入门，做出各自的第一批火种。",
-      "二、用火种做灯塔部件，把塔立起来，点上火。部件用哪个行会的火种都行。",
-      "三、挑三个行会，每家备足十六个火种。",
-      "四、去交差，完成点灯。点灯之后才能进下界。",
+      "一级灯塔占地三乘三，高五格。这一章分四步走。",
+      "一、六家选三家，每家先试做 4 个火种。做完第一批，给每家各留一个箱子。",
+      "二、建议每家做到 24 个。各留 16 个交差，其余混在一起，取 17 个做塔和灯芯。",
+      "三、点火后向三家交差。下界自动解锁，碎片要在「点灯」里手动领。",
+      "四、再用 3 个火种做工艺核心。备齐 10 块黑曜石和打火石，勾选「第一章完」。",
       "",
-      "选机械或建材，可以共用冲压机和工作盆。选枢机，先找铜锡。秘法、远征、丰饶可以全程不搭科技机器走完前两章。只有选远征才要为一阶猎证打两个首领。"
+      "选工匠和营造，可以共用冲压机和工作盆。选枢机，先找铜锡。秘法、远征、丰饶可以全程不搭科技机器走完前两章。只有选远征才要为一阶猎证打两个首领。"
      ],
      "tasks": [
       {
@@ -523,7 +529,9 @@
       "",
       "核心座正下方可以埋一个箱子当燃料箱。现在不放也行，以后想加再挖开。",
       "",
-      "搭好以后，手持灯芯右键核心座。结构不对的话，它会告诉你哪一格有问题。"
+      "搭好以后，手持灯芯右键核心座。结构不对的话，它会告诉你哪一格有问题。",
+      "",
+      "搭塔前一次把 33 块外壳和 8 块透镜放进背包，看看任务书是否已经记上。先砌墙再补料，背包里可能一直凑不齐一整套。"
      ],
      "tasks": [
       {
@@ -536,8 +544,8 @@
      "key": "ch1_iron_stock",
      "title": "备铁",
      "pos": [
-      2,
-      9.5
+      1.5,
+      10
      ],
      "deps": [
       "ch1_start"
@@ -556,8 +564,8 @@
      "key": "ch1_stone_bricks",
      "title": "备石",
      "pos": [
-      2,
-      11
+      0,
+      10
      ],
      "deps": [
       "ch1_start"
@@ -576,8 +584,8 @@
      "key": "ch1_armor",
      "title": "防身",
      "pos": [
-      4,
-      9.5
+      3.5,
+      10
      ],
      "deps": [
       "ch1_iron_stock"
@@ -601,8 +609,8 @@
      "key": "ch1_hunt_wroughtnaut",
      "title": "钢铁守护者",
      "pos": [
-      6.5,
-      9
+      5.5,
+      9.5
      ],
      "deps": [
       "ch1_armor"
@@ -628,8 +636,8 @@
      "key": "ch1_hunt_umvuthi",
      "title": "乌姆武提",
      "pos": [
-      6.5,
-      10.5
+      5.5,
+      11
      ],
      "deps": [
       "ch1_armor"
@@ -655,8 +663,8 @@
      "key": "ch1_artisan_door",
      "title": "工匠会入门",
      "pos": [
-      2,
-      -7.5
+      3,
+      -8
      ],
      "deps": [
       "ch1_start"
@@ -678,8 +686,8 @@
      "key": "ch1_artisan_first",
      "title": "第一批锅炉火种",
      "pos": [
-      4,
-      -7.5
+      5,
+      -8
      ],
      "deps": [
       "ch1_artisan_door"
@@ -707,7 +715,7 @@
      "title": "备足锅炉火种",
      "pos": [
       7,
-      -7.5
+      -8
      ],
      "deps": [
       "ch1_artisan_first"
@@ -730,7 +738,7 @@
      "title": "外壳",
      "pos": [
       5.5,
-      -3.5
+      -2.25
      ],
      "deps": [
       "ch1_blueprint"
@@ -753,8 +761,8 @@
      "key": "ch1_nexus_door",
      "title": "枢机会入门",
      "pos": [
-      2,
-      -4.5
+      3,
+      -6
      ],
      "deps": [
       "ch1_start"
@@ -776,8 +784,8 @@
      "key": "ch1_nexus_first",
      "title": "第一批电弧火种",
      "pos": [
-      4,
-      -4.5
+      5,
+      -6
      ],
      "deps": [
       "ch1_nexus_door"
@@ -805,7 +813,7 @@
      "title": "备足电弧火种",
      "pos": [
       7,
-      -4.5
+      -6
      ],
      "deps": [
       "ch1_nexus_first"
@@ -828,7 +836,7 @@
      "title": "核心座",
      "pos": [
       5.5,
-      -0.65
+      -0.75
      ],
      "deps": [
       "ch1_blueprint"
@@ -851,8 +859,8 @@
      "key": "ch1_arcane_door",
      "title": "秘法会入门",
      "pos": [
-      2,
-      -1.5
+      3,
+      -4
      ],
      "deps": [
       "ch1_start"
@@ -874,8 +882,8 @@
      "key": "ch1_arcane_first",
      "title": "第一批符文火种",
      "pos": [
-      4,
-      -1.5
+      5,
+      -4
      ],
      "deps": [
       "ch1_arcane_door"
@@ -903,7 +911,7 @@
      "title": "备足符文火种",
      "pos": [
       7,
-      -1.5
+      -4
      ],
      "deps": [
       "ch1_arcane_first"
@@ -926,7 +934,7 @@
      "title": "透镜",
      "pos": [
       5.5,
-      0.65
+      0.75
      ],
      "deps": [
       "ch1_blueprint"
@@ -949,8 +957,8 @@
      "key": "ch1_expedition_door",
      "title": "远征会入门",
      "pos": [
-      2,
-      1.5
+      3,
+      4
      ],
      "deps": [
       "ch1_start"
@@ -972,8 +980,8 @@
      "key": "ch1_expedition_first",
      "title": "第一批狩猎火种",
      "pos": [
-      4,
-      1.5
+      5,
+      4
      ],
      "deps": [
       "ch1_expedition_door"
@@ -1001,7 +1009,7 @@
      "title": "备足狩猎火种",
      "pos": [
       7,
-      1.5
+      4
      ],
      "deps": [
       "ch1_expedition_first"
@@ -1024,7 +1032,7 @@
      "title": "灯芯",
      "pos": [
       5.5,
-      3.5
+      2.25
      ],
      "deps": [
       "ch1_blueprint"
@@ -1062,7 +1070,9 @@
       "",
       "点着以后，以核心座为中心、水平二十四格之内，夜里不会再自然生成怪物。从别处走过来的、刷怪笼刷出来的不算。",
       "",
-      "只要核心座还在，基础保护就一直生效。空手右键核心座可查保护半径、燃料箱和两种增益的剩余时间。"
+      "只要核心座还在，基础保护就一直生效。空手右键核心座可查保护半径、燃料箱和两种增益的剩余时间。",
+      "",
+      "河面上晃过一道细光。停了两息，又闪了一下。纸上原来还画着一组信号，短短的两笔是“看见了”。"
      ],
      "tasks": [
       {
@@ -1095,7 +1105,9 @@
       "灶台火种：塔的范围内，所有人缓慢回血，地里的作物长得快一些。",
       "窑炉火种：塔的范围内，所有人挖掘加快，而且塔的范围扩大一半。",
       "",
-      "一个火种管二十分钟。两种可以一起放。"
+      "一个火种管二十分钟。两种可以一起放。",
+      "",
+      "给塔供料用另一个箱子。先保留三家交差的 48 个火种和做核心的 3 个，别让塔提前吃掉。"
      ],
      "tasks": [
       {
@@ -1158,7 +1170,7 @@
      "title": "碎片",
      "pos": [
       14.5,
-      0
+      1.5
      ],
      "deps": [
       "ch1_light"
@@ -1166,7 +1178,9 @@
      "text": [
       "灯塔碎片是这一章的凭证，要一直留着。",
       "",
-      "做工艺核心的时候要用到它，但它不会被用掉，合成完还在格子里。"
+      "做工艺核心的时候要用到它，但它不会被用掉，合成完还在格子里。",
+      "",
+      "碎片里有六道细小的气泡。换个角度看，像那六枚指印。"
      ],
      "tasks": [
       {
@@ -1180,7 +1194,7 @@
      "title": "补领碎片",
      "pos": [
       14.5,
-      1.5
+      3.25
      ],
      "deps": [
       "ch1_light"
@@ -1207,7 +1221,7 @@
      "key": "ch1_nether_prep",
      "title": "下界准备",
      "pos": [
-      14.5,
+      15.5,
       -1.5
      ],
      "deps": [
@@ -1234,7 +1248,7 @@
      "title": "工艺核心",
      "pos": [
       16.5,
-      0
+      1.5
      ],
      "deps": [
       "ch1_shard"
@@ -1275,7 +1289,9 @@
       "",
       "下界已开放。第二章仍然任选三家交差。想暂时不搭科技机器，可以走秘法、远征和丰饶，秘法和丰饶的替代配方看各自行会页。",
       "",
-      "留着一阶产线。做四个第一章工艺核心共需十二个一阶火种，已经做出的核心也算。"
+      "留着一阶产线。做四个第一章工艺核心共需十二个一阶火种，已经做出的核心也算。",
+      "",
+      "天快亮的时候，渡口的缆桩上多了一截湿绳。六双脚印通往你生火的地方。值夜簿的最后一行还没干。“到家了。”"
      ],
      "tasks": [
       {
@@ -1428,8 +1444,8 @@
      "key": "ch1_harvest_door",
      "title": "丰饶会入门",
      "pos": [
-      2,
-      4.5
+      3,
+      6
      ],
      "deps": [
       "ch1_start"
@@ -1449,8 +1465,8 @@
      "key": "ch1_harvest_first",
      "title": "第一批灶台火种",
      "pos": [
-      4,
-      4.5
+      5,
+      6
      ],
      "deps": [
       "ch1_harvest_door"
@@ -1476,7 +1492,7 @@
      "title": "备足灶台火种",
      "pos": [
       7,
-      4.5
+      6
      ],
      "deps": [
       "ch1_harvest_first"
@@ -1498,8 +1514,8 @@
      "key": "ch1_builder_door",
      "title": "营造会入门",
      "pos": [
-      2,
-      7.5
+      3,
+      8
      ],
      "deps": [
       "ch1_start"
@@ -1519,8 +1535,8 @@
      "key": "ch1_builder_first",
      "title": "第一批窑炉火种",
      "pos": [
-      4,
-      7.5
+      5,
+      8
      ],
      "deps": [
       "ch1_builder_door"
@@ -1546,7 +1562,7 @@
      "title": "备足窑炉火种",
      "pos": [
       7,
-      7.5
+      8
      ],
      "deps": [
       "ch1_builder_first"
@@ -2742,7 +2758,7 @@
      "text": [
       "枢机会玩的是 GregTech：先烧蒸汽，以后用电。它是六个行会里最讲究的一个，材料分得细，机器一环扣一环。",
       "",
-      "这一页带你做出一阶电弧火种。一共七步：磨出青铜粉、烧成青铜锭、打成青铜板、炼红色合金、合出火种胚、用焦炉炼焦炭、把火种胚和焦炭炼成火种。",
+      "这一页带你做出一阶电弧火种。一共七步：磨出青铜粉、烧成青铜锭、打成青铜板、炼红色合金、合出火种胚、用焦炉炼焦煤、把火种胚和焦煤炼成火种。",
       "",
       "GregTech 的配方大多要用到锻造锤、扳手、锉、研钵这类工具，它们是合成的一部分，会掉耐久。先各做一把。"
      ],
@@ -2953,11 +2969,13 @@
     },
     {
      "key": "nexus_coke",
-     "title": "炼焦炭",
+     "title": "炼焦煤",
      "text": [
-      "往焦炉里放煤，慢慢炼成焦炭，同时出杂酚油。",
+      "往焦炉里放煤，慢慢炼成焦煤，同时出杂酚油。",
       "",
-      "杂酚油存在焦炉自己的液体槽里。槽满了焦炉就停，要用桶或者管道把它抽走。杂酚油能当燃料，也能做防腐木板。"
+      "杂酚油存在焦炉自己的液体槽里。槽满了焦炉就停，要用桶或者管道把它抽走。杂酚油能当燃料，也能做防腐木板。",
+      "",
+      "试跑第二批前先看液面。留一只空桶，另备一只容器收油。液槽有余量但合金炉没动，再依次查排汽口、蒸汽供应和成品格。"
      ],
      "tasks": [
       {
@@ -2984,7 +3002,7 @@
       "nexus_coke"
      ],
      "text": [
-      "往低压蒸汽合金炉里放：火种胚四个、焦炭一个。",
+      "往低压蒸汽合金炉里放：火种胚四个、焦煤一个。",
       "",
       "炼完出四个一阶电弧火种。"
      ],
@@ -3011,7 +3029,7 @@
       "nexus_kindling"
      ],
      "text": [
-      "选这家交差时建议备 24 个电弧火种，也就是最后一步做六次，要六块焦炭。",
+      "选这家交差时建议备 24 个电弧火种，也就是最后一步做六次，要六块焦煤。",
       "",
       "锅炉边上放个水源，接上管道，水就不用操心了。燃料可以用木炭，也可以烧焦炉的杂酚油。",
       "",
@@ -5443,15 +5461,19 @@
      "title": "两个罗盘",
      "pos": [
       2,
-      2
+      -2
      ],
      "deps": [
       "expedition_gear"
      ],
      "text": [
-      "自然罗盘找群系，结构罗盘找建筑。手持右键，选好目标，它会指路。",
+      "自然罗盘找群系，探险家罗盘找建筑。找首领只需要后者。手持右键选目标，先看距离再出发。",
       "",
-      "两个首领都有固定的住处。在结构罗盘里搜 wrought_chamber 是钢铁守护者的石室，搜 umvuthana_grove 是乌姆武提的部落。"
+      "在主世界找钢铁守护者，认准地下石室（wrought_chamber）。乌姆武提在热带草原部落（umvuthana_grove）。先找近的，把入口记在地图上。",
+      "",
+      "出发前给家留一个路径点。路程可能超过三千格，带够过夜物资。太远可以先选其他三家点灯，以后再回来。",
+      "",
+      "做探险家罗盘时，把指南针放正中，四角放蜘蛛网，四边放裂纹石砖。缺蜘蛛网可以带剪刀去废弃矿井找。"
      ],
      "tasks": [
       {
@@ -5469,8 +5491,8 @@
      "key": "expedition_wroughtnaut",
      "title": "钢铁守护者",
      "pos": [
-      4,
-      2
+      4.5,
+      -1.25
      ],
      "deps": [
       "expedition_gear"
@@ -5493,8 +5515,8 @@
      "key": "expedition_umvuthi",
      "title": "乌姆武提",
      "pos": [
-      6,
-      2
+      4.5,
+      -2.75
      ],
      "deps": [
       "expedition_gear"
@@ -5517,8 +5539,8 @@
      "key": "expedition_license",
      "title": "一阶猎证",
      "pos": [
-      8,
-      -1.5
+      7.5,
+      -1.75
      ],
      "deps": [
       "expedition_wroughtnaut",
@@ -6804,7 +6826,7 @@
      "title": "牛肉炖",
      "pos": [
       6,
-      -2.25
+      -0.75
      ],
      "deps": [
       "harvest_tools"
@@ -6825,7 +6847,7 @@
      "title": "蔬菜汤",
      "pos": [
       6,
-      -0.75
+      0.75
      ],
      "deps": [
       "harvest_tools"
@@ -6846,7 +6868,7 @@
      "title": "炒饭",
      "pos": [
       6,
-      0.75
+      -2.25
      ],
      "deps": [
       "harvest_rice"
@@ -7617,7 +7639,7 @@
      "title": "动力锯",
      "pos": [
       4,
-      0
+      -1.75
      ],
      "deps": [
       "builder_permit"
@@ -7645,7 +7667,7 @@
      "title": "烧窑",
      "pos": [
       6,
-      0
+      -1.75
      ],
      "deps": [
       "builder_saw"
@@ -7678,7 +7700,7 @@
      "title": "一阶营造构件",
      "pos": [
       8,
-      0
+      -1.75
      ],
      "deps": [
       "builder_kiln"
@@ -16395,7 +16417,7 @@
      "title": "里程碑：一阶产线",
      "pos": [
       0,
-      3.75
+      5
      ],
      "deps": [
       "ch1_start"
@@ -16419,8 +16441,8 @@
      "key": "auto1_artisan_blank",
      "title": "一组锅炉火种胚",
      "pos": [
-      5,
-      0.0
+      3,
+      0
      ],
      "deps": [
       "auto1_intro",
@@ -16451,8 +16473,8 @@
      "key": "auto1_artisan_64",
      "title": "一组锅炉火种",
      "pos": [
-      6.5,
-      0.0
+      5,
+      0
      ],
      "deps": [
       "auto1_artisan_blank"
@@ -16480,8 +16502,8 @@
      "key": "auto1_artisan_256",
      "title": "四组锅炉火种",
      "pos": [
-      8,
-      0.0
+      7,
+      0
      ],
      "deps": [
       "auto1_artisan_64"
@@ -16509,8 +16531,8 @@
      "key": "auto1_artisan_1024",
      "title": "满仓：一阶锅炉火种",
      "pos": [
-      9.5,
-      0.0
+      9,
+      0
      ],
      "deps": [
       "auto1_artisan_256"
@@ -16538,8 +16560,8 @@
      "key": "auto1_nexus_blank",
      "title": "一组电弧火种胚",
      "pos": [
-      5,
-      1.5
+      3,
+      2
      ],
      "deps": [
       "auto1_intro",
@@ -16570,8 +16592,8 @@
      "key": "auto1_nexus_64",
      "title": "一组电弧火种",
      "pos": [
-      6.5,
-      1.5
+      5,
+      2
      ],
      "deps": [
       "auto1_nexus_blank"
@@ -16599,8 +16621,8 @@
      "key": "auto1_nexus_256",
      "title": "四组电弧火种",
      "pos": [
-      8,
-      1.5
+      7,
+      2
      ],
      "deps": [
       "auto1_nexus_64"
@@ -16628,8 +16650,8 @@
      "key": "auto1_nexus_1024",
      "title": "满仓：一阶电弧火种",
      "pos": [
-      9.5,
-      1.5
+      9,
+      2
      ],
      "deps": [
       "auto1_nexus_256"
@@ -16657,8 +16679,8 @@
      "key": "auto1_arcane_blank",
      "title": "一组符文火种胚",
      "pos": [
-      5,
-      3.0
+      3,
+      4
      ],
      "deps": [
       "auto1_intro",
@@ -16689,8 +16711,8 @@
      "key": "auto1_arcane_64",
      "title": "一组符文火种",
      "pos": [
-      6.5,
-      3.0
+      5,
+      4
      ],
      "deps": [
       "auto1_arcane_blank"
@@ -16718,8 +16740,8 @@
      "key": "auto1_arcane_256",
      "title": "四组符文火种",
      "pos": [
-      8,
-      3.0
+      7,
+      4
      ],
      "deps": [
       "auto1_arcane_64"
@@ -16747,8 +16769,8 @@
      "key": "auto1_arcane_1024",
      "title": "满仓：一阶符文火种",
      "pos": [
-      9.5,
-      3.0
+      9,
+      4
      ],
      "deps": [
       "auto1_arcane_256"
@@ -16776,8 +16798,8 @@
      "key": "auto1_expedition_blank",
      "title": "一组狩猎火种胚",
      "pos": [
-      5,
-      4.5
+      3,
+      6
      ],
      "deps": [
       "auto1_intro",
@@ -16808,8 +16830,8 @@
      "key": "auto1_expedition_64",
      "title": "一组狩猎火种",
      "pos": [
-      6.5,
-      4.5
+      5,
+      6
      ],
      "deps": [
       "auto1_expedition_blank"
@@ -16837,8 +16859,8 @@
      "key": "auto1_expedition_256",
      "title": "四组狩猎火种",
      "pos": [
-      8,
-      4.5
+      7,
+      6
      ],
      "deps": [
       "auto1_expedition_64"
@@ -16866,8 +16888,8 @@
      "key": "auto1_expedition_1024",
      "title": "满仓：一阶狩猎火种",
      "pos": [
-      9.5,
-      4.5
+      9,
+      6
      ],
      "deps": [
       "auto1_expedition_256"
@@ -16895,8 +16917,8 @@
      "key": "auto1_harvest_blank",
      "title": "一组灶台火种胚",
      "pos": [
-      5,
-      6.0
+      3,
+      8
      ],
      "deps": [
       "auto1_intro",
@@ -16927,8 +16949,8 @@
      "key": "auto1_harvest_64",
      "title": "一组灶台火种",
      "pos": [
-      6.5,
-      6.0
+      5,
+      8
      ],
      "deps": [
       "auto1_harvest_blank"
@@ -16956,8 +16978,8 @@
      "key": "auto1_harvest_256",
      "title": "四组灶台火种",
      "pos": [
-      8,
-      6.0
+      7,
+      8
      ],
      "deps": [
       "auto1_harvest_64"
@@ -16985,8 +17007,8 @@
      "key": "auto1_harvest_1024",
      "title": "满仓：一阶灶台火种",
      "pos": [
-      9.5,
-      6.0
+      9,
+      8
      ],
      "deps": [
       "auto1_harvest_256"
@@ -17014,8 +17036,8 @@
      "key": "auto1_builder_blank",
      "title": "一组窑炉火种胚",
      "pos": [
-      5,
-      7.5
+      3,
+      10
      ],
      "deps": [
       "auto1_intro",
@@ -17046,8 +17068,8 @@
      "key": "auto1_builder_64",
      "title": "一组窑炉火种",
      "pos": [
-      6.5,
-      7.5
+      5,
+      10
      ],
      "deps": [
       "auto1_builder_blank"
@@ -17075,8 +17097,8 @@
      "key": "auto1_builder_256",
      "title": "四组窑炉火种",
      "pos": [
-      8,
-      7.5
+      7,
+      10
      ],
      "deps": [
       "auto1_builder_64"
@@ -17104,8 +17126,8 @@
      "key": "auto1_builder_1024",
      "title": "满仓：一阶窑炉火种",
      "pos": [
-      9.5,
-      7.5
+      9,
+      10
      ],
      "deps": [
       "auto1_builder_256"
@@ -17133,8 +17155,8 @@
      "key": "auto1_all64",
      "title": "六家各一组",
      "pos": [
-      8,
-      9.5
+      5,
+      -2.5
      ],
      "deps": [
       "auto1_artisan_64",
@@ -17161,14 +17183,15 @@
        "item": "everlit:guild_coin",
        "count": 4
       }
-     ]
+     ],
+     "hide_dependency_lines": true
     },
     {
      "key": "auto1_all1024",
      "title": "一阶满仓",
      "pos": [
-      11,
-      3.75
+      12,
+      5
      ],
      "deps": [
       "auto1_artisan_1024",
@@ -17203,8 +17226,8 @@
      "key": "auto1_artisan_8",
      "title": "再做一批·锅炉火种",
      "pos": [
-      2,
-      0.0
+      -5,
+      0
      ],
      "deps": [
       "ch1_artisan_first"
@@ -17224,8 +17247,8 @@
      "key": "auto1_artisan_24",
      "title": "首塔备料·锅炉火种",
      "pos": [
-      3.5,
-      0.0
+      -3,
+      0
      ],
      "deps": [
       "auto1_artisan_8"
@@ -17245,8 +17268,8 @@
      "key": "auto1_nexus_8",
      "title": "再做一批·电弧火种",
      "pos": [
-      2,
-      1.5
+      -5,
+      2
      ],
      "deps": [
       "ch1_nexus_first"
@@ -17266,8 +17289,8 @@
      "key": "auto1_nexus_24",
      "title": "首塔备料·电弧火种",
      "pos": [
-      3.5,
-      1.5
+      -3,
+      2
      ],
      "deps": [
       "auto1_nexus_8"
@@ -17287,8 +17310,8 @@
      "key": "auto1_arcane_8",
      "title": "再做一批·符文火种",
      "pos": [
-      2,
-      3.0
+      -5,
+      4
      ],
      "deps": [
       "ch1_arcane_first"
@@ -17308,8 +17331,8 @@
      "key": "auto1_arcane_24",
      "title": "首塔备料·符文火种",
      "pos": [
-      3.5,
-      3.0
+      -3,
+      4
      ],
      "deps": [
       "auto1_arcane_8"
@@ -17329,8 +17352,8 @@
      "key": "auto1_expedition_8",
      "title": "再做一批·狩猎火种",
      "pos": [
-      2,
-      4.5
+      -5,
+      6
      ],
      "deps": [
       "ch1_expedition_first"
@@ -17350,8 +17373,8 @@
      "key": "auto1_expedition_24",
      "title": "首塔备料·狩猎火种",
      "pos": [
-      3.5,
-      4.5
+      -3,
+      6
      ],
      "deps": [
       "auto1_expedition_8"
@@ -17371,8 +17394,8 @@
      "key": "auto1_harvest_8",
      "title": "再做一批·灶台火种",
      "pos": [
-      2,
-      6.0
+      -5,
+      8
      ],
      "deps": [
       "ch1_harvest_first"
@@ -17392,8 +17415,8 @@
      "key": "auto1_harvest_24",
      "title": "首塔备料·灶台火种",
      "pos": [
-      3.5,
-      6.0
+      -3,
+      8
      ],
      "deps": [
       "auto1_harvest_8"
@@ -17413,8 +17436,8 @@
      "key": "auto1_builder_8",
      "title": "再做一批·窑炉火种",
      "pos": [
-      2,
-      7.5
+      -5,
+      10
      ],
      "deps": [
       "ch1_builder_first"
@@ -17434,8 +17457,8 @@
      "key": "auto1_builder_24",
      "title": "首塔备料·窑炉火种",
      "pos": [
-      3.5,
-      7.5
+      -3,
+      10
      ],
      "deps": [
       "auto1_builder_8"
@@ -17745,7 +17768,7 @@
      "title": "工程师护目镜",
      "pos": [
       4,
-      5.5
+      4.75
      ],
      "deps": [
       "guide_create_ponder"
@@ -17765,8 +17788,8 @@
      "key": "guide_create_wrench",
      "title": "扳手",
      "pos": [
-      6,
-      5.5
+      4,
+      6.25
      ],
      "deps": [
       "guide_create_ponder"
@@ -17854,7 +17877,7 @@
      "title": "搬箱子",
      "pos": [
       2,
-      9.5
+      8.5
      ],
      "deps": [
       "guide_life_intro"
@@ -17874,8 +17897,8 @@
      "key": "guide_life_drawers",
      "title": "抽屉",
      "pos": [
-      4,
-      9.5
+      2,
+      10
      ],
      "deps": [
       "guide_life_intro"
@@ -17895,8 +17918,8 @@
      "key": "guide_life_food",
      "title": "料理的增益",
      "pos": [
-      6,
-      9.5
+      2,
+      11.5
      ],
      "deps": [
       "guide_life_intro"
@@ -18064,7 +18087,7 @@
      "title": "动力钻头",
      "pos": [
       4,
-      1
+      1.25
      ],
      "deps": [
       "guide_create_casing"
@@ -18085,7 +18108,7 @@
      "title": "风车",
      "pos": [
       6,
-      1
+      0.25
      ],
      "deps": [
       "guide_create_casing"
@@ -18170,8 +18193,8 @@
      "key": "guide_create_tunnel",
      "title": "安山隧道",
      "pos": [
-      8,
-      3
+      6,
+      4.5
      ],
      "deps": [
       "guide_create_funnel"
@@ -18725,7 +18748,7 @@
      "title": "植物魔法辞典",
      "pos": [
       2,
-      -1
+      0
      ],
      "deps": [
       "guide_bot_intro"
@@ -18947,7 +18970,7 @@
      "title": "破旧的笔记本",
      "pos": [
       2,
-      5
+      4.5
      ],
      "deps": [
       "guide_ars_intro"
@@ -19415,7 +19438,7 @@
      "title": "背包换材质",
      "pos": [
       2,
-      7
+      8
      ],
      "deps": [
       "guide_st_more",
@@ -19437,7 +19460,7 @@
      "title": "压缩抽屉",
      "pos": [
       4,
-      7
+      8.5
      ],
      "deps": [
       "guide_st_more",
@@ -19459,7 +19482,7 @@
      "title": "抽屉管理器",
      "pos": [
       6,
-      7
+      8.5
      ],
      "deps": [
       "guide_st_compacting"
@@ -19479,8 +19502,8 @@
      "key": "guide_st_barrel",
      "title": "精致木桶",
      "pos": [
-      6,
-      5
+      2,
+      6.5
      ],
      "deps": [
       "guide_st_more"
@@ -19545,7 +19568,7 @@
      "title": "Chipped 工作台",
      "pos": [
       2,
-      10
+      9.5
      ],
      "deps": [
       "guide_hm_more"
@@ -19566,7 +19589,7 @@
      "title": "椅子",
      "pos": [
       2,
-      12
+      12.5
      ],
      "deps": [
       "guide_hm_more"
@@ -19695,7 +19718,7 @@
      "title": "墓碑",
      "pos": [
       2,
-      14
+      13.5
      ],
      "deps": [
       "guide_adv_more"
@@ -20060,8 +20083,8 @@
      "key": "atlas_intro",
      "title": "图鉴：主世界",
      "pos": [
-      0,
-      0
+      -4,
+      7
      ],
      "deps": [
       "ch0_questbook"
@@ -20856,8 +20879,8 @@
      "key": "atlas_tc_earth",
      "title": "大地史莱姆岛",
      "pos": [
-      10,
-      0
+      -4,
+      2
      ],
      "deps": [
       "atlas_intro",
@@ -20879,8 +20902,8 @@
      "key": "atlas_tc_sky",
      "title": "天空史莱姆岛",
      "pos": [
-      10,
-      1.5
+      -2.5,
+      0
      ],
      "deps": [
       "atlas_tc_earth"
@@ -20901,8 +20924,8 @@
      "key": "atlas_tc_clay",
      "title": "黏土岛",
      "pos": [
-      10,
-      -1.5
+      -5.5,
+      0
      ],
      "deps": [
       "atlas_tc_earth"
@@ -20918,6 +20941,339 @@
      ],
      "optional": true,
      "icon": "minecraft:clay_ball"
+    }
+   ]
+  },
+  {
+   "key": "watch1",
+   "file": "guide_ch1_crossing",
+   "group": "guide",
+   "title": "渡口值夜簿",
+   "subtitle": [
+    "夜航、备料与六间工坊 · 全页可选"
+   ],
+   "icon": "minecraft:lantern",
+   "quests": [
+    {
+     "key": "watch_log",
+     "title": "谁在等灯",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch0_questbook"
+     ],
+     "text": [
+      "“雾起时别划。等岸上亮灯。”",
+      "六间工坊各留下一张交班条。挑三间就能点亮第一座塔，其余的留到以后。上排备行装，下排看工坊。所有物品只检查持有，不收走。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:writable_book"
+    },
+    {
+     "key": "watch_bank",
+     "title": "岸边的灯",
+     "pos": [
+      2,
+      -2
+     ],
+     "deps": [
+      "watch_log"
+     ],
+     "text": [
+      "留一盏灯给晚归的人。把它挂在家门口，退到平时进村的方向，确认从远处能看见。任务只检查背包里有灯笼。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:lantern",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "watch_bag",
+     "title": "过夜包",
+     "pos": [
+      4,
+      -2
+     ],
+     "deps": [
+      "watch_bank"
+     ],
+     "text": [
+      "“上次我们把口粮都留在船上了。”",
+      "准备面包和火把。远征出发前记下家的坐标，路线不走水路就把船留在家里。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:bread",
+       "count": 8
+      },
+      {
+       "have": "minecraft:torch",
+       "count": 16
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "watch_stock",
+     "title": "把三家分开",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "watch_log"
+     ],
+     "text": [
+      "备三个箱子，每家一只。每只箱子先存 16 个，贴上行会的名字。多出来的放在工作台旁。",
+      "任务只检查箱子，火种数看一阶里程碑。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:chest",
+       "count": 3
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "watch_spare",
+     "title": "停工之前",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "watch_stock"
+     ],
+     "text": [
+      "手头留一只漏斗和一个箱子。机器停了先看输出，主产物和副产物都要有去处。空转别急着拆机器，先只投一批，记下哪一格没清空。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:hopper",
+       "count": 1
+      },
+      {
+       "have": "minecraft:chest",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "watch_tower",
+     "title": "灯下巡夜",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "ch1_ignite"
+     ],
+     "text": [
+      "空手点一下核心座，确认基础半径为 24 格。绕家走一圈，把容易让怪物从外面走进来的缺口补上。",
+      "这是巡夜提醒。塔不会清走已经出现的怪物。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:beacon_core"
+    },
+    {
+     "key": "watch_return",
+     "title": "回程的火",
+     "pos": [
+      8,
+      0
+     ],
+     "deps": [
+      "watch_tower",
+      "ch1_light"
+     ],
+     "text": [
+      "“沿岸每隔一段就有人提着灯。走过最后一盏时，终于闻到了面包味。”",
+      "留住碎片和灯芯。把它们和回程补给分开放好，带着第一枚工艺核心去准备下一趟旅程。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:tech_core_ch1",
+       "count": 1
+      },
+      {
+       "have": "everlit:beacon_shard_ch1",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "watch_artisan",
+     "title": "工匠的灰斗",
+     "pos": [
+      2,
+      3
+     ],
+     "deps": [
+      "artisan_kindling"
+     ],
+     "text": [
+      "“别等搅拌器停下来才想起我。”",
+      "取走四个锅炉火种，再检查灰烬有没有一起离开工作盆。第二批没开始时，看看盆底的收集箱是否已满。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t1",
+       "count": 4
+      },
+      {
+       "have": "gtceu:ash_dust",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "watch_nexus",
+     "title": "枢机的空桶",
+     "pos": [
+      2,
+      5
+     ],
+     "deps": [
+      "nexus_kindling"
+     ],
+     "text": [
+      "“带我走的是桶，留下我的是满槽的油。”",
+      "做完一批电弧火种，留一只空桶给焦炉。先查杂酚油，再看蒸汽机排汽口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t1",
+       "count": 4
+      },
+      {
+       "have": "minecraft:bucket",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "watch_arcane",
+     "title": "秘法的余辉",
+     "pos": [
+      2,
+      7
+     ],
+     "deps": [
+      "arcane_kindling"
+     ],
+     "text": [
+      "“别把工作台上最小的那一粒扫掉。”",
+      "收起魔钢粒，再把火种胚分批投入魔力池。上一批没转完就先等一等，看看魔力有没有补回来。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t1",
+       "count": 4
+      },
+      {
+       "have": "botania:manasteel_nugget",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "watch_expedition",
+     "title": "远征的归票",
+     "pos": [
+      6,
+      3
+     ],
+     "deps": [
+      "expedition_kindling"
+     ],
+     "text": [
+      "“我差点把猎证落在林子里的工作台上。”",
+      "做完火种胚，把猎证从合成格收回。猎证可以再用。回程时把砧板旁的骨粉带给种田的人。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t1",
+       "count": 4
+      },
+      {
+       "have": "everlit:hunt_license_ch1",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "watch_harvest",
+     "title": "丰饶的空碗",
+     "pos": [
+      6,
+      5
+     ],
+     "deps": [
+      "harvest_kindling"
+     ],
+     "text": [
+      "“四个人上船，怎么只收回来三只碗？”",
+      "检查锅边和收集箱。做完一锅火种胚要收齐四只碗，下一锅才不缺餐具。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t1",
+       "count": 4
+      },
+      {
+       "have": "minecraft:bowl",
+       "count": 4
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "watch_builder",
+     "title": "营造的旧印",
+     "pos": [
+      6,
+      7
+     ],
+     "deps": [
+      "builder_kindling"
+     ],
+     "text": [
+      "“我拿沙砾铺了最后一段回家的路。”",
+      "许可证用过要带回来。再开冲压机前，确认两个构件和一份沙砾都能从工作盆出去。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t1",
+       "count": 4
+      },
+      {
+       "have": "everlit:permit_t1",
+       "count": 1
+      }
+     ],
+     "optional": true
     }
    ]
   }
@@ -22595,7 +22951,7 @@
    ]
   },
   {
-   "claim": "焦炉把煤炼成焦炭",
+   "claim": "焦炉把煤炼成焦煤",
    "type": "gtceu:coke_oven",
    "output": "gtceu:coke_gem",
    "input_any": [
@@ -23018,6 +23374,19 @@
    ],
    "quests": [
     "seeds_cage"
+   ]
+  },
+  {
+   "claim": "探险家罗盘用蜘蛛网、裂纹石砖和指南针合成",
+   "type": "minecraft:crafting_shaped",
+   "output": "explorerscompass:explorerscompass",
+   "input_any": [
+    "minecraft:cobweb",
+    "minecraft:cracked_stone_bricks",
+    "minecraft:compass"
+   ],
+   "quests": [
+    "expedition_compass"
    ]
   }
  ],

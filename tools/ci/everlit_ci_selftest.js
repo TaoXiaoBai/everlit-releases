@@ -130,6 +130,11 @@ function everlitSurveyOres(server) {
     }
   }
   JsonIO.write(EVERLIT_SELFTEST_OUT + 'ore_survey.json', {columns: columns, blocks: blocks, samples: columns * 79})
+  var duplicates = Object.keys(blocks).filter(function (id) {
+    return /^thermal:(deepslate_)?(tin|silver|nickel|lead)_ore$/.test(id) ||
+      /^immersiveengineering:(deepslate_)?ore_(silver|uranium|lead)$/.test(id)
+  })
+  everlitSelftestRecord('出生区没有已关闭的重复散矿', duplicates.length == 0, duplicates.join(','))
   everlitSelftestRecord('出生区矿物取样', columns > 0 && Object.keys(blocks).length > 0, columns + ' 列，矿物方块 ' + Object.keys(blocks).length + ' 种')
 }
 
@@ -1877,6 +1882,19 @@ function everlitRigHeat(level, rig, run) {
         !server.runCommandSilent(replace + '1 with minecraft:coal 1')) {
       throw Error('投料失败：' + block + ' ' + item)
     }
+    if (rig.id == 'kindling_builder_t1') {
+      // 先用整组异物堵住出料槽，清空后必须由同一台炉恢复生产。
+      if (!server.runCommandSilent(replace + '2 with minecraft:cobblestone 64')) throw Error('未能堵塞出料槽')
+      rig.unblock = function () {
+        var inputStack = rig.be.getItem(0)
+        var outputStack = rig.be.getItem(2)
+        var held = String(inputStack.id) == item && inputStack.getCount() == 1 &&
+          String(outputStack.id) == 'minecraft:cobblestone' && outputStack.getCount() == 64 &&
+          rig.be.getItem(1).getCount() == 1
+        if (!held || !server.runCommandSilent(replace + '2 with minecraft:air')) throw Error('出料堵塞时状态异常')
+        rig.notes.push('出料槽堵塞 220 刻未消耗材料或燃料，已清空')
+      }
+    }
     // 普通物品接口可能只露出上方的原料格。成品只从底部读。
     rig.readOutput = function () {
       var down = Java.loadClass('net.minecraft.core.Direction').DOWN
@@ -1994,6 +2012,14 @@ function everlitSelftestMachineRunsStart(server) {
     rig.id = everlitSelftestStr(run.get('id'))
     rig.kind = everlitSelftestStr(run.get('kind'))
     rig.outputs = everlitRigOutputs(run)
+    // 原位连续生产。首批按原流程投料，其后增加目标总量，不能用首批产物冒充下一批。
+    if (rig.id.endsWith('_t1') && (rig.kind == 'create:mixing' || rig.kind == 'create:compacting' ||
+        rig.kind == 'gtceu' || rig.kind == 'minecraft:smoking' || rig.kind == 'minecraft:smelting')) {
+      rig.batches = rig.id == 'builder_panel_t1' ? 12 : 6
+      rig.batch = 1
+      rig.perBatch = everlitRigOutputs(run)
+      rig.nextItems = everlitRigInputs(run)
+    }
     var builder = EVERLIT_RIG_BUILDERS[rig.kind]
     if (builder == null) {
       rig.setupError = '还没有 ' + rig.kind + ' 的台子'
@@ -2080,6 +2106,10 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
           rig.timeline.push(elapsed + ' 刻：读状态出错 ' + error)
         }
       }
+      if (rig.unblock && elapsed >= 220) {
+        rig.unblock()
+        rig.unblock = null
+      }
       var contents = everlitRigLook(level, rig)
       if (rig.observe) {
         if (contents.length > 0 && elapsed >= 600) {
@@ -2087,10 +2117,25 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
           continue
         }
       } else if (everlitRigFound(rig, contents)) {
+        if (rig.batches && rig.batch < rig.batches) {
+          for (var m = 0; m < rig.nextItems.length; m++) {
+            var entry = rig.nextItems[m]
+            var id = entry.id
+            if (id == '#minecraft:stone_bricks') id = 'minecraft:stone_bricks'
+            if (id == '#minecraft:planks') id = 'minecraft:oak_planks'
+            if (id == '#forge:glass') id = 'minecraft:glass'
+            if (!everlitRigInsert(rig.be, everlitRigStack(id, entry.count))) throw Error('续料失败 ' + id)
+          }
+          rig.batch++
+          for (var j = 0; j < rig.outputs.length; j++) rig.outputs[j].count = rig.batch * rig.perBatch[j].count
+          pending++
+          continue
+        }
+        if (rig.batches) rig.notes.push('同机连续 ' + rig.batch + ' 批，含全部副产物')
         everlitRigFinish(rig, true, '第 ' + elapsed + ' 刻出来了：' + everlitRigShow(contents) + '；' + rig.notes.join('；'))
         continue
       }
-      if (elapsed >= EVERLIT_RIG_LIMIT) {
+      if (elapsed >= (rig.batches ? 3200 : EVERLIT_RIG_LIMIT)) {
         var status = ''
         try {
           status = rig.status ? rig.status() : ''
@@ -2249,8 +2294,11 @@ function everlitSelftestPartDone() {
   console.info('[everlit-ci] selftest finished: 第一次启动 ' + EVERLIT_SELFTEST_RESULTS.length + ' 项')
 }
 
+var everlitMachineMs = []
 function everlitSelftestMachineLoop(server, elapsed) {
+  var start = Date.now()
   server.scheduleInTicks(10, function () {
+    everlitMachineMs.push((Date.now() - start) / 10)
     var finished = true
     try {
       finished = everlitSelftestMachineRunsTick(server, elapsed)
@@ -2259,6 +2307,10 @@ function everlitSelftestMachineLoop(server, elapsed) {
       finished = true
     }
     if (finished) {
+      var samples = everlitMachineMs.slice().sort(function (a, b) { return a - b })
+      var mid = samples[Math.floor(samples.length / 2)]
+      var slow = samples[Math.floor(samples.length * 0.95)]
+      console.info('[everlit-ci] tick-sample: n=' + samples.length + ' median=' + mid + ' p95=' + slow + ' ms/tick (10 tick windows, includes waiting)')
       everlitSelftestPartDone()
     } else {
       everlitSelftestMachineLoop(server, elapsed + 10)

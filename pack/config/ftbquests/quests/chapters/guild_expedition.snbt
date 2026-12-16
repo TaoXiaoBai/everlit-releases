@@ -194,6 +194,10 @@
 				"{everlit.quest.expedition_compass.text0}"
 				""
 				"{everlit.quest.expedition_compass.text2}"
+				""
+				"{everlit.quest.expedition_compass.text4}"
+				""
+				"{everlit.quest.expedition_compass.text6}"
 			]
 			id: "563DFBE815B69EA1"
 			optional: true
@@ -212,7 +216,7 @@
 			]
 			title: "{everlit.quest.expedition_compass.title}"
 			x: 2.0d
-			y: 2.0d
+			y: -2.0d
 		}
 		{
 			dependencies: ["405895EC356E7A36"]
@@ -232,8 +236,8 @@
 				}
 			]
 			title: "{everlit.quest.expedition_wroughtnaut.title}"
-			x: 4.0d
-			y: 2.0d
+			x: 4.5d
+			y: -1.25d
 		}
 		{
 			dependencies: ["405895EC356E7A36"]
@@ -253,8 +257,8 @@
 				}
 			]
 			title: "{everlit.quest.expedition_umvuthi.title}"
-			x: 6.0d
-			y: 2.0d
+			x: 4.5d
+			y: -2.75d
 		}
 		{
 			dependencies: [
@@ -276,8 +280,8 @@
 				}
 			]
 			title: "{everlit.quest.expedition_license.title}"
-			x: 8.0d
-			y: -1.5d
+			x: 7.5d
+			y: -1.75d
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]

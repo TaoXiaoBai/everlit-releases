@@ -207,6 +207,9 @@ def _quest(quest: dict) -> dict:
         out["rewards"] = [_reward(key, i, r) for i, r in enumerate(quest["rewards"])]
     if quest.get("icon"):
         out["icon"] = quest["icon"]
+    # 只影响显示。六家各一组同时接六条跨行连线，另在任务文字中列出要求。
+    if quest.get("hide_dependency_lines"):
+        out["hide_dependency_lines"] = True
     if quest.get("optional"):
         out["optional"] = True
     if quest.get("repeatable"):
