@@ -10,7 +10,7 @@ function everlitWelcome(player) {
   }
   player.stages.add(EVERLIT_WELCOME_STAGE)
   player.give(Item.of('ftbquests:book'))
-  player.tell('天快黑了。任务书在你的背包里，打开它，从“醒来”开始。')
+  player.tell(Text.translate('everlit.welcome'))
   return true
 }
 

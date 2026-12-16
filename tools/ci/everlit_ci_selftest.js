@@ -335,6 +335,8 @@ function everlitSelftestBeacon(server) {
     var settled = api.fuelOnce(server, found, now)
     var summary = api.status(level, found, now)
     everlitSelftestRecord('查状态显示半径、箱子和时间', summary.indexOf('24 格') >= 0 && summary.indexOf('已连接') >= 0 && summary.indexOf('20 分') >= 0, summary)
+    var lines = api.statusLines(level, found, now)
+    everlitSelftestRecord('给玩家的状态走语言文件，共三行', lines.length == 3 && String(lines[0].getContents()).indexOf('everlit.beacon.status') >= 0, lines.length + ' 行：' + String(lines[0].getContents()))
     var left = level.getBlock(x, y - 1, z).inventory.getStackInSlot(0).getCount()
     everlitSelftestRecord('取走 1 个灶台火种', settled && left == 2, '结算 ' + settled + '，剩 ' + left)
     everlitSelftestRecord('取到燃料后增益计时开始', found.harvestUntil > now, 'harvestUntil ' + found.harvestUntil + '，now ' + now)

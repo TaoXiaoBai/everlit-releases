@@ -723,7 +723,7 @@
 			id: "38CA7E00144B16DF"
 			tasks: [
 				{
-					count: 28L
+					count: 20L
 					id: "40F69A7B6625A64D"
 					item: "bloodmagic:blankrune"
 					type: "item"
@@ -893,7 +893,10 @@
 			y: 14.0d
 		}
 		{
-			dependencies: ["10BAE5CC7070B2B3"]
+			dependencies: [
+				"10BAE5CC7070B2B3"
+				"6B08441E2D9AB83D"
+			]
 			description: [
 				"{everlit.quest.arcane5_intro.text0}"
 				"{everlit.quest.arcane5_intro.text1}"

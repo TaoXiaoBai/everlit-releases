@@ -911,7 +911,10 @@
 			y: 14.0d
 		}
 		{
-			dependencies: ["27386332CA577DD4"]
+			dependencies: [
+				"27386332CA577DD4"
+				"6B08441E2D9AB83D"
+			]
 			description: [
 				"{everlit.quest.expedition5_intro.text0}"
 				"{everlit.quest.expedition5_intro.text1}"
@@ -979,8 +982,6 @@
 				"{everlit.quest.expedition5_ender_guardian.text1}"
 			]
 			id: "4A1DE4A265D7A680"
-			optional: true
-			shape: "rsquare"
 			tasks: [
 				{
 					id: "14BF20CDB86AE633"
@@ -999,8 +1000,6 @@
 				"{everlit.quest.expedition5_harbinger.text1}"
 			]
 			id: "707F67E66FED53E0"
-			optional: true
-			shape: "rsquare"
 			tasks: [
 				{
 					id: "01597894C8FC4F18"
@@ -1019,8 +1018,6 @@
 				"{everlit.quest.expedition5_leviathan.text1}"
 			]
 			id: "44B49B107E65DF63"
-			optional: true
-			shape: "rsquare"
 			tasks: [
 				{
 					id: "3937B1585D2C15E5"
@@ -1184,8 +1181,6 @@
 				"{everlit.quest.expedition6_ancient_remnant.text1}"
 			]
 			id: "1951D0C94E26FA71"
-			optional: true
-			shape: "rsquare"
 			tasks: [
 				{
 					id: "25BEC1FB7656EB4D"
@@ -1204,8 +1199,6 @@
 				"{everlit.quest.expedition6_maledictus.text1}"
 			]
 			id: "6DD7524833F5CD7A"
-			optional: true
-			shape: "rsquare"
 			tasks: [
 				{
 					id: "4673CEC552ED4B89"
@@ -1224,8 +1217,6 @@
 				"{everlit.quest.expedition6_scylla.text1}"
 			]
 			id: "5FA1AC6DD5743D11"
-			optional: true
-			shape: "rsquare"
 			tasks: [
 				{
 					id: "14B4247B9AC09300"

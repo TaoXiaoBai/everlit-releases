@@ -933,6 +933,70 @@
 			can_repeat: true
 			dependencies: [
 				"1D8DED735D6CDA4D"
+				"6FFBB815B2A9F56D"
+			]
+			description: ["{everlit.quest.board_harvest_t5.text0}"]
+			icon: "everlit:kindling_harvest_t5"
+			id: "64B83D0587A8B5C5"
+			optional: true
+			rewards: [
+				{
+					count: 32
+					id: "57D7B74CDDE136E4"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "3A66F5C50DBAC161"
+					item: "everlit:kindling_harvest_t5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_harvest_t5.title}"
+			x: 10.0d
+			y: 6.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
+				"09382C0312D80100"
+			]
+			description: ["{everlit.quest.board_builder_t5.text0}"]
+			icon: "everlit:kindling_builder_t5"
+			id: "3B2A8458AD6D73B9"
+			optional: true
+			rewards: [
+				{
+					count: 32
+					id: "7182C8ED115A3173"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "2D290A93D6431569"
+					item: "everlit:kindling_builder_t5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.board_builder_t5.title}"
+			x: 10.0d
+			y: 7.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"1D8DED735D6CDA4D"
 				"50FEA1444BAC5C81"
 			]
 			description: ["{everlit.quest.board_artisan_t6.text0}"]
