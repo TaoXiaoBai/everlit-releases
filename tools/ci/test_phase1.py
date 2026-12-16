@@ -84,9 +84,20 @@ class PhaseOne(unittest.TestCase):
         sheet = everlit_quests.load(ci_inputs.ROOT)
         notes = next(c for c in sheet["chapters"] if c["key"] == "watch1")["quests"]
         keys = {q["key"] for q in notes}
+        actions = {
+            "watch_camp": "farmersdelight:main/place_campfire",
+            "watch_market": "minecraft:adventure/trade",
+            "watch_garden": "minecraft:husbandry/plant_seed",
+            "watch_yard": "minecraft:husbandry/breed_an_animal",
+        }
+        self.assertTrue(actions.keys() <= keys)
         for q in notes:
             self.assertTrue(q.get("optional") and not q.get("rewards"))
-            self.assertTrue(all("have" in t or t.get("check") for t in q["tasks"]))
+            if q["key"] in actions:
+                self.assertEqual([t.get("advancement") for t in q["tasks"]], [actions[q["key"]]])
+                self.assertFalse(any("submit" in t or "check" in t for t in q["tasks"]))
+            else:
+                self.assertTrue(all("have" in t or t.get("check") for t in q["tasks"]))
         for _, q in everlit_quests.all_quests(sheet):
             if q["key"] not in keys:
                 self.assertFalse(keys.intersection(q.get("deps", [])), q["key"])

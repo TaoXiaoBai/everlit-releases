@@ -320,6 +320,98 @@
 			x: 6.0d
 			y: 7.0d
 		}
+		{
+			dependencies: ["2D57C5237A1BA3B5"]
+			description: [
+				"{everlit.quest.watch_camp.text0}"
+				"{everlit.quest.watch_camp.text1}"
+			]
+			icon: "minecraft:campfire"
+			id: "64A89472A3486669"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "farmersdelight:main/place_campfire"
+					criterion: ""
+					id: "4A2BB11DBB86A2E8"
+					title: "{everlit.quest.watch_camp.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.watch_camp.title}"
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["64A89472A3486669"]
+			description: [
+				"{everlit.quest.watch_market.text0}"
+				"{everlit.quest.watch_market.text1}"
+			]
+			icon: "minecraft:emerald"
+			id: "248A5C72B0C6FE01"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:adventure/trade"
+					criterion: ""
+					id: "6F6B28C50BF39EC3"
+					title: "{everlit.quest.watch_market.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.watch_market.title}"
+			x: 8.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["7DAA52BDEB48DF09"]
+			description: [
+				"{everlit.quest.watch_garden.text0}"
+				"{everlit.quest.watch_garden.text1}"
+			]
+			icon: "minecraft:wheat_seeds"
+			id: "51F7E24E73047A1C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/plant_seed"
+					criterion: ""
+					id: "488EC212A52F61ED"
+					title: "{everlit.quest.watch_garden.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.watch_garden.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["51F7E24E73047A1C"]
+			description: [
+				"{everlit.quest.watch_yard.text0}"
+				"{everlit.quest.watch_yard.text1}"
+			]
+			icon: "minecraft:wheat"
+			id: "122B324F703EBEB3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/breed_an_animal"
+					criterion: ""
+					id: "59EC1D2B888B41B7"
+					title: "{everlit.quest.watch_yard.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.watch_yard.title}"
+			x: 12.0d
+			y: 0.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.watch1.sub0}"]
 	title: "{everlit.chapter.watch1.title}"

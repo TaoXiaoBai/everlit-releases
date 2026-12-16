@@ -124,6 +124,35 @@ function everlitCiProbeQuestText() {
   }
 }
 
+// 仅在测试实例记录进世界后的帧间隔与集成服刻内耗时。两个线程各自收集、汇总，避免跨线程读写数组。
+var EVERLIT_CI_PREV_FRAME = 0
+var EVERLIT_CI_FRAMES = []
+var EVERLIT_CI_TICK_START = 0
+var EVERLIT_CI_TICKS = []
+function everlitCiTimes(label, values) {
+  if (values.length == 0) return
+  var ordered = values.slice().sort(function (a, b) { return a - b })
+  console.info('[everlit-ci] sample ' + label + ' n=' + ordered.length +
+    ' p50=' + ordered[Math.ceil(ordered.length * 0.50) - 1] +
+    ' p95=' + ordered[Math.ceil(ordered.length * 0.95) - 1] + ' ms')
+}
+ForgeEvents.onEvent('net.minecraftforge.client.event.RenderGuiEvent$Post', function (event) {
+  if (!EVERLIT_CI_HOLD_ANNOUNCED || EVERLIT_CI_HOLD_RELEASED || EVERLIT_CI_FRAMES.length >= 4096) return
+  var now = Date.now()
+  if (EVERLIT_CI_PREV_FRAME > 0 && now >= EVERLIT_CI_PREV_FRAME) EVERLIT_CI_FRAMES.push(now - EVERLIT_CI_PREV_FRAME)
+  EVERLIT_CI_PREV_FRAME = now
+})
+ForgeEvents.onEvent('net.minecraftforge.event.TickEvent$ServerTickEvent', function (event) {
+  if (!EVERLIT_CI_HOLD_ANNOUNCED || EVERLIT_CI_TICKS.length >= 1200) return
+  if (String(event.phase) == 'START') {
+    EVERLIT_CI_TICK_START = Date.now()
+  } else if (EVERLIT_CI_TICK_START > 0) {
+    EVERLIT_CI_TICKS.push(Math.max(0, Date.now() - EVERLIT_CI_TICK_START))
+    EVERLIT_CI_TICK_START = 0
+    if (EVERLIT_CI_TICKS.length == 1200) everlitCiTimes('server', EVERLIT_CI_TICKS)
+  }
+})
+
 function everlitCiHold(mc) {
   if (EVERLIT_CI_HOLD_RELEASED || mc.player == null || mc.level == null) {
     return
@@ -139,6 +168,7 @@ function everlitCiHold(mc) {
   var timedOut = EVERLIT_CI_HOLD_CALLS >= EVERLIT_CI_HOLD_LIMIT_CALLS
   if ((enough && emi !== false && tested) || timedOut) {
     EVERLIT_CI_HOLD_RELEASED = true
+    everlitCiTimes('frame', EVERLIT_CI_FRAMES)
     everlitCiProbeQuestText()
     try { everlitCiFieldNames() } catch (error) { console.info('[everlit-ci] field-name: ' + error) }
     try {

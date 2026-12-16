@@ -64,6 +64,33 @@ def load(path: Path):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
+
+def verify_fuels(reg):
+    """加载早期有模组在没有世界时请求燃料，另在进世界后核实每条燃料配方。"""
+    recipes = (load(reg / "recipes_ns_pneumaticcraft.json") or {}).get("recipes", [])
+    fluids = set((load(reg / "fluids.json") or {}).get("ids", []))
+    tags = (load(reg / "tags_all.json") or {}).get("fluids", {})
+    expected = {"hydrogen", "lpg", "kerosene", "ethanol", "ethylene", "biodiesel",
+                "gasoline", "crude_oil", "diesel", "cofh_refined_fuel", "cofh_tree_oil", "cofh_creosote"}
+    valid, bad = set(), []
+    for recipe in recipes:
+        if recipe.get("type") != "pneumaticcraft:fuel_quality":
+            continue
+        data = recipe["json"]
+        input_fluid = data.get("fluid", {})
+        members = tags.get(input_fluid["tag"], []) if "tag" in input_fluid else [input_fluid.get("fluid")]
+        if (fluids.intersection(members) and data.get("air_per_bucket", 0) > 0
+                and data.get("burn_rate", 0) > 0 and input_fluid.get("amount", 0) > 0):
+            valid.add(recipe["id"])
+        else:
+            bad.append(recipe["id"])
+    missing = sorted(k for k in expected if f"pneumaticcraft:pneumaticcraft_fuels/{k}" not in valid)
+    detail = f"{len(valid)} 条配方的流体与参数有效"
+    if missing or bad:
+        detail += f"，缺少 {missing}，无效 {bad}"
+    return not missing and not bad, detail
+
+
 def main(out_dir: Path) -> int:
     reg = out_dir / "registry"
     sheets = ROOT / "design" / "sheets"
@@ -89,6 +116,10 @@ def main(out_dir: Path) -> int:
             missing = [r["id"] for r in blocks if f"{NS}:{r['id']}" not in have_blocks]
             report("自定义方块已注册", not missing, f"{len(blocks) - len(missing)}/{len(blocks)}" + (f"；缺 {missing}" if missing else ""))
 
+    report("进世界后的气动工艺燃料表", *verify_fuels(reg))
+    unlock = "industrialforegoing:recipes/misc/simulated_hydroponic_bed"
+    registered = (load(reg / "advancements.json") or {}).get("ids", [])
+    report("模拟水培床配方解锁进度", unlock in registered, unlock)
     recipes = everlit_gen.read_json(sheets / "recipes.json", [])
     if recipes:
         dumped = load(reg / "recipes_everlit.json")
