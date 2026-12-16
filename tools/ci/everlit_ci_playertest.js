@@ -174,7 +174,7 @@ function everlitPlayertestLight(server, player, n, keepProgress) {
       var off = player.getOffhandItem().copy()
       var oldShift = player.isShiftKeyDown()
       var had = player.stages.has('everlit_lit_final')
-      var key = 'everlit_oil_' + String(player.getUUID()) + '_builder'
+      var key = 'everlit_oil_' + global.everlitAccountId(player) + '_builder'
       var data = server.persistentData
       function click() { ForgeHooks.onRightClickBlock(player, InteractionHand.MAIN_HAND, pos, hit) }
       try {
@@ -324,7 +324,7 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
     everlitPlayertestRecord(label + '能再开一轮', left() == 0 && player.stages.has(flag), '')
     if (n == 1) {
       // 与灯下人家复用烟熏炉。查单、扣货、换单、持久进度和奖励各自核算。
-      var orders = 'everlit_orders_harvest_' + String(player.getUUID())
+      var orders = 'everlit_orders_harvest_' + global.everlitAccountId(player)
       var coins = everlitPlayertestCount(player, 'everlit:guild_coin')
       player.setItemInHand(Hand.MAIN_HAND, Item.of('minecraft:book'))
       hold('minecraft:baked_potato', 15)
@@ -867,7 +867,7 @@ function everlitPlayertestSubmitFinish(server, player, entry) {
   for (var c = 0; c < rewards.length; c++) {
     var claimed = '?'
     try {
-      claimed = data.isRewardClaimed(player.getUUID(), rewards[c])
+      claimed = data.isRewardClaimed(player.uuid, rewards[c])
     } catch (error) {
       claimed = '查不了'
     }

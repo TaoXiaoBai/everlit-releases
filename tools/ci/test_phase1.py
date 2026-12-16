@@ -264,7 +264,7 @@ class PhaseOne(unittest.TestCase):
         root = ci_inputs.ROOT
         items = set(json.loads((root / "registry-snapshot/items.json").read_text(encoding="utf-8"))["ids"])
         blocks = set(json.loads((root / "registry-snapshot/blocks.json").read_text(encoding="utf-8"))["ids"])
-        for ns in ("pneumaticcraft", "bloodmagic", "thermal"):
+        for ns in ("pneumaticcraft", "bloodmagic", "thermal", "nethersdelight"):
             lang = root / f"pack/kubejs/assets/{ns}/lang/zh_cn.json"
             translations = json.loads(lang.read_text(encoding="utf-8"))
             for item in items:
