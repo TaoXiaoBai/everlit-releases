@@ -133,6 +133,13 @@ def main(argv):
     if joined:
         detail = translations[-1][:250] if translations else "未记录中文名称"
         print(f"| 模组物品中文抽查 | {'通过' if lang_ok else '**不符**'} | {detail} |")
+    opening = [line.split("[everlit-opening] ", 1)[1].strip()
+               for line in text if "[everlit-opening] " in line]
+    opening_ok = (len(opening) == 3 and opening[:2] == ["start", "light"]
+                  and bool(re.fullmatch(r"end frames=[1-9][0-9]*", opening[2])))
+    if joined:
+        detail = " / ".join(opening)[:240] or "没有收到片头渲染记录"
+        print(f"| 首次进世界的开场动画 | {'通过' if opening_ok else '**不符**'} | {detail} |")
     emi_present = any("[EMI]" in line for line in text)
     emi_ok = True
     if emi_present and joined:
@@ -165,7 +172,7 @@ def main(argv):
         print("\n日志末尾：\n\n```")
         print("\n".join(x[:300] for x in text[-60:]))
         print("```")
-    ok = outcome == "success" and joined and not crashes and not resource_own and player_ok and not oom and emi_ok and text_ok and lang_ok and forge_ok and popup_ok
+    ok = outcome == "success" and joined and not crashes and not resource_own and player_ok and not oom and emi_ok and text_ok and lang_ok and forge_ok and popup_ok and opening_ok
     desc = f"{'进了世界' if joined else '没进世界'}；ERROR {levels['ERROR']}；本包资源报错 {len(resource_own)}"
     print(f"\nstate={'success' if ok else 'failure'}\ndesc={desc}")
     return 0 if ok else 1

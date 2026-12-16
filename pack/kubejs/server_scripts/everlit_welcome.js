@@ -17,5 +17,14 @@ function everlitWelcome(player) {
 global.everlitWelcome = everlitWelcome
 
 PlayerEvents.loggedIn(function (event) {
-  everlitWelcome(event.player)
+  if (everlitWelcome(event.player)) event.player.sendData('everlit_opening', {})
+})
+
+// 旧档和跳过片头的玩家也能重播。只给发起命令的人发包，不调用发书或任务逻辑。
+ServerEvents.commandRegistry(function (event) {
+  event.register(event.commands.literal('everlit_intro').executes(function (ctx) {
+    var player = ctx.getSource().getPlayerOrException()
+    player.sendData('everlit_opening', {})
+    return 1
+  }))
 })
