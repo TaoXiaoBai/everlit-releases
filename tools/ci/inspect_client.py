@@ -10,6 +10,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import compat_errors
+
 LINE = re.compile(r"^\[[^\]]*\] \[[^\]]*/(?P<level>[A-Z]+)\] \[(?P<logger>[^\]]*)\]: (?P<msg>.*)$")
 RESOURCE = re.compile(r"Missing textures in model|Unable to load model|Using missing texture|Missing sprite|Unable to resolve texture|Failed to load model|Couldn't load|Missing model", re.I)
 
@@ -71,6 +73,8 @@ def main(argv):
         print("\nstate=failure\ndesc=没有客户端日志")
         return 1
     text = log.read_text(encoding="utf-8", errors="replace").splitlines()
+    compat = compat_errors.failures(text)
+    print(f"| 已修复资源的加载错误 | {'**不符**' if compat else '通过'} | {'、'.join(compat) or '0 项'} |")
     levels, resource_all, resource_own, errors = Counter(), [], [], Counter()
     joined = False
     for line in text:
@@ -248,7 +252,7 @@ def main(argv):
         print("\n日志末尾：\n\n```")
         print("\n".join(x[:300] for x in text[-60:]))
         print("```")
-    ok = outcome == "success" and joined and not resets and not crashes and not resource_own and player_ok and not oom and emi_ok and text_ok and lang_ok and forge_ok and popup_ok and opening_ok and names_ok and not broken
+    ok = outcome == "success" and joined and not compat and not resets and not crashes and not resource_own and player_ok and not oom and emi_ok and text_ok and lang_ok and forge_ok and popup_ok and opening_ok and names_ok and not broken
     desc = f"{'进了世界' if joined else '没进世界'}；ERROR {levels['ERROR']}；本包资源报错 {len(resource_own)}"
     print(f"\nstate={'success' if ok else 'failure'}\ndesc={desc}")
     return 0 if ok else 1

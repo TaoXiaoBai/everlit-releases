@@ -8,6 +8,8 @@ import json
 import sys
 from pathlib import Path
 
+import compat_errors
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import everlit_gen  # noqa: E402
@@ -117,6 +119,14 @@ def main(out_dir: Path) -> int:
             report("自定义方块已注册", not missing, f"{len(blocks) - len(missing)}/{len(blocks)}" + (f"；缺 {missing}" if missing else ""))
 
     report("进世界后的气动工艺燃料表", *verify_fuels(reg))
+    for log_name in ("latest.log", "latest-second.log"):
+        log_path = out_dir / log_name
+        if not log_path.exists():
+            report("兼容补丁 " + log_name, False, "缺少日志")
+            continue
+        with log_path.open(encoding="utf-8", errors="replace") as lines:
+            issues = compat_errors.failures(lines)
+        report("兼容补丁 " + log_name, not issues, "、".join(issues) or "已修复资源无加载错误")
     unlock = "industrialforegoing:recipes/misc/simulated_hydroponic_bed"
     registered = (load(reg / "advancements.json") or {}).get("ids", [])
     report("模拟水培床配方解锁进度", unlock in registered, unlock)
