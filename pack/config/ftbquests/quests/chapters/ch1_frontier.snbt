@@ -1078,6 +1078,200 @@
 			x: 7.0d
 			y: 8.0d
 		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.ch1_post0.text0}"]
+			hide_until_deps_complete: true
+			id: "65062148DBE02205"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1674AC67F5730857"
+					item: "minecraft:oak_boat"
+					type: "item"
+				}
+				{
+					id: "1BBC7B3872942A83"
+					item: "minecraft:barrel"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_post0.title}"
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["65062148DBE02205"]
+			description: ["{everlit.quest.ch1_post1.text0}"]
+			hide_until_deps_complete: true
+			id: "1921D4B3F8AA721C"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2B2152350A6872C2"
+					item: "minecraft:crafting_table"
+					type: "item"
+				}
+				{
+					id: "2212027F2CBEC1D4"
+					item: "minecraft:furnace"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_post1.title}"
+			x: -2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1921D4B3F8AA721C"]
+			description: ["{everlit.quest.ch1_post2.text0}"]
+			hide_until_deps_complete: true
+			id: "664D5103C16CC0BE"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "48E94C765092E194"
+					item: "minecraft:bread"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_post2.title}"
+			x: -2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["664D5103C16CC0BE"]
+			description: ["{everlit.quest.ch1_post3.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:bread"
+			id: "6A6A8A49418764CB"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "7F29C4E96F107A65"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:station/ch1_post"
+					criterion: ""
+					id: "2E1A2246627DE2C9"
+					title: "{everlit.quest.ch1_post3.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_post3.title}"
+			x: -2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["6A6A8A49418764CB"]
+			description: ["{everlit.quest.ch1_hall4.text0}"]
+			hide_until_deps_complete: true
+			id: "0D25154D87648F11"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0C2B0BF498760B80"
+					item: "minecraft:oak_sign"
+					type: "item"
+				}
+				{
+					id: "5C1ACE3D7100B0AF"
+					item: "minecraft:barrel"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_hall4.title}"
+			x: -2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["0D25154D87648F11"]
+			description: ["{everlit.quest.ch1_hall5.text0}"]
+			hide_until_deps_complete: true
+			id: "5D35C886DE57537E"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "653C56825DEC7BED"
+					item: "minecraft:smoker"
+					type: "item"
+				}
+				{
+					id: "78A2237C910C9130"
+					item: "minecraft:chest"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_hall5.title}"
+			x: -2.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["5D35C886DE57537E"]
+			description: ["{everlit.quest.ch1_hall6.text0}"]
+			hide_until_deps_complete: true
+			id: "01395363868C11C6"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "6EDC8E78A43AD026"
+					item: "minecraft:baked_potato"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_hall6.title}"
+			x: -2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["01395363868C11C6"]
+			description: ["{everlit.quest.ch1_hall7.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:baked_potato"
+			id: "50F136EB119E02D4"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "012A2AC2462E0028"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:station/ch1_hall"
+					criterion: ""
+					id: "3B0093ED03AE0BC0"
+					title: "{everlit.quest.ch1_hall7.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_hall7.title}"
+			x: -2.0d
+			y: 14.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.ch1.sub0}"]
 	title: "{everlit.chapter.ch1.title}"

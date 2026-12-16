@@ -1232,6 +1232,200 @@
 			x: 6.0d
 			y: 16.0d
 		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.ch5_post0.text0}"]
+			hide_until_deps_complete: true
+			id: "21411BDC03EB138F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5041C0457AD43092"
+					item: "minecraft:stone_bricks"
+					type: "item"
+				}
+				{
+					id: "69AAB2557D1A2B15"
+					item: "minecraft:barrel"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_post0.title}"
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["21411BDC03EB138F"]
+			description: ["{everlit.quest.ch5_post1.text0}"]
+			hide_until_deps_complete: true
+			id: "2B0C106D7767313F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6036195ED322837E"
+					item: "minecraft:end_stone_bricks"
+					type: "item"
+				}
+				{
+					id: "7F55AC0CD514D269"
+					item: "minecraft:purpur_block"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_post1.title}"
+			x: -2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2B0C106D7767313F"]
+			description: ["{everlit.quest.ch5_post2.text0}"]
+			hide_until_deps_complete: true
+			id: "3D2873DD8E492964"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 6L
+					id: "6CD45DC26B00C183"
+					item: "minecraft:popped_chorus_fruit"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_post2.title}"
+			x: -2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3D2873DD8E492964"]
+			description: ["{everlit.quest.ch5_post3.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:popped_chorus_fruit"
+			id: "0F51924E18408B61"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "3C6A83A2C23D4560"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:station/ch5_post"
+					criterion: ""
+					id: "6C96BA2ADB408A2E"
+					title: "{everlit.quest.ch5_post3.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch5_post3.title}"
+			x: -2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["0F51924E18408B61"]
+			description: ["{everlit.quest.ch5_hall4.text0}"]
+			hide_until_deps_complete: true
+			id: "3EDC13BFE491CC29"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6167AE77834D7DED"
+					item: "minecraft:white_wool"
+					type: "item"
+				}
+				{
+					id: "2655AD94B87AE4C7"
+					item: "minecraft:barrel"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_hall4.title}"
+			x: -2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["3EDC13BFE491CC29"]
+			description: ["{everlit.quest.ch5_hall5.text0}"]
+			hide_until_deps_complete: true
+			id: "11E3B2936B1CAA3C"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6049BEC7EF388CCE"
+					item: "minecraft:obsidian"
+					type: "item"
+				}
+				{
+					id: "46EA820B575CAB83"
+					item: "minecraft:ender_chest"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_hall5.title}"
+			x: -2.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["11E3B2936B1CAA3C"]
+			description: ["{everlit.quest.ch5_hall6.text0}"]
+			hide_until_deps_complete: true
+			id: "35290DCD94FF3350"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 8L
+					id: "5CA22CF4AB2F745E"
+					item: "minecraft:lapis_lazuli"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_hall6.title}"
+			x: -2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["35290DCD94FF3350"]
+			description: ["{everlit.quest.ch5_hall7.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:lapis_lazuli"
+			id: "646B4EDC7CEEEDBD"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "5505487EBD623DD0"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:station/ch5_hall"
+					criterion: ""
+					id: "75F8F09863D2E21B"
+					title: "{everlit.quest.ch5_hall7.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch5_hall7.title}"
+			x: -2.0d
+			y: 14.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.ch5.sub0}"]
 	title: "{everlit.chapter.ch5.title}"

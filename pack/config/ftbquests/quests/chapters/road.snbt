@@ -1,0 +1,339 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "road"
+	group: "077C3C352C5F6793"
+	icon: "minecraft:oak_boat"
+	id: "3910B8A7B0540369"
+	order_index: 15
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["2FECA8103FF7F107"]
+			description: ["{everlit.quest.road_0.text0}"]
+			hide_until_deps_complete: true
+			id: "1D12E0EA9D00F60F"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "58FF761E187094E2"
+					item: "minecraft:oak_boat"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 8L
+					id: "5C6AE14BDA1C70DC"
+					item: "minecraft:stick"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.road_0.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1D12E0EA9D00F60F"]
+			description: ["{everlit.quest.road_1.text0}"]
+			hide_until_deps_complete: true
+			id: "45AE7C016FC3F4EE"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1C94282CCFC8167B"
+					item: "minecraft:oak_boat"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.road_1.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["45AE7C016FC3F4EE"]
+			description: ["{everlit.quest.road_2.text0}"]
+			hide_until_deps_complete: true
+			id: "3BC690BDCA66A763"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 8L
+					id: "214C490F67571727"
+					item: "minecraft:bread"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.road_2.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3BC690BDCA66A763"]
+			description: ["{everlit.quest.road_3.text0}"]
+			hide_until_deps_complete: true
+			id: "6503897BD34B5747"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "13B0A9756AAC1142"
+					item: "minecraft:barrel"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.road_3.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["398D0C4CBA49F481"]
+			description: ["{everlit.quest.road_4.text0}"]
+			hide_until_deps_complete: true
+			id: "2B5498614F06803D"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 3L
+					id: "05A782667EE84EA1"
+					item: "minecraft:paper"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.road_4.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2B5498614F06803D"]
+			description: ["{everlit.quest.road_5.text0}"]
+			hide_until_deps_complete: true
+			id: "5C3CCF0B6FE9ECB0"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 16L
+					id: "790F961E25BD2CB3"
+					item: "minecraft:torch"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.road_5.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5C3CCF0B6FE9ECB0"]
+			description: ["{everlit.quest.road_6.text0}"]
+			hide_until_deps_complete: true
+			id: "563A2E67F3F0AFF5"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 12L
+					id: "01FBA98C8658E3F4"
+					item: "minecraft:ladder"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.road_6.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["563A2E67F3F0AFF5"]
+			description: ["{everlit.quest.road_7.text0}"]
+			hide_until_deps_complete: true
+			id: "069361A0CBD6AC8A"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 32L
+					id: "1D22DBB86E0B6A22"
+					item: "minecraft:cobblestone"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.road_7.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["604509E6C00FE378"]
+			description: ["{everlit.quest.road_8.text0}"]
+			hide_until_deps_complete: true
+			id: "23C30119A9055BB0"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "650AFEF1A44CFC0B"
+					item: "waystones:warp_scroll"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "663BF8FFCEC78B9C"
+					item: "minecraft:iron_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.road_8.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["23C30119A9055BB0"]
+			description: ["{everlit.quest.road_9.text0}"]
+			hide_until_deps_complete: true
+			id: "5004AB174AFDED4E"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "74C3534C622D66C2"
+					item: "waystones:warp_scroll"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.road_9.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004AB174AFDED4E"]
+			description: ["{everlit.quest.road_10.text0}"]
+			hide_until_deps_complete: true
+			id: "4A1B184A44E33EAC"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "14ED32DEA2628490"
+					item: "minecraft:compass"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.road_10.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4A1B184A44E33EAC"]
+			description: ["{everlit.quest.road_11.text0}"]
+			hide_until_deps_complete: true
+			id: "186D7ABAF3C65C50"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1AB88CAADCF636B8"
+					item: "explorerscompass:explorerscompass"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.road_11.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.road_12.text0}"]
+			hide_until_deps_complete: true
+			id: "5A904760AD0BB5D1"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "32BEFC381EA8A458"
+					item: "minecraft:clock"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.road_12.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5A904760AD0BB5D1"]
+			description: ["{everlit.quest.road_13.text0}"]
+			hide_until_deps_complete: true
+			id: "36D65B0C5913DFF3"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2CB0BD838445E84A"
+					item: "minecraft:crafting_table"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.road_13.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["36D65B0C5913DFF3"]
+			description: ["{everlit.quest.road_14.text0}"]
+			hide_until_deps_complete: true
+			id: "2DB2F8931E2153B9"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2CC5F4F7B8C64C11"
+					item: "minecraft:chest"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.road_14.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["2DB2F8931E2153B9"]
+			description: ["{everlit.quest.road_15.text0}"]
+			hide_until_deps_complete: true
+			id: "0DBB6643055AA7E9"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "60934365CAC6AA0B"
+					item: "minecraft:paper"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.road_15.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.road.sub0}"]
+	title: "{everlit.chapter.road.title}"
+}

@@ -902,6 +902,378 @@
 			x: 6.0d
 			y: 15.0d
 		}
+		{
+			dependencies: ["5207C743F9E196A9"]
+			description: ["{everlit.quest.master_artisan_pack.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:stonecutter"
+			id: "5B332613D7F14874"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "2150DCB794C2D2C6"
+					stage: "everlit_master_artisan_pack"
+					title: "{everlit.quest.master_artisan_pack.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "713AFB2A4D1F18FA"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_pack.title}"
+			x: 8.0d
+			y: -0.75d
+		}
+		{
+			dependencies: ["5207C743F9E196A9"]
+			description: ["{everlit.quest.master_artisan_rest.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:stonecutter"
+			id: "5D7369BAA0EBEE85"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "2A76D910BC3E331A"
+					stage: "everlit_master_artisan_rest"
+					title: "{everlit.quest.master_artisan_rest.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "6B3AC21A72CFCE2C"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_rest.title}"
+			x: 8.0d
+			y: 0.75d
+		}
+		{
+			dependencies: ["6B552901E847A1E9"]
+			description: ["{everlit.quest.master_nexus_pack.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:smithing_table"
+			id: "4424A8B20F57D1C1"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "75B9183B3752C80F"
+					stage: "everlit_master_nexus_pack"
+					title: "{everlit.quest.master_nexus_pack.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "41529E3DD10B25D9"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_nexus_pack.title}"
+			x: 8.0d
+			y: 2.25d
+		}
+		{
+			dependencies: ["6B552901E847A1E9"]
+			description: ["{everlit.quest.master_nexus_rest.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:smithing_table"
+			id: "1D0CE4EE095CA353"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "24D13896479A18AE"
+					stage: "everlit_master_nexus_rest"
+					title: "{everlit.quest.master_nexus_rest.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "49440ABBB93F7FE7"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_nexus_rest.title}"
+			x: 8.0d
+			y: 3.75d
+		}
+		{
+			dependencies: ["00E2D3C613825A59"]
+			description: ["{everlit.quest.master_arcane_pack.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:lectern"
+			id: "5D7BA30E7995FB34"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "52C848AB5D9DACFB"
+					stage: "everlit_master_arcane_pack"
+					title: "{everlit.quest.master_arcane_pack.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "62D3FA70CE774C35"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_arcane_pack.title}"
+			x: 8.0d
+			y: 5.25d
+		}
+		{
+			dependencies: ["00E2D3C613825A59"]
+			description: ["{everlit.quest.master_arcane_rest.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:lectern"
+			id: "0BCA108E3E5DA10D"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "7B8F28D385A0CABC"
+					stage: "everlit_master_arcane_rest"
+					title: "{everlit.quest.master_arcane_rest.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "471733797D9AD067"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_arcane_rest.title}"
+			x: 8.0d
+			y: 6.75d
+		}
+		{
+			dependencies: ["2EFA670F09BB8F1D"]
+			description: ["{everlit.quest.master_expedition_pack.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:cartography_table"
+			id: "75097879011E02B0"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "3190CC90465172CF"
+					stage: "everlit_master_expedition_pack"
+					title: "{everlit.quest.master_expedition_pack.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "46153101FC36337E"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_pack.title}"
+			x: 8.0d
+			y: 8.25d
+		}
+		{
+			dependencies: ["2EFA670F09BB8F1D"]
+			description: ["{everlit.quest.master_expedition_rest.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:cartography_table"
+			id: "46CB3CEDF3DA8AF7"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "63D971ED2FB7A1F7"
+					stage: "everlit_master_expedition_rest"
+					title: "{everlit.quest.master_expedition_rest.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "0BBC93490E21406E"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_rest.title}"
+			x: 8.0d
+			y: 9.75d
+		}
+		{
+			dependencies: ["7A70F100F18F7CA0"]
+			description: ["{everlit.quest.master_harvest_pack.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:smoker"
+			id: "44DEB26A82049182"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "5D67A9DF7F503C6F"
+					stage: "everlit_master_harvest_pack"
+					title: "{everlit.quest.master_harvest_pack.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "08444A6EA87235A3"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_pack.title}"
+			x: 8.0d
+			y: 11.25d
+		}
+		{
+			dependencies: ["7A70F100F18F7CA0"]
+			description: ["{everlit.quest.master_harvest_rest.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:smoker"
+			id: "3C0C5DF7091D4852"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "1CA7525BE8F04834"
+					stage: "everlit_master_harvest_rest"
+					title: "{everlit.quest.master_harvest_rest.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "7AC68F5C1967FB5F"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_rest.title}"
+			x: 8.0d
+			y: 12.75d
+		}
+		{
+			dependencies: ["0A0D4340DB01E173"]
+			description: ["{everlit.quest.master_builder_pack.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:crafting_table"
+			id: "1C4CC3611F29AD51"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "74E3811245674152"
+					stage: "everlit_master_builder_pack"
+					title: "{everlit.quest.master_builder_pack.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "57E4D512746484B9"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_pack.title}"
+			x: 8.0d
+			y: 14.25d
+		}
+		{
+			dependencies: ["0A0D4340DB01E173"]
+			description: ["{everlit.quest.master_builder_rest.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:crafting_table"
+			id: "243A289FA9D575DC"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "19C5EE575C2B2D9D"
+					stage: "everlit_master_builder_rest"
+					title: "{everlit.quest.master_builder_rest.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "4C878CE734C8DB3D"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_rest.title}"
+			x: 8.0d
+			y: 15.75d
+		}
 	]
 	subtitle: ["{everlit.chapter.dispatch.sub0}"]
 	title: "{everlit.chapter.dispatch.title}"

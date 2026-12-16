@@ -36,9 +36,24 @@ function everlitDispatchOffer(player, desk, progress, slot) {
   var k = 'everlit_master_' + desk.guild + '_'
   var rank = Math.min(4, 1 + Math.floor(progress / 3))
   var order = desk.orders[slot % desk.orders.length]
-  var pay = rank + (player.stages.has(k + 'pay') ? 1 : 0)
-  if (rank == 4 && player.stages.has(k + 'lead')) pay += 2
-  return { id: order[0], count: order[1] * rank, pay: pay }
+  var pay = 1 + (player.stages.has(k + 'pay') ? 1 : 0)
+  if (rank == 4 && player.stages.has(k + 'lead')) pay += 1
+  var count = order[1] * rank
+  if (player.stages.has(k + 'pack')) count = Math.ceil(count * 3 / 4)
+  return { id: order[0], count: count, pay: pay }
+}
+
+// 六家共用个人额度。记录恢复到满额的时刻，空闲再久也只能攒三单。
+// 灯塔时钟按服务端运行刻数推进，不受睡觉或调整昼夜影响。
+global.everlitDispatchBudget = function (now, fullAt) {
+  var interval = 8000
+  var debt = Math.max(0, fullAt - now)
+  var used = Math.ceil(debt / interval)
+  return {
+    left: Math.max(0, 3 - used),
+    seconds: Math.ceil(Math.max(0, debt - 2 * interval) / 20),
+    after: Math.max(now, fullAt) + interval
+  }
 }
 
 function everlitDispatch(event, desk) {
@@ -49,14 +64,18 @@ function everlitDispatch(event, desk) {
     p.tell(Text.translate('everlit.dispatch.blocked'))
     return
   }
-  var key = 'everlit_orders_' + desk.guild + '_' + global.everlitAccountId(p)
+  var account = global.everlitAccountId(p)
+  var key = 'everlit_orders_' + desk.guild + '_' + account
+  var quotaKey = 'everlit_dispatch_full_' + account
   var data = event.server.persistentData
+  var now = global.everlitBeacon.now(event.server)
+  var budget = global.everlitDispatchBudget(now, Number(data.getLong(quotaKey)))
   var stage = 'everlit_master_' + desk.guild + '_'
   var slot = data.getInt(key + '_slot')
   var progress = data.getInt(key)
   var off = p.getOffhandItem()
   var offer = everlitDispatchOffer(p, desk, progress, slot)
-  if (!off.isEmpty()) {
+  if (budget.left > 0 && !off.isEmpty()) {
     if (String(off.id) == 'minecraft:paper' && off.nbt == null && p.stages.has(stage + 'choice')) {
       slot = (slot + 1) % desk.orders.length
       data.putInt(key + '_slot', slot)
@@ -64,6 +83,8 @@ function everlitDispatch(event, desk) {
       var adv = everlitQuayRecord(event.server, 'dispatch', desk.guild)
       var pay = Item.of('everlit:guild_coin', offer.pay)
       if (!adv || pay.isEmpty()) return
+      data.putLong(quotaKey, budget.after)
+      budget = global.everlitDispatchBudget(now, budget.after)
       off.shrink(offer.count)
       progress = Math.min(9, progress + 1)
       slot = (slot + 1) % desk.orders.length
@@ -71,12 +92,17 @@ function everlitDispatch(event, desk) {
       data.putInt(key + '_slot', slot)
       p.give(pay)
       p.getAdvancements().award(adv, 'record')
-      if (p.stages.has(stage + 'aid')) p.potionEffects.add(desk.effect, p.stages.has(stage + 'lead') ? 3600 : 1200, 0, true, false)
+      if (p.stages.has(stage + 'aid')) {
+        var duration = p.stages.has(stage + 'rest') ? 6000 : (p.stages.has(stage + 'lead') ? 3600 : 1200)
+        p.potionEffects.add(desk.effect, duration, 0, true, false)
+      }
       p.tell(Text.translate('everlit.dispatch.ok'))
     } else {
       p.tell(Text.translate('everlit.dispatch.reject'))
     }
   }
+  if (budget.left == 0) p.tell(Text.translate('everlit.dispatch.rest', String(budget.seconds)))
+  else p.tell(Text.translate('everlit.dispatch.left', String(budget.left)))
   offer = everlitDispatchOffer(p, desk, progress, slot)
   p.tell(Text.translate('everlit.dispatch.ask', String(offer.count), Item.of(offer.id).getHoverName(), String(offer.pay)))
 }

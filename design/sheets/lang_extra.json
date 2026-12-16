@@ -114,7 +114,21 @@
     "everlit.freight.wrong": "核对登记地点、普通货物和数量。回港交给主世界亮塔范围内的木桶。",
     "everlit.freight.load": "已登记。带货回主世界，交到亮塔范围内的木桶。",
     "everlit.freight.land": "货已送到。回任务书查看回信和报酬。",
-    "everlit.freight.done": "这笔货已经送过了。"
+    "everlit.freight.done": "这笔货已经送过了。",
+    "everlit.dispatch.rest": "六家共用的加单额度已用完，约 %s 秒后恢复一单。暂时只能查单。",
+    "everlit.dispatch.left": "六家共用，当前还能交 %s 单。",
+    "everlit.station.unknown": "主手普通指南针，副手放本驿站指定的普通物资。蹲下右键木桶。",
+    "everlit.station.locked": "先领到上一章的点灯阶段。",
+    "everlit.station.dimension": "地点不符，请查看驿站任务的目的地。",
+    "everlit.station.cargo": "数量不足或物品带自定义数据，未扣货。",
+    "everlit.station.light": "这项服务需要主世界亮塔覆盖。",
+    "everlit.station.build": "检查木桶周围两格、高低一格内的两件设施。",
+    "everlit.station.stamp": "驿印已盖。收下物资，服务生效。",
+    "everlit.station.again": "已续用驿站服务，本次不再发驿印。",
+    "everlit.timer.reset": "本段计时已清除。纸张保留。",
+    "everlit.timer.begin": "开始计时。按服务器运行时间计算，离线时服务器继续运行也计时。",
+    "everlit.timer.elapsed": "本段累计 %s 分 %s 秒。",
+    "everlit.timer.sample": "本次读数 · %s × %s（不扣物品）"
   },
   "en_us": {
     "advancements.everlit.beacon.lit_l1.title": "The First Light",
@@ -206,7 +220,7 @@
     "everlit.beacon.kiln.off": "Kiln Kindling · inactive",
     "everlit.beacon.time": "%s min %s s",
     "everlit.grid.locked": "Complete Everlit first and use a lit tower.",
-    "everlit.grid.other": "This tower is on another keeper’s network.",
+    "everlit.grid.other": "This tower is on another keeper's network.",
     "everlit.grid.on": "Connected. Local fuel is used before reserve oil.",
     "everlit.grid.off": "Disconnected. Active effects will run their course.",
     "everlit.grid.source": "Deposit oil at a tier VIII or IX tower. Empty off hand toggles reception.",
@@ -231,6 +245,20 @@
     "everlit.freight.wrong": "Check the origin, plain cargo and amount. Deliver within range of a lit Overworld beacon.",
     "everlit.freight.load": "Manifest signed. Return with the cargo to a barrel in Overworld beacon range.",
     "everlit.freight.land": "Delivered. Read the reply and claim the reward in your quest book.",
-    "everlit.freight.done": "This cargo has already been delivered."
+    "everlit.freight.done": "This cargo has already been delivered.",
+    "everlit.dispatch.rest": "No rush orders left across the six guilds. One slot returns in about %s seconds. Preview only.",
+    "everlit.dispatch.left": "Rush orders left across all six guilds: %s.",
+    "everlit.station.unknown": "Sneak-use a regular compass on a barrel with the listed plain supplies in your off hand.",
+    "everlit.station.locked": "Complete the previous lighting first.",
+    "everlit.station.dimension": "Wrong dimension. Check the destination in your station quest.",
+    "everlit.station.cargo": "Too few items or custom data. Nothing taken.",
+    "everlit.station.light": "This service needs a lit Overworld beacon nearby.",
+    "everlit.station.build": "Check both fittings within two blocks of the barrel and one block up or down.",
+    "everlit.station.stamp": "First stamp recorded. Supplies received and service active.",
+    "everlit.station.again": "Service renewed. The first stamp is already on file.",
+    "everlit.timer.reset": "Timer cleared. Keep the paper.",
+    "everlit.timer.begin": "Timer started. Server time includes time away while the server runs.",
+    "everlit.timer.elapsed": "Elapsed server time: %s min %s s.",
+    "everlit.timer.sample": "Sample: %s × %s (kept)"
   }
 }
