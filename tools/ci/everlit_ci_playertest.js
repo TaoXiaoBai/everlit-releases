@@ -386,12 +386,19 @@ function everlitPlayertestQuestbook(server, player) {
     server.runCommandSilent('clear ' + player.username + ' ' + shard)
     note(label + '重置后“点灯”回到未完成', !data.isCompleted(quest), '')
   }
-  // 委托板和行会商店各抽一个：用指令标成完成，领奖，看背包里是不是多了该给的东西。
+  // 抽查委托板、两个换过货的商店栏位（保留旧编号）：用指令标成完成，领奖，看背包里是不是多了该给的东西。
   // 这样测的是“奖励接对了”；“交上去的东西被收走”这一步指令会跳过，没有测到。
-  var trades = [['board_artisan_t1', 'everlit:guild_coin', 2], ['shop_ender_pearl', 'minecraft:ender_pearl', 4]]
+  var trades = [
+    ['board_artisan_t1', 'everlit:guild_coin', 2],
+    ['board_harvest_t5', 'everlit:guild_coin', 32],
+    ['board_builder_t5', 'everlit:guild_coin', 32],
+    ['shop_ender_pearl', 'minecraft:glow_item_frame', 4],
+    ['shop_shulker_shell', 'minecraft:spore_blossom', 2]
+  ]
   for (var ti = 0; ti < trades.length; ti++) {
     var tradeRaw = expected.get('ids').get(trades[ti][0])
     if (tradeRaw == null) {
+      note(trades[ti][0] + '：任务编号存在', false, '没有任务编号')
       continue
     }
     var tradeId = everlitPlayertestStr(tradeRaw)
@@ -478,6 +485,27 @@ function everlitPlayertestQuestbook(server, player) {
     return data.canStartTasks(byCode[projectId(key)])
   }
   var guilds = ['artisan', 'nexus', 'arcane', 'expedition', 'harvest', 'builder']
+  // 同时查可见性和能否勾选。第四章未选某一家，也要能在第五章转行。
+  function checkFifthEntry(key, open) {
+    var quest = byCode[projectId(key)]
+    var visible = quest.isVisible(data)
+    var canStart = data.canStartTasks(quest)
+    note(key + (open ? ' 可见且能开始' : ' 隐藏且不能开始'),
+      visible == open && canStart == open, 'visible=' + visible + ', canStartTasks=' + canStart)
+  }
+  progress('ch5_start', false)
+  progress('ch4_done', false)
+  checkFifthEntry('ch5_start', false)
+  progress('ch4_done', true)
+  checkFifthEntry('ch5_start', true)
+  for (var g = 0; g < 4; g++) {
+    progress(guilds[g] + '4_done', false)
+    checkFifthEntry(guilds[g] + '5_intro', false)
+  }
+  progress('ch5_start', true)
+  for (var g = 0; g < 4; g++) checkFifthEntry(guilds[g] + '5_intro', true)
+  progress('ch5_start', false)
+  progress('ch4_done', false)
   function openCount(prefix) {
     var total = 0
     for (var j = 0; j < guilds.length; j++) {

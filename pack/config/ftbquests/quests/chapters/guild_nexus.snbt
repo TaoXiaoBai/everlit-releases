@@ -962,16 +962,15 @@
 			y: 12.0d
 		}
 		{
-			dependencies: [
-				"62EBC110874AC846"
-				"6B08441E2D9AB83D"
-			]
+			dependencies: ["6B08441E2D9AB83D"]
 			description: [
 				"{everlit.quest.nexus5_intro.text0}"
 				"{everlit.quest.nexus5_intro.text1}"
 			]
+			hide_until_deps_complete: true
 			icon: "gtceu:iv_machine_hull"
 			id: "2DA8E32B841D0826"
+			progression_mode: "linear"
 			tasks: [
 				{
 					id: "0ED8265E102CC44D"

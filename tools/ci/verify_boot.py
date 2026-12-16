@@ -34,6 +34,19 @@ def recipe_type_id(name):
     return f"minecraft:{name}" if name and ":" not in name else name
 
 
+def gt_item_count(recipe, side, names):
+    """只统计指定物品或标签的确定产量，避免把有概率的副产物算进来。"""
+    total = 0
+    for slot in recipe.get(side, {}).get("item", []):
+        if slot.get("chance", 10000) != 10000:
+            continue
+        content = slot.get("content", {})
+        ingredient = content.get("ingredient", content)
+        if isinstance(ingredient, dict) and (ingredient.get("item") in names or ingredient.get("tag") in names):
+            total += content.get("count", 1)
+    return total
+
+
 def check_fact(fact, trace_items):
     """返回 (是否成立, 说明)。"""
     recipes = trace_items.get(fact["output"], [])
@@ -49,6 +62,12 @@ def check_fact(fact, trace_items):
         if wanted and not any(f'"{x}"' in body for x in wanted):
             reasons.append(f"{recipe['id']} 的原料里没有 {wanted}")
             continue
+        if "input_count" in fact:
+            actual = (gt_item_count(recipe["json"], "inputs", wanted),
+                      gt_item_count(recipe["json"], "outputs", [fact["output"]]))
+            if actual != (fact["input_count"], fact["output_count"]):
+                reasons.append(f"{recipe['id']} 实际用 {actual[0]} 个原料，产出 {actual[1]} 个")
+                continue
         if fact.get("max_eut") is not None:
             eut = recipe_eut(recipe["json"])
             if eut is None:

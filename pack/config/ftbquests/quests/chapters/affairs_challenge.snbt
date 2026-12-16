@@ -310,11 +310,73 @@
 			y: 3.0d
 		}
 		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: [
+				"{everlit.quest.challenge_stock_harvest.text0}"
+				""
+				"{everlit.quest.challenge_stock_harvest.text2}"
+			]
+			id: "184BB3A01390A53C"
+			optional: true
+			rewards: [
+				{
+					count: 64
+					id: "54B63D8EA159F214"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 1024L
+					id: "010D6F89049B41EC"
+					item: "everlit:kindling_harvest_t5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_stock_harvest.title}"
+			x: 10.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: [
+				"{everlit.quest.challenge_stock_builder.text0}"
+				""
+				"{everlit.quest.challenge_stock_builder.text2}"
+			]
+			id: "7B7FBCE4513CB4B1"
+			optional: true
+			rewards: [
+				{
+					count: 64
+					id: "5E1CB03EDB8377E3"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 1024L
+					id: "175D7E9241AF7FD5"
+					item: "everlit:kindling_builder_t5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_stock_builder.title}"
+			x: 12.0d
+			y: 3.0d
+		}
+		{
 			dependencies: [
 				"27D7AF2E4950190B"
 				"2A006D30260D96A9"
 				"54BF2442F94E14D2"
 				"5DE87D20330D4ECC"
+				"184BB3A01390A53C"
+				"7B7FBCE4513CB4B1"
 			]
 			description: ["{everlit.quest.challenge_all_stock.text0}"]
 			icon: "everlit:tech_core_ch5"
@@ -338,7 +400,7 @@
 				}
 			]
 			title: "{everlit.quest.challenge_all_stock.title}"
-			x: 10.0d
+			x: 14.0d
 			y: 3.0d
 		}
 		{
