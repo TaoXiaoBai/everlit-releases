@@ -27,8 +27,6 @@ def legacy_page(chapter, count):
     data = [everlit_quests.object_id("chapter", chapter["key"])]
     for quest in chapter["quests"][:count]:
         obj = everlit_quests._quest(quest)
-        if quest["tasks"][-1].get("advancement", "").startswith("everlit:quay/"):
-            obj["tasks"].pop()  # The only new requirement on existing tasks.
         for part in obj["tasks"] + obj.get("rewards", []):
             part.pop("title", None)
         data.append({k: obj[k] for k in fields if k in obj})
@@ -43,10 +41,78 @@ class Expansion(unittest.TestCase):
 
     def test_saved_progress_baseline(self):
         before = json.loads(Path(__file__).with_name("quest_compat.json").read_text(encoding="utf-8"))
-        self.assertEqual(sum(n for n, digest in before.values()), 935)
+        self.assertEqual(sum(n for n, digest in before.values()), 1227)
         for page, (n, digest) in before.items():
             with self.subTest(page=page):
                 self.assertEqual(legacy_page(self.pages[page], n), digest)
+
+    def test_station_ledger(self):
+        sites = self.book["stations"]
+        self.assertEqual(len(sites), 14)
+        self.assertEqual(len({s["item"] for s in sites}), len(sites))
+        dims, blocks, effects = (set(everlit_check._snapshot_ids(ci_inputs.ROOT, k))
+                                 for k in ("dimensions", "blocks", "mob_effects"))
+        for site in sites:
+            key = site["key"]
+            ch, kind = key.split("_")
+            n = reach.quest_chapter(key)
+            hall = kind == "hall"
+            self.assertEqual(hall, site["tower"])
+            self.assertIn(site["dim"], dims)
+            self.assertIn(site["effect"], effects)
+            self.assertEqual(len(set(site["fixtures"]) & blocks), 2)
+            self.assertGreater(site["count"], 0)
+            self.assertLessEqual(site["count"], 64)
+            if hall:
+                self.assertEqual(site["dim"], "minecraft:overworld")
+            self.assertEqual(site["stage"], "everlit_lit_" + ch if hall else
+                             (f"everlit_lit_ch{n-1}" if n > 1 else ""))
+            first = 4 if hall else 0
+            prev = ch + ("_post3" if hall else "_start")
+            steps = []
+            for j in range(first, first + 4):
+                q = self.quests[key + str(j)]
+                self.assertEqual(q["deps"], [prev])
+                self.assertTrue(q["optional"] and q["hide_until_deps_complete"])
+                steps.append(q["tasks"])
+                prev = q["key"]
+            self.assertEqual([t["have"] for t in steps[1]], site["fixtures"])
+            self.assertEqual(steps[2], [{"have": site["item"], "count": site["count"]}])
+            self.assertEqual(steps[3][0]["advancement"], "everlit:station/" + key)
+
+    def test_night_shift_terms_and_upgrades(self):
+        root = ci_inputs.ROOT / "design/sheets"
+        for name in ("quests_en", "lang_extra"):
+            self.assertNotIn("’", (root / (name + ".json")).read_text(encoding="utf-8"))
+        self.assertNotIn("搅拌盆", (root / "quests.json").read_text(encoding="utf-8"))
+        for desk in self.book["dispatch"]:
+            base = "master_" + desk["guild"] + "_"
+            self.assertIn("8000", self.quests[base + "desk"]["text"][0])
+            self.assertIn("合计三枚", self.quests[base + "lead"]["text"][0])
+            for skill in ("pack", "rest"):
+                q = self.quests[base + skill]
+                self.assertEqual(q["deps"], [base + "lead"])
+                self.assertEqual(q["tasks"], [{"submit": "everlit:guild_coin", "count": 24}])
+                self.assertEqual(q["rewards"][0]["stage"], "everlit_" + base + skill)
+
+    def test_mineral_policy(self):
+        root = ci_inputs.ROOT / "pack/kubejs/data"
+        for mod, rules in (("thermal", ("ore_tin", "ore_lead", "ore_silver", "ore_nickel")),
+                           ("immersiveengineering", ("lead", "silver", "uranium"))):
+            for rule in rules:
+                path = root / mod / "forge/biome_modifier" / (rule + ".json")
+                self.assertEqual(json.loads(path.read_text(encoding="utf-8")), {"type": "forge:none"})
+
+    def test_emi_resolved_version_respects_pin(self):
+        import csv
+        with (ci_inputs.ROOT / "design/sheets/mods.csv").open(encoding="utf-8") as source:
+            pin = next(r["pin"] for r in csv.DictReader(source) if r["slug"] == "emi")
+        resolved = ci_inputs.ROOT / "pack/mods/emi.pw.toml"
+        if pin and resolved.is_file():
+            data = tomllib.loads(resolved.read_text(encoding="utf-8"))
+            self.assertEqual(data["update"]["modrinth"]["version"], pin)
+            self.assertIn("/versions/" + pin + "/", data["download"]["url"])
+
 
     def test_site_gates(self):
         sites = {s["key"]: s for s in self.book["inspections"]}

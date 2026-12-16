@@ -138,7 +138,22 @@ function everlitSurveyOres(server) {
   everlitSelftestRecord('出生区矿物取样', columns > 0 && Object.keys(blocks).length > 0, columns + ' 列，矿物方块 ' + Object.keys(blocks).length + ' 种')
 }
 
+// 区块抽样可能恰好漏掉某种矿。另查本次服务器实际加载的修改器，避免同名数据包覆盖失效。
+function everlitCheckOreModifiers(server) {
+  var key = Java.loadClass('net.minecraft.resources.ResourceKey')
+  var loc = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var registry = server.registryAccess().registryOrThrow(key.createRegistryKey(new loc('forge', 'biome_modifier')))
+  var ids = ['thermal:ore_tin', 'thermal:ore_lead', 'thermal:ore_nickel', 'thermal:ore_silver',
+             'immersiveengineering:silver', 'immersiveengineering:lead', 'immersiveengineering:uranium']
+  for (var i = 0; i < ids.length; i++) {
+    var modifier = registry.get(new loc(ids[i]))
+    var kind = modifier == null ? 'missing' : String(modifier.getClass().getSimpleName())
+    everlitSelftestRecord('散矿覆盖 ' + ids[i], kind == 'NoneBiomeModifier', kind)
+  }
+}
+
 function everlitSelftestLocate(server) {
+  everlitSelftestGroup('散矿覆盖', function () { everlitCheckOreModifiers(server) })
   everlitSelftestGroup('出生区矿物', function () { everlitSurveyOres(server) })
   var Registries = Java.loadClass('net.minecraft.core.registries.Registries')
   var ResourceKey = Java.loadClass('net.minecraft.resources.ResourceKey')
@@ -1050,6 +1065,11 @@ function everlitSelftestProbePlant(server) {
   // 本地箱里有一份灶台火种，油路同样有存量。本地优先，存量和加单数都要跨重启。
   var bank = server.persistentData
   bank.putInt('everlit_oil_probe_harvest', 3)
+  var budget = global.everlitDispatchBudget
+  everlitSelftestRecord('加单初始与久置最多三单', budget(0, 0).left == 3 && budget(96000, 2000).left == 3, '')
+  everlitSelftestRecord('恢复前一刻仍满额，整点只恢复一单', budget(7999, 24000).left == 0 &&
+    budget(7999, 24000).seconds == 1 && budget(8000, 24000).left == 1 && budget(16000, 24000).left == 2, '')
+  bank.putLong('everlit_dispatch_full_probe', now + 24000)
   bank.putInt('everlit_orders_harvest_probe', 8)
   bank.putInt('everlit_orders_harvest_probe_slot', 2)
   if (entry != null) entry.grid = 'probe'
@@ -1075,6 +1095,10 @@ function everlitSelftestProbeCheck(server, probe) {
   everlitSelftestRecord('重启后加单数与轮换位置保留', bank.getInt('everlit_orders_harvest_probe') == 8 &&
     bank.getInt('everlit_orders_harvest_probe_slot') == 2, '')
   bank.remove('everlit_oil_probe_harvest')
+  var fullAt = Number(bank.getLong('everlit_dispatch_full_probe'))
+  everlitSelftestRecord('重启保留个人加单限额', fullAt == parseInt(probe.get('now')) + 24000 &&
+    global.everlitDispatchBudget(api.now(server), fullAt).left == 0, fullAt)
+  bank.remove('everlit_dispatch_full_probe')
   bank.remove('everlit_orders_harvest_probe')
   bank.remove('everlit_orders_harvest_probe_slot')
   everlitSelftestRecord('重启后核心座方块还在', String(level.getBlock(x, y, z).id) == 'everlit:beacon_core', String(level.getBlock(x, y, z).id))

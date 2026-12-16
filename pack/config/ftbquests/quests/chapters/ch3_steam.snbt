@@ -1139,6 +1139,200 @@
 			x: 12.0d
 			y: 12.75d
 		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.ch3_post0.text0}"]
+			hide_until_deps_complete: true
+			id: "360C01E89DEE25C3"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "31BC9AC6DFA9A339"
+					item: "minecraft:torch"
+					type: "item"
+				}
+				{
+					id: "0A19FBFC230FF3FF"
+					item: "minecraft:barrel"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch3_post0.title}"
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["360C01E89DEE25C3"]
+			description: ["{everlit.quest.ch3_post1.text0}"]
+			hide_until_deps_complete: true
+			id: "1FCED98EECA1D64F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4B1263D98BA06458"
+					item: "minecraft:cartography_table"
+					type: "item"
+				}
+				{
+					id: "33D6B426094AAC64"
+					item: "minecraft:bookshelf"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch3_post1.title}"
+			x: -2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1FCED98EECA1D64F"]
+			description: ["{everlit.quest.ch3_post2.text0}"]
+			hide_until_deps_complete: true
+			id: "09774F011342313F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "28F3E143951AD7E4"
+					item: "minecraft:glow_berries"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch3_post2.title}"
+			x: -2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["09774F011342313F"]
+			description: ["{everlit.quest.ch3_post3.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:glow_berries"
+			id: "5D93B37E3CE28EFD"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "5586C22B24A49006"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:station/ch3_post"
+					criterion: ""
+					id: "767E69D32CACAE4E"
+					title: "{everlit.quest.ch3_post3.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch3_post3.title}"
+			x: -2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5D93B37E3CE28EFD"]
+			description: ["{everlit.quest.ch3_hall4.text0}"]
+			hide_until_deps_complete: true
+			id: "06DF08D24A1BDDFC"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "559C39FC233A461D"
+					item: "minecraft:paper"
+					type: "item"
+				}
+				{
+					id: "4B731AB1686E53B8"
+					item: "minecraft:barrel"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch3_hall4.title}"
+			x: -2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["06DF08D24A1BDDFC"]
+			description: ["{everlit.quest.ch3_hall5.text0}"]
+			hide_until_deps_complete: true
+			id: "3E0DC5267500EBCB"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "41447313EB2B1554"
+					item: "minecraft:lectern"
+					type: "item"
+				}
+				{
+					id: "1C866B5D76237468"
+					item: "minecraft:amethyst_block"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch3_hall5.title}"
+			x: -2.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["3E0DC5267500EBCB"]
+			description: ["{everlit.quest.ch3_hall6.text0}"]
+			hide_until_deps_complete: true
+			id: "195AB089C6253435"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 3L
+					id: "5AD57504B04BDD25"
+					item: "minecraft:amethyst_shard"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch3_hall6.title}"
+			x: -2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["195AB089C6253435"]
+			description: ["{everlit.quest.ch3_hall7.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:amethyst_shard"
+			id: "0D0285E494A845D0"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "09F0B235484796B9"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:station/ch3_hall"
+					criterion: ""
+					id: "1FCD764D6B3A34A1"
+					title: "{everlit.quest.ch3_hall7.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch3_hall7.title}"
+			x: -2.0d
+			y: 14.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.ch3.sub0}"]
 	title: "{everlit.chapter.ch3.title}"

@@ -1002,6 +1002,199 @@
 			x: 6.0d
 			y: 13.5d
 		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.ch6_post0.text0}"]
+			hide_until_deps_complete: true
+			id: "4F068C6DE1687F4D"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6465630385004483"
+					item: "minecraft:iron_ingot"
+					type: "item"
+				}
+				{
+					id: "726C87B2DB33B421"
+					item: "minecraft:barrel"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_post0.title}"
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4F068C6DE1687F4D"]
+			description: ["{everlit.quest.ch6_post1.text0}"]
+			hide_until_deps_complete: true
+			id: "0BCA296C306CC6DB"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3EBC850BE65AD139"
+					item: "minecraft:iron_block"
+					type: "item"
+				}
+				{
+					id: "3153169BB05185CF"
+					item: "minecraft:glass"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_post1.title}"
+			x: -2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0BCA296C306CC6DB"]
+			description: ["{everlit.quest.ch6_post2.text0}"]
+			hide_until_deps_complete: true
+			id: "5594F6CFBAFC1248"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 6L
+					id: "4B19D0A614C42469"
+					item: "minecraft:copper_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_post2.title}"
+			x: -2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5594F6CFBAFC1248"]
+			description: ["{everlit.quest.ch6_post3.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:copper_ingot"
+			id: "63298606E75DB7A4"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "3384FAF5077DEB7E"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:station/ch6_post"
+					criterion: ""
+					id: "0A8C7B4269AE98AA"
+					title: "{everlit.quest.ch6_post3.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch6_post3.title}"
+			x: -2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["63298606E75DB7A4"]
+			description: ["{everlit.quest.ch6_hall4.text0}"]
+			hide_until_deps_complete: true
+			id: "06BE23A16FFBB004"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5D0347A2EFA28FB6"
+					item: "minecraft:torch"
+					type: "item"
+				}
+				{
+					id: "7A9AA50317F7ECD2"
+					item: "minecraft:barrel"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_hall4.title}"
+			x: -2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["06BE23A16FFBB004"]
+			description: ["{everlit.quest.ch6_hall5.text0}"]
+			hide_until_deps_complete: true
+			id: "3AEE1B2E5D76F196"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1A6A97EE49E22706"
+					item: "minecraft:grindstone"
+					type: "item"
+				}
+				{
+					id: "35B3FAFBF0E57FD0"
+					item: "minecraft:iron_bars"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_hall5.title}"
+			x: -2.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["3AEE1B2E5D76F196"]
+			description: ["{everlit.quest.ch6_hall6.text0}"]
+			hide_until_deps_complete: true
+			id: "760CB0F5E7E8BA67"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2263307A34CD32CB"
+					item: "ad_astra:desh_plate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_hall6.title}"
+			x: -2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["760CB0F5E7E8BA67"]
+			description: ["{everlit.quest.ch6_hall7.text0}"]
+			hide_until_deps_complete: true
+			icon: "ad_astra:desh_plate"
+			id: "7CBC0C2C5081407A"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "36606ED962C2EBDA"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:station/ch6_hall"
+					criterion: ""
+					id: "3D057E92A034C710"
+					title: "{everlit.quest.ch6_hall7.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch6_hall7.title}"
+			x: -2.0d
+			y: 14.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.ch6.sub0}"]
 	title: "{everlit.chapter.ch6.title}"

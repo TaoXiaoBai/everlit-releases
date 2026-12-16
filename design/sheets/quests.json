@@ -507,7 +507,7 @@
       "三、点火后向三家交差。下界自动解锁，碎片要在「点灯」里手动领。",
       "四、再用 3 个火种做工艺核心。备齐 10 块黑曜石和打火石，勾选「第一章完」。",
       "",
-      "选工匠和营造，可以共用冲压机和工作盆。选枢机，先找铜锡。秘法、远征、丰饶可以全程不搭科技机器走完前两章。只有选远征才要为一阶猎证打两个首领。"
+      "选工匠和营造，可以共用冲压机和工作盆。选枢机，先找铜锡。秘法、远征、丰饶可以全程不搭科技机器走完前两章。只有选远征才要为一阶猎证打两个首领。 热带草原部落可能远在三千格外。先看「长路有灯」领船、安排返程，再决定是否先走远征。"
      ],
      "tasks": [
       {
@@ -661,7 +661,7 @@
       "",
       "必掉两个猎获印记。两个首领的印记各取一个，配一张纸做一阶猎证。只有做狩猎火种才需要猎证，点灯不收印记。",
       "",
-      "找它的办法见远征会那一页。"
+      "找它的办法见远征会那一页。 用结构罗盘搜 umvuthana_grove。可能要走三千多格，先在家附近激活传送石碑，再沿海岸找水路。"
      ],
      "tasks": [
       {
@@ -1593,6 +1593,210 @@
       }
      ],
      "optional": true
+    },
+    {
+     "key": "ch1_post0",
+     "title": "河口驿",
+     "pos": [
+      -2,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "阿棠在旧渡口捡回半块门牌。上面刻着一只朝岸上走的脚。 留一份橡木船作纪念，带普通指南针和木桶去主世界。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:oak_boat",
+       "count": 1
+      },
+      {
+       "have": "minecraft:barrel",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_post1",
+     "title": "工作台和熔炉",
+     "pos": [
+      -2,
+      2
+     ],
+     "deps": [
+      "ch1_post0"
+     ],
+     "text": [
+      "先让任务认到工作台和熔炉，再摆在木桶周围。东西和南北各不超过两格，高低不超过一格。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:crafting_table",
+       "count": 1
+      },
+      {
+       "have": "minecraft:furnace",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_post2",
+     "title": "留一份面包",
+     "pos": [
+      -2,
+      4
+     ],
+     "deps": [
+      "ch1_post1"
+     ],
+     "text": [
+      "副手放 2 个普通面包。先让任务识别，再交货。主手留给普通指南针。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:bread",
+       "count": 2
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_post3",
+     "title": "盖印 · 河口驿",
+     "pos": [
+      -2,
+      6
+     ],
+     "deps": [
+      "ch1_post2"
+     ],
+     "text": [
+      "在主世界，主手拿普通指南针，蹲下右键木桶。每次扣 2 个面包，获得 2 分钟速度，只在首次盖印。她把门牌转向陆地。长途从这里起步。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:station/ch1_post",
+       "name": "盖印 · 河口驿"
+      }
+     ],
+     "icon": "minecraft:bread",
+     "rewards": [
+      {
+       "xp_levels": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_hall4",
+     "title": "半块门牌",
+     "pos": [
+      -2,
+      8
+     ],
+     "deps": [
+      "ch1_post3"
+     ],
+     "text": [
+      "石伯在第一盏灯底下找到了另一半，刻的是一只沾泥的鞋。 留一份橡木告示牌作纪念，带普通指南针和木桶去主世界亮塔范围。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:oak_sign",
+       "count": 1
+      },
+      {
+       "have": "minecraft:barrel",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_hall5",
+     "title": "烟熏炉和箱子",
+     "pos": [
+      -2,
+      10
+     ],
+     "deps": [
+      "ch1_hall4"
+     ],
+     "text": [
+      "先让任务认到烟熏炉和箱子，再摆在木桶周围。东西和南北各不超过两格，高低不超过一格。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:smoker",
+       "count": 1
+      },
+      {
+       "have": "minecraft:chest",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_hall6",
+     "title": "留一份烤马铃薯",
+     "pos": [
+      -2,
+      12
+     ],
+     "deps": [
+      "ch1_hall5"
+     ],
+     "text": [
+      "副手放 4 个普通烤马铃薯。先让任务识别，再交货。本章点灯并领到阶段后才能开门。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:baked_potato",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_hall7",
+     "title": "盖印 · 半块门牌",
+     "pos": [
+      -2,
+      14
+     ],
+     "deps": [
+      "ch1_hall6"
+     ],
+     "text": [
+      "在主世界亮塔范围，主手拿普通指南针，蹲下右键木桶。每次扣 4 个烤马铃薯，获得 5 分钟急迫，只在首次盖印。两块拼起来，鞋尖朝家。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:station/ch1_hall",
+       "name": "盖印 · 半块门牌"
+      }
+     ],
+     "icon": "minecraft:baked_potato",
+     "rewards": [
+      {
+       "xp_levels": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
     }
    ]
   },
@@ -8705,7 +8909,7 @@
       "",
       "它醒了以后会喷冰息、会把人拍飞。动手之前先把周围的雪地清平，留出躲的地方。",
       "",
-      "打倒以后必定掉两个猎获印记。本章四个首领的印记各一个，配一张纸做二阶猎证。只有做狩猎火种才需要猎证，不选远征会可以不打。找它的办法见远征会那一页。"
+      "打倒以后必定掉两个猎获印记。本章四个首领的印记各一个，配一张纸做二阶猎证。只有做狩猎火种才需要猎证，不选远征会可以不打。找它的办法见远征会那一页。 搜 frostmaw_spawn，可能超过两千格。先在雪线外记下返程坐标，别把临时营地留在它脚边。"
      ],
      "tasks": [
       {
@@ -9635,6 +9839,210 @@
        "xp_levels": 2
       }
      ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch2_post0",
+     "title": "黑石路口",
+     "pos": [
+      -2,
+      0
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "送石料的车总在这里迷路。石伯想把每条岔道都刻在白石上。 留一份圆石作纪念，带普通指南针和木桶去下界。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:cobblestone",
+       "count": 1
+      },
+      {
+       "have": "minecraft:barrel",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch2_post1",
+     "title": "切石机和炼药锅",
+     "pos": [
+      -2,
+      2
+     ],
+     "deps": [
+      "ch2_post0"
+     ],
+     "text": [
+      "先让任务认到切石机和炼药锅，再摆在木桶周围。东西和南北各不超过两格，高低不超过一格。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:stonecutter",
+       "count": 1
+      },
+      {
+       "have": "minecraft:cauldron",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch2_post2",
+     "title": "留一份下界石英",
+     "pos": [
+      -2,
+      4
+     ],
+     "deps": [
+      "ch2_post1"
+     ],
+     "text": [
+      "副手放 6 个普通下界石英。先让任务识别，再交货。主手留给普通指南针。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:quartz",
+       "count": 6
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch2_post3",
+     "title": "盖印 · 黑石路口",
+     "pos": [
+      -2,
+      6
+     ],
+     "deps": [
+      "ch2_post2"
+     ],
+     "text": [
+      "在下界，主手拿普通指南针，蹲下右键木桶。每次扣 6 个下界石英，获得 2 分钟抗火，只在首次盖印。药效短，别把它当成横渡熔岩的保证。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:station/ch2_post",
+       "name": "盖印 · 黑石路口"
+      }
+     ],
+     "icon": "minecraft:quartz",
+     "rewards": [
+      {
+       "xp_levels": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch2_hall4",
+     "title": "车轮的缺口",
+     "pos": [
+      -2,
+      8
+     ],
+     "deps": [
+      "ch2_post3"
+     ],
+     "text": [
+      "车队回来了，前轮每转一圈就磕一下。 留一份铁栏杆作纪念，带普通指南针和木桶去主世界亮塔范围。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:iron_bars",
+       "count": 1
+      },
+      {
+       "have": "minecraft:barrel",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch2_hall5",
+     "title": "高炉和箱子",
+     "pos": [
+      -2,
+      10
+     ],
+     "deps": [
+      "ch2_hall4"
+     ],
+     "text": [
+      "先让任务认到高炉和箱子，再摆在木桶周围。东西和南北各不超过两格，高低不超过一格。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:blast_furnace",
+       "count": 1
+      },
+      {
+       "have": "minecraft:chest",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch2_hall6",
+     "title": "留一份铁锭",
+     "pos": [
+      -2,
+      12
+     ],
+     "deps": [
+      "ch2_hall5"
+     ],
+     "text": [
+      "副手放 3 个普通铁锭。先让任务识别，再交货。本章点灯并领到阶段后才能开门。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:iron_ingot",
+       "count": 3
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch2_hall7",
+     "title": "盖印 · 车轮的缺口",
+     "pos": [
+      -2,
+      14
+     ],
+     "deps": [
+      "ch2_hall6"
+     ],
+     "text": [
+      "在主世界亮塔范围，主手拿普通指南针，蹲下右键木桶。每次扣 3 个铁锭，获得 5 分钟抗性提升，只在首次盖印。石伯舍不得丢掉旧轮子，把它挂在门口当了铃。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:station/ch2_hall",
+       "name": "盖印 · 车轮的缺口"
+      }
+     ],
+     "icon": "minecraft:iron_ingot",
+     "rewards": [
+      {
+       "xp_levels": 1
+      }
+     ],
+     "optional": true,
      "hide_until_deps_complete": true
     }
    ]
@@ -10812,6 +11220,210 @@
       }
      ],
      "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch3_post0",
+     "title": "林缘的空白",
+     "pos": [
+      -2,
+      0
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "地图上有一片空白。阿棠说，那里曾经有人的笔迹。 留一份火把作纪念，带普通指南针和木桶去暮色森林。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:torch",
+       "count": 1
+      },
+      {
+       "have": "minecraft:barrel",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch3_post1",
+     "title": "制图台和书架",
+     "pos": [
+      -2,
+      2
+     ],
+     "deps": [
+      "ch3_post0"
+     ],
+     "text": [
+      "先让任务认到制图台和书架，再摆在木桶周围。东西和南北各不超过两格，高低不超过一格。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:cartography_table",
+       "count": 1
+      },
+      {
+       "have": "minecraft:bookshelf",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch3_post2",
+     "title": "留一份发光浆果",
+     "pos": [
+      -2,
+      4
+     ],
+     "deps": [
+      "ch3_post1"
+     ],
+     "text": [
+      "副手放 4 个普通发光浆果。先让任务识别，再交货。主手留给普通指南针。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:glow_berries",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch3_post3",
+     "title": "盖印 · 林缘的空白",
+     "pos": [
+      -2,
+      6
+     ],
+     "deps": [
+      "ch3_post2"
+     ],
+     "text": [
+      "在暮色森林，主手拿普通指南针，蹲下右键木桶。每次扣 4 个发光浆果，获得 2 分钟夜视，只在首次盖印。浆果照出了树影下的旧驿名。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:station/ch3_post",
+       "name": "盖印 · 林缘的空白"
+      }
+     ],
+     "icon": "minecraft:glow_berries",
+     "rewards": [
+      {
+       "xp_levels": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch3_hall4",
+     "title": "透字窗",
+     "pos": [
+      -2,
+      8
+     ],
+     "deps": [
+      "ch3_post3"
+     ],
+     "text": [
+      "把森林里抄下的残字带给守夜人。他请你在窗前搭个架子。 留一份纸作纪念，带普通指南针和木桶去主世界亮塔范围。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:paper",
+       "count": 1
+      },
+      {
+       "have": "minecraft:barrel",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch3_hall5",
+     "title": "讲台和紫水晶块",
+     "pos": [
+      -2,
+      10
+     ],
+     "deps": [
+      "ch3_hall4"
+     ],
+     "text": [
+      "先让任务认到讲台和紫水晶块，再摆在木桶周围。东西和南北各不超过两格，高低不超过一格。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:lectern",
+       "count": 1
+      },
+      {
+       "have": "minecraft:amethyst_block",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch3_hall6",
+     "title": "留一份紫水晶碎片",
+     "pos": [
+      -2,
+      12
+     ],
+     "deps": [
+      "ch3_hall5"
+     ],
+     "text": [
+      "副手放 3 个普通紫水晶碎片。先让任务识别，再交货。本章点灯并领到阶段后才能开门。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:amethyst_shard",
+       "count": 3
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch3_hall7",
+     "title": "盖印 · 透字窗",
+     "pos": [
+      -2,
+      14
+     ],
+     "deps": [
+      "ch3_hall6"
+     ],
+     "text": [
+      "在主世界亮塔范围，主手拿普通指南针，蹲下右键木桶。每次扣 3 个紫水晶碎片，获得 5 分钟夜视，只在首次盖印。隔着紫光，他认出了自己的小名。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:station/ch3_hall",
+       "name": "盖印 · 透字窗"
+      }
+     ],
+     "icon": "minecraft:amethyst_shard",
+     "rewards": [
+      {
+       "xp_levels": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
     }
    ]
   },
@@ -11081,7 +11693,7 @@
       "",
       "它是这个整合包到目前为止最强的首领：会格挡、会回血、越打越快。建议放到最后，并且先把灯塔之外的装备都做到头。",
       "",
-      "打倒以后必定掉两个猎获印记。本章四个首领的印记各一个，配一张纸做四阶猎证。只有做狩猎火种才需要猎证，不选远征会可以不打。找它的办法见远征会那一页。"
+      "打倒以后必定掉两个猎获印记。本章四个首领的印记各一个，配一张纸做四阶猎证。只有做狩猎火种才需要猎证，不选远征会可以不打。找它的办法见远征会那一页。 在下界搜 burning_arena，路程也可能超过三千格。进门先记下门的下界坐标，岔口统一在返程一侧放路标。"
      ],
      "tasks": [
       {
@@ -12011,6 +12623,210 @@
        "xp_levels": 2
       }
      ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch4_post0",
+     "title": "云上换班",
+     "pos": [
+      -2,
+      0
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "有人看见一盏红灯在云边忽明忽暗。那是值班员在求援。 留一份玻璃作纪念，带普通指南针和木桶去天境。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:glass",
+       "count": 1
+      },
+      {
+       "have": "minecraft:barrel",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch4_post1",
+     "title": "锻造台和红石灯",
+     "pos": [
+      -2,
+      2
+     ],
+     "deps": [
+      "ch4_post0"
+     ],
+     "text": [
+      "先让任务认到锻造台和红石灯，再摆在木桶周围。东西和南北各不超过两格，高低不超过一格。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:smithing_table",
+       "count": 1
+      },
+      {
+       "have": "minecraft:redstone_lamp",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch4_post2",
+     "title": "留一份红石粉",
+     "pos": [
+      -2,
+      4
+     ],
+     "deps": [
+      "ch4_post1"
+     ],
+     "text": [
+      "副手放 8 个普通红石粉。先让任务识别，再交货。主手留给普通指南针。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:redstone",
+       "count": 8
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch4_post3",
+     "title": "盖印 · 云上换班",
+     "pos": [
+      -2,
+      6
+     ],
+     "deps": [
+      "ch4_post2"
+     ],
+     "text": [
+      "在天境，主手拿普通指南针，蹲下右键木桶。每次扣 8 个红石粉，获得 2 分钟缓降，只在首次盖印。缓降不能托你离开虚空。沿有落脚处的路走。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:station/ch4_post",
+       "name": "盖印 · 云上换班"
+      }
+     ],
+     "icon": "minecraft:redstone",
+     "rewards": [
+      {
+       "xp_levels": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch4_hall4",
+     "title": "水下灯罩",
+     "pos": [
+      -2,
+      8
+     ],
+     "deps": [
+      "ch4_post3"
+     ],
+     "text": [
+      "红灯带回了消息，码头底下的一块玻璃松了。 留一份红石灯作纪念，带普通指南针和木桶去主世界亮塔范围。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:redstone_lamp",
+       "count": 1
+      },
+      {
+       "have": "minecraft:barrel",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch4_hall5",
+     "title": "铁栏杆和玻璃",
+     "pos": [
+      -2,
+      10
+     ],
+     "deps": [
+      "ch4_hall4"
+     ],
+     "text": [
+      "先让任务认到铁栏杆和玻璃，再摆在木桶周围。东西和南北各不超过两格，高低不超过一格。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:iron_bars",
+       "count": 1
+      },
+      {
+       "have": "minecraft:glass",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch4_hall6",
+     "title": "留一份海晶砂粒",
+     "pos": [
+      -2,
+      12
+     ],
+     "deps": [
+      "ch4_hall5"
+     ],
+     "text": [
+      "副手放 3 个普通海晶砂粒。先让任务识别，再交货。本章点灯并领到阶段后才能开门。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:prismarine_crystals",
+       "count": 3
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch4_hall7",
+     "title": "盖印 · 水下灯罩",
+     "pos": [
+      -2,
+      14
+     ],
+     "deps": [
+      "ch4_hall6"
+     ],
+     "text": [
+      "在主世界亮塔范围，主手拿普通指南针，蹲下右键木桶。每次扣 3 个海晶砂粒，获得 5 分钟水下呼吸，只在首次盖印。换班的人终于能把水下那一面擦干净。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:station/ch4_hall",
+       "name": "盖印 · 水下灯罩"
+      }
+     ],
+     "icon": "minecraft:prismarine_crystals",
+     "rewards": [
+      {
+       "xp_levels": 1
+      }
+     ],
+     "optional": true,
      "hide_until_deps_complete": true
     }
    ]
@@ -13276,6 +14092,210 @@
        "count": 2
       }
      ]
+    },
+    {
+     "key": "ch5_post0",
+     "title": "岛链末端",
+     "pos": [
+      -2,
+      0
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "最后一座桥外没有灯。阿棠把包裹系在腰间，先去试了第一段。 留一份石砖作纪念，带普通指南针和木桶去末地。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:stone_bricks",
+       "count": 1
+      },
+      {
+       "have": "minecraft:barrel",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_post1",
+     "title": "末地石砖和紫珀块",
+     "pos": [
+      -2,
+      2
+     ],
+     "deps": [
+      "ch5_post0"
+     ],
+     "text": [
+      "先让任务认到末地石砖和紫珀块，再摆在木桶周围。东西和南北各不超过两格，高低不超过一格。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:end_stone_bricks",
+       "count": 1
+      },
+      {
+       "have": "minecraft:purpur_block",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_post2",
+     "title": "留一份爆裂紫颂果",
+     "pos": [
+      -2,
+      4
+     ],
+     "deps": [
+      "ch5_post1"
+     ],
+     "text": [
+      "副手放 6 个普通爆裂紫颂果。先让任务识别，再交货。主手留给普通指南针。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:popped_chorus_fruit",
+       "count": 6
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_post3",
+     "title": "盖印 · 岛链末端",
+     "pos": [
+      -2,
+      6
+     ],
+     "deps": [
+      "ch5_post2"
+     ],
+     "text": [
+      "在末地，主手拿普通指南针，蹲下右键木桶。每次扣 6 个爆裂紫颂果，获得 2 分钟缓降，只在首次盖印。她留下一串结，标出哪一段有桥面。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:station/ch5_post",
+       "name": "盖印 · 岛链末端"
+      }
+     ],
+     "icon": "minecraft:popped_chorus_fruit",
+     "rewards": [
+      {
+       "xp_levels": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_hall4",
+     "title": "少一件的行李",
+     "pos": [
+      -2,
+      8
+     ],
+     "deps": [
+      "ch5_post3"
+     ],
+     "text": [
+      "回港清点，货架上少了一袋蓝石。 留一份白色羊毛作纪念，带普通指南针和木桶去主世界亮塔范围。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:white_wool",
+       "count": 1
+      },
+      {
+       "have": "minecraft:barrel",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_hall5",
+     "title": "黑曜石和末影箱",
+     "pos": [
+      -2,
+      10
+     ],
+     "deps": [
+      "ch5_hall4"
+     ],
+     "text": [
+      "先让任务认到黑曜石和末影箱，再摆在木桶周围。东西和南北各不超过两格，高低不超过一格。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:obsidian",
+       "count": 1
+      },
+      {
+       "have": "minecraft:ender_chest",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_hall6",
+     "title": "留一份青金石",
+     "pos": [
+      -2,
+      12
+     ],
+     "deps": [
+      "ch5_hall5"
+     ],
+     "text": [
+      "副手放 8 个普通青金石。先让任务识别，再交货。本章点灯并领到阶段后才能开门。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:lapis_lazuli",
+       "count": 8
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_hall7",
+     "title": "盖印 · 少一件的行李",
+     "pos": [
+      -2,
+      14
+     ],
+     "deps": [
+      "ch5_hall6"
+     ],
+     "text": [
+      "在主世界亮塔范围，主手拿普通指南针，蹲下右键木桶。每次扣 8 个青金石，获得 5 分钟幸运，只在首次盖印。找到了。小满拿布袋给一只迷路的鸡做了窝。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:station/ch5_hall",
+       "name": "盖印 · 少一件的行李"
+      }
+     ],
+     "icon": "minecraft:lapis_lazuli",
+     "rewards": [
+      {
+       "xp_levels": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
     }
    ]
   },
@@ -14302,6 +15322,210 @@
        "count": 4
       }
      ]
+    },
+    {
+     "key": "ch6_post0",
+     "title": "月面检修棚",
+     "pos": [
+      -2,
+      0
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "先带足氧气。有人在月尘上画了张棚子的草图。 留一份铁锭作纪念，带普通指南针和木桶去月球。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:iron_ingot",
+       "count": 1
+      },
+      {
+       "have": "minecraft:barrel",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_post1",
+     "title": "铁块和玻璃",
+     "pos": [
+      -2,
+      2
+     ],
+     "deps": [
+      "ch6_post0"
+     ],
+     "text": [
+      "先让任务认到铁块和玻璃，再摆在木桶周围。东西和南北各不超过两格，高低不超过一格。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:iron_block",
+       "count": 1
+      },
+      {
+       "have": "minecraft:glass",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_post2",
+     "title": "留一份铜锭",
+     "pos": [
+      -2,
+      4
+     ],
+     "deps": [
+      "ch6_post1"
+     ],
+     "text": [
+      "副手放 6 个普通铜锭。先让任务识别，再交货。主手留给普通指南针。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:copper_ingot",
+       "count": 6
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_post3",
+     "title": "盖印 · 月面检修棚",
+     "pos": [
+      -2,
+      6
+     ],
+     "deps": [
+      "ch6_post2"
+     ],
+     "text": [
+      "在月球，主手拿普通指南针，蹲下右键木桶。每次扣 6 个铜锭，获得 2 分钟急迫，只在首次盖印。铜线只接灯，不能替代供氧。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:station/ch6_post",
+       "name": "盖印 · 月面检修棚"
+      }
+     ],
+     "icon": "minecraft:copper_ingot",
+     "rewards": [
+      {
+       "xp_levels": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_hall4",
+     "title": "月尘留样",
+     "pos": [
+      -2,
+      8
+     ],
+     "deps": [
+      "ch6_post3"
+     ],
+     "text": [
+      "回程船带回一片凹下去的金属。那是另一座灯第一次亮的见证。 留一份火把作纪念，带普通指南针和木桶去主世界亮塔范围。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:torch",
+       "count": 1
+      },
+      {
+       "have": "minecraft:barrel",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_hall5",
+     "title": "砂轮和铁栏杆",
+     "pos": [
+      -2,
+      10
+     ],
+     "deps": [
+      "ch6_hall4"
+     ],
+     "text": [
+      "先让任务认到砂轮和铁栏杆，再摆在木桶周围。东西和南北各不超过两格，高低不超过一格。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:grindstone",
+       "count": 1
+      },
+      {
+       "have": "minecraft:iron_bars",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_hall6",
+     "title": "留一份戴斯板",
+     "pos": [
+      -2,
+      12
+     ],
+     "deps": [
+      "ch6_hall5"
+     ],
+     "text": [
+      "副手放 1 个普通戴斯板。先让任务识别，再交货。本章点灯并领到阶段后才能开门。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:desh_plate",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_hall7",
+     "title": "盖印 · 月尘留样",
+     "pos": [
+      -2,
+      14
+     ],
+     "deps": [
+      "ch6_hall6"
+     ],
+     "text": [
+      "在主世界亮塔范围，主手拿普通指南针，蹲下右键木桶。每次扣 1 个戴斯板，获得 5 分钟速度，只在首次盖印。凹痕没有磨掉。以后还要给孩子看。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:station/ch6_hall",
+       "name": "盖印 · 月尘留样"
+      }
+     ],
+     "icon": "ad_astra:desh_plate",
+     "rewards": [
+      {
+       "xp_levels": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
     }
    ]
   },
@@ -14983,6 +16207,210 @@
        "count": 6
       }
      ]
+    },
+    {
+     "key": "final_post0",
+     "title": "雪线尽头",
+     "pos": [
+      -2,
+      0
+     ],
+     "deps": [
+      "final_start"
+     ],
+     "text": [
+      "霜原星最后一扇门在风里响。带好维生装备再过去。 留一份浮冰作纪念，带普通指南针和木桶去霜原星。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:packed_ice",
+       "count": 1
+      },
+      {
+       "have": "minecraft:barrel",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_post1",
+     "title": "浮冰和铁门",
+     "pos": [
+      -2,
+      2
+     ],
+     "deps": [
+      "final_post0"
+     ],
+     "text": [
+      "先让任务认到浮冰和铁门，再摆在木桶周围。东西和南北各不超过两格，高低不超过一格。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:packed_ice",
+       "count": 1
+      },
+      {
+       "have": "minecraft:iron_door",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_post2",
+     "title": "留一份煤炭",
+     "pos": [
+      -2,
+      4
+     ],
+     "deps": [
+      "final_post1"
+     ],
+     "text": [
+      "副手放 8 个普通煤炭。先让任务识别，再交货。主手留给普通指南针。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:coal",
+       "count": 8
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_post3",
+     "title": "盖印 · 雪线尽头",
+     "pos": [
+      -2,
+      6
+     ],
+     "deps": [
+      "final_post2"
+     ],
+     "text": [
+      "在霜原星，主手拿普通指南针，蹲下右键木桶。每次扣 8 个煤炭，获得 2 分钟抗性提升，只在首次盖印。门背后刻着当年那只沾泥的鞋。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:station/final_post",
+       "name": "盖印 · 雪线尽头"
+      }
+     ],
+     "icon": "minecraft:coal",
+     "rewards": [
+      {
+       "xp_levels": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_hall4",
+     "title": "留一盏窗灯",
+     "pos": [
+      -2,
+      8
+     ],
+     "deps": [
+      "final_post3"
+     ],
+     "text": [
+      "长明灯亮了，最后一班人还没进门。禾姨把凳子搬到窗边。 留一份书作纪念，带普通指南针和木桶去主世界亮塔范围。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:book",
+       "count": 1
+      },
+      {
+       "have": "minecraft:barrel",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_hall5",
+     "title": "花盆和书架",
+     "pos": [
+      -2,
+      10
+     ],
+     "deps": [
+      "final_hall4"
+     ],
+     "text": [
+      "先让任务认到花盆和书架，再摆在木桶周围。东西和南北各不超过两格，高低不超过一格。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:flower_pot",
+       "count": 1
+      },
+      {
+       "have": "minecraft:bookshelf",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_hall6",
+     "title": "留一份金胡萝卜",
+     "pos": [
+      -2,
+      12
+     ],
+     "deps": [
+      "final_hall5"
+     ],
+     "text": [
+      "副手放 2 个普通金胡萝卜。先让任务识别，再交货。本章点灯并领到阶段后才能开门。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:golden_carrot",
+       "count": 2
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_hall7",
+     "title": "盖印 · 留一盏窗灯",
+     "pos": [
+      -2,
+      14
+     ],
+     "deps": [
+      "final_hall6"
+     ],
+     "text": [
+      "在主世界亮塔范围，主手拿普通指南针，蹲下右键木桶。每次扣 2 个金胡萝卜，获得 5 分钟生命恢复，只在首次盖印。门响了。她没回头，只说了句，锅里还有。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:station/final_hall",
+       "name": "盖印 · 留一盏窗灯"
+      }
+     ],
+     "icon": "minecraft:golden_carrot",
+     "rewards": [
+      {
+       "xp_levels": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
     }
    ]
   },
@@ -27403,7 +28831,7 @@
       "ch5_start"
      ],
      "text": [
-      "留两枚至尊精华给一锅宴席。搅拌盆旁留一只箱子接下级精华，单独送回灌注。"
+      "留两枚至尊精华给一锅宴席。工作盆旁留一只箱子接下级精华，单独送回灌注。"
      ],
      "tasks": [
       {
@@ -28991,7 +30419,7 @@
       "ch1_light"
      ],
      "text": [
-      "石伯想把碎玻璃从工坊的地板上清走。在亮塔范围，主手拿普通书蹲下右键切石机。副手空着查单，换成指定货物再交。三种订单依次轮换，每三单加一档，最多四档。报酬随档位从一到四枚声望币。"
+      "石伯想把碎玻璃从工坊的地板上清走。在亮塔范围，主手拿普通书蹲下右键切石机。副手空着查单，换成指定货物再交。三种订单依次轮换，每三单加一档，最多四档。每单一枚声望币。六家共用个人额度，最多存三单。每运行 8000 刻（正常约 6 分 40 秒）恢复一单。"
      ],
      "tasks": [
       {
@@ -29102,7 +30530,7 @@
       "master_artisan_choice"
      ],
      "text": [
-      "提交 32 枚声望币。加单增益延至三分钟，第四档另付两枚声望币。"
+      "提交 32 枚声望币。加单增益延至三分钟，第四档再加一枚声望币，合计三枚。"
      ],
      "tasks": [
       {
@@ -29131,7 +30559,7 @@
       "ch1_light"
      ],
      "text": [
-      "夜班机房缺三类备件。在亮塔范围，主手拿普通书蹲下右键锻造台。副手空着查单，换成指定货物再交。三种订单依次轮换，每三单加一档，最多四档。报酬随档位从一到四枚声望币。"
+      "夜班机房缺三类备件。在亮塔范围，主手拿普通书蹲下右键锻造台。副手空着查单，换成指定货物再交。三种订单依次轮换，每三单加一档，最多四档。每单一枚声望币。六家共用个人额度，最多存三单。每运行 8000 刻（正常约 6 分 40 秒）恢复一单。"
      ],
      "tasks": [
       {
@@ -29242,7 +30670,7 @@
       "master_nexus_choice"
      ],
      "text": [
-      "提交 32 枚声望币。加单增益延至三分钟，第四档另付两枚声望币。"
+      "提交 32 枚声望币。加单增益延至三分钟，第四档再加一枚声望币，合计三枚。"
      ],
      "tasks": [
       {
@@ -29271,7 +30699,7 @@
       "ch1_light"
      ],
      "text": [
-      "账簿上还有几行只有在夜里才看得清。在亮塔范围，主手拿普通书蹲下右键讲台。副手空着查单，换成指定货物再交。三种订单依次轮换，每三单加一档，最多四档。报酬随档位从一到四枚声望币。"
+      "账簿上还有几行只有在夜里才看得清。在亮塔范围，主手拿普通书蹲下右键讲台。副手空着查单，换成指定货物再交。三种订单依次轮换，每三单加一档，最多四档。每单一枚声望币。六家共用个人额度，最多存三单。每运行 8000 刻（正常约 6 分 40 秒）恢复一单。"
      ],
      "tasks": [
       {
@@ -29382,7 +30810,7 @@
       "master_arcane_choice"
      ],
      "text": [
-      "提交 32 枚声望币。加单增益延至三分钟，第四档另付两枚声望币。"
+      "提交 32 枚声望币。加单增益延至三分钟，第四档再加一枚声望币，合计三枚。"
      ],
      "tasks": [
       {
@@ -29411,7 +30839,7 @@
       "ch1_light"
      ],
      "text": [
-      "小满在补一张被雨浇透的图。在亮塔范围，主手拿普通书蹲下右键制图台。副手空着查单，换成指定货物再交。三种订单依次轮换，每三单加一档，最多四档。报酬随档位从一到四枚声望币。"
+      "小满在补一张被雨浇透的图。在亮塔范围，主手拿普通书蹲下右键制图台。副手空着查单，换成指定货物再交。三种订单依次轮换，每三单加一档，最多四档。每单一枚声望币。六家共用个人额度，最多存三单。每运行 8000 刻（正常约 6 分 40 秒）恢复一单。"
      ],
      "tasks": [
       {
@@ -29522,7 +30950,7 @@
       "master_expedition_choice"
      ],
      "text": [
-      "提交 32 枚声望币。加单增益延至三分钟，第四档另付两枚声望币。"
+      "提交 32 枚声望币。加单增益延至三分钟，第四档再加一枚声望币，合计三枚。"
      ],
      "tasks": [
       {
@@ -29551,7 +30979,7 @@
       "ch1_light"
      ],
      "text": [
-      "禾姨留着一锅汤等末班船。在亮塔范围，主手拿普通书蹲下右键烟熏炉。副手空着查单，换成指定货物再交。三种订单依次轮换，每三单加一档，最多四档。报酬随档位从一到四枚声望币。"
+      "禾姨留着一锅汤等末班船。在亮塔范围，主手拿普通书蹲下右键烟熏炉。副手空着查单，换成指定货物再交。三种订单依次轮换，每三单加一档，最多四档。每单一枚声望币。六家共用个人额度，最多存三单。每运行 8000 刻（正常约 6 分 40 秒）恢复一单。"
      ],
      "tasks": [
       {
@@ -29662,7 +31090,7 @@
       "master_harvest_choice"
      ],
      "text": [
-      "提交 32 枚声望币。加单增益延至三分钟，第四档另付两枚声望币。"
+      "提交 32 枚声望币。加单增益延至三分钟，第四档再加一枚声望币，合计三枚。"
      ],
      "tasks": [
       {
@@ -29691,7 +31119,7 @@
       "ch1_light"
      ],
      "text": [
-      "码头被水冲掉了三截台阶。在亮塔范围，主手拿普通书蹲下右键工作台。副手空着查单，换成指定货物再交。三种订单依次轮换，每三单加一档，最多四档。报酬随档位从一到四枚声望币。"
+      "码头被水冲掉了三截台阶。在亮塔范围，主手拿普通书蹲下右键工作台。副手空着查单，换成指定货物再交。三种订单依次轮换，每三单加一档，最多四档。每单一枚声望币。六家共用个人额度，最多存三单。每运行 8000 刻（正常约 6 分 40 秒）恢复一单。"
      ],
      "tasks": [
       {
@@ -29802,7 +31230,7 @@
       "master_builder_choice"
      ],
      "text": [
-      "提交 32 枚声望币。加单增益延至三分钟，第四档另付两枚声望币。"
+      "提交 32 枚声望币。加单增益延至三分钟，第四档再加一枚声望币，合计三枚。"
      ],
      "tasks": [
       {
@@ -29815,6 +31243,354 @@
       {
        "stage": "everlit_master_builder_lead",
        "name": "营造 · 领班"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_pack",
+     "title": "工匠 · 合箱",
+     "pos": [
+      8,
+      -0.75
+     ],
+     "deps": [
+      "master_artisan_lead"
+     ],
+     "text": [
+      "提交 24 枚声望币。本行会按原数量的四分之三收货，零头向上取整。不会增加额度或报酬。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:stonecutter",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_pack",
+       "name": "工匠 · 合箱"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_rest",
+     "title": "工匠 · 长班",
+     "pos": [
+      8,
+      0.75
+     ],
+     "deps": [
+      "master_artisan_lead"
+     ],
+     "text": [
+      "提交 24 枚声望币。本行会交货后的增益延长至五分钟。不同柜台的同类效果不会叠加。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:stonecutter",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_rest",
+       "name": "工匠 · 长班"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_pack",
+     "title": "枢机 · 合箱",
+     "pos": [
+      8,
+      2.25
+     ],
+     "deps": [
+      "master_nexus_lead"
+     ],
+     "text": [
+      "提交 24 枚声望币。本行会按原数量的四分之三收货，零头向上取整。不会增加额度或报酬。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:smithing_table",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_pack",
+       "name": "枢机 · 合箱"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_rest",
+     "title": "枢机 · 长班",
+     "pos": [
+      8,
+      3.75
+     ],
+     "deps": [
+      "master_nexus_lead"
+     ],
+     "text": [
+      "提交 24 枚声望币。本行会交货后的增益延长至五分钟。不同柜台的同类效果不会叠加。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:smithing_table",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_rest",
+       "name": "枢机 · 长班"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_pack",
+     "title": "秘法 · 合箱",
+     "pos": [
+      8,
+      5.25
+     ],
+     "deps": [
+      "master_arcane_lead"
+     ],
+     "text": [
+      "提交 24 枚声望币。本行会按原数量的四分之三收货，零头向上取整。不会增加额度或报酬。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:lectern",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_pack",
+       "name": "秘法 · 合箱"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_rest",
+     "title": "秘法 · 长班",
+     "pos": [
+      8,
+      6.75
+     ],
+     "deps": [
+      "master_arcane_lead"
+     ],
+     "text": [
+      "提交 24 枚声望币。本行会交货后的增益延长至五分钟。不同柜台的同类效果不会叠加。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:lectern",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_rest",
+       "name": "秘法 · 长班"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_pack",
+     "title": "远征 · 合箱",
+     "pos": [
+      8,
+      8.25
+     ],
+     "deps": [
+      "master_expedition_lead"
+     ],
+     "text": [
+      "提交 24 枚声望币。本行会按原数量的四分之三收货，零头向上取整。不会增加额度或报酬。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:cartography_table",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_pack",
+       "name": "远征 · 合箱"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_rest",
+     "title": "远征 · 长班",
+     "pos": [
+      8,
+      9.75
+     ],
+     "deps": [
+      "master_expedition_lead"
+     ],
+     "text": [
+      "提交 24 枚声望币。本行会交货后的增益延长至五分钟。不同柜台的同类效果不会叠加。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:cartography_table",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_rest",
+       "name": "远征 · 长班"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_pack",
+     "title": "丰饶 · 合箱",
+     "pos": [
+      8,
+      11.25
+     ],
+     "deps": [
+      "master_harvest_lead"
+     ],
+     "text": [
+      "提交 24 枚声望币。本行会按原数量的四分之三收货，零头向上取整。不会增加额度或报酬。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:smoker",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_pack",
+       "name": "丰饶 · 合箱"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_rest",
+     "title": "丰饶 · 长班",
+     "pos": [
+      8,
+      12.75
+     ],
+     "deps": [
+      "master_harvest_lead"
+     ],
+     "text": [
+      "提交 24 枚声望币。本行会交货后的增益延长至五分钟。不同柜台的同类效果不会叠加。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:smoker",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_rest",
+       "name": "丰饶 · 长班"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_pack",
+     "title": "营造 · 合箱",
+     "pos": [
+      8,
+      14.25
+     ],
+     "deps": [
+      "master_builder_lead"
+     ],
+     "text": [
+      "提交 24 枚声望币。本行会按原数量的四分之三收货，零头向上取整。不会增加额度或报酬。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:crafting_table",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_pack",
+       "name": "营造 · 合箱"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_rest",
+     "title": "营造 · 长班",
+     "pos": [
+      8,
+      15.75
+     ],
+     "deps": [
+      "master_builder_lead"
+     ],
+     "text": [
+      "提交 24 枚声望币。本行会交货后的增益延长至五分钟。不同柜台的同类效果不会叠加。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:crafting_table",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_rest",
+       "name": "营造 · 长班"
       }
      ],
      "optional": true,
@@ -31557,6 +33333,382 @@
        "xp_levels": 3
       }
      ]
+    }
+   ]
+  },
+  {
+   "key": "road",
+   "file": "road",
+   "title": "长路有灯",
+   "group": "guide",
+   "icon": "minecraft:oak_boat",
+   "subtitle": [
+    "序章就能准备。沿每行向右走，三行互不锁定。"
+   ],
+   "quests": [
+    {
+     "key": "road_0",
+     "title": "一张船票",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch0_wood"
+     ],
+     "text": [
+      "把八根木棍留作路标。领一艘橡木船，河口就能下水。每队按任务奖励规则领取。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:stick",
+       "count": 8
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "item": "minecraft:oak_boat",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "road_1",
+     "title": "沿岸走",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "road_0"
+     ],
+     "text": [
+      "先放船再上船，水路断了再收船。找部落时，别顺着河越走离草原越远。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:oak_boat",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "road_2",
+     "title": "四块留回程",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "road_1"
+     ],
+     "text": [
+      "把一半面包留在背包另一角。阿棠说，上次她顺流走了一天，逆流走了两天。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:bread",
+       "count": 8
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "road_3",
+     "title": "搁浅的浮标",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "road_2"
+     ],
+     "text": [
+      "带个木桶上岸。第一章在主世界搭河口驿，普通指南针也有用。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:barrel",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "road_4",
+     "title": "先写家门",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch0_map"
+     ],
+     "text": [
+      "记下出发地的维度与坐标。进别的维度就另起一行，回来才不会认错门。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:paper",
+       "count": 3
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "road_5",
+     "title": "靠右去，靠左回",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "road_4"
+     ],
+     "text": [
+      "去时把火把放在右手边。回去看到左右都有火把，就退回最后一个确认过的岔口。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:torch",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "road_6",
+     "title": "井底看天",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "road_5"
+     ],
+     "text": [
+      "去地下石室前留一条能爬出来的路。楼梯口的最后一截留给同伴。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:ladder",
+       "count": 12
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "road_7",
+     "title": "补断桥",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "road_6"
+     ],
+     "text": [
+      "回来才发现桥断了最麻烦。先留半组圆石，遇到峡谷就知道值了。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:cobblestone",
+       "count": 32
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "road_8",
+     "title": "家门口的石碑",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "ch0_iron"
+     ],
+     "text": [
+      "去附近村庄找传送石碑，先右键激活一座。找到铁料后可领一张传送卷轴，留给长途返程。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:iron_ingot",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "item": "waystones:warp_scroll",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "road_9",
+     "title": "一张回程票",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "road_8"
+     ],
+     "text": [
+      "出发前先核对已激活的目的地。先让任务识别卷轴，留到同一维度返程时再用。"
+     ],
+     "tasks": [
+      {
+       "have": "waystones:warp_scroll",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "road_10",
+     "title": "指针指向哪里",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "road_9"
+     ],
+     "text": [
+      "普通指南针在主世界通常指向世界出生点，未必指向床。长途还是记坐标。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:compass",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "road_11",
+     "title": "先量路再出发",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "road_10"
+     ],
+     "text": [
+      "搜 wrought_chamber 和 umvuthana_grove。比较距离再选路线，三千格以外先走水路。"
+     ],
+     "tasks": [
+      {
+       "have": "explorerscompass:explorerscompass",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "road_12",
+     "title": "试工开表",
+     "pos": [
+      0,
+      6
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "想知道第一批火种用了多久？主手拿时钟、副手空着，蹲下右键工作台开始个人计时。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:clock",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "road_13",
+     "title": "四个时记一笔",
+     "pos": [
+      2,
+      6
+     ],
+     "deps": [
+      "road_12"
+     ],
+     "text": [
+      "再用一次读数。把第一批四个火种拿在副手，聊天栏会显示当时的数量，物品仍归你。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:crafting_table",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "road_14",
+     "title": "十六和二十四",
+     "pos": [
+      4,
+      6
+     ],
+     "deps": [
+      "road_13"
+     ],
+     "text": [
+      "交差前，分别在十六个和二十四个时记一笔。哪一批开始想造机器？等机器和找原料的时间分开记。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:chest",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "road_15",
+     "title": "换班清表",
+     "pos": [
+      6,
+      6
+     ],
+     "deps": [
+      "road_14"
+     ],
+     "text": [
+      "副手拿纸再用时钟就清表。只计服务器运行时间，精度五秒。离线前记下读数再清表，避免把离线算进去。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:paper",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
     }
    ]
   }
@@ -34501,6 +36653,190 @@
   {
    "table": "minecraft:chests/end_city_treasure",
    "item": "everlit:leaf_6"
+  }
+ ],
+ "stations": [
+  {
+   "key": "ch1_post",
+   "dim": "minecraft:overworld",
+   "tower": false,
+   "stage": "",
+   "fixtures": [
+    "minecraft:crafting_table",
+    "minecraft:furnace"
+   ],
+   "item": "minecraft:bread",
+   "count": 2,
+   "effect": "minecraft:speed"
+  },
+  {
+   "key": "ch1_hall",
+   "dim": "minecraft:overworld",
+   "tower": true,
+   "stage": "everlit_lit_ch1",
+   "fixtures": [
+    "minecraft:smoker",
+    "minecraft:chest"
+   ],
+   "item": "minecraft:baked_potato",
+   "count": 4,
+   "effect": "minecraft:haste"
+  },
+  {
+   "key": "ch2_post",
+   "dim": "minecraft:the_nether",
+   "tower": false,
+   "stage": "everlit_lit_ch1",
+   "fixtures": [
+    "minecraft:stonecutter",
+    "minecraft:cauldron"
+   ],
+   "item": "minecraft:quartz",
+   "count": 6,
+   "effect": "minecraft:fire_resistance"
+  },
+  {
+   "key": "ch2_hall",
+   "dim": "minecraft:overworld",
+   "tower": true,
+   "stage": "everlit_lit_ch2",
+   "fixtures": [
+    "minecraft:blast_furnace",
+    "minecraft:chest"
+   ],
+   "item": "minecraft:iron_ingot",
+   "count": 3,
+   "effect": "minecraft:resistance"
+  },
+  {
+   "key": "ch3_post",
+   "dim": "twilightforest:twilight_forest",
+   "tower": false,
+   "stage": "everlit_lit_ch2",
+   "fixtures": [
+    "minecraft:cartography_table",
+    "minecraft:bookshelf"
+   ],
+   "item": "minecraft:glow_berries",
+   "count": 4,
+   "effect": "minecraft:night_vision"
+  },
+  {
+   "key": "ch3_hall",
+   "dim": "minecraft:overworld",
+   "tower": true,
+   "stage": "everlit_lit_ch3",
+   "fixtures": [
+    "minecraft:lectern",
+    "minecraft:amethyst_block"
+   ],
+   "item": "minecraft:amethyst_shard",
+   "count": 3,
+   "effect": "minecraft:night_vision"
+  },
+  {
+   "key": "ch4_post",
+   "dim": "aether:the_aether",
+   "tower": false,
+   "stage": "everlit_lit_ch3",
+   "fixtures": [
+    "minecraft:smithing_table",
+    "minecraft:redstone_lamp"
+   ],
+   "item": "minecraft:redstone",
+   "count": 8,
+   "effect": "minecraft:slow_falling"
+  },
+  {
+   "key": "ch4_hall",
+   "dim": "minecraft:overworld",
+   "tower": true,
+   "stage": "everlit_lit_ch4",
+   "fixtures": [
+    "minecraft:iron_bars",
+    "minecraft:glass"
+   ],
+   "item": "minecraft:prismarine_crystals",
+   "count": 3,
+   "effect": "minecraft:water_breathing"
+  },
+  {
+   "key": "ch5_post",
+   "dim": "minecraft:the_end",
+   "tower": false,
+   "stage": "everlit_lit_ch4",
+   "fixtures": [
+    "minecraft:end_stone_bricks",
+    "minecraft:purpur_block"
+   ],
+   "item": "minecraft:popped_chorus_fruit",
+   "count": 6,
+   "effect": "minecraft:slow_falling"
+  },
+  {
+   "key": "ch5_hall",
+   "dim": "minecraft:overworld",
+   "tower": true,
+   "stage": "everlit_lit_ch5",
+   "fixtures": [
+    "minecraft:obsidian",
+    "minecraft:ender_chest"
+   ],
+   "item": "minecraft:lapis_lazuli",
+   "count": 8,
+   "effect": "minecraft:luck"
+  },
+  {
+   "key": "ch6_post",
+   "dim": "ad_astra:moon",
+   "tower": false,
+   "stage": "everlit_lit_ch5",
+   "fixtures": [
+    "minecraft:iron_block",
+    "minecraft:glass"
+   ],
+   "item": "minecraft:copper_ingot",
+   "count": 6,
+   "effect": "minecraft:haste"
+  },
+  {
+   "key": "ch6_hall",
+   "dim": "minecraft:overworld",
+   "tower": true,
+   "stage": "everlit_lit_ch6",
+   "fixtures": [
+    "minecraft:grindstone",
+    "minecraft:iron_bars"
+   ],
+   "item": "ad_astra:desh_plate",
+   "count": 1,
+   "effect": "minecraft:speed"
+  },
+  {
+   "key": "final_post",
+   "dim": "ad_astra:glacio",
+   "tower": false,
+   "stage": "everlit_lit_ch6",
+   "fixtures": [
+    "minecraft:packed_ice",
+    "minecraft:iron_door"
+   ],
+   "item": "minecraft:coal",
+   "count": 8,
+   "effect": "minecraft:resistance"
+  },
+  {
+   "key": "final_hall",
+   "dim": "minecraft:overworld",
+   "tower": true,
+   "stage": "everlit_lit_final",
+   "fixtures": [
+    "minecraft:flower_pot",
+    "minecraft:bookshelf"
+   ],
+   "item": "minecraft:golden_carrot",
+   "count": 2,
+   "effect": "minecraft:regeneration"
   }
  ]
 }

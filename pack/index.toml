@@ -48,27 +48,27 @@ hash = "505c371007718192add3469a34e9dba4d3e7e3ccf8b10a9cdbc5bded34d60920"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch1_frontier.snbt"
-hash = "1133f0fa930d7b4ff06e215d5b5ed148e054407e82da9807102b80924915b371"
+hash = "c1f885bfd6f0b548cc6bf4ade5899834cde79c6a5d042ca8f2aed39fce62540e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch2_gears.snbt"
-hash = "77833e87422366d04ae9fe41403f458b101ff8be0f0f5fdf2690b45ec877619c"
+hash = "f348b3bacc131f7c98df874006e8132072d6fe63faece1bfa2087e73d2f18df6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch3_steam.snbt"
-hash = "95105245153900b9814cacd2fe3df5dd00b21194b94908dc1d63946d6ad4aa6b"
+hash = "c5295d1bce67aeb5eae119b877a4b077371cbede31a7f6900da6f88684251fc1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch4_electric.snbt"
-hash = "a5cb798aa92ae068c8e74cc6fa3908c06ac031b02b1132d37869adbf360ef018"
+hash = "fafff49fe3932458d9bde7f9c8e32d9ede47ef4dec1a388df23def1fedac2dbf"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch5_void.snbt"
-hash = "b78ade0a1630d07d75de1f6dfb9e80662df7c82b6d4c18c0c91fa37ec9186eed"
+hash = "173b6f260078bfa18e3138d8b083d8a6f300e62664a565f510e62ae832158f28"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch6_stars.snbt"
-hash = "713439b96afb91ad8a90ba740a976a0dddd35ccb1e45c0cadaa43bfe36f09487"
+hash = "1b91b2c56c0556a1515d6a72be0f37aa010b5a83b3498d9a8a0cab1535598441"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/crossing_2.snbt"
@@ -96,7 +96,7 @@ hash = "ef620ecd564fb66f0b49091bdf114f482e5ed56136976e1b5730beff4e1826f4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/dispatch.snbt"
-hash = "6a32563d5e9e3c8b64ac28079b8e9bc739dd05643b2fcaedb39603e8314e1f46"
+hash = "db9fe76072a492bea04a85586d4599434f61e7142e87e80f135b9952176bdef9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/endkitchen.snbt"
@@ -104,7 +104,7 @@ hash = "0a78688ca952cc609aac7774c5ec11e33ea48598da96402ee4100b085b40d899"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/final_everlit.snbt"
-hash = "79786142069eea7083f31f630d89675977319f15415fc11352f593c299552e9f"
+hash = "8e1877f8f647fdc3b7e7106b230d259fbe274f333f0dd99a0523d8381dd02251"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/freight.snbt"
@@ -181,6 +181,10 @@ hash = "305464e61276de603f5dc9de41f5a3ebae34c25c71ebd269fdd274fb6ea7ec76"
 [[files]]
 file = "config/ftbquests/quests/chapters/relay.snbt"
 hash = "500147d5574bccfa2267f82760b01f171f30b3f6f2b65ca008f1572a410b1c5a"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/road.snbt"
+hash = "b73c5dab3f0505c0da3fa99c896c57903fd93e4d3de9ae243d751297b855aa40"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shift2.snbt"
@@ -260,11 +264,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "ce2816c0591cd02c2a82de95e2b8b4d59cd27cc8bbe28eb712f419f4038caec7"
+hash = "5bd0be7b254e601d3ff40e214cb2c7f669054dbbba668d6b49de0554ec80d003"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "fc4b73923d005f7e994d474a823e84cac79720ae103db95b693d9d5c8c4fa8cb"
+hash = "a2713e6b9014e86bacf36f4c2fe53ff977270f92a0996920389efab737b35097"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -1167,6 +1171,62 @@ file = "kubejs/data/everlit/advancements/quay/6c.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/station/ch1_hall.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/station/ch1_post.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/station/ch2_hall.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/station/ch2_post.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/station/ch3_hall.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/station/ch3_post.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/station/ch4_hall.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/station/ch4_post.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/station/ch5_hall.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/station/ch5_post.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/station/ch6_hall.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/station/ch6_post.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/station/final_hall.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/station/final_post.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/immersiveengineering/forge/biome_modifier/lead.json"
 hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
 
@@ -1243,6 +1303,10 @@ file = "kubejs/server_scripts/everlit_generated_recipes.js"
 hash = "c79ed8eb7a5a4d7f75052265e2981e3ea8963b0f56ccd6eca9bd9fb0440a6aab"
 
 [[files]]
+file = "kubejs/server_scripts/everlit_generated_station.js"
+hash = "f735d12aaac4be9b7780a0c196107d7717b096cecd803da933ffb78110e672cd"
+
+[[files]]
 file = "kubejs/server_scripts/everlit_generated_tags.js"
 hash = "087298e3a7105de1e89696a34fd08e8f1f3270bb2eab8f25c5b3dd98f7add009"
 
@@ -1256,7 +1320,11 @@ hash = "c4d92a5190ea4221c5354327833df5105a1d2406a2d682470a046e77244b46df"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_quay.js"
-hash = "011300ee563cec90d180972882687eb279dfabc0f2e5211741b6cc8e01beb48a"
+hash = "358cfe7d54b550b36909c94c7bc6c36f4999b64f16754161072ab1f56991a4ea"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_station.js"
+hash = "bbb9be04f3fec013382de79c330b8b4301930ad6cc57d5e6fef9fd543df3e0be"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_welcome.js"
@@ -1273,6 +1341,11 @@ hash = "342ac00f0615f41a6232ffe47a6d5e16a43624973b1bb30a23024296484a076a"
 [[files]]
 file = "kubejs/startup_scripts/everlit_opening.js"
 hash = "651aa94f6f93d79eda25e4f7cfeaba3aac34101be08c654a23079d0ebc5bcbfd"
+
+[[files]]
+file = "mods/ad-astra-giselle-addon.pw.toml"
+hash = "66b24e8bd54e25e07f39c93be48d91272bb1a583fe787b5d97cb0495d28bc5b8"
+metafile = true
 
 [[files]]
 file = "mods/ad-astra.pw.toml"
@@ -1395,6 +1468,11 @@ hash = "1613f68b9bdd242a957a3a20c5193b640672d11087abcb5c3abe5da45b235e35"
 metafile = true
 
 [[files]]
+file = "mods/cooking-for-blockheads.pw.toml"
+hash = "26fbb7d509cbad0d533bfa622714e64db3db298cd123fd68ff4ccf0f3b40345e"
+metafile = true
+
+[[files]]
 file = "mods/create-connected.pw.toml"
 hash = "ed8156aef4f951f3a2a44c76501d7d6e19b8cdef7575b47c27af3e87c044719d"
 metafile = true
@@ -1407,6 +1485,11 @@ metafile = true
 [[files]]
 file = "mods/create.pw.toml"
 hash = "fb5c251cf4997fa65ca043bab7c9ecbd02e108031584a3e26276b77d212de23c"
+metafile = true
+
+[[files]]
+file = "mods/createaddition.pw.toml"
+hash = "8a5f33277995fccd2be6793c4fba1b5d657983be32f0b47e4afab4eac70b8ab8"
 metafile = true
 
 [[files]]
@@ -1502,6 +1585,11 @@ metafile = true
 [[files]]
 file = "mods/ferrite-core.pw.toml"
 hash = "902bac905b93271f02bd0951a22bac06a3da24f5c237fcaeb469e14a7679e508"
+metafile = true
+
+[[files]]
+file = "mods/framedblocks.pw.toml"
+hash = "a06a97ba002c875926da3c83ef2027388c4e8a66e01b8bf1fd3d69be54bd6e64"
 metafile = true
 
 [[files]]
