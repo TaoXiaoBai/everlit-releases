@@ -1,0 +1,242 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "pantry_field"
+	group: "077C3C352C5F6793"
+	icon: "thermal:watering_can"
+	id: "28AAC308CB66A342"
+	order_index: 27
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.pantry_field_0.text0}"]
+			hide_until_deps_complete: true
+			id: "20C783126E598CE9"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3AAE702749148E41"
+					item: "thermal:watering_can"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.pantry_field_0.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["20C783126E598CE9"]
+			description: ["{everlit.quest.pantry_field_1.text0}"]
+			hide_until_deps_complete: true
+			id: "25CA2299B8CB609A"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3D02710C84B01921"
+					item: "thermal:phytosoil"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.pantry_field_1.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["25CA2299B8CB609A"]
+			description: ["{everlit.quest.pantry_field_2.text0}"]
+			hide_until_deps_complete: true
+			id: "44E08090F837B706"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2F993D4FA837B580"
+					item: "thermal:corn_seeds"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.pantry_field_2.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["44E08090F837B706"]
+			description: ["{everlit.quest.pantry_field_3.text0}"]
+			hide_until_deps_complete: true
+			id: "722540467A1CA8FE"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7E9164B5FD8B612E"
+					item: "thermal:corn_block"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.pantry_field_3.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.pantry_field_4.text0}"]
+			hide_until_deps_complete: true
+			id: "27EAEE1EF2DD1A2B"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7BC5C280D63AD19E"
+					item: "thermal:bell_pepper_seeds"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.pantry_field_4.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["27EAEE1EF2DD1A2B"]
+			description: ["{everlit.quest.pantry_field_5.text0}"]
+			hide_until_deps_complete: true
+			id: "7E691C9A7B61D910"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "70EC048C9181142A"
+					item: "thermal:bell_pepper"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.pantry_field_5.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7E691C9A7B61D910"]
+			description: ["{everlit.quest.pantry_field_6.text0}"]
+			hide_until_deps_complete: true
+			id: "25834B2D63121363"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7569429051E354B1"
+					item: "thermal:green_bean"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.pantry_field_6.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["25834B2D63121363"]
+			description: ["{everlit.quest.pantry_field_7.text0}"]
+			hide_until_deps_complete: true
+			id: "2A173F7C8BCE5256"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "28AE73DDF2DBAF63"
+					item: "thermal:green_bean_pie"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.pantry_field_7.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.pantry_field_8.text0}"]
+			hide_until_deps_complete: true
+			id: "601293F68C3E9C10"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "05896008E017F4C1"
+					item: "thermal:peanut_seeds"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.pantry_field_8.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["601293F68C3E9C10"]
+			description: ["{everlit.quest.pantry_field_9.text0}"]
+			hide_until_deps_complete: true
+			id: "592FEE37DDE908F2"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4DD4FB71F626E75C"
+					item: "thermal:peanut"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.pantry_field_9.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["592FEE37DDE908F2"]
+			description: ["{everlit.quest.pantry_field_10.text0}"]
+			hide_until_deps_complete: true
+			id: "3C2BC677AEE9DDD5"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "137D526E793F61CF"
+					item: "thermal:peanut_butter"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.pantry_field_10.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C2BC677AEE9DDD5"]
+			description: ["{everlit.quest.pantry_field_11.text0}"]
+			hide_until_deps_complete: true
+			id: "69B170EF15A3263C"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "66E9E53864A22132"
+					item: "thermal:pbj_sandwich"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.pantry_field_11.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.pantry_field.sub0}"]
+	title: "{everlit.chapter.pantry_field.title}"
+}

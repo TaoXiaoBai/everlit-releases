@@ -366,4 +366,15 @@ ServerEvents.recipes(function (event) {
   event.recipes.gtceu.assembler("everlit:relay_eight").itemInputs("everlit:relay_chip", "gtceu:zpm_electric_motor", "gtceu:zpm_machine_hull", "everlit:kindling_builder_t7").inputFluids("gtceu:soldering_alloy 288").itemOutputs("everlit:relay_eight").duration(200).EUt(122880)
   // relay_nine：长明后的灯油网络，光路与供油
   event.recipes.gtceu.assembler("everlit:relay_nine").itemInputs("everlit:relay_eight", "2x everlit:relay_chip", "gtceu:uv_electric_pump", "gtceu:uv_machine_hull", "everlit:kindling_harvest_t7").inputFluids("gtceu:soldering_alloy 576").itemOutputs("everlit:relay_nine").duration(200).EUt(491520)
+  // dock_ceramic：外港投产
+  event.recipes.gtceu.assembler("everlit:dock_ceramic").itemInputs("2x minecraft:purpur_block", "2x gtceu:epoxy_plate", "gtceu:silicon_wafer", "ae2:engineering_processor").inputFluids("gtceu:polyethylene 288").itemOutputs("everlit:dock_ceramic").duration(200).EUt(7680)
+  // dock_pier：外港投产
+  event.recipes.gtceu.assembler("everlit:dock_pier").itemInputs("everlit:dock_ceramic", "ae2:pattern_provider", "mekanismgenerators:fission_reactor_port", "everlit:tech_core_ch5").inputFluids("gtceu:soldering_alloy 288").itemOutputs("everlit:dock_pier").duration(200).EUt(30720)
+  // dock_orbit：外港投产
+  event.recipes.gtceu.assembler("everlit:dock_orbit").itemInputs("everlit:dock_pier", "ae2:quantum_ring", "2x ad_astra:desh_plate", "gtceu:nano_cpu_chip").inputFluids("gtceu:soldering_alloy 432").itemOutputs("everlit:dock_orbit").duration(200).EUt(122880)
+  // dock_star：外港投产
+  event.recipes.gtceu.assembler("everlit:dock_star").itemInputs("everlit:dock_orbit", "mekanismgenerators:fusion_reactor_frame", "mekanism:quantum_entangloporter", "everlit:tech_core_ch6").inputFluids("gtceu:soldering_alloy 576").itemOutputs("everlit:dock_star").duration(200).EUt(491520)
+  // home_runic_altar_emerald：第二章的魔力绿宝石替代做法，同样需要工艺核心与一阶火种。
+  event.remove({ id: "botanicalmachinery:runic_altar" })
+  event.shaped(Item.of("botania:runic_altar", 1), ["SSS", "SPS", "KX "], {"X": "everlit:tech_core_ch1", "K": "#everlit:kindling_t1", "S": "botania:livingrock", "P": "botanicalmachinery:mana_emerald"}).id("everlit:home_runic_altar_emerald")
 })

@@ -1,0 +1,242 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "tidemenu"
+	group: "077C3C352C5F6793"
+	icon: "oceansdelight:cut_tentacles"
+	id: "2D091C7DFA4444A1"
+	order_index: 29
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.tidemenu_0.text0}"]
+			hide_until_deps_complete: true
+			id: "3CC3A4D1426C4842"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "563052ACCD3D4C18"
+					item: "oceansdelight:cut_tentacles"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.tidemenu_0.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3CC3A4D1426C4842"]
+			description: ["{everlit.quest.tidemenu_1.text0}"]
+			hide_until_deps_complete: true
+			id: "3ED1C7EB0147AEDD"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "58D6EC70BFA49309"
+					item: "oceansdelight:tentacle_on_a_stick"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.tidemenu_1.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3ED1C7EB0147AEDD"]
+			description: ["{everlit.quest.tidemenu_2.text0}"]
+			hide_until_deps_complete: true
+			id: "6D8AB168E5E79735"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1B6D7002C17B75F6"
+					item: "oceansdelight:baked_tentacle_on_a_stick"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.tidemenu_2.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6D8AB168E5E79735"]
+			description: ["{everlit.quest.tidemenu_3.text0}"]
+			hide_until_deps_complete: true
+			id: "11B94A03A751F290"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "31E25550F3AB23BA"
+					item: "oceansdelight:squid_rings"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.tidemenu_3.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.tidemenu_4.text0}"]
+			hide_until_deps_complete: true
+			id: "054BECE7CC0B8A9F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1FFCC89E0DAC7A93"
+					item: "oceansdelight:fugu_slice"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.tidemenu_4.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["054BECE7CC0B8A9F"]
+			description: ["{everlit.quest.tidemenu_5.text0}"]
+			hide_until_deps_complete: true
+			id: "1324B4812A230490"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7C41559E60871E9A"
+					item: "oceansdelight:fugu_roll"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.tidemenu_5.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1324B4812A230490"]
+			description: ["{everlit.quest.tidemenu_6.text0}"]
+			hide_until_deps_complete: true
+			id: "45C3E610A1FCFEEB"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6234B49F1DD5DBB3"
+					item: "oceansdelight:guardian_tail"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.tidemenu_6.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["45C3E610A1FCFEEB"]
+			description: ["{everlit.quest.tidemenu_7.text0}"]
+			hide_until_deps_complete: true
+			id: "01186B394FAC98CC"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3D52A0B09427F163"
+					item: "oceansdelight:cooked_guardian_tail"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.tidemenu_7.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.tidemenu_8.text0}"]
+			hide_until_deps_complete: true
+			id: "23911738455AB2D1"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6FDCC18EE06DE962"
+					item: "oceansdelight:elder_guardian_slice"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.tidemenu_8.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["23911738455AB2D1"]
+			description: ["{everlit.quest.tidemenu_9.text0}"]
+			hide_until_deps_complete: true
+			id: "2B1A3988748F8F32"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "760C291C8ED20B04"
+					item: "oceansdelight:elder_guardian_roll"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.tidemenu_9.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["2B1A3988748F8F32"]
+			description: ["{everlit.quest.tidemenu_10.text0}"]
+			hide_until_deps_complete: true
+			id: "23C04B729AB8D00B"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "31FA28965A423F39"
+					item: "oceansdelight:braised_sea_pickle"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.tidemenu_10.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["23C04B729AB8D00B"]
+			description: ["{everlit.quest.tidemenu_11.text0}"]
+			hide_until_deps_complete: true
+			id: "103C1B0016F034B7"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "65BEC9C480371C5E"
+					item: "oceansdelight:guardian_soup"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.tidemenu_11.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.tidemenu.sub0}"]
+	title: "{everlit.chapter.tidemenu.title}"
+}

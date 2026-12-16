@@ -119,6 +119,10 @@ def _known_items(root: Path):
     have_snapshot = snap.exists()
     if have_snapshot:
         known.update(json.loads(snap.read_text(encoding="utf-8")).get("ids", []))
+        # 新工坊只补充公开试装里本批任务实际引用的物品。专服仍逐项检查真实注册结果。
+        extra = root / "design/sheets/workshop_items.json"
+        if extra.is_file():
+            known.update(json.loads(extra.read_text(encoding="utf-8")))
     return known, have_snapshot
 
 

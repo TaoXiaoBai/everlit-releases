@@ -1,0 +1,758 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "tower_harvest"
+	group: "6158DAFE3B9418F5"
+	icon: "minecraft:green_dye"
+	id: "3EA4CC03807ADCF2"
+	order_index: 11
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["7A70F100F18F7CA0"]
+			description: ["{everlit.quest.master_harvest_bread_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:bread"
+			id: "189070EB2FC83E88"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "277BE03A23825553"
+					stage: "everlit_master_harvest_bread_open"
+					title: "{everlit.quest.master_harvest_bread_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "5E11802CCDBD79AD"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_bread_open.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["189070EB2FC83E88"]
+			description: ["{everlit.quest.master_harvest_bread_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:bread"
+			id: "5322188B6BA03D6E"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "452323CE667DA4D9"
+					stage: "everlit_master_harvest_bread_trim"
+					title: "{everlit.quest.master_harvest_bread_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "063D90891C9DF5FA"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_bread_trim.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5322188B6BA03D6E"]
+			description: ["{everlit.quest.master_harvest_bread_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:bread"
+			id: "3A708F33607A1448"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "0294AC90DA6C8600"
+					stage: "everlit_master_harvest_bread_batch"
+					title: "{everlit.quest.master_harvest_bread_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "09693977668BAE18"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_bread_batch.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3A708F33607A1448"]
+			description: ["{everlit.quest.master_harvest_bread_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:bread"
+			id: "58D8DCB3B10152FF"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "7E93E9D8CEB4247D"
+					stage: "everlit_master_harvest_bread_save"
+					title: "{everlit.quest.master_harvest_bread_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "647306FC558D5A0E"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_bread_save.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7A70F100F18F7CA0"]
+			description: ["{everlit.quest.master_harvest_baked_potato_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:baked_potato"
+			id: "7F31BB6E0379C4E0"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "0896BCB3E1A75540"
+					stage: "everlit_master_harvest_baked_potato_open"
+					title: "{everlit.quest.master_harvest_baked_potato_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "211006F90569214D"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_baked_potato_open.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7F31BB6E0379C4E0"]
+			description: ["{everlit.quest.master_harvest_baked_potato_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:baked_potato"
+			id: "12D291EBA121828B"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "202F6BB315B890F1"
+					stage: "everlit_master_harvest_baked_potato_trim"
+					title: "{everlit.quest.master_harvest_baked_potato_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "14F24704F31D13FE"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_baked_potato_trim.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["12D291EBA121828B"]
+			description: ["{everlit.quest.master_harvest_baked_potato_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:baked_potato"
+			id: "18F023932466E46B"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "7EB50082A78D4758"
+					stage: "everlit_master_harvest_baked_potato_batch"
+					title: "{everlit.quest.master_harvest_baked_potato_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "3D3F08235A20AD8F"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_baked_potato_batch.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["18F023932466E46B"]
+			description: ["{everlit.quest.master_harvest_baked_potato_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:baked_potato"
+			id: "3A998FE8CB04F6AF"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "6C54F54B1E08C1F0"
+					stage: "everlit_master_harvest_baked_potato_save"
+					title: "{everlit.quest.master_harvest_baked_potato_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "250C5D21F1DBDA70"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_baked_potato_save.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7A70F100F18F7CA0"]
+			description: ["{everlit.quest.master_harvest_cooked_cod_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:cooked_cod"
+			id: "49B8113CCCA76406"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "3354CC4878FEFA2A"
+					stage: "everlit_master_harvest_cooked_cod_open"
+					title: "{everlit.quest.master_harvest_cooked_cod_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "604948DE08537751"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_cooked_cod_open.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["49B8113CCCA76406"]
+			description: ["{everlit.quest.master_harvest_cooked_cod_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:cooked_cod"
+			id: "526D724304C3296E"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "05A95D5363DE2F04"
+					stage: "everlit_master_harvest_cooked_cod_trim"
+					title: "{everlit.quest.master_harvest_cooked_cod_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "082173F1673E3D28"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_cooked_cod_trim.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["526D724304C3296E"]
+			description: ["{everlit.quest.master_harvest_cooked_cod_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:cooked_cod"
+			id: "7AA39A57425E259B"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "2F46CFB303E94375"
+					stage: "everlit_master_harvest_cooked_cod_batch"
+					title: "{everlit.quest.master_harvest_cooked_cod_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "76EA9B3571F33C45"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_cooked_cod_batch.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7AA39A57425E259B"]
+			description: ["{everlit.quest.master_harvest_cooked_cod_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:cooked_cod"
+			id: "1D49C5E039736765"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "3BFB1661CD732398"
+					stage: "everlit_master_harvest_cooked_cod_save"
+					title: "{everlit.quest.master_harvest_cooked_cod_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "2ECC4C4F801F23EA"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_cooked_cod_save.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7A70F100F18F7CA0"]
+			description: ["{everlit.quest.master_harvest_cooked_salmon_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:cooked_salmon"
+			id: "11579946C87AFE4E"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "4D9811B28AB8F586"
+					stage: "everlit_master_harvest_cooked_salmon_open"
+					title: "{everlit.quest.master_harvest_cooked_salmon_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "480B741266E15C65"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_cooked_salmon_open.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["11579946C87AFE4E"]
+			description: ["{everlit.quest.master_harvest_cooked_salmon_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:cooked_salmon"
+			id: "7C933C379B819C3C"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "4819BE04B64ABFAA"
+					stage: "everlit_master_harvest_cooked_salmon_trim"
+					title: "{everlit.quest.master_harvest_cooked_salmon_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "7C7A9DB213626B2F"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_cooked_salmon_trim.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7C933C379B819C3C"]
+			description: ["{everlit.quest.master_harvest_cooked_salmon_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:cooked_salmon"
+			id: "3AD4A614191784B3"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "6FA377556B1590B0"
+					stage: "everlit_master_harvest_cooked_salmon_batch"
+					title: "{everlit.quest.master_harvest_cooked_salmon_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "5E5470C90363EAB8"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_cooked_salmon_batch.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3AD4A614191784B3"]
+			description: ["{everlit.quest.master_harvest_cooked_salmon_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:cooked_salmon"
+			id: "1D2C505D512F6CB6"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "6596277ECA43DA3E"
+					stage: "everlit_master_harvest_cooked_salmon_save"
+					title: "{everlit.quest.master_harvest_cooked_salmon_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "54CB534FBA5539A1"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_cooked_salmon_save.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7A70F100F18F7CA0"]
+			description: ["{everlit.quest.master_harvest_cooked_beef_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:cooked_beef"
+			id: "7856DE162D4726F8"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "0722985A5750F9F0"
+					stage: "everlit_master_harvest_cooked_beef_open"
+					title: "{everlit.quest.master_harvest_cooked_beef_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "0C1CF08D05BD6BDC"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_cooked_beef_open.title}"
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["7856DE162D4726F8"]
+			description: ["{everlit.quest.master_harvest_cooked_beef_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:cooked_beef"
+			id: "6A12D9F0EB7F0AF7"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "1A0A3E1635589B44"
+					stage: "everlit_master_harvest_cooked_beef_trim"
+					title: "{everlit.quest.master_harvest_cooked_beef_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "3173EAABB6BE7A26"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_cooked_beef_trim.title}"
+			x: 2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["6A12D9F0EB7F0AF7"]
+			description: ["{everlit.quest.master_harvest_cooked_beef_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:cooked_beef"
+			id: "7FA374C4DC61F9C4"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "71C846CB6557C4FD"
+					stage: "everlit_master_harvest_cooked_beef_batch"
+					title: "{everlit.quest.master_harvest_cooked_beef_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "5E6C31C66B896871"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_cooked_beef_batch.title}"
+			x: 4.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["7FA374C4DC61F9C4"]
+			description: ["{everlit.quest.master_harvest_cooked_beef_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:cooked_beef"
+			id: "646D45A72AC5E260"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "1F2FE4EF69074A38"
+					stage: "everlit_master_harvest_cooked_beef_save"
+					title: "{everlit.quest.master_harvest_cooked_beef_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "29B2C117C11CF5DF"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_cooked_beef_save.title}"
+			x: 6.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["7A70F100F18F7CA0"]
+			description: ["{everlit.quest.master_harvest_pumpkin_pie_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:pumpkin_pie"
+			id: "131FAD562B734BE1"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "086E9E9063B3010C"
+					stage: "everlit_master_harvest_pumpkin_pie_open"
+					title: "{everlit.quest.master_harvest_pumpkin_pie_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "3BCFA641DA426858"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_pumpkin_pie_open.title}"
+			x: 0.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["131FAD562B734BE1"]
+			description: ["{everlit.quest.master_harvest_pumpkin_pie_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:pumpkin_pie"
+			id: "57332DAC2F91570E"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "74C7C7C651963568"
+					stage: "everlit_master_harvest_pumpkin_pie_trim"
+					title: "{everlit.quest.master_harvest_pumpkin_pie_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "6F0EF257A0AC4C64"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_pumpkin_pie_trim.title}"
+			x: 2.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["57332DAC2F91570E"]
+			description: ["{everlit.quest.master_harvest_pumpkin_pie_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:pumpkin_pie"
+			id: "14E167506F60918F"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "0003719AE7EDE80F"
+					stage: "everlit_master_harvest_pumpkin_pie_batch"
+					title: "{everlit.quest.master_harvest_pumpkin_pie_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "5582E33F5A995895"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_pumpkin_pie_batch.title}"
+			x: 4.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["14E167506F60918F"]
+			description: ["{everlit.quest.master_harvest_pumpkin_pie_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:pumpkin_pie"
+			id: "59A9687D114A4598"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "7BC6BA949B48ABF9"
+					stage: "everlit_master_harvest_pumpkin_pie_save"
+					title: "{everlit.quest.master_harvest_pumpkin_pie_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "249D45EEA08805F7"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_harvest_pumpkin_pie_save.title}"
+			x: 6.0d
+			y: 10.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.tower_harvest.sub0}"]
+	title: "{everlit.chapter.tower_harvest.title}"
+}

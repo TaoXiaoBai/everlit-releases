@@ -732,6 +732,52 @@ BlockEvents.broken('everlit:beacon_core', function (event) {
   everlitBeaconUnregister(event.server, String(event.level.dimension), block.x, block.y, block.z)
 })
 
+// A dye selects a guild. Only completed whole batches are charged.
+// Validate the clicked tower, never a neighbouring beacon or a stored claim.
+function everlitTowerWork(event) {
+  var seal = event.item
+  var id = String(seal.id)
+  var p = event.player
+  var off = p.getOffhandItem()
+  var plan = null
+  var known = false
+  var rows = global.everlitTowerWork
+  for (var r = 0; r < rows.length; r++) {
+    if (rows[r].stamp != id) continue
+    known = true
+    if (rows[r].input == String(off.id)) {
+      plan = rows[r]
+      break
+    }
+  }
+  if (!known) return false
+  function tell(key, value) {
+    var k = 'everlit.work.' + key
+    p.tell(value == null ? Text.translate(k) : Text.translate(k, String(value)))
+    return true
+  }
+  if (!plan || off.nbt != null || seal.nbt != null || off.isEmpty()) return tell('input')
+  function learned(s) { return p.stages.has(plan.stage + s) }
+  if (!p.stages.has('everlit_lit_ch1') || !learned('open')) return tell('locked')
+  var b = event.block
+  var list = everlitBeaconLoad(event.server)
+  var i = everlitBeaconFind(list, String(event.level.dimension), b.x, b.y, b.z)
+  if (i < 0 || !list[i].lit || list[i].level < plan.level) return tell('tower', plan.level)
+  var cost = plan.cost - (learned('trim') ? 1 : 0)
+  var cap = learned('batch') ? Math.min(4, seal.getCount()) : 1
+  var n = Math.min(cap, Math.floor(off.getCount() / cost))
+  if (n < 1) return tell('short', cost)
+  if (!everlitBeaconCheck(event.level, b.x, b.y, b.z, list[i].level).ok) return tell('tower', plan.level)
+  // Unstackable products must be handed out separately.
+  var outputs = []
+  for (var j = 0; j < n; j++) outputs.push(Item.of(plan.output, plan.amount))
+  if (learned('save')) outputs.push(Item.of(plan.bonus, n))
+  for (var a = 0; a < outputs.length; a++) if (outputs[a].isEmpty()) return tell('input')
+  off.shrink(n * cost)
+  for (var k = 0; k < outputs.length; k++) p.give(outputs[k])
+  return tell('ok', n)
+}
+
 BlockEvents.rightClicked('everlit:beacon_core', function (event) {
   if (String(event.hand) != 'MAIN_HAND') {
     return
@@ -741,6 +787,10 @@ BlockEvents.rightClicked('everlit:beacon_core', function (event) {
   if (player.isSpectator()) return
   if (player.isShiftKeyDown() && (String(event.item.id) == 'minecraft:ender_eye' || String(event.item.id) == 'minecraft:chain')) {
     everlitGridUse(event)
+    event.cancel()
+    return
+  }
+  if (player.isShiftKeyDown() && everlitTowerWork(event)) {
     event.cancel()
     return
   }

@@ -1,0 +1,161 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "journal_2"
+	group: "077C3C352C5F6793"
+	icon: "minecraft:writable_book"
+	id: "59B64A681BF77DF6"
+	order_index: 22
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.leaf_7.text0}"]
+			hide_until_deps_complete: true
+			id: "18DC38F41710E752"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "682A8C81A66624FD"
+					item: "everlit:leaf_7"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.leaf_7.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.leaf_8.text0}"]
+			hide_until_deps_complete: true
+			id: "18E13AA362BC0240"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "49E16960C01B205E"
+					item: "everlit:leaf_8"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.leaf_8.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.leaf_9.text0}"]
+			hide_until_deps_complete: true
+			id: "0AD540ADC3896A32"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4732D674FDBEB957"
+					item: "everlit:leaf_9"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.leaf_9.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.leaf_10.text0}"]
+			hide_until_deps_complete: true
+			id: "510A0551729314B8"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0248904454DC9BF6"
+					item: "everlit:leaf_10"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.leaf_10.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.leaf_11.text0}"]
+			hide_until_deps_complete: true
+			id: "1EEBF34C4553D69A"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5E53C05088CBEB8B"
+					item: "everlit:leaf_11"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.leaf_11.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.leaf_12.text0}"]
+			hide_until_deps_complete: true
+			id: "0AE0F86DCAC48E81"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6128B1F2E7A38BE3"
+					item: "everlit:leaf_12"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.leaf_12.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"18DC38F41710E752"
+				"18E13AA362BC0240"
+				"0AD540ADC3896A32"
+				"510A0551729314B8"
+				"1EEBF34C4553D69A"
+				"0AE0F86DCAC48E81"
+			]
+			description: ["{everlit.quest.journal_end_0.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:book"
+			id: "37CD3F6DAA832AA9"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "02ED0A714210DC7C"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2A20AFE97A1E16C4"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.journal_end_0.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.journal_2.sub0}"]
+	title: "{everlit.chapter.journal_2.title}"
+}

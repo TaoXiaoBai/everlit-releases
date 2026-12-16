@@ -525,6 +525,38 @@ def draw_relay(row):
 def draw(row):
     item_id = row["id"]
     tier = max(1, min(5, number_at_end(item_id)))
+    if item_id.startswith("dock_"):
+        c = Canvas()
+        base = rgb(row["color"])
+        edge, metal, light = TIER_METAL[4]
+        if item_id == "dock_orbit":
+            for y in range(1, 15):
+                for x in range(1, 15):
+                    r = (x - 7.5)**2 + (y - 7.5)**2
+                    if 14 < r < 47:
+                        c.set(x, y, base if 20 < r < 37 else metal)
+            for x, y in ((2, 7), (7, 2), (12, 7), (7, 12)):
+                c.rect(x, y, x + 1, y + 1, light)
+        elif item_id == "dock_ceramic":
+            for y in (8, 5, 2):
+                c.rect(2, y, 12, y + 4, edge)
+                c.rect(3, y, 13, y + 2, base)
+                c.rect(4, y, 12, y, light)
+        else:
+            c.rect(1, 4, 14, 13, edge)
+            c.rect(2, 3, 13, 10, metal)
+            c.rect(3, 4, 12, 9, INK)
+            if item_id == "dock_star":
+                c.rect(7, 1, 8, 10, base)
+                c.rect(4, 6, 11, 7, base)
+                c.rect(7, 6, 8, 7, light)
+            else:
+                for x in (4, 7, 10):
+                    c.rect(x, 5, x + 1, 8, base)
+            for x in (3, 6, 9):
+                c.rect(x, 12, x + 1, 12, base)
+        c.outline(INK)
+        return c
     if item_id.startswith("leaf_"):
         c = Canvas()
         c.rect(3, 2, 12, 13, (238, 214, 162))

@@ -1,0 +1,166 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "mobile_works"
+	group: "077C3C352C5F6793"
+	icon: "ae2:wireless_access_point"
+	id: "33172FC67F592D42"
+	order_index: 26
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.mobile_works_0.text0}"]
+			hide_until_deps_complete: true
+			id: "271A86306D808841"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "293304D5A0F511AD"
+					item: "ae2:wireless_access_point"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.mobile_works_0.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["271A86306D808841"]
+			description: ["{everlit.quest.mobile_works_1.text0}"]
+			hide_until_deps_complete: true
+			id: "0F719C2213625B1C"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1025079B3312E925"
+					item: "ae2wtlib:wireless_pattern_access_terminal"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.mobile_works_1.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F719C2213625B1C"]
+			description: ["{everlit.quest.mobile_works_2.text0}"]
+			hide_until_deps_complete: true
+			id: "3FF57D1FD30CD1D3"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "447E00A1A8293BE5"
+					item: "ae2wtlib:wireless_pattern_encoding_terminal"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.mobile_works_2.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3FF57D1FD30CD1D3"]
+			description: ["{everlit.quest.mobile_works_3.text0}"]
+			hide_until_deps_complete: true
+			id: "346B5C5924375271"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "69A11185F6627DD3"
+					item: "ae2wtlib:quantum_bridge_card"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.mobile_works_3.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.mobile_works_4.text0}"]
+			hide_until_deps_complete: true
+			id: "406AAF98CB01782A"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "020D135A4DB0A237"
+					item: "ae2:crafting_unit"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.mobile_works_4.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["406AAF98CB01782A"]
+			description: ["{everlit.quest.mobile_works_5.text0}"]
+			hide_until_deps_complete: true
+			id: "7F3AB538BCA0F893"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "711AB1D97DB467E1"
+					item: "ae2:crafting_accelerator"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.mobile_works_5.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7F3AB538BCA0F893"]
+			description: ["{everlit.quest.mobile_works_6.text0}"]
+			hide_until_deps_complete: true
+			id: "3908BE8C91AA1EC0"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "423F831445F564A8"
+					item: "ae2:crafting_monitor"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.mobile_works_6.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3908BE8C91AA1EC0"]
+			description: ["{everlit.quest.mobile_works_7.text0}"]
+			hide_until_deps_complete: true
+			id: "7B8B0950E7D92FEB"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "42F1DE37E8DDDF6F"
+					item: "ae2wtlib:magnet_card"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.mobile_works_7.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.mobile_works.sub0}"]
+	title: "{everlit.chapter.mobile_works.title}"
+}

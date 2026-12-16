@@ -1,0 +1,758 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "tower_builder"
+	group: "6158DAFE3B9418F5"
+	icon: "minecraft:brown_dye"
+	id: "4CFB07D848ED9F89"
+	order_index: 12
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0A0D4340DB01E173"]
+			description: ["{everlit.quest.master_builder_stone_bricks_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:stone_bricks"
+			id: "25CFE3A11DCAF782"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "17F89B4B2A26BF3F"
+					stage: "everlit_master_builder_stone_bricks_open"
+					title: "{everlit.quest.master_builder_stone_bricks_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "3EADF4C916E6680B"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_stone_bricks_open.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["25CFE3A11DCAF782"]
+			description: ["{everlit.quest.master_builder_stone_bricks_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:stone_bricks"
+			id: "11B77BFAF0BF15D9"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "4E281FFF0F23E63A"
+					stage: "everlit_master_builder_stone_bricks_trim"
+					title: "{everlit.quest.master_builder_stone_bricks_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "3F4EE4593B323BB8"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_stone_bricks_trim.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["11B77BFAF0BF15D9"]
+			description: ["{everlit.quest.master_builder_stone_bricks_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:stone_bricks"
+			id: "46FF4EA5C28A2D0D"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "7D527447DAA4C2B8"
+					stage: "everlit_master_builder_stone_bricks_batch"
+					title: "{everlit.quest.master_builder_stone_bricks_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "401216378469E292"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_stone_bricks_batch.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["46FF4EA5C28A2D0D"]
+			description: ["{everlit.quest.master_builder_stone_bricks_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:stone_bricks"
+			id: "6401D2E7EEB73CA2"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "54025B2683DC5878"
+					stage: "everlit_master_builder_stone_bricks_save"
+					title: "{everlit.quest.master_builder_stone_bricks_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "299618A8B5A5989E"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_stone_bricks_save.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0A0D4340DB01E173"]
+			description: ["{everlit.quest.master_builder_smooth_sandstone_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:smooth_sandstone"
+			id: "45DC057707A3B249"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "64D75F8CE0B36B0F"
+					stage: "everlit_master_builder_smooth_sandstone_open"
+					title: "{everlit.quest.master_builder_smooth_sandstone_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "0E234ECDEA7CA6D4"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_smooth_sandstone_open.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["45DC057707A3B249"]
+			description: ["{everlit.quest.master_builder_smooth_sandstone_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:smooth_sandstone"
+			id: "2C7E8E5C96CB0395"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "7F5D7A384A51CE20"
+					stage: "everlit_master_builder_smooth_sandstone_trim"
+					title: "{everlit.quest.master_builder_smooth_sandstone_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "0E9EBB1566F9918E"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_smooth_sandstone_trim.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2C7E8E5C96CB0395"]
+			description: ["{everlit.quest.master_builder_smooth_sandstone_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:smooth_sandstone"
+			id: "411B1E4C36D8E3DD"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "4489AE64B07D1CB8"
+					stage: "everlit_master_builder_smooth_sandstone_batch"
+					title: "{everlit.quest.master_builder_smooth_sandstone_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "6934D1ED7717B469"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_smooth_sandstone_batch.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["411B1E4C36D8E3DD"]
+			description: ["{everlit.quest.master_builder_smooth_sandstone_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:smooth_sandstone"
+			id: "27E74067058F3287"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "22B8E811D0F58CCF"
+					stage: "everlit_master_builder_smooth_sandstone_save"
+					title: "{everlit.quest.master_builder_smooth_sandstone_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "2C48113314B2C331"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_smooth_sandstone_save.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0A0D4340DB01E173"]
+			description: ["{everlit.quest.master_builder_polished_deepslate_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:polished_deepslate"
+			id: "4DD5720E383CE148"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "3B571696E254780D"
+					stage: "everlit_master_builder_polished_deepslate_open"
+					title: "{everlit.quest.master_builder_polished_deepslate_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "2CE684FB58B1945B"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_polished_deepslate_open.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4DD5720E383CE148"]
+			description: ["{everlit.quest.master_builder_polished_deepslate_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:polished_deepslate"
+			id: "13BD908A083BAF3F"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "7A1EBF8161CD65C5"
+					stage: "everlit_master_builder_polished_deepslate_trim"
+					title: "{everlit.quest.master_builder_polished_deepslate_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "22CB5AE61DF821A5"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_polished_deepslate_trim.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["13BD908A083BAF3F"]
+			description: ["{everlit.quest.master_builder_polished_deepslate_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:polished_deepslate"
+			id: "3351C03EF2DA0EB9"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "0720D2ACF0ECD393"
+					stage: "everlit_master_builder_polished_deepslate_batch"
+					title: "{everlit.quest.master_builder_polished_deepslate_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "4166ADBC0F5EB1BB"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_polished_deepslate_batch.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3351C03EF2DA0EB9"]
+			description: ["{everlit.quest.master_builder_polished_deepslate_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:polished_deepslate"
+			id: "63555EB800F6429F"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "52570AE1CB23180B"
+					stage: "everlit_master_builder_polished_deepslate_save"
+					title: "{everlit.quest.master_builder_polished_deepslate_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "2746311F84EC75C0"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_polished_deepslate_save.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0A0D4340DB01E173"]
+			description: ["{everlit.quest.master_builder_polished_granite_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:polished_granite"
+			id: "23696C463FD501FF"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "05FB242F3ECDD0C8"
+					stage: "everlit_master_builder_polished_granite_open"
+					title: "{everlit.quest.master_builder_polished_granite_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "060EBE3B14837F91"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_polished_granite_open.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["23696C463FD501FF"]
+			description: ["{everlit.quest.master_builder_polished_granite_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:polished_granite"
+			id: "0DE0A6B83031AC51"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "4F99A9588677FF8A"
+					stage: "everlit_master_builder_polished_granite_trim"
+					title: "{everlit.quest.master_builder_polished_granite_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "4D7B1FD38A58B216"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_polished_granite_trim.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["0DE0A6B83031AC51"]
+			description: ["{everlit.quest.master_builder_polished_granite_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:polished_granite"
+			id: "5288F1B90B9CA748"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "3F1E5F4AC640D8C8"
+					stage: "everlit_master_builder_polished_granite_batch"
+					title: "{everlit.quest.master_builder_polished_granite_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "6573288745A9B63A"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_polished_granite_batch.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5288F1B90B9CA748"]
+			description: ["{everlit.quest.master_builder_polished_granite_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:polished_granite"
+			id: "76F220396BFC2654"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "3D9C9316CF0AA3BD"
+					stage: "everlit_master_builder_polished_granite_save"
+					title: "{everlit.quest.master_builder_polished_granite_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "5BED85B0037B831A"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_polished_granite_save.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["0A0D4340DB01E173"]
+			description: ["{everlit.quest.master_builder_polished_andesite_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:polished_andesite"
+			id: "73DBE1FB03D13826"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "219452B80F257DFE"
+					stage: "everlit_master_builder_polished_andesite_open"
+					title: "{everlit.quest.master_builder_polished_andesite_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "118AD5DDFC1EACC5"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_polished_andesite_open.title}"
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["73DBE1FB03D13826"]
+			description: ["{everlit.quest.master_builder_polished_andesite_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:polished_andesite"
+			id: "0858019C18C6299B"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "45F2BE040F30217B"
+					stage: "everlit_master_builder_polished_andesite_trim"
+					title: "{everlit.quest.master_builder_polished_andesite_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "788BA3F7826BB66B"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_polished_andesite_trim.title}"
+			x: 2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["0858019C18C6299B"]
+			description: ["{everlit.quest.master_builder_polished_andesite_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:polished_andesite"
+			id: "77AA7CCCAF869999"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "75D49F9B2FE595A5"
+					stage: "everlit_master_builder_polished_andesite_batch"
+					title: "{everlit.quest.master_builder_polished_andesite_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "363225413249EDD8"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_polished_andesite_batch.title}"
+			x: 4.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["77AA7CCCAF869999"]
+			description: ["{everlit.quest.master_builder_polished_andesite_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:polished_andesite"
+			id: "74CD252A4B6A145A"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "0327B5ED9BBA8C55"
+					stage: "everlit_master_builder_polished_andesite_save"
+					title: "{everlit.quest.master_builder_polished_andesite_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "332A2D5917C15B70"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_polished_andesite_save.title}"
+			x: 6.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["0A0D4340DB01E173"]
+			description: ["{everlit.quest.master_builder_polished_diorite_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:polished_diorite"
+			id: "57430A0AB5DC2127"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "10ED8015B2741594"
+					stage: "everlit_master_builder_polished_diorite_open"
+					title: "{everlit.quest.master_builder_polished_diorite_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "58EFB302DE50414D"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_polished_diorite_open.title}"
+			x: 0.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["57430A0AB5DC2127"]
+			description: ["{everlit.quest.master_builder_polished_diorite_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:polished_diorite"
+			id: "7400716B8787308D"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "3F9313EF28E8C0A0"
+					stage: "everlit_master_builder_polished_diorite_trim"
+					title: "{everlit.quest.master_builder_polished_diorite_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "2D6301E515CC27FC"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_polished_diorite_trim.title}"
+			x: 2.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["7400716B8787308D"]
+			description: ["{everlit.quest.master_builder_polished_diorite_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:polished_diorite"
+			id: "464951CEED660DD6"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "3DAE4175C573C4CA"
+					stage: "everlit_master_builder_polished_diorite_batch"
+					title: "{everlit.quest.master_builder_polished_diorite_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "47124475873E283E"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_polished_diorite_batch.title}"
+			x: 4.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["464951CEED660DD6"]
+			description: ["{everlit.quest.master_builder_polished_diorite_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:polished_diorite"
+			id: "3AC1FA32983EFD0D"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "6584DB71E63E6D4C"
+					stage: "everlit_master_builder_polished_diorite_save"
+					title: "{everlit.quest.master_builder_polished_diorite_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "373CF2CF7C8B4AB1"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_builder_polished_diorite_save.title}"
+			x: 6.0d
+			y: 10.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.tower_builder.sub0}"]
+	title: "{everlit.chapter.tower_builder.title}"
+}

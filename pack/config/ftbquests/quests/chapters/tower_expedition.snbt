@@ -1,0 +1,758 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "tower_expedition"
+	group: "6158DAFE3B9418F5"
+	icon: "minecraft:light_blue_dye"
+	id: "15962D03DD8BC56E"
+	order_index: 10
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["2EFA670F09BB8F1D"]
+			description: ["{everlit.quest.master_expedition_torch_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:torch"
+			id: "7683197A2B321C20"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "547C86372768C1CC"
+					stage: "everlit_master_expedition_torch_open"
+					title: "{everlit.quest.master_expedition_torch_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "522B080C76CAB7F9"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_torch_open.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7683197A2B321C20"]
+			description: ["{everlit.quest.master_expedition_torch_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:torch"
+			id: "2240F2F924B04B4D"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "77C8A140458DB65B"
+					stage: "everlit_master_expedition_torch_trim"
+					title: "{everlit.quest.master_expedition_torch_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "1CDF0BB75C1A13B8"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_torch_trim.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2240F2F924B04B4D"]
+			description: ["{everlit.quest.master_expedition_torch_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:torch"
+			id: "275FEB5C2EB2A33E"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "0F1B95DCAA01E45B"
+					stage: "everlit_master_expedition_torch_batch"
+					title: "{everlit.quest.master_expedition_torch_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "3B80DFABAF00BE98"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_torch_batch.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["275FEB5C2EB2A33E"]
+			description: ["{everlit.quest.master_expedition_torch_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:torch"
+			id: "77064304752CBF61"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "3CA4ABC800E21D67"
+					stage: "everlit_master_expedition_torch_save"
+					title: "{everlit.quest.master_expedition_torch_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "3002B3C6688B1577"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_torch_save.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2EFA670F09BB8F1D"]
+			description: ["{everlit.quest.master_expedition_arrow_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:arrow"
+			id: "7E65330051B368F2"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "03E98CB3B7E14627"
+					stage: "everlit_master_expedition_arrow_open"
+					title: "{everlit.quest.master_expedition_arrow_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "43E7FACCF5578AB7"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_arrow_open.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7E65330051B368F2"]
+			description: ["{everlit.quest.master_expedition_arrow_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:arrow"
+			id: "56092B81B03E14B5"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "6F9FD4B6E895ABD6"
+					stage: "everlit_master_expedition_arrow_trim"
+					title: "{everlit.quest.master_expedition_arrow_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "7AAB64E9FDE5F850"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_arrow_trim.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["56092B81B03E14B5"]
+			description: ["{everlit.quest.master_expedition_arrow_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:arrow"
+			id: "1AD15DE107059DD1"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "73AD474D0CB6091C"
+					stage: "everlit_master_expedition_arrow_batch"
+					title: "{everlit.quest.master_expedition_arrow_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "528FC401152CFDB0"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_arrow_batch.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1AD15DE107059DD1"]
+			description: ["{everlit.quest.master_expedition_arrow_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:arrow"
+			id: "173EB4E2A058EE69"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "5873EF8FB9D733BD"
+					stage: "everlit_master_expedition_arrow_save"
+					title: "{everlit.quest.master_expedition_arrow_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "7BA5D01C01F355B4"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_arrow_save.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2EFA670F09BB8F1D"]
+			description: ["{everlit.quest.master_expedition_oak_boat_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:oak_boat"
+			id: "3C2B0BF72342F3B1"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "0BCE3792ADC9984A"
+					stage: "everlit_master_expedition_oak_boat_open"
+					title: "{everlit.quest.master_expedition_oak_boat_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "3A13ECF6E6291BA1"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_oak_boat_open.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C2B0BF72342F3B1"]
+			description: ["{everlit.quest.master_expedition_oak_boat_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:oak_boat"
+			id: "79A4664178DD311D"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "6C28C2F09BA0B619"
+					stage: "everlit_master_expedition_oak_boat_trim"
+					title: "{everlit.quest.master_expedition_oak_boat_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "6C2EF7367AF55EA1"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_oak_boat_trim.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["79A4664178DD311D"]
+			description: ["{everlit.quest.master_expedition_oak_boat_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:oak_boat"
+			id: "64B7FC0F9A7FF505"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "24B02299C7BB2FF6"
+					stage: "everlit_master_expedition_oak_boat_batch"
+					title: "{everlit.quest.master_expedition_oak_boat_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "4464ECE47E3E4B99"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_oak_boat_batch.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["64B7FC0F9A7FF505"]
+			description: ["{everlit.quest.master_expedition_oak_boat_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:oak_boat"
+			id: "7BCE714C74DAE6CA"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "0D6EDF6FBDE599A2"
+					stage: "everlit_master_expedition_oak_boat_save"
+					title: "{everlit.quest.master_expedition_oak_boat_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "719D59FC45D311B7"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_oak_boat_save.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["2EFA670F09BB8F1D"]
+			description: ["{everlit.quest.master_expedition_white_bed_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:white_bed"
+			id: "13353997150507E1"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "3EF194F2CC21FA26"
+					stage: "everlit_master_expedition_white_bed_open"
+					title: "{everlit.quest.master_expedition_white_bed_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "5F56516EA5E74225"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_white_bed_open.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["13353997150507E1"]
+			description: ["{everlit.quest.master_expedition_white_bed_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:white_bed"
+			id: "36D315BD4FB34ABD"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "677BE4237C39E116"
+					stage: "everlit_master_expedition_white_bed_trim"
+					title: "{everlit.quest.master_expedition_white_bed_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "597F8CED4BB550D1"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_white_bed_trim.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["36D315BD4FB34ABD"]
+			description: ["{everlit.quest.master_expedition_white_bed_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:white_bed"
+			id: "466C729B6FEF3021"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "127BA4739C7FC61F"
+					stage: "everlit_master_expedition_white_bed_batch"
+					title: "{everlit.quest.master_expedition_white_bed_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "595C16033BAB56D5"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_white_bed_batch.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["466C729B6FEF3021"]
+			description: ["{everlit.quest.master_expedition_white_bed_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:white_bed"
+			id: "6943D2E93F4AAAE6"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "2B6F601D1BA724EB"
+					stage: "everlit_master_expedition_white_bed_save"
+					title: "{everlit.quest.master_expedition_white_bed_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "0543A5B0B756A624"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_white_bed_save.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["2EFA670F09BB8F1D"]
+			description: ["{everlit.quest.master_expedition_leather_helmet_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:leather_helmet"
+			id: "26CAED127A255E04"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "320D2391221BFA97"
+					stage: "everlit_master_expedition_leather_helmet_open"
+					title: "{everlit.quest.master_expedition_leather_helmet_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "6FBFB4459F28D1CF"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_leather_helmet_open.title}"
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["26CAED127A255E04"]
+			description: ["{everlit.quest.master_expedition_leather_helmet_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:leather_helmet"
+			id: "2AF2D78073570D04"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "40E5285911843384"
+					stage: "everlit_master_expedition_leather_helmet_trim"
+					title: "{everlit.quest.master_expedition_leather_helmet_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "18BC03484D225713"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_leather_helmet_trim.title}"
+			x: 2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["2AF2D78073570D04"]
+			description: ["{everlit.quest.master_expedition_leather_helmet_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:leather_helmet"
+			id: "308CA66422CA4C2B"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "02CB2B08CF31933C"
+					stage: "everlit_master_expedition_leather_helmet_batch"
+					title: "{everlit.quest.master_expedition_leather_helmet_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "5969E390B08003E8"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_leather_helmet_batch.title}"
+			x: 4.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["308CA66422CA4C2B"]
+			description: ["{everlit.quest.master_expedition_leather_helmet_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:leather_helmet"
+			id: "464CE8917803D7AB"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "3373BEB212C779B0"
+					stage: "everlit_master_expedition_leather_helmet_save"
+					title: "{everlit.quest.master_expedition_leather_helmet_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "146E58229DB0E33E"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_leather_helmet_save.title}"
+			x: 6.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["2EFA670F09BB8F1D"]
+			description: ["{everlit.quest.master_expedition_fishing_rod_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:fishing_rod"
+			id: "0D8954AABF724E1F"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "1991929CBFB7F06E"
+					stage: "everlit_master_expedition_fishing_rod_open"
+					title: "{everlit.quest.master_expedition_fishing_rod_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "573D00D472CC50EA"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_fishing_rod_open.title}"
+			x: 0.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["0D8954AABF724E1F"]
+			description: ["{everlit.quest.master_expedition_fishing_rod_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:fishing_rod"
+			id: "68C54AC6840E8341"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "5A012687CDCE715B"
+					stage: "everlit_master_expedition_fishing_rod_trim"
+					title: "{everlit.quest.master_expedition_fishing_rod_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "3BAB2D9D5AAA53C8"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_fishing_rod_trim.title}"
+			x: 2.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["68C54AC6840E8341"]
+			description: ["{everlit.quest.master_expedition_fishing_rod_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:fishing_rod"
+			id: "2A06A944C044F28B"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "07458B7BEDDD294B"
+					stage: "everlit_master_expedition_fishing_rod_batch"
+					title: "{everlit.quest.master_expedition_fishing_rod_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "58499B6C3BF75260"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_fishing_rod_batch.title}"
+			x: 4.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["2A06A944C044F28B"]
+			description: ["{everlit.quest.master_expedition_fishing_rod_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:fishing_rod"
+			id: "20A1C545ECB94104"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "47B530D05BD5432C"
+					stage: "everlit_master_expedition_fishing_rod_save"
+					title: "{everlit.quest.master_expedition_fishing_rod_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "5DEA6F577BD8BE3A"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_expedition_fishing_rod_save.title}"
+			x: 6.0d
+			y: 10.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.tower_expedition.sub0}"]
+	title: "{everlit.chapter.tower_expedition.title}"
+}

@@ -23,6 +23,7 @@
 				"{everlit.quest.ch6_start.text9}"
 				""
 				"{everlit.quest.ch6_start.text11}"
+				"{everlit.quest.ch6_start.text12}"
 			]
 			icon: "ad_astra:tier_1_rocket"
 			id: "56E8A87199AC149A"
@@ -699,6 +700,7 @@
 				"{everlit.quest.ch6_tech_core.text0}"
 				""
 				"{everlit.quest.ch6_tech_core.text2}"
+				"{everlit.quest.ch6_tech_core.text3}"
 			]
 			id: "72375B21EE22D71B"
 			rewards: [
@@ -723,6 +725,7 @@
 			dependencies: [
 				"72375B21EE22D71B"
 				"37A3746BBF0CC918"
+				"4CB71851FE66DA55"
 			]
 			description: [
 				"{everlit.quest.ch6_done.text0}"
@@ -743,8 +746,8 @@
 				}
 			]
 			title: "{everlit.quest.ch6_done.title}"
-			x: 18.5d
-			y: 0.0d
+			x: 14.5d
+			y: -5.0d
 		}
 		{
 			dependencies: ["56E8A87199AC149A"]
@@ -1196,6 +1199,176 @@
 			title: "{everlit.quest.ch6_hall7.title}"
 			x: -2.0d
 			y: 14.0d
+		}
+		{
+			dependencies: ["72375B21EE22D71B"]
+			description: ["{everlit.quest.ch6_dock_0.text0}"]
+			hide_until_deps_complete: true
+			id: "6CD1A521CE87F21D"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "0C5C3F54C6FBC000"
+					item: "everlit:dock_pier"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_dock_0.title}"
+			x: 16.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["6CD1A521CE87F21D"]
+			description: ["{everlit.quest.ch6_dock_1.text0}"]
+			hide_until_deps_complete: true
+			id: "6076B78A90040B31"
+			progression_mode: "linear"
+			tasks: [
+				{
+					count: 2L
+					id: "574F6E3174A74DA7"
+					item: "ad_astra:desh_plate"
+					type: "item"
+				}
+				{
+					id: "0E41C17819B3FDF1"
+					item: "ad_astra:moon_stone_bricks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_dock_1.title}"
+			x: 18.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["6076B78A90040B31"]
+			description: ["{everlit.quest.ch6_dock_2.text0}"]
+			hide_until_deps_complete: true
+			id: "7495CEB5B6C89632"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "24E66BEE48A2A9FC"
+					item: "ae2:quantum_ring"
+					type: "item"
+				}
+				{
+					id: "454CFC5A241A40BC"
+					item: "ae2:quantum_link"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_dock_2.title}"
+			x: 20.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["7495CEB5B6C89632"]
+			description: ["{everlit.quest.ch6_dock_3.text0}"]
+			hide_until_deps_complete: true
+			id: "1A27F3002473B0D8"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "5BC6CF652BB9F121"
+					item: "gtceu:nano_cpu_chip"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_dock_3.title}"
+			x: 22.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1A27F3002473B0D8"]
+			description: ["{everlit.quest.ch6_dock_4.text0}"]
+			hide_until_deps_complete: true
+			id: "374F0DF952F9C1E8"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "3EBEA1266D2A0178"
+					item: "everlit:dock_orbit"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_dock_4.title}"
+			x: 24.5d
+			y: -4.0d
+		}
+		{
+			dependencies: ["374F0DF952F9C1E8"]
+			description: ["{everlit.quest.ch6_dock_5.text0}"]
+			hide_until_deps_complete: true
+			id: "718E7576155D94C8"
+			progression_mode: "linear"
+			tasks: [
+				{
+					count: 4L
+					id: "3FE1616C54E2759B"
+					item: "ad_astra:mars_sand"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_dock_5.title}"
+			x: 22.5d
+			y: -6.0d
+		}
+		{
+			dependencies: ["718E7576155D94C8"]
+			description: ["{everlit.quest.ch6_dock_6.text0}"]
+			hide_until_deps_complete: true
+			id: "0F36B0C161098C36"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "45E0B611FAFBC174"
+					item: "mekanism:quantum_entangloporter"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_dock_6.title}"
+			x: 20.5d
+			y: -6.0d
+		}
+		{
+			dependencies: ["0F36B0C161098C36"]
+			description: ["{everlit.quest.ch6_dock_7.text0}"]
+			hide_until_deps_complete: true
+			id: "6F38600C11D93335"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "49CB125226E0ED3D"
+					item: "mekanismgenerators:fusion_reactor_frame"
+					type: "item"
+				}
+				{
+					id: "341570D04ECE4BA8"
+					item: "everlit:tech_core_ch6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_dock_7.title}"
+			x: 18.5d
+			y: -6.0d
+		}
+		{
+			dependencies: ["6F38600C11D93335"]
+			description: ["{everlit.quest.ch6_dock_8.text0}"]
+			hide_until_deps_complete: true
+			id: "4CB71851FE66DA55"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "424FD61E72B83209"
+					item: "everlit:dock_star"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_dock_8.title}"
+			x: 16.5d
+			y: -6.0d
 		}
 	]
 	subtitle: ["{everlit.chapter.ch6.sub0}"]

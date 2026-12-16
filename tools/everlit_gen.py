@@ -263,6 +263,11 @@ def outputs(root: Path):
         header = HEADER.format(source="design/sheets/quests.json (rewards)")
         source = header + "global.everlitOldSharedRewards = " + json.dumps(receipts, indent=2) + "\n"
         files[f"{kjs}/server_scripts/everlit_generated_receipts.js"] = source.encode("utf-8")
+        work = quests.get("tower_work", [])
+        if work:
+            header = HEADER.format(source="design/sheets/quests.json (tower_work)")
+            source = header + "global.everlitTowerWork = " + json.dumps(work, indent=2) + "\n"
+            files[f"{kjs}/server_scripts/everlit_generated_work.js"] = source.encode("utf-8")
         leaves = quests.get("leaves", [])
         if leaves:
             lines = [HEADER.format(source="design/sheets/quests.json (leaves)"),
