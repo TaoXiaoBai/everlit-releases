@@ -13,6 +13,7 @@
   loot_wanted.json      任务书写到“谁掉什么”的那些生物和方块，导出脚本据此导出它们的掉落表
 """
 import json
+from itertools import combinations
 import sys
 from pathlib import Path
 
@@ -174,7 +175,7 @@ def machine_runs(recipes):
 
 
 # 抽几个要被前置拦住的任务（打勾补发、殖民地许可证补发、商店、挑战总奖励），测前置真的拦得住
-EARLY_CHECK = ("ch1_shard_reissue", "builder2_permit_reissue", "shop_elytra", "challenge_all_bosses")
+EARLY_CHECK = ("ch0_done", "ch1_done", "ch1_tribute_artisan", "ch1_tribute_harvest", "ch1_tribute_builder", "ch1_shard_reissue", "builder2_permit_reissue", "shop_elytra", "challenge_all_bosses")
 # 再抽两个故意不拦的（委托板、单项挑战），测它们前置没完成也能做
 FREE_CHECK = ("board_artisan_t1", "challenge_remnant")
 
@@ -205,12 +206,24 @@ def main(out_dir: Path) -> int:
                 by_key = dict((q["key"], q) for _, q in everlit_quests.all_quests(sheet))
                 tribute_deps = [d for d in quest.get("deps", []) if any(t.get("submit") for t in by_key[d]["tasks"])]
                 if quest.get("min_deps") or tribute_deps:
-                    # 六选三：只真实上交前 min_deps 个“交差”（终章不写 min_deps，就是全部），看点灯是不是就能开始了。
-                    # deps 改成“交差”自己的前置，tributes 是要真实上交的那几个
-                    picked = [by_key[d] for d in quest["deps"][: quest.get("min_deps") or len(quest["deps"])]]
-                    spec["deps"] = sorted({everlit_quests.object_id("quest", d) for t in picked for d in t.get("deps", [])})
-                    spec["tributes"] = [[everlit_quests.object_id("quest", t["key"]), t["tasks"][0]["submit"], int(t["tasks"][0].get("count", 1))] for t in picked]
-                expected.setdefault("light", {})[quest["key"]] = spec
+                    # 第一章穷举 20 种交法，其他章节保留一次真实上交。
+                    n = quest.get("min_deps", len(tribute_deps))
+                    groups = combinations(tribute_deps, n) if quest["key"] == "ch1_light" else [tribute_deps[:n]]
+                    cases = []
+                    for group in groups:
+                        picked = [by_key[d] for d in group]
+                        cases.append({
+                            **spec,
+                            "deps": sorted({everlit_quests.object_id("quest", d) for t in picked for d in t["deps"]}),
+                            "tributes": [[everlit_quests.object_id("quest", t["key"]), t["tasks"][0]["submit"],
+                                          int(t["tasks"][0].get("count", 1))] for t in picked],
+                            "route": " + ".join(d.split("_")[-1] for d in group),
+                        })
+                    if quest["key"] == "ch1_light" and (n != 3 or len(cases) != 20):
+                        raise ValueError("第一章应有六选三共 20 种交差组合")
+                else:
+                    cases = [dict(spec, route="")]
+                expected.setdefault("light", {})[quest["key"]] = cases
             if quest["key"] in FREE_CHECK and quest.get("deps"):
                 expected.setdefault("ungated", []).append([
                     quest["key"],

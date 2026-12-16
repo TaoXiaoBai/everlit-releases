@@ -61,7 +61,7 @@
 				}
 			]
 			title: "{everlit.quest.ch1_blueprint.title}"
-			x: 3.0d
+			x: 2.0d
 			y: 0.0d
 		}
 		{
@@ -78,7 +78,7 @@
 			]
 			title: "{everlit.quest.ch1_iron_stock.title}"
 			x: 2.0d
-			y: 7.5d
+			y: 9.5d
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
@@ -94,12 +94,14 @@
 			]
 			title: "{everlit.quest.ch1_stone_bricks.title}"
 			x: 2.0d
-			y: 9.0d
+			y: 11.0d
 		}
 		{
 			dependencies: ["19E4E1194FF34553"]
 			description: ["{everlit.quest.ch1_armor.text0}"]
 			id: "3AADAA4853AC3B63"
+			optional: true
+			shape: "rsquare"
 			tasks: [
 				{
 					id: "73AF094BB88D1157"
@@ -114,7 +116,7 @@
 			]
 			title: "{everlit.quest.ch1_armor.title}"
 			x: 4.0d
-			y: 7.5d
+			y: 9.5d
 		}
 		{
 			dependencies: ["3AADAA4853AC3B63"]
@@ -139,7 +141,7 @@
 			]
 			title: "{everlit.quest.ch1_hunt_wroughtnaut.title}"
 			x: 6.5d
-			y: 7.0d
+			y: 9.0d
 		}
 		{
 			dependencies: ["3AADAA4853AC3B63"]
@@ -164,7 +166,7 @@
 			]
 			title: "{everlit.quest.ch1_hunt_umvuthi.title}"
 			x: 6.5d
-			y: 8.5d
+			y: 10.5d
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
@@ -185,7 +187,7 @@
 			]
 			title: "{everlit.quest.ch1_artisan_door.title}"
 			x: 2.0d
-			y: -4.5d
+			y: -7.5d
 		}
 		{
 			dependencies: ["7B4BBAA40DCEE6AD"]
@@ -214,7 +216,7 @@
 			]
 			title: "{everlit.quest.ch1_artisan_first.title}"
 			x: 4.0d
-			y: -4.5d
+			y: -7.5d
 		}
 		{
 			dependencies: ["6211D2065E971A69"]
@@ -236,7 +238,7 @@
 			]
 			title: "{everlit.quest.ch1_artisan_stock.title}"
 			x: 7.0d
-			y: -4.5d
+			y: -7.5d
 		}
 		{
 			dependencies: ["2874FCA418527944"]
@@ -279,7 +281,7 @@
 			]
 			title: "{everlit.quest.ch1_nexus_door.title}"
 			x: 2.0d
-			y: -1.5d
+			y: -4.5d
 		}
 		{
 			dependencies: ["0728FA79F4FD9BFB"]
@@ -308,7 +310,7 @@
 			]
 			title: "{everlit.quest.ch1_nexus_first.title}"
 			x: 4.0d
-			y: -1.5d
+			y: -4.5d
 		}
 		{
 			dependencies: ["6FA363E7E3BD0747"]
@@ -330,7 +332,7 @@
 			]
 			title: "{everlit.quest.ch1_nexus_stock.title}"
 			x: 7.0d
-			y: -1.5d
+			y: -4.5d
 		}
 		{
 			dependencies: ["2874FCA418527944"]
@@ -351,7 +353,7 @@
 			]
 			title: "{everlit.quest.ch1_core.title}"
 			x: 5.5d
-			y: -0.5d
+			y: -0.65d
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
@@ -372,7 +374,7 @@
 			]
 			title: "{everlit.quest.ch1_arcane_door.title}"
 			x: 2.0d
-			y: 1.5d
+			y: -1.5d
 		}
 		{
 			dependencies: ["1F24B004B2E31730"]
@@ -401,7 +403,7 @@
 			]
 			title: "{everlit.quest.ch1_arcane_first.title}"
 			x: 4.0d
-			y: 1.5d
+			y: -1.5d
 		}
 		{
 			dependencies: ["0CFD8A234D35E59D"]
@@ -423,7 +425,7 @@
 			]
 			title: "{everlit.quest.ch1_arcane_stock.title}"
 			x: 7.0d
-			y: 1.5d
+			y: -1.5d
 		}
 		{
 			dependencies: ["2874FCA418527944"]
@@ -445,7 +447,7 @@
 			]
 			title: "{everlit.quest.ch1_lens.title}"
 			x: 5.5d
-			y: 2.5d
+			y: 0.65d
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
@@ -466,7 +468,7 @@
 			]
 			title: "{everlit.quest.ch1_expedition_door.title}"
 			x: 2.0d
-			y: 4.5d
+			y: 1.5d
 		}
 		{
 			dependencies: ["73EC74129E68DD5C"]
@@ -495,7 +497,7 @@
 			]
 			title: "{everlit.quest.ch1_expedition_first.title}"
 			x: 4.0d
-			y: 4.5d
+			y: 1.5d
 		}
 		{
 			dependencies: ["3CD75E9A393F89BE"]
@@ -517,7 +519,7 @@
 			]
 			title: "{everlit.quest.ch1_expedition_stock.title}"
 			x: 7.0d
-			y: 4.5d
+			y: 1.5d
 		}
 		{
 			dependencies: ["2874FCA418527944"]
@@ -538,7 +540,7 @@
 			]
 			title: "{everlit.quest.ch1_wick.title}"
 			x: 5.5d
-			y: 5.5d
+			y: 3.5d
 		}
 		{
 			dependencies: [
@@ -610,7 +612,7 @@
 			]
 			title: "{everlit.quest.ch1_fuel.title}"
 			x: 8.5d
-			y: 2.0d
+			y: 4.5d
 		}
 		{
 			dependencies: [
@@ -766,6 +768,7 @@
 		}
 		{
 			dependencies: [
+				"095663093F98233E"
 				"756DB142CC79AC43"
 				"0A7E1AF67FFFD27E"
 			]
@@ -778,6 +781,7 @@
 			]
 			icon: "minecraft:netherrack"
 			id: "1EC199702A0F64B2"
+			progression_mode: "linear"
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -799,6 +803,7 @@
 			]
 			id: "37098BC48479832D"
 			optional: true
+			progression_mode: "linear"
 			shape: "rsquare"
 			tasks: [
 				{
@@ -822,6 +827,7 @@
 			]
 			id: "4836FC47646EAA1C"
 			optional: true
+			progression_mode: "linear"
 			shape: "rsquare"
 			tasks: [
 				{
@@ -845,6 +851,7 @@
 			]
 			id: "4454FDE666125FE2"
 			optional: true
+			progression_mode: "linear"
 			shape: "rsquare"
 			tasks: [
 				{
@@ -868,6 +875,7 @@
 			]
 			id: "0BEB66E9A3918BDF"
 			optional: true
+			progression_mode: "linear"
 			shape: "rsquare"
 			tasks: [
 				{
@@ -891,6 +899,7 @@
 			]
 			id: "3656485781D93C17"
 			optional: true
+			progression_mode: "linear"
 			shape: "rsquare"
 			tasks: [
 				{
@@ -914,6 +923,7 @@
 			]
 			id: "7D6AAD93D72A3EB0"
 			optional: true
+			progression_mode: "linear"
 			shape: "rsquare"
 			tasks: [
 				{
@@ -927,6 +937,134 @@
 			title: "{everlit.quest.ch1_tribute_builder.title}"
 			x: 10.5d
 			y: 3.75d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.ch1_harvest_door.text0}"]
+			id: "6BA2DD4E86A50A1B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6D43AFF52C84AEF9"
+					item: "farmersdelight:cooking_pot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_harvest_door.title}"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["6BA2DD4E86A50A1B"]
+			description: ["{everlit.quest.ch1_harvest_first.text0}"]
+			id: "1F3E17A45FAE6439"
+			optional: true
+			rewards: [
+				{
+					id: "0463DD6E3135FEBE"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "4ED830FCA354ABC7"
+					item: "everlit:kindling_harvest_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_harvest_first.title}"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["1F3E17A45FAE6439"]
+			description: [
+				"{everlit.quest.ch1_harvest_stock.text0}"
+				""
+				"{everlit.quest.ch1_harvest_stock.text2}"
+			]
+			id: "5929ECC213270800"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 16L
+					id: "241776A3CC76EB75"
+					item: "everlit:kindling_harvest_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_harvest_stock.title}"
+			x: 7.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.ch1_builder_door.text0}"]
+			id: "7DD442175AF7FA4B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "139F471B673FC609"
+					item: "everlit:permit_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_builder_door.title}"
+			x: 2.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["7DD442175AF7FA4B"]
+			description: ["{everlit.quest.ch1_builder_first.text0}"]
+			id: "26E3B948834340D4"
+			optional: true
+			rewards: [
+				{
+					id: "260C02D270E03F78"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "373284194F581AFF"
+					item: "everlit:kindling_builder_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_builder_first.title}"
+			x: 4.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["26E3B948834340D4"]
+			description: [
+				"{everlit.quest.ch1_builder_stock.text0}"
+				""
+				"{everlit.quest.ch1_builder_stock.text2}"
+			]
+			id: "72AF7FCA6338FA5D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 16L
+					id: "1F377C141C03DEEF"
+					item: "everlit:kindling_builder_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch1_builder_stock.title}"
+			x: 7.0d
+			y: 7.5d
 		}
 	]
 	subtitle: ["{everlit.chapter.ch1.sub0}"]
