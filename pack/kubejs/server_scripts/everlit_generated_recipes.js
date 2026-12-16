@@ -122,11 +122,11 @@ ServerEvents.recipes(function (event) {
   event.custom({"type": "bloodmagic:altar", "altarSyphon": 1000, "consumptionRate": 20, "drainRate": 10, "input": {"item": "everlit:kindling_blank_arcane_t3"}, "output": {"item": "everlit:kindling_arcane_t3"}, "upgradeLevel": 1}).id("everlit:kindling_arcane_t3")
   // kindling_expedition_t3：docs/ch3.md 第 3 节，远征会。Blank Slate 来自秘法会，逻辑处理器来自枢机会；2.0：加三阶猎证，不消耗
   event.shapeless(Item.of("everlit:kindling_expedition_t3", 4), ["aether:swet_ball", "aether:swet_ball", "twilightforest:raven_feather", "twilightforest:raven_feather", "aether:aechor_petal", "twilightforest:torchberries", "bloodmagic:blankslate", "ae2:logic_processor", "everlit:hunt_license_ch3"]).keepIngredient("everlit:hunt_license_ch3").id("everlit:kindling_expedition_t3")
-  // kindling_harvest_t3：docs/ch3.md（2.0 产线加深），丰饶会：厨锅。蜂蜜酒、蜂蜜糖、蜂蜡（离心机）、两道菜，加一个营造构件
+  // kindling_harvest_t3：docs/ch3.md（2.0 产线加深），丰饶会：厨锅。蜂蜜酒、蜂蜜点心、蜂蜡（离心机）、两道菜，加一个营造构件
   event.custom({"type": "farmersdelight:cooking", "recipe_book_tab": "meals", "ingredients": [{"item": "vinery:mead"}, {"item": "productivebees:honey_treat"}, {"tag": "forge:wax"}, {"item": "farmersdelight:roasted_mutton_chops"}, {"item": "farmersdelight:mushroom_rice"}, {"item": "everlit:builder_panel_t3"}], "result": {"item": "everlit:kindling_harvest_t3", "count": 4}, "experience": 1.0, "cookingtime": 400}).id("everlit:kindling_harvest_t3")
   // builder_panel_t3：docs/ch3.md（2.0 产线加深），营造会：两个新维度的建材加沉浸工程混凝土和机械动力列车机壳
   event.custom({"type": "create:compacting", "ingredients": [{"item": "aether:holystone_bricks"}, {"item": "aether:holystone_bricks"}, {"item": "twilightforest:twilight_oak_planks"}, {"item": "twilightforest:twilight_oak_planks"}, {"item": "aether:quicksoil_glass"}, {"item": "aether:quicksoil_glass"}, {"item": "immersiveengineering:concrete"}, {"item": "immersiveengineering:concrete"}, {"item": "create:railway_casing"}], "results": [{"item": "everlit:builder_panel_t3", "count": 2}]}).id("everlit:builder_panel_t3")
-  // kindling_builder_t3：docs/ch3.md（2.0 产线加深），营造会：四个构件、一块蜂蜜糖（丰饶会供给）加许可证
+  // kindling_builder_t3：docs/ch3.md（2.0 产线加深），营造会：四个构件、一块蜂蜜点心（丰饶会供给）加许可证
   event.shapeless(Item.of("everlit:kindling_builder_t3", 4), ["everlit:builder_panel_t3", "everlit:builder_panel_t3", "everlit:builder_panel_t3", "everlit:builder_panel_t3", "productivebees:honey_treat", "everlit:permit_t3"]).keepIngredient("everlit:permit_t3").id("everlit:kindling_builder_t3")
   // beacon_brazier_t3：docs/ch3.md 第 6 节；2.0：火种改为任意行会的同阶火种
   event.shaped(Item.of("everlit:beacon_brazier_t3", 1), ["SKS", "KBK", "SKS"], {"S": "#forge:ingots/compressed_iron", "K": "#everlit:kindling_t3", "B": "everlit:beacon_brazier_t2"}).id("everlit:beacon_brazier_t3")
