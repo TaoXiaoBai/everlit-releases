@@ -232,6 +232,47 @@ class PhaseOne(unittest.TestCase):
                                 for k in keys))
             self.assertFalse(any("符文火种" in zh[k] or "Rune Kindling" in en[k] for k in keys))
 
+    def test_harbor(self):
+        root = ci_inputs.ROOT
+        sheet = everlit_quests.load(root)
+        quests = {q["key"]: q for _, q in everlit_quests.all_quests(sheet)}
+        sites = sheet["harbor"]
+        self.assertEqual(list(range(1, 8)), [s["id"] for s in sites])
+        self.assertEqual(7, len(set(s["block"] for s in sites)))
+        blocks, items = [set(json.loads((root / f"registry-snapshot/{k}.json").read_text(encoding="utf-8"))["ids"])
+                         for k in ("blocks", "items")]
+        extra = json.loads((root / "design/sheets/lang_extra.json").read_text(encoding="utf-8"))
+        self.assertEqual(["harbor_" + str(n) + "_round" for n in range(1, 8)], quests["harbor_feast"]["deps"])
+        self.assertEqual("linear", everlit_quests._quest(quests["harbor_feast"])["progression_mode"])
+        for s in sites:
+            n = s["id"]
+            chapter = f"ch{n}" if n < 7 else "final"
+            self.assertEqual("everlit_lit_" + chapter, s["stage"])
+            fixtures = {s["block"], *s["fixtures"]}
+            self.assertEqual(4, len(fixtures))
+            self.assertTrue(fixtures <= blocks, fixtures - blocks)
+            self.assertEqual(2, len(s["orders"]))
+            self.assertNotEqual(s["orders"][0][0], s["orders"][1][0])
+            for goods, count, pay, amount in s["orders"]:
+                self.assertTrue({goods, pay} <= items)
+                self.assertNotEqual(goods, pay)
+                self.assertTrue(0 < count <= 64 and 0 < amount <= 64)
+            last = chapter + "_light"
+            for step in ("open", "first", "round"):
+                key = f"harbor_{n}_{step}"
+                self.assertEqual([last], quests[key]["deps"])
+                self.assertEqual(f"everlit:harbor/{n}_{step}", quests[key]["tasks"][0]["advancement"])
+                last = key
+            for locale in ("zh_cn", "en_us"):
+                for msg in ("ask0", "ask1", "story0", "story1", "locked", "service", "build"):
+                    self.assertTrue(extra[locale][f"everlit.harbor.{n}.{msg}"])
+        for c, q in everlit_quests.all_quests(sheet):
+            if c["group"] == "harbor":
+                self.assertTrue(q["optional"])
+                self.assertFalse(any(t.get("submit") for t in q["tasks"]))
+            else:
+                self.assertFalse(any(d.startswith(("harbor_", "outbound_")) for d in q.get("deps", [])))
+
     def test_crossing_routes(self):
         sheet = everlit_quests.load(ci_inputs.ROOT)
         quests = {q["key"]: q for _, q in everlit_quests.all_quests(sheet)}

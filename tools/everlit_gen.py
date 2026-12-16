@@ -240,6 +240,16 @@ def outputs(root: Path):
     if quests:
         for rel, text in everlit_quests.build(quests).items():
             files[rel] = text.encode("utf-8")
+        sites = quests.get("harbor", [])
+        if sites:
+            header = HEADER.format(source="design/sheets/quests.json (harbor)")
+            source = header + "global.everlitHarborSites = " + json.dumps(sites, indent=2) + "\n"
+            files[f"{kjs}/server_scripts/everlit_generated_harbor.js"] = source.encode("utf-8")
+            for site in sites:
+                for step in ("open", "first", "round"):
+                    path = f"{kjs}/data/everlit/advancements/harbor/{site['id']}_{step}.json"
+                    criteria = {"criteria": {"record": {"trigger": "minecraft:impossible"}}}
+                    files[path] = (json.dumps(criteria, indent=2) + "\n").encode("utf-8")
     return files
 
 

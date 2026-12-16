@@ -1,0 +1,595 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "crossing_harbor"
+	group: "28462CCB54C9EA46"
+	icon: "minecraft:bell"
+	id: "50CDBF0E5D3CC634"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["095663093F98233E"]
+			description: [
+				"{everlit.quest.harbor_intro.text0}"
+				""
+				"{everlit.quest.harbor_intro.text2}"
+				""
+				"{everlit.quest.harbor_intro.text4}"
+				""
+				"{everlit.quest.harbor_intro.text6}"
+			]
+			icon: "minecraft:paper"
+			id: "66847CC3D38CA3A7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2F3BFD42DF55400A"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.harbor_intro.title}"
+			x: -5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["095663093F98233E"]
+			description: [
+				"{everlit.quest.harbor_1_open.text0}"
+				""
+				"{everlit.quest.harbor_1_open.text2}"
+			]
+			icon: "minecraft:smoker"
+			id: "4F7A547D3511A99C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harbor/1_open"
+					criterion: ""
+					id: "7336B3C718188083"
+					title: "{everlit.quest.harbor_1_open.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.harbor_1_open.title}"
+			x: -2.0d
+			y: -9.0d
+		}
+		{
+			dependencies: ["4F7A547D3511A99C"]
+			description: [
+				"{everlit.quest.harbor_1_first.text0}"
+				""
+				"{everlit.quest.harbor_1_first.text2}"
+			]
+			icon: "minecraft:wheat"
+			id: "24BC860A45F535A9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harbor/1_first"
+					criterion: ""
+					id: "7EE6BF3447EFBDC9"
+					title: "{everlit.quest.harbor_1_first.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.harbor_1_first.title}"
+			x: 1.0d
+			y: -9.0d
+		}
+		{
+			dependencies: ["24BC860A45F535A9"]
+			description: [
+				"{everlit.quest.harbor_1_round.text0}"
+				""
+				"{everlit.quest.harbor_1_round.text2}"
+				""
+				"{everlit.quest.harbor_1_round.text4}"
+			]
+			icon: "minecraft:cod"
+			id: "32947AD1823D38F2"
+			optional: true
+			shape: "hexagon"
+			tasks: [
+				{
+					advancement: "everlit:harbor/1_round"
+					criterion: ""
+					id: "7FBFF2DC7D6B9F3F"
+					title: "{everlit.quest.harbor_1_round.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.harbor_1_round.title}"
+			x: 4.0d
+			y: -9.0d
+		}
+		{
+			dependencies: ["42A02738B7A4E4CA"]
+			description: [
+				"{everlit.quest.harbor_2_open.text0}"
+				""
+				"{everlit.quest.harbor_2_open.text2}"
+			]
+			icon: "minecraft:loom"
+			id: "5091E50A2C97320A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harbor/2_open"
+					criterion: ""
+					id: "2949731A797FD0EE"
+					title: "{everlit.quest.harbor_2_open.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.harbor_2_open.title}"
+			x: -2.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["5091E50A2C97320A"]
+			description: [
+				"{everlit.quest.harbor_2_first.text0}"
+				""
+				"{everlit.quest.harbor_2_first.text2}"
+			]
+			icon: "minecraft:string"
+			id: "73446FA00D21D91F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harbor/2_first"
+					criterion: ""
+					id: "3A558BD0ED2F0EA4"
+					title: "{everlit.quest.harbor_2_first.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.harbor_2_first.title}"
+			x: 1.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["73446FA00D21D91F"]
+			description: [
+				"{everlit.quest.harbor_2_round.text0}"
+				""
+				"{everlit.quest.harbor_2_round.text2}"
+				""
+				"{everlit.quest.harbor_2_round.text4}"
+			]
+			icon: "minecraft:leather"
+			id: "5C807C47368E5BD2"
+			optional: true
+			shape: "hexagon"
+			tasks: [
+				{
+					advancement: "everlit:harbor/2_round"
+					criterion: ""
+					id: "71653D2729D0AD03"
+					title: "{everlit.quest.harbor_2_round.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.harbor_2_round.title}"
+			x: 4.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["75D6B57102F233CA"]
+			description: [
+				"{everlit.quest.harbor_3_open.text0}"
+				""
+				"{everlit.quest.harbor_3_open.text2}"
+			]
+			icon: "minecraft:cartography_table"
+			id: "3DA2AC49A7AD38C6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harbor/3_open"
+					criterion: ""
+					id: "64D8F0F2C2E1E635"
+					title: "{everlit.quest.harbor_3_open.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.harbor_3_open.title}"
+			x: -2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["3DA2AC49A7AD38C6"]
+			description: [
+				"{everlit.quest.harbor_3_first.text0}"
+				""
+				"{everlit.quest.harbor_3_first.text2}"
+			]
+			icon: "aether:holystone"
+			id: "37EF92C31097330A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harbor/3_first"
+					criterion: ""
+					id: "180DEE5DC0C2B7B3"
+					title: "{everlit.quest.harbor_3_first.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.harbor_3_first.title}"
+			x: 1.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["37EF92C31097330A"]
+			description: [
+				"{everlit.quest.harbor_3_round.text0}"
+				""
+				"{everlit.quest.harbor_3_round.text2}"
+				""
+				"{everlit.quest.harbor_3_round.text4}"
+			]
+			icon: "twilightforest:ironwood_ingot"
+			id: "6CC9ACFAC3A2C108"
+			optional: true
+			shape: "hexagon"
+			tasks: [
+				{
+					advancement: "everlit:harbor/3_round"
+					criterion: ""
+					id: "34B219FE7E1136FD"
+					title: "{everlit.quest.harbor_3_round.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.harbor_3_round.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7DEE47B11D837029"]
+			description: [
+				"{everlit.quest.harbor_4_open.text0}"
+				""
+				"{everlit.quest.harbor_4_open.text2}"
+			]
+			icon: "minecraft:stonecutter"
+			id: "430C19489E5F78DA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harbor/4_open"
+					criterion: ""
+					id: "749A0C55C60B3D90"
+					title: "{everlit.quest.harbor_4_open.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.harbor_4_open.title}"
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["430C19489E5F78DA"]
+			description: [
+				"{everlit.quest.harbor_4_first.text0}"
+				""
+				"{everlit.quest.harbor_4_first.text2}"
+			]
+			icon: "undergarden:cloggrum_ingot"
+			id: "026CCE5F4CEDEDE3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harbor/4_first"
+					criterion: ""
+					id: "682020B52BB1D2E8"
+					title: "{everlit.quest.harbor_4_first.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.harbor_4_first.title}"
+			x: 1.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["026CCE5F4CEDEDE3"]
+			description: [
+				"{everlit.quest.harbor_4_round.text0}"
+				""
+				"{everlit.quest.harbor_4_round.text2}"
+				""
+				"{everlit.quest.harbor_4_round.text4}"
+			]
+			icon: "deeperdarker:cobbled_sculk_stone"
+			id: "66CFC3EC8755C5D9"
+			optional: true
+			shape: "hexagon"
+			tasks: [
+				{
+					advancement: "everlit:harbor/4_round"
+					criterion: ""
+					id: "2CB244BEF0C0DF7D"
+					title: "{everlit.quest.harbor_4_round.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.harbor_4_round.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["735224A267C7B83F"]
+			description: [
+				"{everlit.quest.harbor_5_open.text0}"
+				""
+				"{everlit.quest.harbor_5_open.text2}"
+			]
+			icon: "minecraft:ender_chest"
+			id: "2A543897153FE6B1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harbor/5_open"
+					criterion: ""
+					id: "1A455A7CEE040B3F"
+					title: "{everlit.quest.harbor_5_open.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.harbor_5_open.title}"
+			x: -2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["2A543897153FE6B1"]
+			description: [
+				"{everlit.quest.harbor_5_first.text0}"
+				""
+				"{everlit.quest.harbor_5_first.text2}"
+			]
+			icon: "minecraft:chorus_fruit"
+			id: "69B0D82353F26D62"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harbor/5_first"
+					criterion: ""
+					id: "3F0B06A34E21D6F6"
+					title: "{everlit.quest.harbor_5_first.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.harbor_5_first.title}"
+			x: 1.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["69B0D82353F26D62"]
+			description: [
+				"{everlit.quest.harbor_5_round.text0}"
+				""
+				"{everlit.quest.harbor_5_round.text2}"
+				""
+				"{everlit.quest.harbor_5_round.text4}"
+			]
+			icon: "minecraft:popped_chorus_fruit"
+			id: "4FEF06740C23BB56"
+			optional: true
+			shape: "hexagon"
+			tasks: [
+				{
+					advancement: "everlit:harbor/5_round"
+					criterion: ""
+					id: "3634D60F6C41F04B"
+					title: "{everlit.quest.harbor_5_round.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.harbor_5_round.title}"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["37A3746BBF0CC918"]
+			description: [
+				"{everlit.quest.harbor_6_open.text0}"
+				""
+				"{everlit.quest.harbor_6_open.text2}"
+			]
+			icon: "minecraft:smithing_table"
+			id: "7CC6DFD388EC3D43"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harbor/6_open"
+					criterion: ""
+					id: "38769320702B124B"
+					title: "{everlit.quest.harbor_6_open.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.harbor_6_open.title}"
+			x: -2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7CC6DFD388EC3D43"]
+			description: [
+				"{everlit.quest.harbor_6_first.text0}"
+				""
+				"{everlit.quest.harbor_6_first.text2}"
+			]
+			icon: "ad_astra:desh_plate"
+			id: "1B449578B059658C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harbor/6_first"
+					criterion: ""
+					id: "463BBB75527BE852"
+					title: "{everlit.quest.harbor_6_first.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.harbor_6_first.title}"
+			x: 1.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["1B449578B059658C"]
+			description: [
+				"{everlit.quest.harbor_6_round.text0}"
+				""
+				"{everlit.quest.harbor_6_round.text2}"
+				""
+				"{everlit.quest.harbor_6_round.text4}"
+			]
+			icon: "ad_astra:calorite_plate"
+			id: "7A2CA9B3680FFA07"
+			optional: true
+			shape: "hexagon"
+			tasks: [
+				{
+					advancement: "everlit:harbor/6_round"
+					criterion: ""
+					id: "3163E621B7085C3C"
+					title: "{everlit.quest.harbor_6_round.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.harbor_6_round.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["68A7DFFB58489366"]
+			description: [
+				"{everlit.quest.harbor_7_open.text0}"
+				""
+				"{everlit.quest.harbor_7_open.text2}"
+			]
+			icon: "minecraft:bell"
+			id: "57112AD8864313BC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harbor/7_open"
+					criterion: ""
+					id: "64495EE1F7770E9E"
+					title: "{everlit.quest.harbor_7_open.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.harbor_7_open.title}"
+			x: -2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["57112AD8864313BC"]
+			description: [
+				"{everlit.quest.harbor_7_first.text0}"
+				""
+				"{everlit.quest.harbor_7_first.text2}"
+			]
+			icon: "minecraft:golden_carrot"
+			id: "7C9B25122388B9B2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harbor/7_first"
+					criterion: ""
+					id: "023B740351FBB0B0"
+					title: "{everlit.quest.harbor_7_first.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.harbor_7_first.title}"
+			x: 1.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["7C9B25122388B9B2"]
+			description: [
+				"{everlit.quest.harbor_7_round.text0}"
+				""
+				"{everlit.quest.harbor_7_round.text2}"
+				""
+				"{everlit.quest.harbor_7_round.text4}"
+			]
+			icon: "ad_astra:cheese"
+			id: "6F9B51449CE292B2"
+			optional: true
+			shape: "hexagon"
+			tasks: [
+				{
+					advancement: "everlit:harbor/7_round"
+					criterion: ""
+					id: "48BFAFF0E148FD69"
+					title: "{everlit.quest.harbor_7_round.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.harbor_7_round.title}"
+			x: 4.0d
+			y: 9.0d
+		}
+		{
+			dependencies: [
+				"32947AD1823D38F2"
+				"5C807C47368E5BD2"
+				"6CC9ACFAC3A2C108"
+				"66CFC3EC8755C5D9"
+				"4FEF06740C23BB56"
+				"7A2CA9B3680FFA07"
+				"6F9B51449CE292B2"
+			]
+			description: [
+				"{everlit.quest.harbor_feast.text0}"
+				""
+				"{everlit.quest.harbor_feast.text2}"
+			]
+			hide_dependency_lines: true
+			icon: "minecraft:music_disc_otherside"
+			id: "42D5EA530D4FAF8B"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "502D4122041ACC92"
+					item: "minecraft:music_disc_otherside"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "302690EB35A45F51"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.harbor_feast.title}"
+			x: 7.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.harbor.sub0}"]
+	title: "{everlit.chapter.harbor.title}"
+}

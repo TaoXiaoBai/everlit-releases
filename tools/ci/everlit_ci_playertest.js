@@ -44,7 +44,7 @@ function everlitPlayertestRun(server, player) {
   })
 
   everlitPlayertestGroup('每一道维度门槛', function () { everlitPlayertestGates(player) })
-  for (var n = 1; n <= 5; n++) {
+  for (var n = 1; n <= 7; n++) {
     if (EVERLIT_PLAYERTEST_PARTS[n]) {
       everlitPlayertestLightGroup(server, player, n)
     }
@@ -83,7 +83,9 @@ var EVERLIT_PLAYERTEST_PARTS = {
   2: { casing: 'everlit:beacon_casing_t1', lens: 'everlit:beacon_lens_t2', brazier: 'everlit:beacon_brazier_t2', coil: 'everlit:beacon_coil_t2', wick: 'everlit:wick_l2' },
   3: { casing: 'everlit:beacon_casing_t1', lens: 'everlit:beacon_lens_t3', brazier: 'everlit:beacon_brazier_t3', coil: 'everlit:beacon_coil_t3', wick: 'everlit:wick_l3' },
   4: { casing: 'everlit:beacon_casing_t2', lens: 'everlit:beacon_lens_t4', brazier: 'everlit:beacon_brazier_t4', coil: 'everlit:beacon_coil_t4', wick: 'everlit:wick_l4' },
-  5: { casing: 'everlit:beacon_casing_t2', lens: 'everlit:beacon_lens_t5', brazier: 'everlit:beacon_brazier_t5', coil: 'everlit:beacon_coil_t5', wick: 'everlit:wick_l5' }
+  5: { casing: 'everlit:beacon_casing_t2', lens: 'everlit:beacon_lens_t5', brazier: 'everlit:beacon_brazier_t5', coil: 'everlit:beacon_coil_t5', wick: 'everlit:wick_l5' },
+  6: { casing: 'everlit:beacon_casing_t2', lens: 'everlit:beacon_lens_t6', brazier: 'everlit:beacon_brazier_t6', coil: 'everlit:beacon_coil_t6', wick: 'everlit:wick_l6' },
+  7: { casing: 'everlit:beacon_casing_t2', lens: 'everlit:beacon_lens_t6', brazier: 'everlit:everlit_lamp', coil: 'everlit:beacon_coil_t6', wick: 'everlit:wick_l7' }
 }
 
 // 搭一座 n 级灯塔，让真玩家拿着对应的灯芯右键核心座，看登记、进度和增益。
@@ -162,6 +164,11 @@ function everlitPlayertestLight(server, player, n, keepProgress) {
     var given = api.buffPlayer(found, player, now)
     everlitPlayertestRecord(label + '真玩家在灯塔旁得到生命恢复', given && player.potionEffects.isActive('minecraft:regeneration'), '')
   }
+  if (!keepProgress) {
+    everlitPlayertestGroup('灯下人家 ' + n, function () {
+      everlitPlayertestHarbor(server, player, n, x - 4, y, z + 3)
+    })
+  }
   api.unregister(server, dim, x, y, z)
   for (var cy = 0; cy <= top; cy++) {
     for (var cx = -half; cx <= half; cx++) {
@@ -172,6 +179,102 @@ function everlitPlayertestLight(server, player, n, keepProgress) {
   }
   // 进度收回去，免得影响后面的任务书测试
   if (!keepProgress) server.runCommandSilent('advancement revoke ' + player.username + ' only everlit:beacon/lit_l' + n)
+}
+
+// 走真实的右键事件。临时柜台放在测试塔外侧，和塔一起清掉。
+function everlitPlayertestHarbor(server, player, n, x, y, z) {
+  var site = global.everlitHarborSites[n - 1]
+  var level = player.level
+  var BlockPos = Java.loadClass('net.minecraft.core.BlockPos')
+  var ForgeHooks = Java.loadClass('net.minecraftforge.common.ForgeHooks')
+  var Hand = Java.loadClass('net.minecraft.world.InteractionHand')
+  var Hit = Java.loadClass('net.minecraft.world.phys.BlockHitResult')
+  var Vec = Java.loadClass('net.minecraft.world.phys.Vec3')
+  var Direction = Java.loadClass('net.minecraft.core.Direction')
+  var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var pos = new BlockPos(x, y, z)
+  var hit = new Hit(new Vec(x + 0.5, y + 1, z + 0.5), Direction.UP, pos, false)
+  var main = player.getItemInHand(Hand.MAIN_HAND).copy()
+  var off = player.getItemInHand(Hand.OFF_HAND).copy()
+  var shift = player.isShiftKeyDown()
+  var had = player.stages.has(site.stage)
+  var flag = 'everlit_harbor_next_' + n
+  var label = '灯下人家 ' + n + ' '
+  var a = site.orders[0]
+  var b = site.orders[1]
+  function visit() {
+    ForgeHooks.onRightClickBlock(player, Hand.MAIN_HAND, pos, hit)
+  }
+  function done(step) {
+    var loc = new ResourceLocation('everlit', 'harbor/' + n + '_' + step)
+    var adv = server.getAdvancements().getAdvancement(loc)
+    return adv != null && player.getAdvancements().getOrStartProgress(adv).isDone()
+  }
+  function hold(id, count) {
+    player.setItemInHand(Hand.OFF_HAND, Item.of(id, count))
+  }
+  function left() {
+    return player.getItemInHand(Hand.OFF_HAND).getCount()
+  }
+  function at(i) {
+    return level.getBlock(x + i - 1, y, z + 1)
+  }
+  try {
+    level.getBlock(x, y - 1, z).set('minecraft:stone')
+    level.getBlock(x, y, z).set(site.block)
+    for (var f = 0; f < 3; f++) at(f).set(site.fixtures[f])
+    player.setItemInHand(Hand.MAIN_HAND, Item.of('minecraft:paper'))
+    player.setShiftKeyDown(true)
+    hold(a[0], a[1] + 1)
+    player.stages.remove(site.stage)
+    visit()
+    everlitPlayertestRecord(label + '未过章不开张', !done('open') && left() == a[1] + 1, '')
+    player.stages.add(site.stage)
+    at(2).set('minecraft:air')
+    visit()
+    everlitPlayertestRecord(label + '缺一件不登记', !done('open'), '')
+    at(2).set(site.fixtures[2])
+    visit()
+    everlitPlayertestRecord(label + '开张只查单', done('open') && !done('first') && left() == a[1] + 1, '')
+    hold(b[0], b[1])
+    visit()
+    everlitPlayertestRecord(label + '错货不收', !done('first') && left() == b[1], '')
+    hold(a[0], a[1] - 1)
+    visit()
+    everlitPlayertestRecord(label + '不足不收', !done('first') && left() == a[1] - 1, '')
+    hold(a[0], a[1] + 1)
+    var before = everlitPlayertestCount(player, a[2])
+    visit()
+    everlitPlayertestRecord(label + '首单扣料与找零', done('first') && left() == 1 && player.stages.has(flag) && everlitPlayertestCount(player, a[2]) == before + a[3], '')
+    hold(a[0], a[1])
+    visit()
+    everlitPlayertestRecord(label + '同一单不能连交', !done('round') && left() == a[1] && everlitPlayertestCount(player, a[2]) == before + a[3], '')
+    hold(b[0], b[1])
+    at(1).set('minecraft:air')
+    visit()
+    everlitPlayertestRecord(label + '拆掉配套就停业', left() == b[1] && !done('round'), '')
+    at(1).set(site.fixtures[1])
+    before = everlitPlayertestCount(player, b[2])
+    visit()
+    everlitPlayertestRecord(label + '补回后接着交第二单', done('round') && left() == 0 && !player.stages.has(flag) && everlitPlayertestCount(player, b[2]) == before + b[3], '')
+    visit()
+    everlitPlayertestRecord(label + '回访增益且纸张保留', player.potionEffects.isActive(site.effect) && String(player.getMainHandItem().id) == 'minecraft:paper', '')
+    hold(a[0], a[1])
+    visit()
+    everlitPlayertestRecord(label + '能再开一轮', left() == 0 && player.stages.has(flag), '')
+  } finally {
+    player.setShiftKeyDown(shift)
+    player.setItemInHand(Hand.MAIN_HAND, main)
+    player.setItemInHand(Hand.OFF_HAND, off)
+    player.stages.remove(flag)
+    if (!had) player.stages.remove(site.stage)
+    for (var i = 0; i < 3; i++) at(i).set('minecraft:air')
+    level.getBlock(x, y, z).set('minecraft:air')
+    level.getBlock(x, y - 1, z).set('minecraft:air')
+    server.runCommandSilent('clear ' + player.username + ' ' + a[2])
+    server.runCommandSilent('clear ' + player.username + ' ' + b[2])
+    server.runCommandSilent('effect clear ' + player.username + ' ' + site.effect)
+  }
 }
 
 function everlitPlayertestFind(list, dim, x, y, z) {
