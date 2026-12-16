@@ -589,6 +589,7 @@ function everlitPlayertestQuestbook(server, player) {
     for (var ri = 0; ri < rewards.length; ri++) {
       data.claimReward(player, rewards[ri], false)
     }
+    note(label + '通关奖励保留个人领取', !rewards[0].isTeamReward(), '')
     var shardsAfter = everlitPlayertestCount(player, shard)
     note(label + '领奖后背包里多了一个灯塔碎片', shardsAfter == shardsBefore + 1, '奖励共 ' + rewards.length + ' 项；碎片 ' + shardsBefore + ' -> ' + shardsAfter)
     // 复原，免得影响后面的测试
@@ -624,6 +625,7 @@ function everlitPlayertestQuestbook(server, player) {
     for (var tr = 0; tr < tradeRewards.length; tr++) {
       data.claimReward(player, tradeRewards[tr], false)
     }
+    note(trades[ti][0] + '按队结算', tradeRewards[0].isTeamReward(), '')
     var after = everlitPlayertestCount(player, trades[ti][1])
     note(trades[ti][0] + '：完成并领奖后多了 ' + trades[ti][2] + ' 个 ' + trades[ti][1], after == before + trades[ti][2], before + ' -> ' + after)
     server.runCommandSilent('ftbquests change_progress ' + player.username + ' reset ' + tradeId)
@@ -1108,6 +1110,100 @@ function everlitPlayertestQuestbookAttempt(server, player, attempt, last) {
   console.info('[everlit-ci] playertest questbook attempt ' + attempt + ': done=' + EVERLIT_PLAYERTEST_QUESTBOOK_DONE)
 }
 
+// CI 临时单人档。用真实 FTB 队伍、Forge 模拟成员和实际登录玩家检验成员边界。
+// 出发记录用服务器账本注入，不声称有两个远程客户端实际飞过星际航线。
+function everlitPlayertestParty(server, player) {
+  var FTB = Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI')
+  var TeamData = Java.loadClass('dev.ftb.mods.ftbquests.quest.TeamData')
+  var Factory = Java.loadClass('net.minecraftforge.common.util.FakePlayerFactory')
+  var Hand = Java.loadClass('net.minecraft.world.InteractionHand')
+  var manager = FTB.api().getManager()
+  var level = server.getLevel('minecraft:overworld')
+  var fake = Factory.getMinecraft(level)
+  var account = global.everlitAccountId(fake)
+  var uuid = Java.loadClass('java.util.UUID').fromString(account)
+  var bank = server.persistentData
+  var report = everlitPlayertestRecord
+  var api = global.everlitBeacon
+  var pos = { x: 128, y: 298, z: 128 }
+  var dim = 'minecraft:overworld'
+  var old = player.getOffhandItem().copy()
+  var team = null
+  var prefix = 'everlit_freight_ch6_freight_2_'
+  var before = player.stages.has('everlit_lit_final')
+  var had = player.stages.has('everlit_lit_ch5')
+  var list = api.register(server, dim, pos.x, pos.y, pos.z)
+  var tower = list[list.length - 1]
+  tower.lit = true
+  tower.level = 8
+  var test = { player: player, block: pos, server: server, level: level, item: Item.of('minecraft:chain') }
+  function hold(id, n) { player.setItemInHand(Hand.OFF_HAND, Item.of(id, n)) }
+  try {
+    player.stages.add('everlit_lit_final')
+    hold('minecraft:air', 0)
+    api.gridUse(test)
+    report('未组队不能绑定公用灯油', !tower.grid && !global.everlitParty(player), '')
+    manager.playerLoggedIn(null, uuid, 'EverlitCourier')
+    team = manager.createPartyTeam(player, 'EverlitHarborTest', null, null)
+    var party = global.everlitParty(player)
+    report('FTB 队长身份及个人账户隔离', party.owner && party.id != global.everlitAccountId(player) && !party.has(account), party.id)
+    var key = 'everlit_oil_party_' + party.id + '_harvest'
+    var personal = 'everlit_oil_' + global.everlitAccountId(player) + '_harvest'
+    var balance = bank.getInt(personal)
+    api.gridUse(test)
+    report('队长接上队伍油路', tower.grid == 'party_' + party.id, tower.grid)
+    hold('everlit:kindling_harvest_t2', 2)
+    api.gridUse(test)
+    report('公用入账不碰个人储备', bank.getInt(key) == 2 && bank.getInt(personal) == balance && player.getOffhandItem().getCount() == 1, bank.getInt(key))
+    report('接收塔只扣公用储备', api.gridDraw(server, tower, api.now(server)) && bank.getInt(key) == 1 && bank.getInt(personal) == balance, '')
+    var desk = prefix + 'team_' + party.id
+    bank.putString(desk, account)
+    bank.putString(prefix + 'book_' + account, desk)
+    player.stages.add('everlit_lit_ch5')
+    hold('ad_astra:mars_sand', 17)
+    server.runCommandSilent('advancement revoke ' + player.username + ' only everlit:freight/ch6_freight_2_load')
+    server.runCommandSilent('advancement revoke ' + player.username + ' only everlit:freight/ch6_freight_2_land')
+    report('非成员登记无效且不扣货', global.everlitFreightVisit(test) == 'wrong' && player.getOffhandItem().getCount() == 17, '')
+    team.join(fake)
+    var courier = global.everlitParty(fake)
+    report('两名 FTB 成员共享同一队伍', courier.id == party.id && !courier.owner && courier.has(global.everlitAccountId(player)), courier.id)
+    report('两人读取同一任务进度', String(TeamData.get(fake).getTeamId()) == String(TeamData.get(player).getTeamId()), '')
+    var Compound = Java.loadClass('net.minecraft.nbt.CompoundTag')
+    var prior = new Compound()
+    var sample = global.everlitOldSharedRewards[0]
+    prior.putLong(account.replace(/-/g, '') + ':' + sample, 1234567)
+    var records = TeamData.get(player)
+    var migrated = global.everlitMigrateClaims(player, records, prior)
+    var receipts = records.serializeNBT().getCompound('claimed_rewards')
+    var nil = '00000000000000000000000000000000:'
+    report('原个人一次性收据折为队伍收据', migrated == 1 && Number(receipts.getLong(nil + sample)) == 1234567, migrated + ' / ' + sample)
+    report('同一收据不会二次迁移', global.everlitMigrateClaims(player, records, prior) == 0, '')
+    var result = global.everlitFreightVisit(test)
+    report('同队接力只扣一次货', result == 'land' && player.getOffhandItem().getCount() == 1 &&
+      String(bank.getString(desk)) == 'closed' && bank.getBoolean(prefix + 'paid_' + account), result)
+    hold('ad_astra:mars_sand', 16)
+    report('接力后重复交付不扣货', global.everlitFreightVisit(test) == 'done' && player.getOffhandItem().getCount() == 16, '')
+    team.leave(uuid)
+    report('离队立即失去队伍权限', !global.everlitParty(player).has(account) && !global.everlitParty(fake), '')
+    hold('minecraft:air', 0)
+    api.gridUse(test)
+    report('队长解除接收不清空余额', !tower.grid && bank.getInt(key) == 1, '')
+    bank.remove(key)
+    bank.remove(desk)
+    bank.remove(prefix + 'book_' + account)
+    bank.remove(prefix + 'paid_' + account)
+    bank.remove(prefix + 'paid_' + global.everlitAccountId(player))
+  } finally {
+    if (!before) player.stages.remove('everlit_lit_final')
+    if (!had) player.stages.remove('everlit_lit_ch5')
+    player.setItemInHand(Hand.OFF_HAND, old)
+    api.unregister(server, dim, pos.x, pos.y, pos.z)
+    if (team != null && team.getMembers().contains(uuid)) team.leave(uuid)
+    if (team != null && team.getMembers().contains(player.uuid)) team.leave(player.uuid)
+  }
+}
+
+
 PlayerEvents.loggedIn(function (event) {
   var server = event.server
   var player = event.player
@@ -1131,6 +1227,7 @@ PlayerEvents.loggedIn(function (event) {
   server.scheduleInTicks(140, function () {
     try {
       everlitPlayertestSubmitAll(server, player, function () {
+        everlitPlayertestGroup('多人协作', function () { everlitPlayertestParty(server, player) })
         EVERLIT_PLAYERTEST_SUBMIT_DONE = true
         everlitPlayertestWrite()
         global.everlitCiPlayertestDone = true

@@ -1,0 +1,242 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "frameyard"
+	group: "077C3C352C5F6793"
+	icon: "framedblocks:framed_cube"
+	id: "2C85DD12BD201EFF"
+	order_index: 16
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.frameyard_0.text0}"]
+			hide_until_deps_complete: true
+			id: "7E7FCA91CE1FCAA9"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4880C6CD7F33CA00"
+					item: "framedblocks:framed_cube"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.frameyard_0.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7E7FCA91CE1FCAA9"]
+			description: ["{everlit.quest.frameyard_1.text0}"]
+			hide_until_deps_complete: true
+			id: "35DCCCE5C1379943"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1ED322EECCB3FC2F"
+					item: "framedblocks:framing_saw"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.frameyard_1.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["35DCCCE5C1379943"]
+			description: ["{everlit.quest.frameyard_2.text0}"]
+			hide_until_deps_complete: true
+			id: "25AABD94F96B55AF"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "073F286A7E03D335"
+					item: "framedblocks:framed_slab"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.frameyard_2.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["25AABD94F96B55AF"]
+			description: ["{everlit.quest.frameyard_3.text0}"]
+			hide_until_deps_complete: true
+			id: "6F048AD34215F147"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0F3274A08C3BA323"
+					item: "framedblocks:framed_stairs"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.frameyard_3.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.frameyard_4.text0}"]
+			hide_until_deps_complete: true
+			id: "67FB841ECC1352AF"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3EC8A85A5BB8970B"
+					item: "framedblocks:framed_slope"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.frameyard_4.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["67FB841ECC1352AF"]
+			description: ["{everlit.quest.frameyard_5.text0}"]
+			hide_until_deps_complete: true
+			id: "38DEFC8CCEB7AC72"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6E6507EC72BF1E2E"
+					item: "framedblocks:framed_corner_slope"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.frameyard_5.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["38DEFC8CCEB7AC72"]
+			description: ["{everlit.quest.frameyard_6.text0}"]
+			hide_until_deps_complete: true
+			id: "2D355D3563C39731"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "111B2207E315BFFA"
+					item: "framedblocks:framed_fence"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.frameyard_6.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2D355D3563C39731"]
+			description: ["{everlit.quest.frameyard_7.text0}"]
+			hide_until_deps_complete: true
+			id: "5C2A36984824B3B1"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5271BE180E34BE68"
+					item: "framedblocks:framed_fence_gate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.frameyard_7.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.frameyard_8.text0}"]
+			hide_until_deps_complete: true
+			id: "07D4EA4B63040C20"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3C764504AAF49EE7"
+					item: "framedblocks:framed_door"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.frameyard_8.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["07D4EA4B63040C20"]
+			description: ["{everlit.quest.frameyard_9.text0}"]
+			hide_until_deps_complete: true
+			id: "7A18429358BEAF1B"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7EFCDD3B35731B08"
+					item: "framedblocks:framed_trapdoor"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.frameyard_9.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7A18429358BEAF1B"]
+			description: ["{everlit.quest.frameyard_10.text0}"]
+			hide_until_deps_complete: true
+			id: "3F60DA7CC346A6C2"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4194D4285CE8D17B"
+					item: "framedblocks:framed_bookshelf"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.frameyard_10.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3F60DA7CC346A6C2"]
+			description: ["{everlit.quest.frameyard_11.text0}"]
+			hide_until_deps_complete: true
+			id: "69F3E947B219D8AE"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4E3B3305E5749BCE"
+					item: "framedblocks:framed_chest"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.frameyard_11.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.frameyard.sub0}"]
+	title: "{everlit.chapter.frameyard.title}"
+}

@@ -29,6 +29,8 @@ def legacy_page(chapter, count):
         obj = everlit_quests._quest(quest)
         for part in obj["tasks"] + obj.get("rewards", []):
             part.pop("title", None)
+            # 原 ID、数量和自动发放方式必须不变。共领范围单独按全书核对。
+            part.pop("team_reward", None)
         data.append({k: obj[k] for k in fields if k in obj})
     return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
 
@@ -45,6 +47,20 @@ class Expansion(unittest.TestCase):
         for page, (n, digest) in before.items():
             with self.subTest(page=page):
                 self.assertEqual(legacy_page(self.pages[page], n), digest)
+
+    def test_party_payouts(self):
+        seen = set()
+        for key, q in self.quests.items():
+            for reward in everlit_quests._quest(q).get("rewards", []):
+                shared = key.startswith("shop_") or reward.get("item") == "everlit:guild_coin"
+                self.assertEqual(reward.get("team_reward", False), shared, key)
+                if shared:
+                    self.assertNotIn(reward["id"], seen)
+                    seen.add(reward["id"])
+                    self.assertEqual(reward["type"], "item")
+        self.assertGreaterEqual(len(seen), 119)
+        for k in ("ch1_light", "final_light", "builder_permit", "master_nexus_pack"):
+            self.assertFalse(any(r.get("team_reward") for r in everlit_quests._quest(self.quests[k])["rewards"]))
 
     def test_station_ledger(self):
         sites = self.book["stations"]
