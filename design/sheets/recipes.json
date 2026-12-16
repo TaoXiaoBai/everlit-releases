@@ -3595,5 +3595,106 @@
   "duration": 200,
   "eut": 491520,
   "source": "长明后的灯油网络，光路与供油"
+ },
+ {
+  "id": "dock_ceramic",
+  "type": "gtceu",
+  "machine": "assembler",
+  "inputs": [
+   "2x minecraft:purpur_block",
+   "2x gtceu:epoxy_plate",
+   "gtceu:silicon_wafer",
+   "ae2:engineering_processor"
+  ],
+  "fluid_inputs": [
+   "gtceu:polyethylene 288"
+  ],
+  "outputs": [
+   "everlit:dock_ceramic"
+  ],
+  "duration": 200,
+  "eut": 7680,
+  "source": "外港投产"
+ },
+ {
+  "id": "dock_pier",
+  "type": "gtceu",
+  "machine": "assembler",
+  "inputs": [
+   "everlit:dock_ceramic",
+   "ae2:pattern_provider",
+   "mekanismgenerators:fission_reactor_port",
+   "everlit:tech_core_ch5"
+  ],
+  "fluid_inputs": [
+   "gtceu:soldering_alloy 288"
+  ],
+  "outputs": [
+   "everlit:dock_pier"
+  ],
+  "duration": 200,
+  "eut": 30720,
+  "source": "外港投产"
+ },
+ {
+  "id": "dock_orbit",
+  "type": "gtceu",
+  "machine": "assembler",
+  "inputs": [
+   "everlit:dock_pier",
+   "ae2:quantum_ring",
+   "2x ad_astra:desh_plate",
+   "gtceu:nano_cpu_chip"
+  ],
+  "fluid_inputs": [
+   "gtceu:soldering_alloy 432"
+  ],
+  "outputs": [
+   "everlit:dock_orbit"
+  ],
+  "duration": 200,
+  "eut": 122880,
+  "source": "外港投产"
+ },
+ {
+  "id": "dock_star",
+  "type": "gtceu",
+  "machine": "assembler",
+  "inputs": [
+   "everlit:dock_orbit",
+   "mekanismgenerators:fusion_reactor_frame",
+   "mekanism:quantum_entangloporter",
+   "everlit:tech_core_ch6"
+  ],
+  "fluid_inputs": [
+   "gtceu:soldering_alloy 576"
+  ],
+  "outputs": [
+   "everlit:dock_star"
+  ],
+  "duration": 200,
+  "eut": 491520,
+  "source": "外港投产"
+ },
+ {
+  "id": "home_runic_altar_emerald",
+  "type": "shaped",
+  "output": "botania:runic_altar",
+  "count": 1,
+  "pattern": [
+   "SSS",
+   "SPS",
+   "KX "
+  ],
+  "key": {
+   "X": "everlit:tech_core_ch1",
+   "K": "#everlit:kindling_t1",
+   "S": "botania:livingrock",
+   "P": "botanicalmachinery:mana_emerald"
+  },
+  "replaces": [
+   "botanicalmachinery:runic_altar"
+  ],
+  "source": "第二章的魔力绿宝石替代做法，同样需要工艺核心与一阶火种。"
  }
 ]

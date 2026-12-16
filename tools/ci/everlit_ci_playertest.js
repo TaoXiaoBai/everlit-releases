@@ -179,6 +179,29 @@ function everlitPlayertestLight(server, player, n, keepProgress) {
       function click() { ForgeHooks.onRightClickBlock(player, InteractionHand.MAIN_HAND, pos, hit) }
       try {
         player.setShiftKeyDown(true)
+        var skills = ['everlit_lit_ch1', 'everlit_master_artisan_stone_open', 'everlit_master_artisan_stone_trim', 'everlit_master_artisan_stone_batch', 'everlit_master_artisan_stone_save']
+        var prior = []
+        for (var k = 0; k < skills.length; k++) prior.push(player.stages.has(skills[k]))
+        try {
+          player.setItemInHand(InteractionHand.MAIN_HAND, Item.of('minecraft:orange_dye', 2))
+          player.setItemInHand(InteractionHand.OFF_HAND, Item.of('minecraft:cobblestone', 9))
+          player.stages.add(skills[0])
+          player.stages.remove(skills[1])
+          click()
+          everlitPlayertestRecord('未学塔内加工不扣料', player.getOffhandItem().getCount() == 9, player.getOffhandItem().getCount())
+          for (var si = 1; si < skills.length; si++) player.stages.add(skills[si])
+          var countStone = 'clear ' + player.username + ' minecraft:stone 0'
+          var countGravel = 'clear ' + player.username + ' minecraft:gravel 0'
+          var beforeStone = server.runCommandSilent(countStone)
+          var beforeGravel = server.runCommandSilent(countGravel)
+          click()
+          everlitPlayertestRecord('亮塔加工两批只收八份', player.getOffhandItem().getCount() == 1 &&
+            player.getMainHandItem().getCount() == 2, player.getOffhandItem().getCount())
+          everlitPlayertestRecord('主产物和余料同时入包', server.runCommandSilent(countStone) == beforeStone + 8 &&
+            server.runCommandSilent(countGravel) == beforeGravel + 2, '')
+        } finally {
+          for (var sk = 0; sk < skills.length; sk++) if (!prior[sk]) player.stages.remove(skills[sk])
+        }
         player.stages.remove('everlit_lit_final')
         player.setItemInHand(InteractionHand.MAIN_HAND, Item.of('everlit:wick_l7'))
         for (var tier = 8; tier <= 9; tier++) {
@@ -462,7 +485,7 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
       if (!freightStage) player.stages.remove('everlit_lit_ch4')
       // 通过游戏的 loot 命令跑每一张真实战利品表，逐个清桶后再测下一张。
       var leaves = global.everlitLeaves
-      everlitPlayertestRecord('六张散页的战利品表', leaves.length == 6, leaves.length)
+      everlitPlayertestRecord('十八张散页的战利品表', leaves.length == 18, leaves.length)
       for (var l = 0; l < leaves.length; l++) {
         var leaf = leaves[l]
         server.runCommandSilent('data remove block ' + x + ' ' + y + ' ' + z + ' Items')

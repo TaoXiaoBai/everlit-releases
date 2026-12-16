@@ -137,6 +137,8 @@ def main(out_dir: Path) -> int:
         sheet = everlit_quests.load(ROOT)
         expansion = {t[field] for _, q in everlit_quests.all_quests(sheet) for t in q["tasks"]
                      for field in ("have", "submit") if field in t and not t[field].startswith("#")}
+        expansion.update(value for _, value in everlit_quests.item_refs(sheet) if not value.startswith("#"))
+        expansion.update(row[k] for row in sheet.get("tower_work", []) for k in ("input", "stamp", "output", "bonus"))
         unknown = sorted(expansion - have)
         report("任务引用的物品全部注册", not unknown, f"{len(expansion)} 种，缺 {unknown}")
         missing = [r["id"] for r in items if f"{NS}:{r['id']}" not in have]

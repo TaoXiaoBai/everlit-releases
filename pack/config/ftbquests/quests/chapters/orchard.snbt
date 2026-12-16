@@ -1,0 +1,242 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "orchard"
+	group: "6158DAFE3B9418F5"
+	icon: "productivebees:bee_cage"
+	id: "2899C2A3ECD2E7B0"
+	order_index: 15
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.orchard_0.text0}"]
+			hide_until_deps_complete: true
+			id: "0FAFE1EA5CA88F6C"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0018549947E74E0D"
+					item: "productivebees:bee_cage"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.orchard_0.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0FAFE1EA5CA88F6C"]
+			description: ["{everlit.quest.orchard_1.text0}"]
+			hide_until_deps_complete: true
+			id: "695E039997EF4011"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6314818978CB2E6C"
+					item: "productivebees:breeding_chamber"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.orchard_1.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["695E039997EF4011"]
+			description: ["{everlit.quest.orchard_2.text0}"]
+			hide_until_deps_complete: true
+			id: "24E63EB59AE536E7"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "57ADA58AD01DF4FF"
+					item: "productivebees:honey_treat"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.orchard_2.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["24E63EB59AE536E7"]
+			description: ["{everlit.quest.orchard_3.text0}"]
+			hide_until_deps_complete: true
+			id: "52CED5EC0E489399"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "26B6B1D2D73ED9D2"
+					item: "productivebees:gene_indexer"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.orchard_3.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.orchard_4.text0}"]
+			hide_until_deps_complete: true
+			id: "4A9129368BE7B9BE"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1896CABBD47396F3"
+					item: "ars_nouveau:novice_spell_book"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.orchard_4.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4A9129368BE7B9BE"]
+			description: ["{everlit.quest.orchard_5.text0}"]
+			hide_until_deps_complete: true
+			id: "21E4301FC48B8BD8"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "63C53FE67FC9402F"
+					item: "ars_nouveau:glyph_light"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.orchard_5.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["21E4301FC48B8BD8"]
+			description: ["{everlit.quest.orchard_6.text0}"]
+			hide_until_deps_complete: true
+			id: "331D9E3F30BC4A51"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1ED5EB5CF387AC63"
+					item: "ars_nouveau:glyph_grow"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.orchard_6.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["331D9E3F30BC4A51"]
+			description: ["{everlit.quest.orchard_7.text0}"]
+			hide_until_deps_complete: true
+			id: "23AF799F0B43EC9C"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "647A8A5DB17426D8"
+					item: "ars_nouveau:glyph_slowfall"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.orchard_7.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.orchard_8.text0}"]
+			hide_until_deps_complete: true
+			id: "04A9B8233F15C7F3"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "36AA6C3260DC93D4"
+					item: "ars_nouveau:source_jar"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.orchard_8.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["04A9B8233F15C7F3"]
+			description: ["{everlit.quest.orchard_9.text0}"]
+			hide_until_deps_complete: true
+			id: "2BE03FD0CB3D5A69"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "047977B0A0A4C575"
+					item: "ars_nouveau:ritual_brazier"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.orchard_9.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["2BE03FD0CB3D5A69"]
+			description: ["{everlit.quest.orchard_10.text0}"]
+			hide_until_deps_complete: true
+			id: "6EAF50AE713D1AA6"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6B4A38EA50C5676C"
+					item: "ars_nouveau:ritual_sunrise"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.orchard_10.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6EAF50AE713D1AA6"]
+			description: ["{everlit.quest.orchard_11.text0}"]
+			hide_until_deps_complete: true
+			id: "08597D12BC9DA346"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0D9BD7D12F4A2197"
+					item: "ars_nouveau:ritual_fertility"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.orchard_11.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.orchard.sub0}"]
+	title: "{everlit.chapter.orchard.title}"
+}

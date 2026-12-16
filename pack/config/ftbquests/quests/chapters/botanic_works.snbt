@@ -1,0 +1,242 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "botanic_works"
+	group: "6158DAFE3B9418F5"
+	icon: "botanicalmachinery:mana_emerald"
+	id: "44E9C4B0FC5AFED0"
+	order_index: 13
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.botanic_works_0.text0}"]
+			hide_until_deps_complete: true
+			id: "7E618EF48F53368E"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "029E22DE30EB6C44"
+					item: "botanicalmachinery:mana_emerald"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.botanic_works_0.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7E618EF48F53368E"]
+			description: ["{everlit.quest.botanic_works_1.text0}"]
+			hide_until_deps_complete: true
+			id: "7CE7AF58F94F1B2A"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "42000B32E7F98C47"
+					item: "botania:runic_altar"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.botanic_works_1.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7CE7AF58F94F1B2A"]
+			description: ["{everlit.quest.botanic_works_2.text0}"]
+			hide_until_deps_complete: true
+			id: "6259385B54C09032"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "308B16D0D9A0D1D9"
+					item: "botanicalmachinery:mechanical_apothecary"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.botanic_works_2.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6259385B54C09032"]
+			description: ["{everlit.quest.botanic_works_3.text0}"]
+			hide_until_deps_complete: true
+			id: "10D6613A54967BC8"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "41D39E7479DCC833"
+					item: "botanicalmachinery:mechanical_runic_altar"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.botanic_works_3.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.botanic_works_4.text0}"]
+			hide_until_deps_complete: true
+			id: "61E1BA443DDEEAFD"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "15B552E24EB13603"
+					item: "botanicalmachinery:mana_battery"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.botanic_works_4.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["61E1BA443DDEEAFD"]
+			description: ["{everlit.quest.botanic_works_5.text0}"]
+			hide_until_deps_complete: true
+			id: "417E45DE072C572B"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "561173B3E7FC3262"
+					item: "botanicalmachinery:mechanical_mana_pool"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.botanic_works_5.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["417E45DE072C572B"]
+			description: ["{everlit.quest.botanic_works_6.text0}"]
+			hide_until_deps_complete: true
+			id: "49DFE8E2630218D8"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "71C0872B3CEA9AD8"
+					item: "botania:mana_fluxfield"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.botanic_works_6.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["49DFE8E2630218D8"]
+			description: ["{everlit.quest.botanic_works_7.text0}"]
+			hide_until_deps_complete: true
+			id: "25333102479362C9"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "462ED55DC7E969A5"
+					item: "botanicalmachinery:mechanical_brewery"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.botanic_works_7.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.botanic_works_8.text0}"]
+			hide_until_deps_complete: true
+			id: "2D6F7050DFC78EA5"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "06B337A7368F7CA9"
+					item: "botanicalmachinery:mechanical_daisy"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.botanic_works_8.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["2D6F7050DFC78EA5"]
+			description: ["{everlit.quest.botanic_works_9.text0}"]
+			hide_until_deps_complete: true
+			id: "71A1FE6298D3AEC5"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4CB7DD30C4C3A97B"
+					item: "botanicalmachinery:industrial_agglomeration_factory"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.botanic_works_9.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["71A1FE6298D3AEC5"]
+			description: ["{everlit.quest.botanic_works_10.text0}"]
+			hide_until_deps_complete: true
+			id: "140A16D0F62C135B"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "255A3E2667857977"
+					item: "botanicalmachinery:alfheim_market"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.botanic_works_10.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["140A16D0F62C135B"]
+			description: ["{everlit.quest.botanic_works_11.text0}"]
+			hide_until_deps_complete: true
+			id: "671FAF4B4178B6F9"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "296A9A40979570BD"
+					item: "botania:terrasteel_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.botanic_works_11.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.botanic_works.sub0}"]
+	title: "{everlit.chapter.botanic_works.title}"
+}

@@ -1,0 +1,166 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "drydock"
+	group: "077C3C352C5F6793"
+	icon: "thermal:flux_capacitor"
+	id: "001F90DA8A6D9C9D"
+	order_index: 28
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.drydock_0.text0}"]
+			hide_until_deps_complete: true
+			id: "6B6B3970CC2CA19B"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4DC15EBFC340B14A"
+					item: "thermal:flux_capacitor"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.drydock_0.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6B6B3970CC2CA19B"]
+			description: ["{everlit.quest.drydock_1.text0}"]
+			hide_until_deps_complete: true
+			id: "6AF101CED13FD8A1"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "487860912CC6F5E9"
+					item: "thermal:flux_drill"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.drydock_1.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6AF101CED13FD8A1"]
+			description: ["{everlit.quest.drydock_2.text0}"]
+			hide_until_deps_complete: true
+			id: "20D28BD8BC6F987C"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5D973DD0DF0B3057"
+					item: "thermal:flux_saw"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.drydock_2.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["20D28BD8BC6F987C"]
+			description: ["{everlit.quest.drydock_3.text0}"]
+			hide_until_deps_complete: true
+			id: "465250F1086F1D8E"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "47DD7DFC13168177"
+					item: "thermal:flux_magnet"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.drydock_3.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.drydock_4.text0}"]
+			hide_until_deps_complete: true
+			id: "54890DF9B73EB99C"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4C0DF1E279CA26C0"
+					item: "rechiseled:chisel"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.drydock_4.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["54890DF9B73EB99C"]
+			description: ["{everlit.quest.drydock_5.text0}"]
+			hide_until_deps_complete: true
+			id: "3289013B5B6B4CC5"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "54F6B3CB86FF139D"
+					item: "rechiseled:stone_tiles"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.drydock_5.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3289013B5B6B4CC5"]
+			description: ["{everlit.quest.drydock_6.text0}"]
+			hide_until_deps_complete: true
+			id: "4ADEBE69D9F82266"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2538E036F8A8B90E"
+					item: "rechiseled:oak_planks_mosaic"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.drydock_6.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4ADEBE69D9F82266"]
+			description: ["{everlit.quest.drydock_7.text0}"]
+			hide_until_deps_complete: true
+			id: "66E89D954763522F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7AE2A0316C7440DB"
+					item: "rechiseled:iron_block_sheets"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.drydock_7.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.drydock.sub0}"]
+	title: "{everlit.chapter.drydock.title}"
+}

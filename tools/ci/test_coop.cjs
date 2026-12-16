@@ -118,3 +118,60 @@ for(const r of ctx.global.everlitFreightRoutes) {
 }
 assert.deepEqual(stamps,Array(6).fill('handoff'))
 console.log('6 routes: team delegation, outsider, sender leaves, re-sign, race and replay after leave passed')
+
+// Test the shipping tower handler with a shared build and separate player stages.
+vm.runInContext(fs.readFileSync('pack/kubejs/server_scripts/everlit_generated_work.js','utf8'),ctx)
+vm.runInContext(beacons.slice(beacons.indexOf('function everlitTowerWork('),beacons.indexOf("BlockEvents.rightClicked('everlit:beacon_core'")),ctx)
+let received=[], tower={level:6,lit:true}, intact=true
+ctx.everlitBeaconLoad=()=>[tower]
+ctx.everlitBeaconFind=()=>0
+ctx.everlitBeaconCheck=()=>({ok:intact})
+const artisan={...player,give(it){received.push([it.id,it.count])}}
+const other={...artisan,stages:{has:k=>k==='everlit_lit_ch1'}}
+for (const row of ctx.global.everlitTowerWork) {
+  tower.level=6
+  stages.clear()
+  stages.add('everlit_lit_ch1')
+  const run=(p=artisan,dye=5)=>{
+    received=[]
+    const event={server,level,player:p,block:{x:0,y:0,z:0},item:slot(row.stamp,dye)}
+    assert.equal(ctx.everlitTowerWork(event),true)
+    assert.equal(event.item.count,dye)
+  }
+  off=slot(row.input,64)
+  run()
+  assert.equal(off.count,64)
+  stages.add(row.stage+'open')
+  run(other)
+  assert.equal(off.count,64)
+  run()
+  assert.equal(off.count,64-row.cost)
+  assert.deepEqual(received,[[row.output,row.amount]])
+  for(const key of ['trim','batch','save'])stages.add(row.stage+key)
+  off=slot(row.input,64,{custom:true})
+  run()
+  assert.equal(off.count,64)
+  off=slot(row.input,64)
+  tower.level=row.level-1
+  run()
+  assert.equal(off.count,64)
+  tower.level=row.level
+  tower.lit=false
+  run()
+  assert.equal(off.count,64)
+  tower.lit=true
+  intact=false
+  run()
+  assert.equal(off.count,64)
+  intact=true
+  run()
+  assert.equal(off.count,64-4*(row.cost-1))
+  assert.deepEqual(received,[...Array(4).fill([row.output,row.amount]),[row.bonus,4]])
+  off=slot(row.input,2*(row.cost-1)+1)
+  run()
+  assert.equal(off.count,1)
+  run()
+  assert.equal(off.count,1)
+  assert.deepEqual(received,[])
+}
+console.log('36 tower recipes: personal skills, NBT, tier, damaged tower, batch limits and remainders passed')

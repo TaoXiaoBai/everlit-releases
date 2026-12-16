@@ -1,5 +1,6 @@
 """Run from the repository root with python3 tools/ci/test_phase1.py."""
 import contextlib
+import copy
 import hashlib
 import tomllib
 import zipfile
@@ -43,10 +44,14 @@ class Expansion(unittest.TestCase):
 
     def test_saved_progress_baseline(self):
         before = json.loads(Path(__file__).with_name("quest_compat.json").read_text(encoding="utf-8"))
-        self.assertEqual(sum(n for n, digest in before.values()), 1227)
+        self.assertEqual(sum(n for n, digest in before.values()), 1402)
         for page, (n, digest) in before.items():
             with self.subTest(page=page):
-                self.assertEqual(legacy_page(self.pages[page], n), digest)
+                original = copy.deepcopy(self.pages[page])
+                if page in ("ch5", "ch6"):
+                    end = next(q for q in original["quests"] if q["key"] == page + "_done")
+                    self.assertEqual(end["deps"].pop(), page + "_dock_8")
+                self.assertEqual(legacy_page(original, n), digest)
 
     def test_party_payouts(self):
         seen = set()
@@ -163,9 +168,56 @@ class Expansion(unittest.TestCase):
                 self.assertEqual(q["tasks"][0]["advancement"], "everlit:freight/" + q["key"])
                 prev = q["key"]
         pages = self.book["leaves"]
-        self.assertEqual(len({t["table"] for t in pages}), 6)
+        self.assertEqual(len({t["table"] for t in pages}), 18)
         self.assertCountEqual([t["item"] for t in pages],
-                              [self.quests[key]["tasks"][0]["have"] for key in self.quests["leaf_return"]["deps"]])
+                              [self.quests[key]["tasks"][0]["have"] for k in ("leaf_return","journal_end_0","journal_end_1") for key in self.quests[k]["deps"]])
+
+    def test_workshop_inputs(self):
+        root = ci_inputs.ROOT
+        added = json.loads((root / "design/sheets/workshop_items.json").read_text())
+        base = set(json.loads((root / "registry-snapshot/items.json").read_text())["ids"])
+        wanted = {v for _, v in everlit_quests.item_refs(self.book) if not v.startswith(("#", "everlit:"))}
+        self.assertEqual(added, sorted(wanted - base))
+        files = [tomllib.loads(p.read_text())["filename"].casefold() for p in (root / "pack/mods").glob("*.pw.toml")]
+        self.assertEqual(len(files), len(set(files)), "同一 JAR 不能由两个平台重复引入")
+        recipes = json.loads((root / "design/sheets/recipes.json").read_text())
+        altar = next(r for r in recipes if "botanicalmachinery:runic_altar" in r.get("replaces", []))
+        self.assertEqual(altar["output"], "botania:runic_altar")
+        self.assertTrue({"#everlit:kindling_t1", "everlit:tech_core_ch1", "botanicalmachinery:mana_emerald"}
+                        <= set(altar["key"].values()))
+
+    def test_dock_production_and_skills(self):
+        root = ci_inputs.ROOT
+        recipes = json.loads((root / "design/sheets/recipes.json").read_text())
+        runs = [r for r in ci_inputs.machine_runs(recipes) if r["id"].startswith("dock_")]
+        self.assertEqual([r["block"] for r in runs], [f"gtceu:{t}_assembler" for t in ("iv", "luv", "zpm", "uv")])
+        previous = None
+        for run, key in zip(runs, ("5_dock_3", "5_dock_8", "6_dock_4", "6_dock_8")):
+            if previous:
+                self.assertIn(previous, run["inputs"])
+            previous, = run["outputs"]
+            self.assertEqual(self.quests["ch" + key]["tasks"], [{"have": previous[0], "count": previous[1]}])
+        work = self.book["tower_work"]
+        self.assertEqual(len({(r["stamp"], r["input"]) for r in work}), 36)
+        self.assertEqual(len(work), 36)
+        ids = set(json.loads((root / "registry-snapshot/items.json").read_text())["ids"])
+        for desk in self.book["dispatch"]:
+            guild = "master_" + desk["guild"] + "_"
+            rows = [r for r in work if r["stage"].startswith("everlit_" + guild)]
+            self.assertEqual(sorted(r["level"] for r in rows), list(range(1, 7)))
+            self.assertEqual(len({r["stamp"] for r in rows}), 1)
+            for r in rows:
+                self.assertGreater(r["cost"], 1)
+                self.assertTrue({r[k] for k in ("stamp", "input", "output", "bonus")} <= ids)
+                dep = guild + "lead"
+                for suffix, cost in zip(("open", "trim", "batch", "save"), (8, 16, 24, 32)):
+                    key = r["stage"][8:] + suffix
+                    q = self.quests[key]
+                    self.assertTrue(q["optional"] and q["hide_until_deps_complete"])
+                    self.assertEqual(q["deps"], [dep])
+                    self.assertEqual(q["rewards"][0]["stage"], "everlit_" + key)
+                    self.assertEqual(q["tasks"], [{"submit": "everlit:guild_coin", "count": cost}])
+                    dep = key
 
     def test_postgame_assembly(self):
         recipes = json.loads((ci_inputs.ROOT / "design/sheets/recipes.json").read_text(encoding="utf-8"))
@@ -586,7 +638,17 @@ class PhaseOne(unittest.TestCase):
             self.assertEqual(6, len(quests[light]["deps"]))
             for key in quests[light]["deps"]:
                 check(key, [prefix + "ignite", seal])
-            check(prefix + "done", [prefix + "tech_core", light])
+            end_deps = [prefix + "tech_core", light]
+            if n >= 5:
+                dep = prefix + "tech_core"
+                for index in range(9):
+                    key = prefix + "dock_" + str(index)
+                    step = check(key, [dep])
+                    self.assertFalse(step.get("optional"))
+                    self.assertTrue(all(t.get("have") for t in step["tasks"]))
+                    dep = key
+                end_deps.append(dep)
+            check(prefix + "done", end_deps)
         self.assertTrue(check("crossing_epilogue", memories + ["final_light"])["optional"])
 
     def test_late_game_deadlocks(self):
@@ -599,6 +661,8 @@ class PhaseOne(unittest.TestCase):
             sheet = everlit_quests.load(ci_inputs.ROOT)
             # 为三行分别造一个来源。可使其中一项依赖本章碎片，检验会不会提前放行。
             for _, q in everlit_quests.all_quests(sheet):
+                if "_dock_" in q["key"]:
+                    q["tasks"] = [{"have": "everlit:commission_" + q["key"][:3]}]
                 if "_route_" in q["key"]:
                     q["tasks"] = [{"have": "everlit:kit_" + q["key"][:-1]}]
             (sheets / "quests.json").write_text(json.dumps(sheet))
@@ -636,6 +700,11 @@ class PhaseOne(unittest.TestCase):
             for n in (1, 2):
                 make(f"kindling_harvest_t{n}")
                 make(f"kindling_expedition_t{n}")
+            for n in (5, 6):
+                self.assertTrue(result()[str(n)]["lit"])
+                self.assertFalse(result()[str(n)]["complete"])
+                self.assertFalse(result()["7"]["complete"])
+                make(f"commission_ch{n}", f"i:everlit:tech_core_ch{n}")
             self.assertTrue(result()["7"]["complete"])
             make("kit_ch2_route_a", "i:everlit:beacon_shard_ch2")
             pair = result()

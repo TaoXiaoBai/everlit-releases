@@ -23,6 +23,7 @@
 				"{everlit.quest.ch5_start.text9}"
 				""
 				"{everlit.quest.ch5_start.text11}"
+				"{everlit.quest.ch5_start.text12}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:end_portal_frame"
@@ -756,6 +757,7 @@
 				"{everlit.quest.ch5_tech_core.text0}"
 				""
 				"{everlit.quest.ch5_tech_core.text2}"
+				"{everlit.quest.ch5_tech_core.text3}"
 			]
 			id: "2DCF6C617803EC83"
 			rewards: [
@@ -780,6 +782,7 @@
 			dependencies: [
 				"2DCF6C617803EC83"
 				"735224A267C7B83F"
+				"7667FF424A700418"
 			]
 			description: [
 				"{everlit.quest.ch5_done.text0}"
@@ -800,8 +803,8 @@
 				}
 			]
 			title: "{everlit.quest.ch5_done.title}"
-			x: 18.5d
-			y: 0.0d
+			x: 14.5d
+			y: -5.0d
 		}
 		{
 			dependencies: [
@@ -1427,6 +1430,191 @@
 			title: "{everlit.quest.ch5_hall7.title}"
 			x: -2.0d
 			y: 14.0d
+		}
+		{
+			dependencies: ["2DCF6C617803EC83"]
+			description: ["{everlit.quest.ch5_dock_0.text0}"]
+			hide_until_deps_complete: true
+			id: "494E1DFA9F5F2BD7"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "2C2EAF7B67CB6117"
+					item: "minecraft:end_stone_bricks"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "33139B9489F20A48"
+					item: "minecraft:purpur_block"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_dock_0.title}"
+			x: 16.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["494E1DFA9F5F2BD7"]
+			description: ["{everlit.quest.ch5_dock_1.text0}"]
+			hide_until_deps_complete: true
+			id: "3E9DC7B9F09B3B64"
+			progression_mode: "linear"
+			tasks: [
+				{
+					count: 2L
+					id: "67560FD42DF316F7"
+					item: "gtceu:epoxy_plate"
+					type: "item"
+				}
+				{
+					id: "0EE095EA1CCC71AF"
+					item: "gtceu:silicon_wafer"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_dock_1.title}"
+			x: 18.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["3E9DC7B9F09B3B64"]
+			description: ["{everlit.quest.ch5_dock_2.text0}"]
+			hide_until_deps_complete: true
+			id: "0841BBDA5BACD8A3"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "2ED5C79FA51B26B2"
+					item: "ae2:engineering_processor"
+					type: "item"
+				}
+				{
+					id: "4DA9742457B5B055"
+					item: "ae2:molecular_assembler"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_dock_2.title}"
+			x: 20.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0841BBDA5BACD8A3"]
+			description: ["{everlit.quest.ch5_dock_3.text0}"]
+			hide_until_deps_complete: true
+			id: "475F2F1D45A99212"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "1590EF9DACDF3567"
+					item: "everlit:dock_ceramic"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_dock_3.title}"
+			x: 22.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["475F2F1D45A99212"]
+			description: ["{everlit.quest.ch5_dock_4.text0}"]
+			hide_until_deps_complete: true
+			id: "3D87A9C52059B92F"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "5A88E0B883CFA70E"
+					item: "ae2:pattern_provider"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_dock_4.title}"
+			x: 24.5d
+			y: -4.0d
+		}
+		{
+			dependencies: ["3D87A9C52059B92F"]
+			description: ["{everlit.quest.ch5_dock_5.text0}"]
+			hide_until_deps_complete: true
+			id: "60F60B4B8424250A"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "47E650B9622D9F14"
+					item: "mekanismgenerators:fission_reactor_port"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_dock_5.title}"
+			x: 22.5d
+			y: -6.0d
+		}
+		{
+			dependencies: ["60F60B4B8424250A"]
+			description: ["{everlit.quest.ch5_dock_6.text0}"]
+			hide_until_deps_complete: true
+			id: "4BF4F4AA8C378F99"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "6CFB251C09DC0327"
+					item: "everlit:tech_core_ch5"
+					type: "item"
+				}
+				{
+					id: "043F162BFEB440DD"
+					item: "gtceu:luv_machine_hull"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_dock_6.title}"
+			x: 20.5d
+			y: -6.0d
+		}
+		{
+			dependencies: ["4BF4F4AA8C378F99"]
+			description: ["{everlit.quest.ch5_dock_7.text0}"]
+			hide_until_deps_complete: true
+			id: "4F0EC086EA42E8BA"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "5ACDF58DEF336707"
+					item: "everlit:dock_ceramic"
+					type: "item"
+				}
+				{
+					id: "43289FBD665BAC97"
+					item: "ae2:pattern_provider"
+					type: "item"
+				}
+				{
+					id: "0168717497F294E9"
+					item: "mekanismgenerators:fission_reactor_port"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_dock_7.title}"
+			x: 18.5d
+			y: -6.0d
+		}
+		{
+			dependencies: ["4F0EC086EA42E8BA"]
+			description: ["{everlit.quest.ch5_dock_8.text0}"]
+			hide_until_deps_complete: true
+			id: "7667FF424A700418"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "760046D02C46A1DD"
+					item: "everlit:dock_pier"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_dock_8.title}"
+			x: 16.5d
+			y: -6.0d
 		}
 	]
 	subtitle: ["{everlit.chapter.ch5.sub0}"]

@@ -136,7 +136,12 @@
     "everlit.grid.contribute": "已投入队伍储备，离队不退。",
     "everlit.freight.share": "队伍已登记。仍在本队的成员均可带货回港。",
     "everlit.freight.pending": "队友已登记，不必重复装船。带货回主世界亮塔处交付即可。",
-    "everlit.freight.rebook": "队伍已变化，需回出发地重新登记。货物保留。"
+    "everlit.freight.rebook": "队伍已变化，需回出发地重新登记。货物保留。",
+    "everlit.work.locked": "在行会工坊学习这项加工，并确认已领到第一章点灯阶段。",
+    "everlit.work.tower": "需要一座已点亮且结构完整的 %s 级或更高灯塔。",
+    "everlit.work.input": "请在副手放入对应的普通原料。带额外数据的物品不会被收取。",
+    "everlit.work.short": "一批需要 %s 份原料。未扣料。",
+    "everlit.work.ok": "塔内加工完成 %s 批。"
   },
   "en_us": {
     "advancements.everlit.beacon.lit_l1.title": "The First Light",
@@ -275,6 +280,11 @@
     "everlit.grid.contribute": "Added to party reserves. Contributions stay with the party.",
     "everlit.freight.share": "Party manifest signed. A current member can carry the load home.",
     "everlit.freight.pending": "A teammate has signed. Take the cargo to an Overworld beacon.",
-    "everlit.freight.rebook": "Party changed. Sign again at the origin. Cargo kept."
+    "everlit.freight.rebook": "Party changed. Sign again at the origin. Cargo kept.",
+    "everlit.work.locked": "Learn this craft in Guild Workshops and claim Chapter 1 lighting.",
+    "everlit.work.tower": "Requires an intact, lit beacon of tier %s or higher.",
+    "everlit.work.input": "Hold plain inputs in your off hand. Stacks with extra data are left alone.",
+    "everlit.work.short": "One batch takes %s inputs. Nothing taken.",
+    "everlit.work.ok": "Beacon work finished %s batches."
   }
 }

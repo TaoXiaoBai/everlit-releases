@@ -210,6 +210,7 @@ def main(out_dir: Path) -> int:
     shard_rewards = set()
     final_reward = False
     nether_prep = set()
+    commissioning = defaultdict(set)
     for chapter in sheet.get("chapters", []):
         for quest in chapter["quests"]:
             n = quest_chapter(quest["key"])
@@ -248,6 +249,8 @@ def main(out_dir: Path) -> int:
                 required[n].add(dep)
                 if route:
                     needs.add(dep)
+                if quest["key"].startswith(f"ch{n}_dock_"):
+                    commissioning[n].add(dep)
                 if quest["key"] == "ch1_nether_prep":
                     nether_prep.add(dep)
 
@@ -312,6 +315,7 @@ def main(out_dir: Path) -> int:
                     have.add(shard)
                     changed = True
         complete = lit and (n == 7 or f"i:everlit:tech_core_ch{n}" in have)
+        complete = complete and commissioning[n] <= have
         if n == 1:
             complete = complete and all(item in have for item in nether_prep)
         need = sorted(required.get(n, set()))

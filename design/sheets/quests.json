@@ -12858,12 +12858,13 @@
       "一、末地。第四章点完灯以后才进得去。",
       "二、新机器要用第四章的工艺核心。这一章的锚点件见「锚点件」这个任务。",
       "三、每条线仍然用两家的料。工匠会出成品电路板，枢机会出强化合金，秘法会出泰拉钢锭，远征会出爆裂紫颂果。点灯要交齐任意五家。",
-      "四、电压到 EV，机器外壳到 IV。",
+      "四、原有火种线到 EV。点灯后，外港先用 IV，再用 LuV 组装机。",
       "五、五级灯塔比四级高一层。",
       "",
       "数量再翻一倍。这些数量没有经过试玩校准。",
       "",
-      "交差前，打开「渡口工程」第 5 页「跨界货运」。三条路线任选两条，每条从左向右完成三步，再点签收。物品只检查持有，不收走。"
+      "交差前，打开「渡口工程」第 5 页「跨界货运」。三条路线任选两条，每条从左向右完成三步，再点签收。物品只检查持有，不收走。",
+      "五级灯亮后还要投产外岛调度台。先做工艺核心，沿上方任务依次试制 IV、LuV 两件产品。调度台留给下一章。"
      ],
      "tasks": [
       {
@@ -13631,7 +13632,8 @@
      "text": [
       "工作台：第五章灯塔碎片加任意三个五阶火种（哪个行会的都行，也可以是同一种），随便怎么摆，出一个第五章工艺核心。碎片会留下。",
       "",
-      "它是第六章锚点件的原料。"
+      "它是第六章锚点件的原料。",
+      "五级灯亮后还要投产外岛调度台。先做工艺核心，沿上方任务依次试制 IV、LuV 两件产品。调度台留给下一章。"
      ],
      "tasks": [
       {
@@ -13649,12 +13651,13 @@
      "key": "ch5_done",
      "title": "第五盏灯",
      "pos": [
-      18.5,
-      0
+      14.5,
+      -5
      ],
      "deps": [
       "ch5_tech_core",
-      "ch5_light"
+      "ch5_light",
+      "ch5_dock_8"
      ],
      "text": [
       "有人在渡口的航图上添了一条线。它越过河岸，笔直地指向月亮。",
@@ -14296,6 +14299,219 @@
      ],
      "optional": true,
      "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_dock_0",
+     "title": "在外岛落脚",
+     "pos": [
+      16.5,
+      -2
+     ],
+     "deps": [
+      "ch5_tech_core"
+     ],
+     "text": [
+      "在末地为调度台留一块平地。带两块紫珀回来压衬片。以下各步只看背包，先让任务亮起再用料。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:end_stone_bricks",
+       "count": 1
+      },
+      {
+       "have": "minecraft:purpur_block",
+       "count": 2
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_dock_1",
+     "title": "封装车间",
+     "pos": [
+      18.5,
+      -2
+     ],
+     "deps": [
+      "ch5_dock_0"
+     ],
+     "text": [
+      "两块环氧树脂板夹住晶圆。聚乙烯留在流体输入侧。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:epoxy_plate",
+       "count": 2
+      },
+      {
+       "have": "gtceu:silicon_wafer",
+       "count": 1
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_dock_2",
+     "title": "从样板到装配",
+     "pos": [
+      20.5,
+      -2
+     ],
+     "deps": [
+      "ch5_dock_1"
+     ],
+     "text": [
+      "把工程处理器留给衬片。分子装配室可以留在厂里，下一批请它帮忙。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:engineering_processor",
+       "count": 1
+      },
+      {
+       "have": "ae2:molecular_assembler",
+       "count": 1
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_dock_3",
+     "title": "耐热衬片",
+     "pos": [
+      22.5,
+      -2
+     ],
+     "deps": [
+      "ch5_dock_2"
+     ],
+     "text": [
+      "IV 组装机用紫珀块和环氧树脂板各两块、硅晶圆、工程处理器和 288 mB 聚乙烯。EMI 查耐热衬片。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:dock_ceramic",
+       "count": 1
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_dock_4",
+     "title": "预留样板位",
+     "pos": [
+      24.5,
+      -4
+     ],
+     "deps": [
+      "ch5_dock_3"
+     ],
+     "text": [
+      "另备一台 ME 样板供应器装进调度台，别拆仓库里正在用的那台。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:pattern_provider",
+       "count": 1
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_dock_5",
+     "title": "电站接口",
+     "pos": [
+      22.5,
+      -6
+     ],
+     "deps": [
+      "ch5_dock_4"
+     ],
+     "text": [
+      "给通用机械的裂变反应堆留一个端口备件。这里只验收零件，不要求启动整座电站。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanismgenerators:fission_reactor_port",
+       "count": 1
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_dock_6",
+     "title": "预备第二枚核心",
+     "pos": [
+      20.5,
+      -6
+     ],
+     "deps": [
+      "ch5_dock_5"
+     ],
+     "text": [
+      "LuV 机器外壳和调度台都要第五章工艺核心。做完外壳再留一枚，碎片可以一直用。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:tech_core_ch5",
+       "count": 1
+      },
+      {
+       "have": "gtceu:luv_machine_hull",
+       "count": 1
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_dock_7",
+     "title": "交接班",
+     "pos": [
+      18.5,
+      -6
+     ],
+     "deps": [
+      "ch5_dock_6"
+     ],
+     "text": [
+      "按刚才的清单合箱，把三件备件交给装配的人。组装前先看这一步是否已经亮起。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:dock_ceramic",
+       "count": 1
+      },
+      {
+       "have": "ae2:pattern_provider",
+       "count": 1
+      },
+      {
+       "have": "mekanismgenerators:fission_reactor_port",
+       "count": 1
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_dock_8",
+     "title": "外岛调度台",
+     "pos": [
+      16.5,
+      -6
+     ],
+     "deps": [
+      "ch5_dock_7"
+     ],
+     "text": [
+      "LuV 组装机装入衬片、ME 样板供应器、裂变反应堆端口、第五章工艺核心和 288 mB 焊锡合金。调度台留到下一章。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:dock_pier",
+       "count": 1
+      }
+     ],
+     "hide_until_deps_complete": true
     }
    ]
   },
@@ -14326,12 +14542,13 @@
       "一、星球。坐火箭去月球、火星、金星、水星。第五章点完灯以后才去得了。",
       "二、新机器要用第五章的工艺核心。这一章的锚点件见「锚点件」这个任务。",
       "三、大多数线仍然用另外两家的料，远征会用三家的。工匠会出戴斯板，枢机会出终极控制电路，秘法会出盖亚之魂，远征会出耐热金属锭，丰饶会出奶酪，营造会出六阶营造构件。点灯要交齐任意五家。",
-      "四、电压到 IV，机器外壳到 LuV。",
+      "四、火种线到 IV。点灯后，星港接入 ZPM 与 UV 组装机。",
       "五、六级灯塔比五级高一层。",
       "",
       "数量再翻一倍：每家交五百一十二个。这些数量没有经过试玩校准。",
       "",
-      "交差前，打开「渡口工程」第 6 页「群星补给线」。三条路线任选两条，每条从左向右完成三步，再点签收。物品只检查持有，不收走。"
+      "交差前，打开「渡口工程」第 6 页「群星补给线」。三条路线任选两条，每条从左向右完成三步，再点签收。物品只检查持有，不收走。",
+      "六级灯亮后继续上方的星港投产线，接回第五章调度台。ZPM 做中继环，UV 做总控盘，再进入终章。"
      ],
      "tasks": [
       {
@@ -15017,7 +15234,8 @@
      "text": [
       "工作台：第六章灯塔碎片加任意三个六阶火种（哪个行会的都行，也可以是同一种），随便怎么摆，出一个第六章工艺核心。碎片会留下。",
       "",
-      "它是长明灯的原料，也是终章锚点件的原料。"
+      "它是长明灯的原料，也是终章锚点件的原料。",
+      "六级灯亮后继续上方的星港投产线，接回第五章调度台。ZPM 做中继环，UV 做总控盘，再进入终章。"
      ],
      "tasks": [
       {
@@ -15035,12 +15253,13 @@
      "key": "ch6_done",
      "title": "第六盏灯",
      "pos": [
-      18.5,
-      0
+      14.5,
+      -5
      ],
      "deps": [
       "ch6_tech_core",
-      "ch6_light"
+      "ch6_light",
+      "ch6_dock_8"
      ],
      "text": [
       "六家把各自的印章盖回最初那张纸上。翻到背面，河对岸那句留言还在。",
@@ -15525,6 +15744,207 @@
       }
      ],
      "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_dock_0",
+     "title": "上一班的托付",
+     "pos": [
+      16.5,
+      -2
+     ],
+     "deps": [
+      "ch6_tech_core"
+     ],
+     "text": [
+      "从外岛运回调度台。若原来的持有人已离队，可按第五章配方再造，不需要重交火种。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:dock_pier",
+       "count": 1
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_dock_1",
+     "title": "月台检修",
+     "pos": [
+      18.5,
+      -2
+     ],
+     "deps": [
+      "ch6_dock_0"
+     ],
+     "text": [
+      "留一块月石砖作标记，另带两块戴斯板。站牌朝向回港的一侧。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:desh_plate",
+       "count": 2
+      },
+      {
+       "have": "ad_astra:moon_stone_bricks",
+       "count": 1
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_dock_2",
+     "title": "桥的两端",
+     "pos": [
+      20.5,
+      -2
+     ],
+     "deps": [
+      "ch6_dock_1"
+     ],
+     "text": [
+      "给仓库留好 ME 量子链接仓。多备一个量子环给星港，不要从正在用的桥上拆。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:quantum_ring",
+       "count": 1
+      },
+      {
+       "have": "ae2:quantum_link",
+       "count": 1
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_dock_3",
+     "title": "校准时钟",
+     "pos": [
+      22.5,
+      -2
+     ],
+     "deps": [
+      "ch6_dock_2"
+     ],
+     "text": [
+      "留一片纳米 CPU 芯片控制换线。先检查中继环的配方，再接入焊锡。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:nano_cpu_chip",
+       "count": 1
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_dock_4",
+     "title": "星港中继环",
+     "pos": [
+      24.5,
+      -4
+     ],
+     "deps": [
+      "ch6_dock_3"
+     ],
+     "text": [
+      "ZPM 组装机使用调度台、ME 量子环、两块戴斯板、纳米 CPU 芯片和 432 mB 焊锡合金。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:dock_orbit",
+       "count": 1
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_dock_5",
+     "title": "红沙回执",
+     "pos": [
+      22.5,
+      -6
+     ],
+     "deps": [
+      "ch6_dock_4"
+     ],
+     "text": [
+      "从火星带四份沙回来，核对货运任务再交货。此处不扣沙。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:mars_sand",
+       "count": 4
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_dock_6",
+     "title": "远端仓库",
+     "pos": [
+      20.5,
+      -6
+     ],
+     "deps": [
+      "ch6_dock_5"
+     ],
+     "text": [
+      "给总控盘单留一台量子传送装置。队内确认备件箱，装配后别再往这个地址送货。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:quantum_entangloporter",
+       "count": 1
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_dock_7",
+     "title": "预留扩建位",
+     "pos": [
+      18.5,
+      -6
+     ],
+     "deps": [
+      "ch6_dock_6"
+     ],
+     "text": [
+      "库房验收聚变堆框架和第六章工艺核心。框架会装进总控盘，不检查发电量。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanismgenerators:fusion_reactor_frame",
+       "count": 1
+      },
+      {
+       "have": "everlit:tech_core_ch6",
+       "count": 1
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_dock_8",
+     "title": "群星总控盘",
+     "pos": [
+      16.5,
+      -6
+     ],
+     "deps": [
+      "ch6_dock_7"
+     ],
+     "text": [
+      "UV 组装机装入中继环、量子传送装置、聚变堆框架、第六章工艺核心，加 576 mB 焊锡合金。把总控盘收好，返回本章收尾。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:dock_star",
+       "count": 1
+      }
+     ],
      "hide_until_deps_complete": true
     }
    ]
@@ -35800,6 +36220,6914 @@
      "hide_until_deps_complete": true
     }
    ]
+  },
+  {
+   "key": "tower_artisan",
+   "file": "tower_artisan",
+   "title": "工匠会 · 塔内加工",
+   "group": "works",
+   "icon": "minecraft:orange_dye",
+   "subtitle": [
+    "亮塔核心座，主手橙色染料、副手原料，蹲下右键。印色不消耗。"
+   ],
+   "quests": [
+    {
+     "key": "master_artisan_stone_open",
+     "title": "石头 · 开工",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "master_artisan_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在1级或更高的亮塔，主手橙色染料，副手放普通圆石 5 个，蹲下右键核心座。得到石头 4 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:stone",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_stone_open",
+       "name": "石头 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_stone_trim",
+     "title": "石头 · 省料",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "master_artisan_stone_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收圆石 4 个，仍出石头 4 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:stone",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_stone_trim",
+       "name": "石头 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_stone_batch",
+     "title": "石头 · 连做",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "master_artisan_stone_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份橙色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:stone",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_stone_batch",
+       "name": "石头 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_stone_save",
+     "title": "石头 · 余料",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "master_artisan_stone_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得沙砾 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:stone",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_stone_save",
+       "name": "石头 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_brick_open",
+     "title": "红砖 · 开工",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "master_artisan_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在2级或更高的亮塔，主手橙色染料，副手放普通黏土球 5 个，蹲下右键核心座。得到红砖 4 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:brick",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_brick_open",
+       "name": "红砖 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_brick_trim",
+     "title": "红砖 · 省料",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "master_artisan_brick_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收黏土球 4 个，仍出红砖 4 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:brick",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_brick_trim",
+       "name": "红砖 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_brick_batch",
+     "title": "红砖 · 连做",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "master_artisan_brick_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份橙色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:brick",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_brick_batch",
+       "name": "红砖 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_brick_save",
+     "title": "红砖 · 余料",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "master_artisan_brick_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得陶瓦 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:brick",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_brick_save",
+       "name": "红砖 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_glass_open",
+     "title": "玻璃 · 开工",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "master_artisan_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在3级或更高的亮塔，主手橙色染料，副手放普通沙子 5 个，蹲下右键核心座。得到玻璃 4 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:glass",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_glass_open",
+       "name": "玻璃 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_glass_trim",
+     "title": "玻璃 · 省料",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "master_artisan_glass_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收沙子 4 个，仍出玻璃 4 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:glass",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_glass_trim",
+       "name": "玻璃 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_glass_batch",
+     "title": "玻璃 · 连做",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "master_artisan_glass_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份橙色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:glass",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_glass_batch",
+       "name": "玻璃 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_glass_save",
+     "title": "玻璃 · 余料",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "master_artisan_glass_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得玻璃板 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:glass",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_glass_save",
+       "name": "玻璃 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_iron_ingot_open",
+     "title": "铁锭 · 开工",
+     "pos": [
+      0,
+      6
+     ],
+     "deps": [
+      "master_artisan_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在4级或更高的亮塔，主手橙色染料，副手放普通粗铁 5 个，蹲下右键核心座。得到铁锭 4 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:iron_ingot",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_iron_ingot_open",
+       "name": "铁锭 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_iron_ingot_trim",
+     "title": "铁锭 · 省料",
+     "pos": [
+      2,
+      6
+     ],
+     "deps": [
+      "master_artisan_iron_ingot_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收粗铁 4 个，仍出铁锭 4 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:iron_ingot",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_iron_ingot_trim",
+       "name": "铁锭 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_iron_ingot_batch",
+     "title": "铁锭 · 连做",
+     "pos": [
+      4,
+      6
+     ],
+     "deps": [
+      "master_artisan_iron_ingot_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份橙色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:iron_ingot",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_iron_ingot_batch",
+       "name": "铁锭 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_iron_ingot_save",
+     "title": "铁锭 · 余料",
+     "pos": [
+      6,
+      6
+     ],
+     "deps": [
+      "master_artisan_iron_ingot_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得铁粒 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:iron_ingot",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_iron_ingot_save",
+       "name": "铁锭 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_copper_ingot_open",
+     "title": "铜锭 · 开工",
+     "pos": [
+      0,
+      8
+     ],
+     "deps": [
+      "master_artisan_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在5级或更高的亮塔，主手橙色染料，副手放普通粗铜 5 个，蹲下右键核心座。得到铜锭 4 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:copper_ingot",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_copper_ingot_open",
+       "name": "铜锭 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_copper_ingot_trim",
+     "title": "铜锭 · 省料",
+     "pos": [
+      2,
+      8
+     ],
+     "deps": [
+      "master_artisan_copper_ingot_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收粗铜 4 个，仍出铜锭 4 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:copper_ingot",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_copper_ingot_trim",
+       "name": "铜锭 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_copper_ingot_batch",
+     "title": "铜锭 · 连做",
+     "pos": [
+      4,
+      8
+     ],
+     "deps": [
+      "master_artisan_copper_ingot_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份橙色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:copper_ingot",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_copper_ingot_batch",
+       "name": "铜锭 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_copper_ingot_save",
+     "title": "铜锭 · 余料",
+     "pos": [
+      6,
+      8
+     ],
+     "deps": [
+      "master_artisan_copper_ingot_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得红砖 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:copper_ingot",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_copper_ingot_save",
+       "name": "铜锭 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_gold_ingot_open",
+     "title": "金锭 · 开工",
+     "pos": [
+      0,
+      10
+     ],
+     "deps": [
+      "master_artisan_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在6级或更高的亮塔，主手橙色染料，副手放普通粗金 5 个，蹲下右键核心座。得到金锭 4 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:gold_ingot",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_gold_ingot_open",
+       "name": "金锭 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_gold_ingot_trim",
+     "title": "金锭 · 省料",
+     "pos": [
+      2,
+      10
+     ],
+     "deps": [
+      "master_artisan_gold_ingot_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收粗金 4 个，仍出金锭 4 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:gold_ingot",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_gold_ingot_trim",
+       "name": "金锭 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_gold_ingot_batch",
+     "title": "金锭 · 连做",
+     "pos": [
+      4,
+      10
+     ],
+     "deps": [
+      "master_artisan_gold_ingot_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份橙色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:gold_ingot",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_gold_ingot_batch",
+       "name": "金锭 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_gold_ingot_save",
+     "title": "金锭 · 余料",
+     "pos": [
+      6,
+      10
+     ],
+     "deps": [
+      "master_artisan_gold_ingot_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得金粒 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:gold_ingot",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_gold_ingot_save",
+       "name": "金锭 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "tower_nexus",
+   "file": "tower_nexus",
+   "title": "枢机会 · 塔内加工",
+   "group": "works",
+   "icon": "minecraft:yellow_dye",
+   "subtitle": [
+    "亮塔核心座，主手黄色染料、副手原料，蹲下右键。印色不消耗。"
+   ],
+   "quests": [
+    {
+     "key": "master_nexus_lightning_rod_open",
+     "title": "避雷针 · 开工",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "master_nexus_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在1级或更高的亮塔，主手黄色染料，副手放普通铜锭 5 个，蹲下右键核心座。得到避雷针 1 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:lightning_rod",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_lightning_rod_open",
+       "name": "避雷针 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_lightning_rod_trim",
+     "title": "避雷针 · 省料",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "master_nexus_lightning_rod_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收铜锭 4 个，仍出避雷针 1 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:lightning_rod",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_lightning_rod_trim",
+       "name": "避雷针 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_lightning_rod_batch",
+     "title": "避雷针 · 连做",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "master_nexus_lightning_rod_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份黄色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:lightning_rod",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_lightning_rod_batch",
+       "name": "避雷针 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_lightning_rod_save",
+     "title": "避雷针 · 余料",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "master_nexus_lightning_rod_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得红石火把 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:lightning_rod",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_lightning_rod_save",
+       "name": "避雷针 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_daylight_detector_open",
+     "title": "阳光探测器 · 开工",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "master_nexus_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在2级或更高的亮塔，主手黄色染料，副手放普通下界石英 5 个，蹲下右键核心座。得到阳光探测器 1 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:daylight_detector",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_daylight_detector_open",
+       "name": "阳光探测器 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_daylight_detector_trim",
+     "title": "阳光探测器 · 省料",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "master_nexus_daylight_detector_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收下界石英 4 个，仍出阳光探测器 1 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:daylight_detector",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_daylight_detector_trim",
+       "name": "阳光探测器 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_daylight_detector_batch",
+     "title": "阳光探测器 · 连做",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "master_nexus_daylight_detector_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份黄色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:daylight_detector",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_daylight_detector_batch",
+       "name": "阳光探测器 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_daylight_detector_save",
+     "title": "阳光探测器 · 余料",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "master_nexus_daylight_detector_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得玻璃板 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:daylight_detector",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_daylight_detector_save",
+       "name": "阳光探测器 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_minecart_open",
+     "title": "矿车 · 开工",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "master_nexus_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在3级或更高的亮塔，主手黄色染料，副手放普通铁锭 6 个，蹲下右键核心座。得到矿车 1 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:minecart",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_minecart_open",
+       "name": "矿车 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_minecart_trim",
+     "title": "矿车 · 省料",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "master_nexus_minecart_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收铁锭 5 个，仍出矿车 1 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:minecart",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_minecart_trim",
+       "name": "矿车 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_minecart_batch",
+     "title": "矿车 · 连做",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "master_nexus_minecart_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份黄色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:minecart",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_minecart_batch",
+       "name": "矿车 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_minecart_save",
+     "title": "矿车 · 余料",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "master_nexus_minecart_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得铁轨 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:minecart",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_minecart_save",
+       "name": "矿车 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_repeater_open",
+     "title": "红石中继器 · 开工",
+     "pos": [
+      0,
+      6
+     ],
+     "deps": [
+      "master_nexus_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在4级或更高的亮塔，主手黄色染料，副手放普通红石粉 5 个，蹲下右键核心座。得到红石中继器 1 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:repeater",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_repeater_open",
+       "name": "红石中继器 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_repeater_trim",
+     "title": "红石中继器 · 省料",
+     "pos": [
+      2,
+      6
+     ],
+     "deps": [
+      "master_nexus_repeater_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收红石粉 4 个，仍出红石中继器 1 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:repeater",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_repeater_trim",
+       "name": "红石中继器 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_repeater_batch",
+     "title": "红石中继器 · 连做",
+     "pos": [
+      4,
+      6
+     ],
+     "deps": [
+      "master_nexus_repeater_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份黄色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:repeater",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_repeater_batch",
+       "name": "红石中继器 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_repeater_save",
+     "title": "红石中继器 · 余料",
+     "pos": [
+      6,
+      6
+     ],
+     "deps": [
+      "master_nexus_repeater_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得红石火把 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:repeater",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_repeater_save",
+       "name": "红石中继器 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_dropper_open",
+     "title": "投掷器 · 开工",
+     "pos": [
+      0,
+      8
+     ],
+     "deps": [
+      "master_nexus_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在5级或更高的亮塔，主手黄色染料，副手放普通石头 8 个，蹲下右键核心座。得到投掷器 1 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:dropper",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_dropper_open",
+       "name": "投掷器 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_dropper_trim",
+     "title": "投掷器 · 省料",
+     "pos": [
+      2,
+      8
+     ],
+     "deps": [
+      "master_nexus_dropper_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收石头 7 个，仍出投掷器 1 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:dropper",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_dropper_trim",
+       "name": "投掷器 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_dropper_batch",
+     "title": "投掷器 · 连做",
+     "pos": [
+      4,
+      8
+     ],
+     "deps": [
+      "master_nexus_dropper_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份黄色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:dropper",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_dropper_batch",
+       "name": "投掷器 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_dropper_save",
+     "title": "投掷器 · 余料",
+     "pos": [
+      6,
+      8
+     ],
+     "deps": [
+      "master_nexus_dropper_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得拉杆 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:dropper",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_dropper_save",
+       "name": "投掷器 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_piston_open",
+     "title": "活塞 · 开工",
+     "pos": [
+      0,
+      10
+     ],
+     "deps": [
+      "master_nexus_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在6级或更高的亮塔，主手黄色染料，副手放普通橡木木板 7 个，蹲下右键核心座。得到活塞 1 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:piston",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_piston_open",
+       "name": "活塞 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_piston_trim",
+     "title": "活塞 · 省料",
+     "pos": [
+      2,
+      10
+     ],
+     "deps": [
+      "master_nexus_piston_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收橡木木板 6 个，仍出活塞 1 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:piston",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_piston_trim",
+       "name": "活塞 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_piston_batch",
+     "title": "活塞 · 连做",
+     "pos": [
+      4,
+      10
+     ],
+     "deps": [
+      "master_nexus_piston_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份黄色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:piston",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_piston_batch",
+       "name": "活塞 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_piston_save",
+     "title": "活塞 · 余料",
+     "pos": [
+      6,
+      10
+     ],
+     "deps": [
+      "master_nexus_piston_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得石头按钮 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:piston",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_piston_save",
+       "name": "活塞 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "tower_arcane",
+   "file": "tower_arcane",
+   "title": "秘法会 · 塔内加工",
+   "group": "works",
+   "icon": "minecraft:purple_dye",
+   "subtitle": [
+    "亮塔核心座，主手紫色染料、副手原料，蹲下右键。印色不消耗。"
+   ],
+   "quests": [
+    {
+     "key": "master_arcane_bone_meal_open",
+     "title": "骨粉 · 开工",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "master_arcane_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在1级或更高的亮塔，主手紫色染料，副手放普通小麦种子 7 个，蹲下右键核心座。得到骨粉 2 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:bone_meal",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_bone_meal_open",
+       "name": "骨粉 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_bone_meal_trim",
+     "title": "骨粉 · 省料",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "master_arcane_bone_meal_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收小麦种子 6 个，仍出骨粉 2 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:bone_meal",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_bone_meal_trim",
+       "name": "骨粉 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_bone_meal_batch",
+     "title": "骨粉 · 连做",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "master_arcane_bone_meal_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份紫色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:bone_meal",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_bone_meal_batch",
+       "name": "骨粉 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_bone_meal_save",
+     "title": "骨粉 · 余料",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "master_arcane_bone_meal_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得苔藓地毯 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:bone_meal",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_bone_meal_save",
+       "name": "骨粉 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_magenta_dye_open",
+     "title": "品红色染料 · 开工",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "master_arcane_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在2级或更高的亮塔，主手紫色染料，副手放普通欧丁香 4 个，蹲下右键核心座。得到品红色染料 4 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:magenta_dye",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_magenta_dye_open",
+       "name": "品红色染料 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_magenta_dye_trim",
+     "title": "品红色染料 · 省料",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "master_arcane_magenta_dye_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收欧丁香 3 个，仍出品红色染料 4 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:magenta_dye",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_magenta_dye_trim",
+       "name": "品红色染料 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_magenta_dye_batch",
+     "title": "品红色染料 · 连做",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "master_arcane_magenta_dye_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份紫色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:magenta_dye",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_magenta_dye_batch",
+       "name": "品红色染料 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_magenta_dye_save",
+     "title": "品红色染料 · 余料",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "master_arcane_magenta_dye_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得纸 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:magenta_dye",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_magenta_dye_save",
+       "name": "品红色染料 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_blue_dye_open",
+     "title": "蓝色染料 · 开工",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "master_arcane_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在3级或更高的亮塔，主手紫色染料，副手放普通青金石 5 个，蹲下右键核心座。得到蓝色染料 4 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:blue_dye",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_blue_dye_open",
+       "name": "蓝色染料 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_blue_dye_trim",
+     "title": "蓝色染料 · 省料",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "master_arcane_blue_dye_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收青金石 4 个，仍出蓝色染料 4 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:blue_dye",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_blue_dye_trim",
+       "name": "蓝色染料 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_blue_dye_batch",
+     "title": "蓝色染料 · 连做",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "master_arcane_blue_dye_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份紫色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:blue_dye",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_blue_dye_batch",
+       "name": "蓝色染料 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_blue_dye_save",
+     "title": "蓝色染料 · 余料",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "master_arcane_blue_dye_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得青色染料 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:blue_dye",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_blue_dye_save",
+       "name": "蓝色染料 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_paper_open",
+     "title": "纸 · 开工",
+     "pos": [
+      0,
+      6
+     ],
+     "deps": [
+      "master_arcane_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在4级或更高的亮塔，主手紫色染料，副手放普通甘蔗 6 个，蹲下右键核心座。得到纸 4 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:paper",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_paper_open",
+       "name": "纸 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_paper_trim",
+     "title": "纸 · 省料",
+     "pos": [
+      2,
+      6
+     ],
+     "deps": [
+      "master_arcane_paper_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收甘蔗 5 个，仍出纸 4 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:paper",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_paper_trim",
+       "name": "纸 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_paper_batch",
+     "title": "纸 · 连做",
+     "pos": [
+      4,
+      6
+     ],
+     "deps": [
+      "master_arcane_paper_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份紫色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:paper",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_paper_batch",
+       "name": "纸 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_paper_save",
+     "title": "纸 · 余料",
+     "pos": [
+      6,
+      6
+     ],
+     "deps": [
+      "master_arcane_paper_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得羽毛 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:paper",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_paper_save",
+       "name": "纸 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_book_open",
+     "title": "书 · 开工",
+     "pos": [
+      0,
+      8
+     ],
+     "deps": [
+      "master_arcane_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在5级或更高的亮塔，主手紫色染料，副手放普通皮革 4 个，蹲下右键核心座。得到书 2 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:book",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_book_open",
+       "name": "书 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_book_trim",
+     "title": "书 · 省料",
+     "pos": [
+      2,
+      8
+     ],
+     "deps": [
+      "master_arcane_book_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收皮革 3 个，仍出书 2 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:book",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_book_trim",
+       "name": "书 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_book_batch",
+     "title": "书 · 连做",
+     "pos": [
+      4,
+      8
+     ],
+     "deps": [
+      "master_arcane_book_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份紫色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:book",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_book_batch",
+       "name": "书 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_book_save",
+     "title": "书 · 余料",
+     "pos": [
+      6,
+      8
+     ],
+     "deps": [
+      "master_arcane_book_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得纸 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:book",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_book_save",
+       "name": "书 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_spectral_arrow_open",
+     "title": "光灵箭 · 开工",
+     "pos": [
+      0,
+      10
+     ],
+     "deps": [
+      "master_arcane_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在6级或更高的亮塔，主手紫色染料，副手放普通荧石粉 5 个，蹲下右键核心座。得到光灵箭 4 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:spectral_arrow",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_spectral_arrow_open",
+       "name": "光灵箭 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_spectral_arrow_trim",
+     "title": "光灵箭 · 省料",
+     "pos": [
+      2,
+      10
+     ],
+     "deps": [
+      "master_arcane_spectral_arrow_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收荧石粉 4 个，仍出光灵箭 4 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:spectral_arrow",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_spectral_arrow_trim",
+       "name": "光灵箭 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_spectral_arrow_batch",
+     "title": "光灵箭 · 连做",
+     "pos": [
+      4,
+      10
+     ],
+     "deps": [
+      "master_arcane_spectral_arrow_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份紫色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:spectral_arrow",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_spectral_arrow_batch",
+       "name": "光灵箭 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_spectral_arrow_save",
+     "title": "光灵箭 · 余料",
+     "pos": [
+      6,
+      10
+     ],
+     "deps": [
+      "master_arcane_spectral_arrow_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得火把 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:spectral_arrow",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_spectral_arrow_save",
+       "name": "光灵箭 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "tower_expedition",
+   "file": "tower_expedition",
+   "title": "远征会 · 塔内加工",
+   "group": "works",
+   "icon": "minecraft:light_blue_dye",
+   "subtitle": [
+    "亮塔核心座，主手淡蓝色染料、副手原料，蹲下右键。印色不消耗。"
+   ],
+   "quests": [
+    {
+     "key": "master_expedition_torch_open",
+     "title": "火把 · 开工",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "master_expedition_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在1级或更高的亮塔，主手淡蓝色染料，副手放普通煤炭 4 个，蹲下右键核心座。得到火把 10 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:torch",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_torch_open",
+       "name": "火把 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_torch_trim",
+     "title": "火把 · 省料",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "master_expedition_torch_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收煤炭 3 个，仍出火把 10 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:torch",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_torch_trim",
+       "name": "火把 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_torch_batch",
+     "title": "火把 · 连做",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "master_expedition_torch_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份淡蓝色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:torch",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_torch_batch",
+       "name": "火把 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_torch_save",
+     "title": "火把 · 余料",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "master_expedition_torch_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得木棍 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:torch",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_torch_save",
+       "name": "火把 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_arrow_open",
+     "title": "箭 · 开工",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "master_expedition_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在2级或更高的亮塔，主手淡蓝色染料，副手放普通羽毛 5 个，蹲下右键核心座。得到箭 12 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:arrow",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_arrow_open",
+       "name": "箭 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_arrow_trim",
+     "title": "箭 · 省料",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "master_expedition_arrow_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收羽毛 4 个，仍出箭 12 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:arrow",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_arrow_trim",
+       "name": "箭 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_arrow_batch",
+     "title": "箭 · 连做",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "master_expedition_arrow_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份淡蓝色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:arrow",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_arrow_batch",
+       "name": "箭 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_arrow_save",
+     "title": "箭 · 余料",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "master_expedition_arrow_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得燧石 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:arrow",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_arrow_save",
+       "name": "箭 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_oak_boat_open",
+     "title": "橡木船 · 开工",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "master_expedition_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在3级或更高的亮塔，主手淡蓝色染料，副手放普通橡木木板 7 个，蹲下右键核心座。得到橡木船 1 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:oak_boat",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_oak_boat_open",
+       "name": "橡木船 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_oak_boat_trim",
+     "title": "橡木船 · 省料",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "master_expedition_oak_boat_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收橡木木板 6 个，仍出橡木船 1 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:oak_boat",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_oak_boat_trim",
+       "name": "橡木船 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_oak_boat_batch",
+     "title": "橡木船 · 连做",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "master_expedition_oak_boat_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份淡蓝色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:oak_boat",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_oak_boat_batch",
+       "name": "橡木船 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_oak_boat_save",
+     "title": "橡木船 · 余料",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "master_expedition_oak_boat_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得木棍 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:oak_boat",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_oak_boat_save",
+       "name": "橡木船 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_white_bed_open",
+     "title": "白色床 · 开工",
+     "pos": [
+      0,
+      6
+     ],
+     "deps": [
+      "master_expedition_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在4级或更高的亮塔，主手淡蓝色染料，副手放普通白色羊毛 5 个，蹲下右键核心座。得到白色床 1 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:white_bed",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_white_bed_open",
+       "name": "白色床 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_white_bed_trim",
+     "title": "白色床 · 省料",
+     "pos": [
+      2,
+      6
+     ],
+     "deps": [
+      "master_expedition_white_bed_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收白色羊毛 4 个，仍出白色床 1 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:white_bed",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_white_bed_trim",
+       "name": "白色床 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_white_bed_batch",
+     "title": "白色床 · 连做",
+     "pos": [
+      4,
+      6
+     ],
+     "deps": [
+      "master_expedition_white_bed_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份淡蓝色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:white_bed",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_white_bed_batch",
+       "name": "白色床 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_white_bed_save",
+     "title": "白色床 · 余料",
+     "pos": [
+      6,
+      6
+     ],
+     "deps": [
+      "master_expedition_white_bed_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得线 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:white_bed",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_white_bed_save",
+       "name": "白色床 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_leather_helmet_open",
+     "title": "皮革帽子 · 开工",
+     "pos": [
+      0,
+      8
+     ],
+     "deps": [
+      "master_expedition_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在5级或更高的亮塔，主手淡蓝色染料，副手放普通皮革 6 个，蹲下右键核心座。得到皮革帽子 1 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:leather_helmet",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_leather_helmet_open",
+       "name": "皮革帽子 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_leather_helmet_trim",
+     "title": "皮革帽子 · 省料",
+     "pos": [
+      2,
+      8
+     ],
+     "deps": [
+      "master_expedition_leather_helmet_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收皮革 5 个，仍出皮革帽子 1 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:leather_helmet",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_leather_helmet_trim",
+       "name": "皮革帽子 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_leather_helmet_batch",
+     "title": "皮革帽子 · 连做",
+     "pos": [
+      4,
+      8
+     ],
+     "deps": [
+      "master_expedition_leather_helmet_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份淡蓝色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:leather_helmet",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_leather_helmet_batch",
+       "name": "皮革帽子 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_leather_helmet_save",
+     "title": "皮革帽子 · 余料",
+     "pos": [
+      6,
+      8
+     ],
+     "deps": [
+      "master_expedition_leather_helmet_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得兔子皮 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:leather_helmet",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_leather_helmet_save",
+       "name": "皮革帽子 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_fishing_rod_open",
+     "title": "钓鱼竿 · 开工",
+     "pos": [
+      0,
+      10
+     ],
+     "deps": [
+      "master_expedition_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在6级或更高的亮塔，主手淡蓝色染料，副手放普通线 6 个，蹲下右键核心座。得到钓鱼竿 1 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:fishing_rod",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_fishing_rod_open",
+       "name": "钓鱼竿 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_fishing_rod_trim",
+     "title": "钓鱼竿 · 省料",
+     "pos": [
+      2,
+      10
+     ],
+     "deps": [
+      "master_expedition_fishing_rod_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收线 5 个，仍出钓鱼竿 1 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:fishing_rod",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_fishing_rod_trim",
+       "name": "钓鱼竿 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_fishing_rod_batch",
+     "title": "钓鱼竿 · 连做",
+     "pos": [
+      4,
+      10
+     ],
+     "deps": [
+      "master_expedition_fishing_rod_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份淡蓝色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:fishing_rod",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_fishing_rod_batch",
+       "name": "钓鱼竿 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_fishing_rod_save",
+     "title": "钓鱼竿 · 余料",
+     "pos": [
+      6,
+      10
+     ],
+     "deps": [
+      "master_expedition_fishing_rod_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得绊线钩 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:fishing_rod",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_fishing_rod_save",
+       "name": "钓鱼竿 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "tower_harvest",
+   "file": "tower_harvest",
+   "title": "丰饶会 · 塔内加工",
+   "group": "works",
+   "icon": "minecraft:green_dye",
+   "subtitle": [
+    "亮塔核心座，主手绿色染料、副手原料，蹲下右键。印色不消耗。"
+   ],
+   "quests": [
+    {
+     "key": "master_harvest_bread_open",
+     "title": "面包 · 开工",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "master_harvest_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在1级或更高的亮塔，主手绿色染料，副手放普通小麦 7 个，蹲下右键核心座。得到面包 2 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:bread",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_bread_open",
+       "name": "面包 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_bread_trim",
+     "title": "面包 · 省料",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "master_harvest_bread_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收小麦 6 个，仍出面包 2 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:bread",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_bread_trim",
+       "name": "面包 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_bread_batch",
+     "title": "面包 · 连做",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "master_harvest_bread_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份绿色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:bread",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_bread_batch",
+       "name": "面包 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_bread_save",
+     "title": "面包 · 余料",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "master_harvest_bread_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得小麦种子 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:bread",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_bread_save",
+       "name": "面包 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_baked_potato_open",
+     "title": "烤马铃薯 · 开工",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "master_harvest_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在2级或更高的亮塔，主手绿色染料，副手放普通马铃薯 5 个，蹲下右键核心座。得到烤马铃薯 4 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:baked_potato",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_baked_potato_open",
+       "name": "烤马铃薯 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_baked_potato_trim",
+     "title": "烤马铃薯 · 省料",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "master_harvest_baked_potato_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收马铃薯 4 个，仍出烤马铃薯 4 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:baked_potato",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_baked_potato_trim",
+       "name": "烤马铃薯 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_baked_potato_batch",
+     "title": "烤马铃薯 · 连做",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "master_harvest_baked_potato_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份绿色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:baked_potato",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_baked_potato_batch",
+       "name": "烤马铃薯 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_baked_potato_save",
+     "title": "烤马铃薯 · 余料",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "master_harvest_baked_potato_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得骨粉 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:baked_potato",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_baked_potato_save",
+       "name": "烤马铃薯 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_cooked_cod_open",
+     "title": "熟鳕鱼 · 开工",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "master_harvest_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在3级或更高的亮塔，主手绿色染料，副手放普通生鳕鱼 5 个，蹲下右键核心座。得到熟鳕鱼 4 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:cooked_cod",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_cooked_cod_open",
+       "name": "熟鳕鱼 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_cooked_cod_trim",
+     "title": "熟鳕鱼 · 省料",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "master_harvest_cooked_cod_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收生鳕鱼 4 个，仍出熟鳕鱼 4 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:cooked_cod",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_cooked_cod_trim",
+       "name": "熟鳕鱼 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_cooked_cod_batch",
+     "title": "熟鳕鱼 · 连做",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "master_harvest_cooked_cod_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份绿色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:cooked_cod",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_cooked_cod_batch",
+       "name": "熟鳕鱼 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_cooked_cod_save",
+     "title": "熟鳕鱼 · 余料",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "master_harvest_cooked_cod_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得骨头 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:cooked_cod",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_cooked_cod_save",
+       "name": "熟鳕鱼 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_cooked_salmon_open",
+     "title": "熟鲑鱼 · 开工",
+     "pos": [
+      0,
+      6
+     ],
+     "deps": [
+      "master_harvest_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在4级或更高的亮塔，主手绿色染料，副手放普通生鲑鱼 5 个，蹲下右键核心座。得到熟鲑鱼 4 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:cooked_salmon",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_cooked_salmon_open",
+       "name": "熟鲑鱼 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_cooked_salmon_trim",
+     "title": "熟鲑鱼 · 省料",
+     "pos": [
+      2,
+      6
+     ],
+     "deps": [
+      "master_harvest_cooked_salmon_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收生鲑鱼 4 个，仍出熟鲑鱼 4 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:cooked_salmon",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_cooked_salmon_trim",
+       "name": "熟鲑鱼 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_cooked_salmon_batch",
+     "title": "熟鲑鱼 · 连做",
+     "pos": [
+      4,
+      6
+     ],
+     "deps": [
+      "master_harvest_cooked_salmon_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份绿色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:cooked_salmon",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_cooked_salmon_batch",
+       "name": "熟鲑鱼 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_cooked_salmon_save",
+     "title": "熟鲑鱼 · 余料",
+     "pos": [
+      6,
+      6
+     ],
+     "deps": [
+      "master_harvest_cooked_salmon_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得海带 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:cooked_salmon",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_cooked_salmon_save",
+       "name": "熟鲑鱼 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_cooked_beef_open",
+     "title": "牛排 · 开工",
+     "pos": [
+      0,
+      8
+     ],
+     "deps": [
+      "master_harvest_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在5级或更高的亮塔，主手绿色染料，副手放普通生牛肉 5 个，蹲下右键核心座。得到牛排 4 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:cooked_beef",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_cooked_beef_open",
+       "name": "牛排 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_cooked_beef_trim",
+     "title": "牛排 · 省料",
+     "pos": [
+      2,
+      8
+     ],
+     "deps": [
+      "master_harvest_cooked_beef_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收生牛肉 4 个，仍出牛排 4 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:cooked_beef",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_cooked_beef_trim",
+       "name": "牛排 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_cooked_beef_batch",
+     "title": "牛排 · 连做",
+     "pos": [
+      4,
+      8
+     ],
+     "deps": [
+      "master_harvest_cooked_beef_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份绿色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:cooked_beef",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_cooked_beef_batch",
+       "name": "牛排 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_cooked_beef_save",
+     "title": "牛排 · 余料",
+     "pos": [
+      6,
+      8
+     ],
+     "deps": [
+      "master_harvest_cooked_beef_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得皮革 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:cooked_beef",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_cooked_beef_save",
+       "name": "牛排 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_pumpkin_pie_open",
+     "title": "南瓜派 · 开工",
+     "pos": [
+      0,
+      10
+     ],
+     "deps": [
+      "master_harvest_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在6级或更高的亮塔，主手绿色染料，副手放普通胡萝卜 6 个，蹲下右键核心座。得到南瓜派 2 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:pumpkin_pie",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_pumpkin_pie_open",
+       "name": "南瓜派 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_pumpkin_pie_trim",
+     "title": "南瓜派 · 省料",
+     "pos": [
+      2,
+      10
+     ],
+     "deps": [
+      "master_harvest_pumpkin_pie_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收胡萝卜 5 个，仍出南瓜派 2 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:pumpkin_pie",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_pumpkin_pie_trim",
+       "name": "南瓜派 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_pumpkin_pie_batch",
+     "title": "南瓜派 · 连做",
+     "pos": [
+      4,
+      10
+     ],
+     "deps": [
+      "master_harvest_pumpkin_pie_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份绿色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:pumpkin_pie",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_pumpkin_pie_batch",
+       "name": "南瓜派 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_pumpkin_pie_save",
+     "title": "南瓜派 · 余料",
+     "pos": [
+      6,
+      10
+     ],
+     "deps": [
+      "master_harvest_pumpkin_pie_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得南瓜种子 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:pumpkin_pie",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_pumpkin_pie_save",
+       "name": "南瓜派 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "tower_builder",
+   "file": "tower_builder",
+   "title": "营造会 · 塔内加工",
+   "group": "works",
+   "icon": "minecraft:brown_dye",
+   "subtitle": [
+    "亮塔核心座，主手棕色染料、副手原料，蹲下右键。印色不消耗。"
+   ],
+   "quests": [
+    {
+     "key": "master_builder_stone_bricks_open",
+     "title": "石砖 · 开工",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "master_builder_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在1级或更高的亮塔，主手棕色染料，副手放普通石头 5 个，蹲下右键核心座。得到石砖 4 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:stone_bricks",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_stone_bricks_open",
+       "name": "石砖 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_stone_bricks_trim",
+     "title": "石砖 · 省料",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "master_builder_stone_bricks_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收石头 4 个，仍出石砖 4 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:stone_bricks",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_stone_bricks_trim",
+       "name": "石砖 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_stone_bricks_batch",
+     "title": "石砖 · 连做",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "master_builder_stone_bricks_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份棕色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:stone_bricks",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_stone_bricks_batch",
+       "name": "石砖 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_stone_bricks_save",
+     "title": "石砖 · 余料",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "master_builder_stone_bricks_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得石砖台阶 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:stone_bricks",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_stone_bricks_save",
+       "name": "石砖 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_smooth_sandstone_open",
+     "title": "平滑砂岩 · 开工",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "master_builder_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在2级或更高的亮塔，主手棕色染料，副手放普通砂岩 5 个，蹲下右键核心座。得到平滑砂岩 4 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:smooth_sandstone",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_smooth_sandstone_open",
+       "name": "平滑砂岩 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_smooth_sandstone_trim",
+     "title": "平滑砂岩 · 省料",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "master_builder_smooth_sandstone_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收砂岩 4 个，仍出平滑砂岩 4 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:smooth_sandstone",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_smooth_sandstone_trim",
+       "name": "平滑砂岩 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_smooth_sandstone_batch",
+     "title": "平滑砂岩 · 连做",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "master_builder_smooth_sandstone_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份棕色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:smooth_sandstone",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_smooth_sandstone_batch",
+       "name": "平滑砂岩 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_smooth_sandstone_save",
+     "title": "平滑砂岩 · 余料",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "master_builder_smooth_sandstone_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得砂岩台阶 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:smooth_sandstone",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_smooth_sandstone_save",
+       "name": "平滑砂岩 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_polished_deepslate_open",
+     "title": "磨制深板岩 · 开工",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "master_builder_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在3级或更高的亮塔，主手棕色染料，副手放普通深板岩 5 个，蹲下右键核心座。得到磨制深板岩 4 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:polished_deepslate",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_polished_deepslate_open",
+       "name": "磨制深板岩 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_polished_deepslate_trim",
+     "title": "磨制深板岩 · 省料",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "master_builder_polished_deepslate_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收深板岩 4 个，仍出磨制深板岩 4 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:polished_deepslate",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_polished_deepslate_trim",
+       "name": "磨制深板岩 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_polished_deepslate_batch",
+     "title": "磨制深板岩 · 连做",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "master_builder_polished_deepslate_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份棕色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:polished_deepslate",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_polished_deepslate_batch",
+       "name": "磨制深板岩 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_polished_deepslate_save",
+     "title": "磨制深板岩 · 余料",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "master_builder_polished_deepslate_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得深板岩砖台阶 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:polished_deepslate",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_polished_deepslate_save",
+       "name": "磨制深板岩 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_polished_granite_open",
+     "title": "磨制花岗岩 · 开工",
+     "pos": [
+      0,
+      6
+     ],
+     "deps": [
+      "master_builder_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在4级或更高的亮塔，主手棕色染料，副手放普通花岗岩 5 个，蹲下右键核心座。得到磨制花岗岩 4 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:polished_granite",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_polished_granite_open",
+       "name": "磨制花岗岩 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_polished_granite_trim",
+     "title": "磨制花岗岩 · 省料",
+     "pos": [
+      2,
+      6
+     ],
+     "deps": [
+      "master_builder_polished_granite_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收花岗岩 4 个，仍出磨制花岗岩 4 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:polished_granite",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_polished_granite_trim",
+       "name": "磨制花岗岩 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_polished_granite_batch",
+     "title": "磨制花岗岩 · 连做",
+     "pos": [
+      4,
+      6
+     ],
+     "deps": [
+      "master_builder_polished_granite_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份棕色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:polished_granite",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_polished_granite_batch",
+       "name": "磨制花岗岩 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_polished_granite_save",
+     "title": "磨制花岗岩 · 余料",
+     "pos": [
+      6,
+      6
+     ],
+     "deps": [
+      "master_builder_polished_granite_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得花岗岩台阶 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:polished_granite",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_polished_granite_save",
+       "name": "磨制花岗岩 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_polished_andesite_open",
+     "title": "磨制安山岩 · 开工",
+     "pos": [
+      0,
+      8
+     ],
+     "deps": [
+      "master_builder_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在5级或更高的亮塔，主手棕色染料，副手放普通安山岩 5 个，蹲下右键核心座。得到磨制安山岩 4 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:polished_andesite",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_polished_andesite_open",
+       "name": "磨制安山岩 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_polished_andesite_trim",
+     "title": "磨制安山岩 · 省料",
+     "pos": [
+      2,
+      8
+     ],
+     "deps": [
+      "master_builder_polished_andesite_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收安山岩 4 个，仍出磨制安山岩 4 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:polished_andesite",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_polished_andesite_trim",
+       "name": "磨制安山岩 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_polished_andesite_batch",
+     "title": "磨制安山岩 · 连做",
+     "pos": [
+      4,
+      8
+     ],
+     "deps": [
+      "master_builder_polished_andesite_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份棕色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:polished_andesite",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_polished_andesite_batch",
+       "name": "磨制安山岩 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_polished_andesite_save",
+     "title": "磨制安山岩 · 余料",
+     "pos": [
+      6,
+      8
+     ],
+     "deps": [
+      "master_builder_polished_andesite_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得安山岩台阶 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:polished_andesite",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_polished_andesite_save",
+       "name": "磨制安山岩 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_polished_diorite_open",
+     "title": "磨制闪长岩 · 开工",
+     "pos": [
+      0,
+      10
+     ],
+     "deps": [
+      "master_builder_lead"
+     ],
+     "text": [
+      "交 8 枚声望币。在6级或更高的亮塔，主手棕色染料，副手放普通闪长岩 5 个，蹲下右键核心座。得到磨制闪长岩 4 个。染料保留。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:polished_diorite",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_polished_diorite_open",
+       "name": "磨制闪长岩 · 开工"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_polished_diorite_trim",
+     "title": "磨制闪长岩 · 省料",
+     "pos": [
+      2,
+      10
+     ],
+     "deps": [
+      "master_builder_polished_diorite_open"
+     ],
+     "text": [
+      "交 16 枚声望币。每批只收闪长岩 4 个，仍出磨制闪长岩 4 个。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:polished_diorite",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_polished_diorite_trim",
+       "name": "磨制闪长岩 · 省料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_polished_diorite_batch",
+     "title": "磨制闪长岩 · 连做",
+     "pos": [
+      4,
+      10
+     ],
+     "deps": [
+      "master_builder_polished_diorite_trim"
+     ],
+     "text": [
+      "交 24 枚声望币。主手拿几份棕色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 24
+      }
+     ],
+     "icon": "minecraft:polished_diorite",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_polished_diorite_batch",
+       "name": "磨制闪长岩 · 连做"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_polished_diorite_save",
+     "title": "磨制闪长岩 · 余料",
+     "pos": [
+      6,
+      10
+     ],
+     "deps": [
+      "master_builder_polished_diorite_batch"
+     ],
+     "text": [
+      "交 32 枚声望币。每批另得闪长岩台阶 1 个。给副产物留一个空位。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:polished_diorite",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_polished_diorite_save",
+       "name": "磨制闪长岩 · 余料"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "journal_2",
+   "file": "journal_2",
+   "title": "港口手记 · 饭盒",
+   "group": "guide",
+   "icon": "minecraft:writable_book",
+   "subtitle": [
+    "可以乱序寻找。新生成战利品的箱子才有散页。"
+   ],
+   "quests": [
+    {
+     "key": "leaf_7",
+     "title": "空饭盒",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "地牢的箱子。牢门里面有一只饭盒，刻着今日无事。有人每天把它擦干净，再从栏杆底下推出去。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_7",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_8",
+     "title": "一条蓝线",
+     "pos": [
+      3,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "制图师家的箱子。制图师收到饭盒的时候，里面装的是一卷蓝线。她沿着线走到井边，听见地下有人敲了三下。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_8",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_9",
+     "title": "一根短梯",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "工具匠家的箱子。我把梯子放到井里。离地差了两格，底下的人说不要紧，他已经站在一双肩膀上。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_9",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_10",
+     "title": "肩膀",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "雪屋的箱子。屋里挤了两个人。高个子一进门就坐下了。矮个子踮着脚给他拍掉肩上的雪。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_10",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_11",
+     "title": "第七份",
+     "pos": [
+      3,
+      2
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "沉船补给舱的箱子。六个人开船，七只饭盒。多出来的那只没有盖子，放在船头给一只瘸腿的海鸟。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_11",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_12",
+     "title": "回信",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "埋藏的宝藏的箱子。海鸟从海里叼回一个盖子。今日无事四个字的背面刻着两行字。第一行是谢谢，第二行是明天见。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_12",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "journal_end_0",
+     "title": "替第七位摆餐具",
+     "pos": [
+      3,
+      4
+     ],
+     "deps": [
+      "leaf_7",
+      "leaf_8",
+      "leaf_9",
+      "leaf_10",
+      "leaf_11",
+      "leaf_12"
+     ],
+     "text": [
+      "回到港口时，饭盒已经搁在窗台上了。这一次里面有两双筷子。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:book",
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "journal_3",
+   "file": "journal_3",
+   "title": "港口手记 · 借光",
+   "group": "guide",
+   "icon": "minecraft:writable_book",
+   "subtitle": [
+    "可以乱序寻找。新生成战利品的箱子才有散页。"
+   ],
+   "quests": [
+    {
+     "key": "leaf_13",
+     "title": "熄灯后",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "掠夺者前哨站的箱子。哨塔每天少一支火把。守夜人不肯锁库房，说有人借着这点光走夜路。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_13",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_14",
+     "title": "窗台",
+     "pos": [
+      3,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "林地府邸的箱子。第八天我们沿着火把走到了大宅。二楼最远的窗台上有一只正在晒干的小鞋。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_14",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_15",
+     "title": "粉笔画",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "要塞走廊的箱子。墙根画了七只带轮子的船。第八只船没有轮子。有人用粉笔在下面添了一条河。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_15",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_16",
+     "title": "约定",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "废弃传送门的箱子。门里没有河，只有一封写给守夜人的信。等我找到另一只鞋，就把所有火把送回去。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_16",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_17",
+     "title": "桥下",
+     "pos": [
+      3,
+      2
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "堡垒遗迹桥梁的箱子。桥底下挂着两只鞋，一大一小。里面各塞着四根火把，旁边还放着一小包火柴。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_17",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_18",
+     "title": "归还八支",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "堡垒遗迹藏宝室的箱子。收据上写着归还八支，借出十六支。守夜人把鞋送回港口，自己也走上了那条路。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_18",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "journal_end_1",
+     "title": "下一班守夜人",
+     "pos": [
+      3,
+      4
+     ],
+     "deps": [
+      "leaf_13",
+      "leaf_14",
+      "leaf_15",
+      "leaf_16",
+      "leaf_17",
+      "leaf_18"
+     ],
+     "text": [
+      "门口留了十六个空位。你把提灯挂上去，第一位过路人终于有地方歇脚。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:book",
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "parcel",
+   "file": "parcel",
+   "title": "仓库 · 按单分流",
+   "group": "guide",
+   "icon": "modularrouters:modular_router",
+   "subtitle": [
+    "每行是一项独立工程。物品先在背包里登记，之后再安装或加工。"
+   ],
+   "quests": [
+    {
+     "key": "parcel_0",
+     "title": "物品路由器",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "先做一个只有进货箱和收货箱的试验台。别直接接主仓。"
+     ],
+     "tasks": [
+      {
+       "have": "modularrouters:modular_router",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "parcel_1",
+     "title": "空白模块",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "parcel_0"
+     ],
+     "text": [
+      "留一个空白模块当备件。把进、出两个方向标在箱盖上。"
+     ],
+     "tasks": [
+      {
+       "have": "modularrouters:blank_module",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "parcel_2",
+     "title": "抽取模块 Mk1",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "parcel_1"
+     ],
+     "text": [
+      "从进货箱只取一种样品。先拿石头试，别把整箱原料卷进去。"
+     ],
+     "tasks": [
+      {
+       "have": "modularrouters:puller_module_1",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "parcel_3",
+     "title": "发送模块 Mk1",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "parcel_2"
+     ],
+     "text": [
+      "检查收货箱里只有刚才的样品，再给线路供货。"
+     ],
+     "tasks": [
+      {
+       "have": "modularrouters:sender_module_1",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "parcel_4",
+     "title": "批量物品过滤器",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "为一条只收建材的支路列白名单。矿物留在原仓。"
+     ],
+     "tasks": [
+      {
+       "have": "modularrouters:bulk_item_filter",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "parcel_5",
+     "title": "按mod分拣过滤器",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "parcel_4"
+     ],
+     "text": [
+      "给同一模组的备用件分柜，检查跨模组的同名材料。"
+     ],
+     "tasks": [
+      {
+       "have": "modularrouters:mod_filter",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "parcel_6",
+     "title": "调节拓展",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "parcel_5"
+     ],
+     "text": [
+      "订好最低库存，再从收货端抽走一批，看缺口有没有补上。"
+     ],
+     "tasks": [
+      {
+       "have": "modularrouters:regulator_augment",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "parcel_7",
+     "title": "分配模块",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "parcel_6"
+     ],
+     "text": [
+      "分给两条装配线，停掉一条，确认另一条仍有进货。"
+     ],
+     "tasks": [
+      {
+       "have": "modularrouters:distributor_module",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "parcel_8",
+     "title": "虚空模块",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "把散落的副产物先收到独立缓存，别把返工件丢弃。"
+     ],
+     "tasks": [
+      {
+       "have": "modularrouters:vacuum_module",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "parcel_9",
+     "title": "堆叠升级",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "parcel_8"
+     ],
+     "text": [
+      "按组搬运前查接收端容量，尤其是放不下整组的机器。"
+     ],
+     "tasks": [
+      {
+       "have": "modularrouters:stack_upgrade",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "parcel_10",
+     "title": "速度升级",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "parcel_9"
+     ],
+     "text": [
+      "记录同一箱货升级前后的搬空时间。仓库里先留一箱缓冲。"
+     ],
+     "tasks": [
+      {
+       "have": "modularrouters:speed_upgrade",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "parcel_11",
+     "title": "安全升级",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "parcel_10"
+     ],
+     "text": [
+      "按队友名单复查访问权限，离队后再测一次。"
+     ],
+     "tasks": [
+      {
+       "have": "modularrouters:security_upgrade",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "cabling",
+   "file": "cabling",
+   "title": "一根线的四种货",
+   "group": "guide",
+   "icon": "laserio:logic_chip_raw",
+   "subtitle": [
+    "每行是一项独立工程。物品先在背包里登记，之后再安装或加工。"
+   ],
+   "quests": [
+    {
+     "key": "cabling_0",
+     "title": "未处理的逻辑芯片",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "墙上画出输入、缓存、输出。留一条空路给以后的副产物。"
+     ],
+     "tasks": [
+      {
+       "have": "laserio:logic_chip_raw",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "cabling_1",
+     "title": "逻辑芯片",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "cabling_0"
+     ],
+     "text": [
+      "备一组芯片，修一个节点时不用停下整条生产线。"
+     ],
+     "tasks": [
+      {
+       "have": "laserio:logic_chip",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "cabling_2",
+     "title": "激光连接器",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "cabling_1"
+     ],
+     "text": [
+      "先从同一个房间两侧找一对能看见的位置。"
+     ],
+     "tasks": [
+      {
+       "have": "laserio:laser_connector",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "cabling_3",
+     "title": "激光节点",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "cabling_2"
+     ],
+     "text": [
+      "给节点后的设备留一格检修位，接好后检查两端。"
+     ],
+     "tasks": [
+      {
+       "have": "laserio:laser_node",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "cabling_4",
+     "title": "物品卡",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "只接一个物品输出，搬四件样品，再核对箱子。"
+     ],
+     "tasks": [
+      {
+       "have": "laserio:card_item",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "cabling_5",
+     "title": "流体卡",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "cabling_4"
+     ],
+     "text": [
+      "液体另分通道。先用水检查流向，别让两种流体进同一只罐。"
+     ],
+     "tasks": [
+      {
+       "have": "laserio:card_fluid",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "cabling_6",
+     "title": "能量卡",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "cabling_5"
+     ],
+     "text": [
+      "确认用电设备的接口，再接电。不要把不同电制视作通用。"
+     ],
+     "tasks": [
+      {
+       "have": "laserio:card_energy",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "cabling_7",
+     "title": "红石卡",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "cabling_6"
+     ],
+     "text": [
+      "留一根维护用的停机信号。开机之前先试一次停机。"
+     ],
+     "tasks": [
+      {
+       "have": "laserio:card_redstone",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "cabling_8",
+     "title": "基础过滤器",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "让主产物和返工件走不同的箱子。"
+     ],
+     "tasks": [
+      {
+       "have": "laserio:filter_basic",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "cabling_9",
+     "title": "计数过滤器",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "cabling_8"
+     ],
+     "text": [
+      "给输出箱设定备货数，再拿走半组看补货。"
+     ],
+     "tasks": [
+      {
+       "have": "laserio:filter_count",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "cabling_10",
+     "title": "标签过滤器",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "cabling_9"
+     ],
+     "text": [
+      "查看标签实际包含的物品，确认没有把稀有板材一起带走。"
+     ],
+     "tasks": [
+      {
+       "have": "laserio:filter_tag",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "cabling_11",
+     "title": "激光扳手",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "cabling_10"
+     ],
+     "text": [
+      "拆临时连线，在仓库门口留好工具和单独的维修箱。"
+     ],
+     "tasks": [
+      {
+       "have": "laserio:laser_wrench",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "botanic_works",
+   "file": "botanic_works",
+   "title": "花房的夜班",
+   "group": "works",
+   "icon": "botanicalmachinery:mana_emerald",
+   "subtitle": [
+    "每行是一项独立工程。物品先在背包里登记，之后再安装或加工。"
+   ],
+   "quests": [
+    {
+     "key": "botanic_works_0",
+     "title": "魔力绿宝石",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "先看魔力池的储量。新祭坛的绿宝石做法也要第一章核心和一阶火种。"
+     ],
+     "tasks": [
+      {
+       "have": "botanicalmachinery:mana_emerald",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "botanic_works_1",
+     "title": "符文祭坛",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "botanic_works_0"
+     ],
+     "text": [
+      "为手工祭坛留一块空地，机械线停转时仍能制符文。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:runic_altar",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "botanic_works_2",
+     "title": "机械花药台",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "botanic_works_1"
+     ],
+     "text": [
+      "给种子、水和花瓣各留一个补料口。一次先试一朵花。"
+     ],
+     "tasks": [
+      {
+       "have": "botanicalmachinery:mechanical_apothecary",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "botanic_works_3",
+     "title": "机械符文祭坛",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "botanic_works_2"
+     ],
+     "text": [
+      "先把符文分开入库。检查重复订单能不能取回上一批的材料。"
+     ],
+     "tasks": [
+      {
+       "have": "botanicalmachinery:mechanical_runic_altar",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "botanic_works_4",
+     "title": "魔力储存盒",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "标出夜间备用魔力的存放处。先供必要设备。"
+     ],
+     "tasks": [
+      {
+       "have": "botanicalmachinery:mana_battery",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "botanic_works_5",
+     "title": "机械魔力池",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "botanic_works_4"
+     ],
+     "text": [
+      "把常用的魔力材料单设输出箱，别让成品回到输入端。"
+     ],
+     "tasks": [
+      {
+       "have": "botanicalmachinery:mechanical_mana_pool",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "botanic_works_6",
+     "title": "魔力转换器",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "botanic_works_5"
+     ],
+     "text": [
+      "留一只池作对照。给同一台用电设备充能，记录魔力花费和收到的能量。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:mana_fluxfield",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "botanic_works_7",
+     "title": "机械植物酿造台",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "botanic_works_6"
+     ],
+     "text": [
+      "备一批远征药剂。第一瓶交给出发的人，余下的留作备份。"
+     ],
+     "tasks": [
+      {
+       "have": "botanicalmachinery:mechanical_brewery",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "botanic_works_8",
+     "title": "机械白雏菊",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "把原料和处理后的石材分仓，留出花房中间的通道。"
+     ],
+     "tasks": [
+      {
+       "have": "botanicalmachinery:mechanical_daisy",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "botanic_works_9",
+     "title": "工业凝聚板",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "botanic_works_8"
+     ],
+     "text": [
+      "第一次试产就记录供魔中断的位置，准备停机时能取出的缓冲箱。"
+     ],
+     "tasks": [
+      {
+       "have": "botanicalmachinery:industrial_agglomeration_factory",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "botanic_works_10",
+     "title": "微型精灵门",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "botanic_works_9"
+     ],
+     "text": [
+      "把交换用的货物单独放，按出发前的清单复查交换结果。"
+     ],
+     "tasks": [
+      {
+       "have": "botanicalmachinery:alfheim_market",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "botanic_works_11",
+     "title": "泰拉钢锭",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "botanic_works_10"
+     ],
+     "text": [
+      "给第五章留一批，备料够了再把富余的转入建筑仓。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:terrasteel_ingot",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "mobile_works",
+   "file": "mobile_works",
+   "title": "随身样板间",
+   "group": "guide",
+   "icon": "ae2:wireless_access_point",
+   "subtitle": [
+    "每行是一项独立工程。物品先在背包里登记，之后再安装或加工。"
+   ],
+   "quests": [
+    {
+     "key": "mobile_works_0",
+     "title": "ME无线访问点",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "从仓库门口测一次访问距离。把失去连接的地点标在地图上。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:wireless_access_point",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "mobile_works_1",
+     "title": "无线样板管理终端",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "mobile_works_0"
+     ],
+     "text": [
+      "给常用样板分区，先在库房确认权限。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2wtlib:wireless_pattern_access_terminal",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "mobile_works_2",
+     "title": "无线样板终端",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "mobile_works_1"
+     ],
+     "text": [
+      "去装配线旁记录一张新样板，返回仓库检查输入。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2wtlib:wireless_pattern_encoding_terminal",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "mobile_works_3",
+     "title": "量子桥卡",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "mobile_works_2"
+     ],
+     "text": [
+      "分开测试同维度远端和跨维度访问，保留手动回港的路。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2wtlib:quantum_bridge_card",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "mobile_works_4",
+     "title": "合成单元",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "从小订单开始，检查中间件会不会占完存储。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:crafting_unit",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "mobile_works_5",
+     "title": "并行处理单元",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "mobile_works_4"
+     ],
+     "text": [
+      "给可以并行的工序留独立设备，比较连续两批的耗时。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:crafting_accelerator",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "mobile_works_6",
+     "title": "合成监控器",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "mobile_works_5"
+     ],
+     "text": [
+      "故意拿走一种原料，观察哪一笔订单先等待。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:crafting_monitor",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "mobile_works_7",
+     "title": "磁卡",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "mobile_works_6"
+     ],
+     "text": [
+      "在空地试一件普通掉落物。回公共车间前核对拾取范围。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2wtlib:magnet_card",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "pantry_field",
+   "file": "pantry_field",
+   "title": "试验田与种子库",
+   "group": "guide",
+   "icon": "thermal:watering_can",
+   "subtitle": [
+    "每行是一项独立工程。物品先在背包里登记，之后再安装或加工。"
+   ],
+   "quests": [
+    {
+     "key": "pantry_field_0",
+     "title": "洒水壶",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "在水源旁建两块试验田。一块照料，一块保留原样。"
+     ],
+     "tasks": [
+      {
+       "have": "thermal:watering_can",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "pantry_field_1",
+     "title": "通量植育土",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "pantry_field_0"
+     ],
+     "text": [
+      "在试验田一侧铺新土。同一天播同样多的种子。"
+     ],
+     "tasks": [
+      {
+       "have": "thermal:phytosoil",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "pantry_field_2",
+     "title": "玉米种子",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "pantry_field_1"
+     ],
+     "text": [
+      "留一份不下田的玉米种子。记录第一次收成用了几天。"
+     ],
+     "tasks": [
+      {
+       "have": "thermal:corn_seeds",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "pantry_field_3",
+     "title": "箱装玉米",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "pantry_field_2"
+     ],
+     "text": [
+      "把第一批丰收封成一块，交给下次开荒的队员。"
+     ],
+     "tasks": [
+      {
+       "have": "thermal:corn_block",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "pantry_field_4",
+     "title": "甜椒种子",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "按颜色分种子箱。把彩椒放在去厨房的路旁。"
+     ],
+     "tasks": [
+      {
+       "have": "thermal:bell_pepper_seeds",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "pantry_field_5",
+     "title": "甜椒",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "pantry_field_4"
+     ],
+     "text": [
+      "每次收获先分出留种量，剩下的才送去做菜。"
+     ],
+     "tasks": [
+      {
+       "have": "thermal:bell_pepper",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "pantry_field_6",
+     "title": "四季豆",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "pantry_field_5"
+     ],
+     "text": [
+      "给豆类另开一畦，比较两种蔬菜的收获间隔。"
+     ],
+     "tasks": [
+      {
+       "have": "thermal:green_bean",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "pantry_field_7",
+     "title": "四季豆派",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "pantry_field_6"
+     ],
+     "text": [
+      "第一份给值夜人。下一批先算好农田能供应多少。"
+     ],
+     "tasks": [
+      {
+       "have": "thermal:green_bean_pie",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "pantry_field_8",
+     "title": "花生种子",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "在过道另一边播花生，标记播种季节。"
+     ],
+     "tasks": [
+      {
+       "have": "thermal:peanut_seeds",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "pantry_field_9",
+     "title": "花生",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "pantry_field_8"
+     ],
+     "text": [
+      "厨房和种子库分别验收。种子不足就先停一炉。"
+     ],
+     "tasks": [
+      {
+       "have": "thermal:peanut",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "pantry_field_10",
+     "title": "罐装花生酱",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "pantry_field_9"
+     ],
+     "text": [
+      "给远行便当留一份，常用的配料放在厨师够得着的地方。"
+     ],
+     "tasks": [
+      {
+       "have": "thermal:peanut_butter",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "pantry_field_11",
+     "title": "花生酱果酱三明治",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "pantry_field_10"
+     ],
+     "text": [
+      "装一份野餐篮。换季后回来检查种子库里还缺什么。"
+     ],
+     "tasks": [
+      {
+       "have": "thermal:pbj_sandwich",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "drydock",
+   "file": "drydock",
+   "title": "干船坞 · 维修班",
+   "group": "guide",
+   "icon": "thermal:flux_capacitor",
+   "subtitle": [
+    "每行是一项独立工程。物品先在背包里登记，之后再安装或加工。"
+   ],
+   "quests": [
+    {
+     "key": "drydock_0",
+     "title": "通量电容",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "和机房约定一处固定充电位，留一个备用电容。"
+     ],
+     "tasks": [
+      {
+       "have": "thermal:flux_capacitor",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "drydock_1",
+     "title": "通量电钻",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "drydock_0"
+     ],
+     "text": [
+      "从一段废弃巷道试钻。记下单程耗电，给回程留余量。"
+     ],
+     "tasks": [
+      {
+       "have": "thermal:flux_drill",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "drydock_2",
+     "title": "通量电锯",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "drydock_1"
+     ],
+     "text": [
+      "在木材仓旁开辟试验林。先清出一条撤离的路。"
+     ],
+     "tasks": [
+      {
+       "have": "thermal:flux_saw",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "drydock_3",
+     "title": "通量磁铁",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "drydock_2"
+     ],
+     "text": [
+      "试着回收地面样品，离开时检查背包里有没有队友的零件。"
+     ],
+     "tasks": [
+      {
+       "have": "thermal:flux_magnet",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "drydock_4",
+     "title": "凿子",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "拿一块样材试纹理。船坞区、仓库区用两种不同的地面。"
+     ],
+     "tasks": [
+      {
+       "have": "rechiseled:chisel",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "drydock_5",
+     "title": "石质地砖",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "drydock_4"
+     ],
+     "text": [
+      "把入港方向铺成一条线，站在船舷看看是否好认。"
+     ],
+     "tasks": [
+      {
+       "have": "rechiseled:stone_tiles",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "drydock_6",
+     "title": "橡木马赛克",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "drydock_5"
+     ],
+     "text": [
+      "在休息间门口换成木纹，让进来的人能分辨干湿区。"
+     ],
+     "tasks": [
+      {
+       "have": "rechiseled:oak_planks_mosaic",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "drydock_7",
+     "title": "铁皮",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "drydock_6"
+     ],
+     "text": [
+      "最后给升降区包边。留一个可拆的检修口。"
+     ],
+     "tasks": [
+      {
+       "have": "rechiseled:iron_block_sheets",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "tidemenu",
+   "file": "tidemenu",
+   "title": "潮汐菜单",
+   "group": "guide",
+   "icon": "oceansdelight:cut_tentacles",
+   "subtitle": [
+    "每行是一项独立工程。物品先在背包里登记，之后再安装或加工。"
+   ],
+   "quests": [
+    {
+     "key": "tidemenu_0",
+     "title": "切段触手",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "趁船靠岸分装渔获。留一份给刀工练习。"
+     ],
+     "tasks": [
+      {
+       "have": "oceansdelight:cut_tentacles",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "tidemenu_1",
+     "title": "鱿鱼须串",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "tidemenu_0"
+     ],
+     "text": [
+      "把生串放一侧，空出另一侧给熟食。"
+     ],
+     "tasks": [
+      {
+       "have": "oceansdelight:tentacle_on_a_stick",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "tidemenu_2",
+     "title": "烤鱿鱼须串",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "tidemenu_1"
+     ],
+     "text": [
+      "趁热装入船夫的便当。第一批做好就查燃料余量。"
+     ],
+     "tasks": [
+      {
+       "have": "oceansdelight:baked_tentacle_on_a_stick",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "tidemenu_3",
+     "title": "鱿鱼圈",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "tidemenu_2"
+     ],
+     "text": [
+      "晚班的炸物放在窗口。记录出餐时间再决定下一炉。"
+     ],
+     "tasks": [
+      {
+       "have": "oceansdelight:squid_rings",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "tidemenu_4",
+     "title": "河豚肉片",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "在游戏的海味菜谱里检查用途，先留一份样品。"
+     ],
+     "tasks": [
+      {
+       "have": "oceansdelight:fugu_slice",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "tidemenu_5",
+     "title": "河豚寿司",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "tidemenu_4"
+     ],
+     "text": [
+      "安排一张单独的寿司台，别占用煮汤的位置。"
+     ],
+     "tasks": [
+      {
+       "have": "oceansdelight:fugu_roll",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "tidemenu_6",
+     "title": "守卫者尾",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "tidemenu_5"
+     ],
+     "text": [
+      "海底神殿的第一份渔获先登记，再交后厨。"
+     ],
+     "tasks": [
+      {
+       "have": "oceansdelight:guardian_tail",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "tidemenu_7",
+     "title": "熟守卫者尾",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "tidemenu_6"
+     ],
+     "text": [
+      "一半留给远征队，一半请帮忙运货的朋友。"
+     ],
+     "tasks": [
+      {
+       "have": "oceansdelight:cooked_guardian_tail",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "tidemenu_8",
+     "title": "生远古守卫者肉片",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "这道菜的食材有限，先登记再用。"
+     ],
+     "tasks": [
+      {
+       "have": "oceansdelight:elder_guardian_slice",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "tidemenu_9",
+     "title": "远古守卫者寿司",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "tidemenu_8"
+     ],
+     "text": [
+      "在码头摆上最后一道冷盘。把下一席的预订写在门口。"
+     ],
+     "tasks": [
+      {
+       "have": "oceansdelight:elder_guardian_roll",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "tidemenu_10",
+     "title": "炖海泡菜",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "tidemenu_9"
+     ],
+     "text": [
+      "用一道海菜补齐菜单，把难得的鱼留给远行的人。"
+     ],
+     "tasks": [
+      {
+       "have": "oceansdelight:braised_sea_pickle",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "tidemenu_11",
+     "title": "守卫者浓汤",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "tidemenu_10"
+     ],
+     "text": [
+      "最后一碗留在灯下。远征队回来时，码头上还有热气。"
+     ],
+     "tasks": [
+      {
+       "have": "oceansdelight:guardian_soup",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "grid_school",
+   "file": "grid_school",
+   "title": "电站 · 分段验收",
+   "group": "works",
+   "icon": "mekanismgenerators:solar_panel",
+   "subtitle": [
+    "每行是一项独立工程。物品先在背包里登记，之后再安装或加工。"
+   ],
+   "quests": [
+    {
+     "key": "grid_school_0",
+     "title": "太阳能板",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "选一处不会被新厂房遮住的屋顶。清点面板，给保养留过道。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanismgenerators:solar_panel",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "grid_school_1",
+     "title": "太阳能发电机",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "grid_school_0"
+     ],
+     "text": [
+      "记录白天能支撑的机器，给夜班准备独立储能。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanismgenerators:solar_generator",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "grid_school_2",
+     "title": "高级太阳能发电机",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "grid_school_1"
+     ],
+     "text": [
+      "扩建前后各看一次储能变化。优先保住仓库和回程补给。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanismgenerators:advanced_solar_generator",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "grid_school_3",
+     "title": "风力发电机",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "grid_school_2"
+     ],
+     "text": [
+      "把远端小站和主厂分开供电，确认停机时小站仍能工作。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanismgenerators:wind_generator",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "grid_school_4",
+     "title": "裂变反应堆外壳",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "对照通用机械的游戏内说明清点外壳。这一行只验收电站部件。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanismgenerators:fission_reactor_casing",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "grid_school_5",
+     "title": "强化玻璃",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "grid_school_4"
+     ],
+     "text": [
+      "机房留观察面。给后续扩建的位置装上路标。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanismgenerators:reactor_glass",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "grid_school_6",
+     "title": "裂变反应堆逻辑适配器",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "grid_school_5"
+     ],
+     "text": [
+      "给值班室单列一箱接口备件，按用途分开摆放。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanismgenerators:fission_reactor_logic_adapter",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "grid_school_7",
+     "title": "涡轮外壳",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "grid_school_6"
+     ],
+     "text": [
+      "发电区的库存单独记。屋顶封起来以前先走一遍维护路线。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanismgenerators:turbine_casing",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "grid_school_8",
+     "title": "涡轮阀门",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "仓库按收发方向分箱，验收时查一次库存。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanismgenerators:turbine_valve",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "grid_school_9",
+     "title": "涡轮转子",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "grid_school_8"
+     ],
+     "text": [
+      "整批进货以后核对两条机组的备件数。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanismgenerators:turbine_rotor",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "grid_school_10",
+     "title": "电磁线圈",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "grid_school_9"
+     ],
+     "text": [
+      "留一组给检修班。别把全部库存装进第一座厂房。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanismgenerators:electromagnetic_coil",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "grid_school_11",
+     "title": "涡轮排气口",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "grid_school_10"
+     ],
+     "text": [
+      "给这一区做一次交接。任务只记持有，满载发电留到现场复测。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanismgenerators:turbine_vent",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "orchard",
+   "file": "orchard",
+   "title": "蜜源与法术温室",
+   "group": "works",
+   "icon": "productivebees:bee_cage",
+   "subtitle": [
+    "每行是一项独立工程。物品先在背包里登记，之后再安装或加工。"
+   ],
+   "quests": [
+    {
+     "key": "orchard_0",
+     "title": "蜂笼",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "给两支蜂群各留一只笼，标明亲本。先学会找回跑出蜂房的蜜蜂。"
+     ],
+     "tasks": [
+      {
+       "have": "productivebees:bee_cage",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "orchard_1",
+     "title": "繁殖室",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "orchard_0"
+     ],
+     "text": [
+      "先用两个能补回的亲本试养，记录后代类型。"
+     ],
+     "tasks": [
+      {
+       "have": "productivebees:breeding_chamber",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "orchard_2",
+     "title": "蜂蜜点心",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "orchard_1"
+     ],
+     "text": [
+      "把喂食样品和厨房的蜂蜜分开保存。"
+     ],
+     "tasks": [
+      {
+       "have": "productivebees:honey_treat",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "orchard_3",
+     "title": "基因索引器",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "orchard_2"
+     ],
+     "text": [
+      "把留种箱和生产箱分开。先用同一亲本做对照，再更换其中一支。"
+     ],
+     "tasks": [
+      {
+       "have": "productivebees:gene_indexer",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "orchard_4",
+     "title": "初学者法术书",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "给温室留一页工具法术。把照明和移动放在不同的栏位。"
+     ],
+     "tasks": [
+      {
+       "have": "ars_nouveau:novice_spell_book",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "orchard_5",
+     "title": "符文 · 光源",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "orchard_4"
+     ],
+     "text": [
+      "在一小片暗处试验照明法术，记录范围后再铺第二排。"
+     ],
+     "tasks": [
+      {
+       "have": "ars_nouveau:glyph_light",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "orchard_6",
+     "title": "符文 · 生长",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "orchard_5"
+     ],
+     "text": [
+      "选一格小麦测试生长法术，旁边留一格对照。"
+     ],
+     "tasks": [
+      {
+       "have": "ars_nouveau:glyph_grow",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "orchard_7",
+     "title": "符文 · 缓降",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "orchard_6"
+     ],
+     "text": [
+      "为采摘高处果实准备缓降。先在地面附近试用。"
+     ],
+     "tasks": [
+      {
+       "have": "ars_nouveau:glyph_slowfall",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "orchard_8",
+     "title": "魔源罐",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "在温室边安排魔源储备，记下开工前的刻度。"
+     ],
+     "tasks": [
+      {
+       "have": "ars_nouveau:source_jar",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "orchard_9",
+     "title": "仪式火盆",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "orchard_8"
+     ],
+     "text": [
+      "给仪式留出固定场地。搬运时先收好上一次的余料。"
+     ],
+     "tasks": [
+      {
+       "have": "ars_nouveau:ritual_brazier",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "orchard_10",
+     "title": "升阳",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "orchard_9"
+     ],
+     "text": [
+      "分开记录仪式前后的时间与魔源。多人开服时先问同伴是否要保留夜间。"
+     ],
+     "tasks": [
+      {
+       "have": "ars_nouveau:ritual_sunrise",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "orchard_11",
+     "title": "生育",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "orchard_10"
+     ],
+     "text": [
+      "把育种区与收获区隔开。验收只看仪式材料，效果留给下一班记录。"
+     ],
+     "tasks": [
+      {
+       "have": "ars_nouveau:ritual_fertility",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
   }
  ],
  "facts": [
@@ -38235,6 +45563,853 @@
    "quests": [
     "scriptorium_6"
    ]
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "modularrouters:modular_router",
+   "input_any": [
+    "minecraft:iron_bars"
+   ],
+   "quests": [
+    "parcel_0"
+   ],
+   "claim": "物品路由器的配方中有 minecraft:iron_bars"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "modularrouters:blank_module",
+   "input_any": [
+    "minecraft:paper"
+   ],
+   "quests": [
+    "parcel_1"
+   ],
+   "claim": "空白模块的配方中有 minecraft:paper"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "modularrouters:puller_module_1",
+   "input_any": [
+    "modularrouters:blank_module"
+   ],
+   "quests": [
+    "parcel_2"
+   ],
+   "claim": "抽取模块 Mk1的配方中有 modularrouters:blank_module"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "modularrouters:sender_module_1",
+   "input_any": [
+    "modularrouters:blank_module"
+   ],
+   "quests": [
+    "parcel_3"
+   ],
+   "claim": "发送模块 Mk1的配方中有 modularrouters:blank_module"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "modularrouters:bulk_item_filter",
+   "input_any": [
+    "modularrouters:blank_module"
+   ],
+   "quests": [
+    "parcel_4"
+   ],
+   "claim": "批量物品过滤器的配方中有 modularrouters:blank_module"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "modularrouters:mod_filter",
+   "input_any": [
+    "modularrouters:bulk_item_filter"
+   ],
+   "quests": [
+    "parcel_5"
+   ],
+   "claim": "按mod分拣过滤器的配方中有 modularrouters:bulk_item_filter"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "modularrouters:regulator_augment",
+   "input_any": [
+    "minecraft:comparator"
+   ],
+   "quests": [
+    "parcel_6"
+   ],
+   "claim": "调节拓展的配方中有 minecraft:comparator"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "modularrouters:distributor_module",
+   "input_any": [
+    "modularrouters:blank_module"
+   ],
+   "quests": [
+    "parcel_7"
+   ],
+   "claim": "分配模块的配方中有 modularrouters:blank_module"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "modularrouters:vacuum_module",
+   "input_any": [
+    "modularrouters:blank_module"
+   ],
+   "quests": [
+    "parcel_8"
+   ],
+   "claim": "虚空模块的配方中有 modularrouters:blank_module"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "modularrouters:stack_upgrade",
+   "input_any": [
+    "modularrouters:blank_upgrade"
+   ],
+   "quests": [
+    "parcel_9"
+   ],
+   "claim": "堆叠升级的配方中有 modularrouters:blank_upgrade"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "modularrouters:speed_upgrade",
+   "input_any": [
+    "modularrouters:blank_upgrade"
+   ],
+   "quests": [
+    "parcel_10"
+   ],
+   "claim": "速度升级的配方中有 modularrouters:blank_upgrade"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "modularrouters:security_upgrade",
+   "input_any": [
+    "modularrouters:blank_upgrade"
+   ],
+   "quests": [
+    "parcel_11"
+   ],
+   "claim": "安全升级的配方中有 modularrouters:blank_upgrade"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "laserio:logic_chip_raw",
+   "input_any": [
+    "minecraft:clay_ball"
+   ],
+   "quests": [
+    "cabling_0"
+   ],
+   "claim": "未处理的逻辑芯片的配方中有 minecraft:clay_ball"
+  },
+  {
+   "type": "minecraft:smelting",
+   "output": "laserio:logic_chip",
+   "input_any": [
+    "laserio:logic_chip_raw"
+   ],
+   "quests": [
+    "cabling_1"
+   ],
+   "claim": "逻辑芯片的配方中有 laserio:logic_chip_raw"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "laserio:laser_connector",
+   "input_any": [
+    "laserio:logic_chip"
+   ],
+   "quests": [
+    "cabling_2"
+   ],
+   "claim": "激光连接器的配方中有 laserio:logic_chip"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "laserio:laser_node",
+   "input_any": [
+    "laserio:laser_connector"
+   ],
+   "quests": [
+    "cabling_3"
+   ],
+   "claim": "激光节点的配方中有 laserio:laser_connector"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "laserio:card_item",
+   "input_any": [
+    "laserio:logic_chip"
+   ],
+   "quests": [
+    "cabling_4"
+   ],
+   "claim": "物品卡的配方中有 laserio:logic_chip"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "laserio:card_fluid",
+   "input_any": [
+    "minecraft:bucket"
+   ],
+   "quests": [
+    "cabling_5"
+   ],
+   "claim": "流体卡的配方中有 minecraft:bucket"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "laserio:card_energy",
+   "input_any": [
+    "laserio:logic_chip"
+   ],
+   "quests": [
+    "cabling_6"
+   ],
+   "claim": "能量卡的配方中有 laserio:logic_chip"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "laserio:card_redstone",
+   "input_any": [
+    "laserio:logic_chip"
+   ],
+   "quests": [
+    "cabling_7"
+   ],
+   "claim": "红石卡的配方中有 laserio:logic_chip"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "laserio:filter_basic",
+   "input_any": [
+    "laserio:filter_basic"
+   ],
+   "quests": [
+    "cabling_8"
+   ],
+   "claim": "基础过滤器的配方中有 laserio:filter_basic"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "laserio:filter_count",
+   "input_any": [
+    "laserio:filter_count"
+   ],
+   "quests": [
+    "cabling_9"
+   ],
+   "claim": "计数过滤器的配方中有 laserio:filter_count"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "laserio:filter_tag",
+   "input_any": [
+    "laserio:filter_tag"
+   ],
+   "quests": [
+    "cabling_10"
+   ],
+   "claim": "标签过滤器的配方中有 laserio:filter_tag"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "laserio:laser_wrench",
+   "input_any": [
+    "laserio:logic_chip"
+   ],
+   "quests": [
+    "cabling_11"
+   ],
+   "claim": "激光扳手的配方中有 laserio:logic_chip"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "botanicalmachinery:mana_emerald",
+   "input_any": [
+    "botanicalmachinery:mana_emerald_block"
+   ],
+   "quests": [
+    "botanic_works_0"
+   ],
+   "claim": "魔力绿宝石的配方中有 botanicalmachinery:mana_emerald_block"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "botania:runic_altar",
+   "input_any": [
+    "botanicalmachinery:mana_emerald"
+   ],
+   "quests": [
+    "botanic_works_1"
+   ],
+   "claim": "符文祭坛的配方中有 botanicalmachinery:mana_emerald"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "botanicalmachinery:mechanical_apothecary",
+   "input_any": [
+    "botania:aura_ring_greater"
+   ],
+   "quests": [
+    "botanic_works_2"
+   ],
+   "claim": "机械花药台的配方中有 botania:aura_ring_greater"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "botanicalmachinery:mechanical_runic_altar",
+   "input_any": [
+    "botania:aura_ring_greater"
+   ],
+   "quests": [
+    "botanic_works_3"
+   ],
+   "claim": "机械符文祭坛的配方中有 botania:aura_ring_greater"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "botanicalmachinery:mana_battery",
+   "input_any": [
+    "botanicalmachinery:mana_emerald_block"
+   ],
+   "quests": [
+    "botanic_works_4"
+   ],
+   "claim": "魔力储存盒的配方中有 botanicalmachinery:mana_emerald_block"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "botanicalmachinery:mechanical_mana_pool",
+   "input_any": [
+    "botania:aura_ring_greater"
+   ],
+   "quests": [
+    "botanic_works_5"
+   ],
+   "claim": "机械魔力池的配方中有 botania:aura_ring_greater"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "botania:mana_fluxfield",
+   "input_any": [
+    "minecraft:redstone_block"
+   ],
+   "quests": [
+    "botanic_works_6"
+   ],
+   "claim": "魔力转换器的配方中有 minecraft:redstone_block"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "botanicalmachinery:mechanical_brewery",
+   "input_any": [
+    "botania:aura_ring_greater"
+   ],
+   "quests": [
+    "botanic_works_7"
+   ],
+   "claim": "机械植物酿造台的配方中有 botania:aura_ring_greater"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "botanicalmachinery:mechanical_daisy",
+   "input_any": [
+    "botania:aura_ring_greater"
+   ],
+   "quests": [
+    "botanic_works_8"
+   ],
+   "claim": "机械白雏菊的配方中有 botania:aura_ring_greater"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "botanicalmachinery:industrial_agglomeration_factory",
+   "input_any": [
+    "botania:aura_ring_greater"
+   ],
+   "quests": [
+    "botanic_works_9"
+   ],
+   "claim": "工业凝聚板的配方中有 botania:aura_ring_greater"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "botanicalmachinery:alfheim_market",
+   "input_any": [
+    "botania:aura_ring_greater"
+   ],
+   "quests": [
+    "botanic_works_10"
+   ],
+   "claim": "微型精灵门的配方中有 botania:aura_ring_greater"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "ae2:wireless_access_point",
+   "input_any": [
+    "ae2:wireless_receiver"
+   ],
+   "quests": [
+    "mobile_works_0"
+   ],
+   "claim": "ME无线访问点的配方中有 ae2:wireless_receiver"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "ae2wtlib:wireless_pattern_access_terminal",
+   "input_any": [
+    "ae2:wireless_receiver"
+   ],
+   "quests": [
+    "mobile_works_1"
+   ],
+   "claim": "无线样板管理终端的配方中有 ae2:wireless_receiver"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "ae2wtlib:wireless_pattern_encoding_terminal",
+   "input_any": [
+    "ae2:wireless_crafting_terminal"
+   ],
+   "quests": [
+    "mobile_works_2"
+   ],
+   "claim": "无线样板终端的配方中有 ae2:wireless_crafting_terminal"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "ae2wtlib:quantum_bridge_card",
+   "input_any": [
+    "ae2:fluix_pearl"
+   ],
+   "quests": [
+    "mobile_works_3"
+   ],
+   "claim": "量子桥卡的配方中有 ae2:fluix_pearl"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "ae2:crafting_accelerator",
+   "input_any": [
+    "ae2:crafting_unit"
+   ],
+   "quests": [
+    "mobile_works_5"
+   ],
+   "claim": "并行处理单元的配方中有 ae2:crafting_unit"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "ae2:crafting_monitor",
+   "input_any": [
+    "ae2:crafting_unit"
+   ],
+   "quests": [
+    "mobile_works_6"
+   ],
+   "claim": "合成监控器的配方中有 ae2:crafting_unit"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "ae2wtlib:magnet_card",
+   "input_any": [
+    "minecraft:redstone_block"
+   ],
+   "quests": [
+    "mobile_works_7"
+   ],
+   "claim": "磁卡的配方中有 minecraft:redstone_block"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "thermal:watering_can",
+   "input_any": [
+    "minecraft:bucket"
+   ],
+   "quests": [
+    "pantry_field_0"
+   ],
+   "claim": "洒水壶的配方中有 minecraft:bucket"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "thermal:phytosoil",
+   "input_any": [
+    "thermal:phytogro"
+   ],
+   "quests": [
+    "pantry_field_1"
+   ],
+   "claim": "通量植育土的配方中有 thermal:phytogro"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "thermal:corn_block",
+   "input_any": [
+    "thermal:corn"
+   ],
+   "quests": [
+    "pantry_field_3"
+   ],
+   "claim": "箱装玉米的配方中有 thermal:corn"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "thermal:bell_pepper",
+   "input_any": [
+    "thermal:bell_pepper_block"
+   ],
+   "quests": [
+    "pantry_field_5"
+   ],
+   "claim": "甜椒的配方中有 thermal:bell_pepper_block"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "thermal:green_bean",
+   "input_any": [
+    "thermal:green_bean_block"
+   ],
+   "quests": [
+    "pantry_field_6"
+   ],
+   "claim": "四季豆的配方中有 thermal:green_bean_block"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "thermal:green_bean_pie",
+   "input_any": [
+    "minecraft:egg"
+   ],
+   "quests": [
+    "pantry_field_7"
+   ],
+   "claim": "四季豆派的配方中有 minecraft:egg"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "thermal:peanut",
+   "input_any": [
+    "thermal:peanut_block"
+   ],
+   "quests": [
+    "pantry_field_9"
+   ],
+   "claim": "花生的配方中有 thermal:peanut_block"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "thermal:peanut_butter",
+   "input_any": [
+    "thermal:jar"
+   ],
+   "quests": [
+    "pantry_field_10"
+   ],
+   "claim": "罐装花生酱的配方中有 thermal:jar"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "thermal:pbj_sandwich",
+   "input_any": [
+    "minecraft:bread"
+   ],
+   "quests": [
+    "pantry_field_11"
+   ],
+   "claim": "花生酱果酱三明治的配方中有 minecraft:bread"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "thermal:flux_capacitor",
+   "input_any": [
+    "thermal:rf_coil"
+   ],
+   "quests": [
+    "drydock_0"
+   ],
+   "claim": "通量电容的配方中有 thermal:rf_coil"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "thermal:flux_drill",
+   "input_any": [
+    "thermal:rf_coil"
+   ],
+   "quests": [
+    "drydock_1"
+   ],
+   "claim": "通量电钻的配方中有 thermal:rf_coil"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "thermal:flux_saw",
+   "input_any": [
+    "thermal:rf_coil"
+   ],
+   "quests": [
+    "drydock_2"
+   ],
+   "claim": "通量电锯的配方中有 thermal:rf_coil"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "thermal:flux_magnet",
+   "input_any": [
+    "thermal:rf_coil"
+   ],
+   "quests": [
+    "drydock_3"
+   ],
+   "claim": "通量磁铁的配方中有 thermal:rf_coil"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "oceansdelight:tentacle_on_a_stick",
+   "input_any": [
+    "minecraft:stick"
+   ],
+   "quests": [
+    "tidemenu_1"
+   ],
+   "claim": "鱿鱼须串的配方中有 minecraft:stick"
+  },
+  {
+   "type": "minecraft:smelting",
+   "output": "oceansdelight:baked_tentacle_on_a_stick",
+   "input_any": [
+    "oceansdelight:tentacle_on_a_stick"
+   ],
+   "quests": [
+    "tidemenu_2"
+   ],
+   "claim": "烤鱿鱼须串的配方中有 oceansdelight:tentacle_on_a_stick"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "oceansdelight:fugu_roll",
+   "input_any": [
+    "oceansdelight:fugu_slice"
+   ],
+   "quests": [
+    "tidemenu_5"
+   ],
+   "claim": "河豚寿司的配方中有 oceansdelight:fugu_slice"
+  },
+  {
+   "type": "minecraft:smelting",
+   "output": "oceansdelight:cooked_guardian_tail",
+   "input_any": [
+    "oceansdelight:guardian_tail"
+   ],
+   "quests": [
+    "tidemenu_7"
+   ],
+   "claim": "熟守卫者尾的配方中有 oceansdelight:guardian_tail"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "oceansdelight:elder_guardian_roll",
+   "input_any": [
+    "oceansdelight:elder_guardian_slice"
+   ],
+   "quests": [
+    "tidemenu_9"
+   ],
+   "claim": "远古守卫者寿司的配方中有 oceansdelight:elder_guardian_slice"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "mekanismgenerators:solar_generator",
+   "input_any": [
+    "mekanismgenerators:solar_panel"
+   ],
+   "quests": [
+    "grid_school_1"
+   ],
+   "claim": "太阳能发电机的配方中有 mekanismgenerators:solar_panel"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "mekanismgenerators:advanced_solar_generator",
+   "input_any": [
+    "mekanismgenerators:solar_generator"
+   ],
+   "quests": [
+    "grid_school_2"
+   ],
+   "claim": "高级太阳能发电机的配方中有 mekanismgenerators:solar_generator"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "mekanismgenerators:fission_reactor_casing",
+   "input_any": [
+    "mekanism:steel_casing"
+   ],
+   "quests": [
+    "grid_school_4"
+   ],
+   "claim": "裂变反应堆外壳的配方中有 mekanism:steel_casing"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "mekanismgenerators:reactor_glass",
+   "input_any": [
+    "mekanism:enriched_iron"
+   ],
+   "quests": [
+    "grid_school_5"
+   ],
+   "claim": "强化玻璃的配方中有 mekanism:enriched_iron"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "mekanismgenerators:fission_reactor_logic_adapter",
+   "input_any": [
+    "mekanismgenerators:fission_reactor_casing"
+   ],
+   "quests": [
+    "grid_school_6"
+   ],
+   "claim": "裂变反应堆逻辑适配器的配方中有 mekanismgenerators:fission_reactor_casing"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "mekanismgenerators:turbine_valve",
+   "input_any": [
+    "mekanismgenerators:turbine_casing"
+   ],
+   "quests": [
+    "grid_school_8"
+   ],
+   "claim": "涡轮阀门的配方中有 mekanismgenerators:turbine_casing"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "mekanismgenerators:electromagnetic_coil",
+   "input_any": [
+    "mekanism:energy_tablet"
+   ],
+   "quests": [
+    "grid_school_10"
+   ],
+   "claim": "电磁线圈的配方中有 mekanism:energy_tablet"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "mekanismgenerators:turbine_vent",
+   "input_any": [
+    "mekanismgenerators:turbine_casing"
+   ],
+   "quests": [
+    "grid_school_11"
+   ],
+   "claim": "涡轮排气口的配方中有 mekanismgenerators:turbine_casing"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "productivebees:bee_cage",
+   "input_any": [
+    "minecraft:honey_block"
+   ],
+   "quests": [
+    "orchard_0"
+   ],
+   "claim": "蜂笼的配方中有 minecraft:honey_block"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "productivebees:breeding_chamber",
+   "input_any": [
+    "productivebees:upgrade_breeding"
+   ],
+   "quests": [
+    "orchard_1"
+   ],
+   "claim": "繁殖室的配方中有 productivebees:upgrade_breeding"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "productivebees:honey_treat",
+   "input_any": [
+    "minecraft:honey_block"
+   ],
+   "quests": [
+    "orchard_2"
+   ],
+   "claim": "蜂蜜点心的配方中有 minecraft:honey_block"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "productivebees:gene_indexer",
+   "input_any": [
+    "minecraft:comparator"
+   ],
+   "quests": [
+    "orchard_3"
+   ],
+   "claim": "基因索引器的配方中有 minecraft:comparator"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "ars_nouveau:novice_spell_book",
+   "input_any": [
+    "minecraft:book"
+   ],
+   "quests": [
+    "orchard_4"
+   ],
+   "claim": "初学者法术书的配方中有 minecraft:book"
+  },
+  {
+   "type": "minecraft:crafting_shaped",
+   "output": "ars_nouveau:source_jar",
+   "input_any": [
+    "ars_nouveau:archwood_slab"
+   ],
+   "quests": [
+    "orchard_8"
+   ],
+   "claim": "魔源罐的配方中有 ars_nouveau:archwood_slab"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "ars_nouveau:ritual_brazier",
+   "input_any": [
+    "ars_nouveau:arcane_pedestal"
+   ],
+   "quests": [
+    "orchard_9"
+   ],
+   "claim": "仪式火盆的配方中有 ars_nouveau:arcane_pedestal"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "ars_nouveau:ritual_sunrise",
+   "input_any": [
+    "ars_nouveau:red_archwood_log"
+   ],
+   "quests": [
+    "orchard_10"
+   ],
+   "claim": "升阳的配方中有 ars_nouveau:red_archwood_log"
+  },
+  {
+   "type": "minecraft:crafting_shapeless",
+   "output": "ars_nouveau:ritual_fertility",
+   "input_any": [
+    "ars_nouveau:green_archwood_log"
+   ],
+   "quests": [
+    "orchard_11"
+   ],
+   "claim": "生育的配方中有 ars_nouveau:green_archwood_log"
   }
  ],
  "trace_only": [
@@ -38385,7 +46560,223 @@
   "create_enchantment_industry:experience_cake_base",
   "create_enchantment_industry:experience_cake",
   "create_enchantment_industry:experience_cake_slice",
-  "create_enchantment_industry:super_experience_nugget"
+  "create_enchantment_industry:super_experience_nugget",
+  "create:blaze_burner",
+  "ad_astra:desh_plate",
+  "ae2:silicon_press",
+  "gtceu:hssg_plate",
+  "botania:life_essence",
+  "bloodmagic:etherealslate",
+  "twilightforest:raven_feather",
+  "twilightforest:torchberries",
+  "aether:swet_ball",
+  "aether:aechor_petal",
+  "undergarden:utheric_shard",
+  "undergarden:brute_tusk",
+  "deeperdarker:sculk_bone",
+  "deeperdarker:soul_dust",
+  "ad_astra:calorite_ingot",
+  "ad_astra:ice_shard",
+  "bakery:baguette",
+  "lightmanscurrency:coinmint",
+  "ad_astra:moon_stone_bricks",
+  "ad_astra:mars_stone_bricks",
+  "ad_astra:venus_stone_bricks",
+  "ad_astra:glacio_stone_bricks",
+  "ad_astra:mercury_stone_bricks",
+  "ad_astra:permafrost_bricks",
+  "twilightforest:liveroot",
+  "aether:ambrosium_shard",
+  "aether:holystone",
+  "undergarden:raw_cloggrum",
+  "deeperdarker:heart_of_the_deep",
+  "endersdelight:chorus_pie",
+  "ad_astra:tier_1_rocket",
+  "ad_astra:cheese",
+  "ad_astra:ostrum_plate",
+  "ad_astra:calorite_plate",
+  "ad_astra:mars_sand",
+  "cataclysm:remnant_skull",
+  "cataclysm:cursium_ingot",
+  "cataclysm:essence_of_the_storm",
+  "ae2:quantum_ring",
+  "bloodmagic:archmagebloodorb",
+  "cataclysm:music_disc_ignis",
+  "cataclysm:music_disc_ender_guardian",
+  "cataclysm:music_disc_the_harbinger",
+  "cataclysm:music_disc_the_leviathan",
+  "nethersdelight:hoglin_sirloin",
+  "nethersdelight:magma_gelatin",
+  "farmersdelight:honey_cookie",
+  "productivebees:powered_centrifuge",
+  "mekanismgenerators:wind_generator",
+  "mekanismgenerators:bio_generator",
+  "nethersdelight:stuffed_hoglin",
+  "farmersdelight:honey_glazed_ham_block",
+  "constructionwand:diamond_wand",
+  "tconstruct:ingot_cast",
+  "tconstruct:seared_basin",
+  "tconstruct:rose_gold_ingot",
+  "gtceu:iron_hammer",
+  "gtceu:iron_file",
+  "gtceu:flint_mortar",
+  "gtceu:raw_cassiterite",
+  "gtceu:raw_chalcopyrite",
+  "gtceu:lp_steam_furnace",
+  "botania:mana_tablet",
+  "ars_nouveau:worn_notebook",
+  "ars_nouveau:blue_archwood_log",
+  "ars_nouveau:volcanic_sourcelink",
+  "ars_nouveau:agronomic_sourcelink",
+  "naturalist:bug_net",
+  "sophisticatedbackpacks:upgrade_base",
+  "sophisticatedbackpacks:pickup_upgrade",
+  "sophisticatedbackpacks:feeding_upgrade",
+  "sophisticatedbackpacks:copper_backpack",
+  "storagedrawers:compacting_drawers_3",
+  "storagedrawers:controller",
+  "sophisticatedstorage:barrel",
+  "chipped:mason_table",
+  "handcrafted:oak_chair",
+  "comforts:sleeping_bag_white",
+  "supplementaries:sack",
+  "supplementaries:jar",
+  "simplyswords:iron_longsword",
+  "mysticalagriculture:inferium_essence",
+  "gtceu:ash_dust",
+  "create:brass_funnel",
+  "create:smart_chute",
+  "create:mechanical_arm",
+  "farmersdelight:onion_crate",
+  "farmersdelight:tomato_crate",
+  "farmersdelight:cabbage_crate",
+  "farmersdelight:cabbage_rolls",
+  "farmersdelight:apple_pie",
+  "farmersdelight:roast_chicken_block",
+  "farmersdelight:stuffed_pumpkin_block",
+  "ae2:charger",
+  "ae2:energy_acceptor",
+  "ae2:drive",
+  "ae2:item_storage_cell_1k",
+  "ae2:crafting_terminal",
+  "ae2:item_storage_cell_4k",
+  "botania:rune_water",
+  "botania:rune_spring",
+  "botania:rune_summer",
+  "ars_nouveau:whirlisprig_charm",
+  "mekanism:logistical_sorter",
+  "mekanism:basic_logistical_transporter",
+  "mekanism:crusher",
+  "mekanism:energized_smelter",
+  "mekanism:electrolytic_separator",
+  "mekanism:purification_chamber",
+  "mekanism:advanced_energy_cube",
+  "undergarden:froststeel_ingot",
+  "deeperdarker:echo_planks",
+  "deeperdarker:cobbled_sculk_stone",
+  "industrialforegoing:plant_sower",
+  "industrialforegoing:plant_gatherer",
+  "farmersdelight:rice_bale",
+  "farmersdelight:shepherds_pie_block",
+  "farmersdelight:sweet_berry_cheesecake",
+  "ae2:pattern_provider",
+  "ae2:16k_crafting_storage",
+  "botania:natura_pylon",
+  "botania:pixie_dust",
+  "botania:dreamwood",
+  "ad_astra:solar_panel",
+  "ad_astra:oxygen_loader",
+  "ad_astra:oxygen_distributor",
+  "ad_astra:oxygen_sensor",
+  "ad_astra:steel_sliding_door",
+  "ad_astra:gravity_normalizer",
+  "ad_astra:cryo_freezer",
+  "ae2:item_storage_cell_16k",
+  "ae2:dense_energy_cell",
+  "ae2:64k_crafting_storage",
+  "ad_astra:cheese_block",
+  "ad_astra:space_helmet",
+  "ad_astra:space_suit",
+  "ad_astra:space_pants",
+  "ad_astra:space_boots",
+  "ad_astra:fuel_refinery",
+  "ad_astra:launch_pad",
+  "ad_astra:netherite_space_helmet",
+  "ad_astra:netherite_space_suit",
+  "ad_astra:netherite_space_pants",
+  "ad_astra:netherite_space_boots",
+  "mysticalagriculture:supremium_essence",
+  "mysticalagriculture:awakened_supremium_essence",
+  "gtceu:iv_field_generator",
+  "ars_nouveau:air_essence",
+  "ars_nouveau:water_essence",
+  "ars_nouveau:earth_essence",
+  "gtceu:distillation_tower",
+  "gtceu:polyethylene_plate",
+  "gtceu:epoxy_plate",
+  "gtceu:silicon_boule",
+  "gtceu:silicon_wafer",
+  "gtceu:luv_machine_hull",
+  "gtceu:luv_assembler",
+  "gtceu:nano_cpu_chip",
+  "gtceu:zpm_machine_hull",
+  "gtceu:zpm_electric_motor",
+  "gtceu:zpm_assembler",
+  "gtceu:uv_machine_hull",
+  "gtceu:uv_electric_pump",
+  "gtceu:uv_assembler",
+  "constructionwand:stone_wand",
+  "constructionwand:iron_wand",
+  "constructionwand:core_angel",
+  "constructionwand:infinity_wand",
+  "nethersdelight:blackstone_stove",
+  "nethersdelight:nether_brick_smoker",
+  "nethersdelight:soul_compost",
+  "nethersdelight:strider_moss_stew",
+  "mekanismgenerators:heat_generator",
+  "mekanismgenerators:gas_burning_generator",
+  "endersdelight:endstone_stove",
+  "endersdelight:chorus_crate",
+  "endersdelight:chorus_juice",
+  "endersdelight:chorus_stew",
+  "endersdelight:chorus_pie_slice",
+  "productivebees:advanced_oak_beehive",
+  "productivebees:centrifuge",
+  "productivebees:upgrade_bee_sampler",
+  "megacells:accumulation_processor_press",
+  "megacells:printed_accumulation_processor",
+  "megacells:accumulation_processor",
+  "megacells:cell_component_1m",
+  "megacells:item_storage_cell_1m",
+  "megacells:1m_crafting_storage",
+  "megacells:mega_pattern_provider",
+  "megacells:mega_crafting_accelerator",
+  "megacells:mega_crafting_monitor",
+  "waystones:warp_scroll",
+  "ae2:engineering_processor",
+  "mekanismgenerators:fission_reactor_port",
+  "mekanism:quantum_entangloporter",
+  "mekanismgenerators:fusion_reactor_frame",
+  "thermal:corn_seeds",
+  "thermal:bell_pepper_seeds",
+  "thermal:peanut_seeds",
+  "rechiseled:chisel",
+  "rechiseled:stone_tiles",
+  "rechiseled:oak_planks_mosaic",
+  "rechiseled:iron_block_sheets",
+  "oceansdelight:cut_tentacles",
+  "oceansdelight:squid_rings",
+  "oceansdelight:fugu_slice",
+  "oceansdelight:guardian_tail",
+  "oceansdelight:elder_guardian_slice",
+  "oceansdelight:braised_sea_pickle",
+  "oceansdelight:guardian_soup",
+  "mekanismgenerators:solar_panel",
+  "mekanismgenerators:turbine_casing",
+  "mekanismgenerators:turbine_rotor",
+  "ars_nouveau:glyph_light",
+  "ars_nouveau:glyph_grow",
+  "ars_nouveau:glyph_slowfall"
  ],
  "drops": [
   {
@@ -39133,6 +47524,54 @@
   {
    "table": "minecraft:chests/end_city_treasure",
    "item": "everlit:leaf_6"
+  },
+  {
+   "table": "minecraft:chests/simple_dungeon",
+   "item": "everlit:leaf_7"
+  },
+  {
+   "table": "minecraft:chests/village/village_cartographer",
+   "item": "everlit:leaf_8"
+  },
+  {
+   "table": "minecraft:chests/village/village_toolsmith",
+   "item": "everlit:leaf_9"
+  },
+  {
+   "table": "minecraft:chests/igloo_chest",
+   "item": "everlit:leaf_10"
+  },
+  {
+   "table": "minecraft:chests/shipwreck_supply",
+   "item": "everlit:leaf_11"
+  },
+  {
+   "table": "minecraft:chests/buried_treasure",
+   "item": "everlit:leaf_12"
+  },
+  {
+   "table": "minecraft:chests/pillager_outpost",
+   "item": "everlit:leaf_13"
+  },
+  {
+   "table": "minecraft:chests/woodland_mansion",
+   "item": "everlit:leaf_14"
+  },
+  {
+   "table": "minecraft:chests/stronghold_corridor",
+   "item": "everlit:leaf_15"
+  },
+  {
+   "table": "minecraft:chests/ruined_portal",
+   "item": "everlit:leaf_16"
+  },
+  {
+   "table": "minecraft:chests/bastion_bridge",
+   "item": "everlit:leaf_17"
+  },
+  {
+   "table": "minecraft:chests/bastion_treasure",
+   "item": "everlit:leaf_18"
   }
  ],
  "stations": [
@@ -39328,6 +47767,368 @@
   },
   {
    "key": "supply"
+  }
+ ],
+ "tower_work": [
+  {
+   "stamp": "minecraft:orange_dye",
+   "input": "minecraft:cobblestone",
+   "cost": 5,
+   "output": "minecraft:stone",
+   "amount": 4,
+   "bonus": "minecraft:gravel",
+   "stage": "everlit_master_artisan_stone_",
+   "level": 1
+  },
+  {
+   "stamp": "minecraft:orange_dye",
+   "input": "minecraft:clay_ball",
+   "cost": 5,
+   "output": "minecraft:brick",
+   "amount": 4,
+   "bonus": "minecraft:terracotta",
+   "stage": "everlit_master_artisan_brick_",
+   "level": 2
+  },
+  {
+   "stamp": "minecraft:orange_dye",
+   "input": "minecraft:sand",
+   "cost": 5,
+   "output": "minecraft:glass",
+   "amount": 4,
+   "bonus": "minecraft:glass_pane",
+   "stage": "everlit_master_artisan_glass_",
+   "level": 3
+  },
+  {
+   "stamp": "minecraft:orange_dye",
+   "input": "minecraft:raw_iron",
+   "cost": 5,
+   "output": "minecraft:iron_ingot",
+   "amount": 4,
+   "bonus": "minecraft:iron_nugget",
+   "stage": "everlit_master_artisan_iron_ingot_",
+   "level": 4
+  },
+  {
+   "stamp": "minecraft:orange_dye",
+   "input": "minecraft:raw_copper",
+   "cost": 5,
+   "output": "minecraft:copper_ingot",
+   "amount": 4,
+   "bonus": "minecraft:brick",
+   "stage": "everlit_master_artisan_copper_ingot_",
+   "level": 5
+  },
+  {
+   "stamp": "minecraft:orange_dye",
+   "input": "minecraft:raw_gold",
+   "cost": 5,
+   "output": "minecraft:gold_ingot",
+   "amount": 4,
+   "bonus": "minecraft:gold_nugget",
+   "stage": "everlit_master_artisan_gold_ingot_",
+   "level": 6
+  },
+  {
+   "stamp": "minecraft:yellow_dye",
+   "input": "minecraft:copper_ingot",
+   "cost": 5,
+   "output": "minecraft:lightning_rod",
+   "amount": 1,
+   "bonus": "minecraft:redstone_torch",
+   "stage": "everlit_master_nexus_lightning_rod_",
+   "level": 1
+  },
+  {
+   "stamp": "minecraft:yellow_dye",
+   "input": "minecraft:quartz",
+   "cost": 5,
+   "output": "minecraft:daylight_detector",
+   "amount": 1,
+   "bonus": "minecraft:glass_pane",
+   "stage": "everlit_master_nexus_daylight_detector_",
+   "level": 2
+  },
+  {
+   "stamp": "minecraft:yellow_dye",
+   "input": "minecraft:iron_ingot",
+   "cost": 6,
+   "output": "minecraft:minecart",
+   "amount": 1,
+   "bonus": "minecraft:rail",
+   "stage": "everlit_master_nexus_minecart_",
+   "level": 3
+  },
+  {
+   "stamp": "minecraft:yellow_dye",
+   "input": "minecraft:redstone",
+   "cost": 5,
+   "output": "minecraft:repeater",
+   "amount": 1,
+   "bonus": "minecraft:redstone_torch",
+   "stage": "everlit_master_nexus_repeater_",
+   "level": 4
+  },
+  {
+   "stamp": "minecraft:yellow_dye",
+   "input": "minecraft:stone",
+   "cost": 8,
+   "output": "minecraft:dropper",
+   "amount": 1,
+   "bonus": "minecraft:lever",
+   "stage": "everlit_master_nexus_dropper_",
+   "level": 5
+  },
+  {
+   "stamp": "minecraft:yellow_dye",
+   "input": "minecraft:oak_planks",
+   "cost": 7,
+   "output": "minecraft:piston",
+   "amount": 1,
+   "bonus": "minecraft:stone_button",
+   "stage": "everlit_master_nexus_piston_",
+   "level": 6
+  },
+  {
+   "stamp": "minecraft:purple_dye",
+   "input": "minecraft:wheat_seeds",
+   "cost": 7,
+   "output": "minecraft:bone_meal",
+   "amount": 2,
+   "bonus": "minecraft:moss_carpet",
+   "stage": "everlit_master_arcane_bone_meal_",
+   "level": 1
+  },
+  {
+   "stamp": "minecraft:purple_dye",
+   "input": "minecraft:lilac",
+   "cost": 4,
+   "output": "minecraft:magenta_dye",
+   "amount": 4,
+   "bonus": "minecraft:paper",
+   "stage": "everlit_master_arcane_magenta_dye_",
+   "level": 2
+  },
+  {
+   "stamp": "minecraft:purple_dye",
+   "input": "minecraft:lapis_lazuli",
+   "cost": 5,
+   "output": "minecraft:blue_dye",
+   "amount": 4,
+   "bonus": "minecraft:cyan_dye",
+   "stage": "everlit_master_arcane_blue_dye_",
+   "level": 3
+  },
+  {
+   "stamp": "minecraft:purple_dye",
+   "input": "minecraft:sugar_cane",
+   "cost": 6,
+   "output": "minecraft:paper",
+   "amount": 4,
+   "bonus": "minecraft:feather",
+   "stage": "everlit_master_arcane_paper_",
+   "level": 4
+  },
+  {
+   "stamp": "minecraft:purple_dye",
+   "input": "minecraft:leather",
+   "cost": 4,
+   "output": "minecraft:book",
+   "amount": 2,
+   "bonus": "minecraft:paper",
+   "stage": "everlit_master_arcane_book_",
+   "level": 5
+  },
+  {
+   "stamp": "minecraft:purple_dye",
+   "input": "minecraft:glowstone_dust",
+   "cost": 5,
+   "output": "minecraft:spectral_arrow",
+   "amount": 4,
+   "bonus": "minecraft:torch",
+   "stage": "everlit_master_arcane_spectral_arrow_",
+   "level": 6
+  },
+  {
+   "stamp": "minecraft:light_blue_dye",
+   "input": "minecraft:coal",
+   "cost": 4,
+   "output": "minecraft:torch",
+   "amount": 10,
+   "bonus": "minecraft:stick",
+   "stage": "everlit_master_expedition_torch_",
+   "level": 1
+  },
+  {
+   "stamp": "minecraft:light_blue_dye",
+   "input": "minecraft:feather",
+   "cost": 5,
+   "output": "minecraft:arrow",
+   "amount": 12,
+   "bonus": "minecraft:flint",
+   "stage": "everlit_master_expedition_arrow_",
+   "level": 2
+  },
+  {
+   "stamp": "minecraft:light_blue_dye",
+   "input": "minecraft:oak_planks",
+   "cost": 7,
+   "output": "minecraft:oak_boat",
+   "amount": 1,
+   "bonus": "minecraft:stick",
+   "stage": "everlit_master_expedition_oak_boat_",
+   "level": 3
+  },
+  {
+   "stamp": "minecraft:light_blue_dye",
+   "input": "minecraft:white_wool",
+   "cost": 5,
+   "output": "minecraft:white_bed",
+   "amount": 1,
+   "bonus": "minecraft:string",
+   "stage": "everlit_master_expedition_white_bed_",
+   "level": 4
+  },
+  {
+   "stamp": "minecraft:light_blue_dye",
+   "input": "minecraft:leather",
+   "cost": 6,
+   "output": "minecraft:leather_helmet",
+   "amount": 1,
+   "bonus": "minecraft:rabbit_hide",
+   "stage": "everlit_master_expedition_leather_helmet_",
+   "level": 5
+  },
+  {
+   "stamp": "minecraft:light_blue_dye",
+   "input": "minecraft:string",
+   "cost": 6,
+   "output": "minecraft:fishing_rod",
+   "amount": 1,
+   "bonus": "minecraft:tripwire_hook",
+   "stage": "everlit_master_expedition_fishing_rod_",
+   "level": 6
+  },
+  {
+   "stamp": "minecraft:green_dye",
+   "input": "minecraft:wheat",
+   "cost": 7,
+   "output": "minecraft:bread",
+   "amount": 2,
+   "bonus": "minecraft:wheat_seeds",
+   "stage": "everlit_master_harvest_bread_",
+   "level": 1
+  },
+  {
+   "stamp": "minecraft:green_dye",
+   "input": "minecraft:potato",
+   "cost": 5,
+   "output": "minecraft:baked_potato",
+   "amount": 4,
+   "bonus": "minecraft:bone_meal",
+   "stage": "everlit_master_harvest_baked_potato_",
+   "level": 2
+  },
+  {
+   "stamp": "minecraft:green_dye",
+   "input": "minecraft:cod",
+   "cost": 5,
+   "output": "minecraft:cooked_cod",
+   "amount": 4,
+   "bonus": "minecraft:bone",
+   "stage": "everlit_master_harvest_cooked_cod_",
+   "level": 3
+  },
+  {
+   "stamp": "minecraft:green_dye",
+   "input": "minecraft:salmon",
+   "cost": 5,
+   "output": "minecraft:cooked_salmon",
+   "amount": 4,
+   "bonus": "minecraft:kelp",
+   "stage": "everlit_master_harvest_cooked_salmon_",
+   "level": 4
+  },
+  {
+   "stamp": "minecraft:green_dye",
+   "input": "minecraft:beef",
+   "cost": 5,
+   "output": "minecraft:cooked_beef",
+   "amount": 4,
+   "bonus": "minecraft:leather",
+   "stage": "everlit_master_harvest_cooked_beef_",
+   "level": 5
+  },
+  {
+   "stamp": "minecraft:green_dye",
+   "input": "minecraft:carrot",
+   "cost": 6,
+   "output": "minecraft:pumpkin_pie",
+   "amount": 2,
+   "bonus": "minecraft:pumpkin_seeds",
+   "stage": "everlit_master_harvest_pumpkin_pie_",
+   "level": 6
+  },
+  {
+   "stamp": "minecraft:brown_dye",
+   "input": "minecraft:stone",
+   "cost": 5,
+   "output": "minecraft:stone_bricks",
+   "amount": 4,
+   "bonus": "minecraft:stone_brick_slab",
+   "stage": "everlit_master_builder_stone_bricks_",
+   "level": 1
+  },
+  {
+   "stamp": "minecraft:brown_dye",
+   "input": "minecraft:sandstone",
+   "cost": 5,
+   "output": "minecraft:smooth_sandstone",
+   "amount": 4,
+   "bonus": "minecraft:sandstone_slab",
+   "stage": "everlit_master_builder_smooth_sandstone_",
+   "level": 2
+  },
+  {
+   "stamp": "minecraft:brown_dye",
+   "input": "minecraft:deepslate",
+   "cost": 5,
+   "output": "minecraft:polished_deepslate",
+   "amount": 4,
+   "bonus": "minecraft:deepslate_brick_slab",
+   "stage": "everlit_master_builder_polished_deepslate_",
+   "level": 3
+  },
+  {
+   "stamp": "minecraft:brown_dye",
+   "input": "minecraft:granite",
+   "cost": 5,
+   "output": "minecraft:polished_granite",
+   "amount": 4,
+   "bonus": "minecraft:granite_slab",
+   "stage": "everlit_master_builder_polished_granite_",
+   "level": 4
+  },
+  {
+   "stamp": "minecraft:brown_dye",
+   "input": "minecraft:andesite",
+   "cost": 5,
+   "output": "minecraft:polished_andesite",
+   "amount": 4,
+   "bonus": "minecraft:andesite_slab",
+   "stage": "everlit_master_builder_polished_andesite_",
+   "level": 5
+  },
+  {
+   "stamp": "minecraft:brown_dye",
+   "input": "minecraft:diorite",
+   "cost": 5,
+   "output": "minecraft:polished_diorite",
+   "amount": 4,
+   "bonus": "minecraft:diorite_slab",
+   "stage": "everlit_master_builder_polished_diorite_",
+   "level": 6
   }
  ]
 }

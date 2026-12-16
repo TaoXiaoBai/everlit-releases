@@ -1,0 +1,242 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "grid_school"
+	group: "6158DAFE3B9418F5"
+	icon: "mekanismgenerators:solar_panel"
+	id: "547788799D6A6704"
+	order_index: 14
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.grid_school_0.text0}"]
+			hide_until_deps_complete: true
+			id: "520019EDDE0A4330"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "47156151EE9D69EB"
+					item: "mekanismgenerators:solar_panel"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.grid_school_0.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["520019EDDE0A4330"]
+			description: ["{everlit.quest.grid_school_1.text0}"]
+			hide_until_deps_complete: true
+			id: "6F03E1FD51689983"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "15740E143F94FCF1"
+					item: "mekanismgenerators:solar_generator"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.grid_school_1.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6F03E1FD51689983"]
+			description: ["{everlit.quest.grid_school_2.text0}"]
+			hide_until_deps_complete: true
+			id: "23A94A5617A63221"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5241C263F00FBE58"
+					item: "mekanismgenerators:advanced_solar_generator"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.grid_school_2.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["23A94A5617A63221"]
+			description: ["{everlit.quest.grid_school_3.text0}"]
+			hide_until_deps_complete: true
+			id: "3DCFDD4049593880"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "690784DCC9F9C964"
+					item: "mekanismgenerators:wind_generator"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.grid_school_3.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.grid_school_4.text0}"]
+			hide_until_deps_complete: true
+			id: "779ED687E855F2FC"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "053F846F2A8C6124"
+					item: "mekanismgenerators:fission_reactor_casing"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.grid_school_4.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["779ED687E855F2FC"]
+			description: ["{everlit.quest.grid_school_5.text0}"]
+			hide_until_deps_complete: true
+			id: "49756711E4505924"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1B6BFB32F32ABFAF"
+					item: "mekanismgenerators:reactor_glass"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.grid_school_5.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["49756711E4505924"]
+			description: ["{everlit.quest.grid_school_6.text0}"]
+			hide_until_deps_complete: true
+			id: "5AD1BBD475541F25"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7FF661EC450087F8"
+					item: "mekanismgenerators:fission_reactor_logic_adapter"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.grid_school_6.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5AD1BBD475541F25"]
+			description: ["{everlit.quest.grid_school_7.text0}"]
+			hide_until_deps_complete: true
+			id: "09B2D5E791CD9CFC"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0B5B3EF9393824ED"
+					item: "mekanismgenerators:turbine_casing"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.grid_school_7.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.grid_school_8.text0}"]
+			hide_until_deps_complete: true
+			id: "718E16A9BE44381C"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "74D701C23BCF7137"
+					item: "mekanismgenerators:turbine_valve"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.grid_school_8.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["718E16A9BE44381C"]
+			description: ["{everlit.quest.grid_school_9.text0}"]
+			hide_until_deps_complete: true
+			id: "7310DE1E31FB9E49"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0C3A650FE57003D3"
+					item: "mekanismgenerators:turbine_rotor"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.grid_school_9.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7310DE1E31FB9E49"]
+			description: ["{everlit.quest.grid_school_10.text0}"]
+			hide_until_deps_complete: true
+			id: "091EA765435877EB"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "29019561E51A7547"
+					item: "mekanismgenerators:electromagnetic_coil"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.grid_school_10.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["091EA765435877EB"]
+			description: ["{everlit.quest.grid_school_11.text0}"]
+			hide_until_deps_complete: true
+			id: "32F38B4CD97DD18D"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "45009C2068F2D37C"
+					item: "mekanismgenerators:turbine_vent"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.grid_school_11.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.grid_school.sub0}"]
+	title: "{everlit.chapter.grid_school.title}"
+}

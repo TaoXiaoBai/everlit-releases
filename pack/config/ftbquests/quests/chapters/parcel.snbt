@@ -1,0 +1,242 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "parcel"
+	group: "077C3C352C5F6793"
+	icon: "modularrouters:modular_router"
+	id: "252850E2F32AF0E6"
+	order_index: 24
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.parcel_0.text0}"]
+			hide_until_deps_complete: true
+			id: "1EF41B7D26E7779B"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "23354D9C6916691E"
+					item: "modularrouters:modular_router"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.parcel_0.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1EF41B7D26E7779B"]
+			description: ["{everlit.quest.parcel_1.text0}"]
+			hide_until_deps_complete: true
+			id: "68426BA43F3077D7"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3244E2219A50B65A"
+					item: "modularrouters:blank_module"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.parcel_1.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["68426BA43F3077D7"]
+			description: ["{everlit.quest.parcel_2.text0}"]
+			hide_until_deps_complete: true
+			id: "0619C3E5F7AF8624"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "77D554C9C3BB6987"
+					item: "modularrouters:puller_module_1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.parcel_2.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0619C3E5F7AF8624"]
+			description: ["{everlit.quest.parcel_3.text0}"]
+			hide_until_deps_complete: true
+			id: "3E8E4FB0D6D9EA07"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5F7D9EAAD53E00E9"
+					item: "modularrouters:sender_module_1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.parcel_3.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.parcel_4.text0}"]
+			hide_until_deps_complete: true
+			id: "5EEDEE7BB6510242"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0D5F4A58C8EFE508"
+					item: "modularrouters:bulk_item_filter"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.parcel_4.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5EEDEE7BB6510242"]
+			description: ["{everlit.quest.parcel_5.text0}"]
+			hide_until_deps_complete: true
+			id: "661E072054533FE4"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "388F8A47422E1531"
+					item: "modularrouters:mod_filter"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.parcel_5.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["661E072054533FE4"]
+			description: ["{everlit.quest.parcel_6.text0}"]
+			hide_until_deps_complete: true
+			id: "0DDCA7FF4FFAC2DF"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5AE24CE0406DE170"
+					item: "modularrouters:regulator_augment"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.parcel_6.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0DDCA7FF4FFAC2DF"]
+			description: ["{everlit.quest.parcel_7.text0}"]
+			hide_until_deps_complete: true
+			id: "0AA9993C06ED1E15"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "328944223271D724"
+					item: "modularrouters:distributor_module"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.parcel_7.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.parcel_8.text0}"]
+			hide_until_deps_complete: true
+			id: "0AE07939CD02B157"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "415540CE53955FD6"
+					item: "modularrouters:vacuum_module"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.parcel_8.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0AE07939CD02B157"]
+			description: ["{everlit.quest.parcel_9.text0}"]
+			hide_until_deps_complete: true
+			id: "010F88D4D32D8BBB"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3AB7EFC77C135977"
+					item: "modularrouters:stack_upgrade"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.parcel_9.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["010F88D4D32D8BBB"]
+			description: ["{everlit.quest.parcel_10.text0}"]
+			hide_until_deps_complete: true
+			id: "7E9D7ED2A599EF5A"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3F72A3983760DF93"
+					item: "modularrouters:speed_upgrade"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.parcel_10.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7E9D7ED2A599EF5A"]
+			description: ["{everlit.quest.parcel_11.text0}"]
+			hide_until_deps_complete: true
+			id: "398767193EBBAFC5"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "73E219881BC54E87"
+					item: "modularrouters:security_upgrade"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.parcel_11.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.parcel.sub0}"]
+	title: "{everlit.chapter.parcel.title}"
+}

@@ -1,0 +1,242 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "cabling"
+	group: "077C3C352C5F6793"
+	icon: "laserio:logic_chip_raw"
+	id: "6914479AD492AAFD"
+	order_index: 25
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.cabling_0.text0}"]
+			hide_until_deps_complete: true
+			id: "3D20B09C50BF5BB4"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "217F97F906E47FA2"
+					item: "laserio:logic_chip_raw"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cabling_0.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3D20B09C50BF5BB4"]
+			description: ["{everlit.quest.cabling_1.text0}"]
+			hide_until_deps_complete: true
+			id: "22C42CE0250AEF72"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0A71BAEFE05ABA35"
+					item: "laserio:logic_chip"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cabling_1.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["22C42CE0250AEF72"]
+			description: ["{everlit.quest.cabling_2.text0}"]
+			hide_until_deps_complete: true
+			id: "12846952796F65AD"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "18E3EDE12409F33D"
+					item: "laserio:laser_connector"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cabling_2.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["12846952796F65AD"]
+			description: ["{everlit.quest.cabling_3.text0}"]
+			hide_until_deps_complete: true
+			id: "1E1D541F14F931F9"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "737FE5CEAB9622BD"
+					item: "laserio:laser_node"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cabling_3.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.cabling_4.text0}"]
+			hide_until_deps_complete: true
+			id: "73E70A8899BC2CAF"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5CE0B64564F79C9F"
+					item: "laserio:card_item"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cabling_4.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["73E70A8899BC2CAF"]
+			description: ["{everlit.quest.cabling_5.text0}"]
+			hide_until_deps_complete: true
+			id: "63DB3B257B3B12A7"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0A5204D98DF54502"
+					item: "laserio:card_fluid"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cabling_5.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["63DB3B257B3B12A7"]
+			description: ["{everlit.quest.cabling_6.text0}"]
+			hide_until_deps_complete: true
+			id: "23129F5007CC5210"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "68651AB3DABC4CFD"
+					item: "laserio:card_energy"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cabling_6.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["23129F5007CC5210"]
+			description: ["{everlit.quest.cabling_7.text0}"]
+			hide_until_deps_complete: true
+			id: "0F054907F0BB3F3E"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2A787149E90A63D0"
+					item: "laserio:card_redstone"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cabling_7.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.cabling_8.text0}"]
+			hide_until_deps_complete: true
+			id: "01392E270133145C"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "33A9A9D6D93D5537"
+					item: "laserio:filter_basic"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cabling_8.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["01392E270133145C"]
+			description: ["{everlit.quest.cabling_9.text0}"]
+			hide_until_deps_complete: true
+			id: "33376BC99612E48D"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "59F838FA2CD8B559"
+					item: "laserio:filter_count"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cabling_9.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["33376BC99612E48D"]
+			description: ["{everlit.quest.cabling_10.text0}"]
+			hide_until_deps_complete: true
+			id: "264119181B3563E6"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "77620C902E2B354F"
+					item: "laserio:filter_tag"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cabling_10.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["264119181B3563E6"]
+			description: ["{everlit.quest.cabling_11.text0}"]
+			hide_until_deps_complete: true
+			id: "253BAAB7CABCDE88"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "02494D3542EF888C"
+					item: "laserio:laser_wrench"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cabling_11.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.cabling.sub0}"]
+	title: "{everlit.chapter.cabling.title}"
+}

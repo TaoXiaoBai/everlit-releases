@@ -1,0 +1,758 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "tower_artisan"
+	group: "6158DAFE3B9418F5"
+	icon: "minecraft:orange_dye"
+	id: "41D3B79AB5000B17"
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5207C743F9E196A9"]
+			description: ["{everlit.quest.master_artisan_stone_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:stone"
+			id: "6732D7B43BCF03DF"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "67E8B3ABD23E6C63"
+					stage: "everlit_master_artisan_stone_open"
+					title: "{everlit.quest.master_artisan_stone_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "15E78DFCC7FC6B7A"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_stone_open.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6732D7B43BCF03DF"]
+			description: ["{everlit.quest.master_artisan_stone_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:stone"
+			id: "0EAFFBC1E48B5426"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "3F60B72004EE1B22"
+					stage: "everlit_master_artisan_stone_trim"
+					title: "{everlit.quest.master_artisan_stone_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "67E115CDF240D41E"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_stone_trim.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0EAFFBC1E48B5426"]
+			description: ["{everlit.quest.master_artisan_stone_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:stone"
+			id: "01E61C1A6494D202"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "73210A3CD69844CB"
+					stage: "everlit_master_artisan_stone_batch"
+					title: "{everlit.quest.master_artisan_stone_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "2B2879ACF40D52A7"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_stone_batch.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["01E61C1A6494D202"]
+			description: ["{everlit.quest.master_artisan_stone_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:stone"
+			id: "350E04426C1A87D7"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "575E9D38326B7FEA"
+					stage: "everlit_master_artisan_stone_save"
+					title: "{everlit.quest.master_artisan_stone_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "214135C885661DED"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_stone_save.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5207C743F9E196A9"]
+			description: ["{everlit.quest.master_artisan_brick_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:brick"
+			id: "66BAF69326A3D88B"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "58FC710D81FF8B8A"
+					stage: "everlit_master_artisan_brick_open"
+					title: "{everlit.quest.master_artisan_brick_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "4038768DF32FA108"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_brick_open.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["66BAF69326A3D88B"]
+			description: ["{everlit.quest.master_artisan_brick_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:brick"
+			id: "6BA91EFE022917DC"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "1C9BBE3B3366DD04"
+					stage: "everlit_master_artisan_brick_trim"
+					title: "{everlit.quest.master_artisan_brick_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "6351C94DD345177C"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_brick_trim.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6BA91EFE022917DC"]
+			description: ["{everlit.quest.master_artisan_brick_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:brick"
+			id: "2E7BF4A0FBA2E4FA"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "1C9EFD2F6C3374C6"
+					stage: "everlit_master_artisan_brick_batch"
+					title: "{everlit.quest.master_artisan_brick_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "48D03B0B614859D2"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_brick_batch.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2E7BF4A0FBA2E4FA"]
+			description: ["{everlit.quest.master_artisan_brick_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:brick"
+			id: "19DF50F265666AA9"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "366470B40F05DCB3"
+					stage: "everlit_master_artisan_brick_save"
+					title: "{everlit.quest.master_artisan_brick_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "5B34301381C9B988"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_brick_save.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5207C743F9E196A9"]
+			description: ["{everlit.quest.master_artisan_glass_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:glass"
+			id: "29D28D3E228C3DA4"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "346AAD8F07B6B911"
+					stage: "everlit_master_artisan_glass_open"
+					title: "{everlit.quest.master_artisan_glass_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "59F0A3A28AB4A5F6"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_glass_open.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["29D28D3E228C3DA4"]
+			description: ["{everlit.quest.master_artisan_glass_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:glass"
+			id: "26F6C8A5B9077C31"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "71E892FD6DE7AA10"
+					stage: "everlit_master_artisan_glass_trim"
+					title: "{everlit.quest.master_artisan_glass_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "04F15D3E6AC4FFC1"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_glass_trim.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["26F6C8A5B9077C31"]
+			description: ["{everlit.quest.master_artisan_glass_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:glass"
+			id: "79898B86B172297D"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "2885FD55DE38ED4C"
+					stage: "everlit_master_artisan_glass_batch"
+					title: "{everlit.quest.master_artisan_glass_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "2BA4E2893919CB54"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_glass_batch.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["79898B86B172297D"]
+			description: ["{everlit.quest.master_artisan_glass_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:glass"
+			id: "6C0DA92DF0B41730"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "1F10444D7D8A4E2B"
+					stage: "everlit_master_artisan_glass_save"
+					title: "{everlit.quest.master_artisan_glass_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "0B4A1BC7FC49C6E8"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_glass_save.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5207C743F9E196A9"]
+			description: ["{everlit.quest.master_artisan_iron_ingot_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:iron_ingot"
+			id: "3DE8184E93D2AE95"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "16A199F9DFE7FD63"
+					stage: "everlit_master_artisan_iron_ingot_open"
+					title: "{everlit.quest.master_artisan_iron_ingot_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "507F057681BC8A86"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_iron_ingot_open.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3DE8184E93D2AE95"]
+			description: ["{everlit.quest.master_artisan_iron_ingot_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:iron_ingot"
+			id: "7B4928C98B0DA09B"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "250E5527B6FD9BF2"
+					stage: "everlit_master_artisan_iron_ingot_trim"
+					title: "{everlit.quest.master_artisan_iron_ingot_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "167061A1CD1964AF"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_iron_ingot_trim.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7B4928C98B0DA09B"]
+			description: ["{everlit.quest.master_artisan_iron_ingot_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:iron_ingot"
+			id: "67B084ED28E5A378"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "4C788EEDCE67CE26"
+					stage: "everlit_master_artisan_iron_ingot_batch"
+					title: "{everlit.quest.master_artisan_iron_ingot_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "4DC435DCEFA4EE83"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_iron_ingot_batch.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["67B084ED28E5A378"]
+			description: ["{everlit.quest.master_artisan_iron_ingot_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:iron_ingot"
+			id: "6BD847E78C8F16DE"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "3DDEF52433835E4E"
+					stage: "everlit_master_artisan_iron_ingot_save"
+					title: "{everlit.quest.master_artisan_iron_ingot_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "23F0D28D1B475ABF"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_iron_ingot_save.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5207C743F9E196A9"]
+			description: ["{everlit.quest.master_artisan_copper_ingot_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:copper_ingot"
+			id: "4E1FB51A89462504"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "53392D10C8038F44"
+					stage: "everlit_master_artisan_copper_ingot_open"
+					title: "{everlit.quest.master_artisan_copper_ingot_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "153FE05745F5EDFE"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_copper_ingot_open.title}"
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["4E1FB51A89462504"]
+			description: ["{everlit.quest.master_artisan_copper_ingot_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:copper_ingot"
+			id: "1D7D2173EA1526EB"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "7F7CABC05515AAC7"
+					stage: "everlit_master_artisan_copper_ingot_trim"
+					title: "{everlit.quest.master_artisan_copper_ingot_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "7B13208CAABEB4EC"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_copper_ingot_trim.title}"
+			x: 2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["1D7D2173EA1526EB"]
+			description: ["{everlit.quest.master_artisan_copper_ingot_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:copper_ingot"
+			id: "58894615E6174235"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "0FCE0143D9720A28"
+					stage: "everlit_master_artisan_copper_ingot_batch"
+					title: "{everlit.quest.master_artisan_copper_ingot_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "1E1D6215A7F341E3"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_copper_ingot_batch.title}"
+			x: 4.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["58894615E6174235"]
+			description: ["{everlit.quest.master_artisan_copper_ingot_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:copper_ingot"
+			id: "04D503F90E22FE47"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "02C580B77FD926BA"
+					stage: "everlit_master_artisan_copper_ingot_save"
+					title: "{everlit.quest.master_artisan_copper_ingot_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "0E39788D06E7A22D"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_copper_ingot_save.title}"
+			x: 6.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["5207C743F9E196A9"]
+			description: ["{everlit.quest.master_artisan_gold_ingot_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:gold_ingot"
+			id: "2507426E448A5E2A"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "730FA0AD2A7FAA2A"
+					stage: "everlit_master_artisan_gold_ingot_open"
+					title: "{everlit.quest.master_artisan_gold_ingot_open.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "49B4C64E804055D2"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_gold_ingot_open.title}"
+			x: 0.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["2507426E448A5E2A"]
+			description: ["{everlit.quest.master_artisan_gold_ingot_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:gold_ingot"
+			id: "2780A8A3365A4545"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "09CA6F5998ABF258"
+					stage: "everlit_master_artisan_gold_ingot_trim"
+					title: "{everlit.quest.master_artisan_gold_ingot_trim.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "777739616A5A9C09"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_gold_ingot_trim.title}"
+			x: 2.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["2780A8A3365A4545"]
+			description: ["{everlit.quest.master_artisan_gold_ingot_batch.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:gold_ingot"
+			id: "25F9ACE139271E4E"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "377F8108273E4500"
+					stage: "everlit_master_artisan_gold_ingot_batch"
+					title: "{everlit.quest.master_artisan_gold_ingot_batch.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 24L
+					id: "4E26D3A1095D763B"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_gold_ingot_batch.title}"
+			x: 4.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["25F9ACE139271E4E"]
+			description: ["{everlit.quest.master_artisan_gold_ingot_save.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:gold_ingot"
+			id: "791EBB5133AC1FCD"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "127BFF6E6C4A62F5"
+					stage: "everlit_master_artisan_gold_ingot_save"
+					title: "{everlit.quest.master_artisan_gold_ingot_save.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "771800ACA0CAED79"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.master_artisan_gold_ingot_save.title}"
+			x: 6.0d
+			y: 10.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.tower_artisan.sub0}"]
+	title: "{everlit.chapter.tower_artisan.title}"
+}
