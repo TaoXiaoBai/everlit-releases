@@ -1,5 +1,8 @@
 """Run from the repository root with python3 tools/ci/test_phase1.py."""
 import contextlib
+import hashlib
+import tomllib
+import zipfile
 import io
 import json
 from pathlib import Path
@@ -7,13 +10,64 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import cf_export
 import ci_inputs
+import inspect_export
 import everlit_quests
 import reach
 import verify_boot
 
 
 class PhaseOne(unittest.TestCase):
+    def test_player_settings_preserved_in_packwiz(self):
+        pack = ci_inputs.ROOT / "pack"
+        index = (pack / "index.toml").read_bytes()
+        manifest = tomllib.loads((pack / "pack.toml").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["index"]["hash"], hashlib.sha256(index).hexdigest())
+        entries = tomllib.loads(index.decode())["files"]
+        for name in ("config/embeddium-options.json", "config/entityculling.json"):
+            matches = [row for row in entries if row["file"] == name]
+            self.assertEqual(len(matches), 1)
+            self.assertIs(matches[0].get("preserve"), True)
+            self.assertEqual(matches[0]["hash"], hashlib.sha256((pack / name).read_bytes()).hexdigest())
+
+    def test_curseforge_excludes_player_settings(self):
+        with tempfile.TemporaryDirectory() as directory, contextlib.redirect_stdout(io.StringIO()) as output:
+            root = Path(directory)
+            pack = root / "pack"
+            (pack / "config").mkdir(parents=True)
+            files = {"config/embeddium-options.json": b'{"personal":true}',
+                     "config/entityculling.json": b'{"sleepDelay":23}',
+                     "config/gtceu.yaml": b"keep", "kubejs/test.js": b"// keep"}
+            plain, release = root / "dev.zip", root / "release.zip"
+            with zipfile.ZipFile(plain, "w", zipfile.ZIP_DEFLATED) as z:
+                z.writestr("manifest.json", '{"files":[]}')
+                for name, content in files.items():
+                    (pack / name).parent.mkdir(parents=True, exist_ok=True)
+                    (pack / name).write_bytes(content)
+                    z.writestr("overrides/" + name, content)
+            original = plain.read_bytes()
+            self.assertEqual(inspect_export.main(["inspect", str(plain)]), 1)
+            self.assertEqual(plain.read_bytes(), original)
+            cf_export.report(root, plain, plain)
+            self.assertIn("embedded=?", output.getvalue())
+            inspect_export.strip_player_files(plain)
+            self.assertEqual(inspect_export.main(["inspect", str(plain)]), 0)
+            self.assertEqual(cf_export.prepare(pack, root / "jars"), 0)
+            with zipfile.ZipFile(release, "w") as z:
+                z.writestr("manifest.json", '{"files":[]}')
+                for path in pack.rglob("*"):
+                    if path.is_file():
+                        z.write(path, "overrides/" + path.relative_to(pack).as_posix())
+            for archive in (plain, release):
+                with zipfile.ZipFile(archive) as z:
+                    self.assertEqual(set(z.namelist()), {"manifest.json", "overrides/config/gtceu.yaml",
+                                                         "overrides/kubejs/test.js"})
+                    self.assertEqual(z.read("overrides/config/gtceu.yaml"), b"keep")
+                    self.assertEqual(z.read("overrides/kubejs/test.js"), b"// keep")
+            cf_export.report(root, plain, release)
+            self.assertTrue(output.getvalue().strip().endswith("embedded=0"))
+
     def test_generated_book_and_test_inputs(self):
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory)
