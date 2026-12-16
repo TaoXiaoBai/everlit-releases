@@ -429,6 +429,15 @@ function everlitGridDraw(server, beacon, now) {
   return changed
 }
 
+// KubeJS 6 把实体标识暴露为 uuid 属性。拒绝无效标识，防止不同玩家共用空键。
+global.everlitAccountId = function (player) {
+  var id = String(player.uuid)
+  var valid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+  if (!valid.test(id)) id = String(player.getGameProfile().getId())
+  if (!valid.test(id)) throw Error('Invalid Everlit player UUID')
+  return id.toLowerCase()
+}
+
 function everlitGridUse(event) {
   var p = event.player
   var off = p.getOffhandItem()
@@ -439,7 +448,7 @@ function everlitGridUse(event) {
   function msg(key) { p.tell(Text.translate('everlit.grid.' + key)) }
   if (index < 0 || !list[index].lit || !p.stages.has('everlit_lit_final')) return msg('locked')
   var b = list[index]
-  var owner = String(p.getUUID())
+  var owner = global.everlitAccountId(p)
   var data = server.persistentData
   var prefix = 'everlit_oil_' + owner + '_'
   if (off.isEmpty()) {

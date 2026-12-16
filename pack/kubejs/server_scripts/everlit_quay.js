@@ -49,7 +49,7 @@ function everlitDispatch(event, desk) {
     p.tell(Text.translate('everlit.dispatch.blocked'))
     return
   }
-  var key = 'everlit_orders_' + desk.guild + '_' + String(p.getUUID())
+  var key = 'everlit_orders_' + desk.guild + '_' + global.everlitAccountId(p)
   var data = event.server.persistentData
   var stage = 'everlit_master_' + desk.guild + '_'
   var slot = data.getInt(key + '_slot')
