@@ -1,0 +1,149 @@
+"""Run from the repository root with python3 tools/ci/test_phase1.py."""
+import contextlib
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import ci_inputs
+import everlit_quests
+import reach
+import verify_boot
+
+
+class PhaseOne(unittest.TestCase):
+    def test_generated_book_and_test_inputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            ci_inputs.main(out)
+            expected = json.loads((out / "quests_expected.json").read_text(encoding="utf-8"))
+            runs = json.loads((out / "machines_expected.json").read_text(encoding="utf-8"))["runs"]
+        cases = expected["light"]["ch1_light"]
+        self.assertEqual(20, len({frozenset(t[1] for t in case["tributes"]) for case in cases}))
+        for case in cases:
+            self.assertEqual([16, 16, 16], [t[2] for t in case["tributes"]])
+            self.assertEqual([expected["ids"]["ch1_ignite"]], case["deps"])
+        recipes = json.loads((ci_inputs.ROOT / "design/sheets/recipes.json").read_text(encoding="utf-8"))
+        required = {r["id"] for r in recipes if r["type"] in ("custom", "gtceu") and r["id"].endswith("_t1")}
+        self.assertEqual(required, {r["id"] for r in runs if r["id"].endswith("_t1")})
+        self.assertEqual(11, len(required))
+        sheet = everlit_quests.load(ci_inputs.ROOT)
+        quests = {q["key"]: q for _, q in everlit_quests.all_quests(sheet)}
+        for key in ["ch0_done", "ch1_done", "ch1_light", *quests["ch1_light"]["deps"]]:
+            self.assertEqual("linear", everlit_quests._quest(quests[key])["progression_mode"])
+        self.assertIn("ch1_light", quests["ch1_done"]["deps"])
+        self.assertEqual(3, quests["ch1_light"]["min_deps"])
+        self.assertEqual(164, sum(r["count"] for key, quest in quests.items()
+                                  if key.startswith("auto1_") for r in quest.get("rewards", [])))
+        for key in quests["ch1_light"]["deps"]:
+            guild = key.removeprefix("ch1_tribute_")
+            item = quests[key]["tasks"][0]["submit"]
+            for name, n in (("first", 4), ("stock", 16)):
+                q = quests[f"ch1_{guild}_{name}"]
+                self.assertTrue(q["optional"])
+                self.assertEqual([{"have": item, "count": n}], q["tasks"])
+            for n in (8, 24):
+                q = quests[f"auto1_{guild}_{n}"]
+                self.assertFalse(q.get("rewards"))
+                self.assertEqual([{"have": item, "count": n}], q["tasks"])
+
+    def test_chinese_item_names(self):
+        root = ci_inputs.ROOT
+        items = set(json.loads((root / "registry-snapshot/items.json").read_text(encoding="utf-8"))["ids"])
+        blocks = set(json.loads((root / "registry-snapshot/blocks.json").read_text(encoding="utf-8"))["ids"])
+        for ns in ("pneumaticcraft", "bloodmagic", "thermal"):
+            lang = root / f"pack/kubejs/assets/{ns}/lang/zh_cn.json"
+            translations = json.loads(lang.read_text(encoding="utf-8"))
+            for item in items:
+                namespace, path = item.split(":")
+                if namespace != ns:
+                    continue
+                if ns == "thermal" and not path.startswith(("dynamo_", "machine_", "press_", "chiller_", "device_")):
+                    continue
+                kind = "block" if item in blocks else "item"
+                self.assertRegex(translations[f"{kind}.{ns}.{path}"], "[一-龥]")
+
+    def test_mod_language_overlays(self):
+        root = ci_inputs.ROOT / "pack/kubejs/assets"
+
+        def unique(pairs):
+            self.assertEqual(len(pairs), len(dict(pairs)), "重复语言键")
+            return dict(pairs)
+
+        for path in root.glob("*/lang/zh_cn.json"):
+            mod = path.parents[1].name
+            if mod == "everlit":
+                continue
+            names = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+            for key, label in names.items():
+                with self.subTest(key=key):
+                    self.assertEqual(mod, key.split(".")[1])
+                    if key == "entity.productivebees.bee_configurable":
+                        self.assertEqual(label, "%s")
+                    else:
+                        self.assertRegex(label, "[一-龥]")
+        bees = json.loads((root / "productivebees/lang/zh_cn.json").read_text(encoding="utf-8"))
+        self.assertEqual(bees["item.productivebees.bee_cage"], "蜂笼")
+        self.assertEqual(sum("%s" in v for v in bees.values()), 4)
+
+    def test_default_recipe_namespace(self):
+        item = "sereneseasons:calendar"
+        fact = {"output": item, "type": "minecraft:crafting_shaped", "input_any": ["minecraft:clock"]}
+        recipe = {"id": item, "type": "crafting_shaped", "json": {"key": {"C": {"item": "minecraft:clock"}}}}
+        trace = {item: [recipe]}
+        self.assertTrue(verify_boot.check_fact(fact, trace)[0])
+        recipe["type"] = "other:crafting_shaped"
+        self.assertFalse(verify_boot.check_fact(fact, trace)[0])
+        recipe["type"] = "minecraft:crafting_shaped"
+        recipe["json"] = {"result": {"item": "minecraft:clock"}}
+        self.assertFalse(verify_boot.check_fact(fact, trace)[0])
+
+    def test_missing_recipe_is_not_natural(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(reach, "ROOT", Path(directory)):
+            root = Path(directory)
+            reg, sheets = root / "registry", root / "design/sheets"
+            reg.mkdir()
+            sheets.mkdir(parents=True)
+            needed = ["beacon_brazier", "beacon_casing_t1", "beacon_lens_t1", "beacon_core", "wick_l1",
+                      "kindling_arcane_t1", "kindling_expedition_t1", "kindling_harvest_t1"]
+            shard = "everlit:beacon_shard_ch1"
+            quests = [{"key": "ch1_light", "tasks": [], "rewards": [{"item": shard}]},
+                      {"key": "ch1_tribute_harvest", "tasks": [{"submit": "everlit:kindling_harvest_t1"}]}]
+            (sheets / "quests.json").write_text(json.dumps({"chapters": [{"quests": quests}]}))
+            ids = ["minecraft:stone", shard, "everlit:tech_core_ch1"] + ["everlit:" + name for name in needed]
+            (reg / "items.json").write_text(json.dumps({"ids": ids}))
+            (reg / "tags_all.json").write_text("{}")
+            (reg / "recipes_all_obj.json").write_text("{}")
+            recipes = {name: ["minecraft:crafting_shaped", ["i:everlit:" + name], [["i:minecraft:stone"]]]
+                       for name in needed}
+            recipes["core"] = ["minecraft:crafting_shapeless", ["i:everlit:tech_core_ch1"], [["i:" + shard]]]
+
+            def report():
+                (reg / "recipes_all_json.json").write_text(json.dumps(recipes))
+                with contextlib.redirect_stdout(io.StringIO()):
+                    reach.main(root)
+                return json.loads((root / "reach.json").read_text(encoding="utf-8"))
+
+            self.assertTrue(report()["no_tech"]["1"]["enough"])
+            entry = recipes["kindling_harvest_t1"]
+            entry[0] = "create:compacting"
+            self.assertFalse(report()["no_tech"]["1"]["enough"])
+            entry[0] = "minecraft:crafting_shaped"
+            entry[2] = [["i:" + shard]]
+            circular = report()
+            self.assertFalse(circular["no_tech"]["1"]["enough"])
+            self.assertIn("i:everlit:kindling_harvest_t1", [x[0] for x in circular["1"]["unreachable"]])
+            # 第四家可以先交差时，同一配方就不会死锁。
+            recipes["builder"] = ["minecraft:crafting_shaped", ["i:everlit:kindling_builder_t1"], [["i:minecraft:stone"]]]
+            self.assertFalse(report()["1"]["unreachable"])
+            del recipes["builder"]
+            del recipes["kindling_harvest_t1"]
+            result = report()
+            self.assertFalse(result["no_tech"]["1"]["enough"])
+            self.assertEqual("i:everlit:kindling_harvest_t1", result["1"]["unreachable"][0][0])
+
+
+if __name__ == "__main__":
+    unittest.main()

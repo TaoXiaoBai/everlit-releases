@@ -1,0 +1,209 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guide_ch1_seeds"
+	group: "077C3C352C5F6793"
+	icon: "sereneseasons:calendar"
+	id: "2372DBF4EE9E1352"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.seeds_intro.text0}"
+				""
+				"{everlit.quest.seeds_intro.text2}"
+			]
+			icon: "sereneseasons:calendar"
+			id: "7056DD3DCD736B09"
+			optional: true
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "338BA583018976C1"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.seeds_intro.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7056DD3DCD736B09"]
+			description: [
+				"{everlit.quest.seeds_season.text0}"
+				""
+				"{everlit.quest.seeds_season.text2}"
+			]
+			icon: "sereneseasons:calendar"
+			id: "66F551FD7984059F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "10A3B9B4DC2AB9BB"
+					item: "sereneseasons:calendar"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.seeds_season.title}"
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["7056DD3DCD736B09"]
+			description: [
+				"{everlit.quest.seeds_grape.text0}"
+				""
+				"{everlit.quest.seeds_grape.text2}"
+			]
+			icon: "vinery:red_grape"
+			id: "029C503443E3AFDC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "653241D4B6532A8F"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.seeds_grape.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["029C503443E3AFDC"]
+			description: [
+				"{everlit.quest.seeds_wildcrops.text0}"
+				""
+				"{everlit.quest.seeds_wildcrops.text2}"
+			]
+			icon: "bakery:strawberry"
+			id: "27B6845F691926F9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "bakery:main/find_wild_crops"
+					criterion: ""
+					id: "612B39D751078604"
+					title: "{everlit.quest.seeds_wildcrops.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.seeds_wildcrops.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7056DD3DCD736B09"]
+			description: ["{everlit.quest.seeds_cage.text0}"]
+			icon: "productivebees:bee_cage"
+			id: "519EAFBB1387508B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1B306665D10C1D8C"
+					item: "productivebees:bee_cage"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.seeds_cage.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["519EAFBB1387508B"]
+			description: [
+				"{everlit.quest.seeds_bee.text0}"
+				""
+				"{everlit.quest.seeds_bee.text2}"
+			]
+			icon: "productivebees:bee_cage"
+			id: "503DF339A8F954F2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "productivebees:husbandry/bee_cage/catch_any_bee"
+					criterion: ""
+					id: "6CCB3C21BC3125B9"
+					title: "{everlit.quest.seeds_bee.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.seeds_bee.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7056DD3DCD736B09"]
+			description: [
+				"{everlit.quest.seeds_essence.text0}"
+				""
+				"{everlit.quest.seeds_essence.text2}"
+			]
+			icon: "mysticalagriculture:inferium_essence"
+			id: "1249D50EF8CA2F70"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "35AF88C3B4EED703"
+					item: "mysticalagriculture:inferium_essence"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.seeds_essence.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7056DD3DCD736B09"]
+			description: [
+				"{everlit.quest.seeds_colony.text0}"
+				""
+				"{everlit.quest.seeds_colony.text2}"
+			]
+			icon: "minecolonies:supplycampdeployer"
+			id: "5067BABBB33A5526"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4C8370DE60949273"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.seeds_colony.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5067BABBB33A5526"]
+			description: [
+				"{everlit.quest.seeds_coin.text0}"
+				""
+				"{everlit.quest.seeds_coin.text2}"
+			]
+			icon: "lightmanscurrency:coin_iron"
+			id: "17183F1204DF2299"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1AB41C5EE022235D"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.seeds_coin.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.guide1_seeds.sub0}"]
+	title: "{everlit.chapter.guide1_seeds.title}"
+}

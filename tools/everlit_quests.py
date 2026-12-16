@@ -8,7 +8,7 @@
   groups    [{key, title}]
   chapters  [{key, file, title, icon, group, subtitle[], quests[]}]
   quest     {key, title, pos[x, y], deps[], min_deps, text[], tasks[], rewards[], icon, optional, repeatable, shape, size}
-            min_deps：前置里完成任意这么多个就能开始（不写就是全部）。带它的任务、所有“点灯”（*_light）任务、只有打勾条件又发东西的任务、商店（shop_*）任务按 linear 模式生成，前置才拦得住；其余任务前置不拦
+            min_deps：前置里完成任意这么多个就能开始（不写就是全部）。带它的任务、所有“点灯”（*_light）任务、序章与第一章收尾、第一章交差、只有打勾条件又发东西的任务、商店（shop_*）任务按 linear 模式生成，前置才拦得住；其余任务前置不拦
   task      {check: true}                         读完手动勾选
             {have: 物品或#标签, count, name}       背包里有就算，不拿走
             {submit: 物品, count}                  上交，会被收走
@@ -165,6 +165,9 @@ def _reward(quest_key: str, index: int, reward: dict) -> dict:
 
 def _gated(quest: dict) -> bool:
     """有前置时，这个任务要不要真的被前置拦住（linear）。"""
+    key = quest["key"]
+    if key in ("ch0_done", "ch1_done") or key.startswith("ch1_tribute_"):
+        return True
     gives = any("xp_levels" not in r for r in quest.get("rewards", []))
     if not gives:
         return False
@@ -196,7 +199,7 @@ def _quest(quest: dict) -> dict:
         # 点灯任务要求前置全部完成（终章六家全交）：同样要 linear，不然点亮灯塔时它会和“升级”任务一起打勾（issue #74）
         out["progression_mode"] = "linear"
     elif quest.get("deps") and _gated(quest):
-        # 其余任务保持 flexible，可以不按顺序做。只有两类会被白拿东西，单独改 linear：
+        # 其余任务保持 flexible，可以不按顺序做。收尾、交差和以下奖励单独改 linear：
         # 只有“打勾”条件又发东西的（补发碎片、补发许可证、挑战总奖励），不锁的话第一天就能点着领，殖民地卡许可证（D-58）等于没卡；
         # 商店（shop_*），前置写的是哪章点灯后开卖，不锁的话开局就能买鞘翅、不死图腾。
         out["progression_mode"] = "linear"

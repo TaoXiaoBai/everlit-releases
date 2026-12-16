@@ -18,7 +18,14 @@ def main(argv):
         return 2
     if argv[1] == "check":
         import everlit_check
-        return everlit_check.run(ROOT)
+        result = everlit_check.run(ROOT)
+        if result:
+            return result
+        # 只在源表有效后生成测试输入。子进程隔离测试夹具和构建脚本的模块状态。
+        import subprocess
+        result = subprocess.run([sys.executable, "tools/ci/test_phase1.py"], cwd=ROOT)
+        print("第一阶段回归失败" if result.returncode else "源表校验及第一阶段回归通过")
+        return result.returncode
     import everlit_gen
     return everlit_gen.run(ROOT)
 

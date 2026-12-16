@@ -432,7 +432,7 @@ function everlitPlayertestTributes(server, player, label, quest, data, tributes)
 function everlitPlayertestSubmitStart(server, player, key, spec, id, quest, data) {
   var ItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
   var name = player.username
-  var label = key + ' 真实上交：'
+  var label = key + ' ' + everlitPlayertestStr(spec.get('route')) + ' 真实上交：'
   var deps = spec.get('deps')
   for (var d = 0; d < deps.size(); d++) {
     server.runCommandSilent('ftbquests change_progress ' + name + ' complete ' + everlitPlayertestStr(deps.get(d)))
@@ -511,7 +511,7 @@ function everlitPlayertestSubmitStart(server, player, key, spec, id, quest, data
 
 function everlitPlayertestSubmitFinish(server, player, entry) {
   var name = player.username
-  var label = entry.key + ' 真实上交：'
+  var label = entry.key + ' ' + everlitPlayertestStr(entry.spec.get('route')) + ' 真实上交：'
   // 终章（final_light）的阶段标记是 everlit_lit_final，不发碎片
   var isFinal = entry.key.indexOf('final') == 0
   var n = parseInt(entry.key.substring(2))
@@ -583,19 +583,26 @@ function everlitPlayertestSubmitAll(server, player, done) {
   var keys = light.keySet().toArray()
   var list = []
   for (var k = 0; k < keys.length; k++) {
-    list.push(String(keys[k]))
+    var cases = light.get(String(keys[k]))
+    for (var ci = 0; ci < cases.size(); ci++) {
+      list.push({ key: String(keys[k]), spec: cases.get(ci) })
+    }
   }
-  list.sort()
+  list.sort(function (a, b) { return a.key == b.key ? 0 : (a.key < b.key ? -1 : 1) })
   everlitPlayertestSubmitStep(server, player, file, data, expected, light, list, 0, done)
 }
 
 function everlitPlayertestSubmitStep(server, player, file, data, expected, light, list, index, done) {
   if (index >= list.length) {
-    everlitPlayertestRecord('记录：真实上交测了几章的“点灯”', true, EVERLIT_PLAYERTEST_SUBMIT.length)
+    var tested = 0
+    for (var i = 0; i < EVERLIT_PLAYERTEST_SUBMIT.length; i++) {
+      if (EVERLIT_PLAYERTEST_SUBMIT[i].key == 'ch1_light') tested++
+    }
+    everlitPlayertestRecord('第一章实际交差 20 组，全部章节没有漏测', tested == 20 && EVERLIT_PLAYERTEST_SUBMIT.length == list.length, tested + ' / ' + list.length)
     done()
     return
   }
-  var key = list[index]
+  var key = list[index].key
   var id = everlitPlayertestStr(expected.get('ids').get(key))
   var quest = null
   var chapters = file.getAllChapters()
@@ -615,7 +622,7 @@ function everlitPlayertestSubmitStep(server, player, file, data, expected, light
   }
   var before = EVERLIT_PLAYERTEST_SUBMIT.length
   try {
-    everlitPlayertestSubmitStart(server, player, key, light.get(key), id, quest, data)
+    everlitPlayertestSubmitStart(server, player, key, list[index].spec, id, quest, data)
   } catch (error) {
     everlitPlayertestRecord(key + ' 真实上交：第一段没有抛异常', false, error)
   }
