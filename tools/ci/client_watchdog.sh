@@ -9,7 +9,9 @@ for i in $(seq 1 400); do
   swapfree=$(awk '/SwapFree/ {print int($2/1024)}' /proc/meminfo)
   swaptotal=$(awk '/SwapTotal/ {print int($2/1024)}' /proc/meminfo)
   used=$((swaptotal - swapfree))
-  echo "$((now - start)) avail_mb=$avail swap_used_mb=$used" >> "$out/memory-watch.txt"
+  # 仅汇总本次游戏 JVM 的常驻内存，不记录启动参数。
+  rss=$(ps -C java -o rss=,args= | awk '/--gameDir/ && $1 > max {max=$1} END {print int(max/1024)}')
+  echo "$((now - start)) avail_mb=$avail swap_used_mb=$used game_rss_mb=$rss" >> "$out/memory-watch.txt"
   if ls run/crash-reports/*.txt > /dev/null 2>&1; then
     sleep 10
     echo "出现了崩溃报告" > "$out/watchdog.txt"

@@ -43,9 +43,9 @@ global.everlitOnTravel = function (event) {
 // 所以每个入口都包一层：出错时记一条日志，然后当作什么都没发生。同一个入口最多记 5 条，免得刷屏。
 global.everlitHookErrors = {}
 
-function everlitGuard(name, action) {
+function everlitGuard(name, action, event) {
   try {
-    action()
+    action(event)
   } catch (error) {
     var count = (global.everlitHookErrors[name] || 0) + 1
     global.everlitHookErrors[name] = count
@@ -56,14 +56,14 @@ function everlitGuard(name, action) {
 }
 
 ForgeEvents.onEvent('net.minecraftforge.event.entity.EntityTravelToDimensionEvent', function (event) {
-  everlitGuard('维度门槛', function () { global.everlitOnTravel(event) })
+  everlitGuard('维度门槛', global.everlitOnTravel, event)
 })
 
 // ---------- 灯塔半径内不刷敌对生物（docs/DESIGN.md 第 6 节） ----------
 // 处理函数 global.everlitSpawnHook 定义在服务端脚本 everlit_beacon.js 里。
 
 ForgeEvents.onEvent('net.minecraftforge.event.entity.living.MobSpawnEvent$FinalizeSpawn', function (event) {
-  if (global.everlitSpawnHook) {
-    everlitGuard('不刷怪', function () { global.everlitSpawnHook(event) })
-  }
+  // 每次从 global 读取当前回调，支持脚本重载。直接传事件，避免每次生成都创建闭包。
+  var hook = global.everlitSpawnHook
+  if (hook) everlitGuard('不刷怪', hook, event)
 })

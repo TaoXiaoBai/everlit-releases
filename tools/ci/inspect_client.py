@@ -16,12 +16,11 @@ RESOURCE = re.compile(r"Missing textures in model|Unable to load model|Using mis
 
 
 def profile_client(out):
-    """只看 CI 新建实例，记录性能选项和已报错资源中的引用，不导出模组文件。"""
+    """核对 CI 新建实例实际写回的设置。"""
     import json
-    import zipfile
     root = Path("run")
     if not (root / "mods").is_dir() or out != Path("build/client"):
-        return
+        return []
     values = {}
     for name in ("embeddium-options.json", "entityculling.json", "immediatelyfast.json",
                  "modernfix-mixins.properties", "forge-client.toml", "forge-common.toml",
@@ -39,30 +38,32 @@ def profile_client(out):
         else:
             values[name] = [s.strip() for s in p.read_text().splitlines()
                             if re.fullmatch(r"#?\s*[\w.-]+\s*=\s*(true|false|[0-9]+)", s.strip(), re.I)]
-    resources = {}
-    for jar in sorted((root / "mods").glob("*.jar")):
-        with zipfile.ZipFile(jar) as z:
-            for path in z.namelist():
-                if not re.search(r"(grottol|cartographer_hutblock|wares/(cardboard_box|sealed_delivery_agreement)|get_prickly_pear|simulated_hydroponic_bed|idas_taiga_large_bank)", path):
-                    continue
-                if path.endswith(('.json', '.mcmeta')):
-                    text = z.read(path).decode('utf-8', errors='replace')
-                    resources[path] = {'ids': sorted(set(re.findall(r'"([a-z0-9_.-]+:[a-z0-9_./-]+)"', text))),
-                                       'fields': sorted(set(re.findall(r'"([a-zA-Z0-9_]+)"\s*:', text)))}
-                else:
-                    resources[path] = {}
-    (out / "profile.json").write_text(json.dumps(dict(values=values, resources=resources), indent=2))
+    (out / "profile.json").write_text(json.dumps(dict(values=values), indent=2))
+    expected = {"embeddium-options.json": {"quality.weather_quality": "FAST",
+                                           "advanced.cpu_render_ahead_limit": 2},
+                "entityculling.json": {"sleepDelay": 15, "safeMode": True, "tickCulling": True}}
+    errors = []
+    for name, settings in expected.items():
+        for key, target in settings.items():
+            actual = values.get(name)
+            for part in key.split("."):
+                actual = actual.get(part) if isinstance(actual, dict) else None
+            if actual != target:
+                errors.append(f"{name} {key}={actual}，应为 {target}")
+    return errors
 
 
 def main(argv):
     out = Path(argv[1])
-    profile_client(out)
+    resets = profile_client(out)
     outcome = argv[2] if len(argv) > 2 else "unknown"
     log = out / "latest.log"
     print("## 客户端启动（无界面）\n")
     print("| 项目 | 结果 | 说明 |")
     print("| --- | --- | --- |")
     print(f"| 启动步骤 | {'通过' if outcome == 'success' else '**不符**'} | {outcome} |")
+    if resets or (Path("run/mods").is_dir() and out == Path("build/client")):
+        print(f"| 客户端调优参数 | {'**不符**' if resets else '通过'} | {'；'.join(resets) or '渲染及实体配置未被重置'} |")
     crashes = sorted((out / "crash-reports").glob("*.txt")) if (out / "crash-reports").is_dir() else []
     print(f"| 崩溃报告 | {'通过' if not crashes else '**不符**'} | {len(crashes)} 份 |")
     if not log.exists():
@@ -105,6 +106,15 @@ def main(argv):
                 continue
         if avail:
             print(f"| 内存记录 | 记录 | 看了 {last} 秒；可用内存最低 {min(avail)} MB；换出去的内存最高 {max(swap)} MB |")
+        rss = [int(x) for x in re.findall(r"game_rss_mb=(\d+)", watch.read_text()) if int(x)]
+        if rss:
+            print(f"| 游戏进程常驻内存 | 记录 | 每 5 秒采样，观测峰值 {max(rss)} MiB（包含堆外） |")
+    for line in text:
+        sample = re.search(r"\[everlit-ci\] sample (frame|server) n=(\d+) p50=(\d+) p95=(\d+) ms", line)
+        if sample:
+            key, n, median, slow = sample.groups()
+            label = "无界面测试帧间隔" if key == "frame" else "集成服刻内用时"
+            print(f"| {label} | 记录 | n={n}，中位数 {median} ms，P95 {slow} ms |")
     dog = out / "watchdog.txt"
     if dog.exists():
         print(f"| 看门脚本 | 记录 | 结束了游戏进程：{dog.read_text().strip()} |")
@@ -127,8 +137,15 @@ def main(argv):
                 bad.append("任务书那一段没有跑完（可能还没轮到就退出了）")
             if not player_data.get("submit_done"):
                 bad.append("真实上交那一段没有跑完（可能还没轮到就退出了）")
+            names = {r["name"] for r in results}
+            for route in ("artisan + nexus + builder", "arcane + expedition + harvest"):
+                prefix = f"ch1_light {route} 真实上交："
+                for name in (route + "右键前点火尚未完成", route + "右键后点火自动完成",
+                             prefix + "两家时下界仍关闭", prefix + "三家后下界放行"):
+                    if name not in names:
+                        bad.append("缺少记录 " + name)
             player_ok = bool(results) and not bad
-            print(f"| 真玩家自测 | {'通过' if player_ok else '**不符**'} | {len(results) - len(bad)}/{len(results)}" + (f"；未通过：{'；'.join(bad)}" if bad else "") + " |")
+            print(f"| 真玩家自测 | {'通过' if player_ok else '**不符**'} | {sum(bool(r.get("ok")) for r in results)}/{len(results)}" + (f"；未通过：{'；'.join(bad)}" if bad else "") + " |")
     forge = next((m.group(1) for m in (re.search(r"--version, ([^,\]]+)", line) for line in text[:5]) if m), None)
     # 客户端测试要用整合包写明的那个 Forge（issue #30）。玩家导入时启动器装的就是它。
     wanted = None
@@ -231,7 +248,7 @@ def main(argv):
         print("\n日志末尾：\n\n```")
         print("\n".join(x[:300] for x in text[-60:]))
         print("```")
-    ok = outcome == "success" and joined and not crashes and not resource_own and player_ok and not oom and emi_ok and text_ok and lang_ok and forge_ok and popup_ok and opening_ok and names_ok and not broken
+    ok = outcome == "success" and joined and not resets and not crashes and not resource_own and player_ok and not oom and emi_ok and text_ok and lang_ok and forge_ok and popup_ok and opening_ok and names_ok and not broken
     desc = f"{'进了世界' if joined else '没进世界'}；ERROR {levels['ERROR']}；本包资源报错 {len(resource_own)}"
     print(f"\nstate={'success' if ok else 'failure'}\ndesc={desc}")
     return 0 if ok else 1

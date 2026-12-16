@@ -1917,11 +1917,15 @@ function everlitRigPress(level, rig, run) {
 
 function everlitRigHeat(level, rig, run) {
   var item = everlitRigInputs(run)[0].id
-  var input = '{Slot:0b,id:"' + item + '",Count:1b}'
+
   if (rig.kind == 'minecraft:campfire_cooking') {
     var ticks = everlitSelftestNum(run.get('ticks'))
-    everlitRigPlace(level, rig.x, rig.y, rig.z, 'minecraft:campfire[lit=true]{Items:[' + input +
-      '],CookingTimes:[I;0,0,0,0],CookingTotalTimes:[I;' + ticks + ',0,0,0]}')
+    var pieces = []
+    for (var slot = 0; slot < 4; slot++) pieces.push('{Slot:' + slot + 'b,id:"' + item + '",Count:1b}')
+    everlitRigPlace(level, rig.x, rig.y, rig.z, 'minecraft:campfire[lit=true]{Items:[' + pieces.join(',') +
+      '],CookingTimes:[I;0,0,0,0],CookingTotalTimes:[I;' + [ticks,ticks,ticks,ticks].join(',') + ']}')
+    rig.outputs[0].count *= 4
+    rig.notes.push('同一营火四格同时烤制')
   } else {
     var block = rig.kind == 'minecraft:smoking' ? 'minecraft:smoker' : 'minecraft:furnace'
     // 走原版容器投料流程，让熔炉自己初始化 CookTimeTotal，不能只写 Items。
@@ -1947,7 +1951,13 @@ function everlitRigHeat(level, rig, run) {
           String(outputStack.id) == 'minecraft:cobblestone' && outputStack.getCount() == 64 &&
           String(rig.be.getItem(1).id) == 'minecraft:coal' && rig.be.getItem(1).getCount() == fuel
         if (!held || !server.runCommandSilent(replace + '2 with minecraft:air')) throw Error('出料堵塞时状态异常')
-        rig.notes.push('出料槽堵塞 220 刻未消耗材料或燃料，已清空')
+        // 装真实漏斗，后续只认下方箱子里的产出，不将炉内、漏斗内或地面物品计入。
+        everlitRigPlace(level, rig.x, rig.y - 2, rig.z, 'minecraft:chest')
+        everlitRigPlace(level, rig.x, rig.y - 1, rig.z, 'minecraft:hopper[facing=down]')
+        var box = level.getBlockEntity(everlitRigPos(rig.x, rig.y - 2, rig.z))
+        rig.readOutput = function () { return everlitRigContents(box) }
+        rig.noDrops = true
+        rig.notes.push('出料槽堵塞 220 刻未消耗材料或燃料，已清空，产物经漏斗入箱')
       }
     }
     // 普通物品接口可能只露出上方的原料格。成品只从底部读。
@@ -1985,8 +1995,8 @@ function everlitRigKitchen(level, rig, run) {
       throw Error('砧板未匹配燧石刀和火种胚')
     }
   } else {
-    // 厨锅的默认接口只显示原料，向下的接口才是成品。
-    rig.extraContents = function () {
+    // 当前版本的普通物品接口也能看见成品，叠加读取会把同一份胚统计两次。
+    rig.readOutput = function () {
       var out = be.getInventory().getStackInSlot(8)
       return out.isEmpty() ? [] : [{ id: String(out.id), count: out.getCount() }]
     }
@@ -2068,12 +2078,30 @@ function everlitSelftestMachineRunsStart(server) {
     rig.kind = everlitSelftestStr(run.get('kind'))
     rig.outputs = everlitRigOutputs(run)
     // 原位连续生产。首批按原流程投料，其后增加目标总量，不能用首批产物冒充下一批。
+    if (rig.id == 'kindling_blank_harvest_t1') {
+      rig.outputs.push({ id: 'minecraft:bowl', count: 4 })
+    }
     if (rig.id.endsWith('_t1') && (rig.kind == 'create:mixing' || rig.kind == 'create:compacting' ||
+        rig.kind == 'farmersdelight:cooking' || rig.kind == 'farmersdelight:cutting' ||
+        rig.kind == 'botania:mana_infusion' ||
         rig.kind == 'gtceu' || rig.kind == 'minecraft:smoking' || rig.kind == 'minecraft:smelting')) {
       rig.batches = rig.id == 'builder_panel_t1' ? 12 : 6
       rig.batch = 1
       rig.perBatch = everlitRigOutputs(run)
       rig.nextItems = everlitRigInputs(run)
+      if (rig.id == 'kindling_blank_harvest_t1') rig.perBatch.push({ id: 'minecraft:bowl', count: 4 })
+    }
+    // 防止砧板、厨锅和营火弹出的物品在多个批次间越过玻璃地板边缘。
+    if (rig.kind == 'farmersdelight:cooking' || rig.kind == 'farmersdelight:cutting' ||
+        rig.kind == 'minecraft:campfire_cooking' || rig.kind == 'botania:mana_infusion') {
+      for (var edge = -2; edge <= 2; edge++) {
+        for (var height = 0; height <= 2; height++) {
+          for (var side = -2; side <= 2; side += 4) {
+            level.getBlock(rig.x + edge, rig.y + height, rig.z + side).set('minecraft:glass')
+            level.getBlock(rig.x + side, rig.y + height, rig.z + edge).set('minecraft:glass')
+          }
+        }
+      }
     }
     var builder = EVERLIT_RIG_BUILDERS[rig.kind]
     if (builder == null) {
@@ -2111,6 +2139,7 @@ function everlitRigLook(level, rig) {
       contents.push(extra[i])
     }
   }
+  if (rig.noDrops) return contents
   var dropped = everlitRigDropped(level, rig.x, rig.y, rig.z, 4)
   for (var j = 0; j < dropped.length; j++) {
     contents.push(dropped[j])
@@ -2172,6 +2201,11 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
           continue
         }
       } else if (everlitRigFound(rig, contents)) {
+        if (rig.id == 'kindling_blank_harvest_t1' &&
+            (everlitRigCountIn(contents, rig.outputs[0].id) != rig.batch * 4 ||
+             everlitRigCountIn(contents, 'minecraft:bowl') != rig.batch * 4)) {
+          throw Error('厨锅的胚或退碗计数有误，批次 ' + rig.batch + '：' + everlitRigShow(contents))
+        }
         if (rig.batches && rig.batch < rig.batches) {
           for (var m = 0; m < rig.nextItems.length; m++) {
             var entry = rig.nextItems[m]
@@ -2179,7 +2213,14 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
             if (id == '#minecraft:stone_bricks') id = 'minecraft:stone_bricks'
             if (id == '#minecraft:planks') id = 'minecraft:oak_planks'
             if (id == '#forge:glass') id = 'minecraft:glass'
-            if (!everlitRigInsert(rig.be, everlitRigStack(id, entry.count))) throw Error('续料失败 ' + id)
+            if (rig.kind == 'botania:mana_infusion') {
+              everlitRigDrop(level, rig.x + 0.5, rig.y + 0.3, rig.z + 0.5, everlitRigStack(id, entry.count))
+            } else if (!everlitRigInsert(rig.be, everlitRigStack(id, entry.count))) {
+              throw Error('续料失败 ' + id)
+            }
+          }
+          if (rig.kind == 'farmersdelight:cutting' && !rig.be.processStoredItemUsingTool(Item.of('farmersdelight:flint_knife'), null)) {
+            throw Error('砧板续料后没有出货')
           }
           rig.batch++
           for (var j = 0; j < rig.outputs.length; j++) rig.outputs[j].count = rig.batch * rig.perBatch[j].count
