@@ -1,5 +1,5 @@
 // 序章「醒火」手写片头。Forge 事件只在客户端注册，专服不解析游戏客户端类。
-if (Java.loadClass('net.minecraftforge.fml.loading.FMLEnvironment').dist.isClient()) {
+if (Platform.isClientEnvironment()) {
   everlitInstallOpening()
 }
 
@@ -7,14 +7,13 @@ function everlitInstallOpening() {
   var Minecraft = Java.loadClass('net.minecraft.client.Minecraft')
   var Chat = Java.loadClass('net.minecraft.client.gui.screens.ChatScreen')
   var Resource = Java.loadClass('net.minecraft.resources.ResourceLocation')
-  var Clock = Java.loadClass('net.minecraft.Util')
   var Sounds = Java.loadClass('net.minecraft.sounds.SoundEvents')
   var atlas = new Resource('everlit', 'textures/gui/wake.png')
   var state = null
   var duration = 9200
 
   global.everlitRequestOpening = function () {
-    state = { requested: Clock.getMillis(), last: 0, elapsed: 0, lit: false, frames: 0 }
+    state = { requested: Date.now(), last: 0, elapsed: 0, lit: false, frames: 0 }
   }
 
   function end() {
@@ -29,7 +28,7 @@ function everlitInstallOpening() {
     if (!state) return
     try {
       var mc = Minecraft.getInstance()
-      var now = Clock.getMillis()
+      var now = Date.now()
       if (!state.frames && now - state.requested > 30000) return end()
       // 等加载界面退出再计时。聊天框可以叠加，背包、死亡界面、受伤立即让出画面。
       if (mc.player == null || mc.level == null || (mc.screen != null && !(mc.screen instanceof Chat))) {
