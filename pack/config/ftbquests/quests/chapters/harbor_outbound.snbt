@@ -1,0 +1,574 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "harbor_outbound"
+	group: "28462CCB54C9EA46"
+	icon: "minecraft:compass"
+	id: "77760D6BBB30C452"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["095663093F98233E"]
+			description: ["{everlit.quest.outbound_2_1.text0}"]
+			icon: "minecraft:flint_and_steel"
+			id: "3ED064F0FBDF2B98"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3B8292198DCC47BC"
+					item: "minecraft:flint_and_steel"
+					type: "item"
+				}
+				{
+					count: 10L
+					id: "74B560544CB8D0CB"
+					item: "minecraft:obsidian"
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "5D9B50463F859851"
+					item: "minecraft:cobblestone"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.outbound_2_1.title}"
+			x: -3.0d
+			y: -6.25d
+		}
+		{
+			dependencies: ["3ED064F0FBDF2B98"]
+			description: ["{everlit.quest.outbound_2_2.text0}"]
+			icon: "minecraft:warped_fungus_on_a_stick"
+			id: "312ADD5903FA5331"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "062208C87577D9F0"
+					item: "minecraft:warped_fungus_on_a_stick"
+					type: "item"
+				}
+				{
+					id: "6DD1306D4F202608"
+					item: "minecraft:saddle"
+					type: "item"
+				}
+				{
+					id: "70CEB5D9F91C966A"
+					item: "minecraft:golden_boots"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.outbound_2_2.title}"
+			x: 0.0d
+			y: -6.25d
+		}
+		{
+			dependencies: ["312ADD5903FA5331"]
+			description: ["{everlit.quest.outbound_2_3.text0}"]
+			icon: "minecraft:blaze_rod"
+			id: "2C87A15C7D97037C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 6L
+					id: "6410F682E874370C"
+					item: "minecraft:blaze_rod"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3030ECB9E38E1BC1"
+					item: "minecraft:nether_wart"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.outbound_2_3.title}"
+			x: 3.0d
+			y: -6.25d
+		}
+		{
+			dependencies: ["42A02738B7A4E4CA"]
+			description: ["{everlit.quest.outbound_3_1.text0}"]
+			icon: "minecraft:diamond"
+			id: "4C9BC8643F6729E9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4CC3EEFF2C28D44F"
+					item: "minecraft:diamond"
+					type: "item"
+				}
+				{
+					id: "5D4565DB9480FB59"
+					item: "minecraft:water_bucket"
+					type: "item"
+				}
+				{
+					count: 10L
+					id: "05594136E57546F3"
+					item: "minecraft:glowstone"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.outbound_3_1.title}"
+			x: -3.0d
+			y: -3.75d
+		}
+		{
+			dependencies: ["4C9BC8643F6729E9"]
+			description: ["{everlit.quest.outbound_3_2.text0}"]
+			icon: "minecraft:oak_fence"
+			id: "59E8520269DA8553"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 16L
+					id: "185C1F06C5092755"
+					item: "minecraft:oak_fence"
+					type: "item"
+				}
+				{
+					count: 12L
+					id: "38334B2F2E3E5231"
+					item: "minecraft:ladder"
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "15DF298589F33845"
+					item: "aether:holystone"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.outbound_3_2.title}"
+			x: 0.0d
+			y: -3.75d
+		}
+		{
+			dependencies: ["59E8520269DA8553"]
+			description: ["{everlit.quest.outbound_3_3.text0}"]
+			icon: "twilightforest:ironwood_ingot"
+			id: "25374554E9EA55BC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "37ED004C36606CB0"
+					item: "twilightforest:ironwood_ingot"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "272C4B6B18CD38EA"
+					item: "minecraft:lantern"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.outbound_3_3.title}"
+			x: 3.0d
+			y: -3.75d
+		}
+		{
+			dependencies: ["75D6B57102F233CA"]
+			description: ["{everlit.quest.outbound_4_1.text0}"]
+			icon: "undergarden:catalyst"
+			id: "4918C407F552C86F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "74B0159A10DB28CD"
+					item: "undergarden:catalyst"
+					type: "item"
+				}
+				{
+					count: 14L
+					id: "5974F49FEBF96084"
+					item: "minecraft:stone_bricks"
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "28BEE040B9739D54"
+					item: "minecraft:torch"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.outbound_4_1.title}"
+			x: -3.0d
+			y: -1.25d
+		}
+		{
+			dependencies: ["4918C407F552C86F"]
+			description: ["{everlit.quest.outbound_4_2.text0}"]
+			icon: "minecraft:white_wool"
+			id: "0B71D06862A09D67"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 32L
+					id: "5D6CA783E2EBC4F9"
+					item: "minecraft:white_wool"
+					type: "item"
+				}
+				{
+					count: 12L
+					id: "4809D55CEE3C44FD"
+					item: "minecraft:white_carpet"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "7EC8615F18BCBCD9"
+					item: "minecraft:ladder"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.outbound_4_2.title}"
+			x: 0.0d
+			y: -1.25d
+		}
+		{
+			dependencies: ["0B71D06862A09D67"]
+			description: ["{everlit.quest.outbound_4_3.text0}"]
+			icon: "undergarden:cloggrum_ingot"
+			id: "41F3FDE066753DD0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 8L
+					id: "4A03FDD729775D72"
+					item: "undergarden:cloggrum_ingot"
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "0D4E6788E6C0280C"
+					item: "deeperdarker:cobbled_sculk_stone"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.outbound_4_3.title}"
+			x: 3.0d
+			y: -1.25d
+		}
+		{
+			dependencies: ["7DEE47B11D837029"]
+			description: ["{everlit.quest.outbound_5_1.text0}"]
+			icon: "minecraft:ender_eye"
+			id: "4491C094A82BCF4F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 12L
+					id: "116F071B8E8928DD"
+					item: "minecraft:ender_eye"
+					type: "item"
+				}
+				{
+					id: "6184D7782BFB5C15"
+					item: "minecraft:water_bucket"
+					type: "item"
+				}
+				{
+					id: "3052C01ECFB9159F"
+					item: "minecraft:carved_pumpkin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.outbound_5_1.title}"
+			x: -3.0d
+			y: 1.25d
+		}
+		{
+			dependencies: ["4491C094A82BCF4F"]
+			description: ["{everlit.quest.outbound_5_2.text0}"]
+			icon: "minecraft:ender_pearl"
+			id: "0373DEBDC00EAF15"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "40C0047B0A332C19"
+					item: "minecraft:ender_pearl"
+					type: "item"
+				}
+				{
+					count: 64L
+					id: "195FE9389583A5FF"
+					item: "minecraft:end_stone"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "2F3165D0D15A528A"
+					item: "minecraft:chest"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.outbound_5_2.title}"
+			x: 0.0d
+			y: 1.25d
+		}
+		{
+			dependencies: ["0373DEBDC00EAF15"]
+			description: ["{everlit.quest.outbound_5_3.text0}"]
+			icon: "minecraft:chorus_flower"
+			id: "77596C40B1A43F19"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "03682B50FEC30B7B"
+					item: "minecraft:chorus_flower"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "282571220E780F41"
+					item: "minecraft:end_stone"
+					type: "item"
+				}
+				{
+					count: 24L
+					id: "3F5EABC110CF0302"
+					item: "minecraft:chorus_fruit"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.outbound_5_3.title}"
+			x: 3.0d
+			y: 1.25d
+		}
+		{
+			dependencies: ["735224A267C7B83F"]
+			description: ["{everlit.quest.outbound_6_1.text0}"]
+			icon: "ad_astra:space_helmet"
+			id: "67FB11869FB0B675"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4CB8159CB900502F"
+					item: "ad_astra:space_helmet"
+					type: "item"
+				}
+				{
+					id: "38822AA8CC6CE939"
+					item: "ad_astra:space_suit"
+					type: "item"
+				}
+				{
+					id: "7F6A5046FC050281"
+					item: "ad_astra:space_pants"
+					type: "item"
+				}
+				{
+					id: "55BD7B20BACD7AA4"
+					item: "ad_astra:space_boots"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.outbound_6_1.title}"
+			x: -3.0d
+			y: 3.75d
+		}
+		{
+			dependencies: ["67FB11869FB0B675"]
+			description: ["{everlit.quest.outbound_6_2.text0}"]
+			icon: "ad_astra:fuel_refinery"
+			id: "0DCB08C106E06B29"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "705A745DC82AF911"
+					item: "ad_astra:fuel_refinery"
+					type: "item"
+				}
+				{
+					id: "44176BD6557EF25E"
+					item: "ad_astra:oxygen_loader"
+					type: "item"
+				}
+				{
+					id: "1F42A6EE91DFB080"
+					item: "ad_astra:launch_pad"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.outbound_6_2.title}"
+			x: 0.0d
+			y: 3.75d
+		}
+		{
+			dependencies: ["0DCB08C106E06B29"]
+			description: ["{everlit.quest.outbound_6_3.text0}"]
+			icon: "ad_astra:netherite_space_helmet"
+			id: "3E937C936A21E0C5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0BEB4AAC8D028504"
+					item: "ad_astra:netherite_space_helmet"
+					type: "item"
+				}
+				{
+					id: "1A5F31AB0003390A"
+					item: "ad_astra:netherite_space_suit"
+					type: "item"
+				}
+				{
+					id: "32488248F494F88C"
+					item: "ad_astra:netherite_space_pants"
+					type: "item"
+				}
+				{
+					id: "1A60EED9101B5A23"
+					item: "ad_astra:netherite_space_boots"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.outbound_6_3.title}"
+			x: 3.0d
+			y: 3.75d
+		}
+		{
+			dependencies: ["37A3746BBF0CC918"]
+			description: ["{everlit.quest.outbound_7_1.text0}"]
+			icon: "everlit:beacon_shard_ch1"
+			id: "0AE0B72F0507FBC8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6A048C22FECFCD80"
+					item: "everlit:beacon_shard_ch1"
+					type: "item"
+				}
+				{
+					id: "0A415A9149D2CCD4"
+					item: "everlit:beacon_shard_ch2"
+					type: "item"
+				}
+				{
+					id: "1336EE5F61165BE0"
+					item: "everlit:beacon_shard_ch3"
+					type: "item"
+				}
+				{
+					id: "18199CD2DE9FF367"
+					item: "everlit:beacon_shard_ch4"
+					type: "item"
+				}
+				{
+					id: "0D2C318252D07393"
+					item: "everlit:beacon_shard_ch5"
+					type: "item"
+				}
+				{
+					id: "0D11E75614C7628A"
+					item: "everlit:beacon_shard_ch6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.outbound_7_1.title}"
+			x: -3.0d
+			y: 6.25d
+		}
+		{
+			dependencies: ["0AE0B72F0507FBC8"]
+			description: ["{everlit.quest.outbound_7_2.text0}"]
+			icon: "everlit:kindling_artisan_t6"
+			id: "6F423A3E9CECAED6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "0048EE10627C81CE"
+					item: "everlit:kindling_artisan_t6"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "779855103BBFB54B"
+					item: "everlit:kindling_nexus_t6"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3B125B239A649FA6"
+					item: "everlit:kindling_arcane_t6"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "5120BE764B17C987"
+					item: "everlit:kindling_expedition_t6"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "2BC721DCB562E088"
+					item: "everlit:kindling_harvest_t6"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "71DD2611D0AF15E7"
+					item: "everlit:kindling_builder_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.outbound_7_2.title}"
+			x: 0.0d
+			y: 6.25d
+		}
+		{
+			dependencies: ["6F423A3E9CECAED6"]
+			description: ["{everlit.quest.outbound_7_3.text0}"]
+			icon: "ad_astra:glacio_stone_bricks"
+			id: "6B4820F6240A59B9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 16L
+					id: "5556AD17406D4C3F"
+					item: "ad_astra:glacio_stone_bricks"
+					type: "item"
+				}
+				{
+					id: "7C33ACA61333E079"
+					item: "minecraft:nether_star"
+					type: "item"
+				}
+				{
+					id: "5A9EAB3AC9115824"
+					item: "everlit:permit_t7"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.outbound_7_3.title}"
+			x: 3.0d
+			y: 6.25d
+		}
+	]
+	subtitle: ["{everlit.chapter.outbound.sub0}"]
+	title: "{everlit.chapter.outbound.title}"
+}
