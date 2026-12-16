@@ -244,7 +244,8 @@ function everlitPlayertestLight(server, player, n, keepProgress) {
         var lodestone = new BlockPos(sx, y, z)
         var target = new BlockHitResult(new Vec3(sx + 0.5, y + 1, z + 0.5), Direction.UP, lodestone, false)
         var skyAdv = server.getAdvancements().getAdvancement(new ResourceLocation('everlit', 'exhibit/observatory'))
-        function inspectSky() {
+        // Rhino does not bind a function declaration inside this try block.
+        var inspectSky = function () {
           ForgeHooks.onRightClickBlock(player, InteractionHand.MAIN_HAND, lodestone, target)
           return player.getAdvancements().getOrStartProgress(skyAdv).isDone()
         }
