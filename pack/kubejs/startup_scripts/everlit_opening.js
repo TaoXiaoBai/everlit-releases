@@ -84,9 +84,15 @@ function everlitDrawOpening(g, atlas, width, height, ms, english) {
     if (sw <= 0 || sh <= 0) return
     g.blit(atlas, px(x), py(y), px(x+w)-px(x), py(y+h)-py(y), u, v, sw, sh, 512, 1024)
   }
+  // Rhino 向 GuiGraphics.fill 传有符号十进制 ARGB，明确区分坐标和颜色。
   function spark(x, y, r, color) {
     var size = Math.max(1, Math.round(s*r))
-    g.fill(px(x), py(y), px(x)+size, py(y)+size, color)
+    var left = px(x)
+    var top = py(y)
+    if (!(left >= 0 && top >= 0 && size > 0 && color != 0)) {
+      throw Error('spark ' + [x, y, r, color, size, left, top].join(','))
+    }
+    g.fill(left, top, left+size, top+size, color)
   }
   var zoom = ramp(0, 8500)
   var crop = Math.round(8*zoom)
@@ -101,29 +107,29 @@ function everlitDrawOpening(g, atlas, width, height, ms, english) {
   layer(0, 0, 480, 240, 2*crop, crop, 480-4*crop, 240-2*crop)
   // 六团带拖尾的火种从林间飞到塔顶。
   for (var i = 0; i < 6; i++) {
-    var from = 42 + i*78
+    var originX = 42 + i*78
     var start = 600 + i*250
     if (ms < start || ms > 5000) continue
     for (var j = 4; j >= 0; j--) {
       var t = ramp(start+45*j, 4800+45*j)
-      var x = from + (lampX-from)*t + 18*Math.sin(6*t+i)*(1-t)
-      var y = 218 + (lampY-218)*t - (26+i%3*18)*Math.sin(Math.PI*t) + 7*Math.sin(i+11*t)*(1-t)
-      if (j == 0) spark(x-2,y-2,7,0x55ff8822)
-      spark(x,y,j ? 1.6 : 3,j ? 0x7affad45 : 0xffffe495|0)
+      var x = originX + (lampX-originX)*t + 18*Math.sin(6*t+i)*(1-t)
+      var y = 218 + (lampY-218)*t - (26+i%3*18)*Math.sin(3.141592653589793*t) + 7*Math.sin(i+11*t)*(1-t)
+      if (j == 0) spark(x-2,y-2,7,1442809890)
+      spark(x,y,j ? 1.6 : 3,j ? 2063576389 : -7019)
     }
   }
   if (light > 0) {
-    var r = 64*light + 2*Math.sin(ms/135)
+    var r = (64 + 2*Math.sin(ms/135))*light
     layer(lampX-r,lampY-r,2*r,2*r,0,480,128,128)
     for (var k=0; k<22; k++) {
       var age = ((ms-4770)/1600 + k*0.618) % 1
       var rise = Math.min(age, (ms-4770)/1600)
-      spark(lampX+Math.sin(k*37+age*2)*rise*54,lampY-rise*(45+k%6*5),2-age,0x79ffcb68)
+      spark(lampX+Math.sin(k*37+age*2)*rise*54,lampY-rise*(45+k%6*5),2-age,2046806888)
     }
     for (var a=0; a<8; a++) {
       var xx = px(lampX + Math.sin(a*12+ms/600)*(3+a))
       var yy = py(196+a*2)
-      g.fill(xx,yy,xx+Math.max(1,Math.round((14-a)*s*light)),yy+1,0x71ffbd68)
+      g.fill(xx,yy,xx+Math.max(1,Math.round((14-a)*s*light)),yy+1,1912585576)
     }
   }
   var margin = Math.round(16*zoom)
