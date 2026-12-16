@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""可达性校验（DESIGN.md H-07，issue #16）。现在只作警告，不让启动测试失败。
+"""可达性校验（DESIGN.md H-07，issue #16）。主线连通与两章非科技路线缺失会阻止通过，支线缺项仍作提示。
 
 用法: python tools/ci/reach.py build/boot
 读启动测试导出的全量配方（recipes_all_obj.json、recipes_all_json.json）、全部标签（tags_all.json）、
@@ -40,9 +40,13 @@ def read_csv(path: Path):
 
 def quest_chapter(key: str) -> int | None:
     """任务属于第几章：主线 chN（序章算第 1 章）；行会页 名字+数字（没有数字是第 1 章）。委托板、商店、挑战不算。"""
-    if key.startswith("final_"):
+    for prefix, chapter in (("worksite_", 2), ("netherkitchen_", 2), ("apiary_", 3),
+                            ("powerhouse_", 4), ("endkitchen_", 5), ("freight_", 5)):
+        if key.startswith(prefix):
+            return chapter
+    if key.startswith(("final_", "relay_")):
         return 7
-    m = re.match(r"ch(\d)_", key)
+    m = re.match(r"(?:ch|shift)(\d)_", key)
     if m:
         return max(1, int(m.group(1)))
     m = re.match(r"(artisan|nexus|arcane|expedition|harvest|builder)(\d?)_", key)
@@ -84,11 +88,11 @@ def main(out_dir: Path) -> int:
     tags = load(reg / "tags_all.json")
     items = load(reg / "items.json")
     fluids = load(reg / "fluids.json", {"ids": []})
-    print("## 可达性校验（警告，不影响结果）\n")
+    print("## 可达性校验（主线与两章非科技路线必须连通）\n")
     if obj is None or js is None or tags is None or items is None:
         missing = [n for n, v in (("recipes_all_obj.json", obj), ("recipes_all_json.json", js), ("tags_all.json", tags), ("items.json", items)) if v is None]
         print(f"缺导出文件，没有算：{missing}")
-        return 0
+        return 1
     item_tags = {"#i:" + k: ["i:" + x for x in v] for k, v in tags.get("items", {}).items()}
     fluid_tags = {"#f:" + k: ["f:" + x for x in v] for k, v in tags.get("fluids", {}).items()}
     tag_members = {**item_tags, **fluid_tags}
@@ -201,6 +205,7 @@ def main(out_dir: Path) -> int:
 
     # 任务书要求的东西
     sheet = load(ROOT / "design" / "sheets" / "quests.json", {"chapters": []})
+    sites = {s["key"]: s for s in sheet.get("inspections", [])}
     required = defaultdict(set)
     shard_rewards = set()
     final_reward = False
@@ -229,6 +234,12 @@ def main(out_dir: Path) -> int:
             route = re.fullmatch(r"ch[2-6]_route_([abc])[1-3]", quest["key"])
             if route:
                 needs = projects[n][route[1]]
+                for t in quest["tasks"]:
+                    if t.get("advancement", "").startswith("everlit:quay/"):
+                        site = sites[t["advancement"].split("/")[1]]
+                        for item in [*site["fixtures"], site["cargo"], "minecraft:stick", "minecraft:hopper", "minecraft:barrel"]:
+                            needs.add(token(item))
+                            required[n].add(token(item))
             for task in quest["tasks"]:
                 ref = task.get("have") or task.get("submit")
                 if not ref:
@@ -471,6 +482,9 @@ def main(out_dir: Path) -> int:
                     ways.append(f"`{rid}`（{rtype}，JSON）：" + " + ".join(alts[0][2:] for alts in ins))
             print(f"| `{item}` | {'<br>'.join(ways[:12]) if ways else '**没有任何做法**'}{'<br>……共 ' + str(len(ways)) + ' 种' if len(ways) > 12 else ''} |")
     (out_dir / "reach.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    if not all(report[i]["complete"] for i in CHAPTERS) or not all(no_tech_report[n]["enough"] for n in (1, 2)):
+        print("主线或前两章非科技路线中断。")
+        return 1
     return 0
 
 

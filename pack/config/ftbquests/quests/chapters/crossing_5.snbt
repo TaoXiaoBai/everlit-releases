@@ -14,6 +14,7 @@
 				"{everlit.quest.ch5_route_a1.text0}"
 				""
 				"{everlit.quest.ch5_route_a1.text2}"
+				"{everlit.quest.ch5_route_a1.text3}"
 			]
 			id: "10C660A54F8FCE0E"
 			progression_mode: "linear"
@@ -59,7 +60,10 @@
 		}
 		{
 			dependencies: ["443CACD81544A3BF"]
-			description: ["{everlit.quest.ch5_route_a3.text0}"]
+			description: [
+				"{everlit.quest.ch5_route_a3.text0}"
+				"{everlit.quest.ch5_route_a3.text1}"
+			]
 			id: "06C9AC9B183477A4"
 			progression_mode: "linear"
 			rewards: [
@@ -82,6 +86,13 @@
 					id: "72DE36F8B110863D"
 					item: "ae2:quantum_link"
 					type: "item"
+				}
+				{
+					advancement: "everlit:quay/5a"
+					criterion: ""
+					id: "01212AB4500C2B9A"
+					title: "{everlit.quest.ch5_route_a3.task2}"
+					type: "advancement"
 				}
 			]
 			title: "{everlit.quest.ch5_route_a3.title}"
@@ -181,6 +192,7 @@
 				"{everlit.quest.ch5_route_c1.text0}"
 				""
 				"{everlit.quest.ch5_route_c1.text2}"
+				"{everlit.quest.ch5_route_c1.text3}"
 			]
 			id: "545C2D67C102518C"
 			progression_mode: "linear"
@@ -225,7 +237,10 @@
 		}
 		{
 			dependencies: ["6F75FAE1CEA4D524"]
-			description: ["{everlit.quest.ch5_route_c3.text0}"]
+			description: [
+				"{everlit.quest.ch5_route_c3.text0}"
+				"{everlit.quest.ch5_route_c3.text1}"
+			]
 			id: "2E299A15D00F8C7F"
 			progression_mode: "linear"
 			rewards: [
@@ -254,6 +269,13 @@
 					id: "297D84F4E0FCF84E"
 					item: "botania:dreamwood"
 					type: "item"
+				}
+				{
+					advancement: "everlit:quay/5c"
+					criterion: ""
+					id: "6F0A5514E514F0D2"
+					title: "{everlit.quest.ch5_route_c3.task3}"
+					type: "advancement"
 				}
 			]
 			title: "{everlit.quest.ch5_route_c3.title}"

@@ -624,7 +624,9 @@ var EVERLIT_SELFTEST_PARTS = {
   4: { casing: 'everlit:beacon_casing_t2', lens: 'everlit:beacon_lens_t4', brazier: 'everlit:beacon_brazier_t4', coil: 'everlit:beacon_coil_t4' },
   5: { casing: 'everlit:beacon_casing_t2', lens: 'everlit:beacon_lens_t5', brazier: 'everlit:beacon_brazier_t5', coil: 'everlit:beacon_coil_t5' },
   6: { casing: 'everlit:beacon_casing_t2', lens: 'everlit:beacon_lens_t6', brazier: 'everlit:beacon_brazier_t6', coil: 'everlit:beacon_coil_t6' },
-  7: { casing: 'everlit:beacon_casing_t2', lens: 'everlit:beacon_lens_t6', brazier: 'everlit:everlit_lamp', coil: 'everlit:beacon_coil_t6' }
+  7: { casing: 'everlit:beacon_casing_t2', lens: 'everlit:beacon_lens_t6', brazier: 'everlit:everlit_lamp', coil: 'everlit:beacon_coil_t6' },
+  8: { casing: 'everlit:beacon_casing_t2', lens: 'everlit:beacon_lens_t6', brazier: 'everlit:everlit_lamp', coil: 'everlit:beacon_coil_t6' },
+  9: { casing: 'everlit:beacon_casing_t2', lens: 'everlit:beacon_lens_t6', brazier: 'everlit:everlit_lamp', coil: 'everlit:beacon_coil_t6' }
 }
 
 // 核心座在 (x, y, z)，塔心在它北面 half 格。
@@ -706,10 +708,12 @@ function everlitSelftestBeaconLevel(server, n) {
     everlitSelftestRecord(label + '混进低一档的透镜时不通过', !oldLens.ok && oldLens.problems[0].indexOf('透镜') >= 0, oldLens.problems.length > 0 ? oldLens.problems[0] : '')
     level.getBlock(rx, y + top - 1, z).set(parts.lens)
   }
-  level.getBlock(x, y + top - 1, cz).set(lower.brazier)
-  var oldBrazier = api.check(level, x, y, z, n)
-  everlitSelftestRecord(label + '用低一档的火盆时不通过', !oldBrazier.ok && oldBrazier.problems[0].indexOf('火盆') >= 0, oldBrazier.problems.length > 0 ? oldBrazier.problems[0] : '')
-  level.getBlock(x, y + top - 1, cz).set(parts.brazier)
+  if (lower.brazier != parts.brazier) {
+    level.getBlock(x, y + top - 1, cz).set(lower.brazier)
+    var oldBrazier = api.check(level, x, y, z, n)
+    everlitSelftestRecord(label + '用低一档的火盆时不通过', !oldBrazier.ok && oldBrazier.problems[0].indexOf('火盆') >= 0, oldBrazier.problems.length > 0 ? oldBrazier.problems[0] : '')
+    level.getBlock(x, y + top - 1, cz).set(parts.brazier)
+  }
 
   if (lower.casing != parts.casing) {
     level.getBlock(rx, y + 1, z).set(lower.casing)
@@ -758,7 +762,17 @@ function everlitSelftestBeaconLevel(server, n) {
 }
 
 function everlitSelftestBeaconLevels(server) {
-  for (var n = 2; n <= 7; n++) {
+  var api = global.everlitBeacon
+  var key = 'everlit_oil_test_builder'
+  var bank = server.persistentData
+  var b = { lit: true, grid: 'test', dim: 'minecraft:the_nether', harvestUntil: 0, builderUntil: 0 }
+  bank.putInt(key, 2)
+  var ok = api.gridDraw(server, b, 100)
+  everlitSelftestRecord('灯油只扣一份，未到期不再扣', ok && !api.gridDraw(server, b, 101) && b.builderUntil == api.fuelPeriod + 100 && bank.getInt(key) == 1, '')
+  b.grid = 'other_test'
+  everlitSelftestRecord('灯油按户隔离', !api.gridDraw(server, b, 100 + api.fuelPeriod) && bank.getInt(key) == 1, '')
+  bank.remove(key)
+  for (var n = 2; n <= 9; n++) {
     if (EVERLIT_SELFTEST_PARTS[n]) {
       everlitSelftestBeaconLevel(server, n)
     }
@@ -1033,8 +1047,15 @@ function everlitSelftestProbePlant(server) {
   var list = api.load(server)
   var entry = everlitSelftestFindBeacon(list, dim, x, y, z)
   var now = api.now(server)
+  // 本地箱里有一份灶台火种，油路同样有存量。本地优先，存量和加单数都要跨重启。
+  var bank = server.persistentData
+  bank.putInt('everlit_oil_probe_harvest', 3)
+  bank.putInt('everlit_orders_harvest_probe', 8)
+  bank.putInt('everlit_orders_harvest_probe_slot', 2)
+  if (entry != null) entry.grid = 'probe'
   var fed = entry != null && api.fuelOnce(server, entry, now)
   api.save(server, list)
+  everlitSelftestRecord('本地有料时不动存油', bank.getInt('everlit_oil_probe_harvest') == 3, '')
   everlitSelftestRecord('探针灯塔喂了一个火种', fed && entry.harvestUntil == now + api.fuelPeriod, '到期 ' + (entry == null ? '?' : entry.harvestUntil) + '，现在 ' + now)
   JsonIO.write(EVERLIT_SELFTEST_OUT + 'persist_probe.json', { x: x, y: y, z: z, dim: dim, until: entry == null ? 0 : entry.harvestUntil, now: now })
 }
@@ -1048,6 +1069,14 @@ function everlitSelftestProbeCheck(server, probe) {
   var level = server.getLevel(dim)
   var found = everlitSelftestFindBeacon(api.load(server), dim, x, y, z)
   everlitSelftestRecord('重启后灯塔的登记还在，且仍是点亮状态', found != null && found.lit && found.level == 1, JSON.stringify(found))
+  var bank = server.persistentData
+  everlitSelftestRecord('重启后油路与余额保留', found != null && found.grid == 'probe' &&
+    bank.getInt('everlit_oil_probe_harvest') == 3, '')
+  everlitSelftestRecord('重启后加单数与轮换位置保留', bank.getInt('everlit_orders_harvest_probe') == 8 &&
+    bank.getInt('everlit_orders_harvest_probe_slot') == 2, '')
+  bank.remove('everlit_oil_probe_harvest')
+  bank.remove('everlit_orders_harvest_probe')
+  bank.remove('everlit_orders_harvest_probe_slot')
   everlitSelftestRecord('重启后核心座方块还在', String(level.getBlock(x, y, z).id) == 'everlit:beacon_core', String(level.getBlock(x, y, z).id))
   var check = api.check(level, x, y, z, 1)
   everlitSelftestRecord('重启后结构检查仍通过', check.ok, check.problems.length > 0 ? check.problems[0] : '')
@@ -2083,11 +2112,12 @@ function everlitSelftestMachineRunsStart(server) {
     if (rig.id == 'kindling_blank_harvest_t1') {
       rig.outputs.push({ id: 'minecraft:bowl', count: 4 })
     }
-    if (rig.id.endsWith('_t1') && (rig.kind == 'create:mixing' || rig.kind == 'create:compacting' ||
+    if ((/^kindling_harvest_t[567]$/.test(rig.id) && rig.kind == 'create:mixing') ||
+        (rig.id.endsWith('_t1') && (rig.kind == 'create:mixing' || rig.kind == 'create:compacting' ||
         rig.kind == 'farmersdelight:cooking' || rig.kind == 'farmersdelight:cutting' ||
         rig.kind == 'botania:mana_infusion' ||
-        rig.kind == 'gtceu' || rig.kind == 'minecraft:smoking' || rig.kind == 'minecraft:smelting')) {
-      rig.batches = rig.id == 'builder_panel_t1' ? 12 : 6
+        rig.kind == 'gtceu' || rig.kind == 'minecraft:smoking' || rig.kind == 'minecraft:smelting'))) {
+      rig.batches = rig.id == 'builder_panel_t1' ? 12 : (rig.id.endsWith('_t1') ? 6 : 2)
       rig.batch = 1
       rig.perBatch = everlitRigOutputs(run)
       rig.nextItems = everlitRigInputs(run)

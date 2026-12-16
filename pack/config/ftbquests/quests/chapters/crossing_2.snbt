@@ -14,6 +14,7 @@
 				"{everlit.quest.ch2_route_a1.text0}"
 				""
 				"{everlit.quest.ch2_route_a1.text2}"
+				"{everlit.quest.ch2_route_a1.text3}"
 			]
 			id: "48821399FF007791"
 			progression_mode: "linear"
@@ -60,7 +61,10 @@
 		}
 		{
 			dependencies: ["76D9DC91988F2837"]
-			description: ["{everlit.quest.ch2_route_a3.text0}"]
+			description: [
+				"{everlit.quest.ch2_route_a3.text0}"
+				"{everlit.quest.ch2_route_a3.text1}"
+			]
 			id: "2CF74857E76FED1B"
 			progression_mode: "linear"
 			rewards: [
@@ -82,6 +86,13 @@
 					id: "4DBBE5A33025D5B9"
 					item: "create:precision_mechanism"
 					type: "item"
+				}
+				{
+					advancement: "everlit:quay/2a"
+					criterion: ""
+					id: "751E5458097FACA6"
+					title: "{everlit.quest.ch2_route_a3.task2}"
+					type: "advancement"
 				}
 			]
 			title: "{everlit.quest.ch2_route_a3.title}"
@@ -175,6 +186,7 @@
 				"{everlit.quest.ch2_route_c1.text0}"
 				""
 				"{everlit.quest.ch2_route_c1.text2}"
+				"{everlit.quest.ch2_route_c1.text3}"
 			]
 			id: "6EA8B93BEA149368"
 			progression_mode: "linear"
@@ -229,7 +241,10 @@
 		}
 		{
 			dependencies: ["203781DA1CAD3296"]
-			description: ["{everlit.quest.ch2_route_c3.text0}"]
+			description: [
+				"{everlit.quest.ch2_route_c3.text0}"
+				"{everlit.quest.ch2_route_c3.text1}"
+			]
 			id: "76488DC679B06D08"
 			progression_mode: "linear"
 			rewards: [
@@ -255,6 +270,13 @@
 					id: "42075CCD6CCD3B64"
 					item: "farmersdelight:honey_glazed_ham_block"
 					type: "item"
+				}
+				{
+					advancement: "everlit:quay/2c"
+					criterion: ""
+					id: "422BB88CBDA4AC0C"
+					title: "{everlit.quest.ch2_route_c3.task3}"
+					type: "advancement"
 				}
 			]
 			title: "{everlit.quest.ch2_route_c3.title}"

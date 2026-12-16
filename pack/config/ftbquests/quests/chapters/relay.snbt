@@ -1,0 +1,522 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "relay"
+	group: "6158DAFE3B9418F5"
+	icon: "everlit:relay_nine"
+	id: "4937A2FE16C4EAC5"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["68A7DFFB58489366"]
+			description: ["{everlit.quest.relay_0.text0}"]
+			icon: "ars_nouveau:air_essence"
+			id: "6AFE355751D2E844"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0F6A1BA5AD7B79ED"
+					item: "ars_nouveau:air_essence"
+					type: "item"
+				}
+				{
+					id: "7812BC23A0514C9C"
+					item: "ars_nouveau:water_essence"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_0.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6AFE355751D2E844"]
+			description: ["{everlit.quest.relay_1.text0}"]
+			icon: "ars_nouveau:earth_essence"
+			id: "4C0E8ED4D1466FC2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "066B5C7C68FA395F"
+					item: "ars_nouveau:earth_essence"
+					type: "item"
+				}
+				{
+					id: "01BBACA9AB53121A"
+					item: "ars_nouveau:fire_essence"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_1.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C0E8ED4D1466FC2"]
+			description: ["{everlit.quest.relay_2.text0}"]
+			icon: "botania:elementium_ingot"
+			id: "21A3A0EDA4907AC3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "373C23A05CAF97EC"
+					item: "botania:elementium_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_2.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["21A3A0EDA4907AC3"]
+			description: ["{everlit.quest.relay_3.text0}"]
+			icon: "everlit:relay_seal"
+			id: "7265E5B294FE68B7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6F76AC356D91446B"
+					item: "everlit:relay_seal"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_3.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7265E5B294FE68B7"]
+			description: ["{everlit.quest.relay_4.text0}"]
+			icon: "everlit:relay_matrix"
+			id: "133D9C316528DDB2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "786F85BA23614353"
+					item: "everlit:relay_matrix"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_4.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["68A7DFFB58489366"]
+			description: ["{everlit.quest.relay_5.text0}"]
+			icon: "gtceu:distillation_tower"
+			id: "01ADB08575A112F6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "70697C93F618E029"
+					item: "gtceu:distillation_tower"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_5.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["01ADB08575A112F6"]
+			description: ["{everlit.quest.relay_6.text0}"]
+			icon: "gtceu:polyethylene_plate"
+			id: "6AAD1239DED3DB9D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4FC1B6DA4E1AACF8"
+					item: "gtceu:polyethylene_plate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_6.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6AAD1239DED3DB9D"]
+			description: ["{everlit.quest.relay_7.text0}"]
+			icon: "gtceu:epoxy_plate"
+			id: "4BBDE37E57554CF7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4434D8044179061B"
+					item: "gtceu:epoxy_plate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_7.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["68A7DFFB58489366"]
+			description: ["{everlit.quest.relay_8.text0}"]
+			icon: "gtceu:silicon_boule"
+			id: "1768BE3215A05ED9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7D6F0EEEE7B17BBE"
+					item: "gtceu:silicon_boule"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_8.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1768BE3215A05ED9"]
+			description: ["{everlit.quest.relay_9.text0}"]
+			icon: "gtceu:silicon_wafer"
+			id: "31C0069FD233BD5E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "364020EB846F8834"
+					item: "gtceu:silicon_wafer"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_9.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["31C0069FD233BD5E"]
+			description: ["{everlit.quest.relay_10.text0}"]
+			icon: "gtceu:hssg_plate"
+			id: "777BD02E0FB7A4BD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "78B8AE8182083DB1"
+					item: "gtceu:hssg_plate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_10.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"4BBDE37E57554CF7"
+				"777BD02E0FB7A4BD"
+			]
+			description: ["{everlit.quest.relay_11.text0}"]
+			icon: "everlit:relay_film"
+			id: "393B0D3DA645B86B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "154F638456F78FFD"
+					item: "everlit:relay_film"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_11.title}"
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["68A7DFFB58489366"]
+			description: ["{everlit.quest.relay_12.text0}"]
+			icon: "gtceu:luv_machine_hull"
+			id: "7D744DB4D857897E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3A02BEDD0B5C9319"
+					item: "gtceu:luv_machine_hull"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_12.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7D744DB4D857897E"]
+			description: ["{everlit.quest.relay_13.text0}"]
+			icon: "gtceu:luv_assembler"
+			id: "188323BC492D41AE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6BAE14B12584EFA5"
+					item: "gtceu:luv_assembler"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_13.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["188323BC492D41AE"]
+			description: ["{everlit.quest.relay_14.text0}"]
+			icon: "gtceu:nano_cpu_chip"
+			id: "73040F4A8072C5F7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6AF5B2AAEAC233F4"
+					item: "gtceu:nano_cpu_chip"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_14.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"133D9C316528DDB2"
+				"393B0D3DA645B86B"
+				"73040F4A8072C5F7"
+			]
+			description: ["{everlit.quest.relay_15.text0}"]
+			icon: "everlit:relay_chip"
+			id: "1EDA8F8C2BD06A11"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "05B613A5168ADBAF"
+					item: "everlit:relay_chip"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_15.title}"
+			x: 10.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["1EDA8F8C2BD06A11"]
+			description: ["{everlit.quest.relay_16.text0}"]
+			icon: "gtceu:zpm_machine_hull"
+			id: "47246B9A4376B957"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "72181301FA5B16D1"
+					item: "gtceu:zpm_machine_hull"
+					type: "item"
+				}
+				{
+					id: "0784E3BB0571E048"
+					item: "gtceu:zpm_electric_motor"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_16.title}"
+			x: 12.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["47246B9A4376B957"]
+			description: ["{everlit.quest.relay_17.text0}"]
+			icon: "gtceu:zpm_assembler"
+			id: "5DD439CA115B50CA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "482DE64851DF0074"
+					item: "gtceu:zpm_assembler"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_17.title}"
+			x: 14.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["5DD439CA115B50CA"]
+			description: ["{everlit.quest.relay_18.text0}"]
+			icon: "everlit:relay_eight"
+			id: "25FDDFD9E0EAED02"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1B5020F8CEB5630B"
+					item: "everlit:relay_eight"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_18.title}"
+			x: 16.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["25FDDFD9E0EAED02"]
+			description: ["{everlit.quest.relay_19.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:everlit_lamp"
+			id: "6BAE0BC5E1E39F68"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:beacon/lit_l8"
+					criterion: ""
+					id: "67DEBB2022BC9D05"
+					title: "{everlit.quest.relay_19.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.relay_19.title}"
+			x: 18.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["6BAE0BC5E1E39F68"]
+			description: ["{everlit.quest.relay_20.text0}"]
+			icon: "gtceu:uv_machine_hull"
+			id: "1D4822B3C6BA9D33"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "74C5A5A0C288E63F"
+					item: "gtceu:uv_machine_hull"
+					type: "item"
+				}
+				{
+					id: "6EDAF53D75DC76AA"
+					item: "gtceu:uv_electric_pump"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_20.title}"
+			x: 20.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["1D4822B3C6BA9D33"]
+			description: ["{everlit.quest.relay_21.text0}"]
+			icon: "gtceu:uv_assembler"
+			id: "145FED220EC128DE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6E86BF4D0BC2FC64"
+					item: "gtceu:uv_assembler"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_21.title}"
+			x: 22.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["145FED220EC128DE"]
+			description: ["{everlit.quest.relay_22.text0}"]
+			icon: "everlit:relay_nine"
+			id: "119281407FCE96F4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7F8A90405D465D0D"
+					item: "everlit:relay_nine"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_22.title}"
+			x: 24.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["119281407FCE96F4"]
+			description: ["{everlit.quest.relay_23.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:everlit_lamp"
+			id: "38397499FB09703B"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:beacon/lit_l9"
+					criterion: ""
+					id: "0B883F79CA9722D1"
+					title: "{everlit.quest.relay_23.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.relay_23.title}"
+			x: 26.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["6BAE0BC5E1E39F68"]
+			description: ["{everlit.quest.relay_24.text0}"]
+			icon: "minecraft:ender_eye"
+			id: "72C7EBAD8AF1C19C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0E849D52656DE8ED"
+					item: "minecraft:ender_eye"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_24.title}"
+			x: 20.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["72C7EBAD8AF1C19C"]
+			description: ["{everlit.quest.relay_25.text0}"]
+			icon: "everlit:kindling_harvest_t1"
+			id: "22EA6FCF25C7B9BA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4398529776D08B80"
+					item: "everlit:kindling_harvest_t1"
+					type: "item"
+				}
+				{
+					id: "6F90D6B2C617222F"
+					item: "everlit:kindling_builder_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.relay_25.title}"
+			x: 22.0d
+			y: 1.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.relay.sub0}"]
+	title: "{everlit.chapter.relay.title}"
+}

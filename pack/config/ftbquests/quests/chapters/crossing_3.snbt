@@ -14,6 +14,7 @@
 				"{everlit.quest.ch3_route_a1.text0}"
 				""
 				"{everlit.quest.ch3_route_a1.text2}"
+				"{everlit.quest.ch3_route_a1.text3}"
 			]
 			id: "74BCA20DB9A63B6C"
 			progression_mode: "linear"
@@ -62,7 +63,10 @@
 		}
 		{
 			dependencies: ["60D45450CDC323EF"]
-			description: ["{everlit.quest.ch3_route_a3.text0}"]
+			description: [
+				"{everlit.quest.ch3_route_a3.text0}"
+				"{everlit.quest.ch3_route_a3.text1}"
+			]
 			id: "0C9DC6404AD20FAE"
 			progression_mode: "linear"
 			rewards: [
@@ -83,6 +87,13 @@
 					id: "61D650AC91CC3F75"
 					item: "ae2:item_storage_cell_4k"
 					type: "item"
+				}
+				{
+					advancement: "everlit:quay/3a"
+					criterion: ""
+					id: "6F0131C8680E63AF"
+					title: "{everlit.quest.ch3_route_a3.task2}"
+					type: "advancement"
 				}
 			]
 			title: "{everlit.quest.ch3_route_a3.title}"
@@ -182,6 +193,7 @@
 				"{everlit.quest.ch3_route_c1.text0}"
 				""
 				"{everlit.quest.ch3_route_c1.text2}"
+				"{everlit.quest.ch3_route_c1.text3}"
 			]
 			id: "671BF0F882F66BE0"
 			progression_mode: "linear"
@@ -233,7 +245,10 @@
 		}
 		{
 			dependencies: ["199167C3FFF51D32"]
-			description: ["{everlit.quest.ch3_route_c3.text0}"]
+			description: [
+				"{everlit.quest.ch3_route_c3.text0}"
+				"{everlit.quest.ch3_route_c3.text1}"
+			]
 			id: "2EFA8C7862065F2F"
 			progression_mode: "linear"
 			rewards: [
@@ -260,6 +275,13 @@
 					id: "62D2D85ADEA0EF89"
 					item: "ars_nouveau:whirlisprig_charm"
 					type: "item"
+				}
+				{
+					advancement: "everlit:quay/3c"
+					criterion: ""
+					id: "2855402FEA3FC18B"
+					title: "{everlit.quest.ch3_route_c3.task3}"
+					type: "advancement"
 				}
 			]
 			title: "{everlit.quest.ch3_route_c3.title}"

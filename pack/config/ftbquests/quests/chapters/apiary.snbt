@@ -1,0 +1,128 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "apiary"
+	group: "077C3C352C5F6793"
+	icon: "productivebees:bee_cage"
+	id: "1B992C9A5CF92008"
+	order_index: 12
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.apiary_0.text0}"]
+			hide_until_deps_complete: true
+			id: "581E3A2B1250B39D"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "249503581220EA10"
+					item: "productivebees:bee_cage"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.apiary_0.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["581E3A2B1250B39D"]
+			description: ["{everlit.quest.apiary_1.text0}"]
+			hide_until_deps_complete: true
+			id: "58DC000BA4CAE555"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "45660AED5DA5EEE9"
+					item: "productivebees:advanced_oak_beehive"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.apiary_1.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["58DC000BA4CAE555"]
+			description: ["{everlit.quest.apiary_2.text0}"]
+			hide_until_deps_complete: true
+			id: "7B3F54520BF1B42B"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0333286D6B23B74E"
+					item: "productivebees:breeding_chamber"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.apiary_2.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.apiary_3.text0}"]
+			hide_until_deps_complete: true
+			id: "351B193D0733CAF5"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "400C9D2965DBA9E0"
+					item: "productivebees:centrifuge"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.apiary_3.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["351B193D0733CAF5"]
+			description: ["{everlit.quest.apiary_4.text0}"]
+			hide_until_deps_complete: true
+			id: "2CAD8231068C546D"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "15C109349A1C66A6"
+					item: "productivebees:upgrade_bee_sampler"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.apiary_4.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2CAD8231068C546D"]
+			description: ["{everlit.quest.apiary_5.text0}"]
+			hide_until_deps_complete: true
+			id: "5E7DF85A1EB4DE6C"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "78E0BBD65007161F"
+					item: "productivebees:gene_indexer"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.apiary_5.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.apiary.sub0}"]
+	title: "{everlit.chapter.apiary.title}"
+}

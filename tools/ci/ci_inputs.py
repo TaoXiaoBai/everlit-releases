@@ -79,7 +79,7 @@ def write_recipe_tests(out_dir: Path):
 
 # ---------- 机器配方实跑 ----------
 
-GT_TIERS = [("lv", 32), ("mv", 128), ("hv", 512), ("ev", 2048), ("iv", 8192)]
+GT_TIERS = [("lv", 32), ("mv", 128), ("hv", 512), ("ev", 2048), ("iv", 8192), ("luv", 32768), ("zpm", 131072), ("uv", 524288)]
 
 
 def _ing(obj, count=1):

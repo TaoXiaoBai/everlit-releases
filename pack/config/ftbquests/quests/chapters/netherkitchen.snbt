@@ -1,0 +1,128 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "netherkitchen"
+	group: "077C3C352C5F6793"
+	icon: "nethersdelight:blackstone_stove"
+	id: "680916EBE9DD8AE7"
+	order_index: 9
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.netherkitchen_0.text0}"]
+			hide_until_deps_complete: true
+			id: "3F5C2438EB275F12"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "564FC27DFF338696"
+					item: "nethersdelight:blackstone_stove"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.netherkitchen_0.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3F5C2438EB275F12"]
+			description: ["{everlit.quest.netherkitchen_1.text0}"]
+			hide_until_deps_complete: true
+			id: "791D01FD009862A2"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "075D2D32A14E2ECE"
+					item: "nethersdelight:nether_brick_smoker"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.netherkitchen_1.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["791D01FD009862A2"]
+			description: ["{everlit.quest.netherkitchen_2.text0}"]
+			hide_until_deps_complete: true
+			id: "25C19B6AF712CBD4"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5B7C1ED6FEB67345"
+					item: "nethersdelight:hoglin_sirloin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.netherkitchen_2.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.netherkitchen_3.text0}"]
+			hide_until_deps_complete: true
+			id: "08F2E7AA24097364"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "575EA0E3069BF603"
+					item: "nethersdelight:soul_compost"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.netherkitchen_3.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["08F2E7AA24097364"]
+			description: ["{everlit.quest.netherkitchen_4.text0}"]
+			hide_until_deps_complete: true
+			id: "67FA986AE150C7BF"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0DF169BAEBA9819F"
+					item: "nethersdelight:strider_moss_stew"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.netherkitchen_4.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["67FA986AE150C7BF"]
+			description: ["{everlit.quest.netherkitchen_5.text0}"]
+			hide_until_deps_complete: true
+			id: "73A6F7C7E20376EC"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "73A815EFEC9029E8"
+					item: "nethersdelight:magma_gelatin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.netherkitchen_5.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.netherkitchen.sub0}"]
+	title: "{everlit.chapter.netherkitchen.title}"
+}

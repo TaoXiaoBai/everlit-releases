@@ -169,6 +169,62 @@ function everlitPlayertestLight(server, player, n, keepProgress) {
       everlitPlayertestHarbor(server, player, n, x - 4, y, z + 3)
     })
   }
+  if (n == 7 && !keepProgress && found != null) {
+    everlitPlayertestGroup('长明后的升级与供油', function () {
+      var off = player.getOffhandItem().copy()
+      var oldShift = player.isShiftKeyDown()
+      var had = player.stages.has('everlit_lit_final')
+      var key = 'everlit_oil_' + String(player.getUUID()) + '_builder'
+      var data = server.persistentData
+      function click() { ForgeHooks.onRightClickBlock(player, InteractionHand.MAIN_HAND, pos, hit) }
+      try {
+        player.setShiftKeyDown(true)
+        player.stages.remove('everlit_lit_final')
+        player.setItemInHand(InteractionHand.MAIN_HAND, Item.of('everlit:wick_l7'))
+        for (var tier = 8; tier <= 9; tier++) {
+          top = api.levels[tier].height - 1
+          for (var h = top - 3; h <= top; h++) {
+            for (var u = -half; u <= half; u++) {
+              for (var v = -half; v <= half; v++) {
+                var edge = Math.max(Math.abs(u), Math.abs(v)) == half
+                var cell = h == top ? parts.casing : (edge ? (h == top - 1 ? parts.lens : (h == top - 2 ? parts.coil : parts.casing)) : (h == top - 1 && u == 0 && v == 0 ? parts.brazier : 'minecraft:air'))
+                level.getBlock(x + u, y + h, cz + v).set(cell)
+              }
+            }
+          }
+          player.setItemInHand(InteractionHand.OFF_HAND, Item.of('everlit:relay_' + (tier == 8 ? 'eight' : 'nine')))
+          if (tier == 8) {
+            click()
+            everlitPlayertestRecord('终章完成前不能升级', found.level == 7, found.level)
+            player.stages.add('everlit_lit_final')
+          }
+          click()
+          everlitPlayertestRecord('实点高塔 ' + tier, found.level == tier && player.getOffhandItem().getCount() == 1, found.level)
+        }
+        player.setItemInHand(InteractionHand.MAIN_HAND, Item.of('minecraft:ender_eye'))
+        player.setItemInHand(InteractionHand.OFF_HAND, Item.of('everlit:kindling_builder_t2', 2))
+        click()
+        everlitPlayertestRecord('存一枚二阶火种换两份油', data.getInt(key) == 2 && player.getOffhandItem().getCount() == 1, data.getInt(key))
+        data.putInt(key, 128)
+        click()
+        everlitPlayertestRecord('满储备不扣料', data.getInt(key) == 128 && player.getOffhandItem().getCount() == 1, data.getInt(key))
+        data.putInt(key, 2)
+        player.setItemInHand(InteractionHand.OFF_HAND, Item.of('minecraft:air'))
+        click()
+        var time = api.now(server)
+        found.builderUntil = 0
+        everlitPlayertestRecord('接入个人油路并结算', api.fuelOnce(server, found, time) && data.getInt(key) == 1 && found.builderUntil == time + api.fuelPeriod, data.getInt(key))
+        click()
+        everlitPlayertestRecord('断开油路', !found.grid, found.grid)
+      } finally {
+        data.remove(key)
+        player.setShiftKeyDown(oldShift)
+        if (!had) player.stages.remove('everlit_lit_final')
+        player.setItemInHand(InteractionHand.MAIN_HAND, previous)
+        player.setItemInHand(InteractionHand.OFF_HAND, off)
+      }
+    })
+  }
   api.unregister(server, dim, x, y, z)
   for (var cy = 0; cy <= top; cy++) {
     for (var cx = -half; cx <= half; cx++) {
@@ -266,6 +322,90 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
     hold(a[0], a[1])
     visit()
     everlitPlayertestRecord(label + '能再开一轮', left() == 0 && player.stages.has(flag), '')
+    if (n == 1) {
+      // 与灯下人家复用烟熏炉。查单、扣货、换单、持久进度和奖励各自核算。
+      var orders = 'everlit_orders_harvest_' + String(player.getUUID())
+      var coins = everlitPlayertestCount(player, 'everlit:guild_coin')
+      player.setItemInHand(Hand.MAIN_HAND, Item.of('minecraft:book'))
+      hold('minecraft:baked_potato', 15)
+      visit()
+      everlitPlayertestRecord('加单不足不扣货', left() == 15 && server.persistentData.getInt(orders) == 0, left())
+      hold('minecraft:baked_potato', 17)
+      visit()
+      everlitPlayertestRecord('加单首笔扣货与付币', left() == 1 && server.persistentData.getInt(orders) == 1 && everlitPlayertestCount(player, 'everlit:guild_coin') == coins + 1, left())
+      player.stages.add('everlit_master_harvest_choice')
+      hold('minecraft:paper', 1)
+      visit()
+      everlitPlayertestRecord('换单不加难度不扣纸', left() == 1 && server.persistentData.getInt(orders + '_slot') == 2 && server.persistentData.getInt(orders) == 1, '')
+      player.stages.remove('everlit_master_harvest_choice')
+      player.stages.add('everlit_master_harvest_pay')
+      hold('minecraft:cooked_cod', 8)
+      visit()
+      everlitPlayertestRecord('熟手额外付币', left() == 0 && everlitPlayertestCount(player, 'everlit:guild_coin') == coins + 3, '')
+      player.stages.add('everlit_master_harvest_aid')
+      player.stages.add('everlit_master_harvest_lead')
+      server.persistentData.putInt(orders, 9)
+      server.runCommandSilent('effect clear ' + player.username + ' minecraft:regeneration')
+      hold('minecraft:baked_potato', 64)
+      visit()
+      everlitPlayertestRecord('领班满档付七枚并给增益', left() == 0 && player.potionEffects.isActive('minecraft:regeneration') &&
+        everlitPlayertestCount(player, 'everlit:guild_coin') == coins + 10 && server.persistentData.getInt(orders) == 9, left())
+      player.stages.remove('everlit_master_harvest_aid')
+      player.stages.remove('everlit_master_harvest_lead')
+      player.stages.remove('everlit_master_harvest_pay')
+      server.runCommandSilent('clear ' + player.username + ' everlit:guild_coin 10')
+      server.persistentData.remove(orders)
+      server.persistentData.remove(orders + '_slot')
+      var goal = server.getAdvancements().getAdvancement(new ResourceLocation('everlit', 'quay/2c'))
+      player.setItemInHand(Hand.MAIN_HAND, Item.of('minecraft:stick'))
+      level.getBlock(x, y, z).set('minecraft:barrel')
+      at(0).set('farmersdelight:onion_crate')
+      at(1).set('farmersdelight:tomato_crate')
+      level.getBlock(x, y + 1, z).set('minecraft:hopper')
+      visit()
+      everlitPlayertestRecord('只有设备不签收', !player.getAdvancements().getOrStartProgress(goal).isDone(), '')
+      server.runCommandSilent('item replace block ' + x + ' ' + y + ' ' + z + ' container.0 with farmersdelight:cabbage_rolls 1')
+      visit()
+      everlitPlayertestRecord('实地验收保留样品', player.getAdvancements().getOrStartProgress(goal).isDone() && level.getBlock(x, y, z).inventory.getStackInSlot(0).getCount() == 1, '')
+      level.getBlock(x, y + 1, z).set('minecraft:air')
+      // 在主世界验证返港签收。此处用指令授予异地登记，不能替代跨维度生存试玩。
+      player.setItemInHand(Hand.MAIN_HAND, Item.of('minecraft:feather'))
+      var freight = 'everlit:freight/ch5_freight_2_'
+      var freightStage = player.stages.has('everlit_lit_ch4')
+      player.stages.add('everlit_lit_ch4')
+      hold('minecraft:end_stone_bricks', 25)
+      visit()
+      everlitPlayertestRecord('货单未经异地登记不扣货', left() == 25, left())
+      server.runCommandSilent('advancement grant ' + player.username + ' only ' + freight + 'load')
+      hold('minecraft:end_stone_bricks', 23)
+      visit()
+      everlitPlayertestRecord('回程不足不扣货', left() == 23, left())
+      hold('minecraft:end_stone_bricks', 25)
+      visit()
+      everlitPlayertestRecord('回程只收一批', left() == 1, left())
+      hold('minecraft:end_stone_bricks', 25)
+      visit()
+      everlitPlayertestRecord('已签收不可重复提交', left() == 25, left())
+      server.runCommandSilent('advancement revoke ' + player.username + ' only ' + freight + 'load')
+      server.runCommandSilent('advancement revoke ' + player.username + ' only ' + freight + 'land')
+      if (!freightStage) player.stages.remove('everlit_lit_ch4')
+      // 通过游戏的 loot 命令跑每一张真实战利品表，逐个清桶后再测下一张。
+      var leaves = global.everlitLeaves
+      everlitPlayertestRecord('六张散页的战利品表', leaves.length == 6, leaves.length)
+      for (var l = 0; l < leaves.length; l++) {
+        var leaf = leaves[l]
+        server.runCommandSilent('data remove block ' + x + ' ' + y + ' ' + z + ' Items')
+        server.runCommandSilent('loot insert ' + x + ' ' + y + ' ' + z + ' loot ' + leaf.table)
+        var slots = level.getBlock(x, y, z).inventory
+        var count = 0
+        for (var u = 0; u < slots.getSlots(); u++) {
+          var item = slots.getStackInSlot(u)
+          if (String(item.id) == leaf.item) count += item.getCount()
+        }
+        everlitPlayertestRecord('散页入箱 ' + leaf.table, count == 1, count)
+      }
+      server.runCommandSilent('advancement revoke ' + player.username + ' only everlit:quay/2c')
+    }
   } finally {
     player.setShiftKeyDown(shift)
     player.setItemInHand(Hand.MAIN_HAND, main)

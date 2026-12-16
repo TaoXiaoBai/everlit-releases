@@ -772,6 +772,219 @@
 			x: 8.0d
 			y: 6.5d
 		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.challenge_outbound_2.text0}"]
+			hide_until_deps_complete: true
+			id: "21951B8CA549FF85"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "2A9FDA15E70BAD4C"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7CA64013F1EDDFC8"
+					item: "nethersdelight:hoglin_sirloin"
+					type: "item"
+				}
+				{
+					id: "1206E24056039081"
+					item: "nethersdelight:magma_gelatin"
+					type: "item"
+				}
+				{
+					id: "6EA69FD56A2BE0EF"
+					item: "farmersdelight:honey_cookie"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_outbound_2.title}"
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.challenge_outbound_3.text0}"]
+			hide_until_deps_complete: true
+			id: "29EB6808A6CB4CA0"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "6EA3E774EABA436D"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3DF93AF5C446082D"
+					item: "productivebees:breeding_chamber"
+					type: "item"
+				}
+				{
+					id: "1C77CAEB71C1BB5E"
+					item: "productivebees:gene_indexer"
+					type: "item"
+				}
+				{
+					id: "21DAE34DA5EE8FE7"
+					item: "productivebees:powered_centrifuge"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_outbound_3.title}"
+			x: 4.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.challenge_outbound_4.text0}"]
+			hide_until_deps_complete: true
+			id: "57B9B04C52BA4EEA"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "0F94B68AC76CE8AB"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5823F5BE99C6B970"
+					item: "mekanismgenerators:wind_generator"
+					type: "item"
+				}
+				{
+					id: "20527579FE847E2C"
+					item: "mekanismgenerators:advanced_solar_generator"
+					type: "item"
+				}
+				{
+					id: "33AE20716735CEC2"
+					item: "mekanismgenerators:bio_generator"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_outbound_4.title}"
+			x: 6.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.challenge_outbound_5.text0}"]
+			hide_until_deps_complete: true
+			id: "0F4E18046AE0AD29"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "332BB7D0E5BE2C37"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "25DF435A22F14A4B"
+					item: "nethersdelight:stuffed_hoglin"
+					type: "item"
+				}
+				{
+					id: "0951748864D21FA3"
+					item: "endersdelight:chorus_pie"
+					type: "item"
+				}
+				{
+					id: "6A7F207A4AEE5D97"
+					item: "farmersdelight:honey_glazed_ham_block"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_outbound_5.title}"
+			x: 8.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.challenge_outbound_6.text0}"]
+			hide_until_deps_complete: true
+			id: "3DE64D6B056C36E0"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "2D0C912122759A26"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "73642EFE654E816C"
+					item: "constructionwand:diamond_wand"
+					type: "item"
+				}
+				{
+					id: "693696886F59F94F"
+					item: "ad_astra:calorite_plate"
+					type: "item"
+				}
+				{
+					id: "01A91131A966D621"
+					item: "minecraft:shulker_box"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_outbound_6.title}"
+			x: 10.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["0DDD2178F20523B1"]
+			description: ["{everlit.quest.challenge_outbound_7.text0}"]
+			hide_until_deps_complete: true
+			id: "4C844BA074C950D2"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "0C315631DDA822E3"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 16L
+					id: "4671B0B4F1DDA974"
+					item: "everlit:kindling_harvest_t4"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "77ECABE85C85183A"
+					item: "everlit:kindling_builder_t4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.challenge_outbound_7.title}"
+			x: 12.0d
+			y: 9.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.challenge.sub0}"]
 	title: "{everlit.chapter.challenge.title}"

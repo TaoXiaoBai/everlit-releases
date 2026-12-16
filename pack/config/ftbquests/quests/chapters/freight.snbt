@@ -1,0 +1,185 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "freight"
+	group: "077C3C352C5F6793"
+	icon: "megacells:accumulation_processor_press"
+	id: "3916696D447C8937"
+	order_index: 13
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.freight_0.text0}"]
+			hide_until_deps_complete: true
+			id: "2B2737A729AF365B"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "49C96A9C18B39F7D"
+					item: "megacells:accumulation_processor_press"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.freight_0.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2B2737A729AF365B"]
+			description: ["{everlit.quest.freight_1.text0}"]
+			hide_until_deps_complete: true
+			id: "27C338256706574F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4CC4A9151612268F"
+					item: "megacells:printed_accumulation_processor"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.freight_1.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["27C338256706574F"]
+			description: ["{everlit.quest.freight_2.text0}"]
+			hide_until_deps_complete: true
+			id: "191A6D0F442919F1"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "76F4D77CAAD64386"
+					item: "megacells:accumulation_processor"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.freight_2.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.freight_3.text0}"]
+			hide_until_deps_complete: true
+			id: "25173E32CF2158B7"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "30E5BA5C570DC9CF"
+					item: "megacells:cell_component_1m"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.freight_3.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["25173E32CF2158B7"]
+			description: ["{everlit.quest.freight_4.text0}"]
+			hide_until_deps_complete: true
+			id: "3D270061D0A7633D"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6F271B19BBD560DE"
+					item: "megacells:item_storage_cell_1m"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.freight_4.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3D270061D0A7633D"]
+			description: ["{everlit.quest.freight_5.text0}"]
+			hide_until_deps_complete: true
+			id: "5D7ABCFA159925EA"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0430CAF0CF1BA6FF"
+					item: "megacells:1m_crafting_storage"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.freight_5.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.freight_6.text0}"]
+			hide_until_deps_complete: true
+			id: "556457D5DEB5F589"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "134EE9318C3FF35A"
+					item: "megacells:mega_pattern_provider"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.freight_6.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["556457D5DEB5F589"]
+			description: ["{everlit.quest.freight_7.text0}"]
+			hide_until_deps_complete: true
+			id: "4FBABEB8A703E3B8"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "77F1C7CD73D0C706"
+					item: "megacells:mega_crafting_accelerator"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.freight_7.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4FBABEB8A703E3B8"]
+			description: ["{everlit.quest.freight_8.text0}"]
+			hide_until_deps_complete: true
+			id: "2F6069BC96CA7E81"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3B68F2E8131C92C6"
+					item: "megacells:mega_crafting_monitor"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.freight_8.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.freight.sub0}"]
+	title: "{everlit.chapter.freight.title}"
+}

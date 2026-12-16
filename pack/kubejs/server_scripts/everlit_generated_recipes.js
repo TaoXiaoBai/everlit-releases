@@ -354,4 +354,16 @@ ServerEvents.recipes(function (event) {
   // home7_sps_port：docs/final.md 第 4 节；homing.csv。左上角的空格放工艺核心
   event.remove({ id: "mekanism:sps_port" })
   event.shaped(Item.of("mekanism:sps_port", 1), ["X# ", "#C#", " # "], {"X": "everlit:tech_core_ch6", "#": "mekanism:sps_casing", "C": "#forge:circuits/ultimate"}).id("everlit:home7_sps_port")
+  // relay_seal：长明后的灯油网络，元素印坯
+  event.shaped(Item.of("everlit:relay_seal", 1), [" A ", "WME", " F "], {"A": "ars_nouveau:air_essence", "W": "ars_nouveau:water_essence", "E": "ars_nouveau:earth_essence", "F": "ars_nouveau:fire_essence", "M": "botania:elementium_ingot"}).id("everlit:relay_seal")
+  // relay_matrix：长明后的灯油网络，魔力灌注
+  event.custom({"type": "botania:mana_infusion", "input": {"item": "everlit:relay_seal"}, "output": {"item": "everlit:relay_matrix"}, "mana": 24000}).id("everlit:relay_matrix")
+  // relay_film：长明后的灯油网络，光路与供油
+  event.recipes.gtceu.assembler("everlit:relay_film").itemInputs("2x gtceu:epoxy_plate", "gtceu:silicon_wafer", "gtceu:hssg_plate").inputFluids("gtceu:polyethylene 288").itemOutputs("everlit:relay_film").duration(200).EUt(7680)
+  // relay_chip：长明后的灯油网络，光路与供油
+  event.recipes.gtceu.assembler("everlit:relay_chip").itemInputs("everlit:relay_film", "everlit:relay_matrix", "gtceu:nano_cpu_chip", "everlit:tech_core_ch6").inputFluids("gtceu:soldering_alloy 144").itemOutputs("everlit:relay_chip").duration(200).EUt(30720)
+  // relay_eight：长明后的灯油网络，光路与供油
+  event.recipes.gtceu.assembler("everlit:relay_eight").itemInputs("everlit:relay_chip", "gtceu:zpm_electric_motor", "gtceu:zpm_machine_hull", "everlit:kindling_builder_t7").inputFluids("gtceu:soldering_alloy 288").itemOutputs("everlit:relay_eight").duration(200).EUt(122880)
+  // relay_nine：长明后的灯油网络，光路与供油
+  event.recipes.gtceu.assembler("everlit:relay_nine").itemInputs("everlit:relay_eight", "2x everlit:relay_chip", "gtceu:uv_electric_pump", "gtceu:uv_machine_hull", "everlit:kindling_harvest_t7").inputFluids("gtceu:soldering_alloy 576").itemOutputs("everlit:relay_nine").duration(200).EUt(491520)
 })

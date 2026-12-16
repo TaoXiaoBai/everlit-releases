@@ -1,0 +1,128 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "worksite"
+	group: "077C3C352C5F6793"
+	icon: "constructionwand:stone_wand"
+	id: "1D6171962593F313"
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.worksite_0.text0}"]
+			hide_until_deps_complete: true
+			id: "3B12DBE68F7A133E"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0242C01AE3441FA5"
+					item: "constructionwand:stone_wand"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.worksite_0.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3B12DBE68F7A133E"]
+			description: ["{everlit.quest.worksite_1.text0}"]
+			hide_until_deps_complete: true
+			id: "5753536AB5CF6CAA"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7AC568CA6DD68A24"
+					item: "constructionwand:iron_wand"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.worksite_1.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5753536AB5CF6CAA"]
+			description: ["{everlit.quest.worksite_2.text0}"]
+			hide_until_deps_complete: true
+			id: "3B47E71EF23B934F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "48AB1AA915C04C9B"
+					item: "constructionwand:diamond_wand"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.worksite_2.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.worksite_3.text0}"]
+			hide_until_deps_complete: true
+			id: "3B9C8ABC357546FF"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3EC37C43DAFF29B3"
+					item: "minecraft:scaffolding"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.worksite_3.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3B9C8ABC357546FF"]
+			description: ["{everlit.quest.worksite_4.text0}"]
+			hide_until_deps_complete: true
+			id: "2104487CE1557CD6"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5F23C67ACD3923CA"
+					item: "constructionwand:core_angel"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.worksite_4.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2104487CE1557CD6"]
+			description: ["{everlit.quest.worksite_5.text0}"]
+			hide_until_deps_complete: true
+			id: "3CB3DDD36C18BD5D"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7D66DCE324E069B5"
+					item: "constructionwand:infinity_wand"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.worksite_5.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.worksite.sub0}"]
+	title: "{everlit.chapter.worksite.title}"
+}

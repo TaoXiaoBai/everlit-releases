@@ -99,3 +99,5 @@ BlockEvents.rightClicked(function (event) {
     }
   }
 })
+
+global.everlitInspectFixtures = everlitHarborInspect

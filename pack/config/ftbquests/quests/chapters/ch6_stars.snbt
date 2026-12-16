@@ -746,6 +746,262 @@
 			x: 18.5d
 			y: 0.0d
 		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.ch6_mail_0.text0}"]
+			hide_until_deps_complete: true
+			id: "403BDD0E30711F7B"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "05E572EE32E08C8D"
+					item: "ad_astra:desh_plate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_mail_0.title}"
+			x: 0.0d
+			y: 9.5d
+		}
+		{
+			dependencies: ["403BDD0E30711F7B"]
+			description: ["{everlit.quest.ch6_mail_1.text0}"]
+			hide_until_deps_complete: true
+			id: "567E2CDB963164D7"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "508741DF31333FBF"
+					item: "ad_astra:cheese"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_mail_1.title}"
+			x: 3.0d
+			y: 9.5d
+		}
+		{
+			dependencies: ["567E2CDB963164D7"]
+			description: ["{everlit.quest.ch6_mail_2.text0}"]
+			hide_until_deps_complete: true
+			id: "0317D3DA5019CB01"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "58B559931F1C6917"
+					item: "ad_astra:ostrum_plate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_mail_2.title}"
+			x: 6.0d
+			y: 9.5d
+		}
+		{
+			dependencies: ["0317D3DA5019CB01"]
+			description: ["{everlit.quest.ch6_mail_3.text0}"]
+			hide_until_deps_complete: true
+			id: "30F4EB1C60E6DEBC"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "3D094B5E11923038"
+					item: "ad_astra:calorite_plate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_mail_3.title}"
+			x: 9.0d
+			y: 9.5d
+		}
+		{
+			dependencies: [
+				"30F4EB1C60E6DEBC"
+				"37A3746BBF0CC918"
+			]
+			description: ["{everlit.quest.ch6_homecoming.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:writable_book"
+			id: "6858D5D0E67940BF"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "31192D88625F5812"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harbor/6_round"
+					criterion: ""
+					id: "2AC2A4B58C419148"
+					title: "{everlit.quest.ch6_homecoming.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch6_homecoming.title}"
+			x: 12.0d
+			y: 9.5d
+		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.ch6_freight_1_gather.text0}"]
+			hide_until_deps_complete: true
+			id: "69901DA801DC56CD"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 16L
+					id: "4A82E61E2FBA37C6"
+					item: "ad_astra:moon_stone_bricks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_freight_1_gather.title}"
+			x: 0.0d
+			y: 11.5d
+		}
+		{
+			dependencies: ["69901DA801DC56CD"]
+			description: ["{everlit.quest.ch6_freight_1_load.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:feather"
+			id: "5502598BB7521833"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:freight/ch6_freight_1_load"
+					criterion: ""
+					id: "3625EFDA7B7A09AF"
+					title: "{everlit.quest.ch6_freight_1_load.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch6_freight_1_load.title}"
+			x: 3.0d
+			y: 11.5d
+		}
+		{
+			dependencies: ["5502598BB7521833"]
+			description: ["{everlit.quest.ch6_freight_1_land.text0}"]
+			hide_until_deps_complete: true
+			icon: "ad_astra:moon_stone_bricks"
+			id: "658813CD718B5EFC"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					count: 4
+					id: "3E427077ED8D1111"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:freight/ch6_freight_1_land"
+					criterion: ""
+					id: "7FE6C906B040958F"
+					title: "{everlit.quest.ch6_freight_1_land.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch6_freight_1_land.title}"
+			x: 6.0d
+			y: 11.5d
+		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.ch6_freight_2_gather.text0}"]
+			hide_until_deps_complete: true
+			id: "06F998FF8DB894EC"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 16L
+					id: "4A5DCE0970AC202B"
+					item: "ad_astra:mars_sand"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_freight_2_gather.title}"
+			x: 0.0d
+			y: 13.5d
+		}
+		{
+			dependencies: ["06F998FF8DB894EC"]
+			description: ["{everlit.quest.ch6_freight_2_load.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:feather"
+			id: "35011AF91BF370CA"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:freight/ch6_freight_2_load"
+					criterion: ""
+					id: "57C00A5684FF015C"
+					title: "{everlit.quest.ch6_freight_2_load.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch6_freight_2_load.title}"
+			x: 3.0d
+			y: 13.5d
+		}
+		{
+			dependencies: ["35011AF91BF370CA"]
+			description: ["{everlit.quest.ch6_freight_2_land.text0}"]
+			hide_until_deps_complete: true
+			icon: "ad_astra:mars_sand"
+			id: "25ECE9DA859FDD39"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					count: 4
+					id: "6BAA25DDA3A3202D"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:freight/ch6_freight_2_land"
+					criterion: ""
+					id: "662E5B48DB920785"
+					title: "{everlit.quest.ch6_freight_2_land.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch6_freight_2_land.title}"
+			x: 6.0d
+			y: 13.5d
+		}
 	]
 	subtitle: ["{everlit.chapter.ch6.sub0}"]
 	title: "{everlit.chapter.ch6.title}"

@@ -1051,6 +1051,118 @@
 			x: 10.5d
 			y: 3.75d
 		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.ch4_mail_0.text0}"]
+			hide_until_deps_complete: true
+			id: "4099A92DF951DD65"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 16L
+					id: "5251ECB4C9D17304"
+					item: "minecraft:rail"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch4_mail_0.title}"
+			x: 0.0d
+			y: 12.75d
+		}
+		{
+			dependencies: ["4099A92DF951DD65"]
+			description: ["{everlit.quest.ch4_mail_1.text0}"]
+			hide_until_deps_complete: true
+			id: "478A6493E37F73A7"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 12L
+					id: "215DF0B5FEA632B4"
+					item: "minecraft:white_wool"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch4_mail_1.title}"
+			x: 3.0d
+			y: 12.75d
+		}
+		{
+			dependencies: ["478A6493E37F73A7"]
+			description: ["{everlit.quest.ch4_mail_2.text0}"]
+			hide_until_deps_complete: true
+			id: "416DAC4AA7A34C92"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "6D82D3778B9378A9"
+					item: "undergarden:cloggrum_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch4_mail_2.title}"
+			x: 6.0d
+			y: 12.75d
+		}
+		{
+			dependencies: ["416DAC4AA7A34C92"]
+			description: ["{everlit.quest.ch4_mail_3.text0}"]
+			hide_until_deps_complete: true
+			id: "3A8BC08405F8140C"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 8L
+					id: "495CD4F774CF3E10"
+					item: "minecraft:powered_rail"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch4_mail_3.title}"
+			x: 9.0d
+			y: 12.75d
+		}
+		{
+			dependencies: [
+				"3A8BC08405F8140C"
+				"7DEE47B11D837029"
+			]
+			description: ["{everlit.quest.ch4_homecoming.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:writable_book"
+			id: "4389F59ABE644F39"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "30D9E0798C30384B"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harbor/4_round"
+					criterion: ""
+					id: "4365320F43AA7769"
+					title: "{everlit.quest.ch4_homecoming.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch4_homecoming.title}"
+			x: 12.0d
+			y: 12.75d
+		}
 	]
 	subtitle: ["{everlit.chapter.ch4.sub0}"]
 	title: "{everlit.chapter.ch4.title}"

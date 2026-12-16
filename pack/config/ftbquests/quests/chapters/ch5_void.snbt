@@ -977,6 +977,261 @@
 			x: 10.5d
 			y: 3.75d
 		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.ch5_mail_0.text0}"]
+			hide_until_deps_complete: true
+			id: "5D3EB59967F2DCFA"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "58A20EDCDE442CB4"
+					item: "minecraft:ender_pearl"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_mail_0.title}"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["5D3EB59967F2DCFA"]
+			description: ["{everlit.quest.ch5_mail_1.text0}"]
+			hide_until_deps_complete: true
+			id: "31E989ECE2F6AEA5"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 32L
+					id: "182C709948897974"
+					item: "minecraft:end_stone_bricks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_mail_1.title}"
+			x: 3.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["31E989ECE2F6AEA5"]
+			description: ["{everlit.quest.ch5_mail_2.text0}"]
+			hide_until_deps_complete: true
+			id: "0F0D5E941325C186"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 8L
+					id: "3CBD4481BE3524ED"
+					item: "minecraft:popped_chorus_fruit"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_mail_2.title}"
+			x: 6.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["0F0D5E941325C186"]
+			description: ["{everlit.quest.ch5_mail_3.text0}"]
+			hide_until_deps_complete: true
+			id: "3B46FA870A159CF7"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "0023310D8FEF6956"
+					item: "minecraft:phantom_membrane"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_mail_3.title}"
+			x: 9.0d
+			y: 12.0d
+		}
+		{
+			dependencies: [
+				"3B46FA870A159CF7"
+				"735224A267C7B83F"
+			]
+			description: ["{everlit.quest.ch5_homecoming.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:writable_book"
+			id: "5381618B3EB45591"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "4813B5E6F48192FF"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harbor/5_round"
+					criterion: ""
+					id: "0CA3A51675BC3F7A"
+					title: "{everlit.quest.ch5_homecoming.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch5_homecoming.title}"
+			x: 12.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.ch5_freight_1_gather.text0}"]
+			hide_until_deps_complete: true
+			id: "0196CA6485C2A383"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2D9907DA793B75C7"
+					item: "endersdelight:chorus_pie"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_freight_1_gather.title}"
+			x: 0.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["0196CA6485C2A383"]
+			description: ["{everlit.quest.ch5_freight_1_load.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:feather"
+			id: "2FFC3F99586F2FC5"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:freight/ch5_freight_1_load"
+					criterion: ""
+					id: "703C8FF384C25BEE"
+					title: "{everlit.quest.ch5_freight_1_load.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch5_freight_1_load.title}"
+			x: 3.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["2FFC3F99586F2FC5"]
+			description: ["{everlit.quest.ch5_freight_1_land.text0}"]
+			hide_until_deps_complete: true
+			icon: "endersdelight:chorus_pie"
+			id: "127BD9BCF34C0799"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					count: 2
+					id: "3CEC670DDAC9A33E"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:freight/ch5_freight_1_land"
+					criterion: ""
+					id: "6592301CB2F95645"
+					title: "{everlit.quest.ch5_freight_1_land.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch5_freight_1_land.title}"
+			x: 6.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.ch5_freight_2_gather.text0}"]
+			hide_until_deps_complete: true
+			id: "190D320F36F4E4E4"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 24L
+					id: "662FADEDCEE0E5A2"
+					item: "minecraft:end_stone_bricks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_freight_2_gather.title}"
+			x: 0.0d
+			y: 16.0d
+		}
+		{
+			dependencies: ["190D320F36F4E4E4"]
+			description: ["{everlit.quest.ch5_freight_2_load.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:feather"
+			id: "3E4803AC7D8EE268"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:freight/ch5_freight_2_load"
+					criterion: ""
+					id: "6FA54C2777230CD5"
+					title: "{everlit.quest.ch5_freight_2_load.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch5_freight_2_load.title}"
+			x: 3.0d
+			y: 16.0d
+		}
+		{
+			dependencies: ["3E4803AC7D8EE268"]
+			description: ["{everlit.quest.ch5_freight_2_land.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:end_stone_bricks"
+			id: "2F91EBEC8161C34D"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					count: 2
+					id: "15A13DA21806BF33"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:freight/ch5_freight_2_land"
+					criterion: ""
+					id: "4D257C9CE1233005"
+					title: "{everlit.quest.ch5_freight_2_land.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch5_freight_2_land.title}"
+			x: 6.0d
+			y: 16.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.ch5.sub0}"]
 	title: "{everlit.chapter.ch5.title}"

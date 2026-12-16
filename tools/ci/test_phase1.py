@@ -20,6 +20,108 @@ import reach
 import verify_boot
 
 
+def legacy_page(chapter, count):
+    """Fingerprint the saved identifiers, gates and payouts. Wording and layout can change."""
+    fields = ("id", "tasks", "rewards", "dependencies", "min_required_dependencies",
+              "progression_mode", "can_repeat", "optional")
+    data = [everlit_quests.object_id("chapter", chapter["key"])]
+    for quest in chapter["quests"][:count]:
+        obj = everlit_quests._quest(quest)
+        if quest["tasks"][-1].get("advancement", "").startswith("everlit:quay/"):
+            obj["tasks"].pop()  # The only new requirement on existing tasks.
+        for part in obj["tasks"] + obj.get("rewards", []):
+            part.pop("title", None)
+        data.append({k: obj[k] for k in fields if k in obj})
+    return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+
+
+class Expansion(unittest.TestCase):
+    def setUp(self):
+        self.book = everlit_quests.load(ci_inputs.ROOT)
+        self.pages = {c["key"]: c for c in self.book["chapters"]}
+        self.quests = {q["key"]: q for c in self.pages.values() for q in c["quests"]}
+
+    def test_saved_progress_baseline(self):
+        before = json.loads(Path(__file__).with_name("quest_compat.json").read_text(encoding="utf-8"))
+        self.assertEqual(sum(n for n, digest in before.values()), 935)
+        for page, (n, digest) in before.items():
+            with self.subTest(page=page):
+                self.assertEqual(legacy_page(self.pages[page], n), digest)
+
+    def test_site_gates(self):
+        sites = {s["key"]: s for s in self.book["inspections"]}
+        self.assertEqual(set(sites), {str(n) + r for n in range(2, 7) for r in "ac"})
+        checks = [(key, t["advancement"]) for key, q in self.quests.items()
+                  for t in q["tasks"] if t.get("advancement", "").startswith("everlit:quay/")]
+        self.assertCountEqual(checks, [(f"ch{k[0]}_route_{k[1]}3", "everlit:quay/" + k) for k in sites])
+        for k, s in sites.items():
+            self.assertEqual(s["stage"], "everlit_lit_ch" + str(int(k[0]) - 1))
+            self.assertEqual(len(set(s["fixtures"])), 2)
+            q = self.quests[f"ch{k[0]}_route_{k[1]}3"]
+            self.assertEqual(q["tasks"][-1]["advancement"], "everlit:quay/" + k)
+            self.assertEqual(everlit_quests._quest(q)["progression_mode"], "linear")
+
+    def test_freight_and_loose_leaves(self):
+        dimensions = set(everlit_check._snapshot_ids(ci_inputs.ROOT, "dimensions"))
+        routes = self.book["freight"]
+        self.assertEqual(len({r["item"] for r in routes}), 6)
+        self.assertEqual(len(routes), 6)
+        for route in routes:
+            key = route["key"]
+            self.assertIn(route["dim"], dimensions - {"minecraft:overworld"})
+            n = reach.quest_chapter(key)
+            self.assertEqual(route["stage"], f"everlit_lit_ch{n - 1}")
+            self.assertEqual(self.quests[key + "_gather"]["tasks"],
+                             [{"have": route["item"], "count": route["count"]}])
+            prev = key + "_gather"
+            for step in ("_load", "_land"):
+                q = self.quests[key + step]
+                self.assertTrue(q["optional"] and q["hide_until_deps_complete"])
+                self.assertEqual(q["deps"], [prev])
+                self.assertEqual(q["tasks"][0]["advancement"], "everlit:freight/" + q["key"])
+                prev = q["key"]
+        pages = self.book["leaves"]
+        self.assertEqual(len({t["table"] for t in pages}), 6)
+        self.assertCountEqual([t["item"] for t in pages],
+                              [self.quests[key]["tasks"][0]["have"] for key in self.quests["leaf_return"]["deps"]])
+
+    def test_postgame_assembly(self):
+        recipes = json.loads((ci_inputs.ROOT / "design/sheets/recipes.json").read_text(encoding="utf-8"))
+        runs = [r for r in ci_inputs.machine_runs(recipes) if r["id"].startswith("relay_")]
+        self.assertEqual([r["block"] for r in runs if r["kind"] == "gtceu"],
+                         [f"gtceu:{tier}_assembler" for tier in ("iv", "luv", "zpm", "uv")])
+        self.assertEqual(reach.quest_chapter("relay_1"), 7)
+        self.assertTrue(all(q.get("optional") for q in self.pages["relay"]["quests"]))
+        self.assertFalse(any(dep.startswith("relay_") for q in self.pages["final"]["quests"] for dep in q["deps"]))
+
+    def test_mastery_and_reserves(self):
+        desks = self.book["dispatch"]
+        self.assertEqual(len({s["block"] for s in desks}), 6)
+        self.assertEqual(len({s["guild"] for s in desks}), 6)
+        for desk in desks:
+            g = desk["guild"]
+            self.assertEqual(len({i for i, n in desk["orders"]}), 3)
+            self.assertTrue(all(0 < n <= 16 for i, n in desk["orders"]))
+            prefix = "master_" + g + "_"
+            for tier, cost, deps in (("pay", 8, ["desk"]), ("choice", 16, ["pay"]),
+                                     ("aid", 16, ["pay"]), ("lead", 32, ["aid", "choice"])):
+                q = self.quests[prefix + tier]
+                self.assertEqual(q["deps"], [prefix + dep for dep in deps])
+                self.assertEqual(q["tasks"], [{"submit": "everlit:guild_coin", "count": cost}])
+                self.assertEqual(q["rewards"][0]["stage"], "everlit_" + prefix + tier)
+                obj = everlit_quests._quest(q)
+                self.assertEqual(obj["progression_mode"], "linear")
+                self.assertEqual(obj["rewards"][0]["auto"], "enabled")
+            for n in range(2, 8):
+                prefix = f"shift{n}_{g}_"
+                for key in ("sample", "trial", "stock"):
+                    q = self.quests[prefix + key]
+                    self.assertTrue(q["optional"] and all("have" in t for t in q["tasks"]))
+                    self.assertEqual(reach.quest_chapter(q["key"]), n)
+                self.assertEqual(q["tasks"][0]["count"], 16 << (n - 1))
+
+
+
 class PhaseOne(unittest.TestCase):
     def test_player_settings_preserved_in_packwiz(self):
         pack = ci_inputs.ROOT / "pack"

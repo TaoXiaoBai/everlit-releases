@@ -1,0 +1,368 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "shift3"
+	group: "6158DAFE3B9418F5"
+	icon: "everlit:kindling_artisan_t3"
+	id: "5B4DDA4E6B56C4FB"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.shift3_artisan_sample.text0}"]
+			hide_until_deps_complete: true
+			id: "497A11436124FA69"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0DEB15D53445099F"
+					item: "pneumaticcraft:turbine_rotor"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shift3_artisan_sample.title}"
+			x: -3.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["497A11436124FA69"]
+			description: ["{everlit.quest.shift3_artisan_trial.text0}"]
+			hide_until_deps_complete: true
+			id: "32A7BB2C4176DCFD"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "20E9656B366AF6CF"
+					item: "everlit:kindling_artisan_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shift3_artisan_trial.title}"
+			x: 0.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["32A7BB2C4176DCFD"]
+			description: ["{everlit.quest.shift3_artisan_stock.text0}"]
+			hide_until_deps_complete: true
+			id: "7D25E95AE4E0DAC6"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 64L
+					id: "22B0D0862E549880"
+					item: "everlit:kindling_artisan_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shift3_artisan_stock.title}"
+			x: 3.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.shift3_nexus_sample.text0}"]
+			hide_until_deps_complete: true
+			id: "35187A6FFBB94DE9"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6455CB41D34C2DB6"
+					item: "ae2:logic_processor"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shift3_nexus_sample.title}"
+			x: -3.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["35187A6FFBB94DE9"]
+			description: ["{everlit.quest.shift3_nexus_trial.text0}"]
+			hide_until_deps_complete: true
+			id: "74FADC0FC5406074"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "7265695853C4C30F"
+					item: "everlit:kindling_nexus_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shift3_nexus_trial.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["74FADC0FC5406074"]
+			description: ["{everlit.quest.shift3_nexus_stock.text0}"]
+			hide_until_deps_complete: true
+			id: "41E6C3096A5B401D"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 64L
+					id: "05E42028119CA908"
+					item: "everlit:kindling_nexus_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shift3_nexus_stock.title}"
+			x: 3.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.shift3_arcane_sample.text0}"]
+			hide_until_deps_complete: true
+			id: "177E3B11EF62A82E"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "074969963DFADD0F"
+					item: "bloodmagic:reinforcedslate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shift3_arcane_sample.title}"
+			x: -3.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["177E3B11EF62A82E"]
+			description: ["{everlit.quest.shift3_arcane_trial.text0}"]
+			hide_until_deps_complete: true
+			id: "50CA20CD41ED13AB"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "670F4D693714EFE4"
+					item: "everlit:kindling_arcane_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shift3_arcane_trial.title}"
+			x: 0.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["50CA20CD41ED13AB"]
+			description: ["{everlit.quest.shift3_arcane_stock.text0}"]
+			hide_until_deps_complete: true
+			id: "6B1DAC1B29C9C6AA"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 64L
+					id: "1CCB6A988B8502CB"
+					item: "everlit:kindling_arcane_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shift3_arcane_stock.title}"
+			x: 3.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.shift3_expedition_sample.text0}"]
+			hide_until_deps_complete: true
+			id: "4D73052AFEB2BC37"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6FD15874D9776C7C"
+					item: "aether:aechor_petal"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shift3_expedition_sample.title}"
+			x: -3.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["4D73052AFEB2BC37"]
+			description: ["{everlit.quest.shift3_expedition_trial.text0}"]
+			hide_until_deps_complete: true
+			id: "4DCE00D0C05E07D2"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "6C2106E2B7D49489"
+					item: "everlit:kindling_expedition_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shift3_expedition_trial.title}"
+			x: 0.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["4DCE00D0C05E07D2"]
+			description: ["{everlit.quest.shift3_expedition_stock.text0}"]
+			hide_until_deps_complete: true
+			id: "3A9FA6EA7D1F1AE6"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 64L
+					id: "709E8D7B9F0AB04A"
+					item: "everlit:kindling_expedition_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shift3_expedition_stock.title}"
+			x: 3.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.shift3_harvest_sample.text0}"]
+			hide_until_deps_complete: true
+			id: "08E646138F047DFE"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2811B68B1B12DDC6"
+					item: "vinery:mead"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shift3_harvest_sample.title}"
+			x: -3.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["08E646138F047DFE"]
+			description: ["{everlit.quest.shift3_harvest_trial.text0}"]
+			hide_until_deps_complete: true
+			id: "203657EEF44A7435"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "201B89B8BD16D435"
+					item: "everlit:kindling_harvest_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shift3_harvest_trial.title}"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["203657EEF44A7435"]
+			description: ["{everlit.quest.shift3_harvest_stock.text0}"]
+			hide_until_deps_complete: true
+			id: "05A1BDF94FFE2BC2"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 64L
+					id: "7C8C5C6BFD4B7F4D"
+					item: "everlit:kindling_harvest_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shift3_harvest_stock.title}"
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.shift3_builder_sample.text0}"]
+			hide_until_deps_complete: true
+			id: "2FC6D1344823C494"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3F71F0D6C599B5A1"
+					item: "aether:quicksoil_glass"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shift3_builder_sample.title}"
+			x: -3.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["2FC6D1344823C494"]
+			description: ["{everlit.quest.shift3_builder_trial.text0}"]
+			hide_until_deps_complete: true
+			id: "716CA45F6B0DDDCD"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "0C5F3D453EAA76A3"
+					item: "everlit:kindling_builder_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shift3_builder_trial.title}"
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["716CA45F6B0DDDCD"]
+			description: ["{everlit.quest.shift3_builder_stock.text0}"]
+			hide_until_deps_complete: true
+			id: "3D5DF0C61963F6E1"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 64L
+					id: "270F60438A1E784C"
+					item: "everlit:kindling_builder_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shift3_builder_stock.title}"
+			x: 3.0d
+			y: 5.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.shift3.sub0}"]
+	title: "{everlit.chapter.shift3.title}"
+}

@@ -484,9 +484,61 @@ def number_at_end(text, default=1):
     return int(digits) if digits else default
 
 
+def draw_relay(row):
+    c = Canvas()
+    key = row["id"][6:]
+    base = rgb(row["color"])
+    grey, mid, shine = TIER_METAL[4]
+    # 方印、叠层板与双路阀门用不同轮廓，在灰度下也能辨认。
+    if key in ("seal", "matrix"):
+        for y in range(2, 14):
+            for x in range(2, 14):
+                dist = abs(7.5 - x) + abs(7.5 - y)
+                if dist <= 6:
+                    c.set(x, y, base if dist in (2, 5) else grey)
+        for x, y in ((7, 2), (7, 12), (2, 7), (12, 7)):
+            c.rect(x, y, x + 1, y + 1, shine)
+        c.rect(7, 7, 8, 8, (255, 248, 192) if key == "matrix" else INK)
+    elif key in ("film", "chip"):
+        c.rect(2, 3, 13, 12, grey)
+        c.rect(2, 2, 13, 10, base)
+        for x in (3, 6, 9, 12):
+            c.rect(x, 4, x, 13, (255, 219, 126))
+        if key == "chip":
+            c.rect(4, 4, 11, 9, INK)
+            c.rect(5, 5, 10, 8, mid)
+        c.rect(2, 2, 12, 2, shine)
+    else:
+        for x in (2, 10):
+            c.rect(x, 3, x + 3, 12, grey)
+            c.rect(x, 4, x + 2, 10, base)
+            c.rect(x, 4, x, 9, shine)
+        c.rect(1, 6, 14, 8, mid)
+        c.rect(5, 5, 10, 10, INK)
+        c.rect(6, 6, 9, 9, base)
+        if key == "nine":
+            c.rect(7, 2, 8, 6, (255, 230, 144))
+    c.outline(INK)
+    return c
+
+
 def draw(row):
     item_id = row["id"]
     tier = max(1, min(5, number_at_end(item_id)))
+    if item_id.startswith("leaf_"):
+        c = Canvas()
+        c.rect(3, 2, 12, 13, (238, 214, 162))
+        c.rect(3, 12, 12, 13, (182, 134, 83))
+        c.rect(10, 1, 11, 6, rgb(row["color"]))
+        for y in (4, 6, 8, 10):
+            c.rect(5, y, 7 + (y // 2) % 3, y, (89, 65, 56))
+        c.rect(9, 9, 13, 11, rgb(row["color"]))
+        c.rect(10, 8, 12, 12, rgb(row["color"]))
+        c.set(10, 9, (255, 236, 193))
+        c.outline(INK)
+        return c
+    if item_id.startswith("relay_"):
+        return draw_relay(row)
     if item_id.startswith("kindling_blank_"):
         return draw_kindling(row, item_id.split("_")[2], tier, blank=True)
     if item_id.startswith("kindling_"):

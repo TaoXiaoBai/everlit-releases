@@ -129,6 +129,16 @@ def main(out_dir: Path) -> int:
         report("注册表导出", False, "没有 items.json")
     else:
         have = set(dumped_items["ids"])
+        # 未安装 ProjectE 的组合会附带一张指向未注册物品的掉落表。将来装上时应撤掉空表。
+        emc = "megacells:mega_emc_interface"
+        override = ROOT / "pack/kubejs/data/megacells/loot_tables/blocks/mega_emc_interface.json"
+        report("MEGA Cells 可选接口", not override.exists() or emc not in have,
+               "没有注册 EMC 接口" if emc not in have else "已注册接口，禁止覆盖其掉落表")
+        sheet = everlit_quests.load(ROOT)
+        expansion = {t[field] for _, q in everlit_quests.all_quests(sheet) for t in q["tasks"]
+                     for field in ("have", "submit") if field in t and not t[field].startswith("#")}
+        unknown = sorted(expansion - have)
+        report("任务引用的物品全部注册", not unknown, f"{len(expansion)} 种，缺 {unknown}")
         missing = [r["id"] for r in items if f"{NS}:{r['id']}" not in have]
         report("自定义物品已注册", not missing, f"{len(items) - len(missing)}/{len(items)}" + (f"；缺 {missing}" if missing else ""))
         if dumped_blocks is not None:

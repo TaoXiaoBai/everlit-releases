@@ -400,6 +400,259 @@
 			x: 13.0d
 			y: 0.0d
 		}
+		{
+			dependencies: ["0DDD2178F20523B1"]
+			description: ["{everlit.quest.final_mail_0.text0}"]
+			hide_until_deps_complete: true
+			id: "14168C4EAD780CFD"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "60E81C781A222DAD"
+					item: "minecraft:clock"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.final_mail_0.title}"
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["14168C4EAD780CFD"]
+			description: ["{everlit.quest.final_mail_1.text0}"]
+			hide_until_deps_complete: true
+			id: "5C3E0BB106466B52"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1279F6100D79BC4D"
+					item: "minecraft:jukebox"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.final_mail_1.title}"
+			x: 3.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["5C3E0BB106466B52"]
+			description: ["{everlit.quest.final_mail_2.text0}"]
+			hide_until_deps_complete: true
+			id: "06A3A23C3BCCF735"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3BB913C331521124"
+					item: "minecraft:bell"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.final_mail_2.title}"
+			x: 6.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["06A3A23C3BCCF735"]
+			description: ["{everlit.quest.final_mail_3.text0}"]
+			hide_until_deps_complete: true
+			id: "290BE5095AE8B0D4"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 7L
+					id: "75F3F8BEBFA9AA2E"
+					item: "minecraft:soul_lantern"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.final_mail_3.title}"
+			x: 9.0d
+			y: 8.0d
+		}
+		{
+			dependencies: [
+				"290BE5095AE8B0D4"
+				"68A7DFFB58489366"
+			]
+			description: ["{everlit.quest.final_homecoming.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:writable_book"
+			id: "548DC5185BE05ECC"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "4D17836D711FEF6C"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harbor/7_round"
+					criterion: ""
+					id: "38785BF791E4191F"
+					title: "{everlit.quest.final_homecoming.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.final_homecoming.title}"
+			x: 12.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["0DDD2178F20523B1"]
+			description: ["{everlit.quest.final_freight_1_gather.text0}"]
+			hide_until_deps_complete: true
+			id: "4467AE5480A23A2E"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 24L
+					id: "4154677B0281F553"
+					item: "ad_astra:venus_stone_bricks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.final_freight_1_gather.title}"
+			x: 0.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["4467AE5480A23A2E"]
+			description: ["{everlit.quest.final_freight_1_load.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:feather"
+			id: "1E89B162F6537662"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:freight/final_freight_1_load"
+					criterion: ""
+					id: "4DC937402BC2CB2C"
+					title: "{everlit.quest.final_freight_1_load.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.final_freight_1_load.title}"
+			x: 3.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["1E89B162F6537662"]
+			description: ["{everlit.quest.final_freight_1_land.text0}"]
+			hide_until_deps_complete: true
+			icon: "ad_astra:venus_stone_bricks"
+			id: "5FDEE5F105A715EA"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					count: 6
+					id: "5CFAC59D4E3B1D21"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:freight/final_freight_1_land"
+					criterion: ""
+					id: "421B304E33C6075F"
+					title: "{everlit.quest.final_freight_1_land.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.final_freight_1_land.title}"
+			x: 6.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["0DDD2178F20523B1"]
+			description: ["{everlit.quest.final_freight_2_gather.text0}"]
+			hide_until_deps_complete: true
+			id: "5DCC41CBD99FD7FC"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 24L
+					id: "7278316B18837238"
+					item: "ad_astra:glacio_stone_bricks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.final_freight_2_gather.title}"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["5DCC41CBD99FD7FC"]
+			description: ["{everlit.quest.final_freight_2_load.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:feather"
+			id: "1D6D32C561D2A307"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:freight/final_freight_2_load"
+					criterion: ""
+					id: "5B74461E2A150136"
+					title: "{everlit.quest.final_freight_2_load.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.final_freight_2_load.title}"
+			x: 3.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["1D6D32C561D2A307"]
+			description: ["{everlit.quest.final_freight_2_land.text0}"]
+			hide_until_deps_complete: true
+			icon: "ad_astra:glacio_stone_bricks"
+			id: "33989CB4DD907A7B"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					count: 6
+					id: "43B866A39C0EA793"
+					item: "everlit:guild_coin"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:freight/final_freight_2_land"
+					criterion: ""
+					id: "6A81C7CEFF7D9530"
+					title: "{everlit.quest.final_freight_2_land.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.final_freight_2_land.title}"
+			x: 6.0d
+			y: 12.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.final.sub0}"]
 	title: "{everlit.chapter.final.title}"
