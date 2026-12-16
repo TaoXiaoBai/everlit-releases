@@ -113,6 +113,18 @@ StartupEvents.registry('item', function (event) {
   event.create('everlit:kindling_blank_arcane_t7')
   event.create('everlit:permit_t7')
   event.create('everlit:wick_l7')
+  event.create('everlit:relay_seal')
+  event.create('everlit:relay_matrix')
+  event.create('everlit:relay_film')
+  event.create('everlit:relay_chip')
+  event.create('everlit:relay_eight')
+  event.create('everlit:relay_nine')
+  event.create('everlit:leaf_1')
+  event.create('everlit:leaf_2')
+  event.create('everlit:leaf_3')
+  event.create('everlit:leaf_4')
+  event.create('everlit:leaf_5')
+  event.create('everlit:leaf_6')
 })
 
 StartupEvents.registry('block', function (event) {

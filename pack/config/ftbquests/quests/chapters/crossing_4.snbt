@@ -14,6 +14,7 @@
 				"{everlit.quest.ch4_route_a1.text0}"
 				""
 				"{everlit.quest.ch4_route_a1.text2}"
+				"{everlit.quest.ch4_route_a1.text3}"
 			]
 			id: "7433BF0482A6697A"
 			progression_mode: "linear"
@@ -62,7 +63,10 @@
 		}
 		{
 			dependencies: ["2560A5E8E9C917C7"]
-			description: ["{everlit.quest.ch4_route_a3.text0}"]
+			description: [
+				"{everlit.quest.ch4_route_a3.text0}"
+				"{everlit.quest.ch4_route_a3.text1}"
+			]
 			id: "1DD0591509BD7E73"
 			progression_mode: "linear"
 			rewards: [
@@ -88,6 +92,13 @@
 					id: "45F760DD27971DF3"
 					item: "mekanism:advanced_energy_cube"
 					type: "item"
+				}
+				{
+					advancement: "everlit:quay/4a"
+					criterion: ""
+					id: "6771DACDDDCA9EE0"
+					title: "{everlit.quest.ch4_route_a3.task3}"
+					type: "advancement"
 				}
 			]
 			title: "{everlit.quest.ch4_route_a3.title}"
@@ -193,6 +204,7 @@
 				"{everlit.quest.ch4_route_c1.text0}"
 				""
 				"{everlit.quest.ch4_route_c1.text2}"
+				"{everlit.quest.ch4_route_c1.text3}"
 			]
 			id: "3DCDB27F5B075D31"
 			progression_mode: "linear"
@@ -243,7 +255,10 @@
 		}
 		{
 			dependencies: ["79AFD8FC23DC387A"]
-			description: ["{everlit.quest.ch4_route_c3.text0}"]
+			description: [
+				"{everlit.quest.ch4_route_c3.text0}"
+				"{everlit.quest.ch4_route_c3.text1}"
+			]
 			id: "1BC1C9DB98E84970"
 			progression_mode: "linear"
 			rewards: [
@@ -272,6 +287,13 @@
 					id: "7921EFD3035FF30E"
 					item: "farmersdelight:sweet_berry_cheesecake"
 					type: "item"
+				}
+				{
+					advancement: "everlit:quay/4c"
+					criterion: ""
+					id: "3D1DAAB9AFF211B9"
+					title: "{everlit.quest.ch4_route_c3.task3}"
+					type: "advancement"
 				}
 			]
 			title: "{everlit.quest.ch4_route_c3.title}"

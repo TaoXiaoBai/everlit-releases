@@ -1,4 +1,4 @@
-// 灯塔。手写脚本，规格见 docs/DESIGN.md 第 6 节。七级灯塔共用这一份逻辑。
+// 灯塔。手写脚本，规格见 docs/DESIGN.md 第 6 节。九级灯塔共用这一份逻辑。
 // 写法约定：只用 var 和具名函数（Rhino 对回调里的 const 会报 redeclaration）。
 // 对外的函数都挂在 global.everlitBeacon 上，CI 自测脚本会直接调用它们。
 
@@ -65,7 +65,7 @@ function everlitBeaconSetConsumesWick(on) {
 // 等级 -> 规格。half 是占地边长的一半（3×3 为 1，5×5 为 2）。
 // casing、lens、brazier、coil 都是方块标签：标签里放“这一级认可的方块”，高档的部件可以用在低级的塔上。
 // coil 是线圈层：二级起，灯室正下方那一层塔身要换成线圈；一级没有。
-// 这里列出全部七级的规格。七级（终章）的“火盆”是长明灯。某一级的灯芯和部件还没做出来时，那一级自然点不了。
+// 这里列出全部九级的规格。七级（终章）的“火盆”是长明灯。某一级的灯芯和部件还没做出来时，那一级自然点不了。
 var EVERLIT_BEACON_LEVELS = {
   1: { height: 5, half: 1, radius: 24, casing: 'everlit:beacon_casing', lens: 'everlit:beacon_lens', brazier: 'everlit:beacon_brazier_l1', coil: null, wick: 'everlit:wick_l1' },
   2: { height: 6, half: 1, radius: 32, casing: 'everlit:beacon_casing', lens: 'everlit:beacon_lens_l2', brazier: 'everlit:beacon_brazier_l2', coil: 'everlit:beacon_coil_l2', wick: 'everlit:wick_l2' },
@@ -73,7 +73,9 @@ var EVERLIT_BEACON_LEVELS = {
   4: { height: 8, half: 2, radius: 48, casing: 'everlit:beacon_casing_l4', lens: 'everlit:beacon_lens_l4', brazier: 'everlit:beacon_brazier_l4', coil: 'everlit:beacon_coil_l4', wick: 'everlit:wick_l4' },
   5: { height: 9, half: 2, radius: 56, casing: 'everlit:beacon_casing_l4', lens: 'everlit:beacon_lens_l5', brazier: 'everlit:beacon_brazier_l5', coil: 'everlit:beacon_coil_l5', wick: 'everlit:wick_l5' },
   6: { height: 10, half: 2, radius: 64, casing: 'everlit:beacon_casing_l4', lens: 'everlit:beacon_lens_l6', brazier: 'everlit:beacon_brazier_l6', coil: 'everlit:beacon_coil_l6', wick: 'everlit:wick_l6' },
-  7: { height: 11, half: 2, radius: 80, casing: 'everlit:beacon_casing_l4', lens: 'everlit:beacon_lens_l7', brazier: 'everlit:beacon_brazier_l7', coil: 'everlit:beacon_coil_l7', wick: 'everlit:wick_l7' }
+  7: { height: 11, half: 2, radius: 80, casing: 'everlit:beacon_casing_l4', lens: 'everlit:beacon_lens_l7', brazier: 'everlit:beacon_brazier_l7', coil: 'everlit:beacon_coil_l7', wick: 'everlit:wick_l7' },
+  8: { height: 12, half: 2, radius: 96, casing: 'everlit:beacon_casing_l4', lens: 'everlit:beacon_lens_l7', brazier: 'everlit:beacon_brazier_l7', coil: 'everlit:beacon_coil_l7', wick: null },
+  9: { height: 13, half: 2, radius: 112, casing: 'everlit:beacon_casing_l4', lens: 'everlit:beacon_lens_l7', brazier: 'everlit:beacon_brazier_l7', coil: 'everlit:beacon_coil_l7', wick: null }
 }
 
 // 塔里该空着的格子：洞穴里的空气是 cave_air，世界边缘是 void_air，都算空气
@@ -295,6 +297,9 @@ function everlitBeaconLight(server, level, x, y, z, beaconLevel, player) {
   var list = everlitBeaconRegister(server, dim, x, y, z)
   var index = everlitBeaconFind(list, dim, x, y, z)
   // fresh：这座塔此前没亮过。只有这种情况才可能消耗灯芯（见上面的开关）。
+  if (list[index].level > 7 && list[index].level > beaconLevel) {
+    return { ok: false, text: Text.translate('everlit.grid.downgrade') }
+  }
   var fresh = !list[index].lit
   // 第一次点亮，或者升到了新的等级，都给附近的玩家发进度
   var first = fresh || list[index].level != beaconLevel
@@ -386,7 +391,6 @@ function everlitBeaconFuelOnce(server, beacon, now) {
   }
   if (beacon.harvestUntil > now && beacon.builderUntil > now) return false
   var inventory = level.getBlock(beacon.x, beacon.y - 1, beacon.z).inventory
-  if (inventory == null) return false
   var taken = false
   var other = beacon.builderUntil <= now && beacon.harvestUntil <= now ? { checkBuilder: false } : null
   if (beacon.harvestUntil <= now) {
@@ -403,7 +407,58 @@ function everlitBeaconFuelOnce(server, beacon, now) {
       taken = true
     }
   }
-  return taken
+  return everlitGridDraw(server, beacon, now) || taken
+}
+
+// 每名玩家一份双路储备，存于服务器而非区块。只在已加载的接收塔结算，每次最多补一段。
+function everlitGridDraw(server, beacon, now) {
+  if (!beacon.grid || !beacon.lit) return false
+  var changed = false
+  var data = server.persistentData
+  var lanes = ['harvest', 'builder']
+  for (var i = 0; i < lanes.length; i++) {
+    var until = lanes[i] + 'Until'
+    if (beacon[until] > now) continue
+    var key = 'everlit_oil_' + beacon.grid + '_' + lanes[i]
+    var balance = data.getInt(key)
+    if (balance <= 0) continue
+    data.putInt(key, balance - 1)
+    beacon[until] = now + EVERLIT_FUEL_PERIOD_TICKS
+    changed = true
+  }
+  return changed
+}
+
+function everlitGridUse(event) {
+  var p = event.player
+  var off = p.getOffhandItem()
+  var server = event.server
+  var block = event.block
+  var list = everlitBeaconLoad(server)
+  var index = everlitBeaconFind(list, String(event.level.dimension), block.x, block.y, block.z)
+  function msg(key) { p.tell(Text.translate('everlit.grid.' + key)) }
+  if (index < 0 || !list[index].lit || !p.stages.has('everlit_lit_final')) return msg('locked')
+  var b = list[index]
+  var owner = String(p.getUUID())
+  var data = server.persistentData
+  var prefix = 'everlit_oil_' + owner + '_'
+  if (off.isEmpty()) {
+    if (b.grid && b.grid != owner) return msg('other')
+    b.grid = b.grid ? '' : owner
+    everlitBeaconSave(server, list)
+    msg(b.grid ? 'on' : 'off')
+  } else {
+    if (b.level < 8) return msg('source')
+    var match = /^everlit:kindling_(harvest|builder)_t([1-4])$/.exec(String(off.id))
+    if (!match || off.nbt != null) return msg('type')
+    var amount = Math.pow(2, Number(match[2]) - 1)
+    var key = prefix + match[1]
+    if (data.getInt(key) + amount > 128) return msg('full')
+    off.shrink(1)
+    data.putInt(key, data.getInt(key) + amount)
+    msg('deposit')
+  }
+  p.tell(Text.translate('everlit.grid.balance', String(data.getInt(prefix + 'harvest')), String(data.getInt(prefix + 'builder'))))
 }
 
 // ---- #37：核心座不在了就注销 ----
@@ -615,6 +670,7 @@ function everlitBeaconStatusLines(level, beacon, now) {
 }
 
 global.everlitBeacon = {
+  gridDraw: everlitGridDraw,
   takeFuel: everlitBeaconTakeFuel,
   status: everlitBeaconStatus,
   statusLines: everlitBeaconStatusLines,
@@ -654,7 +710,29 @@ BlockEvents.rightClicked('everlit:beacon_core', function (event) {
   }
   var block = event.block
   var player = event.player
+  if (player.isSpectator()) return
+  if (player.isShiftKeyDown() && String(event.item.id) == 'minecraft:ender_eye') {
+    everlitGridUse(event)
+    event.cancel()
+    return
+  }
   var beaconLevel = everlitBeaconLevelForWick(String(event.item.id))
+  // 高塔沿用七级灯芯，副手展示分油器，必须已通关并逐级升级。
+  if (beaconLevel == 7 && player.isShiftKeyDown()) {
+    var hull = String(player.getOffhandItem().id)
+    if (hull == 'everlit:relay_eight') beaconLevel = 8
+    if (hull == 'everlit:relay_nine') beaconLevel = 9
+  }
+  if (beaconLevel >= 7) {
+    var towers = everlitBeaconLoad(event.server)
+    var previous = everlitBeaconFind(towers, String(event.level.dimension), block.x, block.y, block.z)
+    var oldTier = previous < 0 ? 0 : towers[previous].level
+    if (beaconLevel > 7 && (!player.stages.has('everlit_lit_final') || oldTier < beaconLevel - 1)) {
+      player.tell(Text.translate('everlit.grid.upgrade'))
+      event.cancel()
+      return
+    }
+  }
   if (beaconLevel == 0) {
     var list = everlitBeaconLoad(event.server)
     var index = everlitBeaconFind(list, String(event.level.dimension), block.x, block.y, block.z)

@@ -240,6 +240,30 @@ def outputs(root: Path):
     if quests:
         for rel, text in everlit_quests.build(quests).items():
             files[rel] = text.encode("utf-8")
+        for section, field, group, name in (("quay", "inspections", "everlitQuays", "key"),
+                                            ("freight", "freight", "everlitFreightRoutes", "key"),
+                                            ("dispatch", "dispatch", "everlitDispatchDesks", "guild")):
+            entries = quests.get(field, [])
+            if not entries:
+                continue
+            header = HEADER.format(source=f"design/sheets/quests.json ({field})")
+            source = header + f"global.{group} = " + json.dumps(entries, indent=2) + "\n"
+            files[f"{kjs}/server_scripts/everlit_generated_{section}.js"] = source.encode("utf-8")
+            keys = [entry[name] + suffix for entry in entries
+                    for suffix in (("_load", "_land") if section == "freight" else ("",))]
+            for key in keys:
+                path = f"{kjs}/data/everlit/advancements/{section}/{key}.json"
+                criteria = {"criteria": {"record": {"trigger": "minecraft:impossible"}}}
+                files[path] = (json.dumps(criteria, indent=2) + "\n").encode("utf-8")
+        leaves = quests.get("leaves", [])
+        if leaves:
+            lines = [HEADER.format(source="design/sheets/quests.json (leaves)"),
+                     "global.everlitLeaves = " + json.dumps(leaves, indent=2),
+                     "LootJS.modifiers(function (event) {"]
+            for leaf in leaves:
+                lines.append(f"  event.addLootTableModifier({js(leaf['table'])}).addLoot({js(leaf['item'])})")
+            lines.append("})")
+            files[f"{kjs}/server_scripts/everlit_generated_leaves.js"] = ("\n".join(lines) + "\n").encode()
         sites = quests.get("harbor", [])
         if sites:
             header = HEADER.format(source="design/sheets/quests.json (harbor)")

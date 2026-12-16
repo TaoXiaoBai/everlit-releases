@@ -1029,6 +1029,116 @@
 			x: 10.5d
 			y: 3.75d
 		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.ch3_mail_0.text0}"]
+			hide_until_deps_complete: true
+			id: "234B537749DDF986"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "155F8C616F7CA2AF"
+					item: "minecraft:compass"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch3_mail_0.title}"
+			x: 0.0d
+			y: 12.75d
+		}
+		{
+			dependencies: ["234B537749DDF986"]
+			description: ["{everlit.quest.ch3_mail_1.text0}"]
+			hide_until_deps_complete: true
+			id: "7EF12EDF9223A086"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 6L
+					id: "4BE256E3F21E7D3A"
+					item: "twilightforest:torchberries"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch3_mail_1.title}"
+			x: 3.0d
+			y: 12.75d
+		}
+		{
+			dependencies: ["7EF12EDF9223A086"]
+			description: ["{everlit.quest.ch3_mail_2.text0}"]
+			hide_until_deps_complete: true
+			id: "65C87FBAD4DB10EA"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 16L
+					id: "4CA2642B7F2240F3"
+					item: "aether:holystone"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch3_mail_2.title}"
+			x: 6.0d
+			y: 12.75d
+		}
+		{
+			dependencies: ["65C87FBAD4DB10EA"]
+			description: ["{everlit.quest.ch3_mail_3.text0}"]
+			hide_until_deps_complete: true
+			id: "1685D1FAF136C023"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "778D2D38A40240EC"
+					item: "minecraft:map"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch3_mail_3.title}"
+			x: 9.0d
+			y: 12.75d
+		}
+		{
+			dependencies: [
+				"1685D1FAF136C023"
+				"75D6B57102F233CA"
+			]
+			description: ["{everlit.quest.ch3_homecoming.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:writable_book"
+			id: "698FEB967B263E9A"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "0BB4352D99F9EC96"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harbor/3_round"
+					criterion: ""
+					id: "26C32F543BE3199A"
+					title: "{everlit.quest.ch3_homecoming.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch3_homecoming.title}"
+			x: 12.0d
+			y: 12.75d
+		}
 	]
 	subtitle: ["{everlit.chapter.ch3.sub0}"]
 	title: "{everlit.chapter.ch3.title}"

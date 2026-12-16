@@ -1,0 +1,574 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "portatlas"
+	group: "077C3C352C5F6793"
+	icon: "minecraft:compass"
+	id: "7396430553A77F94"
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.port_atlas_0.text0}"]
+			icon: "minecraft:blaze_powder"
+			id: "6FB9FE76AD486E13"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:nether/root"
+					criterion: ""
+					id: "6DD405FF8F7D942E"
+					title: "{everlit.quest.port_atlas_0.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_0.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.port_atlas_1.text0}"]
+			icon: "minecraft:blaze_powder"
+			id: "4109B089D1364B86"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:nether/ride_strider"
+					criterion: ""
+					id: "7C19DBE32CFA165B"
+					title: "{everlit.quest.port_atlas_1.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_1.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.port_atlas_2.text0}"]
+			icon: "minecraft:blaze_powder"
+			id: "76A311ECB009D929"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:nether/find_fortress"
+					criterion: ""
+					id: "5AD965FDB0FC1218"
+					title: "{everlit.quest.port_atlas_2.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_2.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.port_atlas_3.text0}"]
+			icon: "minecraft:blaze_powder"
+			id: "18E658A45AAC94A5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:nether/find_bastion"
+					criterion: ""
+					id: "199FB2E9B7F5A2AC"
+					title: "{everlit.quest.port_atlas_3.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_3.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.port_atlas_4.text0}"]
+			icon: "twilightforest:raven_feather"
+			id: "6966691B54515898"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "twilightforest:magic_map"
+					criterion: ""
+					id: "1397C82F86B9D888"
+					title: "{everlit.quest.port_atlas_4.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_4.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.port_atlas_5.text0}"]
+			icon: "twilightforest:raven_feather"
+			id: "5DE02A683D852792"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "twilightforest:progress_naga"
+					criterion: ""
+					id: "68EFC85A53A6AE25"
+					title: "{everlit.quest.port_atlas_5.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_5.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.port_atlas_6.text0}"]
+			icon: "twilightforest:raven_feather"
+			id: "4BED2FEFE148FD12"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "twilightforest:progress_lich"
+					criterion: ""
+					id: "34ADC199AA11B490"
+					title: "{everlit.quest.port_atlas_6.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_6.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.port_atlas_7.text0}"]
+			icon: "twilightforest:raven_feather"
+			id: "7B40B7EAAA4F6459"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "twilightforest:progress_labyrinth"
+					criterion: ""
+					id: "1E2D7382F182F096"
+					title: "{everlit.quest.port_atlas_7.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_7.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.port_atlas_8.text0}"]
+			icon: "aether:holystone"
+			id: "1C5F20DF91E04914"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "aether:enter_aether"
+					criterion: ""
+					id: "13DBBE32B15A1A6E"
+					title: "{everlit.quest.port_atlas_8.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_8.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.port_atlas_9.text0}"]
+			icon: "aether:holystone"
+			id: "168F8D9E2D94F6F1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "aether:incubate_moa"
+					criterion: ""
+					id: "2A2BA0835CF4E09F"
+					title: "{everlit.quest.port_atlas_9.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_9.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.port_atlas_10.text0}"]
+			icon: "aether:holystone"
+			id: "199A9FD74953D6C1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "aether:bronze_dungeon"
+					criterion: ""
+					id: "0F87E9C01536DC01"
+					title: "{everlit.quest.port_atlas_10.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_10.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.port_atlas_11.text0}"]
+			icon: "aether:holystone"
+			id: "3AF1FD22BEDD7811"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "aether:silver_dungeon"
+					criterion: ""
+					id: "797079783A176162"
+					title: "{everlit.quest.port_atlas_11.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_11.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.port_atlas_12.text0}"]
+			icon: "undergarden:cloggrum_ingot"
+			id: "189F0412B28553CB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "undergarden:undergarden/enter_undergarden"
+					criterion: ""
+					id: "06D39D91272CD0A4"
+					title: "{everlit.quest.port_atlas_12.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_12.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.port_atlas_13.text0}"]
+			icon: "undergarden:cloggrum_ingot"
+			id: "58D9D6922C6B9718"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "undergarden:undergarden/stoneborn_trade"
+					criterion: ""
+					id: "5E2C860A638AB2AF"
+					title: "{everlit.quest.port_atlas_13.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_13.title}"
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.port_atlas_14.text0}"]
+			icon: "undergarden:cloggrum_ingot"
+			id: "39187D1E156DC87C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "undergarden:undergarden/catacombs"
+					criterion: ""
+					id: "79EDD7B856601AA6"
+					title: "{everlit.quest.port_atlas_14.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_14.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.port_atlas_15.text0}"]
+			icon: "undergarden:cloggrum_ingot"
+			id: "66977E5FD118DA84"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "undergarden:undergarden/catch_gwibling"
+					criterion: ""
+					id: "2940B10357EDAB80"
+					title: "{everlit.quest.port_atlas_15.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_15.title}"
+			x: 9.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.port_atlas_16.text0}"]
+			icon: "deeperdarker:sculk_bone"
+			id: "7AAD40420CFDEA39"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "deeperdarker:main/find_ancient_city"
+					criterion: ""
+					id: "6BE9C77896A4335C"
+					title: "{everlit.quest.port_atlas_16.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_16.title}"
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.port_atlas_17.text0}"]
+			icon: "deeperdarker:sculk_bone"
+			id: "2AB7B1328CE833E3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "deeperdarker:main/enter_otherside"
+					criterion: ""
+					id: "767721FEBF866690"
+					title: "{everlit.quest.port_atlas_17.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_17.title}"
+			x: 3.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.port_atlas_18.text0}"]
+			icon: "deeperdarker:sculk_bone"
+			id: "26FCE241A04DB0B6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "deeperdarker:main/find_ancient_temple"
+					criterion: ""
+					id: "77D3EB05894AAE6F"
+					title: "{everlit.quest.port_atlas_18.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_18.title}"
+			x: 6.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.port_atlas_19.text0}"]
+			icon: "deeperdarker:sculk_bone"
+			id: "40A59AD307CE2877"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "deeperdarker:main/explore_otherside"
+					criterion: ""
+					id: "28A654DF83CD0492"
+					title: "{everlit.quest.port_atlas_19.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_19.title}"
+			x: 9.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.port_atlas_20.text0}"]
+			icon: "minecraft:ender_pearl"
+			id: "6D38CB3C9A7C3BAA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:end/root"
+					criterion: ""
+					id: "0EAC37B88E988415"
+					title: "{everlit.quest.port_atlas_20.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_20.title}"
+			x: 0.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.port_atlas_21.text0}"]
+			icon: "minecraft:ender_pearl"
+			id: "4966431E07D092EA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:end/dragon_breath"
+					criterion: ""
+					id: "7F69E8B82EA46ED6"
+					title: "{everlit.quest.port_atlas_21.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_21.title}"
+			x: 3.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.port_atlas_22.text0}"]
+			icon: "minecraft:ender_pearl"
+			id: "5EEADECD11C6721F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:end/enter_end_gateway"
+					criterion: ""
+					id: "7E1B57878A8DAAE0"
+					title: "{everlit.quest.port_atlas_22.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_22.title}"
+			x: 6.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.port_atlas_23.text0}"]
+			icon: "minecraft:ender_pearl"
+			id: "706899AD27F2F8EF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:end/find_end_city"
+					criterion: ""
+					id: "14825B6128509D2C"
+					title: "{everlit.quest.port_atlas_23.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_23.title}"
+			x: 9.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.port_atlas_24.text0}"]
+			icon: "ad_astra:desh_plate"
+			id: "0A856D2EB727FAA9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ad_astra:moon"
+					criterion: ""
+					id: "5B1BDA5323F414E3"
+					title: "{everlit.quest.port_atlas_24.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_24.title}"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.port_atlas_25.text0}"]
+			icon: "ad_astra:desh_plate"
+			id: "53FA898BFAB160EB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ad_astra:mars"
+					criterion: ""
+					id: "3C26566698225CF6"
+					title: "{everlit.quest.port_atlas_25.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_25.title}"
+			x: 3.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.port_atlas_26.text0}"]
+			icon: "ad_astra:desh_plate"
+			id: "4EDA81648757FBF5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ad_astra:venus"
+					criterion: ""
+					id: "281AEB41789B91DA"
+					title: "{everlit.quest.port_atlas_26.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_26.title}"
+			x: 6.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.port_atlas_27.text0}"]
+			icon: "ad_astra:desh_plate"
+			id: "74297F73FF04FF56"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ad_astra:mercury"
+					criterion: ""
+					id: "29398C29B3E5A7E5"
+					title: "{everlit.quest.port_atlas_27.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.port_atlas_27.title}"
+			x: 9.0d
+			y: 12.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.portatlas.sub0}"]
+	title: "{everlit.chapter.portatlas.title}"
+}

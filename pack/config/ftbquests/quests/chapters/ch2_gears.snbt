@@ -1000,6 +1000,116 @@
 			x: 10.5d
 			y: 3.75d
 		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.ch2_mail_0.text0}"]
+			hide_until_deps_complete: true
+			id: "1C54D68E6BB4FEFC"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 8L
+					id: "144F47AF375F3586"
+					item: "minecraft:leather"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch2_mail_0.title}"
+			x: 0.0d
+			y: 12.75d
+		}
+		{
+			dependencies: ["1C54D68E6BB4FEFC"]
+			description: ["{everlit.quest.ch2_mail_1.text0}"]
+			hide_until_deps_complete: true
+			id: "5FF1D82941298024"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "00DD61DA9AAD5B09"
+					item: "minecraft:golden_boots"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch2_mail_1.title}"
+			x: 3.0d
+			y: 12.75d
+		}
+		{
+			dependencies: ["5FF1D82941298024"]
+			description: ["{everlit.quest.ch2_mail_2.text0}"]
+			hide_until_deps_complete: true
+			id: "6B44746E134F57D5"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 12L
+					id: "0217E78A380B64CC"
+					item: "minecraft:basalt"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch2_mail_2.title}"
+			x: 6.0d
+			y: 12.75d
+		}
+		{
+			dependencies: ["6B44746E134F57D5"]
+			description: ["{everlit.quest.ch2_mail_3.text0}"]
+			hide_until_deps_complete: true
+			id: "44438CF5EAD98A18"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7D26E4D7560BD876"
+					item: "minecraft:paper"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch2_mail_3.title}"
+			x: 9.0d
+			y: 12.75d
+		}
+		{
+			dependencies: [
+				"44438CF5EAD98A18"
+				"42A02738B7A4E4CA"
+			]
+			description: ["{everlit.quest.ch2_homecoming.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:writable_book"
+			id: "06503FFE0942074E"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "2CFB0783BD2DE02D"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harbor/2_round"
+					criterion: ""
+					id: "6EEED074F3B30DC5"
+					title: "{everlit.quest.ch2_homecoming.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch2_homecoming.title}"
+			x: 12.0d
+			y: 12.75d
+		}
 	]
 	subtitle: ["{everlit.chapter.ch2.sub0}"]
 	title: "{everlit.chapter.ch2.title}"

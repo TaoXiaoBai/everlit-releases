@@ -28,6 +28,10 @@
   {
    "key": "harbor",
    "title": "灯塔生活"
+  },
+  {
+   "key": "works",
+   "title": "行会工坊"
   }
  ],
  "chapters": [
@@ -9515,6 +9519,123 @@
       }
      ],
      "optional": true
+    },
+    {
+     "key": "ch2_mail_0",
+     "title": "阿棠的旧包",
+     "pos": [
+      0,
+      12.75
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "阿棠把邮包翻出里子，角落留着一小片烫焦的地图。她想再走一次那条路。先留八张皮革补包。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:leather",
+       "count": 8
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch2_mail_1",
+     "title": "踏上黑石",
+     "pos": [
+      3,
+      12.75
+     ],
+     "deps": [
+      "ch2_mail_0"
+     ],
+     "text": [
+      "金靴里垫了一张折好的便条。“别抄近路，先把门的坐标写给我。”（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:golden_boots",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch2_mail_2",
+     "title": "不熄的路标",
+     "pos": [
+      6,
+      12.75
+     ],
+     "deps": [
+      "ch2_mail_1"
+     ],
+     "text": [
+      "留十二块玄武岩。每次转弯叠两块，把火把安在回家的那面。六个岔路就够走回头了。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:basalt",
+       "count": 12
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch2_mail_3",
+     "title": "没拆的信",
+     "pos": [
+      9,
+      12.75
+     ],
+     "deps": [
+      "ch2_mail_2"
+     ],
+     "text": [
+      "留张纸当回信。鞍袋里是一封寄给阿棠自己的信。信纸只写了两个字，到了。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:paper",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch2_homecoming",
+     "title": "回到柜台 · 2",
+     "pos": [
+      12,
+      12.75
+     ],
+     "deps": [
+      "ch2_mail_3",
+      "ch2_light"
+     ],
+     "text": [
+      "完成本章灯塔生活的两笔交货，登记就会留下。阿棠把针线包留给你。邮路有了第二个认识路的人。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:harbor/2_round",
+       "name": "回访记录"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:writable_book",
+     "rewards": [
+      {
+       "xp_levels": 2
+      }
+     ],
+     "hide_until_deps_complete": true
     }
    ]
   },
@@ -10574,6 +10695,123 @@
       }
      ],
      "optional": true
+    },
+    {
+     "key": "ch3_mail_0",
+     "title": "给云标个北",
+     "pos": [
+      0,
+      12.75
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "小满把主世界的指南针钉在桌上。到了另一边，坐标和路标比它管用。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:compass",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch3_mail_1",
+     "title": "林下的星点",
+     "pos": [
+      3,
+      12.75
+     ],
+     "deps": [
+      "ch3_mail_0"
+     ],
+     "text": [
+      "收六颗火炬浆果，装进图袋。小满画出树冠下的河，河流尽头是另一张纸的开头。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "twilightforest:torchberries",
+       "count": 6
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch3_mail_2",
+     "title": "石头的影子",
+     "pos": [
+      6,
+      12.75
+     ],
+     "deps": [
+      "ch3_mail_1"
+     ],
+     "text": [
+      "给天境的落脚台带十六块圣石，把出生点四周缺口补齐，留一个面朝家的出口。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "aether:holystone",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch3_mail_3",
+     "title": "留白",
+     "pos": [
+      9,
+      12.75
+     ],
+     "deps": [
+      "ch3_mail_2"
+     ],
+     "text": [
+      "留一张空地图。小满在纸背画了两个岛。她说，等渡船开过来，我们再填中间那段。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:map",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch3_homecoming",
+     "title": "回到柜台 · 3",
+     "pos": [
+      12,
+      12.75
+     ],
+     "deps": [
+      "ch3_mail_3",
+      "ch3_light"
+     ],
+     "text": [
+      "完成本章灯塔生活的两笔交货，登记就会留下。小满把两张图拼在一起。空出来的地方刚好够画一艘船。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:harbor/3_round",
+       "name": "回访记录"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:writable_book",
+     "rewards": [
+      {
+       "xp_levels": 2
+      }
+     ],
+     "hide_until_deps_complete": true
     }
    ]
   },
@@ -11657,6 +11895,123 @@
       }
      ],
      "optional": true
+    },
+    {
+     "key": "ch4_mail_0",
+     "title": "井口的轨道",
+     "pos": [
+      0,
+      12.75
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "石伯先铺了一段空车道。备十六条铁轨，给矿工留出不和矿车挤在一起的路。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:rail",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch4_mail_1",
+     "title": "听不见的脚步",
+     "pos": [
+      3,
+      12.75
+     ],
+     "deps": [
+      "ch4_mail_0"
+     ],
+     "text": [
+      "备十二块白色羊毛铺在入口。把响声大的装卸点留在外头，进入幽暗区域时放轻脚步。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:white_wool",
+       "count": 12
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch4_mail_2",
+     "title": "修车的账",
+     "pos": [
+      6,
+      12.75
+     ],
+     "deps": [
+      "ch4_mail_1"
+     ],
+     "text": [
+      "带回四块扼塞锭给石伯看。他在账本上写下第一笔来自深园的货。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "undergarden:cloggrum_ingot",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch4_mail_3",
+     "title": "最后一班矿车",
+     "pos": [
+      9,
+      12.75
+     ],
+     "deps": [
+      "ch4_mail_2"
+     ],
+     "text": [
+      "留八条动力铁轨。那天最后一辆车装着几盏灯，矿工们说想在井底也留个早晨。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:powered_rail",
+       "count": 8
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch4_homecoming",
+     "title": "回到柜台 · 4",
+     "pos": [
+      12,
+      12.75
+     ],
+     "deps": [
+      "ch4_mail_3",
+      "ch4_light"
+     ],
+     "text": [
+      "完成本章灯塔生活的两笔交货，登记就会留下。石伯把最后一班车留给夜班的人。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:harbor/4_round",
+       "name": "回访记录"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:writable_book",
+     "rewards": [
+      {
+       "xp_levels": 2
+      }
+     ],
+     "hide_until_deps_complete": true
     }
    ]
   },
@@ -12656,6 +13011,271 @@
       }
      ],
      "optional": true
+    },
+    {
+     "key": "ch5_mail_0",
+     "title": "阿棠的绳结",
+     "pos": [
+      0,
+      12.0
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "留四枚末影珍珠应急。阿棠把一串绳结拴在栏杆上，每个结都代表一次平安返航。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:ender_pearl",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_mail_1",
+     "title": "桥头留言",
+     "pos": [
+      3,
+      12.0
+     ],
+     "deps": [
+      "ch5_mail_0"
+     ],
+     "text": [
+      "拿三十二块末地石砖。桥头的牌子上多了行小字，风吹不走刻在石头上的回程路。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:end_stone_bricks",
+       "count": 32
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_mail_2",
+     "title": "果子和船票",
+     "pos": [
+      6,
+      12.0
+     ],
+     "deps": [
+      "ch5_mail_1"
+     ],
+     "text": [
+      "留八个爆裂紫颂果，别全投产。阿棠给每个返程的人都备了一份纪念品。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:popped_chorus_fruit",
+       "count": 8
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_mail_3",
+     "title": "缝补的天空",
+     "pos": [
+      9,
+      12.0
+     ],
+     "deps": [
+      "ch5_mail_2"
+     ],
+     "text": [
+      "两张幻翼膜放在案头。每次有人带着破损的翅膀回来，阿棠就在门框上添一道刻痕。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:phantom_membrane",
+       "count": 2
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_homecoming",
+     "title": "回到柜台 · 5",
+     "pos": [
+      12,
+      12.0
+     ],
+     "deps": [
+      "ch5_mail_3",
+      "ch5_light"
+     ],
+     "text": [
+      "完成本章灯塔生活的两笔交货，登记就会留下。阿棠在门框上添了一道刻痕，这次是你的。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:harbor/5_round",
+       "name": "回访记录"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:writable_book",
+     "rewards": [
+      {
+       "xp_levels": 2
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_freight_1_gather",
+     "title": "没拆封的生日礼物",
+     "pos": [
+      0,
+      14.0
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "回程货单。备好 1 个紫颂果派，带上羽毛和木桶前往末地。出发地只登记，回主世界交货时才扣。"
+     ],
+     "tasks": [
+      {
+       "have": "endersdelight:chorus_pie",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_freight_1_load",
+     "title": "装船 · 末地",
+     "pos": [
+      3,
+      14.0
+     ],
+     "deps": [
+      "ch5_freight_1_gather"
+     ],
+     "text": [
+      "在末地放木桶，主手拿羽毛，副手放 1 个普通紫颂果派，蹲下右键木桶。货物留在手里。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:freight/ch5_freight_1_load",
+       "name": "装船 · 末地"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "icon": "minecraft:feather"
+    },
+    {
+     "key": "ch5_freight_1_land",
+     "title": "交付 · 紫颂果派",
+     "pos": [
+      6,
+      14.0
+     ],
+     "deps": [
+      "ch5_freight_1_load"
+     ],
+     "text": [
+      "原登记人回主世界亮塔范围，用相同手势交给木桶。扣 1 个紫颂果派，每人只交一次。阿棠吹灭了派边的蜡烛。第一次有人记住了她离港那天的日子。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:freight/ch5_freight_1_land",
+       "name": "交付 · 紫颂果派"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "icon": "endersdelight:chorus_pie",
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "key": "ch5_freight_2_gather",
+     "title": "桥头的台阶",
+     "pos": [
+      0,
+      16.0
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "回程货单。备好 24 个末地石砖，带上羽毛和木桶前往末地。出发地只登记，回主世界交货时才扣。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:end_stone_bricks",
+       "count": 24
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_freight_2_load",
+     "title": "装船 · 末地",
+     "pos": [
+      3,
+      16.0
+     ],
+     "deps": [
+      "ch5_freight_2_gather"
+     ],
+     "text": [
+      "在末地放木桶，主手拿羽毛，副手放 24 个普通末地石砖，蹲下右键木桶。货物留在手里。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:freight/ch5_freight_2_load",
+       "name": "装船 · 末地"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "icon": "minecraft:feather"
+    },
+    {
+     "key": "ch5_freight_2_land",
+     "title": "交付 · 末地石砖",
+     "pos": [
+      6,
+      16.0
+     ],
+     "deps": [
+      "ch5_freight_2_load"
+     ],
+     "text": [
+      "原登记人回主世界亮塔范围，用相同手势交给木桶。扣 24 个末地石砖，每人只交一次。石伯把最亮的两块铺在潮线以上。起雾时，靠这点白也能看见码头。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:freight/ch5_freight_2_land",
+       "name": "交付 · 末地石砖"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "icon": "minecraft:end_stone_bricks",
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 2
+      }
+     ]
     }
    ]
   },
@@ -13417,6 +14037,271 @@
      "icon": "everlit:beacon_shard_ch6",
      "shape": "hexagon",
      "size": 1.5
+    },
+    {
+     "key": "ch6_mail_0",
+     "title": "船票背面",
+     "pos": [
+      0,
+      9.5
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "小满把船票换成四块戴斯板。纸会烧坏，刻在金属上的名字能飞得更远。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:desh_plate",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_mail_1",
+     "title": "一顿月餐",
+     "pos": [
+      3,
+      9.5
+     ],
+     "deps": [
+      "ch6_mail_0"
+     ],
+     "text": [
+      "带四份奶酪回来。厨房给你留了靠窗的位子，从那里能看见今晚的月亮。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:cheese",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_mail_2",
+     "title": "火星寄来的门牌",
+     "pos": [
+      6,
+      9.5
+     ],
+     "deps": [
+      "ch6_mail_1"
+     ],
+     "text": [
+      "留四块紫金板做仓库标记。小满在其中一块上刻下渡口的坐标，托你带去下一站。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:ostrum_plate",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_mail_3",
+     "title": "空着的座位",
+     "pos": [
+      9,
+      9.5
+     ],
+     "deps": [
+      "ch6_mail_2"
+     ],
+     "text": [
+      "带回四块耐热金属板。订座簿上的最后一行一直空着，留给迟到的那个人。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:calorite_plate",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_homecoming",
+     "title": "回到柜台 · 6",
+     "pos": [
+      12,
+      9.5
+     ],
+     "deps": [
+      "ch6_mail_3",
+      "ch6_light"
+     ],
+     "text": [
+      "完成本章灯塔生活的两笔交货，登记就会留下。小满从座位下面取出那张票。原来她一直在等你。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:harbor/6_round",
+       "name": "回访记录"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:writable_book",
+     "rewards": [
+      {
+       "xp_levels": 2
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_freight_1_gather",
+     "title": "月面的地板",
+     "pos": [
+      0,
+      11.5
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "回程货单。备好 16 个月石砖，带上羽毛和木桶前往月球。出发地只登记，回主世界交货时才扣。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:moon_stone_bricks",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_freight_1_load",
+     "title": "装船 · 月球",
+     "pos": [
+      3,
+      11.5
+     ],
+     "deps": [
+      "ch6_freight_1_gather"
+     ],
+     "text": [
+      "在月球放木桶，主手拿羽毛，副手放 16 个普通月石砖，蹲下右键木桶。货物留在手里。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:freight/ch6_freight_1_load",
+       "name": "装船 · 月球"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "icon": "minecraft:feather"
+    },
+    {
+     "key": "ch6_freight_1_land",
+     "title": "交付 · 月石砖",
+     "pos": [
+      6,
+      11.5
+     ],
+     "deps": [
+      "ch6_freight_1_load"
+     ],
+     "text": [
+      "原登记人回主世界亮塔范围，用相同手势交给木桶。扣 16 个月石砖，每人只交一次。小满把月球搬进了候船室。墙上的钟走得很慢，孩子们在地板上跳格子。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:freight/ch6_freight_1_land",
+       "name": "交付 · 月石砖"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "icon": "ad_astra:moon_stone_bricks",
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "key": "ch6_freight_2_gather",
+     "title": "红色沙漏",
+     "pos": [
+      0,
+      13.5
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "回程货单。备好 16 个火星沙，带上羽毛和木桶前往火星。出发地只登记，回主世界交货时才扣。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:mars_sand",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_freight_2_load",
+     "title": "装船 · 火星",
+     "pos": [
+      3,
+      13.5
+     ],
+     "deps": [
+      "ch6_freight_2_gather"
+     ],
+     "text": [
+      "在火星放木桶，主手拿羽毛，副手放 16 个普通火星沙，蹲下右键木桶。货物留在手里。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:freight/ch6_freight_2_load",
+       "name": "装船 · 火星"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "icon": "minecraft:feather"
+    },
+    {
+     "key": "ch6_freight_2_land",
+     "title": "交付 · 火星沙",
+     "pos": [
+      6,
+      13.5
+     ],
+     "deps": [
+      "ch6_freight_2_load"
+     ],
+     "text": [
+      "原登记人回主世界亮塔范围，用相同手势交给木桶。扣 16 个火星沙，每人只交一次。第一只沙漏翻过来的时候，末班船刚好解开缆绳。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:freight/ch6_freight_2_land",
+       "name": "交付 · 火星沙"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "icon": "ad_astra:mars_sand",
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 4
+      }
+     ]
     }
    ]
   },
@@ -13833,6 +14718,271 @@
      "icon": "everlit:everlit_lamp",
      "shape": "hexagon",
      "size": 2.5
+    },
+    {
+     "key": "final_mail_0",
+     "title": "不再赶船",
+     "pos": [
+      0,
+      8
+     ],
+     "deps": [
+      "final_start"
+     ],
+     "text": [
+      "老船夫借一只钟。他说等六家交完货，这口钟就可以只管报饭点了。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:clock",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_mail_1",
+     "title": "旧唱机",
+     "pos": [
+      3,
+      8
+     ],
+     "deps": [
+      "final_mail_0"
+     ],
+     "text": [
+      "带一台唱片机到广场。先把货箱移开，给那些一直在后厨的人留出位置。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:jukebox",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_mail_2",
+     "title": "交班钟",
+     "pos": [
+      6,
+      8
+     ],
+     "deps": [
+      "final_mail_1"
+     ],
+     "text": [
+      "备一口钟。每一座塔都有人守过，老船夫想让他们一起听到交班的声音。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:bell",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_mail_3",
+     "title": "七盏小灯",
+     "pos": [
+      9,
+      8
+     ],
+     "deps": [
+      "final_mail_2"
+     ],
+     "text": [
+      "数出七盏灵魂灯笼，沿着厨房到码头的路摆开。回去的时候，终于轮到你跟着灯走了。（支线，只看持有。）"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:soul_lantern",
+       "count": 7
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_homecoming",
+     "title": "回到柜台 · 7",
+     "pos": [
+      12,
+      8
+     ],
+     "deps": [
+      "final_mail_3",
+      "final_light"
+     ],
+     "text": [
+      "完成本章灯塔生活的两笔交货，登记就会留下。老船夫把钟停在晚饭前，起身去厨房帮忙。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:harbor/7_round",
+       "name": "回访记录"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:writable_book",
+     "rewards": [
+      {
+       "xp_levels": 2
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_freight_1_gather",
+     "title": "新炉膛",
+     "pos": [
+      0,
+      10
+     ],
+     "deps": [
+      "final_start"
+     ],
+     "text": [
+      "回程货单。备好 24 个金星石砖，带上羽毛和木桶前往金星。出发地只登记，回主世界交货时才扣。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:venus_stone_bricks",
+       "count": 24
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_freight_1_load",
+     "title": "装船 · 金星",
+     "pos": [
+      3,
+      10
+     ],
+     "deps": [
+      "final_freight_1_gather"
+     ],
+     "text": [
+      "在金星放木桶，主手拿羽毛，副手放 24 个普通金星石砖，蹲下右键木桶。货物留在手里。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:freight/final_freight_1_load",
+       "name": "装船 · 金星"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "icon": "minecraft:feather"
+    },
+    {
+     "key": "final_freight_1_land",
+     "title": "交付 · 金星石砖",
+     "pos": [
+      6,
+      10
+     ],
+     "deps": [
+      "final_freight_1_load"
+     ],
+     "text": [
+      "原登记人回主世界亮塔范围，用相同手势交给木桶。扣 24 个金星石砖，每人只交一次。禾姨把砖砌在旧灶旁。来往的人越来越多，她要再开一口锅。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:freight/final_freight_1_land",
+       "name": "交付 · 金星石砖"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "icon": "ad_astra:venus_stone_bricks",
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 6
+      }
+     ]
+    },
+    {
+     "key": "final_freight_2_gather",
+     "title": "雪线以外",
+     "pos": [
+      0,
+      12
+     ],
+     "deps": [
+      "final_start"
+     ],
+     "text": [
+      "回程货单。备好 24 个霜原石砖，带上羽毛和木桶前往霜原星。出发地只登记，回主世界交货时才扣。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:glacio_stone_bricks",
+       "count": 24
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_freight_2_load",
+     "title": "装船 · 霜原星",
+     "pos": [
+      3,
+      12
+     ],
+     "deps": [
+      "final_freight_2_gather"
+     ],
+     "text": [
+      "在霜原星放木桶，主手拿羽毛，副手放 24 个普通霜原石砖，蹲下右键木桶。货物留在手里。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:freight/final_freight_2_load",
+       "name": "装船 · 霜原星"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "icon": "minecraft:feather"
+    },
+    {
+     "key": "final_freight_2_land",
+     "title": "交付 · 霜原石砖",
+     "pos": [
+      6,
+      12
+     ],
+     "deps": [
+      "final_freight_2_load"
+     ],
+     "text": [
+      "原登记人回主世界亮塔范围，用相同手势交给木桶。扣 24 个霜原石砖，每人只交一次。最远的货到了。老船夫把最后一块砌进门槛，告诉孩子们这就是世界尽头。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:freight/final_freight_2_land",
+       "name": "交付 · 霜原石砖"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "icon": "ad_astra:glacio_stone_bricks",
+     "rewards": [
+      {
+       "item": "everlit:guild_coin",
+       "count": 6
+      }
+     ]
     }
    ]
   },
@@ -16667,6 +17817,212 @@
       {
        "item": "everlit:guild_coin",
        "count": 32
+      }
+     ]
+    },
+    {
+     "key": "challenge_outbound_2",
+     "title": "矿井便当",
+     "pos": [
+      2,
+      9
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "凑齐主菜、甜点和路上的干粮。只检查持有，奖励一次。"
+     ],
+     "tasks": [
+      {
+       "have": "nethersdelight:hoglin_sirloin",
+       "count": 1
+      },
+      {
+       "have": "nethersdelight:magma_gelatin",
+       "count": 1
+      },
+      {
+       "have": "farmersdelight:honey_cookie",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 2
+      }
+     ]
+    },
+    {
+     "key": "challenge_outbound_3",
+     "title": "两支蜂群",
+     "pos": [
+      4,
+      9
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "备齐繁殖、记录和加工三站的设备。只检查持有，奖励一次。"
+     ],
+     "tasks": [
+      {
+       "have": "productivebees:breeding_chamber",
+       "count": 1
+      },
+      {
+       "have": "productivebees:gene_indexer",
+       "count": 1
+      },
+      {
+       "have": "productivebees:powered_centrifuge",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 2
+      }
+     ]
+    },
+    {
+     "key": "challenge_outbound_4",
+     "title": "三班供电",
+     "pos": [
+      6,
+      9
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "备齐风力、高级太阳能和生物能发电机。只检查持有，奖励一次。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanismgenerators:wind_generator",
+       "count": 1
+      },
+      {
+       "have": "mekanismgenerators:advanced_solar_generator",
+       "count": 1
+      },
+      {
+       "have": "mekanismgenerators:bio_generator",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 2
+      }
+     ]
+    },
+    {
+     "key": "challenge_outbound_5",
+     "title": "两界宴席",
+     "pos": [
+      8,
+      9
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "三道整菜同时带到场，别先摆桌。只检查持有，奖励一次。"
+     ],
+     "tasks": [
+      {
+       "have": "nethersdelight:stuffed_hoglin",
+       "count": 1
+      },
+      {
+       "have": "endersdelight:chorus_pie",
+       "count": 1
+      },
+      {
+       "have": "farmersdelight:honey_glazed_ham_block",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 2
+      }
+     ]
+    },
+    {
+     "key": "challenge_outbound_6",
+     "title": "远征队长",
+     "pos": [
+      10,
+      9
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "带一支钻石手杖、一块耐热金属板和原色潜影盒。只检查持有，奖励一次。"
+     ],
+     "tasks": [
+      {
+       "have": "constructionwand:diamond_wand",
+       "count": 1
+      },
+      {
+       "have": "ad_astra:calorite_plate",
+       "count": 1
+      },
+      {
+       "have": "minecraft:shulker_box",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 2
+      }
+     ]
+    },
+    {
+     "key": "challenge_outbound_7",
+     "title": "双路满载",
+     "pos": [
+      12,
+      9
+     ],
+     "deps": [
+      "final_start"
+     ],
+     "text": [
+      "为两条油路各留十六个四阶火种，足以把两个空储备都加满。只检查持有，奖励一次。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t4",
+       "count": 16
+      },
+      {
+       "have": "everlit:kindling_builder_t4",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 2
       }
      ]
     }
@@ -21662,7 +23018,8 @@
      "text": [
       "让两条一阶产线共用一条运料带。先在背包里备好六条传送带和两个置物台，再铺到码头。",
       "",
-      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。",
+      "末步要实地验收。先留木桶、漏斗和木棍，摆放前看清末步的样品。"
      ],
      "tasks": [
       {
@@ -21710,7 +23067,8 @@
       "ch2_route_a2"
      ],
      "text": [
-      "备一只机械臂和三枚备用精密构件。装好后故意堵一次出料，再看清空后能否续作。"
+      "备一只机械臂和三枚备用精密构件。装好后故意堵一次出料，再看清空后能否续作。",
+      "先让任务记下持有物。木桶旁摆置物台、智能溜槽（水平各两格、上下各一格内），桶顶放向下的漏斗，送入一份精密构件。主手握木棍，蹲下右键木桶验收。货留在桶里。"
      ],
      "tasks": [
       {
@@ -21720,6 +23078,10 @@
       {
        "have": "create:precision_mechanism",
        "count": 3
+      },
+      {
+       "advancement": "everlit:quay/2a",
+       "name": "实地验收 · 夜班装卸"
       }
      ],
      "shape": "hexagon",
@@ -21821,7 +23183,8 @@
      "text": [
       "洋葱、番茄、卷心菜各备一箱。验收后拆箱留种，下一批给厨房。",
       "",
-      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。",
+      "末步要实地验收。先留木桶、漏斗和木棍，摆放前看清末步的样品。"
      ],
      "tasks": [
       {
@@ -21877,7 +23240,8 @@
       "ch2_route_c2"
      ],
      "text": [
-      "三道大餐都要整盘，先验收再摆桌。这条线和熔岩渡线可以一起走，全程不用科技机器。"
+      "三道大餐都要整盘，先验收再摆桌。这条线和熔岩渡线可以一起走，全程不用科技机器。",
+      "先让任务记下持有物。木桶旁摆洋葱箱、番茄箱（水平各两格、上下各一格内），桶顶放向下的漏斗，送入一份卷心菜卷。主手握木棍，蹲下右键木桶验收。货留在桶里。"
      ],
      "tasks": [
       {
@@ -21891,6 +23255,10 @@
       {
        "have": "farmersdelight:honey_glazed_ham_block",
        "count": 1
+      },
+      {
+       "advancement": "everlit:quay/2c",
+       "name": "实地验收 · 开船宴"
       }
      ],
      "shape": "hexagon",
@@ -21982,7 +23350,8 @@
      "text": [
       "备齐充能器、压印器和能源接收器。把仓库电源与生产线分开，停机时也能取料。",
       "",
-      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。",
+      "末步要实地验收。先留木桶、漏斗和木棍，摆放前看清末步的样品。"
      ],
      "tasks": [
       {
@@ -22034,7 +23403,8 @@
       "ch3_route_a2"
      ],
      "text": [
-      "为杂项备一个大点的元件。接好合成终端后，用库存补一份灯塔部件试试。"
+      "为杂项备一个大点的元件。接好合成终端后，用库存补一份灯塔部件试试。",
+      "先让任务记下持有物。木桶旁摆压印器、能源接收器（水平各两格、上下各一格内），桶顶放向下的漏斗，送入一份逻辑处理器。主手握木棍，蹲下右键木桶验收。货留在桶里。"
      ],
      "tasks": [
       {
@@ -22044,6 +23414,10 @@
       {
        "have": "ae2:item_storage_cell_4k",
        "count": 1
+      },
+      {
+       "advancement": "everlit:quay/3a",
+       "name": "实地验收 · 柜台出货"
       }
      ],
      "shape": "hexagon",
@@ -22149,7 +23523,8 @@
      "text": [
       "给农田准备一个农艺魔源通道和三只魔源罐，预留一只罐给远行的队伍。",
       "",
-      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。",
+      "末步要实地验收。先留木桶、漏斗和木棍，摆放前看清末步的样品。"
      ],
      "tasks": [
       {
@@ -22201,7 +23576,8 @@
       "ch3_route_c2"
      ],
      "text": [
-      "备好附魔装置、八座基座和护符。先查护符用料，验收前别把它用掉。"
+      "备好附魔装置、八座基座和护符。先查护符用料，验收前别把它用掉。",
+      "先让任务记下持有物。木桶旁摆魔源罐、奥术基座（水平各两格、上下各一格内），桶顶放向下的漏斗，送入一份水之符文。主手握木棍，蹲下右键木桶验收。货留在桶里。"
      ],
      "tasks": [
       {
@@ -22215,6 +23591,10 @@
       {
        "have": "ars_nouveau:whirlisprig_charm",
        "count": 1
+      },
+      {
+       "advancement": "everlit:quay/3c",
+       "name": "实地验收 · 林间装配台"
       }
      ],
      "shape": "hexagon",
@@ -22306,7 +23686,8 @@
      "text": [
       "准备分拣机和十六段管道，给不同矿物留下独立出口。",
       "",
-      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。",
+      "末步要实地验收。先留木桶、漏斗和木棍，摆放前看清末步的样品。"
      ],
      "tasks": [
       {
@@ -22358,7 +23739,8 @@
       "ch4_route_a2"
      ],
      "text": [
-      "备齐供氧、净化与储能设备。验收后试送一批矿，留意气体输出。"
+      "备齐供氧、净化与储能设备。验收后试送一批矿，留意气体输出。",
+      "先让任务记下持有物。木桶旁摆富集仓、粉碎机（水平各两格、上下各一格内），桶顶放向下的漏斗，送入一份铁锭。主手握木棍，蹲下右键木桶验收。货留在桶里。"
      ],
      "tasks": [
       {
@@ -22372,6 +23754,10 @@
       {
        "have": "mekanism:advanced_energy_cube",
        "count": 1
+      },
+      {
+       "advancement": "everlit:quay/4a",
+       "name": "实地验收 · 供氧与缓冲"
       }
      ],
      "shape": "hexagon",
@@ -22481,7 +23867,8 @@
      "text": [
       "准备播种和收获设备。把种子回流的通道留出来，先试一小块地。",
       "",
-      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。",
+      "末步要实地验收。先留木桶、漏斗和木棍，摆放前看清末步的样品。"
      ],
      "tasks": [
       {
@@ -22533,7 +23920,8 @@
       "ch4_route_c2"
      ],
      "text": [
-      "三种大餐各备两份，先保持完整，验收后分给两个地下驿站。"
+      "三种大餐各备两份，先保持完整，验收后分给两个地下驿站。",
+      "先让任务记下持有物。木桶旁摆稻米捆、番茄箱（水平各两格、上下各一格内），桶顶放向下的漏斗，送入一份面条汤。主手握木棍，蹲下右键木桶验收。货留在桶里。"
      ],
      "tasks": [
       {
@@ -22547,6 +23935,10 @@
       {
        "have": "farmersdelight:sweet_berry_cheesecake",
        "count": 2
+      },
+      {
+       "advancement": "everlit:quay/4c",
+       "name": "实地验收 · 矿工食堂"
       }
      ],
      "shape": "hexagon",
@@ -22638,7 +24030,8 @@
      "text": [
       "给灯塔、行会和日常备料各留一对样板供应器和分子装配室。",
       "",
-      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。",
+      "末步要实地验收。先留木桶、漏斗和木棍，摆放前看清末步的样品。"
      ],
      "tasks": [
       {
@@ -22686,7 +24079,8 @@
       "ch5_route_a2"
      ],
      "text": [
-      "两头的桥环和链接仓一起备齐。通电前给两端各留一份本地物资，避免断电拿不到零件。"
+      "两头的桥环和链接仓一起备齐。通电前给两端各留一份本地物资，避免断电拿不到零件。",
+      "先让任务记下持有物。木桶旁摆样板供应器、分子装配室（水平各两格、上下各一格内），桶顶放向下的漏斗，送入一份逻辑处理器。主手握木棍，蹲下右键木桶验收。货留在桶里。"
      ],
      "tasks": [
       {
@@ -22696,6 +24090,10 @@
       {
        "have": "ae2:quantum_link",
        "count": 2
+      },
+      {
+       "advancement": "everlit:quay/5a",
+       "name": "实地验收 · 跨界桥头"
       }
      ],
      "shape": "hexagon",
@@ -22801,7 +24199,8 @@
      "text": [
       "为下一批精灵贸易准备泰拉凝聚板和四块泰拉钢。已铺好的设备可以临时收回验收。",
       "",
-      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。",
+      "末步要实地验收。先留木桶、漏斗和木棍，摆放前看清末步的样品。"
      ],
      "tasks": [
       {
@@ -22849,7 +24248,8 @@
       "ch5_route_c2"
      ],
      "text": [
-      "把精灵金属、精灵尘和梦境木带回来。到货后给盖亚仪式留一批。"
+      "把精灵金属、精灵尘和梦境木带回来。到货后给盖亚仪式留一批。",
+      "先让任务记下持有物。木桶旁摆精灵门核心、自然水晶（水平各两格、上下各一格内），桶顶放向下的漏斗，送入一份源质钢锭。主手握木棍，蹲下右键木桶验收。货留在桶里。"
      ],
      "tasks": [
       {
@@ -22863,6 +24263,10 @@
       {
        "have": "botania:dreamwood",
        "count": 16
+      },
+      {
+       "advancement": "everlit:quay/5c",
+       "name": "实地验收 · 异界回单"
       }
      ],
      "shape": "hexagon",
@@ -22954,7 +24358,8 @@
      "text": [
       "备好太阳能板与供氧设备。着陆后先检查供电，再离开火箭。",
       "",
-      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。",
+      "末步要实地验收。先留木桶、漏斗和木棍，摆放前看清末步的样品。"
      ],
      "tasks": [
       {
@@ -23006,7 +24411,8 @@
       "ch6_route_a2"
      ],
      "text": [
-      "重力与低温设备到齐，就能把临时基地扩成长期驻地。"
+      "重力与低温设备到齐，就能把临时基地扩成长期驻地。",
+      "先让任务记下持有物。木桶旁摆氧气分配器、氧气传感器（水平各两格、上下各一格内），桶顶放向下的漏斗，送入一份戴斯板。主手握木棍，蹲下右键木桶验收。货留在桶里。"
      ],
      "tasks": [
       {
@@ -23016,6 +24422,10 @@
       {
        "have": "ad_astra:cryo_freezer",
        "count": 1
+      },
+      {
+       "advancement": "everlit:quay/6a",
+       "name": "实地验收 · 长期驻地"
       }
      ],
      "shape": "hexagon",
@@ -23129,7 +24539,8 @@
      "text": [
       "给四颗星球分配独立存储，预留两只致密能源元件作缓冲。",
       "",
-      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。"
+      "完成上一章的收尾任务后开工。先把本行三步都看一遍，等任务记上再放置或使用材料。",
+      "末步要实地验收。先留木桶、漏斗和木棍，摆放前看清末步的样品。"
      ],
      "tasks": [
       {
@@ -23177,7 +24588,8 @@
       "ch6_route_c2"
      ],
      "text": [
-      "三种星际金属和一批奶酪同时到仓。分好类，留给终章持续运行的六条线。"
+      "三种星际金属和一批奶酪同时到仓。分好类，留给终章持续运行的六条线。",
+      "先让任务记下持有物。木桶旁摆ME 驱动器、致密能源元件（水平各两格、上下各一格内），桶顶放向下的漏斗，送入一份紫金板。主手握木棍，蹲下右键木桶验收。货留在桶里。"
      ],
      "tasks": [
       {
@@ -23195,6 +24607,10 @@
       {
        "have": "ad_astra:cheese_block",
        "count": 4
+      },
+      {
+       "advancement": "everlit:quay/6c",
+       "name": "实地验收 · 末班货船"
       }
      ],
      "shape": "hexagon",
@@ -24475,6 +25891,5672 @@
       "outbound_7_2"
      ],
      "optional": true
+    }
+   ]
+  },
+  {
+   "key": "shift2",
+   "file": "shift2",
+   "title": "复航 · 2 阶交班",
+   "group": "works",
+   "icon": "everlit:kindling_artisan_t2",
+   "subtitle": [
+    "六行从左到右，样品、试产、库存。只看持有，交差前核对。"
+   ],
+   "quests": [
+    {
+     "key": "shift2_artisan_sample",
+     "title": "装配旁路",
+     "pos": [
+      -3,
+      -5
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "给装配线留一个回转箱，把半成品送回起点。分开收成品和意外产物。"
+     ],
+     "tasks": [
+      {
+       "have": "create:precision_mechanism",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift2_artisan_trial",
+     "title": "工匠 · 试产",
+     "pos": [
+      0,
+      -5
+     ],
+     "deps": [
+      "shift2_artisan_sample"
+     ],
+     "text": [
+      "拿到 4 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t2",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift2_artisan_stock",
+     "title": "工匠 · 交班库存",
+     "pos": [
+      3,
+      -5
+     ],
+     "deps": [
+      "shift2_artisan_trial"
+     ],
+     "text": [
+      "这一家交差需要 32 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t2",
+       "count": 32
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift2_nexus_sample",
+     "title": "管子先行",
+     "pos": [
+      -3,
+      -3
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "真空管和电路分两箱，开组装机前先从管子箱补一次库存。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:vacuum_tube",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift2_nexus_trial",
+     "title": "枢机 · 试产",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "shift2_nexus_sample"
+     ],
+     "text": [
+      "拿到 4 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t2",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift2_nexus_stock",
+     "title": "枢机 · 交班库存",
+     "pos": [
+      3,
+      -3
+     ],
+     "deps": [
+      "shift2_nexus_trial"
+     ],
+     "text": [
+      "这一家交差需要 32 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t2",
+       "count": 32
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift2_arcane_sample",
+     "title": "祭坛的两份火",
+     "pos": [
+      -3,
+      -1
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "不搭机器时多留一枚火之符文给替代路线。先看两种配方的产量。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:rune_fire",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift2_arcane_trial",
+     "title": "秘法 · 试产",
+     "pos": [
+      0,
+      -1
+     ],
+     "deps": [
+      "shift2_arcane_sample"
+     ],
+     "text": [
+      "拿到 4 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t2",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift2_arcane_stock",
+     "title": "秘法 · 交班库存",
+     "pos": [
+      3,
+      -1
+     ],
+     "deps": [
+      "shift2_arcane_trial"
+     ],
+     "text": [
+      "这一家交差需要 32 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t2",
+       "count": 32
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift2_expedition_sample",
+     "title": "火山口的黏液",
+     "pos": [
+      -3,
+      1
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "把岩浆膏和烈焰粉分箱。回程先补防火物资，再把余货送去做火种。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:magma_cream",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift2_expedition_trial",
+     "title": "远征 · 试产",
+     "pos": [
+      0,
+      1
+     ],
+     "deps": [
+      "shift2_expedition_sample"
+     ],
+     "text": [
+      "拿到 4 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t2",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift2_expedition_stock",
+     "title": "远征 · 交班库存",
+     "pos": [
+      3,
+      1
+     ],
+     "deps": [
+      "shift2_expedition_trial"
+     ],
+     "text": [
+      "这一家交差需要 32 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t2",
+       "count": 32
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift2_harvest_sample",
+     "title": "两张灶台",
+     "pos": [
+      -3,
+      3
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "炖菜出锅后留一个空位接碗。没开机械工坊时，沿草秆路线试做一轮。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:ratatouille",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift2_harvest_trial",
+     "title": "丰饶 · 试产",
+     "pos": [
+      0,
+      3
+     ],
+     "deps": [
+      "shift2_harvest_sample"
+     ],
+     "text": [
+      "拿到 4 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t2",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift2_harvest_stock",
+     "title": "丰饶 · 交班库存",
+     "pos": [
+      3,
+      3
+     ],
+     "deps": [
+      "shift2_harvest_trial"
+     ],
+     "text": [
+      "这一家交差需要 32 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t2",
+       "count": 32
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift2_builder_sample",
+     "title": "共用的模具",
+     "pos": [
+      -3,
+      5
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "把构件分给营造和厨房。先填少量厨房订单，再把余货留给自己的线。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:builder_panel_t2",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift2_builder_trial",
+     "title": "营造 · 试产",
+     "pos": [
+      0,
+      5
+     ],
+     "deps": [
+      "shift2_builder_sample"
+     ],
+     "text": [
+      "拿到 4 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t2",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift2_builder_stock",
+     "title": "营造 · 交班库存",
+     "pos": [
+      3,
+      5
+     ],
+     "deps": [
+      "shift2_builder_trial"
+     ],
+     "text": [
+      "这一家交差需要 32 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t2",
+       "count": 32
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "shift3",
+   "file": "shift3",
+   "title": "云上 · 3 阶交班",
+   "group": "works",
+   "icon": "everlit:kindling_artisan_t3",
+   "subtitle": [
+    "六行从左到右，样品、试产、库存。只看持有，交差前核对。"
+   ],
+   "quests": [
+    {
+     "key": "shift3_artisan_sample",
+     "title": "转子的备份",
+     "pos": [
+      -3,
+      -5
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "把转子与扇叶分开存放，检查压力室的出料过滤器能否留下半成品。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:turbine_rotor",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift3_artisan_trial",
+     "title": "工匠 · 试产",
+     "pos": [
+      0,
+      -5
+     ],
+     "deps": [
+      "shift3_artisan_sample"
+     ],
+     "text": [
+      "拿到 4 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t3",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift3_artisan_stock",
+     "title": "工匠 · 交班库存",
+     "pos": [
+      3,
+      -5
+     ],
+     "deps": [
+      "shift3_artisan_trial"
+     ],
+     "text": [
+      "这一家交差需要 64 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t3",
+       "count": 64
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift3_nexus_sample",
+     "title": "压印分流",
+     "pos": [
+      -3,
+      -3
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "硅和逻辑板各占一路，给成品留独立出口。把压印模板留在机内。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:logic_processor",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift3_nexus_trial",
+     "title": "枢机 · 试产",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "shift3_nexus_sample"
+     ],
+     "text": [
+      "拿到 4 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t3",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift3_nexus_stock",
+     "title": "枢机 · 交班库存",
+     "pos": [
+      3,
+      -3
+     ],
+     "deps": [
+      "shift3_nexus_trial"
+     ],
+     "text": [
+      "这一家交差需要 64 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t3",
+       "count": 64
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift3_arcane_sample",
+     "title": "石板别过火",
+     "pos": [
+      -3,
+      -1
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "先收下一块强化石板。分出自用与供货的份额，避免全都留在祭坛上。"
+     ],
+     "tasks": [
+      {
+       "have": "bloodmagic:reinforcedslate",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift3_arcane_trial",
+     "title": "秘法 · 试产",
+     "pos": [
+      0,
+      -1
+     ],
+     "deps": [
+      "shift3_arcane_sample"
+     ],
+     "text": [
+      "拿到 4 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t3",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift3_arcane_stock",
+     "title": "秘法 · 交班库存",
+     "pos": [
+      3,
+      -1
+     ],
+     "deps": [
+      "shift3_arcane_trial"
+     ],
+     "text": [
+      "这一家交差需要 64 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t3",
+       "count": 64
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift3_expedition_sample",
+     "title": "云上的标本",
+     "pos": [
+      -3,
+      1
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "花瓣和弹力球装进同一只返程箱。铁树锭留在另一侧等船。"
+     ],
+     "tasks": [
+      {
+       "have": "aether:aechor_petal",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift3_expedition_trial",
+     "title": "远征 · 试产",
+     "pos": [
+      0,
+      1
+     ],
+     "deps": [
+      "shift3_expedition_sample"
+     ],
+     "text": [
+      "拿到 4 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t3",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift3_expedition_stock",
+     "title": "远征 · 交班库存",
+     "pos": [
+      3,
+      1
+     ],
+     "deps": [
+      "shift3_expedition_trial"
+     ],
+     "text": [
+      "这一家交差需要 64 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t3",
+       "count": 64
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift3_harvest_sample",
+     "title": "蜂场的副产物",
+     "pos": [
+      -3,
+      3
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "查看蜂蜡线的蜂蜜出口，给酿造留一批原料。空瓶单独回收。"
+     ],
+     "tasks": [
+      {
+       "have": "vinery:mead",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift3_harvest_trial",
+     "title": "丰饶 · 试产",
+     "pos": [
+      0,
+      3
+     ],
+     "deps": [
+      "shift3_harvest_sample"
+     ],
+     "text": [
+      "拿到 4 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t3",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift3_harvest_stock",
+     "title": "丰饶 · 交班库存",
+     "pos": [
+      3,
+      3
+     ],
+     "deps": [
+      "shift3_harvest_trial"
+     ],
+     "text": [
+      "这一家交差需要 64 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t3",
+       "count": 64
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift3_builder_sample",
+     "title": "透光样板",
+     "pos": [
+      -3,
+      5
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "在驿站做一段速沙玻璃样窗，留出装卸面。先记持有再摆放。"
+     ],
+     "tasks": [
+      {
+       "have": "aether:quicksoil_glass",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift3_builder_trial",
+     "title": "营造 · 试产",
+     "pos": [
+      0,
+      5
+     ],
+     "deps": [
+      "shift3_builder_sample"
+     ],
+     "text": [
+      "拿到 4 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t3",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift3_builder_stock",
+     "title": "营造 · 交班库存",
+     "pos": [
+      3,
+      5
+     ],
+     "deps": [
+      "shift3_builder_trial"
+     ],
+     "text": [
+      "这一家交差需要 64 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t3",
+       "count": 64
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "shift4",
+   "file": "shift4",
+   "title": "地底 · 4 阶交班",
+   "group": "works",
+   "icon": "everlit:kindling_artisan_t4",
+   "subtitle": [
+    "六行从左到右，样品、试产、库存。只看持有，交差前核对。"
+   ],
+   "quests": [
+    {
+     "key": "shift4_artisan_sample",
+     "title": "胶乳的尽头",
+     "pos": [
+      -3,
+      -5
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "胶乳、水、干橡胶分三处检查。树干耗尽时先补木，再判断加工机是否缺电。"
+     ],
+     "tasks": [
+      {
+       "have": "industrialforegoing:plastic",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift4_artisan_trial",
+     "title": "工匠 · 试产",
+     "pos": [
+      0,
+      -5
+     ],
+     "deps": [
+      "shift4_artisan_sample"
+     ],
+     "text": [
+      "拿到 4 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t4",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift4_artisan_stock",
+     "title": "工匠 · 交班库存",
+     "pos": [
+      3,
+      -5
+     ],
+     "deps": [
+      "shift4_artisan_trial"
+     ],
+     "text": [
+      "这一家交差需要 128 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t4",
+       "count": 128
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift4_nexus_sample",
+     "title": "灌注的顺序",
+     "pos": [
+      -3,
+      -3
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "把不同灌注料分机处理，留一份高级控制电路给机器扩建。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:advanced_control_circuit",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift4_nexus_trial",
+     "title": "枢机 · 试产",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "shift4_nexus_sample"
+     ],
+     "text": [
+      "拿到 4 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t4",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift4_nexus_stock",
+     "title": "枢机 · 交班库存",
+     "pos": [
+      3,
+      -3
+     ],
+     "deps": [
+      "shift4_nexus_trial"
+     ],
+     "text": [
+      "这一家交差需要 128 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t4",
+       "count": 128
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift4_arcane_sample",
+     "title": "灌输间隔",
+     "pos": [
+      -3,
+      -1
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "让祭坛先跑完一枚石板，观察血量回升速度。把出料条件设为目标成品。"
+     ],
+     "tasks": [
+      {
+       "have": "bloodmagic:infusedslate",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift4_arcane_trial",
+     "title": "秘法 · 试产",
+     "pos": [
+      0,
+      -1
+     ],
+     "deps": [
+      "shift4_arcane_sample"
+     ],
+     "text": [
+      "拿到 4 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t4",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift4_arcane_stock",
+     "title": "秘法 · 交班库存",
+     "pos": [
+      3,
+      -1
+     ],
+     "deps": [
+      "shift4_arcane_trial"
+     ],
+     "text": [
+      "这一家交差需要 128 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t4",
+       "count": 128
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift4_expedition_sample",
+     "title": "两条地下线",
+     "pos": [
+      -3,
+      1
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "两座传送门各放一个回收箱，把幽匿骨和彼界以外的猎物分开记账。"
+     ],
+     "tasks": [
+      {
+       "have": "deeperdarker:sculk_bone",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift4_expedition_trial",
+     "title": "远征 · 试产",
+     "pos": [
+      0,
+      1
+     ],
+     "deps": [
+      "shift4_expedition_sample"
+     ],
+     "text": [
+      "拿到 4 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t4",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift4_expedition_stock",
+     "title": "远征 · 交班库存",
+     "pos": [
+      3,
+      1
+     ],
+     "deps": [
+      "shift4_expedition_trial"
+     ],
+     "text": [
+      "这一家交差需要 128 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t4",
+       "count": 128
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift4_harvest_sample",
+     "title": "碗的回程",
+     "pos": [
+      -3,
+      3
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "给四种汤分别留位置。把第一轮空碗送回厨锅，再打开搅拌线的输入。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:pumpkin_soup",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift4_harvest_trial",
+     "title": "丰饶 · 试产",
+     "pos": [
+      0,
+      3
+     ],
+     "deps": [
+      "shift4_harvest_sample"
+     ],
+     "text": [
+      "拿到 4 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t4",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift4_harvest_stock",
+     "title": "丰饶 · 交班库存",
+     "pos": [
+      3,
+      3
+     ],
+     "deps": [
+      "shift4_harvest_trial"
+     ],
+     "text": [
+      "这一家交差需要 128 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t4",
+       "count": 128
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift4_builder_sample",
+     "title": "温室框架",
+     "pos": [
+      -3,
+      5
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "构件入仓后先检查许可证是否回收。把食材放在另一个箱子，防止误投。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:builder_panel_t4",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift4_builder_trial",
+     "title": "营造 · 试产",
+     "pos": [
+      0,
+      5
+     ],
+     "deps": [
+      "shift4_builder_sample"
+     ],
+     "text": [
+      "拿到 4 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t4",
+       "count": 4
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift4_builder_stock",
+     "title": "营造 · 交班库存",
+     "pos": [
+      3,
+      5
+     ],
+     "deps": [
+      "shift4_builder_trial"
+     ],
+     "text": [
+      "这一家交差需要 128 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t4",
+       "count": 128
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "shift5",
+   "file": "shift5",
+   "title": "外岛 · 5 阶交班",
+   "group": "works",
+   "icon": "everlit:kindling_artisan_t5",
+   "subtitle": [
+    "六行从左到右，样品、试产、库存。只看持有，交差前核对。"
+   ],
+   "quests": [
+    {
+     "key": "shift5_artisan_sample",
+     "title": "蚀刻完工",
+     "pos": [
+      -3,
+      -5
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "成品板交给压力室，废板另开出口。第五阶和太空工厂都会用到这条线。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:printed_circuit_board",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift5_artisan_trial",
+     "title": "工匠 · 试产",
+     "pos": [
+      0,
+      -5
+     ],
+     "deps": [
+      "shift5_artisan_sample"
+     ],
+     "text": [
+      "拿到 16 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t5",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift5_artisan_stock",
+     "title": "工匠 · 交班库存",
+     "pos": [
+      3,
+      -5
+     ],
+     "deps": [
+      "shift5_artisan_trial"
+     ],
+     "text": [
+      "这一家交差需要 256 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t5",
+       "count": 256
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift5_nexus_sample",
+     "title": "留给下一台",
+     "pos": [
+      -3,
+      -3
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "先留一份强化合金做设备，把其余合金接进组装线。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:alloy_reinforced",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift5_nexus_trial",
+     "title": "枢机 · 试产",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "shift5_nexus_sample"
+     ],
+     "text": [
+      "拿到 16 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t5",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift5_nexus_stock",
+     "title": "枢机 · 交班库存",
+     "pos": [
+      3,
+      -3
+     ],
+     "deps": [
+      "shift5_nexus_trial"
+     ],
+     "text": [
+      "这一家交差需要 256 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t5",
+       "count": 256
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift5_arcane_sample",
+     "title": "池底余量",
+     "pos": [
+      -3,
+      -1
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "烧完一批泰拉钢后观察魔力池。先让精灵贸易恢复供给，再开下一批。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:terrasteel_ingot",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift5_arcane_trial",
+     "title": "秘法 · 试产",
+     "pos": [
+      0,
+      -1
+     ],
+     "deps": [
+      "shift5_arcane_sample"
+     ],
+     "text": [
+      "拿到 16 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t5",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift5_arcane_stock",
+     "title": "秘法 · 交班库存",
+     "pos": [
+      3,
+      -1
+     ],
+     "deps": [
+      "shift5_arcane_trial"
+     ],
+     "text": [
+      "这一家交差需要 256 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t5",
+       "count": 256
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift5_expedition_sample",
+     "title": "外岛货单",
+     "pos": [
+      -3,
+      1
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "潜影壳单独留仓。把做潜影盒和交付工坊的两份分开，免得返航又缺材料。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:shulker_shell",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift5_expedition_trial",
+     "title": "远征 · 试产",
+     "pos": [
+      0,
+      1
+     ],
+     "deps": [
+      "shift5_expedition_sample"
+     ],
+     "text": [
+      "拿到 16 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t5",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift5_expedition_stock",
+     "title": "远征 · 交班库存",
+     "pos": [
+      3,
+      1
+     ],
+     "deps": [
+      "shift5_expedition_trial"
+     ],
+     "text": [
+      "这一家交差需要 256 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t5",
+       "count": 256
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift5_harvest_sample",
+     "title": "从种子到宴席",
+     "pos": [
+      -3,
+      3
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "留两枚至尊精华给一锅宴席。搅拌盆旁留一只箱子接下级精华，单独送回灌注。"
+     ],
+     "tasks": [
+      {
+       "have": "mysticalagriculture:supremium_essence",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift5_harvest_trial",
+     "title": "丰饶 · 试产",
+     "pos": [
+      0,
+      3
+     ],
+     "deps": [
+      "shift5_harvest_sample"
+     ],
+     "text": [
+      "拿到 16 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t5",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift5_harvest_stock",
+     "title": "丰饶 · 交班库存",
+     "pos": [
+      3,
+      3
+     ],
+     "deps": [
+      "shift5_harvest_trial"
+     ],
+     "text": [
+      "这一家交差需要 256 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t5",
+       "count": 256
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift5_builder_sample",
+     "title": "外岛工棚",
+     "pos": [
+      -3,
+      5
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "先在折跃门附近留一间有顶的卸货棚，紫珀和末地石砖分两垛。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:purpur_block",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift5_builder_trial",
+     "title": "营造 · 试产",
+     "pos": [
+      0,
+      5
+     ],
+     "deps": [
+      "shift5_builder_sample"
+     ],
+     "text": [
+      "拿到 16 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t5",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift5_builder_stock",
+     "title": "营造 · 交班库存",
+     "pos": [
+      3,
+      5
+     ],
+     "deps": [
+      "shift5_builder_trial"
+     ],
+     "text": [
+      "这一家交差需要 256 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t5",
+       "count": 256
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "shift6",
+   "file": "shift6",
+   "title": "群星 · 6 阶交班",
+   "group": "works",
+   "icon": "everlit:kindling_artisan_t6",
+   "subtitle": [
+    "六行从左到右，样品、试产、库存。只看持有，交差前核对。"
+   ],
+   "quests": [
+    {
+     "key": "shift6_artisan_sample",
+     "title": "月球的双份货",
+     "pos": [
+      -3,
+      -5
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "每次给压力室分两块戴斯板，另留一份给祭坛工坊。检查废板出口。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:desh_plate",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift6_artisan_trial",
+     "title": "工匠 · 试产",
+     "pos": [
+      0,
+      -5
+     ],
+     "deps": [
+      "shift6_artisan_sample"
+     ],
+     "text": [
+      "拿到 16 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t6",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift6_artisan_stock",
+     "title": "工匠 · 交班库存",
+     "pos": [
+      3,
+      -5
+     ],
+     "deps": [
+      "shift6_artisan_trial"
+     ],
+     "text": [
+      "这一家交差需要 512 个。留给塔的部分另外备，这里不扣料。还要给两家供货。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t6",
+       "count": 512
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift6_nexus_sample",
+     "title": "先冷却再轧制",
+     "pos": [
+      -3,
+      -3
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "查看真空冷冻机的进出口，别把热锭和冷锭并进一条线。板材先留给线圈。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:hssg_plate",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift6_nexus_trial",
+     "title": "枢机 · 试产",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "shift6_nexus_sample"
+     ],
+     "text": [
+      "拿到 16 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t6",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift6_nexus_stock",
+     "title": "枢机 · 交班库存",
+     "pos": [
+      3,
+      -3
+     ],
+     "deps": [
+      "shift6_nexus_trial"
+     ],
+     "text": [
+      "这一家交差需要 512 个。留给塔的部分另外备，这里不扣料。还要给两家供货。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t6",
+       "count": 512
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift6_arcane_sample",
+     "title": "两档祭坛",
+     "pos": [
+      -3,
+      -1
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "五级祭坛先做以太石板。火种胚可以分给四级祭坛处理，别让石板与胚争用一个入口。"
+     ],
+     "tasks": [
+      {
+       "have": "bloodmagic:etherealslate",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift6_arcane_trial",
+     "title": "秘法 · 试产",
+     "pos": [
+      0,
+      -1
+     ],
+     "deps": [
+      "shift6_arcane_sample"
+     ],
+     "text": [
+      "拿到 16 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t6",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift6_arcane_stock",
+     "title": "秘法 · 交班库存",
+     "pos": [
+      3,
+      -1
+     ],
+     "deps": [
+      "shift6_arcane_trial"
+     ],
+     "text": [
+      "这一家交差需要 512 个。留给塔的部分另外备，这里不扣料。还要给两家供货。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t6",
+       "count": 512
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift6_expedition_sample",
+     "title": "热区返程",
+     "pos": [
+      -3,
+      1
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "耐热金属要供给厨房。先把回程和维修需要的部分分出来，再交付余量。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:calorite_ingot",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift6_expedition_trial",
+     "title": "远征 · 试产",
+     "pos": [
+      0,
+      1
+     ],
+     "deps": [
+      "shift6_expedition_sample"
+     ],
+     "text": [
+      "拿到 16 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t6",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift6_expedition_stock",
+     "title": "远征 · 交班库存",
+     "pos": [
+      3,
+      1
+     ],
+     "deps": [
+      "shift6_expedition_trial"
+     ],
+     "text": [
+      "这一家交差需要 512 个。留给塔的部分另外备，这里不扣料。还要给两家供货。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t6",
+       "count": 512
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift6_harvest_sample",
+     "title": "火星冷藏箱",
+     "pos": [
+      -3,
+      3
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "把两种火星菇与奶酪分格入仓，觉醒精华一次发两枚。不要让副产物挤掉菌菇的位置。"
+     ],
+     "tasks": [
+      {
+       "have": "mysticalagriculture:awakened_supremium_essence",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift6_harvest_trial",
+     "title": "丰饶 · 试产",
+     "pos": [
+      0,
+      3
+     ],
+     "deps": [
+      "shift6_harvest_sample"
+     ],
+     "text": [
+      "拿到 16 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t6",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift6_harvest_stock",
+     "title": "丰饶 · 交班库存",
+     "pos": [
+      3,
+      3
+     ],
+     "deps": [
+      "shift6_harvest_trial"
+     ],
+     "text": [
+      "这一家交差需要 512 个。留给塔的部分另外备，这里不扣料。还要给两家供货。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t6",
+       "count": 512
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift6_builder_sample",
+     "title": "三地收料",
+     "pos": [
+      -3,
+      5
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "月球、火星和金星的砖分三处验收。把许可证放回独立槽位再做下一批。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:builder_panel_t6",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift6_builder_trial",
+     "title": "营造 · 试产",
+     "pos": [
+      0,
+      5
+     ],
+     "deps": [
+      "shift6_builder_sample"
+     ],
+     "text": [
+      "拿到 16 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t6",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift6_builder_stock",
+     "title": "营造 · 交班库存",
+     "pos": [
+      3,
+      5
+     ],
+     "deps": [
+      "shift6_builder_trial"
+     ],
+     "text": [
+      "这一家交差需要 512 个。留给塔的部分另外备，这里不扣料。还要给两家供货。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t6",
+       "count": 512
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "shift7",
+   "file": "shift7",
+   "title": "长明 · 7 阶交班",
+   "group": "works",
+   "icon": "everlit:kindling_artisan_t7",
+   "subtitle": [
+    "六行从左到右，样品、试产、库存。只看持有，交差前核对。"
+   ],
+   "quests": [
+    {
+     "key": "shift7_artisan_sample",
+     "title": "压力室收尾",
+     "pos": [
+      -3,
+      -5
+     ],
+     "deps": [
+      "final_start"
+     ],
+     "text": [
+      "把紫金板按两块一组打包。六阶电弧和符文火种各留一份在进料口。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:ostrum_plate",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift7_artisan_trial",
+     "title": "工匠 · 试产",
+     "pos": [
+      0,
+      -5
+     ],
+     "deps": [
+      "shift7_artisan_sample"
+     ],
+     "text": [
+      "拿到 16 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t7",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift7_artisan_stock",
+     "title": "工匠 · 交班库存",
+     "pos": [
+      3,
+      -5
+     ],
+     "deps": [
+      "shift7_artisan_trial"
+     ],
+     "text": [
+      "这一家交差需要 1024 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t7",
+       "count": 1024
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift7_nexus_sample",
+     "title": "力场的代价",
+     "pos": [
+      -3,
+      -3
+     ],
+     "deps": [
+      "final_start"
+     ],
+     "text": [
+      "每批留一个 IV 力场发生器，先测一批能否稳定供电，连续生产时留意电压。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:iv_field_generator",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift7_nexus_trial",
+     "title": "枢机 · 试产",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "shift7_nexus_sample"
+     ],
+     "text": [
+      "拿到 16 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t7",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift7_nexus_stock",
+     "title": "枢机 · 交班库存",
+     "pos": [
+      3,
+      -3
+     ],
+     "deps": [
+      "shift7_nexus_trial"
+     ],
+     "text": [
+      "这一家交差需要 1024 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t7",
+       "count": 1024
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift7_arcane_sample",
+     "title": "最后的血量",
+     "pos": [
+      -3,
+      -1
+     ],
+     "deps": [
+      "final_start"
+     ],
+     "text": [
+      "每个胚耗 12000 LP。仅交差的 1024 个就需 12288000 LP。先让祭坛跑完十六个再扩建。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:gaia_ingot",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift7_arcane_trial",
+     "title": "秘法 · 试产",
+     "pos": [
+      0,
+      -1
+     ],
+     "deps": [
+      "shift7_arcane_sample"
+     ],
+     "text": [
+      "拿到 16 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t7",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift7_arcane_stock",
+     "title": "秘法 · 交班库存",
+     "pos": [
+      3,
+      -1
+     ],
+     "deps": [
+      "shift7_arcane_trial"
+     ],
+     "text": [
+      "这一家交差需要 1024 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t7",
+       "count": 1024
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift7_expedition_sample",
+     "title": "两处用星",
+     "pos": [
+      -3,
+      1
+     ],
+     "deps": [
+      "final_start"
+     ],
+     "text": [
+      "下界之星给每批狩猎火种一颗。另留一颗给长明灯，猎证不要丢。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:nether_star",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift7_expedition_trial",
+     "title": "远征 · 试产",
+     "pos": [
+      0,
+      1
+     ],
+     "deps": [
+      "shift7_expedition_sample"
+     ],
+     "text": [
+      "拿到 16 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t7",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift7_expedition_stock",
+     "title": "远征 · 交班库存",
+     "pos": [
+      3,
+      1
+     ],
+     "deps": [
+      "shift7_expedition_trial"
+     ],
+     "text": [
+      "这一家交差需要 1024 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t7",
+       "count": 1024
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift7_harvest_sample",
+     "title": "奶酪要整块",
+     "pos": [
+      -3,
+      3
+     ],
+     "deps": [
+      "final_start"
+     ],
+     "text": [
+      "把散装奶酪与整块分开。最后一锅要奶酪块，两枚觉醒精华另放。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:cheese_block",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift7_harvest_trial",
+     "title": "丰饶 · 试产",
+     "pos": [
+      0,
+      3
+     ],
+     "deps": [
+      "shift7_harvest_sample"
+     ],
+     "text": [
+      "拿到 16 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t7",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift7_harvest_stock",
+     "title": "丰饶 · 交班库存",
+     "pos": [
+      3,
+      3
+     ],
+     "deps": [
+      "shift7_harvest_trial"
+     ],
+     "text": [
+      "这一家交差需要 1024 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t7",
+       "count": 1024
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift7_builder_sample",
+     "title": "冻土收尾",
+     "pos": [
+      -3,
+      5
+     ],
+     "deps": [
+      "final_start"
+     ],
+     "text": [
+      "先凑齐许可证所需的砖，再给每批终合成留两块霜原石砖。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:glacio_stone_bricks",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift7_builder_trial",
+     "title": "营造 · 试产",
+     "pos": [
+      0,
+      5
+     ],
+     "deps": [
+      "shift7_builder_sample"
+     ],
+     "text": [
+      "拿到 16 个成品。先关掉输入，等机器清空，查看有没有半成品或容器卡在出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t7",
+       "count": 16
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "shift7_builder_stock",
+     "title": "营造 · 交班库存",
+     "pos": [
+      3,
+      5
+     ],
+     "deps": [
+      "shift7_builder_trial"
+     ],
+     "text": [
+      "这一家交差需要 1024 个。留给塔的部分另外备，这里不扣料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t7",
+       "count": 1024
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "portatlas",
+   "file": "portatlas",
+   "title": "图鉴 · 异界航路",
+   "group": "guide",
+   "icon": "minecraft:compass",
+   "subtitle": [
+    "每行一条航路，读游戏进度，不收样品。"
+   ],
+   "quests": [
+    {
+     "key": "port_atlas_0",
+     "title": "门槛上的灰",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "穿过下界门，先标记门框和回程方位。"
+     ],
+     "tasks": [
+      {
+       "advancement": "minecraft:nether/root",
+       "name": "门槛上的灰"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:blaze_powder"
+    },
+    {
+     "key": "port_atlas_1",
+     "title": "熔岩渡口",
+     "pos": [
+      3,
+      0
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "乘炽足兽跨过熔岩，出发前先找能下船的缓坡。"
+     ],
+     "tasks": [
+      {
+       "advancement": "minecraft:nether/ride_strider",
+       "name": "熔岩渡口"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:blaze_powder"
+    },
+    {
+     "key": "port_atlas_2",
+     "title": "暗红色的桥",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "找到下界要塞，标出烈焰人所在的桥和最近的掩体。"
+     ],
+     "tasks": [
+      {
+       "advancement": "minecraft:nether/find_fortress",
+       "name": "暗红色的桥"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:blaze_powder"
+    },
+    {
+     "key": "port_atlas_3",
+     "title": "旧堡的金光",
+     "pos": [
+      9,
+      0
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "抵达堡垒遗迹。先记住出口，打开箱子前检查周围的猪灵。"
+     ],
+     "tasks": [
+      {
+       "advancement": "minecraft:nether/find_bastion",
+       "name": "旧堡的金光"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:blaze_powder"
+    },
+    {
+     "key": "port_atlas_4",
+     "title": "树冠之下",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "制作暮色魔法地图，给第一座迷宫留一个路标。"
+     ],
+     "tasks": [
+      {
+       "advancement": "twilightforest:magic_map",
+       "name": "树冠之下"
+      }
+     ],
+     "optional": true,
+     "icon": "twilightforest:raven_feather"
+    },
+    {
+     "key": "port_atlas_5",
+     "title": "庭院的缺口",
+     "pos": [
+      3,
+      2
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "按暮色进度挑战娜迦，记下庭院外的安全落脚点。"
+     ],
+     "tasks": [
+      {
+       "advancement": "twilightforest:progress_naga",
+       "name": "庭院的缺口"
+      }
+     ],
+     "optional": true,
+     "icon": "twilightforest:raven_feather"
+    },
+    {
+     "key": "port_atlas_6",
+     "title": "塔楼的窗",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "沿暮色进度完成巫妖挑战。上楼前给来路留标记。"
+     ],
+     "tasks": [
+      {
+       "advancement": "twilightforest:progress_lich",
+       "name": "塔楼的窗"
+      }
+     ],
+     "optional": true,
+     "icon": "twilightforest:raven_feather"
+    },
+    {
+     "key": "port_atlas_7",
+     "title": "迷宫的岔路",
+     "pos": [
+      9,
+      2
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "按暮色进度完成迷宫阶段。岔路统一在一侧放火把。"
+     ],
+     "tasks": [
+      {
+       "advancement": "twilightforest:progress_labyrinth",
+       "name": "迷宫的岔路"
+      }
+     ],
+     "optional": true,
+     "icon": "twilightforest:raven_feather"
+    },
+    {
+     "key": "port_atlas_8",
+     "title": "第一块浮岛",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "进入天境，给门边加护栏。回程留一组方块。"
+     ],
+     "tasks": [
+      {
+       "advancement": "aether:enter_aether",
+       "name": "第一块浮岛"
+      }
+     ],
+     "optional": true,
+     "icon": "aether:holystone"
+    },
+    {
+     "key": "port_atlas_9",
+     "title": "云间雏鸟",
+     "pos": [
+      3,
+      4
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "孵出恐鸟。孵化器周围先围出不会跌落的地方。"
+     ],
+     "tasks": [
+      {
+       "advancement": "aether:incubate_moa",
+       "name": "云间雏鸟"
+      }
+     ],
+     "optional": true,
+     "icon": "aether:holystone"
+    },
+    {
+     "key": "port_atlas_10",
+     "title": "铜色地牢",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "按天境进度完成青铜地牢。把备用工具留在入口。"
+     ],
+     "tasks": [
+      {
+       "advancement": "aether:bronze_dungeon",
+       "name": "铜色地牢"
+      }
+     ],
+     "optional": true,
+     "icon": "aether:holystone"
+    },
+    {
+     "key": "port_atlas_11",
+     "title": "云顶银殿",
+     "pos": [
+      9,
+      4
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "完成白银地牢进度。高处回程先检查落脚点。"
+     ],
+     "tasks": [
+      {
+       "advancement": "aether:silver_dungeon",
+       "name": "云顶银殿"
+      }
+     ],
+     "optional": true,
+     "icon": "aether:holystone"
+    },
+    {
+     "key": "port_atlas_12",
+     "title": "深园来客",
+     "pos": [
+      0,
+      6
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "穿过深园入口，先给回程平台照明。"
+     ],
+     "tasks": [
+      {
+       "advancement": "undergarden:undergarden/enter_undergarden",
+       "name": "深园来客"
+      }
+     ],
+     "optional": true,
+     "icon": "undergarden:cloggrum_ingot"
+    },
+    {
+     "key": "port_atlas_13",
+     "title": "地底市集",
+     "pos": [
+      3,
+      6
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "同石生人完成交易，把下一次交换的物资留在入口。"
+     ],
+     "tasks": [
+      {
+       "advancement": "undergarden:undergarden/stoneborn_trade",
+       "name": "地底市集"
+      }
+     ],
+     "optional": true,
+     "icon": "undergarden:cloggrum_ingot"
+    },
+    {
+     "key": "port_atlas_14",
+     "title": "石廊尽头",
+     "pos": [
+      6,
+      6
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "找到地下墓穴。主通道和侧室用两种标记。"
+     ],
+     "tasks": [
+      {
+       "advancement": "undergarden:undergarden/catacombs",
+       "name": "石廊尽头"
+      }
+     ],
+     "optional": true,
+     "icon": "undergarden:cloggrum_ingot"
+    },
+    {
+     "key": "port_atlas_15",
+     "title": "地下水声",
+     "pos": [
+      9,
+      6
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "完成深园捕鱼进度。到达水边先给岸上留条路。"
+     ],
+     "tasks": [
+      {
+       "advancement": "undergarden:undergarden/catch_gwibling",
+       "name": "地下水声"
+      }
+     ],
+     "optional": true,
+     "icon": "undergarden:cloggrum_ingot"
+    },
+    {
+     "key": "port_atlas_16",
+     "title": "古城灯影",
+     "pos": [
+      0,
+      8
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "找到远古城市，沿外缘规划无声的回路。"
+     ],
+     "tasks": [
+      {
+       "advancement": "deeperdarker:main/find_ancient_city",
+       "name": "古城灯影"
+      }
+     ],
+     "optional": true,
+     "icon": "deeperdarker:sculk_bone"
+    },
+    {
+     "key": "port_atlas_17",
+     "title": "门的另一边",
+     "pos": [
+      3,
+      8
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "进入幽冥。落地先标出传送门，再向远处探查。"
+     ],
+     "tasks": [
+      {
+       "advancement": "deeperdarker:main/enter_otherside",
+       "name": "门的另一边"
+      }
+     ],
+     "optional": true,
+     "icon": "deeperdarker:sculk_bone"
+    },
+    {
+     "key": "port_atlas_18",
+     "title": "回声神殿",
+     "pos": [
+      6,
+      8
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "找到远古神殿，提前约定撤离方向。"
+     ],
+     "tasks": [
+      {
+       "advancement": "deeperdarker:main/find_ancient_temple",
+       "name": "回声神殿"
+      }
+     ],
+     "optional": true,
+     "icon": "deeperdarker:sculk_bone"
+    },
+    {
+     "key": "port_atlas_19",
+     "title": "余音地图",
+     "pos": [
+      9,
+      8
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "完成幽冥的探索进度，把不同地貌的补给点连起来。"
+     ],
+     "tasks": [
+      {
+       "advancement": "deeperdarker:main/explore_otherside",
+       "name": "余音地图"
+      }
+     ],
+     "optional": true,
+     "icon": "deeperdarker:sculk_bone"
+    },
+    {
+     "key": "port_atlas_20",
+     "title": "末路起点",
+     "pos": [
+      0,
+      10
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "进入末地，先在出生台留下通往主岛的标记。"
+     ],
+     "tasks": [
+      {
+       "advancement": "minecraft:end/root",
+       "name": "末路起点"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:ender_pearl"
+    },
+    {
+     "key": "port_atlas_21",
+     "title": "瓶中的云",
+     "pos": [
+      3,
+      10
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "用玻璃瓶收集龙息，取完立刻离开云团。"
+     ],
+     "tasks": [
+      {
+       "advancement": "minecraft:end/dragon_breath",
+       "name": "瓶中的云"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:ender_pearl"
+    },
+    {
+     "key": "port_atlas_22",
+     "title": "折跃门",
+     "pos": [
+      6,
+      10
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "穿过末地折跃门，在两边分别记坐标。"
+     ],
+     "tasks": [
+      {
+       "advancement": "minecraft:end/enter_end_gateway",
+       "name": "折跃门"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:ender_pearl"
+    },
+    {
+     "key": "port_atlas_23",
+     "title": "外岛城",
+     "pos": [
+      9,
+      10
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "找到末地城，给归途留珍珠和方块。"
+     ],
+     "tasks": [
+      {
+       "advancement": "minecraft:end/find_end_city",
+       "name": "外岛城"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:ender_pearl"
+    },
+    {
+     "key": "port_atlas_24",
+     "title": "月面站",
+     "pos": [
+      0,
+      12
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "登月，先安排氧气补给，给发射区留出空地。"
+     ],
+     "tasks": [
+      {
+       "advancement": "ad_astra:moon",
+       "name": "月面站"
+      }
+     ],
+     "optional": true,
+     "icon": "ad_astra:desh_plate"
+    },
+    {
+     "key": "port_atlas_25",
+     "title": "红色航标",
+     "pos": [
+      3,
+      12
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "抵达火星，标记两种蘑菇的采集点。"
+     ],
+     "tasks": [
+      {
+       "advancement": "ad_astra:mars",
+       "name": "红色航标"
+      }
+     ],
+     "optional": true,
+     "icon": "ad_astra:desh_plate"
+    },
+    {
+     "key": "port_atlas_26",
+     "title": "金星记录",
+     "pos": [
+      6,
+      12
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "登陆金星，检查防护与返程补给再离开发射区。"
+     ],
+     "tasks": [
+      {
+       "advancement": "ad_astra:venus",
+       "name": "金星记录"
+      }
+     ],
+     "optional": true,
+     "icon": "ad_astra:desh_plate"
+    },
+    {
+     "key": "port_atlas_27",
+     "title": "向阳的窗",
+     "pos": [
+      9,
+      12
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "抵达水星，给耐热金属的运输留出仓位。"
+     ],
+     "tasks": [
+      {
+       "advancement": "ad_astra:mercury",
+       "name": "向阳的窗"
+      }
+     ],
+     "optional": true,
+     "icon": "ad_astra:desh_plate"
+    }
+   ]
+  },
+  {
+   "key": "dispatch",
+   "file": "dispatch",
+   "title": "行会精通 · 夜班加单",
+   "group": "affairs",
+   "icon": "everlit:guild_coin",
+   "subtitle": [
+    "亮塔范围内，主手拿普通书蹲下右键指定方块。空副手查单，副手交货。"
+   ],
+   "quests": [
+    {
+     "key": "master_artisan_desk",
+     "title": "工匠 · 切石机",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch1_light"
+     ],
+     "text": [
+      "石伯想把碎玻璃从工坊的地板上清走。在亮塔范围，主手拿普通书蹲下右键切石机。副手空着查单，换成指定货物再交。三种订单依次轮换，每三单加一档，最多四档。报酬随档位从一到四枚声望币。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:dispatch/artisan",
+       "name": "交一笔加单"
+      }
+     ],
+     "icon": "minecraft:stonecutter",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_pay",
+     "title": "工匠 · 熟手",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "master_artisan_desk"
+     ],
+     "text": [
+      "提交 8 枚声望币。本行会每笔加单额外付一枚。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:stonecutter",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_pay",
+       "name": "工匠 · 熟手"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_aid",
+     "title": "工匠 · 随身工具",
+     "pos": [
+      4,
+      -0.8
+     ],
+     "deps": [
+      "master_artisan_pay"
+     ],
+     "text": [
+      "提交 16 枚声望币。完成本行会加单获得 60 秒急迫。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:stonecutter",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_aid",
+       "name": "工匠 · 随身工具"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_choice",
+     "title": "工匠 · 换单",
+     "pos": [
+      4,
+      0.8
+     ],
+     "deps": [
+      "master_artisan_pay"
+     ],
+     "text": [
+      "提交 16 枚声望币。主手普通书，副手拿一张纸查单，可无偿切换到下一种货。不会消耗纸或增加完成数。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:stonecutter",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_choice",
+       "name": "工匠 · 换单"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_artisan_lead",
+     "title": "工匠 · 领班",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "master_artisan_aid",
+      "master_artisan_choice"
+     ],
+     "text": [
+      "提交 32 枚声望币。加单增益延至三分钟，第四档另付两枚声望币。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:stonecutter",
+     "rewards": [
+      {
+       "stage": "everlit_master_artisan_lead",
+       "name": "工匠 · 领班"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_desk",
+     "title": "枢机 · 锻造台",
+     "pos": [
+      0,
+      3
+     ],
+     "deps": [
+      "ch1_light"
+     ],
+     "text": [
+      "夜班机房缺三类备件。在亮塔范围，主手拿普通书蹲下右键锻造台。副手空着查单，换成指定货物再交。三种订单依次轮换，每三单加一档，最多四档。报酬随档位从一到四枚声望币。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:dispatch/nexus",
+       "name": "交一笔加单"
+      }
+     ],
+     "icon": "minecraft:smithing_table",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_pay",
+     "title": "枢机 · 熟手",
+     "pos": [
+      2,
+      3
+     ],
+     "deps": [
+      "master_nexus_desk"
+     ],
+     "text": [
+      "提交 8 枚声望币。本行会每笔加单额外付一枚。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:smithing_table",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_pay",
+       "name": "枢机 · 熟手"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_aid",
+     "title": "枢机 · 随身工具",
+     "pos": [
+      4,
+      2.2
+     ],
+     "deps": [
+      "master_nexus_pay"
+     ],
+     "text": [
+      "提交 16 枚声望币。完成本行会加单获得 60 秒速度。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:smithing_table",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_aid",
+       "name": "枢机 · 随身工具"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_choice",
+     "title": "枢机 · 换单",
+     "pos": [
+      4,
+      3.8
+     ],
+     "deps": [
+      "master_nexus_pay"
+     ],
+     "text": [
+      "提交 16 枚声望币。主手普通书，副手拿一张纸查单，可无偿切换到下一种货。不会消耗纸或增加完成数。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:smithing_table",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_choice",
+       "name": "枢机 · 换单"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_nexus_lead",
+     "title": "枢机 · 领班",
+     "pos": [
+      6,
+      3
+     ],
+     "deps": [
+      "master_nexus_aid",
+      "master_nexus_choice"
+     ],
+     "text": [
+      "提交 32 枚声望币。加单增益延至三分钟，第四档另付两枚声望币。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:smithing_table",
+     "rewards": [
+      {
+       "stage": "everlit_master_nexus_lead",
+       "name": "枢机 · 领班"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_desk",
+     "title": "秘法 · 讲台",
+     "pos": [
+      0,
+      6
+     ],
+     "deps": [
+      "ch1_light"
+     ],
+     "text": [
+      "账簿上还有几行只有在夜里才看得清。在亮塔范围，主手拿普通书蹲下右键讲台。副手空着查单，换成指定货物再交。三种订单依次轮换，每三单加一档，最多四档。报酬随档位从一到四枚声望币。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:dispatch/arcane",
+       "name": "交一笔加单"
+      }
+     ],
+     "icon": "minecraft:lectern",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_pay",
+     "title": "秘法 · 熟手",
+     "pos": [
+      2,
+      6
+     ],
+     "deps": [
+      "master_arcane_desk"
+     ],
+     "text": [
+      "提交 8 枚声望币。本行会每笔加单额外付一枚。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:lectern",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_pay",
+       "name": "秘法 · 熟手"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_aid",
+     "title": "秘法 · 随身工具",
+     "pos": [
+      4,
+      5.2
+     ],
+     "deps": [
+      "master_arcane_pay"
+     ],
+     "text": [
+      "提交 16 枚声望币。完成本行会加单获得 60 秒夜视。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:lectern",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_aid",
+       "name": "秘法 · 随身工具"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_choice",
+     "title": "秘法 · 换单",
+     "pos": [
+      4,
+      6.8
+     ],
+     "deps": [
+      "master_arcane_pay"
+     ],
+     "text": [
+      "提交 16 枚声望币。主手普通书，副手拿一张纸查单，可无偿切换到下一种货。不会消耗纸或增加完成数。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:lectern",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_choice",
+       "name": "秘法 · 换单"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_arcane_lead",
+     "title": "秘法 · 领班",
+     "pos": [
+      6,
+      6
+     ],
+     "deps": [
+      "master_arcane_aid",
+      "master_arcane_choice"
+     ],
+     "text": [
+      "提交 32 枚声望币。加单增益延至三分钟，第四档另付两枚声望币。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:lectern",
+     "rewards": [
+      {
+       "stage": "everlit_master_arcane_lead",
+       "name": "秘法 · 领班"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_desk",
+     "title": "远征 · 制图台",
+     "pos": [
+      0,
+      9
+     ],
+     "deps": [
+      "ch1_light"
+     ],
+     "text": [
+      "小满在补一张被雨浇透的图。在亮塔范围，主手拿普通书蹲下右键制图台。副手空着查单，换成指定货物再交。三种订单依次轮换，每三单加一档，最多四档。报酬随档位从一到四枚声望币。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:dispatch/expedition",
+       "name": "交一笔加单"
+      }
+     ],
+     "icon": "minecraft:cartography_table",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_pay",
+     "title": "远征 · 熟手",
+     "pos": [
+      2,
+      9
+     ],
+     "deps": [
+      "master_expedition_desk"
+     ],
+     "text": [
+      "提交 8 枚声望币。本行会每笔加单额外付一枚。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:cartography_table",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_pay",
+       "name": "远征 · 熟手"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_aid",
+     "title": "远征 · 随身工具",
+     "pos": [
+      4,
+      8.2
+     ],
+     "deps": [
+      "master_expedition_pay"
+     ],
+     "text": [
+      "提交 16 枚声望币。完成本行会加单获得 60 秒缓降。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:cartography_table",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_aid",
+       "name": "远征 · 随身工具"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_choice",
+     "title": "远征 · 换单",
+     "pos": [
+      4,
+      9.8
+     ],
+     "deps": [
+      "master_expedition_pay"
+     ],
+     "text": [
+      "提交 16 枚声望币。主手普通书，副手拿一张纸查单，可无偿切换到下一种货。不会消耗纸或增加完成数。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:cartography_table",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_choice",
+       "name": "远征 · 换单"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_expedition_lead",
+     "title": "远征 · 领班",
+     "pos": [
+      6,
+      9
+     ],
+     "deps": [
+      "master_expedition_aid",
+      "master_expedition_choice"
+     ],
+     "text": [
+      "提交 32 枚声望币。加单增益延至三分钟，第四档另付两枚声望币。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:cartography_table",
+     "rewards": [
+      {
+       "stage": "everlit_master_expedition_lead",
+       "name": "远征 · 领班"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_desk",
+     "title": "丰饶 · 烟熏炉",
+     "pos": [
+      0,
+      12
+     ],
+     "deps": [
+      "ch1_light"
+     ],
+     "text": [
+      "禾姨留着一锅汤等末班船。在亮塔范围，主手拿普通书蹲下右键烟熏炉。副手空着查单，换成指定货物再交。三种订单依次轮换，每三单加一档，最多四档。报酬随档位从一到四枚声望币。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:dispatch/harvest",
+       "name": "交一笔加单"
+      }
+     ],
+     "icon": "minecraft:smoker",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_pay",
+     "title": "丰饶 · 熟手",
+     "pos": [
+      2,
+      12
+     ],
+     "deps": [
+      "master_harvest_desk"
+     ],
+     "text": [
+      "提交 8 枚声望币。本行会每笔加单额外付一枚。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:smoker",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_pay",
+       "name": "丰饶 · 熟手"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_aid",
+     "title": "丰饶 · 随身工具",
+     "pos": [
+      4,
+      11.2
+     ],
+     "deps": [
+      "master_harvest_pay"
+     ],
+     "text": [
+      "提交 16 枚声望币。完成本行会加单获得 60 秒生命恢复。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:smoker",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_aid",
+       "name": "丰饶 · 随身工具"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_choice",
+     "title": "丰饶 · 换单",
+     "pos": [
+      4,
+      12.8
+     ],
+     "deps": [
+      "master_harvest_pay"
+     ],
+     "text": [
+      "提交 16 枚声望币。主手普通书，副手拿一张纸查单，可无偿切换到下一种货。不会消耗纸或增加完成数。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:smoker",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_choice",
+       "name": "丰饶 · 换单"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_harvest_lead",
+     "title": "丰饶 · 领班",
+     "pos": [
+      6,
+      12
+     ],
+     "deps": [
+      "master_harvest_aid",
+      "master_harvest_choice"
+     ],
+     "text": [
+      "提交 32 枚声望币。加单增益延至三分钟，第四档另付两枚声望币。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:smoker",
+     "rewards": [
+      {
+       "stage": "everlit_master_harvest_lead",
+       "name": "丰饶 · 领班"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_desk",
+     "title": "营造 · 工作台",
+     "pos": [
+      0,
+      15
+     ],
+     "deps": [
+      "ch1_light"
+     ],
+     "text": [
+      "码头被水冲掉了三截台阶。在亮塔范围，主手拿普通书蹲下右键工作台。副手空着查单，换成指定货物再交。三种订单依次轮换，每三单加一档，最多四档。报酬随档位从一到四枚声望币。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:dispatch/builder",
+       "name": "交一笔加单"
+      }
+     ],
+     "icon": "minecraft:crafting_table",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_pay",
+     "title": "营造 · 熟手",
+     "pos": [
+      2,
+      15
+     ],
+     "deps": [
+      "master_builder_desk"
+     ],
+     "text": [
+      "提交 8 枚声望币。本行会每笔加单额外付一枚。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 8
+      }
+     ],
+     "icon": "minecraft:crafting_table",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_pay",
+       "name": "营造 · 熟手"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_aid",
+     "title": "营造 · 随身工具",
+     "pos": [
+      4,
+      14.2
+     ],
+     "deps": [
+      "master_builder_pay"
+     ],
+     "text": [
+      "提交 16 枚声望币。完成本行会加单获得 60 秒跳跃提升。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:crafting_table",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_aid",
+       "name": "营造 · 随身工具"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_choice",
+     "title": "营造 · 换单",
+     "pos": [
+      4,
+      15.8
+     ],
+     "deps": [
+      "master_builder_pay"
+     ],
+     "text": [
+      "提交 16 枚声望币。主手普通书，副手拿一张纸查单，可无偿切换到下一种货。不会消耗纸或增加完成数。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 16
+      }
+     ],
+     "icon": "minecraft:crafting_table",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_choice",
+       "name": "营造 · 换单"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "master_builder_lead",
+     "title": "营造 · 领班",
+     "pos": [
+      6,
+      15
+     ],
+     "deps": [
+      "master_builder_aid",
+      "master_builder_choice"
+     ],
+     "text": [
+      "提交 32 枚声望币。加单增益延至三分钟，第四档另付两枚声望币。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin",
+       "count": 32
+      }
+     ],
+     "icon": "minecraft:crafting_table",
+     "rewards": [
+      {
+       "stage": "everlit_master_builder_lead",
+       "name": "营造 · 领班"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "relay",
+   "file": "relay",
+   "title": "长明以后 · 灯油网络",
+   "group": "works",
+   "icon": "everlit:relay_nine",
+   "subtitle": [
+    "通关后的可选工程。七级灯芯保留，改建前先备齐全套材料。"
+   ],
+   "quests": [
+    {
+     "key": "relay_0",
+     "title": "风与潮",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "final_light"
+     ],
+     "text": [
+      "在新生魔艺里准备气、水两种精华。把它们留在印台北面和西面。"
+     ],
+     "tasks": [
+      {
+       "have": "ars_nouveau:air_essence",
+       "count": 1
+      },
+      {
+       "have": "ars_nouveau:water_essence",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "ars_nouveau:air_essence",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_1",
+     "title": "地与焰",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "relay_0"
+     ],
+     "text": [
+      "再找地、火精华。四相印坯只需要四种基础精华各一个。"
+     ],
+     "tasks": [
+      {
+       "have": "ars_nouveau:earth_essence",
+       "count": 1
+      },
+      {
+       "have": "ars_nouveau:fire_essence",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "ars_nouveau:earth_essence",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_2",
+     "title": "精灵的金属",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "relay_1"
+     ],
+     "text": [
+      "把源质钢锭留在印台正中。等四种精华齐备再压印。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:elementium_ingot",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "botania:elementium_ingot",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_3",
+     "title": "四相印坯",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "relay_2"
+     ],
+     "text": [
+      "工作台正中放源质钢锭，上气、左水、右地、下火，四角空着。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:relay_seal",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:relay_seal",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_4",
+     "title": "光落在水里",
+     "pos": [
+      8,
+      0
+     ],
+     "deps": [
+      "relay_3"
+     ],
+     "text": [
+      "把印坯扔进魔力池，耗 24000 魔力。造两级分油器共需三个引光法印。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:relay_matrix",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:relay_matrix",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_5",
+     "title": "分馏前先分仓",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "final_light"
+     ],
+     "text": [
+      "给不同馏分预留独立罐。用配方查询从聚乙烯向前追到本厂可用的原料。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:distillation_tower",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "gtceu:distillation_tower",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_6",
+     "title": "软管与包覆",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "relay_5"
+     ],
+     "text": [
+      "保留一块聚乙烯板作样品。层板要用流体聚乙烯，别把最后一罐全凝成板。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:polyethylene_plate",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "gtceu:polyethylene_plate",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_7",
+     "title": "双层基板",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "relay_6"
+     ],
+     "text": [
+      "每张导光层板用两块环氧树脂板。把树脂线与聚乙烯供液分开。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:epoxy_plate",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "gtceu:epoxy_plate",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_8",
+     "title": "拉晶",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "final_light"
+     ],
+     "text": [
+      "为硅晶圆留一根硅晶棒。切割前给冷却液和成品分别留空间。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:silicon_boule",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "gtceu:silicon_boule",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_9",
+     "title": "光学底片",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "relay_8"
+     ],
+     "text": [
+      "把空白硅晶圆分成两路。一路送封装，一路留给芯片加工。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:silicon_wafer",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "gtceu:silicon_wafer",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_10",
+     "title": "给层板加固",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "relay_9"
+     ],
+     "text": [
+      "从第六章旧线取 HSS-G 板。先查真空冷冻机是否在等热锭。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:hssg_plate",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "gtceu:hssg_plate",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_11",
+     "title": "IV · 导光层板",
+     "pos": [
+      8,
+      3
+     ],
+     "deps": [
+      "relay_7",
+      "relay_10"
+     ],
+     "text": [
+      "IV 组装机放两块环氧树脂板、一片硅晶圆、一块 HSS-G 板和 288 mB 聚乙烯。每刻 7680 EU。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:relay_film",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:relay_film",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_12",
+     "title": "升到 LuV",
+     "pos": [
+      0,
+      6
+     ],
+     "deps": [
+      "final_light"
+     ],
+     "text": [
+      "沿第六章的机器外壳配方升级。先留足组装机和电机需要的旧章工艺核心。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:luv_machine_hull",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "gtceu:luv_machine_hull",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_13",
+     "title": "高压装配位",
+     "pos": [
+      2,
+      6
+     ],
+     "deps": [
+      "relay_12"
+     ],
+     "text": [
+      "准备 LuV 组装机。把焊锡和塑料分开接入，换配方前清空错误流体。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:luv_assembler",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "gtceu:luv_assembler",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_14",
+     "title": "切下芯片",
+     "pos": [
+      4,
+      6
+     ],
+     "deps": [
+      "relay_13"
+     ],
+     "text": [
+      "准备一枚纳米 CPU 芯片。核对配方查询里的图标，整张晶圆不能直接投料。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:nano_cpu_chip",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "gtceu:nano_cpu_chip",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_15",
+     "title": "光脉芯片",
+     "pos": [
+      10,
+      3
+     ],
+     "deps": [
+      "relay_4",
+      "relay_11",
+      "relay_14"
+     ],
+     "text": [
+      "LuV 组装机投入导光层板、引光法印、纳米 CPU 芯片和第六章工艺核心各一，加 144 mB 焊锡合金。每刻 30720 EU。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:relay_chip",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:relay_chip",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_16",
+     "title": "阀体和电机",
+     "pos": [
+      12,
+      3
+     ],
+     "deps": [
+      "relay_15"
+     ],
+     "text": [
+      "先留一套 ZPM 外壳和电机给分油器，别全部装到生产线上。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:zpm_machine_hull",
+       "count": 1
+      },
+      {
+       "have": "gtceu:zpm_electric_motor",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "gtceu:zpm_machine_hull",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_17",
+     "title": "独立供电",
+     "pos": [
+      14,
+      3
+     ],
+     "deps": [
+      "relay_16"
+     ],
+     "text": [
+      "给 ZPM 组装机单独配电，确认上游能同时维持回流和封装。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:zpm_assembler",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "gtceu:zpm_assembler",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_18",
+     "title": "八级分油器",
+     "pos": [
+      16,
+      3
+     ],
+     "deps": [
+      "relay_17"
+     ],
+     "text": [
+      "ZPM 组装机投入光脉芯片、ZPM 电机、ZPM 外壳和七阶窑炉火种各一，加 288 mB 焊锡合金。每刻 122880 EU。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:relay_eight",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:relay_eight",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_19",
+     "title": "海峡灯站",
+     "pos": [
+      18,
+      3
+     ],
+     "deps": [
+      "relay_18"
+     ],
+     "text": [
+      "在已亮的七级塔线圈下加一层二档外壳外圈，灯室与顶盖上移一格。总高十二格。主手七级灯芯，副手八级分油器，蹲下右键核心座。半径 96 格，两件工具保留。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:beacon/lit_l8",
+       "name": "海峡灯站"
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:everlit_lamp",
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "relay_20",
+     "title": "真空管路",
+     "pos": [
+      20,
+      5
+     ],
+     "deps": [
+      "relay_19"
+     ],
+     "text": [
+      "给升级件单留 UV 外壳和电动泵。八级塔点亮后才能继续改建。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:uv_machine_hull",
+       "count": 1
+      },
+      {
+       "have": "gtceu:uv_electric_pump",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "gtceu:uv_machine_hull",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_21",
+     "title": "最后的装配台",
+     "pos": [
+      22,
+      5
+     ],
+     "deps": [
+      "relay_20"
+     ],
+     "text": [
+      "准备 UV 组装机。先确认焊锡有 576 mB，最后再放入八级分油器。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:uv_assembler",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "gtceu:uv_assembler",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_22",
+     "title": "九级分油器",
+     "pos": [
+      24,
+      5
+     ],
+     "deps": [
+      "relay_21"
+     ],
+     "text": [
+      "UV 组装机放八级分油器、两个光脉芯片、UV 电动泵、UV 外壳、七阶灶台火种和 576 mB 焊锡合金，每刻 491520 EU。八级分油器会被用掉。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:relay_nine",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:relay_nine",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_23",
+     "title": "天际灯站",
+     "pos": [
+      26,
+      5
+     ],
+     "deps": [
+      "relay_22"
+     ],
+     "text": [
+      "在八级塔线圈下再加一圈二档外壳，总高十三格。主手七级灯芯、副手九级分油器，蹲下右键核心座。基础半径 112 格。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:beacon/lit_l9",
+       "name": "天际灯站"
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:everlit_lamp",
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "relay_24",
+     "title": "接通远方",
+     "pos": [
+      20,
+      1
+     ],
+     "deps": [
+      "relay_19"
+     ],
+     "text": [
+      "通关后主手拿末影之眼，空副手蹲下右键任意亮塔的核心座，接入个人油路。再次操作断开。可跨维度，未加载的塔不补油。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:ender_eye",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:ender_eye",
+     "hide_until_deps_complete": false
+    },
+    {
+     "key": "relay_25",
+     "title": "两罐灯油",
+     "pos": [
+      22,
+      1
+     ],
+     "deps": [
+      "relay_24"
+     ],
+     "text": [
+      "在八级或九级塔上，主手末影之眼，副手放一至四阶灶台或窑炉火种，蹲下右键存一个。每个折合 1、2、4、8 份，每路限 128 份。本地箱子优先，缺料时每份补 20 分钟。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t1",
+       "count": 1
+      },
+      {
+       "have": "everlit:kindling_builder_t1",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:kindling_harvest_t1",
+     "hide_until_deps_complete": false
+    }
+   ]
+  },
+  {
+   "key": "worksite",
+   "file": "worksite",
+   "title": "营造手册 · 一段新栈桥",
+   "group": "guide",
+   "icon": "constructionwand:stone_wand",
+   "subtitle": [
+    "每行从左向右。先拿到物品再摆放，样品自己保留。"
+   ],
+   "quests": [
+    {
+     "key": "worksite_0",
+     "title": "试验台",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "准备石制手杖和同种方块。在陆地上试铺短桥，先看预览再落块。"
+     ],
+     "tasks": [
+      {
+       "have": "constructionwand:stone_wand",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "worksite_1",
+     "title": "两侧留边",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "worksite_0"
+     ],
+     "text": [
+      "换铁制手杖，把桥面和护栏分两次搭。拆掉临时支架再换方向。"
+     ],
+     "tasks": [
+      {
+       "have": "constructionwand:iron_wand",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "worksite_2",
+     "title": "跨过水面",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "worksite_1"
+     ],
+     "text": [
+      "用钻石手杖分段续桥。到岸时留一级台阶，便于从船上回家。"
+     ],
+     "tasks": [
+      {
+       "have": "constructionwand:diamond_wand",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "worksite_3",
+     "title": "桥底检修",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "从岸边架起脚手架，检查桥墩，再决定哪段能整片铺开。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:scaffolding",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "worksite_4",
+     "title": "没有落脚点",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "worksite_3"
+     ],
+     "text": [
+      "取得天使核心。在按键设置里搜手杖，确认切换和配置键，先到安全空地试用。"
+     ],
+     "tasks": [
+      {
+       "have": "constructionwand:core_angel",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "worksite_5",
+     "title": "公用手杖",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "worksite_4"
+     ],
+     "text": [
+      "把无尽手杖留给夜班，旁边分箱放路面材料。和外岛约定同一条桥面宽度。"
+     ],
+     "tasks": [
+      {
+       "have": "constructionwand:infinity_wand",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "netherkitchen",
+   "file": "netherkitchen",
+   "title": "下界厨房 · 热石与浓汤",
+   "group": "guide",
+   "icon": "nethersdelight:blackstone_stove",
+   "subtitle": [
+    "每行从左向右。先拿到物品再摆放，样品自己保留。"
+   ],
+   "quests": [
+    {
+     "key": "netherkitchen_0",
+     "title": "黑石灶台",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "门边留一座黑石灶和熟食箱，把做饭和烧矿分开。"
+     ],
+     "tasks": [
+      {
+       "have": "nethersdelight:blackstone_stove",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "netherkitchen_1",
+     "title": "赶船的早饭",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "netherkitchen_0"
+     ],
+     "text": [
+      "备一座下界砖烟熏炉。用 EMI 核对能烟熏的食材，再接漏斗。"
+     ],
+     "tasks": [
+      {
+       "have": "nethersdelight:nether_brick_smoker",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "netherkitchen_2",
+     "title": "薄切里脊",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "netherkitchen_1"
+     ],
+     "text": [
+      "把第一份里脊留给送货人。查它的几种做法，选现有炉具能做的那条。"
+     ],
+     "tasks": [
+      {
+       "have": "nethersdelight:hoglin_sirloin",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "netherkitchen_3",
+     "title": "菌圃一角",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "拿到灵魂堆肥。查诡异根的做法，给下一轮试种留下原料。"
+     ],
+     "tasks": [
+      {
+       "have": "nethersdelight:soul_compost",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "netherkitchen_4",
+     "title": "带碗出门",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "netherkitchen_3"
+     ],
+     "text": [
+      "炖一份炽足兽苔藓汤。装车前留一格收回餐具。"
+     ],
+     "tasks": [
+      {
+       "have": "nethersdelight:strider_moss_stew",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "netherkitchen_5",
+     "title": "最后一道甜点",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "netherkitchen_4"
+     ],
+     "text": [
+      "禾姨把熔岩冻摆上柜台。她等的船已经到了，桌旁却只有一件还在滴水的斗篷。"
+     ],
+     "tasks": [
+      {
+       "have": "nethersdelight:magma_gelatin",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "powerhouse",
+   "file": "powerhouse",
+   "title": "动力站 · 码头供电",
+   "group": "guide",
+   "icon": "mekanismgenerators:heat_generator",
+   "subtitle": [
+    "每行从左向右。先拿到物品再摆放，样品自己保留。"
+   ],
+   "quests": [
+    {
+     "key": "powerhouse_0",
+     "title": "先救一个站台",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "热力发电机先接一台兼容的机器。分批加负载，观察能量缓存。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanismgenerators:heat_generator",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "powerhouse_1",
+     "title": "塔顶的风",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "powerhouse_0"
+     ],
+     "text": [
+      "备风力发电机，比较两处高度的发电显示，试验后再布长线。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanismgenerators:wind_generator",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "powerhouse_2",
+     "title": "白天装车",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "powerhouse_1"
+     ],
+     "text": [
+      "给太阳能发电机留一片露天场地，比较白天和夜里的读数。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanismgenerators:solar_generator",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "powerhouse_3",
+     "title": "菜圃的边角料",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "生物能发电机单设一条燃料支路，别把口粮也送进粉碎机。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanismgenerators:bio_generator",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "powerhouse_4",
+     "title": "两条管道",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "powerhouse_3"
+     ],
+     "text": [
+      "备燃气发电机。用 EMI 查燃料，等供料稳定再接设备。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanismgenerators:gas_burning_generator",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "powerhouse_5",
+     "title": "夜渡之前",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "powerhouse_4"
+     ],
+     "text": [
+      "备高级太阳能发电机。黄昏记下储能量，清晨再查一次，给夜班留够余量。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanismgenerators:advanced_solar_generator",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "endkitchen",
+   "file": "endkitchen",
+   "title": "外岛厨房 · 一桌紫颂果",
+   "group": "guide",
+   "icon": "endersdelight:endstone_stove",
+   "subtitle": [
+    "每行从左向右。先拿到物品再摆放，样品自己保留。"
+   ],
+   "quests": [
+    {
+     "key": "endkitchen_0",
+     "title": "落脚先开灶",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "备末地石炉灶，把它和返程物资留在有围栏的平台上。"
+     ],
+     "tasks": [
+      {
+       "have": "endersdelight:endstone_stove",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "endkitchen_1",
+     "title": "一箱果子",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "endkitchen_0"
+     ],
+     "text": [
+      "给厨房装一箱紫颂果，工业用的爆裂紫颂果另走一条线。"
+     ],
+     "tasks": [
+      {
+       "have": "endersdelight:chorus_crate",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "endkitchen_2",
+     "title": "给引航员的饮料",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "endkitchen_1"
+     ],
+     "text": [
+      "留一瓶紫颂果汁。引航员只喝了一口就收起地图，她记得每座岛的位置。"
+     ],
+     "tasks": [
+      {
+       "have": "endersdelight:chorus_juice",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "endkitchen_3",
+     "title": "一碗热的",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "备紫颂煲。出港前数一数碗和食材，给回程的货物留地方。"
+     ],
+     "tasks": [
+      {
+       "have": "endersdelight:chorus_stew",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "endkitchen_4",
+     "title": "整只带回来",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "endkitchen_3"
+     ],
+     "text": [
+      "先拿完整的紫颂果派。留一份给长途航行的人，下一步才切。"
+     ],
+     "tasks": [
+      {
+       "have": "endersdelight:chorus_pie",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "endkitchen_5",
+     "title": "最后一片",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "endkitchen_4"
+     ],
+     "text": [
+      "拿一块派切片。多出的那一份送回下界厨房，湿斗篷的主人终于回来了。"
+     ],
+     "tasks": [
+      {
+       "have": "endersdelight:chorus_pie_slice",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "apiary",
+   "file": "apiary",
+   "title": "蜂场 · 留种与选育",
+   "group": "guide",
+   "icon": "productivebees:bee_cage",
+   "subtitle": [
+    "每行从左向右。先拿到物品再摆放，样品自己保留。"
+   ],
+   "quests": [
+    {
+     "key": "apiary_0",
+     "title": "留下亲本",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "先备空蜂笼。按蜂种分箱，留一对亲本，别把最后一只送进别的工序。"
+     ],
+     "tasks": [
+      {
+       "have": "productivebees:bee_cage",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "apiary_1",
+     "title": "分开蜂箱",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "apiary_0"
+     ],
+     "text": [
+      "准备高级橡木蜂箱。先核对授粉条件和活动时间，再定花圃位置。"
+     ],
+     "tasks": [
+      {
+       "have": "productivebees:advanced_oak_beehive",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "apiary_2",
+     "title": "育种记录",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "apiary_1"
+     ],
+     "text": [
+      "准备繁殖室。用 EMI 查目标蜂种的亲本和食物，记录第一窝的结果。"
+     ],
+     "tasks": [
+      {
+       "have": "productivebees:breeding_chamber",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "apiary_3",
+     "title": "第一份蜂巢",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "备离心机，查看目标蜂巢的配方。分开收蜂蜡和主产物，防止一边塞满。"
+     ],
+     "tasks": [
+      {
+       "have": "productivebees:centrifuge",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "apiary_4",
+     "title": "保留对照",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "apiary_3"
+     ],
+     "text": [
+      "备针刺基因采样升级。保留原蜂群作对照，把样本按性状分开。"
+     ],
+     "tasks": [
+      {
+       "have": "productivebees:upgrade_bee_sampler",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "apiary_5",
+     "title": "一格一份档案",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "apiary_4"
+     ],
+     "text": [
+      "准备基因索引器。每次只改一种性状，再比较同样时间内的产量。"
+     ],
+     "tasks": [
+      {
+       "have": "productivebees:gene_indexer",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "freight",
+   "file": "freight",
+   "title": "大宗仓储 · 外岛中转仓",
+   "group": "guide",
+   "icon": "megacells:accumulation_processor_press",
+   "subtitle": [
+    "每行从左向右。先拿到物品再摆放，样品自己保留。"
+   ],
+   "quests": [
+    {
+     "key": "freight_0",
+     "title": "先留一枚压印板",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "先备压印板，查本包的 EMI 配方，给处理器和外岛物资分两组样板。"
+     ],
+     "tasks": [
+      {
+       "have": "megacells:accumulation_processor_press",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "freight_1",
+     "title": "压一枚样片",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "freight_0"
+     ],
+     "text": [
+      "带一枚印好的处理器样片，记录压印器每次生产所需的材料，给仓库留一份。"
+     ],
+     "tasks": [
+      {
+       "have": "megacells:printed_accumulation_processor",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "freight_2",
+     "title": "把样片装起来",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "freight_1"
+     ],
+     "text": [
+      "拿到第一枚成品处理器。先做小单，确认能回到原网络，再放大批量。"
+     ],
+     "tasks": [
+      {
+       "have": "megacells:accumulation_processor",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "freight_3",
+     "title": "一兆的起点",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "先取出 1M 元件。给自动合成和物品存储各留一批，防止两边抢料。"
+     ],
+     "tasks": [
+      {
+       "have": "megacells:cell_component_1m",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "freight_4",
+     "title": "分流大宗货",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "freight_3"
+     ],
+     "text": [
+      "拿一枚 1M 物品存储元件。把同类火种放在一处，少量杂物仍交给原有分区。"
+     ],
+     "tasks": [
+      {
+       "have": "megacells:item_storage_cell_1m",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "freight_5",
+     "title": "发船前的合成单",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "freight_4"
+     ],
+     "text": [
+      "准备 1M 合成存储器。检查合成处理单元的完整性，再发一份需要多道工序的订单。"
+     ],
+     "tasks": [
+      {
+       "have": "megacells:1m_crafting_storage",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "freight_6",
+     "title": "配方分区",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "备大容量样板供应器，按加工站分组，避免两种不同介质的配方共用不合适的出口。"
+     ],
+     "tasks": [
+      {
+       "have": "megacells:mega_pattern_provider",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "freight_7",
+     "title": "两张工单",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "freight_6"
+     ],
+     "text": [
+      "备合成加速器。选两种互不依赖的半成品，观察并行时是机器先满，还是原材料先用完。"
+     ],
+     "tasks": [
+      {
+       "have": "megacells:mega_crafting_accelerator",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "freight_8",
+     "title": "回程之前查一次",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "freight_7"
+     ],
+     "text": [
+      "备合成监控器。出港前查一次待加工清单，别把还没回仓的货算进交差库存。"
+     ],
+     "tasks": [
+      {
+       "have": "megacells:mega_crafting_monitor",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "logbook",
+   "file": "logbook",
+   "title": "散页 · 失物招领处",
+   "group": "guide",
+   "icon": "minecraft:feather",
+   "subtitle": [
+    "六只不同的箱子，六张没有署名的失物单。只记持有，旧箱子请找尚未打开的。"
+   ],
+   "quests": [
+    {
+     "key": "leaf_1",
+     "title": "一把干伞",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch0_wake"
+     ],
+     "text": [
+      "找废弃矿井的运输矿车。井下三百步，拾到一把干伞。支架上刻着小满的名字，她却说自己从没下过井。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_1",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "leaf_2",
+     "title": "两份名单",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "ch0_wake"
+     ],
+     "text": [
+      "找沉船的地图箱。船上有两份名单。登船的那份被水洇开，离船的那份多了一个名字。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_2",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "leaf_3",
+     "title": "一罐海水",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "ch0_wake"
+     ],
+     "text": [
+      "找沙漠神殿的箱子。在没下过雨的地方捡到半罐海水。罐底压着一枚生锈的渡口铜钱。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_3",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "leaf_4",
+     "title": "缺角的票",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch0_wake"
+     ],
+     "text": [
+      "找下界要塞的箱子。有人拿着少了一角的票来问路。她想搭最后一班船，又怕赶在自己之前到家。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_4",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "leaf_5",
+     "title": "借出的名字",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "ch0_wake"
+     ],
+     "text": [
+      "找要塞图书馆的箱子。借书卡上，小满借走了自己的名字。到期那天有人替她还了，字迹向左倾。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_5",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "leaf_6",
+     "title": "回家的伞",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "ch0_wake"
+     ],
+     "text": [
+      "找末地城的宝箱。一把伞被寄回了渡口。撑开后，小满认出伞骨上的地图，画图的人惯用左手。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_6",
+       "count": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "key": "leaf_return",
+     "title": "失物归还",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "leaf_1",
+      "leaf_2",
+      "leaf_3",
+      "leaf_4",
+      "leaf_5",
+      "leaf_6"
+     ],
+     "text": [
+      "六张单子叠在一起，缺角拼成了一个渡口。小满把伞交给左手写字的姐姐。她终于不用再借妹妹的名字登船了。"
+     ],
+     "tasks": [
+      {
+       "check": true,
+       "name": "拼好失物单"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "icon": "minecraft:book",
+     "rewards": [
+      {
+       "stage": "everlit_archivist",
+       "name": "渡口档案员"
+      },
+      {
+       "xp_levels": 3
+      }
+     ]
     }
    ]
   }
@@ -27141,6 +34223,284 @@
      3
     ]
    ]
+  }
+ ],
+ "inspections": [
+  {
+   "key": "2a",
+   "fixtures": [
+    "create:depot",
+    "create:smart_chute"
+   ],
+   "cargo": "create:precision_mechanism",
+   "stage": "everlit_lit_ch1"
+  },
+  {
+   "key": "2c",
+   "fixtures": [
+    "farmersdelight:onion_crate",
+    "farmersdelight:tomato_crate"
+   ],
+   "cargo": "farmersdelight:cabbage_rolls",
+   "stage": "everlit_lit_ch1"
+  },
+  {
+   "key": "3a",
+   "fixtures": [
+    "ae2:inscriber",
+    "ae2:energy_acceptor"
+   ],
+   "cargo": "ae2:logic_processor",
+   "stage": "everlit_lit_ch2"
+  },
+  {
+   "key": "3c",
+   "fixtures": [
+    "ars_nouveau:source_jar",
+    "ars_nouveau:arcane_pedestal"
+   ],
+   "cargo": "botania:rune_water",
+   "stage": "everlit_lit_ch2"
+  },
+  {
+   "key": "4a",
+   "fixtures": [
+    "mekanism:enrichment_chamber",
+    "mekanism:crusher"
+   ],
+   "cargo": "minecraft:iron_ingot",
+   "stage": "everlit_lit_ch3"
+  },
+  {
+   "key": "4c",
+   "fixtures": [
+    "farmersdelight:rice_bale",
+    "farmersdelight:tomato_crate"
+   ],
+   "cargo": "farmersdelight:noodle_soup",
+   "stage": "everlit_lit_ch3"
+  },
+  {
+   "key": "5a",
+   "fixtures": [
+    "ae2:pattern_provider",
+    "ae2:molecular_assembler"
+   ],
+   "cargo": "ae2:logic_processor",
+   "stage": "everlit_lit_ch4"
+  },
+  {
+   "key": "5c",
+   "fixtures": [
+    "botania:alfheim_portal",
+    "botania:natura_pylon"
+   ],
+   "cargo": "botania:elementium_ingot",
+   "stage": "everlit_lit_ch4"
+  },
+  {
+   "key": "6a",
+   "fixtures": [
+    "ad_astra:oxygen_distributor",
+    "ad_astra:oxygen_sensor"
+   ],
+   "cargo": "ad_astra:desh_plate",
+   "stage": "everlit_lit_ch5"
+  },
+  {
+   "key": "6c",
+   "fixtures": [
+    "ae2:drive",
+    "ae2:dense_energy_cell"
+   ],
+   "cargo": "ad_astra:ostrum_plate",
+   "stage": "everlit_lit_ch5"
+  }
+ ],
+ "dispatch": [
+  {
+   "guild": "artisan",
+   "block": "minecraft:stonecutter",
+   "effect": "minecraft:haste",
+   "orders": [
+    [
+     "minecraft:iron_ingot",
+     6
+    ],
+    [
+     "minecraft:glass",
+     12
+    ],
+    [
+     "minecraft:brick",
+     8
+    ]
+   ]
+  },
+  {
+   "guild": "nexus",
+   "block": "minecraft:smithing_table",
+   "effect": "minecraft:speed",
+   "orders": [
+    [
+     "minecraft:copper_ingot",
+     12
+    ],
+    [
+     "minecraft:redstone",
+     12
+    ],
+    [
+     "minecraft:gold_ingot",
+     4
+    ]
+   ]
+  },
+  {
+   "guild": "arcane",
+   "block": "minecraft:lectern",
+   "effect": "minecraft:night_vision",
+   "orders": [
+    [
+     "minecraft:lapis_lazuli",
+     8
+    ],
+    [
+     "minecraft:amethyst_shard",
+     8
+    ],
+    [
+     "minecraft:glowstone_dust",
+     8
+    ]
+   ]
+  },
+  {
+   "guild": "expedition",
+   "block": "minecraft:cartography_table",
+   "effect": "minecraft:slow_falling",
+   "orders": [
+    [
+     "minecraft:bone",
+     12
+    ],
+    [
+     "minecraft:string",
+     12
+    ],
+    [
+     "minecraft:leather",
+     6
+    ]
+   ]
+  },
+  {
+   "guild": "harvest",
+   "block": "minecraft:smoker",
+   "effect": "minecraft:regeneration",
+   "orders": [
+    [
+     "minecraft:baked_potato",
+     16
+    ],
+    [
+     "minecraft:bread",
+     8
+    ],
+    [
+     "minecraft:cooked_cod",
+     8
+    ]
+   ]
+  },
+  {
+   "guild": "builder",
+   "block": "minecraft:crafting_table",
+   "effect": "minecraft:jump_boost",
+   "orders": [
+    [
+     "minecraft:stone_bricks",
+     16
+    ],
+    [
+     "minecraft:oak_planks",
+     16
+    ],
+    [
+     "minecraft:terracotta",
+     12
+    ]
+   ]
+  }
+ ],
+ "freight": [
+  {
+   "key": "ch5_freight_1",
+   "stage": "everlit_lit_ch4",
+   "dim": "minecraft:the_end",
+   "item": "endersdelight:chorus_pie",
+   "count": 1
+  },
+  {
+   "key": "ch5_freight_2",
+   "stage": "everlit_lit_ch4",
+   "dim": "minecraft:the_end",
+   "item": "minecraft:end_stone_bricks",
+   "count": 24
+  },
+  {
+   "key": "ch6_freight_1",
+   "stage": "everlit_lit_ch5",
+   "dim": "ad_astra:moon",
+   "item": "ad_astra:moon_stone_bricks",
+   "count": 16
+  },
+  {
+   "key": "ch6_freight_2",
+   "stage": "everlit_lit_ch5",
+   "dim": "ad_astra:mars",
+   "item": "ad_astra:mars_sand",
+   "count": 16
+  },
+  {
+   "key": "final_freight_1",
+   "stage": "everlit_lit_ch6",
+   "dim": "ad_astra:venus",
+   "item": "ad_astra:venus_stone_bricks",
+   "count": 24
+  },
+  {
+   "key": "final_freight_2",
+   "stage": "everlit_lit_ch6",
+   "dim": "ad_astra:glacio",
+   "item": "ad_astra:glacio_stone_bricks",
+   "count": 24
+  }
+ ],
+ "leaves": [
+  {
+   "table": "minecraft:chests/abandoned_mineshaft",
+   "item": "everlit:leaf_1"
+  },
+  {
+   "table": "minecraft:chests/shipwreck_map",
+   "item": "everlit:leaf_2"
+  },
+  {
+   "table": "minecraft:chests/desert_pyramid",
+   "item": "everlit:leaf_3"
+  },
+  {
+   "table": "minecraft:chests/nether_bridge",
+   "item": "everlit:leaf_4"
+  },
+  {
+   "table": "minecraft:chests/stronghold_library",
+   "item": "everlit:leaf_5"
+  },
+  {
+   "table": "minecraft:chests/end_city_treasure",
+   "item": "everlit:leaf_6"
   }
  ]
 }

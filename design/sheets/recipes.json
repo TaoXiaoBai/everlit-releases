@@ -3477,5 +3477,123 @@
    "mekanism:sps_port"
   ],
   "source": "docs/final.md 第 4 节；homing.csv。左上角的空格放工艺核心"
+ },
+ {
+  "id": "relay_seal",
+  "type": "shaped",
+  "output": "everlit:relay_seal",
+  "count": 1,
+  "pattern": [
+   " A ",
+   "WME",
+   " F "
+  ],
+  "key": {
+   "A": "ars_nouveau:air_essence",
+   "W": "ars_nouveau:water_essence",
+   "E": "ars_nouveau:earth_essence",
+   "F": "ars_nouveau:fire_essence",
+   "M": "botania:elementium_ingot"
+  },
+  "source": "长明后的灯油网络，元素印坯"
+ },
+ {
+  "id": "relay_matrix",
+  "type": "custom",
+  "output": "everlit:relay_matrix",
+  "json": {
+   "type": "botania:mana_infusion",
+   "input": {
+    "item": "everlit:relay_seal"
+   },
+   "output": {
+    "item": "everlit:relay_matrix"
+   },
+   "mana": 24000
+  },
+  "refs": [
+   "everlit:relay_seal"
+  ],
+  "source": "长明后的灯油网络，魔力灌注"
+ },
+ {
+  "id": "relay_film",
+  "type": "gtceu",
+  "machine": "assembler",
+  "inputs": [
+   "2x gtceu:epoxy_plate",
+   "gtceu:silicon_wafer",
+   "gtceu:hssg_plate"
+  ],
+  "fluid_inputs": [
+   "gtceu:polyethylene 288"
+  ],
+  "outputs": [
+   "everlit:relay_film"
+  ],
+  "duration": 200,
+  "eut": 7680,
+  "source": "长明后的灯油网络，光路与供油"
+ },
+ {
+  "id": "relay_chip",
+  "type": "gtceu",
+  "machine": "assembler",
+  "inputs": [
+   "everlit:relay_film",
+   "everlit:relay_matrix",
+   "gtceu:nano_cpu_chip",
+   "everlit:tech_core_ch6"
+  ],
+  "fluid_inputs": [
+   "gtceu:soldering_alloy 144"
+  ],
+  "outputs": [
+   "everlit:relay_chip"
+  ],
+  "duration": 200,
+  "eut": 30720,
+  "source": "长明后的灯油网络，光路与供油"
+ },
+ {
+  "id": "relay_eight",
+  "type": "gtceu",
+  "machine": "assembler",
+  "inputs": [
+   "everlit:relay_chip",
+   "gtceu:zpm_electric_motor",
+   "gtceu:zpm_machine_hull",
+   "everlit:kindling_builder_t7"
+  ],
+  "fluid_inputs": [
+   "gtceu:soldering_alloy 288"
+  ],
+  "outputs": [
+   "everlit:relay_eight"
+  ],
+  "duration": 200,
+  "eut": 122880,
+  "source": "长明后的灯油网络，光路与供油"
+ },
+ {
+  "id": "relay_nine",
+  "type": "gtceu",
+  "machine": "assembler",
+  "inputs": [
+   "everlit:relay_eight",
+   "2x everlit:relay_chip",
+   "gtceu:uv_electric_pump",
+   "gtceu:uv_machine_hull",
+   "everlit:kindling_harvest_t7"
+  ],
+  "fluid_inputs": [
+   "gtceu:soldering_alloy 576"
+  ],
+  "outputs": [
+   "everlit:relay_nine"
+  ],
+  "duration": 200,
+  "eut": 491520,
+  "source": "长明后的灯油网络，光路与供油"
  }
 ]

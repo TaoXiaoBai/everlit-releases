@@ -71,8 +71,8 @@ finish() {
   if [ "$STATUS" = "done" ]; then
     { echo; python3 "$ROOT/tools/ci/verify_boot.py" "$OUT"; } >> "$OUT/summary.md" 2>&1 || verify_rc=1
     { echo; python3 "$ROOT/tools/ci/audit_log.py" "$OUT"; } >> "$OUT/summary.md" 2>&1 || audit_rc=1
-    # 可达性校验只作警告（DESIGN.md H-07），不影响结果
-    { echo; python3 "$ROOT/tools/ci/reach.py" "$OUT"; } >> "$OUT/summary.md" 2>&1 || true
+    # 主线、两章非科技路线或导出缺失时阻止通过。个别可选物品只提示。
+    { echo; python3 "$ROOT/tools/ci/reach.py" "$OUT"; } >> "$OUT/summary.md" 2>&1 || verify_rc=1
   fi
   cat "$OUT/summary.md"
   [ -n "${HTTP_PID:-}" ] && kill "$HTTP_PID" 2>/dev/null

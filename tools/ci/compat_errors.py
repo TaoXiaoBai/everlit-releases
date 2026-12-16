@@ -1,6 +1,7 @@
 """只检查已经修正的具体资源。保留完整日志和原有的全局审计。"""
 
 RESOURCES = (
+    "megacells:blocks/mega_emc_interface",
     "ctov:wares/cardboard_box",
     "ctov:wares/sealed_delivery_agreement",
     "lightmanscurrency:chest/village/idas_taiga_large_bank",

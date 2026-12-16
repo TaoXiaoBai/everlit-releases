@@ -1,0 +1,128 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "powerhouse"
+	group: "077C3C352C5F6793"
+	icon: "mekanismgenerators:heat_generator"
+	id: "2E47D1F04B86BD88"
+	order_index: 10
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.powerhouse_0.text0}"]
+			hide_until_deps_complete: true
+			id: "7C346AB0A07558EB"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6F45C50EC85ECB4A"
+					item: "mekanismgenerators:heat_generator"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.powerhouse_0.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7C346AB0A07558EB"]
+			description: ["{everlit.quest.powerhouse_1.text0}"]
+			hide_until_deps_complete: true
+			id: "452B4A12CDDEF4BE"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1ED4FA87E0A9DCC4"
+					item: "mekanismgenerators:wind_generator"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.powerhouse_1.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["452B4A12CDDEF4BE"]
+			description: ["{everlit.quest.powerhouse_2.text0}"]
+			hide_until_deps_complete: true
+			id: "000F016137291D8F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "787B8E62E9D20399"
+					item: "mekanismgenerators:solar_generator"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.powerhouse_2.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.powerhouse_3.text0}"]
+			hide_until_deps_complete: true
+			id: "2C4D570FFCFE9AFE"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3A90EE362C0B95DC"
+					item: "mekanismgenerators:bio_generator"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.powerhouse_3.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2C4D570FFCFE9AFE"]
+			description: ["{everlit.quest.powerhouse_4.text0}"]
+			hide_until_deps_complete: true
+			id: "0D7803055D27D1AB"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "59454B0417B4E5A2"
+					item: "mekanismgenerators:gas_burning_generator"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.powerhouse_4.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0D7803055D27D1AB"]
+			description: ["{everlit.quest.powerhouse_5.text0}"]
+			hide_until_deps_complete: true
+			id: "34A93877C628F7C6"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "70E8A833CAE7B2A0"
+					item: "mekanismgenerators:advanced_solar_generator"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.powerhouse_5.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.powerhouse.sub0}"]
+	title: "{everlit.chapter.powerhouse.title}"
+}
