@@ -14,8 +14,49 @@ LINE = re.compile(r"^\[[^\]]*\] \[[^\]]*/(?P<level>[A-Z]+)\] \[(?P<logger>[^\]]*
 RESOURCE = re.compile(r"Missing textures in model|Unable to load model|Using missing texture|Missing sprite|Unable to resolve texture|Failed to load model|Couldn't load|Missing model", re.I)
 
 
+
+def profile_client(out):
+    """只看 CI 新建实例，记录性能选项和已报错资源中的引用，不导出模组文件。"""
+    import json
+    import zipfile
+    root = Path("run")
+    if not (root / "mods").is_dir() or out != Path("build/client"):
+        return
+    values = {}
+    for name in ("embeddium-options.json", "entityculling.json", "immediatelyfast.json",
+                 "modernfix-mixins.properties", "forge-client.toml", "forge-common.toml",
+                 "ferritecore-mixin.toml"):
+        p = root / "config" / name
+        if not p.is_file():
+            continue
+        if name.endswith(".json"):
+            raw = json.loads(p.read_text())
+            def scalars(obj):
+                return {k: scalars(v) if isinstance(v, dict) else v for k, v in obj.items()
+                        if isinstance(v, (dict, bool, int, float)) or
+                        (isinstance(v, str) and re.fullmatch("[A-Z_]+", v))}
+            values[name] = scalars(raw)
+        else:
+            values[name] = [s.strip() for s in p.read_text().splitlines()
+                            if re.fullmatch(r"#?\s*[\w.-]+\s*=\s*(true|false|[0-9]+)", s.strip(), re.I)]
+    resources = {}
+    for jar in sorted((root / "mods").glob("*.jar")):
+        with zipfile.ZipFile(jar) as z:
+            for path in z.namelist():
+                if not re.search(r"(grottol|cartographer_hutblock|wares/(cardboard_box|sealed_delivery_agreement)|get_prickly_pear|simulated_hydroponic_bed|idas_taiga_large_bank)", path):
+                    continue
+                if path.endswith(('.json', '.mcmeta')):
+                    text = z.read(path).decode('utf-8', errors='replace')
+                    resources[path] = {'ids': sorted(set(re.findall(r'"([a-z0-9_.-]+:[a-z0-9_./-]+)"', text))),
+                                       'fields': sorted(set(re.findall(r'"([a-zA-Z0-9_]+)"\s*:', text)))}
+                else:
+                    resources[path] = {}
+    (out / "profile.json").write_text(json.dumps(dict(values=values, resources=resources), indent=2))
+
+
 def main(argv):
     out = Path(argv[1])
+    profile_client(out)
     outcome = argv[2] if len(argv) > 2 else "unknown"
     log = out / "latest.log"
     print("## 客户端启动（无界面）\n")

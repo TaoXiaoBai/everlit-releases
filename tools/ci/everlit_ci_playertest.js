@@ -87,7 +87,7 @@ var EVERLIT_PLAYERTEST_PARTS = {
 }
 
 // 搭一座 n 级灯塔，让真玩家拿着对应的灯芯右键核心座，看登记、进度和增益。
-function everlitPlayertestLight(server, player, n) {
+function everlitPlayertestLight(server, player, n, keepProgress) {
   var api = global.everlitBeacon
   var ForgeHooks = Java.loadClass('net.minecraftforge.common.ForgeHooks')
   var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
@@ -171,7 +171,7 @@ function everlitPlayertestLight(server, player, n) {
     }
   }
   // 进度收回去，免得影响后面的任务书测试
-  server.runCommandSilent('advancement revoke ' + player.username + ' only everlit:beacon/lit_l' + n)
+  if (!keepProgress) server.runCommandSilent('advancement revoke ' + player.username + ' only everlit:beacon/lit_l' + n)
 }
 
 function everlitPlayertestFind(list, dim, x, y, z) {
@@ -388,7 +388,7 @@ function everlitPlayertestFindQuest(id) {
   return null
 }
 
-function everlitPlayertestTributes(server, player, label, quest, data, tributes) {
+function everlitPlayertestTributes(server, player, label, quest, data, tributes, field) {
   var ItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
   var name = player.username
   var problems = []
@@ -398,6 +398,7 @@ function everlitPlayertestTributes(server, player, label, quest, data, tributes)
     var item = everlitPlayertestStr(entry.get(1))
     var count = parseInt(everlitPlayertestStr(entry.get(2)))
     if (i == tributes.size() - 1) {
+      if (field) everlitPlayertestRecord(label + '两家时下界仍关闭', !player.stages.has('everlit_lit_ch1') && !everlitPlayertestNether(player), '')
       everlitPlayertestRecord(label + '只交了 ' + i + ' 家时点灯还不能开始', !data.canStartTasks(quest), 'canStartTasks=' + data.canStartTasks(quest))
       everlitPlayertestRecord(label + '只交了 ' + i + ' 家时点灯任务没有完成', !data.isCompleted(quest), 'isCompleted=' + data.isCompleted(quest))
     }
@@ -429,25 +430,31 @@ function everlitPlayertestTributes(server, player, label, quest, data, tributes)
   everlitPlayertestRecord(label + '交够 ' + tributes.size() + ' 家以后点灯可以开始', data.canStartTasks(quest), 'canStartTasks=' + data.canStartTasks(quest))
 }
 
-function everlitPlayertestSubmitStart(server, player, key, spec, id, quest, data) {
+function everlitPlayertestNether(player) {
+  var hooks = Java.loadClass('net.minecraftforge.common.ForgeHooks')
+  var levelClass = Java.loadClass('net.minecraft.world.level.Level')
+  return hooks.onTravelToDimension(player, levelClass.NETHER)
+}
+
+function everlitPlayertestSubmitStart(server, player, key, spec, id, quest, data, field) {
   var ItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
   var name = player.username
   var label = key + ' ' + everlitPlayertestStr(spec.get('route')) + ' 真实上交：'
   var deps = spec.get('deps')
-  for (var d = 0; d < deps.size(); d++) {
+  for (var d = 0; !field && d < deps.size(); d++) {
     server.runCommandSilent('ftbquests change_progress ' + name + ' complete ' + everlitPlayertestStr(deps.get(d)))
   }
   var tributes = spec.get('tributes')
   // 终章的“长明”只看进度，玩家多半是先点亮灯塔、后交差（issue #74）：先给进度，确认交差没完时它不会完成，交完后能自己补勾
   var advFirst = tributes != null && spec.get('submit').size() == 0
-  if (advFirst) {
+  if (advFirst && !field) {
     var preAdvs = spec.get('advancement')
     for (var pa = 0; pa < preAdvs.size(); pa++) {
       server.runCommandSilent('advancement grant ' + name + ' only ' + everlitPlayertestStr(preAdvs.get(pa)))
     }
   }
   if (tributes != null) {
-    everlitPlayertestTributes(server, player, label, quest, data, tributes)
+    everlitPlayertestTributes(server, player, label, quest, data, tributes, field)
   } else {
     everlitPlayertestRecord(label + '前置都已完成，可以开始交', data.canStartTasks(quest), 'canStartTasks=' + data.canStartTasks(quest))
   }
@@ -503,10 +510,10 @@ function everlitPlayertestSubmitStart(server, player, key, spec, id, quest, data
     everlitPlayertestRecord(label + '上交完、还没给进度时任务没有完成', !data.isCompleted(quest), '')
   }
   var advs = spec.get('advancement')
-  for (var a = 0; a < advs.size(); a++) {
+  for (var a = 0; !field && a < advs.size(); a++) {
     server.runCommandSilent('advancement grant ' + name + ' only ' + everlitPlayertestStr(advs.get(a)))
   }
-  EVERLIT_PLAYERTEST_SUBMIT.push({ key: key, id: id, quest: quest, data: data, spec: spec, advTasks: advTasks, wanted: wanted })
+  EVERLIT_PLAYERTEST_SUBMIT.push({ field: field, key: key, id: id, quest: quest, data: data, spec: spec, advTasks: advTasks, wanted: wanted })
 }
 
 function everlitPlayertestSubmitFinish(server, player, entry) {
@@ -527,6 +534,7 @@ function everlitPlayertestSubmitFinish(server, player, entry) {
   everlitPlayertestRecord(label + '达成进度后，进度条目在 60 刻内自己打了勾', unchecked.length == 0 && entry.advTasks.length > 0, entry.advTasks.length + ' 个进度条目' + (unchecked.length ? '；没打勾：' + unchecked.join('；') : ''))
   everlitPlayertestRecord(label + '全部条目完成后任务完成', data.isCompleted(entry.quest), '')
   everlitPlayertestRecord(label + '任务完成后得到阶段标记 ' + stage, player.stages.has(stage), 'has=' + player.stages.has(stage))
+  if (entry.field) everlitPlayertestRecord(label + '三家后下界放行', everlitPlayertestNether(player), '')
   var before = everlitPlayertestCount(player, shard)
   var rewards = entry.quest.getRewards().toArray()
   var claimedInfo = []
@@ -598,6 +606,11 @@ function everlitPlayertestSubmitStep(server, player, file, data, expected, light
     for (var i = 0; i < EVERLIT_PLAYERTEST_SUBMIT.length; i++) {
       if (EVERLIT_PLAYERTEST_SUBMIT[i].key == 'ch1_light') tested++
     }
+    var fieldCount = 0
+    for (var f = 0; f < EVERLIT_PLAYERTEST_SUBMIT.length; f++) {
+      if (EVERLIT_PLAYERTEST_SUBMIT[f].field) fieldCount++
+    }
+    everlitPlayertestRecord('首塔实点覆盖两个互补组合', fieldCount == 2, fieldCount + '/2')
     everlitPlayertestRecord('第一章实际交差 20 组，全部章节没有漏测', tested == 20 && EVERLIT_PLAYERTEST_SUBMIT.length == list.length, tested + ' / ' + list.length)
     done()
     return
@@ -620,9 +633,36 @@ function everlitPlayertestSubmitStep(server, player, file, data, expected, light
     everlitPlayertestSubmitStep(server, player, file, data, expected, light, list, index + 1, done)
     return
   }
+  var route = everlitPlayertestStr(list[index].spec.get('route'))
+  var field = key == 'ch1_light' && (route == 'artisan + nexus + builder' || route == 'arcane + expedition + harvest')
+  // 两个互补组合只预置塔的部件任务，点火、点灯和维度放行都走正式脚本。
+  if (field) {
+    everlitPlayertestGroup('首塔实点 ' + route, function () {
+      var ids = expected.get('ids')
+      var keys = ['ch1_casing', 'ch1_lens', 'ch1_core', 'ch1_wick', 'ch0_brazier']
+      for (var t = 0; t < keys.length; t++) {
+        server.runCommandSilent('ftbquests change_progress ' + player.username + ' complete ' + everlitPlayertestStr(ids.get(keys[t])))
+      }
+      var ignite = everlitPlayertestFindQuest(everlitPlayertestStr(ids.get('ch1_ignite')))
+      everlitPlayertestRecord(route + '右键前点火尚未完成', !data.isCompleted(ignite) && data.canStartTasks(ignite), '')
+      everlitPlayertestLight(server, player, 1, true)
+    })
+    server.scheduleInTicks(60, function () {
+      everlitPlayertestGroup('检查首塔 ' + route, function () {
+        var fire = everlitPlayertestFindQuest(everlitPlayertestStr(expected.get('ids').get('ch1_ignite')))
+        everlitPlayertestRecord(route + '右键后点火自动完成', data.isCompleted(fire) && !data.isCompleted(quest), '')
+      })
+      everlitPlayertestSubmitContinue(server, player, file, data, expected, light, list, index, done, quest, id, key, true)
+    })
+    return
+  }
+  everlitPlayertestSubmitContinue(server, player, file, data, expected, light, list, index, done, quest, id, key, false)
+}
+
+function everlitPlayertestSubmitContinue(server, player, file, data, expected, light, list, index, done, quest, id, key, field) {
   var before = EVERLIT_PLAYERTEST_SUBMIT.length
   try {
-    everlitPlayertestSubmitStart(server, player, key, list[index].spec, id, quest, data)
+    everlitPlayertestSubmitStart(server, player, key, list[index].spec, id, quest, data, field)
   } catch (error) {
     everlitPlayertestRecord(key + ' 真实上交：第一段没有抛异常', false, error)
   }
