@@ -63,7 +63,7 @@ function everlitHarborVisit(server, player, block, site) {
     return everlitHarborTell(player, key + 'ask' + next)
   }
   var order = site.orders[next]
-  if (String(goods.id) != order[0] || goods.getCount() < order[1] || goods.getTag() != null) {
+  if (String(goods.id) != order[0] || goods.getCount() < order[1] || goods.nbt != null) {
     everlitHarborTell(player, 'busy')
     return everlitHarborTell(player, key + 'ask' + next)
   }
