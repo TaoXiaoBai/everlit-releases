@@ -49,6 +49,48 @@ class PhaseOne(unittest.TestCase):
                 self.assertFalse(q.get("rewards"))
                 self.assertEqual([{"have": item, "count": n}], q["tasks"])
 
+    def test_first_chapter_layout(self):
+        sheet = everlit_quests.load(ci_inputs.ROOT)
+        for chapter in sheet["chapters"]:
+            if chapter["key"] in ("board", "shop", "challenge"):
+                continue
+            quests = {q["key"]: q for q in chapter["quests"] if reach.quest_chapter(q["key"]) == 1}
+            edges = []
+            def side(a, b, c):
+                return (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0])
+            for key, q in quests.items():
+                if q.get("hide_dependency_lines"):
+                    self.assertEqual(key, "auto1_all64")
+                    self.assertEqual(len(everlit_quests._quest(q)["dependencies"]), 6)
+                    continue
+                for dep in q.get("deps", []):
+                    if dep not in quests:
+                        continue
+                    a, b = quests[dep]["pos"], q["pos"]
+                    dx, dy = b[0]-a[0], b[1]-a[1]
+                    for name, node in quests.items():
+                        if name in (key, dep):
+                            continue
+                        x, y = node["pos"]
+                        t = max(0, min(1, ((x-a[0])*dx + (y-a[1])*dy) / (dx*dx+dy*dy)))
+                        d2 = (x-a[0]-t*dx)**2 + (y-a[1]-t*dy)**2
+                        self.assertGreaterEqual(d2, (.55 * node.get("size", 1))**2, (key, dep, name))
+                    for u, v in edges:
+                        self.assertFalse(side(a,b,u)*side(a,b,v) < 0 and side(u,v,a)*side(u,v,b) < 0,
+                                         (chapter["key"], dep, key, u, v))
+                    edges.append((a, b))
+
+    def test_optional_crossing_log(self):
+        sheet = everlit_quests.load(ci_inputs.ROOT)
+        notes = next(c for c in sheet["chapters"] if c["key"] == "watch1")["quests"]
+        keys = {q["key"] for q in notes}
+        for q in notes:
+            self.assertTrue(q.get("optional") and not q.get("rewards"))
+            self.assertTrue(all("have" in t or t.get("check") for t in q["tasks"]))
+        for _, q in everlit_quests.all_quests(sheet):
+            if q["key"] not in keys:
+                self.assertFalse(keys.intersection(q.get("deps", [])), q["key"])
+
     def test_chinese_item_names(self):
         root = ci_inputs.ROOT
         items = set(json.loads((root / "registry-snapshot/items.json").read_text(encoding="utf-8"))["ids"])

@@ -28,7 +28,7 @@
 			]
 			title: "{everlit.quest.auto1_intro.title}"
 			x: 0.0d
-			y: 3.75d
+			y: 5.0d
 		}
 		{
 			dependencies: [
@@ -62,7 +62,7 @@
 				}
 			]
 			title: "{everlit.quest.auto1_artisan_blank.title}"
-			x: 5.0d
+			x: 3.0d
 			y: 0.0d
 		}
 		{
@@ -92,7 +92,7 @@
 				}
 			]
 			title: "{everlit.quest.auto1_artisan_64.title}"
-			x: 6.5d
+			x: 5.0d
 			y: 0.0d
 		}
 		{
@@ -122,7 +122,7 @@
 				}
 			]
 			title: "{everlit.quest.auto1_artisan_256.title}"
-			x: 8.0d
+			x: 7.0d
 			y: 0.0d
 		}
 		{
@@ -152,7 +152,7 @@
 				}
 			]
 			title: "{everlit.quest.auto1_artisan_1024.title}"
-			x: 9.5d
+			x: 9.0d
 			y: 0.0d
 		}
 		{
@@ -187,8 +187,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_nexus_blank.title}"
-			x: 5.0d
-			y: 1.5d
+			x: 3.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["0B8586B8DBD21DD6"]
@@ -217,8 +217,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_nexus_64.title}"
-			x: 6.5d
-			y: 1.5d
+			x: 5.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["5A5E99402CD0E5D4"]
@@ -247,8 +247,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_nexus_256.title}"
-			x: 8.0d
-			y: 1.5d
+			x: 7.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["16EC946868078A46"]
@@ -277,8 +277,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_nexus_1024.title}"
-			x: 9.5d
-			y: 1.5d
+			x: 9.0d
+			y: 2.0d
 		}
 		{
 			dependencies: [
@@ -312,8 +312,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_arcane_blank.title}"
-			x: 5.0d
-			y: 3.0d
+			x: 3.0d
+			y: 4.0d
 		}
 		{
 			dependencies: ["25AB448339DE002C"]
@@ -342,8 +342,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_arcane_64.title}"
-			x: 6.5d
-			y: 3.0d
+			x: 5.0d
+			y: 4.0d
 		}
 		{
 			dependencies: ["1E10F804D8FD87CF"]
@@ -372,8 +372,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_arcane_256.title}"
-			x: 8.0d
-			y: 3.0d
+			x: 7.0d
+			y: 4.0d
 		}
 		{
 			dependencies: ["53C110E2967E2DE7"]
@@ -402,8 +402,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_arcane_1024.title}"
-			x: 9.5d
-			y: 3.0d
+			x: 9.0d
+			y: 4.0d
 		}
 		{
 			dependencies: [
@@ -437,8 +437,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_expedition_blank.title}"
-			x: 5.0d
-			y: 4.5d
+			x: 3.0d
+			y: 6.0d
 		}
 		{
 			dependencies: ["2BBB3376C4227214"]
@@ -467,8 +467,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_expedition_64.title}"
-			x: 6.5d
-			y: 4.5d
+			x: 5.0d
+			y: 6.0d
 		}
 		{
 			dependencies: ["18664BC67B0E3037"]
@@ -497,8 +497,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_expedition_256.title}"
-			x: 8.0d
-			y: 4.5d
+			x: 7.0d
+			y: 6.0d
 		}
 		{
 			dependencies: ["2E0FD75469778BE2"]
@@ -527,8 +527,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_expedition_1024.title}"
-			x: 9.5d
-			y: 4.5d
+			x: 9.0d
+			y: 6.0d
 		}
 		{
 			dependencies: [
@@ -562,8 +562,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_harvest_blank.title}"
-			x: 5.0d
-			y: 6.0d
+			x: 3.0d
+			y: 8.0d
 		}
 		{
 			dependencies: ["7ACF8A0B61C1ABE1"]
@@ -592,8 +592,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_harvest_64.title}"
-			x: 6.5d
-			y: 6.0d
+			x: 5.0d
+			y: 8.0d
 		}
 		{
 			dependencies: ["7FEC9998AB74B87D"]
@@ -622,8 +622,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_harvest_256.title}"
-			x: 8.0d
-			y: 6.0d
+			x: 7.0d
+			y: 8.0d
 		}
 		{
 			dependencies: ["48D9D280E32AC4BD"]
@@ -652,8 +652,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_harvest_1024.title}"
-			x: 9.5d
-			y: 6.0d
+			x: 9.0d
+			y: 8.0d
 		}
 		{
 			dependencies: [
@@ -687,8 +687,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_builder_blank.title}"
-			x: 5.0d
-			y: 7.5d
+			x: 3.0d
+			y: 10.0d
 		}
 		{
 			dependencies: ["6895F26015DEA429"]
@@ -717,8 +717,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_builder_64.title}"
-			x: 6.5d
-			y: 7.5d
+			x: 5.0d
+			y: 10.0d
 		}
 		{
 			dependencies: ["6398CFB556EF5CCC"]
@@ -747,8 +747,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_builder_256.title}"
-			x: 8.0d
-			y: 7.5d
+			x: 7.0d
+			y: 10.0d
 		}
 		{
 			dependencies: ["7C93333F02732608"]
@@ -777,8 +777,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_builder_1024.title}"
-			x: 9.5d
-			y: 7.5d
+			x: 9.0d
+			y: 10.0d
 		}
 		{
 			dependencies: [
@@ -794,6 +794,7 @@
 				""
 				"{everlit.quest.auto1_all64.text2}"
 			]
+			hide_dependency_lines: true
 			icon: "everlit:kindling_harvest_t1"
 			id: "5DDA8DCF5DA8B83E"
 			optional: true
@@ -814,8 +815,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_all64.title}"
-			x: 8.0d
-			y: 9.5d
+			x: 5.0d
+			y: -2.5d
 		}
 		{
 			dependencies: [
@@ -852,8 +853,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_all1024.title}"
-			x: 11.0d
-			y: 3.75d
+			x: 12.0d
+			y: 5.0d
 		}
 		{
 			dependencies: ["6211D2065E971A69"]
@@ -870,7 +871,7 @@
 				}
 			]
 			title: "{everlit.quest.auto1_artisan_8.title}"
-			x: 2.0d
+			x: -5.0d
 			y: 0.0d
 		}
 		{
@@ -888,7 +889,7 @@
 				}
 			]
 			title: "{everlit.quest.auto1_artisan_24.title}"
-			x: 3.5d
+			x: -3.0d
 			y: 0.0d
 		}
 		{
@@ -906,8 +907,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_nexus_8.title}"
-			x: 2.0d
-			y: 1.5d
+			x: -5.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["18C2F846915088BB"]
@@ -924,8 +925,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_nexus_24.title}"
-			x: 3.5d
-			y: 1.5d
+			x: -3.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["0CFD8A234D35E59D"]
@@ -942,8 +943,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_arcane_8.title}"
-			x: 2.0d
-			y: 3.0d
+			x: -5.0d
+			y: 4.0d
 		}
 		{
 			dependencies: ["042596AC8B95CE40"]
@@ -960,8 +961,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_arcane_24.title}"
-			x: 3.5d
-			y: 3.0d
+			x: -3.0d
+			y: 4.0d
 		}
 		{
 			dependencies: ["3CD75E9A393F89BE"]
@@ -978,8 +979,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_expedition_8.title}"
-			x: 2.0d
-			y: 4.5d
+			x: -5.0d
+			y: 6.0d
 		}
 		{
 			dependencies: ["78467A1F518F6C12"]
@@ -996,8 +997,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_expedition_24.title}"
-			x: 3.5d
-			y: 4.5d
+			x: -3.0d
+			y: 6.0d
 		}
 		{
 			dependencies: ["1F3E17A45FAE6439"]
@@ -1014,8 +1015,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_harvest_8.title}"
-			x: 2.0d
-			y: 6.0d
+			x: -5.0d
+			y: 8.0d
 		}
 		{
 			dependencies: ["0748EAAC0F20C825"]
@@ -1032,8 +1033,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_harvest_24.title}"
-			x: 3.5d
-			y: 6.0d
+			x: -3.0d
+			y: 8.0d
 		}
 		{
 			dependencies: ["26E3B948834340D4"]
@@ -1050,8 +1051,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_builder_8.title}"
-			x: 2.0d
-			y: 7.5d
+			x: -5.0d
+			y: 10.0d
 		}
 		{
 			dependencies: ["7284D37AD4083205"]
@@ -1068,8 +1069,8 @@
 				}
 			]
 			title: "{everlit.quest.auto1_builder_24.title}"
-			x: 3.5d
-			y: 7.5d
+			x: -3.0d
+			y: 10.0d
 		}
 	]
 	subtitle: ["{everlit.chapter.auto1.sub0}"]

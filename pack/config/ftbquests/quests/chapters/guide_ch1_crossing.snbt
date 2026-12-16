@@ -1,0 +1,326 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guide_ch1_crossing"
+	group: "077C3C352C5F6793"
+	icon: "minecraft:lantern"
+	id: "3E77D6CDE7A53414"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.watch_log.text0}"
+				"{everlit.quest.watch_log.text1}"
+			]
+			icon: "minecraft:writable_book"
+			id: "5C27836FDC0BE9D8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "70B9883C67095E1A"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.watch_log.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5C27836FDC0BE9D8"]
+			description: ["{everlit.quest.watch_bank.text0}"]
+			id: "63AB8EE6178B422C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6B82FCF8C98F49E6"
+					item: "minecraft:lantern"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.watch_bank.title}"
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["63AB8EE6178B422C"]
+			description: [
+				"{everlit.quest.watch_bag.text0}"
+				"{everlit.quest.watch_bag.text1}"
+			]
+			id: "2D57C5237A1BA3B5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 8L
+					id: "4D00419980234BCD"
+					item: "minecraft:bread"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "11996B588BCDCA06"
+					item: "minecraft:torch"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.watch_bag.title}"
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["5C27836FDC0BE9D8"]
+			description: [
+				"{everlit.quest.watch_stock.text0}"
+				"{everlit.quest.watch_stock.text1}"
+			]
+			id: "05508693449B4116"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 3L
+					id: "1B0350F7AB7CCFC5"
+					item: "minecraft:chest"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.watch_stock.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["05508693449B4116"]
+			description: ["{everlit.quest.watch_spare.text0}"]
+			id: "7ABAACE358C7A22C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "59637AEEA1513E20"
+					item: "minecraft:hopper"
+					type: "item"
+				}
+				{
+					id: "0569040E27AB295A"
+					item: "minecraft:chest"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.watch_spare.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["146525F0803FC1DB"]
+			description: [
+				"{everlit.quest.watch_tower.text0}"
+				"{everlit.quest.watch_tower.text1}"
+			]
+			icon: "everlit:beacon_core"
+			id: "2FDA823D10A1206B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "43EBC561B0B8BB8D"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.watch_tower.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2FDA823D10A1206B"
+				"095663093F98233E"
+			]
+			description: [
+				"{everlit.quest.watch_return.text0}"
+				"{everlit.quest.watch_return.text1}"
+			]
+			id: "7DAA52BDEB48DF09"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1E452ECBB7C7ADB8"
+					item: "everlit:tech_core_ch1"
+					type: "item"
+				}
+				{
+					id: "6C1A5DF465F88ED2"
+					item: "everlit:beacon_shard_ch1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.watch_return.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5566E741678C492E"]
+			description: [
+				"{everlit.quest.watch_artisan.text0}"
+				"{everlit.quest.watch_artisan.text1}"
+			]
+			id: "0E6DA0AFF64E40FD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "28F90CD712E6F63F"
+					item: "everlit:kindling_artisan_t1"
+					type: "item"
+				}
+				{
+					id: "5FCFD76A8C028D84"
+					item: "gtceu:ash_dust"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.watch_artisan.title}"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["1656475D23019BE4"]
+			description: [
+				"{everlit.quest.watch_nexus.text0}"
+				"{everlit.quest.watch_nexus.text1}"
+			]
+			id: "3F1ECBB8C994AE94"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "6E6E4B7F10552539"
+					item: "everlit:kindling_nexus_t1"
+					type: "item"
+				}
+				{
+					id: "1C97E7F6A23A9C5E"
+					item: "minecraft:bucket"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.watch_nexus.title}"
+			x: 2.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["3B945C6277A70182"]
+			description: [
+				"{everlit.quest.watch_arcane.text0}"
+				"{everlit.quest.watch_arcane.text1}"
+			]
+			id: "2ADA5F392A05CAB2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "7339D576615CDEF6"
+					item: "everlit:kindling_arcane_t1"
+					type: "item"
+				}
+				{
+					id: "2455EAD0E4C947E2"
+					item: "botania:manasteel_nugget"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.watch_arcane.title}"
+			x: 2.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["2BF7C21C8F620F86"]
+			description: [
+				"{everlit.quest.watch_expedition.text0}"
+				"{everlit.quest.watch_expedition.text1}"
+			]
+			id: "415EF31C599BF795"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "761F877B4AA47587"
+					item: "everlit:kindling_expedition_t1"
+					type: "item"
+				}
+				{
+					id: "50977BC436F6B6AE"
+					item: "everlit:hunt_license_ch1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.watch_expedition.title}"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["20D4680DFA7BA7F5"]
+			description: [
+				"{everlit.quest.watch_harvest.text0}"
+				"{everlit.quest.watch_harvest.text1}"
+			]
+			id: "00D3F907773EBFCA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "27B6E25C457F9819"
+					item: "everlit:kindling_harvest_t1"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "0F9BA219122FE90B"
+					item: "minecraft:bowl"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.watch_harvest.title}"
+			x: 6.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["657666AF7F38708F"]
+			description: [
+				"{everlit.quest.watch_builder.text0}"
+				"{everlit.quest.watch_builder.text1}"
+			]
+			id: "29AB872095CE3DC3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "0A1F339FC0D27199"
+					item: "everlit:kindling_builder_t1"
+					type: "item"
+				}
+				{
+					id: "7EE51F451DB60D03"
+					item: "everlit:permit_t1"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.watch_builder.title}"
+			x: 6.0d
+			y: 7.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.watch1.sub0}"]
+	title: "{everlit.chapter.watch1.title}"
+}

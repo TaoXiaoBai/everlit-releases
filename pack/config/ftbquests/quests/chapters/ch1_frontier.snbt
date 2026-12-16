@@ -51,6 +51,8 @@
 				"{everlit.quest.ch1_blueprint.text10}"
 				""
 				"{everlit.quest.ch1_blueprint.text12}"
+				""
+				"{everlit.quest.ch1_blueprint.text14}"
 			]
 			icon: "minecraft:paper"
 			id: "2874FCA418527944"
@@ -77,8 +79,8 @@
 				}
 			]
 			title: "{everlit.quest.ch1_iron_stock.title}"
-			x: 2.0d
-			y: 9.5d
+			x: 1.5d
+			y: 10.0d
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
@@ -93,8 +95,8 @@
 				}
 			]
 			title: "{everlit.quest.ch1_stone_bricks.title}"
-			x: 2.0d
-			y: 11.0d
+			x: 0.0d
+			y: 10.0d
 		}
 		{
 			dependencies: ["19E4E1194FF34553"]
@@ -115,8 +117,8 @@
 				}
 			]
 			title: "{everlit.quest.ch1_armor.title}"
-			x: 4.0d
-			y: 9.5d
+			x: 3.5d
+			y: 10.0d
 		}
 		{
 			dependencies: ["3AADAA4853AC3B63"]
@@ -140,8 +142,8 @@
 				}
 			]
 			title: "{everlit.quest.ch1_hunt_wroughtnaut.title}"
-			x: 6.5d
-			y: 9.0d
+			x: 5.5d
+			y: 9.5d
 		}
 		{
 			dependencies: ["3AADAA4853AC3B63"]
@@ -165,8 +167,8 @@
 				}
 			]
 			title: "{everlit.quest.ch1_hunt_umvuthi.title}"
-			x: 6.5d
-			y: 10.5d
+			x: 5.5d
+			y: 11.0d
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
@@ -186,8 +188,8 @@
 				}
 			]
 			title: "{everlit.quest.ch1_artisan_door.title}"
-			x: 2.0d
-			y: -7.5d
+			x: 3.0d
+			y: -8.0d
 		}
 		{
 			dependencies: ["7B4BBAA40DCEE6AD"]
@@ -215,8 +217,8 @@
 				}
 			]
 			title: "{everlit.quest.ch1_artisan_first.title}"
-			x: 4.0d
-			y: -7.5d
+			x: 5.0d
+			y: -8.0d
 		}
 		{
 			dependencies: ["6211D2065E971A69"]
@@ -238,7 +240,7 @@
 			]
 			title: "{everlit.quest.ch1_artisan_stock.title}"
 			x: 7.0d
-			y: -7.5d
+			y: -8.0d
 		}
 		{
 			dependencies: ["2874FCA418527944"]
@@ -260,7 +262,7 @@
 			]
 			title: "{everlit.quest.ch1_casing.title}"
 			x: 5.5d
-			y: -3.5d
+			y: -2.25d
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
@@ -280,8 +282,8 @@
 				}
 			]
 			title: "{everlit.quest.ch1_nexus_door.title}"
-			x: 2.0d
-			y: -4.5d
+			x: 3.0d
+			y: -6.0d
 		}
 		{
 			dependencies: ["0728FA79F4FD9BFB"]
@@ -309,8 +311,8 @@
 				}
 			]
 			title: "{everlit.quest.ch1_nexus_first.title}"
-			x: 4.0d
-			y: -4.5d
+			x: 5.0d
+			y: -6.0d
 		}
 		{
 			dependencies: ["6FA363E7E3BD0747"]
@@ -332,7 +334,7 @@
 			]
 			title: "{everlit.quest.ch1_nexus_stock.title}"
 			x: 7.0d
-			y: -4.5d
+			y: -6.0d
 		}
 		{
 			dependencies: ["2874FCA418527944"]
@@ -353,7 +355,7 @@
 			]
 			title: "{everlit.quest.ch1_core.title}"
 			x: 5.5d
-			y: -0.65d
+			y: -0.75d
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
@@ -373,8 +375,8 @@
 				}
 			]
 			title: "{everlit.quest.ch1_arcane_door.title}"
-			x: 2.0d
-			y: -1.5d
+			x: 3.0d
+			y: -4.0d
 		}
 		{
 			dependencies: ["1F24B004B2E31730"]
@@ -402,8 +404,8 @@
 				}
 			]
 			title: "{everlit.quest.ch1_arcane_first.title}"
-			x: 4.0d
-			y: -1.5d
+			x: 5.0d
+			y: -4.0d
 		}
 		{
 			dependencies: ["0CFD8A234D35E59D"]
@@ -425,7 +427,7 @@
 			]
 			title: "{everlit.quest.ch1_arcane_stock.title}"
 			x: 7.0d
-			y: -1.5d
+			y: -4.0d
 		}
 		{
 			dependencies: ["2874FCA418527944"]
@@ -447,7 +449,7 @@
 			]
 			title: "{everlit.quest.ch1_lens.title}"
 			x: 5.5d
-			y: 0.65d
+			y: 0.75d
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
@@ -467,8 +469,8 @@
 				}
 			]
 			title: "{everlit.quest.ch1_expedition_door.title}"
-			x: 2.0d
-			y: 1.5d
+			x: 3.0d
+			y: 4.0d
 		}
 		{
 			dependencies: ["73EC74129E68DD5C"]
@@ -496,8 +498,8 @@
 				}
 			]
 			title: "{everlit.quest.ch1_expedition_first.title}"
-			x: 4.0d
-			y: 1.5d
+			x: 5.0d
+			y: 4.0d
 		}
 		{
 			dependencies: ["3CD75E9A393F89BE"]
@@ -519,7 +521,7 @@
 			]
 			title: "{everlit.quest.ch1_expedition_stock.title}"
 			x: 7.0d
-			y: 1.5d
+			y: 4.0d
 		}
 		{
 			dependencies: ["2874FCA418527944"]
@@ -540,7 +542,7 @@
 			]
 			title: "{everlit.quest.ch1_wick.title}"
 			x: 5.5d
-			y: 3.5d
+			y: 2.25d
 		}
 		{
 			dependencies: [
@@ -556,6 +558,8 @@
 				"{everlit.quest.ch1_ignite.text2}"
 				""
 				"{everlit.quest.ch1_ignite.text4}"
+				""
+				"{everlit.quest.ch1_ignite.text6}"
 			]
 			icon: "everlit:wick_l1"
 			id: "146525F0803FC1DB"
@@ -590,6 +594,8 @@
 				"{everlit.quest.ch1_fuel.text3}"
 				""
 				"{everlit.quest.ch1_fuel.text5}"
+				""
+				"{everlit.quest.ch1_fuel.text7}"
 			]
 			icon: "everlit:kindling_harvest_t1"
 			id: "57B91C7BD876BEB3"
@@ -674,6 +680,8 @@
 				"{everlit.quest.ch1_shard.text0}"
 				""
 				"{everlit.quest.ch1_shard.text2}"
+				""
+				"{everlit.quest.ch1_shard.text4}"
 			]
 			id: "2571E6A8C83E02EA"
 			tasks: [
@@ -685,7 +693,7 @@
 			]
 			title: "{everlit.quest.ch1_shard.title}"
 			x: 14.5d
-			y: 0.0d
+			y: 1.5d
 		}
 		{
 			can_repeat: true
@@ -711,7 +719,7 @@
 			]
 			title: "{everlit.quest.ch1_shard_reissue.title}"
 			x: 14.5d
-			y: 1.5d
+			y: 3.25d
 		}
 		{
 			dependencies: ["095663093F98233E"]
@@ -735,7 +743,7 @@
 				}
 			]
 			title: "{everlit.quest.ch1_nether_prep.title}"
-			x: 14.5d
+			x: 15.5d
 			y: -1.5d
 		}
 		{
@@ -764,7 +772,7 @@
 			]
 			title: "{everlit.quest.ch1_tech_core.title}"
 			x: 16.5d
-			y: 0.0d
+			y: 1.5d
 		}
 		{
 			dependencies: [
@@ -778,6 +786,8 @@
 				"{everlit.quest.ch1_done.text2}"
 				""
 				"{everlit.quest.ch1_done.text4}"
+				""
+				"{everlit.quest.ch1_done.text6}"
 			]
 			icon: "minecraft:netherrack"
 			id: "1EC199702A0F64B2"
@@ -952,8 +962,8 @@
 				}
 			]
 			title: "{everlit.quest.ch1_harvest_door.title}"
-			x: 2.0d
-			y: 4.5d
+			x: 3.0d
+			y: 6.0d
 		}
 		{
 			dependencies: ["6BA2DD4E86A50A1B"]
@@ -977,8 +987,8 @@
 				}
 			]
 			title: "{everlit.quest.ch1_harvest_first.title}"
-			x: 4.0d
-			y: 4.5d
+			x: 5.0d
+			y: 6.0d
 		}
 		{
 			dependencies: ["1F3E17A45FAE6439"]
@@ -1000,7 +1010,7 @@
 			]
 			title: "{everlit.quest.ch1_harvest_stock.title}"
 			x: 7.0d
-			y: 4.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
@@ -1016,8 +1026,8 @@
 				}
 			]
 			title: "{everlit.quest.ch1_builder_door.title}"
-			x: 2.0d
-			y: 7.5d
+			x: 3.0d
+			y: 8.0d
 		}
 		{
 			dependencies: ["7DD442175AF7FA4B"]
@@ -1041,8 +1051,8 @@
 				}
 			]
 			title: "{everlit.quest.ch1_builder_first.title}"
-			x: 4.0d
-			y: 7.5d
+			x: 5.0d
+			y: 8.0d
 		}
 		{
 			dependencies: ["26E3B948834340D4"]
@@ -1064,7 +1074,7 @@
 			]
 			title: "{everlit.quest.ch1_builder_stock.title}"
 			x: 7.0d
-			y: 7.5d
+			y: 8.0d
 		}
 	]
 	subtitle: ["{everlit.chapter.ch1.sub0}"]

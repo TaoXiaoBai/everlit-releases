@@ -140,6 +140,21 @@ def main(argv):
     if joined:
         detail = " / ".join(opening)[:240] or "没有收到片头渲染记录"
         print(f"| 首次进世界的开场动画 | {'通过' if opening_ok else '**不符**'} | {detail} |")
+    # 这些名称只有客户端能解析。连同手册链接一并核对，避免静态扫描漏掉回退到英文的条目。
+    names = {}
+    for line in text:
+        if "[everlit-ci] field-name: " in line:
+            fields = line.split("[everlit-ci] field-name: ", 1)[1].split(" | ")
+            if len(fields) == 3:
+                names[fields[0]] = fields[2].strip()
+    bad_names = [key for key, title in names.items() if not re.search("[一-龥]", title)]
+    expected = {"chipped:carpenters_table": "木匠台", "chipped:mason_table": "石匠台",
+                "naturalist:bug_net": "捕虫网", "gtceu:coke_gem": "焦煤"}
+    names_ok = len(names) == 18 and not bad_names and all(names.get(k) == v for k, v in expected.items())
+    broken = [line for line in text if "Failed to parse book link" in line or "Invalid entry link" in line]
+    if joined:
+        print(f"| 第一阶段物品实际中文名 | {'通过' if names_ok else '**不符**'} | {len(names)-len(bad_names)}/18，{'、'.join(bad_names) or '无英文回退'} |")
+        print(f"| 手册链接 | {'通过' if not broken else '**不符**'} | 失效链接相关报错 {len(broken)} 行 |")
     emi_present = any("[EMI]" in line for line in text)
     emi_ok = True
     if emi_present and joined:
@@ -152,7 +167,7 @@ def main(argv):
             detail += f"；载入出错的插件：{bad_plugins}"
         print(f"| EMI 载入全部插件 | {'通过' if emi_ok else '**不符**'} | {detail} |")
         if repair:
-            print(f"| EMI 的修理配方报错 | 记录 | {repair} 条（某些工具的修理材料是空的，EMI 跳过了它们；已知问题） |")
+            print(f"| EMI 的修理配方报错 | 记录 | {repair} 条（基线为天境 28 件战利品的空修理标签，超过基线需排查） |")
     if errors:
         top = "；".join(f"{k} {v}" for k, v in errors.most_common(6))
         print(f"| ERROR 最多的来源 | 记录 | {top} |")
@@ -172,7 +187,7 @@ def main(argv):
         print("\n日志末尾：\n\n```")
         print("\n".join(x[:300] for x in text[-60:]))
         print("```")
-    ok = outcome == "success" and joined and not crashes and not resource_own and player_ok and not oom and emi_ok and text_ok and lang_ok and forge_ok and popup_ok and opening_ok
+    ok = outcome == "success" and joined and not crashes and not resource_own and player_ok and not oom and emi_ok and text_ok and lang_ok and forge_ok and popup_ok and opening_ok and names_ok and not broken
     desc = f"{'进了世界' if joined else '没进世界'}；ERROR {levels['ERROR']}；本包资源报错 {len(resource_own)}"
     print(f"\nstate={'success' if ok else 'failure'}\ndesc={desc}")
     return 0 if ok else 1

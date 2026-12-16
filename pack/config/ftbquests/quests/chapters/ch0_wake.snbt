@@ -17,6 +17,8 @@
 				"{everlit.quest.ch0_wake.text4}"
 				""
 				"{everlit.quest.ch0_wake.text6}"
+				""
+				"{everlit.quest.ch0_wake.text8}"
 			]
 			icon: "minecraft:torch"
 			id: "4C12A631F4547CBE"
@@ -140,7 +142,7 @@
 			]
 			title: "{everlit.quest.ch0_guilds.title}"
 			x: 6.0d
-			y: -1.5d
+			y: -2.0d
 		}
 		{
 			dependencies: ["4C12A631F4547CBE"]
@@ -213,7 +215,7 @@
 			]
 			title: "{everlit.quest.ch0_iron.title}"
 			x: 6.0d
-			y: 0.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["4C12A631F4547CBE"]
@@ -232,8 +234,8 @@
 				}
 			]
 			title: "{everlit.quest.ch0_food.title}"
-			x: 2.0d
-			y: 1.5d
+			x: 1.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["2FECA8103FF7F107"]
@@ -259,8 +261,8 @@
 				}
 			]
 			title: "{everlit.quest.ch0_bed.title}"
-			x: 4.0d
-			y: 1.5d
+			x: 3.5d
+			y: 1.75d
 		}
 		{
 			dependencies: ["2FECA8103FF7F107"]
@@ -274,8 +276,8 @@
 				}
 			]
 			title: "{everlit.quest.ch0_campfire.title}"
-			x: 6.0d
-			y: 1.5d
+			x: 4.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["716413F224D79D3A"]
@@ -283,6 +285,8 @@
 				"{everlit.quest.ch0_home.text0}"
 				""
 				"{everlit.quest.ch0_home.text2}"
+				""
+				"{everlit.quest.ch0_home.text4}"
 			]
 			id: "5D2E2DD588E5634A"
 			rewards: [
@@ -312,8 +316,8 @@
 				}
 			]
 			title: "{everlit.quest.ch0_home.title}"
-			x: 6.0d
-			y: 3.0d
+			x: 7.0d
+			y: 2.5d
 		}
 		{
 			dependencies: ["5D2E2DD588E5634A"]
@@ -329,8 +333,8 @@
 				}
 			]
 			title: "{everlit.quest.ch0_backpack.title}"
-			x: 8.0d
-			y: 3.0d
+			x: 8.5d
+			y: 3.5d
 		}
 		{
 			dependencies: ["5D2E2DD588E5634A"]
@@ -350,7 +354,7 @@
 				}
 			]
 			title: "{everlit.quest.ch0_waystone.title}"
-			x: 8.0d
+			x: 7.0d
 			y: 4.5d
 		}
 		{
@@ -394,6 +398,8 @@
 				"{everlit.quest.ch0_done.text0}"
 				""
 				"{everlit.quest.ch0_done.text2}"
+				""
+				"{everlit.quest.ch0_done.text4}"
 			]
 			icon: "everlit:beacon_brazier"
 			id: "20850552DEAF3F52"
