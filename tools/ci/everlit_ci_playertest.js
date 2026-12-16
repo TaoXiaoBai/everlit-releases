@@ -239,6 +239,38 @@ function everlitPlayertestLight(server, player, n, keepProgress) {
         everlitPlayertestRecord('接入个人油路并结算', api.fuelOnce(server, found, time) && data.getInt(key) == 1 && found.builderUntil == time + api.fuelPeriod, data.getInt(key))
         click()
         everlitPlayertestRecord('断开油路', !found.grid, found.grid)
+        // In the disposable client world, verify a real activation, a missing light and replay.
+        var sx = x - 7
+        var lodestone = new BlockPos(sx, y, z)
+        var target = new BlockHitResult(new Vec3(sx + 0.5, y + 1, z + 0.5), Direction.UP, lodestone, false)
+        var skyAdv = server.getAdvancements().getAdvancement(new ResourceLocation('everlit', 'exhibit/observatory'))
+        function inspectSky() {
+          ForgeHooks.onRightClickBlock(player, InteractionHand.MAIN_HAND, lodestone, target)
+          return player.getAdvancements().getOrStartProgress(skyAdv).isDone()
+        }
+        try {
+          for (var ix = -3; ix <= 3; ix += 3) {
+            for (var iz = -3; iz <= 3; iz += 3) {
+              if (ix == 0 && iz == 0) continue
+              level.getBlock(sx + ix, y, z + iz).set(ix == 0 || iz == 0 ? 'minecraft:purpur_pillar' : 'minecraft:amethyst_block')
+              level.getBlock(sx + ix, y + 1, z + iz).set(ix == -3 && iz == -3 ? 'minecraft:air' : 'minecraft:sea_lantern')
+            }
+          }
+          level.getBlock(sx, y, z).set('minecraft:lodestone')
+          player.setItemInHand(InteractionHand.MAIN_HAND, Item.of('everlit:dock_star'))
+          everlitPlayertestRecord('星台缺一灯不签收', !inspectSky(), '')
+          level.getBlock(sx - 3, y + 1, z - 3).set('minecraft:sea_lantern')
+          everlitPlayertestRecord('星台实地验收保留总控盘', inspectSky() && inspectSky() &&
+            String(player.getItemInHand(InteractionHand.MAIN_HAND).id) == 'everlit:dock_star', '')
+        } finally {
+          for (var ax = -3; ax <= 3; ax += 3) {
+            for (var az = -3; az <= 3; az += 3) {
+              level.getBlock(sx + ax, y + 1, z + az).set('minecraft:air')
+              level.getBlock(sx + ax, y, z + az).set('minecraft:air')
+            }
+          }
+          server.runCommandSilent('advancement revoke ' + player.username + ' only everlit:exhibit/observatory')
+        }
       } finally {
         data.remove(key)
         player.setShiftKeyDown(oldShift)

@@ -14308,7 +14308,8 @@
       -2
      ],
      "deps": [
-      "ch5_tech_core"
+      "ch5_tech_core",
+      "ch5_light"
      ],
      "text": [
       "在末地为调度台留一块平地。带两块紫珀回来压衬片。以下各步只看背包，先让任务亮起再用料。"
@@ -14557,7 +14558,8 @@
      ],
      "icon": "ad_astra:tier_1_rocket",
      "shape": "hexagon",
-     "size": 1.5
+     "size": 1.5,
+     "hide_until_deps_complete": true
     },
     {
      "key": "ch6_cores",
@@ -15754,7 +15756,8 @@
       -2
      ],
      "deps": [
-      "ch6_tech_core"
+      "ch6_tech_core",
+      "ch6_light"
      ],
      "text": [
       "从外岛运回调度台。若原来的持有人已离队，可按第五章配方再造，不需要重交火种。"
@@ -15937,7 +15940,8 @@
       "ch6_dock_7"
      ],
      "text": [
-      "UV 组装机装入中继环、量子传送装置、聚变堆框架、第六章工艺核心，加 576 mB 焊锡合金。把总控盘收好，返回本章收尾。"
+      "UV 组装机装入中继环、量子传送装置、聚变堆框架、第六章工艺核心，加 576 mB 焊锡合金。把总控盘收好，返回本章收尾。",
+      "通关后还可以拿它在「挑战」里验收四方星台。"
      ],
      "tasks": [
       {
@@ -15986,7 +15990,8 @@
      ],
      "icon": "everlit:everlit_lamp",
      "shape": "hexagon",
-     "size": 1.5
+     "size": 1.5,
+     "hide_until_deps_complete": true
     },
     {
      "key": "final_supply",
@@ -16171,7 +16176,8 @@
      "text": [
       "搭好以后，手持七级灯芯右键核心座。",
       "",
-      "七级灯塔的范围是八十格。"
+      "七级灯塔的范围是八十格。",
+      "交齐火种前先确认「第六盏灯」已收尾。第六章上方的投产线完成后，回到这里交差。"
      ],
      "tasks": [
       {
@@ -16196,7 +16202,8 @@
       -3.75
      ],
      "deps": [
-      "final_ignite"
+      "final_ignite",
+      "ch6_done"
      ],
      "text": [
       "上交 1024 个七阶锅炉火种。",
@@ -16208,7 +16215,8 @@
        "submit": "everlit:kindling_artisan_t7",
        "count": 1024
       }
-     ]
+     ],
+     "hide_until_deps_complete": true
     },
     {
      "key": "final_tribute_nexus",
@@ -16218,7 +16226,8 @@
       -2.25
      ],
      "deps": [
-      "final_ignite"
+      "final_ignite",
+      "ch6_done"
      ],
      "text": [
       "上交 1024 个七阶电弧火种。",
@@ -16230,7 +16239,8 @@
        "submit": "everlit:kindling_nexus_t7",
        "count": 1024
       }
-     ]
+     ],
+     "hide_until_deps_complete": true
     },
     {
      "key": "final_tribute_arcane",
@@ -16240,7 +16250,8 @@
       -0.75
      ],
      "deps": [
-      "final_ignite"
+      "final_ignite",
+      "ch6_done"
      ],
      "text": [
       "上交 1024 个七阶符文火种。",
@@ -16252,7 +16263,8 @@
        "submit": "everlit:kindling_arcane_t7",
        "count": 1024
       }
-     ]
+     ],
+     "hide_until_deps_complete": true
     },
     {
      "key": "final_tribute_expedition",
@@ -16262,7 +16274,8 @@
       0.75
      ],
      "deps": [
-      "final_ignite"
+      "final_ignite",
+      "ch6_done"
      ],
      "text": [
       "上交 1024 个七阶狩猎火种。",
@@ -16274,7 +16287,8 @@
        "submit": "everlit:kindling_expedition_t7",
        "count": 1024
       }
-     ]
+     ],
+     "hide_until_deps_complete": true
     },
     {
      "key": "final_tribute_harvest",
@@ -16284,7 +16298,8 @@
       2.25
      ],
      "deps": [
-      "final_ignite"
+      "final_ignite",
+      "ch6_done"
      ],
      "text": [
       "上交 1024 个七阶灶台火种。",
@@ -16296,7 +16311,8 @@
        "submit": "everlit:kindling_harvest_t7",
        "count": 1024
       }
-     ]
+     ],
+     "hide_until_deps_complete": true
     },
     {
      "key": "final_tribute_builder",
@@ -16306,7 +16322,8 @@
       3.75
      ],
      "deps": [
-      "final_ignite"
+      "final_ignite",
+      "ch6_done"
      ],
      "text": [
       "上交 1024 个七阶窑炉火种。",
@@ -16318,7 +16335,8 @@
        "submit": "everlit:kindling_builder_t7",
        "count": 1024
       }
-     ]
+     ],
+     "hide_until_deps_complete": true
     },
     {
      "key": "final_light",
@@ -19873,6 +19891,202 @@
        "xp_levels": 2
       }
      ]
+    },
+    {
+     "key": "challenge_work_artisan",
+     "title": "工匠 · 四批齐发",
+     "pos": [
+      2,
+      11
+     ],
+     "deps": [
+      "master_artisan_gold_ingot_save"
+     ],
+     "text": [
+      "学完金锭的余料。主手拿 4 份橙色染料，副手放 16 份普通粗金，蹲下右键完整的六级以上亮塔核心座。必须在同一次加工中完成四批。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:exhibit/artisan",
+       "name": "工匠 · 四批齐发"
+      }
+     ],
+     "icon": "minecraft:gold_ingot",
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "challenge_work_nexus",
+     "title": "枢机 · 四批齐发",
+     "pos": [
+      4,
+      11
+     ],
+     "deps": [
+      "master_nexus_piston_save"
+     ],
+     "text": [
+      "学完活塞的余料。主手拿 4 份黄色染料，副手放 24 份普通橡木木板，蹲下右键完整的六级以上亮塔核心座。必须在同一次加工中完成四批。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:exhibit/nexus",
+       "name": "枢机 · 四批齐发"
+      }
+     ],
+     "icon": "minecraft:piston",
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "challenge_work_arcane",
+     "title": "秘法 · 四批齐发",
+     "pos": [
+      6,
+      11
+     ],
+     "deps": [
+      "master_arcane_spectral_arrow_save"
+     ],
+     "text": [
+      "学完光灵箭的余料。主手拿 4 份紫色染料，副手放 16 份普通荧石粉，蹲下右键完整的六级以上亮塔核心座。必须在同一次加工中完成四批。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:exhibit/arcane",
+       "name": "秘法 · 四批齐发"
+      }
+     ],
+     "icon": "minecraft:spectral_arrow",
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "challenge_work_expedition",
+     "title": "远征 · 四批齐发",
+     "pos": [
+      8,
+      11
+     ],
+     "deps": [
+      "master_expedition_fishing_rod_save"
+     ],
+     "text": [
+      "学完钓鱼竿的余料。主手拿 4 份淡蓝色染料，副手放 20 份普通线，蹲下右键完整的六级以上亮塔核心座。必须在同一次加工中完成四批。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:exhibit/expedition",
+       "name": "远征 · 四批齐发"
+      }
+     ],
+     "icon": "minecraft:fishing_rod",
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "challenge_work_harvest",
+     "title": "丰饶 · 四批齐发",
+     "pos": [
+      10,
+      11
+     ],
+     "deps": [
+      "master_harvest_pumpkin_pie_save"
+     ],
+     "text": [
+      "学完南瓜派的余料。主手拿 4 份绿色染料，副手放 20 份普通胡萝卜，蹲下右键完整的六级以上亮塔核心座。必须在同一次加工中完成四批。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:exhibit/harvest",
+       "name": "丰饶 · 四批齐发"
+      }
+     ],
+     "icon": "minecraft:pumpkin_pie",
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "challenge_work_builder",
+     "title": "营造 · 四批齐发",
+     "pos": [
+      12,
+      11
+     ],
+     "deps": [
+      "master_builder_polished_diorite_save"
+     ],
+     "text": [
+      "学完磨制闪长岩的余料。主手拿 4 份棕色染料，副手放 16 份普通闪长岩，蹲下右键完整的六级以上亮塔核心座。必须在同一次加工中完成四批。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:exhibit/builder",
+       "name": "营造 · 四批齐发"
+      }
+     ],
+     "icon": "minecraft:polished_diorite",
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "challenge_work_observatory",
+     "title": "奇观 · 四方星台",
+     "pos": [
+      2,
+      13
+     ],
+     "deps": [
+      "final_light"
+     ],
+     "text": [
+      "在主世界亮塔范围内放磁石。以磁石为中心，东、西、南、北各隔两格放一根紫珀柱，四个对角各沿两轴走三格放一块紫水晶块。八个底座均与磁石同高，各放一盏海晶灯在上面。通关后主手拿群星总控盘，副手空，蹲下右键磁石。总控盘不消耗。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:exhibit/observatory",
+       "name": "奇观 · 四方星台"
+      }
+     ],
+     "icon": "everlit:dock_star",
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
     }
    ]
   },
@@ -46561,209 +46775,22 @@
   "create_enchantment_industry:experience_cake",
   "create_enchantment_industry:experience_cake_slice",
   "create_enchantment_industry:super_experience_nugget",
-  "create:blaze_burner",
-  "ad_astra:desh_plate",
-  "ae2:silicon_press",
-  "gtceu:hssg_plate",
-  "botania:life_essence",
-  "bloodmagic:etherealslate",
-  "twilightforest:raven_feather",
-  "twilightforest:torchberries",
-  "aether:swet_ball",
-  "aether:aechor_petal",
-  "undergarden:utheric_shard",
-  "undergarden:brute_tusk",
-  "deeperdarker:sculk_bone",
-  "deeperdarker:soul_dust",
-  "ad_astra:calorite_ingot",
-  "ad_astra:ice_shard",
-  "bakery:baguette",
-  "lightmanscurrency:coinmint",
-  "ad_astra:moon_stone_bricks",
-  "ad_astra:mars_stone_bricks",
-  "ad_astra:venus_stone_bricks",
-  "ad_astra:glacio_stone_bricks",
-  "ad_astra:mercury_stone_bricks",
-  "ad_astra:permafrost_bricks",
-  "twilightforest:liveroot",
-  "aether:ambrosium_shard",
-  "aether:holystone",
-  "undergarden:raw_cloggrum",
-  "deeperdarker:heart_of_the_deep",
-  "endersdelight:chorus_pie",
-  "ad_astra:tier_1_rocket",
-  "ad_astra:cheese",
-  "ad_astra:ostrum_plate",
-  "ad_astra:calorite_plate",
-  "ad_astra:mars_sand",
-  "cataclysm:remnant_skull",
-  "cataclysm:cursium_ingot",
-  "cataclysm:essence_of_the_storm",
-  "ae2:quantum_ring",
-  "bloodmagic:archmagebloodorb",
-  "cataclysm:music_disc_ignis",
-  "cataclysm:music_disc_ender_guardian",
-  "cataclysm:music_disc_the_harbinger",
-  "cataclysm:music_disc_the_leviathan",
-  "nethersdelight:hoglin_sirloin",
-  "nethersdelight:magma_gelatin",
-  "farmersdelight:honey_cookie",
-  "productivebees:powered_centrifuge",
-  "mekanismgenerators:wind_generator",
-  "mekanismgenerators:bio_generator",
-  "nethersdelight:stuffed_hoglin",
-  "farmersdelight:honey_glazed_ham_block",
-  "constructionwand:diamond_wand",
-  "tconstruct:ingot_cast",
-  "tconstruct:seared_basin",
-  "tconstruct:rose_gold_ingot",
-  "gtceu:iron_hammer",
-  "gtceu:iron_file",
-  "gtceu:flint_mortar",
-  "gtceu:raw_cassiterite",
-  "gtceu:raw_chalcopyrite",
-  "gtceu:lp_steam_furnace",
-  "botania:mana_tablet",
-  "ars_nouveau:worn_notebook",
-  "ars_nouveau:blue_archwood_log",
-  "ars_nouveau:volcanic_sourcelink",
-  "ars_nouveau:agronomic_sourcelink",
-  "naturalist:bug_net",
-  "sophisticatedbackpacks:upgrade_base",
-  "sophisticatedbackpacks:pickup_upgrade",
-  "sophisticatedbackpacks:feeding_upgrade",
-  "sophisticatedbackpacks:copper_backpack",
-  "storagedrawers:compacting_drawers_3",
-  "storagedrawers:controller",
-  "sophisticatedstorage:barrel",
-  "chipped:mason_table",
-  "handcrafted:oak_chair",
-  "comforts:sleeping_bag_white",
-  "supplementaries:sack",
-  "supplementaries:jar",
-  "simplyswords:iron_longsword",
-  "mysticalagriculture:inferium_essence",
-  "gtceu:ash_dust",
-  "create:brass_funnel",
-  "create:smart_chute",
-  "create:mechanical_arm",
-  "farmersdelight:onion_crate",
-  "farmersdelight:tomato_crate",
-  "farmersdelight:cabbage_crate",
-  "farmersdelight:cabbage_rolls",
-  "farmersdelight:apple_pie",
-  "farmersdelight:roast_chicken_block",
-  "farmersdelight:stuffed_pumpkin_block",
-  "ae2:charger",
-  "ae2:energy_acceptor",
-  "ae2:drive",
-  "ae2:item_storage_cell_1k",
-  "ae2:crafting_terminal",
-  "ae2:item_storage_cell_4k",
-  "botania:rune_water",
-  "botania:rune_spring",
-  "botania:rune_summer",
-  "ars_nouveau:whirlisprig_charm",
-  "mekanism:logistical_sorter",
-  "mekanism:basic_logistical_transporter",
-  "mekanism:crusher",
-  "mekanism:energized_smelter",
-  "mekanism:electrolytic_separator",
-  "mekanism:purification_chamber",
-  "mekanism:advanced_energy_cube",
-  "undergarden:froststeel_ingot",
-  "deeperdarker:echo_planks",
-  "deeperdarker:cobbled_sculk_stone",
-  "industrialforegoing:plant_sower",
-  "industrialforegoing:plant_gatherer",
-  "farmersdelight:rice_bale",
-  "farmersdelight:shepherds_pie_block",
-  "farmersdelight:sweet_berry_cheesecake",
-  "ae2:pattern_provider",
-  "ae2:16k_crafting_storage",
-  "botania:natura_pylon",
-  "botania:pixie_dust",
-  "botania:dreamwood",
-  "ad_astra:solar_panel",
-  "ad_astra:oxygen_loader",
-  "ad_astra:oxygen_distributor",
-  "ad_astra:oxygen_sensor",
-  "ad_astra:steel_sliding_door",
-  "ad_astra:gravity_normalizer",
-  "ad_astra:cryo_freezer",
-  "ae2:item_storage_cell_16k",
-  "ae2:dense_energy_cell",
-  "ae2:64k_crafting_storage",
-  "ad_astra:cheese_block",
-  "ad_astra:space_helmet",
-  "ad_astra:space_suit",
-  "ad_astra:space_pants",
-  "ad_astra:space_boots",
-  "ad_astra:fuel_refinery",
-  "ad_astra:launch_pad",
-  "ad_astra:netherite_space_helmet",
-  "ad_astra:netherite_space_suit",
-  "ad_astra:netherite_space_pants",
-  "ad_astra:netherite_space_boots",
-  "mysticalagriculture:supremium_essence",
-  "mysticalagriculture:awakened_supremium_essence",
-  "gtceu:iv_field_generator",
-  "ars_nouveau:air_essence",
-  "ars_nouveau:water_essence",
-  "ars_nouveau:earth_essence",
-  "gtceu:distillation_tower",
-  "gtceu:polyethylene_plate",
   "gtceu:epoxy_plate",
-  "gtceu:silicon_boule",
   "gtceu:silicon_wafer",
-  "gtceu:luv_machine_hull",
-  "gtceu:luv_assembler",
-  "gtceu:nano_cpu_chip",
-  "gtceu:zpm_machine_hull",
-  "gtceu:zpm_electric_motor",
-  "gtceu:zpm_assembler",
-  "gtceu:uv_machine_hull",
-  "gtceu:uv_electric_pump",
-  "gtceu:uv_assembler",
-  "constructionwand:stone_wand",
-  "constructionwand:iron_wand",
-  "constructionwand:core_angel",
-  "constructionwand:infinity_wand",
-  "nethersdelight:blackstone_stove",
-  "nethersdelight:nether_brick_smoker",
-  "nethersdelight:soul_compost",
-  "nethersdelight:strider_moss_stew",
-  "mekanismgenerators:heat_generator",
-  "mekanismgenerators:gas_burning_generator",
-  "endersdelight:endstone_stove",
-  "endersdelight:chorus_crate",
-  "endersdelight:chorus_juice",
-  "endersdelight:chorus_stew",
-  "endersdelight:chorus_pie_slice",
-  "productivebees:advanced_oak_beehive",
-  "productivebees:centrifuge",
-  "productivebees:upgrade_bee_sampler",
-  "megacells:accumulation_processor_press",
-  "megacells:printed_accumulation_processor",
-  "megacells:accumulation_processor",
-  "megacells:cell_component_1m",
-  "megacells:item_storage_cell_1m",
-  "megacells:1m_crafting_storage",
-  "megacells:mega_pattern_provider",
-  "megacells:mega_crafting_accelerator",
-  "megacells:mega_crafting_monitor",
-  "waystones:warp_scroll",
   "ae2:engineering_processor",
+  "ae2:pattern_provider",
   "mekanismgenerators:fission_reactor_port",
+  "gtceu:luv_machine_hull",
+  "ad_astra:desh_plate",
+  "ad_astra:moon_stone_bricks",
+  "ae2:quantum_ring",
+  "gtceu:nano_cpu_chip",
   "mekanism:quantum_entangloporter",
   "mekanismgenerators:fusion_reactor_frame",
   "thermal:corn_seeds",
   "thermal:bell_pepper_seeds",
   "thermal:peanut_seeds",
   "rechiseled:chisel",
-  "rechiseled:stone_tiles",
-  "rechiseled:oak_planks_mosaic",
-  "rechiseled:iron_block_sheets",
   "oceansdelight:cut_tentacles",
   "oceansdelight:squid_rings",
   "oceansdelight:fugu_slice",
@@ -46772,6 +46799,7 @@
   "oceansdelight:braised_sea_pickle",
   "oceansdelight:guardian_soup",
   "mekanismgenerators:solar_panel",
+  "mekanismgenerators:wind_generator",
   "mekanismgenerators:turbine_casing",
   "mekanismgenerators:turbine_rotor",
   "ars_nouveau:glyph_light",
@@ -47828,7 +47856,8 @@
    "amount": 4,
    "bonus": "minecraft:gold_nugget",
    "stage": "everlit_master_artisan_gold_ingot_",
-   "level": 6
+   "level": 6,
+   "exhibit": "artisan"
   },
   {
    "stamp": "minecraft:yellow_dye",
@@ -47888,7 +47917,8 @@
    "amount": 1,
    "bonus": "minecraft:stone_button",
    "stage": "everlit_master_nexus_piston_",
-   "level": 6
+   "level": 6,
+   "exhibit": "nexus"
   },
   {
    "stamp": "minecraft:purple_dye",
@@ -47948,7 +47978,8 @@
    "amount": 4,
    "bonus": "minecraft:torch",
    "stage": "everlit_master_arcane_spectral_arrow_",
-   "level": 6
+   "level": 6,
+   "exhibit": "arcane"
   },
   {
    "stamp": "minecraft:light_blue_dye",
@@ -48008,7 +48039,8 @@
    "amount": 1,
    "bonus": "minecraft:tripwire_hook",
    "stage": "everlit_master_expedition_fishing_rod_",
-   "level": 6
+   "level": 6,
+   "exhibit": "expedition"
   },
   {
    "stamp": "minecraft:green_dye",
@@ -48068,7 +48100,8 @@
    "amount": 2,
    "bonus": "minecraft:pumpkin_seeds",
    "stage": "everlit_master_harvest_pumpkin_pie_",
-   "level": 6
+   "level": 6,
+   "exhibit": "harvest"
   },
   {
    "stamp": "minecraft:brown_dye",
@@ -48128,7 +48161,31 @@
    "amount": 4,
    "bonus": "minecraft:diorite_slab",
    "stage": "everlit_master_builder_polished_diorite_",
-   "level": 6
+   "level": 6,
+   "exhibit": "builder"
+  }
+ ],
+ "exhibits": [
+  {
+   "key": "artisan"
+  },
+  {
+   "key": "nexus"
+  },
+  {
+   "key": "arcane"
+  },
+  {
+   "key": "expedition"
+  },
+  {
+   "key": "harvest"
+  },
+  {
+   "key": "builder"
+  },
+  {
+   "key": "observatory"
   }
  ]
 }

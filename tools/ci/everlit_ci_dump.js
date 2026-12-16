@@ -238,10 +238,27 @@ function everlitCiEdges(parsed) {
 
 // 服务器加载完以后，用配方对象自己的接口再拆一遍（getIngredients / getResultItem）。
 // 多数模组的配方这样拆得准（每个格子的可选项都对）；拆不出来的再用上面 JSON 的结果。
+function everlitCiRecipeList(raw) {
+  // Rhino can expose either a flat recipe collection or a map grouped by type.
+  if (typeof raw.toArray == 'function') return raw.toArray()
+  var groups = raw.values().toArray()
+  var recipes = []
+  for (var g = 0; g < groups.length; g++) {
+    var group = groups[g]
+    if (typeof group.getResultItem == 'function') {
+      recipes.push(group)
+      continue
+    }
+    var rows = group.values().toArray()
+    for (var r = 0; r < rows.length; r++) recipes.push(rows[r])
+  }
+  return recipes
+}
+
 function everlitCiDumpRecipeObjects(server) {
   var ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
   var access = server.registryAccess()
-  var all = server.getRecipeManager().getRecipes().toArray()
+  var all = everlitCiRecipeList(server.getRecipeManager().getRecipes())
   var out = {}
   var ok = 0
   for (var i = 0; i < all.length; i++) {
@@ -280,6 +297,7 @@ function everlitCiDumpRecipeObjects(server) {
       continue
     }
   }
+  if (!ok) throw new Error('No readable recipe objects in ' + all.length + ' entries')
   JsonIO.write(EVERLIT_CI_OUT + 'recipes_all_obj.json', out)
   console.info('[everlit-ci] recipe objects: ' + all.length + ' 条，拆得出的 ' + ok + ' 条')
 }

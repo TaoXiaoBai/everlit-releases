@@ -122,11 +122,12 @@ console.log('6 routes: team delegation, outsider, sender leaves, re-sign, race a
 // Test the shipping tower handler with a shared build and separate player stages.
 vm.runInContext(fs.readFileSync('pack/kubejs/server_scripts/everlit_generated_work.js','utf8'),ctx)
 vm.runInContext(beacons.slice(beacons.indexOf('function everlitTowerWork('),beacons.indexOf("BlockEvents.rightClicked('everlit:beacon_core'")),ctx)
+vm.runInContext(fs.readFileSync("pack/kubejs/server_scripts/everlit_observatory.js","utf8"),ctx)
 let received=[], tower={level:6,lit:true}, intact=true
 ctx.everlitBeaconLoad=()=>[tower]
 ctx.everlitBeaconFind=()=>0
 ctx.everlitBeaconCheck=()=>({ok:intact})
-const artisan={...player,give(it){received.push([it.id,it.count])}}
+const artisan={...player,getAdvancements:()=>({getOrStartProgress:adv=>({isDone:()=>seen.has(adv)}),award(adv){seen.add(adv);return true}}),give(it){received.push([it.id,it.count])}}
 const other={...artisan,stages:{has:k=>k==='everlit_lit_ch1'}}
 for (const row of ctx.global.everlitTowerWork) {
   tower.level=6
@@ -175,3 +176,47 @@ for (const row of ctx.global.everlitTowerWork) {
   assert.deepEqual(received,[])
 }
 console.log('36 tower recipes: personal skills, NBT, tier, damaged tower, batch limits and remainders passed')
+for(const desk of ctx.global.everlitDispatchDesks) assert(seen.has('everlit:exhibit/'+desk.guild))
+seen.clear()
+world.clear()
+stages.clear()
+level.dimension='minecraft:overworld'
+covered=true
+off=slot('minecraft:air',0)
+const site={server,level,player:artisan,block:{x:0,y:0,z:0}}
+for (let dx of [-3,0,3]) for(let dz of [-3,0,3]) {
+ if (!dx && !dz) continue
+ world.set([dx,0,dz].join(','),!dx||!dz?'minecraft:purpur_pillar':'minecraft:amethyst_block')
+ world.set([dx,1,dz].join(','),'minecraft:sea_lantern')
+}
+const check=()=>ctx.everlitObservatory(site)
+assert.equal(check(),false)
+stages.add('everlit_lit_final')
+covered=false
+assert.equal(check(),false)
+covered=true
+level.dimension='minecraft:the_end'
+assert.equal(check(),false)
+level.dimension='minecraft:overworld'
+off=slot('minecraft:paper')
+assert.equal(check(),false)
+off=slot('minecraft:air',0)
+for (const [spot,block] of world) {
+ world.set(spot,'minecraft:air')
+ assert.equal(check(),false,spot)
+ world.set(spot,block)
+}
+assert.equal(seen.size,0)
+assert(check() && check())
+assert.deepEqual([...seen],['everlit:exhibit/observatory'])
+console.log('Six workshop proofs and observatory: all 16 missing blocks, world, stage, coverage and duplicate use passed')
+// Rhino exposes two views of the same RecipeManager, depending on mod mixins.
+const dump=fs.readFileSync('tools/ci/everlit_ci_dump.js','utf8')
+vm.runInContext(dump.slice(dump.indexOf('function everlitCiRecipeList('),dump.indexOf('function everlitCiDumpRecipeObjects(')),ctx)
+const collection=rows=>({toArray:()=>rows})
+const grouped=rows=>({values:()=>collection(rows)})
+const examples=[1,2,3].map(id=>({getResultItem(){},id}))
+for(const view of [collection(examples),grouped(examples),grouped([grouped(examples.slice(0,1)),grouped(examples.slice(1))])]) {
+ assert.deepEqual(Array.from(ctx.everlitCiRecipeList(view)), examples)
+}
+console.log('Flat and grouped recipe exports preserve every object')

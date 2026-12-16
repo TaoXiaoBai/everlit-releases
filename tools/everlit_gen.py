@@ -244,6 +244,7 @@ def outputs(root: Path):
                                             ("freight", "freight", "everlitFreightRoutes", "key"),
                                             ("station", "stations", "everlitStations", "key"),
                                             ("crew", "crew", "everlitCrewRecords", "key"),
+                                            ("exhibit", "exhibits", "everlitExhibits", "key"),
                                             ("dispatch", "dispatch", "everlitDispatchDesks", "guild")):
             entries = quests.get(field, [])
             if not entries:

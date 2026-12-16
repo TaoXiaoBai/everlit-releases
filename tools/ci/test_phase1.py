@@ -51,6 +51,12 @@ class Expansion(unittest.TestCase):
                 if page in ("ch5", "ch6"):
                     end = next(q for q in original["quests"] if q["key"] == page + "_done")
                     self.assertEqual(end["deps"].pop(), page + "_dock_8")
+                # Only the two chapter entries and six final deliveries gain linear gates.
+                for q in original["quests"]:
+                    if q["key"] in ("ch6_start", "final_start") or q["key"].startswith("final_tribute_"):
+                        self.assertTrue(q.pop("hide_until_deps_complete"))
+                    if q["key"].startswith("final_tribute_"):
+                        self.assertEqual(q["deps"].pop(), "ch6_done")
                 self.assertEqual(legacy_page(original, n), digest)
 
     def test_party_payouts(self):
@@ -172,12 +178,31 @@ class Expansion(unittest.TestCase):
         self.assertCountEqual([t["item"] for t in pages],
                               [self.quests[key]["tasks"][0]["have"] for k in ("leaf_return","journal_end_0","journal_end_1") for key in self.quests[k]["deps"]])
 
+    def test_final_gates_cannot_be_skipped(self):
+        for k, previous in (("ch6_start", "ch5_done"), ("final_start", "ch6_done")):
+            self.assertEqual(self.quests[k]["deps"], [previous])
+            self.assertEqual(everlit_quests._quest(self.quests[k])["progression_mode"], "linear")
+        end = self.quests["final_light"]
+        self.assertNotIn("min_deps", end)
+        self.assertEqual(len(set(end["deps"])), 6)
+        for k in end["deps"]:
+            q = self.quests[k]
+            self.assertEqual(q["deps"], ["final_ignite", "ch6_done"])
+            self.assertEqual(everlit_quests._quest(q)["progression_mode"], "linear")
+            self.assertEqual(q["tasks"][0]["count"], 1024)
+
     def test_workshop_inputs(self):
         root = ci_inputs.ROOT
         added = json.loads((root / "design/sheets/workshop_items.json").read_text())
         base = set(json.loads((root / "registry-snapshot/items.json").read_text())["ids"])
         wanted = {v for _, v in everlit_quests.item_refs(self.book) if not v.startswith(("#", "everlit:"))}
         self.assertEqual(added, sorted(wanted - base))
+        # Rechiseled patterns are selected in the chisel UI. Everything else in
+        # these new references must also be checked by the live recipe dump.
+        patterns = {"rechiseled:" + k for k in ("iron_block_sheets", "oak_planks_mosaic", "stone_tiles")}
+        traced = set(self.book["trace_only"]) | {f["output"] for f in self.book["facts"]}
+        self.assertEqual(set(added) - traced, patterns)
+        self.assertIn("rechiseled:chisel", traced)
         files = [tomllib.loads(p.read_text())["filename"].casefold() for p in (root / "pack/mods").glob("*.pw.toml")]
         self.assertEqual(len(files), len(set(files)), "同一 JAR 不能由两个平台重复引入")
         recipes = json.loads((root / "design/sheets/recipes.json").read_text())
@@ -643,7 +668,7 @@ class PhaseOne(unittest.TestCase):
                 dep = prefix + "tech_core"
                 for index in range(9):
                     key = prefix + "dock_" + str(index)
-                    step = check(key, [dep])
+                    step = check(key, [dep] if index else [dep, light])
                     self.assertFalse(step.get("optional"))
                     self.assertTrue(all(t.get("have") for t in step["tasks"]))
                     dep = key

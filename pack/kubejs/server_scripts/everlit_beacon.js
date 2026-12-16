@@ -775,6 +775,7 @@ function everlitTowerWork(event) {
   for (var a = 0; a < outputs.length; a++) if (outputs[a].isEmpty()) return tell('input')
   off.shrink(n * cost)
   for (var k = 0; k < outputs.length; k++) p.give(outputs[k])
+  if (plan.exhibit && n == 4 && learned("save")) global.everlitExhibit(event, plan.exhibit)
   return tell('ok', n)
 }
 
