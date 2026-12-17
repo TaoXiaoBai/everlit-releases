@@ -206,6 +206,7 @@ python3 "$ROOT/tools/ci/ci_inputs.py" kubejs/exported/everlit
 # 任务书里写到的物品，在游戏里的中文名是什么：从各模组的语言文件里取，供核对文字用。
 python3 "$ROOT/tools/ci/lang_names.py" "$SERVER/mods" "$OUT/names_zh.json" > "$OUT/lang-names.log" 2>&1 || true
 
+python3 "$ROOT/tools/ci/structure_audit.py" "$SERVER/mods" > "$OUT/structure-audit.txt"
 echo "== 4/5 第一次启动（上限 ${LIMIT} 秒）"
 run_server first
 STATUS="$RUN_STATUS"
