@@ -1,0 +1,28 @@
+{
+  "type": "lithostitched:add_processor_list_processors",
+  "processor_lists": [
+    "betterdeserttemples:main",
+    "betterfortresses:main",
+    "betterjungletemples:main",
+    "betterjungletemples:main_waterlog",
+    "betterstrongholds:main",
+    "betterstrongholds:rooms/armoury",
+    "cataclysm:water_logging_fix",
+    "dungeons_arise:bathhouse_main",
+    "dungeons_arise:greenwood_pub_main",
+    "dungeons_arise:mechanical_nest_main",
+    "kaisyn:village/exclusives/iberian/house_iberian",
+    "kaisyn:village/exclusives/street_mediterranean",
+    "kaisyn:village/street_meadow",
+    "kaisyn:village/street_polynesian",
+    "kaisyn:village/street_romanian",
+    "kaisyn:village/street_swamp",
+    "mowziesmobs:monastery",
+    "nova_structures:illager_hideout_degradation"
+  ],
+  "processors": [
+    {
+      "processor_type": "everlit:structure_anchors"
+    }
+  ]
+}

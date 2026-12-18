@@ -32,6 +32,7 @@ ServerEvents.tags('item', function (event) {
   event.add('everlit:kindling_t7', ['everlit:kindling_artisan_t7', 'everlit:kindling_nexus_t7', 'everlit:kindling_arcane_t7', 'everlit:kindling_expedition_t7', 'everlit:kindling_harvest_t7', 'everlit:kindling_builder_t7'])
   event.add('everlit:kindling_core_t7', ['everlit:kindling_artisan_t7', 'everlit:kindling_nexus_t7', 'everlit:kindling_arcane_t7', 'everlit:kindling_expedition_t7', 'everlit:kindling_harvest_t7', 'everlit:kindling_builder_t7'])
   event.add('everlit:kindling_life_t7', ['everlit:kindling_harvest_t7', 'everlit:kindling_builder_t7'])
+  event.add('everlit:luv_assembly', ['gtceu:luv_machine_hull', 'gtceu:luv_assembler'])
 })
 
 ServerEvents.tags('block', function (event) {

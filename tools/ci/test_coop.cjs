@@ -5,7 +5,7 @@ const callbacks=[], world = new Map(), balances=new Map, seen=new Set, effects=[
 const slot = (id,count=1,nbt=null) => ({id,count,nbt,getCount(){return this.count},getHoverName(){return this.id},
  shrink(n){assert(n<=this.count);this.count-=n},isEmpty(){return this.count===0}})
 const ctx={global:{}, BlockEvents:{rightClicked(a,b){callbacks.push([b?a:null,b||a])}}, ServerEvents:{tick(){}},
- Java:{loadClass(){return class{constructor(...args){this.key=args.join(':')}}}},Text:{translate:(...a)=>a},Item:{of:slot}}
+ Java:{loadClass(name){if(name.endsWith('.TeamData')) return {get:()=>null};return class{constructor(...args){this.key=args.join(':')}}}},Text:{translate:(...a)=>a},Item:{of:slot}}
 vm.createContext(ctx)
 for(const file of ['generated_station','station','generated_harbor','harbor','generated_quay','quay','generated_dispatch','generated_freight','freight'])
  vm.runInContext(fs.readFileSync('pack/kubejs/server_scripts/everlit_'+file+'.js','utf8'),ctx)
@@ -220,3 +220,225 @@ for(const view of [collection(examples),grouped(examples),grouped([grouped(examp
  assert.deepEqual(Array.from(ctx.everlitCiRecipeList(view)), examples)
 }
 console.log('Flat and grouped recipe exports preserve every object')
+
+// Exercise the actual membership, dispatch and freight handlers. FTB team/quest objects here are doubles.
+{
+  const list = a => ({size:()=>a.length, get:i=>a[i]})
+  const stock = ctx.global.everlitDispatchStock
+  const desks = ctx.global.everlitDispatchDesks
+  const book = JSON.parse(fs.readFileSync('design/sheets/quests.json'))
+  const quests = new Map(book.chapters.flatMap(c=>c.quests.map(q=>[q.key,q])))
+  const chapters = list(stock.map(row=>({
+    getCodeString:()=>row.chapter,
+    getQuests:()=>list(Object.values(row.goals).map(id=>({getCodeString:()=>id,getRewards:()=>list([])})))
+  })))
+  let teamId, members, questOwner, blocked, login, activeChapters=chapters
+  const completed = new Set(), notices = []
+  const data = {getTeamId:()=>questOwner, areRewardsBlocked:()=>blocked,
+    isCompleted:q=>completed.has(q.getCodeString())}
+  const team = {isPartyTeam:()=>!!teamId, getTeamId:()=>teamId,
+    getOwner:()=>A, getMembers:()=>({contains:id=>members.has(id)})}
+  const manager = {getTeamForPlayer:()=>({isPresent:()=>true,get:()=>team})}
+  const original = ctx.Java.loadClass
+  ctx.Java.loadClass = name => {
+    if (name.endsWith('.TeamData')) return {get:()=>data}
+    if (name.endsWith('.FTBTeamsAPI')) return {api:()=>({getManager:()=>manager})}
+    if (name.endsWith('.ServerQuestFile')) return {INSTANCE:{getAllChapters:()=>activeChapters}}
+    if (name==='java.util.UUID') return {fromString:id=>id}
+    return original(name)
+  }
+  ctx.PlayerEvents={loggedIn:f=>{login=f}}
+  vm.runInContext(fs.readFileSync('pack/kubejs/server_scripts/everlit_party.js','utf8'),ctx)
+  const records = new Map([[A,new Set()],[B,new Set()],[C,new Set()]])
+  player.getAdvancements=()=>({
+    award(adv){const s=records.get(player.uuid);if(s.has(adv))return false;s.add(adv);return true},
+    getOrStartProgress:adv=>({isDone:()=>records.get(player.uuid).has(adv)})
+  })
+  player.tell=msg=>notices.push(msg)
+  function session(id, party=null, group=[]) {
+    player.uuid=id
+    teamId=party
+    members=new Set(group)
+    questOwner=party||id
+    level.dimension='minecraft:overworld'
+  }
+  function shift(d, mode='deliver'){
+    const prefix='everlit_orders_'+d.guild+'_'+player.uuid
+    const offer=ctx.everlitDispatchOffer(player,d,balances.get(prefix)||0,balances.get(prefix+'_slot')||0)
+    const before=coins
+    notices.length=0
+    off=mode==='paper'? slot('minecraft:paper') : slot(offer.id,
+      mode==='preview'?0:offer.count-(mode==='short'?1:0),mode==='custom'?{}:null)
+    click('book',d.block)
+    if(coins>before)assert.equal(off.count,0)
+    return coins-before
+  }
+  stages.clear();balances.clear();coins=0;now=0
+  const d=desks[0], paid='everlit_orders_artisan_'+A+'_stock_paid'
+  stages.add('everlit_lit_ch1')
+  completed.add(stock[0].goals.artisan)
+  session(A,'old',[A])
+  // Existing receipt, learned skill, order rotation and quota survive login. No automatic payout.
+  const key='everlit_orders_artisan_'+A
+  balances.set('everlit_receipts_v1_old',true)
+  balances.set(key,3);balances.set(key+'_slot',1);balances.set('everlit_dispatch_full_'+A,24000)
+  stages.add('everlit_master_artisan_choice')
+  const saved=[...balances]
+  login({server,player})
+  assert.deepEqual([...balances],saved);assert.equal(coins,0)
+  assert.equal(shift(d),0);assert.equal(off.count,d.orders[1][1]*2)
+  now=24000
+  for(const op of ['short','custom','preview','paper']){
+    assert.equal(shift(d,op),0)
+    assert(!balances.has(paid))
+    assert.deepEqual(notices.at(-1),['everlit.dispatch.stock','1','4'])
+  }
+  assert.equal(balances.get(key+'_slot'),2)
+  assert.equal(shift(d),5);assert.equal(balances.get(paid),1)
+  assert(notices.some(n=>n[0]==='everlit.dispatch.paid_stock'))
+  assert(!notices.some(n=>n[0]==='everlit.dispatch.stock'))
+  session(B,'old',[A]) // Not on the member list even if a stale team lookup still returns this team.
+  assert.equal(ctx.global.everlitParty(player),null)
+  assert.equal(shift(d),1)
+  session(B,'old',[A,B])
+  assert.equal(shift(d,'preview'),0)
+  assert.equal(shift(d),5)
+  session(B);assert.equal(shift(d),1)
+  now+=24000
+  for(const team of ['old','new']){
+    session(B,team,[A,B])
+    assert.equal(shift(d),1)
+  }
+  session(A);assert.equal(shift(d),1)
+  stages.add('everlit_lit_ch3')
+  completed.add(stock[1].goals.artisan)
+  assert.equal(shift(d),1) // No lower tier catch-up.
+  now+=24000;completed.add(stock[2].goals.artisan)
+  blocked=true;assert.equal(shift(d),1);blocked=false
+  questOwner='old';assert.equal(shift(d),1)
+  session(A);assert.equal(shift(d),9)
+  stages.delete('everlit_lit_ch3');stages.add('everlit_lit_ch2')
+  now+=24000;assert.equal(shift(d),1);assert.equal(balances.get(paid),3)
+  console.log('Stock pay: quota, preview, legacy login, non-member, late join, leave, reconnect, switch, solo and tier replay passed')
+
+  // Migrate an old UUID receipt once. A second login must neither pay nor mark a second copy.
+  vm.runInContext(fs.readFileSync('pack/kubejs/server_scripts/everlit_generated_receipts.js','utf8'),ctx)
+  const receipt=ctx.global.everlitOldSharedRewards[0]
+  const reward={getCodeString:()=>receipt,isTeamReward:()=>true}
+  const oldKey=A.replaceAll('-','')+':'+receipt.toLowerCase()
+  const oldClaims={
+    getAllKeys:()=>({iterator(){const a=[oldKey];return {hasNext:()=>a.length>0,next:()=>a.shift()}}}),
+    getLong:k=>k===oldKey?487:0
+  }
+  let marked=0
+  data.serializeNBT=()=>({getCompound:()=>oldClaims})
+  data.isRewardClaimed=()=>marked>0
+  data.markRewardAsClaimed=(id,r,at)=>{
+    assert.equal(id,A);assert.equal(r,reward);assert.equal(at,487)
+    marked++;return true
+  }
+  activeChapters=list([{getQuests:()=>list([{getRewards:()=>list([reward])}])}])
+  session(A,'legacy',[A,B])
+  const wallet=coins
+  login({server,player});session(B,'legacy',[A,B]);login({server,player})
+  assert.equal(marked,1);assert.equal(coins,wallet);assert.equal(balances.get(paid),3)
+  assert(stages.has('everlit_master_artisan_choice'))
+  activeChapters=chapters
+
+  // One common board receipt and two separate wallets. A late member gets no historical
+  // coins and can only collect the current stock premium by delivering their own stack.
+  stages.clear();balances.clear();completed.clear();coins=0;now=0
+  stages.add('everlit_lit_ch1');stages.add('everlit_lit_ch3')
+  completed.add(stock[2].goals.artisan)
+  const board=quests.get('board_artisan_t3').rewards[0].count
+  const cost=quests.get('master_artisan_pay').tasks[0].count
+  session(A,'legacy',[A])
+  const a=board+shift(d)-cost
+  session(B,'legacy',[A,B])
+  assert.equal(shift(d,'preview'),0)
+  const b=shift(d)
+  assert.deepEqual([board,a,b,coins],[8,9,9,18])
+  assert.equal(a+b+cost,board+coins)
+  assert.equal(balances.get('everlit_orders_artisan_'+B+'_stock_paid'),3)
+  console.log('Legacy mark without reissue, single board payout, personal debit and late delivery passed')
+
+  // A late member can complete a current team shipment. Switching teams cannot carry or reopen one.
+  for(const r of ctx.global.everlitFreightRoutes) {
+    balances.clear();stages.clear();stages.add(r.stage)
+    for(const s of records.values())s.clear()
+    function handoff(id,party,group,dim,expected){
+      session(id,party,group);level.dimension=dim;off=slot(r.item,r.count)
+      assert.equal(ctx.global.everlitFreightVisit({player,server,block:{x:0,z:0}}),expected)
+      assert.equal(off.count,expected==='land'?0:r.count)
+    }
+    const home='minecraft:overworld'
+    handoff(A,'one',[A],r.dim,'share')
+    handoff(A,'two',[A,C],home,'rebook')
+    handoff(B,'one',[B],home,'wrong')
+    handoff(A,'one',[A],r.dim,'share')
+    handoff(B,'one',[A,B],home,'land')
+    handoff(C,'one',[A,B,C],home,'done')
+    handoff(C,'one',[A,B,C],r.dim,'done')
+    handoff(A,'two',[A,C],r.dim,'done')
+    handoff(B,null,[],home,'done')
+  }
+  console.log('Six routes: late receipt, closed desk, stale signature, switch and personal replay passed')
+
+  // Controlled budget model, not measured player time. Buy three pay raises, then one
+  // usable level-one line per guild in order, then trim. Do not count unearned rewards.
+  const lines = book.tower_work.filter(r=>r.level===1)
+  function route(guilds, withStock, surplus) {
+    stages.clear();balances.clear();completed.clear();session(A)
+    tower.level=1;intact=true;covered=true;coins=0;now=0
+    const plans=guilds.map(g=>lines.find(r=>r.stage.startsWith('everlit_master_'+g+'_')))
+    const queue=guilds.map(g=>'master_'+g+'_pay')
+    for(const [i,g] of guilds.entries()){
+      queue.push(...['aid','choice','lead'].map(s=>'master_'+g+'_'+s),plans[i].stage.slice(8)+'open')
+    }
+    queue.push(...plans.map(r=>r.stage.slice(8)+'trim'))
+    const result=[]
+    let spent=0
+    for(let t=1;t<=6;t++){
+      now+=24000;stages.add('everlit_lit_ch'+t)
+      for(const g of guilds){
+        if(withStock)completed.add(stock[t-1].goals[g])
+        // No tier 1 surplus: all 24 go to tribute and the tower.
+        if(t>1 && surplus){
+          const job=quests.get('board_'+g+'_t'+t)
+          assert(job.repeatable);assert.equal(job.tasks[0].count,8)
+          coins+=job.rewards[0].count
+        }
+        assert(shift(desks.find(d=>d.guild===g))>0)
+      }
+      while(queue.length) {
+        const q=quests.get(queue[0]), cost=q.tasks[0].count
+        if(coins-spent<cost)break
+        assert(q.deps.every(k=>k.endsWith('_desk') || stages.has('everlit_'+k)))
+        spent+=cost;stages.add(q.rewards[0].stage);queue.shift()
+      }
+      let usable=0
+      for(const plan of plans){
+        off=slot(plan.input,plan.cost);received=[]
+        ctx.everlitTowerWork({server,level,player:artisan,block:{x:0,y:0,z:0},item:slot(plan.stamp)})
+        if(stages.has(plan.stage+'open')){
+          assert.deepEqual(received,[[plan.output,plan.amount]])
+          assert.equal(off.count,Number(stages.has(plan.stage+'trim')))
+          usable++
+        }else assert.equal(received.length,0)
+      }
+      result.push([coins,spent,guilds.filter(g=>stages.has('everlit_master_'+g+'_pay')).length,usable,
+        plans.filter(r=>stages.has(r.stage+'trim')).length])
+    }
+    return result
+  }
+  for(const guilds of [['artisan','nexus','builder'],['arcane','expedition','harvest']]){
+    for(const surplus of [false,true]){
+      const before=route(guilds,false,surplus),after=route(guilds,true,surplus)
+      console.log(guilds.join('/'),surplus?'one board each from II':'no board',
+        '[earned,spent,pay,usable,trim]',JSON.stringify(before),'->',JSON.stringify(after))
+      assert.deepEqual(after[0],[15,8,1,0,0])
+      assert.equal(before[0][0],3)
+      assert(after.some((r,i)=>r[3]>before[i][3]))
+    }
+  }
+}

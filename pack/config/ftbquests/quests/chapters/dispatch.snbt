@@ -10,7 +10,11 @@
 	quests: [
 		{
 			dependencies: ["095663093F98233E"]
-			description: ["{everlit.quest.master_artisan_desk.text0}"]
+			description: [
+				"{everlit.quest.master_artisan_desk.text0}"
+				"{everlit.quest.master_artisan_desk.text1}"
+				"{everlit.quest.master_artisan_desk.text2}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:stonecutter"
 			id: "426B6240CDF36812"
@@ -159,7 +163,11 @@
 		}
 		{
 			dependencies: ["095663093F98233E"]
-			description: ["{everlit.quest.master_nexus_desk.text0}"]
+			description: [
+				"{everlit.quest.master_nexus_desk.text0}"
+				"{everlit.quest.master_nexus_desk.text1}"
+				"{everlit.quest.master_nexus_desk.text2}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smithing_table"
 			id: "2D855563A7408893"
@@ -308,7 +316,11 @@
 		}
 		{
 			dependencies: ["095663093F98233E"]
-			description: ["{everlit.quest.master_arcane_desk.text0}"]
+			description: [
+				"{everlit.quest.master_arcane_desk.text0}"
+				"{everlit.quest.master_arcane_desk.text1}"
+				"{everlit.quest.master_arcane_desk.text2}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:lectern"
 			id: "16293E968C6861E2"
@@ -457,7 +469,11 @@
 		}
 		{
 			dependencies: ["095663093F98233E"]
-			description: ["{everlit.quest.master_expedition_desk.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_desk.text0}"
+				"{everlit.quest.master_expedition_desk.text1}"
+				"{everlit.quest.master_expedition_desk.text2}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:cartography_table"
 			id: "3D679E7DB403191A"
@@ -606,7 +622,11 @@
 		}
 		{
 			dependencies: ["095663093F98233E"]
-			description: ["{everlit.quest.master_harvest_desk.text0}"]
+			description: [
+				"{everlit.quest.master_harvest_desk.text0}"
+				"{everlit.quest.master_harvest_desk.text1}"
+				"{everlit.quest.master_harvest_desk.text2}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smoker"
 			id: "1CB703A395242158"
@@ -755,7 +775,11 @@
 		}
 		{
 			dependencies: ["095663093F98233E"]
-			description: ["{everlit.quest.master_builder_desk.text0}"]
+			description: [
+				"{everlit.quest.master_builder_desk.text0}"
+				"{everlit.quest.master_builder_desk.text1}"
+				"{everlit.quest.master_builder_desk.text2}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:crafting_table"
 			id: "22C4580AAE4ADA5A"

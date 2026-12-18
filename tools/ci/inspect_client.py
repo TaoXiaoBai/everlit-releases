@@ -3,7 +3,7 @@
 
 用法: python tools/ci/inspect_client.py build/client <启动步骤的结果 success|failure|...>
 输出 Markdown；最后一行之前打印 state= 和 desc= 两行供工作流读取。判为通过的条件：
-启动步骤成功、进入过单人世界、没有崩溃报告、本包的资源没有加载报错、真玩家自测全部通过、EMI 载入了全部插件。
+启动步骤成功、进入过单人世界、没有崩溃报告、本包的资源没有加载报错、单人世界自动测试全部通过、EMI 载入了全部插件。
 """
 import re
 import sys
@@ -15,6 +15,24 @@ import compat_errors
 LINE = re.compile(r"^\[[^\]]*\] \[[^\]]*/(?P<level>[A-Z]+)\] \[(?P<logger>[^\]]*)\]: (?P<msg>.*)$")
 RESOURCE = re.compile(r"Missing textures in model|Unable to load model|Using missing texture|Missing sprite|Unable to resolve texture|Failed to load model|Couldn't load|Missing model", re.I)
 
+
+
+def structure_errors(lines):
+    # 锚点随模板而异。只识别这两类游戏报错，不依赖某份存档的坐标。
+    counts = Counter()
+    for line in lines:
+        if "/ERROR]" not in line and "/FATAL]" not in line:
+            continue
+        if "Hanging entity at invalid position:" in line:
+            counts["anchor"] += 1
+        if "SculkSensorBlockEntity" in line and "No key selector" in line:
+            counts["sensor"] += 1
+    return counts
+
+
+def hold_complete(records):
+    # 迟到的结果文件不能把界面已超时改成通过。
+    return len(records) == 1 and "真玩家自测结束=true" in records[0] and "超时=false" in records[0]
 
 
 def profile_client(out):
@@ -79,6 +97,8 @@ def main(argv):
         return 1
     text = log.read_text(encoding="utf-8", errors="replace").splitlines()
     compat = compat_errors.failures(text)
+    structures = structure_errors(text)
+    print(f"| 结构放置 | {'**不符**' if structures else '通过'} | 悬挂位置异常 {structures['anchor']}，感测体监听异常 {structures['sensor']} |")
     print(f"| 已修复资源的加载错误 | {'**不符**' if compat else '通过'} | {'、'.join(compat) or '0 项'} |")
     levels, resource_all, resource_own, errors = Counter(), [], [], Counter()
     joined = False
@@ -136,25 +156,41 @@ def main(argv):
     if joined:
         if not player_file.exists():
             player_ok = False
-            print("| 真玩家自测 | **不符** | 进了世界，但没有 selftest_player.json |")
+            print("| 单人世界自动测试 | **不符** | 进了世界，但没有 selftest_player.json |")
         else:
             import json
             player_data = json.loads(player_file.read_text(encoding="utf-8"))
             results = player_data.get("results", [])
             bad = [f"{r['name']}（{r['detail'][:120]}）" for r in results if not r.get("ok")]
+            if player_data.get("finished") is not True:
+                bad.append("没有最终写入标志")
             if not player_data.get("questbook_done"):
                 bad.append("任务书那一段没有跑完（可能还没轮到就退出了）")
             if not player_data.get("submit_done"):
                 bad.append("真实上交那一段没有跑完（可能还没轮到就退出了）")
             names = {r["name"] for r in results}
+            for name in ("醒火：勾选醒来领取火把与口粮", "醒火：两种原木合计十五未完成",
+                         "醒火：原木完成不重复计算口粮", "醒火：八个面包完成且保留",
+                         "值夜簿：先达成进度，持有达标且保留四样物品", "值夜簿：先满足前置，持有达标且保留四样物品"):
+                if name not in names:
+                    bad.append("缺少记录 " + name)
+            for action in ("营火", "交易", "播种", "繁育"):
+                for step in ("提前达成只记进度", "前置补齐自动完成", "前置已齐仍需进度", "后达成自动完成"):
+                    name = f"值夜簿：{action}{step}"
+                    if name not in names:
+                        bad.append("缺少记录 " + name)
             for route in ("artisan + nexus + builder", "arcane + expedition + harvest"):
                 prefix = f"ch1_light {route} 真实上交："
                 for name in (route + "右键前点火尚未完成", route + "右键后点火自动完成",
-                             prefix + "两家时下界仍关闭", prefix + "三家后下界放行"):
+                             prefix + "两家时下界仍关闭", prefix + "三家后下界放行",
+                             prefix + "领取的碎片能被任务识别", prefix + "九块黑曜石不够",
+                             prefix + "备齐门料仍缺工艺核心", prefix + "工艺核心只查持有，待手动收尾",
+                             prefix + "未勾选第一章完时渡口三路关闭", prefix + "勾选第一章完后渡口三路开放",
+                             prefix + "勾选第一章完并开始第二章"):
                     if name not in names:
                         bad.append("缺少记录 " + name)
             player_ok = bool(results) and not bad
-            print(f"| 真玩家自测 | {'通过' if player_ok else '**不符**'} | {sum(bool(r.get("ok")) for r in results)}/{len(results)}" + (f"；未通过：{'；'.join(bad)}" if bad else "") + " |")
+            print(f"| 单人世界自动测试 | {'通过' if player_ok else '**不符**'} | {sum(bool(r.get('ok')) for r in results)}/{len(results)}" + (f"；未通过：{'；'.join(bad)}" if bad else "") + " |")
     forge = next((m.group(1) for m in (re.search(r"--version, ([^,\]]+)", line) for line in text[:5]) if m), None)
     # 客户端测试要用整合包写明的那个 Forge（issue #30）。玩家导入时启动器装的就是它。
     wanted = None
@@ -185,8 +221,12 @@ def main(argv):
     popup_ok = not popups
     print(f"| 第一次启动没有别的模组弹出的提示界面 | {'通过' if popup_ok else '**不符**'} | {'没有' if popup_ok else '；'.join(popups)} |")
     hold = [line.split("[everlit-ci] hold: ", 1)[1].strip() for line in text if "[everlit-ci] hold: 放行" in line]
-    if hold:
-        print(f"| 在世界里停留 | 记录 | {hold[-1]} |")
+    hold_ok = hold_complete(hold)
+    if joined:
+        print(f"| 在世界里停留 | {'通过' if hold_ok else '**不符**'} | {' / '.join(hold) or '缺少自测放行记录'} |")
+    missing_ids = sum("[FTB Teams/]: Local player id null was not found" in line for line in text)
+    if missing_ids:
+        print(f"| FTB Teams 客户端身份 | 记录 | 玩家 ID 为空 {missing_ids} 次，不能据此确认客户端队伍功能 |")
     # 任务书文字：真的客户端里，翻译键有没有全部换成文字
     probe = [line.split("[everlit-ci] questtext: ", 1)[1].strip() for line in text if "[everlit-ci] questtext: " in line]
     text_ok = True
@@ -257,8 +297,10 @@ def main(argv):
         print("\n日志末尾：\n\n```")
         print("\n".join(x[:300] for x in text[-60:]))
         print("```")
-    ok = outcome == "success" and joined and not compat and not resets and not crashes and not resource_own and player_ok and not oom and emi_ok and text_ok and lang_ok and forge_ok and popup_ok and opening_ok and names_ok and not broken
+    ok = outcome == "success" and joined and not compat and not structures and not resets and not crashes and not resource_own and player_ok and hold_ok and not oom and emi_ok and text_ok and lang_ok and forge_ok and popup_ok and opening_ok and names_ok and not broken
     desc = f"{'进了世界' if joined else '没进世界'}；ERROR {levels['ERROR']}；本包资源报错 {len(resource_own)}"
+    if structures:
+        desc += f"；悬挂位置异常 {structures['anchor']}，感测体监听异常 {structures['sensor']}"
     print(f"\nstate={'success' if ok else 'failure'}\ndesc={desc}")
     return 0 if ok else 1
 

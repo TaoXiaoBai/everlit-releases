@@ -24,6 +24,11 @@
 				""
 				"{everlit.quest.ch5_start.text11}"
 				"{everlit.quest.ch5_start.text12}"
+				"{everlit.quest.ch5_start.text13}"
+				"{everlit.quest.ch5_start.text14}"
+				"{everlit.quest.ch5_start.text15}"
+				"{everlit.quest.ch5_start.text16}"
+				"{everlit.quest.ch5_start.text17}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:end_portal_frame"
@@ -1492,11 +1497,6 @@
 					item: "ae2:engineering_processor"
 					type: "item"
 				}
-				{
-					id: "4DA9742457B5B055"
-					item: "ae2:molecular_assembler"
-					type: "item"
-				}
 			]
 			title: "{everlit.quest.ch5_dock_2.title}"
 			x: 20.5d
@@ -1567,7 +1567,14 @@
 				}
 				{
 					id: "043F162BFEB440DD"
-					item: "gtceu:luv_machine_hull"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "everlit:luv_assembly"
+						}
+					}
+					title: "{everlit.quest.ch5_dock_6.task1}"
 					type: "item"
 				}
 			]

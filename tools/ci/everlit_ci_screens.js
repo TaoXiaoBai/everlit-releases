@@ -7,18 +7,30 @@
 //      所以记录里出现“自动点了”说明那个模组没起作用。
 //   3. 进世界以后先别退出。测试程序进世界约 5 秒就退，这时 EMI 还没载入完，真玩家自测也可能没跑完。
 //      办法是开着聊天界面：测试程序看到有界面开着就会等。等 EMI 载入完、真玩家自测结束，再关掉让它退出。
-//      最多等 4 分钟。
+//      自测有进展时继续等。连续 4 分钟没有进展或累计 8 分钟就记录超时，外层看门狗仍然生效。
 
 var EverlitCiMinecraft = Java.loadClass('net.minecraft.client.Minecraft')
 var EverlitCiButton = Java.loadClass('net.minecraft.client.gui.components.Button')
 var EverlitCiChatScreen = Java.loadClass('net.minecraft.client.gui.screens.ChatScreen')
 var EVERLIT_CI_CONFIRM_FROM = ''
 var EVERLIT_CI_CONFIRM_PRESSED = false
-var EVERLIT_CI_HOLD_CALLS = 0
+var EVERLIT_CI_HOLD = { start: null, progress: 0, count: 0 }
 var EVERLIT_CI_HOLD_RELEASED = false
 var EVERLIT_CI_HOLD_ANNOUNCED = false
-var EVERLIT_CI_HOLD_LIMIT_CALLS = 2 * 20 * 240 // 每刻触发两次，每秒 20 刻，240 秒
-var EVERLIT_CI_HOLD_MIN_CALLS = 2 * 20 * 5
+// 按实际经过的毫秒计时，客户端刻数不代表集成服完成了多少工作。
+function everlitCiWait(state, now, count, done, emi) {
+  if (state.start == null) {
+    state.start = now
+    state.progress = now
+  }
+  var elapsed = now - state.start
+  if (elapsed >= 480000 || now - state.progress >= 240000) return 'timeout'
+  if (count > state.count) {
+    state.count = count
+    state.progress = now
+  }
+  return elapsed >= 5000 && done && emi !== false ? 'ready' : 'wait'
+}
 
 ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Opening', function (event) {
   var from = event.getCurrentScreen()
@@ -157,16 +169,16 @@ function everlitCiHold(mc) {
   if (EVERLIT_CI_HOLD_RELEASED || mc.player == null || mc.level == null) {
     return
   }
-  EVERLIT_CI_HOLD_CALLS++
   if (!EVERLIT_CI_HOLD_ANNOUNCED) {
     EVERLIT_CI_HOLD_ANNOUNCED = true
     console.info('[everlit-ci] hold: 进了世界，先不退出，等 EMI 载入和真玩家自测')
   }
   var emi = everlitCiEmiLoaded()
   var tested = global.everlitCiPlayertestDone === true
-  var enough = EVERLIT_CI_HOLD_CALLS >= EVERLIT_CI_HOLD_MIN_CALLS
-  var timedOut = EVERLIT_CI_HOLD_CALLS >= EVERLIT_CI_HOLD_LIMIT_CALLS
-  if ((enough && emi !== false && tested) || timedOut) {
+  var now = Date.now()
+  var decision = everlitCiWait(EVERLIT_CI_HOLD, now, Number(global.everlitCiPlayerCount || 0), tested, emi)
+  if (decision != 'wait') {
+    var timedOut = decision == 'timeout'
     EVERLIT_CI_HOLD_RELEASED = true
     everlitCiTimes('frame', EVERLIT_CI_FRAMES)
     everlitCiProbeQuestText()
@@ -186,7 +198,7 @@ function everlitCiHold(mc) {
     } catch (error) {
       console.info('[everlit-ci] modlang: ' + error)
     }
-    console.info('[everlit-ci] hold: 放行。EMI 载入完=' + emi + '，真玩家自测结束=' + tested + '，超时=' + timedOut + '，等了约 ' + Math.round(EVERLIT_CI_HOLD_CALLS / 40) + ' 秒')
+    console.info('[everlit-ci] hold: 放行。EMI 载入完=' + emi + '，真玩家自测结束=' + tested + '，超时=' + timedOut + '，等了约 ' + Math.round((now - EVERLIT_CI_HOLD.start) / 1000) + ' 秒，已写 ' + EVERLIT_CI_HOLD.count + ' 项')
     if (mc.screen != null && mc.screen instanceof EverlitCiChatScreen) {
       mc.setScreen(null)
     }

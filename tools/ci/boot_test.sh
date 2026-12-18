@@ -22,6 +22,7 @@ STATUS="unknown"
 STATUS_SECOND="没有跑"
 BOOT_SECONDS=0
 BOOT_SECONDS_SECOND=0
+WAIT_FAILED=0
 
 finish() {
   local jars=0
@@ -49,6 +50,7 @@ finish() {
     echo "| 第二次启动到 Done 的秒数 | $BOOT_SECONDS_SECOND |"
     echo "| 堆内存上限 | $HEAP |"
     echo "| KubeJS 报错行数 | $kjs_errors |"
+    echo "| 自测等待失败次数 | $WAIT_FAILED |"
     echo "| 注册表已导出 | $dumped |"
     if [ "$kjs_errors" != "0" ]; then
       echo; echo "## KubeJS 报错（前 40 行）"; echo; echo '```'
@@ -66,6 +68,9 @@ finish() {
       fi
     fi
   } > "$OUT/summary.md"
+  if [ -f "$OUT/structure-inventory.log" ]; then
+    { echo; cat "$OUT/structure-inventory.log"; } >> "$OUT/summary.md"
+  fi
 
   local verify_rc=0 audit_rc=0
   if [ "$STATUS" = "done" ]; then
@@ -78,7 +83,7 @@ finish() {
   [ -n "${HTTP_PID:-}" ] && kill "$HTTP_PID" 2>/dev/null
   [ -n "${HOLD_PID:-}" ] && kill "$HOLD_PID" 2>/dev/null
   if [ "$STATUS" = "done" ] && [ "$STATUS_SECOND" = "done" ] && [ "$kjs_errors" = "0" ] && [ "$dumped" = "是" ] \
-    && [ "$verify_rc" = "0" ] && [ "$audit_rc" = "0" ]; then exit 0; fi
+    && [ "$WAIT_FAILED" = "0" ] && [ "$verify_rc" = "0" ] && [ "$audit_rc" = "0" ]; then exit 0; fi
   exit 1
 }
 
@@ -105,11 +110,13 @@ run_server() {
     sleep 5
   done
   if [ "$RUN_STATUS" = "done" ]; then
-    # 自测里有分步的测试，最后一步还要在世界里搜首领的住处，可能要几十秒。最多等 300 秒，看到结束标记就走。
-    for _ in $(seq 1 100); do
-      grep -q 'selftest finished' "$SERVER/logs/kubejs/server.log" 2>/dev/null && break
-      sleep 3
-    done
+    # 只认本轮结果文件。首领搜索和连续生产交错执行，新增结果才重计 300 秒，
+    # 从 Done 起总计最多等 600 秒。超时仍收集原始日志，不能因停机期间补写而转为通过。
+    local result=selftest.json
+    if [ "$label" = "second" ]; then result=selftest_second.json; fi
+    if ! python3 "$ROOT/tools/ci/wait_selftest.py" "$SERVER/kubejs/exported/everlit/$result" "$pid"; then
+      WAIT_FAILED=$((WAIT_FAILED + 1))
+    fi
     sleep 3
     echo "stop" > stdin.fifo
     for _ in $(seq 1 36); do
@@ -177,6 +184,11 @@ if ! java -jar packwiz-installer-bootstrap.jar --bootstrap-no-update --bootstrap
   -g -s server "http://127.0.0.1:${PORT}/pack.toml" > "$OUT/packwiz-install.log" 2>&1; then
   STATUS="mod-install-failed"; finish
 fi
+# 诊断原始模板与已知拼图池。坐标不同不等于放置失败，不影响导出和发布。
+if ! timeout 120s python3 "$ROOT/tools/ci/structure_inventory.py" "$SERVER/mods" \
+    "$OUT/structure-inventory.json" > "$OUT/structure-inventory.log" 2>&1; then
+  echo "结构清单未生成完整，请检查日志。实际放置错误仍由客户端检查。" >> "$OUT/structure-inventory.log"
+fi
 
 echo "== 3/5 写服务端配置"
 echo "eula=true" > eula.txt
@@ -206,7 +218,6 @@ python3 "$ROOT/tools/ci/ci_inputs.py" kubejs/exported/everlit
 # 任务书里写到的物品，在游戏里的中文名是什么：从各模组的语言文件里取，供核对文字用。
 python3 "$ROOT/tools/ci/lang_names.py" "$SERVER/mods" "$OUT/names_zh.json" > "$OUT/lang-names.log" 2>&1 || true
 
-python3 "$ROOT/tools/ci/structure_audit.py" "$SERVER/mods" > "$OUT/structure-audit.txt"
 echo "== 4/5 第一次启动（上限 ${LIMIT} 秒）"
 run_server first
 STATUS="$RUN_STATUS"

@@ -17,6 +17,8 @@
   reward    {item, count} | {xp_levels} | {stage, name}
   facts     任务文字里写到的模组做法，启动测试会拿游戏里的真实配方来核对：
             {claim, type 配方类型, output 产物, input_any 原料里要出现的物品或标签（任一）, max_eut, quests[]}。GT 单原料配方可用 input_count 和 output_count 核对数量。
+            无序工作台配方可用 craft_inputs 逐格列出物品，按 output_count 实测首个匹配的产量。
+            有序工作台配方可用 pattern_counts 记录产出一件时各物品和 #标签占用的格数。
   trace_only 只要求持有、文字没写做法的物品：启动测试只确认游戏里有配方能做出它
   drops     任务文字里写到的“谁掉什么”，启动测试会拿游戏里那个生物的掉落表来核对：
             {claim, entity 生物编号 或 block 方块编号, item 掉落的物品, quests[]}
@@ -447,7 +449,20 @@ def validate(sheet: dict, known_items: set, have_snapshot: bool, own_tags: set, 
         for field in ("claim", "type", "output", "quests"):
             if not fact.get(field):
                 out.append(("FAIL", "Q-06", f"facts 第 {n} 条缺 {field}"))
-        if "input_count" in fact or "output_count" in fact:
+        if "pattern_counts" in fact:
+            counts = fact["pattern_counts"]
+            if (fact.get("type") != "minecraft:crafting_shaped" or not isinstance(counts, dict) or not counts
+                    or any(not name or type(n) is not int or n < 1 for name, n in counts.items())
+                    or sum(counts.values()) > 9):
+                out.append(("FAIL", "Q-06", f"facts 第 {n} 条须列明有序合成各原料的占格数，合计 1 至 9 格"))
+        if "craft_inputs" in fact:
+            cells = fact["craft_inputs"]
+            if (fact.get("type") != "minecraft:crafting_shapeless" or "input_count" in fact
+                    or not isinstance(cells, list) or not 1 <= len(cells) <= 9
+                    or any(not isinstance(x, str) or not x or (have_snapshot and x not in known_items) for x in cells)
+                    or type(fact.get("output_count")) is not int or fact["output_count"] < 1):
+                out.append(("FAIL", "Q-06", f"facts 第 {n} 条需列明无序合成的 1 至 9 格物品和正整数产量"))
+        elif "input_count" in fact or "output_count" in fact:
             if (not fact.get("input_any") or not fact.get("type", "").startswith("gtceu:")
                     or any(type(fact.get(k)) is not int or fact[k] < 1 for k in ("input_count", "output_count"))):
                 out.append(("FAIL", "Q-06", f"facts 第 {n} 条需要 GT 配方、原料及正整数输入和输出数量"))

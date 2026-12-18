@@ -1,0 +1,83 @@
+// From the repository root: node tools/ci/test_player_harness.cjs
+// Isolated parser input, completion and clock checks. No Minecraft session or player is created.
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const vm = require('node:vm')
+let saved, broken = false, warnings = 0
+const ctx = vm.createContext({
+  global: {}, PlayerEvents: { loggedIn() {} }, ForgeEvents: { onEvent() {} },
+  Java: { loadClass: () => class {} }, console: { warn() { warnings++ } },
+  JsonIO: { write(path, record) {
+    if (broken) throw Error('write failed')
+    saved = JSON.parse(JSON.stringify(record))
+  } }
+})
+for (const name of ['playertest', 'screens']) {
+  const src = fs.readFileSync('tools/ci/everlit_ci_' + name + '.js', 'utf8')
+  vm.runInContext(src, ctx)
+  // Outside the login diagnostic, player names must never enter selector arguments.
+  if (name === 'playertest') {
+    for (const line of src.split('\n')) {
+      if (!line.includes('记录：登录的是真玩家')) assert.doesNotMatch(line, /player\.username/)
+    }
+  }
+}
+const id = '00000000-0000-4000-8000-000000000001'
+const target = '@a[limit=1,nbt={UUID:[I;0,16384,-2147483648,1]}]'
+assert.equal(ctx.everlitPlayertestTarget({uuid: {toString: () => id}, username: '{username}'}), target)
+assert.equal(ctx.everlitPlayertestTarget({uuid: 'FFFFFFFF-7fff-ffff-8000-0001FFFFFFFE'}),
+  '@a[limit=1,nbt={UUID:[I;-1,2147483647,-2147483647,-2]}]')
+for (const uuid of [null, undefined, '', '{username}', id + ' more']) {
+  assert.throws(() => ctx.everlitPlayertestTarget({uuid}), /UUID/)
+}
+
+// Stop just before any FTB state would be needed. Check the actual reset command strings.
+const commands = []
+const stop = Error('end of reset')
+ctx.everlitPlayertestFindQuest = key => key
+ctx.everlitPlayertestTasks = () => { throw stop }
+assert.throws(() => ctx.everlitPlayertestWakeInventory(
+  {runCommandSilent: cmd => commands.push(cmd)}, {uuid: id, username: '{username}'}, {}, {get: k => k}
+), e => e === stop)
+const reset = ['minecraft:bread', 'minecraft:torch', '#minecraft:logs'].map(item => 'clear ' + target + ' ' + item)
+  .concat(['ch0_food', 'ch0_wood', 'ch0_wake'].map(key => 'ftbquests change_progress ' + target + ' reset ' + key))
+assert.deepEqual(commands, reset.concat(reset)) // before and in finally
+
+ctx.everlitPlayertestRecord('failure survives final write', false, 'fixture')
+ctx.EVERLIT_PLAYERTEST_QUESTBOOK_DONE = true
+ctx.everlitPlayertestWrite()
+assert.equal(saved.finished, false)
+assert.equal(ctx.global.everlitCiPlayerCount, 1)
+ctx.EVERLIT_PLAYERTEST_SUBMIT_DONE = true
+broken = true
+ctx.everlitPlayertestWrite()
+assert.equal(warnings, 1)
+assert.equal(ctx.global.everlitCiPlayertestDone, false)
+broken = false
+ctx.everlitPlayertestWrite()
+assert.equal(saved.finished, true)
+assert.equal(saved.results[0].ok, false)
+assert.equal(ctx.global.everlitCiPlayertestDone, true)
+
+const wait = ctx.everlitCiWait
+function start() {
+  const state = {start: null, count: 0}
+  assert.equal(wait(state, 0, 355, false, false), 'wait')
+  return state
+}
+let state = start()
+assert.equal(wait(state, 1000, 685, true, true), 'wait')
+assert.equal(wait(state, 5000, 685, true, false), 'wait')
+assert.equal(wait(state, 6000, 685, true, true), 'ready')
+// Previous cloud trace was still progressing when the old fixed wait ended.
+state = start()
+assert.equal(wait(state, 180000, 429, false, false), 'wait')
+assert.equal(wait(state, 335000, 589, false, true), 'wait')
+assert.equal(wait(state, 397000, 683, true, true), 'ready')
+state = start()
+assert.equal(wait(state, 180000, 355, false, true), 'wait')
+assert.equal(wait(state, 240000, 355, false, true), 'timeout')
+state = start()
+for (let t = 1; t <= 4; t++) assert.equal(wait(state, t * 100000, 355 + t, false, true), 'wait')
+assert.equal(wait(state, 480000, 360, false, true), 'timeout')
+console.log('Player target, reset, write failure, retained assertions, readiness, idle and hard deadlines passed.')

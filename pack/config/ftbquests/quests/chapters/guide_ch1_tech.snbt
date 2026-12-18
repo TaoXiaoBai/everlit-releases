@@ -554,7 +554,10 @@
 		}
 		{
 			dependencies: ["21478B1EB6766350"]
-			description: ["{everlit.quest.guide_gt_tin.text0}"]
+			description: [
+				"{everlit.quest.guide_gt_tin.text0}"
+				"{everlit.quest.guide_gt_tin.text1}"
+			]
 			id: "64C248D55F7D8559"
 			optional: true
 			shape: "rsquare"
