@@ -66,6 +66,12 @@ def write_recipe_tests(out_dir: Path):
         elif r["type"] == "gtceu":
             present.append({"id": f"everlit:{r['machine']}/{r['id']}", "type": f"gtceu:{r['machine']}"})
         absent += r.get("replaces", [])
+    # 模组提供的入门配方也走实际工作台匹配，防止只查到同名产物或被另一配方抢先匹配。
+    for fact in everlit_quests.load(ROOT).get("facts", []):
+        if "craft_inputs" in fact:
+            grid = fact["craft_inputs"] + [""] * (9 - len(fact["craft_inputs"]))
+            crafts.append({"name": fact["claim"], "grid": grid, "out": fact["output"],
+                           "count": fact["output_count"], "remains": [], "negative": False})
     bosses = []
     for row in everlit_gen.read_csv(ROOT / "design" / "sheets" / "loot.csv"):
         bosses.append({"entity": row["entity"], "item": row["item"], "count": int(row["count"]),

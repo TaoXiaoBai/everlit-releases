@@ -6,6 +6,23 @@
 
 var EVERLIT_PLAYERTEST_RESULTS = []
 
+// 原版和 FTB Quests 都用 EntityArgument 解析玩家。只取登录事件里的服务端实体，
+// 不把客户端显示名（试玩时可能含花括号）拼进指令，也不选择最近的玩家。
+function everlitPlayertestTarget(player) {
+  var id = String(player.uuid)
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+    throw Error('自测缺少服务端玩家 UUID')
+  }
+  // EntityArgument.players() 会把裸 UUID 当作可能包含非玩家的实体并拒绝。
+  // 用玩家选择器精确匹配原版 UUID 的四个有符号整数。保留 clear ... 0 的原始计数。
+  var hex = id.replace(/-/g, '')
+  var words = []
+  for (var i = 0; i < 32; i += 8) {
+    words.push(parseInt(hex.slice(i, i + 8), 16) | 0)
+  }
+  return '@a[limit=1,nbt={UUID:[I;' + words.join(',') + ']}]'
+}
+
 function everlitPlayertestRecord(name, ok, detail) {
   EVERLIT_PLAYERTEST_RESULTS.push({ name: name, ok: ok ? true : false, detail: String(detail) })
 }
@@ -190,8 +207,8 @@ function everlitPlayertestLight(server, player, n, keepProgress) {
           click()
           everlitPlayertestRecord('未学塔内加工不扣料', player.getOffhandItem().getCount() == 9, player.getOffhandItem().getCount())
           for (var si = 1; si < skills.length; si++) player.stages.add(skills[si])
-          var countStone = 'clear ' + player.username + ' minecraft:stone 0'
-          var countGravel = 'clear ' + player.username + ' minecraft:gravel 0'
+          var countStone = 'clear ' + everlitPlayertestTarget(player) + ' minecraft:stone 0'
+          var countGravel = 'clear ' + everlitPlayertestTarget(player) + ' minecraft:gravel 0'
           var beforeStone = server.runCommandSilent(countStone)
           var beforeGravel = server.runCommandSilent(countGravel)
           click()
@@ -270,7 +287,7 @@ function everlitPlayertestLight(server, player, n, keepProgress) {
               level.getBlock(sx + ax, y, z + az).set('minecraft:air')
             }
           }
-          server.runCommandSilent('advancement revoke ' + player.username + ' only everlit:exhibit/observatory')
+          server.runCommandSilent('advancement revoke ' + everlitPlayertestTarget(player) + ' only everlit:exhibit/observatory')
         }
       } finally {
         data.remove(key)
@@ -290,7 +307,7 @@ function everlitPlayertestLight(server, player, n, keepProgress) {
     }
   }
   // 进度收回去，免得影响后面的任务书测试
-  if (!keepProgress) server.runCommandSilent('advancement revoke ' + player.username + ' only everlit:beacon/lit_l' + n)
+  if (!keepProgress) server.runCommandSilent('advancement revoke ' + everlitPlayertestTarget(player) + ' only everlit:beacon/lit_l' + n)
 }
 
 // 走真实的右键事件。临时柜台放在测试塔外侧，和塔一起清掉。
@@ -372,7 +389,7 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
     before = everlitPlayertestCount(player, b[2])
     visit()
     everlitPlayertestRecord(label + '补回后接着交第二单', done('round') && left() == 0 && !player.stages.has(flag) && everlitPlayertestCount(player, b[2]) == before + b[3], 'left=' + left() + ' paid=' + (everlitPlayertestCount(player, b[2]) - before) + ' round=' + done('round'))
-    server.runCommandSilent('effect clear ' + player.username + ' ' + site.effect)
+    server.runCommandSilent('effect clear ' + everlitPlayertestTarget(player) + ' ' + site.effect)
     visit()
     everlitPlayertestRecord(label + '回访增益且纸张保留', player.potionEffects.isActive(site.effect) && String(player.getMainHandItem().id) == 'minecraft:paper', '')
     hold(a[0], a[1])
@@ -401,7 +418,7 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
       player.stages.add('everlit_master_harvest_aid')
       player.stages.add('everlit_master_harvest_lead')
       server.persistentData.putInt(orders, 9)
-      server.runCommandSilent('effect clear ' + player.username + ' minecraft:regeneration')
+      server.runCommandSilent('effect clear ' + everlitPlayertestTarget(player) + ' minecraft:regeneration')
       hold('minecraft:baked_potato', 64)
       visit()
       everlitPlayertestRecord('领班满档只付三枚并给增益', left() == 0 && player.potionEffects.isActive('minecraft:regeneration') &&
@@ -431,7 +448,7 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
       player.stages.add('everlit_master_harvest_pack')
       player.stages.add('everlit_master_harvest_rest')
       player.stages.add('everlit_master_harvest_aid')
-      server.runCommandSilent('effect clear ' + player.username + ' minecraft:regeneration')
+      server.runCommandSilent('effect clear ' + everlitPlayertestTarget(player) + ' minecraft:regeneration')
       server.persistentData.putInt(orders + '_slot', 1)
       hold('minecraft:bread', 25)
       visit()
@@ -441,7 +458,7 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
       player.stages.remove('everlit_master_harvest_pack')
       player.stages.remove('everlit_master_harvest_rest')
       player.stages.remove('everlit_master_harvest_aid')
-      server.runCommandSilent('effect clear ' + player.username + ' minecraft:regeneration')
+      server.runCommandSilent('effect clear ' + everlitPlayertestTarget(player) + ' minecraft:regeneration')
       server.persistentData.remove(quotaKey)
       level.getBlock(x, y, z).set('minecraft:crafting_table')
       var builderKey = 'everlit_orders_builder_' + global.everlitAccountId(player)
@@ -450,7 +467,7 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
       player.stages.remove('everlit_master_harvest_aid')
       player.stages.remove('everlit_master_harvest_lead')
       player.stages.remove('everlit_master_harvest_pay')
-      server.runCommandSilent('clear ' + player.username + ' everlit:guild_coin 10')
+      server.runCommandSilent('clear ' + everlitPlayertestTarget(player) + ' everlit:guild_coin 10')
       server.persistentData.remove(orders)
       server.persistentData.remove(orders + '_slot')
       var timer = 'everlit_stopwatch_' + global.everlitAccountId(player)
@@ -482,7 +499,7 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
         player.potionEffects.isActive('minecraft:speed'), left())
       visit()
       everlitPlayertestRecord('驿站续用再次付费', left() == 1, left())
-      server.runCommandSilent('effect clear ' + player.username + ' minecraft:speed')
+      server.runCommandSilent('effect clear ' + everlitPlayertestTarget(player) + ' minecraft:speed')
       var goal = server.getAdvancements().getAdvancement(new ResourceLocation('everlit', 'quay/2c'))
       player.setItemInHand(Hand.MAIN_HAND, Item.of('minecraft:stick'))
       level.getBlock(x, y, z).set('minecraft:barrel')
@@ -503,18 +520,18 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
       hold('minecraft:end_stone_bricks', 25)
       visit()
       everlitPlayertestRecord('货单未经异地登记不扣货', left() == 25, left())
-      server.runCommandSilent('advancement grant ' + player.username + ' only ' + freight + 'load')
+      var granted = server.runCommandSilent('advancement grant ' + everlitPlayertestTarget(player) + ' only ' + freight + 'load')
       hold('minecraft:end_stone_bricks', 23)
       visit()
       everlitPlayertestRecord('回程不足不扣货', left() == 23, left())
       hold('minecraft:end_stone_bricks', 25)
       visit()
-      everlitPlayertestRecord('回程只收一批', left() == 1, left())
+      everlitPlayertestRecord('回程只收一批', left() == 1, '异地登记指令=' + granted + '，剩余=' + left())
       hold('minecraft:end_stone_bricks', 25)
       visit()
       everlitPlayertestRecord('已签收不可重复提交', left() == 25, left())
-      server.runCommandSilent('advancement revoke ' + player.username + ' only ' + freight + 'load')
-      server.runCommandSilent('advancement revoke ' + player.username + ' only ' + freight + 'land')
+      server.runCommandSilent('advancement revoke ' + everlitPlayertestTarget(player) + ' only ' + freight + 'load')
+      server.runCommandSilent('advancement revoke ' + everlitPlayertestTarget(player) + ' only ' + freight + 'land')
       if (!freightStage) player.stages.remove('everlit_lit_ch4')
       // 通过游戏的 loot 命令跑每一张真实战利品表，逐个清桶后再测下一张。
       var leaves = global.everlitLeaves
@@ -531,7 +548,7 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
         }
         everlitPlayertestRecord('散页入箱 ' + leaf.table, count == 1, count)
       }
-      server.runCommandSilent('advancement revoke ' + player.username + ' only everlit:quay/2c')
+      server.runCommandSilent('advancement revoke ' + everlitPlayertestTarget(player) + ' only everlit:quay/2c')
     }
   } finally {
     player.setShiftKeyDown(shift)
@@ -542,9 +559,9 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
     for (var i = 0; i < 3; i++) at(i).set('minecraft:air')
     level.getBlock(x, y, z).set('minecraft:air')
     level.getBlock(x, y - 1, z).set('minecraft:air')
-    server.runCommandSilent('clear ' + player.username + ' ' + a[2])
-    server.runCommandSilent('clear ' + player.username + ' ' + b[2])
-    server.runCommandSilent('effect clear ' + player.username + ' ' + site.effect)
+    server.runCommandSilent('clear ' + everlitPlayertestTarget(player) + ' ' + a[2])
+    server.runCommandSilent('clear ' + everlitPlayertestTarget(player) + ' ' + b[2])
+    server.runCommandSilent('effect clear ' + everlitPlayertestTarget(player) + ' ' + site.effect)
   }
 }
 
@@ -633,7 +650,7 @@ function everlitPlayertestQuestbook(server, player) {
     note(label + '“点灯”任务一开始没完成', !data.isCompleted(quest), '')
     player.stages.remove(stage)
     var shardsBefore = everlitPlayertestCount(player, shard)
-    server.runCommandSilent('ftbquests change_progress ' + player.username + ' complete ' + lightId)
+    server.runCommandSilent('ftbquests change_progress ' + everlitPlayertestTarget(player) + ' complete ' + lightId)
     note(label + '用指令能把“点灯”标成完成', data.isCompleted(quest), '')
     note(label + '完成“点灯”后自动得到阶段标记 ' + stage, player.stages.has(stage), 'has=' + player.stages.has(stage))
     if (n == 1) {
@@ -649,9 +666,9 @@ function everlitPlayertestQuestbook(server, player) {
     var shardsAfter = everlitPlayertestCount(player, shard)
     note(label + '领奖后背包里多了一个灯塔碎片', shardsAfter == shardsBefore + 1, '奖励共 ' + rewards.length + ' 项；碎片 ' + shardsBefore + ' -> ' + shardsAfter)
     // 复原，免得影响后面的测试
-    server.runCommandSilent('ftbquests change_progress ' + player.username + ' reset ' + lightId)
+    server.runCommandSilent('ftbquests change_progress ' + everlitPlayertestTarget(player) + ' reset ' + lightId)
     player.stages.remove(stage)
-    server.runCommandSilent('clear ' + player.username + ' ' + shard)
+    server.runCommandSilent('clear ' + everlitPlayertestTarget(player) + ' ' + shard)
     note(label + '重置后“点灯”回到未完成', !data.isCompleted(quest), '')
   }
   // 抽查委托板、两个换过货的商店栏位（保留旧编号）：用指令标成完成，领奖，看背包里是不是多了该给的东西。
@@ -676,7 +693,7 @@ function everlitPlayertestQuestbook(server, player) {
       continue
     }
     var before = everlitPlayertestCount(player, trades[ti][1])
-    server.runCommandSilent('ftbquests change_progress ' + player.username + ' complete ' + tradeId)
+    server.runCommandSilent('ftbquests change_progress ' + everlitPlayertestTarget(player) + ' complete ' + tradeId)
     var tradeRewards = trade.getRewards().toArray()
     for (var tr = 0; tr < tradeRewards.length; tr++) {
       data.claimReward(player, tradeRewards[tr], false)
@@ -684,8 +701,8 @@ function everlitPlayertestQuestbook(server, player) {
     note(trades[ti][0] + '按队结算', tradeRewards[0].isTeamReward(), '')
     var after = everlitPlayertestCount(player, trades[ti][1])
     note(trades[ti][0] + '：完成并领奖后多了 ' + trades[ti][2] + ' 个 ' + trades[ti][1], after == before + trades[ti][2], before + ' -> ' + after)
-    server.runCommandSilent('ftbquests change_progress ' + player.username + ' reset ' + tradeId)
-    server.runCommandSilent('clear ' + player.username + ' ' + trades[ti][1])
+    server.runCommandSilent('ftbquests change_progress ' + everlitPlayertestTarget(player) + ' reset ' + tradeId)
+    server.runCommandSilent('clear ' + everlitPlayertestTarget(player) + ' ' + trades[ti][1])
   }
   // 故意不拦的任务（委托板、单项挑战）：前置没完成也能开始
   var ungated = expected.get('ungated')
@@ -699,7 +716,7 @@ function everlitPlayertestQuestbook(server, player) {
       }
       var uDeps = ungated.get(ui).get(2)
       for (var ud = 0; ud < uDeps.size(); ud++) {
-        server.runCommandSilent('ftbquests change_progress ' + player.username + ' reset ' + everlitPlayertestStr(uDeps.get(ud)))
+        server.runCommandSilent('ftbquests change_progress ' + everlitPlayertestTarget(player) + ' reset ' + everlitPlayertestStr(uDeps.get(ud)))
       }
       note(uKey + '：前置没完成也能开始（不拦）', data.canStartTasks(uQuest), 'canStartTasks=' + data.canStartTasks(uQuest))
     }
@@ -721,18 +738,18 @@ function everlitPlayertestQuestbook(server, player) {
         note(gKey + '：找到任务', false, '没有编号 ' + gId)
         continue
       }
-      server.runCommandSilent('ftbquests change_progress ' + player.username + ' reset ' + gId)
+      server.runCommandSilent('ftbquests change_progress ' + everlitPlayertestTarget(player) + ' reset ' + gId)
       for (var gd = 0; gd < gDeps.size(); gd++) {
-        server.runCommandSilent('ftbquests change_progress ' + player.username + ' reset ' + everlitPlayertestStr(gDeps.get(gd)))
+        server.runCommandSilent('ftbquests change_progress ' + everlitPlayertestTarget(player) + ' reset ' + everlitPlayertestStr(gDeps.get(gd)))
       }
       note(gKey + '：前置没完成时不能开始', !data.canStartTasks(gQuest), 'canStartTasks=' + data.canStartTasks(gQuest))
       for (var gc = 0; gc < gDeps.size(); gc++) {
-        server.runCommandSilent('ftbquests change_progress ' + player.username + ' complete ' + everlitPlayertestStr(gDeps.get(gc)))
+        server.runCommandSilent('ftbquests change_progress ' + everlitPlayertestTarget(player) + ' complete ' + everlitPlayertestStr(gDeps.get(gc)))
       }
       note(gKey + '：前置都完成后可以开始', data.canStartTasks(gQuest), 'canStartTasks=' + data.canStartTasks(gQuest))
       // 复原：前置重置，前置自动发的阶段标记收回
       for (var gr = 0; gr < gDeps.size(); gr++) {
-        server.runCommandSilent('ftbquests change_progress ' + player.username + ' reset ' + everlitPlayertestStr(gDeps.get(gr)))
+        server.runCommandSilent('ftbquests change_progress ' + everlitPlayertestTarget(player) + ' reset ' + everlitPlayertestStr(gDeps.get(gr)))
       }
       var nowStages = player.stages.getAll().toArray()
       for (var ns = 0; ns < nowStages.length; ns++) {
@@ -748,7 +765,7 @@ function everlitPlayertestQuestbook(server, player) {
     return everlitPlayertestStr(ids.get(key))
   }
   function progress(key, done) {
-    server.runCommandSilent('ftbquests change_progress ' + player.username + (done ? ' complete ' : ' reset ') + projectId(key))
+    server.runCommandSilent('ftbquests change_progress ' + everlitPlayertestTarget(player) + (done ? ' complete ' : ' reset ') + projectId(key))
   }
   function available(key) {
     return data.canStartTasks(byCode[projectId(key)])
@@ -845,7 +862,7 @@ function everlitPlayertestFindQuest(id) {
 
 function everlitPlayertestTributes(server, player, label, quest, data, tributes, field) {
   var ItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
-  var name = player.username
+  var target = everlitPlayertestTarget(player)
   var problems = []
   for (var i = 0; i < tributes.size(); i++) {
     var entry = tributes.get(i)
@@ -865,7 +882,7 @@ function everlitPlayertestTributes(server, player, label, quest, data, tributes,
     if (!data.canStartTasks(tq)) {
       problems.push(item + ' 的交差任务还不能开始')
     }
-    server.runCommandSilent('clear ' + name + ' ' + item)
+    server.runCommandSilent('clear ' + target + ' ' + item)
     player.give(Item.of(item, count + 3))
     var before = everlitPlayertestCount(player, item)
     var tasks = everlitPlayertestTasks(tq)
@@ -879,7 +896,7 @@ function everlitPlayertestTributes(server, player, label, quest, data, tributes,
     if (!data.isCompleted(tq)) {
       problems.push(item + ' 交完以后交差任务没有完成')
     }
-    server.runCommandSilent('clear ' + name + ' ' + item)
+    server.runCommandSilent('clear ' + target + ' ' + item)
   }
   everlitPlayertestRecord(label + '交差任务按要求的数量收走并完成', problems.length == 0, problems.join('；'))
   everlitPlayertestRecord(label + '交够 ' + tributes.size() + ' 家以后点灯可以开始', data.canStartTasks(quest), 'canStartTasks=' + data.canStartTasks(quest))
@@ -893,11 +910,11 @@ function everlitPlayertestNether(player) {
 
 function everlitPlayertestSubmitStart(server, player, key, spec, id, quest, data, field) {
   var ItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
-  var name = player.username
+  var target = everlitPlayertestTarget(player)
   var label = key + ' ' + everlitPlayertestStr(spec.get('route')) + ' 真实上交：'
   var deps = spec.get('deps')
   for (var d = 0; !field && d < deps.size(); d++) {
-    server.runCommandSilent('ftbquests change_progress ' + name + ' complete ' + everlitPlayertestStr(deps.get(d)))
+    server.runCommandSilent('ftbquests change_progress ' + target + ' complete ' + everlitPlayertestStr(deps.get(d)))
   }
   var tributes = spec.get('tributes')
   // 终章的“长明”只看进度，玩家多半是先点亮灯塔、后交差（issue #74）：先给进度，确认交差没完时它不会完成，交完后能自己补勾
@@ -905,7 +922,7 @@ function everlitPlayertestSubmitStart(server, player, key, spec, id, quest, data
   if (advFirst && !field) {
     var preAdvs = spec.get('advancement')
     for (var pa = 0; pa < preAdvs.size(); pa++) {
-      server.runCommandSilent('advancement grant ' + name + ' only ' + everlitPlayertestStr(preAdvs.get(pa)))
+      server.runCommandSilent('advancement grant ' + target + ' only ' + everlitPlayertestStr(preAdvs.get(pa)))
     }
   }
   if (tributes != null) {
@@ -936,7 +953,7 @@ function everlitPlayertestSubmitStart(server, player, key, spec, id, quest, data
     var item = everlitPlayertestStr(submits.get(si).get(0))
     var count = parseInt(everlitPlayertestStr(submits.get(si).get(1)))
     si++
-    server.runCommandSilent('clear ' + name + ' ' + item)
+    server.runCommandSilent('clear ' + target + ' ' + item)
     // 多给 3 个，看上交是不是只收走要求的数量
     player.give(Item.of(item, count + 3))
     var before = everlitPlayertestCount(player, item)
@@ -948,7 +965,7 @@ function everlitPlayertestSubmitStart(server, player, key, spec, id, quest, data
     if (before - left != count) {
       wrong.push(item + ' 收走 ' + (before - left) + '，应为 ' + count)
     }
-    server.runCommandSilent('clear ' + name + ' ' + item)
+    server.runCommandSilent('clear ' + target + ' ' + item)
   }
   if (si != submits.size()) {
     wrong.push('源表里有 ' + submits.size() + ' 种要上交，任务里只有 ' + si + ' 个上交条目')
@@ -966,13 +983,75 @@ function everlitPlayertestSubmitStart(server, player, key, spec, id, quest, data
   }
   var advs = spec.get('advancement')
   for (var a = 0; !field && a < advs.size(); a++) {
-    server.runCommandSilent('advancement grant ' + name + ' only ' + everlitPlayertestStr(advs.get(a)))
+    server.runCommandSilent('advancement grant ' + target + ' only ' + everlitPlayertestStr(advs.get(a)))
   }
   EVERLIT_PLAYERTEST_SUBMIT.push({ field: field, key: key, id: id, quest: quest, data: data, spec: spec, advTasks: advTasks, wanted: wanted })
 }
 
-function everlitPlayertestSubmitFinish(server, player, entry) {
-  var name = player.username
+// 两种首塔路线沿用刚领的碎片。仅在 CI 测试世界补入样品，验证 FTB 检测和勾选，
+// 不替代服务端合成检查、实际采集或下界传送。
+function everlitPlayertestChapterOneFinish(server, player, data, ids, label) {
+  var empty = Java.loadClass('net.minecraft.world.item.ItemStack').EMPTY
+  var listener = Java.loadClass('dev.ftb.mods.ftbquests.util.FTBQuestsInventoryListener')
+  var keys = ['ch2_start', 'ch1_done', 'ch1_nether_prep', 'ch1_tech_core', 'ch1_shard']
+  var samples = ['minecraft:obsidian', 'minecraft:flint_and_steel', 'everlit:tech_core_ch1']
+  var quests = {}
+  // ch2_start 是可提前阅读的说明。真正受「第一章完」限制的是渡口复航的三个起点。
+  var routes = ['ch2_route_a1', 'ch2_route_b1', 'ch2_route_c1']
+  function routeCount() {
+    var count = 0
+    for (var i = 0; i < routes.length; i++) {
+      var entry = everlitPlayertestFindQuest(everlitPlayertestStr(ids.get(routes[i])))
+      if (data.canStartTasks(entry)) count++
+    }
+    return count
+  }
+  function reset() {
+    for (var i = 0; i < samples.length; i++) server.runCommandSilent('clear ' + everlitPlayertestTarget(player) + ' ' + samples[i])
+    for (var j = 0; j < keys.length; j++) {
+      server.runCommandSilent('ftbquests change_progress ' + everlitPlayertestTarget(player) + ' reset ' + everlitPlayertestStr(ids.get(keys[j])))
+    }
+  }
+  // FTB 的持有条件只在背包监听器构建的物品快照里查询。
+  // 直接调用 ItemTask.submitTask 会读到空快照。手动勾选仍沿用任务书点击入口。
+  function detect(key) {
+    listener.detect(player, empty, 0)
+    return data.isCompleted(quests[key])
+  }
+  function submit(key) {
+    if (!data.canStartTasks(quests[key])) throw Error('尚不可开始 ' + key)
+    var tasks = everlitPlayertestTasks(quests[key])
+    for (var i = 0; i < tasks.length; i++) tasks[i].submitTask(data, player, empty)
+    return data.isCompleted(quests[key])
+  }
+  for (var i = 0; i < keys.length; i++) quests[keys[i]] = everlitPlayertestFindQuest(everlitPlayertestStr(ids.get(keys[i])))
+  reset()
+  try {
+    everlitPlayertestRecord(label + '领取的碎片能被任务识别', detect('ch1_shard'), '')
+    player.give(Item.of(samples[0], 9))
+    player.give(Item.of(samples[1], 1))
+    everlitPlayertestRecord(label + '九块黑曜石不够', !detect('ch1_nether_prep') && !data.canStartTasks(quests.ch1_done), '')
+    player.give(Item.of(samples[0], 1))
+    everlitPlayertestRecord(label + '备齐门料仍缺工艺核心', detect('ch1_nether_prep') &&
+      !data.canStartTasks(quests.ch1_done) && everlitPlayertestCount(player, samples[0]) == 10 &&
+      everlitPlayertestCount(player, samples[1]) == 1, '')
+    player.give(Item.of(samples[2], 1))
+    everlitPlayertestRecord(label + '工艺核心只查持有，待手动收尾', detect('ch1_tech_core') &&
+      everlitPlayertestCount(player, samples[2]) == 1 && data.canStartTasks(quests.ch1_done) &&
+      !data.isCompleted(quests.ch1_done), '')
+    var before = routeCount()
+    everlitPlayertestRecord(label + '未勾选第一章完时渡口三路关闭', before == 0, '开放 ' + before)
+    var done = submit('ch1_done')
+    var after = routeCount()
+    everlitPlayertestRecord(label + '勾选第一章完后渡口三路开放', done && after == 3, '开放 ' + after)
+    everlitPlayertestRecord(label + '勾选第一章完并开始第二章', done && submit('ch2_start'), '')
+  } finally {
+    reset()
+  }
+}
+
+function everlitPlayertestSubmitFinish(server, player, entry, ids) {
+  var target = everlitPlayertestTarget(player)
   var label = entry.key + ' ' + everlitPlayertestStr(entry.spec.get('route')) + ' 真实上交：'
   // 终章（final_light）的阶段标记是 everlit_lit_final，不发碎片
   var isFinal = entry.key.indexOf('final') == 0
@@ -1007,27 +1086,174 @@ function everlitPlayertestSubmitFinish(server, player, entry) {
   }
   var after = everlitPlayertestCount(player, shard)
   everlitPlayertestRecord(label + (isFinal ? '领奖后没有多出碎片' : '领奖后多了一个灯塔碎片'), after == before + (isFinal ? 0 : 1), before + ' -> ' + after + '；领奖前：' + claimedInfo.join('，'))
+  if (entry.field) {
+    everlitPlayertestGroup('第一章收尾 ' + label, function () {
+      everlitPlayertestChapterOneFinish(server, player, data, ids, label)
+    })
+  }
   // 复原
-  server.runCommandSilent('ftbquests change_progress ' + name + ' reset ' + entry.id)
+  server.runCommandSilent('ftbquests change_progress ' + target + ' reset ' + entry.id)
   var deps = entry.spec.get('deps')
   for (var d = 0; d < deps.size(); d++) {
-    server.runCommandSilent('ftbquests change_progress ' + name + ' reset ' + everlitPlayertestStr(deps.get(d)))
+    server.runCommandSilent('ftbquests change_progress ' + target + ' reset ' + everlitPlayertestStr(deps.get(d)))
   }
   var tribs = entry.spec.get('tributes')
   if (tribs != null) {
     for (var tr = 0; tr < tribs.size(); tr++) {
-      server.runCommandSilent('ftbquests change_progress ' + name + ' reset ' + everlitPlayertestStr(tribs.get(tr).get(0)))
+      server.runCommandSilent('ftbquests change_progress ' + target + ' reset ' + everlitPlayertestStr(tribs.get(tr).get(0)))
     }
   }
   var advs = entry.spec.get('advancement')
   for (var v = 0; v < advs.size(); v++) {
-    server.runCommandSilent('advancement revoke ' + name + ' only ' + everlitPlayertestStr(advs.get(v)))
+    server.runCommandSilent('advancement revoke ' + target + ' only ' + everlitPlayertestStr(advs.get(v)))
   }
   for (var w = 0; w < entry.wanted.length; w++) {
-    server.runCommandSilent('clear ' + name + ' ' + entry.wanted[w].item)
+    server.runCommandSilent('clear ' + target + ' ' + entry.wanted[w].item)
   }
   player.stages.remove(stage)
-  server.runCommandSilent('clear ' + name + ' ' + shard)
+  server.runCommandSilent('clear ' + target + ' ' + shard)
+}
+
+// 只在测试世界重现「醒来」奖励和混合原木入包。完成原木时的再检测不应把 4 个面包算成 8 个。
+function everlitPlayertestWakeInventory(server, player, data, ids) {
+  var listener = Java.loadClass('dev.ftb.mods.ftbquests.util.FTBQuestsInventoryListener')
+  var empty = Java.loadClass('net.minecraft.world.item.ItemStack').EMPTY
+  function quest(key) { return everlitPlayertestFindQuest(everlitPlayertestStr(ids.get(key))) }
+  var wake = quest('ch0_wake')
+  var food = quest('ch0_food')
+  var wood = quest('ch0_wood')
+  function amount(q) { return Number(data.getProgress(everlitPlayertestTasks(q)[0])) }
+  function bread() { return everlitPlayertestCount(player, 'minecraft:bread') }
+  function detail() {
+    return '醒来=' + data.isCompleted(wake) + ' 原木=' + amount(wood) + '/' + data.isCompleted(wood) +
+      ' 口粮=' + amount(food) + '/' + data.isCompleted(food) + ' 背包面包=' + bread()
+  }
+  function reset() {
+    server.runCommandSilent('clear ' + everlitPlayertestTarget(player) + ' minecraft:bread')
+    server.runCommandSilent('clear ' + everlitPlayertestTarget(player) + ' minecraft:torch')
+    server.runCommandSilent('clear ' + everlitPlayertestTarget(player) + ' #minecraft:logs')
+    var keys = ['ch0_food', 'ch0_wood', 'ch0_wake']
+    for (var i = 0; i < keys.length; i++) {
+      server.runCommandSilent('ftbquests change_progress ' + everlitPlayertestTarget(player) + ' reset ' + everlitPlayertestStr(ids.get(keys[i])))
+    }
+  }
+  reset()
+  try {
+    // 允许提前累计持有数量，但任务打勾仍要求完成「醒来」。从实际奖励取得首批口粮。
+    everlitPlayertestTasks(wake)[0].submitTask(data, player, empty)
+    var rewards = wake.getRewards().toArray()
+    for (var r = 0; r < rewards.length; r++) data.claimReward(player, rewards[r], false)
+    listener.detect(player, empty, 0)
+    everlitPlayertestRecord('醒火：勾选醒来领取火把与口粮', data.isCompleted(wake) &&
+      everlitPlayertestCount(player, 'minecraft:torch') == 16 && bread() == 4 &&
+      amount(food) == 4 && !data.isCompleted(food), detail())
+    player.give(Item.of('minecraft:oak_log', 12))
+    player.give(Item.of('minecraft:birch_log', 3))
+    listener.detect(player, empty, 0)
+    everlitPlayertestRecord('醒火：两种原木合计十五未完成', !data.isCompleted(wood) && amount(wood) == 15, detail())
+    player.give(Item.of('minecraft:birch_log', 1))
+    listener.detect(player, empty, 0)
+    everlitPlayertestRecord('醒火：原木完成不重复计算口粮', data.isCompleted(wood) && !data.isCompleted(food) &&
+      amount(wood) == 16 && amount(food) == 4 && bread() == 4, detail())
+    player.give(Item.of('minecraft:bread', 4))
+    listener.detect(player, empty, 0)
+    everlitPlayertestRecord('醒火：八个面包完成且保留', data.isCompleted(food) &&
+      amount(food) == 8 && bread() == 8, detail())
+  } finally {
+    reset()
+  }
+}
+
+// 只在隔离测试档内授予进度、设置前置，不模拟打开页面或实际完成农事。
+// 第一轮先达成四项进度，第二轮先完成两条支线的前置，再依次触发各项。
+function everlitPlayertestWatch(server, player, data, ids, done) {
+  var rows = [
+    ['watch_camp', 'farmersdelight:main/place_campfire', '营火'],
+    ['watch_market', 'minecraft:adventure/trade', '交易'],
+    ['watch_garden', 'minecraft:husbandry/plant_seed', '播种'],
+    ['watch_yard', 'minecraft:husbandry/breed_an_animal', '繁育']
+  ]
+  var gates = ['watch_bag', 'watch_return']
+  var prerequisites = ['watch_bank', 'watch_tower', 'ch1_light']
+  var samples = [['minecraft:bread', 8], ['minecraft:torch', 16],
+    ['everlit:tech_core_ch1', 1], ['everlit:beacon_shard_ch1', 1]]
+  var listener = Java.loadClass('dev.ftb.mods.ftbquests.util.FTBQuestsInventoryListener')
+  var empty = Java.loadClass('net.minecraft.world.item.ItemStack').EMPTY
+  function id(key) { return everlitPlayertestStr(ids.get(key)) }
+  function setGate(key, action) {
+    server.runCommandSilent('ftbquests change_progress ' + everlitPlayertestTarget(player) + ' ' + action + ' ' + id(key))
+  }
+  function grant(i) {
+    server.runCommandSilent('advancement grant ' + everlitPlayertestTarget(player) + ' only ' + rows[i][1])
+  }
+  function clearWatch() {
+    for (var s = 0; s < samples.length; s++) {
+      server.runCommandSilent('clear ' + everlitPlayertestTarget(player) + ' ' + samples[s][0])
+    }
+    for (var i = rows.length - 1; i >= 0; i--) {
+      server.runCommandSilent('advancement revoke ' + everlitPlayertestTarget(player) + ' only ' + rows[i][1])
+      setGate(rows[i][0], 'reset')
+    }
+    for (var g = 0; g < gates.length; g++) setGate(gates[g], 'reset')
+    for (var p = 0; p < prerequisites.length; p++) setGate(prerequisites[p], 'reset')
+  }
+  function openPaths(label) {
+    // 直接把过夜包或回程的火设成已完成，不会经过 Quest.onCompleted 的后续检查。
+    // 只预置再上一层。两项前置本身通过 FTB 的正常持有检测完成。
+    for (var p = 0; p < prerequisites.length; p++) setGate(prerequisites[p], 'complete')
+    for (var s = 0; s < samples.length; s++) {
+      player.give(Item.of(samples[s][0], samples[s][1]))
+      listener.detect(player, empty, 0)
+    }
+    var missing = []
+    for (var g = 0; g < gates.length; g++) {
+      if (!data.isCompleted(everlitPlayertestFindQuest(id(gates[g])))) missing.push(gates[g])
+    }
+    for (var n = 0; n < samples.length; n++) {
+      if (everlitPlayertestCount(player, samples[n][0]) != samples[n][1]) missing.push(samples[n][0])
+    }
+    everlitPlayertestRecord('值夜簿：' + label + '持有达标且保留四样物品', !missing.length, missing.join('、'))
+  }
+  function checkRow(i, step, amount, complete, ready) {
+    var q = everlitPlayertestFindQuest(id(rows[i][0]))
+    var actual = Number(data.getProgress(everlitPlayertestTasks(q)[0]))
+    var checked = data.isCompleted(q)
+    var parent = i % 2 ? rows[i - 1][0] : gates[i / 2]
+    var unlocked = data.isCompleted(everlitPlayertestFindQuest(id(parent)))
+    everlitPlayertestRecord('值夜簿：' + rows[i][2] + step,
+      actual == amount && checked == complete && unlocked == ready,
+      '进度=' + actual + ' 完成=' + checked + ' 前置=' + unlocked)
+  }
+  function later(fn) {
+    server.scheduleInTicks(60, function () {
+      try { fn() } catch (error) {
+        everlitPlayertestRecord('值夜簿：触发顺序检查', false, error)
+        done()
+      }
+    })
+  }
+  function afterGate(i) {
+    checkRow(i, '前置已齐仍需进度', 0, false, true)
+    grant(i)
+    later(function () {
+      checkRow(i, '后达成自动完成', 1, true, true)
+      if (i + 1 < rows.length) return afterGate(i + 1)
+      clearWatch()
+      done()
+    })
+  }
+  clearWatch()
+  for (var i = 0; i < rows.length; i++) grant(i)
+  later(function () {
+    for (var i = 0; i < rows.length; i++) checkRow(i, '提前达成只记进度', 1, false, false)
+    openPaths('先达成进度，')
+    later(function () {
+      for (var i = 0; i < rows.length; i++) checkRow(i, '前置补齐自动完成', 1, true, true)
+      clearWatch()
+      openPaths('先满足前置，')
+      afterGate(0)
+    })
+  })
 }
 
 // 一章一章地来：上一章检查完、复原以后，再开始下一章
@@ -1043,6 +1269,9 @@ function everlitPlayertestSubmitAll(server, player, done) {
   var TeamData = Java.loadClass('dev.ftb.mods.ftbquests.quest.TeamData')
   var file = ServerQuestFile.INSTANCE
   var data = TeamData.get(player)
+  everlitPlayertestGroup('醒火背包', function () {
+    everlitPlayertestWakeInventory(server, player, data, expected.get('ids'))
+  })
   var keys = light.keySet().toArray()
   var list = []
   for (var k = 0; k < keys.length; k++) {
@@ -1067,7 +1296,7 @@ function everlitPlayertestSubmitStep(server, player, file, data, expected, light
     }
     everlitPlayertestRecord('首塔实点覆盖两个互补组合', fieldCount == 2, fieldCount + '/2')
     everlitPlayertestRecord('第一章实际交差 20 组，全部章节没有漏测', tested == 20 && EVERLIT_PLAYERTEST_SUBMIT.length == list.length, tested + ' / ' + list.length)
-    done()
+    everlitPlayertestWatch(server, player, data, expected.get('ids'), done)
     return
   }
   var key = list[index].key
@@ -1096,7 +1325,7 @@ function everlitPlayertestSubmitStep(server, player, file, data, expected, light
       var ids = expected.get('ids')
       var keys = ['ch1_casing', 'ch1_lens', 'ch1_core', 'ch1_wick', 'ch0_brazier']
       for (var t = 0; t < keys.length; t++) {
-        server.runCommandSilent('ftbquests change_progress ' + player.username + ' complete ' + everlitPlayertestStr(ids.get(keys[t])))
+        server.runCommandSilent('ftbquests change_progress ' + everlitPlayertestTarget(player) + ' complete ' + everlitPlayertestStr(ids.get(keys[t])))
       }
       var ignite = everlitPlayertestFindQuest(everlitPlayertestStr(ids.get('ch1_ignite')))
       everlitPlayertestRecord(route + '右键前点火尚未完成', !data.isCompleted(ignite) && data.canStartTasks(ignite), '')
@@ -1125,7 +1354,7 @@ function everlitPlayertestSubmitContinue(server, player, file, data, expected, l
     if (EVERLIT_PLAYERTEST_SUBMIT.length > before) {
       var entry = EVERLIT_PLAYERTEST_SUBMIT[EVERLIT_PLAYERTEST_SUBMIT.length - 1]
       try {
-        everlitPlayertestSubmitFinish(server, player, entry)
+        everlitPlayertestSubmitFinish(server, player, entry, expected.get('ids'))
       } catch (error) {
         everlitPlayertestRecord(key + ' 真实上交：第二段没有抛异常', false, error)
       }
@@ -1142,7 +1371,11 @@ var EVERLIT_PLAYERTEST_SUBMIT_DONE = false
 
 function everlitPlayertestWrite() {
   try {
-    JsonIO.write('kubejs/exported/everlit/selftest_player.json', { finished: true, questbook_done: EVERLIT_PLAYERTEST_QUESTBOOK_DONE, submit_done: EVERLIT_PLAYERTEST_SUBMIT_DONE, results: EVERLIT_PLAYERTEST_RESULTS })
+    var finished = EVERLIT_PLAYERTEST_QUESTBOOK_DONE && EVERLIT_PLAYERTEST_SUBMIT_DONE
+    JsonIO.write('kubejs/exported/everlit/selftest_player.json', { finished: finished, questbook_done: EVERLIT_PLAYERTEST_QUESTBOOK_DONE, submit_done: EVERLIT_PLAYERTEST_SUBMIT_DONE, results: EVERLIT_PLAYERTEST_RESULTS })
+    // 仅在文件写入后通知界面。完成标志只代表记录齐备，断言由 inspect_client.py 逐项检查。
+    global.everlitCiPlayerCount = EVERLIT_PLAYERTEST_RESULTS.length
+    global.everlitCiPlayertestDone = finished
   } catch (error) {
     console.warn('[everlit-ci] 写真玩家自测结果失败: ' + error)
   }
@@ -1217,8 +1450,8 @@ function everlitPlayertestParty(server, player) {
     bank.putString(prefix + 'book_' + account, desk)
     player.stages.add('everlit_lit_ch5')
     hold('ad_astra:mars_sand', 17)
-    server.runCommandSilent('advancement revoke ' + player.username + ' only everlit:freight/ch6_freight_2_load')
-    server.runCommandSilent('advancement revoke ' + player.username + ' only everlit:freight/ch6_freight_2_land')
+    server.runCommandSilent('advancement revoke ' + everlitPlayertestTarget(player) + ' only everlit:freight/ch6_freight_2_load')
+    server.runCommandSilent('advancement revoke ' + everlitPlayertestTarget(player) + ' only everlit:freight/ch6_freight_2_land')
     report('非成员登记无效且不扣货', global.everlitFreightVisit(test) == 'wrong' && player.getOffhandItem().getCount() == 17, '')
     team.join(fake)
     var courier = global.everlitParty(fake)
@@ -1261,6 +1494,8 @@ function everlitPlayertestParty(server, player) {
 
 
 PlayerEvents.loggedIn(function (event) {
+  global.everlitCiPlayertestDone = false
+  global.everlitCiPlayerCount = 0
   var server = event.server
   var player = event.player
   everlitPlayertestGroup('开场', function () { everlitPlayertestWelcome(player) })
@@ -1286,13 +1521,11 @@ PlayerEvents.loggedIn(function (event) {
         everlitPlayertestGroup('多人协作', function () { everlitPlayertestParty(server, player) })
         EVERLIT_PLAYERTEST_SUBMIT_DONE = true
         everlitPlayertestWrite()
-        global.everlitCiPlayertestDone = true
       })
     } catch (error) {
       everlitPlayertestRecord('真实上交没有抛异常', false, error)
       EVERLIT_PLAYERTEST_SUBMIT_DONE = true
       everlitPlayertestWrite()
-      global.everlitCiPlayertestDone = true
     }
   })
 })

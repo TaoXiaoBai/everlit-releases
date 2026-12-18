@@ -48,13 +48,32 @@ def prepare(pack: Path, jars: Path) -> int:
     return 0
 
 
+def references(manifest):
+    """清单中一个项目只能指向一个文件。启动器按项目编号解析，不能只数行数。"""
+    files = manifest.get("files") if isinstance(manifest, dict) else None
+    if not isinstance(files, list):
+        raise ValueError("清单缺少 files 数组")
+    refs = {}
+    for i, entry in enumerate(files, 1):
+        if not isinstance(entry, dict) or not all(type(entry.get(k)) is int and entry[k] > 0
+                                                  for k in ("projectID", "fileID")):
+            raise ValueError(f"第 {i} 条引用缺少有效的项目编号或文件编号")
+        if not isinstance(entry.get("required"), bool):
+            raise ValueError(f"第 {i} 条引用的 required 不是布尔值")
+        project = entry["projectID"]
+        if project in refs:
+            raise ValueError(f"项目 {project} 重复出现")
+        refs[project] = (entry["fileID"], entry["required"])
+    return refs
+
+
 def names(zip_path: Path):
     with zipfile.ZipFile(zip_path) as zf:
         all_names = [n for n in zf.namelist() if not n.endswith("/")]
         manifest = json.loads(zf.read("manifest.json")) if "manifest.json" in all_names else {}
     jars = sorted(n.rsplit("/", 1)[-1] for n in all_names if n.startswith("overrides/mods/") and n.endswith(".jar"))
     rest = {n for n in all_names if not (n.startswith("overrides/mods/") and n.endswith(".jar")) and n not in ("manifest.json", "modlist.html")}
-    return jars, rest, len(manifest.get("files", []))
+    return jars, rest, references(manifest)
 
 
 def report(work: Path, plain_zip: Path, cf_zip: Path) -> int:
@@ -67,8 +86,14 @@ def report(work: Path, plain_zip: Path, cf_zip: Path) -> int:
         print("\n".join(detect.splitlines()[-15:]))
         print("```\n\nembedded=?")
         return 0
-    plain_jars, plain_rest, plain_refs = names(plain_zip)
-    cf_jars, cf_rest, cf_refs = names(cf_zip)
+    try:
+        plain_jars, plain_rest, original = names(plain_zip)
+        cf_jars, cf_rest, converted = names(cf_zip)
+    except (ValueError, zipfile.BadZipFile) as exc:
+        print(f"压缩包或 CurseForge 清单无效：{exc}\n\nembedded=?")
+        return 0
+    plain_refs, cf_refs = len(original), len(converted)
+    changed = [k for k, v in original.items() if converted.get(k) != v]
     print("| 项目 | 结果 |")
     print("| --- | --- |")
     print(f"| 普通导出 | 引用 {plain_refs} 个文件，直接带着 {len(plain_jars)} 个模组文件 |")
@@ -76,6 +101,7 @@ def report(work: Path, plain_zip: Path, cf_zip: Path) -> int:
     print(f"| 查到同一个文件的 | {matched.group(1) if matched else '0'} |")
     print(f"| 发布用的压缩包 | {cf_zip.stat().st_size / 1048576:.1f} MB；引用 {cf_refs} 个文件，直接带着 {len(cf_jars)} 个模组文件 |")
     print(f"| 模组总数前后一致 | {'是' if plain_refs + len(plain_jars) == cf_refs + len(cf_jars) else '否'}（{plain_refs + len(plain_jars)} 对 {cf_refs + len(cf_jars)}） |")
+    print(f"| 已有文件引用和必装标记不变 | {'变动项目 ' + str(changed) if changed else '是'} |")
     print(f"| 模组以外的文件前后一致 | {'是' if plain_rest == cf_rest else '否'}（{len(plain_rest)} 对 {len(cf_rest)}） |")
     if cf_jars:
         print("\n还直接带在包里的模组文件（公开仓库里不会发布这样的包）：\n")
@@ -83,7 +109,7 @@ def report(work: Path, plain_zip: Path, cf_zip: Path) -> int:
             print(f"- `{name}`")
     leaked = player_files(cf_rest)
     print(f"| 发布包不覆盖玩家画面设置 | {'否' if leaked else '是'} |")
-    ok = not leaked and plain_refs + len(plain_jars) == cf_refs + len(cf_jars) and plain_rest == cf_rest
+    ok = not leaked and not changed and plain_refs + len(plain_jars) == cf_refs + len(cf_jars) and plain_rest == cf_rest
     print(f"\nembedded={len(cf_jars) if ok else '?'}")
     return 0
 

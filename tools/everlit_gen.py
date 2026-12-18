@@ -251,6 +251,22 @@ def outputs(root: Path):
                 continue
             header = HEADER.format(source=f"design/sheets/quests.json ({field})")
             source = header + f"global.{group} = " + json.dumps(entries, indent=2) + "\n"
+            if section == "dispatch":
+                # Use existing stock receipts. Never add a claimable reward to a completed quest.
+                pages = {p["key"]: {q["key"] for q in p["quests"]} for p in quests["chapters"]}
+                stock = []
+                for tier, bonus in enumerate((4, 6, 8, 10, 12, 14), 1):
+                    page = "auto1" if tier == 1 else f"shift{tier}"
+                    goals = {}
+                    for desk in entries:
+                        guild = desk["guild"]
+                        key = f"{page}_{guild}_" + ("24" if tier == 1 else "stock")
+                        if key not in pages[page]:
+                            raise ValueError(f"Missing dispatch stock check: {key}")
+                        goals[guild] = everlit_quests.object_id("quest", key)
+                    stock.append({"chapter": everlit_quests.object_id("chapter", page),
+                                  "goals": goals, "bonus": bonus})
+                source += "global.everlitDispatchStock = " + json.dumps(stock, indent=2) + "\n"
             files[f"{kjs}/server_scripts/everlit_generated_{section}.js"] = source.encode("utf-8")
             keys = [entry[name] + suffix for entry in entries
                     for suffix in (("_load", "_land") if section == "freight" else ("",))]

@@ -315,7 +315,8 @@ def main(out_dir: Path) -> int:
                     have.add(shard)
                     changed = True
         complete = lit and (n == 7 or f"i:everlit:tech_core_ch{n}" in have)
-        complete = complete and commissioning[n] <= have
+        # 持有条件既可以是具体物品，也可以接受同一标签内的多种部件。
+        complete = complete and all(ok(part) for part in commissioning[n])
         if n == 1:
             complete = complete and all(item in have for item in nether_prep)
         need = sorted(required.get(n, set()))
@@ -379,36 +380,39 @@ def main(out_dir: Path) -> int:
     # 六选三（2.0）：不搭科技机器也要能点亮前两座灯塔。
     # 去掉科技模组自己的机器配方（按配方类型的命名空间），工作台、熔炉、魔法和料理的配方照用，
     # 看秘法、远征、丰饶、营造四家的火种、灯塔部件、工艺核心能不能做出来。
-    print("\n### 不搭科技机器能不能点亮第一、二座灯塔（2.0 六选三）\n")
     tech_ns = {"gtceu", "create", "immersiveengineering", "pneumaticcraft", "thermal", "enderio", "ae2", "mekanism", "industrialforegoing", "tconstruct"}
     non_tech_recipes = [(rid, outs, ins) for rid, rtype, outs, ins in recipes
                         if str(rtype).split(":")[0] not in tech_ns]
-    print("| 章 | 要的 | 做不出来的 | 够不够点灯 |\n| --- | --- | --- | --- |")
-    no_tech_report = {}
-    no_tech_trace = []
-    for n in (1, 2):
-        have = {t for t in natural if gate_of(t) <= n}
-        for _, _, outs, ins, ch in manual:
-            if ch <= n and not ins:
-                have.update(outs)
-        no_tech_r = non_tech_recipes + [
-            (rid, outs, ins) for rid, source_kind, outs, ins, ch in manual
-            if ins and ch <= n and (source_kind == "quest" or outs[0].split(":")[1] not in tech_ns)]
-        previous_ok = n == 1 or no_tech_report[n - 1]["enough"]
-        rows = []
+
+    def route_items(n, guilds, previous_ok, *, no_tech=False, no_boss=False, exclusive=False):
+        # 单独推导各档能拿到的物品。未选行会的火种不能借来造塔或解锁碎片。
+        blocked = set()
+        if exclusive:
+            blocked.update(f"i:everlit:kindling_{g}_t{n}" for g in GUILDS)
+            blocked.difference_update(guilds)
+        if no_boss:
+            blocked.update(o for _, kind, outs, _, _ in manual if kind == "loot" for o in outs)
+        have = {t for t in natural if gate_of(t) <= n and t not in blocked}
+        edges = non_tech_recipes.copy() if no_tech else [(rid, outs, ins) for rid, _, outs, ins in recipes]
+        for rid, kind, outs, ins, ch in manual:
+            if ch > n or (no_boss and kind == "loot"):
+                continue
+            if not ins:
+                have.update(o for o in outs if o not in blocked)
+            elif not no_tech or kind == "quest" or outs[0].split(":")[1] not in tech_ns:
+                edges.append((rid, outs, ins))
         if n == 2 and previous_ok:
             have.add("i:everlit:beacon_shard_ch1")
-        pending = [(o, i) for _, o, i in no_tech_r]
-        parts = ["i:everlit:" + x for x in beacon_parts[n]]
-        guilds = [f"i:everlit:kindling_{g}_t{n}" for g in ("arcane", "expedition", "harvest", "builder")]
+        pending = [(o, i) for _, o, i in edges]
         shard = f"i:everlit:beacon_shard_ch{n}"
+        rows = []
         changed = True
         while changed:
             changed = False
             rest = []
             for outs, ins in pending:
                 if all(any((a in have) if not a.startswith("#") else any(m in have for m in tag_members.get(a, [])) for a in alts) for alts in ins):
-                    new_items = [o for o in outs if o not in have]
+                    new_items = [o for o in outs if o not in have and o not in blocked]
                     if new_items:
                         have.update(new_items)
                         changed = True
@@ -420,6 +424,32 @@ def main(out_dir: Path) -> int:
             if not changed and shard not in have and previous_ok and can_light(have, n, guilds, rows):
                 have.add(shard)
                 changed = True
+        return have, rows, edges
+
+    print("\n### 第一章两个指定组合（仅推算物品来源，含下界准备）\n")
+    report["phase1"] = {}
+    for key, label, selected in (
+        ("no_boss", "工匠、枢机、营造（去掉首领掉落）", ("artisan", "nexus", "builder")),
+        ("no_tech", "秘法、远征、丰饶（去掉科技机器）", ("arcane", "expedition", "harvest")),
+    ):
+        guilds = [f"i:everlit:kindling_{g}_t1" for g in selected]
+        have, _, _ = route_items(1, guilds, True, no_tech=key == "no_tech", no_boss=key == "no_boss", exclusive=True)
+        needed = {"i:everlit:" + x for x in beacon_parts[1]} | set(guilds) | nether_prep
+        needed.update(("i:everlit:beacon_shard_ch1", "i:everlit:tech_core_ch1"))
+        missing = sorted(needed - have)
+        report["phase1"][key] = {"complete": not missing, "missing": missing}
+        print(f"- {label}：" + ("缺 " + "、".join(missing) if missing else "齐备"))
+
+    print("\n### 不搭科技机器能不能点亮第一、二座灯塔（2.0 六选三）\n")
+    print("| 章 | 要的 | 做不出来的 | 够不够点灯 |\n| --- | --- | --- | --- |")
+    no_tech_report = {}
+    no_tech_trace = []
+    for n in (1, 2):
+        previous_ok = n == 1 or no_tech_report[n - 1]["enough"]
+        parts = ["i:everlit:" + x for x in beacon_parts[n]]
+        guilds = [f"i:everlit:kindling_{g}_t{n}" for g in ("arcane", "expedition", "harvest", "builder")]
+        have, rows, no_tech_r = route_items(n, guilds, previous_ok, no_tech=True)
+        shard = f"i:everlit:beacon_shard_ch{n}"
         parts.extend([shard, f"i:everlit:tech_core_ch{n}"])
         bad_parts = [w for w in parts if w not in have]
         bad_guilds = [w for w in guilds if w not in have]
@@ -486,7 +516,9 @@ def main(out_dir: Path) -> int:
                     ways.append(f"`{rid}`（{rtype}，JSON）：" + " + ".join(alts[0][2:] for alts in ins))
             print(f"| `{item}` | {'<br>'.join(ways[:12]) if ways else '**没有任何做法**'}{'<br>……共 ' + str(len(ways)) + ' 种' if len(ways) > 12 else ''} |")
     (out_dir / "reach.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
-    if not all(report[i]["complete"] for i in CHAPTERS) or not all(no_tech_report[n]["enough"] for n in (1, 2)):
+    if (not all(report[i]["complete"] for i in CHAPTERS)
+            or not all(no_tech_report[n]["enough"] for n in (1, 2))
+            or not all(route["complete"] for route in report["phase1"].values())):
         print("主线或前两章非科技路线中断。")
         return 1
     return 0

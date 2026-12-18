@@ -6,6 +6,7 @@
 """
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 import compat_errors
@@ -62,6 +63,30 @@ def check_fact(fact, trace_items):
         if wanted and not any(f'"{x}"' in body for x in wanted):
             reasons.append(f"{recipe['id']} 的原料里没有 {wanted}")
             continue
+        if "craft_inputs" in fact:
+            # 同样的铜锡粉格子可列出两种不同产量。这里核对声明的产量，
+            # 最终以专服工作台用物品堆实配选中的配方为准。
+            result = recipe["json"].get("result")
+            if (not isinstance(result, dict) or result.get("item") != fact["output"]
+                    or result.get("count", 1) != fact["output_count"]):
+                reasons.append(f"{recipe['id']} 实际产出 {result}")
+                continue
+        if "pattern_counts" in fact:
+            raw = recipe["json"]
+            counts = Counter()
+            for char in "".join(raw.get("pattern", [])).replace(" ", ""):
+                cell = raw.get("key", {}).get(char)
+                if isinstance(cell, dict) and "tag" in cell:
+                    counts["#" + cell["tag"]] += 1
+                elif isinstance(cell, dict) and "item" in cell:
+                    counts[cell["item"]] += 1
+                else:
+                    counts["?"] += 1
+            result = raw.get("result")
+            if (counts != fact["pattern_counts"] or not isinstance(result, dict)
+                    or result.get("item") != fact["output"] or result.get("count", 1) != 1):
+                reasons.append(f"{recipe['id']} 实际占格 {dict(counts)}，产出 {result}")
+                continue
         if "input_count" in fact:
             actual = (gt_item_count(recipe["json"], "inputs", wanted),
                       gt_item_count(recipe["json"], "outputs", [fact["output"]]))

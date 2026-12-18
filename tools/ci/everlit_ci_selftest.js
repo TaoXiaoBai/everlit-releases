@@ -55,11 +55,13 @@ function everlitSelftestQuests(server) {
   var badItems = []
   var unknown = []
   var byId = {}
+  var chapterByQuest = {}
   for (var ci = 0; ci < chapters.size(); ci++) {
     var list = chapters.get(ci).getQuests()
     for (var qi = 0; qi < list.size(); qi++) {
       var quest = list.get(qi)
       quests++
+      chapterByQuest[String(quest.getCodeString())] = String(chapters.get(ci).getCodeString())
       rewards += quest.getRewards().size()
       var taskList = quest.getTasksAsList()
       for (var ti = 0; ti < taskList.size(); ti++) {
@@ -87,6 +89,17 @@ function everlitSelftestQuests(server) {
   everlitSelftestRecord('任务书：没有不认识的条件类型', unknown.length == 0, unknown.join('；'))
   everlitSelftestRecord('任务书：条件里的物品都存在', badItems.length == 0, badItems.join('；'))
 
+  var stock = global.everlitDispatchStock
+  var desks = global.everlitDispatchDesks
+  var matched = 0
+  for (var si = 0; si < stock.length; si++) {
+    for (var di = 0; di < desks.length; di++) {
+      var goal = stock[si].goals[desks[di].guild]
+      if (chapterByQuest[goal] == stock[si].chapter) matched++
+    }
+  }
+  everlitSelftestRecord('任务书：六家六阶备料记录与加单查询一致', matched == 36, matched + '/36')
+
   // 按标签算的条件：标签里的物品要算数，不相干的物品不能算数
   var tagTasks = expected.get('tag_tasks')
   for (var k = 0; k < tagTasks.size(); k++) {
@@ -101,9 +114,97 @@ function everlitSelftestQuests(server) {
     var members = Ingredient.of('#' + tag).getItemIds()
     var first = members.size() > 0 ? String(members.iterator().next()) : ''
     var accepts = first != '' && found.test(Item.of(first))
+    if (tag == 'everlit:luv_assembly') {
+      accepts = accepts && found.test(Item.of('gtceu:luv_machine_hull')) && found.test(Item.of('gtceu:luv_assembler'))
+    }
     var rejects = !found.test(Item.of('minecraft:bedrock'))
     everlitSelftestRecord('任务书：' + questKey + ' 认 #' + tag + ' 里的物品', accepts && rejects, '成员 ' + members.size() + ' 个，拿 ' + first + ' 试：' + accepts + '；基岩不算：' + rejects)
   }
+}
+
+// 走注册表里的实际处理器，用同一份模板两次放置，检查旋转和副本隔离。无需改动玩家世界。
+function everlitCheckStructureAnchors(server) {
+  var prefix = 'net.minecraft.world.level.levelgen.structure.templatesystem.'
+  var Template = Java.loadClass(prefix + 'StructureTemplate')
+  var Info = Java.loadClass(prefix + 'StructureTemplate$StructureEntityInfo')
+  var Block = Java.loadClass(prefix + 'StructureTemplate$StructureBlockInfo')
+  var Settings = Java.loadClass(prefix + 'StructurePlaceSettings')
+  var Rotation = Java.loadClass('net.minecraft.world.level.block.Rotation')
+  var Pos = Java.loadClass('net.minecraft.core.BlockPos')
+  var Vec = Java.loadClass('net.minecraft.world.phys.Vec3')
+  var Tag = Java.loadClass('net.minecraft.nbt.CompoundTag')
+  var Res = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var Reg = Java.loadClass('net.minecraft.core.registries.Registries')
+  var List = Java.loadClass('java.util.ArrayList')
+  var registry = server.registryAccess().registryOrThrow(Reg.PROCESSOR_LIST)
+  // 用真实注册表确认追加到了目标列表，空处理器仍为空。不能只看 JSON 是否存在。
+  var base = 'kubejs/data/everlit/lithostitched/worldgen_modifier/'
+  var named = JsonIO.read(base + 'structure_lists.json').get('processor_lists')
+  var specific = JsonIO.read(base + 'structure_pools.json')
+  var targets = specific.get('locations')
+  var pools = specific.get('template_pools')
+  var expected = registry.get(new Res('everlit:structure_anchors')).list().get(0)
+  var missing = []
+  for (var a = 0; a < named.size(); a++) {
+    var id = everlitSelftestStr(named.get(a))
+    var entries = registry.get(new Res(id)).list()
+    if (!entries.size() || !entries.get(entries.size() - 1).equals(expected)) missing.push(id)
+  }
+  everlitSelftestRecord('指定结构列表末尾有坐标修正，未覆盖原版空列表',
+    missing.length == 0 && registry.get(new Res('minecraft:empty')).list().isEmpty(), missing.join(','))
+  var selected = {}
+  for (var b = 0; b < targets.size(); b++) selected[everlitSelftestStr(targets.get(b))] = false
+  var Single = Java.loadClass('net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement')
+  var poolRegistry = server.registryAccess().registryOrThrow(Reg.TEMPLATE_POOL)
+  var random = Java.loadClass('net.minecraft.util.RandomSource').create(211)
+  for (var c = 0; c < pools.size(); c++) {
+    var pool = poolRegistry.get(new Res(everlitSelftestStr(pools.get(c))))
+    var items = pool.getShuffledTemplates(random)
+    for (var d = 0; d < items.size(); d++) {
+      var element = items.get(d)
+      if (!(element instanceof Single)) continue
+      var name = String(element.getTemplate().left().orElse(null))
+      if (selected[name] === undefined) continue
+      var list = element.getProcessors().value().list()
+      if (list.size() && list.get(list.size() - 1).equals(expected)) selected[name] = true
+    }
+  }
+  var absent = Object.keys(selected).filter(function (key) { return !selected[key] })
+  everlitSelftestRecord('指定拼图模板保留原规则并追加坐标修正', absent.length == 0, absent.join(','))
+
+  var level = server.overworld()
+  var tag = new Tag()
+  tag.putString('id', 'minecraft:glow_item_frame')
+  tag.putInt('TileX', -500)
+  tag.putByte('ItemRotation', 4)
+  var source = new List()
+  var local = new Pos(0, 1, 1)
+  source.add(new Info(new Vec(0.5, 1.03125, 1.5), local, tag))
+  var settings = new Settings().setRotation(Rotation.CLOCKWISE_90)
+  var rules = registry.get(new Res('dungeons_arise:mechanical_nest_main')).list()
+  for (var i = 0; i < rules.size(); i++) settings.addProcessor(rules.get(i))
+  var origin = new Pos(90, 100, 80)
+  var first = Template.processEntityInfos(null, level, origin, settings, source).get(0)
+  var second = Template.processEntityInfos(null, level, new Pos(-25, 106, 75), settings, source).get(0)
+  everlitSelftestRecord('旋转后展示框跟随放置点且保留原模板',
+    first.nbt.getInt('TileX') == 89 && first.nbt.getInt('TileY') == 101 && first.nbt.getInt('TileZ') == 80 &&
+    second.nbt.getInt('TileX') == -26 && first.nbt.getByte('ItemRotation') == 4 && tag.getInt('TileX') == -500, first.nbt)
+
+  var old = new Tag()
+  old.putString('id', 'minecraft:sculk_sensor')
+  old.putInt('last_vibration_frequency', 1)
+  var listener = new Tag()
+  listener.put('source', new Tag())
+  old.put('listener', listener)
+  var sensor = Java.loadClass('net.minecraft.world.level.block.Blocks').SCULK_SENSOR.defaultBlockState()
+  var raw = new Block(local, sensor, old)
+  var processor = rules.get(rules.size() - 1)
+  var clean = processor.process(level, origin, origin, raw, raw, settings, null)
+  everlitSelftestRecord('重建旧监听器并保留频率', !clean.nbt().contains('listener') &&
+    clean.nbt().getInt('last_vibration_frequency') == 1 && old.contains('listener'), clean.nbt())
+  listener.put('selector', new Tag())
+  var valid = processor.process(level, origin, origin, raw, raw, settings, null)
+  everlitSelftestRecord('已有 selector 的监听器不变', valid.nbt().equals(old), valid.nbt())
 }
 
 // ---------- 首领的住处找不找得到 ----------
@@ -1432,6 +1533,30 @@ function everlitRigFound(rig, contents) {
 
 // ---- 各种机器的台子 ----
 
+// 外港四台机器各只跑一批。中间件必须从上一台的输出槽取出，不能按清单再生成一份。
+function everlitRigDockTransfer(rig, elapsed) {
+  var source = null
+  for (var i = 0; i < EVERLIT_RIGS.length; i++) {
+    if ('everlit:' + EVERLIT_RIGS[i].id == rig.waitForPart) source = EVERLIT_RIGS[i]
+  }
+  if (!source) throw Error('没有前级机器 ' + rig.waitForPart)
+  if (!source.done) return
+  if (!source.passed) throw Error('前级机器未出货 ' + rig.waitForPart)
+  var handler = everlitRigCap(source.be, everlitRigCaps().ITEM_HANDLER)
+  for (var j = 0; j < handler.getSlots(); j++) {
+    var stack = handler.getStackInSlot(j)
+    if (String(stack.id) != rig.waitForPart) continue
+    var part = handler.extractItem(j, 1, false)
+    if (String(part.id) != rig.waitForPart || part.getCount() != 1 ||
+        everlitRigCountIn(everlitRigContents(source.be), rig.waitForPart) != 0 ||
+        !everlitRigInsert(rig.be, part)) throw Error('转交失败 ' + rig.waitForPart)
+    rig.notes.push('第 ' + elapsed + ' 刻从前机取出并转入 ' + rig.waitForPart + '×1')
+    rig.waitForPart = null
+    return
+  }
+  throw Error('输出槽里没有 ' + rig.waitForPart)
+}
+
 // GregTech：低压蒸汽机器灌蒸汽；电动机器直接往它的电量里加电
 function everlitRigGtceu(level, rig, run) {
   var x = rig.x
@@ -1475,6 +1600,11 @@ function everlitRigGtceu(level, rig, run) {
   var inputs = everlitRigInputs(run)
   var refused = []
   for (var i = 0; i < inputs.length; i++) {
+    if (rig.id.startsWith('dock_') && inputs[i].id.startsWith('everlit:dock_')) {
+      if (rig.waitForPart || inputs[i].count != 1) throw Error('外港每步只接一件上游产物')
+      rig.waitForPart = inputs[i].id
+      continue
+    }
     if (!everlitRigInsert(be, everlitRigStack(inputs[i].id, inputs[i].count))) {
       refused.push(inputs[i].id)
     }
@@ -1957,12 +2087,36 @@ function everlitRigPress(level, rig, run) {
   rig.kick = [[mx, y + 2, mz]]
   rig.be = level.getBlockEntity(everlitRigPos(x, y, z))
   var inputs = everlitRigInputs(run)
+  // 压营造构件时让沙砾占满所有输出格。只取走堵料，不重放机器或补投第一批。
+  if (rig.id == 'builder_panel_t1') {
+    var output = rig.be.getOutputInventory()
+    var slots = output.getSlots()
+    if (slots < 1) throw Error('工作盆没有输出格')
+    for (var slot = 0; slot < slots; slot++) output.setStackInSlot(slot, Item.of('minecraft:gravel', 64))
+    rig.noDrops = true
+    rig.unblock = function () {
+      var held = everlitRigContents(rig.be)
+      if (everlitRigCountIn(held, 'minecraft:gravel') != slots * 64 || Number(press.getSpeed()) == 0) {
+        throw Error('工作盆堵塞时输出或转速异常：' + everlitRigShow(held))
+      }
+      // 配方逐格列料，盆内同类材料会堆叠，按实际投料物品汇总两边。
+      for (var j = 0; j < inputs.length; j++) {
+        var id = inputs[j].id
+        if (everlitRigCountIn(held, id) != everlitRigCountIn(inputs, id)) throw Error('工作盆堵塞时原料不符：' + everlitRigShow(held))
+      }
+      for (var k = 0; k < slots; k++) {
+        if (output.extractItem(k, 64, false).getCount() != 64) throw Error('未能清空工作盆')
+      }
+      rig.notes.push('工作盆 ' + slots + ' 个输出格塞满沙砾 220 刻，原料未扣，取出沙砾')
+    }
+  }
   for (var i = 0; i < inputs.length; i++) {
     var item = inputs[i].id
     // 同类材料用同一种，避免标签顺序改变导致工作盆被不同变体占满。
     if (item == '#minecraft:stone_bricks') item = 'minecraft:stone_bricks'
     if (item == '#minecraft:planks') item = 'minecraft:oak_planks'
     if (item == '#forge:glass') item = 'minecraft:glass'
+    inputs[i].id = item
     if (!everlitRigInsert(rig.be, everlitRigStack(item, inputs[i].count))) {
       throw Error('工作盆拒收 ' + item)
     }
@@ -2010,6 +2164,20 @@ function everlitRigHeat(level, rig, run) {
         everlitRigPlace(level, rig.x, rig.y - 2, rig.z, 'minecraft:chest')
         everlitRigPlace(level, rig.x, rig.y - 1, rig.z, 'minecraft:hopper[facing=down]')
         var box = level.getBlockEntity(everlitRigPos(rig.x, rig.y - 2, rig.z))
+        var hopper = level.getBlockEntity(everlitRigPos(rig.x, rig.y - 1, rig.z))
+        for (var i = 0; i < box.getContainerSize(); i++) box.setItem(i, Item.of('minecraft:cobblestone', 64))
+        rig.feed = function () {
+          if (rig.age < 520) return
+          var blocked = everlitRigContents(box)
+          var waiting = everlitRigContents(hopper)
+          if (everlitRigCountIn(blocked, 'minecraft:cobblestone') != 27 * 64 ||
+              everlitRigCountIn(waiting, rig.outputs[0].id) != 1) {
+            throw Error('满箱时首件未留在漏斗：' + everlitRigShow(waiting))
+          }
+          box.removeItem(0, 64)
+          rig.notes.push('满箱 300 刻，首件留在漏斗，腾出一格')
+          rig.feed = null
+        }
         rig.readOutput = function () { return everlitRigContents(box) }
         rig.noDrops = true
         rig.notes.push('出料槽堵塞 220 刻未消耗材料或燃料，已清空，产物经漏斗入箱')
@@ -2205,6 +2373,7 @@ function everlitRigLook(level, rig) {
 
 function everlitRigFinish(rig, ok, detail) {
   rig.done = true
+  rig.passed = ok
   if (rig.observe) {
     everlitSelftestRecord(rig.id, true, detail)
     return
@@ -2231,6 +2400,7 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
       continue
     }
     try {
+      if (rig.waitForPart) everlitRigDockTransfer(rig, elapsed)
       if (rig.feed) {
         rig.feed()
       }
@@ -2257,6 +2427,18 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
           continue
         }
       } else if (everlitRigFound(rig, contents)) {
+        if (rig.id.startsWith('dock_') &&
+            (rig.waitForPart || everlitRigCountIn(contents, rig.outputs[0].id) != 1)) {
+          throw Error('外港交接或出货量异常 ' + rig.id)
+        }
+        if (rig.unblock || (rig.id == 'kindling_builder_t1' && rig.feed)) throw Error('清堵前已出货')
+        if (rig.id == 'builder_panel_t1' || rig.id == 'kindling_builder_t1') {
+          for (var q = 0; q < rig.outputs.length; q++) {
+            if (everlitRigCountIn(contents, rig.outputs[q].id) != rig.outputs[q].count) {
+              throw Error('清堵后产物或副产物数量不符：' + everlitRigShow(contents))
+            }
+          }
+        }
         if (rig.id == 'kindling_blank_harvest_t1' &&
             (everlitRigCountIn(contents, rig.outputs[0].id) != rig.batch * 4 ||
              everlitRigCountIn(contents, 'minecraft:bowl') != rig.batch * 4)) {
@@ -2411,6 +2593,7 @@ ServerEvents.loaded(function (event) {
     return
   }
 
+  everlitSelftestGroup('结构放置', function () { everlitCheckStructureAnchors(server) })
   everlitSelftestGroup('灯塔逻辑', function () { everlitSelftestBeacon(server) })
   everlitSelftestGroup('多塔与空箱', function () { everlitSelftestBeaconGrid(server) })
   everlitSelftestGroup('假玩家', function () { everlitSelftestPlayer(server) })

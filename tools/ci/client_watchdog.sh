@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # 客户端测试的看门脚本，由 .github/workflows/client.yml 在后台启动。说明见那里的注释。
 out=build/client
+limit="${CLIENT_LIMIT_SECONDS:-780}"
 start=$(date +%s)
 for i in $(seq 1 400); do
   sleep 5
@@ -23,8 +24,8 @@ for i in $(seq 1 400); do
     pkill -9 -f -- "--gameDir"
     break
   fi
-  if [ $((now - start)) -gt 780 ]; then
-    echo "过了 13 分钟还没结束" > "$out/watchdog.txt"
+  if [ $((now - start)) -gt "$limit" ]; then
+    echo "过了 $limit 秒还没结束" > "$out/watchdog.txt"
     pkill -9 -f -- "--gameDir"
     break
   fi

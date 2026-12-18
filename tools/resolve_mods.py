@@ -164,6 +164,10 @@ def main():
         rows = list(csv.DictReader(fh))
     lock = json.loads(LOCK.read_text(encoding="utf-8")) if LOCK.exists() else {}
     added, kept, failed, restored = [], [], [], []
+    # Modrinth 版本 ID 全站唯一。主模组也在 packwiz 新增的文件里，
+    # 不能在遍历依赖时把指定版本（包括之前作为依赖装入的版本）升回最新版。
+    pins = {r["slug"].strip(): r["pin"].strip() for r in rows
+            if r["source"].strip() == "mr" and (r.get("pin") or "").strip()}
 
     for row in rows:
         slug, source = row["slug"].strip(), row["source"].strip()
@@ -204,7 +208,7 @@ def main():
         if source == "mr":
             for rel in new:
                 mod_id, version_id = modrinth_meta(rel)
-                if not mod_id:
+                if not mod_id or version_id in pins.values():
                     continue
                 best = newest(modrinth_versions(mod_id))
                 if best and best["id"] != version_id:
@@ -216,6 +220,13 @@ def main():
         lock[key] = {"files": new}
         added.append((key, new, output[-300:] if not new else ""))
         time.sleep(0.3)
+
+    # 同时检查缓存命中、已由别的行带入的依赖和新解析的文件。锁文件只存路径。
+    if pins:
+        installed = {modrinth_meta(rel)[1] for rel in meta_files()}
+        for slug, version in pins.items():
+            if version not in installed:
+                failed.append((f"mr:{slug}", f"缺少指定版本 {version}，请核对锁文件和模组元数据"))
 
     code, output = packwiz("refresh")
     if code != 0:

@@ -56,6 +56,34 @@ global.everlitDispatchBudget = function (now, fullAt) {
   }
 }
 
+// 只看当前最高点灯档。FTB 记录可以共用，交货与最高已付档跟随个人账号。
+function everlitDispatchStock(player, guild, paid) {
+  var rows = global.everlitDispatchStock
+  var tier = rows.length
+  while (tier > paid && !player.stages.has('everlit_lit_ch' + tier)) tier--
+  if (tier <= paid) return null
+  var data = Java.loadClass('dev.ftb.mods.ftbquests.quest.TeamData').get(player)
+  if (!data || data.areRewardsBlocked()) return null
+  var party = global.everlitParty(player)
+  if (String(data.getTeamId()) != (party ? party.id : global.everlitAccountId(player))) return null
+  var row = rows[tier - 1]
+  // Quest IDs are signed longs. Compare their exact hex strings, never JS numbers.
+  var chapters = Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile').INSTANCE.getAllChapters()
+  for (var i = 0; i < chapters.size(); i++) {
+    var chapter = chapters.get(i)
+    if (String(chapter.getCodeString()) != row.chapter) continue
+    var quests = chapter.getQuests()
+    for (var j = 0; j < quests.size(); j++) {
+      var quest = quests.get(j)
+      if (String(quest.getCodeString()) == row.goals[guild] && data.isCompleted(quest)) {
+        return { tier: tier, bonus: row.bonus }
+      }
+    }
+    break
+  }
+  return null
+}
+
 function everlitDispatch(event, desk) {
   var p = event.player
   var b = event.block
@@ -74,6 +102,8 @@ function everlitDispatch(event, desk) {
   var slot = data.getInt(key + '_slot')
   var progress = data.getInt(key)
   var off = p.getOffhandItem()
+  var stockKey = key + '_stock_paid'
+  var stock = everlitDispatchStock(p, desk.guild, data.getInt(stockKey))
   var offer = everlitDispatchOffer(p, desk, progress, slot)
   if (budget.left > 0 && !off.isEmpty()) {
     if (String(off.id) == 'minecraft:paper' && off.nbt == null && p.stages.has(stage + 'choice')) {
@@ -81,7 +111,7 @@ function everlitDispatch(event, desk) {
       data.putInt(key + '_slot', slot)
     } else if (String(off.id) == offer.id && off.nbt == null && off.getCount() >= offer.count) {
       var adv = everlitQuayRecord(event.server, 'dispatch', desk.guild)
-      var pay = Item.of('everlit:guild_coin', offer.pay)
+      var pay = Item.of('everlit:guild_coin', offer.pay + (stock ? stock.bonus : 0))
       if (!adv || pay.isEmpty()) return
       data.putLong(quotaKey, budget.after)
       budget = global.everlitDispatchBudget(now, budget.after)
@@ -90,11 +120,16 @@ function everlitDispatch(event, desk) {
       slot = (slot + 1) % desk.orders.length
       data.putInt(key, progress)
       data.putInt(key + '_slot', slot)
+      if (stock) data.putInt(stockKey, stock.tier)
       p.give(pay)
       p.getAdvancements().award(adv, 'record')
       if (p.stages.has(stage + 'aid')) {
         var duration = p.stages.has(stage + 'rest') ? 6000 : (p.stages.has(stage + 'lead') ? 3600 : 1200)
         p.potionEffects.add(desk.effect, duration, 0, true, false)
+      }
+      if (stock) {
+        p.tell(Text.translate('everlit.dispatch.paid_stock', String(stock.tier), String(stock.bonus)))
+        stock = null
       }
       p.tell(Text.translate('everlit.dispatch.ok'))
     } else {
@@ -104,7 +139,9 @@ function everlitDispatch(event, desk) {
   if (budget.left == 0) p.tell(Text.translate('everlit.dispatch.rest', String(budget.seconds)))
   else p.tell(Text.translate('everlit.dispatch.left', String(budget.left)))
   offer = everlitDispatchOffer(p, desk, progress, slot)
-  p.tell(Text.translate('everlit.dispatch.ask', String(offer.count), Item.of(offer.id).getHoverName(), String(offer.pay)))
+  var total = offer.pay + (stock ? stock.bonus : 0)
+  p.tell(Text.translate('everlit.dispatch.ask', String(offer.count), Item.of(offer.id).getHoverName(), String(total)))
+  if (stock) p.tell(Text.translate('everlit.dispatch.stock', String(stock.tier), String(stock.bonus)))
 }
 
 BlockEvents.rightClicked(function (event) {

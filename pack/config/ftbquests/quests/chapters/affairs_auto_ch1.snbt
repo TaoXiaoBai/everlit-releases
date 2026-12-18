@@ -14,6 +14,7 @@
 				"{everlit.quest.auto1_intro.text0}"
 				""
 				"{everlit.quest.auto1_intro.text2}"
+				"{everlit.quest.auto1_intro.text3}"
 			]
 			icon: "everlit:kindling_artisan_t1"
 			id: "690EA5794BE77E80"
@@ -902,7 +903,10 @@
 		}
 		{
 			dependencies: ["04FA65C287989C02"]
-			description: ["{everlit.quest.auto1_artisan_24.text0}"]
+			description: [
+				"{everlit.quest.auto1_artisan_24.text0}"
+				"{everlit.quest.auto1_artisan_24.text1}"
+			]
 			id: "4DC21B063EE0E666"
 			optional: true
 			shape: "rsquare"
@@ -938,7 +942,10 @@
 		}
 		{
 			dependencies: ["18C2F846915088BB"]
-			description: ["{everlit.quest.auto1_nexus_24.text0}"]
+			description: [
+				"{everlit.quest.auto1_nexus_24.text0}"
+				"{everlit.quest.auto1_nexus_24.text1}"
+			]
 			id: "736869F6577CABFF"
 			optional: true
 			shape: "rsquare"
@@ -974,7 +981,10 @@
 		}
 		{
 			dependencies: ["042596AC8B95CE40"]
-			description: ["{everlit.quest.auto1_arcane_24.text0}"]
+			description: [
+				"{everlit.quest.auto1_arcane_24.text0}"
+				"{everlit.quest.auto1_arcane_24.text1}"
+			]
 			id: "0A87405BE53A0557"
 			optional: true
 			shape: "rsquare"
@@ -1010,7 +1020,10 @@
 		}
 		{
 			dependencies: ["78467A1F518F6C12"]
-			description: ["{everlit.quest.auto1_expedition_24.text0}"]
+			description: [
+				"{everlit.quest.auto1_expedition_24.text0}"
+				"{everlit.quest.auto1_expedition_24.text1}"
+			]
 			id: "3C7D9487E2FB0E4A"
 			optional: true
 			shape: "rsquare"
@@ -1046,7 +1059,10 @@
 		}
 		{
 			dependencies: ["0748EAAC0F20C825"]
-			description: ["{everlit.quest.auto1_harvest_24.text0}"]
+			description: [
+				"{everlit.quest.auto1_harvest_24.text0}"
+				"{everlit.quest.auto1_harvest_24.text1}"
+			]
 			id: "5FAF0913A05F2BDB"
 			optional: true
 			shape: "rsquare"
@@ -1082,7 +1098,10 @@
 		}
 		{
 			dependencies: ["7284D37AD4083205"]
-			description: ["{everlit.quest.auto1_builder_24.text0}"]
+			description: [
+				"{everlit.quest.auto1_builder_24.text0}"
+				"{everlit.quest.auto1_builder_24.text1}"
+			]
 			id: "1BD748141C163852"
 			optional: true
 			shape: "rsquare"

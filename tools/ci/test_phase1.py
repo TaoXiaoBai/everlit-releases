@@ -1,11 +1,15 @@
 """Run from the repository root with python3 tools/ci/test_phase1.py."""
 import contextlib
 import copy
+import gzip
 import hashlib
+import struct
 import tomllib
 import zipfile
 import io
 import json
+import math
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -13,12 +17,16 @@ from unittest.mock import patch
 
 import cf_export
 import ci_inputs
+import inspect_client
 import inspect_export
+import resolve_mods
 import everlit_check
 import everlit_gen
 import everlit_quests
 import reach
 import verify_boot
+import wait_selftest
+import structure_inventory
 
 
 def legacy_page(chapter, count):
@@ -41,6 +49,48 @@ class Expansion(unittest.TestCase):
         self.book = everlit_quests.load(ci_inputs.ROOT)
         self.pages = {c["key"]: c for c in self.book["chapters"]}
         self.quests = {q["key"]: q for c in self.pages.values() for q in c["quests"]}
+
+    def test_phase1_book_and_finish(self):
+        # 同时核对两页清单和实际生成的任务，包含新加在页尾的可选任务。
+        scope = [key for key in self.quests if reach.quest_chapter(key) == 1]
+        self.assertEqual(349, len(scope))
+        # 仅源码仓库带设计文档。导出环境始终执行下方任务条件检查。
+        docs = ci_inputs.ROOT / "docs"
+        if (docs / "ch1.md").exists() or (docs / "PHASE1.md").exists():
+            spec = (docs / "ch1.md").read_text(encoding="utf-8")
+            listed = [line.split("|")[1].strip() for line in spec.splitlines()
+                      if line.startswith(("| ch0_", "| ch1_"))]
+            self.assertCountEqual(listed, [q["key"] for page in ("ch0", "ch1") for q in self.pages[page]["quests"]])
+            self.assertIn(f"合计 {len(scope)} 个", spec)
+            self.assertIn(f"共 {len(scope)} 个任务", (docs / "PHASE1.md").read_text(encoding="utf-8"))
+
+        def gate(key, deps):
+            quest = self.quests[key]
+            self.assertCountEqual(quest["deps"], deps)
+            self.assertEqual("linear", everlit_quests._quest(quest)["progression_mode"])
+            self.assertEqual(len(deps), quest.get("min_deps", len(deps)))
+
+        gate("ch0_done", ["ch0_brazier", "ch0_home", "ch0_guilds"])
+        gate("ch1_done", ["ch1_light", "ch1_nether_prep", "ch1_tech_core"])
+        for key in self.quests["ch1_light"]["deps"]:
+            gate(key, ["ch1_ignite"])
+        self.assertEqual(["ch0_done"], self.quests["ch1_start"]["deps"])
+        self.assertEqual(["ch1_done"], self.quests["ch2_start"]["deps"])
+        for entry in ("ch2_route_a1", "ch2_route_b1", "ch2_route_c1"):
+            gate(entry, ["ch1_done"])
+        self.assertEqual([{"check": True}], self.quests["ch1_done"]["tasks"])
+        self.assertCountEqual(self.quests["ch1_nether_prep"]["tasks"], [
+            {"have": "minecraft:obsidian", "count": 10}, {"have": "minecraft:flint_and_steel", "count": 1}])
+        self.assertEqual([{"have": "everlit:tech_core_ch1", "count": 1}], self.quests["ch1_tech_core"]["tasks"])
+        for key in ("ch1_ignite", "ch1_light"):
+            self.assertEqual(["everlit:beacon/lit_l1"], [t["advancement"] for t in self.quests[key]["tasks"]])
+        rewards = everlit_quests._quest(self.quests["ch1_light"])["rewards"]
+        self.assertEqual([("everlit_lit_ch1", "enabled")], [(r["stage"], r["auto"]) for r in rewards if "stage" in r])
+        self.assertEqual([("everlit:beacon_shard_ch1", 1, None)],
+                         [(r["item"], r.get("count", 1), r.get("auto")) for r in rewards if "item" in r])
+        for key in scope:
+            if key.startswith(("ch1_post", "ch1_hall", "watch_")):
+                self.assertTrue(self.quests[key].get("optional"), key)
 
     def test_saved_progress_baseline(self):
         before = json.loads(Path(__file__).with_name("quest_compat.json").read_text(encoding="utf-8"))
@@ -122,6 +172,31 @@ class Expansion(unittest.TestCase):
                 self.assertEqual(q["tasks"], [{"submit": "everlit:guild_coin", "count": 24}])
                 self.assertEqual(q["rewards"][0]["stage"], "everlit_" + base + skill)
 
+    def test_dispatch_budget(self):
+        totals = {}
+        for page in self.book["chapters"]:
+            for q in page["quests"]:
+                for reward in q.get("rewards", []):
+                    if reward.get("item") == "everlit:guild_coin":
+                        self.assertEqual(bool(q.get("repeatable")), page["key"] == "board")
+                        name = page["key"]
+                        totals[name] = totals.get(name, 0) + reward["count"]
+        self.assertEqual(totals, dict(challenge=944, auto1=164, ch5=4, ch6=8, final=12, board=1524))
+        for desk in self.book["dispatch"]:
+            guild = desk["guild"]
+            prefix = "master_" + guild + "_"
+            prices = {k: q["tasks"][0]["count"] for k, q in self.quests.items()
+                      if k.startswith(prefix) and q["tasks"][0].get("submit") == "everlit:guild_coin"}
+            self.assertEqual(sum(prices.values()), 600)
+            line = next(r["stage"][8:] for r in self.book["tower_work"]
+                        if r["stage"].startswith("everlit_" + prefix) and r["level"] == 1)
+            base = sum(prices[prefix + k] for k in ("pay", "choice", "aid", "lead")) + prices[line + "open"]
+            self.assertEqual((base, base + prices[line + "trim"]), (80, 96))
+            for n in range(1, 7):
+                key = f"auto1_{guild}_24" if n == 1 else f"shift{n}_{guild}_stock"
+                self.assertFalse(self.quests[key].get("rewards"))
+                self.assertEqual(self.quests[key]["tasks"][0]["count"], 24 if n == 1 else 16 << (n - 1))
+
     def test_mineral_policy(self):
         root = ci_inputs.ROOT / "pack/kubejs/data"
         for mod, rules in (("thermal", ("ore_tin", "ore_lead", "ore_silver", "ore_nickel")),
@@ -129,6 +204,28 @@ class Expansion(unittest.TestCase):
             for rule in rules:
                 path = root / mod / "forge/biome_modifier" / (rule + ".json")
                 self.assertEqual(json.loads(path.read_text(encoding="utf-8")), {"type": "forge:none"})
+
+        # D-68 还需要有可采的来源。锁定版中以下修改器都由模组提供，不应被包内数据覆盖。
+        for mod, rules in (("mekanism", ("tin", "lead", "uranium", "osmium")),
+                           ("immersiveengineering", ("nickel", "deep_nickel", "bauxite")),
+                           ("occultism", ("add_ore_silver", "add_ore_silver_deepslate")),
+                           ("create", ("zinc_ore",))):
+            for rule in rules:
+                path = root / mod / "forge/biome_modifier" / (rule + ".json")
+                self.assertFalse(path.exists(), f"请复核保留矿源 {mod}:{rule} 的覆盖")
+
+    def test_tin_to_first_boiler(self):
+        for key, item, count in (("dust", "bronze_dust", 3), ("bronze", "bronze_ingot", 8),
+                                 ("boiler", "lp_steam_solid_boiler", 1)):
+            self.assertEqual(self.quests["nexus_" + key]["tasks"], [{"have": "gtceu:" + item, "count": count}])
+        for lang, terms in (("zh_cn", ("4 份粗锡或 2 份粗锡石", "遇水回撤", "12 份铜粉", "4 份锡粉", "5 块青铜板")),
+                            ("en_us", ("4 Raw Tin or 2 Raw Cassiterite", "tunnel floods", "12 copper dust", "4 tin dust", "five Bronze Plates"))):
+            path = ci_inputs.ROOT / "pack/kubejs/assets/everlit/lang" / (lang + ".json")
+            lines = json.loads(path.read_text(encoding="utf-8"))
+            guide = " ".join(v for k, v in lines.items() if k.startswith(
+                ("everlit.quest.guide_gt_tin.", "everlit.quest.nexus_bronze.", "everlit.quest.nexus_boiler.")))
+            for term in (*terms, "EMI", "−20", "94", "−32", "72"):
+                self.assertIn(term, guide)
 
     def test_emi_resolved_version_respects_pin(self):
         import csv
@@ -211,6 +308,63 @@ class Expansion(unittest.TestCase):
         self.assertTrue({"#everlit:kindling_t1", "everlit:tech_core_ch1", "botanicalmachinery:mana_emerald"}
                         <= set(altar["key"].values()))
 
+    def test_single_dock_chain(self):
+        import csv
+        import graphlib
+        from collections import Counter
+
+        order = graphlib.TopologicalSorter({key: quest.get("deps", []) for key, quest in self.quests.items()})
+        self.assertEqual(set(order.static_order()), set(self.quests))
+        sheets = ci_inputs.ROOT / "design/sheets"
+        recipes = json.loads((sheets / "recipes.json").read_text())
+        runs = [r for r in ci_inputs.machine_runs(recipes) if r["id"].startswith("dock_")]
+        self.assertEqual([r["eut"] for r in runs], [7680, 30720, 122880, 491520])
+        self.assertEqual([r["ticks"] for r in runs], [200] * 4)
+        self.assertEqual([r["fluids"] for r in runs], [[["gtceu:polyethylene", 288]]] +
+                         [[["gtceu:soldering_alloy", n]] for n in (288, 432, 576)])
+        with (sheets / "tags.csv").open(encoding="utf-8") as f:
+            tag = next(row for row in csv.DictReader(f) if row["tag"] == "everlit:luv_assembly")
+        self.assertEqual(set(tag["members"].split(";")), {"gtceu:luv_machine_hull", "gtceu:luv_assembler"})
+        for chapter in (5, 6):
+            page = f"ch{chapter}_"
+            self.assertEqual(self.quests[page + "light"]["min_deps"], 5)
+            self.assertEqual(self.quests[page + "project"]["min_deps"], 2)
+            self.assertEqual(self.quests[page + "start"]["deps"], [f"ch{chapter-1}_done"])
+            card = "".join(self.quests[page + "start"]["text"])
+            for label in ("先登记", "下步保留", "实际消耗"):
+                self.assertIn(label, card)
+        # 从第一枚五章核心做外壳开始。只备一条配方链的原料，不动在役设备。
+        for proof in tag["members"].split(";"):
+            bag = Counter({"everlit:tech_core_ch5": 2, "everlit:tech_core_ch6": 1,
+                           "minecraft:end_stone_bricks": 1, "minecraft:purpur_block": 2,
+                           "gtceu:epoxy_plate": 2, "gtceu:silicon_wafer": 1, "ae2:engineering_processor": 1,
+                           "ae2:pattern_provider": 1, "mekanismgenerators:fission_reactor_port": 1,
+                           "ad_astra:desh_plate": 2, "ad_astra:moon_stone_bricks": 1, "ae2:quantum_ring": 1,
+                           "gtceu:nano_cpu_chip": 1, "ad_astra:mars_sand": 4,
+                           "mekanism:quantum_entangloporter": 1, "mekanismgenerators:fusion_reactor_frame": 1})
+            bag["everlit:tech_core_ch5"] -= 1
+            bag[proof] += 1
+            build = dict(zip(("ch5_dock_3", "ch5_dock_8", "ch6_dock_4", "ch6_dock_8"), runs, strict=True))
+            for chapter in (5, 6):
+                for i in range(9):
+                    key = f"ch{chapter}_dock_{i}"
+                    if key in build:
+                        for item, count in build[key]["inputs"]:
+                            self.assertGreaterEqual(bag[item], count, (key, item))
+                            bag[item] -= count
+                        (output, count), = build[key]["outputs"]
+                        self.assertEqual(count, 1)
+                        bag[output] += count
+                    for task in self.quests[key]["tasks"]:
+                        item = task["have"]
+                        if item == "#everlit:luv_assembly":
+                            item = proof
+                        self.assertGreaterEqual(bag[item], task["count"], (key, item))
+                    if key == "ch5_dock_6":
+                        bag[proof] -= 1
+            self.assertEqual(+bag, Counter({"minecraft:end_stone_bricks": 1, "ad_astra:mars_sand": 4,
+                                            "ad_astra:moon_stone_bricks": 1, "everlit:dock_star": 1}))
+
     def test_dock_production_and_skills(self):
         root = ci_inputs.ROOT
         recipes = json.loads((root / "design/sheets/recipes.json").read_text())
@@ -281,7 +435,88 @@ class Expansion(unittest.TestCase):
 
 
 
+class ServerWait(unittest.TestCase):
+    def test_restart_ignores_first_boot_and_partial_json(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "selftest.json").write_text('{"finished": true, "results": [{}]}')
+            second = root / "selftest_second.json"
+            self.assertEqual(wait_selftest.snapshot(second), (0, False))
+            second.write_text('{"finished": true, "results": [')
+            self.assertEqual(wait_selftest.snapshot(second), (0, False))
+            # Completed does not mean passed. The verifier still sees every failure.
+            second.write_text('{"finished": true, "results": [{"ok": false}]}')
+            self.assertEqual(wait_selftest.snapshot(second), (1, True))
+
+    def test_wait_for_progress_with_both_deadlines(self):
+        def simulate(probe):
+            now = 0
+
+            def advance(seconds):
+                nonlocal now
+                now += seconds
+
+            with patch.object(wait_selftest, "snapshot", side_effect=lambda path: probe(now)), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                ok = wait_selftest.wait(Path("selftest.json"), os.getpid(),
+                                        clock=lambda: now, sleep=advance)
+            return ok, now
+
+        # Based on the 400 s cloud boot. Partial output must not end the wait.
+        def boot(t):
+            if t >= 400:
+                return 596, True
+            if t >= 265:
+                return 561, False
+            return (475 if t >= 60 else 0), False
+
+        self.assertEqual(simulate(boot), (True, 402))
+        self.assertEqual(simulate(lambda t: (0, False)), (False, 300))
+        self.assertEqual(simulate(lambda t: (1 if t >= 30 else 0, False)), (False, 330))
+        self.assertEqual(simulate(lambda t: (t + 1, False)), (False, 600))
+        self.assertEqual(simulate(lambda t: (0, True)), (False, 300))
+
+
 class PhaseOne(unittest.TestCase):
+    def test_client_requires_unambiguous_completion(self):
+        ready = "放行。EMI 载入完=true，真玩家自测结束=true，超时=false，等了约 228 秒"
+        late = "放行。EMI 载入完=true，真玩家自测结束=false，超时=true，等了约 240 秒"
+        self.assertTrue(inspect_client.hold_complete([ready]))
+        for history in ([], [late], [late, ready], [ready.replace("超时=false", "超时=true")]):
+            self.assertFalse(inspect_client.hold_complete(history))
+
+    def test_clean_resolution_keeps_emi_pin_and_updates_dependencies(self):
+        with tempfile.TemporaryDirectory() as directory, contextlib.redirect_stdout(io.StringIO()):
+            root = Path(directory)
+            mods = root / "mods"
+            mods.mkdir()
+            sheet = root / "mods.csv"
+            sheet.write_text("slug,source,pin\nemi,mr,WtJS5tVw\n", encoding="utf-8")
+
+            def install(project, version):
+                (mods / (project + ".pw.toml")).write_text(
+                    f'[update.modrinth]\nmod-id = "{project}"\nversion = "{version}"\n',
+                    encoding="utf-8")
+
+            def packwiz(*args):
+                if args != ("refresh",):
+                    project = args[args.index("--project-id") + 1]
+                    if project == "emi":
+                        install("dependency", "old")
+                        project = "fRiHVvU7"
+                    install(project, args[args.index("--version-id") + 1])
+                return 0, ""
+
+            with patch.multiple(resolve_mods, PACK=root, SHEET=sheet, LOCK=root / "lock.json",
+                                REPORT=root / "report.md", packwiz=packwiz, audit=lambda rows: [],
+                                modrinth_versions=lambda project: [{"id": "latest"}]), patch("time.sleep"):
+                self.assertEqual(resolve_mods.main(), 0)
+                self.assertEqual(resolve_mods.modrinth_meta("mods/fRiHVvU7.pw.toml")[1], "WtJS5tVw")
+                self.assertEqual(resolve_mods.modrinth_meta("mods/dependency.pw.toml")[1], "latest")
+                self.assertEqual(resolve_mods.main(), 0)
+                install("fRiHVvU7", "latest")
+                self.assertEqual(resolve_mods.main(), 1)
+
     def test_player_settings_preserved_in_packwiz(self):
         pack = ci_inputs.ROOT / "pack"
         index = (pack / "index.toml").read_bytes()
@@ -293,6 +528,56 @@ class PhaseOne(unittest.TestCase):
             self.assertEqual(len(matches), 1)
             self.assertIs(matches[0].get("preserve"), True)
             self.assertEqual(matches[0]["hash"], hashlib.sha256((pack / name).read_bytes()).hexdigest())
+
+    def test_export_rejects_broken_references_even_with_same_total(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            plain, release = root / "dev.zip", root / "release.zip"
+            original = {"projectID": 1, "fileID": 100, "required": True}
+            converted = {"projectID": 2, "fileID": 200, "required": True}
+
+            def archive(path, refs, jar=False):
+                with zipfile.ZipFile(path, "w") as z:
+                    z.writestr("manifest.json", json.dumps({"files": refs}))
+                    if jar:
+                        z.writestr("overrides/mods/converted.jar", b"")
+
+            archive(plain, [original], jar=True)
+            for refs, expected in (([converted, original], "0"),
+                                   ([original, original], "?"),
+                                   ([original, dict(converted, fileID=0)], "?"),
+                                   ([dict(original, fileID=101), converted], "?"),
+                                   ([dict(original, required=False), converted], "?"),
+                                   ([original, dict(converted, projectID=True)], "?"),
+                                   ([original, dict(converted, required="true")], "?"),
+                                   (None, "?")):
+                with self.subTest(refs=refs), contextlib.redirect_stdout(io.StringIO()) as output:
+                    archive(release, refs)
+                    cf_export.report(root, plain, release)
+                    self.assertEqual(output.getvalue().splitlines()[-1], "embedded=" + expected)
+
+    def test_kindling_budget(self):
+        # 按首塔图纸的方块数折算整批，不能用平均产量或把余料算作本次消耗。
+        recipes = {r["id"]: r for r in everlit_gen.read_json(ci_inputs.ROOT / "design/sheets/recipes.json", [])}
+
+        def cost(key, amount):
+            recipe = recipes[key]
+            batches = math.ceil(amount / recipe.get("count", 1))
+            return batches * ci_inputs._grid(recipe).count("#everlit:kindling_t1")
+
+        tower = (cost("beacon_casing_t1", 33) + cost("beacon_lens_t1", 8)
+                 + cost("beacon_core", 1) + cost("wick_l1", 1))
+        self.assertEqual(tower, 17)
+        self.assertEqual(cost("tech_core_ch1", 1), 3)
+        sheet = everlit_quests.load(ci_inputs.ROOT)
+        quests = {q["key"]: q for _, q in everlit_quests.all_quests(sheet)}
+        for n, (guilds, quantity) in enumerate(((3, 16), (3, 32), (4, 64), (4, 128)), 1):
+            light = quests[f"ch{n}_light"]
+            self.assertEqual(light["min_deps"], guilds)
+            self.assertEqual(len(set(light["deps"])), 6)
+            for dep in light["deps"]:
+                guild = dep.removeprefix(f"ch{n}_tribute_")
+                self.assertEqual(quests[dep]["tasks"], [{"submit": f"everlit:kindling_{guild}_t{n}", "count": quantity}])
 
     def test_curseforge_excludes_player_settings(self):
         with tempfile.TemporaryDirectory() as directory, contextlib.redirect_stdout(io.StringIO()) as output:
@@ -331,12 +616,111 @@ class PhaseOne(unittest.TestCase):
             cf_export.report(root, plain, release)
             self.assertTrue(output.getvalue().strip().endswith("embedded=0"))
 
+    def test_structure_errors_are_not_silenced_by_client_startup(self):
+        lines = [
+            "[worker/ERROR] [minecraft/HangingEntity]: Hanging entity at invalid position: BlockPos{x=700, y=85, z=0}",
+            "[worker/ERROR] [minecraft/SculkSensorBlockEntity]: No key selector in MapLike[{}]",
+            "[worker/INFO] [minecraft/HangingEntity]: Hanging entity at invalid position: example",
+            "[worker/ERROR] [other]: No key selector in MapLike[{}]",
+        ]
+        self.assertEqual(inspect_client.structure_errors(lines), {"anchor": 1, "sensor": 1})
+
+    def test_hanging_processors_are_scoped_to_affected_structures(self):
+        data = ci_inputs.ROOT / "pack/kubejs/data"
+        modifiers = data / "everlit/lithostitched/worldgen_modifier"
+        named = json.loads((modifiers / "structure_lists.json").read_text(encoding="utf-8"))
+        pools = json.loads((modifiers / "structure_pools.json").read_text(encoding="utf-8"))
+        anchor = {"processors": [{"processor_type": "everlit:structure_anchors"}]}
+        own = data / "everlit/worldgen/processor_list/structure_anchors.json"
+        self.assertEqual(json.loads(own.read_text(encoding="utf-8")), anchor)
+        self.assertEqual(named["type"], "lithostitched:add_processor_list_processors")
+        self.assertEqual(named["processors"], anchor["processors"])
+        self.assertEqual(pools["type"], "lithostitched:set_pool_element_processors")
+        self.assertEqual(pools["processor_list"], "everlit:structure_anchors")
+        self.assertIs(pools["append"], True)
+        # 不覆盖上游文件，也不改所有使用原版空列表或雪地街道的建筑。
+        for folder, keys in (("processor_list", named["processor_lists"] + ["minecraft:empty"]),
+                             ("template_pool", pools["template_pools"])):
+            for resource in keys:
+                namespace, name = resource.split(":")
+                self.assertFalse((data / namespace / "worldgen" / folder / (name + ".json")).exists(), resource)
+        self.assertFalse(any(n.startswith("minecraft:") for n in named["processor_lists"]))
+        self.assertIn("betterdeserttemples:main", named["processor_lists"])
+        self.assertIn("dungeons_arise:mechanical_nest_main", named["processor_lists"])
+        self.assertIn("dungeons_arise:keep_kayra/keep_kayra_main_0", pools["locations"])
+        self.assertIn("dungeons_arise:keep_kayra/keep_kayra_start", pools["template_pools"])
+        for key, values in (("processor_lists", named["processor_lists"]),
+                            ("template_pools", pools["template_pools"]), ("locations", pools["locations"])):
+            self.assertEqual(values, sorted(set(values)), key)
+        self.assertEqual({x.split("/")[-1] for x in pools["locations"] if x.startswith("nova_structures:")},
+                         {"underground_house_1", "underground_house_5", "underground_house_trap_1",
+                          "underground_house_trap_5"})
+
+    def test_structure_inventory_uses_each_entity_and_template_position(self):
+        def string(text):
+            return struct.pack(">H", len(text)) + text.encode()
+
+        def entity(kind, x):
+            pos = b"\x09" + string("blockPos") + struct.pack(">Biiii", 3, 3, 1, 2, 3)
+            name = b"\x08" + string("id") + string("minecraft:" + kind)
+            tile = b"".join(b"\x03" + string("Tile" + k) + struct.pack(">i", v)
+                            for k, v in zip("XYZ", (x, 2, 3)))
+            return pos + b"\x0a" + string("nbt") + name + tile + b"\x00\x00"
+
+        raw = b"\x0a\x00\x00\x09" + string("entities") + struct.pack(">Bi", 10, 5)
+        raw += entity("item_frame", 1) + entity("armor_stand", -88)
+        raw += entity("item_frame", 19) + entity("painting", -21) + entity("glow_item_frame", 7) + b"\x00"
+        hits, sensors = structure_inventory.inspect_template(raw)
+        self.assertEqual([e["tile"][0] for e in hits], [19, -21, 7])
+        self.assertEqual(sensors, [])
+        with tempfile.TemporaryDirectory() as tmp:
+            mods = Path(tmp)
+            with zipfile.ZipFile(mods / "sample.jar", "w") as z:
+                z.writestr("data/sample/structures/room.nbt", gzip.compress(raw))
+                z.writestr("data/sample/structures/bad.nbt", b"\x1f\x8b")
+                z.writestr("data/sample/worldgen/template_pool/room.json",
+                           '{"elements": [// 包含嵌套和注释\n{"element":{"delegate":'
+                           '{"location":"sample:room","processors":"dungeons_arise:mechanical_nest_main"}}}]}')
+            report = structure_inventory.inventory(mods)
+            self.assertEqual(report["templates"], 2)
+            self.assertEqual(len(report["errors"]), 1)
+            self.assertIn("bad.nbt", report["errors"][0])
+            self.assertEqual(len(report["targets"]), 1)
+            self.assertEqual(report["targets"][0]["entities"], hits)
+            self.assertTrue(report["targets"][0]["configured"])
+
+    def test_export_does_not_unpack_mod_structures(self):
+        # Ordinary exports may contain mod JARs. Only the CurseForge gate checks
+        # that the final release contains none; neither step parses their NBT.
+        with tempfile.TemporaryDirectory() as directory, contextlib.redirect_stdout(io.StringIO()) as output:
+            root = Path(directory)
+            archive = root / "Everlit-dev.zip"
+            nested = io.BytesIO()
+            with zipfile.ZipFile(nested, "w") as mod:
+                mod.writestr("data/test/structures/broken.nbt", b"\x1f\x8b")
+            with zipfile.ZipFile(archive, "w") as zf:
+                zf.writestr("manifest.json", '{"files":[]}')
+                zf.writestr("overrides/kubejs/test.js", "// sample")
+                zf.writestr("overrides/mods/test.jar", nested.getvalue())
+                zf.writestr("overrides/mods/not-a-zip.jar", b"unreadable")
+            args = ["inspect", str(archive), str(root / "export.log")]
+            self.assertEqual(inspect_export.main(args), 0)
+            cf_export.report(root, archive, archive)
+            self.assertTrue(output.getvalue().strip().endswith("embedded=2"))
+            archive.write_bytes(b"broken outer ZIP")
+            self.assertEqual(inspect_export.main(args), 1)
+
     def test_generated_book_and_test_inputs(self):
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory)
             ci_inputs.main(out)
             expected = json.loads((out / "quests_expected.json").read_text(encoding="utf-8"))
             runs = json.loads((out / "machines_expected.json").read_text(encoding="utf-8"))["runs"]
+            crafts = json.loads((out / "crafts_expected.json").read_text(encoding="utf-8"))["crafts"]
+        bronze = [c for c in crafts if c["out"] == "gtceu:bronze_dust" and not c["negative"]]
+        self.assertEqual(1, len(bronze))
+        self.assertCountEqual(["gtceu:copper_dust"] * 3 + ["gtceu:tin_dust"] + [""] * 5, bronze[0]["grid"])
+        self.assertEqual((3, []), (bronze[0]["count"], bronze[0]["remains"]))
         cases = expected["light"]["ch1_light"]
         self.assertEqual(20, len({frozenset(t[1] for t in case["tributes"]) for case in cases}))
         for case in cases:
@@ -449,7 +833,10 @@ class PhaseOne(unittest.TestCase):
             names = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
             for key, label in names.items():
                 with self.subTest(key=key):
-                    self.assertEqual(mod, key.split(".")[1])
+                    if mod == "ftblibrary":
+                        self.assertTrue(key.startswith("ftblibrary.gui."))
+                    else:
+                        self.assertEqual(mod, key.split(".")[1])
                     if key == "entity.productivebees.bee_configurable":
                         self.assertEqual(label, "%s")
                     else:
@@ -457,6 +844,8 @@ class PhaseOne(unittest.TestCase):
         bees = json.loads((root / "productivebees/lang/zh_cn.json").read_text(encoding="utf-8"))
         self.assertEqual(bees["item.productivebees.bee_cage"], "蜂笼")
         self.assertEqual(sum("%s" in v for v in bees.values()), 4)
+        library = json.loads((root / "ftblibrary/lang/zh_cn.json").read_text(encoding="utf-8"))
+        self.assertEqual(library["ftblibrary.gui.key_reference"], "按键说明")
 
     def test_default_recipe_namespace(self):
         item = "sereneseasons:calendar"
@@ -522,6 +911,38 @@ class PhaseOne(unittest.TestCase):
         for n in (5, 6):
             for boss in quests[f"expedition{n}_license"]["deps"]:
                 self.assertFalse(quests[boss].get("optional"), boss)
+
+    def test_bronze_dust_overlapping_recipes(self):
+        fact, = [f for f in everlit_quests.load(ci_inputs.ROOT)["facts"] if "craft_inputs" in f
+                 and f["output"] == "gtceu:bronze_dust"]
+        output = fact["output"]
+        def recipe(name, count):
+            return {"type": "minecraft:crafting_shapeless", "id": name,
+                    "json": {"ingredients": [{"tag": "forge:dusts/copper"}] * 3 + [{"tag": "forge:dusts/tin"}],
+                             "result": {"item": output, "count": count}}}
+        trace = {output: [recipe("thermal:bronze_dust_4", 4)]}
+        self.assertFalse(verify_boot.check_fact(fact, trace)[0])
+        trace[output].append(recipe("gtceu:shapeless/dust_bronze", 3))
+        self.assertEqual((True, "gtceu:shapeless/dust_bronze"), verify_boot.check_fact(fact, trace))
+
+    def test_first_boiler_hand_cost(self):
+        facts = {f["output"]: f for f in everlit_quests.load(ci_inputs.ROOT)["facts"] if "pattern_counts" in f}
+        for item, pattern, tags in (
+            ("gtceu:bronze_plate", ["h", "I", "I"], {"I": "forge:ingots/bronze", "h": "gtceu:tools/crafting_hammers"}),
+            ("gtceu:lp_steam_solid_boiler", ["PPP", "PwP", "BFB"],
+             {"P": "forge:plates/bronze", "w": "gtceu:tools/crafting_wrenches"}),
+        ):
+            keys = {k: {"tag": v} for k, v in tags.items()}
+            if "B" in pattern[-1]:
+                keys.update(B={"item": "minecraft:bricks"}, F={"item": "minecraft:furnace"})
+            raw = {"pattern": pattern, "key": keys, "result": {"item": item}}
+            trace = {item: [{"type": "minecraft:crafting_shaped", "id": "test", "json": raw}]}
+            self.assertTrue(verify_boot.check_fact(facts[item], trace)[0])
+            raw["result"]["count"] = 2
+            self.assertFalse(verify_boot.check_fact(facts[item], trace)[0])
+            raw["result"]["count"] = 1
+            raw["pattern"] = pattern[:-1]
+            self.assertFalse(verify_boot.check_fact(facts[item], trace)[0])
 
     def test_cassiterite_counts(self):
         sheet = everlit_quests.load(ci_inputs.ROOT)
@@ -688,6 +1109,8 @@ class PhaseOne(unittest.TestCase):
             for _, q in everlit_quests.all_quests(sheet):
                 if "_dock_" in q["key"]:
                     q["tasks"] = [{"have": "everlit:commission_" + q["key"][:3]}]
+                    if q["key"] == "ch5_dock_6":
+                        q["tasks"] = [{"have": "#everlit:luv_assembly"}]
                 if "_route_" in q["key"]:
                     q["tasks"] = [{"have": "everlit:kit_" + q["key"][:-1]}]
             (sheets / "quests.json").write_text(json.dumps(sheet))
@@ -725,12 +1148,38 @@ class PhaseOne(unittest.TestCase):
             for n in (1, 2):
                 make(f"kindling_harvest_t{n}")
                 make(f"kindling_expedition_t{n}")
+            (reg / "tags_all.json").write_text(json.dumps({"items": {"everlit:luv_assembly": ["everlit:commission_ch5"]}}))
             for n in (5, 6):
                 self.assertTrue(result()[str(n)]["lit"])
                 self.assertFalse(result()[str(n)]["complete"])
                 self.assertFalse(result()["7"]["complete"])
                 make(f"commission_ch{n}", f"i:everlit:tech_core_ch{n}")
+            # 投产验收按标签的任一可达成员登记。空标签或所有成员都不可达时，不得放行。
+            (reg / "tags_all.json").write_text("{}")
+            self.assertFalse(result()["5"]["complete"])
+            for members, allowed in ((["missing"], False), (["missing", "commission_ch5"], True)):
+                (reg / "tags_all.json").write_text(json.dumps({
+                    "items": {"everlit:luv_assembly": ["everlit:" + item for item in members]}
+                }))
+                self.assertEqual(result()["7"]["complete"], allowed)
             self.assertTrue(result()["7"]["complete"])
+            # 即使仍有另外三家能交，指定组合也不能借第四家做塔、借首领掉落或漏算下界门。
+            make("kindling_builder_t1")
+            routes = result()["phase1"]
+            self.assertTrue(routes["no_boss"]["complete"])
+            self.assertTrue(routes["no_tech"]["complete"])
+            (sheets / "loot.csv").write_text("entity,item,chapter\nmowziesmobs:umvuthi,everlit:mark_umvuthi,1\n")
+            make("kindling_nexus_t1", "i:everlit:mark_umvuthi")
+            self.assertFalse(result()["phase1"]["no_boss"]["complete"])
+            make("kindling_nexus_t1")
+            (sheets / "loot.csv").write_text("entity,item,chapter\nminecraft:wither,everlit:mark_wither,2\n")
+            make("wick_l1", "i:everlit:kindling_builder_t1")
+            self.assertFalse(result()["phase1"]["no_tech"]["complete"])
+            make("wick_l1")
+            ingredients.remove("obsidian")
+            self.assertTrue(all("i:minecraft:obsidian" in route["missing"] for route in result()["phase1"].values()))
+            ingredients.append("obsidian")
+            del recipes["kindling_builder_t1"]
             make("kit_ch2_route_a", "i:everlit:beacon_shard_ch2")
             pair = result()
             self.assertTrue(pair["7"]["complete"])

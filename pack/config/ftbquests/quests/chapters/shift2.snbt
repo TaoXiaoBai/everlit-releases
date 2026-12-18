@@ -49,7 +49,10 @@
 		}
 		{
 			dependencies: ["13C6F2D054D45D90"]
-			description: ["{everlit.quest.shift2_artisan_stock.text0}"]
+			description: [
+				"{everlit.quest.shift2_artisan_stock.text0}"
+				"{everlit.quest.shift2_artisan_stock.text1}"
+			]
 			hide_until_deps_complete: true
 			id: "2B9348F8555A457F"
 			optional: true
@@ -108,7 +111,10 @@
 		}
 		{
 			dependencies: ["247611692E13E30A"]
-			description: ["{everlit.quest.shift2_nexus_stock.text0}"]
+			description: [
+				"{everlit.quest.shift2_nexus_stock.text0}"
+				"{everlit.quest.shift2_nexus_stock.text1}"
+			]
 			hide_until_deps_complete: true
 			id: "696251983C35A542"
 			optional: true
@@ -167,7 +173,10 @@
 		}
 		{
 			dependencies: ["27B9F9C731B5E611"]
-			description: ["{everlit.quest.shift2_arcane_stock.text0}"]
+			description: [
+				"{everlit.quest.shift2_arcane_stock.text0}"
+				"{everlit.quest.shift2_arcane_stock.text1}"
+			]
 			hide_until_deps_complete: true
 			id: "6AA271CA5EF20FB7"
 			optional: true
@@ -226,7 +235,10 @@
 		}
 		{
 			dependencies: ["6640D59A6D49EF9E"]
-			description: ["{everlit.quest.shift2_expedition_stock.text0}"]
+			description: [
+				"{everlit.quest.shift2_expedition_stock.text0}"
+				"{everlit.quest.shift2_expedition_stock.text1}"
+			]
 			hide_until_deps_complete: true
 			id: "3FA7E0842F536C5A"
 			optional: true
@@ -285,7 +297,10 @@
 		}
 		{
 			dependencies: ["0CD76A52075CC84E"]
-			description: ["{everlit.quest.shift2_harvest_stock.text0}"]
+			description: [
+				"{everlit.quest.shift2_harvest_stock.text0}"
+				"{everlit.quest.shift2_harvest_stock.text1}"
+			]
 			hide_until_deps_complete: true
 			id: "1C6A857570189B32"
 			optional: true
@@ -344,7 +359,10 @@
 		}
 		{
 			dependencies: ["5D75F92674CBE859"]
-			description: ["{everlit.quest.shift2_builder_stock.text0}"]
+			description: [
+				"{everlit.quest.shift2_builder_stock.text0}"
+				"{everlit.quest.shift2_builder_stock.text1}"
+			]
 			hide_until_deps_complete: true
 			id: "65C45784B67F2DD6"
 			optional: true

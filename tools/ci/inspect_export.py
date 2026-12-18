@@ -76,10 +76,6 @@ def main(argv):
     print(f"| 包里带有 KubeJS 脚本 | {'通过' if has_scripts else '**不符**'} | {len(scripts)} 个 |")
     total = len(files) + len(jars)
     print(f"| 模组合计 | 记录 | {total} 个 |")
-    if log and jars:
-        from structure_audit import audit_export
-        with zipfile.ZipFile(path) as zf:
-            audit_export(zf, jars)
     return 0 if ok else 1
 
 

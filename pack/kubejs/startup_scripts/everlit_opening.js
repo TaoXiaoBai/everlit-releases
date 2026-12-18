@@ -8,12 +8,14 @@ function everlitInstallOpening() {
   var Chat = Java.loadClass('net.minecraft.client.gui.screens.ChatScreen')
   var Resource = Java.loadClass('net.minecraft.resources.ResourceLocation')
   var Sounds = Java.loadClass('net.minecraft.sounds.SoundEvents')
+  var RenderSystem = Java.loadClass('com.mojang.blaze3d.systems.RenderSystem')
   var atlas = new Resource('everlit', 'textures/gui/wake.png')
   var state = null
   var duration = 9200
 
   global.everlitRequestOpening = function () {
-    state = { requested: Date.now(), last: 0, elapsed: 0, lit: false, frames: 0 }
+    // 慢机器在接收地形时可能停留超过 30 秒。首帧之前不计时，退出世界和手动跳过仍会清空请求。
+    state = { last: 0, elapsed: 0, lit: false, frames: 0 }
   }
 
   function end() {
@@ -29,7 +31,6 @@ function everlitInstallOpening() {
     try {
       var mc = Minecraft.getInstance()
       var now = Date.now()
-      if (!state.frames && now - state.requested > 30000) return end()
       // 等加载界面退出再计时。聊天框可以叠加，背包、死亡界面、受伤立即让出画面。
       if (mc.player == null || mc.level == null || (mc.screen != null && !(mc.screen instanceof Chat))) {
         if (state.frames) end()
@@ -43,12 +44,15 @@ function everlitInstallOpening() {
         state.elapsed += Math.max(0, now - state.last)
       }
       state.last = now
+      // 卡顿跨过整个亮灯段时，至少画一帧完整标题和灯光，再继续合幕。
+      // 已显示过亮灯的正常播放不延时，按键或登出仍立即取消。
+      if (!state.lit && state.elapsed >= 8230) state.elapsed = 6250
       if (state.elapsed >= duration) {
         console.info('[everlit-opening] end frames=' + state.frames)
         return end()
       }
       var g = event.getGuiGraphics()
-      everlitDrawOpening(g, atlas, g.guiWidth(), g.guiHeight(), state.elapsed, state.english)
+      everlitDrawOpening(g, atlas, g.guiWidth(), g.guiHeight(), state.elapsed, state.english, RenderSystem)
       state.frames++
       if (state.frames == 1) console.info('[everlit-opening] start')
       if (!state.lit && state.elapsed >= 4850) {
@@ -70,7 +74,21 @@ function everlitInstallOpening() {
 }
 
 // 图集 512×1024。以 480×240 为画幅，在任意 GUI 缩放下保持比例，不改变玩家镜头。
-function everlitDrawOpening(g, atlas, width, height, ms, english) {
+function everlitDrawOpening(g, atlas, width, height, ms, english, renderSystem) {
+  // 快捷栏物品和聊天框已写入深度，片头要整体画在它们前面。
+  var pose = g.pose()
+  g.flush()
+  pose.pushPose()
+  try {
+    pose.translate(0, 0, 600)
+    everlitDrawOpeningFrame(g, atlas, width, height, ms, english, renderSystem)
+    g.flush()
+  } finally {
+    pose.popPose()
+  }
+}
+
+function everlitDrawOpeningFrame(g, atlas, width, height, ms, english, renderSystem) {
   function ramp(a, b) {
     var v = Math.min(1, Math.max(0, (ms - a) / (b - a)))
     return v * v * (3 - 2 * v)
@@ -82,7 +100,14 @@ function everlitDrawOpening(g, atlas, width, height, ms, english) {
   function py(y) { return Math.round(oy + s * y) }
   function layer(x, y, w, h, u, v, sw, sh) {
     if (sw <= 0 || sh <= 0) return
-    g.blit(atlas, px(x), py(y), px(x+w)-px(x), py(y+h)-py(y), u, v, sw, sh, 512, 1024)
+    // fill 会重置混合状态，逐层开启，保留灯光渐变与半透明前景。
+    renderSystem.enableBlend()
+    try {
+      renderSystem.defaultBlendFunc()
+      g.blit(atlas, px(x), py(y), px(x+w)-px(x), py(y+h)-py(y), u, v, sw, sh, 512, 1024)
+    } finally {
+      renderSystem.disableBlend()
+    }
   }
   // Rhino 向 GuiGraphics.fill 传有符号十进制 ARGB，明确区分坐标和颜色。
   function spark(x, y, r, color) {
