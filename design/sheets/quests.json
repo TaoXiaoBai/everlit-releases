@@ -47140,6 +47140,158 @@
      "hide_until_deps_complete": true
     }
    ]
+  },
+  {
+   "key": "river_kitchen",
+   "file": "works_river_kitchen",
+   "title": "丰饶 · 河鲜小馆",
+   "icon": "aquaculture:iron_fishing_rod",
+   "group": "works",
+   "subtitle": [
+    "支线 · 鱼上钩时记一笔，带回厨房再加工。"
+   ],
+   "quests": [
+    {
+     "key": "river_rod",
+     "title": "二阶 · 备好鱼竿",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch1_light"
+     ],
+     "text": [
+      "丰饶会的鱼肉炖做过了吗？这回换一支铁钓竿，在温带平原的河边找块开阔水面。"
+     ],
+     "tasks": [
+      {
+       "have": "aquaculture:iron_fishing_rod",
+       "count": 1
+      }
+     ],
+     "icon": "aquaculture:iron_fishing_rod",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "river_catch",
+     "title": "河畔图鉴 · 第一尾",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "river_rod"
+     ],
+     "text": [
+      "亲手钓起蓝鳃太阳鱼、黑鲈鱼或褐鲑鱼，任选一种。拿到别人给的鱼不会登记。留一尾带回厨房。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:harvest/river_catch",
+       "name": "亲手钓到三种河鱼中的一种"
+      }
+     ],
+     "icon": "aquaculture:iron_fishing_rod",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "river_knife",
+     "title": "二阶 · 分切",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "river_catch"
+     ],
+     "text": [
+      "先登记铁片鱼刀。在 EMI 查生鱼排，选可分切的整鱼配刀加工。"
+     ],
+     "tasks": [
+      {
+       "have": "aquaculture:iron_fillet_knife",
+       "count": 1
+      }
+     ],
+     "icon": "aquaculture:iron_fillet_knife",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "river_meal",
+     "title": "二阶 · 熟鱼排",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "river_knife"
+     ],
+     "text": [
+      "把生鱼排送入熔炉。攒够四份熟鱼排就能登记，食物留作出行口粮。"
+     ],
+     "tasks": [
+      {
+       "have": "aquaculture:fish_fillet_cooked",
+       "count": 4
+      }
+     ],
+     "icon": "aquaculture:fish_fillet_cooked",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "river_cellar",
+     "title": "三阶 · 下界酒窖",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "river_meal",
+      "ch2_light"
+     ],
+     "text": [
+      "用绯红木桶做绯红陈酿桶。下界葡萄和配料另备，在 EMI 查看酿造配方。"
+     ],
+     "tasks": [
+      {
+       "have": "nethervinery:crimson_fermentation_barrel",
+       "count": 1
+      }
+     ],
+     "icon": "nethervinery:crimson_fermentation_barrel",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "river_kitchen",
+     "title": "四阶 · 出餐排程",
+     "pos": [
+      8,
+      0
+     ],
+     "deps": [
+      "river_meal",
+      "ch3_light"
+     ],
+     "text": [
+      "用黑曜石板、帆布和胡萝卜做烹饪指南。用它安排厨锅的自动烹饪。熟鱼排这一步仍走熔炉。"
+     ],
+     "tasks": [
+      {
+       "have": "create_central_kitchen:cooking_guide",
+       "count": 1
+      }
+     ],
+     "icon": "create_central_kitchen:cooking_guide",
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
   }
  ],
  "facts": [
@@ -50661,7 +50813,12 @@
   "powah:dielectric_rod_horizontal",
   "thermal:energy_duct",
   "thermal:fluid_duct",
-  "thermal:fluid_duct_windowed"
+  "thermal:fluid_duct_windowed",
+  "aquaculture:fish_fillet_cooked",
+  "aquaculture:iron_fillet_knife",
+  "aquaculture:iron_fishing_rod",
+  "create_central_kitchen:cooking_guide",
+  "nethervinery:crimson_fermentation_barrel"
  ],
  "drops": [
   {
@@ -52074,5 +52231,10 @@
     ]
    ]
   }
+ ],
+ "river_catch": [
+  "aquaculture:bluegill",
+  "aquaculture:smallmouth_bass",
+  "aquaculture:brown_trout"
  ]
 }

@@ -240,6 +240,14 @@ def outputs(root: Path):
     if quests:
         for rel, text in everlit_quests.build(quests).items():
             files[rel] = text.encode("utf-8")
+        # A real fishing trigger distinguishes a catch from trading or picking up a fish.
+        if quests.get("river_catch"):
+            criteria = {"criteria": {"catch": {
+                "trigger": "minecraft:fishing_rod_hooked",
+                "conditions": {"item": {"items": quests["river_catch"]}},
+            }}}
+            path = f"{kjs}/data/everlit/advancements/harvest/river_catch.json"
+            files[path] = (json.dumps(criteria, indent=2) + "\n").encode("utf-8")
         for section, field, group, name in (("quay", "inspections", "everlitQuays", "key"),
                                             ("rail", "rail_freight", "everlitRailFreight", "key"),
                                             ("freight", "freight", "everlitFreightRoutes", "key"),
