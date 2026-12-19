@@ -84,13 +84,14 @@ spawn(zombie); spawn(zombie); spawn(dormant)
 assert.equal(zombie.getMaxHealth(), 30)
 assert.equal(zombie.getHealth(), 12)
 assert.equal(zombie.getAttribute('attack').value(), 5.5)
-function damage(direct, name) {
+function damage(direct, name, attacker = zombie) {
   let amount = 10
   c.global.everlitDangerIndirect({getSource: () => ({
-    getEntity: () => zombie, getDirectEntity: () => direct, getMsgId: () => name
+    getActual: () => attacker, getImmediate: () => direct, getType: () => name
   }), getAmount: () => amount, setAmount: n => { amount = n }})
   return amount
 }
+for (const type of ['hotFloor', 'fall', 'drown']) assert.equal(damage(null, type, null), 10)
 assert.equal(damage(zombie, 'mob'), 10)
 assert.equal(damage({}, 'arrow'), 11)
 assert.equal(damage(zombie, 'explosion.player'), 11)

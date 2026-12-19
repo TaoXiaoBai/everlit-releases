@@ -307,6 +307,23 @@ function everlitSelftestLocate(server) {
 
 // ---------- 搭灯塔 ----------
 
+function everlitSelftestDamageSource(level, attacker, target, record) {
+  // 必须传真实 DamageSource。KubeJS 在此类上给三个方法都改了脚本名。
+  var Hurt = Java.loadClass('net.minecraftforge.event.entity.living.LivingHurtEvent')
+  var sources = level.damageSources()
+  var amount = function (source, expected, label) {
+    var event = new Hurt(target, source, 10)
+    global.everlitDangerIndirect(event)
+    record('塔外伤害 ' + label, Math.abs(event.getAmount() - expected) < 0.0001, event.getAmount())
+  }
+  amount(sources.hotFloor(), 10, '岩浆块无攻击者')
+  amount(sources.fall(), 10, '摔落')
+  amount(sources.drown(), 10, '溺水')
+  amount(sources.mobAttack(attacker), 10, '直接攻击不再叠乘')
+  amount(sources.arrow(level.createEntity('minecraft:arrow'), attacker), 10.5, '箭矢只乘一次')
+  amount(sources.explosion(attacker, attacker), 10.5, '爆炸只乘一次')
+}
+
 function everlitSelftestDanger(server, level, x, y, z) {
   var mode = global.everlitDanger
   var Factory = Java.loadClass('net.minecraftforge.event.ForgeEventFactory')
@@ -340,6 +357,10 @@ function everlitSelftestDanger(server, level, x, y, z) {
     var up = stats(outside)
     var added = level.addFreshEntity(outside)
     record('塔外僵尸自然生成且进世界', !outside.isSpawnCancelled() && added && marked(outside), up)
+    everlitSelftestGroup('塔外真实伤害来源', function () {
+      everlitSelftestDamageSource(level, outside, plain, record)
+      record('塔外伤害事件没有捕获异常', !global.everlitHookErrors['塔外威胁伤害'], global.everlitHookErrors['塔外威胁伤害'])
+    })
     var fresh = create(51, Spawn.NATURAL)
     outside.setHealth(outside.getMaxHealth() / 2)
     var off = server.runCommandSilent('everlit_danger off')
