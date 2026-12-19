@@ -123,7 +123,7 @@ class Expansion(unittest.TestCase):
     def test_phase1_book_and_finish(self):
         # 同时核对两页清单和实际生成的任务，包含新加在页尾的可选任务。
         scope = [key for key in self.quests if reach.quest_chapter(key) == 1]
-        self.assertEqual(369, len(scope))
+        self.assertEqual(375, len(scope))
         # 仅源码仓库带设计文档。导出环境始终执行下方任务条件检查。
         docs = ci_inputs.ROOT / "docs"
         if (docs / "ch1.md").exists() or (docs / "PHASE1.md").exists():
@@ -252,6 +252,25 @@ class Expansion(unittest.TestCase):
             self.assertIn(f"everlit:hunt_license_ch{min(n, 6)}", craft["ingredients"])
             self.assertEqual(craft["count"], 4 if n < 5 else 16)
         self.assertEqual(self.quests["expedition7_reserve"]["deps"], ["expedition6_kindling", "final_start"])
+
+    def test_harvest_tier_pages(self):
+        outputs = self.assert_guild_pages("harvest", 34, [18, 15, 11, 15, 11, 7, 6])
+        self.assertTrue({"bakery:baguette", "bakery:baker_station", "bakery:brick_stove",
+                         "farmersdelight:organic_compost", "create:blaze_cake", "ad_astra:cheese_block",
+                         "mysticalagriculture:inferium_essence", "farmersdelight:cooking_pot"} <= outputs)
+        self.assertTrue({f"everlit:builder_panel_t{n}" for n in range(2, 7)} <= outputs)
+        rows = {r["id"]: r for r in everlit_gen.read_json(ci_inputs.ROOT / "design/sheets/recipes.json", [])}
+        for suffix, count in [("", 4), ("_straw", 2)]:
+            pot = rows["kindling_harvest_t2" + suffix]["json"]
+            self.assertEqual(pot["result"]["count"], count)
+            self.assertEqual(pot["ingredients"][-1]["item"], "farmersdelight:straw" if suffix else "everlit:builder_panel_t2")
+        for n in range(4, 8):
+            mix = rows[f"kindling_harvest_t{n}"]["json"]
+            self.assertEqual(mix["heatRequirement"], "heated" if n == 4 else "superheated")
+            self.assertEqual(mix["results"][0]["count"], 4 if n == 4 else 16)
+            self.assertEqual(mix["results"][1], {"item": "farmersdelight:organic_compost"} if n == 4 else
+                             {"item": "mysticalagriculture:inferium_essence", "count": 4})
+        self.assertEqual(self.quests["harvest7_pair"]["tasks"][0]["count"], 2)
 
     def test_saved_progress_baseline(self):
         before = json.loads(Path(__file__).with_name("quest_compat.json").read_text(encoding="utf-8"))

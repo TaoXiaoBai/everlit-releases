@@ -1,0 +1,417 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_harvest_t4"
+	group: "4541C4503DB78235"
+	icon: "everlit:kindling_harvest_t4"
+	id: "64872892BD4CB835"
+	order_index: 31
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: [
+				"{everlit.quest.harvest4_intro.text0}"
+				""
+				"{everlit.quest.harvest4_intro.text2}"
+			]
+			icon: "farmersdelight:cooking_pot"
+			id: "3E44C236AC8C3304"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "7F0A23A3356D3D87"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "2303A6E34D4194FC"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.harvest4_intro.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3E44C236AC8C3304"]
+			description: ["{everlit.quest.harvest4_pumpkin.text0}"]
+			id: "61A28B8D913F7FB0"
+			optional: true
+			rewards: [
+				{
+					id: "78CD44518AD29CD9"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2481BAE079F16157"
+					item: "farmersdelight:pumpkin_soup"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest4_pumpkin.title}"
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3E44C236AC8C3304"]
+			description: ["{everlit.quest.harvest4_noodle.text0}"]
+			id: "4C7889AA046621E6"
+			optional: true
+			rewards: [
+				{
+					id: "15C9CD9A407ADCE9"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "48265457B0614265"
+					item: "farmersdelight:noodle_soup"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest4_noodle.title}"
+			x: 5.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3E44C236AC8C3304"]
+			description: ["{everlit.quest.harvest4_chicken.text0}"]
+			id: "68D6C99F7A8FBB6B"
+			optional: true
+			rewards: [
+				{
+					id: "15D0C52F16E7119E"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "74471493D1F21F5C"
+					item: "farmersdelight:chicken_soup"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest4_chicken.title}"
+			x: 5.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3E44C236AC8C3304"]
+			description: ["{everlit.quest.harvest4_cod.text0}"]
+			id: "65AE2860BAA5DE48"
+			optional: true
+			rewards: [
+				{
+					id: "55A9A04A5BCCF31D"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "73B33239F232CC47"
+					item: "farmersdelight:baked_cod_stew"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest4_cod.title}"
+			x: 5.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"61A28B8D913F7FB0"
+				"4C7889AA046621E6"
+				"68D6C99F7A8FBB6B"
+				"65AE2860BAA5DE48"
+			]
+			description: [
+				"{everlit.quest.harvest4_kindling.text0}"
+				""
+				"{everlit.quest.harvest4_kindling.text2}"
+				""
+				"{everlit.quest.harvest4_kindling.text4}"
+			]
+			id: "1794625B42F06D02"
+			rewards: [
+				{
+					id: "53E9DF0F60E2B621"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					count: 10
+					id: "19EF32AEE66F756F"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "49330C3A8A779007"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "4226BDC068825BAD"
+					item: "everlit:kindling_harvest_t4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest4_kindling.title}"
+			x: 10.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["3E44C236AC8C3304"]
+			description: ["{everlit.quest.harvest4_slice.text0}"]
+			id: "4E7B3CB7D5940A44"
+			optional: true
+			rewards: [
+				{
+					id: "38EA0A1A045C0957"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "73F83CAE2B2BE172"
+					item: "farmersdelight:pumpkin_slice"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest4_slice.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["4E7B3CB7D5940A44"]
+			description: ["{everlit.quest.harvest4_wine.text0}"]
+			id: "5043F803EA363913"
+			optional: true
+			rewards: [
+				{
+					id: "0122A0C0E34031BA"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "32E5C46F727D1AC6"
+					item: "vinery:cristel_wine"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest4_wine.title}"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["5043F803EA363913"]
+			description: ["{everlit.quest.harvest4_station.text0}"]
+			id: "7956919CBAD0C199"
+			optional: true
+			rewards: [
+				{
+					id: "3C50535E87AFFA85"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6397CB1FBD9C2096"
+					item: "bakery:baker_station"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest4_station.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7956919CBAD0C199"]
+			description: ["{everlit.quest.harvest4_dough.text0}"]
+			id: "09035A28E2626C16"
+			optional: true
+			rewards: [
+				{
+					id: "1079D3E10248DB68"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "13FEACA830FEE6AB"
+					item: "bakery:cake_dough"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest4_dough.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["09035A28E2626C16"]
+			description: ["{everlit.quest.harvest4_cake.text0}"]
+			id: "52F07E16702BC663"
+			optional: true
+			rewards: [
+				{
+					id: "369F80A574589ED0"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2B854462CA70DC3D"
+					item: "bakery:chocolate_gateau"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest4_cake.title}"
+			x: 8.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["52F07E16702BC663"]
+			description: ["{everlit.quest.harvest4_panel.text0}"]
+			id: "50C29B8A293F2BD1"
+			optional: true
+			rewards: [
+				{
+					id: "183E59BCB27BEAEF"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "210DE65AF6594BCC"
+					item: "everlit:builder_panel_t4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest4_panel.title}"
+			x: 10.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["50C29B8A293F2BD1"]
+			description: ["{everlit.quest.harvest4_basin.text0}"]
+			id: "68DEB6F1EF50E137"
+			optional: true
+			rewards: [
+				{
+					id: "588549964BC003DE"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "20ABDCC8902EB78A"
+					item: "create:basin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest4_basin.title}"
+			x: 12.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["68DEB6F1EF50E137"]
+			description: ["{everlit.quest.harvest4_mixer.text0}"]
+			id: "29C94B4F91F7A12F"
+			optional: true
+			rewards: [
+				{
+					id: "0D65E0C09D85E0AC"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4D05A9F58AB4CB49"
+					item: "create:mechanical_mixer"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest4_mixer.title}"
+			x: 12.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["29C94B4F91F7A12F"]
+			description: ["{everlit.quest.harvest4_compost.text0}"]
+			id: "70AA6C676C5C7C8B"
+			optional: true
+			rewards: [
+				{
+					id: "41BAA417516D6E75"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2EBA89B6A4BD13C9"
+					item: "farmersdelight:organic_compost"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest4_compost.title}"
+			x: 10.0d
+			y: -5.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.harvest_t4.sub0}"]
+	title: "{everlit.chapter.harvest_t4.title}"
+}

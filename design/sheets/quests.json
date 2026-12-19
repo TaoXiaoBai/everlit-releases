@@ -13627,11 +13627,11 @@
   {
    "key": "harvest",
    "file": "guild_harvest",
-   "title": "丰饶会",
+   "title": "丰饶会 · 一阶",
    "icon": "farmersdelight:cooking_pot",
    "group": "guild",
    "subtitle": [
-    "料理 · 灶台火种"
+    "四道菜合胚，分批烤熟"
    ],
    "quests": [
     {
@@ -13709,8 +13709,8 @@
      "key": "harvest_rice",
      "title": "切稻穗",
      "pos": [
-      4,
-      -1.5
+      5,
+      0
      ],
      "deps": [
       "harvest_tools"
@@ -13738,8 +13738,8 @@
      "key": "harvest_sauce",
      "title": "番茄酱",
      "pos": [
-      4,
-      1.5
+      5,
+      2
      ],
      "deps": [
       "harvest_tools"
@@ -13767,8 +13767,8 @@
      "key": "harvest_canvas",
      "title": "粗布",
      "pos": [
-      6,
-      -3.75
+      8,
+      0
      ],
      "deps": [
       "harvest_rice"
@@ -13794,8 +13794,8 @@
      "key": "harvest_beef_stew",
      "title": "牛肉炖",
      "pos": [
-      6,
-      -0.75
+      8,
+      6
      ],
      "deps": [
       "harvest_tools"
@@ -13821,8 +13821,8 @@
      "key": "harvest_vegetable_soup",
      "title": "蔬菜汤",
      "pos": [
-      6,
-      0.75
+      8,
+      8
      ],
      "deps": [
       "harvest_tools"
@@ -13848,8 +13848,8 @@
      "key": "harvest_fried_rice",
      "title": "炒饭",
      "pos": [
-      6,
-      -2.25
+      8,
+      2
      ],
      "deps": [
       "harvest_rice"
@@ -13875,8 +13875,8 @@
      "key": "harvest_fish_stew",
      "title": "鱼肉炖",
      "pos": [
-      6,
-      2.25
+      8,
+      4
      ],
      "deps": [
       "harvest_sauce"
@@ -13902,8 +13902,8 @@
      "key": "harvest_blank",
      "title": "灶台火种胚",
      "pos": [
-      8,
-      0
+      12,
+      4
      ],
      "deps": [
       "harvest_canvas",
@@ -13935,8 +13935,8 @@
      "key": "harvest_kindling",
      "title": "灶台火种",
      "pos": [
-      10,
-      0
+      14,
+      4
      ],
      "deps": [
       "harvest_blank"
@@ -13968,8 +13968,8 @@
      "key": "harvest_fuel",
      "title": "喂给灯塔",
      "pos": [
-      12,
-      0
+      16,
+      4
      ],
      "deps": [
       "harvest_kindling"
@@ -13998,7 +13998,7 @@
      "title": "丰饶会：正餐",
      "pos": [
       0,
-      6.75
+      0
      ],
      "deps": [
       "ch2_start"
@@ -14028,8 +14028,8 @@
      "key": "harvest2_pasta",
      "title": "肉丸意面",
      "pos": [
-      2,
-      4.5
+      5,
+      0
      ],
      "deps": [
       "harvest2_intro"
@@ -14055,8 +14055,8 @@
      "key": "harvest2_ratatouille",
      "title": "蔬菜杂烩",
      "pos": [
-      2,
-      6
+      5,
+      2
      ],
      "deps": [
       "harvest2_intro"
@@ -14082,8 +14082,8 @@
      "key": "harvest2_steak",
      "title": "牛排配马铃薯",
      "pos": [
-      2,
-      7.5
+      5,
+      4
      ],
      "deps": [
       "harvest2_intro"
@@ -14109,8 +14109,8 @@
      "key": "harvest2_wine",
      "title": "红葡萄酒",
      "pos": [
-      2,
-      9
+      5,
+      6
      ],
      "deps": [
       "harvest2_intro"
@@ -14138,8 +14138,8 @@
      "key": "harvest2_baguette",
      "title": "法棍",
      "pos": [
-      3,
-      5.25
+      5,
+      8
      ],
      "deps": [
       "harvest2_intro"
@@ -14169,8 +14169,8 @@
      "key": "harvest2_kindling",
      "title": "二阶灶台火种",
      "pos": [
-      4,
-      6.75
+      10,
+      4
      ],
      "deps": [
       "harvest2_pasta",
@@ -14211,7 +14211,7 @@
      "title": "丰饶会：宴席",
      "pos": [
       0,
-      12.75
+      0
      ],
      "deps": [
       "ch3_start"
@@ -14241,8 +14241,8 @@
      "key": "harvest3_mutton",
      "title": "烤羊排",
      "pos": [
-      2,
-      10.5
+      5,
+      0
      ],
      "deps": [
       "harvest3_intro"
@@ -14268,8 +14268,8 @@
      "key": "harvest3_rice",
      "title": "蘑菇饭",
      "pos": [
-      2,
-      12
+      5,
+      2
      ],
      "deps": [
       "harvest3_intro"
@@ -14295,8 +14295,8 @@
      "key": "harvest3_mead",
      "title": "蜂蜜酒",
      "pos": [
-      2,
-      13.5
+      5,
+      4
      ],
      "deps": [
       "harvest3_intro"
@@ -14324,8 +14324,8 @@
      "key": "harvest3_wax",
      "title": "蜂蜡",
      "pos": [
-      2,
-      15
+      5,
+      6
      ],
      "deps": [
       "harvest3_intro"
@@ -14356,8 +14356,8 @@
      "key": "harvest3_kindling",
      "title": "三阶灶台火种",
      "pos": [
-      4,
-      12.75
+      10,
+      3
      ],
      "deps": [
       "harvest3_mutton",
@@ -14395,7 +14395,7 @@
      "title": "丰饶会：四道汤",
      "pos": [
       0,
-      18.75
+      0
      ],
      "deps": [
       "ch4_start"
@@ -14425,8 +14425,8 @@
      "key": "harvest4_pumpkin",
      "title": "南瓜汤",
      "pos": [
-      2,
-      16.5
+      5,
+      0
      ],
      "deps": [
       "harvest4_intro"
@@ -14452,8 +14452,8 @@
      "key": "harvest4_noodle",
      "title": "面条汤",
      "pos": [
-      2,
-      18
+      5,
+      2
      ],
      "deps": [
       "harvest4_intro"
@@ -14479,8 +14479,8 @@
      "key": "harvest4_chicken",
      "title": "鸡肉汤",
      "pos": [
-      2,
-      19.5
+      5,
+      4
      ],
      "deps": [
       "harvest4_intro"
@@ -14506,8 +14506,8 @@
      "key": "harvest4_cod",
      "title": "烘焙鳕鱼炖",
      "pos": [
-      2,
-      21
+      5,
+      6
      ],
      "deps": [
       "harvest4_intro"
@@ -14533,8 +14533,8 @@
      "key": "harvest4_kindling",
      "title": "四阶灶台火种",
      "pos": [
-      4,
-      18.75
+      10,
+      3
      ],
      "deps": [
       "harvest4_pumpkin",
@@ -14574,7 +14574,7 @@
      "title": "五阶灶台火种",
      "pos": [
       0,
-      22.75
+      0
      ],
      "deps": [
       "harvest4_kindling",
@@ -14612,7 +14612,7 @@
      "title": "六阶灶台火种",
      "pos": [
       0,
-      24.25
+      0
      ],
      "deps": [
       "harvest5_kindling",
@@ -14650,7 +14650,7 @@
      "title": "七阶灶台火种",
      "pos": [
       0,
-      25.75
+      0
      ],
      "deps": [
       "harvest6_kindling",
@@ -14680,6 +14680,1376 @@
        "count": 1
       }
      ]
+    },
+    {
+     "key": "harvest_pot",
+     "title": "锅下留火",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "harvest_intro"
+     ],
+     "optional": true,
+     "text": [
+      "用木锹、水桶、红砖和铁锭做厨锅。锅底要有热源，先试一锅饭。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:cooking_pot",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest_rice_panicle",
+     "title": "稻穗先别磨",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "harvest_pot"
+     ],
+     "optional": true,
+     "text": [
+      "先留完整稻穗给砧板，切完把米与草秆分别收好。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:rice_panicle",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest_grain",
+     "title": "锅边的生米",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "harvest_rice_panicle"
+     ],
+     "optional": true,
+     "text": [
+      "用刀切稻穗，一次收米和草秆两样。米拿去煮，草秆留给粗布。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:rice",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest_cooked",
+     "title": "米饭单煮",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "harvest_grain"
+     ],
+     "optional": true,
+     "text": [
+      "把米放进热厨锅做米饭，预留碗。做二阶牛排也要留一份。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:cooked_rice",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest_bowl",
+     "title": "四道菜各一碗",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "harvest_cooked"
+     ],
+     "optional": true,
+     "text": [
+      "四道菜合胚前先备好盛菜的碗。锅里有菜却拿不出来时，检查容器格。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:bowl",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest_batch",
+     "title": "一炉四胚",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "harvest_bowl"
+     ],
+     "optional": true,
+     "text": [
+      "把四道菜和粗布放进厨锅，一锅得四胚。转到旁边点着的营火，四个位置各摆一个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_blank_harvest_t1",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest2_mince",
+     "title": "先切牛肉",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "harvest2_intro"
+     ],
+     "optional": true,
+     "text": [
+      "生牛肉先上砧板，用刀切成两份牛肉馅。留一份给肉丸意面。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:minced_beef",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest2_noodles",
+     "title": "切生面条",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "harvest2_mince"
+     ],
+     "optional": true,
+     "text": [
+      "在砧板上把面团切成生面条。留意 EMI 的面团标签，别把成品法棍拿来切。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:raw_pasta",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest2_bowl",
+     "title": "和面碗",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "harvest2_noodles"
+     ],
+     "optional": true,
+     "text": [
+      "用木台阶、木棍和铁锭合成和面碗。先做普通面团，清空后再做甜面团。"
+     ],
+     "tasks": [
+      {
+       "have": "bakery:crafting_bowl",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest2_dough",
+     "title": "酵母先分两份",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "harvest2_bowl"
+     ],
+     "optional": true,
+     "text": [
+      "用小麦、酵母和水桶在和面碗做面团。烤法棍时还要另放酵母。"
+     ],
+     "tasks": [
+      {
+       "have": "bakery:dough",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest2_sweet",
+     "title": "甜面团",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "harvest2_dough"
+     ],
+     "optional": true,
+     "text": [
+      "在和面碗里加小麦、糖、鸡蛋和水桶制甜面团，和普通面团分开收。"
+     ],
+     "tasks": [
+      {
+       "have": "bakery:sweet_dough",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest2_stove",
+     "title": "面包炉",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "harvest2_sweet"
+     ],
+     "optional": true,
+     "text": [
+      "用营火、铁锭、红砖块和原木做红砖炉。把甜面团、面团和酵母放在近旁。"
+     ],
+     "tasks": [
+      {
+       "have": "bakery:brick_stove",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest2_panel",
+     "title": "一件换四个",
+     "pos": [
+      12,
+      -3
+     ],
+     "deps": [
+      "harvest2_stove"
+     ],
+     "optional": true,
+     "text": [
+      "接收由下界砖块等压成的二阶构件。和五样餐食同煮，一次收四个火种。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:builder_panel_t2",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest2_straw",
+     "title": "草秆替代",
+     "pos": [
+      12,
+      -5
+     ],
+     "deps": [
+      "harvest2_panel"
+     ],
+     "optional": true,
+     "text": [
+      "没有构件时第六格换成一把草秆。一次出两个，备四个就要准备两套餐食。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:straw",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest3_comb",
+     "title": "蜂巢分流",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "harvest3_intro"
+     ],
+     "optional": true,
+     "text": [
+      "留一份蜂巢给蜂蜜点心。制蜡那一路单独收，不要一次全用完。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:honeycomb",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest3_bottle",
+     "title": "蜂蜜装瓶",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "harvest3_comb"
+     ],
+     "optional": true,
+     "text": [
+      "蜂箱满蜜后再取蜜。蜂蜜酒和蜂蜜点心分开备料，空瓶收回。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:honey_bottle",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest3_treat",
+     "title": "一瓶配一份蜂巢",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "harvest3_bottle"
+     ],
+     "optional": true,
+     "text": [
+      "工作台上用蜂蜜瓶和蜂巢做蜂蜜点心。交给厨锅前留好养蜂所需的份额。"
+     ],
+     "tasks": [
+      {
+       "have": "productivebees:honey_treat",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest3_mushroom",
+     "title": "蘑菇饭的底料",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "harvest3_treat"
+     ],
+     "optional": true,
+     "text": [
+      "棕蘑菇留给蘑菇饭。热锅出菜后腾空成品格，再开始最后一锅。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:brown_mushroom",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest3_panel",
+     "title": "三阶构件",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "harvest3_mushroom"
+     ],
+     "optional": true,
+     "text": [
+      "接收用天境圣石砖等压成的构件。六格各放一种，蜂蜜酒和点心分开放。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:builder_panel_t3",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest4_slice",
+     "title": "切开南瓜",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "harvest4_intro"
+     ],
+     "optional": true,
+     "text": [
+      "砧板用刀切南瓜，收四片。做南瓜汤用切片，下一阶酿南瓜另存整个。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:pumpkin_slice",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest4_wine",
+     "title": "备好酒再起锅",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "harvest4_slice"
+     ],
+     "optional": true,
+     "text": [
+      "按 EMI 用烈焰棒参与发酵，等酒熟再收。核对瓶身，二阶红酒不能代替。"
+     ],
+     "tasks": [
+      {
+       "have": "vinery:cristel_wine",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest4_station",
+     "title": "烘焙工作台",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "harvest4_wine"
+     ],
+     "optional": true,
+     "text": [
+      "用糖、木台阶和红砖块做烘焙工作台。和面碗放在旁边。"
+     ],
+     "tasks": [
+      {
+       "have": "bakery:baker_station",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest4_dough",
+     "title": "蛋糕面团",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "harvest4_station"
+     ],
+     "optional": true,
+     "text": [
+      "和面碗放小麦、牛奶、鸡蛋和糖做蛋糕面团，送往烘焙工作台。"
+     ],
+     "tasks": [
+      {
+       "have": "bakery:cake_dough",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest4_cake",
+     "title": "整只巧克力蛋糕",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "harvest4_dough"
+     ],
+     "optional": true,
+     "text": [
+      "在烘焙工作台用蛋糕面团和松露巧克力做整只蛋糕。别切片，直接进盆。"
+     ],
+     "tasks": [
+      {
+       "have": "bakery:chocolate_gateau",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest4_panel",
+     "title": "深岩来件",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "harvest4_cake"
+     ],
+     "optional": true,
+     "text": [
+      "接收用深岩砖等压成的四阶构件。只取一件和四碗汤、酒、蛋糕合批。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:builder_panel_t4",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest4_basin",
+     "title": "热源正上方",
+     "pos": [
+      12,
+      -3
+     ],
+     "deps": [
+      "harvest4_panel"
+     ],
+     "optional": true,
+     "text": [
+      "安山合金制成工作盆。把它放在烈焰人燃烧室上，预留堆肥出口。"
+     ],
+     "tasks": [
+      {
+       "have": "create:basin",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest4_mixer",
+     "title": "接上传动",
+     "pos": [
+      12,
+      -5
+     ],
+     "deps": [
+      "harvest4_basin"
+     ],
+     "optional": true,
+     "text": [
+      "用搅拌头等材料做动力搅拌器。工作盆居中，加燃料让燃烧室达到加热状态，检查转速。"
+     ],
+     "tasks": [
+      {
+       "have": "create:mechanical_mixer",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest4_compost",
+     "title": "收走有机堆肥",
+     "pos": [
+      10,
+      -5
+     ],
+     "deps": [
+      "harvest4_mixer"
+     ],
+     "optional": true,
+     "text": [
+      "一批四个四阶火种，另出一个有机堆肥。停机先看副产物出口，腾出位置再补料。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:organic_compost",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest5_base",
+     "title": "烈焰蛋糕底",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "harvest4_kindling",
+      "ch5_start"
+     ],
+     "optional": true,
+     "text": [
+      "先用工作盆和动力冲压机压鸡蛋、糖与余烬面粉，取出蛋糕底。"
+     ],
+     "tasks": [
+      {
+       "have": "create:blaze_cake_base",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest5_fuel",
+     "title": "燃烧室的蛋糕",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "harvest5_base"
+     ],
+     "optional": true,
+     "text": [
+      "用注液器给一个蛋糕底注入 250 mB 熔岩，喂给烈焰人燃烧室。确认超级加热再下整盘菜。"
+     ],
+     "tasks": [
+      {
+       "have": "create:blaze_cake",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest5_ham",
+     "title": "整盘蜜汁火腿",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "harvest5_fuel"
+     ],
+     "optional": true,
+     "text": [
+      "工作台上用烟熏火腿、蜂蜜瓶和甜浆果等合成整盘火腿。四道宴席都要整盘。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:honey_glazed_ham_block",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest5_pie",
+     "title": "整盘牧羊人派",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "harvest5_ham"
+     ],
+     "optional": true,
+     "text": [
+      "工作台上按 EMI 配烤马铃薯、奶和熟羊肉等。取走整盘派，不要分餐。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:shepherds_pie_block",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest5_chicken",
+     "title": "整盘烤鸡",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "harvest5_pie"
+     ],
+     "optional": true,
+     "text": [
+      "熟鸡肉配洋葱、面包、蛋等在工作台装盘。按图标核对整盘烤鸡。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:roast_chicken_block",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest5_pumpkin",
+     "title": "酿南瓜",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "harvest5_chicken"
+     ],
+     "optional": true,
+     "text": [
+      "在厨锅用整南瓜、米、洋葱、棕蘑菇等煮酿南瓜。和前三盘一起送到热盆。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:stuffed_pumpkin_block",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest5_chorus",
+     "title": "两颗爆裂紫颂果",
+     "pos": [
+      12,
+      -3
+     ],
+     "deps": [
+      "harvest5_pumpkin"
+     ],
+     "optional": true,
+     "text": [
+      "用熔炉把两颗紫颂果烧成爆裂紫颂果。由远征会供货也能直接入盆。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:popped_chorus_fruit",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest5_essence",
+     "title": "两份至尊精华",
+     "pos": [
+      12,
+      -5
+     ],
+     "deps": [
+      "harvest5_chorus"
+     ],
+     "optional": true,
+     "text": [
+      "本阶每批两份至尊精华。六阶才换成觉醒后的精华，两个料箱分开。"
+     ],
+     "tasks": [
+      {
+       "have": "mysticalagriculture:supremium_essence",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest5_panel",
+     "title": "紫珀来件",
+     "pos": [
+      10,
+      -5
+     ],
+     "deps": [
+      "harvest5_essence"
+     ],
+     "optional": true,
+     "text": [
+      "接收用紫珀块等压制的五阶构件。核对四道菜、两颗果、两份精华和一件构件。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:builder_panel_t5",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest5_return",
+     "title": "精华回流",
+     "pos": [
+      8,
+      -5
+     ],
+     "deps": [
+      "harvest5_panel"
+     ],
+     "optional": true,
+     "text": [
+      "一次搅拌出十六个火种和四份下级精华。下级精华送回升阶线，别直接回灌工作盆。"
+     ],
+     "tasks": [
+      {
+       "have": "mysticalagriculture:inferium_essence",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest6_cheese",
+     "title": "两块奶酪",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "harvest5_kindling",
+      "ch6_start"
+     ],
+     "optional": true,
+     "text": [
+      "分两块 Ad Astra 奶酪进工作盆。七阶另备一整块奶酪块。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:cheese",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest6_aeronos",
+     "title": "空果菇",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "harvest6_cheese"
+     ],
+     "optional": true,
+     "text": [
+      "取一朵空果菇。下一格要另一种菇，别用同一种填两次。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:aeronos_mushroom",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest6_strophar",
+     "title": "孑节菇",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "harvest6_aeronos"
+     ],
+     "optional": true,
+     "text": [
+      "补一朵孑节菇。看物品图标确认两种菇各一朵。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:strophar_mushroom",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest6_awake",
+     "title": "换成觉醒精华",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "harvest6_strophar"
+     ],
+     "optional": true,
+     "text": [
+      "本阶要两份觉醒至尊精华。把五阶的普通至尊精华从输入箱分出去。"
+     ],
+     "tasks": [
+      {
+       "have": "mysticalagriculture:awakened_supremium_essence",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest6_metal",
+     "title": "留一锭给厨房",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "harvest6_awake"
+     ],
+     "optional": true,
+     "text": [
+      "远征会分一锭耐热金属给厨房。狩猎火种那边需要的两锭另备。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:calorite_ingot",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest6_panel",
+     "title": "月石砖来件",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "harvest6_metal"
+     ],
+     "optional": true,
+     "text": [
+      "取用月石砖等压制的六阶构件。维持超级加热，一次收十六个火种和四份下级精华。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:builder_panel_t6",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest7_pair",
+     "title": "两份灶台火种",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "harvest6_kindling",
+      "final_start"
+     ],
+     "optional": true,
+     "text": [
+      "从六阶成品分出两个灶台火种。确认副产物出口能接住下一批四份下级精华。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t6",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest7_hunt",
+     "title": "狩猎来火",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "harvest7_pair"
+     ],
+     "optional": true,
+     "text": [
+      "收一个六阶狩猎火种，别拿成七阶封存猎材。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t6",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest7_kiln",
+     "title": "窑炉来火",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "harvest7_hunt"
+     ],
+     "optional": true,
+     "text": [
+      "再收一个六阶窑炉火种，三种火种按二、一、一备齐。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t6",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest7_block",
+     "title": "九块拼成奶酪块",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "harvest7_kiln"
+     ],
+     "optional": true,
+     "text": [
+      "九块 Ad Astra 奶酪铺满工作台，做一个奶酪块。整块投盆。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:cheese_block",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "harvest7_awake",
+     "title": "终锅两份精华",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "harvest7_block"
+     ],
+     "optional": true,
+     "text": [
+      "再加两份觉醒至尊精华，确认超级加热后搅拌。收十六个火种和四份下级精华。"
+     ],
+     "tasks": [
+      {
+       "have": "mysticalagriculture:awakened_supremium_essence",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "tier_pages": [
+    {
+     "title": "丰饶会 · 二阶",
+     "subtitle": [
+      "从面团到法棍，核对两种批量"
+     ],
+     "icon": "everlit:kindling_harvest_t2"
+    },
+    {
+     "title": "丰饶会 · 三阶",
+     "subtitle": [
+      "蜂蜜、蜂蜡与酒"
+     ],
+     "icon": "everlit:kindling_harvest_t3"
+    },
+    {
+     "title": "丰饶会 · 四阶",
+     "subtitle": [
+      "四碗汤与加热搅拌"
+     ],
+     "icon": "everlit:kindling_harvest_t4"
+    },
+    {
+     "title": "丰饶会 · 五阶",
+     "subtitle": [
+      "整盘宴席和超级加热"
+     ],
+     "icon": "everlit:kindling_harvest_t5"
+    },
+    {
+     "title": "丰饶会 · 六阶",
+     "subtitle": [
+      "奶酪与两种菇"
+     ],
+     "icon": "everlit:kindling_harvest_t6"
+    },
+    {
+     "title": "丰饶会 · 七阶",
+     "subtitle": [
+      "三家火种同锅"
+     ],
+     "icon": "everlit:kindling_harvest_t7"
     }
    ]
   },
@@ -54388,7 +55758,8 @@
    "quests": [
     "ch5_end",
     "expedition5_prey",
-    "expedition5_popped"
+    "expedition5_popped",
+    "harvest5_chorus"
    ],
    "ch5": true
   },
@@ -54566,7 +55937,8 @@
     "minecraft:blaze_rod"
    ],
    "quests": [
-    "harvest4_kindling"
+    "harvest4_kindling",
+    "harvest4_wine"
    ]
   },
   {
@@ -54715,7 +56087,8 @@
     "farmersdelight:rice_panicle"
    ],
    "quests": [
-    "harvest_rice"
+    "harvest_rice",
+    "harvest2_straw"
    ]
   },
   {
@@ -57021,7 +58394,8 @@
    "output": "create:basin",
    "quests": [
     "artisan_basin",
-    "expedition3_basin"
+    "expedition3_basin",
+    "harvest4_basin"
    ],
    "input_any": [
     "create:andesite_alloy"
@@ -57032,7 +58406,8 @@
    "type": "minecraft:crafting_shaped",
    "output": "create:mechanical_mixer",
    "quests": [
-    "artisan_cogwheel"
+    "artisan_cogwheel",
+    "harvest4_mixer"
    ],
    "input_any": [
     "create:whisk"
@@ -58288,7 +59663,8 @@
    "output": "everlit:kindling_expedition_t6",
    "quests": [
     "expedition6_kindling",
-    "expedition7_reserve"
+    "expedition7_reserve",
+    "harvest7_hunt"
    ],
    "input_any": [
     "everlit:hunt_license_ch6"
@@ -58315,6 +59691,501 @@
    ],
    "input_any": [
     "everlit:hunt_license_ch6"
+   ]
+  },
+  {
+   "claim": "用木锹、水桶、红砖和铁锭做厨锅。锅底要有热源，先试一锅饭。",
+   "type": "minecraft:crafting_shaped",
+   "output": "farmersdelight:cooking_pot",
+   "quests": [
+    "harvest_pot"
+   ],
+   "input_any": [
+    "minecraft:wooden_shovel"
+   ]
+  },
+  {
+   "claim": "用刀切稻穗，一次收米和草秆两样。米拿去煮，草秆留给粗布。",
+   "type": "farmersdelight:cutting",
+   "output": "farmersdelight:rice",
+   "quests": [
+    "harvest_grain"
+   ],
+   "input_any": [
+    "farmersdelight:rice_panicle"
+   ]
+  },
+  {
+   "claim": "把米放进热厨锅做米饭，预留碗。做二阶牛排也要留一份。",
+   "type": "farmersdelight:cooking",
+   "output": "farmersdelight:cooked_rice",
+   "quests": [
+    "harvest_cooked"
+   ],
+   "input_any": [
+    "forge:crops/rice"
+   ]
+  },
+  {
+   "claim": "把四道菜和粗布放进厨锅，一锅得四胚。转到旁边点着的营火，四个位置各摆一个。",
+   "type": "farmersdelight:cooking",
+   "output": "everlit:kindling_blank_harvest_t1",
+   "quests": [
+    "harvest_batch"
+   ],
+   "input_any": [
+    "farmersdelight:canvas"
+   ]
+  },
+  {
+   "claim": "生牛肉先上砧板，用刀切成两份牛肉馅。留一份给肉丸意面。",
+   "type": "farmersdelight:cutting",
+   "output": "farmersdelight:minced_beef",
+   "quests": [
+    "harvest2_mince"
+   ],
+   "input_any": [
+    "minecraft:beef"
+   ]
+  },
+  {
+   "claim": "在砧板上把面团切成生面条。留意 EMI 的面团标签，别把成品法棍拿来切。",
+   "type": "farmersdelight:cutting",
+   "output": "farmersdelight:raw_pasta",
+   "quests": [
+    "harvest2_noodles"
+   ],
+   "input_any": [
+    "forge:dough"
+   ]
+  },
+  {
+   "claim": "用木台阶、木棍和铁锭合成和面碗。先做普通面团，清空后再做甜面团。",
+   "type": "minecraft:crafting_shaped",
+   "output": "bakery:crafting_bowl",
+   "quests": [
+    "harvest2_bowl"
+   ],
+   "input_any": [
+    "minecraft:stick"
+   ]
+  },
+  {
+   "claim": "用小麦、酵母和水桶在和面碗做面团。烤法棍时还要另放酵母。",
+   "type": "bakery:crafting_bowl",
+   "output": "bakery:dough",
+   "quests": [
+    "harvest2_dough"
+   ],
+   "input_any": [
+    "bakery:yeast"
+   ]
+  },
+  {
+   "claim": "在和面碗里加小麦、糖、鸡蛋和水桶制甜面团，和普通面团分开收。",
+   "type": "bakery:crafting_bowl",
+   "output": "bakery:sweet_dough",
+   "quests": [
+    "harvest2_sweet"
+   ],
+   "input_any": [
+    "minecraft:sugar"
+   ]
+  },
+  {
+   "claim": "用营火、铁锭、红砖块和原木做红砖炉。把甜面团、面团和酵母放在近旁。",
+   "type": "minecraft:crafting_shaped",
+   "output": "bakery:brick_stove",
+   "quests": [
+    "harvest2_stove"
+   ],
+   "input_any": [
+    "minecraft:campfire"
+   ]
+  },
+  {
+   "claim": "接收由下界砖块等压成的二阶构件。和五样餐食同煮，一次收四个火种。",
+   "type": "create:compacting",
+   "output": "everlit:builder_panel_t2",
+   "quests": [
+    "harvest2_panel"
+   ],
+   "input_any": [
+    "minecraft:nether_bricks"
+   ]
+  },
+  {
+   "claim": "工作台上用蜂蜜瓶和蜂巢做蜂蜜点心。交给厨锅前留好养蜂所需的份额。",
+   "type": "minecraft:crafting_shapeless",
+   "output": "productivebees:honey_treat",
+   "quests": [
+    "harvest3_treat"
+   ],
+   "input_any": [
+    "minecraft:honey_bottle"
+   ]
+  },
+  {
+   "claim": "接收用天境圣石砖等压成的构件。六格各放一种，蜂蜜酒和点心分开放。",
+   "type": "create:compacting",
+   "output": "everlit:builder_panel_t3",
+   "quests": [
+    "harvest3_panel"
+   ],
+   "input_any": [
+    "aether:holystone_bricks"
+   ]
+  },
+  {
+   "claim": "砧板用刀切南瓜，收四片。做南瓜汤用切片，下一阶酿南瓜另存整个。",
+   "type": "farmersdelight:cutting",
+   "output": "farmersdelight:pumpkin_slice",
+   "quests": [
+    "harvest4_slice"
+   ],
+   "input_any": [
+    "minecraft:pumpkin"
+   ]
+  },
+  {
+   "claim": "用糖、木台阶和红砖块做烘焙工作台。和面碗放在旁边。",
+   "type": "minecraft:crafting_shaped",
+   "output": "bakery:baker_station",
+   "quests": [
+    "harvest4_station"
+   ],
+   "input_any": [
+    "minecraft:sugar"
+   ]
+  },
+  {
+   "claim": "和面碗放小麦、牛奶、鸡蛋和糖做蛋糕面团，送往烘焙工作台。",
+   "type": "bakery:crafting_bowl",
+   "output": "bakery:cake_dough",
+   "quests": [
+    "harvest4_dough"
+   ],
+   "input_any": [
+    "minecraft:milk_bucket"
+   ]
+  },
+  {
+   "claim": "在烘焙工作台用蛋糕面团和松露巧克力做整只蛋糕。别切片，直接进盆。",
+   "type": "bakery:baking_station",
+   "output": "bakery:chocolate_gateau",
+   "quests": [
+    "harvest4_cake"
+   ],
+   "input_any": [
+    "bakery:chocolate_truffle"
+   ]
+  },
+  {
+   "claim": "接收用深岩砖等压成的四阶构件。只取一件和四碗汤、酒、蛋糕合批。",
+   "type": "create:compacting",
+   "output": "everlit:builder_panel_t4",
+   "quests": [
+    "harvest4_panel"
+   ],
+   "input_any": [
+    "undergarden:depthrock_bricks"
+   ]
+  },
+  {
+   "claim": "一批四个四阶火种，另出一个有机堆肥。停机先看副产物出口，腾出位置再补料。",
+   "type": "create:mixing",
+   "output": "farmersdelight:organic_compost",
+   "quests": [
+    "harvest4_compost"
+   ],
+   "input_any": [
+    "bakery:chocolate_gateau"
+   ]
+  },
+  {
+   "claim": "先用工作盆和动力冲压机压鸡蛋、糖与余烬面粉，取出蛋糕底。",
+   "type": "create:compacting",
+   "output": "create:blaze_cake_base",
+   "quests": [
+    "harvest5_base"
+   ],
+   "input_any": [
+    "create:cinder_flour"
+   ]
+  },
+  {
+   "claim": "用注液器给一个蛋糕底注入 250 mB 熔岩，喂给烈焰人燃烧室。确认超级加热再下整盘菜。",
+   "type": "create:filling",
+   "output": "create:blaze_cake",
+   "quests": [
+    "harvest5_fuel"
+   ],
+   "input_any": [
+    "create:blaze_cake_base"
+   ]
+  },
+  {
+   "claim": "工作台上用烟熏火腿、蜂蜜瓶和甜浆果等合成整盘火腿。四道宴席都要整盘。",
+   "type": "minecraft:crafting_shapeless",
+   "output": "farmersdelight:honey_glazed_ham_block",
+   "quests": [
+    "harvest5_ham"
+   ],
+   "input_any": [
+    "farmersdelight:smoked_ham"
+   ]
+  },
+  {
+   "claim": "工作台上按 EMI 配烤马铃薯、奶和熟羊肉等。取走整盘派，不要分餐。",
+   "type": "minecraft:crafting_shapeless",
+   "output": "farmersdelight:shepherds_pie_block",
+   "quests": [
+    "harvest5_pie"
+   ],
+   "input_any": [
+    "minecraft:baked_potato"
+   ]
+  },
+  {
+   "claim": "熟鸡肉配洋葱、面包、蛋等在工作台装盘。按图标核对整盘烤鸡。",
+   "type": "minecraft:crafting_shapeless",
+   "output": "farmersdelight:roast_chicken_block",
+   "quests": [
+    "harvest5_chicken"
+   ],
+   "input_any": [
+    "minecraft:cooked_chicken"
+   ]
+  },
+  {
+   "claim": "在厨锅用整南瓜、米、洋葱、棕蘑菇等煮酿南瓜。和前三盘一起送到热盆。",
+   "type": "farmersdelight:cooking",
+   "output": "farmersdelight:stuffed_pumpkin_block",
+   "quests": [
+    "harvest5_pumpkin"
+   ],
+   "input_any": [
+    "minecraft:pumpkin"
+   ]
+  },
+  {
+   "claim": "接收用紫珀块等压制的五阶构件。核对四道菜、两颗果、两份精华和一件构件。",
+   "type": "create:compacting",
+   "output": "everlit:builder_panel_t5",
+   "quests": [
+    "harvest5_panel"
+   ],
+   "input_any": [
+    "minecraft:purpur_block"
+   ]
+  },
+  {
+   "claim": "一次搅拌出十六个火种和四份下级精华。下级精华送回升阶线，别直接回灌工作盆。",
+   "type": "create:mixing",
+   "output": "mysticalagriculture:inferium_essence",
+   "quests": [
+    "harvest5_return"
+   ],
+   "input_any": [
+    "farmersdelight:stuffed_pumpkin_block"
+   ]
+  },
+  {
+   "claim": "取用月石砖等压制的六阶构件。维持超级加热，一次收十六个火种和四份下级精华。",
+   "type": "create:compacting",
+   "output": "everlit:builder_panel_t6",
+   "quests": [
+    "harvest6_panel"
+   ],
+   "input_any": [
+    "ad_astra:moon_stone_bricks"
+   ]
+  },
+  {
+   "claim": "九块 Ad Astra 奶酪铺满工作台，做一个奶酪块。整块投盆。",
+   "type": "minecraft:crafting_shaped",
+   "output": "ad_astra:cheese_block",
+   "quests": [
+    "harvest7_block"
+   ],
+   "input_any": [
+    "ad_astra:cheese"
+   ]
+  },
+  {
+   "claim": "灶台火种的配方依据",
+   "type": "minecraft:campfire_cooking",
+   "output": "everlit:kindling_harvest_t1",
+   "quests": [
+    "harvest_kindling"
+   ],
+   "input_any": [
+    "everlit:kindling_blank_harvest_t1"
+   ]
+  },
+  {
+   "claim": "肉丸意面的配方依据",
+   "type": "farmersdelight:cooking",
+   "output": "farmersdelight:pasta_with_meatballs",
+   "quests": [
+    "harvest2_pasta"
+   ],
+   "input_any": [
+    "farmersdelight:minced_beef"
+   ]
+  },
+  {
+   "claim": "蔬菜杂烩的配方依据",
+   "type": "farmersdelight:cooking",
+   "output": "farmersdelight:ratatouille",
+   "quests": [
+    "harvest2_ratatouille"
+   ],
+   "input_any": [
+    "forge:crops/tomato"
+   ]
+  },
+  {
+   "claim": "牛排配马铃薯的配方依据",
+   "type": "minecraft:crafting_shapeless",
+   "output": "farmersdelight:steak_and_potatoes",
+   "quests": [
+    "harvest2_steak"
+   ],
+   "input_any": [
+    "minecraft:baked_potato"
+   ]
+  },
+  {
+   "claim": "法棍的配方依据",
+   "type": "bakery:stove",
+   "output": "bakery:baguette",
+   "quests": [
+    "harvest2_baguette"
+   ],
+   "input_any": [
+    "bakery:sweet_dough"
+   ]
+  },
+  {
+   "claim": "二阶灶台火种的配方依据",
+   "type": "farmersdelight:cooking",
+   "output": "everlit:kindling_harvest_t2",
+   "quests": [
+    "harvest2_kindling"
+   ],
+   "input_any": [
+    "everlit:builder_panel_t2"
+   ]
+  },
+  {
+   "claim": "烤羊排的配方依据",
+   "type": "minecraft:crafting_shapeless",
+   "output": "farmersdelight:roasted_mutton_chops",
+   "quests": [
+    "harvest3_mutton"
+   ],
+   "input_any": [
+    "farmersdelight:cooked_mutton_chops"
+   ]
+  },
+  {
+   "claim": "蘑菇饭的配方依据",
+   "type": "farmersdelight:cooking",
+   "output": "farmersdelight:mushroom_rice",
+   "quests": [
+    "harvest3_rice"
+   ],
+   "input_any": [
+    "minecraft:brown_mushroom"
+   ]
+  },
+  {
+   "claim": "南瓜汤的配方依据",
+   "type": "farmersdelight:cooking",
+   "output": "farmersdelight:pumpkin_soup",
+   "quests": [
+    "harvest4_pumpkin"
+   ],
+   "input_any": [
+    "farmersdelight:pumpkin_slice"
+   ]
+  },
+  {
+   "claim": "面条汤的配方依据",
+   "type": "farmersdelight:cooking",
+   "output": "farmersdelight:noodle_soup",
+   "quests": [
+    "harvest4_noodle"
+   ],
+   "input_any": [
+    "forge:pasta"
+   ]
+  },
+  {
+   "claim": "鸡肉汤的配方依据",
+   "type": "farmersdelight:cooking",
+   "output": "farmersdelight:chicken_soup",
+   "quests": [
+    "harvest4_chicken"
+   ],
+   "input_any": [
+    "forge:raw_chicken"
+   ]
+  },
+  {
+   "claim": "烘焙鳕鱼炖的配方依据",
+   "type": "farmersdelight:cooking",
+   "output": "farmersdelight:baked_cod_stew",
+   "quests": [
+    "harvest4_cod"
+   ],
+   "input_any": [
+    "forge:raw_fishes/cod"
+   ]
+  },
+  {
+   "claim": "六阶灶台火种的配方依据",
+   "type": "create:mixing",
+   "output": "everlit:kindling_harvest_t6",
+   "quests": [
+    "harvest6_kindling"
+   ],
+   "input_any": [
+    "ad_astra:strophar_mushroom"
+   ]
+  },
+  {
+   "claim": "七阶灶台火种的配方依据",
+   "type": "create:mixing",
+   "output": "everlit:kindling_harvest_t7",
+   "quests": [
+    "harvest7_kindling"
+   ],
+   "input_any": [
+    "ad_astra:cheese_block"
+   ]
+  },
+  {
+   "claim": "下级精华分流 6",
+   "type": "create:mixing",
+   "output": "mysticalagriculture:inferium_essence",
+   "quests": [
+    "harvest6_kindling"
+   ],
+   "input_any": [
+    "ad_astra:strophar_mushroom"
+   ]
+  },
+  {
+   "claim": "下级精华分流 7",
+   "type": "create:mixing",
+   "output": "mysticalagriculture:inferium_essence",
+   "quests": [
+    "harvest7_kindling"
+   ],
+   "input_any": [
+    "ad_astra:cheese_block"
    ]
   }
  ],

@@ -372,6 +372,10 @@ function everlitCiTraceProduces(node, quoted, depth) {
   if (node === null || typeof node !== 'object' || depth > 6) {
     return false
   }
+  // Bakery 的炉灶把成品直接写在顶层 item。ingredients 数组里的 item 仍是原料。
+  if (depth === 0 && node.type === 'bakery:stove') {
+    return typeof node.item === 'string' && JSON.stringify(node.item) === quoted
+  }
   for (var key in node) {
     var part = node[key]
     if (EVERLIT_CI_TRACE_KEYS[key] === true) {

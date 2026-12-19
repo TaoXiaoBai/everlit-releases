@@ -1,0 +1,214 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_harvest_t6"
+	group: "4541C4503DB78235"
+	icon: "everlit:kindling_harvest_t6"
+	id: "65DF5C4D5721251A"
+	order_index: 33
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"6FFBB815B2A9F56D"
+				"56E8A87199AC149A"
+			]
+			description: [
+				"{everlit.quest.harvest6_kindling.text0}"
+				""
+				"{everlit.quest.harvest6_kindling.text2}"
+				""
+				"{everlit.quest.harvest6_kindling.text4}"
+			]
+			id: "7BD0974E3A6967CD"
+			rewards: [
+				{
+					id: "3D34B0E4947664DE"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					count: 10
+					id: "3A67655687C7E428"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "1F5586561EEB6C93"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "32763094F2D6AE39"
+					item: "everlit:kindling_harvest_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest6_kindling.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"6FFBB815B2A9F56D"
+				"56E8A87199AC149A"
+			]
+			description: ["{everlit.quest.harvest6_cheese.text0}"]
+			id: "240EDD3BA0AD0A3B"
+			optional: true
+			rewards: [
+				{
+					id: "18FEE80129814994"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "4A6E7560A8F08CD1"
+					item: "ad_astra:cheese"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest6_cheese.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["240EDD3BA0AD0A3B"]
+			description: ["{everlit.quest.harvest6_aeronos.text0}"]
+			id: "3F35FCC6E5B84C7C"
+			optional: true
+			rewards: [
+				{
+					id: "5EA2F14B1E632697"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2453E1871294F4ED"
+					item: "ad_astra:aeronos_mushroom"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest6_aeronos.title}"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["3F35FCC6E5B84C7C"]
+			description: ["{everlit.quest.harvest6_strophar.text0}"]
+			id: "0914B5C298CA887E"
+			optional: true
+			rewards: [
+				{
+					id: "6DCDC4130680BB3A"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "32CD1B094342A940"
+					item: "ad_astra:strophar_mushroom"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest6_strophar.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["0914B5C298CA887E"]
+			description: ["{everlit.quest.harvest6_awake.text0}"]
+			id: "47923F7AED448E3D"
+			optional: true
+			rewards: [
+				{
+					id: "1E490A81B6D21E5F"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "100C0E31B3E2A5AF"
+					item: "mysticalagriculture:awakened_supremium_essence"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest6_awake.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["47923F7AED448E3D"]
+			description: ["{everlit.quest.harvest6_metal.text0}"]
+			id: "3EBFF3B961A66F14"
+			optional: true
+			rewards: [
+				{
+					id: "64FFE85D6EFF61B9"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7833D5CF788CB360"
+					item: "ad_astra:calorite_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest6_metal.title}"
+			x: 8.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["3EBFF3B961A66F14"]
+			description: ["{everlit.quest.harvest6_panel.text0}"]
+			id: "06DD3D54334F35A1"
+			optional: true
+			rewards: [
+				{
+					id: "57D0E9D5D6FDE53A"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "17F663C097F44BEF"
+					item: "everlit:builder_panel_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.harvest6_panel.title}"
+			x: 10.0d
+			y: -3.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.harvest_t6.sub0}"]
+	title: "{everlit.chapter.harvest_t6.title}"
+}
