@@ -240,6 +240,14 @@ def outputs(root: Path):
     if quests:
         for rel, text in everlit_quests.build(quests).items():
             files[rel] = text.encode("utf-8")
+        if quests.get("hive_dimension"):
+            for key, side in (("enter", "to"), ("leave", "from")):
+                criteria = {"criteria": {"travel": {
+                    "trigger": "minecraft:changed_dimension",
+                    "conditions": {side: quests["hive_dimension"]},
+                }}}
+                path = f"{kjs}/data/everlit/advancements/hive/{key}.json"
+                files[path] = (json.dumps(criteria, indent=2) + "\n").encode("utf-8")
         # A real fishing trigger distinguishes a catch from trading or picking up a fish.
         if quests.get("river_catch"):
             criteria = {"criteria": {"catch": {

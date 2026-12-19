@@ -81,6 +81,14 @@ function everlitPlayertestRun(server, player) {
 
   everlitPlayertestRecord('记录：登录的是真玩家', true, String(player.username) + '；类 ' + String(player.getClass().getName()))
 
+  everlitPlayertestGroup('蜂巢开局可达', function () {
+    var Key = Java.loadClass('net.minecraft.resources.ResourceKey')
+    var Registries = Java.loadClass('net.minecraft.core.registries.Registries')
+    var hive = Key.create(Registries.DIMENSION, new ResourceLocation('the_bumblezone:the_bumblezone'))
+    var exists = server.getLevel('the_bumblezone:the_bumblezone') != null
+    var open = ForgeHooks.onTravelToDimension(player, hive)
+    everlitPlayertestRecord('点灯前蜂巢已注册且允许进入', exists && open && !player.stages.has('everlit_lit_ch1'), '注册=' + exists + '；允许=' + open)
+  })
   everlitPlayertestGroup('阶段标记与下界', function () {
     player.stages.remove('everlit_lit_ch1')
     var blocked = ForgeHooks.onTravelToDimension(player, LevelClass.NETHER)

@@ -10,7 +10,10 @@
 	quests: [
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.port_atlas_0.text0}"]
+			description: [
+				"{everlit.quest.port_atlas_0.text0}"
+				"{everlit.quest.port_atlas_0.text1}"
+			]
 			icon: "minecraft:blaze_powder"
 			id: "6FB9FE76AD486E13"
 			optional: true
@@ -410,7 +413,10 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.port_atlas_20.text0}"]
+			description: [
+				"{everlit.quest.port_atlas_20.text0}"
+				"{everlit.quest.port_atlas_20.text1}"
+			]
 			icon: "minecraft:ender_pearl"
 			id: "6D38CB3C9A7C3BAA"
 			optional: true
@@ -567,6 +573,46 @@
 			title: "{everlit.quest.port_atlas_27.title}"
 			x: 9.0d
 			y: 12.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.hive_enter.text0}"]
+			icon: "minecraft:bee_nest"
+			id: "1E061A1F17F4F5F0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:hive/enter"
+					criterion: ""
+					id: "19EEF3A149429424"
+					title: "{everlit.quest.hive_enter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.hive_enter.title}"
+			x: 0.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["1E061A1F17F4F5F0"]
+			description: ["{everlit.quest.hive_leave.text0}"]
+			icon: "minecraft:honeycomb"
+			id: "5C5848D61A45E504"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:hive/leave"
+					criterion: ""
+					id: "4CD988BE5EC964E3"
+					title: "{everlit.quest.hive_leave.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.hive_leave.title}"
+			x: 3.0d
+			y: 14.0d
 		}
 	]
 	subtitle: ["{everlit.chapter.portatlas.sub0}"]

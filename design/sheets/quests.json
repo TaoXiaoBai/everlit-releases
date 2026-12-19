@@ -33526,7 +33526,8 @@
       "ch2_start"
      ],
      "text": [
-      "穿过下界门，先标记门框和回程方位。"
+      "穿过下界门，先标记门框和回程方位。",
+      "Incendium 改造新生成的下界地形。第一盏灯后再出发，先记门框坐标。"
      ],
      "tasks": [
       {
@@ -33966,7 +33967,8 @@
       "ch5_start"
      ],
      "text": [
-      "进入末地，先在出生台留下通往主岛的标记。"
+      "进入末地，先在出生台留下通往主岛的标记。",
+      "Nullscape 改造新生成的末地外岛。四级塔点亮后再来，离岛前备好搭桥材料。"
      ],
      "tasks": [
       {
@@ -34130,6 +34132,50 @@
      ],
      "optional": true,
      "icon": "ad_astra:desh_plate"
+    },
+    {
+     "key": "hive_enter",
+     "title": "蜂巢 · 来访",
+     "pos": [
+      0,
+      14
+     ],
+     "deps": [
+      "ch0_wake"
+     ],
+     "text": [
+      "不用先点灯。记下出发坐标，在主世界对着蜂巢或蜂箱投出末影珍珠。进入蜂巢维度才登记。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:hive/enter",
+       "name": "蜂巢 · 来访"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:bee_nest"
+    },
+    {
+     "key": "hive_leave",
+     "title": "蜂巢 · 归途",
+     "pos": [
+      3,
+      14
+     ],
+     "deps": [
+      "hive_enter"
+     ],
+     "text": [
+      "带好方块和工具。向上到达蜂巢维度的顶部边界，越过边界离开。实际离开蜂巢维度才登记。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:hive/leave",
+       "name": "蜂巢 · 归途"
+      }
+     ],
+     "optional": true,
+     "icon": "minecraft:honeycomb"
     }
    ]
   },
@@ -52396,5 +52442,6 @@
   "aquaculture:bluegill",
   "aquaculture:smallmouth_bass",
   "aquaculture:brown_trout"
- ]
+ ],
+ "hive_dimension": "the_bumblezone:the_bumblezone"
 }
