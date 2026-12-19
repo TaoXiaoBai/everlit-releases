@@ -187,6 +187,10 @@ file = "config/ftbquests/quests/chapters/harbor_outbound.snbt"
 hash = "09b039a79fd849405cee0941511907f2eb96464aea19d8c24e96394bde2a9183"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/harbor_rail.snbt"
+hash = "87fda5b22d41aa5a123bc7ae299e781cb707268e610b9edbb50ce64e7e276e9a"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/innkitchen.snbt"
 hash = "44fab5e1f122ab2687993c714537a99fe2e7d8c5d00a7b32bb1cb688324539ce"
 
@@ -364,11 +368,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "659b61666a4c66be853a10e16f765b6c92b53dda9bdaffa74f6dc9bdf9ddd447"
+hash = "04bb082792b3c489af9c665c086de052c034e6e53c5b9ba195fee37d56bec226"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "dc77ab96921566f0594c91d49c8c381927adfd4a2185825edbe80f3d8314234e"
+hash = "11919e88b9355055f589d4253e3c28db436cfbd8779c125f21b9828c5dbaef6d"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -1419,6 +1423,14 @@ file = "kubejs/data/everlit/advancements/quay/6c.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/rail/heavy.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/rail/supply.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/advancements/station/ch1_hall.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
@@ -1567,6 +1579,10 @@ file = "kubejs/server_scripts/everlit_generated_quay.js"
 hash = "eed4e2933d006c0d4b10d87efabc3d3d451a13b15c8eaf038da38cab4396878c"
 
 [[files]]
+file = "kubejs/server_scripts/everlit_generated_rail.js"
+hash = "94df72ec065bde2fceb6097a83937f0746df333b0dcfff291946d98741442a62"
+
+[[files]]
 file = "kubejs/server_scripts/everlit_generated_receipts.js"
 hash = "efe0ff5ffcf477f795402a745a6ad9c47e555c187bc4651dd135e3f0de73b023"
 
@@ -1605,6 +1621,10 @@ hash = "02aeb12b42e170eaa879dd6350b40885ad0d8cc376f90531a71d0f725e54e6b0"
 [[files]]
 file = "kubejs/server_scripts/everlit_quay.js"
 hash = "9f69b9033ef47bb9ebc9f3ee5501d1222d58dfd2d94795da744adf64c3ac1278"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_rail.js"
+hash = "71bac5004e203ed62a6021ba33d6636a0dded7adafd14a606083a2cd82862c5c"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_station.js"
@@ -1775,6 +1795,11 @@ hash = "26fbb7d509cbad0d533bfa622714e64db3db298cd123fd68ff4ccf0f3b40345e"
 metafile = true
 
 [[files]]
+file = "mods/create-big-cannons.pw.toml"
+hash = "fdb42bca6a22d299313dc072a7f86523140614e8dc478636c872e2310d10dfbe"
+metafile = true
+
+[[files]]
 file = "mods/create-connected.pw.toml"
 hash = "ed8156aef4f951f3a2a44c76501d7d6e19b8cdef7575b47c27af3e87c044719d"
 metafile = true
@@ -1785,6 +1810,11 @@ hash = "87be52b8aaa9864eab1ec2df8c862cd01a084989b07c4cdbfaa21c57a9a778a6"
 metafile = true
 
 [[files]]
+file = "mods/create-diesel-generators.pw.toml"
+hash = "71918d13bde877a24fbe2be5a7cf93514c70ce170c50cd4c96eef0f36841a89a"
+metafile = true
+
+[[files]]
 file = "mods/create-dragons-plus.pw.toml"
 hash = "c1a6a538d47ce42185897da988194fcca1c1289e12611a33ee1396019513e91e"
 metafile = true
@@ -1792,6 +1822,21 @@ metafile = true
 [[files]]
 file = "mods/create-enchantment-industry.pw.toml"
 hash = "c831fbdafcbf40aeaf1cdba58f72eb8bc794e7c893bde3e9c72473a43efa1ce0"
+metafile = true
+
+[[files]]
+file = "mods/create-new-age.pw.toml"
+hash = "36debf62fcd0100249feb97de9ff0353c2e80dabcebe7f8941091f457000d9c7"
+metafile = true
+
+[[files]]
+file = "mods/create-ore-excavation.pw.toml"
+hash = "4efc36649682248e891dd8f1f84ed6f1d8c79ee182791f61a7d678c85aba96c4"
+metafile = true
+
+[[files]]
+file = "mods/create-steam-n-rails.pw.toml"
+hash = "b15e49e4fde7063e1977a34a5bcb44aa6291d134e286277aa34436bac70c2a9a"
 metafile = true
 
 [[files]]
@@ -2227,6 +2272,11 @@ metafile = true
 [[files]]
 file = "mods/rhino.pw.toml"
 hash = "5b92406160d9ea8a61ddf111caaecb7f6283678e2c40b08b72dce3eeaf20dc96"
+metafile = true
+
+[[files]]
+file = "mods/ritchies-projectile-library.pw.toml"
+hash = "ad017c00411e9b3cd8564d913e568636270ffd50bc822c919ce1db5ba0dbe126"
 metafile = true
 
 [[files]]

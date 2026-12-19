@@ -46551,6 +46551,249 @@
      "hide_until_deps_complete": true
     }
    ]
+  },
+  {
+   "key": "rail",
+   "file": "harbor_rail",
+   "title": "工匠与营造 · 两站联运",
+   "icon": "create:track_station",
+   "group": "harbor",
+   "subtitle": [
+    "支线 · 先登记车货，换站后再验一次。货留在车上。"
+   ],
+   "quests": [
+    {
+     "key": "rail_line",
+     "title": "二阶 · 备两座站台",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch1_light"
+     ],
+     "text": [
+      "工匠备车和驾驶台，营造选两处站址。先在背包登记，再铺轨组车。两站必须是不同的车站，改站名不算。",
+      "两趟都是支线，不影响交差。由组车人亲自登记和验收。"
+     ],
+     "tasks": [
+      {
+       "have": "create:track_station",
+       "count": 2
+      },
+      {
+       "have": "create:track",
+       "count": 16
+      },
+      {
+       "have": "create:controls",
+       "count": 1
+      }
+     ],
+     "icon": "create:track_station",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "rail_yard",
+     "title": "信号与编组",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "rail_line"
+     ],
+     "text": [
+      "给营造会的站场备好臂板信号机和列车连接器。出发前完成编组，这趟运单绑定同一列车。"
+     ],
+     "tasks": [
+      {
+       "have": "railways:semaphore",
+       "count": 1
+      },
+      {
+       "have": "railways:track_coupler",
+       "count": 1
+      }
+     ],
+     "icon": "railways:semaphore",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "rail_load",
+     "title": "给工地捎一箱",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "rail_yard"
+     ],
+     "text": [
+      "把列车机壳 1 个和石砖 16 块装进随车的普通箱子。随身背包、站台旁的箱子都不算。机壳送到后留给三阶营造构件。"
+     ],
+     "tasks": [
+      {
+       "have": "create:railway_casing",
+       "count": 1
+      },
+      {
+       "have": "minecraft:stone_bricks",
+       "count": 16
+      }
+     ],
+     "icon": "create:railway_casing",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "rail_supply",
+     "title": "两站联运 · 到货",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "rail_load"
+     ],
+     "text": [
+      "让列车停靠起点。组车人主手拿纸，副手空着，蹲下右键车站登记。开到另一站停稳，卸货前再做一次。两站都查车厢里的货，不收纸也不收货。",
+      "改用另一列车时，副手拿机械动力扳手，按同样手势注销本人的在途登记。再到起点登记。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:rail/supply",
+       "name": "两站联运 · 到货"
+      }
+     ],
+     "icon": "create:track_station",
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 1
+      }
+     ]
+    },
+    {
+     "key": "rail_mine",
+     "title": "三阶 · 矿区装车",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "rail_supply",
+      "ch2_light"
+     ],
+     "text": [
+      "先登记探矿器和钻机，再选矿区货站。给装车和回车各留一段直轨。"
+     ],
+     "tasks": [
+      {
+       "have": "createoreexcavation:vein_finder",
+       "count": 1
+      },
+      {
+       "have": "createoreexcavation:drilling_machine",
+       "count": 1
+      }
+     ],
+     "icon": "createoreexcavation:vein_finder",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "rail_power",
+     "title": "发电与转运",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "rail_mine"
+     ],
+     "text": [
+      "备发电线圈、一对移动式存储接口和列车时刻表。验收前先停掉卸货，以免到站时车已空。"
+     ],
+     "tasks": [
+      {
+       "have": "create_new_age:generator_coil",
+       "count": 1
+      },
+      {
+       "have": "create:portable_storage_interface",
+       "count": 2
+      },
+      {
+       "have": "create:schedule",
+       "count": 1
+      }
+     ],
+     "icon": "create_new_age:generator_coil",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "rail_machinery",
+     "title": "四阶 · 重件入箱",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "rail_power",
+      "ch3_light"
+     ],
+     "text": [
+      "这趟给营造会运货场动力和重型底座。把柴油引擎和炮架各 1 个装进车厢。只运设备，无需弹药。"
+     ],
+     "tasks": [
+      {
+       "have": "createdieselgenerators:diesel_engine",
+       "count": 1
+      },
+      {
+       "have": "createbigcannons:cannon_mount",
+       "count": 1
+      }
+     ],
+     "icon": "createdieselgenerators:diesel_engine",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "rail_heavy",
+     "title": "两站联运 · 重件到货",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "rail_machinery"
+     ],
+     "text": [
+      "让列车停靠起点。组车人主手拿纸，副手空着，蹲下右键车站登记。开到另一站停稳，卸货前再做一次。两站都查车厢里的货，不收纸也不收货。",
+      "改用另一列车时，副手拿机械动力扳手，按同样手势注销本人的在途登记。再到起点登记。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:rail/heavy",
+       "name": "两站联运 · 重件到货"
+      }
+     ],
+     "icon": "createbigcannons:cannon_mount",
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 1
+      }
+     ]
+    }
+   ]
   }
  ],
  "facts": [
@@ -50043,7 +50286,20 @@
   "mekanismgenerators:turbine_rotor",
   "ars_nouveau:glyph_light",
   "ars_nouveau:glyph_grow",
-  "ars_nouveau:glyph_slowfall"
+  "ars_nouveau:glyph_slowfall",
+  "create:controls",
+  "create:portable_storage_interface",
+  "create:railway_casing",
+  "create:schedule",
+  "create:track",
+  "create:track_station",
+  "create_new_age:generator_coil",
+  "createbigcannons:cannon_mount",
+  "createdieselgenerators:diesel_engine",
+  "createoreexcavation:drilling_machine",
+  "createoreexcavation:vein_finder",
+  "railways:semaphore",
+  "railways:track_coupler"
  ],
  "drops": [
   {
@@ -51425,6 +51681,36 @@
   },
   {
    "key": "observatory"
+  }
+ ],
+ "rail_freight": [
+  {
+   "key": "supply",
+   "stage": "everlit_lit_ch1",
+   "cargo": [
+    [
+     "create:railway_casing",
+     1
+    ],
+    [
+     "minecraft:stone_bricks",
+     16
+    ]
+   ]
+  },
+  {
+   "key": "heavy",
+   "stage": "everlit_lit_ch3",
+   "cargo": [
+    [
+     "createdieselgenerators:diesel_engine",
+     1
+    ],
+    [
+     "createbigcannons:cannon_mount",
+     1
+    ]
+   ]
   }
  ]
 }

@@ -146,7 +146,16 @@
     "everlit.work.sky": "八盏灯都亮了。总控盘上多了一条回家的路。",
     "everlit.dispatch.stock": "上述报价含本家第 %s 阶备料加奖 %s 枚。本人交货才结算。",
     "everlit.dispatch.paid_stock": "已结本家第 %s 阶备料加奖 %s 枚，计入本单。",
-    "everlit.dispatch.exchanged": "已换得 %s 枚%s。旧币只可单向兑换。"
+    "everlit.dispatch.exchanged": "已换得 %s 枚%s。旧币只可单向兑换。",
+    "everlit.rail.train": "请让自己组装的列车在这座车站停稳。",
+    "everlit.rail.cargo": "请先按联运页把货装进车厢。首趟运机壳和石砖，第二趟在三级塔后运柴油引擎和炮架。",
+    "everlit.rail.locked": "点亮第一盏灯后再来。",
+    "everlit.rail.sent": "已登记。开到另一站，卸货前再验一次。",
+    "everlit.rail.same": "这是发车站，换一站再验。",
+    "everlit.rail.other": "在途登记属于另一列车。副手拿扳手可注销。",
+    "everlit.rail.cancel": "已清除本人的在途登记。已完成的运输不受影响。",
+    "everlit.rail.done": "这两趟已经验收完毕。",
+    "everlit.rail.arrived": "已到货。可以卸车，货物全数保留。"
   },
   "en_us": {
     "advancements.everlit.beacon.lit_l1.title": "The First Light",
@@ -295,6 +304,15 @@
     "everlit.work.sky": "Eight lights shine. The switchboard shows a way home.",
     "everlit.dispatch.stock": "Quote includes tier %s stock pay of %s tokens. Deliver in person to collect.",
     "everlit.dispatch.paid_stock": "Tier %s stock pay of %s tokens included in this delivery.",
-    "everlit.dispatch.exchanged": "Received %s × %s. Legacy exchange is one way."
+    "everlit.dispatch.exchanged": "Received %s × %s. Legacy exchange is one way.",
+    "everlit.rail.train": "Stop a train you assembled at this station.",
+    "everlit.rail.cargo": "Check the rail page. Load casing and bricks first. After beacon III, load the engine and mount.",
+    "everlit.rail.locked": "Light the first beacon before dispatch.",
+    "everlit.rail.sent": "Registered. Inspect at a different station before unloading.",
+    "everlit.rail.same": "This is the origin. Go to a different station.",
+    "everlit.rail.other": "Another train is registered. Carry a wrench in your off hand to cancel.",
+    "everlit.rail.cancel": "Pending waybill cleared. Completed journeys are unchanged.",
+    "everlit.rail.done": "Both deliveries are complete.",
+    "everlit.rail.arrived": "Delivery verified. Unload when ready. All cargo is yours."
   }
 }
