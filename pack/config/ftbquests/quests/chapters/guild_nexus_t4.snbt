@@ -319,7 +319,6 @@
 				"{everlit.quest.nexus4_done.text0}"
 				""
 				"{everlit.quest.nexus4_done.text2}"
-				"{everlit.quest.nexus4_done.text3}"
 			]
 			icon: "ae2:molecular_assembler"
 			id: "62EBC110874AC846"
@@ -451,10 +450,7 @@
 		}
 		{
 			dependencies: ["231AB96CE8225B87"]
-			description: [
-				"{everlit.quest.nexus4_enrichment.text0}"
-				"{everlit.quest.nexus4_enrichment.text1}"
-			]
+			description: ["{everlit.quest.nexus4_enrichment.text0}"]
 			id: "2FC539E8DCF4209E"
 			optional: true
 			rewards: [

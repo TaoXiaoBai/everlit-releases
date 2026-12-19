@@ -40,7 +40,7 @@ def _grid(recipe):
 
 def write_recipe_tests(out_dir: Path):
     """按 recipes.json 生成自测要用的清单：每条工作台配方实际合成一次；每条配方都要在游戏里；被替换的旧配方都不在了。"""
-    recipes = everlit_gen.tiered_recipes(ROOT / "design" / "sheets")
+    recipes = everlit_gen.read_json(ROOT / "design" / "sheets" / "recipes.json", [])
     crafts, present, absent = [], [], []
     for r in recipes:
         if r["type"] in ("shaped", "shapeless"):
@@ -295,6 +295,13 @@ def configure_client_fixture(out_dir: Path):
     if not screens.is_file() or not options.is_file() or options.is_symlink():
         return
     if options.read_bytes() != b"lang:zh_cn\n":
+        return
+    # tools/ci/client_profile.txt 写着 player 时，这一轮按玩家拿到手的样子跑：
+    # 不缩视距，不替整合包补任何设置，用来量默认设置下要多少内存（issue #194）。
+    # 没有这个文件，或者写的是别的，就照下面的办法只测功能。
+    profile = ROOT / "tools/ci/client_profile.txt"
+    if profile.is_file() and profile.read_text(encoding="ascii", errors="replace").strip() == "player":
+        print("ci_inputs: 按玩家默认设置跑，不改视距，不补 ModernFix 设置")
         return
     # The 4608 MiB integrated test also loads all railway models, recipes and quests.
     # Keep the tested area local. Leave the heap, watchdog, game files and assertions intact.
