@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 启动测试：装 Forge 服务端，按 pack/ 装服务端模组，然后用同一个世界启动两次。
+# 启动测试：装 Forge 服务端，从专服包安装模组，然后用同一个世界启动两次。
 #   第一次：启动到 "Done"，导出注册表，跑脚本自测，留下一座点亮的灯塔后关服。
 #   第二次：确认重启后那座灯塔的登记和方块都还在。
 # 结果写到 build/boot/。退出码 0 表示全部通过：两次都启动成功、KubeJS 没有报错、
@@ -11,7 +11,6 @@ SERVER="$ROOT/build/server"
 OUT="$ROOT/build/boot"
 HEAP="${HEAP:-4G}"
 LIMIT="${BOOT_LIMIT_SECONDS:-1200}"
-PORT=8642
 
 MC="$(python3 -c "import tomllib;print(tomllib.load(open('$ROOT/pack/pack.toml','rb'))['versions']['minecraft'])")"
 FORGE="$(python3 -c "import tomllib;print(tomllib.load(open('$ROOT/pack/pack.toml','rb'))['versions']['forge'])")"
@@ -46,6 +45,9 @@ finish() {
     echo "| 第二次启动（重启后） | $STATUS_SECOND |"
     echo "| Minecraft / Forge | $MC / $FORGE |"
     echo "| 服务端模组文件数 | $jars |"
+    if [ -n "${bundle:-}" ] && [ -s "$bundle" ]; then
+      echo "| 实测服务端包 | $(basename "$bundle") | $(sha256sum "$bundle" | cut -d' ' -f1) |"
+    fi
     echo "| 启动到 Done 的秒数 | $BOOT_SECONDS |"
     echo "| 第二次启动到 Done 的秒数 | $BOOT_SECONDS_SECOND |"
     echo "| 堆内存上限 | $HEAP |"
@@ -80,7 +82,6 @@ finish() {
     { echo; python3 "$ROOT/tools/ci/reach.py" "$OUT"; } >> "$OUT/summary.md" 2>&1 || verify_rc=1
   fi
   cat "$OUT/summary.md"
-  [ -n "${HTTP_PID:-}" ] && kill "$HTTP_PID" 2>/dev/null
   [ -n "${HOLD_PID:-}" ] && kill "$HOLD_PID" 2>/dev/null
   if [ "$STATUS" = "done" ] && [ "$STATUS_SECOND" = "done" ] && [ "$kjs_errors" = "0" ] && [ "$dumped" = "是" ] \
     && [ "$WAIT_FAILED" = "0" ] && [ "$verify_rc" = "0" ] && [ "$audit_rc" = "0" ]; then exit 0; fi
@@ -153,36 +154,23 @@ run_server() {
   fi
 }
 
-echo "== 1/5 安装 Forge $MC-$FORGE 服务端"
-cd "$SERVER"
+echo "== 1/5 导出专服包并核对摘要"
+if ! bundle="$(python3 "$ROOT/tools/ci/server_export.py" "$OUT")" ||
+    ! (cd "$OUT" && sha256sum -c "$(basename "$bundle").sha256") ||
+    ! unzip -q "$bundle" -d "$SERVER"; then
+  STATUS="server-export-failed"; finish
+fi
+cd "$SERVER" || exit 1
+echo "== 2/5 从包内清单安装 Forge $MC-$FORGE 和专服模组"
+# 沿用原有 CI 的 Forge 下载步骤，安装前由包内脚本核对固定摘要。
 if ! curl -fsSL -o forge-installer.jar "https://maven.minecraftforge.net/net/minecraftforge/forge/${MC}-${FORGE}/forge-${MC}-${FORGE}-installer.jar"; then
   STATUS="forge-download-failed"; finish
 fi
-if ! java -jar forge-installer.jar --installServer > "$OUT/forge-install.log" 2>&1; then
-  STATUS="forge-install-failed"; tail -30 "$OUT/forge-install.log"; finish
+if ! python3 everlit_server.py install > "$OUT/packwiz-install.log" 2>&1; then
+  STATUS="server-install-failed"; tail -30 "$OUT/packwiz-install.log"; finish
 fi
-
-echo "== 2/5 按 pack/ 安装服务端模组"
-(cd "$ROOT/pack" && exec python3 -m http.server "$PORT" --bind 127.0.0.1 > "$OUT/http.log" 2>&1) &
-HTTP_PID=$!
-sleep 2
-# 引导程序默认会不带凭据访问 GitHub API 查更新，在公共运行器上经常被限流。
-# 所以两个文件都直接下载，并用 --bootstrap-no-update 关掉它的自动更新。
-fetch_release_asset() {
-  # 参数：仓库 文件名
-  curl -fsSL --retry 3 -o "$2" "https://github.com/$1/releases/latest/download/$2" && return 0
-  if command -v gh >/dev/null 2>&1 && [ -n "${GH_TOKEN:-}" ]; then
-    gh release download -R "$1" --pattern "$2" --clobber && return 0
-  fi
-  return 1
-}
-if ! fetch_release_asset packwiz/packwiz-installer-bootstrap packwiz-installer-bootstrap.jar \
-  || ! fetch_release_asset packwiz/packwiz-installer packwiz-installer.jar; then
-  STATUS="packwiz-installer-download-failed"; finish
-fi
-if ! java -jar packwiz-installer-bootstrap.jar --bootstrap-no-update --bootstrap-main-jar packwiz-installer.jar \
-  -g -s server "http://127.0.0.1:${PORT}/pack.toml" > "$OUT/packwiz-install.log" 2>&1; then
-  STATUS="mod-install-failed"; finish
+if ! python3 "$ROOT/tools/ci/spawn_safety.py" "$SERVER"; then
+  STATUS="structure-set-mismatch"; finish
 fi
 # 诊断原始模板与已知拼图池。坐标不同不等于放置失败，不影响导出和发布。
 if ! timeout 120s python3 "$ROOT/tools/ci/structure_inventory.py" "$SERVER/mods" \

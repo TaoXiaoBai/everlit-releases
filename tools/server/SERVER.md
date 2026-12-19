@@ -1,0 +1,25 @@
+# 长明专服开服说明
+
+使用和客户端**完全相同版本**的 `Everlit-版本-server.zip`。这是专服安装包，需联网安装。不要将它交给客户端启动器。它不包含游戏、模组 JAR、账号、EULA 同意记录或世界存档。
+
+## 首次安装
+
+1. 在服务器安装 64 位 Java 17、Python 3.11 或更高版本，确认 `java -version` 和 `python3 --version`。Windows 可把下面的 `python3` 换为 `py -3.11`。给专服一个独立的空目录和普通用户权限。
+2. 核对同次下载的 SHA-256。Linux 在下载目录执行 `sha256sum -c Everlit-版本-server.zip.sha256`，Windows 用 `Get-FileHash -Algorithm SHA256 .\Everlit-版本-server.zip` 对照文件中的摘要。解压到空目录，在包含本文件的目录执行 `python3 everlit_server.py install`。
+3. 等待 Forge 和 packwiz 安装器下载并核验，看到专服模组校验通过后再继续。服务器安装只选 server 和 both。脚本在安装时短暂使用本机回环地址提供清单，无需公开此端口。
+4. 阅读 [Minecraft EULA](https://aka.ms/MinecraftEULA)。决定接受后才在本目录手动创建纯文本 `eula.txt`，单独写一行 `eula=true`。请勿把自己的同意记录打进分发包。
+5. 运行 `python3 everlit_server.py start`。第一次生成世界会比较慢。出现 Done 后再开放连接，默认 TCP 25565。在控制台运行 `whitelist on` 和 `whitelist add 玩家名` 邀请玩家。保留正版验证，RCON 默认关闭。结束用 `stop`，等所有维度保存完再退出。
+
+## 调整和预生成
+
+- 默认视距 8、模拟距离 6，见 `server.properties`。启动内存写在 `user_jvm_args.txt`，初始 2 GiB，上限 8 GiB。给系统、堆外和备份留出空间。请勿在只剩 8 GiB 的主机上直接给 Java 全部分配。
+- 用 Forge 自带命令，在专服控制台先运行 `forge generate 0 80 0 64 minecraft:overworld` 试跑。三个坐标应换成实际出生点附近的位置，64 是区块数。游戏内管理员在命令前加斜杠。分批执行，每批结束检查内存、磁盘和每刻耗时。不要同时开多个维度的大范围任务。
+- 每个 FTB 队伍登记一个殖民地，由一位队员建城，其他成员在市政厅获授权。服主管理队伍与殖民地对应表。MineColonies 地主和 FTB 队长是两套权限，换队不自动转移殖民地。此项是服规。
+- 默认不装 Simple Voice Chat。若服主需要近距离语音，先在测试实例给两端安装匹配当前 Minecraft、Forge 的同一版，单独配置 UDP 端口、代理转发和防火墙，再由两名玩家实际试通话。选装后与原清单不同，校验会报告额外模组。
+
+## 备份、升级和排错
+
+- 每次从上述 start 入口启动已有世界前，自动将世界保存到 `backups/everlit-时间.zip` 并检查压缩包。备份失败会停止启动。不要同时启动两个进程。备份不自动删除，请定期离机复制、核对剩余空间。长期不停机请另排维护窗口，先正常停服再备份。另存配置、白名单、权限和日志。
+- 升级用新目录，装好并验完新包，再在停服状态复制原世界与必要的服主配置。不要把旧 mods、kubejs 或整套 config 覆盖到新版本。先用副本确认能进服和正常保存。恢复也请在停机状态，将备份解到新目录，保留原件。
+- `python3 everlit_server.py verify` 会逐个核对服务端模组文件名及摘要。下载失败时检查 Forge Maven、GitHub、Modrinth 和 CurseForge 的网络，核对安装器文件，换干净目录重试。如果主机限制 Forge Maven 下载，可以把从 [Forge 官方页面](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html) 正常取得的 1.20.1-47.4.10 安装器放在本目录，命名为 `forge-installer.jar`。安装入口会检查同一摘要。不要关闭正版验证或跳过摘要核对。
+- 进服报模组表不一致先比对两端版本和额外模组。启动提示 Java 版本错误先查 PATH。卡住或崩溃先看 `logs/latest.log`、`logs/kubejs/server.log` 和 `crash-reports`。提交日志前遮去地址、个人信息与密钥。

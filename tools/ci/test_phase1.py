@@ -17,6 +17,7 @@ import unittest
 from unittest.mock import patch
 
 import cf_export
+import server_export
 import ci_inputs
 import inspect_client
 import inspect_export
@@ -2301,6 +2302,117 @@ class PhaseOne(unittest.TestCase):
             result = report()
             self.assertFalse(result["no_tech"]["1"]["enough"])
             self.assertEqual("i:everlit:kindling_harvest_t1", result["1"]["unreachable"][0][0])
+
+
+class ServerPackageTests(unittest.TestCase):
+    def test_server_archive_is_deterministic_and_contains_no_mod_binary(self):
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp)
+            package = server_export.export(target)
+            raw = package.read_bytes()
+            self.assertEqual(raw, server_export.export(target).read_bytes())
+            self.assertEqual(package.with_suffix(".zip.sha256").read_text().split()[0],
+                             hashlib.sha256(raw).hexdigest())
+            with zipfile.ZipFile(package) as archive:
+                self.assertFalse(any(name.endswith((".jar", ".class", ".zip")) for name in archive.namelist()))
+                self.assertFalse(any(name.startswith(("docs/", "design/", ".github/")) for name in archive.namelist()))
+                self.assertNotIn("eula.txt", archive.namelist())
+                self.assertEqual({n for n in archive.namelist() if not n.startswith("pack/")}, set(server_export.EXTRAS))
+                props = archive.read("server.properties").decode().splitlines()
+                for setting in ("online-mode=true", "enforce-secure-profile=true", "view-distance=8",
+                                "simulation-distance=6", "enable-rcon=false"):
+                    self.assertIn(setting, props)
+                self.assertEqual(archive.read("pack/pack.toml"), (ci_inputs.ROOT / "pack/pack.toml").read_bytes())
+
+    def test_server_only_includes_indexed_modernfix_properties(self):
+        with tempfile.TemporaryDirectory() as temp:
+            pack = Path(temp)
+            content = b"mixin.perf.dynamic_resources=true"
+            for key in ["config/modernfix-mixins.properties", "config/private.properties",
+                        "defaultconfigs/modernfix-mixins.properties"]:
+                file = pack / key
+                file.parent.mkdir(exist_ok=True)
+                file.write_bytes(content)
+                index = f'[[files]]\nfile = "{key}"\nhash = "{hashlib.sha256(content).hexdigest()}"\n'
+                (pack / "index.toml").write_text(index)
+                sha = hashlib.sha256(index.encode()).hexdigest()
+                (pack / "pack.toml").write_text(
+                    f'version="test"\n[index]\nfile="index.toml"\nhash-format="sha256"\nhash="{sha}"\n')
+                if key == "config/modernfix-mixins.properties":
+                    self.assertEqual(server_export.inputs(pack)[1]["pack/" + key], content)
+                    file.write_bytes(b"updated")
+                    with self.assertRaisesRegex(ValueError, "不符合索引"):
+                        server_export.inputs(pack)
+                else:
+                    with self.assertRaisesRegex(ValueError, "不支持的专服文件"):
+                        server_export.inputs(pack)
+
+    def test_server_export_rejects_loose_paths_jars_and_mismatched_index(self):
+        with tempfile.TemporaryDirectory() as temp:
+            pack = Path(temp)
+            jar = pack / "mods/old.jar"
+            jar.parent.mkdir()
+            jar.write_bytes(b"PK")
+            for key in ["mods/old.jar", "kubejs/../secrets.js", "/tmp/escape.toml", "config/stale.json"]:
+                stale = pack / "config/stale.json"
+                stale.parent.mkdir(exist_ok=True)
+                stale.write_text("updated")
+                index = f'[[files]]\nfile = "{key}"\nhash = "{hashlib.sha256(b"PK").hexdigest()}"\n'
+                (pack / "index.toml").write_text(index)
+                sha = hashlib.sha256(index.encode()).hexdigest()
+                (pack / "pack.toml").write_text(
+                    f'version="test"\n[index]\nfile="index.toml"\nhash-format="sha256"\nhash="{sha}"\n')
+                with self.assertRaises(ValueError, msg=key):
+                    server_export.inputs(pack)
+            (pack / "index.toml").write_text("")
+            with self.assertRaises(ValueError):
+                server_export.inputs(pack)
+
+    def test_server_backup_is_offline_and_preserves_world(self):
+        import runpy
+        kit = runpy.run_path(str(ci_inputs.ROOT / "tools/server/everlit_server.py"))
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            world = root / "world"
+            self.assertIsNone(kit["backup"](root, world))
+            (world / "data").mkdir(parents=True)
+            (world / "level.dat").write_bytes(b"level")
+            (world / "data/team.dat").write_bytes(b"team")
+            (world / "session.lock").write_bytes(b"lock")
+            backup = kit["backup"](root, world)
+            with zipfile.ZipFile(backup) as archive:
+                self.assertEqual(set(archive.namelist()), {"world/data/team.dat", "world/level.dat"})
+                self.assertEqual(archive.read("world/data/team.dat"), b"team")
+            self.assertEqual((world / "level.dat").read_bytes(), b"level")
+
+    def test_server_verifies_side_and_hash(self):
+        import runpy
+        verify = runpy.run_path(str(ci_inputs.ROOT / "tools/server/everlit_server.py"))["verify_mods"]
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            specs = root / "pack/mods"
+            specs.mkdir(parents=True)
+            (root / "mods").mkdir()
+            for side in ("both", "server", "client"):
+                digest = hashlib.sha256(side.encode()).hexdigest()
+                (specs / (side + ".pw.toml")).write_text(
+                    f'side="{side}"\nfilename="{side}.jar"\n[download]\nhash-format="sha256"\nhash="{digest}"')
+                if side != "client":
+                    (root / "mods" / (side + ".jar")).write_bytes(side.encode())
+            verify(root)
+            installed = root / "mods.txt"
+            check = inspect_client.client_mod_errors
+            self.assertTrue(check(specs, installed))
+            installed.write_text("both.jar\nclient.jar\n")
+            self.assertEqual(check(specs, installed), [])
+            installed.write_text("both.jar\nserver.jar\n")
+            self.assertEqual(check(specs, installed), ["少装 client.jar", "多装 server.jar"])
+            (root / "mods/both.jar").write_bytes(b"wrong")
+            with self.assertRaises(ValueError):
+                verify(root)
+            (root / "mods/client.jar").write_bytes(b"client")
+            with self.assertRaises(ValueError):
+                verify(root)
 
 
 if __name__ == "__main__":
