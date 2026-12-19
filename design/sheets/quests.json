@@ -10603,11 +10603,11 @@
   {
    "key": "expedition",
    "file": "guild_expedition",
-   "title": "远征会",
+   "title": "远征会 · 一阶",
    "icon": "minecraft:iron_sword",
    "group": "guild",
    "subtitle": [
-    "狩猎与首领 · 狩猎火种"
+    "熏皮、配胚、砧板切分"
    ],
    "quests": [
     {
@@ -10863,8 +10863,8 @@
      "key": "expedition_compass",
      "title": "两个罗盘",
      "pos": [
-      2,
-      -2
+      0,
+      2
      ],
      "deps": [
       "expedition_gear"
@@ -10900,8 +10900,8 @@
      "key": "expedition_wroughtnaut",
      "title": "钢铁守护者",
      "pos": [
-      4.5,
-      -1.25
+      4,
+      2
      ],
      "deps": [
       "expedition_gear"
@@ -10930,8 +10930,8 @@
      "key": "expedition_umvuthi",
      "title": "乌姆武提",
      "pos": [
-      4.5,
-      -2.75
+      4,
+      5
      ],
      "deps": [
       "expedition_gear"
@@ -10960,8 +10960,8 @@
      "key": "expedition_license",
      "title": "一阶猎证",
      "pos": [
-      7.5,
-      -1.75
+      8,
+      3
      ],
      "deps": [
       "expedition_wroughtnaut",
@@ -10991,7 +10991,7 @@
      "title": "远征会：下界",
      "pos": [
       0,
-      4
+      0
      ],
      "deps": [
       "ch2_start"
@@ -11023,7 +11023,7 @@
      "title": "下界的战利品",
      "pos": [
       2,
-      4
+      0
      ],
      "deps": [
       "expedition2_intro"
@@ -11060,8 +11060,8 @@
      "key": "expedition2_rune",
      "title": "火之符文",
      "pos": [
-      4,
-      4
+      8,
+      0
      ],
      "deps": [
       "expedition2_drops"
@@ -11088,8 +11088,8 @@
      "key": "expedition2_kindling",
      "title": "二阶狩猎火种",
      "pos": [
-      6,
-      4
+      12,
+      0
      ],
      "deps": [
       "expedition2_rune",
@@ -11122,8 +11122,8 @@
      "key": "expedition2_done",
      "title": "要塞值得改造",
      "pos": [
-      8,
-      4
+      14,
+      0
      ],
      "deps": [
       "expedition2_kindling"
@@ -11150,8 +11150,8 @@
      "key": "expedition2_wither",
      "title": "凋灵",
      "pos": [
-      2,
-      6
+      5,
+      2
      ],
      "deps": [
       "expedition2_drops"
@@ -11180,8 +11180,8 @@
      "key": "expedition2_elder_guardian",
      "title": "远古守卫者",
      "pos": [
-      4,
-      6
+      5,
+      4
      ],
      "deps": [
       "expedition2_drops"
@@ -11210,7 +11210,7 @@
      "key": "expedition2_frostmaw",
      "title": "霜冻巨兽",
      "pos": [
-      6,
+      5,
       6
      ],
      "deps": [
@@ -11240,8 +11240,8 @@
      "key": "expedition2_monstrosity",
      "title": "下界合金巨兽",
      "pos": [
-      8,
-      6
+      5,
+      8
      ],
      "deps": [
       "expedition2_drops"
@@ -11269,7 +11269,7 @@
      "title": "远征会：两个世界",
      "pos": [
       0,
-      8
+      0
      ],
      "deps": [
       "ch3_start"
@@ -11301,7 +11301,7 @@
      "title": "暮色森林的猎物",
      "pos": [
       2,
-      8
+      0
      ],
      "deps": [
       "expedition3_intro"
@@ -11331,8 +11331,8 @@
      "key": "expedition3_aether",
      "title": "天境的猎物",
      "pos": [
-      4,
-      8
+      6,
+      0
      ],
      "deps": [
       "expedition3_twilight"
@@ -11362,8 +11362,8 @@
      "key": "expedition3_ironwood",
      "title": "铁木锭",
      "pos": [
-      6,
-      8
+      8,
+      0
      ],
      "deps": [
       "expedition3_aether"
@@ -11392,8 +11392,8 @@
      "key": "expedition3_kindling",
      "title": "三阶狩猎火种",
      "pos": [
-      8,
-      8
+      12,
+      0
      ],
      "deps": [
       "expedition3_ironwood",
@@ -11428,8 +11428,8 @@
      "key": "expedition3_done",
      "title": "两边都要设营地",
      "pos": [
-      10,
-      8
+      14,
+      0
      ],
      "deps": [
       "expedition3_kindling"
@@ -11457,7 +11457,7 @@
      "title": "娜迦",
      "pos": [
       2,
-      10
+      3
      ],
      "deps": [
       "expedition3_twilight"
@@ -11487,7 +11487,7 @@
      "title": "巫妖",
      "pos": [
       4,
-      10
+      3
      ],
      "deps": [
       "expedition3_twilight"
@@ -11517,7 +11517,7 @@
      "title": "滑行魔石",
      "pos": [
       6,
-      10
+      3
      ],
      "deps": [
       "expedition3_aether"
@@ -11547,7 +11547,7 @@
      "title": "武神女王",
      "pos": [
       8,
-      10
+      3
      ],
      "deps": [
       "expedition3_aether"
@@ -11577,7 +11577,7 @@
      "title": "远征会：地下的地下",
      "pos": [
       0,
-      12
+      0
      ],
      "deps": [
       "ch4_start"
@@ -11608,8 +11608,8 @@
      "key": "expedition4_undergarden",
      "title": "深园的猎物",
      "pos": [
-      2,
-      12
+      4,
+      0
      ],
      "deps": [
       "expedition4_intro"
@@ -11639,8 +11639,8 @@
      "key": "expedition4_otherside",
      "title": "幽冥的猎物",
      "pos": [
-      4,
-      12
+      7,
+      0
      ],
      "deps": [
       "expedition4_undergarden"
@@ -11670,8 +11670,8 @@
      "key": "expedition4_cloggrum",
      "title": "扼塞锭",
      "pos": [
-      6,
-      12
+      10,
+      0
      ],
      "deps": [
       "expedition4_otherside"
@@ -11696,8 +11696,8 @@
      "key": "expedition4_kindling",
      "title": "四阶狩猎火种",
      "pos": [
-      8,
-      12
+      13,
+      0
      ],
      "deps": [
       "expedition4_cloggrum",
@@ -11732,8 +11732,8 @@
      "key": "expedition4_done",
      "title": "四个世界",
      "pos": [
-      10,
-      12
+      15,
+      0
      ],
      "deps": [
       "expedition4_kindling"
@@ -11760,8 +11760,8 @@
      "key": "expedition4_warden",
      "title": "监守者",
      "pos": [
-      2,
-      14
+      0,
+      3
      ],
      "deps": [
       "expedition4_intro"
@@ -11788,8 +11788,8 @@
      "key": "expedition4_forgotten_guardian",
      "title": "遗忆守卫",
      "pos": [
-      4,
-      14
+      5,
+      3
      ],
      "deps": [
       "expedition4_undergarden"
@@ -11816,8 +11816,8 @@
      "key": "expedition4_stalker",
      "title": "潜行者",
      "pos": [
-      6,
-      14
+      8,
+      3
      ],
      "deps": [
       "expedition4_otherside"
@@ -11844,8 +11844,8 @@
      "key": "expedition4_ignis",
      "title": "焰魔",
      "pos": [
-      8,
-      14
+      2,
+      3
      ],
      "deps": [
       "expedition4_intro"
@@ -11873,7 +11873,7 @@
      "title": "远征会：末地",
      "pos": [
       0,
-      18
+      0
      ],
      "deps": [
       "ch5_start"
@@ -11900,8 +11900,8 @@
      "key": "expedition5_prey",
      "title": "末地的猎物",
      "pos": [
-      2,
-      18
+      6,
+      0
      ],
      "deps": [
       "expedition5_intro"
@@ -11933,8 +11933,8 @@
      "key": "expedition5_kindling",
      "title": "五阶狩猎火种",
      "pos": [
-      4,
-      18
+      10,
+      0
      ],
      "deps": [
       "expedition5_prey",
@@ -11966,8 +11966,8 @@
      "key": "expedition5_ender_guardian",
      "title": "末影守卫",
      "pos": [
-      6,
-      18
+      3,
+      2
      ],
      "deps": [
       "expedition5_intro"
@@ -11993,8 +11993,8 @@
      "key": "expedition5_harbinger",
      "title": "先驱者",
      "pos": [
-      8,
-      18
+      3,
+      4
      ],
      "deps": [
       "expedition5_intro"
@@ -12020,8 +12020,8 @@
      "key": "expedition5_leviathan",
      "title": "利维坦",
      "pos": [
-      10,
-      18
+      3,
+      6
      ],
      "deps": [
       "expedition5_intro"
@@ -12047,8 +12047,8 @@
      "key": "expedition2_license",
      "title": "二阶猎证",
      "pos": [
-      7.5,
-      2.5
+      10,
+      4
      ],
      "deps": [
       "expedition2_wither",
@@ -12079,8 +12079,8 @@
      "key": "expedition3_license",
      "title": "三阶猎证",
      "pos": [
-      9.5,
-      6.5
+      6,
+      7
      ],
      "deps": [
       "expedition3_naga",
@@ -12111,8 +12111,8 @@
      "key": "expedition4_license",
      "title": "四阶猎证",
      "pos": [
-      9.5,
-      10.5
+      6,
+      7
      ],
      "deps": [
       "expedition4_warden",
@@ -12143,8 +12143,8 @@
      "key": "expedition5_license",
      "title": "五阶猎证",
      "pos": [
-      4,
-      16.5
+      8,
+      4
      ],
      "deps": [
       "expedition5_ender_guardian",
@@ -12175,7 +12175,7 @@
      "title": "远征会：星球",
      "pos": [
       0,
-      22
+      0
      ],
      "deps": [
       "expedition5_kindling",
@@ -12202,8 +12202,8 @@
      "key": "expedition6_prey",
      "title": "星球上的收获",
      "pos": [
-      2,
-      22
+      6,
+      0
      ],
      "deps": [
       "expedition6_intro"
@@ -12234,8 +12234,8 @@
      "key": "expedition6_ancient_remnant",
      "title": "远古遗魂",
      "pos": [
-      6,
-      22
+      3,
+      2
      ],
      "deps": [
       "expedition6_intro"
@@ -12261,8 +12261,8 @@
      "key": "expedition6_maledictus",
      "title": "咒翼灵骸",
      "pos": [
-      8,
-      22
+      3,
+      4
      ],
      "deps": [
       "expedition6_intro"
@@ -12288,8 +12288,8 @@
      "key": "expedition6_scylla",
      "title": "斯库拉",
      "pos": [
-      10,
-      22
+      3,
+      6
      ],
      "deps": [
       "expedition6_intro"
@@ -12315,8 +12315,8 @@
      "key": "expedition6_license",
      "title": "六阶猎证",
      "pos": [
-      4,
-      20.5
+      8,
+      4
      ],
      "deps": [
       "expedition6_ancient_remnant",
@@ -12346,8 +12346,8 @@
      "key": "expedition6_kindling",
      "title": "六阶狩猎火种",
      "pos": [
-      4,
-      22
+      10,
+      0
      ],
      "deps": [
       "expedition6_prey",
@@ -12383,7 +12383,7 @@
      "title": "七阶狩猎火种",
      "pos": [
       0,
-      26
+      0
      ],
      "deps": [
       "expedition6_kindling",
@@ -12415,6 +12415,1212 @@
        "count": 1
       }
      ]
+    },
+    {
+     "key": "expedition_paper",
+     "title": "两枚印记之外",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "expedition_intro"
+     ],
+     "optional": true,
+     "text": [
+      "留一张纸等两个首领的印记到齐。合过一阶猎证后把它留在工作台旁供下一批复用。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:paper",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition_mushroom",
+     "title": "棕蘑菇单放",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "expedition_paper"
+     ],
+     "optional": true,
+     "text": [
+      "把棕蘑菇、糖和蛛眼放在同一只箱子里。发酵蛛眼用棕蘑菇，红蘑菇留给厨房。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:brown_mushroom",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition_pair",
+     "title": "每批两根骨头",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "expedition_mushroom"
+     ],
+     "optional": true,
+     "text": [
+      "做四个火种胚要两根完整的骨头。切完火种有骨粉，先别把骨头全磨了。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:bone",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition_board",
+     "title": "砧板前留空位",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "expedition_pair"
+     ],
+     "optional": true,
+     "text": [
+      "四块木板和两根木棍做砧板。在收货箱旁放下，留出捡取火种与骨粉的位置。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:cutting_board",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition_knife",
+     "title": "燧石刀",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "expedition_board"
+     ],
+     "optional": true,
+     "text": [
+      "把燧石放在木棍上方合成刀。逐个放胚，持刀使用砧板，四个胚要切四次。"
+     ],
+     "tasks": [
+      {
+       "have": "farmersdelight:flint_knife",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition_meal",
+     "title": "切下来的骨粉",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "expedition_knife"
+     ],
+     "optional": true,
+     "text": [
+      "切一个一阶胚，收一份火种和一份骨粉。留一份看分流方向，多余的送去农田。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:bone_meal",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition2_rod",
+     "title": "烈焰棒留整根",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "expedition2_intro"
+     ],
+     "optional": true,
+     "text": [
+      "先取一根烈焰棒做两份烈焰粉。若还要做岩浆膏，就再留一根。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:blaze_rod",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition2_cream",
+     "title": "两团岩浆膏",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "expedition2_rod"
+     ],
+     "optional": true,
+     "text": [
+      "缺一团岩浆膏，可以用一份烈焰粉配一个黏液球。两团备齐后复查收尾还剩两份粉。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:magma_cream",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition2_altar",
+     "title": "先摆符文祭坛",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "expedition2_cream"
+     ],
+     "optional": true,
+     "text": [
+      "拿一章工艺核心按 EMI 制作符文祭坛，放在魔力发射器能送到的位置。已有秘法工坊可以借用。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:runic_altar",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition2_wart",
+     "title": "符文用的疣",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "expedition2_altar"
+     ],
+     "optional": true,
+     "text": [
+      "留一份下界疣给火之符文，另备地狱砖、火药、魔力粉和魔力钢锭。留种的那份单放。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:nether_wart",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition2_rock",
+     "title": "完成符文的活石",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "expedition2_wart"
+     ],
+     "optional": true,
+     "text": [
+      "把石头放在白雏菊旁制成活石。等符文祭坛充能完成再投活石，用森林法杖收尾。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:livingrock",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition3_meal",
+     "title": "九份骨粉",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "expedition3_intro"
+     ],
+     "optional": true,
+     "text": [
+      "先用砧板余料，不足时可拆骨头做骨粉。九份单独留给压制工位。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:bone_meal",
+       "count": 9
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition3_block",
+     "title": "骨块做底",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "expedition3_meal"
+     ],
+     "optional": true,
+     "text": [
+      "用九份骨粉填满工作台做骨块。三至七阶的每批封存都要一个。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:bone_block",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition3_basin",
+     "title": "盆边分两个出口",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "expedition3_block"
+     ],
+     "optional": true,
+     "text": [
+      "用安山合金合成工作盆。出料端要能收下封存猎材和骨粉，先各留一格。"
+     ],
+     "tasks": [
+      {
+       "have": "create:basin",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition3_press",
+     "title": "接转速",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "expedition3_basin"
+     ],
+     "optional": true,
+     "text": [
+      "按 EMI 用传动杆等做动力冲压机，正对工作盆上方接动力。试压时先只投一批。"
+     ],
+     "tasks": [
+      {
+       "have": "create:mechanical_press",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition3_swet",
+     "title": "两颗黏液球",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "expedition3_press"
+     ],
+     "optional": true,
+     "text": [
+      "从天境带回两颗同样的黏液球。箭毒花瓣放在收尾箱里，别投进盆。"
+     ],
+     "tasks": [
+      {
+       "have": "aether:swet_ball",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition3_sealed",
+     "title": "第一包封存猎材",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "expedition3_swet"
+     ],
+     "optional": true,
+     "text": [
+      "压两颗天境黏液球和一个骨块。取走封存猎材和骨粉后再补料，卡住先看骨粉有没有去处。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:press_expedition_t3",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition3_feathers",
+     "title": "两根渡鸦羽毛",
+     "pos": [
+      12,
+      -3
+     ],
+     "deps": [
+      "expedition3_sealed"
+     ],
+     "optional": true,
+     "text": [
+      "每批四个火种要两根羽毛。连同火炬浆果和箭毒花瓣送到工作台。"
+     ],
+     "tasks": [
+      {
+       "have": "twilightforest:raven_feather",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition3_slate",
+     "title": "秘法来料",
+     "pos": [
+      12,
+      -5
+     ],
+     "deps": [
+      "expedition3_feathers"
+     ],
+     "optional": true,
+     "text": [
+      "从血之祭坛接收一块空白石板。用石头灌成后及时取出，别让它继续升级。"
+     ],
+     "tasks": [
+      {
+       "have": "bloodmagic:blankslate",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition3_logic",
+     "title": "枢机来料",
+     "pos": [
+      10,
+      -5
+     ],
+     "deps": [
+      "expedition3_slate"
+     ],
+     "optional": true,
+     "text": [
+      "压印器做出的逻辑处理器放到工作台边。印刷硅板还要压印，别按成品入库。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:logic_processor",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition4_shards",
+     "title": "两片碎片",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "expedition4_intro"
+     ],
+     "optional": true,
+     "text": [
+      "从深园带两片碎片给冲压机。粗野兽牙送工作台，两个工位分开装箱。"
+     ],
+     "tasks": [
+      {
+       "have": "undergarden:utheric_shard",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition4_sealed",
+     "title": "深园猎材",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "expedition4_shards"
+     ],
+     "optional": true,
+     "text": [
+      "工作盆里压两片碎片和一个骨块，收四阶猎材和骨粉。换料前把上批黏液球清走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:press_expedition_t4",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition4_bones",
+     "title": "两根幽匿骨",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "expedition4_sealed"
+     ],
+     "optional": true,
+     "text": [
+      "一批用两根幽匿骨头。与灵魂粉尘一起装箱，普通骨头另存。"
+     ],
+     "tasks": [
+      {
+       "have": "deeperdarker:sculk_bone",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition4_elven",
+     "title": "精灵门的回货",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "expedition4_bones"
+     ],
+     "optional": true,
+     "text": [
+      "向精灵门投入魔力钢锭换源质钢锭。每包猎材旁放一锭。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:elementium_ingot",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition4_alloy",
+     "title": "红色合金",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "expedition4_elven"
+     ],
+     "optional": true,
+     "text": [
+      "接收冶金灌注机处理铁锭所得的灌注合金。每批只取一个，强化前分出来。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:alloy_infused",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition5_pearls",
+     "title": "别把珍珠扔掉",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "expedition5_intro"
+     ],
+     "optional": true,
+     "text": [
+      "给冲压机留两颗末影珍珠。随身传送的珍珠另算。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:ender_pearl",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition5_sealed",
+     "title": "末地猎材",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "expedition5_pearls"
+     ],
+     "optional": true,
+     "text": [
+      "两颗末影珍珠配一个骨块进工作盆。冲压后把猎材送工作台，骨粉送回备料箱。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:press_expedition_t5",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition5_fruit",
+     "title": "留下两颗紫颂果",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "expedition5_sealed"
+     ],
+     "optional": true,
+     "text": [
+      "原果先送炉子。食物栏和燃料栏都不要占用这两颗。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:chorus_fruit",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition5_popped",
+     "title": "两颗爆裂紫颂果",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "expedition5_fruit"
+     ],
+     "optional": true,
+     "text": [
+      "用熔炉把紫颂果烧成爆裂紫颂果。和潜影壳、幻翼膜一起送到工作台。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:popped_chorus_fruit",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition5_steel",
+     "title": "凝聚板来料",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "expedition5_popped"
+     ],
+     "optional": true,
+     "text": [
+      "从泰拉凝聚板接一锭泰拉钢。核对是整锭再与猎材合批。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:terrasteel_ingot",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition5_alloy",
+     "title": "强化一次",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "expedition5_steel"
+     ],
+     "optional": true,
+     "text": [
+      "从冶金灌注机取强化合金。留意这里要灌注合金的下一档，每批十六个火种用一个。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:alloy_reinforced",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition6_metal",
+     "title": "足够两锭再回航",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "expedition6_intro"
+     ],
+     "optional": true,
+     "text": [
+      "带回两锭耐热金属交给冲压机。寒冰碎片另存，最后合成时用。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:calorite_ingot",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition6_sealed",
+     "title": "星际猎材",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "expedition6_metal"
+     ],
+     "optional": true,
+     "text": [
+      "压两锭耐热金属和一个骨块，分开收下六阶封存猎材和骨粉。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:press_expedition_t6",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition6_cheese",
+     "title": "丰饶会的奶酪",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "expedition6_sealed"
+     ],
+     "optional": true,
+     "text": [
+      "给每批六阶火种配一块月球奶酪。按物品图标检查命名空间，别混入其他厨房的奶酪。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:cheese",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition6_spirit",
+     "title": "一份盖亚之魂",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "expedition6_cheese"
+     ],
+     "optional": true,
+     "text": [
+      "在盖亚仪式的收获里留一份盖亚之魂，先别把它用去做魂锭。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:life_essence",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition6_circuit",
+     "title": "终极控制电路",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "expedition6_spirit"
+     ],
+     "optional": true,
+     "text": [
+      "给工作台送一块用原子合金升级的终极控制电路。六阶火种留两个给下一阶冲压。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:ultimate_control_circuit",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition7_reserve",
+     "title": "从六阶分两个",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "expedition6_kindling",
+      "final_start"
+     ],
+     "optional": true,
+     "text": [
+      "先从六阶狩猎火种分出两个投入工作盆。不要整批送去交差。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t6",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition7_sealed",
+     "title": "最后一次封存",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "expedition7_reserve"
+     ],
+     "optional": true,
+     "text": [
+      "两个六阶狩猎火种和一个骨块压成七阶封存猎材，照旧取走骨粉。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:press_expedition_t7",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition7_rune",
+     "title": "六阶符文火种",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "expedition7_sealed"
+     ],
+     "optional": true,
+     "text": [
+      "向秘法会要一个六阶符文火种。核对祭坛已经灌好，未灌注的胚不能代替。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t6",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition7_kiln",
+     "title": "六阶窑炉火种",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "expedition7_rune"
+     ],
+     "optional": true,
+     "text": [
+      "向营造会要一个六阶窑炉火种。它和符文火种留给工作台，不进冲压机。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t6",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition7_star",
+     "title": "把星留给终局",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "expedition7_kiln"
+     ],
+     "optional": true,
+     "text": [
+      "从凋灵战利品留一颗下界之星给这批火种。打算另做信标就再备一颗。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:nether_star",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition7_fur",
+     "title": "霜原的回程货",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "expedition7_star"
+     ],
+     "optional": true,
+     "text": [
+      "返程带一张霜原毛皮。最后合成还要六阶猎证，先去旧工位取回。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:glacian_fur",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "expedition7_license",
+     "title": "沿用六阶猎证",
+     "pos": [
+      12,
+      -3
+     ],
+     "deps": [
+      "expedition7_fur"
+     ],
+     "optional": true,
+     "text": [
+      "最后一批十六个火种仍用六阶猎证。合成后检查返还格，把猎证回收到下一批。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:hunt_license_ch6",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "tier_pages": [
+    {
+     "title": "远征会 · 二阶",
+     "subtitle": [
+      "烈焰粉与火之符文"
+     ],
+     "icon": "everlit:kindling_expedition_t2"
+    },
+    {
+     "title": "远征会 · 三阶",
+     "subtitle": [
+      "暮色与天境的第一批封存猎材"
+     ],
+     "icon": "everlit:kindling_expedition_t3"
+    },
+    {
+     "title": "远征会 · 四阶",
+     "subtitle": [
+      "幽匿骨与深园的供料箱"
+     ],
+     "icon": "everlit:kindling_expedition_t4"
+    },
+    {
+     "title": "远征会 · 五阶",
+     "subtitle": [
+      "分开压末影珍珠与烧紫颂果"
+     ],
+     "icon": "everlit:kindling_expedition_t5"
+    },
+    {
+     "title": "远征会 · 六阶",
+     "subtitle": [
+      "耐热金属、冰与盖亚之魂"
+     ],
+     "icon": "everlit:kindling_expedition_t6"
+    },
+    {
+     "title": "远征会 · 七阶",
+     "subtitle": [
+      "六阶分料与最后一张猎证"
+     ],
+     "icon": "everlit:kindling_expedition_t7"
     }
    ]
   },
@@ -51897,7 +53103,8 @@
     "minecraft:stone"
    ],
    "quests": [
-    "arcane_livingrock"
+    "arcane_livingrock",
+    "expedition2_rock"
    ]
   },
   {
@@ -52184,7 +53391,8 @@
    ],
    "quests": [
     "arcane2_altar",
-    "ch2_anchors"
+    "ch2_anchors",
+    "expedition2_altar"
    ]
   },
   {
@@ -52196,7 +53404,8 @@
    ],
    "quests": [
     "arcane2_rune",
-    "arcane2_runes"
+    "arcane2_runes",
+    "expedition2_wart"
    ]
   },
   {
@@ -52290,7 +53499,8 @@
     "minecraft:blaze_rod"
    ],
    "quests": [
-    "expedition2_drops"
+    "expedition2_drops",
+    "expedition2_rod"
    ]
   },
   {
@@ -52488,7 +53698,8 @@
    ],
    "quests": [
     "nexus3_processor",
-    "arcane3_logic"
+    "arcane3_logic",
+    "expedition3_logic"
    ]
   },
   {
@@ -52605,7 +53816,8 @@
     "forge:stone"
    ],
    "quests": [
-    "arcane3_slate"
+    "arcane3_slate",
+    "expedition3_slate"
    ]
   },
   {
@@ -52892,7 +54104,8 @@
     "forge:ingots/iron"
    ],
    "quests": [
-    "nexus4_alloy"
+    "nexus4_alloy",
+    "expedition4_alloy"
    ]
   },
   {
@@ -52972,7 +54185,8 @@
     "botania:manasteel_ingots"
    ],
    "quests": [
-    "arcane4_elementium"
+    "arcane4_elementium",
+    "expedition4_elven"
    ]
   },
   {
@@ -53009,7 +54223,8 @@
    ],
    "quests": [
     "arcane4_terra",
-    "arcane4_first"
+    "arcane4_first",
+    "expedition5_steel"
    ]
   },
   {
@@ -53131,7 +54346,8 @@
    ],
    "quests": [
     "nexus5_alloy",
-    "arcane5_alloy"
+    "arcane5_alloy",
+    "expedition5_alloy"
    ],
    "ch5": true
   },
@@ -53171,7 +54387,8 @@
    ],
    "quests": [
     "ch5_end",
-    "expedition5_prey"
+    "expedition5_prey",
+    "expedition5_popped"
    ],
    "ch5": true
   },
@@ -53219,7 +54436,8 @@
    ],
    "quests": [
     "challenge_ultimate",
-    "arcane6_control"
+    "arcane6_control",
+    "expedition6_circuit"
    ]
   },
   {
@@ -55335,7 +56553,8 @@
     "aether:swet_ball"
    ],
    "quests": [
-    "expedition3_kindling"
+    "expedition3_kindling",
+    "expedition3_sealed"
    ]
   },
   {
@@ -55346,7 +56565,8 @@
     "undergarden:utheric_shard"
    ],
    "quests": [
-    "expedition4_kindling"
+    "expedition4_kindling",
+    "expedition4_sealed"
    ]
   },
   {
@@ -55357,7 +56577,8 @@
     "minecraft:ender_pearl"
    ],
    "quests": [
-    "expedition5_kindling"
+    "expedition5_kindling",
+    "expedition5_sealed"
    ]
   },
   {
@@ -55368,7 +56589,8 @@
     "ad_astra:calorite_ingot"
    ],
    "quests": [
-    "expedition6_kindling"
+    "expedition6_kindling",
+    "expedition6_sealed"
    ]
   },
   {
@@ -55379,7 +56601,8 @@
     "everlit:kindling_expedition_t6"
    ],
    "quests": [
-    "expedition7_kindling"
+    "expedition7_kindling",
+    "expedition7_sealed"
    ]
   },
   {
@@ -55785,7 +57008,8 @@
    "type": "minecraft:crafting_shaped",
    "output": "create:mechanical_press",
    "quests": [
-    "artisan_press"
+    "artisan_press",
+    "expedition3_press"
    ],
    "input_any": [
     "create:shaft"
@@ -55796,7 +57020,8 @@
    "type": "minecraft:crafting_shaped",
    "output": "create:basin",
    "quests": [
-    "artisan_basin"
+    "artisan_basin",
+    "expedition3_basin"
    ],
    "input_any": [
     "create:andesite_alloy"
@@ -56830,7 +58055,8 @@
    "type": "bloodmagic:altar",
    "output": "everlit:kindling_arcane_t6",
    "quests": [
-    "arcane6_kindling"
+    "arcane6_kindling",
+    "expedition7_rune"
    ],
    "input_any": [
     "everlit:kindling_blank_arcane_t6"
@@ -56845,6 +58071,250 @@
    ],
    "input_any": [
     "everlit:kindling_blank_arcane_t7"
+   ]
+  },
+  {
+   "claim": "四块木板和两根木棍做砧板。在收货箱旁放下，留出捡取火种与骨粉的位置。",
+   "type": "minecraft:crafting_shaped",
+   "output": "farmersdelight:cutting_board",
+   "quests": [
+    "expedition_board"
+   ],
+   "input_any": [
+    "minecraft:stick"
+   ]
+  },
+  {
+   "claim": "把燧石放在木棍上方合成刀。逐个放胚，持刀使用砧板，四个胚要切四次。",
+   "type": "minecraft:crafting_shaped",
+   "output": "farmersdelight:flint_knife",
+   "quests": [
+    "expedition_knife"
+   ],
+   "input_any": [
+    "minecraft:flint"
+   ]
+  },
+  {
+   "claim": "切一个一阶胚，收一份火种和一份骨粉。留一份看分流方向，多余的送去农田。",
+   "type": "farmersdelight:cutting",
+   "output": "minecraft:bone_meal",
+   "quests": [
+    "expedition_meal"
+   ],
+   "input_any": [
+    "everlit:kindling_blank_expedition_t1"
+   ]
+  },
+  {
+   "claim": "缺一团岩浆膏，可以用一份烈焰粉配一个黏液球。两团备齐后复查收尾还剩两份粉。",
+   "type": "minecraft:crafting_shapeless",
+   "output": "minecraft:magma_cream",
+   "quests": [
+    "expedition2_cream"
+   ],
+   "input_any": [
+    "minecraft:slime_ball"
+   ]
+  },
+  {
+   "claim": "先用砧板余料，不足时可拆骨头做骨粉。九份单独留给压制工位。",
+   "type": "minecraft:crafting_shapeless",
+   "output": "minecraft:bone_meal",
+   "quests": [
+    "expedition3_meal"
+   ],
+   "input_any": [
+    "minecraft:bone"
+   ]
+  },
+  {
+   "claim": "用九份骨粉填满工作台做骨块。三至七阶的每批封存都要一个。",
+   "type": "minecraft:crafting_shaped",
+   "output": "minecraft:bone_block",
+   "quests": [
+    "expedition3_block"
+   ],
+   "input_any": [
+    "minecraft:bone_meal"
+   ]
+  },
+  {
+   "claim": "用熏炉处理腐肉",
+   "type": "minecraft:smoking",
+   "output": "minecraft:leather",
+   "quests": [
+    "expedition_smoke"
+   ],
+   "input_any": [
+    "minecraft:rotten_flesh"
+   ]
+  },
+  {
+   "claim": "发酵蛛眼用棕蘑菇",
+   "type": "minecraft:crafting_shapeless",
+   "output": "minecraft:fermented_spider_eye",
+   "quests": [
+    "expedition_eye"
+   ],
+   "input_any": [
+    "minecraft:brown_mushroom"
+   ]
+  },
+  {
+   "claim": "四个一阶火种胚",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kindling_blank_expedition_t1",
+   "quests": [
+    "expedition_blank"
+   ],
+   "input_any": [
+    "everlit:hunt_license_ch1"
+   ]
+  },
+  {
+   "claim": "切分一阶火种",
+   "type": "farmersdelight:cutting",
+   "output": "everlit:kindling_expedition_t1",
+   "quests": [
+    "expedition_kindling"
+   ],
+   "input_any": [
+    "everlit:kindling_blank_expedition_t1"
+   ]
+  },
+  {
+   "claim": "印记与纸合成 1",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:hunt_license_ch1",
+   "quests": [
+    "expedition_license"
+   ],
+   "input_any": [
+    "everlit:mark_wroughtnaut"
+   ]
+  },
+  {
+   "claim": "猎证与猎材合成 2",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kindling_expedition_t2",
+   "quests": [
+    "expedition2_kindling"
+   ],
+   "input_any": [
+    "everlit:hunt_license_ch2"
+   ]
+  },
+  {
+   "claim": "印记与纸合成 2",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:hunt_license_ch2",
+   "quests": [
+    "expedition2_license"
+   ],
+   "input_any": [
+    "everlit:mark_wither"
+   ]
+  },
+  {
+   "claim": "猎证与猎材合成 3",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kindling_expedition_t3",
+   "quests": [
+    "expedition3_kindling"
+   ],
+   "input_any": [
+    "everlit:hunt_license_ch3"
+   ]
+  },
+  {
+   "claim": "印记与纸合成 3",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:hunt_license_ch3",
+   "quests": [
+    "expedition3_license"
+   ],
+   "input_any": [
+    "everlit:mark_naga"
+   ]
+  },
+  {
+   "claim": "猎证与猎材合成 4",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kindling_expedition_t4",
+   "quests": [
+    "expedition4_kindling"
+   ],
+   "input_any": [
+    "everlit:hunt_license_ch4"
+   ]
+  },
+  {
+   "claim": "印记与纸合成 4",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:hunt_license_ch4",
+   "quests": [
+    "expedition4_license"
+   ],
+   "input_any": [
+    "everlit:mark_warden"
+   ]
+  },
+  {
+   "claim": "猎证与猎材合成 5",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kindling_expedition_t5",
+   "quests": [
+    "expedition5_kindling"
+   ],
+   "input_any": [
+    "everlit:hunt_license_ch5"
+   ]
+  },
+  {
+   "claim": "印记与纸合成 5",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:hunt_license_ch5",
+   "quests": [
+    "expedition5_license"
+   ],
+   "input_any": [
+    "everlit:mark_ender_guardian"
+   ]
+  },
+  {
+   "claim": "猎证与猎材合成 6",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kindling_expedition_t6",
+   "quests": [
+    "expedition6_kindling",
+    "expedition7_reserve"
+   ],
+   "input_any": [
+    "everlit:hunt_license_ch6"
+   ]
+  },
+  {
+   "claim": "印记与纸合成 6",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:hunt_license_ch6",
+   "quests": [
+    "expedition6_license",
+    "expedition7_license"
+   ],
+   "input_any": [
+    "everlit:mark_ancient_remnant"
+   ]
+  },
+  {
+   "claim": "猎证与猎材合成 7",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kindling_expedition_t7",
+   "quests": [
+    "expedition7_kindling"
+   ],
+   "input_any": [
+    "everlit:hunt_license_ch6"
    ]
   }
  ],

@@ -1,0 +1,376 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_expedition_t5"
+	group: "4541C4503DB78235"
+	icon: "everlit:kindling_expedition_t5"
+	id: "0880DDB3A61B977A"
+	order_index: 25
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: [
+				"{everlit.quest.expedition5_intro.text0}"
+				"{everlit.quest.expedition5_intro.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:shulker_shell"
+			id: "46B1A5CFCE1CB1FC"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "54066ADD7E6109EA"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "74C7750D835F3673"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.expedition5_intro.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["46B1A5CFCE1CB1FC"]
+			description: [
+				"{everlit.quest.expedition5_prey.text0}"
+				"{everlit.quest.expedition5_prey.text1}"
+				"{everlit.quest.expedition5_prey.text2}"
+				"{everlit.quest.expedition5_prey.text3}"
+			]
+			id: "071E82104489CA57"
+			rewards: [
+				{
+					id: "207D0DDD2FDB5F43"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "606AFCFF06A238BC"
+					item: "minecraft:shulker_shell"
+					type: "item"
+				}
+				{
+					id: "17F1402A0C8BEDEA"
+					item: "minecraft:phantom_membrane"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_prey.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"071E82104489CA57"
+				"774A2631A209EBC3"
+			]
+			description: [
+				"{everlit.quest.expedition5_kindling.text0}"
+				""
+				"{everlit.quest.expedition5_kindling.text2}"
+			]
+			id: "025DE078D1D0CD14"
+			rewards: [
+				{
+					count: 10
+					id: "4371427C528D9C14"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "0FCBC5814B6DBECB"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "3E08AAC223A43FC9"
+					item: "everlit:kindling_expedition_t5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_kindling.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["46B1A5CFCE1CB1FC"]
+			description: [
+				"{everlit.quest.expedition5_ender_guardian.text0}"
+				"{everlit.quest.expedition5_ender_guardian.text1}"
+			]
+			id: "4A1DE4A265D7A680"
+			rewards: [
+				{
+					id: "6B00E8DD7BAD0402"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "14BF20CDB86AE633"
+					item: "everlit:mark_ender_guardian"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_ender_guardian.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["46B1A5CFCE1CB1FC"]
+			description: [
+				"{everlit.quest.expedition5_harbinger.text0}"
+				"{everlit.quest.expedition5_harbinger.text1}"
+			]
+			id: "707F67E66FED53E0"
+			rewards: [
+				{
+					id: "7D6ABF06096EC2D6"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "01597894C8FC4F18"
+					item: "everlit:mark_harbinger"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_harbinger.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["46B1A5CFCE1CB1FC"]
+			description: [
+				"{everlit.quest.expedition5_leviathan.text0}"
+				"{everlit.quest.expedition5_leviathan.text1}"
+			]
+			id: "44B49B107E65DF63"
+			rewards: [
+				{
+					id: "3D394626FA432D11"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "3937B1585D2C15E5"
+					item: "everlit:mark_leviathan"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_leviathan.title}"
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"4A1DE4A265D7A680"
+				"707F67E66FED53E0"
+				"44B49B107E65DF63"
+			]
+			description: [
+				"{everlit.quest.expedition5_license.text0}"
+				""
+				"{everlit.quest.expedition5_license.text2}"
+			]
+			icon: "everlit:hunt_license_ch5"
+			id: "774A2631A209EBC3"
+			rewards: [
+				{
+					id: "2000BC79E775BC2E"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "740947205D92335E"
+					item: "everlit:hunt_license_ch5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_license.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["46B1A5CFCE1CB1FC"]
+			description: ["{everlit.quest.expedition5_pearls.text0}"]
+			id: "0D591AA42A21414E"
+			optional: true
+			rewards: [
+				{
+					id: "182C7072F01C895F"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "2B9ED0A98DE30C65"
+					item: "minecraft:ender_pearl"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_pearls.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["0D591AA42A21414E"]
+			description: ["{everlit.quest.expedition5_sealed.text0}"]
+			id: "5C487491CA814188"
+			optional: true
+			rewards: [
+				{
+					id: "7A917C32A642BB71"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "739AFA25678F8A2F"
+					item: "everlit:press_expedition_t5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_sealed.title}"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["5C487491CA814188"]
+			description: ["{everlit.quest.expedition5_fruit.text0}"]
+			id: "7D306024BE7C53B3"
+			optional: true
+			rewards: [
+				{
+					id: "6CCDBD0AE782A726"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "209A68C57F27B6E8"
+					item: "minecraft:chorus_fruit"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_fruit.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7D306024BE7C53B3"]
+			description: ["{everlit.quest.expedition5_popped.text0}"]
+			id: "65AE61FE3D7FEC4F"
+			optional: true
+			rewards: [
+				{
+					id: "39C9A2CEF24E83AC"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "70D5D9BECE87CC6E"
+					item: "minecraft:popped_chorus_fruit"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_popped.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["65AE61FE3D7FEC4F"]
+			description: ["{everlit.quest.expedition5_steel.text0}"]
+			id: "3AFDCFD01D5C9CCF"
+			optional: true
+			rewards: [
+				{
+					id: "0359D0D7D70869C0"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "32466D4871FB2E51"
+					item: "botania:terrasteel_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_steel.title}"
+			x: 8.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["3AFDCFD01D5C9CCF"]
+			description: ["{everlit.quest.expedition5_alloy.text0}"]
+			id: "11D4925A5740C51F"
+			optional: true
+			rewards: [
+				{
+					id: "2C3F9123F826D8A2"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2737D1DA083B517D"
+					item: "mekanism:alloy_reinforced"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_alloy.title}"
+			x: 10.0d
+			y: -3.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.expedition_t5.sub0}"]
+	title: "{everlit.chapter.expedition_t5.title}"
+}

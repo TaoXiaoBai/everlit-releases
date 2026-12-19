@@ -1,0 +1,356 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_expedition_t6"
+	group: "4541C4503DB78235"
+	icon: "everlit:kindling_expedition_t6"
+	id: "7E03976F5D632F0B"
+	order_index: 26
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"025DE078D1D0CD14"
+				"56E8A87199AC149A"
+			]
+			description: [
+				"{everlit.quest.expedition6_intro.text0}"
+				"{everlit.quest.expedition6_intro.text1}"
+			]
+			icon: "ad_astra:calorite_ingot"
+			id: "5C71BC7171F32C25"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "0C0AA9E6BD08899A"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "15D35E138E6A6B72"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.expedition6_intro.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5C71BC7171F32C25"]
+			description: [
+				"{everlit.quest.expedition6_prey.text0}"
+				"{everlit.quest.expedition6_prey.text1}"
+				"{everlit.quest.expedition6_prey.text2}"
+			]
+			id: "53A69E688DEB8455"
+			rewards: [
+				{
+					id: "4590286AA3CBA62F"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "104AB3ADD11901F6"
+					item: "ad_astra:calorite_ingot"
+					type: "item"
+				}
+				{
+					id: "2A3C18CA1422A37A"
+					item: "ad_astra:ice_shard"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition6_prey.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5C71BC7171F32C25"]
+			description: [
+				"{everlit.quest.expedition6_ancient_remnant.text0}"
+				"{everlit.quest.expedition6_ancient_remnant.text1}"
+			]
+			id: "1951D0C94E26FA71"
+			rewards: [
+				{
+					id: "05D54CE4C0AE0B31"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "25BEC1FB7656EB4D"
+					item: "everlit:mark_ancient_remnant"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition6_ancient_remnant.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5C71BC7171F32C25"]
+			description: [
+				"{everlit.quest.expedition6_maledictus.text0}"
+				"{everlit.quest.expedition6_maledictus.text1}"
+			]
+			id: "6DD7524833F5CD7A"
+			rewards: [
+				{
+					id: "25D6F65302641707"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4673CEC552ED4B89"
+					item: "everlit:mark_maledictus"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition6_maledictus.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5C71BC7171F32C25"]
+			description: [
+				"{everlit.quest.expedition6_scylla.text0}"
+				"{everlit.quest.expedition6_scylla.text1}"
+			]
+			id: "5FA1AC6DD5743D11"
+			rewards: [
+				{
+					id: "6768444449BB458B"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "14B4247B9AC09300"
+					item: "everlit:mark_scylla"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition6_scylla.title}"
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"1951D0C94E26FA71"
+				"6DD7524833F5CD7A"
+				"5FA1AC6DD5743D11"
+			]
+			description: [
+				"{everlit.quest.expedition6_license.text0}"
+				""
+				"{everlit.quest.expedition6_license.text2}"
+			]
+			icon: "everlit:hunt_license_ch6"
+			id: "18840FAF9FE593EF"
+			rewards: [
+				{
+					id: "3DBEA5A5ADEB3BEC"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7B6E53501A68E35E"
+					item: "everlit:hunt_license_ch6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition6_license.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"53A69E688DEB8455"
+				"18840FAF9FE593EF"
+			]
+			description: [
+				"{everlit.quest.expedition6_kindling.text0}"
+				""
+				"{everlit.quest.expedition6_kindling.text2}"
+			]
+			id: "5C74B268F00A1EB6"
+			rewards: [
+				{
+					id: "24630FA4465AC902"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					count: 10
+					id: "5995641085AEA07A"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "3AF8D377019FC426"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "476CF31DF2060DC4"
+					item: "everlit:kindling_expedition_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition6_kindling.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5C71BC7171F32C25"]
+			description: ["{everlit.quest.expedition6_metal.text0}"]
+			id: "3A4E960F1038FE12"
+			optional: true
+			rewards: [
+				{
+					id: "00DB0531BAFCC06D"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "70703C04CAD02F91"
+					item: "ad_astra:calorite_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition6_metal.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["3A4E960F1038FE12"]
+			description: ["{everlit.quest.expedition6_sealed.text0}"]
+			id: "213084F7F10740CD"
+			optional: true
+			rewards: [
+				{
+					id: "09AD8E05BD353BE2"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5BF9932EAD13AC97"
+					item: "everlit:press_expedition_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition6_sealed.title}"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["213084F7F10740CD"]
+			description: ["{everlit.quest.expedition6_cheese.text0}"]
+			id: "1AE975C0A7D11AC9"
+			optional: true
+			rewards: [
+				{
+					id: "0AC1EB592371283B"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "077B1DAD62A5AEC3"
+					item: "ad_astra:cheese"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition6_cheese.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["1AE975C0A7D11AC9"]
+			description: ["{everlit.quest.expedition6_spirit.text0}"]
+			id: "5584FAC186639DBD"
+			optional: true
+			rewards: [
+				{
+					id: "21A71A5E6032F92C"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1B200C8FBFEDF7BD"
+					item: "botania:life_essence"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition6_spirit.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["5584FAC186639DBD"]
+			description: ["{everlit.quest.expedition6_circuit.text0}"]
+			id: "5BF53FF6C672182B"
+			optional: true
+			rewards: [
+				{
+					id: "3790F73900A8C5E6"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "316981C9C3D08315"
+					item: "mekanism:ultimate_control_circuit"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition6_circuit.title}"
+			x: 8.0d
+			y: -3.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.expedition_t6.sub0}"]
+	title: "{everlit.chapter.expedition_t6.title}"
+}
