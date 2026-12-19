@@ -40,7 +40,7 @@ hash = "e612f2bb66590532d6cecf2d77d4eab9d085e1764d8be3488e2c4449f599cbc0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/atlas_overworld.snbt"
-hash = "d5e61b34ea11d7237191a1c7af8df5dada733953f3f45afde83cd07c5c4ab7bb"
+hash = "c59a35c6153a54f09db3989b61c471d3565711f810fc098fa739573efc7094f6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/botanic_works.snbt"
@@ -335,6 +335,10 @@ file = "config/gtceu.yaml"
 hash = "88441c57abca6ab137016620651dab4b2e39649b410fc11c9756403a789b93fe"
 
 [[files]]
+file = "config/l2_configs/l2hostility-common.toml"
+hash = "53aa5bd13758262a7185cd5ba05d198868d11113c8edc46f0b3fc21657072fbc"
+
+[[files]]
 file = "config/supplementaries-client.toml"
 hash = "e44c5f1cd8e428deaf2ab3b0ecdce9668f741bf2c8b21bc524b8b7e61e9111f1"
 
@@ -388,11 +392,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "d345b121feef5cf64bdd0f75c40d0c6f06f2ed1b9bcb8e827e8fffbcb5a30806"
+hash = "8c75bdc3da85b2a0dcb2c092b603c5630ff15bc7b3cfc0d22fa90c5696e76726"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "4276b2fc536df12e13bab00b7b39a127142df0e6980cc1fa68de42cb33778e9d"
+hash = "3df825138ea318d45ee94a1fce81efccfa57214095555bcfb244c9c308920bff"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -887,12 +891,24 @@ file = "kubejs/assets/everlit/textures/item/mark_ancient_remnant.png"
 hash = "bc00a1b30b3e70fb221d7e828d41192ddca5069bb69eb39770686627ad3b9022"
 
 [[files]]
+file = "kubejs/assets/everlit/textures/item/mark_captain_cornelia.png"
+hash = "9160eb74eaae7d1819a45d79ef8aad7fb9f1774ae77797890dae18d24c3ff02f"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/mark_cyclops.png"
+hash = "5e86552a7db1a09100f7d6a3cf5c96b36cdfb89a7dabf764140614b27b461566"
+
+[[files]]
 file = "kubejs/assets/everlit/textures/item/mark_elder_guardian.png"
 hash = "a2a65aa64d2915a3b7e6087ea38ceb4a980903db3387d2d5fe59518776b7991c"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/item/mark_ender_guardian.png"
 hash = "f88241e3090c00a7302f2a415163b1e1427bed0381f87e861eb243449a7882db"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/mark_fire_dragon.png"
+hash = "4a2ce6ed03b93f1bf9ba754075ee889e8d63b184ee889fac8998633bbe4d84dd"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/item/mark_forgotten_guardian.png"
@@ -903,8 +919,20 @@ file = "kubejs/assets/everlit/textures/item/mark_frostmaw.png"
 hash = "aeae88ff65b28ebb8e6713d4c6b0e3fd64016ca6615f7b3532aec5390f1cc8c6"
 
 [[files]]
+file = "kubejs/assets/everlit/textures/item/mark_gorgon.png"
+hash = "a61cacaa2298499afbe5e13c6196aef4fea970f682413dc65c57d3288edf6b14"
+
+[[files]]
 file = "kubejs/assets/everlit/textures/item/mark_harbinger.png"
 hash = "34fdf6ccedd2b2668d8243b04553ed69a8448402af2216bc6c59eb23d2a5a1ec"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/mark_hydra.png"
+hash = "b3b74405f8a718f06dca18b29fb159fd2f3696fd9b7211edaafc48f526e9063d"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/mark_ice_dragon.png"
+hash = "79b77f636bcd9b1196b0eddb9247995bc07b8d3a113df21d6015e6e5f1cecc8c"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/item/mark_ignis.png"
@@ -917,6 +945,14 @@ hash = "98148a91f819b9925ce4fd32a2df575c627e36034f6f78d976743b1dd2d9b12f"
 [[files]]
 file = "kubejs/assets/everlit/textures/item/mark_lich.png"
 hash = "ed87432341231a14d14ddee53171b9f1bd9a39bc365fe4ddcb61c461a6d75331"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/mark_lightning_dragon.png"
+hash = "fa7c1bd5d0a71c9f6610bc6c03f16a644e4fd55acefb049846f1d2fd970c0c04"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/mark_luxtructosaurus.png"
+hash = "10f239bae0ab3f3b2cbe51d3804c8973945b7f9d39314d748e3312368259ed4d"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/item/mark_maledictus.png"
@@ -1536,7 +1572,7 @@ hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
 file = "kubejs/data/everlit/lithostitched/worldgen_modifier/structure_lists.json"
-hash = "6a3f4c175630f87a977a047ba5d3eaac71e522f956cbf7fd7eee1de744ffa3bd"
+hash = "37d4128dce0eeb6b839973816c0dc2578de69e97dc70e7cd3c4d2776cf4b00aa"
 
 [[files]]
 file = "kubejs/data/everlit/lithostitched/worldgen_modifier/structure_pools.json"
@@ -1561,6 +1597,18 @@ hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
 [[files]]
 file = "kubejs/data/industrialforegoing/advancements/recipes/misc/simulated_hydroponic_bed.json"
 hash = "8f9042c89e0239b54b9adf11d6313ef405c4750494415fffc17e9c78761f63be"
+
+[[files]]
+file = "kubejs/data/l2hostility/l2hostility_config/difficulty/overworld.json"
+hash = "884472c6798cd369b9c7b7fa8fe1537abeb3bac6e7dc3a09a4fb9c4f274ae17e"
+
+[[files]]
+file = "kubejs/data/l2hostility/tags/entity_types/blacklist.json"
+hash = "76402987ee7465d8d320893e289c06eb3aa8155ad11be0bcaa1cf88b9c15f75c"
+
+[[files]]
+file = "kubejs/data/l2hostility/tags/entity_types/whitelist.json"
+hash = "d43d76a7b603182b89cb7ff1891d6619ab48242b98d90347aca3b2b0e2e9ab6a"
 
 [[files]]
 file = "kubejs/data/megacells/loot_tables/blocks/mega_emc_interface.json"
@@ -1620,7 +1668,7 @@ hash = "e02a93b446a41058827dee63ac4d9ab627ce4f9f95523169d42ec0ef1529cd38"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_loot.js"
-hash = "b9bad222d683576939b1d63ba2abe30bac7574d5e819c26c2fd7184f1ec112b0"
+hash = "5851fbd5d5221d816d13db9489f692bc3044c58825e545d6b15c29714b5ddc03"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_quay.js"
@@ -1692,7 +1740,7 @@ hash = "83e3a26c7b464161adc48992e8572b6f205cb75fc5763e78f5170f1f20104fb8"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_generated_registry.js"
-hash = "7e6d2513b9cdc9b2648fff0bdf350759b4ba22bf545f449ee22fc6f48ab5c06a"
+hash = "83f2a7c9089bf4c48d0e6ddfd841c67535fb3d7e978d21b5d5bb1861f7b55d85"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_opening.js"
@@ -1732,6 +1780,11 @@ hash = "6f87edf40bf0be7e7e266f9e2ff0bf7584c6bedff7975bad3259a21a60d1e598"
 metafile = true
 
 [[files]]
+file = "mods/alexs-caves.pw.toml"
+hash = "6f864eef65f9a38f57eb0cc6fc71469b36ea70444a10c3e27502d617c5eaf917"
+metafile = true
+
+[[files]]
 file = "mods/alexs-mobs.pw.toml"
 hash = "e1016eb125a5a41a10f80847eb00affae0e539e703846f303949ed5d82b7f1bf"
 metafile = true
@@ -1767,6 +1820,11 @@ hash = "04aae524d364de0ec8ac66db6eaff094b9c9b9d69e5de89f11acb2a00ce35261"
 metafile = true
 
 [[files]]
+file = "mods/aquamirae.pw.toml"
+hash = "e1741c7c1057a565824786d010e11d4a34ccdfaed7926a938dc59b4ef5b06456"
+metafile = true
+
+[[files]]
 file = "mods/architectury-api.pw.toml"
 hash = "4e81241ba2da06f425efc5e09fb6b38470125c1581c39e1310c5843a0b96ec76"
 metafile = true
@@ -1794,6 +1852,11 @@ metafile = true
 [[files]]
 file = "mods/bellsandwhistles.pw.toml"
 hash = "585a3071c68587c3c041832210a58e74e7701162dbc360d47956655ca1a6438e"
+metafile = true
+
+[[files]]
+file = "mods/better-combat-by-daedelus.pw.toml"
+hash = "95e1e53b02444a363aef8e309fd75422bae1d8844ddf681ba8750f8e6d3e1942"
 metafile = true
 
 [[files]]
@@ -2122,6 +2185,11 @@ hash = "db495b3ac268709a2ba673bfe220b10257fb7dae549f94bfbd539617d571f131"
 metafile = true
 
 [[files]]
+file = "mods/ice-and-fire-dragons.pw.toml"
+hash = "94c7c45a70d0cea86695ecd467f8e5c22510442c53c44291a570986e234428e5"
+metafile = true
+
+[[files]]
 file = "mods/immediatelyfast.pw.toml"
 hash = "1a9564ded8e9cd1f843f9de7fc87ffbf73033aab51494205458b0e58cc0ab194"
 metafile = true
@@ -2184,6 +2252,21 @@ metafile = true
 [[files]]
 file = "mods/kubejs.pw.toml"
 hash = "9ec37ad87c0c174bdafe7d52fc98f96b83aaef0ad42ae59e196655d3d784f31f"
+metafile = true
+
+[[files]]
+file = "mods/l2-complements.pw.toml"
+hash = "18204ad3cc73409e714844e423d1228a7468eff8b39e50b886631077ed9b6a9a"
+metafile = true
+
+[[files]]
+file = "mods/l2hostility.pw.toml"
+hash = "5b7b640b8270e63eac7b5003bc2653f93075deaaa01e41b2810d3158eb512fc4"
+metafile = true
+
+[[files]]
+file = "mods/l2library.pw.toml"
+hash = "0c078fc67b2b781fe6943ebc23f5744ca066a3b7822131a68c054fd70c56704e"
 metafile = true
 
 [[files]]
@@ -2352,6 +2435,11 @@ hash = "215cb5123319ccd019db178b94ab2ab70db66a11c1b0ae722afefea885396e7a"
 metafile = true
 
 [[files]]
+file = "mods/obscure-api.pw.toml"
+hash = "227b91e7a854f08c41f062ff6d7681bc8de1f4a7c1e6a3c45ae54b250b732e8b"
+metafile = true
+
+[[files]]
 file = "mods/occultism.pw.toml"
 hash = "2b4193156e0322eb82ce6dd168530cdcc77c64c186e277eec788f5bb30a22271"
 metafile = true
@@ -2397,6 +2485,11 @@ hash = "cb164cf246bfde19c72cc1e7926895a7ff889ad08c8f479828aa33b6ec7b83c2"
 metafile = true
 
 [[files]]
+file = "mods/relics-mod.pw.toml"
+hash = "fa3c0a19b839ec89df408368ae4886ffa36179c1973335ce7cd4654f2fa842ca"
+metafile = true
+
+[[files]]
 file = "mods/resourceful-config.pw.toml"
 hash = "b85e8417e797be3fdae046c487eeda8f54cdc88f3f20e462e0e229f8dd734214"
 metafile = true
@@ -2419,6 +2512,11 @@ metafile = true
 [[files]]
 file = "mods/serene-seasons.pw.toml"
 hash = "0c41a171e535eeab09672ffe05724bcc47081ab05b260bbc3882c43ee3446186"
+metafile = true
+
+[[files]]
+file = "mods/shatterbyte-lib.pw.toml"
+hash = "faa9f1ca876873f4b68a9ce423013e68fb51328ba4b7068cca6fe93794f67569"
 metafile = true
 
 [[files]]

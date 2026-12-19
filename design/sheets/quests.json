@@ -27700,6 +27700,60 @@
      ],
      "optional": true,
      "icon": "minecraft:clay_ball"
+    },
+    {
+     "key": "expedition5_extra_marks",
+     "title": "远征增补 · 八种印记",
+     "pos": [
+      -4,
+      18
+     ],
+     "deps": [
+      "atlas_intro"
+     ],
+     "text": [
+      "另收八种印记。与挑战页的「猎获全集」分开登记，每种在背包里留一个，不会收走。",
+      "",
+      "找蛇发女妖、独眼巨人、九头蛇和野生的火龙、冰龙、电龙。驯养的龙不算。",
+      "",
+      "再去史前洞穴的火山找暝煌龙，去寒海找船长科妮莉亚亡灵。每个目标掉两枚印记。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_gorgon",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_cyclops",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_hydra",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_fire_dragon",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_ice_dragon",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_lightning_dragon",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_luxtructosaurus",
+       "count": 1
+      },
+      {
+       "have": "everlit:mark_captain_cornelia",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:mark_ice_dragon"
     }
    ]
   },
