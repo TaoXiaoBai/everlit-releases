@@ -836,7 +836,7 @@ class Expansion(unittest.TestCase):
     def test_pack_ships_dynamic_resources(self):
         """整合包自带的 ModernFix 设置里要有模型按需加载，而且这个文件不标 preserve：升级时要能送到已有的实例里。"""
         import tomllib
-        text = (ci_inputs.ROOT / "pack/config/modernfix-mixins.properties").read_text(encoding="ascii")
+        text = (ci_inputs.ROOT / "pack/config/modernfix-mixins.properties").read_text(encoding="utf-8")
         lines = [line.strip() for line in text.splitlines() if line.strip() and not line.startswith("#")]
         self.assertEqual(lines, ["mixin.perf.dynamic_resources=true"])
         index = tomllib.loads((ci_inputs.ROOT / "pack/index.toml").read_text(encoding="utf-8"))
