@@ -1,0 +1,143 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "works_river_kitchen"
+	group: "6158DAFE3B9418F5"
+	icon: "aquaculture:iron_fishing_rod"
+	id: "0AEBC47D0B1EB245"
+	order_index: 17
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["095663093F98233E"]
+			description: ["{everlit.quest.river_rod.text0}"]
+			hide_until_deps_complete: true
+			icon: "aquaculture:iron_fishing_rod"
+			id: "583E120F50452604"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "00B3DF03ED9D2DA3"
+					item: "aquaculture:iron_fishing_rod"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.river_rod.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["583E120F50452604"]
+			description: ["{everlit.quest.river_catch.text0}"]
+			hide_until_deps_complete: true
+			icon: "aquaculture:iron_fishing_rod"
+			id: "3D60789E233BAE47"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harvest/river_catch"
+					criterion: ""
+					id: "5B950680621FDD8A"
+					title: "{everlit.quest.river_catch.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.river_catch.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3D60789E233BAE47"]
+			description: ["{everlit.quest.river_knife.text0}"]
+			hide_until_deps_complete: true
+			icon: "aquaculture:iron_fillet_knife"
+			id: "40DE617289B650DD"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "50A8375AEE18ED40"
+					item: "aquaculture:iron_fillet_knife"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.river_knife.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["40DE617289B650DD"]
+			description: ["{everlit.quest.river_meal.text0}"]
+			hide_until_deps_complete: true
+			icon: "aquaculture:fish_fillet_cooked"
+			id: "1FCA765DA99A6198"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "49D643470504F73D"
+					item: "aquaculture:fish_fillet_cooked"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.river_meal.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"1FCA765DA99A6198"
+				"42A02738B7A4E4CA"
+			]
+			description: ["{everlit.quest.river_cellar.text0}"]
+			hide_until_deps_complete: true
+			icon: "nethervinery:crimson_fermentation_barrel"
+			id: "182F8778D5F3CF62"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2A247B4AE4753260"
+					item: "nethervinery:crimson_fermentation_barrel"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.river_cellar.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"1FCA765DA99A6198"
+				"75D6B57102F233CA"
+			]
+			description: ["{everlit.quest.river_kitchen.text0}"]
+			hide_until_deps_complete: true
+			icon: "create_central_kitchen:cooking_guide"
+			id: "7C3EF407E78A33D4"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "13158E5CE987DBDF"
+					item: "create_central_kitchen:cooking_guide"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.river_kitchen.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.river_kitchen.sub0}"]
+	title: "{everlit.chapter.river_kitchen.title}"
+}

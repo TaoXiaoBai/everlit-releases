@@ -315,6 +315,10 @@ file = "config/ftbquests/quests/chapters/works_nexus_grid.snbt"
 hash = "56f9da2046e9970aea55ee93a159a1f4ae801123fbf2bfca201d98316b4aaed4"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/works_river_kitchen.snbt"
+hash = "314a65ed0fc90c8434e2f7fd1e5acd8c255cfa75efed979f42fdc1907c3c1744"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/worksite.snbt"
 hash = "2ab93ffbc2394906c943aaa3a4ebb2fd9151740ea9601e4c68007a22ea4ff40e"
 
@@ -372,11 +376,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "b7fbd4a2a7ca39190e594e60b36814c99b1f5ba8b9c68799f0eb8310b21d3593"
+hash = "b4fb31b963b5343f842330eb6f7afd0afc962d2a9a158fc52d96400a785ce29b"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "cf4ac7f618ef9a2ba40fff52a284fbec8bd56153b37d8c9651946183327dc704"
+hash = "5f3bff5a27bd76dcceac1c534060c1ed762043a99e458c474a0baeee6952c702"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -1387,6 +1391,10 @@ file = "kubejs/data/everlit/advancements/harbor/7_round.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/harvest/river_catch.json"
+hash = "31c54ffc15a3ad9b66cc389caca175490d68689f256a9e8278b8d09b36be84d9"
+
+[[files]]
 file = "kubejs/data/everlit/advancements/quay/2a.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
@@ -1714,6 +1722,11 @@ hash = "2434c70565f9e021d168bc6952759d1de79b4eb14856c5ca9ebe5d761fcb4efd"
 metafile = true
 
 [[files]]
+file = "mods/aquaculture.pw.toml"
+hash = "04aae524d364de0ec8ac66db6eaff094b9c9b9d69e5de89f11acb2a00ce35261"
+metafile = true
+
+[[files]]
 file = "mods/architectury-api.pw.toml"
 hash = "4e81241ba2da06f425efc5e09fb6b38470125c1581c39e1310c5843a0b96ec76"
 metafile = true
@@ -1826,6 +1839,11 @@ metafile = true
 [[files]]
 file = "mods/create-big-cannons.pw.toml"
 hash = "fdb42bca6a22d299313dc072a7f86523140614e8dc478636c872e2310d10dfbe"
+metafile = true
+
+[[files]]
+file = "mods/create-central-kitchen.pw.toml"
+hash = "cf519ae897944f4618649349b18e216691134969ab01adf0692bd2e5b5a631ad"
 metafile = true
 
 [[files]]
@@ -2121,6 +2139,11 @@ metafile = true
 [[files]]
 file = "mods/lets-do-herbalbrews.pw.toml"
 hash = "b720172434e663a1e7d87e0b3b14c0fcbd0032bb14b4ed1885f5c4b32614994f"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-nethervinery.pw.toml"
+hash = "ff5673ac9a8e7926a370fc28aa24049b6ae8189da6a1e71d5b3fb96bb8a47aab"
 metafile = true
 
 [[files]]

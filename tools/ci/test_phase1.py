@@ -391,6 +391,21 @@ class Expansion(unittest.TestCase):
                 ci_inputs.configure_client_fixture(out)
                 self.assertEqual(file.read_bytes(), starter + b"renderDistance:6\nsimulationDistance:5\n")
 
+    def test_river_kitchen(self):
+        path = ci_inputs.ROOT / "pack/kubejs/data/everlit/advancements/harvest/river_catch.json"
+        catch = json.loads(path.read_text())["criteria"]["catch"]
+        self.assertEqual(catch["trigger"], "minecraft:fishing_rod_hooked")
+        self.assertEqual(set(catch["conditions"]["item"]["items"]),
+                         {"aquaculture:bluegill", "aquaculture:smallmouth_bass", "aquaculture:brown_trout"})
+        self.assertEqual(self.quests["river_catch"]["tasks"][0]["advancement"], "everlit:harvest/river_catch")
+        self.assertEqual(self.quests["river_meal"]["tasks"], [{"have": "aquaculture:fish_fillet_cooked", "count": 4}])
+        for key, prereq in {"rod": "ch1_light", "catch": "river_rod", "knife": "river_catch", "meal": "river_knife",
+                            "cellar": "ch2_light", "kitchen": "ch3_light"}.items():
+            q = self.quests["river_" + key]
+            self.assertIn(prereq, q["deps"])
+            self.assertTrue(q["optional"])
+            self.assertFalse(q.get("rewards"))
+
     def test_rail_manifests(self):
         root = ci_inputs.ROOT
         routes = self.book["rail_freight"]

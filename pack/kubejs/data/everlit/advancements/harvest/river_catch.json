@@ -1,0 +1,16 @@
+{
+  "criteria": {
+    "catch": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquaculture:bluegill",
+            "aquaculture:smallmouth_bass",
+            "aquaculture:brown_trout"
+          ]
+        }
+      }
+    }
+  }
+}
