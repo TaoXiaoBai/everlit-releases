@@ -1,0 +1,289 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_builder_t7"
+	group: "4541C4503DB78235"
+	icon: "everlit:kindling_builder_t7"
+	id: "6D4D1D2B7745CA5F"
+	order_index: 41
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"0DDD2178F20523B1"
+				"209BF2309513C805"
+			]
+			description: [
+				"{everlit.quest.builder7_permit.text0}"
+				""
+				"{everlit.quest.builder7_permit.text2}"
+			]
+			icon: "everlit:permit_t7"
+			id: "64431A131C1C2208"
+			rewards: [
+				{
+					id: "1CA8FDB1854B899D"
+					item: "everlit:permit_t7"
+					type: "item"
+				}
+				{
+					id: "5FD16E114EE05CEB"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					count: 16L
+					id: "3BC2116EAD03B90C"
+					item: "ad_astra:glacio_stone_bricks"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "5ECF710BE889607E"
+					item: "ad_astra:mercury_stone_bricks"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "2966C01DEA278BCE"
+					item: "ad_astra:permafrost_bricks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder7_permit.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["64431A131C1C2208"]
+			description: ["{everlit.quest.builder7_permit_reissue.text0}"]
+			icon: "everlit:permit_t7"
+			id: "3C9DD429CC2A961D"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "1C74A25BA653F934"
+					item: "everlit:permit_t7"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "44DB295D3A29153E"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.builder7_permit_reissue.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"64431A131C1C2208"
+				"1C8BCFA6540E7459"
+			]
+			description: [
+				"{everlit.quest.builder7_kindling.text0}"
+				""
+				"{everlit.quest.builder7_kindling.text2}"
+			]
+			id: "13977528BB150C19"
+			rewards: [
+				{
+					id: "715EC462E7A72482"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+				{
+					count: 10
+					id: "3E8368C130731284"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "24F5CD51587F5095"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "16CEC183FF77E1DB"
+					item: "everlit:kindling_builder_t7"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder7_kindling.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"0DDD2178F20523B1"
+				"209BF2309513C805"
+			]
+			description: ["{everlit.quest.builder7_pair.text0}"]
+			id: "4476FFCBFC838599"
+			optional: true
+			rewards: [
+				{
+					id: "356E32BEF1DDF269"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "73267DF8BD93BD81"
+					item: "everlit:kindling_builder_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder7_pair.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["4476FFCBFC838599"]
+			description: ["{everlit.quest.builder7_stone.text0}"]
+			id: "3DA057A3BEA0D051"
+			optional: true
+			rewards: [
+				{
+					id: "68BFCFE3E2A1DB31"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3FF0B7DA8CEE70D4"
+					item: "minecraft:stone_bricks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder7_stone.title}"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["3DA057A3BEA0D051"]
+			description: ["{everlit.quest.builder7_base.text0}"]
+			id: "1F3C6E1419A7F98B"
+			optional: true
+			rewards: [
+				{
+					id: "2ED4D5ACC2BA0280"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "74F146EF342194E4"
+					item: "everlit:press_builder_t7"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder7_base.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["1F3C6E1419A7F98B"]
+			description: ["{everlit.quest.builder7_boiler.text0}"]
+			id: "46E725EA0C310E47"
+			optional: true
+			rewards: [
+				{
+					id: "7B242B70B1E129CF"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "555C1765E6031BB7"
+					item: "everlit:kindling_artisan_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder7_boiler.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["46E725EA0C310E47"]
+			description: ["{everlit.quest.builder7_kitchen.text0}"]
+			id: "422A6D650C191A17"
+			optional: true
+			rewards: [
+				{
+					id: "6C6EBE801826AD01"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "03695BC85DD47116"
+					item: "everlit:kindling_harvest_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder7_kitchen.title}"
+			x: 8.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["422A6D650C191A17"]
+			description: ["{everlit.quest.builder7_glacio.text0}"]
+			id: "3FA8BAAB84750337"
+			optional: true
+			rewards: [
+				{
+					id: "41E52228C0DE8F07"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "7E15837523814417"
+					item: "ad_astra:glacio_stone_bricks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder7_glacio.title}"
+			x: 10.0d
+			y: -3.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.builder_t7.sub0}"]
+	title: "{everlit.chapter.builder_t7.title}"
+}

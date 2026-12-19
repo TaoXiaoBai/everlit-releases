@@ -16056,11 +16056,11 @@
   {
    "key": "builder",
    "file": "guild_builder",
-   "title": "营造会",
+   "title": "营造会 · 一阶",
    "icon": "minecraft:bricks",
    "group": "guild",
    "subtitle": [
-    "建材 · 窑炉火种"
+    "安家、锯木与首炉窑火"
    ],
    "quests": [
     {
@@ -16151,7 +16151,7 @@
      "title": "补领许可证",
      "pos": [
       2,
-      1.5
+      3
      ],
      "deps": [
       "builder_permit"
@@ -16179,7 +16179,7 @@
      "title": "动力锯",
      "pos": [
       4,
-      -1.75
+      2
      ],
      "deps": [
       "builder_permit"
@@ -16213,7 +16213,7 @@
      "title": "烧窑",
      "pos": [
       6,
-      -1.75
+      2
      ],
      "deps": [
       "builder_saw"
@@ -16252,7 +16252,7 @@
      "title": "一阶营造构件",
      "pos": [
       8,
-      -1.75
+      2
      ],
      "deps": [
       "builder_kiln"
@@ -16371,7 +16371,7 @@
      "title": "二阶营造许可证",
      "pos": [
       0,
-      4
+      0
      ],
      "deps": [
       "ch2_start"
@@ -16417,7 +16417,7 @@
      "title": "补领二阶许可证",
      "pos": [
       0,
-      5.5
+      2
      ],
      "deps": [
       "builder2_permit"
@@ -16444,8 +16444,8 @@
      "key": "builder2_panel",
      "title": "二阶营造构件",
      "pos": [
-      2,
-      2.5
+      4,
+      3
      ],
      "deps": [
       "builder2_permit"
@@ -16473,8 +16473,8 @@
      "key": "builder2_kindling",
      "title": "二阶窑炉火种",
      "pos": [
-      2,
-      4
+      8,
+      0
      ],
      "deps": [
       "builder2_permit",
@@ -16512,7 +16512,7 @@
      "title": "三阶营造许可证",
      "pos": [
       0,
-      8
+      0
      ],
      "deps": [
       "ch3_start"
@@ -16558,7 +16558,7 @@
      "title": "补领三阶许可证",
      "pos": [
       0,
-      9.5
+      2
      ],
      "deps": [
       "builder3_permit"
@@ -16585,8 +16585,8 @@
      "key": "builder3_panel",
      "title": "三阶营造构件",
      "pos": [
-      2,
-      6.5
+      4,
+      3
      ],
      "deps": [
       "builder3_permit"
@@ -16616,8 +16616,8 @@
      "key": "builder3_kindling",
      "title": "三阶窑炉火种",
      "pos": [
-      2,
-      8
+      8,
+      0
      ],
      "deps": [
       "builder3_permit",
@@ -16653,7 +16653,7 @@
      "title": "四阶营造许可证",
      "pos": [
       0,
-      12
+      0
      ],
      "deps": [
       "ch4_start"
@@ -16697,7 +16697,7 @@
      "title": "补领四阶许可证",
      "pos": [
       0,
-      13.5
+      2
      ],
      "deps": [
       "builder4_permit"
@@ -16724,8 +16724,8 @@
      "key": "builder4_panel",
      "title": "四阶营造构件",
      "pos": [
-      2,
-      10.5
+      4,
+      3
      ],
      "deps": [
       "builder4_permit"
@@ -16755,8 +16755,8 @@
      "key": "builder4_kindling",
      "title": "四阶窑炉火种",
      "pos": [
-      2,
-      12
+      8,
+      0
      ],
      "deps": [
       "builder4_permit",
@@ -16792,7 +16792,7 @@
      "title": "五阶营造许可证",
      "pos": [
       0,
-      16
+      0
      ],
      "deps": [
       "ch5_start",
@@ -16836,7 +16836,7 @@
      "title": "补领五阶许可证",
      "pos": [
       0,
-      17.5
+      2
      ],
      "deps": [
       "builder5_permit"
@@ -16863,8 +16863,8 @@
      "key": "builder5_panel",
      "title": "五阶营造构件",
      "pos": [
-      2,
-      14.5
+      4,
+      3
      ],
      "deps": [
       "builder5_permit"
@@ -16894,8 +16894,8 @@
      "key": "builder5_kindling",
      "title": "五阶窑炉火种",
      "pos": [
-      2,
-      16
+      8,
+      0
      ],
      "deps": [
       "builder5_permit",
@@ -16929,7 +16929,7 @@
      "title": "六阶营造许可证",
      "pos": [
       0,
-      20
+      0
      ],
      "deps": [
       "ch6_start",
@@ -16973,7 +16973,7 @@
      "title": "补领六阶许可证",
      "pos": [
       0,
-      21.5
+      2
      ],
      "deps": [
       "builder6_permit"
@@ -17000,8 +17000,8 @@
      "key": "builder6_panel",
      "title": "六阶营造构件",
      "pos": [
-      2,
-      18.5
+      4,
+      3
      ],
      "deps": [
       "builder6_permit"
@@ -17029,8 +17029,8 @@
      "key": "builder6_kindling",
      "title": "六阶窑炉火种",
      "pos": [
-      2,
-      20
+      8,
+      0
      ],
      "deps": [
       "builder6_permit",
@@ -17064,7 +17064,7 @@
      "title": "七阶营造许可证",
      "pos": [
       0,
-      24
+      0
      ],
      "deps": [
       "final_start",
@@ -17108,7 +17108,7 @@
      "title": "补领七阶许可证",
      "pos": [
       0,
-      25.5
+      2
      ],
      "deps": [
       "builder7_permit"
@@ -17135,8 +17135,8 @@
      "key": "builder7_kindling",
      "title": "七阶窑炉火种",
      "pos": [
-      2,
-      24
+      8,
+      0
      ],
      "deps": [
       "builder7_permit",
@@ -17166,6 +17166,1052 @@
        "count": 1
       }
      ]
+    },
+    {
+     "key": "builder_sawbench",
+     "title": "给动力锯留机壳",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "builder_intro"
+     ],
+     "optional": true,
+     "text": [
+      "按 EMI 用安山机壳、铁板和铁锭做动力锯。让原木先过一遍去皮，再过一遍锯成木板。"
+     ],
+     "tasks": [
+      {
+       "have": "create:mechanical_saw",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder_basin",
+     "title": "工作盆先就位",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "builder_sawbench"
+     ],
+     "optional": true,
+     "text": [
+      "用安山合金做工作盆。构件和沙砾分箱，给盆边的出料口留位置。"
+     ],
+     "tasks": [
+      {
+       "have": "create:basin",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder_press",
+     "title": "冲压机的高度",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "builder_basin"
+     ],
+     "optional": true,
+     "text": [
+      "按 EMI 用传动杆等做动力冲压机。和工作盆之间空一格，上方接动力。"
+     ],
+     "tasks": [
+      {
+       "have": "create:mechanical_press",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder_glass",
+     "title": "两压的玻璃",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "builder_press"
+     ],
+     "optional": true,
+     "text": [
+      "备八块玻璃、八块石砖、八块木板和两个红砖块。先分一半进盆，取走产物再压另一半。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:glass",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder_gravel",
+     "title": "先清沙砾",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "builder_glass"
+     ],
+     "optional": true,
+     "text": [
+      "压两次收四个构件和两份沙砾。停机时先取走沙砾，别往还没清空的盆里继续加料。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:gravel",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder_blanks",
+     "title": "一胚一烧",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "builder_gravel"
+     ],
+     "optional": true,
+     "text": [
+      "把四个构件和一阶许可证放上工作台，收四个胚，收回许可证。四胚送熔炉逐个烧。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_blank_builder_t1",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder2_hall",
+     "title": "市政厅先选址",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "optional": true,
+     "text": [
+      "放置前先看设计图的占地。让建筑工完工并等人口达到五人，手持市政厅方块只算备料。"
+     ],
+     "tasks": [
+      {
+       "have": "minecolonies:blockhuttownhall",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder2_hut",
+     "title": "留出建筑工小屋",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "builder2_hall"
+     ],
+     "optional": true,
+     "text": [
+      "按殖民地指南安排建筑工，先核对缺料再发建造单。四阶还会检查小屋等级。"
+     ],
+     "tasks": [
+      {
+       "have": "minecolonies:blockhutbuilder",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder2_mint",
+     "title": "架设铸币机",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "builder2_hut"
+     ],
+     "optional": true,
+     "text": [
+      "铁锭、活塞和平滑石按 EMI 做铸币机。先让许可证任务登记，再放进工坊。"
+     ],
+     "tasks": [
+      {
+       "have": "lightmanscurrency:coinmint",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder2_iron",
+     "title": "四枚铁币",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "builder2_mint"
+     ],
+     "optional": true,
+     "text": [
+      "用铸币机把铁锭铸成铁币。每压用两枚，两压共四枚。行会币留在商店用。"
+     ],
+     "tasks": [
+      {
+       "have": "lightmanscurrency:coin_iron",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder2_brick",
+     "title": "两压下界砖块",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "builder2_iron"
+     ],
+     "optional": true,
+     "text": [
+      "两压共六个下界砖块、六个陶瓦、四个石英块和四枚铁币。这一阶没有沙砾出口需求。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:nether_bricks",
+       "count": 6
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder2_bread",
+     "title": "一根法棍",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "builder2_brick"
+     ],
+     "optional": true,
+     "text": [
+      "向丰饶会取一根法棍，和四个构件、二阶许可证一起合成四个火种。"
+     ],
+     "tasks": [
+      {
+       "have": "bakery:baguette",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder3_stone",
+     "title": "先登记建材",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "optional": true,
+     "text": [
+      "先拿圣石砖、暮色橡木板和速沙玻璃登记许可证。之后两压各用这三种建材两块。"
+     ],
+     "tasks": [
+      {
+       "have": "aether:holystone_bricks",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder3_concrete",
+     "title": "工程用混凝土",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "builder3_stone"
+     ],
+     "optional": true,
+     "text": [
+      "按 EMI 用沙砾、黏土、水和沙等合成工程混凝土。两压共四块，核对是沉浸工程的方块。"
+     ],
+     "tasks": [
+      {
+       "have": "immersiveengineering:concrete",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder3_rail",
+     "title": "两件列车机壳",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "builder3_concrete"
+     ],
+     "optional": true,
+     "text": [
+      "用黑曜石板加工黄铜机壳制成列车机壳。每压一件，提前备两件。"
+     ],
+     "tasks": [
+      {
+       "have": "create:railway_casing",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder3_supply",
+     "title": "给蜂场留货",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "builder3_rail"
+     ],
+     "optional": true,
+     "text": [
+      "压两次刚好四个构件，合成这批火种要全部用完。若丰饶会也要构件，就另压一批。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:builder_panel_t3",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder3_treat",
+     "title": "蜂场回货",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "builder3_supply"
+     ],
+     "optional": true,
+     "text": [
+      "接收一份蜂蜜点心，配四个构件和三阶许可证合成四个火种。"
+     ],
+     "tasks": [
+      {
+       "have": "productivebees:honey_treat",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder4_warehouse",
+     "title": "仓库预留通道",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "optional": true,
+     "text": [
+      "选址时给仓库留出道路。四阶要仓库完工、十个居民和二级建筑工小屋。手持方块只登记备料。"
+     ],
+     "tasks": [
+      {
+       "have": "minecolonies:blockhutwarehouse",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder4_stone",
+     "title": "两种砖分放",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "builder4_warehouse"
+     ],
+     "optional": true,
+     "text": [
+      "两压要四块深岩砖和四块幽匿石砖。先各送两块进盆。"
+     ],
+     "tasks": [
+      {
+       "have": "undergarden:depthrock_bricks",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder4_planks",
+     "title": "木板也要四块",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "builder4_stone"
+     ],
+     "optional": true,
+     "text": [
+      "烟茎木板每压用两块。拿着木板看 EMI 确认树种，普通木板不能代替。"
+     ],
+     "tasks": [
+      {
+       "have": "undergarden:smogstem_planks",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder4_gold",
+     "title": "四枚金币",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "builder4_planks"
+     ],
+     "optional": true,
+     "text": [
+      "用铸币机把金锭铸成金币。每压用两枚，构件和沙砾分开接收。"
+     ],
+     "tasks": [
+      {
+       "have": "lightmanscurrency:coin_gold",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder4_wine",
+     "title": "带回一瓶红酒",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "builder4_gold"
+     ],
+     "optional": true,
+     "text": [
+      "取一瓶红酒，和四个四阶构件、四阶许可证一起合成四个火种。"
+     ],
+     "tasks": [
+      {
+       "have": "vinery:red_wine",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder5_rod",
+     "title": "登记后再分料",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "ch5_start",
+      "builder4_permit"
+     ],
+     "optional": true,
+     "text": [
+      "先登记八根末地烛和两种砖石。压四个构件需要四根末地烛，另配紫珀块、末地石砖各四块。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:end_rod",
+       "count": 8
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder5_diamond",
+     "title": "四枚钻石币",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "builder5_rod"
+     ],
+     "optional": true,
+     "text": [
+      "铸币机投入钻石铸币。两压各投两枚，注意和行会币分开。"
+     ],
+     "tasks": [
+      {
+       "have": "lightmanscurrency:coin_diamond",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder5_essence",
+     "title": "帝国精华分两份",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "builder5_diamond"
+     ],
+     "optional": true,
+     "text": [
+      "每压另加一份帝国精华。产物箱给两份沙砾和四个构件留位置。"
+     ],
+     "tasks": [
+      {
+       "have": "mysticalagriculture:imperium_essence",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder5_wine",
+     "title": "紫颂酒",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "builder5_essence"
+     ],
+     "optional": true,
+     "text": [
+      "紫颂果参与发酵做紫颂酒。用一瓶配四个构件和五阶许可证，这批开始每次出十六个火种。"
+     ],
+     "tasks": [
+      {
+       "have": "vinery:chorus_wine",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder6_bricks",
+     "title": "三地的砖",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "ch6_start",
+      "builder5_permit"
+     ],
+     "optional": true,
+     "text": [
+      "月石砖、火星石砖、金星石砖各登记十六块。压制前各取四块分两次投盆。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:moon_stone_bricks",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder6_coins",
+     "title": "两枚下界合金币",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "builder6_bricks"
+     ],
+     "optional": true,
+     "text": [
+      "把下界合金锭放进铸币机。每压只投一枚币，两次共两枚。"
+     ],
+     "tasks": [
+      {
+       "have": "lightmanscurrency:coin_netherite",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder6_plate",
+     "title": "两块戴斯板",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "builder6_coins"
+     ],
+     "optional": true,
+     "text": [
+      "从压缩机接收戴斯锭制成的戴斯板。两块分别配一枚币和一份至尊精华。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:desh_plate",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder6_essence",
+     "title": "精华升一级",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "builder6_plate"
+     ],
+     "optional": true,
+     "text": [
+      "六阶改用至尊精华。每次冲压放一份，收两个构件和一份沙砾。"
+     ],
+     "tasks": [
+      {
+       "have": "mysticalagriculture:supremium_essence",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder6_cheese",
+     "title": "月球奶酪",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "builder6_essence"
+     ],
+     "optional": true,
+     "text": [
+      "两块奶酪、四个构件、六阶许可证合成十六个火种。给下一阶留两个。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:cheese",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder7_pair",
+     "title": "六阶窑火分料",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "final_start",
+      "builder6_permit"
+     ],
+     "optional": true,
+     "text": [
+      "先分出两个六阶窑炉火种。七阶改压砌筑基座，普通六阶构件留给别处。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_builder_t6",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder7_stone",
+     "title": "普通石砖做底",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "builder7_pair"
+     ],
+     "optional": true,
+     "text": [
+      "冲压机另用一块普通石砖。霜原石砖留给最后的工作台。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:stone_bricks",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder7_base",
+     "title": "砌筑基座",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "builder7_stone"
+     ],
+     "optional": true,
+     "text": [
+      "用工作盆压两个六阶窑炉火种和一块石砖。取走砌筑基座和沙砾再补料。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:press_builder_t7",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder7_boiler",
+     "title": "锅炉来火",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "builder7_base"
+     ],
+     "optional": true,
+     "text": [
+      "接收一个六阶锅炉火种，别先送去灯塔。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t6",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder7_kitchen",
+     "title": "灶台来火",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "builder7_boiler"
+     ],
+     "optional": true,
+     "text": [
+      "接收一个六阶灶台火种。两家的来货只进工作台，不进工作盆。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t6",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "builder7_glacio",
+     "title": "登记后留两块",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "builder7_kitchen"
+     ],
+     "optional": true,
+     "text": [
+      "先登记三种砖领取七阶许可证。用两块霜原石砖、砌筑基座、两家来火和许可证合成十六个火种。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:glacio_stone_bricks",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "tier_pages": [
+    {
+     "title": "营造会 · 二阶",
+     "subtitle": [
+      "市政厅与第一批铁币"
+     ],
+     "icon": "everlit:kindling_builder_t2"
+    },
+    {
+     "title": "营造会 · 三阶",
+     "subtitle": [
+      "两地建材和列车机壳"
+     ],
+     "icon": "everlit:kindling_builder_t3"
+    },
+    {
+     "title": "营造会 · 四阶",
+     "subtitle": [
+      "仓库、木板与金币"
+     ],
+     "icon": "everlit:kindling_builder_t4"
+    },
+    {
+     "title": "营造会 · 五阶",
+     "subtitle": [
+      "末地砖石和帝国精华"
+     ],
+     "icon": "everlit:kindling_builder_t5"
+    },
+    {
+     "title": "营造会 · 六阶",
+     "subtitle": [
+      "三颗星球的砖与戴斯板"
+     ],
+     "icon": "everlit:kindling_builder_t6"
+    },
+    {
+     "title": "营造会 · 七阶",
+     "subtitle": [
+      "砌筑基座和三家火种"
+     ],
+     "icon": "everlit:kindling_builder_t7"
     }
    ]
   },
@@ -55832,7 +56878,8 @@
    "type": "create:compacting",
    "output": "everlit:builder_panel_t3",
    "quests": [
-    "builder3_panel"
+    "builder3_panel",
+    "builder3_supply"
    ]
   },
   {
@@ -55859,7 +56906,8 @@
     "forge:ingots/iron"
    ],
    "quests": [
-    "builder2_panel"
+    "builder2_panel",
+    "builder2_iron"
    ]
   },
   {
@@ -55870,7 +56918,8 @@
     "forge:ingots/gold"
    ],
    "quests": [
-    "builder4_panel"
+    "builder4_panel",
+    "builder4_gold"
    ]
   },
   {
@@ -55878,7 +56927,8 @@
    "type": "vinery:wine_fermentation",
    "output": "vinery:red_wine",
    "quests": [
-    "harvest2_wine"
+    "harvest2_wine",
+    "builder4_wine"
    ]
   },
   {
@@ -57607,7 +58657,8 @@
     "minecraft:honey_block"
    ],
    "quests": [
-    "orchard_2"
+    "orchard_2",
+    "builder3_treat"
    ],
    "claim": "蜂蜜点心的配方中有 minecraft:honey_block"
   },
@@ -58042,7 +59093,8 @@
     "everlit:kindling_builder_t6"
    ],
    "quests": [
-    "builder7_kindling"
+    "builder7_kindling",
+    "builder7_base"
    ]
   },
   {
@@ -58315,7 +59367,8 @@
    "output": "ad_astra:desh_plate",
    "quests": [
     "artisan6_batch",
-    "arcane6_desh"
+    "arcane6_desh",
+    "builder6_plate"
    ],
    "input_any": [
     "ad_astra:desh_ingots"
@@ -58382,7 +59435,8 @@
    "output": "create:mechanical_press",
    "quests": [
     "artisan_press",
-    "expedition3_press"
+    "expedition3_press",
+    "builder_press"
    ],
    "input_any": [
     "create:shaft"
@@ -58395,7 +59449,8 @@
    "quests": [
     "artisan_basin",
     "expedition3_basin",
-    "harvest4_basin"
+    "harvest4_basin",
+    "builder_basin"
    ],
    "input_any": [
     "create:andesite_alloy"
@@ -58517,7 +59572,8 @@
    "type": "pneumaticcraft:pressure_chamber",
    "output": "everlit:kindling_artisan_t6",
    "quests": [
-    "artisan6_kindling"
+    "artisan6_kindling",
+    "builder7_boiler"
    ],
    "input_any": [
     "ad_astra:desh_plate"
@@ -60061,7 +61117,8 @@
    "type": "bakery:stove",
    "output": "bakery:baguette",
    "quests": [
-    "harvest2_baguette"
+    "harvest2_baguette",
+    "builder2_bread"
    ],
    "input_any": [
     "bakery:sweet_dough"
@@ -60149,7 +61206,8 @@
    "type": "create:mixing",
    "output": "everlit:kindling_harvest_t6",
    "quests": [
-    "harvest6_kindling"
+    "harvest6_kindling",
+    "builder7_kitchen"
    ],
    "input_any": [
     "ad_astra:strophar_mushroom"
@@ -60186,6 +61244,194 @@
    ],
    "input_any": [
     "ad_astra:cheese_block"
+   ]
+  },
+  {
+   "claim": "按 EMI 用安山机壳、铁板和铁锭做动力锯。让原木先过一遍去皮，再过一遍锯成木板。",
+   "type": "minecraft:crafting_shaped",
+   "output": "create:mechanical_saw",
+   "quests": [
+    "builder_sawbench"
+   ],
+   "input_any": [
+    "create:andesite_casing"
+   ]
+  },
+  {
+   "claim": "压两次收四个构件和两份沙砾。停机时先取走沙砾，别往还没清空的盆里继续加料。",
+   "type": "create:compacting",
+   "output": "minecraft:gravel",
+   "quests": [
+    "builder_gravel"
+   ],
+   "input_any": [
+    "minecraft:bricks"
+   ]
+  },
+  {
+   "claim": "把四个构件和一阶许可证放上工作台，收四个胚，收回许可证。四胚送熔炉逐个烧。",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kindling_blank_builder_t1",
+   "quests": [
+    "builder_blanks"
+   ],
+   "input_any": [
+    "everlit:permit_t1"
+   ]
+  },
+  {
+   "claim": "铁锭、活塞和平滑石按 EMI 做铸币机。先让许可证任务登记，再放进工坊。",
+   "type": "minecraft:crafting_shaped",
+   "output": "lightmanscurrency:coinmint",
+   "quests": [
+    "builder2_mint"
+   ],
+   "input_any": [
+    "minecraft:piston"
+   ]
+  },
+  {
+   "claim": "按 EMI 用沙砾、黏土、水和沙等合成工程混凝土。两压共四块，核对是沉浸工程的方块。",
+   "type": "immersiveengineering:turn_and_copy",
+   "output": "immersiveengineering:concrete",
+   "quests": [
+    "builder3_concrete"
+   ],
+   "input_any": [
+    "forge:gravel"
+   ]
+  },
+  {
+   "claim": "用黑曜石板加工黄铜机壳制成列车机壳。每压一件，提前备两件。",
+   "type": "create:item_application",
+   "output": "create:railway_casing",
+   "quests": [
+    "builder3_rail"
+   ],
+   "input_any": [
+    "create:brass_casing"
+   ]
+  },
+  {
+   "claim": "铸币机投入钻石铸币。两压各投两枚，注意和行会币分开。",
+   "type": "lightmanscurrency:coin_mint",
+   "output": "lightmanscurrency:coin_diamond",
+   "quests": [
+    "builder5_diamond"
+   ],
+   "input_any": [
+    "forge:gems/diamond"
+   ]
+  },
+  {
+   "claim": "紫颂果参与发酵做紫颂酒。用一瓶配四个构件和五阶许可证，这批开始每次出十六个火种。",
+   "type": "vinery:wine_fermentation",
+   "output": "vinery:chorus_wine",
+   "quests": [
+    "builder5_wine"
+   ],
+   "input_any": [
+    "minecraft:chorus_fruit"
+   ]
+  },
+  {
+   "claim": "把下界合金锭放进铸币机。每压只投一枚币，两次共两枚。",
+   "type": "lightmanscurrency:coin_mint",
+   "output": "lightmanscurrency:coin_netherite",
+   "quests": [
+    "builder6_coins"
+   ],
+   "input_any": [
+    "forge:ingots/netherite"
+   ]
+  },
+  {
+   "claim": "窑炉火种 1",
+   "type": "minecraft:smelting",
+   "output": "everlit:kindling_builder_t1",
+   "quests": [
+    "builder_kindling"
+   ],
+   "input_any": [
+    "everlit:kindling_blank_builder_t1"
+   ]
+  },
+  {
+   "claim": "窑炉火种 2",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kindling_builder_t2",
+   "quests": [
+    "builder2_kindling"
+   ],
+   "input_any": [
+    "everlit:permit_t2"
+   ]
+  },
+  {
+   "claim": "窑炉火种 3",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kindling_builder_t3",
+   "quests": [
+    "builder3_kindling"
+   ],
+   "input_any": [
+    "everlit:permit_t3"
+   ]
+  },
+  {
+   "claim": "窑炉火种 4",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kindling_builder_t4",
+   "quests": [
+    "builder4_kindling"
+   ],
+   "input_any": [
+    "everlit:permit_t4"
+   ]
+  },
+  {
+   "claim": "窑炉火种 5",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kindling_builder_t5",
+   "quests": [
+    "builder5_kindling"
+   ],
+   "input_any": [
+    "everlit:permit_t5"
+   ]
+  },
+  {
+   "claim": "窑炉火种 6",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kindling_builder_t6",
+   "quests": [
+    "builder6_kindling",
+    "builder7_pair"
+   ],
+   "input_any": [
+    "everlit:permit_t6"
+   ]
+  },
+  {
+   "claim": "窑炉火种 7",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kindling_builder_t7",
+   "quests": [
+    "builder7_kindling"
+   ],
+   "input_any": [
+    "everlit:permit_t7"
+   ]
+  },
+  {
+   "claim": "磨沙砾得燧石",
+   "type": "create:milling",
+   "output": "minecraft:flint",
+   "quests": [
+    "builder_gravel"
+   ],
+   "input_any": [
+    "minecraft:gravel"
    ]
   }
  ],

@@ -123,7 +123,7 @@ class Expansion(unittest.TestCase):
     def test_phase1_book_and_finish(self):
         # 同时核对两页清单和实际生成的任务，包含新加在页尾的可选任务。
         scope = [key for key in self.quests if reach.quest_chapter(key) == 1]
-        self.assertEqual(375, len(scope))
+        self.assertEqual(381, len(scope))
         # 仅源码仓库带设计文档。导出环境始终执行下方任务条件检查。
         docs = ci_inputs.ROOT / "docs"
         if (docs / "ch1.md").exists() or (docs / "PHASE1.md").exists():
@@ -271,6 +271,25 @@ class Expansion(unittest.TestCase):
             self.assertEqual(mix["results"][1], {"item": "farmersdelight:organic_compost"} if n == 4 else
                              {"item": "mysticalagriculture:inferium_essence", "count": 4})
         self.assertEqual(self.quests["harvest7_pair"]["tasks"][0]["count"], 2)
+
+    def test_builder_tier_pages(self):
+        outputs = self.assert_guild_pages("builder", 32, [15, 10, 9, 9, 8, 9, 9])
+        self.assertTrue({"create:mechanical_saw", "create:basin", "create:mechanical_press",
+                         "lightmanscurrency:coinmint", "lightmanscurrency:coin_diamond",
+                         "lightmanscurrency:coin_netherite", "everlit:press_builder_t7"} <= outputs)
+        rows = {r["id"]: r for r in everlit_gen.read_json(ci_inputs.ROOT / "design/sheets/recipes.json", [])}
+        for n in range(1, 7):
+            cycle = rows[f"builder_panel_t{n}"]["json"]["results"]
+            self.assertEqual(cycle[0]["count"], 2)
+            self.assertEqual(cycle[1:], [] if n == 2 else [{"item": "minecraft:gravel"}])
+        for n, prep in enumerate(["hall", "stone", "warehouse", "rod", "bricks", "pair"], 2):
+            permit = self.quests[f"builder{n}_permit"]
+            self.assertEqual(self.quests[f"builder{n}_{prep}"]["deps"], permit["deps"])
+            self.assertIn(f"builder{n}_permit", self.quests[f"builder{n}_kindling"]["deps"])
+            craft = rows[f"kindling_builder_t{n}"]
+            self.assertIn(f"everlit:permit_t{n}", craft["ingredients"])
+            self.assertEqual(craft["count"], 4 if n < 5 else 16)
+        self.assertEqual(self.quests["builder7_pair"]["tasks"][0]["count"], 2)
 
     def test_saved_progress_baseline(self):
         before = json.loads(Path(__file__).with_name("quest_compat.json").read_text(encoding="utf-8"))
