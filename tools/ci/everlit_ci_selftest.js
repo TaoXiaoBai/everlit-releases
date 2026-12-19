@@ -253,7 +253,55 @@ function everlitCheckOreModifiers(server) {
   }
 }
 
+function everlitCheckSpawnZone(server) {
+  var level = server.overworld()
+  var spawn = level.getSharedSpawnPos()
+  var Factory = Java.loadClass('net.minecraftforge.event.ForgeEventFactory')
+  var Spawn = Java.loadClass('net.minecraft.world.entity.MobSpawnType')
+  function fire(id, dx, dz, reason, expected) {
+    var mob = level.createEntity(id)
+    mob.setPos(spawn.getX() + dx, spawn.getY(), spawn.getZ() + dz)
+    Factory.onFinalizeSpawn(mob, level, level.getCurrentDifficultyAt(spawn), reason, null, null)
+    var result = mob.isSpawnCancelled()
+    everlitSelftestRecord('出生区 ' + id + ' ' + reason + ' ' + dx + ',' + dz, result === expected, String(result))
+  }
+  fire('minecraft:elder_guardian', 300, 400, Spawn.NATURAL, true)
+  fire('minecraft:elder_guardian', 301, 400, Spawn.NATURAL, false)
+  fire('minecraft:elder_guardian', 500, 0, Spawn.STRUCTURE, true)
+  fire('minecraft:elder_guardian', 0, 0, Spawn.COMMAND, false)
+  fire('minecraft:ravager', -500, 0, Spawn.CHUNK_GENERATION, true)
+  var Registries = Java.loadClass('net.minecraft.core.registries.Registries')
+  var types = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries').STRUCTURE_PLACEMENT
+  var sets = server.registryAccess().registryOrThrow(Registries.STRUCTURE_SET)
+  var state = level.getChunkSource().getGeneratorState()
+  var startX = Math.floor(spawn.getX() / 16)
+  var startZ = Math.floor(spawn.getZ() / 16)
+  var seen = 0
+  var near = 0
+  var leaks = []
+  sets.keySet().forEach(function (key) {
+    var place = sets.get(key).placement()
+    if (String(types.getKey(place.type())) !== 'everlit:spawn_zone') return
+    seen++
+    var step = place.spacing()
+    // 对于一个分布格，原版只可能尝试其唯一候选。多走一格覆盖两端不对齐的边界。
+    for (var x = startX - 32; x <= startX + 32 + step; x += step) {
+      for (var z = startZ - 32; z <= startZ + 32 + step; z += step) {
+        var pos = place.getPotentialStructureChunk(level.getSeed(), x, z)
+        var dx = pos.x * 16 - spawn.getX()
+        var dz = pos.z * 16 - spawn.getZ()
+        if (dx * dx + dz * dz > 500 * 500) continue
+        near++
+        if (place.isStructureChunk(state, pos.x, pos.z)) leaks.push(String(key))
+      }
+    }
+  })
+  everlitSelftestRecord('出生区高危结构组', seen === 51 && near > 0 && !leaks.length,
+    seen + ' 组，区内 ' + near + ' 个候选，漏过 ' + leaks.join(','))
+}
+
 function everlitSelftestLocate(server) {
+  everlitSelftestGroup('出生区安全', function () { everlitCheckSpawnZone(server) })
   everlitSelftestGroup('散矿覆盖', function () { everlitCheckOreModifiers(server) })
   everlitSelftestGroup('出生区矿物', function () { everlitSurveyOres(server) })
   var Registries = Java.loadClass('net.minecraft.core.registries.Registries')
@@ -297,6 +345,9 @@ function everlitSelftestLocate(server) {
         var dx = pos.getX() - spawn.getX()
         var dz = pos.getZ() - spawn.getZ()
         var distance = Math.round(Math.sqrt(dx * dx + dz * dz))
+        if (targets[i][2] == 'minecraft:overworld') {
+          everlitSelftestRecord('首领住处在出生区之外 ' + id, dx * dx + dz * dz > 500 * 500, distance)
+        }
         everlitSelftestRecord('从出生点能找到' + label, true, id + '（' + targets[i][2] + '）：在 x=' + pos.getX() + ' z=' + pos.getZ() + '，离出生点约 ' + distance + ' 格，搜索用时 ' + seconds + ' 秒')
       }
     } catch (error) {

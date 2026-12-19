@@ -841,6 +841,7 @@ ServerEvents.tick(function (event) {
 global.everlitSpawnChecks = 0
 global.everlitSpawnHook = function (event) {
   global.everlitSpawnChecks++
+  if (global.everlitSpawnElite && global.everlitSpawnElite(event)) return
   if (String(event.getSpawnType()) != 'NATURAL') {
     return
   }
