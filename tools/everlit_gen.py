@@ -235,6 +235,25 @@ def outputs(root: Path):
         files[f"{kjs}/server_scripts/everlit_generated_tags.js"] = build_tags(tags).encode("utf-8")
     if recipes:
         files[f"{kjs}/server_scripts/everlit_generated_recipes.js"] = build_recipes(recipes).encode("utf-8")
+    ore_rows = read_csv(sheets / "ore_adjustments.csv")
+    if ore_rows:
+        source = "design/sheets/ore_adjustments.csv"
+        lines = [HEADER.format(source=source), "global.everlitOreAdjustments = {"]
+        seen = set()
+        for number, row in enumerate(ore_rows, 2):
+            rid, kind, edits = row['id'], row['type'], json.loads(row['edits'])
+            if rid in seen or not edits:
+                raise ValueError(f"{source} 第 {number} 行重复或无修改")
+            seen.add(rid)
+            for path, change in edits.items():
+                if (path.split('.')[0] not in {'result', 'results', 'output', 'outputs', 'bonus'}
+                        or any(not (key.isalnum() and key not in ('constructor', 'prototype')) for key in path.split('.'))
+                        or not isinstance(change, list) or len(change) != 2):
+                    raise ValueError(f"{source} 第 {number} 行无效产出变更 {path}")
+            lines.append(f"  // {source} 第 {number} 行")
+            lines.append(f"  {js(rid)}: {js([kind, edits])},")
+        lines.append("}")
+        files[f"{kjs}/server_scripts/everlit_generated_ore.js"] = ("\n".join(lines) + "\n").encode("utf-8")
     rail = read_json(sheets / "rail_recipes.json", {})
     if rail:
         source = "design/sheets/rail_recipes.json"

@@ -28,18 +28,23 @@ function everlitCiDumpMods() {
   console.info('[everlit-ci] dumped mods: ' + count)
 }
 
+var everlitCiOres = {}
+
 function everlitCiDumpRecipes(server) {
   var own = []
+  var oreIds = []
   var byNamespace = {}
   var total = 0
   server.getRecipeManager().getRecipeIds().forEach(function (id) {
     var ns = String(id.getNamespace())
+    if (everlitCiOres[String(id)]) oreIds.push(String(id))
     byNamespace[ns] = (byNamespace[ns] || 0) + 1
     total++
     if (ns == 'everlit') {
       own.push(String(id))
     }
   })
+  JsonIO.write(EVERLIT_CI_OUT + 'ore_ids.json', { ids: oreIds })
   own.sort()
   JsonIO.write(EVERLIT_CI_OUT + 'recipes_everlit.json', { count: own.length, ids: own })
   JsonIO.write(EVERLIT_CI_OUT + 'recipe_counts.json', { total: total, by_namespace: byNamespace })
@@ -473,6 +478,11 @@ ServerEvents.recipes(function (event) {
       if (parsed == null) {
         parsed = JSON.parse(text)
       }
+      // 对照矿物加工的完整输入和产量，包括标签、抽奖次数和机器门槛。
+      if (/^(gtceu:(forge_hammer|macerator)\/.*_to_crushed_ore$|everlit:home_|occultism:ritual\/summon_.*_crusher$|mekanism:factory\/.+\/(injecting|purifying)$|mekanism:(crusher|purification_chamber|enrichment_chamber)$|enderio:sag_mill$|powah:crafting\/energizing_orb$|thermal:machine_(smelter|pulverizer)$)/.test(recipeId) ||
+          (/^(thermal:(smelter|pulverizer)|mekanism:(enriching|purifying|crushing|injecting|dissolution|crystallizing)|immersiveengineering:(arc_furnace|crusher|hammer_crushing)|occultism:crushing|bloodmagic:arc|powah:energizing|create:crushing|enderio:sag_milling|tconstruct:ore_melting)$/.test(parsed.type))) {
+        everlitCiOres[recipeId] = parsed
+      }
       var edge = everlitCiEdges(parsed)
       allEdges[recipeId] = [everlitCiTraceType(parsed, recipe), edge.outs, edge.ins]
     } catch (error) {
@@ -523,6 +533,7 @@ ServerEvents.recipes(function (event) {
   console.info('[everlit-ci] recipe trace: 原有 ' + (seen - added) + ' 条，脚本新加 ' + added + ' 条')
   JsonIO.write(EVERLIT_CI_OUT + 'recipes_trace.json', { seen: seen, added: added, unreadable: unreadable, items: out })
   JsonIO.write(EVERLIT_CI_OUT + 'cooking_index.json', cooking)
+  JsonIO.write(EVERLIT_CI_OUT + 'ore_yields.json', everlitCiOres)
   JsonIO.write(EVERLIT_CI_OUT + 'recipes_all_json.json', allEdges)
   console.info('[everlit-ci] recipe edges: 解析不了 ' + unparsed + ' 条')
   for (var namespace in byNamespace) {

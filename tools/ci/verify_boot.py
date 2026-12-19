@@ -10,6 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 import compat_errors
+import ore_yields
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -174,6 +175,9 @@ def main(out_dir: Path) -> int:
             missing = [r["id"] for r in blocks if f"{NS}:{r['id']}" not in have_blocks]
             report("自定义方块已注册", not missing, f"{len(blocks) - len(missing)}/{len(blocks)}" + (f"；缺 {missing}" if missing else ""))
 
+    report("各章矿物增产不超过阶梯", *ore_yields.verify(
+        load(reg / "ore_yields.json") or {}, set((load(reg / "ore_ids.json") or {}).get("ids", [])),
+        ROOT / "build" / "server"))
     report("进世界后的气动工艺燃料表", *verify_fuels(reg))
     for log_name in ("latest.log", "latest-second.log"):
         log_path = out_dir / log_name
