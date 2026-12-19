@@ -112,60 +112,6 @@ def load(path: Path):
 
 
 
-def verify_machine_tiers(reg, sheets):
-    """配方对象与序列化输入交叉核对。只有用原机重新绑定灵魂才是允许的同物品产出。"""
-    tiers = everlit_gen.machine_tiers(sheets)
-    data = load(reg / "machine_tiers.json") or {}
-    recipes = data.get("rows", {})
-    loaded = set(data.get("ids", []))
-    tags = (load(reg / "tags_all.json") or {}).get("items", {})
-    items = set((load(reg / "items.json") or {}).get("ids", []))
-    edges = load(reg / "recipes_all_json.json") or {}
-    objects = load(reg / "recipes_all_obj.json") or {}
-    if not tiers or not loaded or not edges or not objects:
-        return False, "缺少机器归位表或服务端配方"
-    targets = {}
-    bad = []
-    inspected = 0
-    for rid, (_, item, tier, _, _) in tiers.items():
-        targets.setdefault("i:" + item, set()).add(rid)
-        recipe = recipes.get(rid, {})
-        output = recipe.get("result", recipe.get("output", {}))
-        if rid not in loaded or item not in items or output.get("item") != item:
-            bad.append(rid + " 未注册或产物不符")
-            continue
-        if "pattern" in recipe:
-            slots = [recipe["key"][key] for line in recipe["pattern"] for key in line if key != ' ']
-        else:
-            slots = recipe.get("input", recipe.get("ingredients", []))
-        hull = f"gtceu:{tier}_machine_hull"
-        circuit = f"gtceu:circuits/{tier}"
-        if hull not in items or not tags.get(circuit) or {"item": hull} not in slots or {"tag": circuit} not in slots:
-            bad.append(rid + " 缺少实际可用的外壳或电路")
-            continue
-        # 溶解成型、聚合等专用机器可能不暴露原版工作台格子，已逐项核对注册与配方数据。
-        if rid in objects:
-            inspected += 1
-            inputs = objects[rid][1]
-            choices = {"i:" + member for member in tags[circuit]}
-            if ["i:" + hull] not in inputs or not any(group and set(group) <= choices for group in inputs):
-                bad.append(rid + " 配方对象未要求外壳或电路")
-    for rid in edges.keys() | objects.keys():
-        kind, outs, ins = edges.get(rid, ("", [], []))
-        if rid in objects:
-            outs, ins = objects[rid][:2]
-        for target in set(outs) & targets.keys():
-            if rid in targets[target]:
-                continue
-            if kind == "enderio:soul_binding" and [target] in ins:
-                continue
-            bad.append(f"{target} 可从 {rid} 绕过")
-    detail = f"{len(tiers)} 条归位配方，{inspected} 条同时核对了配方对象"
-    if bad:
-        detail += f"，发现 {len(bad)} 处问题。"+ "、".join(sorted(bad)[:10])
-    return not bad, detail
-
-
 def verify_fuels(reg):
     """加载早期有模组在没有世界时请求燃料，另在进世界后核实每条燃料配方。"""
     recipes = (load(reg / "recipes_ns_pneumaticcraft.json") or {}).get("recipes", [])
@@ -229,7 +175,6 @@ def main(out_dir: Path) -> int:
             missing = [r["id"] for r in blocks if f"{NS}:{r['id']}" not in have_blocks]
             report("自定义方块已注册", not missing, f"{len(blocks) - len(missing)}/{len(blocks)}" + (f"；缺 {missing}" if missing else ""))
 
-    report("非 GT 机器需要对应外壳与电路", *verify_machine_tiers(reg, sheets))
     report("各章矿物增产不超过阶梯", *ore_yields.verify(
         load(reg / "ore_yields.json") or {}, set((load(reg / "ore_ids.json") or {}).get("ids", [])),
         ROOT / "build" / "server"))

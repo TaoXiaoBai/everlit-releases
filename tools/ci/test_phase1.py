@@ -73,67 +73,6 @@ def legacy_page(chapter, count):
     return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
 
 
-class MachineTiers(unittest.TestCase):
-    def test_preserve_anchor_ingredients(self):
-        sheets = ci_inputs.ROOT / "design/sheets"
-        original = {r["id"]: r for r in everlit_gen.read_json(sheets / "recipes.json", [])}
-        tiers = everlit_gen.machine_tiers(sheets)
-        self.assertEqual(sum(v[1] == "productivebees:powered_centrifuge" for v in tiers.values()), 2)
-        self.assertEqual({v[2] for v in tiers.values()}, set(everlit_gen.MACHINE_CHAPTER))
-        self.assertFalse(any(v[1].startswith("gtceu:") for v in tiers.values()))
-        count = 0
-        for r in everlit_gen.tiered_recipes(sheets):
-            old = original[r["id"]]
-            rid = "everlit:" + r["id"]
-            if rid not in tiers:
-                self.assertEqual(old, r)
-                continue
-            count += 1
-            source = old.get("json", old)
-            target = r.get("json", r)
-            pattern = "".join(target["pattern"])
-            self.assertEqual(pattern.count("@"), 1)
-            self.assertEqual(pattern.count("%"), 1)
-            for key, ingredient in source["key"].items():
-                self.assertIn(key, pattern)
-                self.assertEqual(ingredient, target["key"][key])
-            self.assertEqual(old["output"], r["output"])
-            self.assertEqual(old.get("replaces"), r.get("replaces"))
-        self.assertGreaterEqual(count, 22)
-
-    def test_voltage_and_alternate_recipe(self):
-        item = "test:machine"
-        hull = "gtceu:mv_machine_hull"
-        slots = [{"item": hull}, {"tag": "gtceu:circuits/mv"}]
-        row = {"result": {"item": item}, "ingredients": slots}
-        graph = {"test:make": ["craft", ["i:" + item], []]}
-        objects = {"test:make": [["i:" + item], [["i:" + hull], ["i:test:circuit"]]]}
-        files = {
-            "machine_tiers.json": {"rows": {"test:make": row}, "ids": ["test:make"]},
-            "recipes_all_obj.json": objects, "recipes_all_json.json": graph,
-            "items.json": {"ids": [item, hull]},
-            "tags_all.json": {"items": {"gtceu:circuits/mv": ["test:circuit"]}},
-        }
-        table = {"test:make": (2, item, "mv", "add", "")}
-        def valid():
-            return verify_boot.verify_machine_tiers(Path("."), Path("."))[0]
-        with patch.object(verify_boot, "load", lambda p: files[p.name]), \
-             patch.object(everlit_gen, "machine_tiers", return_value=table):
-            self.assertTrue(valid())
-            slots[1]["tag"] = "gtceu:circuits/lv"
-            self.assertFalse(valid())
-            slots[1]["tag"] = "gtceu:circuits/mv"
-            objects["test:make"][1][1].append("i:test:wire")
-            self.assertFalse(valid())
-            objects["test:make"][1][1].pop()
-            graph["test:free"] = ["craft", ["i:" + item], [["i:" + item]]]
-            self.assertFalse(valid())
-            graph["test:free"][0] = "enderio:soul_binding"
-            self.assertTrue(valid())
-            graph["test:free"][2][0].append("i:test:wire")
-            self.assertFalse(valid())
-
-
 class OreYields(unittest.TestCase):
     def test_batches_and_extra_roll(self):
         raw = {'type': 'mekanism:injecting', 'itemInput': {'ingredient': {'tag': 'forge:raw_materials/iron'},
@@ -678,6 +617,25 @@ class Expansion(unittest.TestCase):
             for term in (*terms, "EMI", "−20", "94", "−32", "72"):
                 self.assertIn(term, guide)
 
+    def test_early_quest_handoffs_in_both_languages(self):
+        hints = {
+            "ch0_campfire.text0": (("背包里留一堆", "额外做一堆"), ("Keep one campfire", "make an extra")),
+            "watch_camp.text1": (("额外做一堆", "留一堆用来制作火盆"), ("extra campfire", "for the brazier")),
+            "ch0_iron.text4": (("露头", "阶梯", "通用机械"), ("exposed iron", "staircase", "Mekanism")),
+            "nexus_dust.text0": (("锡石样本", "通用机械", "熔炉"), ("cassiterite", "Mekanism", "furnace")),
+            "nexus_dust.text2": (("出四份", "按三份算"), ("show four", "Plan for three")),
+            "nexus_bronze.text2": (("8 个锭", "10 个锭", "4 批"), ("Eight ingots", "ten ingots", "Four batches")),
+            "nexus_boiler.text6": (("拿到背包", "枢机会入门", "都已登记", "再摆放"),
+                                  ("Hold the boiler", "both", "Nexus Guild", "register it", "then place it")),
+        }
+        for i, lang in enumerate(("zh_cn", "en_us")):
+            path = ci_inputs.ROOT / "pack/kubejs/assets/everlit/lang" / (lang + ".json")
+            lines = json.loads(path.read_text(encoding="utf-8"))
+            for key, terms in hints.items():
+                with self.subTest(language=lang, quest=key):
+                    for term in terms[i]:
+                        self.assertIn(term, lines["everlit.quest." + key])
+
     def test_emi_resolved_version_respects_pin(self):
         import csv
         with (ci_inputs.ROOT / "design/sheets/mods.csv").open(encoding="utf-8") as source:
@@ -850,6 +808,35 @@ class Expansion(unittest.TestCase):
                 file.write_bytes(starter + b"renderDistance:12\n")
                 ci_inputs.configure_client_fixture(out)
                 self.assertFalse(fix.exists())
+
+    def test_client_player_profile(self):
+        """client_profile.txt 写着 player 时，测试实例不缩视距，也不补 ModernFix 设置。"""
+        with tempfile.TemporaryDirectory() as temp, patch.object(ci_inputs, "ROOT", Path(temp).resolve()):
+            run = ci_inputs.ROOT / "run"
+            out = run / "kubejs/exported/everlit"
+            out.mkdir(parents=True)
+            script = run / "kubejs/startup_scripts/zz_everlit_ci_screens.js"
+            script.parent.mkdir()
+            script.touch()
+            options = run / "options.txt"
+            fix = run / "config/modernfix-mixins.properties"
+            profile = ci_inputs.ROOT / "tools/ci/client_profile.txt"
+            profile.parent.mkdir(parents=True)
+            with patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
+                profile.write_text("player\n")
+                options.write_bytes(b"lang:zh_cn\n")
+                ci_inputs.configure_client_fixture(out)
+                self.assertEqual(options.read_bytes(), b"lang:zh_cn\n")
+                self.assertFalse(fix.exists())
+                profile.write_text("fixture\n")
+                ci_inputs.configure_client_fixture(out)
+                self.assertIn(b"renderDistance:3", options.read_bytes())
+                self.assertTrue(fix.exists())
+
+    def test_client_profile_not_left_on_player(self):
+        """量内存用的开关不能留在主干上：留着的话每一轮都不再测功能。"""
+        profile = ci_inputs.ROOT / "tools/ci/client_profile.txt"
+        self.assertFalse(profile.is_file() and profile.read_text().strip() == "player")
 
     def test_river_kitchen(self):
         path = ci_inputs.ROOT / "pack/kubejs/data/everlit/advancements/harvest/river_catch.json"

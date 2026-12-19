@@ -145,66 +145,6 @@ def js(value):
     return json.dumps(value, ensure_ascii=False)
 
 
-# 电压归位表同时驱动本包锚点、模组原配方和工作台自测。保留原料的最后一份。
-MACHINE_CHAPTER = {"lv": 2, "mv": 3, "hv": 4, "ev": 4, "iv": 5, "luv": 6, "zpm": 6, "uv": 7}
-
-
-def machine_tiers(sheets):
-    result = {}
-    for number, row in enumerate(read_csv(sheets / "homing.csv"), 2):
-        tier = row.get("voltage")
-        if not tier:
-            continue
-        key = row["recipe"]
-        cells = row["slots"]
-        if key in result or not key or MACHINE_CHAPTER.get(tier) != int(row["chapter"]):
-            raise ValueError(f"homing.csv 第 {number} 行的配方或电压无效")
-        if cells not in ("add", "extend", "widen"):
-            cells = [int(i) for i in cells.split(":")]
-            if len(set(cells)) != 2 or len(cells) != 2 or min(cells) < 0:
-                raise ValueError(f"homing.csv 第 {number} 行的格位无效")
-        result[key] = (number, row["item"], tier, cells, row["layout"].replace("~", " "))
-    return result
-
-
-def tiered_recipes(sheets):
-    recipes = read_json(sheets / "recipes.json", [])
-    tiers = {k: v for k, v in machine_tiers(sheets).items() if k.startswith("everlit:")}
-    for r in recipes:
-        key = "everlit:" + r["id"]
-        if key not in tiers:
-            continue
-        number, item, tier, (a, b), layout = tiers.pop(key)
-        shaped = r if r["type"] == "shaped" else r["json"]
-        if r["output"] != item or "/".join(shaped["pattern"]) != layout:
-            raise ValueError(f"{key} 不再匹配 homing.csv 第 {number} 行")
-        grid = list("".join(shaped["pattern"]))
-        width = len(shaped["pattern"][0])
-        grid[a], grid[b] = "@", "%"
-        if not set(shaped["key"]) <= set(grid):
-            raise ValueError(f"{key} 会丢失原料")
-        shaped["pattern"] = ["".join(grid[i:i+width]) for i in range(0, len(grid), width)]
-        hull, circuit = f"gtceu:{tier}_machine_hull", f"gtceu:circuits/{tier}"
-        if shaped is r:
-            shaped["key"].update({"@": hull, "%": "#" + circuit})
-        else:
-            shaped["key"].update({"@": {"item": hull}, "%": {"tag": circuit}})
-            r["refs"].extend([hull, "#" + circuit])
-        r["source"] += f"；homing.csv 第 {number} 行，{tier.upper()} 外壳和电路"
-    if tiers:
-        raise ValueError(f"归位表中缺少本包配方 {list(tiers)}")
-    return recipes
-
-
-def machine_script(sheets):
-    lines = [HEADER.format(source="design/sheets/homing.csv"), "global.everlitMachineTiers = {"]
-    for rid, (number, item, tier, cells, layout) in machine_tiers(sheets).items():
-        if not rid.startswith("everlit:"):
-            lines.append(f"  // homing.csv 第 {number} 行")
-            lines.append(f"  {js(rid)}: {js([item, tier, cells, layout])},")
-    return "\n".join([*lines, "}", ""]).encode("utf-8")
-
-
 def build_recipes(recipes):
     lines = [HEADER.format(source="design/sheets/recipes.json"),
              "ServerEvents.recipes(function (event) {"]
@@ -276,7 +216,7 @@ def outputs(root: Path):
     sheets = root / "design" / "sheets"
     items = read_csv(sheets / "items.csv")
     tags = read_csv(sheets / "tags.csv")
-    recipes = tiered_recipes(sheets)
+    recipes = read_json(sheets / "recipes.json", [])
     kjs = "pack/kubejs"
     files = {}
     if items:
@@ -295,8 +235,6 @@ def outputs(root: Path):
         files[f"{kjs}/server_scripts/everlit_generated_tags.js"] = build_tags(tags).encode("utf-8")
     if recipes:
         files[f"{kjs}/server_scripts/everlit_generated_recipes.js"] = build_recipes(recipes).encode("utf-8")
-    if machine_tiers(sheets):
-        files[f"{kjs}/server_scripts/everlit_generated_machines.js"] = machine_script(sheets)
     ore_rows = read_csv(sheets / "ore_adjustments.csv")
     if ore_rows:
         source = "design/sheets/ore_adjustments.csv"

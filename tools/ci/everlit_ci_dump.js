@@ -29,17 +29,14 @@ function everlitCiDumpMods() {
 }
 
 var everlitCiOres = {}
-var everlitCiMachines = {}
 
 function everlitCiDumpRecipes(server) {
   var own = []
   var oreIds = []
-  var machineIds = []
   var byNamespace = {}
   var total = 0
   server.getRecipeManager().getRecipeIds().forEach(function (id) {
     var ns = String(id.getNamespace())
-    if (everlitCiMachines[String(id)]) machineIds.push(String(id))
     if (everlitCiOres[String(id)]) oreIds.push(String(id))
     byNamespace[ns] = (byNamespace[ns] || 0) + 1
     total++
@@ -47,7 +44,6 @@ function everlitCiDumpRecipes(server) {
       own.push(String(id))
     }
   })
-  JsonIO.write(EVERLIT_CI_OUT + 'machine_tiers.json', { ids: machineIds, rows: everlitCiMachines })
   JsonIO.write(EVERLIT_CI_OUT + 'ore_ids.json', { ids: oreIds })
   own.sort()
   JsonIO.write(EVERLIT_CI_OUT + 'recipes_everlit.json', { count: own.length, ids: own })
@@ -487,8 +483,6 @@ ServerEvents.recipes(function (event) {
           (/^(thermal:(smelter|pulverizer)|mekanism:(enriching|purifying|crushing|injecting|dissolution|crystallizing)|immersiveengineering:(arc_furnace|crusher|hammer_crushing)|occultism:crushing|bloodmagic:arc|powah:energizing|create:crushing|enderio:sag_milling|tconstruct:ore_melting)$/.test(parsed.type))) {
         everlitCiOres[recipeId] = parsed
       }
-      if (global.everlitMachineTiers[recipeId] || recipeId.indexOf('everlit:home') === 0)
-        everlitCiMachines[recipeId] = parsed
       var edge = everlitCiEdges(parsed)
       allEdges[recipeId] = [everlitCiTraceType(parsed, recipe), edge.outs, edge.ins]
     } catch (error) {

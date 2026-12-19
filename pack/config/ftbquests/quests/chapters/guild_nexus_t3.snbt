@@ -201,7 +201,6 @@
 				"{everlit.quest.nexus3_inscriber.text2}"
 				""
 				"{everlit.quest.nexus3_inscriber.text4}"
-				"{everlit.quest.nexus3_inscriber.text5}"
 			]
 			id: "0459162C9107BBC2"
 			rewards: [
@@ -524,10 +523,7 @@
 		}
 		{
 			dependencies: ["7092FF7E66542C50"]
-			description: [
-				"{everlit.quest.nexus3_primitive.text0}"
-				"{everlit.quest.nexus3_primitive.text1}"
-			]
+			description: ["{everlit.quest.nexus3_primitive.text0}"]
 			id: "096B786A3BB6CD3F"
 			optional: true
 			rewards: [
@@ -577,10 +573,7 @@
 		}
 		{
 			dependencies: ["2BF9AA3E3D0FB5B7"]
-			description: [
-				"{everlit.quest.nexus3_smelter.text0}"
-				"{everlit.quest.nexus3_smelter.text1}"
-			]
+			description: ["{everlit.quest.nexus3_smelter.text0}"]
 			id: "5540D9C2160C51AA"
 			optional: true
 			rewards: [

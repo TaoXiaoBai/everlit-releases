@@ -1,398 +1,80 @@
-item,mod,chapter,category,magic,note,voltage,recipe,slots,layout
-gtceu:lv_machine_hull,GregTech,2,锚点件,,每台 LV 机器都要一个,,,,
-create:brass_casing,机械动力,2,锚点件,,黄铜阶段的机器大多要它；一个核心出两个,,,,
-immersiveengineering:light_engineering,沉浸工程,2,锚点件,,多方块机器的结构件；一个核心出四个,,,,
-immersiveengineering:heavy_engineering,沉浸工程,2,锚点件,,多方块机器的结构件；一个核心出四个,,,,
-immersiveengineering:rs_engineering,沉浸工程,2,锚点件,,多方块机器的结构件；一个核心出四个,,,,
-botania:runic_altar,植物魔法,2,锚点件,是,只做一次的设备，按 H-03 直接加在它自己身上,,,,
-ars_nouveau:enchanting_apparatus,新生魔艺,2,锚点件,是,同上,,,,
-ars_nouveau:scribes_table,新生魔艺,2,锚点件,是,同上,,,,
-irons_spellbooks:inscription_table,铁魔法,2,锚点件,是,同上,,,,
-irons_spellbooks:scroll_forge,铁魔法,2,锚点件,是,同上,,,,
-irons_spellbooks:arcane_anvil,铁魔法,2,锚点件,是,同上,,,,
-irons_spellbooks:alchemist_cauldron,铁魔法,2,锚点件,是,同上,,,,
-gtceu:lv_assembler,GregTech,2,机器,,靠 LV 机器外壳带门槛,,,,
-gtceu:lv_steam_turbine,GregTech,2,机器,,靠 LV 机器外壳带门槛,,,,
-create:mechanical_crafter,机械动力,2,机器,,靠黄铜机壳带门槛,,,,
-create:andesite_casing,机械动力,1,不归位,,第一章的东西，不设门槛,,,,
-create:copper_casing,机械动力,1,不归位,,第一章的东西，不设门槛,,,,
-tconstruct:smeltery_controller,匠魂,1,不归位,,第一章的东西，不设门槛,,,,
-gtceu:mv_machine_hull,GregTech,3,锚点件,,每台 MV 机器都要一个,,,,
-thermal:machine_frame,Thermal,3,锚点件,,Thermal 的每台机器都要一个,,,,
-enderio:void_chassis,Ender IO,3,锚点件,,Ender IO 的每台机器都要一个,,,,
-pneumaticcraft:pressure_tube,PneumaticCraft,3,锚点件,,气压机器大多要它，也是管道本身；一个核心出八根,,,,
-ae2:inscriber,Applied Energistics 2,3,锚点件,,只做一次的设备，按 H-03 直接加在它自己身上,mv,everlit:home_inscriber,0:2,aba/cXa/aba
-ae2:controller,Applied Energistics 2,3,锚点件,,同上,mv,everlit:home_me_controller,0:2,aba/bcb/aXa
-ae2:drive,Applied Energistics 2,3,锚点件,,同上,mv,everlit:home_me_drive,0:2,aba/cXc/aba
-bloodmagic:altar,Blood Magic,3,锚点件,是,只做一次的设备,,,,
-bloodmagic:soulforge,Blood Magic,3,锚点件,是,同上,,,,
-bloodmagic:alchemytable,Blood Magic,3,锚点件,是,同上,,,,
-occultism:golden_sacrificial_bowl,Occultism,3,锚点件,是,每个仪式场地要一个,,,,
-gtceu:mv_assembler,GregTech,3,机器,,靠 MV 机器外壳带门槛,,,,
-enderio:alloy_smelter,Ender IO,3,机器,,靠虚空框架带门槛,mv,enderio:alloy_smelter,0:1,IFI/FVF/GCG
-thermal:machine_smelter,Thermal,3,机器,,靠机器框架带门槛,mv,thermal:machine_smelter,0:2,~X~/YCY/IPI
-gtceu:hv_machine_hull,GregTech,4,锚点件,,每台 HV 机器都要一个,,,,
-gtceu:ev_machine_hull,GregTech,4,锚点件,,每台 EV 机器都要一个,,,,
-mekanism:steel_casing,Mekanism,4,锚点件,,Mekanism 的大多数机器都要一个,,,,
-industrialforegoing:machine_frame_pity,Industrial Foregoing,4,锚点件,,它的机器都从这个框架来，更高级的框架也是用它升上去的,,,,
-ae2:molecular_assembler,Applied Energistics 2,4,锚点件,,自动合成；只做一次的设备，按 H-03 直接加在它自己身上,hv,everlit:home_molecular_assembler,0:2,aba/cde/aXa
-ae2:crafting_unit,Applied Energistics 2,4,锚点件,,自动合成的处理器从它升上去,hv,everlit:home_crafting_unit,0:2,aba/cdc/aXa
-bloodmagic:alchemicalreactionchamber,Blood Magic,4,锚点件,是,只做一次的设备,,,,
-botania:terra_plate,Botania,4,锚点件,是,只做一次的设备,,,,
-gtceu:hv_assembler,GregTech,4,机器,,靠 HV 机器外壳带门槛,,,,
-mekanism:enrichment_chamber,Mekanism,4,机器,,靠钢质机壳带门槛,hv,mekanism:enrichment_chamber,3:0,ACA/IXI/ACA
-mekanism:metallurgic_infuser,Mekanism,4,不归位,,它的配方不用钢质机壳，是 Mekanism 的入门机器，不设门槛,,,,
-industrialforegoing:dissolution_chamber,Industrial Foregoing,4,机器,,靠简陋机器框架带门槛,hv,industrialforegoing:dissolution_chamber,6:0,PCP/BMB/GDG
-ae2:pattern_provider,Applied Energistics 2,4,不归位,,它有方块和线缆两种形态可以互相转换，不好设门槛；靠分子装配室和合成单元把自动合成拦住,,,,
-gtceu:iv_machine_hull,GregTech,5,锚点件,,每台 IV 机器都要一个,,,,
-ae2:quantum_link,Applied Energistics 2,5,锚点件,,ME量子链接仓：一座量子桥两头各一个,iv,everlit:home5_quantum_link,0:1,aba/bXb/aba
-mekanism:teleporter,Mekanism,5,锚点件,,只做几次的设备，直接加在它自己身上,iv,everlit:home5_teleporter,1:3,CSC/STS/CXC
-botania:gaia_pylon,Botania,5,锚点件,是,召唤盖亚守护者的仪式要用,,,,
-enderio:ensouled_chassis,Ender IO,5,锚点件,,Ender IO 带灵魂的机器都要一个,,,,
-ad_astra:nasa_workbench,Ad Astra,6,锚点件,,造火箭的工作台；四种火箭都在它上面拼,luv,everlit:home6_nasa_workbench,3:6,|X|/TCT/#B#
-ad_astra:launch_pad,Ad Astra,6,锚点件,,火箭要立在发射台上才能起飞,,,,
-mekanism:antiprotonic_nucleosynthesizer,Mekanism,6,锚点件,,反质子核合成器：只做一两台的设备,luv,everlit:home6_antiprotonic_nucleosynthesizer,3:0,#C#/AXA/#C#
-gtceu:luv_machine_hull,GregTech,6,锚点件,,每台 LuV 机器都要一个,,,,
-mekanism:sps_port,Mekanism,7,锚点件,,超临界移相器的端口：一座要两个,,,,
-computercraft:computer_normal,CC: Tweaked,2,锚点件,,普通电脑带核心，高级电脑只允许从普通电脑升级,lv,everlit:home_computercraft_computer_normal,0:2,SXS/SRS/SGS
-computercraft:computer_advanced,CC: Tweaked,2,机器,,沿用普通电脑与其中的核心，使用原生升级配方保留程序,,,,
-powah:dielectric_casing,Powah!,3,锚点件,,供电设备的介电机壳,,,,
-thermal:energy_duct,Thermal Dynamics,3,锚点件,,每批四根能量管道,,,,
-thermal:fluid_duct,Thermal Dynamics,3,锚点件,,每批四根普通流体管道,,,,
-thermal:fluid_duct_windowed,Thermal Dynamics,3,锚点件,,每批四根透明流体管道,,,,
-bigreactors:basic_reactorcontroller,Extreme Reactors,4,锚点件,,基础反应堆控制器，每座一个,ev,everlit:home_bigreactors_basic_reactorcontroller,3:2,XKC/YDY/CRC
-bigreactors:reinforced_reactorcontroller,Extreme Reactors,4,锚点件,,强化反应堆控制器，每座一个,ev,everlit:home_bigreactors_reinforced_reactorcontroller,3:2,XKC/YDY/CRC
-appmek:chemical_cell_housing,Applied Mekanistics,4,锚点件,,ME 化学品元件外壳,,,,
-advanced_ae:reaction_chamber,AdvancedAE,5,锚点件,,量子部件加工用反应室,iv,everlit:home_advanced_ae_reaction_chamber,6:3,XME/FVF/GBG
-draconicevolution:crafting_core,Draconic Evolution,6,锚点件,,聚合装置的合成核心,luv,everlit:home_draconicevolution_crafting_core,1:3,XBA/BCB/ABA
-railways:semaphore,Steam 'n' Rails,2,锚点件,,一批四个臂板信号机,,,,
-railways:track_coupler,Steam 'n' Rails,2,锚点件,,列车连接器,,,,
-createoreexcavation:vein_finder,Create Ore Excavation,3,锚点件,,探矿器,,,,
-createoreexcavation:vein_atlas,Create Ore Excavation,3,锚点件,,矿脉图册,,,,
-createoreexcavation:sample_drill,Create Ore Excavation,3,锚点件,,取样钻机,mv,everlit:home_rail_sample_drill,0:6,beb/mCX/sDs
-createoreexcavation:drilling_machine,Create Ore Excavation,3,锚点件,,五乘五钻机,mv,everlit:home_rail_drilling_machine,1:3,BbtbB/beSeb/CmDmF/bsssb/BbXbB
-createoreexcavation:extractor,Create Ore Excavation,3,锚点件,,五乘五流体抽取机,mv,everlit:home_rail_extractor,1:3,BbPbB/beHeb/CmDmb/bsssb/BbXbB
-create_new_age:generator_coil,Create New Age,3,锚点件,,货场发电线圈,mv,everlit:home_rail_generator_coil,0:1,CCC/CAC/CXC
-createdieselgenerators:diesel_engine,Create Diesel Generators,4,锚点件,,柴油引擎,hv,everlit:home_rail_diesel_engine,2:6,XQ~/PBP/SFS
-createdieselgenerators:huge_diesel_engine,Create Diesel Generators,4,锚点件,,巨型柴油引擎,hv,everlit:home_rail_huge_diesel_engine,3:0,AFA/SES/PBX
-createbigcannons:cannon_mount,Create Big Cannons,4,锚点件,,运输用炮架,,,,
-mekanism:chemical_dissolution_chamber,Mekanism,6,锚点件,,矿物增产上限5倍，保留原机数据转移,luv,everlit:home_chemical_dissolution_chamber,2:6,YTI/CXC/ITI
-mekanism:chemical_injection_chamber,Mekanism,5,锚点件,,矿物增产上限4倍，保留原机数据转移,iv,everlit:home_chemical_injection_chamber,3:2,XCA/I#I/ACA
-ad_astra:coal_generator,ad_astra,6,机器,,按电压配机器外壳和电路,luv,ad_astra:coal_generator,0:1,###/CFC/###
-ad_astra:compressor,ad_astra,6,机器,,按电压配机器外壳和电路,luv,ad_astra:compressor,4:0,#P#/#~#/#P#
-ad_astra:cryo_freezer,ad_astra,6,机器,,按电压配机器外壳和电路,luv,ad_astra:cryo_freezer,0:1,###/IGI/###
-ad_astra:energizer,ad_astra,6,机器,,按电压配机器外壳和电路,luv,ad_astra:energizer,0:2,#E#/BDB/#E#
-ad_astra:etrionic_blast_furnace,ad_astra,6,机器,,按电压配机器外壳和电路,luv,ad_astra:etrionic_blast_furnace,0:1,###/RBR/###
-ad_astra:fuel_refinery,ad_astra,6,机器,,按电压配机器外壳和电路,luv,ad_astra:fuel_refinery,0:1,###/BFB/###
-ad_astra:gravity_normalizer,ad_astra,6,机器,,按电压配机器外壳和电路,luv,ad_astra:gravity_normalizer,3:4,EDE/###
-ad_astra:oxygen_distributor,ad_astra,6,机器,,按电压配机器外壳和电路,luv,ad_astra:oxygen_distributor,6:0,FGF/FLF/#O#
-ad_astra:oxygen_loader,ad_astra,6,机器,,按电压配机器外壳和电路,luv,ad_astra:oxygen_loader,0:2,#F#/G|G/#R#
-ad_astra:solar_panel,ad_astra,6,机器,,按电压配机器外壳和电路,luv,ad_astra:solar_panel,4:6,PPP/S#S/###
-ad_astra:water_pump,ad_astra,6,机器,,按电压配机器外壳和电路,luv,ad_astra:water_pump,0:2,S#S/SGS/#H#
-advanced_ae:quantum_core,advanced_ae,5,机器,,按电压配机器外壳和电路,iv,advanced_ae:quantumcore,0:2,SES/AUT/SES
-advanced_ae:quantum_crafter,advanced_ae,5,机器,,按电压配机器外壳和电路,iv,advanced_ae:quantumcrafter,0:2,SAS/KUK/SAS
-advanced_ae:quantum_unit,advanced_ae,5,机器,,按电压配机器外壳和电路,iv,advanced_ae:quantumunit,add,minecraft:crafting_shapeless
-ae2:charger,ae2,3,机器,,按电压配机器外壳和电路,mv,ae2:network/blocks/crystal_processing_charger,4:5,aba/a~~/aba
-ae2:condenser,ae2,4,机器,,按电压配机器外壳和电路,hv,ae2:network/blocks/io_condenser,0:2,aba/bcb/aba
-ae2:crafting_accelerator,ae2,4,机器,,按电压配机器外壳和电路,hv,ae2:network/crafting/cpu_crafting_accelerator,add,minecraft:crafting_shapeless
-ae2:crystal_resonance_generator,ae2,3,机器,,按电压配机器外壳和电路,mv,ae2:network/crystal_resonance_generator,0:2,cfc/cqc/iii
-ae2:growth_accelerator,ae2,3,机器,,按电压配机器外壳和电路,mv,ae2:network/blocks/crystal_processing_growth_accelerator,0:2,aba/cdc/aba
-ae2:io_port,ae2,4,机器,,按电压配机器外壳和电路,hv,ae2:network/blocks/io_port,6:0,aaa/bcb/ded
-ae2:spatial_anchor,ae2,5,机器,,按电压配机器外壳和电路,iv,ae2:network/blocks/spatial_anchor,6:0,aaa/bcb/ded
-ae2:spatial_io_port,ae2,5,机器,,按电压配机器外壳和电路,iv,ae2:network/blocks/spatial_io_port,6:0,aaa/bcb/ded
-ae2:vibration_chamber,ae2,3,机器,,按电压配机器外壳和电路,mv,ae2:network/blocks/energy_vibration_chamber,3:5,ded/aba/aca
-bigreactors:basic_turbinecontroller,bigreactors,4,机器,,按电压配机器外壳和电路,ev,bigreactors:turbine/basic/controller,3:0,CXC/YDY/CRC
-bigreactors:reinforced_turbinecontroller,bigreactors,4,机器,,按电压配机器外壳和电路,ev,bigreactors:turbine/reinforced/controller,3:0,CXC/YDY/CRC
-create_new_age:advanced_energiser,create_new_age,4,机器,,按电压配机器外壳和电路,hv,create_new_age:shaped/advanced_energiser,3:5,GEG/~R~/~R~
-create_new_age:advanced_motor,create_new_age,4,机器,,按电压配机器外壳和电路,hv,create_new_age:shaped/advanced_motor,0:1,NNN/ICS/NNN
-create_new_age:basic_energiser,create_new_age,3,机器,,按电压配机器外壳和电路,mv,create_new_age:shapeless/basic_energiser,add,minecraft:crafting_shapeless
-create_new_age:basic_motor,create_new_age,3,机器,,按电压配机器外壳和电路,mv,create_new_age:shaped/basic_motor,0:1,NNN/MCS/NNN
-create_new_age:carbon_brushes,create_new_age,3,机器,,按电压配机器外壳和电路,mv,create_new_age:shaped/carbon_brushes,3:0,AAA/CSC/AAA
-create_new_age:heat_pump,create_new_age,3,机器,,按电压配机器外壳和电路,mv,create_new_age:shaped/heat_pump,extend,PTP
-create_new_age:heater,create_new_age,3,机器,,按电压配机器外壳和电路,mv,create_new_age:shaped/heater,1:0,N~N/NBN/PIP
-create_new_age:reactor_fuel_acceptor,create_new_age,4,机器,,按电压配机器外壳和电路,hv,create_new_age:shaped/reactor_fuel_acceptor,0:2,CAC/CBC
-create_new_age:reinforced_energiser,create_new_age,4,机器,,按电压配机器外壳和电路,ev,create_new_age:shaped/reinforced_energiser,6:8,DED/dcd/~C~
-create_new_age:reinforced_motor,create_new_age,4,机器,,按电压配机器外壳和电路,ev,create_new_age:mechanical_crafting/reinforced_motor,0:2,dDPPd/DCRSS/dDPPd
-createaddition:alternator,createaddition,2,机器,,按电压配机器外壳和电路,lv,createaddition:mechanical_crafting/alternator,0:1,~~A~~/~ISI~/ISRSI/~ICI~
-createaddition:electric_motor,createaddition,2,机器,,按电压配机器外壳和电路,lv,createaddition:mechanical_crafting/electric_motor,0:1,~~A~~/~BSB~/BSRSB/~BCB~
-createaddition:tesla_coil,createaddition,2,机器,,按电压配机器外壳和电路,lv,createaddition:mechanical_crafting/tesla_coil,3:5,SSS/~A~/CBC/PEP
-draconicevolution:basic_crafting_injector,draconicevolution,6,机器,,按电压配机器外壳和电路,luv,draconicevolution:machines/basic_crafting_injector,3:5,ABA/CDC/CCC
-draconicevolution:disenchanter,draconicevolution,6,机器,,按电压配机器外壳和电路,luv,draconicevolution:disenchanter,6:7,ABA/CDC/EEE
-draconicevolution:energy_transfuser,draconicevolution,6,机器,,按电压配机器外壳和电路,luv,draconicevolution:machines/energy_transfuser,0:2,ABA/CDC/ACA
-draconicevolution:generator,draconicevolution,6,机器,,按电压配机器外壳和电路,luv,draconicevolution:machines/generator,0:2,ABA/BCB/ADA
-draconicevolution:grinder,draconicevolution,6,机器,,按电压配机器外壳和电路,luv,draconicevolution:machines/grinder,0:2,ABA/CDC/AEA
-draconicevolution:reactor_core,draconicevolution,6,机器,,按电压配机器外壳和电路,zpm,draconicevolution:machines/reactor_core,0:2,draconicevolution:fusion_crafting
-enderio:aversion_obelisk,enderio,4,机器,,按电压配机器外壳和电路,hv,enderio:aversion_obelisk,0:2,~H~/EIE/ICI
-enderio:crafter,enderio,3,机器,,按电压配机器外壳和电路,mv,enderio:crafter,3:0,SSS/ICI/GTG
-enderio:enchanter,enderio,4,机器,,按电压配机器外壳和电路,hv,enderio:enchanter,6:8,DBD/III/~I~
-enderio:energetic_photovoltaic_module,enderio,3,机器,,按电压配机器外壳和电路,mv,enderio:energetic_photovoltaic_module,0:3,EFE/PPP/CDC
-enderio:impulse_hopper,enderio,3,机器,,按电压配机器外壳和电路,mv,enderio:impulse_hopper,0:2,IHI/GCG/IRI
-enderio:painting_machine,enderio,3,机器,,按电压配机器外壳和电路,mv,enderio:painting_machine,3:6,RGB/ICI/MAM
-enderio:powered_spawner,enderio,5,机器,,按电压配机器外壳和电路,iv,enderio:powered_spawner,0:2,IBI/ICI/VZV
-enderio:primitive_alloy_smelter,enderio,3,机器,,按电压配机器外壳和电路,mv,enderio:primitive_alloy_smelter,3:5,FFF/DGD/DDD
-enderio:pulsating_photovoltaic_module,enderio,3,机器,,按电压配机器外壳和电路,mv,enderio:pulsating_photovoltaic_module,0:3,IFI/PDP/CSC
-enderio:sag_mill,enderio,3,机器,,按电压配机器外壳和电路,mv,enderio:sag_mill,3:0,FFF/IVI/GPG
-enderio:slice_and_splice,enderio,4,机器,,按电压配机器外壳和电路,hv,enderio:slice_and_splice,0:2,IHI/ICI/GBG
-enderio:soul_binder,enderio,4,机器,,按电压配机器外壳和电路,hv,enderio:soul_binder,0:2,IVI/GCG/IZI
-enderio:soul_engine,enderio,4,机器,,按电压配机器外壳和电路,hv,enderio:soul_engine,0:2,IGI/BCB/IZI
-enderio:stirling_generator,enderio,3,机器,,按电压配机器外壳和电路,mv,enderio:stirling_generator,0:3,BFB/IVI/GPG
-enderio:travel_anchor,enderio,5,机器,,按电压配机器外壳和电路,iv,enderio:travel_anchor,0:2,IBI/BCB/IBI
-enderio:vacuum_chest,enderio,3,机器,,按电压配机器外壳和电路,mv,enderio:vacuum_chest,0:1,III/ICI/IPI
-enderio:vibrant_photovoltaic_module,enderio,4,机器,,按电压配机器外壳和电路,hv,enderio:vibrant_photovoltaic_module,0:3,IFI/PGP/CSC
-enderio:wired_charger,enderio,3,机器,,按电压配机器外壳和电路,mv,enderio:wired_charger,0:1,CCC/CVC/CCC
-enderio:xp_vacuum,enderio,3,机器,,按电压配机器外壳和电路,mv,enderio:xp_vacuum,0:1,III/IRI/IPI
-immersiveengineering:blastfurnace_preheater,immersiveengineering,2,机器,,按电压配机器外壳和电路,lv,immersiveengineering:crafting/blastfurnace_preheater,0:1,ss/ss/ph
-immersiveengineering:charging_station,immersiveengineering,2,机器,,按电压配机器外壳和电路,lv,immersiveengineering:crafting/charging_station,3:4,gig/ttt/wlw
-immersiveengineering:circuit_table,immersiveengineering,2,机器,,按电压配机器外壳和电路,lv,immersiveengineering:crafting/circuit_table,4:0,sst/c~e
-immersiveengineering:cloche,immersiveengineering,2,机器,,按电压配机器外壳和电路,lv,immersiveengineering:crafting/cloche,4:0,geg/g~g/wcw
-immersiveengineering:dynamo,immersiveengineering,2,机器,,按电压配机器外壳和电路,lv,immersiveengineering:crafting/dynamo,0:3,rcr/ili
-immersiveengineering:fluid_pump,immersiveengineering,2,机器,,按电压配机器外壳和电路,lv,immersiveengineering:crafting/fluid_pump,0:2,~i~/ici/ppp
-immersiveengineering:furnace_heater,immersiveengineering,2,机器,,按电压配机器外壳和电路,lv,immersiveengineering:crafting/furnace_heater,0:2,pwp/wsw/prp
-immersiveengineering:sample_drill,immersiveengineering,2,机器,,按电压配机器外壳和电路,lv,immersiveengineering:crafting/sample_drill,0:2,sfs/sfs/efe
-immersiveengineering:tesla_coil,immersiveengineering,3,机器,,按电压配机器外壳和电路,mv,immersiveengineering:crafting/tesla_coil,3:5,iii/~l~/ehc
-immersiveengineering:thermoelectric_generator,immersiveengineering,2,机器,,按电压配机器外壳和电路,lv,immersiveengineering:crafting/thermoelectric_generator,3:5,iii/ele/eee
-industrialforegoing:animal_baby_separator,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:animal_baby_separator,0:3,PAP/CMC/DGD
-industrialforegoing:animal_feeder,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:animal_feeder,0:3,PAP/CMC/DGD
-industrialforegoing:animal_rancher,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:animal_rancher,0:1,PPP/SBS/GMG
-industrialforegoing:biofuel_generator,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:biofuel_generator,3:5,PDP/SMS/ASA
-industrialforegoing:bioreactor,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:bioreactor,0:3,PDP/SMS/ARA
-industrialforegoing:block_breaker,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:block_breaker,0:6,PGP/IMD/SRS
-industrialforegoing:block_placer,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:block_placer,0:2,PDP/DMD/PRP
-industrialforegoing:dye_mixer,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:dye_mixer,0:2,PDP/DMD/PRP
-industrialforegoing:enchantment_applicator,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:enchantment_applicator,0:1,PPP/BMB/GBG
-industrialforegoing:enchantment_extractor,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:enchantment_extractor,6:0,PSP/BMB/DGD
-industrialforegoing:enchantment_factory,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:enchantment_factory,3:6,PBP/DMD/OOO
-industrialforegoing:enchantment_sorter,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:enchantment_sorter,0:2,PSP/BME/PGP
-industrialforegoing:fermentation_station,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:fermentation_station,0:2,pwp/wgw/pbp
-industrialforegoing:fluid_collector,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:fluid_collector,1:3,PBP/BMB/SRS
-industrialforegoing:fluid_extractor,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:fluid_extractor,0:2,IGI/CMC/IPI
-industrialforegoing:fluid_laser_base,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:fluid_laser_base,6:0,pfp/bmb/grg
-industrialforegoing:fluid_placer,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:fluid_placer,1:3,PBP/BMB/SRS
-industrialforegoing:fluid_sieving_machine,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:fluid_sieving_machine,3:4,pcp/ggg/aba
-industrialforegoing:hydroponic_bed,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:hydroponic_bed,0:3,PDP/SBS/GMG
-industrialforegoing:infinity_charger,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:infinity_charger,6:0,ppp/rcr/omo
-industrialforegoing:laser_drill,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:laser_drill,0:3,pfp/bmb/grg
-industrialforegoing:latex_processing_unit,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:latex_processing_unit,0:2,IGI/BMB/IFI
-industrialforegoing:marine_fisher,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:marine_fisher,0:3,pfp/bmb/grg
-industrialforegoing:material_stonework_factory,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:material_stonework_factory,0:6,pcp/gmf/aba
-industrialforegoing:mechanical_dirt,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:dissolution_chamber/mechanical_dirt,add,industrialforegoing:dissolution_chamber
-industrialforegoing:mob_crusher,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:mob_crusher,0:3,PSP/BMB/GRG
-industrialforegoing:mob_duplicator,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:mob_duplicator,0:3,PWP/CMC/ERE
-industrialforegoing:mob_slaughter_factory,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:mob_slaughter_factory,0:3,PDP/SMS/ARA
-industrialforegoing:mycelial_crimed,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:mycelial_crimed,6:0,BBB/BCB/RMR
-industrialforegoing:mycelial_culinary,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:mycelial_culinary,6:0,BBB/BCB/RMR
-industrialforegoing:mycelial_death,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:mycelial_death,6:0,BBB/BCB/RMR
-industrialforegoing:mycelial_disenchantment,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:mycelial_disenchantment,6:0,BBB/BCB/RMR
-industrialforegoing:mycelial_ender,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:mycelial_ender,6:0,BBB/BCB/RMR
-industrialforegoing:mycelial_explosive,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:mycelial_explosive,6:0,BBB/BCB/RMR
-industrialforegoing:mycelial_frosty,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:mycelial_frosty,6:0,BBB/BCB/RMR
-industrialforegoing:mycelial_furnace,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:mycelial_furnace,6:0,BBB/BCB/RMR
-industrialforegoing:mycelial_halitosis,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:mycelial_halitosis,6:0,BBB/BCB/RMR
-industrialforegoing:mycelial_magma,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:mycelial_magma,0:1,BBB/BCB/RMR
-industrialforegoing:mycelial_meatallurgic,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:mycelial_meatallurgic,0:1,BBB/BCB/RMR
-industrialforegoing:mycelial_netherstar,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:mycelial_netherstar,6:0,BBB/BCB/RMR
-industrialforegoing:mycelial_pink,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:mycelial_pink,6:0,BBB/BCB/RMR
-industrialforegoing:mycelial_potion,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:mycelial_potion,6:0,BBB/BCB/RMR
-industrialforegoing:mycelial_reactor,industrialforegoing,7,机器,,按电压配机器外壳和电路,uv,industrialforegoing:dissolution_chamber/mycelial_reactor,0:3,industrialforegoing:dissolution_chamber
-industrialforegoing:mycelial_rocket,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:mycelial_rocket,6:0,BBB/BCB/RMR
-industrialforegoing:mycelial_slimey,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:mycelial_slimey,6:0,BBB/BCB/RMR
-industrialforegoing:ore_laser_base,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:ore_laser_base,6:0,pfp/bmb/grg
-industrialforegoing:pitiful_generator,industrialforegoing,2,机器,,按电压配机器外壳和电路,lv,industrialforegoing:pitiful_generator,0:2,pdp/gmg/pfp
-industrialforegoing:plant_fertilizer,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:plant_fertilizer,0:3,PBP/LML/GRG
-industrialforegoing:plant_gatherer,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:plant_gatherer,0:3,PHP/AMA/GRG
-industrialforegoing:plant_sower,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:plant_sower,0:3,PBP/LML/GRG
-industrialforegoing:potion_brewer,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:potion_brewer,3:5,PSP/BMB/GBG
-industrialforegoing:resourceful_furnace,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:resourceful_furnace,0:2,PBP/LML/PRP
-industrialforegoing:sewage_composter,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:sewage_composter,0:3,PFP/DMD/BGB
-industrialforegoing:sewer,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:sewer,3:5,PEP/BMB/BGB
-industrialforegoing:simulated_hydroponic_bed,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:simulated_hydroponic_bed,0:3,PDP/SBS/GMG
-industrialforegoing:sludge_refiner,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:sludge_refiner,0:3,PBP/LML/GRG
-industrialforegoing:spores_recreator,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:spores_recreator,0:2,PSP/IMI/PSP
-industrialforegoing:stasis_chamber,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:stasis_chamber,0:1,sss/gmg/ipi
-industrialforegoing:washing_factory,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:washing_factory,6:0,pcp/gmg/aba
-industrialforegoing:water_condensator,industrialforegoing,4,机器,,按电压配机器外壳和电路,hv,industrialforegoing:water_condensator,0:3,PBP/LML/GRG
-industrialforegoing:wither_builder,industrialforegoing,5,机器,,按电压配机器外壳和电路,iv,industrialforegoing:wither_builder,6:7,PNP/WCW/SSS
-mekanism:advanced_combining_factory,mekanism,4,机器,,按电压配机器外壳和电路,ev,mekanism:factory/advanced/combining,3:0,ACA/IPI/ACA
-mekanism:advanced_compressing_factory,mekanism,4,机器,,按电压配机器外壳和电路,ev,mekanism:factory/advanced/compressing,3:0,ACA/IPI/ACA
-mekanism:advanced_crushing_factory,mekanism,4,机器,,按电压配机器外壳和电路,ev,mekanism:factory/advanced/crushing,3:0,ACA/IPI/ACA
-mekanism:advanced_enriching_factory,mekanism,4,机器,,按电压配机器外壳和电路,ev,mekanism:factory/advanced/enriching,3:0,ACA/IPI/ACA
-mekanism:advanced_infusing_factory,mekanism,4,机器,,按电压配机器外壳和电路,ev,mekanism:factory/advanced/infusing,3:0,ACA/IPI/ACA
-mekanism:advanced_injecting_factory,mekanism,5,机器,,按电压配机器外壳和电路,iv,mekanism:factory/advanced/injecting,3:0,ACA/IPI/ACA
-mekanism:advanced_purifying_factory,mekanism,4,机器,,按电压配机器外壳和电路,ev,mekanism:factory/advanced/purifying,3:0,ACA/IPI/ACA
-mekanism:advanced_sawing_factory,mekanism,4,机器,,按电压配机器外壳和电路,ev,mekanism:factory/advanced/sawing,3:0,ACA/IPI/ACA
-mekanism:advanced_smelting_factory,mekanism,4,机器,,按电压配机器外壳和电路,ev,mekanism:factory/advanced/smelting,3:0,ACA/IPI/ACA
-mekanism:basic_combining_factory,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:factory/basic/combining,3:0,ACA/IPI/ACA
-mekanism:basic_compressing_factory,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:factory/basic/compressing,3:0,ACA/IPI/ACA
-mekanism:basic_crushing_factory,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:factory/basic/crushing,3:0,ACA/IPI/ACA
-mekanism:basic_enriching_factory,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:factory/basic/enriching,3:0,ACA/IPI/ACA
-mekanism:basic_infusing_factory,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:factory/basic/infusing,3:0,ACA/IPI/ACA
-mekanism:basic_injecting_factory,mekanism,5,机器,,按电压配机器外壳和电路,iv,mekanism:factory/basic/injecting,3:0,ACA/IPI/ACA
-mekanism:basic_purifying_factory,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:factory/basic/purifying,3:0,ACA/IPI/ACA
-mekanism:basic_sawing_factory,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:factory/basic/sawing,3:0,ACA/IPI/ACA
-mekanism:basic_smelting_factory,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:factory/basic/smelting,3:0,ACA/IPI/ACA
-mekanism:chargepad,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:chargepad,0:1,###/SES
-mekanism:chemical_crystallizer,mekanism,6,机器,,按电压配机器外壳和电路,luv,mekanism:chemical_crystallizer,0:2,IAI/CXC/IAI
-mekanism:chemical_infuser,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:chemical_infuser,3:0,ACA/TXT/ACA
-mekanism:chemical_oxidizer,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:chemical_oxidizer,0:2,ACA/P#T/ACA
-mekanism:chemical_washer,mekanism,6,机器,,按电压配机器外壳和电路,luv,mekanism:chemical_washer,0:2,IBI/CXC/ITI
-mekanism:combiner,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:combiner,3:0,ACA/_X_/ACA
-mekanism:crusher,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:crusher,0:2,RCR/BXB/RCR
-mekanism:digital_miner,mekanism,4,机器,,按电压配机器外壳和电路,ev,mekanism:digital_miner,3:0,ACA/SRS/TXT
-mekanism:dimensional_stabilizer,mekanism,5,机器,,按电压配机器外壳和电路,iv,mekanism:dimensional_stabilizer,0:2,ICI/ADA/ICI
-mekanism:electric_pump,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:electric_pump,0:2,~B~/AXA/OOO
-mekanism:electrolytic_separator,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:electrolytic_separator,0:2,IRI/A#A/IRI
-mekanism:elite_combining_factory,mekanism,5,机器,,按电压配机器外壳和电路,iv,mekanism:factory/elite/combining,3:0,ACA/IPI/ACA
-mekanism:elite_compressing_factory,mekanism,5,机器,,按电压配机器外壳和电路,iv,mekanism:factory/elite/compressing,3:0,ACA/IPI/ACA
-mekanism:elite_crushing_factory,mekanism,5,机器,,按电压配机器外壳和电路,iv,mekanism:factory/elite/crushing,3:0,ACA/IPI/ACA
-mekanism:elite_enriching_factory,mekanism,5,机器,,按电压配机器外壳和电路,iv,mekanism:factory/elite/enriching,3:0,ACA/IPI/ACA
-mekanism:elite_infusing_factory,mekanism,5,机器,,按电压配机器外壳和电路,iv,mekanism:factory/elite/infusing,3:0,ACA/IPI/ACA
-mekanism:elite_injecting_factory,mekanism,5,机器,,按电压配机器外壳和电路,iv,mekanism:factory/elite/injecting,3:0,ACA/IPI/ACA
-mekanism:elite_purifying_factory,mekanism,5,机器,,按电压配机器外壳和电路,iv,mekanism:factory/elite/purifying,3:0,ACA/IPI/ACA
-mekanism:elite_sawing_factory,mekanism,5,机器,,按电压配机器外壳和电路,iv,mekanism:factory/elite/sawing,3:0,ACA/IPI/ACA
-mekanism:elite_smelting_factory,mekanism,5,机器,,按电压配机器外壳和电路,iv,mekanism:factory/elite/smelting,3:0,ACA/IPI/ACA
-mekanism:energized_smelter,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:energized_smelter,3:0,ACA/GXG/ACA
-mekanism:fluidic_plenisher,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:fluidic_plenisher,0:1,III/CPC/III
-mekanism:formulaic_assemblicator,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:formulaic_assemblicator,0:2,SPS/CXC/S#S
-mekanism:isotopic_centrifuge,mekanism,4,机器,,按电压配机器外壳和电路,ev,mekanism:isotopic_centrifuge,0:1,III/CTC/III
-mekanism:laser,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:laser,2:8,AE~/AX#/AE~
-mekanism:modification_station,mekanism,5,机器,,按电压配机器外壳和电路,iv,mekanism:modification_station,0:2,PWP/CXC/PAP
-mekanism:nutritional_liquifier,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:nutritional_liquifier,0:2,RCR/#X#/RCR
-mekanism:oredictionificator,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:oredictionificator,0:2,SGS/CPC/S#S
-mekanism:osmium_compressor,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:osmium_compressor,3:0,ACA/BXB/ACA
-mekanism:painting_machine,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:painting_machine,3:0,ACA/#X#/ACA
-mekanism:pigment_extractor,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:pigment_extractor,0:2,RCR/#X#/RCR
-mekanism:pigment_mixer,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:pigment_mixer,3:0,ACA/#X#/ACA
-mekanism:precision_sawmill,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:precision_sawmill,0:2,ICI/AXA/ICI
-mekanism:pressurized_reaction_chamber,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:pressurized_reaction_chamber,0:6,SAS/CPC/T#T
-mekanism:purification_chamber,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:purification_chamber,3:0,ACA/OPO/ACA
-mekanism:quantum_entangloporter,mekanism,6,机器,,按电压配机器外壳和电路,luv,mekanism:quantum_entangloporter,0:2,ICI/ATA/ICI
-mekanism:resistive_heater,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:resistive_heater,0:2,IRI/RXR/IEI
-mekanism:rotary_condensentrator,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:rotary_condensentrator,0:2,GCG/TE#/GCG
-mekanism:seismic_vibrator,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:seismic_vibrator,0:2,I#I/CXC/III
-mekanism:solar_neutron_activator,mekanism,4,机器,,按电压配机器外壳和电路,ev,mekanism:solar_neutron_activator,6:7,A#A/CXC/III
-mekanism:thermal_evaporation_controller,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:thermal_evaporation/controller,3:5,CGC/#B#/###
-mekanism:ultimate_combining_factory,mekanism,6,机器,,按电压配机器外壳和电路,luv,mekanism:factory/ultimate/combining,3:0,ACA/IPI/ACA
-mekanism:ultimate_compressing_factory,mekanism,6,机器,,按电压配机器外壳和电路,luv,mekanism:factory/ultimate/compressing,3:0,ACA/IPI/ACA
-mekanism:ultimate_crushing_factory,mekanism,6,机器,,按电压配机器外壳和电路,luv,mekanism:factory/ultimate/crushing,3:0,ACA/IPI/ACA
-mekanism:ultimate_enriching_factory,mekanism,6,机器,,按电压配机器外壳和电路,luv,mekanism:factory/ultimate/enriching,3:0,ACA/IPI/ACA
-mekanism:ultimate_infusing_factory,mekanism,6,机器,,按电压配机器外壳和电路,luv,mekanism:factory/ultimate/infusing,3:0,ACA/IPI/ACA
-mekanism:ultimate_injecting_factory,mekanism,6,机器,,按电压配机器外壳和电路,luv,mekanism:factory/ultimate/injecting,3:0,ACA/IPI/ACA
-mekanism:ultimate_purifying_factory,mekanism,6,机器,,按电压配机器外壳和电路,luv,mekanism:factory/ultimate/purifying,3:0,ACA/IPI/ACA
-mekanism:ultimate_sawing_factory,mekanism,6,机器,,按电压配机器外壳和电路,luv,mekanism:factory/ultimate/sawing,3:0,ACA/IPI/ACA
-mekanism:ultimate_smelting_factory,mekanism,6,机器,,按电压配机器外壳和电路,luv,mekanism:factory/ultimate/smelting,3:0,ACA/IPI/ACA
-mekanismgenerators:advanced_solar_generator,mekanismgenerators,4,机器,,按电压配机器外壳和电路,hv,mekanismgenerators:generator/advanced_solar,6:7,PAP/PAP/III
-mekanismgenerators:bio_generator,mekanismgenerators,4,机器,,按电压配机器外壳和电路,hv,mekanismgenerators:generator/bio,0:6,RAR/BCB/IAI
-mekanismgenerators:fission_fuel_assembly,mekanismgenerators,4,机器,,按电压配机器外壳和电路,ev,mekanismgenerators:fission_reactor/fuel_assembly,0:2,ISI/ITI/ISI
-mekanismgenerators:fusion_reactor_controller,mekanismgenerators,6,机器,,按电压配机器外壳和电路,luv,mekanismgenerators:reactor/controller,3:5,CGC/FTF/FFF
-mekanismgenerators:gas_burning_generator,mekanismgenerators,4,机器,,按电压配机器外壳和电路,hv,mekanismgenerators:generator/gas_burning,0:2,OAO/XCX/OAO
-mekanismgenerators:heat_generator,mekanismgenerators,4,机器,,按电压配机器外壳和电路,hv,mekanismgenerators:generator/heat,0:1,III/WOW/CFC
-mekanismgenerators:rotational_complex,mekanismgenerators,4,机器,,按电压配机器外壳和电路,ev,mekanismgenerators:rotational_complex,0:2,SAS/CAC/SAS
-mekanismgenerators:solar_generator,mekanismgenerators,4,机器,,按电压配机器外壳和电路,hv,mekanismgenerators:generator/solar,6:0,###/AIA/OEO
-mekanismgenerators:wind_generator,mekanismgenerators,4,机器,,按电压配机器外壳和电路,hv,mekanismgenerators:generator/wind,0:2,~O~/OAO/ECE
-pneumaticcraft:advanced_air_compressor,pneumaticcraft,4,机器,,按电压配机器外壳和电路,hv,pneumaticcraft:advanced_air_compressor,4:0,III/I~T/ICI
-pneumaticcraft:advanced_liquid_compressor,pneumaticcraft,4,机器,,按电压配机器外壳和电路,hv,pneumaticcraft:advanced_liquid_compressor,0:1,III/ITT/ICI
-pneumaticcraft:air_compressor,pneumaticcraft,3,机器,,按电压配机器外壳和电路,mv,pneumaticcraft:air_compressor,4:0,III/I~T/IFI
-pneumaticcraft:assembly_controller,pneumaticcraft,4,机器,,按电压配机器外壳和电路,hv,pneumaticcraft:assembly_controller,0:2,~B~/TBB/III
-pneumaticcraft:assembly_drill,pneumaticcraft,4,机器,,按电压配机器外壳和电路,hv,pneumaticcraft:assembly_drill,3:4,DCC/~~C/IBI
-pneumaticcraft:assembly_laser,pneumaticcraft,4,机器,,按电压配机器外壳和电路,hv,pneumaticcraft:assembly_laser,3:4,DCC/~~C/IBI
-pneumaticcraft:electrostatic_compressor,pneumaticcraft,4,机器,,按电压配机器外壳和电路,hv,pneumaticcraft:electrostatic_compressor,0:2,BPB/PRP/BCB
-pneumaticcraft:flux_compressor,pneumaticcraft,3,机器,,按电压配机器外壳和电路,mv,pneumaticcraft:flux_compressor,0:2,GCP/FRT/GQP
-pneumaticcraft:gas_lift,pneumaticcraft,4,机器,,按电压配机器外壳和电路,hv,pneumaticcraft:gas_lift,0:2,~T~/TGT/SSS
-pneumaticcraft:liquid_compressor,pneumaticcraft,3,机器,,按电压配机器外壳和电路,mv,pneumaticcraft:liquid_compressor,0:3,PBP/LCL
-pneumaticcraft:pneumatic_dynamo,pneumaticcraft,3,机器,,按电压配机器外壳和电路,mv,pneumaticcraft:pneumatic_dynamo,0:2,~T~/GIG/IPI
-pneumaticcraft:refinery,pneumaticcraft,4,机器,,按电压配机器外壳和电路,hv,pneumaticcraft:refinery,0:1,SSS/RTR/SSS
-pneumaticcraft:thermal_compressor,pneumaticcraft,4,机器,,按电压配机器外壳和电路,hv,pneumaticcraft:thermal_compressor,0:2,ITI/PAP/ITI
-pneumaticcraft:thermopneumatic_processing_plant,pneumaticcraft,4,机器,,按电压配机器外壳和电路,hv,pneumaticcraft:thermopneumatic_processing_plant,0:1,SSS/TPT/SSS
-pneumaticcraft:vacuum_pump,pneumaticcraft,3,机器,,按电压配机器外壳和电路,mv,pneumaticcraft:vacuum_pump,6:7,GRG/TRT/SSS
-pneumaticcraft:vortex_tube,pneumaticcraft,3,机器,,按电压配机器外壳和电路,mv,pneumaticcraft:vortex_tube,0:2,ITI/GTG/III
-powah:energizing_orb,powah,3,机器,,按电压配机器外壳和电路,mv,powah:crafting/energizing_orb,0:1,ggg/gcg/rrr
-powah:energizing_rod_basic,powah,3,机器,,按电压配机器外壳和电路,mv,powah:crafting/energizing_rod_basic,0:2,~q~/bcb/~h~
-powah:energizing_rod_blazing,powah,4,机器,,按电压配机器外壳和电路,hv,powah:crafting/energizing_rod_blazing,0:2,~q~/bcb/~h~
-powah:energizing_rod_hardened,powah,3,机器,,按电压配机器外壳和电路,mv,powah:crafting/energizing_rod_hardened,0:2,~q~/hch/~e~
-powah:energizing_rod_niotic,powah,4,机器,,按电压配机器外壳和电路,hv,powah:crafting/energizing_rod_niotic,0:2,~q~/bcb/~h~
-powah:energizing_rod_nitro,powah,5,机器,,按电压配机器外壳和电路,iv,powah:crafting/energizing_rod_nitro,0:2,~q~/bcb/~h~
-powah:energizing_rod_spirited,powah,4,机器,,按电压配机器外壳和电路,ev,powah:crafting/energizing_rod_spirited,0:2,~q~/bcb/~h~
-powah:energizing_rod_starter,powah,3,机器,,按电压配机器外壳和电路,mv,powah:crafting/energizing_rod_starter,0:2,~q~/bcb/~h~
-powah:furnator_basic,powah,3,机器,,按电压配机器外壳和电路,mv,powah:crafting/furnator_basic,0:1,iii/cdc/ifi
-powah:furnator_blazing,powah,4,机器,,按电压配机器外壳和电路,hv,powah:crafting/furnator_blazing,0:1,bbb/cdc/bfb
-powah:furnator_hardened,powah,3,机器,,按电压配机器外壳和电路,mv,powah:crafting/furnator_hardened,0:1,ggg/cdc/gfg
-powah:furnator_niotic,powah,4,机器,,按电压配机器外壳和电路,hv,powah:crafting/furnator_niotic,0:1,ggg/cdc/gfg
-powah:furnator_nitro,powah,5,机器,,按电压配机器外壳和电路,iv,powah:crafting/furnator_nitro,0:1,ggg/cdc/gfg
-powah:furnator_spirited,powah,4,机器,,按电压配机器外壳和电路,ev,powah:crafting/furnator_spirited,0:1,ggg/cdc/gfg
-powah:furnator_starter,powah,3,机器,,按电压配机器外壳和电路,mv,powah:crafting/furnator_starter,0:1,ggg/cdc/gfg
-powah:magmator_basic,powah,3,机器,,按电压配机器外壳和电路,mv,powah:crafting/magmator_basic,0:1,iii/cdc/ifi
-powah:magmator_blazing,powah,4,机器,,按电压配机器外壳和电路,hv,powah:crafting/magmator_blazing,0:1,bbb/cdc/bfb
-powah:magmator_hardened,powah,3,机器,,按电压配机器外壳和电路,mv,powah:crafting/magmator_hardened,0:1,ggg/cdc/gfg
-powah:magmator_niotic,powah,4,机器,,按电压配机器外壳和电路,hv,powah:crafting/magmator_niotic,0:1,ggg/cdc/gfg
-powah:magmator_nitro,powah,5,机器,,按电压配机器外壳和电路,iv,powah:crafting/magmator_nitro,0:1,ggg/cdc/gfg
-powah:magmator_spirited,powah,4,机器,,按电压配机器外壳和电路,ev,powah:crafting/magmator_spirited,0:1,ggg/cdc/gfg
-powah:magmator_starter,powah,3,机器,,按电压配机器外壳和电路,mv,powah:crafting/magmator_starter,0:1,ggg/cdc/gfg
-powah:player_transmitter_basic,powah,3,机器,,按电压配机器外壳和电路,mv,powah:crafting/player_tranmitter_basic,0:2,~p~/ici/~r~
-powah:player_transmitter_blazing,powah,4,机器,,按电压配机器外壳和电路,hv,powah:crafting/player_tranmitter_blazing,0:2,~p~/ici/~r~
-powah:player_transmitter_hardened,powah,3,机器,,按电压配机器外壳和电路,mv,powah:crafting/player_tranmitter_hardened,0:2,~p~/ici/~r~
-powah:player_transmitter_niotic,powah,4,机器,,按电压配机器外壳和电路,hv,powah:crafting/player_tranmitter_niotic,0:2,~p~/ici/~r~
-powah:player_transmitter_nitro,powah,5,机器,,按电压配机器外壳和电路,iv,powah:crafting/player_tranmitter_nitro,0:2,~p~/ici/~r~
-powah:player_transmitter_spirited,powah,4,机器,,按电压配机器外壳和电路,ev,powah:crafting/player_tranmitter_spirited,0:2,~p~/ici/~r~
-powah:player_transmitter_starter,powah,3,机器,,按电压配机器外壳和电路,mv,powah:crafting/player_tranmitter_starter,0:2,~p~/ici/~r~
-powah:reactor_basic,powah,4,机器,,按电压配机器外壳和电路,hv,powah:crafting/reactor_basic,0:2,rlr/lul/rlr
-powah:reactor_blazing,powah,5,机器,,按电压配机器外壳和电路,iv,powah:crafting/reactor_blazing,0:2,rlr/lul/rlr
-powah:reactor_hardened,powah,4,机器,,按电压配机器外壳和电路,ev,powah:crafting/reactor_hardened,0:2,rlr/lul/rlr
-powah:reactor_niotic,powah,5,机器,,按电压配机器外壳和电路,iv,powah:crafting/reactor_niotic,0:2,rlr/lul/rlr
-powah:reactor_nitro,powah,6,机器,,按电压配机器外壳和电路,zpm,powah:crafting/reactor_nitro,0:2,rlr/lul/rlr
-powah:reactor_spirited,powah,6,机器,,按电压配机器外壳和电路,luv,powah:crafting/reactor_spirited,0:2,rlr/lul/rlr
-powah:reactor_starter,powah,3,机器,,按电压配机器外壳和电路,mv,powah:crafting/reactor_starter,0:2,ulu/lcl/ulu
-powah:solar_panel_basic,powah,3,机器,,按电压配机器外壳和电路,mv,powah:crafting/solar_panel_basic,6:7,ppp/cdc/iii
-powah:solar_panel_blazing,powah,4,机器,,按电压配机器外壳和电路,hv,powah:crafting/solar_panel_blazing,0:1,ppp/cdc/bbb
-powah:solar_panel_hardened,powah,3,机器,,按电压配机器外壳和电路,mv,powah:crafting/solar_panel_hardened,6:7,ppp/cdc/ggg
-powah:solar_panel_niotic,powah,4,机器,,按电压配机器外壳和电路,hv,powah:crafting/solar_panel_niotic,0:1,ppp/cdc/bbb
-powah:solar_panel_nitro,powah,5,机器,,按电压配机器外壳和电路,iv,powah:crafting/solar_panel_nitro,0:1,ppp/cdc/eee
-powah:solar_panel_spirited,powah,4,机器,,按电压配机器外壳和电路,ev,powah:crafting/solar_panel_spirited,0:1,ppp/cdc/eee
-powah:solar_panel_starter,powah,3,机器,,按电压配机器外壳和电路,mv,powah:crafting/solar_panel_starter,0:1,ppp/cdc/eee
-powah:thermo_generator_basic,powah,3,机器,,按电压配机器外壳和电路,mv,powah:crafting/thermo_generator_basic,0:6,eie/cdc/ptp
-powah:thermo_generator_blazing,powah,4,机器,,按电压配机器外壳和电路,hv,powah:crafting/thermo_generator_blazing,0:6,igi/cdc/ptp
-powah:thermo_generator_hardened,powah,3,机器,,按电压配机器外壳和电路,mv,powah:crafting/thermo_generator_hardened,0:6,igi/cdc/ptp
-powah:thermo_generator_niotic,powah,4,机器,,按电压配机器外壳和电路,hv,powah:crafting/thermo_generator_niotic,0:6,igi/cdc/ptp
-powah:thermo_generator_nitro,powah,5,机器,,按电压配机器外壳和电路,iv,powah:crafting/thermo_generator_nitro,0:6,igi/cdc/ptp
-powah:thermo_generator_spirited,powah,4,机器,,按电压配机器外壳和电路,ev,powah:crafting/thermo_generator_spirited,0:6,igi/cdc/ptp
-powah:thermo_generator_starter,powah,3,机器,,按电压配机器外壳和电路,mv,powah:crafting/thermo_generator_starter,0:1,iii/cdc/ppp
-thermal:charge_bench,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:charge_bench,0:1,III/PCP/XPX
-thermal:dynamo_compression,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:dynamo_compression,0:2,~C~/IGI/YXY
-thermal:dynamo_disenchantment,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:dynamo_disenchantment,0:2,~C~/IGI/YXY
-thermal:dynamo_gourmand,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:dynamo_gourmand,0:2,~C~/IGI/YXY
-thermal:dynamo_lapidary,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:dynamo_lapidary,0:2,~C~/IGI/YXY
-thermal:dynamo_magmatic,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:dynamo_magmatic,0:2,~C~/IGI/YXY
-thermal:dynamo_numismatic,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:dynamo_numismatic,0:2,~C~/IGI/YXY
-thermal:dynamo_stirling,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:dynamo_stirling,0:2,~C~/IGI/YXY
-thermal:machine_bottler,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:machine_bottler,0:2,~X~/YCY/IPI
-thermal:machine_brewer,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:machine_brewer,0:2,~X~/YCY/IPI
-thermal:machine_centrifuge,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:machine_centrifuge,0:2,~X~/YCY/IPI
-thermal:machine_chiller,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:machine_chiller,0:2,~X~/YCY/IPI
-thermal:machine_crafter,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:machine_crafter,0:2,~X~/YCY/IPI
-thermal:machine_crucible,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:machine_crucible,0:2,~X~/YCY/IPI
-thermal:machine_crystallizer,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:machine_crystallizer,0:2,~X~/YCY/IPI
-thermal:machine_furnace,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:machine_furnace,0:2,~X~/YCY/IPI
-thermal:machine_insolator,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:machine_insolator,0:2,~X~/YCY/IPI
-thermal:machine_press,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:machine_press,0:2,~X~/YCY/IPI
-thermal:machine_pulverizer,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:machine_pulverizer,0:2,~X~/YCY/IPI
-thermal:machine_pyrolyzer,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:machine_pyrolyzer,0:2,~X~/YCY/IPI
-thermal:machine_refinery,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:machine_refinery,0:2,~X~/YCY/IPI
-thermal:machine_sawmill,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:machine_sawmill,0:2,~X~/YCY/IPI
-thermal:tinker_bench,thermal,3,机器,,按电压配机器外壳和电路,mv,thermal:tinker_bench,0:1,III/GCG/XPX
-productivebees:honey_generator,productivebees,3,机器,,按电压配机器外壳和电路,mv,productivebees:honey_generator,0:2,IHI/IFI/III
-productivebees:powered_centrifuge,productivebees,3,机器,,按电压配机器外壳和电路,mv,productivebees:powered_centrifuge/thermal,0:2,RIR/ICI/RBR
-productivebees:powered_centrifuge,productivebees,3,机器,,按电压配机器外壳和电路,mv,productivebees:powered_centrifuge/mekanism,0:2,RBR/ICI/RBR
-productivebees:heated_centrifuge,productivebees,4,机器,,按电压配机器外壳和电路,hv,productivebees:heated_centrifuge,0:1,III/UDU/CGC
-mekanism:fuelwood_heater,mekanism,4,机器,,按电压配机器外壳和电路,hv,mekanism:fuelwood_heater,0:2,SCS/#X#/SSS
-mekanism:laser_amplifier,mekanism,4,机器,,按电压配机器外壳和电路,ev,mekanism:laser_amplifier,0:1,SSS/SE#/SSS
-mekanism:laser_tractor_beam,mekanism,4,机器,,按电压配机器外壳和电路,ev,mekanism:laser_tractor_beam,widen,P/#
-draconicevolution:wyvern_crafting_injector,draconicevolution,6,机器,,按电压配机器外壳和电路,luv,draconicevolution:machines/wyvern_crafting_injector,1:3,draconicevolution:fusion_crafting
-draconicevolution:awakened_crafting_injector,draconicevolution,6,机器,,按电压配机器外壳和电路,zpm,draconicevolution:machines/awakened_crafting_injector,0:1,draconicevolution:fusion_crafting
-draconicevolution:celestial_manipulator,draconicevolution,6,机器,,按电压配机器外壳和电路,zpm,draconicevolution:celestial_manipulator,0:3,ABA/CDC/EFE
-draconicevolution:chaotic_crafting_injector,draconicevolution,7,机器,,按电压配机器外壳和电路,uv,draconicevolution:machines/chaotic_crafting_injector,0:1,draconicevolution:fusion_crafting
-pneumaticcraft:charging_station,pneumaticcraft,3,机器,,按电压配机器外壳和电路,mv,pneumaticcraft:charging_station,0:1,~~T/PPP/SSS
-pneumaticcraft:uv_light_box,pneumaticcraft,3,机器,,按电压配机器外壳和电路,mv,pneumaticcraft:uv_light_box,3:6,LLL/IBT/III
-pneumaticcraft:solar_compressor,pneumaticcraft,4,机器,,按电压配机器外壳和电路,hv,pneumaticcraft:solar_compressor,0:1,WWW/PGP/TBT
-pneumaticcraft:fluid_mixer,pneumaticcraft,4,机器,,按电压配机器外壳和电路,hv,pneumaticcraft:fluid_mixer,0:2,~T~/WRW/TPT
-pneumaticcraft:programmable_controller,pneumaticcraft,4,机器,,按电压配机器外壳和电路,hv,pneumaticcraft:programmable_controller,0:2,IRI/CDP/INI
-pneumaticcraft:pressurized_spawner,pneumaticcraft,5,机器,,按电压配机器外壳和电路,iv,pneumaticcraft:pressurized_spawner,0:2,ITI/TET/ITI
-enderio:xp_obelisk,enderio,4,机器,,按电压配机器外壳和电路,hv,enderio:xp_obelisk,0:2,~R~/~I~/ICI
+item,mod,chapter,category,magic,note
+gtceu:lv_machine_hull,GregTech,2,锚点件,,每台 LV 机器都要一个
+create:brass_casing,机械动力,2,锚点件,,黄铜阶段的机器大多要它；一个核心出两个
+immersiveengineering:light_engineering,沉浸工程,2,锚点件,,多方块机器的结构件；一个核心出四个
+immersiveengineering:heavy_engineering,沉浸工程,2,锚点件,,多方块机器的结构件；一个核心出四个
+immersiveengineering:rs_engineering,沉浸工程,2,锚点件,,多方块机器的结构件；一个核心出四个
+botania:runic_altar,植物魔法,2,锚点件,是,只做一次的设备，按 H-03 直接加在它自己身上
+ars_nouveau:enchanting_apparatus,新生魔艺,2,锚点件,是,同上
+ars_nouveau:scribes_table,新生魔艺,2,锚点件,是,同上
+irons_spellbooks:inscription_table,铁魔法,2,锚点件,是,同上
+irons_spellbooks:scroll_forge,铁魔法,2,锚点件,是,同上
+irons_spellbooks:arcane_anvil,铁魔法,2,锚点件,是,同上
+irons_spellbooks:alchemist_cauldron,铁魔法,2,锚点件,是,同上
+gtceu:lv_assembler,GregTech,2,机器,,靠 LV 机器外壳带门槛
+gtceu:lv_steam_turbine,GregTech,2,机器,,靠 LV 机器外壳带门槛
+create:mechanical_crafter,机械动力,2,机器,,靠黄铜机壳带门槛
+create:andesite_casing,机械动力,1,不归位,,第一章的东西，不设门槛
+create:copper_casing,机械动力,1,不归位,,第一章的东西，不设门槛
+tconstruct:smeltery_controller,匠魂,1,不归位,,第一章的东西，不设门槛
+gtceu:mv_machine_hull,GregTech,3,锚点件,,每台 MV 机器都要一个
+thermal:machine_frame,Thermal,3,锚点件,,Thermal 的每台机器都要一个
+enderio:void_chassis,Ender IO,3,锚点件,,Ender IO 的每台机器都要一个
+pneumaticcraft:pressure_tube,PneumaticCraft,3,锚点件,,气压机器大多要它，也是管道本身；一个核心出八根
+ae2:inscriber,Applied Energistics 2,3,锚点件,,只做一次的设备，按 H-03 直接加在它自己身上
+ae2:controller,Applied Energistics 2,3,锚点件,,同上
+ae2:drive,Applied Energistics 2,3,锚点件,,同上
+bloodmagic:altar,Blood Magic,3,锚点件,是,只做一次的设备
+bloodmagic:soulforge,Blood Magic,3,锚点件,是,同上
+bloodmagic:alchemytable,Blood Magic,3,锚点件,是,同上
+occultism:golden_sacrificial_bowl,Occultism,3,锚点件,是,每个仪式场地要一个
+gtceu:mv_assembler,GregTech,3,机器,,靠 MV 机器外壳带门槛
+enderio:alloy_smelter,Ender IO,3,机器,,靠虚空框架带门槛
+thermal:machine_smelter,Thermal,3,机器,,靠机器框架带门槛
+gtceu:hv_machine_hull,GregTech,4,锚点件,,每台 HV 机器都要一个
+gtceu:ev_machine_hull,GregTech,4,锚点件,,每台 EV 机器都要一个
+mekanism:steel_casing,Mekanism,4,锚点件,,Mekanism 的大多数机器都要一个
+industrialforegoing:machine_frame_pity,Industrial Foregoing,4,锚点件,,它的机器都从这个框架来，更高级的框架也是用它升上去的
+ae2:molecular_assembler,Applied Energistics 2,4,锚点件,,自动合成；只做一次的设备，按 H-03 直接加在它自己身上
+ae2:crafting_unit,Applied Energistics 2,4,锚点件,,自动合成的处理器从它升上去
+bloodmagic:alchemicalreactionchamber,Blood Magic,4,锚点件,是,只做一次的设备
+botania:terra_plate,Botania,4,锚点件,是,只做一次的设备
+gtceu:hv_assembler,GregTech,4,机器,,靠 HV 机器外壳带门槛
+mekanism:enrichment_chamber,Mekanism,4,机器,,靠钢质机壳带门槛
+mekanism:metallurgic_infuser,Mekanism,4,不归位,,它的配方不用钢质机壳，是 Mekanism 的入门机器，不设门槛
+industrialforegoing:dissolution_chamber,Industrial Foregoing,4,机器,,靠简陋机器框架带门槛
+ae2:pattern_provider,Applied Energistics 2,4,不归位,,它有方块和线缆两种形态可以互相转换，不好设门槛；靠分子装配室和合成单元把自动合成拦住
+gtceu:iv_machine_hull,GregTech,5,锚点件,,每台 IV 机器都要一个
+ae2:quantum_link,Applied Energistics 2,5,锚点件,,ME量子链接仓：一座量子桥两头各一个
+mekanism:teleporter,Mekanism,5,锚点件,,只做几次的设备，直接加在它自己身上
+botania:gaia_pylon,Botania,5,锚点件,是,召唤盖亚守护者的仪式要用
+enderio:ensouled_chassis,Ender IO,5,锚点件,,Ender IO 带灵魂的机器都要一个
+ad_astra:nasa_workbench,Ad Astra,6,锚点件,,造火箭的工作台；四种火箭都在它上面拼
+ad_astra:launch_pad,Ad Astra,6,锚点件,,火箭要立在发射台上才能起飞
+mekanism:antiprotonic_nucleosynthesizer,Mekanism,6,锚点件,,反质子核合成器：只做一两台的设备
+gtceu:luv_machine_hull,GregTech,6,锚点件,,每台 LuV 机器都要一个
+mekanism:sps_port,Mekanism,7,锚点件,,超临界移相器的端口：一座要两个
+computercraft:computer_normal,CC: Tweaked,2,锚点件,,普通电脑带核心，高级电脑只允许从普通电脑升级
+computercraft:computer_advanced,CC: Tweaked,2,机器,,沿用普通电脑与其中的核心，使用原生升级配方保留程序
+powah:dielectric_casing,Powah!,3,锚点件,,供电设备的介电机壳
+thermal:energy_duct,Thermal Dynamics,3,锚点件,,每批四根能量管道
+thermal:fluid_duct,Thermal Dynamics,3,锚点件,,每批四根普通流体管道
+thermal:fluid_duct_windowed,Thermal Dynamics,3,锚点件,,每批四根透明流体管道
+bigreactors:basic_reactorcontroller,Extreme Reactors,4,锚点件,,基础反应堆控制器，每座一个
+bigreactors:reinforced_reactorcontroller,Extreme Reactors,4,锚点件,,强化反应堆控制器，每座一个
+appmek:chemical_cell_housing,Applied Mekanistics,4,锚点件,,ME 化学品元件外壳
+advanced_ae:reaction_chamber,AdvancedAE,5,锚点件,,量子部件加工用反应室
+draconicevolution:crafting_core,Draconic Evolution,6,锚点件,,聚合装置的合成核心
+railways:semaphore,Steam 'n' Rails,2,锚点件,,一批四个臂板信号机
+railways:track_coupler,Steam 'n' Rails,2,锚点件,,列车连接器
+createoreexcavation:vein_finder,Create Ore Excavation,3,锚点件,,探矿器
+createoreexcavation:vein_atlas,Create Ore Excavation,3,锚点件,,矿脉图册
+createoreexcavation:sample_drill,Create Ore Excavation,3,锚点件,,取样钻机
+createoreexcavation:drilling_machine,Create Ore Excavation,3,锚点件,,五乘五钻机
+createoreexcavation:extractor,Create Ore Excavation,3,锚点件,,五乘五流体抽取机
+create_new_age:generator_coil,Create New Age,3,锚点件,,货场发电线圈
+createdieselgenerators:diesel_engine,Create Diesel Generators,4,锚点件,,柴油引擎
+createdieselgenerators:huge_diesel_engine,Create Diesel Generators,4,锚点件,,巨型柴油引擎
+createbigcannons:cannon_mount,Create Big Cannons,4,锚点件,,运输用炮架
+mekanism:chemical_dissolution_chamber,Mekanism,6,锚点件,,矿物增产上限5倍，保留原机数据转移
+mekanism:chemical_injection_chamber,Mekanism,5,锚点件,,矿物增产上限4倍，保留原机数据转移

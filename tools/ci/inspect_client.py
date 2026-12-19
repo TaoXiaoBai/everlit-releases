@@ -138,6 +138,13 @@ def main(argv):
         rss = [int(x) for x in re.findall(r"game_rss_mb=(\d+)", watch.read_text()) if int(x)]
         if rss:
             print(f"| 游戏进程常驻内存 | 记录 | 每 5 秒采样，观测峰值 {max(rss)} MiB（包含堆外） |")
+        heap = [int(x) for x in re.findall(r"heap_used_mb=(\d+)", watch.read_text()) if int(x)]
+        old = [int(x) for x in re.findall(r"old_used_mb=(\d+)", watch.read_text()) if int(x)]
+        if heap and old:
+            print(f"| 游戏进程的堆 | 记录 | 每 5 秒采样，已用峰值 {max(heap)} MiB；其中老年代峰值 {max(old)} MiB，最后一次 {old[-1]} MiB |")
+    profile = Path(__file__).resolve().parent / "client_profile.txt"
+    if profile.is_file() and profile.read_text(errors="replace").strip() == "player":
+        print("| 这一轮的设置 | 记录 | 玩家默认设置：没有缩视距，没有替整合包补 ModernFix 设置 |")
     for line in text:
         sample = re.search(r"\[everlit-ci\] sample (frame|server) n=(\d+) p50=(\d+) p95=(\d+) ms", line)
         if sample:
