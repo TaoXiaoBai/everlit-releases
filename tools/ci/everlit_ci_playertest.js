@@ -83,8 +83,8 @@ function everlitPlayertestRun(server, player) {
 
   everlitPlayertestGroup('领地与地图', function () {
     var Client = Java.loadClass('dev.ftb.mods.ftbchunks.client.FTBChunksClientConfig')
-    var Mods = Java.loadClass('net.minecraftforge.fml.ModList')
-    var xaero = Mods.get().isLoaded('xaerominimap') && Mods.get().isLoaded('xaeroworldmap')
+    // Use KubeJS's supported mod lookup. The script class filter blocks FML internals.
+    var xaero = Platform.isLoaded('xaerominimap') && Platform.isLoaded('xaeroworldmap')
     everlitPlayertestRecord('Xaero 两款地图加载且 FTB 不重复显示小地图',
       xaero && Client.hasOtherMinimapMod() && String(Client.MINIMAP_ENABLED.get()) == 'false', xaero)
     var Api = Java.loadClass('dev.ftb.mods.ftbchunks.api.FTBChunksAPI')
