@@ -1326,7 +1326,10 @@
 		}
 		{
 			dependencies: ["718E7576155D94C8"]
-			description: ["{everlit.quest.ch6_dock_6.text0}"]
+			description: [
+				"{everlit.quest.ch6_dock_6.text0}"
+				"{everlit.quest.ch6_dock_6.text1}"
+			]
 			hide_until_deps_complete: true
 			id: "0F36B0C161098C36"
 			progression_mode: "linear"

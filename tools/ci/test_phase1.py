@@ -73,6 +73,74 @@ def legacy_page(chapter, count):
     return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
 
 
+class MachineTiers(unittest.TestCase):
+    def test_preserve_anchor_ingredients(self):
+        sheets = ci_inputs.ROOT / "design/sheets"
+        original = {r["id"]: r for r in everlit_gen.read_json(sheets / "recipes.json", [])}
+        tiers = everlit_gen.machine_tiers(sheets)
+        self.assertEqual(sum(v[1] == "productivebees:powered_centrifuge" for v in tiers.values()), 2)
+        self.assertEqual({v[2] for v in tiers.values()}, set(everlit_gen.MACHINE_CHAPTER))
+        self.assertFalse(any(v[1].startswith("gtceu:") for v in tiers.values()))
+        count = 0
+        for r in everlit_gen.tiered_recipes(sheets):
+            old = original[r["id"]]
+            rid = "everlit:" + r["id"]
+            if rid not in tiers:
+                self.assertEqual(old, r)
+                continue
+            count += 1
+            source = old.get("json", old)
+            target = r.get("json", r)
+            pattern = "".join(target["pattern"])
+            self.assertEqual(pattern.count("@"), 1)
+            self.assertEqual(pattern.count("%"), 1)
+            for key, ingredient in source["key"].items():
+                self.assertIn(key, pattern)
+                self.assertEqual(ingredient, target["key"][key])
+            self.assertEqual(old["output"], r["output"])
+            self.assertEqual(old.get("replaces"), r.get("replaces"))
+        self.assertGreaterEqual(count, 22)
+
+    def test_voltage_and_alternate_recipe(self):
+        item = "test:machine"
+        hull = "gtceu:mv_machine_hull"
+        slots = [{"item": hull}, {"tag": "gtceu:circuits/mv"}]
+        row = {"result": {"item": item}, "ingredients": slots}
+        graph = {"test:make": ["craft", ["i:" + item], []]}
+        objects = {"test:make": [["i:" + item], [["i:" + hull], ["i:test:circuit"]]]}
+        files = {
+            "machine_tiers.json": {"rows": {"test:make": row}, "ids": ["test:make"]},
+            "recipes_all_obj.json": objects, "recipes_all_json.json": graph,
+            "items.json": {"ids": [item, hull]},
+            "tags_all.json": {"items": {"gtceu:circuits/mv": ["test:circuit"]}},
+        }
+        table = {"test:make": (2, item, "mv", "add", "")}
+        def valid():
+            return verify_boot.verify_machine_tiers(Path("."), Path("."))[0]
+        with patch.object(verify_boot, "load", lambda p: files[p.name]), \
+             patch.object(everlit_gen, "machine_tiers", return_value=table):
+            self.assertTrue(valid())
+            original = objects.pop("test:make")
+            objects["test:other"] = [["i:test:other"], [["i:test:wire"]]]
+            self.assertFalse(valid())
+            objects["test:make"] = [["i:test:other"], original[1]]
+            self.assertFalse(valid())
+            objects["test:make"] = original
+            self.assertTrue(valid())
+            slots[1]["tag"] = "gtceu:circuits/lv"
+            self.assertFalse(valid())
+            slots[1]["tag"] = "gtceu:circuits/mv"
+            objects["test:make"][1][1].append("i:test:wire")
+            self.assertFalse(valid())
+            objects["test:make"][1][1].pop()
+            graph["test:free"] = ["craft", ["i:" + item], [["i:" + item]]]
+            self.assertFalse(valid())
+            graph["test:free"][0] = "enderio:soul_binding"
+            self.assertTrue(valid())
+            graph["test:free"][2][0].append("i:test:wire")
+            self.assertFalse(valid())
+
+
 class OreYields(unittest.TestCase):
     def test_batches_and_extra_roll(self):
         raw = {'type': 'mekanism:injecting', 'itemInput': {'ingredient': {'tag': 'forge:raw_materials/iron'},

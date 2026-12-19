@@ -40,7 +40,7 @@ def _grid(recipe):
 
 def write_recipe_tests(out_dir: Path):
     """按 recipes.json 生成自测要用的清单：每条工作台配方实际合成一次；每条配方都要在游戏里；被替换的旧配方都不在了。"""
-    recipes = everlit_gen.read_json(ROOT / "design" / "sheets" / "recipes.json", [])
+    recipes = everlit_gen.tiered_recipes(ROOT / "design" / "sheets")
     crafts, present, absent = [], [], []
     for r in recipes:
         if r["type"] in ("shaped", "shapeless"):
