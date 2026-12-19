@@ -234,6 +234,31 @@ def _quest(quest: dict) -> dict:
     return out
 
 
+def chapter_pages(sheet: dict):
+    """Keep the source order for save compatibility, split only the displayed guild pages."""
+    for chapter in sheet.get("chapters", []):
+        tiers = chapter.get("tier_pages")
+        if not tiers:
+            yield chapter
+            continue
+        guild = chapter["key"]
+        if chapter["group"] != "guild" or len(tiers) != 6:
+            raise ValueError(f"{guild} 应有一阶主页和二至七阶六页")
+        pages = {guild: dict(chapter, quests=[])}
+        for n, spec in enumerate(tiers, 2):
+            pages[f"{guild}{n}"] = dict(spec, group=chapter["group"], quests=[],
+                                       key=f"{guild}_t{n}", file=f"{chapter['file']}_t{n}")
+        for quest in chapter["quests"]:
+            page = quest["key"].partition("_")[0]
+            if page not in pages:
+                raise ValueError(f"{guild} 任务无法确定阶位 {quest['key']}")
+            pages[page]["quests"].append(quest)
+        for page in pages.values():
+            if not page["quests"]:
+                raise ValueError(f"{page['key']} 没有任务")
+            yield page
+
+
 def build(sheet: dict) -> dict:
     """返回 {相对路径: 文本}。"""
     TEXTS.clear()
@@ -266,7 +291,7 @@ def build(sheet: dict) -> dict:
     groups = [{"id": object_id("group", g["key"]), "title": _t(f"everlit.group.{g['key']}", g["title"])} for g in sheet.get("groups", [])]
     files[f"{QUEST_DIR}/chapter_groups.snbt"] = snbt({"chapter_groups": groups}) + "\n"
     order = {}
-    for chapter in sheet.get("chapters", []):
+    for chapter in chapter_pages(sheet):
         index = order.get(chapter["group"], 0)
         order[chapter["group"]] = index + 1
         out = {
@@ -312,7 +337,7 @@ def all_quests(sheet: dict):
 def counts(sheet: dict) -> dict:
     return {
         "groups": len(sheet.get("groups", [])),
-        "chapters": len(sheet.get("chapters", [])),
+        "chapters": sum(1 for _ in chapter_pages(sheet)),
         "quests": sum(len(c["quests"]) for c in sheet.get("chapters", [])),
     }
 
@@ -320,7 +345,7 @@ def counts(sheet: dict) -> dict:
 def item_refs(sheet: dict):
     """任务书用到的全部物品和标签：[(任务 key, 引用)]。标签以 # 开头。"""
     refs = []
-    for chapter in sheet.get("chapters", []):
+    for chapter in chapter_pages(sheet):
         refs.append((f"章节 {chapter['key']}", chapter["icon"]))
         for quest in chapter["quests"]:
             if quest.get("icon"):
@@ -367,7 +392,7 @@ def validate(sheet: dict, known_items: set, have_snapshot: bool, own_tags: set, 
         out.append(("FAIL", "Q-01", "quests.json 的 groups 里有重复的 key"))
     quests = {}
     files = set()
-    for chapter in sheet.get("chapters", []):
+    for chapter in chapter_pages(sheet):
         if chapter["group"] not in group_keys:
             out.append(("FAIL", "Q-01", f"章节 {chapter['key']} 的 group {chapter['group']} 不存在"))
         if chapter["file"] in files:

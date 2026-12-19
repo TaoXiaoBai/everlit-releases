@@ -1830,11 +1830,11 @@
   {
    "key": "artisan",
    "file": "guild_artisan",
-   "title": "工匠会",
+   "title": "工匠会 · 一阶",
    "icon": "create:cogwheel",
    "group": "guild",
    "subtitle": [
-    "动力机械 · 锅炉火种"
+    "水车、冲压与搅拌"
    ],
    "quests": [
     {
@@ -2038,8 +2038,8 @@
      "key": "artisan_sheet",
      "title": "压铁板",
      "pos": [
-      14,
-      0
+      12,
+      2
      ],
      "deps": [
       "artisan_press"
@@ -2064,8 +2064,8 @@
      "key": "artisan_basin",
      "title": "工作盆",
      "pos": [
-      16,
-      0
+      10,
+      2
      ],
      "deps": [
       "artisan_sheet"
@@ -2110,8 +2110,8 @@
       "artisan_basin"
      ],
      "pos": [
-      18,
-      0
+      8,
+      2
      ],
      "rewards": [
       {
@@ -2142,8 +2142,8 @@
       "artisan_blank"
      ],
      "pos": [
-      20,
-      0
+      6,
+      2
      ],
      "rewards": [
       {
@@ -2156,8 +2156,8 @@
      "key": "artisan_kindling",
      "title": "锅炉火种",
      "pos": [
-      22,
-      0
+      4,
+      2
      ],
      "deps": [
       "artisan_fan"
@@ -2191,8 +2191,8 @@
      "key": "artisan_done",
      "title": "让它自己转",
      "pos": [
-      24,
-      0
+      2,
+      2
      ],
      "deps": [
       "artisan_kindling"
@@ -2222,7 +2222,7 @@
      "title": "工匠会：黄铜",
      "pos": [
       0,
-      4
+      0
      ],
      "deps": [
       "ch2_start"
@@ -2254,7 +2254,7 @@
      "title": "烈焰人燃烧室",
      "pos": [
       2,
-      4
+      0
      ],
      "deps": [
       "artisan2_intro"
@@ -2282,7 +2282,7 @@
      "title": "黄铜",
      "pos": [
       4,
-      4
+      0
      ],
      "deps": [
       "artisan2_burner"
@@ -2310,7 +2310,7 @@
      "title": "黄铜板",
      "pos": [
       6,
-      4
+      0
      ],
      "deps": [
       "artisan2_brass"
@@ -2336,7 +2336,7 @@
      "title": "电子管",
      "pos": [
       8,
-      4
+      0
      ],
      "deps": [
       "artisan2_sheet"
@@ -2368,7 +2368,7 @@
      "title": "黄铜机壳",
      "pos": [
       10,
-      4
+      0
      ],
      "deps": [
       "artisan2_tube"
@@ -2396,7 +2396,7 @@
      "title": "动力合成器",
      "pos": [
       12,
-      4
+      0
      ],
      "deps": [
       "artisan2_casing"
@@ -2423,8 +2423,8 @@
      "key": "artisan2_mechanism",
      "title": "精密构件",
      "pos": [
-      14,
-      4
+      12,
+      2
      ],
      "deps": [
       "artisan2_crafter"
@@ -2451,8 +2451,8 @@
      "key": "artisan2_kindling",
      "title": "二阶锅炉火种",
      "pos": [
-      16,
-      4
+      10,
+      2
      ],
      "deps": [
       "artisan2_mechanism"
@@ -2489,8 +2489,8 @@
      "key": "artisan2_done",
      "title": "接上传送带",
      "pos": [
-      18,
-      4
+      8,
+      2
      ],
      "deps": [
       "artisan2_kindling"
@@ -2518,7 +2518,7 @@
      "title": "工匠会：气压",
      "pos": [
       0,
-      8
+      0
      ],
      "deps": [
       "ch3_start"
@@ -2550,7 +2550,7 @@
      "title": "压缩铁锭",
      "pos": [
       2,
-      8
+      0
      ],
      "deps": [
       "artisan3_intro"
@@ -2580,7 +2580,7 @@
      "title": "气压管道",
      "pos": [
       4,
-      8
+      0
      ],
      "deps": [
       "artisan3_iron"
@@ -2608,7 +2608,7 @@
      "title": "压力室",
      "pos": [
       6,
-      8
+      0
      ],
      "deps": [
       "artisan3_tube"
@@ -2646,7 +2646,7 @@
      "title": "涡轮扇叶",
      "pos": [
       8,
-      8
+      0
      ],
      "deps": [
       "artisan3_chamber"
@@ -2674,7 +2674,7 @@
      "title": "涡轮转子",
      "pos": [
       10,
-      8
+      0
      ],
      "deps": [
       "artisan3_blade"
@@ -2702,7 +2702,7 @@
      "title": "殷钢",
      "pos": [
       12,
-      8
+      0
      ],
      "deps": [
       "artisan3_rotor"
@@ -2735,8 +2735,8 @@
      "key": "artisan3_kindling",
      "title": "三阶锅炉火种",
      "pos": [
-      14,
-      8
+      12,
+      2
      ],
      "deps": [
       "artisan3_invar"
@@ -2772,8 +2772,8 @@
      "key": "artisan3_done",
      "title": "让压力室自己转",
      "pos": [
-      16,
-      8
+      10,
+      2
      ],
      "deps": [
       "artisan3_kindling"
@@ -2801,7 +2801,7 @@
      "title": "工匠会：橡胶与塑料",
      "pos": [
       0,
-      12
+      0
      ],
      "deps": [
       "ch4_start"
@@ -2833,7 +2833,7 @@
      "title": "简陋机器框架",
      "pos": [
       2,
-      12
+      0
      ],
      "deps": [
       "artisan4_intro"
@@ -2861,7 +2861,7 @@
      "title": "液体提取机",
      "pos": [
       4,
-      12
+      0
      ],
      "deps": [
       "artisan4_frame"
@@ -2889,7 +2889,7 @@
      "title": "胶乳加工机",
      "pos": [
       6,
-      12
+      0
      ],
      "deps": [
       "artisan4_extractor"
@@ -2921,7 +2921,7 @@
      "title": "塑料片",
      "pos": [
       8,
-      12
+      0
      ],
      "deps": [
       "artisan4_latex"
@@ -2949,7 +2949,7 @@
      "title": "溶解成型机",
      "pos": [
       10,
-      12
+      0
      ],
      "deps": [
       "artisan4_plastic"
@@ -2977,7 +2977,7 @@
      "title": "精密构件",
      "pos": [
       12,
-      12
+      0
      ],
      "deps": [
       "artisan4_chamber"
@@ -3004,8 +3004,8 @@
      "key": "artisan4_kindling",
      "title": "四阶锅炉火种",
      "pos": [
-      14,
-      12
+      12,
+      2
      ],
      "deps": [
       "artisan4_mechanism"
@@ -3041,8 +3041,8 @@
      "key": "artisan4_done",
      "title": "一片林子",
      "pos": [
-      16,
-      12
+      10,
+      2
      ],
      "deps": [
       "artisan4_kindling"
@@ -3070,7 +3070,7 @@
      "title": "工匠会：电路板",
      "pos": [
       0,
-      16
+      0
      ],
      "deps": [
       "ch5_start"
@@ -3098,7 +3098,7 @@
      "title": "成品电路板",
      "pos": [
       2,
-      16
+      0
      ],
      "deps": [
       "artisan5_intro"
@@ -3128,7 +3128,7 @@
      "title": "五阶锅炉火种",
      "pos": [
       4,
-      16
+      0
      ],
      "deps": [
       "artisan5_pcb"
@@ -3162,7 +3162,7 @@
      "title": "工匠会：戴斯与压力",
      "pos": [
       0,
-      20
+      0
      ],
      "deps": [
       "artisan5_kindling",
@@ -3190,7 +3190,7 @@
      "title": "戴斯板",
      "pos": [
       2,
-      20
+      0
      ],
      "deps": [
       "artisan6_intro"
@@ -3218,7 +3218,7 @@
      "title": "六阶锅炉火种",
      "pos": [
       4,
-      20
+      0
      ],
      "deps": [
       "artisan6_desh"
@@ -3255,7 +3255,7 @@
      "title": "七阶锅炉火种",
      "pos": [
       0,
-      24
+      0
      ],
      "deps": [
       "artisan6_kindling",
@@ -3287,6 +3287,1266 @@
        "count": 1
       }
      ]
+    },
+    {
+     "key": "artisan_whisk",
+     "title": "先装搅拌头",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "artisan_intro"
+     ],
+     "optional": true,
+     "text": [
+      "留出安山合金和铁板，在工作台做搅拌头。别把最后几块铁板全压进火种胚。"
+     ],
+     "tasks": [
+      {
+       "have": "create:whisk",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan_propeller",
+     "title": "鼓风机的扇叶",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "artisan_whisk"
+     ],
+     "optional": true,
+     "text": [
+      "用铁板和安山合金做扇叶，再配安山机壳和传动杆做鼓风机。装好后让风穿过岩浆。"
+     ],
+     "tasks": [
+      {
+       "have": "create:propeller",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan_cogwheel",
+     "title": "搅拌器的齿轮",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "artisan_propeller"
+     ],
+     "optional": true,
+     "text": [
+      "传动杆加木板合齿轮。再配搅拌头和安山机壳做动力搅拌器。放下前先在工作盆任务登记。"
+     ],
+     "tasks": [
+      {
+       "have": "create:cogwheel",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan2_rose",
+     "title": "玫瑰石英",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "artisan2_intro"
+     ],
+     "optional": true,
+     "text": [
+      "用下界石英和红石粉做玫瑰石英，先给电子管备料。"
+     ],
+     "tasks": [
+      {
+       "have": "create:rose_quartz",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan2_polish",
+     "title": "砂纸抛光",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "artisan2_rose"
+     ],
+     "optional": true,
+     "text": [
+      "用砂纸打磨玫瑰石英。抛光后再拿去装电子管。"
+     ],
+     "tasks": [
+      {
+       "have": "create:polished_rose_quartz",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan2_hand",
+     "title": "黄铜手部件",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "artisan2_polish"
+     ],
+     "optional": true,
+     "text": [
+      "用黄铜板和安山合金做黄铜手。它装在机械手上，黄铜板要和火种那四块分开备。"
+     ],
+     "tasks": [
+      {
+       "have": "create:brass_hand",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan2_deployer",
+     "title": "机械手的朝向",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "artisan2_hand"
+     ],
+     "optional": true,
+     "text": [
+      "用电子管、安山机壳和黄铜手做机械手。让手朝着带面，下面留出操作距离。"
+     ],
+     "tasks": [
+      {
+       "have": "create:deployer",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan2_belt",
+     "title": "回程传送带",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "artisan2_deployer"
+     ],
+     "optional": true,
+     "text": [
+      "用干海带做传送带。把未完成的构件送回第一只机械手，单独接走成品和装坏的零件。"
+     ],
+     "tasks": [
+      {
+       "have": "create:belt_connector",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan2_loop",
+     "title": "五圈的料",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "artisan2_belt"
+     ],
+     "optional": true,
+     "text": [
+      "传动杆配两块木板做大齿轮。金板依次装小齿轮、大齿轮和铁粒，循环五次。先做一个样件。"
+     ],
+     "tasks": [
+      {
+       "have": "create:large_cogwheel",
+       "count": 5
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan3_stone",
+     "title": "加固石",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "artisan3_intro"
+     ],
+     "optional": true,
+     "text": [
+      "八块石头围着压缩铁做加固石，先备好砖墙原料。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:reinforced_stone",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan3_gauge",
+     "title": "读表再加压",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "artisan3_stone"
+     ],
+     "optional": true,
+     "text": [
+      "用铜锭和压缩铁做压力表，贴着管路观察。开机前安排限压，别等表针进红区。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:pressure_gauge",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan3_bricks",
+     "title": "加固石砖",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "artisan3_gauge"
+     ],
+     "optional": true,
+     "text": [
+      "用加固石做砖。这批先给墙体，别和普通石砖混放。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:reinforced_bricks",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan3_ironwood",
+     "title": "暮色来的锭",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "artisan3_bricks"
+     ],
+     "optional": true,
+     "text": [
+      "一批三阶火种配一个铁木锭。接收远征会来料时，单独标出给压力室的箱子。"
+     ],
+     "tasks": [
+      {
+       "have": "twilightforest:ironwood_ingot",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan3_slate",
+     "title": "空白石板",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "artisan3_ironwood"
+     ],
+     "optional": true,
+     "text": [
+      "秘法会送来的石板保持空白。升级成强化石板以后就不能放进这批火种里了。"
+     ],
+     "tasks": [
+      {
+       "have": "bloodmagic:blankslate",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan3_interfaces",
+     "title": "一进一出",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "artisan3_slate"
+     ],
+     "optional": true,
+     "text": [
+      "一个漏斗配两块墙做两个接口。分别安排进料和出料，给炉渣留出口。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:pressure_chamber_interface",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan3_smelter",
+     "title": "感应炉开工",
+     "pos": [
+      12,
+      -3
+     ],
+     "deps": [
+      "artisan3_interfaces"
+     ],
+     "optional": true,
+     "text": [
+      "用机器框架和高炉做感应炉。先凑齐配方里的殷钢齿轮，做好再扩大殷钢产量。"
+     ],
+     "tasks": [
+      {
+       "have": "thermal:machine_smelter",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan3_slag",
+     "title": "分离炉渣",
+     "pos": [
+      12,
+      -5
+     ],
+     "deps": [
+      "artisan3_smelter"
+     ],
+     "optional": true,
+     "text": [
+      "三阶锅炉火种出料时也有炉渣。把它送到单独的箱子，出口满了先清箱。"
+     ],
+     "tasks": [
+      {
+       "have": "immersiveengineering:slag",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan4_rubber",
+     "title": "留一桶胶乳",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "artisan4_intro"
+     ],
+     "optional": true,
+     "text": [
+      "先看桶上标的是不是 Industrial Foregoing。给成型机分一桶胶乳，按每次 250 毫桶可供四批，剩下的接胶乳加工机。"
+     ],
+     "tasks": [
+      {
+       "have": "industrialforegoing:latex_bucket",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan4_metal",
+     "title": "扼塞锭入库",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "artisan4_rubber"
+     ],
+     "optional": true,
+     "text": [
+      "给溶解成型机留一个扼塞锭，和两个塑料片、一个精密构件分格投料。"
+     ],
+     "tasks": [
+      {
+       "have": "undergarden:cloggrum_ingot",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan4_refiner",
+     "title": "污泥的出口",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "artisan4_metal"
+     ],
+     "optional": true,
+     "text": [
+      "用塑料片和熔炉做污泥精炼机。把成型机的输出罐单独接过来，别接到胶乳进口。"
+     ],
+     "tasks": [
+      {
+       "have": "industrialforegoing:sludge_refiner",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan4_reserve",
+     "title": "源质钢入库",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "artisan4_refiner"
+     ],
+     "optional": true,
+     "text": [
+      "再给成型机留一块源质钢。别把它和上阶的铁木锭放在同一条无过滤的线上。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:elementium_ingot",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan5_plastic",
+     "title": "气动工艺的塑料",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "artisan5_intro"
+     ],
+     "optional": true,
+     "text": [
+      "压力室的电路板、晶体管和电容用气动工艺的塑料。先在 EMI 里认准来源，别把上一阶的塑料片直接接过来。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:plastic",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan5_blank",
+     "title": "一批三块空白板",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "artisan5_plastic"
+     ],
+     "optional": true,
+     "text": [
+      "压力室里放两根红石火把、三份导线和一份塑料，升到 1.5 巴，一次得三块空白电路板。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:empty_pcb",
+       "count": 3
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan5_blueprint",
+     "title": "曝光的底片",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "artisan5_blank"
+     ],
+     "optional": true,
+     "text": [
+      "先查 Amadron 的电路板蓝图订单。蓝图用在灯箱里，空白电路板另备。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:pcb_blueprint",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan5_uv",
+     "title": "紫外线曝光",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "artisan5_blueprint"
+     ],
+     "optional": true,
+     "text": [
+      "用蓝图、红石灯、压缩铁和气压管做紫外线灯箱。接入压缩空气，等曝光完成再取板。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:uv_light_box",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan5_acid",
+     "title": "先备蚀刻酸",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "artisan5_uv"
+     ],
+     "optional": true,
+     "text": [
+      "压力室达到 1 巴，投入一个液态塑料桶和腐肉、蜘蛛眼、火药各两份，得到一桶蚀刻酸。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:etching_acid_bucket",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan5_etch",
+     "title": "蚀刻槽",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "artisan5_acid"
+     ],
+     "optional": true,
+     "text": [
+      "用小型储罐和黑曜石等材料做蚀刻槽。给槽加酸，再放入曝光过的板。酸桶和成品分开送。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:etching_tank",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan5_bare",
+     "title": "未组装电路板",
+     "pos": [
+      12,
+      -3
+     ],
+     "deps": [
+      "artisan5_etch"
+     ],
+     "optional": true,
+     "text": [
+      "取出未组装电路板，先别送进火种压力室。已有激光装配线时，也可用激光程序把空白板直接加工到这一步。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:unassembled_pcb",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan5_transistors",
+     "title": "一板两个晶体管",
+     "pos": [
+      12,
+      -5
+     ],
+     "deps": [
+      "artisan5_bare"
+     ],
+     "optional": true,
+     "text": [
+      "1 巴压力室里用三份导线、红石粉和塑料做一个晶体管。每块板要两个，装在上、下。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:transistor",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan5_capacitors",
+     "title": "两侧的电容",
+     "pos": [
+      10,
+      -5
+     ],
+     "deps": [
+      "artisan5_transistors"
+     ],
+     "optional": true,
+     "text": [
+      "1 巴压力室里用两份导线、黏液球和塑料做一个电容器。每块板要两个，装在左、右。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:capacitor",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan5_recover",
+     "title": "废板回炉",
+     "pos": [
+      8,
+      -5
+     ],
+     "deps": [
+      "artisan5_capacitors"
+     ],
+     "optional": true,
+     "text": [
+      "火种压力室出口另接一只箱子收废板。把废板送进高炉，烧回空白电路板后从曝光重新开始。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:failed_pcb",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan6_raw",
+     "title": "月面取样",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "artisan6_intro"
+     ],
+     "optional": true,
+     "text": [
+      "月球上先采粗戴斯。把原矿和成品板分开统计，交货看板材数量。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:raw_desh",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan6_ingot",
+     "title": "高炉里的戴斯",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "artisan6_raw"
+     ],
+     "optional": true,
+     "text": [
+      "粗戴斯可以送进高炉烧成戴斯锭。做板的锭先留给压缩机。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:desh_ingot",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan6_compressor",
+     "title": "星际压缩机",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "artisan6_ingot"
+     ],
+     "optional": true,
+     "text": [
+      "用铁锭和活塞做 Ad Astra 的压缩机。它用电来压板，另有一台空气压缩机给压力室供气。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:compressor",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan6_batch",
+     "title": "每批两块板",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "artisan6_compressor"
+     ],
+     "optional": true,
+     "text": [
+      "用压缩机把戴斯锭压成戴斯板。每批留两块，供给枢机和秘法的板另算。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:desh_plate",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan6_pcb",
+     "title": "复用电路板线",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "artisan6_batch"
+     ],
+     "optional": true,
+     "text": [
+      "五阶装板线继续供货。每批备两块成品电路板，把废板出口接回高炉。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:printed_circuit_board",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan6_control",
+     "title": "枢机的来料",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "artisan6_pcb"
+     ],
+     "optional": true,
+     "text": [
+      "留一个终极控制电路给压力室。确认送来的不是上一级精英控制电路。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:ultimate_control_circuit",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan6_gaia",
+     "title": "秘法的来料",
+     "pos": [
+      12,
+      -3
+     ],
+     "deps": [
+      "artisan6_control"
+     ],
+     "optional": true,
+     "text": [
+      "每批再配一个盖亚之魂。在 4.5 巴那座压力室合成，别把魂提前做成盖亚魂锭。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:life_essence",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan7_stock",
+     "title": "终章先分库存",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "artisan6_kindling",
+      "final_start"
+     ],
+     "optional": true,
+     "text": [
+      "两个六阶锅炉火种送去冲压。留给别家的六阶火种另设箱子，以免整线都进机芯。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t6",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan7_press",
+     "title": "金粒另走一路",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "artisan7_stock"
+     ],
+     "optional": true,
+     "text": [
+      "工作盆里放两个六阶锅炉火种和一个金锭。动力冲压机压出镀金机芯和一枚金粒，给金粒留出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:press_artisan_t7",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan7_raw",
+     "title": "火星的紫金",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "artisan7_press"
+     ],
+     "optional": true,
+     "text": [
+      "去火星采粗紫金。先核对材料名，月球的戴斯不能抵这批板。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:raw_ostrum",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan7_ingot",
+     "title": "紫金锭",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "artisan7_raw"
+     ],
+     "optional": true,
+     "text": [
+      "在高炉里把粗紫金烧成紫金锭。压板前留出两份。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:ostrum_ingot",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan7_plate",
+     "title": "两块紫金板",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "artisan7_ingot"
+     ],
+     "optional": true,
+     "text": [
+      "换用紫金锭，沿用六阶的压缩机。每批给压力室送两块紫金板。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:ostrum_plate",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan7_arc",
+     "title": "电弧单独留",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "artisan7_plate"
+     ],
+     "optional": true,
+     "text": [
+      "向枢机会留一个六阶电弧火种，直接接到压力室进料口，别送去镀金。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t6",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "artisan7_rune",
+     "title": "最后一份符文",
+     "pos": [
+      12,
+      -3
+     ],
+     "deps": [
+      "artisan7_arc"
+     ],
+     "optional": true,
+     "text": [
+      "向秘法会留一个六阶符文火种。与电弧、机芯和两块紫金板一起入室，压力维持 4.5 巴。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t6",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "tier_pages": [
+    {
+     "title": "工匠会 · 二阶",
+     "subtitle": [
+      "黄铜与序列装配"
+     ],
+     "icon": "everlit:kindling_artisan_t2"
+    },
+    {
+     "title": "工匠会 · 三阶",
+     "subtitle": [
+      "气压与殷钢"
+     ],
+     "icon": "everlit:kindling_artisan_t3"
+    },
+    {
+     "title": "工匠会 · 四阶",
+     "subtitle": [
+      "从胶乳到塑料"
+     ],
+     "icon": "everlit:kindling_artisan_t4"
+    },
+    {
+     "title": "工匠会 · 五阶",
+     "subtitle": [
+      "从空白板到成品电路板"
+     ],
+     "icon": "everlit:kindling_artisan_t5"
+    },
+    {
+     "title": "工匠会 · 六阶",
+     "subtitle": [
+      "月球金属与气压加工"
+     ],
+     "icon": "everlit:kindling_artisan_t6"
+    },
+    {
+     "title": "工匠会 · 七阶",
+     "subtitle": [
+      "镀金机芯与终章合成"
+     ],
+     "icon": "everlit:kindling_artisan_t7"
     }
    ]
   },
@@ -47904,7 +49164,8 @@
     "forge:dusts/redstone"
    ],
    "quests": [
-    "artisan2_tube"
+    "artisan2_tube",
+    "artisan2_rose"
    ]
   },
   {
@@ -47915,7 +49176,8 @@
     "forge:gems/rose_quartz"
    ],
    "quests": [
-    "artisan2_tube"
+    "artisan2_tube",
+    "artisan2_polish"
    ]
   },
   {
@@ -47948,7 +49210,8 @@
     "forge:plates/gold"
    ],
    "quests": [
-    "artisan2_mechanism"
+    "artisan2_mechanism",
+    "artisan2_loop"
    ]
   },
   {
@@ -49022,7 +50285,8 @@
     "pneumaticcraft:unassembled_pcb"
    ],
    "quests": [
-    "artisan5_pcb"
+    "artisan5_pcb",
+    "artisan6_pcb"
    ],
    "ch5": true
   },
@@ -51242,7 +52506,8 @@
     "everlit:kindling_artisan_t6"
    ],
    "quests": [
-    "artisan7_kindling"
+    "artisan7_kindling",
+    "artisan7_press"
    ]
   },
   {
@@ -51298,6 +52563,501 @@
    ],
    "quests": [
     "builder7_kindling"
+   ]
+  },
+  {
+   "claim": "留出安山合金和铁板，在工作台做搅拌头。别把最后几块铁板全压进火种胚。",
+   "type": "minecraft:crafting_shaped",
+   "output": "create:whisk",
+   "quests": [
+    "artisan_whisk"
+   ],
+   "input_any": [
+    "create:andesite_alloy"
+   ]
+  },
+  {
+   "claim": "用铁板和安山合金做扇叶，再配安山机壳和传动杆做鼓风机。装好后让风穿过岩浆。",
+   "type": "minecraft:crafting_shaped",
+   "output": "create:propeller",
+   "quests": [
+    "artisan_propeller"
+   ],
+   "input_any": [
+    "forge:plates/iron"
+   ]
+  },
+  {
+   "claim": "传动杆加木板合齿轮。再配搅拌头和安山机壳做动力搅拌器。放下前先在工作盆任务登记。",
+   "type": "minecraft:crafting_shapeless",
+   "output": "create:cogwheel",
+   "quests": [
+    "artisan_cogwheel"
+   ],
+   "input_any": [
+    "create:shaft"
+   ]
+  },
+  {
+   "claim": "用黄铜板和安山合金做黄铜手。它装在机械手上，黄铜板要和火种那四块分开备。",
+   "type": "minecraft:crafting_shaped",
+   "output": "create:brass_hand",
+   "quests": [
+    "artisan2_hand"
+   ],
+   "input_any": [
+    "forge:plates/brass"
+   ]
+  },
+  {
+   "claim": "用电子管、安山机壳和黄铜手做机械手。让手朝着带面，下面留出操作距离。",
+   "type": "minecraft:crafting_shaped",
+   "output": "create:deployer",
+   "quests": [
+    "artisan2_deployer"
+   ],
+   "input_any": [
+    "create:brass_hand"
+   ]
+  },
+  {
+   "claim": "用干海带做传送带。把未完成的构件送回第一只机械手，单独接走成品和装坏的零件。",
+   "type": "minecraft:crafting_shaped",
+   "output": "create:belt_connector",
+   "quests": [
+    "artisan2_belt"
+   ],
+   "input_any": [
+    "minecraft:dried_kelp"
+   ]
+  },
+  {
+   "claim": "传动杆配两块木板做大齿轮。金板依次装小齿轮、大齿轮和铁粒，循环五次。先做一个样件。",
+   "type": "minecraft:crafting_shapeless",
+   "output": "create:large_cogwheel",
+   "quests": [
+    "artisan2_loop"
+   ],
+   "input_any": [
+    "create:shaft"
+   ]
+  },
+  {
+   "claim": "八块石头围着压缩铁做加固石，先备好砖墙原料。",
+   "type": "minecraft:crafting_shaped",
+   "output": "pneumaticcraft:reinforced_stone",
+   "quests": [
+    "artisan3_stone"
+   ],
+   "input_any": [
+    "minecraft:stone"
+   ]
+  },
+  {
+   "claim": "用铜锭和压缩铁做压力表，贴着管路观察。开机前安排限压，别等表针进红区。",
+   "type": "minecraft:crafting_shaped",
+   "output": "pneumaticcraft:pressure_gauge",
+   "quests": [
+    "artisan3_gauge"
+   ],
+   "input_any": [
+    "forge:ingots/compressed_iron"
+   ]
+  },
+  {
+   "claim": "用加固石做砖。这批先给墙体，别和普通石砖混放。",
+   "type": "minecraft:crafting_shaped",
+   "output": "pneumaticcraft:reinforced_bricks",
+   "quests": [
+    "artisan3_bricks"
+   ],
+   "input_any": [
+    "pneumaticcraft:reinforced_stone"
+   ]
+  },
+  {
+   "claim": "一个漏斗配两块墙做两个接口。分别安排进料和出料，给炉渣留出口。",
+   "type": "minecraft:crafting_shapeless",
+   "output": "pneumaticcraft:pressure_chamber_interface",
+   "quests": [
+    "artisan3_interfaces"
+   ],
+   "input_any": [
+    "minecraft:hopper"
+   ]
+  },
+  {
+   "claim": "用机器框架和高炉做感应炉。先凑齐配方里的殷钢齿轮，做好再扩大殷钢产量。",
+   "type": "minecraft:crafting_shaped",
+   "output": "thermal:machine_smelter",
+   "quests": [
+    "artisan3_smelter"
+   ],
+   "input_any": [
+    "thermal:machine_frame"
+   ]
+  },
+  {
+   "claim": "三阶锅炉火种出料时也有炉渣。把它送到单独的箱子，出口满了先清箱。",
+   "type": "pneumaticcraft:pressure_chamber",
+   "output": "immersiveengineering:slag",
+   "quests": [
+    "artisan3_slag"
+   ],
+   "input_any": [
+    "pneumaticcraft:turbine_rotor"
+   ]
+  },
+  {
+   "claim": "用塑料片和熔炉做污泥精炼机。把成型机的输出罐单独接过来，别接到胶乳进口。",
+   "type": "minecraft:crafting_shaped",
+   "output": "industrialforegoing:sludge_refiner",
+   "quests": [
+    "artisan4_refiner"
+   ],
+   "input_any": [
+    "minecraft:furnace"
+   ]
+  },
+  {
+   "claim": "压力室里放两根红石火把、三份导线和一份塑料，升到 1.5 巴，一次得三块空白电路板。",
+   "type": "pneumaticcraft:pressure_chamber",
+   "output": "pneumaticcraft:empty_pcb",
+   "quests": [
+    "artisan5_blank"
+   ],
+   "input_any": [
+    "minecraft:redstone_torch"
+   ]
+  },
+  {
+   "claim": "先查 Amadron 的电路板蓝图订单。蓝图用在灯箱里，空白电路板另备。",
+   "type": "pneumaticcraft:amadron",
+   "output": "pneumaticcraft:pcb_blueprint",
+   "quests": [
+    "artisan5_blueprint"
+   ],
+   "input_any": [
+    "minecraft:emerald"
+   ]
+  },
+  {
+   "claim": "用蓝图、红石灯、压缩铁和气压管做紫外线灯箱。接入压缩空气，等曝光完成再取板。",
+   "type": "minecraft:crafting_shaped",
+   "output": "pneumaticcraft:uv_light_box",
+   "quests": [
+    "artisan5_uv"
+   ],
+   "input_any": [
+    "pneumaticcraft:pcb_blueprint"
+   ]
+  },
+  {
+   "claim": "压力室达到 1 巴，投入一个液态塑料桶和腐肉、蜘蛛眼、火药各两份，得到一桶蚀刻酸。",
+   "type": "pneumaticcraft:pressure_chamber",
+   "output": "pneumaticcraft:etching_acid_bucket",
+   "quests": [
+    "artisan5_acid"
+   ],
+   "input_any": [
+    "pneumaticcraft:plastic_bucket"
+   ]
+  },
+  {
+   "claim": "用小型储罐和黑曜石等材料做蚀刻槽。给槽加酸，再放入曝光过的板。酸桶和成品分开送。",
+   "type": "minecraft:crafting_shaped",
+   "output": "pneumaticcraft:etching_tank",
+   "quests": [
+    "artisan5_etch"
+   ],
+   "input_any": [
+    "pneumaticcraft:small_tank"
+   ]
+  },
+  {
+   "claim": "取出未组装电路板，先别送进火种压力室。已有激光装配线时，也可用激光程序把空白板直接加工到这一步。",
+   "type": "pneumaticcraft:assembly_laser",
+   "output": "pneumaticcraft:unassembled_pcb",
+   "quests": [
+    "artisan5_bare"
+   ],
+   "input_any": [
+    "pneumaticcraft:empty_pcb"
+   ]
+  },
+  {
+   "claim": "1 巴压力室里用三份导线、红石粉和塑料做一个晶体管。每块板要两个，装在上、下。",
+   "type": "pneumaticcraft:pressure_chamber",
+   "output": "pneumaticcraft:transistor",
+   "quests": [
+    "artisan5_transistors"
+   ],
+   "input_any": [
+    "forge:dusts/redstone"
+   ]
+  },
+  {
+   "claim": "1 巴压力室里用两份导线、黏液球和塑料做一个电容器。每块板要两个，装在左、右。",
+   "type": "pneumaticcraft:pressure_chamber",
+   "output": "pneumaticcraft:capacitor",
+   "quests": [
+    "artisan5_capacitors"
+   ],
+   "input_any": [
+    "forge:slimeballs"
+   ]
+  },
+  {
+   "claim": "粗戴斯可以送进高炉烧成戴斯锭。做板的锭先留给压缩机。",
+   "type": "minecraft:blasting",
+   "output": "ad_astra:desh_ingot",
+   "quests": [
+    "artisan6_ingot"
+   ],
+   "input_any": [
+    "ad_astra:raw_desh"
+   ]
+  },
+  {
+   "claim": "用铁锭和活塞做 Ad Astra 的压缩机。它用电来压板，另有一台空气压缩机给压力室供气。",
+   "type": "minecraft:crafting_shaped",
+   "output": "ad_astra:compressor",
+   "quests": [
+    "artisan6_compressor"
+   ],
+   "input_any": [
+    "minecraft:piston"
+   ]
+  },
+  {
+   "claim": "用压缩机把戴斯锭压成戴斯板。每批留两块，供给枢机和秘法的板另算。",
+   "type": "ad_astra:compressing",
+   "output": "ad_astra:desh_plate",
+   "quests": [
+    "artisan6_batch"
+   ],
+   "input_any": [
+    "ad_astra:desh_ingots"
+   ]
+  },
+  {
+   "claim": "在高炉里把粗紫金烧成紫金锭。压板前留出两份。",
+   "type": "minecraft:blasting",
+   "output": "ad_astra:ostrum_ingot",
+   "quests": [
+    "artisan7_ingot"
+   ],
+   "input_any": [
+    "ad_astra:raw_ostrum"
+   ]
+  },
+  {
+   "claim": "换用紫金锭，沿用六阶的压缩机。每批给压力室送两块紫金板。",
+   "type": "ad_astra:compressing",
+   "output": "ad_astra:ostrum_plate",
+   "quests": [
+    "artisan7_plate"
+   ],
+   "input_any": [
+    "ad_astra:ostrum_ingots"
+   ]
+  },
+  {
+   "claim": "机械动力 water_wheel 工作台配方",
+   "type": "minecraft:crafting_shaped",
+   "output": "create:water_wheel",
+   "quests": [
+    "artisan_power"
+   ],
+   "input_any": [
+    "create:shaft"
+   ]
+  },
+  {
+   "claim": "机械动力 shaft 工作台配方",
+   "type": "minecraft:crafting_shaped",
+   "output": "create:shaft",
+   "quests": [
+    "artisan_power"
+   ],
+   "input_any": [
+    "create:andesite_alloy"
+   ]
+  },
+  {
+   "claim": "机械动力 millstone 工作台配方",
+   "type": "minecraft:crafting_shaped",
+   "output": "create:millstone",
+   "quests": [
+    "artisan_millstone"
+   ],
+   "input_any": [
+    "create:cogwheel"
+   ]
+  },
+  {
+   "claim": "机械动力 mechanical_press 工作台配方",
+   "type": "minecraft:crafting_shaped",
+   "output": "create:mechanical_press",
+   "quests": [
+    "artisan_press"
+   ],
+   "input_any": [
+    "create:shaft"
+   ]
+  },
+  {
+   "claim": "机械动力 basin 工作台配方",
+   "type": "minecraft:crafting_shaped",
+   "output": "create:basin",
+   "quests": [
+    "artisan_basin"
+   ],
+   "input_any": [
+    "create:andesite_alloy"
+   ]
+  },
+  {
+   "claim": "机械动力 mechanical_mixer 工作台配方",
+   "type": "minecraft:crafting_shaped",
+   "output": "create:mechanical_mixer",
+   "quests": [
+    "artisan_cogwheel"
+   ],
+   "input_any": [
+    "create:whisk"
+   ]
+  },
+  {
+   "claim": "机械动力 encased_fan 工作台配方",
+   "type": "minecraft:crafting_shaped",
+   "output": "create:encased_fan",
+   "quests": [
+    "artisan_propeller"
+   ],
+   "input_any": [
+    "create:propeller"
+   ]
+  },
+  {
+   "claim": "加固石砖围成压力室墙",
+   "type": "minecraft:crafting_shaped",
+   "output": "pneumaticcraft:pressure_chamber_wall",
+   "quests": [
+    "artisan3_chamber"
+   ],
+   "input_any": [
+    "pneumaticcraft:reinforced_bricks"
+   ]
+  },
+  {
+   "claim": "气压管和压力室墙做阀门",
+   "type": "minecraft:crafting_shapeless",
+   "output": "pneumaticcraft:pressure_chamber_valve",
+   "quests": [
+    "artisan3_chamber"
+   ],
+   "input_any": [
+    "pneumaticcraft:pressure_tube"
+   ]
+  },
+  {
+   "claim": "废板高炉回收空白板",
+   "type": "minecraft:blasting",
+   "output": "pneumaticcraft:empty_pcb",
+   "quests": [
+    "artisan5_recover"
+   ],
+   "input_any": [
+    "pneumaticcraft:failed_pcb"
+   ]
+  },
+  {
+   "claim": "锅炉火种终合成",
+   "type": "create:mixing",
+   "output": "everlit:kindling_artisan_t1",
+   "quests": [
+    "artisan_kindling"
+   ],
+   "input_any": [
+    "everlit:kindling_blank_artisan_t1"
+   ]
+  },
+  {
+   "claim": "二阶锅炉火种终合成",
+   "type": "create:mechanical_crafting",
+   "output": "everlit:kindling_artisan_t2",
+   "quests": [
+    "artisan2_kindling"
+   ],
+   "input_any": [
+    "create:precision_mechanism"
+   ]
+  },
+  {
+   "claim": "三阶锅炉火种终合成",
+   "type": "pneumaticcraft:pressure_chamber",
+   "output": "everlit:kindling_artisan_t3",
+   "quests": [
+    "artisan3_kindling"
+   ],
+   "input_any": [
+    "pneumaticcraft:turbine_rotor"
+   ]
+  },
+  {
+   "claim": "四阶锅炉火种终合成",
+   "type": "industrialforegoing:dissolution_chamber",
+   "output": "everlit:kindling_artisan_t4",
+   "quests": [
+    "artisan4_kindling"
+   ],
+   "input_any": [
+    "industrialforegoing:plastic"
+   ]
+  },
+  {
+   "claim": "五阶锅炉火种终合成",
+   "type": "pneumaticcraft:pressure_chamber",
+   "output": "everlit:kindling_artisan_t5",
+   "quests": [
+    "artisan5_kindling"
+   ],
+   "input_any": [
+    "pneumaticcraft:printed_circuit_board"
+   ]
+  },
+  {
+   "claim": "六阶锅炉火种终合成",
+   "type": "pneumaticcraft:pressure_chamber",
+   "output": "everlit:kindling_artisan_t6",
+   "quests": [
+    "artisan6_kindling"
+   ],
+   "input_any": [
+    "ad_astra:desh_plate"
+   ]
+  },
+  {
+   "claim": "七阶锅炉火种终合成",
+   "type": "pneumaticcraft:pressure_chamber",
+   "output": "everlit:kindling_artisan_t7",
+   "quests": [
+    "artisan7_kindling"
+   ],
+   "input_any": [
+    "everlit:press_artisan_t7"
+   ]
+  },
+  {
+   "claim": "在工作盆冲压一阶锅炉火种胚",
+   "type": "create:compacting",
+   "output": "everlit:kindling_blank_artisan_t1",
+   "quests": [
+    "artisan_blank"
+   ],
+   "input_any": [
+    "gtceu:iron_plate"
    ]
   }
  ],

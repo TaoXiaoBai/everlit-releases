@@ -1,0 +1,505 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_artisan_t3"
+	group: "4541C4503DB78235"
+	icon: "everlit:kindling_artisan_t3"
+	id: "6B270EB908280E7C"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.artisan3_intro.text0}"
+				""
+				"{everlit.quest.artisan3_intro.text2}"
+				""
+				"{everlit.quest.artisan3_intro.text4}"
+			]
+			icon: "pneumaticcraft:pressure_gauge"
+			id: "209008FE07F5E03D"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "54442375D91F3DA9"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "5F25C7878DBDBE7A"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.artisan3_intro.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["209008FE07F5E03D"]
+			description: [
+				"{everlit.quest.artisan3_iron.text0}"
+				""
+				"{everlit.quest.artisan3_iron.text2}"
+				""
+				"{everlit.quest.artisan3_iron.text4}"
+			]
+			id: "006B7F0EA4B339EA"
+			rewards: [
+				{
+					id: "507D3A40694B1A4F"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "7208261B220F7C3E"
+					item: "pneumaticcraft:ingot_iron_compressed"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_iron.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["006B7F0EA4B339EA"]
+			description: [
+				"{everlit.quest.artisan3_tube.text0}"
+				""
+				"{everlit.quest.artisan3_tube.text2}"
+			]
+			id: "40692E9E45140003"
+			rewards: [
+				{
+					id: "34B477DAAA93C446"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "78BDFBDF4BFE96DB"
+					item: "pneumaticcraft:pressure_tube"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_tube.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["40692E9E45140003"]
+			description: [
+				"{everlit.quest.artisan3_chamber.text0}"
+				""
+				"{everlit.quest.artisan3_chamber.text2}"
+				""
+				"{everlit.quest.artisan3_chamber.text4}"
+			]
+			id: "094C685C0F623F1B"
+			rewards: [
+				{
+					id: "0B9B61A8DB0EB023"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7A4F4ED5C6175ECE"
+					item: "pneumaticcraft:air_compressor"
+					type: "item"
+				}
+				{
+					count: 20L
+					id: "3B4D179542D28CF6"
+					item: "pneumaticcraft:pressure_chamber_wall"
+					type: "item"
+				}
+				{
+					id: "0F9AC54EF7004785"
+					item: "pneumaticcraft:pressure_chamber_valve"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_chamber.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["094C685C0F623F1B"]
+			description: [
+				"{everlit.quest.artisan3_blade.text0}"
+				""
+				"{everlit.quest.artisan3_blade.text2}"
+			]
+			id: "48AF4D1F37E5950A"
+			rewards: [
+				{
+					id: "21BA3CB42B1D7EAF"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 3L
+					id: "54C2236F88B6BD72"
+					item: "pneumaticcraft:turbine_blade"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_blade.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["48AF4D1F37E5950A"]
+			description: [
+				"{everlit.quest.artisan3_rotor.text0}"
+				""
+				"{everlit.quest.artisan3_rotor.text2}"
+			]
+			id: "3CE9BB083B7929A4"
+			rewards: [
+				{
+					id: "514CFBCFE70A83AA"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "32F007C445602535"
+					item: "pneumaticcraft:turbine_rotor"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_rotor.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3CE9BB083B7929A4"]
+			description: [
+				"{everlit.quest.artisan3_invar.text0}"
+				""
+				"{everlit.quest.artisan3_invar.text2}"
+				""
+				"{everlit.quest.artisan3_invar.text4}"
+			]
+			id: "574CCF24E5498940"
+			rewards: [
+				{
+					id: "2FFD2D843F39BC2E"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "720A935B78E0E4E7"
+					item: "thermal:machine_frame"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "7F650F4807D07947"
+					item: "gtceu:invar_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_invar.title}"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["574CCF24E5498940"]
+			description: [
+				"{everlit.quest.artisan3_kindling.text0}"
+				""
+				"{everlit.quest.artisan3_kindling.text2}"
+				""
+				"{everlit.quest.artisan3_kindling.text4}"
+			]
+			id: "2A2CFCD6E4B06D5E"
+			rewards: [
+				{
+					id: "0412E4BACD1AEF5F"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					count: 10
+					id: "666280546B6C8624"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "38C550B2908D90A4"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "4364C9AA5D18998A"
+					item: "everlit:kindling_artisan_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_kindling.title}"
+			x: 12.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2A2CFCD6E4B06D5E"]
+			description: [
+				"{everlit.quest.artisan3_done.text0}"
+				""
+				"{everlit.quest.artisan3_done.text2}"
+			]
+			icon: "pneumaticcraft:pressure_chamber_interface"
+			id: "715ACEAF6090CDD0"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "32CBD0C99BA5BAC5"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "098D1EFCDB65D547"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.artisan3_done.title}"
+			x: 10.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["209008FE07F5E03D"]
+			description: ["{everlit.quest.artisan3_stone.text0}"]
+			id: "13348069272DAE08"
+			optional: true
+			rewards: [
+				{
+					id: "33966222E3489DA4"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "110A9DC67C31B3BA"
+					item: "pneumaticcraft:reinforced_stone"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_stone.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["13348069272DAE08"]
+			description: ["{everlit.quest.artisan3_gauge.text0}"]
+			id: "57CD4CA830C918A9"
+			optional: true
+			rewards: [
+				{
+					id: "69619CE1DA0787C9"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "201A441CED318FB7"
+					item: "pneumaticcraft:pressure_gauge"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_gauge.title}"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["57CD4CA830C918A9"]
+			description: ["{everlit.quest.artisan3_bricks.text0}"]
+			id: "233543FCB1C3F0B7"
+			optional: true
+			rewards: [
+				{
+					id: "3193A5FC771075D2"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "688335CE508DC2E9"
+					item: "pneumaticcraft:reinforced_bricks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_bricks.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["233543FCB1C3F0B7"]
+			description: ["{everlit.quest.artisan3_ironwood.text0}"]
+			id: "327848A9D524A8D6"
+			optional: true
+			rewards: [
+				{
+					id: "20EA187765E9732A"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3C0ADC7FCEE055F2"
+					item: "twilightforest:ironwood_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_ironwood.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["327848A9D524A8D6"]
+			description: ["{everlit.quest.artisan3_slate.text0}"]
+			id: "3BF7421A416E852F"
+			optional: true
+			rewards: [
+				{
+					id: "55DC78F9A67DF04C"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3E3AF39ED5D61C49"
+					item: "bloodmagic:blankslate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_slate.title}"
+			x: 8.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["3BF7421A416E852F"]
+			description: ["{everlit.quest.artisan3_interfaces.text0}"]
+			id: "68A7D9D3E3BDF2DF"
+			optional: true
+			rewards: [
+				{
+					id: "014FEF5150183C32"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "059D95550235E446"
+					item: "pneumaticcraft:pressure_chamber_interface"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_interfaces.title}"
+			x: 10.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["68A7D9D3E3BDF2DF"]
+			description: ["{everlit.quest.artisan3_smelter.text0}"]
+			id: "12116C5EC9C7C2B7"
+			optional: true
+			rewards: [
+				{
+					id: "576AA1A01514459F"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7B081B739B0601FF"
+					item: "thermal:machine_smelter"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_smelter.title}"
+			x: 12.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["12116C5EC9C7C2B7"]
+			description: ["{everlit.quest.artisan3_slag.text0}"]
+			id: "1ECD11BD1AD8A834"
+			optional: true
+			rewards: [
+				{
+					id: "26D2A06CEC569E35"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "65222ADCDAFE3B4B"
+					item: "immersiveengineering:slag"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan3_slag.title}"
+			x: 12.0d
+			y: -5.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.artisan_t3.sub0}"]
+	title: "{everlit.chapter.artisan_t3.title}"
+}

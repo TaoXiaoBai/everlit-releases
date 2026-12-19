@@ -1,0 +1,462 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_artisan_t2"
+	group: "4541C4503DB78235"
+	icon: "everlit:kindling_artisan_t2"
+	id: "14B09B53F1AC98E1"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.artisan2_intro.text0}"
+				""
+				"{everlit.quest.artisan2_intro.text2}"
+				""
+				"{everlit.quest.artisan2_intro.text4}"
+			]
+			icon: "gtceu:brass_ingot"
+			id: "1701246E634EAD22"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "151F4ECAD5BFA037"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "491CE43DBB8833FB"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.artisan2_intro.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1701246E634EAD22"]
+			description: [
+				"{everlit.quest.artisan2_burner.text0}"
+				""
+				"{everlit.quest.artisan2_burner.text2}"
+			]
+			id: "365C2F4AFE873F70"
+			rewards: [
+				{
+					id: "0E717D94088BDFE2"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "75ADAF0E223EA646"
+					item: "create:blaze_burner"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_burner.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["365C2F4AFE873F70"]
+			description: [
+				"{everlit.quest.artisan2_brass.text0}"
+				""
+				"{everlit.quest.artisan2_brass.text2}"
+			]
+			id: "5CCFE824012B18D4"
+			rewards: [
+				{
+					id: "2E25DCDB552B123B"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "506048DA3FB8368B"
+					item: "gtceu:brass_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_brass.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5CCFE824012B18D4"]
+			description: ["{everlit.quest.artisan2_sheet.text0}"]
+			id: "0BE08ED728459D96"
+			rewards: [
+				{
+					id: "768CA3274F544155"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "4A4AD633F8F42212"
+					item: "gtceu:brass_plate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_sheet.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0BE08ED728459D96"]
+			description: [
+				"{everlit.quest.artisan2_tube.text0}"
+				""
+				"{everlit.quest.artisan2_tube.text2}"
+				""
+				"{everlit.quest.artisan2_tube.text4}"
+				""
+				"{everlit.quest.artisan2_tube.text6}"
+			]
+			id: "37A234CF0FA0D9C7"
+			rewards: [
+				{
+					id: "1FFCD5E19C263DBE"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "66CFB46AC16CD623"
+					item: "create:electron_tube"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_tube.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["37A234CF0FA0D9C7"]
+			description: [
+				"{everlit.quest.artisan2_casing.text0}"
+				""
+				"{everlit.quest.artisan2_casing.text2}"
+			]
+			id: "440490EE93DEF7CC"
+			rewards: [
+				{
+					id: "1CFF9F904CDAC381"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "1D091F9794AA2127"
+					item: "create:brass_casing"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_casing.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["440490EE93DEF7CC"]
+			description: [
+				"{everlit.quest.artisan2_crafter.text0}"
+				""
+				"{everlit.quest.artisan2_crafter.text2}"
+			]
+			id: "4CF89C493722EDD5"
+			rewards: [
+				{
+					id: "5E04A9CD0D149739"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 9L
+					id: "7D00FDEFF0CD2E4B"
+					item: "create:mechanical_crafter"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_crafter.title}"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4CF89C493722EDD5"]
+			description: [
+				"{everlit.quest.artisan2_mechanism.text0}"
+				""
+				"{everlit.quest.artisan2_mechanism.text2}"
+			]
+			id: "64AAD86F9230BB5A"
+			rewards: [
+				{
+					id: "614BC2C5E9AFA95B"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7DDB86DD8161931C"
+					item: "create:precision_mechanism"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_mechanism.title}"
+			x: 12.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["64AAD86F9230BB5A"]
+			description: [
+				"{everlit.quest.artisan2_kindling.text0}"
+				"{everlit.quest.artisan2_kindling.text1}"
+				"{everlit.quest.artisan2_kindling.text2}"
+				"{everlit.quest.artisan2_kindling.text3}"
+				""
+				"{everlit.quest.artisan2_kindling.text5}"
+			]
+			id: "395841473F1F8C4A"
+			rewards: [
+				{
+					id: "149EC55CBE3EF0E0"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					count: 10
+					id: "1B646B9F9CE93A6B"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "4A4E5CEC45178F4A"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "722A94992069D31C"
+					item: "everlit:kindling_artisan_t2"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_kindling.title}"
+			x: 10.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["395841473F1F8C4A"]
+			description: [
+				"{everlit.quest.artisan2_done.text0}"
+				""
+				"{everlit.quest.artisan2_done.text2}"
+			]
+			icon: "create:mechanical_crafter"
+			id: "12205E6890F1D7ED"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "2BBD1E2CD142EF21"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5510D302CB9E8C9F"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.artisan2_done.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1701246E634EAD22"]
+			description: ["{everlit.quest.artisan2_rose.text0}"]
+			id: "49E1671894450F91"
+			optional: true
+			rewards: [
+				{
+					id: "6A88709B902D1FEE"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "791F47C4E1F21BA5"
+					item: "create:rose_quartz"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_rose.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["49E1671894450F91"]
+			description: ["{everlit.quest.artisan2_polish.text0}"]
+			id: "074B8EDD31070061"
+			optional: true
+			rewards: [
+				{
+					id: "17654D2FA2C105A5"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2DFB2C9CD34ECD43"
+					item: "create:polished_rose_quartz"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_polish.title}"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["074B8EDD31070061"]
+			description: ["{everlit.quest.artisan2_hand.text0}"]
+			id: "0533951C1122217F"
+			optional: true
+			rewards: [
+				{
+					id: "711745286D960C01"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "48F0B8DB61908A15"
+					item: "create:brass_hand"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_hand.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["0533951C1122217F"]
+			description: ["{everlit.quest.artisan2_deployer.text0}"]
+			id: "75E111CA9C392FB8"
+			optional: true
+			rewards: [
+				{
+					id: "79D136A2D632F06A"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "188AEEFBDB02D3F0"
+					item: "create:deployer"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_deployer.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["75E111CA9C392FB8"]
+			description: ["{everlit.quest.artisan2_belt.text0}"]
+			id: "1ECE1A224D20F531"
+			optional: true
+			rewards: [
+				{
+					id: "25F8AB63C705B2BA"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1AA822B02B7C5EF3"
+					item: "create:belt_connector"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_belt.title}"
+			x: 8.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["1ECE1A224D20F531"]
+			description: ["{everlit.quest.artisan2_loop.text0}"]
+			id: "4C2E9D588A344E79"
+			optional: true
+			rewards: [
+				{
+					id: "1F1ECE9A5AF2BE6E"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 5L
+					id: "2C00EEBAB8358746"
+					item: "create:large_cogwheel"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan2_loop.title}"
+			x: 10.0d
+			y: -3.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.artisan_t2.sub0}"]
+	title: "{everlit.chapter.artisan_t2.title}"
+}

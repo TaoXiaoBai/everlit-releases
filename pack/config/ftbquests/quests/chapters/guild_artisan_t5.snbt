@@ -1,0 +1,362 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_artisan_t5"
+	group: "4541C4503DB78235"
+	icon: "everlit:kindling_artisan_t5"
+	id: "21044596F85C95F4"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: [
+				"{everlit.quest.artisan5_intro.text0}"
+				"{everlit.quest.artisan5_intro.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "pneumaticcraft:printed_circuit_board"
+			id: "72F0DD38638AB067"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "712952F7237287FD"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "184BA4ED4631ADA4"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.artisan5_intro.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["72F0DD38638AB067"]
+			description: [
+				"{everlit.quest.artisan5_pcb.text0}"
+				""
+				"{everlit.quest.artisan5_pcb.text2}"
+				""
+				"{everlit.quest.artisan5_pcb.text4}"
+			]
+			id: "0D9DE3F43B61308B"
+			rewards: [
+				{
+					id: "76F439340CFA09FB"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "018934E9C54035F8"
+					item: "pneumaticcraft:printed_circuit_board"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan5_pcb.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0D9DE3F43B61308B"]
+			description: [
+				"{everlit.quest.artisan5_kindling.text0}"
+				""
+				"{everlit.quest.artisan5_kindling.text2}"
+				""
+				"{everlit.quest.artisan5_kindling.text4}"
+			]
+			id: "086AA245CFA56D79"
+			rewards: [
+				{
+					count: 10
+					id: "23DAD17A1F6AB68D"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "21CA8329B981132A"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "68B11025E0C2DAE9"
+					item: "everlit:kindling_artisan_t5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan5_kindling.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["72F0DD38638AB067"]
+			description: ["{everlit.quest.artisan5_plastic.text0}"]
+			id: "48ABC0F61CDDDAAF"
+			optional: true
+			rewards: [
+				{
+					id: "37A8454972C3E616"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3E9F50AF9C085FA5"
+					item: "pneumaticcraft:plastic"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan5_plastic.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["48ABC0F61CDDDAAF"]
+			description: ["{everlit.quest.artisan5_blank.text0}"]
+			id: "3104668E55F05BD8"
+			optional: true
+			rewards: [
+				{
+					id: "0FCD08151B50D6F0"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 3L
+					id: "26C26C8E82679E55"
+					item: "pneumaticcraft:empty_pcb"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan5_blank.title}"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["3104668E55F05BD8"]
+			description: ["{everlit.quest.artisan5_blueprint.text0}"]
+			id: "0C10E7857823041E"
+			optional: true
+			rewards: [
+				{
+					id: "171D30AF80BDDEEB"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1498F6AA874FA863"
+					item: "pneumaticcraft:pcb_blueprint"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan5_blueprint.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["0C10E7857823041E"]
+			description: ["{everlit.quest.artisan5_uv.text0}"]
+			id: "0A2DED43A256F8A7"
+			optional: true
+			rewards: [
+				{
+					id: "005C5A421212CF25"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1A3E12E20C045C6D"
+					item: "pneumaticcraft:uv_light_box"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan5_uv.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["0A2DED43A256F8A7"]
+			description: ["{everlit.quest.artisan5_acid.text0}"]
+			id: "2E42B3DC8145D413"
+			optional: true
+			rewards: [
+				{
+					id: "252D2E985393362A"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1366B7F095D398A1"
+					item: "pneumaticcraft:etching_acid_bucket"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan5_acid.title}"
+			x: 8.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["2E42B3DC8145D413"]
+			description: ["{everlit.quest.artisan5_etch.text0}"]
+			id: "5AAF9EB1F938B1B4"
+			optional: true
+			rewards: [
+				{
+					id: "3B8BABA6F6A073FA"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "179736E7EEA309DF"
+					item: "pneumaticcraft:etching_tank"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan5_etch.title}"
+			x: 10.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["5AAF9EB1F938B1B4"]
+			description: ["{everlit.quest.artisan5_bare.text0}"]
+			id: "3DAB9D657F3B84F8"
+			optional: true
+			rewards: [
+				{
+					id: "42E3D38A3EFBB884"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3B59B3049F05D576"
+					item: "pneumaticcraft:unassembled_pcb"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan5_bare.title}"
+			x: 12.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["3DAB9D657F3B84F8"]
+			description: ["{everlit.quest.artisan5_transistors.text0}"]
+			id: "3A42E08989E412DD"
+			optional: true
+			rewards: [
+				{
+					id: "7C3907A47A876503"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "18BB10AF6682FCF6"
+					item: "pneumaticcraft:transistor"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan5_transistors.title}"
+			x: 12.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["3A42E08989E412DD"]
+			description: ["{everlit.quest.artisan5_capacitors.text0}"]
+			id: "1EE1C04114E3DA4D"
+			optional: true
+			rewards: [
+				{
+					id: "64F45B3042B45286"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "59B27BF904BB9182"
+					item: "pneumaticcraft:capacitor"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan5_capacitors.title}"
+			x: 10.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["1EE1C04114E3DA4D"]
+			description: ["{everlit.quest.artisan5_recover.text0}"]
+			id: "6743A40CB2F069A8"
+			optional: true
+			rewards: [
+				{
+					id: "493A15DC2B58C921"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "75AAD07A9A51948C"
+					item: "pneumaticcraft:failed_pcb"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.artisan5_recover.title}"
+			x: 8.0d
+			y: -5.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.artisan_t5.sub0}"]
+	title: "{everlit.chapter.artisan_t5.title}"
+}
