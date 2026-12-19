@@ -14,9 +14,19 @@
 				"{everlit.quest.expedition_intro.text0}"
 				""
 				"{everlit.quest.expedition_intro.text2}"
+				"{everlit.quest.expedition_intro.text3}"
 			]
 			icon: "minecraft:iron_sword"
 			id: "36258DD5B2645176"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "1EAB93F7A9F485D9"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -37,6 +47,14 @@
 				"{everlit.quest.expedition_gear.text2}"
 			]
 			id: "405895EC356E7A36"
+			rewards: [
+				{
+					id: "48A000F295FA000E"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "68882CF3648CDE41"
@@ -57,6 +75,14 @@
 			dependencies: ["405895EC356E7A36"]
 			description: ["{everlit.quest.expedition_drops.text0}"]
 			id: "2EA597F3E28FFA51"
+			rewards: [
+				{
+					id: "47F327B781A5E23C"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 2L
@@ -92,6 +118,14 @@
 				"{everlit.quest.expedition_smoke.text2}"
 			]
 			id: "31183F6BA33C3B97"
+			rewards: [
+				{
+					id: "53E19DE281185772"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "0637FF552ACF5FB8"
@@ -112,6 +146,14 @@
 			dependencies: ["31183F6BA33C3B97"]
 			description: ["{everlit.quest.expedition_eye.text0}"]
 			id: "312F53578104E321"
+			rewards: [
+				{
+					id: "742100E40EFC51F5"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "307B58CDF69BAA5F"
@@ -130,6 +172,14 @@
 			]
 			description: ["{everlit.quest.expedition_blank.text0}"]
 			id: "316534F326E177FE"
+			rewards: [
+				{
+					id: "3C430A2F4789A621"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 4L
@@ -156,6 +206,19 @@
 					type: "xp_levels"
 					xp_levels: 3
 				}
+				{
+					count: 10
+					id: "6875E12009C0446F"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "647C7C41DD1B301B"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
 			]
 			tasks: [
 				{
@@ -178,6 +241,15 @@
 			]
 			icon: "minecraft:spawner"
 			id: "6047019A8936348B"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "16CAFEF0351FA218"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "10B927832C677EB8"
@@ -201,6 +273,14 @@
 			]
 			id: "563DFBE815B69EA1"
 			optional: true
+			rewards: [
+				{
+					id: "3C3843C6993A9ECC"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -228,6 +308,14 @@
 				"{everlit.quest.expedition_wroughtnaut.text4}"
 			]
 			id: "367A64EA64946981"
+			rewards: [
+				{
+					id: "2E189B44C6D164F2"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "5D7D1CD4FA511008"
@@ -249,6 +337,14 @@
 				"{everlit.quest.expedition_umvuthi.text4}"
 			]
 			id: "6D6DE0366FC0A2A5"
+			rewards: [
+				{
+					id: "3A5EB064D2B0C741"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "1DD770BA05C55279"
@@ -272,6 +368,14 @@
 			]
 			icon: "everlit:hunt_license_ch1"
 			id: "60655892F156451B"
+			rewards: [
+				{
+					id: "168F3A34A5FA440F"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "75728A58D8360B20"
@@ -294,6 +398,15 @@
 			]
 			icon: "minecraft:blaze_powder"
 			id: "0712BA6740C9C14E"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "78476454102996F4"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -314,6 +427,14 @@
 				"{everlit.quest.expedition2_drops.text2}"
 			]
 			id: "082E00C1EA34F6EA"
+			rewards: [
+				{
+					id: "24548351798A17B9"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 4L
@@ -342,6 +463,14 @@
 			dependencies: ["082E00C1EA34F6EA"]
 			description: ["{everlit.quest.expedition2_rune.text0}"]
 			id: "1E3801E7967F8460"
+			rewards: [
+				{
+					id: "11F150D61D4F8D63"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "6B00C5C006FBE680"
@@ -366,6 +495,19 @@
 					type: "xp_levels"
 					xp_levels: 5
 				}
+				{
+					count: 10
+					id: "27727CCAD179FD10"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "22D247F2737D4ED0"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
 			]
 			tasks: [
 				{
@@ -388,6 +530,15 @@
 			]
 			icon: "minecraft:spawner"
 			id: "088A5E4CC5CFE846"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "3CA86FE806DF0821"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "4F3C0CE8E66506C1"
@@ -408,6 +559,14 @@
 				"{everlit.quest.expedition2_wither.text4}"
 			]
 			id: "4B4A7AD8C9A2F2AD"
+			rewards: [
+				{
+					id: "39BA8C517E41A947"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "0FC3B6D50C399B88"
@@ -429,6 +588,14 @@
 				"{everlit.quest.expedition2_elder_guardian.text4}"
 			]
 			id: "0BE27DD063C4BEC7"
+			rewards: [
+				{
+					id: "3EE9347B4C66E6BD"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "611AB1275360338E"
@@ -450,6 +617,14 @@
 				"{everlit.quest.expedition2_frostmaw.text4}"
 			]
 			id: "1FFFEA7796BC4988"
+			rewards: [
+				{
+					id: "1B2F0037B9FC7B53"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "7E244551571F3379"
@@ -469,6 +644,14 @@
 				"{everlit.quest.expedition2_monstrosity.text2}"
 			]
 			id: "14869BA5AEBFDDAD"
+			rewards: [
+				{
+					id: "1D1C82694AC4DEAC"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "31B3B0519E79167B"
@@ -491,6 +674,15 @@
 			]
 			icon: "twilightforest:raven_feather"
 			id: "3CBF20E1EBEBCBC9"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "3FEC9F539D669C59"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -510,6 +702,14 @@
 				"{everlit.quest.expedition3_twilight.text1}"
 			]
 			id: "27249869D48BF579"
+			rewards: [
+				{
+					id: "1013E55056640BFD"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 2L
@@ -534,6 +734,14 @@
 				"{everlit.quest.expedition3_aether.text1}"
 			]
 			id: "5BCFE2C398FF6890"
+			rewards: [
+				{
+					id: "18C38780E87E27E0"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 2L
@@ -561,6 +769,14 @@
 				"{everlit.quest.expedition3_ironwood.text4}"
 			]
 			id: "141E34D0EEECE0EE"
+			rewards: [
+				{
+					id: "7322383955CB342C"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 2L
@@ -586,6 +802,19 @@
 					type: "xp_levels"
 					xp_levels: 8
 				}
+				{
+					count: 10
+					id: "5FAD244D602FAF92"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "6FAEC6DB43F3CA74"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
 			]
 			tasks: [
 				{
@@ -608,6 +837,15 @@
 			]
 			icon: "waystones:waystone"
 			id: "2DC017044E41D07A"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "66C5248E4A1B5198"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "54C635E7AF8DDDC2"
@@ -628,6 +866,14 @@
 				"{everlit.quest.expedition3_naga.text4}"
 			]
 			id: "144F22375560D676"
+			rewards: [
+				{
+					id: "34BC4BCB00FBEE6C"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "35A676C612463514"
@@ -649,6 +895,14 @@
 				"{everlit.quest.expedition3_lich.text4}"
 			]
 			id: "378FF3D0350D3BFA"
+			rewards: [
+				{
+					id: "7D87D7682581F741"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "14241977040A8317"
@@ -670,6 +924,14 @@
 				"{everlit.quest.expedition3_slider.text4}"
 			]
 			id: "244A58456647C9B8"
+			rewards: [
+				{
+					id: "27B5F9F315F26C0F"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "5057C56250DBF59F"
@@ -691,6 +953,14 @@
 				"{everlit.quest.expedition3_valkyrie_queen.text4}"
 			]
 			id: "6B3B859E871D9669"
+			rewards: [
+				{
+					id: "09E725CE48D10A85"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "4A59B31DD4926FE6"
@@ -713,6 +983,15 @@
 			]
 			icon: "undergarden:cloggrum_ingot"
 			id: "5BDA5FC444845E3E"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "70E72D089DD3F611"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -732,6 +1011,14 @@
 				"{everlit.quest.expedition4_undergarden.text1}"
 			]
 			id: "2C2ADBF11FAD9FB8"
+			rewards: [
+				{
+					id: "6D8EE1847D96A857"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 2L
@@ -756,6 +1043,14 @@
 				"{everlit.quest.expedition4_otherside.text1}"
 			]
 			id: "3FADE4EB14348D3F"
+			rewards: [
+				{
+					id: "59533CA1CD275720"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 2L
@@ -777,6 +1072,14 @@
 			dependencies: ["3FADE4EB14348D3F"]
 			description: ["{everlit.quest.expedition4_cloggrum.text0}"]
 			id: "136C0BB5A6DA5850"
+			rewards: [
+				{
+					id: "467E60759EB0467D"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 4L
@@ -802,6 +1105,19 @@
 					type: "xp_levels"
 					xp_levels: 10
 				}
+				{
+					count: 10
+					id: "19FA80714D66F1F0"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "69C06C38AE45E768"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
 			]
 			tasks: [
 				{
@@ -824,6 +1140,15 @@
 			]
 			icon: "waystones:waystone"
 			id: "27386332CA577DD4"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "5093789046D96AD6"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "6A8CA0ADDBDB3EC6"
@@ -842,6 +1167,14 @@
 				"{everlit.quest.expedition4_warden.text2}"
 			]
 			id: "791DB0BA964BE1FF"
+			rewards: [
+				{
+					id: "59D679D8E6124EB2"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "074E979ED6EB1FE5"
@@ -861,6 +1194,14 @@
 				"{everlit.quest.expedition4_forgotten_guardian.text2}"
 			]
 			id: "30C27578D6C72025"
+			rewards: [
+				{
+					id: "23C74557056B84F8"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "46D7619E345E757A"
@@ -880,6 +1221,14 @@
 				"{everlit.quest.expedition4_stalker.text2}"
 			]
 			id: "6CB868F89077849A"
+			rewards: [
+				{
+					id: "1E7C56C31AA8C2C5"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "15BCB1D24878D31B"
@@ -899,6 +1248,14 @@
 				"{everlit.quest.expedition4_ignis.text2}"
 			]
 			id: "5F7BC704CF4096FF"
+			rewards: [
+				{
+					id: "7980D66EECD04632"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "3503C5604C99F0A6"
@@ -920,6 +1277,14 @@
 			icon: "minecraft:shulker_shell"
 			id: "46B1A5CFCE1CB1FC"
 			progression_mode: "linear"
+			rewards: [
+				{
+					id: "54066ADD7E6109EA"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "74C7750D835F3673"
@@ -939,6 +1304,14 @@
 				"{everlit.quest.expedition5_prey.text3}"
 			]
 			id: "071E82104489CA57"
+			rewards: [
+				{
+					id: "207D0DDD2FDB5F43"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "606AFCFF06A238BC"
@@ -962,6 +1335,21 @@
 			]
 			description: ["{everlit.quest.expedition5_kindling.text0}"]
 			id: "025DE078D1D0CD14"
+			rewards: [
+				{
+					count: 10
+					id: "4371427C528D9C14"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "0FCBC5814B6DBECB"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 16L
@@ -981,6 +1369,14 @@
 				"{everlit.quest.expedition5_ender_guardian.text1}"
 			]
 			id: "4A1DE4A265D7A680"
+			rewards: [
+				{
+					id: "6B00E8DD7BAD0402"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "14BF20CDB86AE633"
@@ -999,6 +1395,14 @@
 				"{everlit.quest.expedition5_harbinger.text1}"
 			]
 			id: "707F67E66FED53E0"
+			rewards: [
+				{
+					id: "7D6ABF06096EC2D6"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "01597894C8FC4F18"
@@ -1017,6 +1421,14 @@
 				"{everlit.quest.expedition5_leviathan.text1}"
 			]
 			id: "44B49B107E65DF63"
+			rewards: [
+				{
+					id: "3D394626FA432D11"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "3937B1585D2C15E5"
@@ -1042,6 +1454,14 @@
 			]
 			icon: "everlit:hunt_license_ch2"
 			id: "645845D936A32BAD"
+			rewards: [
+				{
+					id: "58BCCE2995438017"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "27F1E5E1BEDF3449"
@@ -1067,6 +1487,14 @@
 			]
 			icon: "everlit:hunt_license_ch3"
 			id: "6D77FF566A4D13F2"
+			rewards: [
+				{
+					id: "2FC711FB1ED3548F"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "17275C31D98A427E"
@@ -1092,6 +1520,14 @@
 			]
 			icon: "everlit:hunt_license_ch4"
 			id: "6F41B7FFE33E1A82"
+			rewards: [
+				{
+					id: "2E2964C1EEDCDD54"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "391116F4970BB968"
@@ -1116,6 +1552,14 @@
 			]
 			icon: "everlit:hunt_license_ch5"
 			id: "774A2631A209EBC3"
+			rewards: [
+				{
+					id: "2000BC79E775BC2E"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "740947205D92335E"
@@ -1138,6 +1582,15 @@
 			]
 			icon: "ad_astra:calorite_ingot"
 			id: "5C71BC7171F32C25"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "0C0AA9E6BD08899A"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "15D35E138E6A6B72"
@@ -1156,6 +1609,14 @@
 				"{everlit.quest.expedition6_prey.text2}"
 			]
 			id: "53A69E688DEB8455"
+			rewards: [
+				{
+					id: "4590286AA3CBA62F"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 2L
@@ -1180,6 +1641,14 @@
 				"{everlit.quest.expedition6_ancient_remnant.text1}"
 			]
 			id: "1951D0C94E26FA71"
+			rewards: [
+				{
+					id: "05D54CE4C0AE0B31"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "25BEC1FB7656EB4D"
@@ -1198,6 +1667,14 @@
 				"{everlit.quest.expedition6_maledictus.text1}"
 			]
 			id: "6DD7524833F5CD7A"
+			rewards: [
+				{
+					id: "25D6F65302641707"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "4673CEC552ED4B89"
@@ -1216,6 +1693,14 @@
 				"{everlit.quest.expedition6_scylla.text1}"
 			]
 			id: "5FA1AC6DD5743D11"
+			rewards: [
+				{
+					id: "6768444449BB458B"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "14B4247B9AC09300"
@@ -1240,6 +1725,14 @@
 			]
 			icon: "everlit:hunt_license_ch6"
 			id: "18840FAF9FE593EF"
+			rewards: [
+				{
+					id: "3DBEA5A5ADEB3BEC"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "7B6E53501A68E35E"
@@ -1263,6 +1756,19 @@
 					id: "24630FA4465AC902"
 					type: "xp_levels"
 					xp_levels: 15
+				}
+				{
+					count: 10
+					id: "5995641085AEA07A"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "3AF8D377019FC426"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
 				}
 			]
 			tasks: [
@@ -1293,6 +1799,19 @@
 					id: "7BDBC7EA1298B84F"
 					type: "xp_levels"
 					xp_levels: 20
+				}
+				{
+					count: 10
+					id: "670671F5DF4F3B89"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "2DD9FBB27C6D7383"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
 				}
 			]
 			tasks: [

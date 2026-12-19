@@ -16,8 +16,9 @@
 				"{everlit.quest.shop_intro.text2}"
 				""
 				"{everlit.quest.shop_intro.text4}"
+				"{everlit.quest.shop_intro.text5}"
 			]
-			icon: "everlit:guild_coin"
+			icon: "everlit:guild_coin_artisan"
 			id: "7AC4141C0F6E6CA3"
 			optional: true
 			shape: "hexagon"
@@ -58,7 +59,7 @@
 					consume_items: true
 					count: 4L
 					id: "0988D51ECFC742FD"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_builder"
 					type: "item"
 				}
 			]
@@ -91,7 +92,7 @@
 					consume_items: true
 					count: 4L
 					id: "20342A3A2FD85928"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_expedition"
 					type: "item"
 				}
 			]
@@ -124,7 +125,7 @@
 					consume_items: true
 					count: 4L
 					id: "76F0114C84F05D3F"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_expedition"
 					type: "item"
 				}
 			]
@@ -158,7 +159,7 @@
 					consume_items: true
 					count: 6L
 					id: "14BFB6B2C5E08B2B"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_nexus"
 					type: "item"
 				}
 			]
@@ -192,7 +193,7 @@
 					consume_items: true
 					count: 4L
 					id: "0A1302C643C34647"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_arcane"
 					type: "item"
 				}
 			]
@@ -226,7 +227,7 @@
 					consume_items: true
 					count: 2L
 					id: "717227EF9E0A37B4"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_builder"
 					type: "item"
 				}
 			]
@@ -260,7 +261,7 @@
 					consume_items: true
 					count: 2L
 					id: "08BE3F5BB26997FC"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_builder"
 					type: "item"
 				}
 			]
@@ -293,7 +294,7 @@
 					consume_items: true
 					count: 8L
 					id: "30660F08FB6D9FA3"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_builder"
 					type: "item"
 				}
 			]
@@ -326,7 +327,7 @@
 					consume_items: true
 					count: 6L
 					id: "52BE3B2E8150C425"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_artisan"
 					type: "item"
 				}
 			]
@@ -360,7 +361,7 @@
 					consume_items: true
 					count: 8L
 					id: "62EEA66D6A30FE15"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_harvest"
 					type: "item"
 				}
 			]
@@ -393,7 +394,7 @@
 					consume_items: true
 					count: 24L
 					id: "3C67E6C6BA77CC41"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_nexus"
 					type: "item"
 				}
 			]
@@ -426,7 +427,7 @@
 					consume_items: true
 					count: 24L
 					id: "39681B946D4DD612"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_artisan"
 					type: "item"
 				}
 			]
@@ -459,7 +460,7 @@
 					consume_items: true
 					count: 24L
 					id: "0C56AC2FC54B7AF0"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_artisan"
 					type: "item"
 				}
 			]
@@ -492,7 +493,7 @@
 					consume_items: true
 					count: 16L
 					id: "2162BAA9129A0D10"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_expedition"
 					type: "item"
 				}
 			]
@@ -526,7 +527,7 @@
 					consume_items: true
 					count: 8L
 					id: "774FB0A6FDD6B5AE"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_nexus"
 					type: "item"
 				}
 			]
@@ -559,7 +560,7 @@
 					consume_items: true
 					count: 8L
 					id: "5273D991B5AC6F21"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_builder"
 					type: "item"
 				}
 			]
@@ -592,7 +593,7 @@
 					consume_items: true
 					count: 48L
 					id: "49BE1A5F59FCB287"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_arcane"
 					type: "item"
 				}
 			]
@@ -625,7 +626,7 @@
 					consume_items: true
 					count: 48L
 					id: "55250E9984851208"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_expedition"
 					type: "item"
 				}
 			]
@@ -658,7 +659,7 @@
 					consume_items: true
 					count: 48L
 					id: "6BF7321F986DB88A"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_nexus"
 					type: "item"
 				}
 			]
@@ -692,7 +693,7 @@
 					consume_items: true
 					count: 48L
 					id: "718B697E4EE6C513"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_harvest"
 					type: "item"
 				}
 			]
@@ -725,7 +726,7 @@
 					consume_items: true
 					count: 24L
 					id: "4824560AFD4A281C"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_arcane"
 					type: "item"
 				}
 			]
@@ -759,7 +760,7 @@
 					consume_items: true
 					count: 24L
 					id: "6ECCB81C2388912E"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_harvest"
 					type: "item"
 				}
 			]
@@ -792,7 +793,7 @@
 					consume_items: true
 					count: 160L
 					id: "0278766DC065C7C7"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_expedition"
 					type: "item"
 				}
 			]
@@ -825,7 +826,7 @@
 					consume_items: true
 					count: 96L
 					id: "19811815E4F78B80"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_arcane"
 					type: "item"
 				}
 			]
@@ -859,7 +860,7 @@
 					consume_items: true
 					count: 96L
 					id: "0D5158DAAE638E6F"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_artisan"
 					type: "item"
 				}
 			]

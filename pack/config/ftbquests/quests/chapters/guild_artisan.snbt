@@ -14,9 +14,19 @@
 				"{everlit.quest.artisan_intro.text0}"
 				""
 				"{everlit.quest.artisan_intro.text2}"
+				"{everlit.quest.artisan_intro.text3}"
 			]
 			icon: "create:cogwheel"
 			id: "4034A9D9E69F7F8A"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "13C1A6914CF79E99"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -37,6 +47,14 @@
 				"{everlit.quest.artisan_alloy.text2}"
 			]
 			id: "475AF37B18B93BB3"
+			rewards: [
+				{
+					id: "64AD844BA9A81E46"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 8L
@@ -57,6 +75,14 @@
 				"{everlit.quest.artisan_power.text2}"
 			]
 			id: "3AD67913EDD61703"
+			rewards: [
+				{
+					id: "3936205E5A008117"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "3E185B03FF7985FE"
@@ -78,6 +104,14 @@
 			dependencies: ["3AD67913EDD61703"]
 			description: ["{everlit.quest.artisan_millstone.text0}"]
 			id: "3D688F603BA03D18"
+			rewards: [
+				{
+					id: "0B5734D9C7735D4C"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "1AEACD2FA099E476"
@@ -93,6 +127,14 @@
 			dependencies: ["3D688F603BA03D18"]
 			description: ["{everlit.quest.artisan_gravel.text0}"]
 			id: "4C3F6CBED0D958F7"
+			rewards: [
+				{
+					id: "5C604816B335C499"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 4L
@@ -113,6 +155,14 @@
 				"{everlit.quest.artisan_flint.text2}"
 			]
 			id: "3807AC0C67C529CE"
+			rewards: [
+				{
+					id: "78C40AE75606A939"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 2L
@@ -129,6 +179,14 @@
 			dependencies: ["3807AC0C67C529CE"]
 			description: ["{everlit.quest.artisan_press.text0}"]
 			id: "6E58F7557743CB87"
+			rewards: [
+				{
+					id: "5296697D6DD426A5"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "327386B29F8DC62F"
@@ -144,6 +202,14 @@
 			dependencies: ["6E58F7557743CB87"]
 			description: ["{everlit.quest.artisan_sheet.text0}"]
 			id: "64772F08E32A7250"
+			rewards: [
+				{
+					id: "300E5BFD65188B18"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 2L
@@ -164,6 +230,14 @@
 				"{everlit.quest.artisan_basin.text2}"
 			]
 			id: "7DAFCB68B6367CA8"
+			rewards: [
+				{
+					id: "21422636464B1402"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "4CF85FFE94B99FA9"
@@ -188,6 +262,14 @@
 				"{everlit.quest.artisan_blank.text2}"
 			]
 			id: "3B92E401BFFF6D89"
+			rewards: [
+				{
+					id: "17F5C2D25F0D6B49"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 4L
@@ -208,6 +290,14 @@
 				"{everlit.quest.artisan_fan.text2}"
 			]
 			id: "0CDCB7F686555417"
+			rewards: [
+				{
+					id: "5FAC5F3640ED6B69"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "1D40465BDE32B16D"
@@ -239,6 +329,19 @@
 					type: "xp_levels"
 					xp_levels: 3
 				}
+				{
+					count: 10
+					id: "38A026D565A136F4"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "071F2D476B2EF59F"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
 			]
 			tasks: [
 				{
@@ -263,6 +366,15 @@
 			]
 			icon: "create:belt_connector"
 			id: "5D902929CDFBF22C"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "74FEC777048248E6"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "0ED2360D185DFC12"
@@ -284,6 +396,15 @@
 			]
 			icon: "gtceu:brass_ingot"
 			id: "1701246E634EAD22"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "151F4ECAD5BFA037"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -304,6 +425,14 @@
 				"{everlit.quest.artisan2_burner.text2}"
 			]
 			id: "365C2F4AFE873F70"
+			rewards: [
+				{
+					id: "0E717D94088BDFE2"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "75ADAF0E223EA646"
@@ -323,6 +452,14 @@
 				"{everlit.quest.artisan2_brass.text2}"
 			]
 			id: "5CCFE824012B18D4"
+			rewards: [
+				{
+					id: "2E25DCDB552B123B"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 8L
@@ -339,6 +476,14 @@
 			dependencies: ["5CCFE824012B18D4"]
 			description: ["{everlit.quest.artisan2_sheet.text0}"]
 			id: "0BE08ED728459D96"
+			rewards: [
+				{
+					id: "768CA3274F544155"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 4L
@@ -361,6 +506,14 @@
 				"{everlit.quest.artisan2_tube.text4}"
 			]
 			id: "37A234CF0FA0D9C7"
+			rewards: [
+				{
+					id: "1FFCD5E19C263DBE"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 4L
@@ -381,6 +534,14 @@
 				"{everlit.quest.artisan2_casing.text2}"
 			]
 			id: "440490EE93DEF7CC"
+			rewards: [
+				{
+					id: "1CFF9F904CDAC381"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 2L
@@ -401,6 +562,14 @@
 				"{everlit.quest.artisan2_crafter.text2}"
 			]
 			id: "4CF89C493722EDD5"
+			rewards: [
+				{
+					id: "5E04A9CD0D149739"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 9L
@@ -421,6 +590,14 @@
 				"{everlit.quest.artisan2_mechanism.text2}"
 			]
 			id: "64AAD86F9230BB5A"
+			rewards: [
+				{
+					id: "614BC2C5E9AFA95B"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "7DDB86DD8161931C"
@@ -449,6 +626,19 @@
 					type: "xp_levels"
 					xp_levels: 5
 				}
+				{
+					count: 10
+					id: "1B646B9F9CE93A6B"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "4A4E5CEC45178F4A"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
 			]
 			tasks: [
 				{
@@ -471,6 +661,15 @@
 			]
 			icon: "create:mechanical_crafter"
 			id: "12205E6890F1D7ED"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "2BBD1E2CD142EF21"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "5510D302CB9E8C9F"
@@ -492,6 +691,15 @@
 			]
 			icon: "pneumaticcraft:pressure_gauge"
 			id: "209008FE07F5E03D"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "54442375D91F3DA9"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -514,6 +722,14 @@
 				"{everlit.quest.artisan3_iron.text4}"
 			]
 			id: "006B7F0EA4B339EA"
+			rewards: [
+				{
+					id: "507D3A40694B1A4F"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 8L
@@ -534,6 +750,14 @@
 				"{everlit.quest.artisan3_tube.text2}"
 			]
 			id: "40692E9E45140003"
+			rewards: [
+				{
+					id: "34B477DAAA93C446"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 8L
@@ -556,6 +780,14 @@
 				"{everlit.quest.artisan3_chamber.text4}"
 			]
 			id: "094C685C0F623F1B"
+			rewards: [
+				{
+					id: "0B9B61A8DB0EB023"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "7A4F4ED5C6175ECE"
@@ -586,6 +818,14 @@
 				"{everlit.quest.artisan3_blade.text2}"
 			]
 			id: "48AF4D1F37E5950A"
+			rewards: [
+				{
+					id: "21BA3CB42B1D7EAF"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 3L
@@ -606,6 +846,14 @@
 				"{everlit.quest.artisan3_rotor.text2}"
 			]
 			id: "3CE9BB083B7929A4"
+			rewards: [
+				{
+					id: "514CFBCFE70A83AA"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "32F007C445602535"
@@ -627,6 +875,14 @@
 				"{everlit.quest.artisan3_invar.text4}"
 			]
 			id: "574CCF24E5498940"
+			rewards: [
+				{
+					id: "2FFD2D843F39BC2E"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "720A935B78E0E4E7"
@@ -660,6 +916,19 @@
 					type: "xp_levels"
 					xp_levels: 8
 				}
+				{
+					count: 10
+					id: "666280546B6C8624"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "38C550B2908D90A4"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
 			]
 			tasks: [
 				{
@@ -682,6 +951,15 @@
 			]
 			icon: "pneumaticcraft:pressure_chamber_interface"
 			id: "715ACEAF6090CDD0"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "32CBD0C99BA5BAC5"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "098D1EFCDB65D547"
@@ -703,6 +981,15 @@
 			]
 			icon: "industrialforegoing:plastic"
 			id: "40BEA9EE81B10394"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "485FDB5DD7F9918C"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -723,6 +1010,14 @@
 				"{everlit.quest.artisan4_frame.text2}"
 			]
 			id: "359EAFC945F44606"
+			rewards: [
+				{
+					id: "1D8539E40C49EF6C"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "6737F42423A9CF26"
@@ -742,6 +1037,14 @@
 				"{everlit.quest.artisan4_extractor.text2}"
 			]
 			id: "24D40530C8B80DE5"
+			rewards: [
+				{
+					id: "0B5DC2AB9E465B29"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "37FAE7997DE2A66E"
@@ -761,6 +1064,14 @@
 				"{everlit.quest.artisan4_latex.text2}"
 			]
 			id: "04BFEE0A1694F506"
+			rewards: [
+				{
+					id: "2ABEEAF1C0019FCD"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "4694C3B4FD442C1D"
@@ -785,6 +1096,14 @@
 				"{everlit.quest.artisan4_plastic.text2}"
 			]
 			id: "3D4837695AD68D7D"
+			rewards: [
+				{
+					id: "1B0F18C6E21E3CF4"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 4L
@@ -805,6 +1124,14 @@
 				"{everlit.quest.artisan4_chamber.text2}"
 			]
 			id: "56CAF86CF586E02C"
+			rewards: [
+				{
+					id: "35E7D73278BB2A6C"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "5C46E981BC7CBE02"
@@ -824,6 +1151,14 @@
 				"{everlit.quest.artisan4_mechanism.text2}"
 			]
 			id: "78FB3CCD57C32962"
+			rewards: [
+				{
+					id: "203B3890590826F5"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "62E2A57C91E6CA58"
@@ -851,6 +1186,19 @@
 					type: "xp_levels"
 					xp_levels: 10
 				}
+				{
+					count: 10
+					id: "443D5CDA49B8AC64"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "3185615E6DC4B343"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
 			]
 			tasks: [
 				{
@@ -873,6 +1221,15 @@
 			]
 			icon: "industrialforegoing:fluid_extractor"
 			id: "3965174002F2E6FA"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "024F2F8E01615C7B"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "087F7A6B6873E123"
@@ -893,6 +1250,14 @@
 			icon: "pneumaticcraft:printed_circuit_board"
 			id: "72F0DD38638AB067"
 			progression_mode: "linear"
+			rewards: [
+				{
+					id: "712952F7237287FD"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "184BA4ED4631ADA4"
@@ -913,6 +1278,14 @@
 				"{everlit.quest.artisan5_pcb.text4}"
 			]
 			id: "0D9DE3F43B61308B"
+			rewards: [
+				{
+					id: "76F439340CFA09FB"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 2L
@@ -935,6 +1308,21 @@
 				"{everlit.quest.artisan5_kindling.text4}"
 			]
 			id: "086AA245CFA56D79"
+			rewards: [
+				{
+					count: 10
+					id: "23DAD17A1F6AB68D"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "21CA8329B981132A"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 16L
@@ -958,6 +1346,15 @@
 			]
 			icon: "ad_astra:desh_plate"
 			id: "08EE701ED3AC4311"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "452527FA4BA8F635"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "52702DEF20C365AA"
@@ -976,6 +1373,14 @@
 				"{everlit.quest.artisan6_desh.text2}"
 			]
 			id: "3122C5453E4DA389"
+			rewards: [
+				{
+					id: "3582FAC29AD5DC55"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 2L
@@ -1003,6 +1408,19 @@
 					id: "3AEF91F8D2C246E4"
 					type: "xp_levels"
 					xp_levels: 15
+				}
+				{
+					count: 10
+					id: "13FEB55797DC17A1"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "7DA35C1D8A554675"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
 				}
 			]
 			tasks: [
@@ -1033,6 +1451,19 @@
 					id: "5E95E072B17AC7F7"
 					type: "xp_levels"
 					xp_levels: 20
+				}
+				{
+					count: 10
+					id: "7125AE2AD936DDB1"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "2ADDECE9B1BA668B"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
 				}
 			]
 			tasks: [

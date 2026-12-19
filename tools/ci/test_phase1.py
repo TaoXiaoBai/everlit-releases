@@ -29,6 +29,33 @@ import wait_selftest
 import structure_inventory
 
 
+SEAL = "everlit:mastery_seal"
+COIN = "everlit:guild_coin_"
+
+
+def restore_legacy_prices(page, q):
+    """Project only the currency delta back onto the frozen 1,402-quest save contract."""
+    key = q["key"]
+    if page in reach.GUILDS or key.startswith("challenge_outbound_"):
+        q["rewards"] = [r for r in q.get("rewards", [])
+                        if r.get("item") != SEAL and not r.get("item", "").startswith(COIN)]
+    for r in q.get("rewards", []):
+        if not r.get("item", "").startswith(COIN):
+            continue
+        r["item"] = "everlit:guild_coin"
+        if page == "board":
+            r["count"] = 2 ** int(key[-1])
+        if page == "challenge":
+            high = key.startswith("challenge_stock_") or key in {
+                "challenge_all_bosses", "challenge_all_stock", "challenge_marks", "challenge_discs"}
+            r["count"] = 64 if high else (16 if key == "challenge_shards" else 32)
+    for t in q["tasks"]:
+        if t.get("submit", "").startswith(COIN):
+            t["submit"] = "everlit:guild_coin"
+    if page == "dispatch" and key.endswith(("_lead", "_pack", "_rest")):
+        assert q["tasks"].pop() == {"submit": SEAL, "count": 1}
+
+
 def legacy_page(chapter, count):
     """Fingerprint the saved identifiers, gates and payouts. Wording and layout can change."""
     fields = ("id", "tasks", "rewards", "dependencies", "min_required_dependencies",
@@ -103,6 +130,7 @@ class Expansion(unittest.TestCase):
                     self.assertEqual(end["deps"].pop(), page + "_dock_8")
                 # Only the two chapter entries and six final deliveries gain linear gates.
                 for q in original["quests"]:
+                    restore_legacy_prices(page, q)
                     if q["key"] in ("ch6_start", "final_start") or q["key"].startswith("final_tribute_"):
                         self.assertTrue(q.pop("hide_until_deps_complete"))
                     if q["key"].startswith("final_tribute_"):
@@ -113,15 +141,59 @@ class Expansion(unittest.TestCase):
         seen = set()
         for key, q in self.quests.items():
             for reward in everlit_quests._quest(q).get("rewards", []):
-                shared = key.startswith("shop_") or reward.get("item") == "everlit:guild_coin"
+                shared = key.startswith("shop_") or reward.get("item", "").startswith(COIN) or reward.get("item") == SEAL
                 self.assertEqual(reward.get("team_reward", False), shared, key)
                 if shared:
                     self.assertNotIn(reward["id"], seen)
                     seen.add(reward["id"])
                     self.assertEqual(reward["type"], "item")
-        self.assertGreaterEqual(len(seen), 119)
-        for k in ("ch1_light", "final_light", "builder_permit", "master_nexus_pack"):
+        self.assertGreaterEqual(len(seen), 119 + 271 + 48 + 13)
+        for k in ("ch1_light", "final_light", "master_nexus_pack"):
             self.assertFalse(any(r.get("team_reward") for r in everlit_quests._quest(self.quests[k])["rewards"]))
+
+        self.assertFalse(everlit_quests._quest(self.quests["builder_permit"])["rewards"][0].get("team_reward"))
+
+    def test_currencies_and_seals(self):
+        allowed = {COIN + g for g in reach.GUILDS}
+        for key, q in self.quests.items():
+            for entry in q["tasks"] + q.get("rewards", []):
+                item = entry.get("item", entry.get("submit", ""))
+                if item.startswith("everlit:guild_coin"):
+                    self.assertIn(item, allowed, key)
+            if key.startswith("shop_") and key != "shop_intro":
+                self.assertIn(q["tasks"][0]["submit"], allowed, key)
+            if key.startswith("master_") and not key.endswith("_desk"):
+                self.assertEqual(q["tasks"][0]["submit"], COIN + key.split("_")[1])
+        for guild in reach.GUILDS:
+            finishes = {f"{guild}{n if n > 1 else ''}_kindling" for n in range(1, 8)}
+            self.assertTrue(finishes <= self.quests.keys())
+            for q in self.pages[guild]["quests"]:
+                finish = q["key"] in finishes
+                payout = [dict(item=COIN + guild, count=10 if finish else 1)]
+                if finish:
+                    payout.append(dict(item=SEAL, count=1))
+                if q.get("repeatable"):
+                    self.assertTrue(q["key"].endswith("_permit_reissue"))
+                    payout = []
+                self.assertEqual([r for r in q.get("rewards", []) if r.get("item") in allowed | {SEAL}],
+                                 payout, q["key"])
+        page = self.pages["challenge"]["quests"]
+        goals = [q["key"] for q in page if q["key"] != "challenge_intro" and not q["key"].startswith("challenge_seal_")]
+        self.assertEqual(33, len(goals))
+        for k in goals:
+            rewards = [r["count"] for r in self.quests[k]["rewards"] if r.get("item") in allowed]
+            self.assertEqual(len(rewards), 1)
+            self.assertIn(rewards[0], (5, 10, 15, 20))
+        for n in range(5, len(goals) + 1, 5):
+            q = self.quests[f"challenge_seal_{n}"]
+            self.assertCountEqual(q["deps"], goals)
+            self.assertEqual(q["rewards"], [dict(item=SEAL, count=1)])
+            obj = everlit_quests._quest(q)
+            self.assertEqual(obj["progression_mode"], "linear")
+            self.assertEqual(obj["min_required_dependencies"], n)
+            self.assertFalse(obj.get("can_repeat"))
+        recipes = (ci_inputs.ROOT / "design/sheets/recipes.json").read_text(encoding="utf-8")
+        self.assertTrue(all(item not in recipes for item in allowed | {SEAL, "everlit:guild_coin"}))
 
     def test_station_ledger(self):
         sites = self.book["stations"]
@@ -169,7 +241,8 @@ class Expansion(unittest.TestCase):
             for skill in ("pack", "rest"):
                 q = self.quests[base + skill]
                 self.assertEqual(q["deps"], [base + "lead"])
-                self.assertEqual(q["tasks"], [{"submit": "everlit:guild_coin", "count": 24}])
+                self.assertEqual(q["tasks"], [{"submit": COIN + desk["guild"], "count": 24},
+                                              {"submit": SEAL, "count": 1}])
                 self.assertEqual(q["rewards"][0]["stage"], "everlit_" + base + skill)
 
     def test_dispatch_budget(self):
@@ -177,16 +250,19 @@ class Expansion(unittest.TestCase):
         for page in self.book["chapters"]:
             for q in page["quests"]:
                 for reward in q.get("rewards", []):
-                    if reward.get("item") == "everlit:guild_coin":
+                    if reward.get("item", "").startswith(COIN):
                         self.assertEqual(bool(q.get("repeatable")), page["key"] == "board")
                         name = page["key"]
                         totals[name] = totals.get(name, 0) + reward["count"]
-        self.assertEqual(totals, dict(challenge=944, auto1=164, ch5=4, ch6=8, final=12, board=1524))
+        for g in reach.GUILDS:
+            normal = sum(not q.get("repeatable") for q in self.pages[g]["quests"])
+            self.assertEqual(totals.pop(g), normal + 7 * 9)
+        self.assertEqual(totals, dict(challenge=425, auto1=164, ch5=4, ch6=8, final=12, board=336))
         for desk in self.book["dispatch"]:
             guild = desk["guild"]
             prefix = "master_" + guild + "_"
             prices = {k: q["tasks"][0]["count"] for k, q in self.quests.items()
-                      if k.startswith(prefix) and q["tasks"][0].get("submit") == "everlit:guild_coin"}
+                      if k.startswith(prefix) and q["tasks"][0].get("submit") == COIN + guild}
             self.assertEqual(sum(prices.values()), 600)
             line = next(r["stage"][8:] for r in self.book["tower_work"]
                         if r["stage"].startswith("everlit_" + prefix) and r["level"] == 1)
@@ -395,7 +471,7 @@ class Expansion(unittest.TestCase):
                     self.assertTrue(q["optional"] and q["hide_until_deps_complete"])
                     self.assertEqual(q["deps"], [dep])
                     self.assertEqual(q["rewards"][0]["stage"], "everlit_" + key)
-                    self.assertEqual(q["tasks"], [{"submit": "everlit:guild_coin", "count": cost}])
+                    self.assertEqual(q["tasks"], [{"submit": COIN + desk["guild"], "count": cost}])
                     dep = key
 
     def test_postgame_assembly(self):
@@ -420,7 +496,10 @@ class Expansion(unittest.TestCase):
                                      ("aid", 16, ["pay"]), ("lead", 32, ["aid", "choice"])):
                 q = self.quests[prefix + tier]
                 self.assertEqual(q["deps"], [prefix + dep for dep in deps])
-                self.assertEqual(q["tasks"], [{"submit": "everlit:guild_coin", "count": cost}])
+                expected = [{"submit": COIN + g, "count": cost}]
+                if tier == "lead":
+                    expected.append({"submit": SEAL, "count": 1})
+                self.assertEqual(q["tasks"], expected)
                 self.assertEqual(q["rewards"][0]["stage"], "everlit_" + prefix + tier)
                 obj = everlit_quests._quest(q)
                 self.assertEqual(obj["progression_mode"], "linear")
@@ -885,7 +964,7 @@ class PhaseOne(unittest.TestCase):
                 order = quests[f"board_{guild}_t{tier}"]
                 self.assertTrue(order["repeatable"])
                 self.assertEqual([{"submit": f"everlit:kindling_{guild}_t{tier}", "count": 8}], order["tasks"])
-                self.assertEqual([{"item": "everlit:guild_coin", "count": 2 ** tier}], order["rewards"])
+                self.assertEqual([{"item": COIN + guild, "count": 2 * tier}], order["rewards"])
             stock = quests[f"challenge_stock_{guild}"]
             self.assertTrue(stock["optional"])
             self.assertEqual([{"have": f"everlit:kindling_{guild}_t5", "count": 1024}], stock["tasks"])

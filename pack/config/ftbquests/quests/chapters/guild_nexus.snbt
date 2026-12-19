@@ -17,9 +17,19 @@
 				""
 				"{everlit.quest.nexus_intro.text4}"
 				"{everlit.quest.nexus_intro.text5}"
+				"{everlit.quest.nexus_intro.text6}"
 			]
 			icon: "gtceu:bronze_wrench"
 			id: "4D66D841D9A22411"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "22053E32B0FC391D"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -42,6 +52,14 @@
 				"{everlit.quest.nexus_dust.text4}"
 			]
 			id: "65BB0D798BD4A930"
+			rewards: [
+				{
+					id: "126D5CB419538C64"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 3L
@@ -62,6 +80,14 @@
 				"{everlit.quest.nexus_bronze.text2}"
 			]
 			id: "5C72DA88A1D3E45B"
+			rewards: [
+				{
+					id: "4BA49CE6DAAD88BB"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 8L
@@ -86,6 +112,14 @@
 				"{everlit.quest.nexus_boiler.text6}"
 			]
 			id: "6CA879C26D9FAA00"
+			rewards: [
+				{
+					id: "401C1695FB61889F"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "075F682AD2B2136B"
@@ -101,6 +135,14 @@
 			dependencies: ["6CA879C26D9FAA00"]
 			description: ["{everlit.quest.nexus_hammer.text0}"]
 			id: "63C5C8C1A9F20C4B"
+			rewards: [
+				{
+					id: "2B9B1BB38AF0F77E"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "286E45BA61955E12"
@@ -120,6 +162,14 @@
 				"{everlit.quest.nexus_plate.text2}"
 			]
 			id: "0158EFD531F2F994"
+			rewards: [
+				{
+					id: "2F4307FBD834304B"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 2L
@@ -136,6 +186,14 @@
 			dependencies: ["0158EFD531F2F994"]
 			description: ["{everlit.quest.nexus_smelter.text0}"]
 			id: "1CD1BCEF9B5E92F2"
+			rewards: [
+				{
+					id: "25FFDE99C2A3F4F1"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "3B5050F439BD27D1"
@@ -151,6 +209,14 @@
 			dependencies: ["1CD1BCEF9B5E92F2"]
 			description: ["{everlit.quest.nexus_red_alloy.text0}"]
 			id: "698AD304AF417FAA"
+			rewards: [
+				{
+					id: "7D7D02498CFB8CDE"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "125174B5BE621676"
@@ -170,6 +236,14 @@
 				"{everlit.quest.nexus_blank.text2}"
 			]
 			id: "266B2136691A333F"
+			rewards: [
+				{
+					id: "67BD374697F3BA89"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 4L
@@ -190,6 +264,14 @@
 				"{everlit.quest.nexus_coke_oven.text2}"
 			]
 			id: "715A654F061789B8"
+			rewards: [
+				{
+					id: "784BBE1A667FBF1B"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "5917437951969F35"
@@ -211,6 +293,14 @@
 				"{everlit.quest.nexus_coke.text4}"
 			]
 			id: "7DDBE64C9AE8E639"
+			rewards: [
+				{
+					id: "45FAC7033DAADF59"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "0855893756342DC9"
@@ -236,6 +326,19 @@
 					type: "xp_levels"
 					xp_levels: 3
 				}
+				{
+					count: 10
+					id: "23C72852B531E164"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "0DDCA7114AAD8BF3"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
 			]
 			tasks: [
 				{
@@ -260,6 +363,15 @@
 			]
 			icon: "gtceu:lp_steam_solid_boiler"
 			id: "6C8AD425C81D2288"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "57F86EF49B2BA336"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "4A6AD99183ADD370"
@@ -281,6 +393,15 @@
 			]
 			icon: "gtceu:lv_machine_hull"
 			id: "6D5E3CF0205D2F4D"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "1B56CB80ED662640"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -303,6 +424,14 @@
 				"{everlit.quest.nexus2_steel.text4}"
 			]
 			id: "0DCA98B21ED26EC8"
+			rewards: [
+				{
+					id: "5DAB4CFCF44A2807"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 16L
@@ -326,6 +455,14 @@
 				"{everlit.quest.nexus2_hull.text5}"
 			]
 			id: "037404417D960936"
+			rewards: [
+				{
+					id: "2D86CC2081BD15DD"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "7EAA8519CED0E9CA"
@@ -347,6 +484,14 @@
 				"{everlit.quest.nexus2_turbine.text4}"
 			]
 			id: "742EBB0952C760D6"
+			rewards: [
+				{
+					id: "6AFBB286B6665DF6"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "3B7D9DB1C25FE974"
@@ -368,6 +513,14 @@
 				"{everlit.quest.nexus2_tube.text4}"
 			]
 			id: "137CA36D0222996C"
+			rewards: [
+				{
+					id: "01DB6FC2911AE9B2"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 2L
@@ -391,6 +544,14 @@
 				"{everlit.quest.nexus2_circuit.text5}"
 			]
 			id: "5B0994BDAE6B2B12"
+			rewards: [
+				{
+					id: "6634D9ABEC639044"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "65D98BBA69D02B7B"
@@ -410,6 +571,14 @@
 				"{everlit.quest.nexus2_assembler.text2}"
 			]
 			id: "474632ADE55D7BF0"
+			rewards: [
+				{
+					id: "2BC9E5205683A0EE"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "51CEA86D1FF14469"
@@ -435,6 +604,19 @@
 					type: "xp_levels"
 					xp_levels: 5
 				}
+				{
+					count: 10
+					id: "1DDA058F9E5A1F64"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "4A958D89916A6AF2"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
 			]
 			tasks: [
 				{
@@ -457,6 +639,15 @@
 			]
 			icon: "gtceu:basic_electronic_circuit"
 			id: "793E59D85AA19439"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "7F8732444B50A46F"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "7759E4B0B8B6AA8C"
@@ -478,6 +669,15 @@
 			]
 			icon: "gtceu:mv_machine_hull"
 			id: "40BDB88853327A30"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "7D2FE84C38711CB0"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -500,6 +700,14 @@
 				"{everlit.quest.nexus3_ebf.text4}"
 			]
 			id: "6E1433DCF3532BD4"
+			rewards: [
+				{
+					id: "23273C25B5ED71CA"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "461B8BAB15ED31EE"
@@ -525,6 +733,14 @@
 				"{everlit.quest.nexus3_aluminium.text2}"
 			]
 			id: "6A4911E2D2720D91"
+			rewards: [
+				{
+					id: "03FBD686193C192E"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 8L
@@ -548,6 +764,14 @@
 				"{everlit.quest.nexus3_hull.text5}"
 			]
 			id: "18C43858698958BB"
+			rewards: [
+				{
+					id: "2BD3C944FCF4F77E"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "3D5E5B25D18B87F9"
@@ -567,6 +791,14 @@
 				"{everlit.quest.nexus3_assembler.text2}"
 			]
 			id: "368C0BD983C0C50A"
+			rewards: [
+				{
+					id: "5AB1703835BF6112"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "33AF819BFA52642B"
@@ -586,6 +818,14 @@
 				"{everlit.quest.nexus3_circuit.text2}"
 			]
 			id: "5BA4A403BC0A65C6"
+			rewards: [
+				{
+					id: "53668228096E4778"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "4E3342B284DC42F8"
@@ -607,6 +847,14 @@
 				"{everlit.quest.nexus3_inscriber.text4}"
 			]
 			id: "0459162C9107BBC2"
+			rewards: [
+				{
+					id: "739A0E83F8A28F55"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "4980C85357B68B96"
@@ -639,6 +887,14 @@
 				"{everlit.quest.nexus3_processor.text5}"
 			]
 			id: "16BE8E254245274F"
+			rewards: [
+				{
+					id: "4DD043621394438F"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "1AC1CE9B60F43BE3"
@@ -663,6 +919,14 @@
 				"{everlit.quest.nexus3_alloy.text7}"
 			]
 			id: "2F0167885EC65BFF"
+			rewards: [
+				{
+					id: "0239087F25B00D46"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "7B17B5915B2162FA"
@@ -694,6 +958,19 @@
 					type: "xp_levels"
 					xp_levels: 8
 				}
+				{
+					count: 10
+					id: "13E5494162CFD14F"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "2B9E77F5C671B8F8"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
 			]
 			tasks: [
 				{
@@ -716,6 +993,15 @@
 			]
 			icon: "gtceu:good_electronic_circuit"
 			id: "674A7966692AA45D"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "7E140403A04A8086"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "08115BE453E864D6"
@@ -737,6 +1023,15 @@
 			]
 			icon: "gtceu:hv_machine_hull"
 			id: "41C41E409B516134"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "407B1A74EB40C249"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -757,6 +1052,14 @@
 				"{everlit.quest.nexus4_stainless.text2}"
 			]
 			id: "4133D4CBD8C339EF"
+			rewards: [
+				{
+					id: "14220B5D1873EDCF"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 8L
@@ -782,6 +1085,14 @@
 				"{everlit.quest.nexus4_hull.text7}"
 			]
 			id: "3E74B3EF25DD138D"
+			rewards: [
+				{
+					id: "658673D3B9B50A52"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "7B4F22020F4A278F"
@@ -801,6 +1112,14 @@
 				"{everlit.quest.nexus4_assembler.text2}"
 			]
 			id: "40D021A161BC6F3B"
+			rewards: [
+				{
+					id: "597957B089543D0B"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "4A7AC25E755B3507"
@@ -820,6 +1139,14 @@
 				"{everlit.quest.nexus4_circuit.text2}"
 			]
 			id: "597E2FB7601E6ACD"
+			rewards: [
+				{
+					id: "613803D3C144B7B8"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "6525AC6B577E14E2"
@@ -841,6 +1168,14 @@
 				"{everlit.quest.nexus4_casing.text4}"
 			]
 			id: "65490F265BDFA40C"
+			rewards: [
+				{
+					id: "2C1A44486EA2C7DF"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "2685BC1DF7FB5B55"
@@ -860,6 +1195,14 @@
 				"{everlit.quest.nexus4_infuser.text2}"
 			]
 			id: "3A162B0CBADD746C"
+			rewards: [
+				{
+					id: "4ECAF52AFA543CA0"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "62493BD9A9957D71"
@@ -879,6 +1222,14 @@
 				"{everlit.quest.nexus4_alloy.text2}"
 			]
 			id: "35E5B396F75B7916"
+			rewards: [
+				{
+					id: "2C8C3786D67B30A2"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 4L
@@ -899,6 +1250,14 @@
 				"{everlit.quest.nexus4_control.text2}"
 			]
 			id: "1C2C305CFBF88302"
+			rewards: [
+				{
+					id: "68EEEDE8AAB56577"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "6EDF567726E72295"
@@ -924,6 +1283,19 @@
 					type: "xp_levels"
 					xp_levels: 10
 				}
+				{
+					count: 10
+					id: "16E48E50B3F226E5"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "104C25C6294EFC9B"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
 			]
 			tasks: [
 				{
@@ -946,6 +1318,14 @@
 			]
 			icon: "ae2:molecular_assembler"
 			id: "62EBC110874AC846"
+			rewards: [
+				{
+					id: "794623CC9A1070A2"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "472C977C34441532"
@@ -972,6 +1352,14 @@
 			icon: "gtceu:iv_machine_hull"
 			id: "2DA8E32B841D0826"
 			progression_mode: "linear"
+			rewards: [
+				{
+					id: "52FDA3C4DB4091D5"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "0ED8265E102CC44D"
@@ -993,6 +1381,14 @@
 				"{everlit.quest.nexus5_hull.text5}"
 			]
 			id: "41C298CF4150E880"
+			rewards: [
+				{
+					id: "05A854800282BE0D"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "6C1C81BF77205AE7"
@@ -1012,6 +1408,14 @@
 				"{everlit.quest.nexus5_alloy.text2}"
 			]
 			id: "60A764D4D41C7DC4"
+			rewards: [
+				{
+					id: "08F1F0C41677A021"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 2L
@@ -1035,6 +1439,21 @@
 				"{everlit.quest.nexus5_kindling.text2}"
 			]
 			id: "0BA5992B86BD958D"
+			rewards: [
+				{
+					count: 10
+					id: "03D43155B1D162E8"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "57BA76CDA3BC8FAB"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 16L
@@ -1058,6 +1477,15 @@
 			]
 			icon: "gtceu:iv_assembler"
 			id: "5CA79BB199B29F0B"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "066822A49C88A9F2"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					id: "6F4CA73D42FFF892"
@@ -1076,6 +1504,14 @@
 				"{everlit.quest.nexus6_ultimate.text2}"
 			]
 			id: "0A69F89AF2313923"
+			rewards: [
+				{
+					id: "6EE50F684F35B5DF"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 2L
@@ -1096,6 +1532,14 @@
 				"{everlit.quest.nexus6_hssg.text2}"
 			]
 			id: "76E3B7C52622E528"
+			rewards: [
+				{
+					id: "0494332C0EFEDD14"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
 			tasks: [
 				{
 					count: 2L
@@ -1124,6 +1568,19 @@
 					id: "001743E87206D576"
 					type: "xp_levels"
 					xp_levels: 15
+				}
+				{
+					count: 10
+					id: "7B99B849B5B9EBA6"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "4CABCF3DAB75930A"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
 				}
 			]
 			tasks: [
@@ -1154,6 +1611,19 @@
 					id: "3BF3433F3D6366EC"
 					type: "xp_levels"
 					xp_levels: 20
+				}
+				{
+					count: 10
+					id: "6623485D55B84A47"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "487363886D9D20FA"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
 				}
 			]
 			tasks: [

@@ -106,7 +106,7 @@
     "everlit.quay.invalid": "未签收。对照工程第三步核对章节、设备、桶顶漏斗和桶内样品。",
     "everlit.quay.pass": "现场验收通过，物资原样留存。",
     "everlit.dispatch.blocked": "先完成第一章点灯，在亮塔覆盖范围内查单。",
-    "everlit.dispatch.ask": "加单 %s 件 %s，报酬 %s 枚声望币。空副手查单。",
+    "everlit.dispatch.ask": "加单 %s 件 %s，报酬 %s 枚%s。空副手查单。",
     "everlit.dispatch.reject": "数量不足、种类不符或带有自定义数据，未扣货。",
     "everlit.dispatch.ok": "交接完毕，已付声望币。下一单如下。",
     "everlit.freight.unknown": "核对回程货单，用副手拿指定的普通货物。",
@@ -145,7 +145,8 @@
     "everlit.work.dome": "星台还未就绪。核对通关阶段、主世界亮塔覆盖、空副手和八座灯柱。",
     "everlit.work.sky": "八盏灯都亮了。总控盘上多了一条回家的路。",
     "everlit.dispatch.stock": "上述报价含本家第 %s 阶备料加奖 %s 枚。本人交货才结算。",
-    "everlit.dispatch.paid_stock": "已结本家第 %s 阶备料加奖 %s 枚，计入本单。"
+    "everlit.dispatch.paid_stock": "已结本家第 %s 阶备料加奖 %s 枚，计入本单。",
+    "everlit.dispatch.exchanged": "已换得 %s 枚%s。旧币只可单向兑换。"
   },
   "en_us": {
     "advancements.everlit.beacon.lit_l1.title": "The First Light",
@@ -254,7 +255,7 @@
     "everlit.quay.invalid": "Not signed. Check your chapter, fixtures, hopper above the barrel and sample inside against step three.",
     "everlit.quay.pass": "Site signed off. Supplies retained.",
     "everlit.dispatch.blocked": "Finish the first lighting and visit a station inside beacon range.",
-    "everlit.dispatch.ask": "Rush order for %s × %s. Pays %s Guild Tokens. Empty your off hand to query.",
+    "everlit.dispatch.ask": "Rush order for %s × %s. Pays %s × %s. Empty your off hand to query.",
     "everlit.dispatch.reject": "Wrong type, too few or custom data. No goods taken.",
     "everlit.dispatch.ok": "Delivery paid. Next order below.",
     "everlit.freight.unknown": "Hold the requested plain cargo in your off hand.",
@@ -293,6 +294,7 @@
     "everlit.work.dome": "Check completion, lit Overworld beacon coverage, empty off hand and eight lamp bases.",
     "everlit.work.sky": "Eight lights shine. The switchboard shows a way home.",
     "everlit.dispatch.stock": "Quote includes tier %s stock pay of %s tokens. Deliver in person to collect.",
-    "everlit.dispatch.paid_stock": "Tier %s stock pay of %s tokens included in this delivery."
+    "everlit.dispatch.paid_stock": "Tier %s stock pay of %s tokens included in this delivery.",
+    "everlit.dispatch.exchanged": "Received %s × %s. Legacy exchange is one way."
   }
 }

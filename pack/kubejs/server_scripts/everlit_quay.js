@@ -102,6 +102,17 @@ function everlitDispatch(event, desk) {
   var slot = data.getInt(key + '_slot')
   var progress = data.getInt(key)
   var off = p.getOffhandItem()
+  var currency = 'everlit:guild_coin_' + desk.guild
+  // 只收旧物品，既不轮转订单，也不改个人额度与备料收据。
+  if (!off.isEmpty() && String(off.id) == 'everlit:guild_coin') {
+    var amount = off.getCount()
+    var exchange = Item.of(currency, amount)
+    if (exchange.isEmpty() || exchange.getCount() != amount) return
+    off.shrink(amount)
+    p.give(exchange)
+    p.tell(Text.translate('everlit.dispatch.exchanged', String(amount), Item.of(currency).getHoverName()))
+    return
+  }
   var stockKey = key + '_stock_paid'
   var stock = everlitDispatchStock(p, desk.guild, data.getInt(stockKey))
   var offer = everlitDispatchOffer(p, desk, progress, slot)
@@ -111,7 +122,7 @@ function everlitDispatch(event, desk) {
       data.putInt(key + '_slot', slot)
     } else if (String(off.id) == offer.id && off.nbt == null && off.getCount() >= offer.count) {
       var adv = everlitQuayRecord(event.server, 'dispatch', desk.guild)
-      var pay = Item.of('everlit:guild_coin', offer.pay + (stock ? stock.bonus : 0))
+      var pay = Item.of(currency, offer.pay + (stock ? stock.bonus : 0))
       if (!adv || pay.isEmpty()) return
       data.putLong(quotaKey, budget.after)
       budget = global.everlitDispatchBudget(now, budget.after)
@@ -140,7 +151,7 @@ function everlitDispatch(event, desk) {
   else p.tell(Text.translate('everlit.dispatch.left', String(budget.left)))
   offer = everlitDispatchOffer(p, desk, progress, slot)
   var total = offer.pay + (stock ? stock.bonus : 0)
-  p.tell(Text.translate('everlit.dispatch.ask', String(offer.count), Item.of(offer.id).getHoverName(), String(total)))
+  p.tell(Text.translate('everlit.dispatch.ask', String(offer.count), Item.of(offer.id).getHoverName(), String(total), Item.of(currency).getHoverName()))
   if (stock) p.tell(Text.translate('everlit.dispatch.stock', String(stock.tier), String(stock.bonus)))
 }
 

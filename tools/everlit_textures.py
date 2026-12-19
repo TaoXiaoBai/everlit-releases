@@ -470,7 +470,23 @@ def draw_coin(row):
                     canvas.set(x, y, light if x + y < 13 else (mid if x + y < 18 else dark))
                 else:
                     canvas.set(x, y, high if x + y < 11 else (light if x + y < 15 else mid))
-    # 币面上一朵小火苗
+    # 不只靠颜色区分。六家分别用齿、闪电、菱形、剑、麦穗和砖墙。
+    guild_marks = {
+        "artisan": ("..#..", ".###.", "##.##", ".###.", "..#.."),
+        "nexus": ("..##.", ".##..", "#####", "..##.", ".##.."),
+        "arcane": ("..#..", ".#.#.", "#...#", ".#.#.", "..#.."),
+        "expedition": ("....#", "...##", "#.##.", ".##..", "#.#.."),
+        "harvest": ("..#..", "#.#.#", ".###.", "..#..", "..#.."),
+        "builder": (".....", "##.##", ".....", ".###.", "....."),
+    }
+    if row["id"].startswith("guild_coin_"):
+        for y, line in enumerate(guild_marks[row["id"][11:]], 5):
+            for x, pixel in enumerate(line, 5):
+                if pixel == "#":
+                    canvas.set(x, y, ink)
+        canvas.outline(INK)
+        return canvas
+    # 旧版通用币保留火苗
     for x, y in ((8, 4), (7, 5), (8, 5), (7, 6), (8, 6), (9, 6), (6, 7), (7, 7), (8, 7), (9, 7), (6, 8), (7, 8), (8, 8), (9, 8), (7, 9), (8, 9)):
         canvas.set(x, y, (196, 84, 28) if (x, y) not in ((7, 7), (8, 7), (8, 8), (7, 8)) else (255, 214, 96))
     canvas.outline(INK)
@@ -583,7 +599,19 @@ def draw(row):
         return draw_shard(row, tier)
     if item_id.startswith("tech_core_"):
         return draw_core(row, tier)
-    if item_id == "guild_coin":
+    if item_id == "mastery_seal":
+        c = Canvas()
+        ink, dark, mid, light, high = tones(rgb(row["color"]))
+        c.rect(5, 2, 10, 13, (153, 45, 58))
+        c.rect(7, 12, 8, 13, INK)
+        c.rect(3, 4, 12, 10, dark)
+        c.rect(4, 3, 11, 10, mid)
+        c.rect(5, 4, 10, 9, ink)
+        c.rect(7, 4, 8, 9, light)
+        c.rect(5, 6, 10, 7, high)
+        c.outline(INK)
+        return c
+    if item_id == "guild_coin" or item_id.startswith("guild_coin_"):
         return draw_coin(row)
     if item_id.startswith("wick_"):
         return draw_wick(row, tier)
