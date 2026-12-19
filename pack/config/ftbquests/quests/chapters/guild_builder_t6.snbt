@@ -1,0 +1,293 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_builder_t6"
+	group: "4541C4503DB78235"
+	icon: "everlit:kindling_builder_t6"
+	id: "09EF8811A4490AE0"
+	order_index: 40
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"56E8A87199AC149A"
+				"3A8A83497E134FC2"
+			]
+			description: [
+				"{everlit.quest.builder6_permit.text0}"
+				""
+				"{everlit.quest.builder6_permit.text2}"
+			]
+			icon: "everlit:permit_t6"
+			id: "209BF2309513C805"
+			rewards: [
+				{
+					id: "79E40688A6A2E150"
+					item: "everlit:permit_t6"
+					type: "item"
+				}
+				{
+					id: "15368B3F5F73CDE4"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					count: 16L
+					id: "0BC17E58A25021EA"
+					item: "ad_astra:moon_stone_bricks"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "513ED053754D06E2"
+					item: "ad_astra:mars_stone_bricks"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "08A48F4D582A4674"
+					item: "ad_astra:venus_stone_bricks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder6_permit.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["209BF2309513C805"]
+			description: ["{everlit.quest.builder6_permit_reissue.text0}"]
+			icon: "everlit:permit_t6"
+			id: "31B968FB082FAD56"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "5C30BD02DAF064E2"
+					item: "everlit:permit_t6"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3D6455E191ED164E"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.builder6_permit_reissue.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["209BF2309513C805"]
+			description: [
+				"{everlit.quest.builder6_panel.text0}"
+				""
+				"{everlit.quest.builder6_panel.text2}"
+			]
+			id: "7B23EE6E3E4AF862"
+			optional: true
+			rewards: [
+				{
+					id: "33EDE9D401E7A226"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "5EE6EB4BF8CC50EC"
+					item: "everlit:builder_panel_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder6_panel.title}"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"209BF2309513C805"
+				"7B23EE6E3E4AF862"
+			]
+			description: ["{everlit.quest.builder6_kindling.text0}"]
+			id: "1C8BCFA6540E7459"
+			rewards: [
+				{
+					id: "6716CF475D555554"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					count: 10
+					id: "792745C86A155D68"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "4AF8D1B22EF96156"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "75D8FFE575A31E6E"
+					item: "everlit:kindling_builder_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder6_kindling.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"56E8A87199AC149A"
+				"3A8A83497E134FC2"
+			]
+			description: ["{everlit.quest.builder6_bricks.text0}"]
+			id: "6000BCFD6FD1D54D"
+			optional: true
+			rewards: [
+				{
+					id: "6FC789D22998E1C3"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 16L
+					id: "0D1FE8D686E85963"
+					item: "ad_astra:moon_stone_bricks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder6_bricks.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["6000BCFD6FD1D54D"]
+			description: ["{everlit.quest.builder6_coins.text0}"]
+			id: "699E67131EC0CB64"
+			optional: true
+			rewards: [
+				{
+					id: "4CDD9526C035D4AE"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "4D7917C01F248A79"
+					item: "lightmanscurrency:coin_netherite"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder6_coins.title}"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["699E67131EC0CB64"]
+			description: ["{everlit.quest.builder6_plate.text0}"]
+			id: "23A967396D4F4113"
+			optional: true
+			rewards: [
+				{
+					id: "75E2C9F418B263AD"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "593BC99AD78070F5"
+					item: "ad_astra:desh_plate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder6_plate.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["23A967396D4F4113"]
+			description: ["{everlit.quest.builder6_essence.text0}"]
+			id: "477F86A629A4AE6A"
+			optional: true
+			rewards: [
+				{
+					id: "5EE08B0F011CC61B"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "6587466C92EC4436"
+					item: "mysticalagriculture:supremium_essence"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder6_essence.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["477F86A629A4AE6A"]
+			description: ["{everlit.quest.builder6_cheese.text0}"]
+			id: "36581EE28E296AEC"
+			optional: true
+			rewards: [
+				{
+					id: "33606D081112288F"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "60C48666B44D001D"
+					item: "ad_astra:cheese"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder6_cheese.title}"
+			x: 8.0d
+			y: -3.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.builder_t6.sub0}"]
+	title: "{everlit.chapter.builder_t6.title}"
+}

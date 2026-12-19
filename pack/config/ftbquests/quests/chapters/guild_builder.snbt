@@ -125,7 +125,7 @@
 			]
 			title: "{everlit.quest.builder_permit_reissue.title}"
 			x: 2.0d
-			y: 1.5d
+			y: 3.0d
 		}
 		{
 			dependencies: ["5BFD6A36016579A5"]
@@ -167,7 +167,7 @@
 			]
 			title: "{everlit.quest.builder_saw.title}"
 			x: 4.0d
-			y: -1.75d
+			y: 2.0d
 		}
 		{
 			dependencies: ["5D5DB50E900AF0A9"]
@@ -222,7 +222,7 @@
 			]
 			title: "{everlit.quest.builder_kiln.title}"
 			x: 6.0d
-			y: -1.75d
+			y: 2.0d
 		}
 		{
 			dependencies: ["2FFB936F3C0A8600"]
@@ -252,7 +252,7 @@
 			]
 			title: "{everlit.quest.builder_panel.title}"
 			x: 8.0d
-			y: -1.75d
+			y: 2.0d
 		}
 		{
 			dependencies: [
@@ -350,95 +350,13 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["3C217AAC5A460B18"]
-			description: [
-				"{everlit.quest.builder2_permit.text0}"
-				""
-				"{everlit.quest.builder2_permit.text2}"
-				""
-				"{everlit.quest.builder2_permit.text4}"
-			]
-			icon: "everlit:permit_t2"
-			id: "4EDEB9873B92A1B3"
+			dependencies: ["3D2FD86FE3EAB1A0"]
+			description: ["{everlit.quest.builder_sawbench.text0}"]
+			id: "1C9E4C69E7F5127F"
 			optional: true
 			rewards: [
 				{
-					id: "13558ECAB3DCDC26"
-					item: "everlit:permit_t2"
-					type: "item"
-				}
-				{
-					id: "237255A0BF158CC9"
-					item: "everlit:guild_coin_builder"
-					team_reward: true
-					type: "item"
-				}
-			]
-			shape: "hexagon"
-			size: 1.5d
-			tasks: [
-				{
-					advancement: "minecolonies:minecolonies/build_town_hall"
-					criterion: ""
-					id: "1872D930935DF123"
-					title: "{everlit.quest.builder2_permit.task0}"
-					type: "advancement"
-				}
-				{
-					advancement: "minecolonies:minecolonies/colony_population_5"
-					criterion: ""
-					id: "3C7892821BF05C53"
-					title: "{everlit.quest.builder2_permit.task1}"
-					type: "advancement"
-				}
-				{
-					id: "67F159269DBD2423"
-					item: "lightmanscurrency:coinmint"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.builder2_permit.title}"
-			x: 0.0d
-			y: 4.0d
-		}
-		{
-			can_repeat: true
-			dependencies: ["4EDEB9873B92A1B3"]
-			description: ["{everlit.quest.builder2_permit_reissue.text0}"]
-			icon: "everlit:permit_t2"
-			id: "569E76B72D55D2BA"
-			optional: true
-			progression_mode: "linear"
-			rewards: [
-				{
-					id: "183F6D736DD7FADB"
-					item: "everlit:permit_t2"
-					type: "item"
-				}
-			]
-			shape: "rsquare"
-			tasks: [
-				{
-					id: "1A9470DC86654C06"
-					type: "checkmark"
-				}
-			]
-			title: "{everlit.quest.builder2_permit_reissue.title}"
-			x: 0.0d
-			y: 5.5d
-		}
-		{
-			dependencies: ["4EDEB9873B92A1B3"]
-			description: [
-				"{everlit.quest.builder2_panel.text0}"
-				""
-				"{everlit.quest.builder2_panel.text2}"
-			]
-			id: "5F232A0B3AC78D9F"
-			optional: true
-			rewards: [
-				{
-					id: "5D54C81888FCDAD4"
+					id: "0431B97D44C77197"
 					item: "everlit:guild_coin_builder"
 					team_reward: true
 					type: "item"
@@ -447,152 +365,99 @@
 			shape: "rsquare"
 			tasks: [
 				{
-					count: 2L
-					id: "28CA4E35B29515F0"
-					item: "everlit:builder_panel_t2"
+					id: "7D5D1D345D758585"
+					item: "create:mechanical_saw"
 					type: "item"
 				}
 			]
-			title: "{everlit.quest.builder2_panel.title}"
-			x: 2.0d
-			y: 2.5d
+			title: "{everlit.quest.builder_sawbench.title}"
+			x: 0.0d
+			y: -3.0d
 		}
 		{
-			dependencies: [
-				"4EDEB9873B92A1B3"
-				"5F232A0B3AC78D9F"
-			]
-			description: [
-				"{everlit.quest.builder2_kindling.text0}"
-				""
-				"{everlit.quest.builder2_kindling.text2}"
-				""
-				"{everlit.quest.builder2_kindling.text4}"
-			]
-			id: "10720C0113DB19B2"
-			rewards: [
-				{
-					id: "05727A47FB9BDF97"
-					type: "xp_levels"
-					xp_levels: 5
-				}
-				{
-					count: 10
-					id: "58DDAB5C468DC524"
-					item: "everlit:guild_coin_builder"
-					team_reward: true
-					type: "item"
-				}
-				{
-					id: "0D174C093A429753"
-					item: "everlit:mastery_seal"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					count: 4L
-					id: "0ABD64CC13811060"
-					item: "everlit:kindling_builder_t2"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.builder2_kindling.title}"
-			x: 2.0d
-			y: 4.0d
-		}
-		{
-			dependencies: ["0F568A09C16B5C46"]
-			description: [
-				"{everlit.quest.builder3_permit.text0}"
-				""
-				"{everlit.quest.builder3_permit.text2}"
-				""
-				"{everlit.quest.builder3_permit.text4}"
-			]
-			icon: "everlit:permit_t3"
-			id: "6959A569E5239858"
+			dependencies: ["1C9E4C69E7F5127F"]
+			description: ["{everlit.quest.builder_basin.text0}"]
+			id: "5AA8EADDBB3F0329"
 			optional: true
 			rewards: [
 				{
-					id: "3A090FC757D69CE7"
-					item: "everlit:permit_t3"
-					type: "item"
-				}
-				{
-					id: "25D624BCA08B3005"
+					id: "73CC8308B8E2EABC"
 					item: "everlit:guild_coin_builder"
 					team_reward: true
 					type: "item"
 				}
 			]
-			shape: "hexagon"
-			size: 1.5d
+			shape: "rsquare"
 			tasks: [
 				{
-					count: 16L
-					id: "0F377E246A88777A"
-					item: "aether:holystone_bricks"
+					id: "64378595B8953714"
+					item: "create:basin"
 					type: "item"
 				}
+			]
+			title: "{everlit.quest.builder_basin.title}"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["5AA8EADDBB3F0329"]
+			description: ["{everlit.quest.builder_press.text0}"]
+			id: "48DEB177D1F1B551"
+			optional: true
+			rewards: [
 				{
-					count: 16L
-					id: "7EDCF09ED298C89F"
-					item: "twilightforest:twilight_oak_planks"
+					id: "13E98004B56DD0C9"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
 					type: "item"
 				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6B5491F0067C64D4"
+					item: "create:mechanical_press"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder_press.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["48DEB177D1F1B551"]
+			description: ["{everlit.quest.builder_glass.text0}"]
+			id: "4190A3C1CB3BC833"
+			optional: true
+			rewards: [
+				{
+					id: "32641B726DC86ECD"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
 				{
 					count: 8L
-					id: "23EDB78765974CA8"
-					item: "aether:quicksoil_glass"
+					id: "38F2565E53DE6781"
+					item: "minecraft:glass"
 					type: "item"
 				}
 			]
-			title: "{everlit.quest.builder3_permit.title}"
-			x: 0.0d
-			y: 8.0d
+			title: "{everlit.quest.builder_glass.title}"
+			x: 6.0d
+			y: -3.0d
 		}
 		{
-			can_repeat: true
-			dependencies: ["6959A569E5239858"]
-			description: ["{everlit.quest.builder3_permit_reissue.text0}"]
-			icon: "everlit:permit_t3"
-			id: "4D176CD4CD0DE30D"
-			optional: true
-			progression_mode: "linear"
-			rewards: [
-				{
-					id: "5E7DFE35B3E7234A"
-					item: "everlit:permit_t3"
-					type: "item"
-				}
-			]
-			shape: "rsquare"
-			tasks: [
-				{
-					id: "46C83360C7ECB240"
-					type: "checkmark"
-				}
-			]
-			title: "{everlit.quest.builder3_permit_reissue.title}"
-			x: 0.0d
-			y: 9.5d
-		}
-		{
-			dependencies: ["6959A569E5239858"]
-			description: [
-				"{everlit.quest.builder3_panel.text0}"
-				""
-				"{everlit.quest.builder3_panel.text2}"
-				""
-				"{everlit.quest.builder3_panel.text4}"
-			]
-			id: "5CE9DAF684322031"
+			dependencies: ["4190A3C1CB3BC833"]
+			description: ["{everlit.quest.builder_gravel.text0}"]
+			id: "5456287842EDE342"
 			optional: true
 			rewards: [
 				{
-					id: "46842C23674229CB"
+					id: "0B07B0ABBCAA4DA4"
 					item: "everlit:guild_coin_builder"
 					team_reward: true
 					type: "item"
@@ -602,624 +467,40 @@
 			tasks: [
 				{
 					count: 2L
-					id: "21007BE377BFF7F0"
-					item: "everlit:builder_panel_t3"
+					id: "178758207EFC691F"
+					item: "minecraft:gravel"
 					type: "item"
 				}
 			]
-			title: "{everlit.quest.builder3_panel.title}"
-			x: 2.0d
-			y: 6.5d
+			title: "{everlit.quest.builder_gravel.title}"
+			x: 8.0d
+			y: -3.0d
 		}
 		{
-			dependencies: [
-				"6959A569E5239858"
-				"5CE9DAF684322031"
-			]
-			description: [
-				"{everlit.quest.builder3_kindling.text0}"
-				""
-				"{everlit.quest.builder3_kindling.text2}"
-			]
-			id: "733048C634C2A641"
+			dependencies: ["5456287842EDE342"]
+			description: ["{everlit.quest.builder_blanks.text0}"]
+			id: "49555DA53F4C2EAC"
+			optional: true
 			rewards: [
 				{
-					id: "0882017DED1CD649"
-					type: "xp_levels"
-					xp_levels: 8
-				}
-				{
-					count: 10
-					id: "5CADAD20D09D564D"
+					id: "6FB1D2DE8CEB6E38"
 					item: "everlit:guild_coin_builder"
 					team_reward: true
 					type: "item"
 				}
-				{
-					id: "3315AAE247AF436F"
-					item: "everlit:mastery_seal"
-					team_reward: true
-					type: "item"
-				}
 			]
+			shape: "rsquare"
 			tasks: [
 				{
 					count: 4L
-					id: "0D019FE25FE0E829"
-					item: "everlit:kindling_builder_t3"
+					id: "100ECFB38F1594C3"
+					item: "everlit:kindling_blank_builder_t1"
 					type: "item"
 				}
 			]
-			title: "{everlit.quest.builder3_kindling.title}"
-			x: 2.0d
-			y: 8.0d
-		}
-		{
-			dependencies: ["781DB55A0F7D388F"]
-			description: [
-				"{everlit.quest.builder4_permit.text0}"
-				""
-				"{everlit.quest.builder4_permit.text2}"
-			]
-			icon: "everlit:permit_t4"
-			id: "36ABFE43D1078841"
-			optional: true
-			rewards: [
-				{
-					id: "7EBE4E54D6E14632"
-					item: "everlit:permit_t4"
-					type: "item"
-				}
-				{
-					id: "26D918773783898F"
-					item: "everlit:guild_coin_builder"
-					team_reward: true
-					type: "item"
-				}
-			]
-			shape: "hexagon"
-			size: 1.5d
-			tasks: [
-				{
-					advancement: "minecolonies:minecolonies/colony_population_10"
-					criterion: ""
-					id: "042BBCA3497F03DF"
-					title: "{everlit.quest.builder4_permit.task0}"
-					type: "advancement"
-				}
-				{
-					advancement: "minecolonies:production/build_warehouse"
-					criterion: ""
-					id: "7D1410B5D4EC9022"
-					title: "{everlit.quest.builder4_permit.task1}"
-					type: "advancement"
-				}
-				{
-					advancement: "minecolonies:minecolonies/build_builder_2"
-					criterion: ""
-					id: "7304BCE4F4521314"
-					title: "{everlit.quest.builder4_permit.task2}"
-					type: "advancement"
-				}
-			]
-			title: "{everlit.quest.builder4_permit.title}"
-			x: 0.0d
-			y: 12.0d
-		}
-		{
-			can_repeat: true
-			dependencies: ["36ABFE43D1078841"]
-			description: ["{everlit.quest.builder4_permit_reissue.text0}"]
-			icon: "everlit:permit_t4"
-			id: "40C316F92398F8EA"
-			optional: true
-			progression_mode: "linear"
-			rewards: [
-				{
-					id: "0EC3EB583B2258CA"
-					item: "everlit:permit_t4"
-					type: "item"
-				}
-			]
-			shape: "rsquare"
-			tasks: [
-				{
-					id: "441BD3201E9EC151"
-					type: "checkmark"
-				}
-			]
-			title: "{everlit.quest.builder4_permit_reissue.title}"
-			x: 0.0d
-			y: 13.5d
-		}
-		{
-			dependencies: ["36ABFE43D1078841"]
-			description: [
-				"{everlit.quest.builder4_panel.text0}"
-				""
-				"{everlit.quest.builder4_panel.text2}"
-				""
-				"{everlit.quest.builder4_panel.text4}"
-			]
-			id: "6E234E9AF0AA1005"
-			optional: true
-			rewards: [
-				{
-					id: "06BFF084A1FF6B23"
-					item: "everlit:guild_coin_builder"
-					team_reward: true
-					type: "item"
-				}
-			]
-			shape: "rsquare"
-			tasks: [
-				{
-					count: 2L
-					id: "35668EE8995CB4E8"
-					item: "everlit:builder_panel_t4"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.builder4_panel.title}"
-			x: 2.0d
-			y: 10.5d
-		}
-		{
-			dependencies: [
-				"36ABFE43D1078841"
-				"6E234E9AF0AA1005"
-			]
-			description: [
-				"{everlit.quest.builder4_kindling.text0}"
-				""
-				"{everlit.quest.builder4_kindling.text2}"
-			]
-			id: "40BBCED8258C50FC"
-			rewards: [
-				{
-					id: "3CDF20D9EE995CFF"
-					type: "xp_levels"
-					xp_levels: 10
-				}
-				{
-					count: 10
-					id: "0FFFDE2E075F2717"
-					item: "everlit:guild_coin_builder"
-					team_reward: true
-					type: "item"
-				}
-				{
-					id: "0B26741CA1E7867D"
-					item: "everlit:mastery_seal"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					count: 4L
-					id: "06E10338D3A993F1"
-					item: "everlit:kindling_builder_t4"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.builder4_kindling.title}"
-			x: 2.0d
-			y: 12.0d
-		}
-		{
-			dependencies: [
-				"6B08441E2D9AB83D"
-				"36ABFE43D1078841"
-			]
-			description: [
-				"{everlit.quest.builder5_permit.text0}"
-				""
-				"{everlit.quest.builder5_permit.text2}"
-			]
-			icon: "everlit:permit_t5"
-			id: "3A8A83497E134FC2"
-			rewards: [
-				{
-					id: "4B06C82FFCBDA177"
-					item: "everlit:permit_t5"
-					type: "item"
-				}
-				{
-					id: "09ED72D55ADA1CAD"
-					item: "everlit:guild_coin_builder"
-					team_reward: true
-					type: "item"
-				}
-			]
-			shape: "hexagon"
-			size: 1.5d
-			tasks: [
-				{
-					count: 16L
-					id: "5C8DAA5D44B639BF"
-					item: "minecraft:purpur_block"
-					type: "item"
-				}
-				{
-					count: 16L
-					id: "47C951A84588D94C"
-					item: "minecraft:end_stone_bricks"
-					type: "item"
-				}
-				{
-					count: 8L
-					id: "2AB3B1F9C8C79822"
-					item: "minecraft:end_rod"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.builder5_permit.title}"
-			x: 0.0d
-			y: 16.0d
-		}
-		{
-			can_repeat: true
-			dependencies: ["3A8A83497E134FC2"]
-			description: ["{everlit.quest.builder5_permit_reissue.text0}"]
-			icon: "everlit:permit_t5"
-			id: "55BAC8B1EB75540B"
-			optional: true
-			progression_mode: "linear"
-			rewards: [
-				{
-					id: "6F8C1ACDB723DCDE"
-					item: "everlit:permit_t5"
-					type: "item"
-				}
-			]
-			shape: "rsquare"
-			tasks: [
-				{
-					id: "2D1504951C00D9A0"
-					type: "checkmark"
-				}
-			]
-			title: "{everlit.quest.builder5_permit_reissue.title}"
-			x: 0.0d
-			y: 17.5d
-		}
-		{
-			dependencies: ["3A8A83497E134FC2"]
-			description: [
-				"{everlit.quest.builder5_panel.text0}"
-				""
-				"{everlit.quest.builder5_panel.text2}"
-				""
-				"{everlit.quest.builder5_panel.text4}"
-			]
-			id: "3635B7A82A1C366A"
-			optional: true
-			rewards: [
-				{
-					id: "75757EFD37919915"
-					item: "everlit:guild_coin_builder"
-					team_reward: true
-					type: "item"
-				}
-			]
-			shape: "rsquare"
-			tasks: [
-				{
-					count: 2L
-					id: "028F8F93712D1E1E"
-					item: "everlit:builder_panel_t5"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.builder5_panel.title}"
-			x: 2.0d
-			y: 14.5d
-		}
-		{
-			dependencies: [
-				"3A8A83497E134FC2"
-				"3635B7A82A1C366A"
-			]
-			description: ["{everlit.quest.builder5_kindling.text0}"]
-			id: "09382C0312D80100"
-			rewards: [
-				{
-					id: "675A8614277708C9"
-					type: "xp_levels"
-					xp_levels: 15
-				}
-				{
-					count: 10
-					id: "0F7BBD784DE27E4F"
-					item: "everlit:guild_coin_builder"
-					team_reward: true
-					type: "item"
-				}
-				{
-					id: "06F84BE22A6CB0F3"
-					item: "everlit:mastery_seal"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					count: 16L
-					id: "75F36E8A455BB7CA"
-					item: "everlit:kindling_builder_t5"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.builder5_kindling.title}"
-			x: 2.0d
-			y: 16.0d
-		}
-		{
-			dependencies: [
-				"56E8A87199AC149A"
-				"3A8A83497E134FC2"
-			]
-			description: [
-				"{everlit.quest.builder6_permit.text0}"
-				""
-				"{everlit.quest.builder6_permit.text2}"
-			]
-			icon: "everlit:permit_t6"
-			id: "209BF2309513C805"
-			rewards: [
-				{
-					id: "79E40688A6A2E150"
-					item: "everlit:permit_t6"
-					type: "item"
-				}
-				{
-					id: "15368B3F5F73CDE4"
-					item: "everlit:guild_coin_builder"
-					team_reward: true
-					type: "item"
-				}
-			]
-			shape: "hexagon"
-			size: 1.5d
-			tasks: [
-				{
-					count: 16L
-					id: "0BC17E58A25021EA"
-					item: "ad_astra:moon_stone_bricks"
-					type: "item"
-				}
-				{
-					count: 16L
-					id: "513ED053754D06E2"
-					item: "ad_astra:mars_stone_bricks"
-					type: "item"
-				}
-				{
-					count: 16L
-					id: "08A48F4D582A4674"
-					item: "ad_astra:venus_stone_bricks"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.builder6_permit.title}"
-			x: 0.0d
-			y: 20.0d
-		}
-		{
-			can_repeat: true
-			dependencies: ["209BF2309513C805"]
-			description: ["{everlit.quest.builder6_permit_reissue.text0}"]
-			icon: "everlit:permit_t6"
-			id: "31B968FB082FAD56"
-			optional: true
-			progression_mode: "linear"
-			rewards: [
-				{
-					id: "5C30BD02DAF064E2"
-					item: "everlit:permit_t6"
-					type: "item"
-				}
-			]
-			shape: "rsquare"
-			tasks: [
-				{
-					id: "3D6455E191ED164E"
-					type: "checkmark"
-				}
-			]
-			title: "{everlit.quest.builder6_permit_reissue.title}"
-			x: 0.0d
-			y: 21.5d
-		}
-		{
-			dependencies: ["209BF2309513C805"]
-			description: [
-				"{everlit.quest.builder6_panel.text0}"
-				""
-				"{everlit.quest.builder6_panel.text2}"
-			]
-			id: "7B23EE6E3E4AF862"
-			optional: true
-			rewards: [
-				{
-					id: "33EDE9D401E7A226"
-					item: "everlit:guild_coin_builder"
-					team_reward: true
-					type: "item"
-				}
-			]
-			shape: "rsquare"
-			tasks: [
-				{
-					count: 2L
-					id: "5EE6EB4BF8CC50EC"
-					item: "everlit:builder_panel_t6"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.builder6_panel.title}"
-			x: 2.0d
-			y: 18.5d
-		}
-		{
-			dependencies: [
-				"209BF2309513C805"
-				"7B23EE6E3E4AF862"
-			]
-			description: ["{everlit.quest.builder6_kindling.text0}"]
-			id: "1C8BCFA6540E7459"
-			rewards: [
-				{
-					id: "6716CF475D555554"
-					type: "xp_levels"
-					xp_levels: 15
-				}
-				{
-					count: 10
-					id: "792745C86A155D68"
-					item: "everlit:guild_coin_builder"
-					team_reward: true
-					type: "item"
-				}
-				{
-					id: "4AF8D1B22EF96156"
-					item: "everlit:mastery_seal"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					count: 16L
-					id: "75D8FFE575A31E6E"
-					item: "everlit:kindling_builder_t6"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.builder6_kindling.title}"
-			x: 2.0d
-			y: 20.0d
-		}
-		{
-			dependencies: [
-				"0DDD2178F20523B1"
-				"209BF2309513C805"
-			]
-			description: [
-				"{everlit.quest.builder7_permit.text0}"
-				""
-				"{everlit.quest.builder7_permit.text2}"
-			]
-			icon: "everlit:permit_t7"
-			id: "64431A131C1C2208"
-			rewards: [
-				{
-					id: "1CA8FDB1854B899D"
-					item: "everlit:permit_t7"
-					type: "item"
-				}
-				{
-					id: "5FD16E114EE05CEB"
-					item: "everlit:guild_coin_builder"
-					team_reward: true
-					type: "item"
-				}
-			]
-			shape: "hexagon"
-			size: 1.5d
-			tasks: [
-				{
-					count: 16L
-					id: "3BC2116EAD03B90C"
-					item: "ad_astra:glacio_stone_bricks"
-					type: "item"
-				}
-				{
-					count: 16L
-					id: "5ECF710BE889607E"
-					item: "ad_astra:mercury_stone_bricks"
-					type: "item"
-				}
-				{
-					count: 16L
-					id: "2966C01DEA278BCE"
-					item: "ad_astra:permafrost_bricks"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.builder7_permit.title}"
-			x: 0.0d
-			y: 24.0d
-		}
-		{
-			can_repeat: true
-			dependencies: ["64431A131C1C2208"]
-			description: ["{everlit.quest.builder7_permit_reissue.text0}"]
-			icon: "everlit:permit_t7"
-			id: "3C9DD429CC2A961D"
-			optional: true
-			progression_mode: "linear"
-			rewards: [
-				{
-					id: "1C74A25BA653F934"
-					item: "everlit:permit_t7"
-					type: "item"
-				}
-			]
-			shape: "rsquare"
-			tasks: [
-				{
-					id: "44DB295D3A29153E"
-					type: "checkmark"
-				}
-			]
-			title: "{everlit.quest.builder7_permit_reissue.title}"
-			x: 0.0d
-			y: 25.5d
-		}
-		{
-			dependencies: [
-				"64431A131C1C2208"
-				"1C8BCFA6540E7459"
-			]
-			description: [
-				"{everlit.quest.builder7_kindling.text0}"
-				""
-				"{everlit.quest.builder7_kindling.text2}"
-			]
-			id: "13977528BB150C19"
-			rewards: [
-				{
-					id: "715EC462E7A72482"
-					type: "xp_levels"
-					xp_levels: 20
-				}
-				{
-					count: 10
-					id: "3E8368C130731284"
-					item: "everlit:guild_coin_builder"
-					team_reward: true
-					type: "item"
-				}
-				{
-					id: "24F5CD51587F5095"
-					item: "everlit:mastery_seal"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					count: 16L
-					id: "16CEC183FF77E1DB"
-					item: "everlit:kindling_builder_t7"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.builder7_kindling.title}"
-			x: 2.0d
-			y: 24.0d
+			title: "{everlit.quest.builder_blanks.title}"
+			x: 10.0d
+			y: -3.0d
 		}
 	]
 	subtitle: ["{everlit.chapter.builder.sub0}"]

@@ -1,0 +1,295 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_builder_t4"
+	group: "4541C4503DB78235"
+	icon: "everlit:kindling_builder_t4"
+	id: "6B8EC0CB5605FA72"
+	order_index: 38
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: [
+				"{everlit.quest.builder4_permit.text0}"
+				""
+				"{everlit.quest.builder4_permit.text2}"
+			]
+			icon: "everlit:permit_t4"
+			id: "36ABFE43D1078841"
+			optional: true
+			rewards: [
+				{
+					id: "7EBE4E54D6E14632"
+					item: "everlit:permit_t4"
+					type: "item"
+				}
+				{
+					id: "26D918773783898F"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					advancement: "minecolonies:minecolonies/colony_population_10"
+					criterion: ""
+					id: "042BBCA3497F03DF"
+					title: "{everlit.quest.builder4_permit.task0}"
+					type: "advancement"
+				}
+				{
+					advancement: "minecolonies:production/build_warehouse"
+					criterion: ""
+					id: "7D1410B5D4EC9022"
+					title: "{everlit.quest.builder4_permit.task1}"
+					type: "advancement"
+				}
+				{
+					advancement: "minecolonies:minecolonies/build_builder_2"
+					criterion: ""
+					id: "7304BCE4F4521314"
+					title: "{everlit.quest.builder4_permit.task2}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.builder4_permit.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["36ABFE43D1078841"]
+			description: ["{everlit.quest.builder4_permit_reissue.text0}"]
+			icon: "everlit:permit_t4"
+			id: "40C316F92398F8EA"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "0EC3EB583B2258CA"
+					item: "everlit:permit_t4"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "441BD3201E9EC151"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.builder4_permit_reissue.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["36ABFE43D1078841"]
+			description: [
+				"{everlit.quest.builder4_panel.text0}"
+				""
+				"{everlit.quest.builder4_panel.text2}"
+				""
+				"{everlit.quest.builder4_panel.text4}"
+			]
+			id: "6E234E9AF0AA1005"
+			optional: true
+			rewards: [
+				{
+					id: "06BFF084A1FF6B23"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "35668EE8995CB4E8"
+					item: "everlit:builder_panel_t4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder4_panel.title}"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"36ABFE43D1078841"
+				"6E234E9AF0AA1005"
+			]
+			description: [
+				"{everlit.quest.builder4_kindling.text0}"
+				""
+				"{everlit.quest.builder4_kindling.text2}"
+			]
+			id: "40BBCED8258C50FC"
+			rewards: [
+				{
+					id: "3CDF20D9EE995CFF"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					count: 10
+					id: "0FFFDE2E075F2717"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "0B26741CA1E7867D"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "06E10338D3A993F1"
+					item: "everlit:kindling_builder_t4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder4_kindling.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.builder4_warehouse.text0}"]
+			id: "2191DCB84E833776"
+			optional: true
+			rewards: [
+				{
+					id: "5FFF1C05C36EE70C"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "795B157ED2AE5291"
+					item: "minecolonies:blockhutwarehouse"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder4_warehouse.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["2191DCB84E833776"]
+			description: ["{everlit.quest.builder4_stone.text0}"]
+			id: "080C688DE549D124"
+			optional: true
+			rewards: [
+				{
+					id: "509D7BB2509F41AA"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "2B6F90D2EB25FD1E"
+					item: "undergarden:depthrock_bricks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder4_stone.title}"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["080C688DE549D124"]
+			description: ["{everlit.quest.builder4_planks.text0}"]
+			id: "7D8C60D2251DDC92"
+			optional: true
+			rewards: [
+				{
+					id: "54E9C6871F16771C"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "426D6149E8C2E903"
+					item: "undergarden:smogstem_planks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder4_planks.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7D8C60D2251DDC92"]
+			description: ["{everlit.quest.builder4_gold.text0}"]
+			id: "5CEFB77257E4E7B4"
+			optional: true
+			rewards: [
+				{
+					id: "168F80FDA2037217"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "297A409F58CB8F3F"
+					item: "lightmanscurrency:coin_gold"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder4_gold.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["5CEFB77257E4E7B4"]
+			description: ["{everlit.quest.builder4_wine.text0}"]
+			id: "3120AA508DDBB8B4"
+			optional: true
+			rewards: [
+				{
+					id: "06BAC82EFEB46F69"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "66274FB8C5C36209"
+					item: "vinery:red_wine"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.builder4_wine.title}"
+			x: 8.0d
+			y: -3.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.builder_t4.sub0}"]
+	title: "{everlit.chapter.builder_t4.title}"
+}
