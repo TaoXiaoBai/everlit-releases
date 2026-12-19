@@ -1260,9 +1260,54 @@ class PhaseOne(unittest.TestCase):
         self.assertNotIn("min_deps", summary)
         self.assertEqual("linear", everlit_quests._quest(summary)["progression_mode"])
         marks = [q["have"] for q in quests["challenge_marks"]["tasks"]]
+        self.assertEqual(len(marks), 20)
+        extra = quests["expedition5_extra_marks"]
+        self.assertTrue(extra["optional"])
+        self.assertFalse(extra.get("rewards"))
+        self.assertEqual(len(extra["tasks"]), 8)
+        marks += [q["have"] for q in extra["tasks"]]
         self.assertCountEqual([x["id"] for x in everlit_gen.read_csv(
             ci_inputs.ROOT / "design/sheets/items.csv") if x["id"].startswith("mark_")],
             [m.removeprefix("everlit:") for m in marks])
+
+    def test_expedition_targets(self):
+        root = ci_inputs.ROOT
+        loot = everlit_gen.read_csv(root / "design/sheets/loot.csv")
+        quests = {q["key"]: q for _, q in everlit_quests.all_quests(everlit_quests.load(root))}
+        targets = {r["entity"]: r["item"] for r in loot}
+        self.assertEqual(28, len(targets))
+        self.assertEqual(28, len(set(targets.values())))
+        new = {"iceandfire:" + name for name in ("fire_dragon", "ice_dragon", "lightning_dragon",
+                                                "cyclops", "gorgon", "hydra")}
+        new.update(("alexscaves:luxtructosaurus", "aquamirae:captain_cornelia"))
+        self.assertEqual(new, {r["entity"] for r in loot[20:] if r["count"] == "2"})
+        self.assertCountEqual([dict(have=targets[e], count=1) for e in new],
+                              quests["expedition5_extra_marks"]["tasks"])
+        for kind, field in (("structures", "structure"), ("entity_types", "entity")):
+            actual = json.loads((root / f"registry-snapshot/{kind}.json").read_text())["ids"]
+            self.assertTrue({r[field] for r in loot[20:] if r[field]} <= set(actual))
+        for row in loot:
+            js = everlit_gen.build_loot([row])
+            self.assertEqual("entity.isTame()" in js, row["entity"].endswith("_dragon"))
+            self.assertIn("everlit_drop_done", js)
+        p = root / "pack"
+        rules = p / "kubejs/data/everlit/lithostitched/worldgen_modifier/structure_lists.json"
+        self.assertCountEqual([name for name in json.loads(rules.read_text())["processor_lists"]
+                               if name.startswith("aquamirae:")],
+                              ["aquamirae:pillager_outpost", "aquamirae:pillager_ship"])
+        tags = p / "kubejs/data/l2hostility/tags/entity_types"
+        blocked = json.loads((tags / "blacklist.json").read_text())
+        allowed = json.loads((tags / "whitelist.json").read_text())
+        self.assertTrue(allowed["replace"])
+        self.assertFalse(blocked["replace"])
+        self.assertTrue(set(targets) <= set(blocked["values"]))
+        self.assertTrue(set(targets).isdisjoint(x if isinstance(x, str) else x["id"] for x in allowed["values"]))
+        config = tomllib.loads((p / "config/l2_configs/l2hostility-common.toml").read_text())
+        for key in ("enableAdaptiveLeveling", "allowSectionDifficulty", "allowExtraEnchantments",
+                    "healthFactor", "damageFactor", "expDropFactor", "dimensionFactor", "distanceFactor"):
+            self.assertFalse(config["scaling"][key], key)
+        level = p / "kubejs/data/l2hostility/l2hostility_config/difficulty/overworld.json"
+        self.assertEqual(0, json.loads(level.read_text())["levelMap"]["minecraft:overworld"]["apply_chance"])
 
     def test_fifth_chapter_entries(self):
         sheet = everlit_quests.load(ci_inputs.ROOT)

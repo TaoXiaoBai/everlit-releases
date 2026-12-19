@@ -199,3 +199,86 @@ EntityEvents.death("cataclysm:scylla", function (event) {
   entity.persistentData.putBoolean('everlit_drop_done', true)
   entity.block.popItem(Item.of("everlit:mark_scylla", 2))
 })
+
+// 远征扩展 · 蛇发女妖。同一实体只发一次
+EntityEvents.death("iceandfire:gorgon", function (event) {
+  var entity = event.entity
+  if (entity.persistentData.getBoolean('everlit_drop_done')) {
+    return
+  }
+  entity.persistentData.putBoolean('everlit_drop_done', true)
+  entity.block.popItem(Item.of("everlit:mark_gorgon", 2))
+})
+
+// 远征扩展 · 独眼巨人。同一实体只发一次
+EntityEvents.death("iceandfire:cyclops", function (event) {
+  var entity = event.entity
+  if (entity.persistentData.getBoolean('everlit_drop_done')) {
+    return
+  }
+  entity.persistentData.putBoolean('everlit_drop_done', true)
+  entity.block.popItem(Item.of("everlit:mark_cyclops", 2))
+})
+
+// 远征扩展 · 九头蛇。同一实体只发一次
+EntityEvents.death("iceandfire:hydra", function (event) {
+  var entity = event.entity
+  if (entity.persistentData.getBoolean('everlit_drop_done')) {
+    return
+  }
+  entity.persistentData.putBoolean('everlit_drop_done', true)
+  entity.block.popItem(Item.of("everlit:mark_hydra", 2))
+})
+
+// 远征扩展 · 火龙。同一实体只发一次
+EntityEvents.death("iceandfire:fire_dragon", function (event) {
+  var entity = event.entity
+  if (entity.isTame()) return
+  if (entity.persistentData.getBoolean('everlit_drop_done')) {
+    return
+  }
+  entity.persistentData.putBoolean('everlit_drop_done', true)
+  entity.block.popItem(Item.of("everlit:mark_fire_dragon", 2))
+})
+
+// 远征扩展 · 冰龙。同一实体只发一次
+EntityEvents.death("iceandfire:ice_dragon", function (event) {
+  var entity = event.entity
+  if (entity.isTame()) return
+  if (entity.persistentData.getBoolean('everlit_drop_done')) {
+    return
+  }
+  entity.persistentData.putBoolean('everlit_drop_done', true)
+  entity.block.popItem(Item.of("everlit:mark_ice_dragon", 2))
+})
+
+// 远征扩展 · 电龙。同一实体只发一次
+EntityEvents.death("iceandfire:lightning_dragon", function (event) {
+  var entity = event.entity
+  if (entity.isTame()) return
+  if (entity.persistentData.getBoolean('everlit_drop_done')) {
+    return
+  }
+  entity.persistentData.putBoolean('everlit_drop_done', true)
+  entity.block.popItem(Item.of("everlit:mark_lightning_dragon", 2))
+})
+
+// 远征扩展 · 暝煌龙。同一实体只发一次
+EntityEvents.death("alexscaves:luxtructosaurus", function (event) {
+  var entity = event.entity
+  if (entity.persistentData.getBoolean('everlit_drop_done')) {
+    return
+  }
+  entity.persistentData.putBoolean('everlit_drop_done', true)
+  entity.block.popItem(Item.of("everlit:mark_luxtructosaurus", 2))
+})
+
+// 远征扩展 · 船长科妮莉亚亡灵。同一实体只发一次
+EntityEvents.death("aquamirae:captain_cornelia", function (event) {
+  var entity = event.entity
+  if (entity.persistentData.getBoolean('everlit_drop_done')) {
+    return
+  }
+  entity.persistentData.putBoolean('everlit_drop_done', true)
+  entity.block.popItem(Item.of("everlit:mark_captain_cornelia", 2))
+})

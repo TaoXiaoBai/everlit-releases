@@ -198,6 +198,8 @@ def build_loot(rows):
         lines.append(f"// {row['note']}")
         lines.append(f"EntityEvents.death({js(row['entity'])}, function (event) {{")
         lines.append("  var entity = event.entity")
+        if row["entity"] in ("iceandfire:fire_dragon", "iceandfire:ice_dragon", "iceandfire:lightning_dragon"):
+            lines.append("  if (entity.isTame()) return")
         lines.append("  if (entity.persistentData.getBoolean('everlit_drop_done')) {")
         lines.append("    return")
         lines.append("  }")

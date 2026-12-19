@@ -148,6 +148,14 @@ StartupEvents.registry('item', function (event) {
   event.create('everlit:leaf_16')
   event.create('everlit:leaf_17')
   event.create('everlit:leaf_18')
+  event.create('everlit:mark_gorgon')
+  event.create('everlit:mark_cyclops')
+  event.create('everlit:mark_hydra')
+  event.create('everlit:mark_fire_dragon')
+  event.create('everlit:mark_ice_dragon')
+  event.create('everlit:mark_lightning_dragon')
+  event.create('everlit:mark_luxtructosaurus')
+  event.create('everlit:mark_captain_cornelia')
 })
 
 StartupEvents.registry('block', function (event) {

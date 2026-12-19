@@ -1,0 +1,18 @@
+# Elite traits are for expeditions. Do not scale normal health, damage or rewards.
+enableEntitySpecificDatapack = false
+enableStructureSpecificDatapack = false
+enableEquipmentDatapack = false
+
+[scaling]
+healthFactor = 0.0
+damageFactor = 0.0
+expDropFactor = 0.0
+drownedTridentChancePerLevel = 0.0
+dimensionFactor = 0
+distanceFactor = 0.0
+allowSectionDifficulty = false
+allowExtraEnchantments = false
+enableAdaptiveLeveling = false
+defaultLevelBase = 0
+defaultLevelVar = 0.0
+defaultLevelScale = 0.0

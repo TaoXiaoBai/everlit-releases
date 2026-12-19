@@ -1158,6 +1158,26 @@ function everlitSelftestCountEntities(level, entityId) {
   return total
 }
 
+// Ice and Fire 2.1.13 的龙在 kill() 里直接移除实体，不触发 LivingDeathEvent。
+// 对一野一驯两只龙都造成致命伤害。下方照常核对地上恰有两枚印记。
+function everlitSelftestDragon(level, id, x, z, tame) {
+  var dragon = level.createEntity(id)
+  dragon.setPos(x + 0.5, 240, z + 0.5)
+  dragon.setTame(tame)
+  try {
+    var added = level.addFreshEntity(dragon)
+    var alive = dragon.getHealth() > 0 && dragon.isTame() == tame
+    // 生物的 hurt 方法在这个 Rhino 版本中没有以该名暴露。仅伤害本次新建的实体。
+    var hurt = level.getServer().runCommandSilent('damage ' + String(dragon.uuid) + ' 1000000 minecraft:generic_kill') == 1
+    var marked = dragon.persistentData.getBoolean('everlit_drop_done')
+    everlitSelftestRecord((tame ? '驯养龙不发印记 ' : '野生龙死亡发印记 ') + id,
+      added && alive && hurt && dragon.getHealth() <= 0 && marked == !tame,
+      '加入=' + added + ' 目标正确=' + alive + ' 受伤=' + hurt + ' 剩余生命=' + dragon.getHealth() + ' 已发=' + marked)
+  } finally {
+    dragon.discard()
+  }
+}
+
 function everlitSelftestLootStart(server) {
   var level = server.getLevel('minecraft:overworld')
   var spawn = level.getSharedSpawnPos()
@@ -1167,6 +1187,12 @@ function everlitSelftestLootStart(server) {
     var entityId = bosses[i].entity
     var before = everlitSelftestCountEntities(level, entityId)
     everlitSelftestRecord('记录：召唤前已加载的 ' + entityId + ' 数量', true, before)
+    if (entityId == 'iceandfire:fire_dragon' || entityId == 'iceandfire:ice_dragon' || entityId == 'iceandfire:lightning_dragon') {
+      var x = spawn.getX() + 4 + i * 4
+      everlitSelftestGroup('野生龙 ' + entityId, function () { everlitSelftestDragon(level, entityId, x, spawn.getZ(), false) })
+      everlitSelftestGroup('驯养龙 ' + entityId, function () { everlitSelftestDragon(level, entityId, x, spawn.getZ() + 4, true) })
+      continue
+    }
     server.runCommandSilent('summon ' + entityId + ' ' + (spawn.getX() + 4 + i * 4) + ' 240 ' + spawn.getZ() + ' {Tags:["everlit_selftest"]}')
     server.runCommandSilent('kill @e[tag=everlit_selftest]')
   }

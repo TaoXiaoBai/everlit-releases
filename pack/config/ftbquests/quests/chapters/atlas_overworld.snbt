@@ -796,6 +796,65 @@
 			x: -5.5d
 			y: 0.0d
 		}
+		{
+			dependencies: ["66C51986165C4463"]
+			description: [
+				"{everlit.quest.expedition5_extra_marks.text0}"
+				""
+				"{everlit.quest.expedition5_extra_marks.text2}"
+				""
+				"{everlit.quest.expedition5_extra_marks.text4}"
+			]
+			icon: "everlit:mark_ice_dragon"
+			id: "1866E696B233AC75"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "21F51D090B22C196"
+					item: "everlit:mark_gorgon"
+					type: "item"
+				}
+				{
+					id: "6EC9884E7B72477D"
+					item: "everlit:mark_cyclops"
+					type: "item"
+				}
+				{
+					id: "03A7C8967D322FFF"
+					item: "everlit:mark_hydra"
+					type: "item"
+				}
+				{
+					id: "46BFFB64DB352A89"
+					item: "everlit:mark_fire_dragon"
+					type: "item"
+				}
+				{
+					id: "7354850E393DB2FB"
+					item: "everlit:mark_ice_dragon"
+					type: "item"
+				}
+				{
+					id: "555672CD3E5B0441"
+					item: "everlit:mark_lightning_dragon"
+					type: "item"
+				}
+				{
+					id: "669A51B65178B3AB"
+					item: "everlit:mark_luxtructosaurus"
+					type: "item"
+				}
+				{
+					id: "41D704A6184E0719"
+					item: "everlit:mark_captain_cornelia"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_extra_marks.title}"
+			x: -4.0d
+			y: 18.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.atlas1.sub0}"]
 	title: "{everlit.chapter.atlas1.title}"
