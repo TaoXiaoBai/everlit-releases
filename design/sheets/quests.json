@@ -46794,6 +46794,352 @@
      ]
     }
    ]
+  },
+  {
+   "key": "nexus_grid",
+   "file": "works_nexus_grid",
+   "title": "枢机 · 供电与控制",
+   "icon": "computercraft:computer_normal",
+   "group": "works",
+   "subtitle": [
+    "支线 · 先备好上一章的工艺核心，每次合成用一个。只登记，不上交。"
+   ],
+   "quests": [
+    {
+     "key": "gridkit_terminal",
+     "title": "二阶 · 站场电脑",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch1_light"
+     ],
+     "text": [
+      "先用一阶工艺核心做普通电脑。用它读取红石信号，给站场显示库存告警。"
+     ],
+     "tasks": [
+      {
+       "have": "computercraft:computer_normal",
+       "count": 1
+      }
+     ],
+     "icon": "computercraft:computer_normal",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "gridkit_upgrade",
+     "title": "二阶 · 沿用电脑",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch1_light"
+     ],
+     "text": [
+      "先登记普通电脑，再用金锭升级。高级电脑只从普通电脑升级，沿用原来的核心和程序。"
+     ],
+     "tasks": [
+      {
+       "have": "computercraft:computer_advanced",
+       "count": 1
+      }
+     ],
+     "icon": "computercraft:computer_advanced",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "gridkit_rods",
+     "title": "三阶 · 纵横绝缘",
+     "pos": [
+      4,
+      -2
+     ],
+     "deps": [
+      "ch2_light"
+     ],
+     "text": [
+      "机壳两侧放竖杆，上下放横杆。两种各备两根，先各登记一根。"
+     ],
+     "tasks": [
+      {
+       "have": "powah:dielectric_rod",
+       "count": 1
+      },
+      {
+       "have": "powah:dielectric_rod_horizontal",
+       "count": 1
+      }
+     ],
+     "icon": "powah:dielectric_rod",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "gridkit_dielectric",
+     "title": "三阶 · 独立供电",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "ch2_light",
+      "gridkit_rods"
+     ],
+     "text": [
+      "中间放二阶工艺核心，四角放铁锭。机壳留给现场供电设备。"
+     ],
+     "tasks": [
+      {
+       "have": "powah:dielectric_casing",
+       "count": 1
+      }
+     ],
+     "icon": "powah:dielectric_casing",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "gridkit_ducts",
+     "title": "三阶 · 分开走线",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "ch2_light"
+     ],
+     "text": [
+      "能量线和流体线各做一批。每批四根，每批消耗一个二阶工艺核心。"
+     ],
+     "tasks": [
+      {
+       "have": "thermal:energy_duct",
+       "count": 1
+      },
+      {
+       "have": "thermal:fluid_duct",
+       "count": 1
+      }
+     ],
+     "icon": "thermal:energy_duct",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "gridkit_glass",
+     "title": "三阶 · 观察流体",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "ch2_light"
+     ],
+     "text": [
+      "要观察流向时用硬化玻璃和青铜做带窗管道。同样每四根用一个二阶工艺核心。"
+     ],
+     "tasks": [
+      {
+       "have": "thermal:fluid_duct_windowed",
+       "count": 1
+      }
+     ],
+     "icon": "thermal:fluid_duct_windowed",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "gridkit_basic_case",
+     "title": "四阶 · 基础外壳",
+     "pos": [
+      8,
+      -2
+     ],
+     "deps": [
+      "ch3_light"
+     ],
+     "text": [
+      "先登记基础反应堆外壳。控制器要同档的外壳三块，堆体另外备料。"
+     ],
+     "tasks": [
+      {
+       "have": "bigreactors:basic_reactorcasing",
+       "count": 1
+      }
+     ],
+     "icon": "bigreactors:basic_reactorcasing",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "gridkit_basic",
+     "title": "四阶 · 基础控制器",
+     "pos": [
+      10,
+      -2
+     ],
+     "deps": [
+      "ch3_light",
+      "gridkit_basic_case"
+     ],
+     "text": [
+      "每座堆只要一个同档控制器。左上角放三阶工艺核心，先用 EMI 核对燃料锭标签。"
+     ],
+     "tasks": [
+      {
+       "have": "bigreactors:basic_reactorcontroller",
+       "count": 1
+      }
+     ],
+     "icon": "bigreactors:basic_reactorcontroller",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "gridkit_reinforced_case",
+     "title": "四阶 · 强化外壳",
+     "pos": [
+      8,
+      0
+     ],
+     "deps": [
+      "ch3_light"
+     ],
+     "text": [
+      "先登记强化反应堆外壳。控制器要同档的外壳三块，堆体另外备料。"
+     ],
+     "tasks": [
+      {
+       "have": "bigreactors:reinforced_reactorcasing",
+       "count": 1
+      }
+     ],
+     "icon": "bigreactors:reinforced_reactorcasing",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "gridkit_reinforced",
+     "title": "四阶 · 强化控制器",
+     "pos": [
+      10,
+      0
+     ],
+     "deps": [
+      "ch3_light",
+      "gridkit_reinforced_case"
+     ],
+     "text": [
+      "每座堆只要一个同档控制器。左上角放三阶工艺核心，先用 EMI 核对燃料锭标签。"
+     ],
+     "tasks": [
+      {
+       "have": "bigreactors:reinforced_reactorcontroller",
+       "count": 1
+      }
+     ],
+     "icon": "bigreactors:reinforced_reactorcontroller",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "gridkit_housing",
+     "title": "四阶 · 化学品入网",
+     "pos": [
+      8,
+      2
+     ],
+     "deps": [
+      "ch3_light"
+     ],
+     "text": [
+      "把三阶工艺核心放在外壳中间。先登记空外壳，再装存储组件，接入 ME 化工仓。"
+     ],
+     "tasks": [
+      {
+       "have": "appmek:chemical_cell_housing",
+       "count": 1
+      }
+     ],
+     "icon": "appmek:chemical_cell_housing",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "gridkit_reaction",
+     "title": "五阶 · 量子加工",
+     "pos": [
+      12,
+      0
+     ],
+     "deps": [
+      "ch4_light"
+     ],
+     "text": [
+      "反应室用四阶工艺核心。准备物质聚合器、振动室和桶，让量子部件产线接进自动合成。"
+     ],
+     "tasks": [
+      {
+       "have": "advanced_ae:reaction_chamber",
+       "count": 1
+      }
+     ],
+     "icon": "advanced_ae:reaction_chamber",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "gridkit_draconium",
+     "title": "六阶 · 备好龙芯",
+     "pos": [
+      16,
+      -2
+     ],
+     "deps": [
+      "ch5_light"
+     ],
+     "text": [
+      "龙芯和五阶工艺核心是两件物品。先登记龙芯，留在合成格中央。"
+     ],
+     "tasks": [
+      {
+       "have": "draconicevolution:draconium_core",
+       "count": 1
+      }
+     ],
+     "icon": "draconicevolution:draconium_core",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "gridkit_fusion",
+     "title": "六阶 · 聚合装置",
+     "pos": [
+      16,
+      0
+     ],
+     "deps": [
+      "ch5_light",
+      "gridkit_draconium"
+     ],
+     "text": [
+      "左上角放五阶工艺核心。聚合装置还要注入器和供电，先核对单次耗能再开机。"
+     ],
+     "tasks": [
+      {
+       "have": "draconicevolution:crafting_core",
+       "count": 1
+      }
+     ],
+     "icon": "draconicevolution:crafting_core",
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
   }
  ],
  "facts": [
@@ -50299,7 +50645,23 @@
   "createoreexcavation:drilling_machine",
   "createoreexcavation:vein_finder",
   "railways:semaphore",
-  "railways:track_coupler"
+  "railways:track_coupler",
+  "advanced_ae:reaction_chamber",
+  "appmek:chemical_cell_housing",
+  "bigreactors:basic_reactorcasing",
+  "bigreactors:basic_reactorcontroller",
+  "bigreactors:reinforced_reactorcasing",
+  "bigreactors:reinforced_reactorcontroller",
+  "computercraft:computer_advanced",
+  "computercraft:computer_normal",
+  "draconicevolution:crafting_core",
+  "draconicevolution:draconium_core",
+  "powah:dielectric_casing",
+  "powah:dielectric_rod",
+  "powah:dielectric_rod_horizontal",
+  "thermal:energy_duct",
+  "thermal:fluid_duct",
+  "thermal:fluid_duct_windowed"
  ],
  "drops": [
   {

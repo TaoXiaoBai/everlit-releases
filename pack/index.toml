@@ -311,6 +311,10 @@ file = "config/ftbquests/quests/chapters/wharfpower.snbt"
 hash = "761afe420edb714378b8197e0d1c0f8eea67d382e039069389fa0b3c85314ca0"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/works_nexus_grid.snbt"
+hash = "56f9da2046e9970aea55ee93a159a1f4ae801123fbf2bfca201d98316b4aaed4"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/worksite.snbt"
 hash = "2ab93ffbc2394906c943aaa3a4ebb2fd9151740ea9601e4c68007a22ea4ff40e"
 
@@ -368,11 +372,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "04bb082792b3c489af9c665c086de052c034e6e53c5b9ba195fee37d56bec226"
+hash = "b7fbd4a2a7ca39190e594e60b36814c99b1f5ba8b9c68799f0eb8310b21d3593"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "11919e88b9355055f589d4253e3c28db436cfbd8779c125f21b9828c5dbaef6d"
+hash = "cf4ac7f618ef9a2ba40fff52a284fbec8bd56153b37d8c9651946183327dc704"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -1588,7 +1592,7 @@ hash = "efe0ff5ffcf477f795402a745a6ad9c47e555c187bc4651dd135e3f0de73b023"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_recipes.js"
-hash = "9bd1ee2a67e42144b79c01babeb33df32b47e009801f6bc1f7dedbe650ba984f"
+hash = "61feb24a689de06b7ac900bfb207df23e5c99be16a1e2eaff61394aa6b38755d"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_station.js"
@@ -1665,6 +1669,11 @@ hash = "d94f5fd662671e6f6f4bda5d89234aded7461a8a90d9f9fe3d5b8a7f17c25b54"
 metafile = true
 
 [[files]]
+file = "mods/advancedae.pw.toml"
+hash = "389be7e5e5f4367b92da7fd39aecd0f32ad1c36cf3309a284287e2e55d256dc1"
+metafile = true
+
+[[files]]
 file = "mods/ae2.pw.toml"
 hash = "327ae6465d0d39a9286dbc4cd267ccdf9c761290dca4f19d16b1e48b32dfa175"
 metafile = true
@@ -1697,6 +1706,11 @@ metafile = true
 [[files]]
 file = "mods/applied-energistics-2-wireless-terminals.pw.toml"
 hash = "f3ddc5ed65361138c4c66fd4abd05b6050b24362dc7bb83a5ca54eafb74dd181"
+metafile = true
+
+[[files]]
+file = "mods/applied-mekanistics.pw.toml"
+hash = "2434c70565f9e021d168bc6952759d1de79b4eb14856c5ca9ebe5d761fcb4efd"
 metafile = true
 
 [[files]]
@@ -1755,8 +1769,18 @@ hash = "440a806e54d48cd4c5ef447ff8f1a6cd9a99d53d02ab90d50204be9b31c2f30d"
 metafile = true
 
 [[files]]
+file = "mods/brandons-core.pw.toml"
+hash = "dcfcb5a0d4132f1baa0f66e824531d1bbcb77c1b7ca2b5d3497514e233564dd8"
+metafile = true
+
+[[files]]
 file = "mods/carry-on.pw.toml"
 hash = "a613f5d2df911fea606968bbdb56eebfd05ac02ada846cf0d2e56e72345d9338"
+metafile = true
+
+[[files]]
+file = "mods/cc-tweaked.pw.toml"
+hash = "33fbfba45630792a9223d4e20c9300bc9fef142c68781fc648c32b62313f3e16"
 metafile = true
 
 [[files]]
@@ -1772,6 +1796,11 @@ metafile = true
 [[files]]
 file = "mods/cloth-config.pw.toml"
 hash = "e3dd03e7fec88831974857e2cdded54dd5c5bdcaa3f6d6248c2800e82db4dd41"
+metafile = true
+
+[[files]]
+file = "mods/codechicken-lib-1-8.pw.toml"
+hash = "a81fc8be889dfe5fc3c04cc158868f5afc33b30e538699089d084fecda9d1b04"
 metafile = true
 
 [[files]]
@@ -1895,6 +1924,11 @@ hash = "09d1ec8d202d90e6146086e107aefcd892f17fc3a4d98311c8b5e54845da4ef7"
 metafile = true
 
 [[files]]
+file = "mods/draconic-evolution.pw.toml"
+hash = "2ded5af656d072e9d4f33fa02687639b7fe3d3bcd289cd0d161299d7c6d117df"
+metafile = true
+
+[[files]]
 file = "mods/dungeons-and-taverns.pw.toml"
 hash = "a6af059766ea70358690d048898d19e493108e2e06a97542fac696fd5e03589a"
 metafile = true
@@ -1932,6 +1966,11 @@ metafile = true
 [[files]]
 file = "mods/explorers-compass.pw.toml"
 hash = "8d11358dfd1f3591ee0ce8728d6a3234e1edef5db39c52fe68264ecf7684968d"
+metafile = true
+
+[[files]]
+file = "mods/extreme-reactors.pw.toml"
+hash = "b7825fe05dea64f240e41f0d0cbb48c043605ac0ecabcf1847eb4732fd1b9df0"
 metafile = true
 
 [[files]]
@@ -2250,6 +2289,11 @@ hash = "ea8571ba9dc8e74bad5e4257d50e9bb80d02be8f3d5de7fe3dede969e26fa15c"
 metafile = true
 
 [[files]]
+file = "mods/powah-rearchitected.pw.toml"
+hash = "562fd159f33564daf4f81a313e3df5272678bf0824192513cac6e67656abf681"
+metafile = true
+
+[[files]]
 file = "mods/productivebees.pw.toml"
 hash = "ebf8fb25a5a9cb17121a987d40b8ba2a5e5bcf55195dfebedaafe15162bb162f"
 metafile = true
@@ -2375,6 +2419,11 @@ hash = "a2b0b8b765b7d8ef735276c0c09488353da50671f3a62684b1046a052f3a8a15"
 metafile = true
 
 [[files]]
+file = "mods/thermal-dynamics.pw.toml"
+hash = "280fc16d8cbed28aff6aef45470a22b55cd64394f87eb6f59ce640e70fa27399"
+metafile = true
+
+[[files]]
 file = "mods/thermal-expansion.pw.toml"
 hash = "21ef66049ba994e620e34e2fab8e99ca27ceef5882f76dbd6c31afed66de89c4"
 metafile = true
@@ -2497,4 +2546,9 @@ metafile = true
 [[files]]
 file = "mods/yungs-extras.pw.toml"
 hash = "cbc4a42265c7235d95f596f4d03819d868e002c2b175f2f6bd30420416a7cef2"
+metafile = true
+
+[[files]]
+file = "mods/zerocore.pw.toml"
+hash = "ebf991e3897283ce84876112583e18d11eca4125778e619a6738b9fceed76378"
 metafile = true
