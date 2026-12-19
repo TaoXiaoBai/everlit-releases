@@ -164,15 +164,15 @@ ServerEvents.recipes(function (event) {
   // home_pressure_tube：docs/ch3.md 第 2 节；homing.csv。下面加一格放工艺核心，一次仍出八根
   event.remove({ id: "pneumaticcraft:pressure_tube" })
   event.shaped(Item.of("pneumaticcraft:pressure_tube", 8), ["IGI", " X "], {"X": "everlit:tech_core_ch2", "I": "#forge:ingots/compressed_iron", "G": "#forge:glass"}).id("everlit:home_pressure_tube")
-  // home_inscriber：docs/ch3.md 第 2 节；homing.csv。中间的空格放工艺核心；homing.csv 第 24 行，MV 外壳和电路
+  // home_inscriber：docs/ch3.md 第 2 节；homing.csv。中间的空格放工艺核心
   event.remove({ id: "ae2:network/blocks/inscribers" })
-  event.shaped(Item.of("ae2:inscriber", 1), ["@b%", "cXa", "aba"], {"X": "everlit:tech_core_ch2", "a": "#forge:ingots/iron", "b": "minecraft:sticky_piston", "c": "#forge:ingots/copper", "@": "gtceu:mv_machine_hull", "%": "#gtceu:circuits/mv"}).id("everlit:home_inscriber")
-  // home_me_controller：docs/ch3.md 第 2 节；homing.csv。下边那颗福鲁伊克斯水晶换成工艺核心；homing.csv 第 25 行，MV 外壳和电路
+  event.shaped(Item.of("ae2:inscriber", 1), ["aba", "cXa", "aba"], {"X": "everlit:tech_core_ch2", "a": "#forge:ingots/iron", "b": "minecraft:sticky_piston", "c": "#forge:ingots/copper"}).id("everlit:home_inscriber")
+  // home_me_controller：docs/ch3.md 第 2 节；homing.csv。下边那颗福鲁伊克斯水晶换成工艺核心
   event.remove({ id: "ae2:network/blocks/controller" })
-  event.shaped(Item.of("ae2:controller", 1), ["@b%", "bcb", "aXa"], {"X": "everlit:tech_core_ch2", "a": "ae2:smooth_sky_stone_block", "b": "ae2:fluix_crystal", "c": "ae2:engineering_processor", "@": "gtceu:mv_machine_hull", "%": "#gtceu:circuits/mv"}).id("everlit:home_me_controller")
-  // home_me_drive：docs/ch3.md 第 2 节；homing.csv。中间的空格放工艺核心；homing.csv 第 26 行，MV 外壳和电路
+  event.shaped(Item.of("ae2:controller", 1), ["aba", "bcb", "aXa"], {"X": "everlit:tech_core_ch2", "a": "ae2:smooth_sky_stone_block", "b": "ae2:fluix_crystal", "c": "ae2:engineering_processor"}).id("everlit:home_me_controller")
+  // home_me_drive：docs/ch3.md 第 2 节；homing.csv。中间的空格放工艺核心
   event.remove({ id: "ae2:network/blocks/storage_drive" })
-  event.shaped(Item.of("ae2:drive", 1), ["@b%", "cXc", "aba"], {"X": "everlit:tech_core_ch2", "a": "#forge:ingots/iron", "b": "ae2:engineering_processor", "c": "ae2:fluix_glass_cable", "@": "gtceu:mv_machine_hull", "%": "#gtceu:circuits/mv"}).id("everlit:home_me_drive")
+  event.shaped(Item.of("ae2:drive", 1), ["aba", "cXc", "aba"], {"X": "everlit:tech_core_ch2", "a": "#forge:ingots/iron", "b": "ae2:engineering_processor", "c": "ae2:fluix_glass_cable"}).id("everlit:home_me_drive")
   // home_blood_altar：docs/ch3.md 第 2 节；homing.csv。上边的空格放工艺核心，下边中间的金锭换成符文火种；2.0：火种改为任意行会的同阶火种
   event.remove({ id: "bloodmagic:blood_altar" })
   event.shaped(Item.of("bloodmagic:altar", 1), ["aXa", "aba", "cKc"], {"X": "everlit:tech_core_ch2", "K": "#everlit:kindling_t2", "a": "#forge:stone", "b": "minecraft:furnace", "c": "#forge:ingots/gold"}).id("everlit:home_blood_altar")
@@ -231,12 +231,12 @@ ServerEvents.recipes(function (event) {
   // home_machine_frame_pity：docs/ch4.md 第 2 节；homing.csv。中间的红石块挪到下边，中间放工艺核心
   event.remove({ id: "industrialforegoing:machine_frame_pity" })
   event.shaped(Item.of("industrialforegoing:machine_frame_pity", 1), ["WIW", "IXI", "WRW"], {"X": "everlit:tech_core_ch3", "W": "#minecraft:logs", "I": "#forge:ingots/iron", "R": "#forge:storage_blocks/redstone"}).id("everlit:home_machine_frame_pity")
-  // home_molecular_assembler：docs/ch4.md 第 2 节；homing.csv。下边那块石英玻璃换成工艺核心；homing.csv 第 38 行，HV 外壳和电路
+  // home_molecular_assembler：docs/ch4.md 第 2 节；homing.csv。下边那块石英玻璃换成工艺核心
   event.remove({ id: "ae2:network/crafting/molecular_assembler" })
-  event.shaped(Item.of("ae2:molecular_assembler", 1), ["@b%", "cde", "aXa"], {"X": "everlit:tech_core_ch3", "a": "#forge:ingots/iron", "b": "ae2:quartz_glass", "c": "ae2:annihilation_core", "d": "minecraft:crafting_table", "e": "ae2:formation_core", "@": "gtceu:hv_machine_hull", "%": "#gtceu:circuits/hv"}).id("everlit:home_molecular_assembler")
-  // home_crafting_unit：docs/ch4.md 第 2 节；homing.csv。下边那个运算处理器换成工艺核心；homing.csv 第 39 行，HV 外壳和电路
+  event.shaped(Item.of("ae2:molecular_assembler", 1), ["aba", "cde", "aXa"], {"X": "everlit:tech_core_ch3", "a": "#forge:ingots/iron", "b": "ae2:quartz_glass", "c": "ae2:annihilation_core", "d": "minecraft:crafting_table", "e": "ae2:formation_core"}).id("everlit:home_molecular_assembler")
+  // home_crafting_unit：docs/ch4.md 第 2 节；homing.csv。下边那个运算处理器换成工艺核心
   event.remove({ id: "ae2:network/crafting/cpu_crafting_unit" })
-  event.shaped(Item.of("ae2:crafting_unit", 1), ["@b%", "cdc", "aXa"], {"X": "everlit:tech_core_ch3", "a": "#forge:ingots/iron", "b": "ae2:calculation_processor", "c": "ae2:fluix_glass_cable", "d": "ae2:logic_processor", "@": "gtceu:hv_machine_hull", "%": "#gtceu:circuits/hv"}).id("everlit:home_crafting_unit")
+  event.shaped(Item.of("ae2:crafting_unit", 1), ["aba", "cdc", "aXa"], {"X": "everlit:tech_core_ch3", "a": "#forge:ingots/iron", "b": "ae2:calculation_processor", "c": "ae2:fluix_glass_cable", "d": "ae2:logic_processor"}).id("everlit:home_crafting_unit")
   // home_alchemical_reaction_chamber：docs/ch4.md 第 2 节；homing.csv。配方里的气血宝珠是 Blood Magic 自己的特殊原料，所以整条照它的写法写；2.0：火种改为任意行会的同阶火种
   event.remove({ id: "bloodmagic:arc" })
   event.custom({"type": "minecraft:crafting_shaped", "category": "misc", "key": {"X": {"item": "everlit:tech_core_ch3"}, "K": {"tag": "everlit:kindling_t3"}, "I": {"tag": "forge:storage_blocks/iron"}, "S": {"item": "bloodmagic:infusedslate"}, "f": {"item": "minecraft:furnace"}, "o": {"type": "bloodmagic:bloodorb", "orb_tier": 3}, "s": {"tag": "forge:stone"}}, "pattern": ["sXs", "SoS", "KfI"], "result": {"item": "bloodmagic:alchemicalreactionchamber"}}).id("everlit:home_alchemical_reaction_chamber")
@@ -269,12 +269,12 @@ ServerEvents.recipes(function (event) {
   // home5_iv_machine_hull_assembler：docs/ch5.md 第 2 节；homing.csv
   event.remove({ id: "gtceu:assembler/hull_iv" })
   event.recipes.gtceu.assembler("everlit:home5_iv_machine_hull_assembler").itemInputs("gtceu:iv_machine_casing", "2x gtceu:platinum_single_cable", "everlit:tech_core_ch4").inputFluids("gtceu:polytetrafluoroethylene 288").itemOutputs("gtceu:iv_machine_hull").duration(50).EUt(16)
-  // home5_quantum_link：docs/ch5.md 第 2 节；homing.csv。中间的空格放工艺核心；homing.csv 第 48 行，IV 外壳和电路
+  // home5_quantum_link：docs/ch5.md 第 2 节；homing.csv。中间的空格放工艺核心
   event.remove({ id: "ae2:network/blocks/quantum_link" })
-  event.shaped(Item.of("ae2:quantum_link", 1), ["@%a", "bXb", "aba"], {"X": "everlit:tech_core_ch4", "a": "ae2:quartz_glass", "b": "ae2:fluix_pearl", "@": "gtceu:iv_machine_hull", "%": "#gtceu:circuits/iv"}).id("everlit:home5_quantum_link")
-  // home5_teleporter：docs/ch5.md 第 2 节；homing.csv。下边那个钢质机壳换成工艺核心；homing.csv 第 49 行，IV 外壳和电路
+  event.shaped(Item.of("ae2:quantum_link", 1), ["aba", "bXb", "aba"], {"X": "everlit:tech_core_ch4", "a": "ae2:quartz_glass", "b": "ae2:fluix_pearl"}).id("everlit:home5_quantum_link")
+  // home5_teleporter：docs/ch5.md 第 2 节；homing.csv。下边那个钢质机壳换成工艺核心
   event.remove({ id: "mekanism:teleporter" })
-  event.shaped(Item.of("mekanism:teleporter", 1), ["C@C", "%TS", "CXC"], {"X": "everlit:tech_core_ch4", "C": "#forge:circuits/basic", "T": "mekanism:teleportation_core", "S": "mekanism:steel_casing", "@": "gtceu:iv_machine_hull", "%": "#gtceu:circuits/iv"}).id("everlit:home5_teleporter")
+  event.shaped(Item.of("mekanism:teleporter", 1), ["CSC", "STS", "CXC"], {"X": "everlit:tech_core_ch4", "C": "#forge:circuits/basic", "T": "mekanism:teleportation_core", "S": "mekanism:steel_casing"}).id("everlit:home5_teleporter")
   // home5_gaia_pylon：docs/ch5.md 第 2 节；homing.csv。上面一排两边加上工艺核心和符文火种；2.0：火种改为任意行会的同阶火种
   event.remove({ id: "botania:gaia_pylon" })
   event.shaped(Item.of("botania:gaia_pylon", 1), ["XDK", "EPE", " D "], {"X": "everlit:tech_core_ch4", "K": "#everlit:kindling_t4", "D": "botania:pixie_dust", "E": "#botania:elementium_ingots", "P": "botania:mana_pylon"}).id("everlit:home5_gaia_pylon")
@@ -328,15 +328,15 @@ ServerEvents.recipes(function (event) {
   event.shapeless(Item.of("everlit:tech_core_ch6", 1), ["everlit:beacon_shard_ch6", "#everlit:kindling_t6", "#everlit:kindling_t6", "#everlit:kindling_t6"]).keepIngredient("everlit:beacon_shard_ch6").id("everlit:tech_core_ch6")
   // hunt_license_ch6：docs/DESIGN.md 第 4.1 节（2.0）：本章每个首领的印记各一个加一张纸
   event.shapeless(Item.of("everlit:hunt_license_ch6", 1), ["everlit:mark_ancient_remnant", "everlit:mark_maledictus", "everlit:mark_scylla", "minecraft:paper"]).id("everlit:hunt_license_ch6")
-  // home6_nasa_workbench：docs/ch6.md 第 2 节；homing.csv。最上面一行中间的钢板换成工艺核心；homing.csv 第 52 行，LUV 外壳和电路
+  // home6_nasa_workbench：docs/ch6.md 第 2 节；homing.csv。最上面一行中间的钢板换成工艺核心
   event.remove({ id: "ad_astra:nasa_workbench" })
-  event.shaped(Item.of("ad_astra:nasa_workbench", 1), ["|X|", "@CT", "%B#"], {"X": "everlit:tech_core_ch5", "#": "#ad_astra:steel_plates", "B": "#ad_astra:steel_blocks", "C": "minecraft:crafting_table", "T": "minecraft:redstone_torch", "|": "#ad_astra:iron_rods", "@": "gtceu:luv_machine_hull", "%": "#gtceu:circuits/luv"}).id("everlit:home6_nasa_workbench")
+  event.shaped(Item.of("ad_astra:nasa_workbench", 1), ["|X|", "TCT", "#B#"], {"X": "everlit:tech_core_ch5", "#": "#ad_astra:steel_plates", "B": "#ad_astra:steel_blocks", "C": "minecraft:crafting_table", "T": "minecraft:redstone_torch", "|": "#ad_astra:iron_rods"}).id("everlit:home6_nasa_workbench")
   // home6_launch_pad：docs/ch6.md 第 2 节；homing.csv。正中的钢板换成工艺核心
   event.remove({ id: "ad_astra:launch_pad" })
   event.shaped(Item.of("ad_astra:launch_pad", 1), ["#|#", "|X|", "#|#"], {"X": "everlit:tech_core_ch5", "#": "#ad_astra:steel_plates", "|": "#ad_astra:steel_rods"}).id("everlit:home6_launch_pad")
-  // home6_antiprotonic_nucleosynthesizer：docs/ch6.md 第 2 节；homing.csv。正中的钢制机壳换成工艺核心；homing.csv 第 54 行，LUV 外壳和电路
+  // home6_antiprotonic_nucleosynthesizer：docs/ch6.md 第 2 节；homing.csv。正中的钢制机壳换成工艺核心
   event.remove({ id: "mekanism:antiprotonic_nucleosynthesizer" })
-  event.shaped(Item.of("mekanism:antiprotonic_nucleosynthesizer", 1), ["%C#", "@XA", "#C#"], {"X": "everlit:tech_core_ch5", "#": "mekanism:alloy_atomic", "A": "#forge:pellets/antimatter", "C": "#forge:circuits/ultimate", "@": "gtceu:luv_machine_hull", "%": "#gtceu:circuits/luv"}).id("everlit:home6_antiprotonic_nucleosynthesizer")
+  event.shaped(Item.of("mekanism:antiprotonic_nucleosynthesizer", 1), ["#C#", "AXA", "#C#"], {"X": "everlit:tech_core_ch5", "#": "mekanism:alloy_atomic", "A": "#forge:pellets/antimatter", "C": "#forge:circuits/ultimate"}).id("everlit:home6_antiprotonic_nucleosynthesizer")
   // home6_luv_machine_hull：docs/ch6.md 第 2 节；homing.csv。原配方上面加一行放工艺核心
   event.remove({ id: "gtceu:shaped/luv_machine_hull" })
   event.shaped(Item.of("gtceu:luv_machine_hull", 1), [" X ", "PLP", "CHC"], {"X": "everlit:tech_core_ch5", "P": "#forge:plates/polytetrafluoroethylene", "L": "#forge:plates/rhodium_plated_palladium", "C": "gtceu:niobium_titanium_single_cable", "H": "gtceu:luv_machine_casing"}).id("everlit:home6_luv_machine_hull")
@@ -387,10 +387,10 @@ ServerEvents.recipes(function (event) {
   // home_runic_altar_emerald：第二章的魔力绿宝石替代做法，同样需要工艺核心与一阶火种。
   event.remove({ id: "botanicalmachinery:runic_altar" })
   event.shaped(Item.of("botania:runic_altar", 1), ["SSS", "SPS", "KX "], {"X": "everlit:tech_core_ch1", "K": "#everlit:kindling_t1", "S": "botania:livingrock", "P": "botanicalmachinery:mana_emerald"}).id("everlit:home_runic_altar_emerald")
-  // home_computercraft_computer_normal：homing.csv · CC: Tweaked · 普通电脑带核心，高级电脑只允许从普通电脑升级；homing.csv 第 57 行，LV 外壳和电路
+  // home_computercraft_computer_normal：homing.csv · CC: Tweaked · 普通电脑带核心，高级电脑只允许从普通电脑升级
   event.remove({ id: "computercraft:computer_normal" })
   event.remove({ id: "computercraft:computer_advanced" })
-  event.shaped(Item.of("computercraft:computer_normal", 1), ["@X%", "SRS", "SGS"], {"S": "#forge:stone", "G": "#forge:glass_panes", "R": "#forge:dusts/redstone", "X": "everlit:tech_core_ch1", "@": "gtceu:lv_machine_hull", "%": "#gtceu:circuits/lv"}).id("everlit:home_computercraft_computer_normal")
+  event.shaped(Item.of("computercraft:computer_normal", 1), ["SXS", "SRS", "SGS"], {"S": "#forge:stone", "G": "#forge:glass_panes", "R": "#forge:dusts/redstone", "X": "everlit:tech_core_ch1"}).id("everlit:home_computercraft_computer_normal")
   // home_powah_dielectric_casing：homing.csv · Powah! · 供电设备的介电机壳
   event.remove({ id: "powah:crafting/dielectric_casing" })
   event.shaped(Item.of("powah:dielectric_casing", 1), ["ihi", "vXv", "ihi"], {"v": "powah:dielectric_rod", "h": "powah:dielectric_rod_horizontal", "i": "minecraft:iron_ingot", "X": "everlit:tech_core_ch2"}).id("everlit:home_powah_dielectric_casing")
@@ -403,23 +403,23 @@ ServerEvents.recipes(function (event) {
   // home_thermal_fluid_duct_windowed：homing.csv · Thermal Dynamics · 每批四根透明流体管道
   event.remove({ id: "thermal:fluid_duct_windowed_4" })
   event.shaped(Item.of("thermal:fluid_duct_windowed", 4), [" X ", "CGC"], {"C": "#forge:ingots/bronze", "G": "#thermal:glass/hardened", "X": "everlit:tech_core_ch2"}).id("everlit:home_thermal_fluid_duct_windowed")
-  // home_bigreactors_basic_reactorcontroller：homing.csv · Extreme Reactors · 基础反应堆控制器，每座一个；homing.csv 第 63 行，EV 外壳和电路
+  // home_bigreactors_basic_reactorcontroller：homing.csv · Extreme Reactors · 基础反应堆控制器，每座一个
   event.remove({ id: "bigreactors:reactor/basic/controller_ingots_uranium" })
   event.remove({ id: "bigreactors:reactor/basic/controller_ingots_yellorium" })
-  event.shaped(Item.of("bigreactors:basic_reactorcontroller", 1), ["XK%", "@DY", "CRC"], {"C": "bigreactors:basic_reactorcasing", "D": "#forge:gems/diamond", "R": "#forge:dusts/redstone", "K": "minecraft:comparator", "Y": "#forge:ingots/uranium", "X": "everlit:tech_core_ch3", "@": "gtceu:ev_machine_hull", "%": "#gtceu:circuits/ev"}).id("everlit:home_bigreactors_basic_reactorcontroller")
-  // home_bigreactors_reinforced_reactorcontroller：homing.csv · Extreme Reactors · 强化反应堆控制器，每座一个；homing.csv 第 64 行，EV 外壳和电路
+  event.shaped(Item.of("bigreactors:basic_reactorcontroller", 1), ["XKC", "YDY", "CRC"], {"C": "bigreactors:basic_reactorcasing", "D": "#forge:gems/diamond", "R": "#forge:dusts/redstone", "K": "minecraft:comparator", "Y": "#forge:ingots/uranium", "X": "everlit:tech_core_ch3"}).id("everlit:home_bigreactors_basic_reactorcontroller")
+  // home_bigreactors_reinforced_reactorcontroller：homing.csv · Extreme Reactors · 强化反应堆控制器，每座一个
   event.remove({ id: "bigreactors:reactor/reinforced/controller_ingots_uranium" })
   event.remove({ id: "bigreactors:reactor/reinforced/controller_ingots_yellorium" })
-  event.shaped(Item.of("bigreactors:reinforced_reactorcontroller", 1), ["XK%", "@DY", "CRC"], {"C": "bigreactors:reinforced_reactorcasing", "D": "#forge:storage_blocks/diamond", "R": "#forge:dusts/redstone", "K": "minecraft:comparator", "Y": "#forge:ingots/uranium", "X": "everlit:tech_core_ch3", "@": "gtceu:ev_machine_hull", "%": "#gtceu:circuits/ev"}).id("everlit:home_bigreactors_reinforced_reactorcontroller")
+  event.shaped(Item.of("bigreactors:reinforced_reactorcontroller", 1), ["XKC", "YDY", "CRC"], {"C": "bigreactors:reinforced_reactorcasing", "D": "#forge:storage_blocks/diamond", "R": "#forge:dusts/redstone", "K": "minecraft:comparator", "Y": "#forge:ingots/uranium", "X": "everlit:tech_core_ch3"}).id("everlit:home_bigreactors_reinforced_reactorcontroller")
   // home_appmek_chemical_cell_housing：homing.csv · Applied Mekanistics · ME 化学品元件外壳
   event.remove({ id: "appmek:chemical_cell_housing" })
   event.shaped(Item.of("appmek:chemical_cell_housing", 1), ["QRQ", "RXR", "OOO"], {"O": "#forge:ingots/osmium", "Q": "ae2:quartz_glass", "R": "#forge:dusts/redstone", "X": "everlit:tech_core_ch3"}).id("everlit:home_appmek_chemical_cell_housing")
-  // home_advanced_ae_reaction_chamber：homing.csv · AdvancedAE · 量子部件加工用反应室；homing.csv 第 66 行，IV 外壳和电路
+  // home_advanced_ae_reaction_chamber：homing.csv · AdvancedAE · 量子部件加工用反应室
   event.remove({ id: "advanced_ae:reactionchamber" })
-  event.shaped(Item.of("advanced_ae:reaction_chamber", 1), ["XME", "%VF", "@BG"], {"B": "minecraft:bucket", "E": "ae2:fluix_dust", "F": "ae2:fluix_dust", "G": "minecraft:glowstone_dust", "M": "ae2:condenser", "V": "ae2:vibration_chamber", "X": "everlit:tech_core_ch4", "@": "gtceu:iv_machine_hull", "%": "#gtceu:circuits/iv"}).id("everlit:home_advanced_ae_reaction_chamber")
-  // home_draconicevolution_crafting_core：homing.csv · Draconic Evolution · 聚合装置的合成核心；homing.csv 第 67 行，LUV 外壳和电路
+  event.shaped(Item.of("advanced_ae:reaction_chamber", 1), ["XME", "FVF", "GBG"], {"B": "minecraft:bucket", "E": "ae2:fluix_dust", "F": "ae2:fluix_dust", "G": "minecraft:glowstone_dust", "M": "ae2:condenser", "V": "ae2:vibration_chamber", "X": "everlit:tech_core_ch4"}).id("everlit:home_advanced_ae_reaction_chamber")
+  // home_draconicevolution_crafting_core：homing.csv · Draconic Evolution · 聚合装置的合成核心
   event.remove({ id: "draconicevolution:machines/crafting_core" })
-  event.shaped(Item.of("draconicevolution:crafting_core", 1), ["X@A", "%CB", "ABA"], {"A": "#forge:storage_blocks/lapis", "B": "#forge:gems/diamond", "C": "draconicevolution:draconium_core", "X": "everlit:tech_core_ch5", "@": "gtceu:luv_machine_hull", "%": "#gtceu:circuits/luv"}).id("everlit:home_draconicevolution_crafting_core")
+  event.shaped(Item.of("draconicevolution:crafting_core", 1), ["XBA", "BCB", "ABA"], {"A": "#forge:storage_blocks/lapis", "B": "#forge:gems/diamond", "C": "draconicevolution:draconium_core", "X": "everlit:tech_core_ch5"}).id("everlit:home_draconicevolution_crafting_core")
   // home_rail_semaphore：货场 2 阶，一批四个臂板信号机
   event.remove({ id: "railways:crafting/semaphore" })
   event.shaped(Item.of("railways:semaphore", 4), [" S ", "FCT", "XS "], {"C": "create:andesite_casing", "F": "#minecraft:fences", "S": "#railways:internal/plates/iron_plates", "T": "create:electron_tube", "X": "everlit:tech_core_ch1"}).id("everlit:home_rail_semaphore")
@@ -432,24 +432,24 @@ ServerEvents.recipes(function (event) {
   // home_rail_vein_atlas：货场 3 阶，矿脉图册
   event.remove({ id: "createoreexcavation:vein_atlas" })
   event.shaped(Item.of("createoreexcavation:vein_atlas", 1), ["caX", "mb "], {"a": "#forge:gems/amethyst", "b": "minecraft:writable_book", "c": "#forge:chests", "m": "minecraft:map", "X": "everlit:tech_core_ch2"}).id("everlit:home_rail_vein_atlas")
-  // home_rail_sample_drill：货场 3 阶，取样钻机；homing.csv 第 72 行，MV 外壳和电路
+  // home_rail_sample_drill：货场 3 阶，取样钻机
   event.remove({ id: "createoreexcavation:sample_drill" })
-  event.custom({"type": "create:mechanical_crafting", "acceptMirrored": true, "key": {"C": {"item": "create:brass_casing"}, "D": {"item": "create:mechanical_drill"}, "b": {"tag": "forge:plates/brass"}, "e": {"item": "create:electron_tube"}, "m": {"item": "create:precision_mechanism"}, "s": {"item": "create:sturdy_sheet"}, "X": {"item": "everlit:tech_core_ch2"}, "@": {"item": "gtceu:mv_machine_hull"}, "%": {"tag": "gtceu:circuits/mv"}}, "pattern": ["@eb", "mCX", "%Ds"], "result": {"item": "createoreexcavation:sample_drill"}}).id("everlit:home_rail_sample_drill")
-  // home_rail_drilling_machine：货场 3 阶，五乘五钻机；homing.csv 第 73 行，MV 外壳和电路
+  event.custom({"type": "create:mechanical_crafting", "acceptMirrored": true, "key": {"C": {"item": "create:brass_casing"}, "D": {"item": "create:mechanical_drill"}, "b": {"tag": "forge:plates/brass"}, "e": {"item": "create:electron_tube"}, "m": {"item": "create:precision_mechanism"}, "s": {"item": "create:sturdy_sheet"}, "X": {"item": "everlit:tech_core_ch2"}}, "pattern": ["beb", "mCX", "sDs"], "result": {"item": "createoreexcavation:sample_drill"}}).id("everlit:home_rail_sample_drill")
+  // home_rail_drilling_machine：货场 3 阶，五乘五钻机
   event.remove({ id: "createoreexcavation:drilling_machine" })
-  event.custom({"type": "create:mechanical_crafting", "acceptMirrored": true, "key": {"B": {"tag": "forge:storage_blocks/brass"}, "C": {"item": "create:brass_casing"}, "D": {"item": "create:mechanical_drill"}, "F": {"item": "create:brass_tunnel"}, "S": {"item": "create:spout"}, "b": {"tag": "forge:plates/brass"}, "e": {"item": "create:electron_tube"}, "m": {"item": "create:precision_mechanism"}, "s": {"item": "create:sturdy_sheet"}, "t": {"item": "create:copper_casing"}, "X": {"item": "everlit:tech_core_ch2"}, "@": {"item": "gtceu:mv_machine_hull"}, "%": {"tag": "gtceu:circuits/mv"}}, "pattern": ["B@t%B", "beSeb", "CmDmF", "bsssb", "BbXbB"], "result": {"item": "createoreexcavation:drilling_machine"}}).id("everlit:home_rail_drilling_machine")
-  // home_rail_extractor：货场 3 阶，五乘五流体抽取机；homing.csv 第 74 行，MV 外壳和电路
+  event.custom({"type": "create:mechanical_crafting", "acceptMirrored": true, "key": {"B": {"tag": "forge:storage_blocks/brass"}, "C": {"item": "create:brass_casing"}, "D": {"item": "create:mechanical_drill"}, "F": {"item": "create:brass_tunnel"}, "S": {"item": "create:spout"}, "b": {"tag": "forge:plates/brass"}, "e": {"item": "create:electron_tube"}, "m": {"item": "create:precision_mechanism"}, "s": {"item": "create:sturdy_sheet"}, "t": {"item": "create:copper_casing"}, "X": {"item": "everlit:tech_core_ch2"}}, "pattern": ["BbtbB", "beSeb", "CmDmF", "bsssb", "BbXbB"], "result": {"item": "createoreexcavation:drilling_machine"}}).id("everlit:home_rail_drilling_machine")
+  // home_rail_extractor：货场 3 阶，五乘五流体抽取机
   event.remove({ id: "createoreexcavation:extractor" })
-  event.custom({"type": "create:mechanical_crafting", "acceptMirrored": true, "key": {"B": {"tag": "forge:storage_blocks/brass"}, "C": {"item": "create:brass_casing"}, "D": {"item": "create:mechanical_drill"}, "H": {"item": "create:hose_pulley"}, "P": {"item": "create:mechanical_pump"}, "b": {"tag": "forge:plates/brass"}, "e": {"item": "create:electron_tube"}, "m": {"item": "create:precision_mechanism"}, "s": {"item": "create:sturdy_sheet"}, "X": {"item": "everlit:tech_core_ch2"}, "@": {"item": "gtceu:mv_machine_hull"}, "%": {"tag": "gtceu:circuits/mv"}}, "pattern": ["B@P%B", "beHeb", "CmDmb", "bsssb", "BbXbB"], "result": {"item": "createoreexcavation:extractor"}}).id("everlit:home_rail_extractor")
-  // home_rail_generator_coil：货场 3 阶，货场发电线圈；homing.csv 第 75 行，MV 外壳和电路
+  event.custom({"type": "create:mechanical_crafting", "acceptMirrored": true, "key": {"B": {"tag": "forge:storage_blocks/brass"}, "C": {"item": "create:brass_casing"}, "D": {"item": "create:mechanical_drill"}, "H": {"item": "create:hose_pulley"}, "P": {"item": "create:mechanical_pump"}, "b": {"tag": "forge:plates/brass"}, "e": {"item": "create:electron_tube"}, "m": {"item": "create:precision_mechanism"}, "s": {"item": "create:sturdy_sheet"}, "X": {"item": "everlit:tech_core_ch2"}}, "pattern": ["BbPbB", "beHeb", "CmDmb", "bsssb", "BbXbB"], "result": {"item": "createoreexcavation:extractor"}}).id("everlit:home_rail_extractor")
+  // home_rail_generator_coil：货场 3 阶，货场发电线圈
   event.remove({ id: "create_new_age:shaped/generator_coil" })
-  event.shaped(Item.of("create_new_age:generator_coil", 1), ["@%C", "CAC", "CXC"], {"A": "create:andesite_alloy_block", "C": "#forge:ingots/copper", "X": "everlit:tech_core_ch2", "@": "gtceu:mv_machine_hull", "%": "#gtceu:circuits/mv"}).id("everlit:home_rail_generator_coil")
-  // home_rail_diesel_engine：货场 4 阶，柴油引擎；homing.csv 第 76 行，HV 外壳和电路
+  event.shaped(Item.of("create_new_age:generator_coil", 1), ["CCC", "CAC", "CXC"], {"A": "create:andesite_alloy_block", "C": "#forge:ingots/copper", "X": "everlit:tech_core_ch2"}).id("everlit:home_rail_generator_coil")
+  // home_rail_diesel_engine：货场 4 阶，柴油引擎
   event.remove({ id: "createdieselgenerators:crafting/diesel_engine" })
-  event.shaped(Item.of("createdieselgenerators:diesel_engine", 1), ["XQ@", "PBP", "%FS"], {"P": "createdieselgenerators:engine_piston", "Q": "minecraft:flint_and_steel", "B": "#forge:storage_blocks/brass", "S": "minecraft:polished_blackstone_slab", "F": "create:fluid_tank", "X": "everlit:tech_core_ch3", "@": "gtceu:hv_machine_hull", "%": "#gtceu:circuits/hv"}).id("everlit:home_rail_diesel_engine")
-  // home_rail_huge_diesel_engine：货场 4 阶，巨型柴油引擎；homing.csv 第 77 行，HV 外壳和电路
+  event.shaped(Item.of("createdieselgenerators:diesel_engine", 1), ["XQ ", "PBP", "SFS"], {"P": "createdieselgenerators:engine_piston", "Q": "minecraft:flint_and_steel", "B": "#forge:storage_blocks/brass", "S": "minecraft:polished_blackstone_slab", "F": "create:fluid_tank", "X": "everlit:tech_core_ch3"}).id("everlit:home_rail_diesel_engine")
+  // home_rail_huge_diesel_engine：货场 4 阶，巨型柴油引擎
   event.remove({ id: "createdieselgenerators:crafting/huge_diesel_engine" })
-  event.shaped(Item.of("createdieselgenerators:huge_diesel_engine", 1), ["%FA", "@ES", "PBX"], {"E": "create:steam_engine", "B": "#forge:storage_blocks/brass", "S": "#forge:plates/brass", "F": "minecraft:flint_and_steel", "A": "create:andesite_alloy", "P": "create:fluid_pipe", "X": "everlit:tech_core_ch3", "@": "gtceu:hv_machine_hull", "%": "#gtceu:circuits/hv"}).id("everlit:home_rail_huge_diesel_engine")
+  event.shaped(Item.of("createdieselgenerators:huge_diesel_engine", 1), ["AFA", "SES", "PBX"], {"E": "create:steam_engine", "B": "#forge:storage_blocks/brass", "S": "#forge:plates/brass", "F": "minecraft:flint_and_steel", "A": "create:andesite_alloy", "P": "create:fluid_pipe", "X": "everlit:tech_core_ch3"}).id("everlit:home_rail_huge_diesel_engine")
   // home_rail_cannon_mount：货场 4 阶，运输用炮架
   event.remove({ id: "createbigcannons:cannon_mount" })
   event.shaped(Item.of("createbigcannons:cannon_mount", 1), ["ISI", "SCS", "GXG"], {"C": "create:andesite_casing", "G": "#createbigcannons:gunpowder", "I": "#forge:plates/iron", "S": "create:shaft", "X": "everlit:tech_core_ch3"}).id("everlit:home_rail_cannon_mount")
@@ -493,12 +493,12 @@ ServerEvents.recipes(function (event) {
   event.shapeless(Item.of("everlit:hunt_license_ch4", 1), ["everlit:hunt_license_ch4", "minecraft:paper", "everlit:mark_hydra", "everlit:mark_fire_dragon", "everlit:mark_ice_dragon", "everlit:mark_lightning_dragon"]).keepIngredient("everlit:hunt_license_ch4").id("everlit:hunt_copy_ch4")
   // hunt_copy_ch5：三至五阶猎证副本。须有原证，保留原证，消耗纸和各一枚新增印记。
   event.shapeless(Item.of("everlit:hunt_license_ch5", 1), ["everlit:hunt_license_ch5", "minecraft:paper", "everlit:mark_luxtructosaurus", "everlit:mark_captain_cornelia"]).keepIngredient("everlit:hunt_license_ch5").id("everlit:hunt_copy_ch5")
-  // home_chemical_dissolution_chamber：第6章矿物增产上限5倍。保留原机数据转移，左上角换工艺核心；homing.csv 第 79 行，LUV 外壳和电路
+  // home_chemical_dissolution_chamber：第6章矿物增产上限5倍。保留原机数据转移，左上角换工艺核心
   event.remove({ id: "mekanism:chemical_dissolution_chamber" })
-  event.custom({"type": "mekanism:mek_data", "key": {"C": {"tag": "forge:circuits/ultimate"}, "I": {"tag": "forge:ingots/refined_obsidian"}, "T": {"item": "mekanism:basic_chemical_tank"}, "X": {"item": "mekanism:steel_casing"}, "Y": {"item": "everlit:tech_core_ch5"}, "@": {"item": "gtceu:luv_machine_hull"}, "%": {"tag": "gtceu:circuits/luv"}}, "pattern": ["YT@", "CXC", "%TI"], "result": {"item": "mekanism:chemical_dissolution_chamber"}}).id("everlit:home_chemical_dissolution_chamber")
-  // home_chemical_injection_chamber：第5章矿物增产上限4倍。保留原机数据转移，左上角换工艺核心；homing.csv 第 80 行，IV 外壳和电路
+  event.custom({"type": "mekanism:mek_data", "key": {"C": {"tag": "forge:circuits/ultimate"}, "I": {"tag": "forge:ingots/refined_obsidian"}, "T": {"item": "mekanism:basic_chemical_tank"}, "X": {"item": "mekanism:steel_casing"}, "Y": {"item": "everlit:tech_core_ch5"}}, "pattern": ["YTI", "CXC", "ITI"], "result": {"item": "mekanism:chemical_dissolution_chamber"}}).id("everlit:home_chemical_dissolution_chamber")
+  // home_chemical_injection_chamber：第5章矿物增产上限4倍。保留原机数据转移，左上角换工艺核心
   event.remove({ id: "mekanism:chemical_injection_chamber" })
-  event.custom({"type": "mekanism:mek_data", "key": {"#": {"item": "mekanism:purification_chamber"}, "A": {"tag": "mekanism:alloys/reinforced"}, "C": {"tag": "forge:circuits/elite"}, "I": {"tag": "forge:ingots/gold"}, "X": {"item": "everlit:tech_core_ch4"}, "@": {"item": "gtceu:iv_machine_hull"}, "%": {"tag": "gtceu:circuits/iv"}}, "pattern": ["XC%", "@#I", "ACA"], "result": {"item": "mekanism:chemical_injection_chamber"}}).id("everlit:home_chemical_injection_chamber")
+  event.custom({"type": "mekanism:mek_data", "key": {"#": {"item": "mekanism:purification_chamber"}, "A": {"tag": "mekanism:alloys/reinforced"}, "C": {"tag": "forge:circuits/elite"}, "I": {"tag": "forge:ingots/gold"}, "X": {"item": "everlit:tech_core_ch4"}}, "pattern": ["XCA", "I#I", "ACA"], "result": {"item": "mekanism:chemical_injection_chamber"}}).id("everlit:home_chemical_injection_chamber")
   // home_summon_afrit_crusher：第5章矿物增产上限4倍。粉碎灵仪式另需上一阶工艺核心与任意火种
   event.remove({ id: "occultism:ritual/summon_afrit_crusher" })
   event.custom({"type": "occultism:ritual", "ritual_type": "occultism:summon_spirit_with_job", "activation_item": {"item": "occultism:book_of_binding_bound_afrit"}, "pentacle_id": "occultism:summon_afrit", "duration": 120, "spirit_max_age": -1, "spirit_job_type": "occultism:crush_tier3", "entity_to_summon": "occultism:afrit", "ritual_dummy": {"item": "occultism:ritual_dummy/summon_afrit_crusher"}, "ingredients": [{"tag": "forge:gems/diamond"}, {"tag": "forge:dusts/iesnium"}, {"tag": "forge:dusts/iesnium"}, {"tag": "forge:gems/emerald"}, {"item": "everlit:tech_core_ch4"}, {"tag": "everlit:kindling_t4"}], "result": {"item": "occultism:jei_dummy/none"}}).id("everlit:home_summon_afrit_crusher")
