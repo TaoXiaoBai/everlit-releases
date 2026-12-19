@@ -189,7 +189,14 @@
     "everlit.order.paid": "交货完成。收到 %s，这张单全队冷却 20 小时。",
     "everlit.order.lot": "%s × %s",
     "everlit.order.both": "%s 和 %s",
-    "everlit.order.help": "/everlit_order 行会英文名 阶数。到委托板查看本家命令。"
+    "everlit.order.help": "/everlit_order 行会英文名 阶数。到委托板查看本家命令。",
+    "everlit.trial.help": "在主世界输入 /everlit_race nether、sky 或 end 开始计时。",
+    "everlit.trial.locked": "请先点亮五级塔，再到主世界以生存模式开始。",
+    "everlit.trial.start": "计时开始，限时 %s 秒。",
+    "everlit.trial.late": "计时结束，请回主世界重开。",
+    "everlit.trial.progress": "已到第 %s 站。",
+    "everlit.trial.done": "挑战完成！",
+    "everlit.trial.rate": "本轮已完成 %s/16 批。"
   },
   "en_us": {
     "everlit.travel.warp_locked": "Light a tier V beacon before warping between dimensions. You also need to unlock the destination.",
@@ -381,6 +388,13 @@
     "everlit.order.paid": "Delivered. Received %s. This order now has a 20-hour team cooldown.",
     "everlit.order.lot": "%s × %s",
     "everlit.order.both": "%s and %s",
-    "everlit.order.help": "Use /everlit_order guild tier. See each card on the commission board."
+    "everlit.order.help": "Use /everlit_order guild tier. See each card on the commission board.",
+    "everlit.trial.help": "Start in the Overworld with /everlit_race nether, sky or end.",
+    "everlit.trial.locked": "Light a tier 5 beacon and start in survival in the Overworld.",
+    "everlit.trial.start": "Run started. You have %s seconds.",
+    "everlit.trial.late": "Time expired. Restart in the Overworld.",
+    "everlit.trial.progress": "Reached stop %s.",
+    "everlit.trial.done": "Challenge complete!",
+    "everlit.trial.rate": "Production window · %s/16 batches."
   }
 }

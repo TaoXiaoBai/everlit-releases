@@ -81,6 +81,34 @@ function everlitPlayertestRun(server, player) {
 
   everlitPlayertestRecord('记录：登录的是真玩家', true, String(player.username) + '；类 ' + String(player.getClass().getName()))
 
+  everlitPlayertestGroup('限时出货按游戏账号记账', function () {
+    var id = global.everlitAccountId(player)
+    var rate = 'everlit_rate_' + id + '_artisan_'
+    var race = 'everlit_race_' + id + '_'
+    var bank = server.persistentData
+    var had = player.stages.has('everlit_lit_ch5')
+    try {
+      player.stages.add('everlit_lit_ch5')
+      var plan = {stage:'everlit_master_artisan_stone_'}
+      global.everlitTrialProduction(player, plan, 4, 1000)
+      global.everlitTrialProduction(player, plan, 2, 61000)
+      everlitPlayertestRecord('限时加工在边界累计六批', bank.getInt(rate + 'count') == 6, id)
+      global.everlitTrialProduction(player, plan, 1, 61001)
+      everlitPlayertestRecord('限时加工超时后只计新批次', bank.getInt(rate + 'count') == 1, id)
+      server.runCommandSilent('execute as ' + everlitPlayertestTarget(player) + ' run everlit_race nether')
+      everlitPlayertestRecord('下界速通起点按本人记账', String(bank.getString(race + 'route')) == 'nether' &&
+        bank.getInt(race + 'next') == 1, id)
+    } finally {
+      if (!had) player.stages.remove('everlit_lit_ch5')
+      bank.remove(rate + 'count')
+      bank.remove(rate + 'recipe')
+      bank.remove(rate + 'start')
+      bank.remove(race + 'route')
+      bank.remove(race + 'start')
+      bank.remove(race + 'next')
+    }
+  })
+
   everlitPlayertestGroup('领地与地图', function () {
     var Client = Java.loadClass('dev.ftb.mods.ftbchunks.client.FTBChunksClientConfig')
     // Use KubeJS's supported mod lookup. The script class filter blocks FML internals.
