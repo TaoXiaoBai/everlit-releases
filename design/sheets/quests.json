@@ -47292,6 +47292,160 @@
      "hide_until_deps_complete": true
     }
    ]
+  },
+  {
+   "key": "platform",
+   "file": "works_platform",
+   "title": "营造 · 站房施工",
+   "icon": "interiors:red_chair",
+   "group": "works",
+   "subtitle": [
+    "支线 · 先登记建材，再布置站厅和月台。"
+   ],
+   "quests": [
+    {
+     "key": "platform_beam",
+     "title": "二阶 · 同色横梁",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch1_light"
+     ],
+     "text": [
+      "在切石机里用一个锌锭切出四根伪装梁。先登记，搭好站房后再选材质。"
+     ],
+     "tasks": [
+      {
+       "have": "copycats:copycat_beam",
+       "count": 4
+      }
+     ],
+     "icon": "copycats:copycat_beam",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "platform_slab",
+     "title": "二阶 · 站台边线",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "platform_beam"
+     ],
+     "text": [
+      "另用一个锌锭切出两块伪装台阶。试一下与横梁相同的表面。"
+     ],
+     "tasks": [
+      {
+       "have": "copycats:copycat_slab",
+       "count": 2
+      }
+     ],
+     "icon": "copycats:copycat_slab",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "platform_seat",
+     "title": "二阶 · 候车区",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch1_light"
+     ],
+     "text": [
+      "每把红色椅子用木台阶、木板、红色羊毛各一份。两把一组，摆在候车区。"
+     ],
+     "tasks": [
+      {
+       "have": "interiors:red_chair",
+       "count": 2
+      }
+     ],
+     "icon": "interiors:red_chair",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "platform_rails",
+     "title": "三阶 · 登车扶手",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "ch2_light",
+      "platform_slab"
+     ],
+     "text": [
+      "六个安山合金分两列放在合成格左右两边，做八根安山扶手杆。"
+     ],
+     "tasks": [
+      {
+       "have": "bellsandwhistles:andesite_grab_rails",
+       "count": 8
+      }
+     ],
+     "icon": "bellsandwhistles:andesite_grab_rails",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "platform_steps",
+     "title": "三阶 · 黄铜踏步",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "ch2_light",
+      "platform_seat"
+     ],
+     "text": [
+      "用两块黄铜锭和五粒黄铜粒做六块黄铜扶手台阶，留给站房和列车。"
+     ],
+     "tasks": [
+      {
+       "have": "bellsandwhistles:brass_bogie_steps",
+       "count": 6
+      }
+     ],
+     "icon": "bellsandwhistles:brass_bogie_steps",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "platform_gadget",
+     "title": "四阶 · 站房扩建",
+     "pos": [
+      6,
+      1
+     ],
+     "deps": [
+      "ch3_light",
+      "platform_rails",
+      "platform_steps"
+     ],
+     "text": [
+      "扩建时备好建筑小帮手。充好电，身上带足对应方块，先在自己的工地试铺一小段。只登记工具，不检查建筑。"
+     ],
+     "tasks": [
+      {
+       "have": "buildinggadgets2:gadget_building",
+       "count": 1
+      }
+     ],
+     "icon": "buildinggadgets2:gadget_building",
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
   }
  ],
  "facts": [
@@ -50818,7 +50972,13 @@
   "aquaculture:iron_fillet_knife",
   "aquaculture:iron_fishing_rod",
   "create_central_kitchen:cooking_guide",
-  "nethervinery:crimson_fermentation_barrel"
+  "nethervinery:crimson_fermentation_barrel",
+  "bellsandwhistles:andesite_grab_rails",
+  "bellsandwhistles:brass_bogie_steps",
+  "buildinggadgets2:gadget_building",
+  "copycats:copycat_beam",
+  "copycats:copycat_slab",
+  "interiors:red_chair"
  ],
  "drops": [
   {

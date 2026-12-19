@@ -365,6 +365,21 @@ class Expansion(unittest.TestCase):
             self.assertEqual(everlit_quests._quest(q)["progression_mode"], "linear")
             self.assertEqual(q["tasks"][0]["count"], 1024)
 
+    def test_station_fit_out(self):
+        branches = {"beam": ("copycats:copycat_beam", 4, 2), "slab": ("copycats:copycat_slab", 2, 2),
+                    "seat": ("interiors:red_chair", 2, 2), "rails": ("bellsandwhistles:andesite_grab_rails", 8, 3),
+                    "steps": ("bellsandwhistles:brass_bogie_steps", 6, 3),
+                    "gadget": ("buildinggadgets2:gadget_building", 1, 4)}
+        for key, (item, count, tier) in branches.items():
+            q = self.quests["platform_" + key]
+            self.assertTrue(q["optional"])
+            self.assertFalse(q.get("rewards"))
+            self.assertEqual(q["tasks"], [{"have": item, "count": count}])
+            self.assertIn(item, self.book["trace_only"])
+            deps = self.quests["platform_beam"]["deps"] if key == "slab" else q["deps"]
+            self.assertIn(f"ch{tier - 1}_light", deps)
+        self.assertIn("platform_beam", self.quests["platform_slab"]["deps"])
+
     def test_rail_client_fixture(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(ci_inputs, "ROOT", Path(temp).resolve()):
             run = ci_inputs.ROOT / "run"
