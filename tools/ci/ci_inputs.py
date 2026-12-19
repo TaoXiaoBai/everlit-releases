@@ -13,6 +13,7 @@
   loot_wanted.json      任务书写到“谁掉什么”的那些生物和方块，导出脚本据此导出它们的掉落表
 """
 import json
+import os
 from itertools import combinations
 import sys
 from pathlib import Path
@@ -280,5 +281,24 @@ def main(out_dir: Path) -> int:
     return 0
 
 
+def configure_client_fixture(out_dir: Path):
+    """Only the disposable client.yml instance. Never edit an existing player profile."""
+    run = ROOT / "run"
+    if os.environ.get("GITHUB_ACTIONS") != "true" or out_dir.resolve() != run / "kubejs/exported/everlit":
+        return
+    screens = run / "kubejs/startup_scripts/zz_everlit_ci_screens.js"
+    options = run / "options.txt"
+    if not screens.is_file() or not options.is_file() or options.is_symlink():
+        return
+    if options.read_bytes() != b"lang:zh_cn\n":
+        return
+    # The 4608 MiB integrated test also loads all railway models, recipes and quests.
+    # Keep the tested area local. Leave the heap, watchdog, game files and assertions intact.
+    options.write_bytes(b"lang:zh_cn\nrenderDistance:6\nsimulationDistance:5\n")
+    print("ci_inputs: 临时单人客户端视距 6 区块，模拟距离 5 区块")
+
+
 if __name__ == "__main__":
-    sys.exit(main(Path(sys.argv[1])))
+    output = Path(sys.argv[1])
+    configure_client_fixture(output)
+    sys.exit(main(output))

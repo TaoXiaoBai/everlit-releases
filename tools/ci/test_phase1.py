@@ -365,6 +365,32 @@ class Expansion(unittest.TestCase):
             self.assertEqual(everlit_quests._quest(q)["progression_mode"], "linear")
             self.assertEqual(q["tasks"][0]["count"], 1024)
 
+    def test_rail_client_fixture(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(ci_inputs, "ROOT", Path(temp).resolve()):
+            run = ci_inputs.ROOT / "run"
+            out = run / "kubejs/exported/everlit"
+            out.mkdir(parents=True)
+            file = run / "options.txt"
+            starter = b"lang:zh_cn\n"
+            file.write_bytes(starter)
+            with patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
+                ci_inputs.configure_client_fixture(out)
+                self.assertEqual(file.read_bytes(), starter)
+                script = run / "kubejs/startup_scripts/zz_everlit_ci_screens.js"
+                script.parent.mkdir()
+                script.touch()
+                ci_inputs.configure_client_fixture(ci_inputs.ROOT / "build/server/kubejs/exported/everlit")
+                self.assertEqual(file.read_bytes(), starter)
+                file.write_bytes(starter + b"renderDistance:12\n")
+                ci_inputs.configure_client_fixture(out)
+                self.assertEqual(file.read_bytes(), starter + b"renderDistance:12\n")
+                file.write_bytes(starter)
+                with patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}):
+                    ci_inputs.configure_client_fixture(out)
+                    self.assertEqual(file.read_bytes(), starter)
+                ci_inputs.configure_client_fixture(out)
+                self.assertEqual(file.read_bytes(), starter + b"renderDistance:6\nsimulationDistance:5\n")
+
     def test_rail_manifests(self):
         root = ci_inputs.ROOT
         routes = self.book["rail_freight"]
