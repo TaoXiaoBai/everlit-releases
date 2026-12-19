@@ -2677,6 +2677,34 @@ function everlitSelftestRepairScan(server) {
   everlitSelftestRecord('记录：修理材料写了标签、但标签是空的工具和盔甲（不算屏障占位）', true, empty.length + ' 种；' + summary.join('，') + '；' + empty.join('；'))
 }
 
+// 从 FTB Chunks 已加载的世界配置取值，避免配置文件放错目录后静默沿用默认值。
+function everlitSelftestClaims() {
+  var cfg = Java.loadClass('dev.ftb.mods.ftbchunks.FTBChunksWorldConfig')
+  var check = function (field, value, wanted) {
+    var actual = String(value.get()).toLowerCase()
+    everlitSelftestRecord('领地配置 ' + field, actual == String(wanted), actual)
+  }
+  check('认领额度', cfg.MAX_CLAIMED_CHUNKS, 200)
+  check('强制加载额度', cfg.MAX_FORCE_LOADED_CHUNKS, 25)
+  check('整队认领上限', cfg.HARD_TEAM_CLAIM_LIMIT, 200)
+  check('整队强制加载上限', cfg.HARD_TEAM_FORCE_LIMIT, 25)
+  check('多人额度取最大值', cfg.PARTY_LIMIT_MODE, 'largest')
+  check('不关闭保护', cfg.DISABLE_PROTECTION, false)
+  // DENY 在查询领地前就拦截所有假玩家，会禁掉荒野中的自动设备。
+  check('仅在领地内检查假玩家', cfg.FAKE_PLAYERS, 'check')
+  everlitSelftestRecord('默认不按名称放行假玩家', cfg.DEF_ALLOW_NAMED_FAKE_PLAYERS.get().isEmpty(), '')
+  check('默认不开假玩家', cfg.DEF_ALLOW_FAKE_PLAYERS, false)
+  check('不按同名身份放行', cfg.DEF_ALLOW_FAKE_PLAYER_IDS, false)
+  check('实体交互', cfg.DEF_ENTITY_INTERACT, 'private')
+  check('方块交互', cfg.DEF_BLOCK_INTERACT, 'private')
+  check('方块编辑', cfg.DEF_BLOCK_EDIT, 'private')
+  check('编辑并交互', cfg.DEF_BLOCK_EDIT_INTERACT, 'private')
+  check('非生物实体攻击', cfg.DEF_NONLIVING_ENTITY_ATTACK, 'private')
+  check('默认不允许爆炸破坏', cfg.DEF_ALLOW_EXPLOSIONS, false)
+  check('未知来源爆炸也保护', cfg.PROTECT_UNKNOWN_EXPLOSIONS, true)
+  check('不显示双小地图', cfg.FORCE_DISABLE_MINIMAP, true)
+}
+
 // ---------- 入口 ----------
 
 ServerEvents.loaded(function (event) {
@@ -2688,6 +2716,7 @@ ServerEvents.loaded(function (event) {
     probe = null
   }
 
+  everlitSelftestGroup('领地配置', everlitSelftestClaims)
   if (probe != null) {
     everlitSelftestGroup('重启后状态', function () { everlitSelftestProbeCheck(server, probe) })
     everlitSelftestWrite('selftest_second.json', true)

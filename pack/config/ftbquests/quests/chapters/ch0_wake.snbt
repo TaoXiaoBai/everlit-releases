@@ -423,6 +423,31 @@
 			x: 10.0d
 			y: 0.0d
 		}
+		{
+			dependencies: ["5D2E2DD588E5634A"]
+			description: [
+				"{everlit.quest.ch0_claim.text0}"
+				""
+				"{everlit.quest.ch0_claim.text2}"
+				""
+				"{everlit.quest.ch0_claim.text4}"
+				""
+				"{everlit.quest.ch0_claim.text6}"
+			]
+			icon: "minecraft:oak_fence"
+			id: "237DFCC9DDC1CEBC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "778B0B3F31943110"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.ch0_claim.title}"
+			x: 5.5d
+			y: 4.5d
+		}
 	]
 	subtitle: ["{everlit.chapter.ch0.sub0}"]
 	title: "{everlit.chapter.ch0.title}"

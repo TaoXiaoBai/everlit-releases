@@ -81,6 +81,45 @@ function everlitPlayertestRun(server, player) {
 
   everlitPlayertestRecord('记录：登录的是真玩家', true, String(player.username) + '；类 ' + String(player.getClass().getName()))
 
+  everlitPlayertestGroup('领地与地图', function () {
+    var Client = Java.loadClass('dev.ftb.mods.ftbchunks.client.FTBChunksClientConfig')
+    var Mods = Java.loadClass('net.minecraftforge.fml.ModList')
+    var xaero = Mods.get().isLoaded('xaerominimap') && Mods.get().isLoaded('xaeroworldmap')
+    everlitPlayertestRecord('Xaero 两款地图加载且 FTB 不重复显示小地图',
+      xaero && Client.hasOtherMinimapMod() && String(Client.MINIMAP_ENABLED.get()) == 'false', xaero)
+    var Api = Java.loadClass('dev.ftb.mods.ftbchunks.api.FTBChunksAPI')
+    var Protection = Java.loadClass('dev.ftb.mods.ftbchunks.api.Protection')
+    var Props = Java.loadClass('dev.ftb.mods.ftbchunks.api.FTBChunksProperties')
+    var Chunk = Java.loadClass('dev.ftb.mods.ftblibrary.math.ChunkDimPos')
+    var Factory = Java.loadClass('net.minecraftforge.common.util.FakePlayerFactory')
+    var manager = Api.api().getManager()
+    var data = manager.getOrCreateData(player)
+    var team = data.getTeam()
+    var fake = Factory.getMinecraft(player.level)
+    var pos = player.blockPosition()
+    var chunk = new Chunk(player.level, pos)
+    var source = player.createCommandSourceStack()
+    var blocked = function (who) {
+      return manager.shouldPreventInteraction(who, InteractionHand.MAIN_HAND, pos, Protection.EDIT_BLOCK, null)
+    }
+    everlitPlayertestRecord('个人队伍的认领和常加载额度',
+      data.getMaxClaimChunks() == 200 && data.getMaxForceLoadChunks() == 25,
+      data.getMaxClaimChunks() + '/' + data.getMaxForceLoadChunks())
+    everlitPlayertestRecord('新队默认只有队员可交互且防爆',
+      String(team.getProperty(Props.BLOCK_INTERACT_MODE)).toLowerCase() == 'private' &&
+      String(team.getProperty(Props.ENTITY_INTERACT_MODE)).toLowerCase() == 'private' &&
+      !data.canExplosionsDamageTerrain(), '')
+    if (manager.getChunk(chunk) != null) throw Error('跳过已认领的区块，不覆盖原有领地')
+    var before = blocked(fake)
+    if (!data.claim(source, chunk, false).isSuccess()) throw Error('未能认领空区块')
+    try {
+      everlitPlayertestRecord('认领后队员可以操作，假玩家被拒绝',
+        manager.getChunk(chunk) != null && !blocked(player) && blocked(fake) && !before, '认领前拦截=' + before)
+    } finally {
+      var removed = data.unclaim(source, chunk, false)
+      everlitPlayertestRecord('取消认领不留下保护', removed.isSuccess() && manager.getChunk(chunk) == null && !blocked(fake), '')
+    }
+  })
   everlitPlayertestGroup('蜂巢开局可达', function () {
     var Key = Java.loadClass('net.minecraft.resources.ResourceKey')
     var Registries = Java.loadClass('net.minecraft.core.registries.Registries')
