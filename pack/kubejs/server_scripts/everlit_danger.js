@@ -95,9 +95,9 @@ global.everlitDangerReload = function (event) {
 // 箭矢、间接法术和爆炸不读近战攻击属性。只在来源是已加强的怪物时另算一次。
 global.everlitDangerIndirect = function (event) {
   var source = event.getSource()
-  var attacker = source.getEntity()
+  var attacker = source.getActual()
   if (!attacker || !attacker.isMonster()) return
-  if (attacker == source.getDirectEntity() && String(source.getMsgId()).indexOf('explosion') != 0 &&
+  if (attacker == source.getImmediate() && String(source.getType()).indexOf('explosion') != 0 &&
       attacker.getAttribute(EVERLIT_DANGER_ATTR.ATTACK_DAMAGE) != null) return
   var epoch = everlitDangerEpoch(attacker.getServer())
   if (epoch <= 0 || Number(attacker.persistentData.getLong(EVERLIT_DANGER_KEY)) != epoch) return
