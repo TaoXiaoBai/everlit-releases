@@ -27985,7 +27985,8 @@
       "上方四排是补给、背包升级、摆设、唱片和稀有物品。下方五排是三至七阶出口件。点亮同阶灯塔后，每件花 3 倍阶数的供货行会声望币。火种、碎片、工艺核心和灯芯不出售。",
       "",
       "每样都可以反复买。价钱没有经过试玩校准，以后会调。 每笔交易全队只领一份商品，先领取再开启下一笔。",
-      "兑换旧币时，主手拿普通书、副手拿旧币，在亮塔范围内蹲下右键本家加单柜台。整叠一比一兑换，不能换回。柜台见夜班加单页。"
+      "兑换旧币时，主手拿普通书、副手拿旧币，在亮塔范围内蹲下右键本家加单柜台。整叠一比一兑换，不能换回。柜台见夜班加单页。",
+      "称号另见「行会商店 · 称号」。可选购、切换与摘下，不消耗团队进度。"
      ],
      "tasks": [
       {
@@ -59484,6 +59485,1487 @@
      ],
      "text": [
       "离开本维度时记录。出发前先核对目的地和返程物资。"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "trophies",
+   "file": "affairs_trophies",
+   "title": "奖杯陈列室",
+   "group": "affairs",
+   "icon": "minecraft:gold_block",
+   "subtitle": [
+    "上四排登记印记，不消耗。下两排凭七次点灯和六家末阶任务领取。用镐回收。"
+   ],
+   "quests": [
+    {
+     "key": "trophy_mark_wroughtnaut",
+     "title": "钢铁守护者",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：钢铁守护者即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_wroughtnaut",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_wroughtnaut",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_wroughtnaut",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_umvuthi",
+     "title": "乌姆武提",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：乌姆武提即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_umvuthi",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_umvuthi",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_umvuthi",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_wither",
+     "title": "凋灵",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：凋灵即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_wither",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_wither",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_wither",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_elder_guardian",
+     "title": "远古守卫者",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：远古守卫者即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_elder_guardian",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_elder_guardian",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_elder_guardian",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_frostmaw",
+     "title": "霜冻巨兽",
+     "pos": [
+      8,
+      0
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：霜冻巨兽即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_frostmaw",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_frostmaw",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_frostmaw",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_monstrosity",
+     "title": "下界合金巨兽",
+     "pos": [
+      10,
+      0
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：下界合金巨兽即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_monstrosity",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_monstrosity",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_monstrosity",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_naga",
+     "title": "娜迦",
+     "pos": [
+      12,
+      0
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：娜迦即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_naga",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_naga",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_naga",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_lich",
+     "title": "巫妖",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：巫妖即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_lich",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_lich",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_lich",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_slider",
+     "title": "滑行魔石",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：滑行魔石即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_slider",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_slider",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_slider",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_valkyrie_queen",
+     "title": "武神女王",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：武神女王即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_valkyrie_queen",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_valkyrie_queen",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_valkyrie_queen",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_gorgon",
+     "title": "蛇发女妖",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：蛇发女妖即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_gorgon",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_gorgon",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_gorgon",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_cyclops",
+     "title": "独眼巨人",
+     "pos": [
+      8,
+      2
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：独眼巨人即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_cyclops",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_cyclops",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_cyclops",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_warden",
+     "title": "监守者",
+     "pos": [
+      10,
+      2
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：监守者即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_warden",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_warden",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_warden",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_forgotten_guardian",
+     "title": "遗忆守卫",
+     "pos": [
+      12,
+      2
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：遗忆守卫即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_forgotten_guardian",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_forgotten_guardian",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_forgotten_guardian",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_stalker",
+     "title": "潜行者",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：潜行者即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_stalker",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_stalker",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_stalker",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_ignis",
+     "title": "焰魔",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：焰魔即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_ignis",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_ignis",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_ignis",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_hydra",
+     "title": "九头蛇",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：九头蛇即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_hydra",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_hydra",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_hydra",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_fire_dragon",
+     "title": "火龙",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：火龙即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_fire_dragon",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_fire_dragon",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_fire_dragon",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_ice_dragon",
+     "title": "冰龙",
+     "pos": [
+      8,
+      4
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：冰龙即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_ice_dragon",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_ice_dragon",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_ice_dragon",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_lightning_dragon",
+     "title": "电龙",
+     "pos": [
+      10,
+      4
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：电龙即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_lightning_dragon",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_lightning_dragon",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_lightning_dragon",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_ender_guardian",
+     "title": "末影守卫",
+     "pos": [
+      12,
+      4
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：末影守卫即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_ender_guardian",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_ender_guardian",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_ender_guardian",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_harbinger",
+     "title": "先驱者",
+     "pos": [
+      0,
+      6
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：先驱者即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_harbinger",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_harbinger",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_harbinger",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_leviathan",
+     "title": "利维坦",
+     "pos": [
+      2,
+      6
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：利维坦即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_leviathan",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_leviathan",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_leviathan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_luxtructosaurus",
+     "title": "暝煌龙",
+     "pos": [
+      4,
+      6
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：暝煌龙即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_luxtructosaurus",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_luxtructosaurus",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_luxtructosaurus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_captain_cornelia",
+     "title": "船长科妮莉亚亡灵",
+     "pos": [
+      6,
+      6
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：船长科妮莉亚亡灵即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_captain_cornelia",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_captain_cornelia",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_captain_cornelia",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_ancient_remnant",
+     "title": "远古遗魂",
+     "pos": [
+      8,
+      6
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：远古遗魂即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_ancient_remnant",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_ancient_remnant",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_ancient_remnant",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_maledictus",
+     "title": "咒翼灵骸",
+     "pos": [
+      10,
+      6
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：咒翼灵骸即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_maledictus",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_maledictus",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_maledictus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_mark_scylla",
+     "title": "斯库拉",
+     "pos": [
+      12,
+      6
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "持有猎获印记：斯库拉即可。可交换，登记后仍能用于猎证。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_scylla",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:trophy_mark_scylla",
+     "rewards": [
+      {
+       "item": "everlit:trophy_mark_scylla",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_lit_1",
+     "title": "第一盏灯",
+     "pos": [
+      0,
+      9
+     ],
+     "deps": [
+      "ch1_light"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "完成第1次点灯后勾选领取。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:trophy_lit_1",
+     "rewards": [
+      {
+       "item": "everlit:trophy_lit_1",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_lit_2",
+     "title": "第二盏灯",
+     "pos": [
+      2,
+      9
+     ],
+     "deps": [
+      "ch2_light"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "完成第2次点灯后勾选领取。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:trophy_lit_2",
+     "rewards": [
+      {
+       "item": "everlit:trophy_lit_2",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_lit_3",
+     "title": "第三盏灯",
+     "pos": [
+      4,
+      9
+     ],
+     "deps": [
+      "ch3_light"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "完成第3次点灯后勾选领取。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:trophy_lit_3",
+     "rewards": [
+      {
+       "item": "everlit:trophy_lit_3",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_lit_4",
+     "title": "第四盏灯",
+     "pos": [
+      6,
+      9
+     ],
+     "deps": [
+      "ch4_light"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "完成第4次点灯后勾选领取。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:trophy_lit_4",
+     "rewards": [
+      {
+       "item": "everlit:trophy_lit_4",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_lit_5",
+     "title": "第五盏灯",
+     "pos": [
+      8,
+      9
+     ],
+     "deps": [
+      "ch5_light"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "完成第5次点灯后勾选领取。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:trophy_lit_5",
+     "rewards": [
+      {
+       "item": "everlit:trophy_lit_5",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_lit_6",
+     "title": "第六盏灯",
+     "pos": [
+      10,
+      9
+     ],
+     "deps": [
+      "ch6_light"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "完成第6次点灯后勾选领取。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:trophy_lit_6",
+     "rewards": [
+      {
+       "item": "everlit:trophy_lit_6",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_lit_7",
+     "title": "第七盏灯",
+     "pos": [
+      12,
+      9
+     ],
+     "deps": [
+      "final_light"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "完成第7次点灯后勾选领取。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:trophy_lit_7",
+     "rewards": [
+      {
+       "item": "everlit:trophy_lit_7",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_guild_artisan",
+     "title": "工匠会",
+     "pos": [
+      1,
+      12
+     ],
+     "deps": [
+      "artisan7_kindling"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "完成本家七阶火种任务后勾选领取。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:trophy_guild_artisan",
+     "rewards": [
+      {
+       "item": "everlit:trophy_guild_artisan",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_guild_nexus",
+     "title": "枢机会",
+     "pos": [
+      3,
+      12
+     ],
+     "deps": [
+      "nexus7_kindling"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "完成本家七阶火种任务后勾选领取。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:trophy_guild_nexus",
+     "rewards": [
+      {
+       "item": "everlit:trophy_guild_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_guild_arcane",
+     "title": "秘法会",
+     "pos": [
+      5,
+      12
+     ],
+     "deps": [
+      "arcane7_kindling"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "完成本家七阶火种任务后勾选领取。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:trophy_guild_arcane",
+     "rewards": [
+      {
+       "item": "everlit:trophy_guild_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_guild_expedition",
+     "title": "远征会",
+     "pos": [
+      7,
+      12
+     ],
+     "deps": [
+      "expedition7_kindling"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "完成本家七阶火种任务后勾选领取。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:trophy_guild_expedition",
+     "rewards": [
+      {
+       "item": "everlit:trophy_guild_expedition",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_guild_harvest",
+     "title": "丰饶会",
+     "pos": [
+      9,
+      12
+     ],
+     "deps": [
+      "harvest7_kindling"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "完成本家七阶火种任务后勾选领取。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:trophy_guild_harvest",
+     "rewards": [
+      {
+       "item": "everlit:trophy_guild_harvest",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "trophy_guild_builder",
+     "title": "营造会",
+     "pos": [
+      11,
+      12
+     ],
+     "deps": [
+      "builder7_kindling"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "完成本家七阶火种任务后勾选领取。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:trophy_guild_builder",
+     "rewards": [
+      {
+       "item": "everlit:trophy_guild_builder",
+       "count": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "honors",
+   "file": "affairs_honors",
+   "title": "行会商店 · 称号",
+   "group": "affairs",
+   "icon": "minecraft:gold_block",
+   "subtitle": [
+    "上排列出各家选购指令。勾选不扣币，最下方的手记称号只靠收集。"
+   ],
+   "quests": [
+    {
+     "key": "honor_artisan",
+     "title": "工匠会",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "shop_intro"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "用背包中的本家声望币一次付清。购买后自动佩戴，已买的再选免费。",
+      "铆工 · 100 枚",
+      "/everlit_title buy artisan 100",
+      "钟匠 · 300 枚",
+      "/everlit_title buy artisan 300",
+      "万轮之心 · 500 枚",
+      "/everlit_title buy artisan 500",
+      "/everlit_title 查看当前称号，末尾加 off 摘下。佩戴后在多人玩家列表显示。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:guild_coin_artisan"
+    },
+    {
+     "key": "honor_nexus",
+     "title": "枢机会",
+     "pos": [
+      3,
+      0
+     ],
+     "deps": [
+      "shop_intro"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "用背包中的本家声望币一次付清。购买后自动佩戴，已买的再选免费。",
+      "巡线员 · 100 枚",
+      "/everlit_title buy nexus 100",
+      "司电使 · 300 枚",
+      "/everlit_title buy nexus 300",
+      "驭雷者 · 500 枚",
+      "/everlit_title buy nexus 500",
+      "/everlit_title 查看当前称号，末尾加 off 摘下。佩戴后在多人玩家列表显示。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:guild_coin_nexus"
+    },
+    {
+     "key": "honor_arcane",
+     "title": "秘法会",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "shop_intro"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "用背包中的本家声望币一次付清。购买后自动佩戴，已买的再选免费。",
+      "抄咒人 · 100 枚",
+      "/everlit_title buy arcane 100",
+      "符文师 · 300 枚",
+      "/everlit_title buy arcane 300",
+      "星幕织工 · 500 枚",
+      "/everlit_title buy arcane 500",
+      "/everlit_title 查看当前称号，末尾加 off 摘下。佩戴后在多人玩家列表显示。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:guild_coin_arcane"
+    },
+    {
+     "key": "honor_expedition",
+     "title": "远征会",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "shop_intro"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "用背包中的本家声望币一次付清。购买后自动佩戴，已买的再选免费。",
+      "探路人 · 100 枚",
+      "/everlit_title buy expedition 100",
+      "领航员 · 300 枚",
+      "/everlit_title buy expedition 300",
+      "风暴之眼 · 500 枚",
+      "/everlit_title buy expedition 500",
+      "/everlit_title 查看当前称号，末尾加 off 摘下。佩戴后在多人玩家列表显示。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:guild_coin_expedition"
+    },
+    {
+     "key": "honor_harvest",
+     "title": "丰饶会",
+     "pos": [
+      3,
+      2
+     ],
+     "deps": [
+      "shop_intro"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "用背包中的本家声望币一次付清。购买后自动佩戴，已买的再选免费。",
+      "育苗人 · 100 枚",
+      "/everlit_title buy harvest 100",
+      "金穗使 · 300 枚",
+      "/everlit_title buy harvest 300",
+      "四季司厨 · 500 枚",
+      "/everlit_title buy harvest 500",
+      "/everlit_title 查看当前称号，末尾加 off 摘下。佩戴后在多人玩家列表显示。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:guild_coin_harvest"
+    },
+    {
+     "key": "honor_builder",
+     "title": "营造会",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "shop_intro"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "text": [
+      "用背包中的本家声望币一次付清。购买后自动佩戴，已买的再选免费。",
+      "砌石工 · 100 枚",
+      "/everlit_title buy builder 100",
+      "筑城师 · 300 枚",
+      "/everlit_title buy builder 300",
+      "天际绘师 · 500 枚",
+      "/everlit_title buy builder 500",
+      "/everlit_title 查看当前称号，末尾加 off 摘下。佩戴后在多人玩家列表显示。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "everlit:guild_coin_builder"
+    },
+    {
+     "key": "honor_archive",
+     "title": "八十封来信",
+     "pos": [
+      3,
+      5
+     ],
+     "deps": [
+      "leaf_1",
+      "leaf_2",
+      "leaf_3",
+      "leaf_4",
+      "leaf_5",
+      "leaf_6",
+      "leaf_7",
+      "leaf_8",
+      "leaf_9",
+      "leaf_10",
+      "leaf_11",
+      "leaf_12",
+      "leaf_13",
+      "leaf_14",
+      "leaf_15",
+      "leaf_16",
+      "leaf_17",
+      "leaf_18",
+      "leaf_19",
+      "leaf_20",
+      "leaf_21",
+      "leaf_22",
+      "leaf_23",
+      "leaf_24",
+      "leaf_25",
+      "leaf_26",
+      "leaf_27",
+      "leaf_28",
+      "leaf_29",
+      "leaf_30",
+      "leaf_31",
+      "leaf_32",
+      "leaf_33",
+      "leaf_34",
+      "leaf_35",
+      "leaf_36",
+      "leaf_37",
+      "leaf_38",
+      "leaf_39",
+      "leaf_40",
+      "leaf_41",
+      "leaf_42",
+      "leaf_43",
+      "leaf_44",
+      "leaf_45",
+      "leaf_46",
+      "leaf_47",
+      "leaf_48",
+      "leaf_49",
+      "leaf_50",
+      "leaf_51",
+      "leaf_52",
+      "leaf_53",
+      "leaf_54",
+      "leaf_55",
+      "leaf_56",
+      "leaf_57",
+      "leaf_58",
+      "leaf_59",
+      "leaf_60",
+      "leaf_61",
+      "leaf_62",
+      "leaf_63",
+      "leaf_64",
+      "leaf_65",
+      "leaf_66",
+      "leaf_67",
+      "leaf_68",
+      "leaf_69",
+      "leaf_70",
+      "leaf_71",
+      "leaf_72",
+      "leaf_73",
+      "leaf_74",
+      "leaf_75",
+      "leaf_76",
+      "leaf_77",
+      "leaf_78",
+      "leaf_79",
+      "leaf_80"
+     ],
+     "optional": true,
+     "hide_until_deps_complete": false,
+     "text": [
+      "集齐八十篇并完成每一项登记。勾选后输入 /everlit_title archive 佩戴专属称号。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "icon": "minecraft:written_book",
+     "rewards": [
+      {
+       "stage": "everlit_title_archive",
+       "name": "港口编年史家"
+      }
      ]
     }
    ]

@@ -538,7 +538,58 @@ def draw_relay(row):
     return c
 
 
+# 以四行四位图标在杯身上嵌色。点灯按盏数，行会和猎获按来源取徽记。
+TROPHY_INLAYS = {
+    "guild_artisan": "f662", "guild_nexus": "27e4", "guild_arcane": "6996",
+    "guild_expedition": "3e48", "guild_harvest": "5a64", "guild_builder": "6f99",
+    "lit_1": "2627", "lit_2": "e24f", "lit_3": "e26e", "lit_4": "aaf2",
+    "lit_5": "f8e7", "lit_6": "68e6", "lit_7": "f124",
+    "mark_wroughtnaut": "ff66", "mark_umvuthi": "9696", "mark_wither": "afe4",
+    "mark_elder_guardian": "6ff6", "mark_frostmaw": "9669", "mark_monstrosity": "9ff9",
+    "mark_naga": "3c36", "mark_lich": "9f66", "mark_slider": "f99f",
+    "mark_valkyrie_queen": "9f62", "mark_warden": "9966", "mark_forgotten_guardian": "6ff9",
+    "mark_stalker": "6999", "mark_ignis": "26b6", "mark_ender_guardian": "f66f",
+    "mark_harbinger": "f6f6", "mark_leviathan": "b5a6", "mark_ancient_remnant": "46f6",
+    "mark_maledictus": "f2f2", "mark_scylla": "9699", "mark_gorgon": "5a5a",
+    "mark_cyclops": "6f96", "mark_hydra": "bfe4", "mark_fire_dragon": "4eb6",
+    "mark_ice_dragon": "6f69", "mark_lightning_dragon": "36c4",
+    "mark_luxtructosaurus": "beac", "mark_captain_cornelia": "2fa6",
+}
+
+
+def draw_trophy(row):
+    emblem = TROPHY_INLAYS[row["id"].removeprefix("trophy_")]
+    canvas = Canvas()
+    base = rgb(row["color"])
+    ink, dark, mid, light, high = tones(base)
+    brass, gold, glint = (143, 85, 41), (232, 172, 62), (255, 238, 168)
+    canvas.rect(0, 0, 15, 15, ink)
+    canvas.rect(1, 1, 14, 14, dark)
+    canvas.rect(1, 1, 14, 1, light)
+    canvas.rect(1, 2, 1, 13, mid)
+    canvas.rect(2, 2, 13, 13, mix(ink, (38, 32, 49), 0.6))
+    for x in (2, 11):
+        canvas.rect(x, 4, x + 2, 7, gold)
+        canvas.rect(x + 1, 5, x + 1, 6, ink)
+        canvas.set(x, 4, glint)
+    canvas.rect(4, 3, 11, 8, gold)
+    canvas.rect(4, 3, 11, 3, glint)
+    canvas.rect(11, 4, 11, 8, brass)
+    canvas.rect(5, 4, 10, 8, dark)
+    for y, bits in enumerate(emblem, 4):
+        for x in range(4):
+            canvas.set(6 + x, y, high if int(bits, 16) & (8 >> x) else ink)
+    canvas.rect(5, 9, 10, 9, gold)
+    canvas.rect(7, 10, 8, 11, brass)
+    canvas.rect(7, 10, 7, 11, glint)
+    canvas.rect(5, 12, 10, 12, gold)
+    canvas.rect(4, 13, 11, 13, brass)
+    return canvas
+
+
 def draw(row):
+    if row["id"].startswith("trophy_"):
+        return draw_trophy(row)
     item_id = row["id"]
     tier = max(1, min(5, number_at_end(item_id)))
     if item_id.startswith("dock_"):
