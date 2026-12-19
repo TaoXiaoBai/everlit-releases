@@ -300,6 +300,18 @@ def configure_client_fixture(out_dir: Path):
     # Keep the tested area local. Leave the heap, watchdog, game files and assertions intact.
     options.write_bytes(b"lang:zh_cn\nrenderDistance:3\nsimulationDistance:5\nmaxFps:30\nmipmapLevels:0\n")
     print("ci_inputs: 临时单人客户端视距 3，模拟距离 5，帧率上限 30，mipmap 0")
+    # Leave enough heap for the full EMI suffix arrays. ModernFix resolves models on demand.
+    # Never change a supplied pack setting or an existing client configuration.
+    config = run / "config"
+    if config.is_symlink():
+        return
+    config.mkdir(exist_ok=True)
+    try:
+        with (config / "modernfix-mixins.properties").open("x", encoding="ascii") as fh:
+            fh.write("mixin.perf.dynamic_resources=true\n")
+    except FileExistsError:
+        return
+    print("ci_inputs: 仅临时实例使用 ModernFix 按需加载模型")
 
 
 if __name__ == "__main__":
