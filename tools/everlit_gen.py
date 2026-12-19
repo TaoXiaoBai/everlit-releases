@@ -233,6 +233,22 @@ def outputs(root: Path):
         files[f"{kjs}/server_scripts/everlit_generated_tags.js"] = build_tags(tags).encode("utf-8")
     if recipes:
         files[f"{kjs}/server_scripts/everlit_generated_recipes.js"] = build_recipes(recipes).encode("utf-8")
+    rail = read_json(sheets / "rail_recipes.json", {})
+    if rail:
+        source = "design/sheets/rail_recipes.json"
+        lines = [HEADER.format(source=source), "ServerEvents.recipes(function (event) {"]
+        for ore, vein in rail["veins"].items():
+            path = f"{kjs}/data/createoreexcavation/recipes/ore_vein_type/{ore}.json"
+            files[path] = (json.dumps(vein, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        for ore in rail["closed"]:
+            # 同时关闭探矿器看到的矿脉和钻机实际使用的配方。
+            for kind in ("ore_vein_type", "drilling"):
+                rid = f"createoreexcavation:{kind}/{ore}"
+                lines.append(f"  event.remove({{ id: {js(rid)} }})")
+        for rid in rail["disabled"]:
+            lines.append(f"  event.remove({{ id: {js(rid)} }})")
+        lines.append("})")
+        files[f"{kjs}/server_scripts/everlit_rail_recipes.js"] = ("\n".join(lines) + "\n").encode("utf-8")
     loot = read_csv(sheets / "loot.csv")
     if loot:
         files[f"{kjs}/server_scripts/everlit_generated_loot.js"] = build_loot(loot).encode("utf-8")

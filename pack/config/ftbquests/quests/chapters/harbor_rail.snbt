@@ -45,7 +45,11 @@
 		}
 		{
 			dependencies: ["629ACCFA6A6C8D03"]
-			description: ["{everlit.quest.rail_yard.text0}"]
+			description: [
+				"{everlit.quest.rail_yard.text0}"
+				""
+				"{everlit.quest.rail_yard.text2}"
+			]
 			hide_until_deps_complete: true
 			icon: "railways:semaphore"
 			id: "18A416B5E487F702"
@@ -131,7 +135,11 @@
 				"6E26C9DCBA159125"
 				"42A02738B7A4E4CA"
 			]
-			description: ["{everlit.quest.rail_mine.text0}"]
+			description: [
+				"{everlit.quest.rail_mine.text0}"
+				""
+				"{everlit.quest.rail_mine.text2}"
+			]
 			hide_until_deps_complete: true
 			icon: "createoreexcavation:vein_finder"
 			id: "5A7A9FD07B990E66"
@@ -156,7 +164,11 @@
 		}
 		{
 			dependencies: ["5A7A9FD07B990E66"]
-			description: ["{everlit.quest.rail_power.text0}"]
+			description: [
+				"{everlit.quest.rail_power.text0}"
+				""
+				"{everlit.quest.rail_power.text2}"
+			]
 			hide_until_deps_complete: true
 			icon: "create_new_age:generator_coil"
 			id: "101DC9FCE24597C8"
@@ -190,7 +202,11 @@
 				"101DC9FCE24597C8"
 				"75D6B57102F233CA"
 			]
-			description: ["{everlit.quest.rail_machinery.text0}"]
+			description: [
+				"{everlit.quest.rail_machinery.text0}"
+				""
+				"{everlit.quest.rail_machinery.text2}"
+			]
 			hide_until_deps_complete: true
 			icon: "createdieselgenerators:diesel_engine"
 			id: "5F697830C9EDB637"

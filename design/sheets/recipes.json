@@ -3912,5 +3912,371 @@
    "draconicevolution:machines/crafting_core"
   ],
   "source": "homing.csv · Draconic Evolution · 聚合装置的合成核心"
+ },
+ {
+  "id": "home_rail_semaphore",
+  "output": "railways:semaphore",
+  "replaces": [
+   "railways:crafting/semaphore"
+  ],
+  "source": "货场 2 阶，一批四个臂板信号机",
+  "type": "shaped",
+  "pattern": [
+   " S ",
+   "FCT",
+   "XS "
+  ],
+  "key": {
+   "C": "create:andesite_casing",
+   "F": "#minecraft:fences",
+   "S": "#railways:internal/plates/iron_plates",
+   "T": "create:electron_tube",
+   "X": "everlit:tech_core_ch1"
+  },
+  "count": 4
+ },
+ {
+  "id": "home_rail_track_coupler",
+  "output": "railways:track_coupler",
+  "replaces": [
+   "railways:crafting/track_coupler"
+  ],
+  "source": "货场 2 阶，列车连接器",
+  "type": "shaped",
+  "pattern": [
+   " = ",
+   "X# ",
+   " T "
+  ],
+  "key": {
+   "#": "minecraft:redstone",
+   "=": "#railways:internal/plates/iron_plates",
+   "T": "create:railway_casing",
+   "X": "everlit:tech_core_ch1"
+  },
+  "count": 1
+ },
+ {
+  "id": "home_rail_vein_finder",
+  "output": "createoreexcavation:vein_finder",
+  "replaces": [
+   "createoreexcavation:vein_finder"
+  ],
+  "source": "货场 3 阶，探矿器",
+  "type": "shaped",
+  "pattern": [
+   "eaX",
+   "rs ",
+   "  s"
+  ],
+  "key": {
+   "a": "#forge:gems/amethyst",
+   "e": "minecraft:ender_eye",
+   "r": "#forge:ores/redstone",
+   "s": "#forge:rods/wooden",
+   "X": "everlit:tech_core_ch2"
+  },
+  "count": 1
+ },
+ {
+  "id": "home_rail_vein_atlas",
+  "output": "createoreexcavation:vein_atlas",
+  "replaces": [
+   "createoreexcavation:vein_atlas"
+  ],
+  "source": "货场 3 阶，矿脉图册",
+  "type": "shaped",
+  "pattern": [
+   "caX",
+   "mb "
+  ],
+  "key": {
+   "a": "#forge:gems/amethyst",
+   "b": "minecraft:writable_book",
+   "c": "#forge:chests",
+   "m": "minecraft:map",
+   "X": "everlit:tech_core_ch2"
+  },
+  "count": 1
+ },
+ {
+  "id": "home_rail_sample_drill",
+  "output": "createoreexcavation:sample_drill",
+  "replaces": [
+   "createoreexcavation:sample_drill"
+  ],
+  "source": "货场 3 阶，取样钻机",
+  "type": "custom",
+  "json": {
+   "type": "create:mechanical_crafting",
+   "acceptMirrored": true,
+   "key": {
+    "C": {
+     "item": "create:brass_casing"
+    },
+    "D": {
+     "item": "create:mechanical_drill"
+    },
+    "b": {
+     "tag": "forge:plates/brass"
+    },
+    "e": {
+     "item": "create:electron_tube"
+    },
+    "m": {
+     "item": "create:precision_mechanism"
+    },
+    "s": {
+     "item": "create:sturdy_sheet"
+    },
+    "X": {
+     "item": "everlit:tech_core_ch2"
+    }
+   },
+   "pattern": [
+    "beb",
+    "mCX",
+    "sDs"
+   ],
+   "result": {
+    "item": "createoreexcavation:sample_drill"
+   }
+  },
+  "refs": [
+   "create:brass_casing",
+   "create:mechanical_drill",
+   "#forge:plates/brass",
+   "create:electron_tube",
+   "create:precision_mechanism",
+   "create:sturdy_sheet",
+   "everlit:tech_core_ch2"
+  ]
+ },
+ {
+  "id": "home_rail_drilling_machine",
+  "output": "createoreexcavation:drilling_machine",
+  "replaces": [
+   "createoreexcavation:drilling_machine"
+  ],
+  "source": "货场 3 阶，五乘五钻机",
+  "type": "custom",
+  "json": {
+   "type": "create:mechanical_crafting",
+   "acceptMirrored": true,
+   "key": {
+    "B": {
+     "tag": "forge:storage_blocks/brass"
+    },
+    "C": {
+     "item": "create:brass_casing"
+    },
+    "D": {
+     "item": "create:mechanical_drill"
+    },
+    "F": {
+     "item": "create:brass_tunnel"
+    },
+    "S": {
+     "item": "create:spout"
+    },
+    "b": {
+     "tag": "forge:plates/brass"
+    },
+    "e": {
+     "item": "create:electron_tube"
+    },
+    "m": {
+     "item": "create:precision_mechanism"
+    },
+    "s": {
+     "item": "create:sturdy_sheet"
+    },
+    "t": {
+     "item": "create:copper_casing"
+    },
+    "X": {
+     "item": "everlit:tech_core_ch2"
+    }
+   },
+   "pattern": [
+    "BbtbB",
+    "beSeb",
+    "CmDmF",
+    "bsssb",
+    "BbXbB"
+   ],
+   "result": {
+    "item": "createoreexcavation:drilling_machine"
+   }
+  },
+  "refs": [
+   "#forge:storage_blocks/brass",
+   "create:brass_casing",
+   "create:mechanical_drill",
+   "create:brass_tunnel",
+   "create:spout",
+   "#forge:plates/brass",
+   "create:electron_tube",
+   "create:precision_mechanism",
+   "create:sturdy_sheet",
+   "create:copper_casing",
+   "everlit:tech_core_ch2"
+  ]
+ },
+ {
+  "id": "home_rail_extractor",
+  "output": "createoreexcavation:extractor",
+  "replaces": [
+   "createoreexcavation:extractor"
+  ],
+  "source": "货场 3 阶，五乘五流体抽取机",
+  "type": "custom",
+  "json": {
+   "type": "create:mechanical_crafting",
+   "acceptMirrored": true,
+   "key": {
+    "B": {
+     "tag": "forge:storage_blocks/brass"
+    },
+    "C": {
+     "item": "create:brass_casing"
+    },
+    "D": {
+     "item": "create:mechanical_drill"
+    },
+    "H": {
+     "item": "create:hose_pulley"
+    },
+    "P": {
+     "item": "create:mechanical_pump"
+    },
+    "b": {
+     "tag": "forge:plates/brass"
+    },
+    "e": {
+     "item": "create:electron_tube"
+    },
+    "m": {
+     "item": "create:precision_mechanism"
+    },
+    "s": {
+     "item": "create:sturdy_sheet"
+    },
+    "X": {
+     "item": "everlit:tech_core_ch2"
+    }
+   },
+   "pattern": [
+    "BbPbB",
+    "beHeb",
+    "CmDmb",
+    "bsssb",
+    "BbXbB"
+   ],
+   "result": {
+    "item": "createoreexcavation:extractor"
+   }
+  },
+  "refs": [
+   "#forge:storage_blocks/brass",
+   "create:brass_casing",
+   "create:mechanical_drill",
+   "create:hose_pulley",
+   "create:mechanical_pump",
+   "#forge:plates/brass",
+   "create:electron_tube",
+   "create:precision_mechanism",
+   "create:sturdy_sheet",
+   "everlit:tech_core_ch2"
+  ]
+ },
+ {
+  "id": "home_rail_generator_coil",
+  "output": "create_new_age:generator_coil",
+  "replaces": [
+   "create_new_age:shaped/generator_coil"
+  ],
+  "source": "货场 3 阶，货场发电线圈",
+  "type": "shaped",
+  "pattern": [
+   "CCC",
+   "CAC",
+   "CXC"
+  ],
+  "key": {
+   "A": "create:andesite_alloy_block",
+   "C": "#forge:ingots/copper",
+   "X": "everlit:tech_core_ch2"
+  },
+  "count": 1
+ },
+ {
+  "id": "home_rail_diesel_engine",
+  "output": "createdieselgenerators:diesel_engine",
+  "replaces": [
+   "createdieselgenerators:crafting/diesel_engine"
+  ],
+  "source": "货场 4 阶，柴油引擎",
+  "type": "shaped",
+  "pattern": [
+   "XQ ",
+   "PBP",
+   "SFS"
+  ],
+  "key": {
+   "P": "createdieselgenerators:engine_piston",
+   "Q": "minecraft:flint_and_steel",
+   "B": "#forge:storage_blocks/brass",
+   "S": "minecraft:polished_blackstone_slab",
+   "F": "create:fluid_tank",
+   "X": "everlit:tech_core_ch3"
+  },
+  "count": 1
+ },
+ {
+  "id": "home_rail_huge_diesel_engine",
+  "output": "createdieselgenerators:huge_diesel_engine",
+  "replaces": [
+   "createdieselgenerators:crafting/huge_diesel_engine"
+  ],
+  "source": "货场 4 阶，巨型柴油引擎",
+  "type": "shaped",
+  "pattern": [
+   "AFA",
+   "SES",
+   "PBX"
+  ],
+  "key": {
+   "E": "create:steam_engine",
+   "B": "#forge:storage_blocks/brass",
+   "S": "#forge:plates/brass",
+   "F": "minecraft:flint_and_steel",
+   "A": "create:andesite_alloy",
+   "P": "create:fluid_pipe",
+   "X": "everlit:tech_core_ch3"
+  },
+  "count": 1
+ },
+ {
+  "id": "home_rail_cannon_mount",
+  "output": "createbigcannons:cannon_mount",
+  "replaces": [
+   "createbigcannons:cannon_mount"
+  ],
+  "source": "货场 4 阶，运输用炮架",
+  "type": "shaped",
+  "pattern": [
+   "ISI",
+   "SCS",
+   "GXG"
+  ],
+  "key": {
+   "C": "create:andesite_casing",
+   "G": "#createbigcannons:gunpowder",
+   "I": "#forge:plates/iron",
+   "S": "create:shaft",
+   "X": "everlit:tech_core_ch3"
+  },
+  "count": 1
  }
 ]

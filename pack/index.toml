@@ -188,7 +188,7 @@ hash = "09b039a79fd849405cee0941511907f2eb96464aea19d8c24e96394bde2a9183"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/harbor_rail.snbt"
-hash = "87fda5b22d41aa5a123bc7ae299e781cb707268e610b9edbb50ce64e7e276e9a"
+hash = "e06b0d2521f4d8682c8604eb503de4c0dacf77804161472267e3b3dacbb60fbe"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/innkitchen.snbt"
@@ -339,6 +339,14 @@ file = "config/supplementaries-client.toml"
 hash = "e44c5f1cd8e428deaf2ab3b0ecdce9668f741bf2c8b21bc524b8b7e61e9111f1"
 
 [[files]]
+file = "defaultconfigs/createbigcannons-server.toml"
+hash = "d8f07a36ccb8fafcee902b8e0a5ff8c323eeccf769f3b6840b3884f079269fe9"
+
+[[files]]
+file = "defaultconfigs/createoreexcavation-server.toml"
+hash = "10954f63d9b8eb1651234f29237d317091bf97db9534b409e5efac178ac87f3a"
+
+[[files]]
 file = "kubejs/assets/ad_astra_giselle_addon/lang/zh_cn.json"
 hash = "5f9cf068e90650b199db9470e5e96a0e7b415e4eb39a120333495d44dbf52d18"
 
@@ -380,11 +388,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "65ead4660b7ed43ffbb26536c1cd3664fdf2cc5b040ec9ac93e47b1370860fe1"
+hash = "d345b121feef5cf64bdd0f75c40d0c6f06f2ed1b9bcb8e827e8fffbcb5a30806"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "28fb397fb68d12e2e34259cd69ac3b010b494c18c2e15303af7c1f1113cac704"
+hash = "4276b2fc536df12e13bab00b7b39a127142df0e6980cc1fa68de42cb33778e9d"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -1155,6 +1163,22 @@ file = "kubejs/config/everlit.json"
 hash = "0af2a2b44027ee34dc41910d434d86a1687259a09512573c68ad3043f01bbc0a"
 
 [[files]]
+file = "kubejs/data/createoreexcavation/recipes/ore_vein_type/coal.json"
+hash = "77f78dbacd980231846a3fc225a798006f1b1871030522b56e28d4ebb4af1b3c"
+
+[[files]]
+file = "kubejs/data/createoreexcavation/recipes/ore_vein_type/copper.json"
+hash = "808980e982c7f7d26b7cb1ff53c06a39ebb6c50d7f0bcdb152b18c3bd2b80021"
+
+[[files]]
+file = "kubejs/data/createoreexcavation/recipes/ore_vein_type/iron.json"
+hash = "0b5d3bb7f770fe1c84510cb5139f145d00382f19c1c4d122f58ec5465f143c8e"
+
+[[files]]
+file = "kubejs/data/createoreexcavation/recipes/ore_vein_type/zinc.json"
+hash = "1990c79b20dc02c062b38514fbab5622725bc2160756d7605e7f5995ae273ca9"
+
+[[files]]
 file = "kubejs/data/ctov/tags/items/wares/cardboard_box.json"
 hash = "c3a937598aa9d3d507807ac0642914aae9008aa06eff446df3b18139c06ccd39"
 
@@ -1612,7 +1636,7 @@ hash = "efe0ff5ffcf477f795402a745a6ad9c47e555c187bc4651dd135e3f0de73b023"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_recipes.js"
-hash = "61feb24a689de06b7ac900bfb207df23e5c99be16a1e2eaff61394aa6b38755d"
+hash = "2d966c194735786bae7c1ea48ffeaf235bf3b3bca4404a29a2cb33e3646044e7"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_station.js"
@@ -1649,6 +1673,10 @@ hash = "9f69b9033ef47bb9ebc9f3ee5501d1222d58dfd2d94795da744adf64c3ac1278"
 [[files]]
 file = "kubejs/server_scripts/everlit_rail.js"
 hash = "71bac5004e203ed62a6021ba33d6636a0dded7adafd14a606083a2cd82862c5c"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_rail_recipes.js"
+hash = "98bbefe621623b39572bd02ab884a90d1920956754571e676a7c6435bd147973"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_station.js"

@@ -453,11 +453,80 @@ class Expansion(unittest.TestCase):
             meta = tomllib.loads((root / "pack/mods" / (slug + ".pw.toml")).read_text())
             self.assertEqual(str(meta["update"]["curseforge"]["file-id"]), pins[slug])
 
+    def test_rail_recipe_gates(self):
+        root = ci_inputs.ROOT
+        sheets = root / "design/sheets"
+        expected = {
+            2: {"railways:semaphore", "railways:track_coupler"},
+            3: {"createoreexcavation:" + k for k in ("vein_finder", "vein_atlas", "sample_drill",
+                                                    "drilling_machine", "extractor")} | {"create_new_age:generator_coil"},
+            4: {"createdieselgenerators:diesel_engine", "createdieselgenerators:huge_diesel_engine",
+                "createbigcannons:cannon_mount"},
+        }
+        anchors = {v["item"]: int(v["chapter"]) for v in everlit_gen.read_csv(sheets / "homing.csv")
+                   if v["category"] == "锚点件"}
+        recipes = json.loads((sheets / "recipes.json").read_text())
+        runs = {r["id"]: r for r in ci_inputs.machine_runs(recipes)}
+        facts = {(f["output"], i) for f in self.book["facts"] for i in f.get("input_any", [])}
+        for tier, items in expected.items():
+            core = f"everlit:tech_core_ch{tier - 1}"
+            for item in items:
+                self.assertEqual(anchors[item], tier)
+                row, = [r for r in recipes if r.get("output") == item]
+                self.assertIn((item, core), facts)
+                self.assertEqual(len(row["replaces"]), 1)
+                self.assertEqual(row["replaces"][0].split(":")[0], item.split(":")[0])
+                if row["type"] == "shaped":
+                    grid = ci_inputs._grid(row)
+                    self.assertEqual(row["count"], 4 if item == "railways:semaphore" else 1)
+                else:
+                    run = runs[row["id"]]
+                    grid = run["grid"]
+                    self.assertEqual(run["kind"], "create:mechanical_crafting")
+                    self.assertEqual(len(grid), 9 if item.endswith(":sample_drill") else 25)
+                    self.assertNotIn("", grid)
+                    self.assertEqual(run["outputs"], [[item, 1]])
+                self.assertEqual(grid.count(core), 1)
+                self.assertEqual(sum(i.startswith("everlit:tech_core_") for i in grid), 1)
+
+    def test_rail_veins_and_cargo(self):
+        root = ci_inputs.ROOT
+        rail = json.loads((root / "design/sheets/rail_recipes.json").read_text())
+        self.assertEqual(set(rail["veins"]), {"coal", "iron", "copper", "zinc"})
+        self.assertCountEqual(rail["closed"], ["diamond", "emerald", "glowstone", "gold", "hardened_diamond",
+                                                "lapis", "nether_gold", "netherite", "quartz", "redstone"])
+        for ore, vein in rail["veins"].items():
+            path = root / f"pack/kubejs/data/createoreexcavation/recipes/ore_vein_type/{ore}.json"
+            self.assertEqual(vein, json.loads(path.read_text()))
+            self.assertEqual(vein["type"], "createoreexcavation:vein")
+            self.assertIs(vein["alwaysFinite"], True)
+            self.assertNotIn("neverFinite", vein)
+            self.assertGreater(vein["amountMin"], 0)
+            self.assertGreaterEqual(vein["amountMax"], vein["amountMin"])
+        blocked = set(rail["disabled"])
+        self.assertEqual(len(blocked), 101)
+        self.assertIn("enderio:smelting/createbigcannons/hardened_nitro", blocked)
+        for name in ("log_cannon_chamber", "ap_shell", "he_shell", "powder_charge", "cannon_drill",
+                     "cutting/large_cast_mould", "sequenced_assembly/pressing_big_cartridge"):
+            self.assertIn("createbigcannons:" + name, blocked)
+        self.assertNotIn("createbigcannons:mixing/alloy_steel", blocked)
+        configs = root / "pack/defaultconfigs"
+        mining = tomllib.loads((configs / "createoreexcavation-server.toml").read_text())
+        artillery = tomllib.loads((configs / "createbigcannons-server.toml").read_text())
+        self.assertIs(mining["defaultInfinite"], False)
+        self.assertEqual(artillery["munitions"]["damageRestriction"], "NO_DAMAGE")
+        self.assertEqual(artillery["failure"]["failureExplosionPower"], 0)
+
     def test_workshop_inputs(self):
         root = ci_inputs.ROOT
         added = json.loads((root / "design/sheets/workshop_items.json").read_text())
         base = set(json.loads((root / "registry-snapshot/items.json").read_text())["ids"])
         wanted = {v for _, v in everlit_quests.item_refs(self.book) if not v.startswith(("#", "everlit:"))}
+        # 货场还有未让玩家逐件登记的替代机型和活塞，也要核对真实注册与配方。
+        for row in json.loads((root / "design/sheets/recipes.json").read_text()):
+            if row["id"].startswith("home_rail_"):
+                wanted.add(row["output"])
+                wanted.update(v for v in everlit_check._recipe_refs(row) if not v.startswith(("#", "everlit:")))
         self.assertEqual(added, sorted(wanted - base))
         # Rechiseled patterns are selected in the chisel UI. Everything else in
         # these new references must also be checked by the live recipe dump.

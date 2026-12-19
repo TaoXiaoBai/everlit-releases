@@ -46651,7 +46651,9 @@
       "rail_line"
      ],
      "text": [
-      "给营造会的站场备好臂板信号机和列车连接器。出发前完成编组，这趟运单绑定同一列车。"
+      "给营造会的站场备好臂板信号机和列车连接器。出发前完成编组，这趟运单绑定同一列车。",
+      "",
+      "臂板信号机每批四个，列车连接器每批一个，两种配方各用一个第一章工艺核心。"
      ],
      "tasks": [
       {
@@ -46735,7 +46737,9 @@
       "ch2_light"
      ],
      "text": [
-      "先登记探矿器和钻机，再选矿区货站。给装车和回车各留一段直轨。"
+      "先登记探矿器和钻机，再选矿区货站。给装车和回车各留一段直轨。",
+      "",
+      "探矿器、图册、取样钻机、钻机和流体抽取机各用一个第二章工艺核心。钻机和抽取机用五乘五动力合成器，核心放底行正中。只钻煤、铁、铜、锌，矿脉会枯竭。"
      ],
      "tasks": [
       {
@@ -46762,7 +46766,9 @@
       "rail_mine"
      ],
      "text": [
-      "备发电线圈、一对移动式存储接口和列车时刻表。验收前先停掉卸货，以免到站时车已空。"
+      "备发电线圈、一对移动式存储接口和列车时刻表。验收前先停掉卸货，以免到站时车已空。",
+      "",
+      "每个发电线圈要一个第二章工艺核心，放在最下面一行正中。"
      ],
      "tasks": [
       {
@@ -46794,7 +46800,9 @@
       "ch3_light"
      ],
      "text": [
-      "这趟给营造会运货场动力和重型底座。把柴油引擎和炮架各 1 个装进车厢。只运设备，无需弹药。"
+      "这趟给营造会运货场动力和重型底座。把柴油引擎和炮架各 1 个装进车厢。只运设备，无需弹药。",
+      "",
+      "柴油引擎、巨型柴油引擎和炮架各需一个第三章工艺核心。大型柴油引擎由普通型升级。这趟交货认普通型。炮架只作货物，炮管和弹药不开放制作。"
      ],
      "tasks": [
       {
@@ -50804,6 +50812,127 @@
     "orchard_11"
    ],
    "claim": "生育的配方中有 ars_nouveau:green_archwood_log"
+  },
+  {
+   "claim": "一批四个臂板信号机要用上一章的工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "railways:semaphore",
+   "input_any": [
+    "everlit:tech_core_ch1"
+   ],
+   "quests": [
+    "rail_yard"
+   ]
+  },
+  {
+   "claim": "列车连接器要用上一章的工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "railways:track_coupler",
+   "input_any": [
+    "everlit:tech_core_ch1"
+   ],
+   "quests": [
+    "rail_yard"
+   ]
+  },
+  {
+   "claim": "探矿器要用上一章的工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "createoreexcavation:vein_finder",
+   "input_any": [
+    "everlit:tech_core_ch2"
+   ],
+   "quests": [
+    "rail_mine"
+   ]
+  },
+  {
+   "claim": "矿脉图册要用上一章的工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "createoreexcavation:vein_atlas",
+   "input_any": [
+    "everlit:tech_core_ch2"
+   ],
+   "quests": [
+    "rail_mine"
+   ]
+  },
+  {
+   "claim": "取样钻机要用上一章的工艺核心",
+   "type": "create:mechanical_crafting",
+   "output": "createoreexcavation:sample_drill",
+   "input_any": [
+    "everlit:tech_core_ch2"
+   ],
+   "quests": [
+    "rail_mine"
+   ]
+  },
+  {
+   "claim": "五乘五钻机要用上一章的工艺核心",
+   "type": "create:mechanical_crafting",
+   "output": "createoreexcavation:drilling_machine",
+   "input_any": [
+    "everlit:tech_core_ch2"
+   ],
+   "quests": [
+    "rail_mine"
+   ]
+  },
+  {
+   "claim": "五乘五流体抽取机要用上一章的工艺核心",
+   "type": "create:mechanical_crafting",
+   "output": "createoreexcavation:extractor",
+   "input_any": [
+    "everlit:tech_core_ch2"
+   ],
+   "quests": [
+    "rail_mine"
+   ]
+  },
+  {
+   "claim": "货场发电线圈要用上一章的工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "create_new_age:generator_coil",
+   "input_any": [
+    "everlit:tech_core_ch2"
+   ],
+   "quests": [
+    "rail_power"
+   ]
+  },
+  {
+   "claim": "柴油引擎要用上一章的工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "createdieselgenerators:diesel_engine",
+   "input_any": [
+    "everlit:tech_core_ch3"
+   ],
+   "quests": [
+    "rail_machinery"
+   ]
+  },
+  {
+   "claim": "巨型柴油引擎要用上一章的工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "createdieselgenerators:huge_diesel_engine",
+   "input_any": [
+    "everlit:tech_core_ch3"
+   ],
+   "quests": [
+    "rail_machinery"
+   ]
+  },
+  {
+   "claim": "运输用炮架要用上一章的工艺核心",
+   "type": "minecraft:crafting_shaped",
+   "output": "createbigcannons:cannon_mount",
+   "input_any": [
+    "everlit:tech_core_ch3"
+   ],
+   "quests": [
+    "rail_machinery"
+   ]
   }
  ],
  "trace_only": [
@@ -51024,7 +51153,8 @@
   "buildinggadgets2:gadget_building",
   "copycats:copycat_beam",
   "copycats:copycat_slab",
-  "interiors:red_chair"
+  "interiors:red_chair",
+  "createdieselgenerators:engine_piston"
  ],
  "drops": [
   {

@@ -73,6 +73,10 @@ def write_recipe_tests(out_dir: Path):
             grid = fact["craft_inputs"] + [""] * (9 - len(fact["craft_inputs"]))
             crafts.append({"name": fact["claim"], "grid": grid, "out": fact["output"],
                            "count": fact["output_count"], "remains": [], "negative": False})
+    rail = everlit_gen.read_json(ROOT / "design/sheets/rail_recipes.json", {})
+    absent.extend(rail.get("disabled", []))
+    for ore in rail.get("closed", []):
+        absent.extend(f"createoreexcavation:{kind}/{ore}" for kind in ("ore_vein_type", "drilling"))
     bosses = []
     for row in everlit_gen.read_csv(ROOT / "design" / "sheets" / "loot.csv"):
         bosses.append({"entity": row["entity"], "item": row["item"], "count": int(row["count"]),
@@ -144,10 +148,10 @@ def machine_runs(recipes):
             run["outputs"] = [_ing(x) for x in j["results"]]
             run["heat"] = j.get("heatRequirement", "")
         elif kind == "create:mechanical_crafting":
-            # 九个格子，从上到下、从左到右；空格写空字符串
+            # 三乘三和五乘五动力合成器，从上到下、从左到右
             grid = []
             for row in j["pattern"]:
-                for ch in row.ljust(3):
+                for ch in row.ljust(len(j["pattern"])):
                     grid.append(_ing(j["key"][ch])[0] if ch != " " else "")
             run["grid"] = grid
             run["outputs"] = [_ing(j["result"])]
