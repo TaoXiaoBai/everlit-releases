@@ -1307,6 +1307,378 @@
 			y: 13.0d
 		}
 		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: ["{everlit.quest.challenge_rate_artisan.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:guild_coin_artisan"
+			id: "01D8211ABD34D386"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					count: 10
+					id: "4B7A635A8EBDE68C"
+					item: "everlit:guild_coin_artisan"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:trial/rate_artisan"
+					criterion: ""
+					id: "02B6C44F63B0EBA9"
+					title: "{everlit.quest.challenge_rate_artisan.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.challenge_rate_artisan.title}"
+			x: 2.0d
+			y: 17.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: ["{everlit.quest.challenge_rate_nexus.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:guild_coin_nexus"
+			id: "45516084781703FC"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					count: 10
+					id: "0D01CCBD710B3809"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:trial/rate_nexus"
+					criterion: ""
+					id: "1F6A1A0504E36E51"
+					title: "{everlit.quest.challenge_rate_nexus.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.challenge_rate_nexus.title}"
+			x: 4.0d
+			y: 17.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: ["{everlit.quest.challenge_rate_arcane.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:guild_coin_arcane"
+			id: "22D69D751D0CDA45"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					count: 10
+					id: "47453A6FD37D8052"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:trial/rate_arcane"
+					criterion: ""
+					id: "37F628DFB4C7AB9C"
+					title: "{everlit.quest.challenge_rate_arcane.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.challenge_rate_arcane.title}"
+			x: 6.0d
+			y: 17.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: ["{everlit.quest.challenge_rate_expedition.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:guild_coin_expedition"
+			id: "0EE6AFBF87086F03"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					count: 10
+					id: "4AC521FFB994BD55"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:trial/rate_expedition"
+					criterion: ""
+					id: "623123DED04BC675"
+					title: "{everlit.quest.challenge_rate_expedition.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.challenge_rate_expedition.title}"
+			x: 8.0d
+			y: 17.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: ["{everlit.quest.challenge_rate_harvest.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:guild_coin_harvest"
+			id: "090789B806CAAC91"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					count: 10
+					id: "3EACD69B77DE6DC0"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:trial/rate_harvest"
+					criterion: ""
+					id: "5AB3AF3051B66608"
+					title: "{everlit.quest.challenge_rate_harvest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.challenge_rate_harvest.title}"
+			x: 10.0d
+			y: 17.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: ["{everlit.quest.challenge_rate_builder.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:guild_coin_builder"
+			id: "7F4D4A13E9E94440"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					count: 10
+					id: "5871068D6B21D04C"
+					item: "everlit:guild_coin_builder"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:trial/rate_builder"
+					criterion: ""
+					id: "2D9719FA1D8ED3E9"
+					title: "{everlit.quest.challenge_rate_builder.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.challenge_rate_builder.title}"
+			x: 12.0d
+			y: 17.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: ["{everlit.quest.challenge_strike_zombie.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:wooden_sword"
+			id: "4A8C990042460E1F"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					count: 5
+					id: "5F3E121D083382FD"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:trial/strike_zombie"
+					criterion: ""
+					id: "11EDF865091CB93D"
+					title: "{everlit.quest.challenge_strike_zombie.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.challenge_strike_zombie.title}"
+			x: 2.0d
+			y: 19.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: ["{everlit.quest.challenge_strike_skeleton.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:stone_axe"
+			id: "00A41088639F5F34"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					count: 5
+					id: "7BB3817F57FB09BC"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:trial/strike_skeleton"
+					criterion: ""
+					id: "0E484BFE2FDF5EA0"
+					title: "{everlit.quest.challenge_strike_skeleton.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.challenge_strike_skeleton.title}"
+			x: 4.0d
+			y: 19.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: ["{everlit.quest.challenge_strike_creeper.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:iron_pickaxe"
+			id: "3523F8628B00F1EC"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					count: 5
+					id: "0CF359265AE59104"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:trial/strike_creeper"
+					criterion: ""
+					id: "7769FD8683382E8F"
+					title: "{everlit.quest.challenge_strike_creeper.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.challenge_strike_creeper.title}"
+			x: 6.0d
+			y: 19.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: ["{everlit.quest.challenge_race_nether.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:netherrack"
+			id: "7CB3B214AC83327D"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					count: 10
+					id: "2B92ABC2A13F82DA"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:trial/race_nether"
+					criterion: ""
+					id: "5623A93306BC8F42"
+					title: "{everlit.quest.challenge_race_nether.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.challenge_race_nether.title}"
+			x: 8.0d
+			y: 19.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: ["{everlit.quest.challenge_race_sky.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:feather"
+			id: "09431D0D159D762E"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					count: 15
+					id: "09453DA79E8B9F30"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:trial/race_sky"
+					criterion: ""
+					id: "0E5536D08C2DF61A"
+					title: "{everlit.quest.challenge_race_sky.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.challenge_race_sky.title}"
+			x: 10.0d
+			y: 19.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: ["{everlit.quest.challenge_race_end.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:end_stone"
+			id: "69EC46CBBF3B3939"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					count: 20
+					id: "30FB256BA762C4CB"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:trial/race_end"
+					criterion: ""
+					id: "000DBAD5FD43C5FC"
+					title: "{everlit.quest.challenge_race_end.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.challenge_race_end.title}"
+			x: 12.0d
+			y: 19.0d
+		}
+		{
 			dependencies: [
 				"4EC32FC9A9720F17"
 				"1D03BC70E716E46C"
@@ -1341,6 +1713,18 @@
 				"67515E46BCB137B1"
 				"3923CECC9682DDB0"
 				"3ED43A4A49109D73"
+				"01D8211ABD34D386"
+				"45516084781703FC"
+				"22D69D751D0CDA45"
+				"0EE6AFBF87086F03"
+				"090789B806CAAC91"
+				"7F4D4A13E9E94440"
+				"4A8C990042460E1F"
+				"00A41088639F5F34"
+				"3523F8628B00F1EC"
+				"7CB3B214AC83327D"
+				"09431D0D159D762E"
+				"69EC46CBBF3B3939"
 			]
 			description: ["{everlit.quest.challenge_seal_5.text0}"]
 			hide_dependency_lines: true
@@ -1366,7 +1750,7 @@
 			]
 			title: "{everlit.quest.challenge_seal_5.title}"
 			x: 2.0d
-			y: 15.0d
+			y: 21.0d
 		}
 		{
 			dependencies: [
@@ -1403,6 +1787,18 @@
 				"67515E46BCB137B1"
 				"3923CECC9682DDB0"
 				"3ED43A4A49109D73"
+				"01D8211ABD34D386"
+				"45516084781703FC"
+				"22D69D751D0CDA45"
+				"0EE6AFBF87086F03"
+				"090789B806CAAC91"
+				"7F4D4A13E9E94440"
+				"4A8C990042460E1F"
+				"00A41088639F5F34"
+				"3523F8628B00F1EC"
+				"7CB3B214AC83327D"
+				"09431D0D159D762E"
+				"69EC46CBBF3B3939"
 			]
 			description: ["{everlit.quest.challenge_seal_10.text0}"]
 			hide_dependency_lines: true
@@ -1428,7 +1824,7 @@
 			]
 			title: "{everlit.quest.challenge_seal_10.title}"
 			x: 4.0d
-			y: 15.0d
+			y: 21.0d
 		}
 		{
 			dependencies: [
@@ -1465,6 +1861,18 @@
 				"67515E46BCB137B1"
 				"3923CECC9682DDB0"
 				"3ED43A4A49109D73"
+				"01D8211ABD34D386"
+				"45516084781703FC"
+				"22D69D751D0CDA45"
+				"0EE6AFBF87086F03"
+				"090789B806CAAC91"
+				"7F4D4A13E9E94440"
+				"4A8C990042460E1F"
+				"00A41088639F5F34"
+				"3523F8628B00F1EC"
+				"7CB3B214AC83327D"
+				"09431D0D159D762E"
+				"69EC46CBBF3B3939"
 			]
 			description: ["{everlit.quest.challenge_seal_15.text0}"]
 			hide_dependency_lines: true
@@ -1490,7 +1898,7 @@
 			]
 			title: "{everlit.quest.challenge_seal_15.title}"
 			x: 6.0d
-			y: 15.0d
+			y: 21.0d
 		}
 		{
 			dependencies: [
@@ -1527,6 +1935,18 @@
 				"67515E46BCB137B1"
 				"3923CECC9682DDB0"
 				"3ED43A4A49109D73"
+				"01D8211ABD34D386"
+				"45516084781703FC"
+				"22D69D751D0CDA45"
+				"0EE6AFBF87086F03"
+				"090789B806CAAC91"
+				"7F4D4A13E9E94440"
+				"4A8C990042460E1F"
+				"00A41088639F5F34"
+				"3523F8628B00F1EC"
+				"7CB3B214AC83327D"
+				"09431D0D159D762E"
+				"69EC46CBBF3B3939"
 			]
 			description: ["{everlit.quest.challenge_seal_20.text0}"]
 			hide_dependency_lines: true
@@ -1552,7 +1972,7 @@
 			]
 			title: "{everlit.quest.challenge_seal_20.title}"
 			x: 8.0d
-			y: 15.0d
+			y: 21.0d
 		}
 		{
 			dependencies: [
@@ -1589,6 +2009,18 @@
 				"67515E46BCB137B1"
 				"3923CECC9682DDB0"
 				"3ED43A4A49109D73"
+				"01D8211ABD34D386"
+				"45516084781703FC"
+				"22D69D751D0CDA45"
+				"0EE6AFBF87086F03"
+				"090789B806CAAC91"
+				"7F4D4A13E9E94440"
+				"4A8C990042460E1F"
+				"00A41088639F5F34"
+				"3523F8628B00F1EC"
+				"7CB3B214AC83327D"
+				"09431D0D159D762E"
+				"69EC46CBBF3B3939"
 			]
 			description: ["{everlit.quest.challenge_seal_25.text0}"]
 			hide_dependency_lines: true
@@ -1614,7 +2046,7 @@
 			]
 			title: "{everlit.quest.challenge_seal_25.title}"
 			x: 10.0d
-			y: 15.0d
+			y: 21.0d
 		}
 		{
 			dependencies: [
@@ -1651,6 +2083,18 @@
 				"67515E46BCB137B1"
 				"3923CECC9682DDB0"
 				"3ED43A4A49109D73"
+				"01D8211ABD34D386"
+				"45516084781703FC"
+				"22D69D751D0CDA45"
+				"0EE6AFBF87086F03"
+				"090789B806CAAC91"
+				"7F4D4A13E9E94440"
+				"4A8C990042460E1F"
+				"00A41088639F5F34"
+				"3523F8628B00F1EC"
+				"7CB3B214AC83327D"
+				"09431D0D159D762E"
+				"69EC46CBBF3B3939"
 			]
 			description: ["{everlit.quest.challenge_seal_30.text0}"]
 			hide_dependency_lines: true
@@ -1676,7 +2120,228 @@
 			]
 			title: "{everlit.quest.challenge_seal_30.title}"
 			x: 12.0d
-			y: 15.0d
+			y: 21.0d
+		}
+		{
+			dependencies: [
+				"4EC32FC9A9720F17"
+				"1D03BC70E716E46C"
+				"757CAEB9D2DD3655"
+				"6AA6632911884365"
+				"5BE97C65C42FE17B"
+				"27D7AF2E4950190B"
+				"2A006D30260D96A9"
+				"54BF2442F94E14D2"
+				"5DE87D20330D4ECC"
+				"184BB3A01390A53C"
+				"7B7FBCE4513CB4B1"
+				"5C9D09862112B7ED"
+				"3976B4B3A5085904"
+				"2F2CE1CB57621C13"
+				"1A9354F42E388222"
+				"0FB8D6F279658310"
+				"23B8FEE9786380AD"
+				"1C4C94962931E430"
+				"13A786006C00BFD6"
+				"4820AED467E3059D"
+				"21951B8CA549FF85"
+				"29EB6808A6CB4CA0"
+				"57B9B04C52BA4EEA"
+				"0F4E18046AE0AD29"
+				"3DE64D6B056C36E0"
+				"4C844BA074C950D2"
+				"0CC1A261095B37AC"
+				"605081BED5EC54C0"
+				"06366A0A7B173A23"
+				"2686B4A7EE1C1DD8"
+				"67515E46BCB137B1"
+				"3923CECC9682DDB0"
+				"3ED43A4A49109D73"
+				"01D8211ABD34D386"
+				"45516084781703FC"
+				"22D69D751D0CDA45"
+				"0EE6AFBF87086F03"
+				"090789B806CAAC91"
+				"7F4D4A13E9E94440"
+				"4A8C990042460E1F"
+				"00A41088639F5F34"
+				"3523F8628B00F1EC"
+				"7CB3B214AC83327D"
+				"09431D0D159D762E"
+				"69EC46CBBF3B3939"
+			]
+			description: ["{everlit.quest.challenge_seal_35.text0}"]
+			hide_dependency_lines: true
+			icon: "everlit:mastery_seal"
+			id: "3E4D9ECB96A09902"
+			min_required_dependencies: 35
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "2A2DAB2EC1D36769"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7F6E8B3E0F7196F8"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.challenge_seal_35.title}"
+			x: 2.0d
+			y: 23.0d
+		}
+		{
+			dependencies: [
+				"4EC32FC9A9720F17"
+				"1D03BC70E716E46C"
+				"757CAEB9D2DD3655"
+				"6AA6632911884365"
+				"5BE97C65C42FE17B"
+				"27D7AF2E4950190B"
+				"2A006D30260D96A9"
+				"54BF2442F94E14D2"
+				"5DE87D20330D4ECC"
+				"184BB3A01390A53C"
+				"7B7FBCE4513CB4B1"
+				"5C9D09862112B7ED"
+				"3976B4B3A5085904"
+				"2F2CE1CB57621C13"
+				"1A9354F42E388222"
+				"0FB8D6F279658310"
+				"23B8FEE9786380AD"
+				"1C4C94962931E430"
+				"13A786006C00BFD6"
+				"4820AED467E3059D"
+				"21951B8CA549FF85"
+				"29EB6808A6CB4CA0"
+				"57B9B04C52BA4EEA"
+				"0F4E18046AE0AD29"
+				"3DE64D6B056C36E0"
+				"4C844BA074C950D2"
+				"0CC1A261095B37AC"
+				"605081BED5EC54C0"
+				"06366A0A7B173A23"
+				"2686B4A7EE1C1DD8"
+				"67515E46BCB137B1"
+				"3923CECC9682DDB0"
+				"3ED43A4A49109D73"
+				"01D8211ABD34D386"
+				"45516084781703FC"
+				"22D69D751D0CDA45"
+				"0EE6AFBF87086F03"
+				"090789B806CAAC91"
+				"7F4D4A13E9E94440"
+				"4A8C990042460E1F"
+				"00A41088639F5F34"
+				"3523F8628B00F1EC"
+				"7CB3B214AC83327D"
+				"09431D0D159D762E"
+				"69EC46CBBF3B3939"
+			]
+			description: ["{everlit.quest.challenge_seal_40.text0}"]
+			hide_dependency_lines: true
+			icon: "everlit:mastery_seal"
+			id: "0D9CABA0CE2FFBD8"
+			min_required_dependencies: 40
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "1157C9B606C848F0"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3A561E95AF1F97E3"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.challenge_seal_40.title}"
+			x: 4.0d
+			y: 23.0d
+		}
+		{
+			dependencies: [
+				"4EC32FC9A9720F17"
+				"1D03BC70E716E46C"
+				"757CAEB9D2DD3655"
+				"6AA6632911884365"
+				"5BE97C65C42FE17B"
+				"27D7AF2E4950190B"
+				"2A006D30260D96A9"
+				"54BF2442F94E14D2"
+				"5DE87D20330D4ECC"
+				"184BB3A01390A53C"
+				"7B7FBCE4513CB4B1"
+				"5C9D09862112B7ED"
+				"3976B4B3A5085904"
+				"2F2CE1CB57621C13"
+				"1A9354F42E388222"
+				"0FB8D6F279658310"
+				"23B8FEE9786380AD"
+				"1C4C94962931E430"
+				"13A786006C00BFD6"
+				"4820AED467E3059D"
+				"21951B8CA549FF85"
+				"29EB6808A6CB4CA0"
+				"57B9B04C52BA4EEA"
+				"0F4E18046AE0AD29"
+				"3DE64D6B056C36E0"
+				"4C844BA074C950D2"
+				"0CC1A261095B37AC"
+				"605081BED5EC54C0"
+				"06366A0A7B173A23"
+				"2686B4A7EE1C1DD8"
+				"67515E46BCB137B1"
+				"3923CECC9682DDB0"
+				"3ED43A4A49109D73"
+				"01D8211ABD34D386"
+				"45516084781703FC"
+				"22D69D751D0CDA45"
+				"0EE6AFBF87086F03"
+				"090789B806CAAC91"
+				"7F4D4A13E9E94440"
+				"4A8C990042460E1F"
+				"00A41088639F5F34"
+				"3523F8628B00F1EC"
+				"7CB3B214AC83327D"
+				"09431D0D159D762E"
+				"69EC46CBBF3B3939"
+			]
+			description: ["{everlit.quest.challenge_seal_45.text0}"]
+			hide_dependency_lines: true
+			icon: "everlit:mastery_seal"
+			id: "561C64D899DE9A21"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "26B75921E561F38D"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "72F84EC0885131C9"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.challenge_seal_45.title}"
+			x: 6.0d
+			y: 23.0d
 		}
 	]
 	subtitle: ["{everlit.chapter.challenge.sub0}"]

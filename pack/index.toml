@@ -32,7 +32,7 @@ hash = "f7b97aace5682b5fd50ca466f4d88b4f9e248462af5ed9344553eb2e2063dacd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/affairs_challenge.snbt"
-hash = "e1cb9fed98579145cebd2a15caafc0a7612153f87fb6b6f3d67cc88ede1b6341"
+hash = "fed49b48e7401008668f46385b827378df9e8ab3212d67d5e927660d8c6170a3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/affairs_honors.snbt"
@@ -672,11 +672,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "d86666d00a8e4b895bfc13fc85a70eb8d125bb4cc73691d29fafb2315f131d29"
+hash = "b416da5cc61e29e38976fc2d006efaa001649e6c551f7e34ed9abd63a47a233d"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "e8aa15ed064e63f7962d8fb41a43a41ef19f21cbf6ed7ad6cf99ff9ce2d5372c"
+hash = "a18c842b01318ce2177ad274d025e64d1556c3ec7026db42284a65fbcde1ebee"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -2767,12 +2767,64 @@ file = "kubejs/data/everlit/advancements/station/final_post.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/trial/race_end.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/trial/race_nether.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/trial/race_sky.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/trial/rate_arcane.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/trial/rate_artisan.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/trial/rate_builder.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/trial/rate_expedition.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/trial/rate_harvest.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/trial/rate_nexus.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/trial/strike_creeper.json"
+hash = "08b357ba11f0f2ee4a776e7bb2dbb3cce10bbe0a95ab04aa497eacf5fe5b99ec"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/trial/strike_skeleton.json"
+hash = "97696954164b242a4987b5f4ffbf0a46d0a534728f2cb5c08d9eb9c525fa230a"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/trial/strike_zombie.json"
+hash = "c661736f8f173767e6e381049c304666aba02739b03c5f3f38f84d1799ba8ea7"
+
+[[files]]
 file = "kubejs/data/everlit/lithostitched/worldgen_modifier/structure_lists.json"
 hash = "37d4128dce0eeb6b839973816c0dc2578de69e97dc70e7cd3c4d2776cf4b00aa"
 
 [[files]]
 file = "kubejs/data/everlit/lithostitched/worldgen_modifier/structure_pools.json"
 hash = "70d648ad8e4c1a86291ac51222ba8a5e82e089a19651daba956c092eb00ccc58"
+
+[[files]]
+file = "kubejs/data/everlit/tags/damage_type/close_attack.json"
+hash = "45345982e65c4a823ea31ba4e4d42d76d9303ab4bf8443042741456b89d27274"
 
 [[files]]
 file = "kubejs/data/everlit/tags/entity_types/danger_exempt.json"
@@ -2956,7 +3008,7 @@ hash = "d092a8961095c437e7dab87715e45801c365adcefd5501116e79eb3467f4fbd9"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_beacon.js"
-hash = "29a12c184fe38c7d1bc996796daa28bdfaebd0f6cabd53cdbe3517694af9dcb0"
+hash = "71de05e5091a8aa2eb8fb9d2a0125b888f835862323874de128af96b9dce16b4"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_capabilities.js"
@@ -3028,7 +3080,7 @@ hash = "94df72ec065bde2fceb6097a83937f0746df333b0dcfff291946d98741442a62"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_receipts.js"
-hash = "8d42752ddfa381a89c4e7cbc95982dfdc6cb66bc6b8bd6d4f109642dc6fee543"
+hash = "0769d7bd4c27fe6c866d5d3d4fcd374f141464c059c3a3304fe725c14fb1d68e"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_recipes.js"
@@ -3099,6 +3151,10 @@ file = "kubejs/server_scripts/everlit_titles.js"
 hash = "239611463f004ef974eaafd5cf7e2f36ef3b25b94125b340d96817a4eaa0f63f"
 
 [[files]]
+file = "kubejs/server_scripts/everlit_trials.js"
+hash = "2ad456e45e13b10d6992f578942373d9acea75c7f04a39281eefe87f39221157"
+
+[[files]]
 file = "kubejs/server_scripts/everlit_weekly.js"
 hash = "0ab9be48a5de194b0ebca362b8daa38705d3c3b8f7b8d8a93e1320e7d6c28416"
 
@@ -3108,7 +3164,7 @@ hash = "2ab7d363e839ee79fde36293de35cc31b289ed1eb0ac0672a22fbf11d28c127c"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_forge_hooks.js"
-hash = "e2e4582aef009fc5bf656c8eee551e1d1e8885e7b7d0adcad4c646357646e5ae"
+hash = "166967eb7adeebdbc1fc73fdc893fe2541d6e0ca0380de0fe242b675fac2e22b"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_generated_registry.js"

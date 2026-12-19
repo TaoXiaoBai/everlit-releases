@@ -611,7 +611,15 @@ class Expansion(unittest.TestCase):
                                  payout, q["key"])
         page = self.pages["challenge"]["quests"]
         goals = [q["key"] for q in page if q["key"] != "challenge_intro" and not q["key"].startswith("challenge_seal_")]
-        self.assertEqual(33, len(goals))
+        self.assertEqual(45, len(goals))
+        self.assertEqual(33, sum(not k.startswith(("challenge_race_", "challenge_strike_", "challenge_rate_")) for k in goals))
+        for prefix, n in [("rate", 6), ("strike", 3), ("race", 3)]:
+            tasks = [self.quests[k] for k in goals if k.startswith("challenge_" + prefix + "_")]
+            self.assertEqual(n, len(tasks))
+            for task in tasks:
+                self.assertTrue(task["optional"])
+                self.assertEqual(task["deps"], ["challenge_intro"])
+                self.assertEqual(task["tasks"][0]["advancement"], "everlit:trial/" + task["key"][10:])
         for k in goals:
             rewards = [r["count"] for r in self.quests[k]["rewards"] if r.get("item") in allowed]
             self.assertEqual(len(rewards), 1)
@@ -622,7 +630,11 @@ class Expansion(unittest.TestCase):
             self.assertEqual(q["rewards"], [dict(item=SEAL, count=1)])
             obj = everlit_quests._quest(q)
             self.assertEqual(obj["progression_mode"], "linear")
-            self.assertEqual(obj["min_required_dependencies"], n)
+            if n == len(goals):
+                self.assertNotIn("min_required_dependencies", obj)
+                self.assertEqual(len(obj["dependencies"]), 45)
+            else:
+                self.assertEqual(obj["min_required_dependencies"], n)
             self.assertFalse(obj.get("can_repeat"))
         recipes = (ci_inputs.ROOT / "design/sheets/recipes.json").read_text(encoding="utf-8")
         self.assertTrue(all(item not in recipes for item in allowed | {SEAL, "everlit:guild_coin"}))
@@ -689,7 +701,13 @@ class Expansion(unittest.TestCase):
         for g in reach.GUILDS:
             normal = sum(not q.get("repeatable") for q in self.pages[g]["quests"])
             self.assertEqual(totals.pop(g), normal + 7 * 9)
-        self.assertEqual(totals, dict(challenge=425, auto1=164, ch5=4, ch6=8, final=12, board=336))
+        trial = {name: sum(reward["count"] for key, q in self.quests.items()
+                           if key.startswith("challenge_" + name + "_")
+                           for reward in q["rewards"] if reward.get("item", "").startswith(COIN))
+                 for name in ("race", "rate", "strike")}
+        self.assertEqual(trial, dict(race=45, rate=60, strike=15))
+        self.assertEqual(totals["challenge"] - sum(trial.values()), 425)
+        self.assertEqual(totals, dict(challenge=545, auto1=164, ch5=4, ch6=8, final=12, board=336))
         for desk in self.book["dispatch"]:
             guild = desk["guild"]
             prefix = "master_" + guild + "_"

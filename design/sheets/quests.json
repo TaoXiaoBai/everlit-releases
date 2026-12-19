@@ -29951,9 +29951,9 @@
      "text": [
       "这一页的事没有人要求你做，做了也不开放任何新东西。",
       "",
-      "上排是首领，中间两排是六家满仓和进阶制作，最下面一排是收集。",
+      "上方有首领、满仓、进阶制作和收集。第五章后还可练限时加工、指定武器最后一击和跨维速通。下方分别记录 45 项计分目标与每五项一次的领令。",
       "",
-      "按难度给 5、10、15 或 20 枚对应行会的声望币。每完成 5 项不同挑战，到末行领 1 枚精通令。数量未经试玩校准。"
+      "按难度给 5、10、15 或 20 枚对应行会的声望币。每完成 5 项不同挑战，到下方领 1 枚精通令。数量未经试玩校准。"
      ],
      "tasks": [
       {
@@ -31131,11 +31131,359 @@
      "hide_until_deps_complete": true
     },
     {
+     "key": "challenge_rate_artisan",
+     "title": "工匠 · 一分钟十六批",
+     "pos": [
+      2,
+      17
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "点亮五级塔后选一条已学会的工匠塔内加工线。从第一次实际出货开始计时，60 秒内由本人按同一做法做完 16 批。每次结算按实际批数累加，换做法重新计，断线照计时。背包旧货不算。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:trial/rate_artisan",
+       "name": "工匠 · 一分钟十六批"
+      }
+     ],
+     "icon": "everlit:guild_coin_artisan",
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_artisan",
+       "count": 10
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "challenge_rate_nexus",
+     "title": "枢机 · 一分钟十六批",
+     "pos": [
+      4,
+      17
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "点亮五级塔后选一条已学会的枢机塔内加工线。从第一次实际出货开始计时，60 秒内由本人按同一做法做完 16 批。每次结算按实际批数累加，换做法重新计，断线照计时。背包旧货不算。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:trial/rate_nexus",
+       "name": "枢机 · 一分钟十六批"
+      }
+     ],
+     "icon": "everlit:guild_coin_nexus",
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 10
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "challenge_rate_arcane",
+     "title": "秘法 · 一分钟十六批",
+     "pos": [
+      6,
+      17
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "点亮五级塔后选一条已学会的秘法塔内加工线。从第一次实际出货开始计时，60 秒内由本人按同一做法做完 16 批。每次结算按实际批数累加，换做法重新计，断线照计时。背包旧货不算。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:trial/rate_arcane",
+       "name": "秘法 · 一分钟十六批"
+      }
+     ],
+     "icon": "everlit:guild_coin_arcane",
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 10
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "challenge_rate_expedition",
+     "title": "远征 · 一分钟十六批",
+     "pos": [
+      8,
+      17
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "点亮五级塔后选一条已学会的远征塔内加工线。从第一次实际出货开始计时，60 秒内由本人按同一做法做完 16 批。每次结算按实际批数累加，换做法重新计，断线照计时。背包旧货不算。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:trial/rate_expedition",
+       "name": "远征 · 一分钟十六批"
+      }
+     ],
+     "icon": "everlit:guild_coin_expedition",
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 10
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "challenge_rate_harvest",
+     "title": "丰饶 · 一分钟十六批",
+     "pos": [
+      10,
+      17
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "点亮五级塔后选一条已学会的丰饶塔内加工线。从第一次实际出货开始计时，60 秒内由本人按同一做法做完 16 批。每次结算按实际批数累加，换做法重新计，断线照计时。背包旧货不算。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:trial/rate_harvest",
+       "name": "丰饶 · 一分钟十六批"
+      }
+     ],
+     "icon": "everlit:guild_coin_harvest",
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_harvest",
+       "count": 10
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "challenge_rate_builder",
+     "title": "营造 · 一分钟十六批",
+     "pos": [
+      12,
+      17
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "点亮五级塔后选一条已学会的营造塔内加工线。从第一次实际出货开始计时，60 秒内由本人按同一做法做完 16 批。每次结算按实际批数累加，换做法重新计，断线照计时。背包旧货不算。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:trial/rate_builder",
+       "name": "营造 · 一分钟十六批"
+      }
+     ],
+     "icon": "everlit:guild_coin_builder",
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_builder",
+       "count": 10
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "challenge_strike_zombie",
+     "title": "木剑收尾 · 僵尸",
+     "pos": [
+      2,
+      19
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "主手持木剑，以玩家直接近战给僵尸最后一击。投射物、火焰延迟伤害和同伴补刀不计。此记录可提前获得，挑战页开放后再领赏。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:trial/strike_zombie",
+       "name": "木剑收尾 · 僵尸"
+      }
+     ],
+     "icon": "minecraft:wooden_sword",
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 5
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "challenge_strike_skeleton",
+     "title": "石斧收尾 · 骷髅",
+     "pos": [
+      4,
+      19
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "主手持石斧，以玩家直接近战给骷髅最后一击。投射物、火焰延迟伤害和同伴补刀不计。此记录可提前获得，挑战页开放后再领赏。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:trial/strike_skeleton",
+       "name": "石斧收尾 · 骷髅"
+      }
+     ],
+     "icon": "minecraft:stone_axe",
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 5
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "challenge_strike_creeper",
+     "title": "铁镐收尾 · 苦力怕",
+     "pos": [
+      6,
+      19
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "主手持铁镐，以玩家直接近战给苦力怕最后一击。投射物、火焰延迟伤害和同伴补刀不计。此记录可提前获得，挑战页开放后再领赏。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:trial/strike_creeper",
+       "name": "铁镐收尾 · 苦力怕"
+      }
+     ],
+     "icon": "minecraft:iron_pickaxe",
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 5
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "challenge_race_nether",
+     "title": "地狱折返",
+     "pos": [
+      8,
+      19
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "点亮五级塔后在主世界输入 /everlit_race nether。本人在 60 秒内依次进入下界，最后返回主世界。允许途经其他维度。重开命令会清掉上次路线，离线时间照算。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:trial/race_nether",
+       "name": "地狱折返"
+      }
+     ],
+     "icon": "minecraft:netherrack",
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 10
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "challenge_race_sky",
+     "title": "林间与云上",
+     "pos": [
+      10,
+      19
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "点亮五级塔后在主世界输入 /everlit_race sky。本人在 180 秒内依次进入暮色森林、天境，最后返回主世界。允许途经其他维度。重开命令会清掉上次路线，离线时间照算。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:trial/race_sky",
+       "name": "林间与云上"
+      }
+     ],
+     "icon": "minecraft:feather",
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 15
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "challenge_race_end",
+     "title": "深处与终点",
+     "pos": [
+      12,
+      19
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "点亮五级塔后在主世界输入 /everlit_race end。本人在 300 秒内依次进入深园、彼方、末地，最后返回主世界。允许途经其他维度。重开命令会清掉上次路线，离线时间照算。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:trial/race_end",
+       "name": "深处与终点"
+      }
+     ],
+     "icon": "minecraft:end_stone",
+     "optional": true,
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_expedition",
+       "count": 20
+      }
+     ],
+     "hide_until_deps_complete": true
+    },
+    {
      "key": "challenge_seal_5",
      "title": "完成任意 5 项挑战",
      "pos": [
       2,
-      15
+      21
      ],
      "deps": [
       "challenge_remnant",
@@ -31170,7 +31518,19 @@
       "challenge_work_expedition",
       "challenge_work_harvest",
       "challenge_work_builder",
-      "challenge_work_observatory"
+      "challenge_work_observatory",
+      "challenge_rate_artisan",
+      "challenge_rate_nexus",
+      "challenge_rate_arcane",
+      "challenge_rate_expedition",
+      "challenge_rate_harvest",
+      "challenge_rate_builder",
+      "challenge_strike_zombie",
+      "challenge_strike_skeleton",
+      "challenge_strike_creeper",
+      "challenge_race_nether",
+      "challenge_race_sky",
+      "challenge_race_end"
      ],
      "min_deps": 5,
      "hide_dependency_lines": true,
@@ -31196,7 +31556,7 @@
      "title": "完成任意 10 项挑战",
      "pos": [
       4,
-      15
+      21
      ],
      "deps": [
       "challenge_remnant",
@@ -31231,7 +31591,19 @@
       "challenge_work_expedition",
       "challenge_work_harvest",
       "challenge_work_builder",
-      "challenge_work_observatory"
+      "challenge_work_observatory",
+      "challenge_rate_artisan",
+      "challenge_rate_nexus",
+      "challenge_rate_arcane",
+      "challenge_rate_expedition",
+      "challenge_rate_harvest",
+      "challenge_rate_builder",
+      "challenge_strike_zombie",
+      "challenge_strike_skeleton",
+      "challenge_strike_creeper",
+      "challenge_race_nether",
+      "challenge_race_sky",
+      "challenge_race_end"
      ],
      "min_deps": 10,
      "hide_dependency_lines": true,
@@ -31257,7 +31629,7 @@
      "title": "完成任意 15 项挑战",
      "pos": [
       6,
-      15
+      21
      ],
      "deps": [
       "challenge_remnant",
@@ -31292,7 +31664,19 @@
       "challenge_work_expedition",
       "challenge_work_harvest",
       "challenge_work_builder",
-      "challenge_work_observatory"
+      "challenge_work_observatory",
+      "challenge_rate_artisan",
+      "challenge_rate_nexus",
+      "challenge_rate_arcane",
+      "challenge_rate_expedition",
+      "challenge_rate_harvest",
+      "challenge_rate_builder",
+      "challenge_strike_zombie",
+      "challenge_strike_skeleton",
+      "challenge_strike_creeper",
+      "challenge_race_nether",
+      "challenge_race_sky",
+      "challenge_race_end"
      ],
      "min_deps": 15,
      "hide_dependency_lines": true,
@@ -31318,7 +31702,7 @@
      "title": "完成任意 20 项挑战",
      "pos": [
       8,
-      15
+      21
      ],
      "deps": [
       "challenge_remnant",
@@ -31353,7 +31737,19 @@
       "challenge_work_expedition",
       "challenge_work_harvest",
       "challenge_work_builder",
-      "challenge_work_observatory"
+      "challenge_work_observatory",
+      "challenge_rate_artisan",
+      "challenge_rate_nexus",
+      "challenge_rate_arcane",
+      "challenge_rate_expedition",
+      "challenge_rate_harvest",
+      "challenge_rate_builder",
+      "challenge_strike_zombie",
+      "challenge_strike_skeleton",
+      "challenge_strike_creeper",
+      "challenge_race_nether",
+      "challenge_race_sky",
+      "challenge_race_end"
      ],
      "min_deps": 20,
      "hide_dependency_lines": true,
@@ -31379,7 +31775,7 @@
      "title": "完成任意 25 项挑战",
      "pos": [
       10,
-      15
+      21
      ],
      "deps": [
       "challenge_remnant",
@@ -31414,7 +31810,19 @@
       "challenge_work_expedition",
       "challenge_work_harvest",
       "challenge_work_builder",
-      "challenge_work_observatory"
+      "challenge_work_observatory",
+      "challenge_rate_artisan",
+      "challenge_rate_nexus",
+      "challenge_rate_arcane",
+      "challenge_rate_expedition",
+      "challenge_rate_harvest",
+      "challenge_rate_builder",
+      "challenge_strike_zombie",
+      "challenge_strike_skeleton",
+      "challenge_strike_creeper",
+      "challenge_race_nether",
+      "challenge_race_sky",
+      "challenge_race_end"
      ],
      "min_deps": 25,
      "hide_dependency_lines": true,
@@ -31440,7 +31848,7 @@
      "title": "完成任意 30 项挑战",
      "pos": [
       12,
-      15
+      21
      ],
      "deps": [
       "challenge_remnant",
@@ -31475,9 +31883,239 @@
       "challenge_work_expedition",
       "challenge_work_harvest",
       "challenge_work_builder",
-      "challenge_work_observatory"
+      "challenge_work_observatory",
+      "challenge_rate_artisan",
+      "challenge_rate_nexus",
+      "challenge_rate_arcane",
+      "challenge_rate_expedition",
+      "challenge_rate_harvest",
+      "challenge_rate_builder",
+      "challenge_strike_zombie",
+      "challenge_strike_skeleton",
+      "challenge_strike_creeper",
+      "challenge_race_nether",
+      "challenge_race_sky",
+      "challenge_race_end"
      ],
      "min_deps": 30,
+     "hide_dependency_lines": true,
+     "text": [
+      "本页每完成 5 项不同挑战，队伍可领 1 枚精通令。介绍和领令任务不计数。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:mastery_seal",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:mastery_seal"
+    },
+    {
+     "key": "challenge_seal_35",
+     "title": "完成任意 35 项挑战",
+     "pos": [
+      2,
+      23
+     ],
+     "deps": [
+      "challenge_remnant",
+      "challenge_maledictus",
+      "challenge_scylla",
+      "challenge_gaia",
+      "challenge_all_bosses",
+      "challenge_stock_artisan",
+      "challenge_stock_nexus",
+      "challenge_stock_arcane",
+      "challenge_stock_expedition",
+      "challenge_stock_harvest",
+      "challenge_stock_builder",
+      "challenge_all_stock",
+      "challenge_bridge",
+      "challenge_ultimate",
+      "challenge_gaia_ingot",
+      "challenge_archmage",
+      "challenge_marks",
+      "challenge_discs",
+      "challenge_shards",
+      "challenge_life",
+      "challenge_outbound_2",
+      "challenge_outbound_3",
+      "challenge_outbound_4",
+      "challenge_outbound_5",
+      "challenge_outbound_6",
+      "challenge_outbound_7",
+      "challenge_work_artisan",
+      "challenge_work_nexus",
+      "challenge_work_arcane",
+      "challenge_work_expedition",
+      "challenge_work_harvest",
+      "challenge_work_builder",
+      "challenge_work_observatory",
+      "challenge_rate_artisan",
+      "challenge_rate_nexus",
+      "challenge_rate_arcane",
+      "challenge_rate_expedition",
+      "challenge_rate_harvest",
+      "challenge_rate_builder",
+      "challenge_strike_zombie",
+      "challenge_strike_skeleton",
+      "challenge_strike_creeper",
+      "challenge_race_nether",
+      "challenge_race_sky",
+      "challenge_race_end"
+     ],
+     "min_deps": 35,
+     "hide_dependency_lines": true,
+     "text": [
+      "本页每完成 5 项不同挑战，队伍可领 1 枚精通令。介绍和领令任务不计数。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:mastery_seal",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:mastery_seal"
+    },
+    {
+     "key": "challenge_seal_40",
+     "title": "完成任意 40 项挑战",
+     "pos": [
+      4,
+      23
+     ],
+     "deps": [
+      "challenge_remnant",
+      "challenge_maledictus",
+      "challenge_scylla",
+      "challenge_gaia",
+      "challenge_all_bosses",
+      "challenge_stock_artisan",
+      "challenge_stock_nexus",
+      "challenge_stock_arcane",
+      "challenge_stock_expedition",
+      "challenge_stock_harvest",
+      "challenge_stock_builder",
+      "challenge_all_stock",
+      "challenge_bridge",
+      "challenge_ultimate",
+      "challenge_gaia_ingot",
+      "challenge_archmage",
+      "challenge_marks",
+      "challenge_discs",
+      "challenge_shards",
+      "challenge_life",
+      "challenge_outbound_2",
+      "challenge_outbound_3",
+      "challenge_outbound_4",
+      "challenge_outbound_5",
+      "challenge_outbound_6",
+      "challenge_outbound_7",
+      "challenge_work_artisan",
+      "challenge_work_nexus",
+      "challenge_work_arcane",
+      "challenge_work_expedition",
+      "challenge_work_harvest",
+      "challenge_work_builder",
+      "challenge_work_observatory",
+      "challenge_rate_artisan",
+      "challenge_rate_nexus",
+      "challenge_rate_arcane",
+      "challenge_rate_expedition",
+      "challenge_rate_harvest",
+      "challenge_rate_builder",
+      "challenge_strike_zombie",
+      "challenge_strike_skeleton",
+      "challenge_strike_creeper",
+      "challenge_race_nether",
+      "challenge_race_sky",
+      "challenge_race_end"
+     ],
+     "min_deps": 40,
+     "hide_dependency_lines": true,
+     "text": [
+      "本页每完成 5 项不同挑战，队伍可领 1 枚精通令。介绍和领令任务不计数。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:mastery_seal",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:mastery_seal"
+    },
+    {
+     "key": "challenge_seal_45",
+     "title": "完成任意 45 项挑战",
+     "pos": [
+      6,
+      23
+     ],
+     "deps": [
+      "challenge_remnant",
+      "challenge_maledictus",
+      "challenge_scylla",
+      "challenge_gaia",
+      "challenge_all_bosses",
+      "challenge_stock_artisan",
+      "challenge_stock_nexus",
+      "challenge_stock_arcane",
+      "challenge_stock_expedition",
+      "challenge_stock_harvest",
+      "challenge_stock_builder",
+      "challenge_all_stock",
+      "challenge_bridge",
+      "challenge_ultimate",
+      "challenge_gaia_ingot",
+      "challenge_archmage",
+      "challenge_marks",
+      "challenge_discs",
+      "challenge_shards",
+      "challenge_life",
+      "challenge_outbound_2",
+      "challenge_outbound_3",
+      "challenge_outbound_4",
+      "challenge_outbound_5",
+      "challenge_outbound_6",
+      "challenge_outbound_7",
+      "challenge_work_artisan",
+      "challenge_work_nexus",
+      "challenge_work_arcane",
+      "challenge_work_expedition",
+      "challenge_work_harvest",
+      "challenge_work_builder",
+      "challenge_work_observatory",
+      "challenge_rate_artisan",
+      "challenge_rate_nexus",
+      "challenge_rate_arcane",
+      "challenge_rate_expedition",
+      "challenge_rate_harvest",
+      "challenge_rate_builder",
+      "challenge_strike_zombie",
+      "challenge_strike_skeleton",
+      "challenge_strike_creeper",
+      "challenge_race_nether",
+      "challenge_race_sky",
+      "challenge_race_end"
+     ],
      "hide_dependency_lines": true,
      "text": [
       "本页每完成 5 项不同挑战，队伍可领 1 枚精通令。介绍和领令任务不计数。"

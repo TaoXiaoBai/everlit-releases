@@ -253,6 +253,47 @@ function everlitCheckOreModifiers(server) {
   }
 }
 
+// 使用游戏实际解析的击杀条件。只判断谓词，不击杀实体、不写玩家进度。
+function everlitSelftestTrials(server) {
+  var level = server.overworld()
+  var fake = Java.loadClass('net.minecraftforge.common.util.FakePlayerFactory').getMinecraft(level)
+  var Hand = Java.loadClass('net.minecraft.world.InteractionHand')
+  var Id = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var Predicate = Java.loadClass('net.minecraft.advancements.critereon.EntityPredicate')
+  var damage = level.damageSources()
+  function get(key) {
+    var entry = server.getAdvancements().getAdvancement(new Id('everlit', 'trial/' + key))
+    if (!entry) throw Error('挑战进度缺失 ' + key)
+    return entry
+  }
+  var recipes = ['race_nether', 'race_sky', 'race_end', 'rate_artisan', 'rate_nexus',
+    'rate_arcane', 'rate_expedition', 'rate_harvest', 'rate_builder']
+  recipes.forEach(get)
+  everlitSelftestRecord('限时出货与速通进度注册', recipes.length == 9, recipes.join(','))
+  var previous = fake.getItemInHand(Hand.MAIN_HAND)
+  try {
+    function target(pair) {
+      var criterion = get('strike_' + pair[0]).getCriteria().get('record').getTrigger()
+      function check(id, item, hit, expected) {
+        fake.setItemInHand(Hand.MAIN_HAND, Item.of('minecraft:' + item))
+        var mob = level.createEntity('minecraft:' + id)
+        var actual = criterion.matches(fake, Predicate.createContext(fake, mob), hit)
+        everlitSelftestRecord('限定近战 ' + pair[0] + ' ' + id + ' ' + item + ' ' + hit, actual === expected, String(actual))
+      }
+      check(pair[0], pair[1], damage.playerAttack(fake), true)
+      check(pair[0], 'stick', damage.playerAttack(fake), false)
+      check('cow', pair[1], damage.playerAttack(fake), false)
+      check(pair[0], pair[1], damage.onFire(), false)
+      check(pair[0], pair[1], damage.arrow(level.createEntity('minecraft:arrow'), fake), false)
+    }
+    target(['zombie', 'wooden_sword'])
+    target(['skeleton', 'stone_axe'])
+    target(['creeper', 'iron_pickaxe'])
+  } finally {
+    fake.setItemInHand(Hand.MAIN_HAND, previous)
+  }
+}
+
 function everlitCheckSpawnZone(server) {
   var level = server.overworld()
   var spawn = level.getSharedSpawnPos()
@@ -2920,6 +2961,7 @@ ServerEvents.loaded(function (event) {
   everlitSelftestGroup('合成', function () { everlitSelftestCrafting(server) })
   everlitSelftestGroup('货场归位', function () { everlitSelftestRailRecipes(server) })
   everlitSelftestGroup('机器配方', function () { everlitSelftestMachines(server) })
+  everlitSelftestGroup('挑战条件', function () { everlitSelftestTrials(server) })
   everlitSelftestGroup('首领掉落', function () { everlitSelftestLootStart(server) })
   everlitSelftestGroup('机器实跑', function () { everlitSelftestMachineRunsStart(server) })
   everlitSelftestGroup('修理材料', function () { everlitSelftestRepairScan(server) })

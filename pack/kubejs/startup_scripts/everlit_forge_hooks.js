@@ -121,3 +121,8 @@ global.everlitWarpStoneTravel = function (event) {
 ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerInteractEvent$RightClickItem', function (event) {
   everlitGuard('回程石跨维', global.everlitWarpStoneTravel, event)
 })
+
+// 仅在跨维成功后计站。传送申请可能被维度门槛取消。
+ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerEvent$PlayerChangedDimensionEvent', function (event) {
+  if (global.everlitTrialTravel) everlitGuard('速通到站', global.everlitTrialTravel, event)
+})

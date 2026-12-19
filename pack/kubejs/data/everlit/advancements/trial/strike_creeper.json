@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "record": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:creeper"
+        },
+        "killing_blow": {
+          "tags": [
+            {
+              "id": "everlit:close_attack",
+              "expected": true
+            }
+          ],
+          "direct_entity": {
+            "type": "minecraft:player",
+            "equipment": {
+              "mainhand": {
+                "items": [
+                  "minecraft:iron_pickaxe"
+                ]
+              }
+            }
+          },
+          "source_entity": {
+            "type": "minecraft:player"
+          }
+        }
+      }
+    }
+  }
+}
