@@ -1,0 +1,149 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "works_platform"
+	group: "6158DAFE3B9418F5"
+	icon: "interiors:red_chair"
+	id: "65599EF0016829B7"
+	order_index: 18
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["095663093F98233E"]
+			description: ["{everlit.quest.platform_beam.text0}"]
+			hide_until_deps_complete: true
+			icon: "copycats:copycat_beam"
+			id: "0EAD3A0DC0131B38"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "509A8318A253F823"
+					item: "copycats:copycat_beam"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.platform_beam.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0EAD3A0DC0131B38"]
+			description: ["{everlit.quest.platform_slab.text0}"]
+			hide_until_deps_complete: true
+			icon: "copycats:copycat_slab"
+			id: "48908CA5C5B562FD"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "5A08E446451BCBDB"
+					item: "copycats:copycat_slab"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.platform_slab.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["095663093F98233E"]
+			description: ["{everlit.quest.platform_seat.text0}"]
+			hide_until_deps_complete: true
+			icon: "interiors:red_chair"
+			id: "4F0EEF6647AA9913"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "58954A174A9E361B"
+					item: "interiors:red_chair"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.platform_seat.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"42A02738B7A4E4CA"
+				"48908CA5C5B562FD"
+			]
+			description: ["{everlit.quest.platform_rails.text0}"]
+			hide_until_deps_complete: true
+			icon: "bellsandwhistles:andesite_grab_rails"
+			id: "1226DA060BB33198"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 8L
+					id: "714088EAAF745804"
+					item: "bellsandwhistles:andesite_grab_rails"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.platform_rails.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"42A02738B7A4E4CA"
+				"4F0EEF6647AA9913"
+			]
+			description: ["{everlit.quest.platform_steps.text0}"]
+			hide_until_deps_complete: true
+			icon: "bellsandwhistles:brass_bogie_steps"
+			id: "64A82A8143AB831E"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 6L
+					id: "72E4EF837ECF740F"
+					item: "bellsandwhistles:brass_bogie_steps"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.platform_steps.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"75D6B57102F233CA"
+				"1226DA060BB33198"
+				"64A82A8143AB831E"
+			]
+			description: ["{everlit.quest.platform_gadget.text0}"]
+			hide_until_deps_complete: true
+			icon: "buildinggadgets2:gadget_building"
+			id: "0C60FC15E06FC407"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5437BD8293B7EADF"
+					item: "buildinggadgets2:gadget_building"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.platform_gadget.title}"
+			x: 6.0d
+			y: 1.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.platform.sub0}"]
+	title: "{everlit.chapter.platform.title}"
+}
