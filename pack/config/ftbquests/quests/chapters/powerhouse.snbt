@@ -10,7 +10,10 @@
 	quests: [
 		{
 			dependencies: ["781DB55A0F7D388F"]
-			description: ["{everlit.quest.powerhouse_0.text0}"]
+			description: [
+				"{everlit.quest.powerhouse_0.text0}"
+				"{everlit.quest.powerhouse_0.text1}"
+			]
 			hide_until_deps_complete: true
 			id: "7C346AB0A07558EB"
 			optional: true
@@ -29,7 +32,10 @@
 		}
 		{
 			dependencies: ["7C346AB0A07558EB"]
-			description: ["{everlit.quest.powerhouse_1.text0}"]
+			description: [
+				"{everlit.quest.powerhouse_1.text0}"
+				"{everlit.quest.powerhouse_1.text1}"
+			]
 			hide_until_deps_complete: true
 			id: "452B4A12CDDEF4BE"
 			optional: true
@@ -48,7 +54,10 @@
 		}
 		{
 			dependencies: ["452B4A12CDDEF4BE"]
-			description: ["{everlit.quest.powerhouse_2.text0}"]
+			description: [
+				"{everlit.quest.powerhouse_2.text0}"
+				"{everlit.quest.powerhouse_2.text1}"
+			]
 			hide_until_deps_complete: true
 			id: "000F016137291D8F"
 			optional: true
@@ -67,7 +76,10 @@
 		}
 		{
 			dependencies: ["781DB55A0F7D388F"]
-			description: ["{everlit.quest.powerhouse_3.text0}"]
+			description: [
+				"{everlit.quest.powerhouse_3.text0}"
+				"{everlit.quest.powerhouse_3.text1}"
+			]
 			hide_until_deps_complete: true
 			id: "2C4D570FFCFE9AFE"
 			optional: true
@@ -86,7 +98,10 @@
 		}
 		{
 			dependencies: ["2C4D570FFCFE9AFE"]
-			description: ["{everlit.quest.powerhouse_4.text0}"]
+			description: [
+				"{everlit.quest.powerhouse_4.text0}"
+				"{everlit.quest.powerhouse_4.text1}"
+			]
 			hide_until_deps_complete: true
 			id: "0D7803055D27D1AB"
 			optional: true
@@ -105,7 +120,10 @@
 		}
 		{
 			dependencies: ["0D7803055D27D1AB"]
-			description: ["{everlit.quest.powerhouse_5.text0}"]
+			description: [
+				"{everlit.quest.powerhouse_5.text0}"
+				"{everlit.quest.powerhouse_5.text1}"
+			]
 			hide_until_deps_complete: true
 			id: "34A93877C628F7C6"
 			optional: true

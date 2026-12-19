@@ -10,7 +10,10 @@
 	quests: [
 		{
 			dependencies: ["095663093F98233E"]
-			description: ["{everlit.quest.gridkit_terminal.text0}"]
+			description: [
+				"{everlit.quest.gridkit_terminal.text0}"
+				"{everlit.quest.gridkit_terminal.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "computercraft:computer_normal"
 			id: "14ED8111EA0C53EE"
@@ -166,7 +169,10 @@
 				"75D6B57102F233CA"
 				"20D3137907008EDB"
 			]
-			description: ["{everlit.quest.gridkit_basic.text0}"]
+			description: [
+				"{everlit.quest.gridkit_basic.text0}"
+				"{everlit.quest.gridkit_basic.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "bigreactors:basic_reactorcontroller"
 			id: "29B58BCA4C642200"
@@ -209,7 +215,10 @@
 				"75D6B57102F233CA"
 				"0757F95D3E984713"
 			]
-			description: ["{everlit.quest.gridkit_reinforced.text0}"]
+			description: [
+				"{everlit.quest.gridkit_reinforced.text0}"
+				"{everlit.quest.gridkit_reinforced.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "bigreactors:reinforced_reactorcontroller"
 			id: "393E52236B7C4419"
@@ -249,7 +258,10 @@
 		}
 		{
 			dependencies: ["7DEE47B11D837029"]
-			description: ["{everlit.quest.gridkit_reaction.text0}"]
+			description: [
+				"{everlit.quest.gridkit_reaction.text0}"
+				"{everlit.quest.gridkit_reaction.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "advanced_ae:reaction_chamber"
 			id: "3AB5351388A21060"
@@ -292,7 +304,10 @@
 				"735224A267C7B83F"
 				"6161E13FAEB21634"
 			]
-			description: ["{everlit.quest.gridkit_fusion.text0}"]
+			description: [
+				"{everlit.quest.gridkit_fusion.text0}"
+				"{everlit.quest.gridkit_fusion.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "draconicevolution:crafting_core"
 			id: "34A84A6F0DF21769"
