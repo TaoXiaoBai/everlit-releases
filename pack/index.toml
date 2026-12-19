@@ -31,8 +31,16 @@ file = "config/ftbquests/quests/chapters/affairs_challenge.snbt"
 hash = "b943479ab7c06c5fab70227599443e55b9bf85f314b0cf59c62b068390de70cc"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/affairs_honors.snbt"
+hash = "d9b23d89c4d675427c369cc7901a979c99b2f9b26238d54622895a3c7ebe6794"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/affairs_shop.snbt"
-hash = "311138d3b1879735b87c2fbb3abeba4045cf3bf5e305d317cf34a6cf27b087c7"
+hash = "2824e853827d5ac1c60b2e79a0ec645f09f334c51d6b394ee73fda71a7c678fa"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/affairs_trophies.snbt"
+hash = "ddc76cd4c2edfbf5a6555d0cc77c8e59800412f0632e19b589e1b1b2fa9c4f3b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/apiary.snbt"
@@ -644,11 +652,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "db8a34168788b379bf7b244792fba3b240adebfe3c7aed2bc4f4cad4c4f700d8"
+hash = "7b796e00fc15b151b76e9881af65eae5ae8161e2fab4f32d605a6fd80e68c9fe"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "1e8ade10a2e7b9da7dac27e3b181b984fcf469963066a5a0bb3e718940539efb"
+hash = "dfd5f513500e5757464f6776246b409577e63ba939735c19b3167b630b2d34fb"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -733,6 +741,170 @@ hash = "590e603b0c7045d4cfa78295adf046b6ec6450ae76f45940eb7813a6a3163064"
 [[files]]
 file = "kubejs/assets/everlit/textures/block/everlit_lamp.png"
 hash = "5156af95177b33bb1de80d983dc67024d776dddcb4d7a44e33e520a5fae675fc"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_guild_arcane.png"
+hash = "83949b6984e6fd04c5fa536d8a50553fd9e0299948a9ec7cd3f086fa5fd524fd"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_guild_artisan.png"
+hash = "2ee93f3574d553d0b9d31c43f0fcd261d7b1be3b15c1f66914b0b51f324ad65e"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_guild_builder.png"
+hash = "c81e422509495248526f6b4a9c87de9ddc05d6b349f0c77c7046edce60910f4d"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_guild_expedition.png"
+hash = "ff886f4968628d48a1a37676346bf6f6e1431f8d43b912538f1354929a6286d8"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_guild_harvest.png"
+hash = "6d126330f808afdc459f27ef17d9b0ada9e5fd02da84321e8432730de63ae48a"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_guild_nexus.png"
+hash = "87cddc48a4b18cc0a97f9935ed42878552106420e346ee4f908b5342dcd26d00"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_lit_1.png"
+hash = "f357dbf589a5be73c05ebec068f36de6d6e225a875e46f7eb0076be7629e0136"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_lit_2.png"
+hash = "d8d02283dd7f1bcbb729c03800b9b4a97768f37dd7e617e425e17d980c689042"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_lit_3.png"
+hash = "239137c19655665c166a6bbe04e6879e3719e17d93499beef80c1ecb9387edb8"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_lit_4.png"
+hash = "1e96542c7fe8ba14c99a48dbce204428610fa6248899ced1662369dd2e089adb"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_lit_5.png"
+hash = "1e70b91462ad9e0beb29d5a9d321681153a663459750f123486dbafbb941a91b"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_lit_6.png"
+hash = "92ec287cf21a2b1762ea697c0b1e1799b919a222cfd051cb14aa0bd577df1796"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_lit_7.png"
+hash = "c9be02c15d80fec7711ed8f5d928b7610c08a73f69936cd4f64e7fcae0a6d6bd"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_ancient_remnant.png"
+hash = "60d6308d3d3066dd003a411cb8edee711ec90a538615e7b85dd4b23d1ece7185"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_captain_cornelia.png"
+hash = "cc7f56e867ecee8288bc37dcf89e024645dc05f34663b47b6881cb0ccafa94ca"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_cyclops.png"
+hash = "88c75d3fbeaf5d00480f2dec0f5e01a3efb4d4db243879dd8d24760691a5c927"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_elder_guardian.png"
+hash = "f546fc120df16b8ef41a4bb19c04fbc1a758d8c8b73c45b7bae138c566606ce7"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_ender_guardian.png"
+hash = "5f9388123df27ce001b1bca205672e7bec0fbb71733e55b891772ec15b76401c"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_fire_dragon.png"
+hash = "fe52150603dce2f7c44ca02dbfa24867925e9ebac0e4036b292a84b2d7b76ec9"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_forgotten_guardian.png"
+hash = "e843dc6216d8a1cc40845c54135a430942b9023cf3fc7809adcce411554b3d69"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_frostmaw.png"
+hash = "4646f2049f9bc2193f1c187620dfd4bc07f6fd7ba31525424794dc4a9ef9aac9"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_gorgon.png"
+hash = "d5b0122361bfee2a59ee0497493c1aafb336905c92c10d30cbf818642223f72b"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_harbinger.png"
+hash = "f0d6161fe3aeac1f938ab4f734f813ae976689b07fdc8a10a6e40be499c62fd2"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_hydra.png"
+hash = "3d27a7b30cc3bdd363af71395051b230b4c0db593c5264a4a8feb1577c7cc3d4"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_ice_dragon.png"
+hash = "656a6a3027cfcfea9548298065369326c1d8d6f924f5fde383afb08a57d057df"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_ignis.png"
+hash = "a236324fdb44873b4a4338bf181dc1e06c884d1c2adb2f4892746a7ae10c50e1"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_leviathan.png"
+hash = "60582631a3de9923b91542593fcfc2daeff83e72f702a29c1ae877411a48acb5"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_lich.png"
+hash = "ff1c31603b0f93619f8d5a30253ca4d5e3e586caa7cd9a927ad648b79d201abe"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_lightning_dragon.png"
+hash = "8f9762608529f0d92b6c98f5e43ef1fe5f4b4fc52b5f77e6ab3209d0da173932"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_luxtructosaurus.png"
+hash = "6c97135f8057c65de4e1daccce450d37823e21da9ba11eacce876faa129a5b6b"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_maledictus.png"
+hash = "70e2a98c1c43589aade2c6bd4c253bb0a43f49f7668bb10febc430733a635997"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_monstrosity.png"
+hash = "7734150d9b9bc3c1e495922a8efd41485d59198e4cecf1cc2d73e6f4d4b4a261"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_naga.png"
+hash = "72fcc309b986a78bb24f9a7364349cad20270d14da00223e982d08df7c3d08d7"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_scylla.png"
+hash = "da868ac5d50962d152440830b9aa5a2e8235aefee6e0aa3535540fb8b3e9dc28"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_slider.png"
+hash = "ab960b14f7b6002a163beebec905e7d83d17a863da8e3a896768e40ac2f10945"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_stalker.png"
+hash = "5bc82dbea156ec0a085a30701b812332ec2fcada329d61078b24b1c401a518af"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_umvuthi.png"
+hash = "9ded868868e28fa3881c4a03d8c5d491d951e26597a3907fb62c84b2d1569018"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_valkyrie_queen.png"
+hash = "b603e6f649d64b59b8fd440d6927cb297d645abe472bc53b481689fe039acb16"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_warden.png"
+hash = "db0bcf6b576be95696dd4f76978e9b6f731fee2f2ea7605a4a77759691b9be94"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_wither.png"
+hash = "45335fdf4620efd13c49ce4a2bb66739d5637dd5c0f037723f55c54e180ad2e5"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/block/trophy_mark_wroughtnaut.png"
+hash = "a9a0842897516d3cdb0eb722a7935cbcb973818bcfc7fa510088f4e4e3c2351e"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/gui/wake.png"
@@ -2655,16 +2827,20 @@ file = "kubejs/server_scripts/everlit_station.js"
 hash = "45bbe1e4117c7b6cac74495ee65cb846e081b26c91039612a11d7201bbcc1f9a"
 
 [[files]]
+file = "kubejs/server_scripts/everlit_titles.js"
+hash = "239611463f004ef974eaafd5cf7e2f36ef3b25b94125b340d96817a4eaa0f63f"
+
+[[files]]
 file = "kubejs/server_scripts/everlit_welcome.js"
 hash = "2ab7d363e839ee79fde36293de35cc31b289ed1eb0ac0672a22fbf11d28c127c"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_forge_hooks.js"
-hash = "ce911e70083db4abb31de951fd505cca3bfcbd06a1ba0fe89e1d4533afb2e446"
+hash = "7a2a9cf00635c9036642e083bc67c025cce67f4bcb885d686157019603110ffc"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_generated_registry.js"
-hash = "1f3fea77bef69a5395306a54d5c450e006233847794932876a53faf87e31e743"
+hash = "287e47a21660f2be38474ea724f70be5a1afe7e8cd9432e77d3a6fbc4607556d"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_opening.js"

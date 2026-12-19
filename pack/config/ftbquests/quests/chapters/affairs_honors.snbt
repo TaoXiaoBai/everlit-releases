@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "affairs_honors"
+	group: "7660FC59354EE71A"
+	icon: "minecraft:gold_block"
+	id: "0058BE4F4999C6B1"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["7AC4141C0F6E6CA3"]
+			description: [
+				"{everlit.quest.honor_artisan.text0}"
+				"{everlit.quest.honor_artisan.text1}"
+				"{everlit.quest.honor_artisan.text2}"
+				"{everlit.quest.honor_artisan.text3}"
+				"{everlit.quest.honor_artisan.text4}"
+				"{everlit.quest.honor_artisan.text5}"
+				"{everlit.quest.honor_artisan.text6}"
+				"{everlit.quest.honor_artisan.text7}"
+			]
+			hide_until_deps_complete: true
+			icon: "everlit:guild_coin_artisan"
+			id: "5B4182D0F61709F4"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "45777DA4DED444DC"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.honor_artisan.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AC4141C0F6E6CA3"]
+			description: [
+				"{everlit.quest.honor_nexus.text0}"
+				"{everlit.quest.honor_nexus.text1}"
+				"{everlit.quest.honor_nexus.text2}"
+				"{everlit.quest.honor_nexus.text3}"
+				"{everlit.quest.honor_nexus.text4}"
+				"{everlit.quest.honor_nexus.text5}"
+				"{everlit.quest.honor_nexus.text6}"
+				"{everlit.quest.honor_nexus.text7}"
+			]
+			hide_until_deps_complete: true
+			icon: "everlit:guild_coin_nexus"
+			id: "7110D790B6E9F432"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4B155D4C1A835C9D"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.honor_nexus.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AC4141C0F6E6CA3"]
+			description: [
+				"{everlit.quest.honor_arcane.text0}"
+				"{everlit.quest.honor_arcane.text1}"
+				"{everlit.quest.honor_arcane.text2}"
+				"{everlit.quest.honor_arcane.text3}"
+				"{everlit.quest.honor_arcane.text4}"
+				"{everlit.quest.honor_arcane.text5}"
+				"{everlit.quest.honor_arcane.text6}"
+				"{everlit.quest.honor_arcane.text7}"
+			]
+			hide_until_deps_complete: true
+			icon: "everlit:guild_coin_arcane"
+			id: "18F42BCB6CCA782D"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6F8F01B6A55E7A0E"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.honor_arcane.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AC4141C0F6E6CA3"]
+			description: [
+				"{everlit.quest.honor_expedition.text0}"
+				"{everlit.quest.honor_expedition.text1}"
+				"{everlit.quest.honor_expedition.text2}"
+				"{everlit.quest.honor_expedition.text3}"
+				"{everlit.quest.honor_expedition.text4}"
+				"{everlit.quest.honor_expedition.text5}"
+				"{everlit.quest.honor_expedition.text6}"
+				"{everlit.quest.honor_expedition.text7}"
+			]
+			hide_until_deps_complete: true
+			icon: "everlit:guild_coin_expedition"
+			id: "4C6D865415BAC474"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7DC2D6EA06B9C27D"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.honor_expedition.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7AC4141C0F6E6CA3"]
+			description: [
+				"{everlit.quest.honor_harvest.text0}"
+				"{everlit.quest.honor_harvest.text1}"
+				"{everlit.quest.honor_harvest.text2}"
+				"{everlit.quest.honor_harvest.text3}"
+				"{everlit.quest.honor_harvest.text4}"
+				"{everlit.quest.honor_harvest.text5}"
+				"{everlit.quest.honor_harvest.text6}"
+				"{everlit.quest.honor_harvest.text7}"
+			]
+			hide_until_deps_complete: true
+			icon: "everlit:guild_coin_harvest"
+			id: "18CBE1C628FA0883"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "470B3349EC541D71"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.honor_harvest.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7AC4141C0F6E6CA3"]
+			description: [
+				"{everlit.quest.honor_builder.text0}"
+				"{everlit.quest.honor_builder.text1}"
+				"{everlit.quest.honor_builder.text2}"
+				"{everlit.quest.honor_builder.text3}"
+				"{everlit.quest.honor_builder.text4}"
+				"{everlit.quest.honor_builder.text5}"
+				"{everlit.quest.honor_builder.text6}"
+				"{everlit.quest.honor_builder.text7}"
+			]
+			hide_until_deps_complete: true
+			icon: "everlit:guild_coin_builder"
+			id: "1E07D2FBC1F75649"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "68BB333BA31A57F1"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.honor_builder.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"52557E8A31A7C9C1"
+				"7B991CF85822770E"
+				"72D376AD211FCA0C"
+				"723A93F4964C59B4"
+				"77BC00FBEC023311"
+				"52F9EAAD511AF7AC"
+				"18DC38F41710E752"
+				"18E13AA362BC0240"
+				"0AD540ADC3896A32"
+				"510A0551729314B8"
+				"1EEBF34C4553D69A"
+				"0AE0F86DCAC48E81"
+				"4B441ECF2B37F475"
+				"0C7F217458FB340D"
+				"0BE6BFA9517CD1AA"
+				"23F597F5D09A58AE"
+				"4C5C13F6F6AAA5FD"
+				"23EAE3BC53729611"
+				"7ADC57AD4A1904AC"
+				"2AE615D61F613E17"
+				"1F37A4FE2794D6D1"
+				"76F0B8FDFCF7A206"
+				"2AE017C4D9ED8B81"
+				"4DD286ECA465CE6F"
+				"3AAF6CA3784CE325"
+				"50E060A99F877F99"
+				"079B86761D5E634C"
+				"2CCCD7773FFCD2FC"
+				"399F9F770F5489B0"
+				"54721CCBACCF3E7A"
+				"3887AB1FDBE54328"
+				"0CE6D1068F5AB9B9"
+				"3D96950C9173A4DE"
+				"293230B472F63CE0"
+				"43DADB26E1448A02"
+				"6647F1CCD186221E"
+				"0A62661A1A6A17E9"
+				"3E5C56BD72164BB1"
+				"489B3E9929BB71D6"
+				"0D37411B15239A2A"
+				"249EFF1D83A27C65"
+				"33DBDAF17E0F0C8A"
+				"78FD35989AAA2A3E"
+				"0B1ED5E393E4D3E4"
+				"33A5D8BBEF6457A8"
+				"554BD8635681024B"
+				"1057738C18AE81A2"
+				"022C9DA693F19B37"
+				"57C20089A581B637"
+				"0D1A2D14F5730CF4"
+				"1D26FCCD238D2F39"
+				"47E8A317E92B141D"
+				"3D7471D98AEAB0F5"
+				"6AD1ECD915FB981A"
+				"4C2D3755C5160C19"
+				"2BAB14EDF921E094"
+				"13351C92BFB54FAC"
+				"1E96FF51D2E86CE4"
+				"4A889B2C2BF040C5"
+				"6D40A1E211843670"
+				"6C15C9DF4DF6FA3C"
+				"5C51CEE63E195BEB"
+				"0F786D905EEA7356"
+				"38C28549C4165252"
+				"258E37D90CEEB910"
+				"53C9CBAF5820DBAB"
+				"5D83F9BAF397E8B1"
+				"3D761027222FDE40"
+				"56B28B047B991B53"
+				"1FCD4A1AC8DC2FA5"
+				"71E5DCD0323462BB"
+				"1D350CDA3945D339"
+				"539A4EF30AF41445"
+				"18E8C4C45BAF3E85"
+				"22B6AB59F93C47AA"
+				"6C1AEC7199DF43D3"
+				"593E5F7F9616F9B7"
+				"027EACF097DF4F21"
+				"55DF118BE1B5977E"
+				"71272021DBF4868B"
+			]
+			description: ["{everlit.quest.honor_archive.text0}"]
+			icon: "minecraft:written_book"
+			id: "7FA0755177346FCF"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					auto: "enabled"
+					id: "31D3B9D35E182353"
+					stage: "everlit_title_archive"
+					title: "{everlit.quest.honor_archive.reward0}"
+					type: "gamestage"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6BE8F018C1FDABBC"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.honor_archive.title}"
+			x: 3.0d
+			y: 5.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.honors.sub0}"]
+	title: "{everlit.chapter.honors.title}"
+}

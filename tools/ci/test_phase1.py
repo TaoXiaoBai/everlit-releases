@@ -644,9 +644,40 @@ class Expansion(unittest.TestCase):
                 self.assertFalse(q.get("rewards"))
                 self.assertTrue(q["text"][0])
         for q in self.quests.values():
-            self.assertFalse(set(q.get("deps", [])) & {f"leaf_{i}" for i in range(19, 81)})
+            if q["key"] != "honor_archive":
+                self.assertFalse(set(q.get("deps", [])) & {f"leaf_{i}" for i in range(19, 81)})
         self.assertCountEqual([t["item"] for t in pages[:18]],
                               [self.quests[key]["tasks"][0]["have"] for k in ("leaf_return","journal_end_0","journal_end_1") for key in self.quests[k]["deps"]])
+
+    def test_trophy_sources_and_honor(self):
+        items = everlit_gen.read_csv(ci_inputs.ROOT / "design/sheets/items.csv")
+        marks = {r["id"] for r in items if r["family"] == "mark"}
+        trophies = {r["id"] for r in items if r["family"] == "trophy" and r["kind"] == "block"}
+        self.assertEqual((len(marks), len(trophies)), (28, 41))
+        sources = {"trophy_" + k: f"ch{r['chapter']}_start"
+                   for r in items if (k := r["id"]) in marks}
+        sources.update({f"trophy_lit_{i}": f"ch{i}_light" if i < 7 else "final_light" for i in range(1, 8)})
+        sources.update({"trophy_guild_" + g: g + "7_kindling" for g in reach.GUILDS})
+        self.assertEqual(trophies, set(sources))
+        folder = ci_inputs.ROOT / "pack/kubejs/assets/everlit/textures/block"
+        self.assertEqual(len({(folder / (k + ".png")).read_bytes() for k in trophies}), 41)
+        for k, dep in sources.items():
+            q = self.quests[k]
+            self.assertEqual(q["deps"], [dep])
+            task = {"have": "everlit:" + k[7:], "count": 1} if k.startswith("trophy_mark_") else {"check": True}
+            self.assertEqual(q["tasks"], [task])
+            self.assertEqual(q["rewards"], [{"item": "everlit:" + k, "count": 1}])
+            self.assertTrue(q["optional"] and not q.get("repeatable"))
+            self.assertEqual(everlit_quests._quest(q)["progression_mode"], "linear")
+        archive = self.quests["honor_archive"]
+        self.assertCountEqual(archive["deps"], [f"leaf_{i}" for i in range(1, 81)])
+        self.assertNotIn("min_deps", archive)
+        self.assertEqual(archive["rewards"][0]["stage"], "everlit_title_archive")
+        self.assertTrue(archive["optional"])
+        self.assertEqual(everlit_quests._quest(archive)["progression_mode"], "linear")
+        for g in reach.GUILDS:
+            for price in (100, 300, 500):
+                self.assertIn(f"/everlit_title buy {g} {price}", self.quests["honor_" + g]["text"])
 
     def test_final_gates_cannot_be_skipped(self):
         for k, previous in (("ch6_start", "ch5_done"), ("final_start", "ch6_done")):

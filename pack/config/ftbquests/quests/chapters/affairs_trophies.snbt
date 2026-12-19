@@ -1,0 +1,1108 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "affairs_trophies"
+	group: "7660FC59354EE71A"
+	icon: "minecraft:gold_block"
+	id: "39AE331DF91EB778"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.trophy_mark_wroughtnaut.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_wroughtnaut"
+			id: "0A764587AF082AC5"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "321147B433346FE3"
+					item: "everlit:trophy_mark_wroughtnaut"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "71BBA1E8A4AB21F4"
+					item: "everlit:mark_wroughtnaut"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_wroughtnaut.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.trophy_mark_umvuthi.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_umvuthi"
+			id: "5A6D0D3B06352AFD"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "3B0CFFDA26EE1504"
+					item: "everlit:trophy_mark_umvuthi"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "23C12F01D032A38D"
+					item: "everlit:mark_umvuthi"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_umvuthi.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.trophy_mark_wither.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_wither"
+			id: "4F533403919C315E"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "2201E7FEBA7683D7"
+					item: "everlit:trophy_mark_wither"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "447F730FE7804D5B"
+					item: "everlit:mark_wither"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_wither.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.trophy_mark_elder_guardian.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_elder_guardian"
+			id: "02AE83B5490A1483"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "405C963780366D96"
+					item: "everlit:trophy_mark_elder_guardian"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "03BA324241A53F92"
+					item: "everlit:mark_elder_guardian"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_elder_guardian.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.trophy_mark_frostmaw.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_frostmaw"
+			id: "4904FA8ECE925845"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "083DE9965936C21B"
+					item: "everlit:trophy_mark_frostmaw"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "106CDFDAD0C2DF58"
+					item: "everlit:mark_frostmaw"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_frostmaw.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.trophy_mark_monstrosity.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_monstrosity"
+			id: "1EC1535A7DE4A67C"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "5B7CC27DF454F184"
+					item: "everlit:trophy_mark_monstrosity"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "61352C82397BA056"
+					item: "everlit:mark_monstrosity"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_monstrosity.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.trophy_mark_naga.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_naga"
+			id: "68C73B32818ACF06"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "2B9DB3C15E614221"
+					item: "everlit:trophy_mark_naga"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "16D66F224066E72D"
+					item: "everlit:mark_naga"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_naga.title}"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.trophy_mark_lich.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_lich"
+			id: "6E67CA0105A6B9AD"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "59209FAC55394C95"
+					item: "everlit:trophy_mark_lich"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "17C96B15E3CD6292"
+					item: "everlit:mark_lich"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_lich.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.trophy_mark_slider.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_slider"
+			id: "72D4CFBB0B1D0F96"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "6A8A5904069079C7"
+					item: "everlit:trophy_mark_slider"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1114922A5F10AE53"
+					item: "everlit:mark_slider"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_slider.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.trophy_mark_valkyrie_queen.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_valkyrie_queen"
+			id: "249D6588B090603B"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "7E0029A75667628F"
+					item: "everlit:trophy_mark_valkyrie_queen"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3F2159543CD38D6D"
+					item: "everlit:mark_valkyrie_queen"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_valkyrie_queen.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.trophy_mark_gorgon.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_gorgon"
+			id: "0AAA5E7C766D89CA"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "4AEF2826E4079D7C"
+					item: "everlit:trophy_mark_gorgon"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "486AACA5A9A12522"
+					item: "everlit:mark_gorgon"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_gorgon.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.trophy_mark_cyclops.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_cyclops"
+			id: "313A1703D2519EEA"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "10CDFD7B76CA0969"
+					item: "everlit:trophy_mark_cyclops"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "40B21B9B9F18B02A"
+					item: "everlit:mark_cyclops"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_cyclops.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.trophy_mark_warden.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_warden"
+			id: "5E7430102CCB8A21"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "2B77BCFC62A63D71"
+					item: "everlit:trophy_mark_warden"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "12FE9E08CBFF4011"
+					item: "everlit:mark_warden"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_warden.title}"
+			x: 10.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.trophy_mark_forgotten_guardian.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_forgotten_guardian"
+			id: "4C7BCA412AADEB0E"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "2E78D3A246E431C4"
+					item: "everlit:trophy_mark_forgotten_guardian"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "48517B8F361F1381"
+					item: "everlit:mark_forgotten_guardian"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_forgotten_guardian.title}"
+			x: 12.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.trophy_mark_stalker.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_stalker"
+			id: "0D6C733084A02572"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "3FC2E37DDEE107AD"
+					item: "everlit:trophy_mark_stalker"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "703618A209C6DB57"
+					item: "everlit:mark_stalker"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_stalker.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.trophy_mark_ignis.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_ignis"
+			id: "55B7B29930066B84"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "2CF8BD12746B62AD"
+					item: "everlit:trophy_mark_ignis"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "784464C2688F6E0E"
+					item: "everlit:mark_ignis"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_ignis.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.trophy_mark_hydra.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_hydra"
+			id: "5F4470FCB3F18C60"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "64CF5B50169CFD43"
+					item: "everlit:trophy_mark_hydra"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "26A4BB6CF833701F"
+					item: "everlit:mark_hydra"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_hydra.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.trophy_mark_fire_dragon.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_fire_dragon"
+			id: "7F5F39B8E413EB57"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "4C3697977CFDF7C4"
+					item: "everlit:trophy_mark_fire_dragon"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "39270FE7C60AB24B"
+					item: "everlit:mark_fire_dragon"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_fire_dragon.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.trophy_mark_ice_dragon.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_ice_dragon"
+			id: "5886C7DD2D009887"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "385FACD53A7B4E44"
+					item: "everlit:trophy_mark_ice_dragon"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2F0F64C2472350C5"
+					item: "everlit:mark_ice_dragon"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_ice_dragon.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.trophy_mark_lightning_dragon.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_lightning_dragon"
+			id: "78BF2A09FA5F71EC"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "60091B7099CA65EF"
+					item: "everlit:trophy_mark_lightning_dragon"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7F3FFD10EA3BF336"
+					item: "everlit:mark_lightning_dragon"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_lightning_dragon.title}"
+			x: 10.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.trophy_mark_ender_guardian.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_ender_guardian"
+			id: "1298E2C7F71F3071"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "108F3BA2C5403D02"
+					item: "everlit:trophy_mark_ender_guardian"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "09EFDF0F3066017F"
+					item: "everlit:mark_ender_guardian"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_ender_guardian.title}"
+			x: 12.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.trophy_mark_harbinger.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_harbinger"
+			id: "5BA3A1E128D25620"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "179CDA43B08D4315"
+					item: "everlit:trophy_mark_harbinger"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4650AF353621C8BB"
+					item: "everlit:mark_harbinger"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_harbinger.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.trophy_mark_leviathan.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_leviathan"
+			id: "1FD5561A870BBEB9"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "4D157E0F28D53133"
+					item: "everlit:trophy_mark_leviathan"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5B0D5C044C370159"
+					item: "everlit:mark_leviathan"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_leviathan.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.trophy_mark_luxtructosaurus.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_luxtructosaurus"
+			id: "0508F6CD71F19C6B"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "2633A17BD7616082"
+					item: "everlit:trophy_mark_luxtructosaurus"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "77F0DA6E83C13992"
+					item: "everlit:mark_luxtructosaurus"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_luxtructosaurus.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.trophy_mark_captain_cornelia.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_captain_cornelia"
+			id: "052F014F242A059A"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "7B389BFD82519BE3"
+					item: "everlit:trophy_mark_captain_cornelia"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "545F8F7FF9D2A992"
+					item: "everlit:mark_captain_cornelia"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_captain_cornelia.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.trophy_mark_ancient_remnant.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_ancient_remnant"
+			id: "3B086D3092E40CB8"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "320F71D35D2F14A3"
+					item: "everlit:trophy_mark_ancient_remnant"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7E85B48C08E7C45B"
+					item: "everlit:mark_ancient_remnant"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_ancient_remnant.title}"
+			x: 8.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.trophy_mark_maledictus.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_maledictus"
+			id: "7F9F545F0E19EE43"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "0A5A80140036E11D"
+					item: "everlit:trophy_mark_maledictus"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "276ADC5BB7601901"
+					item: "everlit:mark_maledictus"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_maledictus.title}"
+			x: 10.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.trophy_mark_scylla.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_mark_scylla"
+			id: "0F4016DC02B16617"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "36C9A817209B86BD"
+					item: "everlit:trophy_mark_scylla"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2662A03FF804626B"
+					item: "everlit:mark_scylla"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.trophy_mark_scylla.title}"
+			x: 12.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["095663093F98233E"]
+			description: ["{everlit.quest.trophy_lit_1.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_lit_1"
+			id: "05C5CE8C2C56619D"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "0B36C994C44E0803"
+					item: "everlit:trophy_lit_1"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0334ED85B358125B"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.trophy_lit_1.title}"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["42A02738B7A4E4CA"]
+			description: ["{everlit.quest.trophy_lit_2.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_lit_2"
+			id: "21EE7518234F0630"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "0C0AC3E408B1AA50"
+					item: "everlit:trophy_lit_2"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "78E3886406E3E79C"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.trophy_lit_2.title}"
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["75D6B57102F233CA"]
+			description: ["{everlit.quest.trophy_lit_3.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_lit_3"
+			id: "7C51144734C1C81C"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "661BD75C8321A1BB"
+					item: "everlit:trophy_lit_3"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7F79DC836E273584"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.trophy_lit_3.title}"
+			x: 4.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["7DEE47B11D837029"]
+			description: ["{everlit.quest.trophy_lit_4.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_lit_4"
+			id: "4A151EA060C8B548"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "444D5C13F00A072F"
+					item: "everlit:trophy_lit_4"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "37B217C3411E02C4"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.trophy_lit_4.title}"
+			x: 6.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["735224A267C7B83F"]
+			description: ["{everlit.quest.trophy_lit_5.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_lit_5"
+			id: "75B3E570296EA05A"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "11FAF19C93121370"
+					item: "everlit:trophy_lit_5"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "53338973EB389371"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.trophy_lit_5.title}"
+			x: 8.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["37A3746BBF0CC918"]
+			description: ["{everlit.quest.trophy_lit_6.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_lit_6"
+			id: "1E03075BA9FF2A5E"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "7A74BE73BBAF9EB2"
+					item: "everlit:trophy_lit_6"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "766F0A223DF59F5A"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.trophy_lit_6.title}"
+			x: 10.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["68A7DFFB58489366"]
+			description: ["{everlit.quest.trophy_lit_7.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_lit_7"
+			id: "3FE875F33E8D2934"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "166EA152C7FA9BB4"
+					item: "everlit:trophy_lit_7"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "24964C2BDDDAB1C9"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.trophy_lit_7.title}"
+			x: 12.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["7A11409289F0E020"]
+			description: ["{everlit.quest.trophy_guild_artisan.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_guild_artisan"
+			id: "18FBF8E524B6E468"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "51CB946398F3D492"
+					item: "everlit:trophy_guild_artisan"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0EC2409CC83C731A"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.trophy_guild_artisan.title}"
+			x: 1.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["56762C1E27B4ADC8"]
+			description: ["{everlit.quest.trophy_guild_nexus.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_guild_nexus"
+			id: "59BE8DEA6F091E4E"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "3859AB6FEC12AE63"
+					item: "everlit:trophy_guild_nexus"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1431CF79CF88057A"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.trophy_guild_nexus.title}"
+			x: 3.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["71B29E8F478CFA1B"]
+			description: ["{everlit.quest.trophy_guild_arcane.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_guild_arcane"
+			id: "214C644162EA48F8"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "012CD85E733878EC"
+					item: "everlit:trophy_guild_arcane"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2C2429461835EF80"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.trophy_guild_arcane.title}"
+			x: 5.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["4BACA88B8C8D27F5"]
+			description: ["{everlit.quest.trophy_guild_expedition.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_guild_expedition"
+			id: "2944941F7E0F1721"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "70C7DF6FCCF44497"
+					item: "everlit:trophy_guild_expedition"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "326B4AE3980DD1BC"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.trophy_guild_expedition.title}"
+			x: 7.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["139CB9C3E3BE8477"]
+			description: ["{everlit.quest.trophy_guild_harvest.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_guild_harvest"
+			id: "142CD107BD346CBF"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "5F54C72778C1B331"
+					item: "everlit:trophy_guild_harvest"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7DCC00E1CF5000F1"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.trophy_guild_harvest.title}"
+			x: 9.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["13977528BB150C19"]
+			description: ["{everlit.quest.trophy_guild_builder.text0}"]
+			hide_until_deps_complete: true
+			icon: "everlit:trophy_guild_builder"
+			id: "2D606EAAC5986000"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "51E020548B6EF6B8"
+					item: "everlit:trophy_guild_builder"
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "04C7D5995095FE63"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.trophy_guild_builder.title}"
+			x: 11.0d
+			y: 12.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.trophies.sub0}"]
+	title: "{everlit.chapter.trophies.title}"
+}

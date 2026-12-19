@@ -77,3 +77,8 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.EntityJoinLevelEvent', func
 ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingHurtEvent', function (event) {
   if (global.everlitDangerIndirect) everlitGuard('塔外威胁伤害', global.everlitDangerIndirect, event)
 })
+
+// 只接玩家列表，不改名字、队伍或聊天签名。
+ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerEvent$TabListNameFormat', function (event) {
+  if (global.everlitTitleFormat) global.everlitTitleFormat(event)
+})
