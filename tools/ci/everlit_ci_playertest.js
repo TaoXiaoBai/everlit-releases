@@ -1537,6 +1537,32 @@ function everlitPlayertestParty(server, player) {
 }
 
 
+// 仅用于每次重建的客户端测试世界。连续交差会让同一个玩家站立约两分钟。
+// 沿海出生时先封外壁再排水。死亡重生会使排队的回调仍引用已死亡的玩家。
+function everlitPlayertestBooth(player, build) {
+  var level = player.level
+  var x = Math.floor(player.x)
+  var y = Math.floor(player.y)
+  var z = Math.floor(player.z)
+  var bad = 0
+  for (var pass = 0; pass < 2; pass++) {
+    for (var dx = -2; dx <= 2; dx++) {
+      for (var dz = -2; dz <= 2; dz++) {
+        for (var dy = -1; dy <= 3; dy++) {
+          var wall = Math.abs(dx) == 2 || Math.abs(dz) == 2 || dy == -1 || dy == 3
+          if (wall != (pass == 0)) continue
+          var id = !wall ? 'minecraft:air' : dy == -1 ? 'minecraft:sea_lantern' : 'minecraft:glass'
+          var block = level.getBlock(x + dx, y + dy, z + dz)
+          if (build) block.set(id)
+          if (String(level.getBlock(x + dx, y + dy, z + dz).id) != id) bad++
+        }
+      }
+    }
+  }
+  if (bad) throw new Error('交差测试间有 ' + bad + ' 格不符')
+  return x + ',' + y + ',' + z
+}
+
 PlayerEvents.loggedIn(function (event) {
   global.everlitCiPlayertestDone = false
   global.everlitCiPlayerCount = 0
@@ -1550,6 +1576,13 @@ PlayerEvents.loggedIn(function (event) {
   }
   everlitPlayertestWrite()
   console.info('[everlit-ci] playertest finished: ' + EVERLIT_PLAYERTEST_RESULTS.length + ' 项')
+  var booth
+  server.scheduleInTicks(1, function () {
+    everlitPlayertestGroup('交差测试间', function () {
+      booth = everlitPlayertestBooth(player, true)
+      everlitPlayertestRecord('临时世界交差起点已隔水', true, booth)
+    })
+  })
   // 任务书要等队伍数据就绪。登录当下先试一次，不行就隔一会儿再试。
   // 全部结束后把 global.everlitCiPlayertestDone 设成 true；界面脚本看到它才让客户端退出。
   everlitPlayertestQuestbookAttempt(server, player, 1, false)
@@ -1562,6 +1595,10 @@ PlayerEvents.loggedIn(function (event) {
   server.scheduleInTicks(140, function () {
     try {
       everlitPlayertestSubmitAll(server, player, function () {
+        everlitPlayertestGroup('交差结束', function () {
+          var end = everlitPlayertestBooth(player, false)
+          everlitPlayertestRecord('交差结束仍在原位且玩家存活', end == booth && player.isAlive(), end)
+        })
         everlitPlayertestGroup('多人协作', function () { everlitPlayertestParty(server, player) })
         EVERLIT_PLAYERTEST_SUBMIT_DONE = true
         everlitPlayertestWrite()

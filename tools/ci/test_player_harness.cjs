@@ -147,3 +147,30 @@ assert.equal(chestCase(library, 0, []).inserted, 0)
 assert.throws(() => chestCase(library, 20, [12], 27), /54/)
 assert.throws(() => chestCase(city, 20, [12], 54, true), /54/)
 console.log('Chest tables: one roll, capacity, overflow, stale items and page counts passed.')
+
+// A coastal spawn from an integrated run. The enclosure must exist before draining.
+{
+  const blocks = new Map()
+  const player = {x: 312.5, y: 65, z: -823.5, level: {
+    getBlock(x, y, z) {
+      const key = [x, y, z].join(',')
+      return {
+        get id() { return blocks.get(key) || 'minecraft:water' },
+        set(id) {
+          if (id === 'minecraft:air') assert.ok(blocks.size >= 98)
+          blocks.set(key, id)
+        }
+      }
+    }
+  }}
+  assert.equal(ctx.everlitPlayertestBooth(player, true), '312,65,-824')
+  assert.equal(blocks.size, 125)
+  assert.equal([...blocks.values()].filter(b => b === 'minecraft:air').length, 27)
+  assert.equal(blocks.get('312,64,-824'), 'minecraft:sea_lantern')
+  assert.equal(blocks.get('312,66,-824'), 'minecraft:air')
+  assert.equal(blocks.get('312,68,-824'), 'minecraft:glass')
+  assert.equal(ctx.everlitPlayertestBooth(player, false), '312,65,-824')
+  blocks.delete('313,66,-824')
+  assert.throws(() => ctx.everlitPlayertestBooth(player, false), /1 格不符/)
+  assert.equal(blocks.size, 124)
+}
