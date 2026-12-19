@@ -32,6 +32,8 @@ global.everlitOnTravel = function (event) {
     return
   }
   var target = String(event.getDimension().location())
+  // 蜂巢从开局开放。离开时照常检查目的地，不能借蜂巢绕过下界或末地门槛。
+  if (target == 'the_bumblezone:the_bumblezone') return
   var need = global.everlitDimensionGates[target]
   if (need && !entity.stages.has(need)) {
     event.setCanceled(true)

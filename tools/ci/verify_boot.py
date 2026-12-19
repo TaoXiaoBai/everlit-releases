@@ -186,6 +186,11 @@ def main(out_dir: Path) -> int:
     unlock = "industrialforegoing:recipes/misc/simulated_hydroponic_bed"
     registered = (load(reg / "advancements.json") or {}).get("ids", [])
     report("模拟水培床配方解锁进度", unlock in registered, unlock)
+    dimensions = (load(reg / "dimensions.json") or {}).get("ids", [])
+    for name in ("minecraft:the_nether", "minecraft:the_end", "the_bumblezone:the_bumblezone"):
+        report("地形与维度注册 " + name, name in dimensions, name)
+    for key in ("everlit:hive/enter", "everlit:hive/leave"):
+        report("蜂巢图鉴进度 " + key, key in registered, key)
     recipes = everlit_gen.read_json(sheets / "recipes.json", [])
     if recipes:
         dumped = load(reg / "recipes_everlit.json")

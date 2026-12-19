@@ -365,6 +365,18 @@ class Expansion(unittest.TestCase):
             self.assertEqual(everlit_quests._quest(q)["progression_mode"], "linear")
             self.assertEqual(q["tasks"][0]["count"], 1024)
 
+    def test_hive_round_trip(self):
+        root = ci_inputs.ROOT / "pack/kubejs/data/everlit/advancements/hive"
+        self.assertEqual(self.quests["hive_enter"]["deps"], ["ch0_wake"])
+        self.assertEqual(self.quests["hive_leave"]["deps"], ["hive_enter"])
+        for key, side in [("enter", "to"), ("leave", "from")]:
+            q = self.quests["hive_" + key]
+            self.assertTrue(q["optional"])
+            self.assertEqual(q["tasks"][0]["advancement"], "everlit:hive/" + key)
+            criterion = json.loads((root / (key + ".json")).read_text())["criteria"]["travel"]
+            self.assertEqual(criterion, {"trigger": "minecraft:changed_dimension",
+                                         "conditions": {side: "the_bumblezone:the_bumblezone"}})
+
     def test_station_fit_out(self):
         branches = {"beam": ("copycats:copycat_beam", 4, 2), "slab": ("copycats:copycat_slab", 2, 2),
                     "seat": ("interiors:red_chair", 2, 2), "rails": ("bellsandwhistles:andesite_grab_rails", 8, 3),
@@ -847,6 +859,18 @@ class PhaseOne(unittest.TestCase):
         self.assertEqual({x.split("/")[-1] for x in pools["locations"] if x.startswith("nova_structures:")},
                          {"underground_house_1", "underground_house_5", "underground_house_trap_1",
                           "underground_house_trap_5"})
+
+    def test_hive_and_nether_structure_targets(self):
+        path = ci_inputs.ROOT / "pack/kubejs/data/everlit/lithostitched/worldgen_modifier/structure_pools.json"
+        rules = json.loads(path.read_text())
+        locations = [n for n in rules["locations"] if n.startswith(("incendium:", "the_bumblezone:"))]
+        pools = [n for n in rules["template_pools"] if n.startswith(("incendium:", "the_bumblezone:"))]
+        self.assertEqual((61, 34), (len(locations), len(pools)))
+        self.assertIn("incendium:castle/rooms/2x1/pyro", locations)
+        self.assertIn("incendium:castle/house_2x1", pools)
+        self.assertIn("incendium:castle/house_2x1_base", pools)
+        self.assertIn("the_bumblezone:subway/end_sugar_cane", locations)
+        self.assertIn("the_bumblezone:subway/end", pools)
 
     def test_structure_inventory_uses_each_entity_and_template_position(self):
         def string(text):
