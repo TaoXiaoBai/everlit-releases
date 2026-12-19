@@ -1275,17 +1275,69 @@ class PhaseOne(unittest.TestCase):
                 wrong = dict(q, tasks=[dict(submit="everlit:guild_coin", count=3 * tier)])
                 self.assertIsNone(reach.shop_export(wrong, desk, tier, True, needs))
 
+    def test_waste_lines_and_machine_runs(self):
+        rows = everlit_gen.read_json(ci_inputs.ROOT / "design/sheets/recipes.json", [])
+        stages = {r["id"]: r for r in rows}
+        runs = {r["id"]: r for r in ci_inputs.machine_runs(rows)}
+        groups = {
+            "nexus": ("minecraft:iron_ingot", "minecraft:iron_nugget"),
+            "arcane": ("minecraft:quartz_block", "minecraft:quartz"),
+            "expedition": ("minecraft:bone_block", "minecraft:bone_meal"),
+            "builder": ("minecraft:stone_bricks", "minecraft:gravel"),
+            "artisan": ("minecraft:gold_ingot", "minecraft:gold_nugget"),
+        }
+        checked = set()
+        for guild, (binder, waste) in groups.items():
+            for tier in range(7 if guild == "artisan" else 3, 8):
+                panel = guild == "builder" and tier < 7
+                key = f"builder_panel_t{tier}" if panel else f"press_{guild}_t{tier}"
+                checked.add(key)
+                run = runs[key]
+                self.assertEqual(run["kind"], "create:compacting")
+                part = "everlit:" + key
+                self.assertEqual(stages[key]["output"], part)
+                self.assertEqual(run["outputs"], [[part, 2 if panel else 1], [waste, 1]])
+                if not panel:
+                    self.assertEqual(run["inputs"][-1], [binder, 1])
+                    self.assertNotIn(waste, [i for i, count in run["inputs"]])
+                self.assertEqual(len([r for r in rows if r.get("output") == part]), 1)
+        self.assertEqual(len(checked), 21)
+        self.assertEqual({k for k in stages if k.startswith("press_")}, {k for k in checked if k.startswith("press_")})
+
     def test_exports_keep_inputs_and_quantities(self):
         root = ci_inputs.ROOT / "design/sheets"
         tags = {row["tag"]: row["members"] for row in everlit_gen.read_csv(root / "tags.csv")
                 if row["tag"].startswith("everlit:export_")}
         recipes = json.loads((root / "recipes.json").read_text(encoding="utf-8"))
+        presses = {r["id"]: r for r in recipes if r["id"].startswith("press_")}
+        expanded = set()
         restored = []
         used = set()
         for recipe in recipes:
             m = re.fullmatch("kindling_(?:blank_)?([a-z]+)_t([3-7])", recipe["id"])
             if not m:
                 continue
+            # 先把冲压件展开为原来的原料。新增辅料和废料另有逐项断言。
+            # 下方沿用 2.0.1 供料指纹，任何旧材料、数量、工时或电压改变都仍会失败。
+            key = f"press_{m[1]}_t{m[2]}"
+            if key in presses and not (m[1] == "arcane" and recipe["type"] == "custom"):
+                self.assertNotIn(key, expanded)
+                expanded.add(key)
+                part = "everlit:" + key
+                inputs = presses[key]["json"]["ingredients"][:-1]
+                self.assertIn(len(inputs), (1, 2))
+                original = inputs[0]["item"]
+                self.assertEqual(inputs, [{"item": original}] * len(inputs))
+                if m[1] == "artisan":
+                    self.assertEqual(recipe["json"]["inputs"][0], {"item": part})
+                    self.assertEqual(recipe["refs"][0], part)
+                    recipe["json"]["inputs"][0] = dict(type="pneumaticcraft:stacked_item",
+                                                         count=len(inputs), item=original)
+                    recipe["refs"][0] = original
+                else:
+                    slots = recipe["inputs" if m[1] == "nexus" else "ingredients"]
+                    self.assertEqual(slots[0], part)
+                    slots[0] = ("2x " if len(inputs) == 2 else "") + original
             # Reverse only actual ingredient tags (and the custom-recipe reference list).
             def restore(text):
                 count, sep, ref = text.rpartition("x ")
@@ -1309,6 +1361,7 @@ class PhaseOne(unittest.TestCase):
                                 ing["item"] = restore("#" + ing.pop("tag"))
                 recipe["refs"] = [tags.get(x[1:], x) if x.startswith("#") else x for x in recipe["refs"]]
             restored.append(recipe)
+        self.assertEqual(expanded, set(presses))
         self.assertEqual(used, set(tags))
         # 2.0.1: all 35 final/blank recipes, including quantities, byproducts, LP and EU/t.
         digest = hashlib.sha256(json.dumps(restored, sort_keys=True).encode()).hexdigest()

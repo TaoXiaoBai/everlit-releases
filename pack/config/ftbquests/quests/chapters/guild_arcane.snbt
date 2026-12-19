@@ -830,7 +830,11 @@
 		}
 		{
 			dependencies: ["5D827F2728C4D495"]
-			description: ["{everlit.quest.arcane3_blank.text0}"]
+			description: [
+				"{everlit.quest.arcane3_blank.text0}"
+				""
+				"{everlit.quest.arcane3_blank.text2}"
+			]
 			id: "0CAB50CEB4E72C9B"
 			rewards: [
 				{
@@ -1123,7 +1127,11 @@
 		}
 		{
 			dependencies: ["51D86686D3796C9C"]
-			description: ["{everlit.quest.arcane4_blank.text0}"]
+			description: [
+				"{everlit.quest.arcane4_blank.text0}"
+				""
+				"{everlit.quest.arcane4_blank.text2}"
+			]
 			id: "444E3E2CE308CC7E"
 			rewards: [
 				{
@@ -1358,6 +1366,8 @@
 				"{everlit.quest.arcane5_kindling.text0}"
 				""
 				"{everlit.quest.arcane5_kindling.text2}"
+				""
+				"{everlit.quest.arcane5_kindling.text4}"
 			]
 			id: "052E5CF0056A39B8"
 			rewards: [
@@ -1481,6 +1491,8 @@
 				"{everlit.quest.arcane6_kindling.text0}"
 				""
 				"{everlit.quest.arcane6_kindling.text2}"
+				""
+				"{everlit.quest.arcane6_kindling.text4}"
 			]
 			id: "3720C1DA85A1F0F3"
 			rewards: [
@@ -1524,6 +1536,8 @@
 				"{everlit.quest.arcane7_kindling.text0}"
 				""
 				"{everlit.quest.arcane7_kindling.text2}"
+				""
+				"{everlit.quest.arcane7_kindling.text4}"
 			]
 			id: "71B29E8F478CFA1B"
 			rewards: [

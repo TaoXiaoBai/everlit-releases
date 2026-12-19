@@ -1318,7 +1318,7 @@
   "type": "gtceu",
   "machine": "assembler",
   "inputs": [
-   "gtceu:good_electronic_circuit",
+   "everlit:press_nexus_t3",
    "2x enderio:conductive_alloy_ingot",
    "ae2:logic_processor",
    "#everlit:export_artisan_t3",
@@ -1337,7 +1337,7 @@
   "output": "everlit:kindling_blank_arcane_t3",
   "count": 4,
   "ingredients": [
-   "bloodmagic:reinforcedslate",
+   "everlit:press_arcane_t3",
    "2x occultism:otherstone",
    "#everlit:export_nexus_t3",
    "#everlit:export_artisan_t3"
@@ -1372,7 +1372,7 @@
   "output": "everlit:kindling_expedition_t3",
   "count": 4,
   "ingredients": [
-   "2x aether:swet_ball",
+   "everlit:press_expedition_t3",
    "2x twilightforest:raven_feather",
    "aether:aechor_petal",
    "twilightforest:torchberries",
@@ -1467,6 +1467,9 @@
     {
      "item": "everlit:builder_panel_t3",
      "count": 2
+    },
+    {
+     "item": "minecraft:gravel"
     }
    ]
   },
@@ -1475,7 +1478,8 @@
    "twilightforest:twilight_oak_planks",
    "aether:quicksoil_glass",
    "immersiveengineering:concrete",
-   "create:railway_casing"
+   "create:railway_casing",
+   "minecraft:gravel"
   ],
   "source": "docs/ch3.md（2.0 产线加深），营造会：两个新维度的建材加沉浸工程混凝土和机械动力列车机壳"
  },
@@ -1873,7 +1877,7 @@
   "type": "gtceu",
   "machine": "assembler",
   "inputs": [
-   "gtceu:advanced_integrated_circuit",
+   "everlit:press_nexus_t4",
    "mekanism:advanced_control_circuit",
    "2x gtceu:stainless_steel_plate",
    "#everlit:export_artisan_t4",
@@ -1892,7 +1896,7 @@
   "output": "everlit:kindling_blank_arcane_t4",
   "count": 4,
   "ingredients": [
-   "bloodmagic:infusedslate",
+   "everlit:press_arcane_t4",
    "botania:elementium_ingot",
    "#everlit:export_nexus_t4",
    "#everlit:export_artisan_t4"
@@ -1927,7 +1931,7 @@
   "output": "everlit:kindling_expedition_t4",
   "count": 4,
   "ingredients": [
-   "2x undergarden:utheric_shard",
+   "everlit:press_expedition_t4",
    "2x deeperdarker:sculk_bone",
    "undergarden:brute_tusk",
    "deeperdarker:soul_dust",
@@ -2028,6 +2032,9 @@
     {
      "item": "everlit:builder_panel_t4",
      "count": 2
+    },
+    {
+     "item": "minecraft:gravel"
     }
    ]
   },
@@ -2035,7 +2042,8 @@
    "undergarden:depthrock_bricks",
    "deeperdarker:sculk_stone_bricks",
    "undergarden:smogstem_planks",
-   "lightmanscurrency:coin_gold"
+   "lightmanscurrency:coin_gold",
+   "minecraft:gravel"
   ],
   "source": "docs/ch4.md（2.0 产线加深），营造会：深层维度建材加金币"
  },
@@ -2445,7 +2453,7 @@
   "type": "gtceu",
   "machine": "assembler",
   "inputs": [
-   "gtceu:micro_processor_computer",
+   "everlit:press_nexus_t5",
    "mekanism:elite_control_circuit",
    "2x gtceu:titanium_plate",
    "#everlit:export_artisan_t5",
@@ -2464,7 +2472,7 @@
   "output": "everlit:kindling_blank_arcane_t5",
   "count": 16,
   "ingredients": [
-   "bloodmagic:demonslate",
+   "everlit:press_arcane_t5",
    "botania:terrasteel_ingot",
    "#everlit:export_nexus_t5",
    "#everlit:export_artisan_t5"
@@ -2499,7 +2507,7 @@
   "output": "everlit:kindling_expedition_t5",
   "count": 16,
   "ingredients": [
-   "2x minecraft:ender_pearl",
+   "everlit:press_expedition_t5",
    "2x minecraft:popped_chorus_fruit",
    "minecraft:shulker_shell",
    "minecraft:phantom_membrane",
@@ -2902,6 +2910,9 @@
     {
      "item": "everlit:builder_panel_t5",
      "count": 2
+    },
+    {
+     "item": "minecraft:gravel"
     }
    ]
   },
@@ -2910,7 +2921,8 @@
    "minecraft:end_stone_bricks",
    "minecraft:end_rod",
    "lightmanscurrency:coin_diamond",
-   "mysticalagriculture:imperium_essence"
+   "mysticalagriculture:imperium_essence",
+   "minecraft:gravel"
   ],
   "source": "docs/ch5.md（2.0 产线加深），营造会：末地建材加钻石币和神秘农业的帝国精华"
  },
@@ -2979,7 +2991,7 @@
   "type": "gtceu",
   "machine": "assembler",
   "inputs": [
-   "gtceu:nano_processor_computer",
+   "everlit:press_nexus_t6",
    "mekanism:ultimate_control_circuit",
    "2x gtceu:hssg_plate",
    "#everlit:export_artisan_t6",
@@ -2998,7 +3010,7 @@
   "output": "everlit:kindling_blank_arcane_t6",
   "count": 16,
   "ingredients": [
-   "bloodmagic:etherealslate",
+   "everlit:press_arcane_t6",
    "botania:life_essence",
    "#everlit:export_nexus_t6",
    "#everlit:export_artisan_t6"
@@ -3033,7 +3045,7 @@
   "output": "everlit:kindling_expedition_t6",
   "count": 16,
   "ingredients": [
-   "2x ad_astra:calorite_ingot",
+   "everlit:press_expedition_t6",
    "ad_astra:ice_shard",
    "#everlit:export_harvest_t6",
    "#everlit:export_arcane_t6",
@@ -3140,6 +3152,9 @@
     {
      "item": "everlit:builder_panel_t6",
      "count": 2
+    },
+    {
+     "item": "minecraft:gravel"
     }
    ]
   },
@@ -3150,7 +3165,8 @@
    "lightmanscurrency:coin_netherite",
    "ad_astra:desh_plate",
    "mysticalagriculture:supremium_essence",
-   "everlit:builder_panel_t6"
+   "everlit:builder_panel_t6",
+   "minecraft:gravel"
   ],
   "source": "docs/ch6.md 第 3 节，营造会：三颗星球的石砖、下界合金币、戴斯板（工匠会）、至尊精华"
  },
@@ -3374,9 +3390,7 @@
    "type": "pneumaticcraft:pressure_chamber",
    "inputs": [
     {
-     "type": "pneumaticcraft:stacked_item",
-     "count": 2,
-     "item": "everlit:kindling_artisan_t6"
+     "item": "everlit:press_artisan_t7"
     },
     {
      "item": "everlit:kindling_nexus_t6"
@@ -3399,7 +3413,7 @@
    ]
   },
   "refs": [
-   "everlit:kindling_artisan_t6",
+   "everlit:press_artisan_t7",
    "everlit:kindling_nexus_t6",
    "everlit:kindling_arcane_t6",
    "#everlit:export_nexus_t7",
@@ -3412,7 +3426,7 @@
   "type": "gtceu",
   "machine": "assembler",
   "inputs": [
-   "2x everlit:kindling_nexus_t6",
+   "everlit:press_nexus_t7",
    "everlit:kindling_artisan_t6",
    "everlit:kindling_expedition_t6",
    "gtceu:iv_field_generator",
@@ -3431,7 +3445,7 @@
   "output": "everlit:kindling_blank_arcane_t7",
   "count": 16,
   "ingredients": [
-   "2x everlit:kindling_arcane_t6",
+   "everlit:press_arcane_t7",
    "everlit:kindling_nexus_t6",
    "everlit:kindling_harvest_t6",
    "#everlit:export_expedition_t7"
@@ -3466,7 +3480,7 @@
   "output": "everlit:kindling_expedition_t7",
   "count": 16,
   "ingredients": [
-   "2x everlit:kindling_expedition_t6",
+   "everlit:press_expedition_t7",
    "everlit:kindling_arcane_t6",
    "everlit:kindling_builder_t6",
    "minecraft:nether_star",
@@ -3536,7 +3550,7 @@
   "output": "everlit:kindling_builder_t7",
   "count": 16,
   "ingredients": [
-   "2x everlit:kindling_builder_t6",
+   "everlit:press_builder_t7",
    "everlit:kindling_artisan_t6",
    "everlit:kindling_harvest_t6",
    "2x #everlit:export_artisan_t7",
@@ -4407,5 +4421,542 @@
    "X": "everlit:tech_core_ch3"
   },
   "count": 1
+ },
+ {
+  "id": "press_nexus_t3",
+  "type": "custom",
+  "output": "everlit:press_nexus_t3",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "gtceu:good_electronic_circuit"
+    },
+    {
+     "item": "minecraft:iron_ingot"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:press_nexus_t3"
+    },
+    {
+     "item": "minecraft:iron_nugget"
+    }
+   ]
+  },
+  "refs": [
+   "gtceu:good_electronic_circuit",
+   "minecraft:iron_ingot",
+   "minecraft:iron_nugget"
+  ],
+  "source": "docs/PRODUCTION.md 第 3 阶，冲压后分流铁粒"
+ },
+ {
+  "id": "press_nexus_t4",
+  "type": "custom",
+  "output": "everlit:press_nexus_t4",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "gtceu:advanced_integrated_circuit"
+    },
+    {
+     "item": "minecraft:iron_ingot"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:press_nexus_t4"
+    },
+    {
+     "item": "minecraft:iron_nugget"
+    }
+   ]
+  },
+  "refs": [
+   "gtceu:advanced_integrated_circuit",
+   "minecraft:iron_ingot",
+   "minecraft:iron_nugget"
+  ],
+  "source": "docs/PRODUCTION.md 第 4 阶，冲压后分流铁粒"
+ },
+ {
+  "id": "press_nexus_t5",
+  "type": "custom",
+  "output": "everlit:press_nexus_t5",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "gtceu:micro_processor_computer"
+    },
+    {
+     "item": "minecraft:iron_ingot"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:press_nexus_t5"
+    },
+    {
+     "item": "minecraft:iron_nugget"
+    }
+   ]
+  },
+  "refs": [
+   "gtceu:micro_processor_computer",
+   "minecraft:iron_ingot",
+   "minecraft:iron_nugget"
+  ],
+  "source": "docs/PRODUCTION.md 第 5 阶，冲压后分流铁粒"
+ },
+ {
+  "id": "press_nexus_t6",
+  "type": "custom",
+  "output": "everlit:press_nexus_t6",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "gtceu:nano_processor_computer"
+    },
+    {
+     "item": "minecraft:iron_ingot"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:press_nexus_t6"
+    },
+    {
+     "item": "minecraft:iron_nugget"
+    }
+   ]
+  },
+  "refs": [
+   "gtceu:nano_processor_computer",
+   "minecraft:iron_ingot",
+   "minecraft:iron_nugget"
+  ],
+  "source": "docs/PRODUCTION.md 第 6 阶，冲压后分流铁粒"
+ },
+ {
+  "id": "press_nexus_t7",
+  "type": "custom",
+  "output": "everlit:press_nexus_t7",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "everlit:kindling_nexus_t6"
+    },
+    {
+     "item": "everlit:kindling_nexus_t6"
+    },
+    {
+     "item": "minecraft:iron_ingot"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:press_nexus_t7"
+    },
+    {
+     "item": "minecraft:iron_nugget"
+    }
+   ]
+  },
+  "refs": [
+   "everlit:kindling_nexus_t6",
+   "minecraft:iron_ingot",
+   "minecraft:iron_nugget"
+  ],
+  "source": "docs/PRODUCTION.md 第 7 阶，冲压后分流铁粒"
+ },
+ {
+  "id": "press_arcane_t3",
+  "type": "custom",
+  "output": "everlit:press_arcane_t3",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "bloodmagic:reinforcedslate"
+    },
+    {
+     "item": "minecraft:quartz_block"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:press_arcane_t3"
+    },
+    {
+     "item": "minecraft:quartz"
+    }
+   ]
+  },
+  "refs": [
+   "bloodmagic:reinforcedslate",
+   "minecraft:quartz_block",
+   "minecraft:quartz"
+  ],
+  "source": "docs/PRODUCTION.md 第 3 阶，冲压后分流下界石英"
+ },
+ {
+  "id": "press_arcane_t4",
+  "type": "custom",
+  "output": "everlit:press_arcane_t4",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "bloodmagic:infusedslate"
+    },
+    {
+     "item": "minecraft:quartz_block"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:press_arcane_t4"
+    },
+    {
+     "item": "minecraft:quartz"
+    }
+   ]
+  },
+  "refs": [
+   "bloodmagic:infusedslate",
+   "minecraft:quartz_block",
+   "minecraft:quartz"
+  ],
+  "source": "docs/PRODUCTION.md 第 4 阶，冲压后分流下界石英"
+ },
+ {
+  "id": "press_arcane_t5",
+  "type": "custom",
+  "output": "everlit:press_arcane_t5",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "bloodmagic:demonslate"
+    },
+    {
+     "item": "minecraft:quartz_block"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:press_arcane_t5"
+    },
+    {
+     "item": "minecraft:quartz"
+    }
+   ]
+  },
+  "refs": [
+   "bloodmagic:demonslate",
+   "minecraft:quartz_block",
+   "minecraft:quartz"
+  ],
+  "source": "docs/PRODUCTION.md 第 5 阶，冲压后分流下界石英"
+ },
+ {
+  "id": "press_arcane_t6",
+  "type": "custom",
+  "output": "everlit:press_arcane_t6",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "bloodmagic:etherealslate"
+    },
+    {
+     "item": "minecraft:quartz_block"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:press_arcane_t6"
+    },
+    {
+     "item": "minecraft:quartz"
+    }
+   ]
+  },
+  "refs": [
+   "bloodmagic:etherealslate",
+   "minecraft:quartz_block",
+   "minecraft:quartz"
+  ],
+  "source": "docs/PRODUCTION.md 第 6 阶，冲压后分流下界石英"
+ },
+ {
+  "id": "press_arcane_t7",
+  "type": "custom",
+  "output": "everlit:press_arcane_t7",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "everlit:kindling_arcane_t6"
+    },
+    {
+     "item": "everlit:kindling_arcane_t6"
+    },
+    {
+     "item": "minecraft:quartz_block"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:press_arcane_t7"
+    },
+    {
+     "item": "minecraft:quartz"
+    }
+   ]
+  },
+  "refs": [
+   "everlit:kindling_arcane_t6",
+   "minecraft:quartz_block",
+   "minecraft:quartz"
+  ],
+  "source": "docs/PRODUCTION.md 第 7 阶，冲压后分流下界石英"
+ },
+ {
+  "id": "press_expedition_t3",
+  "type": "custom",
+  "output": "everlit:press_expedition_t3",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "aether:swet_ball"
+    },
+    {
+     "item": "aether:swet_ball"
+    },
+    {
+     "item": "minecraft:bone_block"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:press_expedition_t3"
+    },
+    {
+     "item": "minecraft:bone_meal"
+    }
+   ]
+  },
+  "refs": [
+   "aether:swet_ball",
+   "minecraft:bone_block",
+   "minecraft:bone_meal"
+  ],
+  "source": "docs/PRODUCTION.md 第 3 阶，冲压后分流骨粉"
+ },
+ {
+  "id": "press_expedition_t4",
+  "type": "custom",
+  "output": "everlit:press_expedition_t4",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "undergarden:utheric_shard"
+    },
+    {
+     "item": "undergarden:utheric_shard"
+    },
+    {
+     "item": "minecraft:bone_block"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:press_expedition_t4"
+    },
+    {
+     "item": "minecraft:bone_meal"
+    }
+   ]
+  },
+  "refs": [
+   "undergarden:utheric_shard",
+   "minecraft:bone_block",
+   "minecraft:bone_meal"
+  ],
+  "source": "docs/PRODUCTION.md 第 4 阶，冲压后分流骨粉"
+ },
+ {
+  "id": "press_expedition_t5",
+  "type": "custom",
+  "output": "everlit:press_expedition_t5",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "minecraft:ender_pearl"
+    },
+    {
+     "item": "minecraft:ender_pearl"
+    },
+    {
+     "item": "minecraft:bone_block"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:press_expedition_t5"
+    },
+    {
+     "item": "minecraft:bone_meal"
+    }
+   ]
+  },
+  "refs": [
+   "minecraft:ender_pearl",
+   "minecraft:bone_block",
+   "minecraft:bone_meal"
+  ],
+  "source": "docs/PRODUCTION.md 第 5 阶，冲压后分流骨粉"
+ },
+ {
+  "id": "press_expedition_t6",
+  "type": "custom",
+  "output": "everlit:press_expedition_t6",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "ad_astra:calorite_ingot"
+    },
+    {
+     "item": "ad_astra:calorite_ingot"
+    },
+    {
+     "item": "minecraft:bone_block"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:press_expedition_t6"
+    },
+    {
+     "item": "minecraft:bone_meal"
+    }
+   ]
+  },
+  "refs": [
+   "ad_astra:calorite_ingot",
+   "minecraft:bone_block",
+   "minecraft:bone_meal"
+  ],
+  "source": "docs/PRODUCTION.md 第 6 阶，冲压后分流骨粉"
+ },
+ {
+  "id": "press_expedition_t7",
+  "type": "custom",
+  "output": "everlit:press_expedition_t7",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "everlit:kindling_expedition_t6"
+    },
+    {
+     "item": "everlit:kindling_expedition_t6"
+    },
+    {
+     "item": "minecraft:bone_block"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:press_expedition_t7"
+    },
+    {
+     "item": "minecraft:bone_meal"
+    }
+   ]
+  },
+  "refs": [
+   "everlit:kindling_expedition_t6",
+   "minecraft:bone_block",
+   "minecraft:bone_meal"
+  ],
+  "source": "docs/PRODUCTION.md 第 7 阶，冲压后分流骨粉"
+ },
+ {
+  "id": "press_artisan_t7",
+  "type": "custom",
+  "output": "everlit:press_artisan_t7",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "everlit:kindling_artisan_t6"
+    },
+    {
+     "item": "everlit:kindling_artisan_t6"
+    },
+    {
+     "item": "minecraft:gold_ingot"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:press_artisan_t7"
+    },
+    {
+     "item": "minecraft:gold_nugget"
+    }
+   ]
+  },
+  "refs": [
+   "everlit:kindling_artisan_t6",
+   "minecraft:gold_ingot",
+   "minecraft:gold_nugget"
+  ],
+  "source": "docs/PRODUCTION.md 第 7 阶，冲压后分流金粒"
+ },
+ {
+  "id": "press_builder_t7",
+  "type": "custom",
+  "output": "everlit:press_builder_t7",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "everlit:kindling_builder_t6"
+    },
+    {
+     "item": "everlit:kindling_builder_t6"
+    },
+    {
+     "item": "minecraft:stone_bricks"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:press_builder_t7"
+    },
+    {
+     "item": "minecraft:gravel"
+    }
+   ]
+  },
+  "refs": [
+   "everlit:kindling_builder_t6",
+   "minecraft:stone_bricks",
+   "minecraft:gravel"
+  ],
+  "source": "docs/PRODUCTION.md 第 7 阶，冲压后分流沙砾"
  }
 ]
