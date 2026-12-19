@@ -241,6 +241,7 @@ def outputs(root: Path):
         for rel, text in everlit_quests.build(quests).items():
             files[rel] = text.encode("utf-8")
         for section, field, group, name in (("quay", "inspections", "everlitQuays", "key"),
+                                            ("rail", "rail_freight", "everlitRailFreight", "key"),
                                             ("freight", "freight", "everlitFreightRoutes", "key"),
                                             ("station", "stations", "everlitStations", "key"),
                                             ("crew", "crew", "everlitCrewRecords", "key"),

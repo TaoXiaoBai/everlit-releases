@@ -365,6 +365,26 @@ class Expansion(unittest.TestCase):
             self.assertEqual(everlit_quests._quest(q)["progression_mode"], "linear")
             self.assertEqual(q["tasks"][0]["count"], 1024)
 
+    def test_rail_manifests(self):
+        root = ci_inputs.ROOT
+        routes = self.book["rail_freight"]
+        self.assertEqual([r["key"] for r in routes], ["supply", "heavy"])
+        for r, chapter, task in zip(routes, (1, 3), ("rail_load", "rail_machinery")):
+            self.assertEqual(r["stage"], f"everlit_lit_ch{chapter}")
+            self.assertEqual([[t["have"], t["count"]] for t in self.quests[task]["tasks"]], r["cargo"])
+            proof = self.quests["rail_" + r["key"]]
+            self.assertEqual(proof["deps"], [task])
+            self.assertEqual(proof["tasks"][0]["advancement"], "everlit:rail/" + r["key"])
+            self.assertFalse(proof.get("repeatable"))
+        self.assertTrue(all(q["optional"] for q in self.pages["rail"]["quests"]))
+        self.assertFalse(any(d.startswith("rail_") for c in self.pages.values() if c["group"] == "main"
+                             for q in c["quests"] for d in q.get("deps", [])))
+        pins = {r["slug"]: r["pin"] for r in everlit_gen.read_csv(root / "design/sheets/mods.csv")}
+        for slug in ("create-steam-n-rails", "create-ore-excavation", "create-diesel-generators",
+                     "create-new-age", "create-big-cannons", "ritchies-projectile-library"):
+            meta = tomllib.loads((root / "pack/mods" / (slug + ".pw.toml")).read_text())
+            self.assertEqual(str(meta["update"]["curseforge"]["file-id"]), pins[slug])
+
     def test_workshop_inputs(self):
         root = ci_inputs.ROOT
         added = json.loads((root / "design/sheets/workshop_items.json").read_text())

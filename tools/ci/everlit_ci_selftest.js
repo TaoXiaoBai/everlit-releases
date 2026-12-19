@@ -400,6 +400,37 @@ function everlitSelftestBeaconGrid(server) {
   everlitSelftestRecord('双路缺料只读一次空箱', noFuel && reads == 54 && boxes == 1, '箱子 ' + boxes + ' 次，槽位 ' + reads + ' 次')
 }
 
+// 专服夹具挂载真实的 Create 货箱。这里没有铺轨，不把车站和库存接口检查算作列车运行。
+function everlitSelftestRail(server) {
+  var Station = Java.loadClass('com.simibubi.create.content.trains.station.GlobalStation')
+  var Cargo = Java.loadClass('com.simibubi.create.content.contraptions.minecart.TrainCargoManager')
+  var empty = new Station()
+  everlitSelftestRecord('空车站不报告到站列车', empty.getPresentTrain() == null, '')
+  var level = server.getLevel('minecraft:overworld')
+  var spawn = level.getSharedSpawnPos()
+  var x = spawn.getX()
+  var z = spawn.getZ()
+  var pos = x + ' 289 ' + z
+  if (String(level.getBlock(x, 289, z).id) != 'minecraft:air') {
+    everlitSelftestRecord('列车货箱夹具位置可用', false, pos)
+    return
+  }
+  try {
+    server.runCommandSilent('setblock ' + pos + ' minecraft:barrel{Items:[{Slot:0b,id:"create:railway_casing",Count:1b},{Slot:1b,id:"minecraft:stone_bricks",Count:16b}]}')
+    var box = level.getBlock(x, 289, z)
+    var cargo = new Cargo()
+    cargo.addBlock(level, box.getBlockState(), box.getPos(), box.getPos(), box.getEntity())
+    cargo.initialize()
+    var cars = {size: function () { return 1 }, get: function () { return {storage: cargo} }}
+    var routes = global.everlitRailFreight
+    everlitSelftestRecord('联运读取车载货箱且不扣货', global.everlitRailCargo(cars, routes[0].cargo) &&
+      global.everlitRailCargo(cars, routes[0].cargo) && cargo.getMountedItems().getStackInSlot(1).getCount() == 16, pos)
+    everlitSelftestRecord('联运拒绝用建材冒充重件', !global.everlitRailCargo(cars, routes[1].cargo), '')
+  } finally {
+    server.runCommandSilent('setblock ' + pos + ' minecraft:air')
+  }
+}
+
 function everlitSelftestBeacon(server) {
   var api = global.everlitBeacon
   if (!api) {
@@ -2594,6 +2625,7 @@ ServerEvents.loaded(function (event) {
   }
 
   everlitSelftestGroup('结构放置', function () { everlitCheckStructureAnchors(server) })
+  everlitSelftestGroup('列车货箱', function () { everlitSelftestRail(server) })
   everlitSelftestGroup('灯塔逻辑', function () { everlitSelftestBeacon(server) })
   everlitSelftestGroup('多塔与空箱', function () { everlitSelftestBeaconGrid(server) })
   everlitSelftestGroup('假玩家', function () { everlitSelftestPlayer(server) })

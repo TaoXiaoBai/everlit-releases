@@ -1,0 +1,251 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "harbor_rail"
+	group: "28462CCB54C9EA46"
+	icon: "create:track_station"
+	id: "1554366842AF3BD8"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["095663093F98233E"]
+			description: [
+				"{everlit.quest.rail_line.text0}"
+				"{everlit.quest.rail_line.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "create:track_station"
+			id: "629ACCFA6A6C8D03"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "272BF4BF32C357F0"
+					item: "create:track_station"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "6A7EAEDFC4257179"
+					item: "create:track"
+					type: "item"
+				}
+				{
+					id: "122815D727160BCA"
+					item: "create:controls"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.rail_line.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["629ACCFA6A6C8D03"]
+			description: ["{everlit.quest.rail_yard.text0}"]
+			hide_until_deps_complete: true
+			icon: "railways:semaphore"
+			id: "18A416B5E487F702"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "330759C356D00939"
+					item: "railways:semaphore"
+					type: "item"
+				}
+				{
+					id: "2225312ECB0A3BEB"
+					item: "railways:track_coupler"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.rail_yard.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["18A416B5E487F702"]
+			description: ["{everlit.quest.rail_load.text0}"]
+			hide_until_deps_complete: true
+			icon: "create:railway_casing"
+			id: "1CA55AEA87563C38"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "24468157F0E96B23"
+					item: "create:railway_casing"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "64278C0C19999BD4"
+					item: "minecraft:stone_bricks"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.rail_load.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1CA55AEA87563C38"]
+			description: [
+				"{everlit.quest.rail_supply.text0}"
+				"{everlit.quest.rail_supply.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "create:track_station"
+			id: "6E26C9DCBA159125"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "237B285FEA3C5333"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:rail/supply"
+					criterion: ""
+					id: "4FF8F59225E54757"
+					title: "{everlit.quest.rail_supply.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.rail_supply.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"6E26C9DCBA159125"
+				"42A02738B7A4E4CA"
+			]
+			description: ["{everlit.quest.rail_mine.text0}"]
+			hide_until_deps_complete: true
+			icon: "createoreexcavation:vein_finder"
+			id: "5A7A9FD07B990E66"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "01B330418E68C25C"
+					item: "createoreexcavation:vein_finder"
+					type: "item"
+				}
+				{
+					id: "6C04B95290A55701"
+					item: "createoreexcavation:drilling_machine"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.rail_mine.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5A7A9FD07B990E66"]
+			description: ["{everlit.quest.rail_power.text0}"]
+			hide_until_deps_complete: true
+			icon: "create_new_age:generator_coil"
+			id: "101DC9FCE24597C8"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7A18F2E58C217224"
+					item: "create_new_age:generator_coil"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "75B59BE1339D8648"
+					item: "create:portable_storage_interface"
+					type: "item"
+				}
+				{
+					id: "01D905BC8340E665"
+					item: "create:schedule"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.rail_power.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"101DC9FCE24597C8"
+				"75D6B57102F233CA"
+			]
+			description: ["{everlit.quest.rail_machinery.text0}"]
+			hide_until_deps_complete: true
+			icon: "createdieselgenerators:diesel_engine"
+			id: "5F697830C9EDB637"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5517AAAF27C3626D"
+					item: "createdieselgenerators:diesel_engine"
+					type: "item"
+				}
+				{
+					id: "1AC9125E66BEF66F"
+					item: "createbigcannons:cannon_mount"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.rail_machinery.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5F697830C9EDB637"]
+			description: [
+				"{everlit.quest.rail_heavy.text0}"
+				"{everlit.quest.rail_heavy.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "createbigcannons:cannon_mount"
+			id: "2937FB68DB9C492E"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "29DF1CCC7BEE9C01"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:rail/heavy"
+					criterion: ""
+					id: "2BCDCD622D04655C"
+					title: "{everlit.quest.rail_heavy.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.rail_heavy.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.rail.sub0}"]
+	title: "{everlit.chapter.rail.title}"
+}
