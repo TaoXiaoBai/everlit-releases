@@ -1637,6 +1637,28 @@ class PhaseOne(unittest.TestCase):
         digest = hashlib.sha256(json.dumps(restored, sort_keys=True).encode()).hexdigest()
         self.assertEqual(digest, "ba19f2b451667444403b38f930c13e8dda6d8b9ecdcd7c9e1ebd3d1fbd3de6b9")
 
+    def test_weekly_order_materials_and_cooldown(self):
+        sheet = everlit_quests.load(ci_inputs.ROOT)
+        rules = sheet["weekly_orders"]
+        self.assertEqual(rules["cooldown_seconds"], 20 * 60 * 60)
+        self.assertEqual(rules["joint_tiers"], [1, 3, 5, 7])
+        self.assertEqual(set(rules["pools"]), set(reach.GUILDS))
+        quests = {q["key"]: q for _, q in everlit_quests.all_quests(sheet)}
+        samples = {t["have"] for q in quests.values() for t in q["tasks"] if "have" in t}
+        for guild, pools in rules["pools"].items():
+            self.assertEqual(len(pools), 7)
+            for n, rows in enumerate(pools, 1):
+                self.assertEqual(len(rows), 3)
+                self.assertEqual(len({k for k, _ in rows}), 3)
+                for item, count in rows:
+                    self.assertIn(item, samples)
+                    self.assertGreater(count, 0)
+                    self.assertFalse(item.startswith(("everlit:guild_coin", "everlit:mastery_seal")))
+                order = quests[f"board_{guild}_t{n}"]
+                self.assertEqual(everlit_quests._quest(order)["repeat_cooldown"], 72000)
+                self.assertIn(f"/everlit_order {guild} {n}", order["text"])
+        self.assertEqual(sum("repeat_cooldown" in q for q in quests.values()), 42)
+
     def test_commissions_and_full_stores(self):
         sheet = everlit_quests.load(ci_inputs.ROOT)
         quests = {q["key"]: q for _, q in everlit_quests.all_quests(sheet)}

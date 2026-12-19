@@ -179,7 +179,16 @@
     "everlit.title.none": "未佩戴称号",
     "everlit.title.need": "需背包内有 %s 枚%s。未扣币。",
     "everlit.title.locked": "先登记全部八十篇手记并完成「八十封来信」。",
-    "everlit.title.prefix": "〔%s〕%s"
+    "everlit.title.prefix": "〔%s〕%s",
+    "everlit.order.locked": "先完成委托板介绍与相应行会的本阶火种任务。联单需要两家。",
+    "everlit.order.preview": "%s 单 · %s → %s。确认交货用 %s",
+    "everlit.order.wait": "%s 单还需等 %s 分钟。",
+    "everlit.order.changed": "请重新查看这张单。周一、换队或队友交货后要核对一次。",
+    "everlit.order.need": "主背包和快捷栏材料不足，未扣料。",
+    "everlit.order.paid": "交货完成。收到 %s，这张单全队冷却 20 小时。",
+    "everlit.order.lot": "%s × %s",
+    "everlit.order.both": "%s 和 %s",
+    "everlit.order.help": "/everlit_order 行会英文名 阶数。到委托板查看本家命令。"
   },
   "en_us": {
     "advancements.everlit.beacon.lit_l1.title": "The First Light",
@@ -361,6 +370,15 @@
     "everlit.title.none": "No title",
     "everlit.title.need": "You need %s × %s in your inventory. No charge.",
     "everlit.title.locked": "Register all 80 leaves and finish Eighty letters first.",
-    "everlit.title.prefix": "[%s] %s"
+    "everlit.title.prefix": "[%s] %s",
+    "everlit.order.locked": "Finish the board introduction and the guild kindling quest at this tier. Joint orders need both guilds.",
+    "everlit.order.preview": "Order %s · %s → %s. Deliver with %s",
+    "everlit.order.wait": "Order %s will reopen in %s minutes.",
+    "everlit.order.changed": "Check the order again after the weekly reset, a team change or another delivery.",
+    "everlit.order.need": "Insufficient stock in your main inventory and hotbar. Nothing was taken.",
+    "everlit.order.paid": "Delivered. Received %s. This order now has a 20-hour team cooldown.",
+    "everlit.order.lot": "%s × %s",
+    "everlit.order.both": "%s and %s",
+    "everlit.order.help": "Use /everlit_order guild tier. See each card on the commission board."
   }
 }
