@@ -103,3 +103,39 @@ for (const files of [[harness, welcome], [welcome, harness]]) {
   assert.deepEqual(Array.from(login.EVERLIT_PLAYERTEST_RESULTS, r => r.ok), [true, true])
   assert.deepEqual(packets, ['everlit_opening'])
 }
+
+// A failed library roll is never retried. Keep enough information to tell a
+// failed clear, a full barrel and a table that yielded no page apart.
+const library = {table: 'minecraft:chests/stronghold_library', item: 'everlit:leaf_5'}
+function rollPage(dirty, contents, inserted) {
+  const commands = []
+  let stacks
+  const source = { runCommandSilent(cmd) {
+    commands.push(cmd)
+    stacks = commands.length == 1 ? dirty : contents
+    return commands.length == 1 ? 0 : inserted
+  }}
+  const barrel = { getBlock() { return {inventory: {
+    getSlots: () => 27, getStackInSlot(i) {
+      const entry = stacks[i]
+      return {isEmpty: () => !entry, id: entry?.[0], getCount: () => entry[1]}
+    }
+  }}}}
+  const result = ctx.everlitPlayertestLeaf(source, barrel, 8, 71, -2, library)
+  assert.deepEqual(commands, [
+    'data remove block 8 71 -2 Items',
+    'loot insert 8 71 -2 loot minecraft:chests/stronghold_library'
+  ])
+  return result
+}
+const book = ['minecraft:book', 1]
+const page = [library.item, 1]
+const full = rollPage([], Array(27).fill(book), 27)
+assert.equal(full.used, full.capacity)
+assert.equal(full.count, 0)
+assert.equal(full.items.length, 27)
+assert.equal(rollPage([book], [page], 1).dirty, 1)
+assert.equal(rollPage([], [], 0).inserted, 0)
+assert.equal(rollPage([], [page, page], 2).count, 2)
+assert.equal(rollPage([], [[library.item, 2]], 1).count, 2)
+assert.equal(rollPage([], [book, page], 2).count, 1)
