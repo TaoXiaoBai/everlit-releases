@@ -1583,6 +1583,10 @@ file = "kubejs/data/everlit/lithostitched/worldgen_modifier/structure_pools.json
 hash = "70d648ad8e4c1a86291ac51222ba8a5e82e089a19651daba956c092eb00ccc58"
 
 [[files]]
+file = "kubejs/data/everlit/tags/entity_types/danger_exempt.json"
+hash = "42e98a5e2728fef867b661a2e42670509344e2df09a2d37fb1f0147c5b89bb49"
+
+[[files]]
 file = "kubejs/data/everlit/worldgen/processor_list/structure_anchors.json"
 hash = "6a380841e7fc834d18ec4a9008a670647b6fe95f460267ad3258f55a181b42d3"
 
@@ -1640,7 +1644,11 @@ hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_beacon.js"
-hash = "a9d77d657b1d3c47a54f681739c93a57d73cb23a7e97e9ecaeb79264319076f4"
+hash = "ebcda70b7c8cfd59e68e584b200dd9432307c56475d90441e7894d439b7f84f6"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_danger.js"
+hash = "95dadbdb18cca4d2e1f1ddcc1dc6dcd3339ab7e880cb54fe9b66a97ef0f166e4"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_freight.js"
@@ -1740,7 +1748,7 @@ hash = "2ab7d363e839ee79fde36293de35cc31b289ed1eb0ac0672a22fbf11d28c127c"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_forge_hooks.js"
-hash = "83e3a26c7b464161adc48992e8572b6f205cb75fc5763e78f5170f1f20104fb8"
+hash = "ce911e70083db4abb31de951fd505cca3bfcbd06a1ba0fe89e1d4533afb2e446"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_generated_registry.js"

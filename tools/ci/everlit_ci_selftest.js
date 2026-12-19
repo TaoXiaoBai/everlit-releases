@@ -307,6 +307,62 @@ function everlitSelftestLocate(server) {
 
 // ---------- 搭灯塔 ----------
 
+function everlitSelftestDanger(server, level, x, y, z) {
+  var mode = global.everlitDanger
+  var Factory = Java.loadClass('net.minecraftforge.event.ForgeEventFactory')
+  var Spawn = Java.loadClass('net.minecraft.world.entity.MobSpawnType')
+  var Attr = Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes')
+  var record = everlitSelftestRecord
+  var near = function (a, b) { return Math.abs(a - b) < 0.0001 }
+  var stats = function (mob) {
+    return [mob.getMaxHealth(), mob.getAttribute(Attr.ATTACK_DAMAGE).getValue()]
+  }
+  var create = function (dx, reason) {
+    var mob = level.createEntity('minecraft:zombie')
+    mob.setPos(x + dx + 0.5, y, z + 0.5)
+    Factory.onFinalizeSpawn(mob, level, level.getCurrentDifficultyAt(mob.blockPosition()), reason, null, null)
+    return mob
+  }
+  var marked = function (mob) { return mob.persistentData.getLong('everlit_wild_epoch') > 0 }
+  var outside = null
+  try {
+    var plain = create(48, Spawn.NATURAL)
+    record('塔外威胁默认关闭', mode.epoch(server) == 0 && !marked(plain), stats(plain))
+    var on = server.runCommandSilent('everlit_danger on')
+    record('开启后不追加强化旧怪物', on == 1 && mode.epoch(server) > 0 && !marked(plain), on)
+    var inside = create(5, Spawn.NATURAL)
+    record('塔内仍拦截自然生成且不加属性', inside.isSpawnCancelled() && !marked(inside), stats(inside))
+    record('塔外刷怪笼不加属性', !marked(create(48, Spawn.SPAWNER)), '')
+    var boss = level.createEntity('minecraft:elder_guardian')
+    mode.spawn(boss, server, 'minecraft:overworld')
+    record('首领排除', !marked(boss), boss.type)
+    outside = create(48, Spawn.NATURAL)
+    var up = stats(outside)
+    var added = level.addFreshEntity(outside)
+    record('塔外僵尸自然生成且进世界', !outside.isSpawnCancelled() && added && marked(outside), up)
+    var fresh = create(51, Spawn.NATURAL)
+    outside.setHealth(outside.getMaxHealth() / 2)
+    var off = server.runCommandSilent('everlit_danger off')
+    var base = stats(outside)
+    record('同一僵尸开关前后生命和攻击', off == 1 && mode.epoch(server) < 0 && !marked(outside) &&
+      near(up[0], base[0] * 1.10) && near(up[1], base[1] * 1.05) &&
+      near(outside.getHealth(), base[0] / 2), up + ' → ' + base + '，生命 ' + outside.getHealth())
+    record('关闭后新生成的僵尸不再增强', !marked(create(48, Spawn.NATURAL)), '')
+    server.runCommandSilent('everlit_danger on')
+    mode.clean(fresh, mode.epoch(server))
+    record('开关跨轮次清除未加载旧怪的加成', !marked(fresh), stats(fresh))
+    var nether = level.createEntity('minecraft:zombie')
+    var normal = stats(nether)
+    mode.spawn(nether, server, 'minecraft:the_nether')
+    var harder = stats(nether)
+    record('同种僵尸按下界所属第二章计算', near(harder[0], normal[0] * 1.20) && near(harder[1], normal[1] * 1.10),
+      normal + ' → ' + harder)
+  } finally {
+    if (outside) outside.discard()
+    mode.set(server, false)
+  }
+}
+
 function everlitSelftestBuild(level, x, y, z) {
   // 核心座在 (x, y, z)，塔心在它北面一格 (x, z-1)。一级灯塔：3×3，高 5。
   var cz = z - 1
@@ -736,6 +792,7 @@ function everlitSelftestPlayer(server) {
     everlitSelftestRecord('半径内的友好生物照常生成', cow.isSpawnCancelled() == false, '')
     var fromSpawner = fire('minecraft:zombie', 5, MobSpawnType.SPAWNER)
     everlitSelftestRecord('半径内刷怪笼刷出的怪不受影响', fromSpawner.isSpawnCancelled() == false, '')
+    everlitSelftestGroup('塔外威胁', function () { everlitSelftestDanger(server, level, x, y, z) })
     api.unregister(server, dim, x, y, z)
     var afterUnregister = fire('minecraft:zombie', 5, MobSpawnType.NATURAL)
     everlitSelftestRecord('灯塔注销后同一位置恢复刷怪', afterUnregister.isSpawnCancelled() == false, '')
@@ -1278,10 +1335,18 @@ function everlitSelftestProbePlant(server) {
   api.save(server, list)
   everlitSelftestRecord('本地有料时不动存油', bank.getInt('everlit_oil_probe_harvest') == 3, '')
   everlitSelftestRecord('探针灯塔喂了一个火种', fed && entry.harvestUntil == now + api.fuelPeriod, '到期 ' + (entry == null ? '?' : entry.harvestUntil) + '，现在 ' + now)
+  var enabled = server.runCommandSilent('everlit_danger on')
+  everlitSelftestRecord('留下塔外威胁开关等待重启', enabled == 1 && global.everlitDanger.epoch(server) > 0, enabled)
   JsonIO.write(EVERLIT_SELFTEST_OUT + 'persist_probe.json', { x: x, y: y, z: z, dim: dim, until: entry == null ? 0 : entry.harvestUntil, now: now })
 }
 
 function everlitSelftestProbeCheck(server, probe) {
+  everlitSelftestGroup('塔外威胁重启', function () {
+    var mode = global.everlitDanger
+    everlitSelftestRecord('重启后塔外威胁仍然开启', mode.epoch(server) > 0, mode.epoch(server))
+    var disabled = server.runCommandSilent('everlit_danger off')
+    everlitSelftestRecord('重启后仍能关闭塔外威胁', disabled == 1 && mode.epoch(server) < 0, disabled)
+  })
   var api = global.everlitBeacon
   var x = parseInt(probe.get('x'))
   var y = parseInt(probe.get('y'))
@@ -1318,6 +1383,8 @@ function everlitSelftestProbeCheck(server, probe) {
   api.unregister(server, dim, x, y, z)
   server.runCommandSilent('setblock ' + x + ' ' + (y - 1) + ' ' + z + ' minecraft:air')
   everlitSelftestClear(level, x, y, z)
+  var enabled = server.runCommandSilent('everlit_danger on')
+  everlitSelftestRecord('留下塔外威胁开关等待重启', enabled == 1 && global.everlitDanger.epoch(server) > 0, enabled)
   JsonIO.write(EVERLIT_SELFTEST_OUT + 'persist_probe.json', null)
 }
 

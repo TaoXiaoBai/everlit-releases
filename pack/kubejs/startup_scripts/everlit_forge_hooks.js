@@ -69,3 +69,11 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.living.MobSpawnEvent$Finali
   var hook = global.everlitSpawnHook
   if (hook) everlitGuard('不刷怪', hook, event)
 })
+
+ForgeEvents.onEvent('net.minecraftforge.event.entity.EntityJoinLevelEvent', function (event) {
+  if (global.everlitDangerReload) everlitGuard('塔外威胁重载', global.everlitDangerReload, event)
+})
+
+ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingHurtEvent', function (event) {
+  if (global.everlitDangerIndirect) everlitGuard('塔外威胁伤害', global.everlitDangerIndirect, event)
+})
