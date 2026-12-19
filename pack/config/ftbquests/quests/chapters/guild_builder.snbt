@@ -585,6 +585,8 @@
 				"{everlit.quest.builder3_panel.text0}"
 				""
 				"{everlit.quest.builder3_panel.text2}"
+				""
+				"{everlit.quest.builder3_panel.text4}"
 			]
 			id: "5CE9DAF684322031"
 			optional: true
@@ -736,6 +738,8 @@
 				"{everlit.quest.builder4_panel.text0}"
 				""
 				"{everlit.quest.builder4_panel.text2}"
+				""
+				"{everlit.quest.builder4_panel.text4}"
 			]
 			id: "6E234E9AF0AA1005"
 			optional: true
@@ -886,6 +890,8 @@
 				"{everlit.quest.builder5_panel.text0}"
 				""
 				"{everlit.quest.builder5_panel.text2}"
+				""
+				"{everlit.quest.builder5_panel.text4}"
 			]
 			id: "3635B7A82A1C366A"
 			optional: true
@@ -1028,7 +1034,11 @@
 		}
 		{
 			dependencies: ["209BF2309513C805"]
-			description: ["{everlit.quest.builder6_panel.text0}"]
+			description: [
+				"{everlit.quest.builder6_panel.text0}"
+				""
+				"{everlit.quest.builder6_panel.text2}"
+			]
 			id: "7B23EE6E3E4AF862"
 			optional: true
 			rewards: [
@@ -1173,7 +1183,11 @@
 				"64431A131C1C2208"
 				"1C8BCFA6540E7459"
 			]
-			description: ["{everlit.quest.builder7_kindling.text0}"]
+			description: [
+				"{everlit.quest.builder7_kindling.text0}"
+				""
+				"{everlit.quest.builder7_kindling.text2}"
+			]
 			id: "13977528BB150C19"
 			rewards: [
 				{

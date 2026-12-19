@@ -2277,16 +2277,17 @@ function everlitRigPress(level, rig, run) {
   rig.kick = [[mx, y + 2, mz]]
   rig.be = level.getBlockEntity(everlitRigPos(x, y, z))
   var inputs = everlitRigInputs(run)
-  // 压营造构件时让沙砾占满所有输出格。只取走堵料，不重放机器或补投第一批。
-  if (rig.id == 'builder_panel_t1') {
+  // 用真副产物堵满输出格。只取走堵料，不重放机器或补投第一批。
+  if (rig.id == 'builder_panel_t1' || rig.wasteTest) {
+    var waste = rig.wasteTest ? rig.outputs[1].id : 'minecraft:gravel'
     var output = rig.be.getOutputInventory()
     var slots = output.getSlots()
     if (slots < 1) throw Error('工作盆没有输出格')
-    for (var slot = 0; slot < slots; slot++) output.setStackInSlot(slot, Item.of('minecraft:gravel', 64))
+    for (var slot = 0; slot < slots; slot++) output.setStackInSlot(slot, Item.of(waste, 64))
     rig.noDrops = true
     rig.unblock = function () {
       var held = everlitRigContents(rig.be)
-      if (everlitRigCountIn(held, 'minecraft:gravel') != slots * 64 || Number(press.getSpeed()) == 0) {
+      if (everlitRigCountIn(held, waste) != slots * 64 || Number(press.getSpeed()) == 0) {
         throw Error('工作盆堵塞时输出或转速异常：' + everlitRigShow(held))
       }
       // 配方逐格列料，盆内同类材料会堆叠，按实际投料物品汇总两边。
@@ -2295,9 +2296,10 @@ function everlitRigPress(level, rig, run) {
         if (everlitRigCountIn(held, id) != everlitRigCountIn(inputs, id)) throw Error('工作盆堵塞时原料不符：' + everlitRigShow(held))
       }
       for (var k = 0; k < slots; k++) {
-        if (output.extractItem(k, 64, false).getCount() != 64) throw Error('未能清空工作盆')
+        var cleared = output.extractItem(k, 64, false)
+        if (cleared.getCount() != 64 || String(cleared.id) != waste) throw Error('未能清空工作盆')
       }
-      rig.notes.push('工作盆 ' + slots + ' 个输出格塞满沙砾 220 刻，原料未扣，取出沙砾')
+      rig.notes.push('工作盆 ' + slots + ' 个输出格塞满 ' + waste + ' 220 刻，原料未扣，取出堵料')
     }
   }
   for (var i = 0; i < inputs.length; i++) {
@@ -2494,7 +2496,9 @@ function everlitSelftestMachineRunsStart(server) {
     if (rig.id == 'kindling_blank_harvest_t1') {
       rig.outputs.push({ id: 'minecraft:bowl', count: 4 })
     }
-    if ((/^kindling_harvest_t[567]$/.test(rig.id) && rig.kind == 'create:mixing') ||
+    rig.wasteTest = rig.kind == 'create:compacting' &&
+      (rig.id.startsWith('press_') || /^builder_panel_t[3-6]$/.test(rig.id))
+    if (rig.wasteTest || (/^kindling_harvest_t[567]$/.test(rig.id) && rig.kind == 'create:mixing') ||
         (rig.id.endsWith('_t1') && (rig.kind == 'create:mixing' || rig.kind == 'create:compacting' ||
         rig.kind == 'farmersdelight:cooking' || rig.kind == 'farmersdelight:cutting' ||
         rig.kind == 'botania:mana_infusion' ||
@@ -2622,7 +2626,7 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
           throw Error('外港交接或出货量异常 ' + rig.id)
         }
         if (rig.unblock || (rig.id == 'kindling_builder_t1' && rig.feed)) throw Error('清堵前已出货')
-        if (rig.id == 'builder_panel_t1' || rig.id == 'kindling_builder_t1') {
+        if (rig.wasteTest || rig.id == 'builder_panel_t1' || rig.id == 'kindling_builder_t1') {
           for (var q = 0; q < rig.outputs.length; q++) {
             if (everlitRigCountIn(contents, rig.outputs[q].id) != rig.outputs[q].count) {
               throw Error('清堵后产物或副产物数量不符：' + everlitRigShow(contents))
