@@ -123,7 +123,7 @@ class Expansion(unittest.TestCase):
     def test_phase1_book_and_finish(self):
         # 同时核对两页清单和实际生成的任务，包含新加在页尾的可选任务。
         scope = [key for key in self.quests if reach.quest_chapter(key) == 1]
-        self.assertEqual(350, len(scope))
+        self.assertEqual(353, len(scope))
         # 仅源码仓库带设计文档。导出环境始终执行下方任务条件检查。
         docs = ci_inputs.ROOT / "docs"
         if (docs / "ch1.md").exists() or (docs / "PHASE1.md").exists():
@@ -176,6 +176,37 @@ class Expansion(unittest.TestCase):
         meta = tomllib.loads((mods / "ftb-chunks-forge.pw.toml").read_text())
         self.assertEqual(meta["side"], "both")
         self.assertEqual(meta["update"]["curseforge"]["file-id"], 10218557)
+
+    def test_artisan_tier_pages(self):
+        source = self.pages["artisan"]["quests"]
+        pages = [p for p in everlit_quests.chapter_pages(self.book)
+                 if p["key"] == "artisan" or p["key"].startswith("artisan_t")]
+        self.assertEqual([len(p["quests"]) for p in pages], [16, 16, 17, 13, 13, 10, 8])
+        self.assertEqual(len(source), 93)
+        files = everlit_quests.build(self.book)
+        found = []
+        for tier, page in enumerate(pages, 1):
+            suffix = "" if tier == 1 else f"_t{tier}"
+            self.assertEqual(page["file"], "guild_artisan" + suffix)
+            text = files[f"{everlit_quests.QUEST_DIR}/chapters/{page['file']}.snbt"]
+            self.assertIn(everlit_quests.object_id("chapter", "artisan" + suffix), text)
+            for q in page["quests"]:
+                self.assertEqual(reach.quest_chapter(q["key"]), tier)
+                found.append(q["key"])
+                task = everlit_quests._quest(q)
+                for obj in [task] + task["tasks"] + task.get("rewards", []):
+                    self.assertIn(obj["id"], text)
+        self.assertCountEqual(found, [q["key"] for q in source])
+        for q in source[48:]:
+            self.assertTrue(q["optional"])
+            self.assertTrue(all("have" in t for t in q["tasks"]))
+            self.assertEqual(q["rewards"], [{"item": COIN + "artisan", "count": 1}])
+        outputs = {f["output"] for f in self.book["facts"]
+                   if any(k.startswith("artisan") for k in f["quests"])}
+        self.assertTrue({f"everlit:kindling_artisan_t{n}" for n in range(1, 8)} <= outputs)
+        self.assertTrue({"pneumaticcraft:empty_pcb", "pneumaticcraft:transistor",
+                         "pneumaticcraft:capacitor", "ad_astra:ostrum_plate",
+                         "everlit:press_artisan_t7", "create:mechanical_mixer"} <= outputs)
 
     def test_saved_progress_baseline(self):
         before = json.loads(Path(__file__).with_name("quest_compat.json").read_text(encoding="utf-8"))
