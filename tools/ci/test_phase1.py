@@ -10,6 +10,7 @@ import io
 import json
 import math
 import os
+import re
 from pathlib import Path
 import tempfile
 import unittest
@@ -944,17 +945,98 @@ class PhaseOne(unittest.TestCase):
         recipes = json.loads((root / "design/sheets/recipes.json").read_text(encoding="utf-8"))
         materials = {item for recipe in recipes for item in everlit_check._recipe_refs(recipe)}
         stock = {}
+        exports = {}
         for chapter, quest in everlit_quests.all_quests(sheet):
             if chapter["group"] in ("main", "guild"):
                 for task in quest["tasks"]:
                     materials.update(task[k] for k in ("have", "submit") if k in task)
             if chapter["key"] == "shop" and quest.get("rewards"):
                 for reward in quest["rewards"]:
-                    stock[reward["item"]] = quest["key"]
+                    self.assertFalse(reward["item"].startswith(("everlit:kindling_", "everlit:beacon_shard_",
+                                                               "everlit:tech_core_", "everlit:wick_")))
+                if quest["key"].startswith("shop_export_"):
+                    exports[quest["key"]] = quest
+                else:
+                    for reward in quest["rewards"]:
+                        stock[reward["item"]] = quest["key"]
         self.assertFalse(materials.intersection(stock), sorted(materials.intersection(stock)))
+        tags = {row["tag"]: row["members"] for row in everlit_gen.read_csv(root / "design/sheets/tags.csv")
+                if row["kind"] == "item" and row["tag"].startswith("everlit:export_")}
+        self.assertEqual(len(exports), 30)
+        self.assertEqual(len(tags), 30)
+        self.assertEqual(len(set(tags.values())), 30)
+        for tier in range(3, 8):
+            for g in reach.GUILDS:
+                name = f"export_{g}_t{tier}"
+                q = exports["shop_" + name]
+                item = tags["everlit:" + name]
+                self.assertNotIn(";", item)
+                self.assertTrue(q["repeatable"] and q["optional"])
+                self.assertEqual(q["tasks"], [dict(submit=COIN + g, count=3 * tier)])
+                self.assertEqual(q["rewards"], [dict(item=item, count=1)])
+                self.assertEqual(q["deps"], ["shop_intro", f"ch{tier}_light" if tier < 7 else "final_light"])
+                self.assertNotIn("min_deps", q)
+                obj = everlit_quests._quest(q)
+                self.assertEqual(obj["progression_mode"], "linear")
+                self.assertTrue(obj["tasks"][0]["consume_items"])
+                self.assertTrue(obj["rewards"][0]["team_reward"])
         # The two legacy keys identify slots in existing saves.
         self.assertEqual("shop_ender_pearl", stock["minecraft:glow_item_frame"])
         self.assertEqual("shop_shulker_shell", stock["minecraft:spore_blossom"])
+
+    def test_export_shop_needs_lighting_and_renewable_currency(self):
+        sheet = everlit_quests.load(ci_inputs.ROOT)
+        quests = {q["key"]: q for _, q in everlit_quests.all_quests(sheet)}
+        for desk in sheet["dispatch"]:
+            needs = {"i:minecraft:book", "i:" + desk["block"]}
+            needs.update("i:" + item for item, _ in desk["orders"])
+            for tier in range(3, 8):
+                q = quests[f"shop_export_{desk['guild']}_t{tier}"]
+                self.assertIsNone(reach.shop_export(q, desk, tier, False, needs))
+                for missing in needs:
+                    self.assertIsNone(reach.shop_export(q, desk, tier, True, needs - {missing}))
+                self.assertEqual(reach.shop_export(q, desk, tier, True, needs), "i:" + q["icon"])
+                wrong = dict(q, tasks=[dict(submit="everlit:guild_coin", count=3 * tier)])
+                self.assertIsNone(reach.shop_export(wrong, desk, tier, True, needs))
+
+    def test_exports_keep_inputs_and_quantities(self):
+        root = ci_inputs.ROOT / "design/sheets"
+        tags = {row["tag"]: row["members"] for row in everlit_gen.read_csv(root / "tags.csv")
+                if row["tag"].startswith("everlit:export_")}
+        recipes = json.loads((root / "recipes.json").read_text(encoding="utf-8"))
+        restored = []
+        used = set()
+        for recipe in recipes:
+            m = re.fullmatch("kindling_(?:blank_)?([a-z]+)_t([3-7])", recipe["id"])
+            if not m:
+                continue
+            # Reverse only actual ingredient tags (and the custom-recipe reference list).
+            def restore(text):
+                count, sep, ref = text.rpartition("x ")
+                if not ref.startswith("#everlit:export_"):
+                    return text
+                tag = ref[1:]
+                self.assertTrue(tag.endswith("_t" + m[2]))
+                self.assertNotIn("_" + m[1] + "_", tag)
+                used.add(tag)
+                return count + sep + tags[tag]
+
+            for key in ("ingredients", "inputs"):
+                if key in recipe:
+                    recipe[key] = [restore(x) for x in recipe[key]]
+            if "json" in recipe:
+                for key in ("ingredients", "inputs", "input"):
+                    inputs = recipe["json"].get(key)
+                    if isinstance(inputs, list):
+                        for ing in inputs:
+                            if ing.get("tag") in tags:
+                                ing["item"] = restore("#" + ing.pop("tag"))
+                recipe["refs"] = [tags.get(x[1:], x) if x.startswith("#") else x for x in recipe["refs"]]
+            restored.append(recipe)
+        self.assertEqual(used, set(tags))
+        # 2.0.1: all 35 final/blank recipes, including quantities, byproducts, LP and EU/t.
+        digest = hashlib.sha256(json.dumps(restored, sort_keys=True).encode()).hexdigest()
+        self.assertEqual(digest, "ba19f2b451667444403b38f930c13e8dda6d8b9ecdcd7c9e1ebd3d1fbd3de6b9")
 
     def test_commissions_and_full_stores(self):
         sheet = everlit_quests.load(ci_inputs.ROOT)

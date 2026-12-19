@@ -868,6 +868,1026 @@
 			x: 5.0d
 			y: 4.5d
 		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"75D6B57102F233CA"
+			]
+			description: ["{everlit.quest.shop_export_artisan_t3.text0}"]
+			hide_dependency_lines: true
+			icon: "pneumaticcraft:turbine_blade"
+			id: "67E0941CAFA7DC3F"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "0BB6F1FFE101FC03"
+					item: "pneumaticcraft:turbine_blade"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 9L
+					id: "488B815C19E26B7B"
+					item: "everlit:guild_coin_artisan"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_artisan_t3.title}"
+			x: 2.0d
+			y: 6.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"75D6B57102F233CA"
+			]
+			description: ["{everlit.quest.shop_export_nexus_t3.text0}"]
+			hide_dependency_lines: true
+			icon: "ae2:logic_processor"
+			id: "55E4FBEEE4B1A23F"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "26D838419B68A000"
+					item: "ae2:logic_processor"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 9L
+					id: "1A4FC6214316F1E3"
+					item: "everlit:guild_coin_nexus"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_nexus_t3.title}"
+			x: 3.5d
+			y: 6.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"75D6B57102F233CA"
+			]
+			description: ["{everlit.quest.shop_export_arcane_t3.text0}"]
+			hide_dependency_lines: true
+			icon: "bloodmagic:blankslate"
+			id: "1BE26968BCC6DF62"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "459AF2B48843742F"
+					item: "bloodmagic:blankslate"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 9L
+					id: "1328F8540F68AAD2"
+					item: "everlit:guild_coin_arcane"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_arcane_t3.title}"
+			x: 5.0d
+			y: 6.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"75D6B57102F233CA"
+			]
+			description: ["{everlit.quest.shop_export_expedition_t3.text0}"]
+			hide_dependency_lines: true
+			icon: "twilightforest:ironwood_ingot"
+			id: "775CBF2015BC186C"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "5967BAAC9F079B7A"
+					item: "twilightforest:ironwood_ingot"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 9L
+					id: "6B6FA741086A118F"
+					item: "everlit:guild_coin_expedition"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_expedition_t3.title}"
+			x: 6.5d
+			y: 6.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"75D6B57102F233CA"
+			]
+			description: ["{everlit.quest.shop_export_harvest_t3.text0}"]
+			hide_dependency_lines: true
+			icon: "productivebees:honey_treat"
+			id: "02AE6859BD0FEFD0"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "36AF76D39FBBB3BF"
+					item: "productivebees:honey_treat"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 9L
+					id: "424D89482E949B2C"
+					item: "everlit:guild_coin_harvest"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_harvest_t3.title}"
+			x: 8.0d
+			y: 6.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"75D6B57102F233CA"
+			]
+			description: ["{everlit.quest.shop_export_builder_t3.text0}"]
+			hide_dependency_lines: true
+			icon: "everlit:builder_panel_t3"
+			id: "7901652C12909E8F"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "357CB4097FBEB32F"
+					item: "everlit:builder_panel_t3"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 9L
+					id: "33A1257B9D00D8DC"
+					item: "everlit:guild_coin_builder"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_builder_t3.title}"
+			x: 9.5d
+			y: 6.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"7DEE47B11D837029"
+			]
+			description: ["{everlit.quest.shop_export_artisan_t4.text0}"]
+			hide_dependency_lines: true
+			icon: "industrialforegoing:plastic"
+			id: "5A70180912E78C1F"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "286952CC1183AA17"
+					item: "industrialforegoing:plastic"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 12L
+					id: "2BCC0CAE2F976715"
+					item: "everlit:guild_coin_artisan"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_artisan_t4.title}"
+			x: 2.0d
+			y: 8.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"7DEE47B11D837029"
+			]
+			description: ["{everlit.quest.shop_export_nexus_t4.text0}"]
+			hide_dependency_lines: true
+			icon: "mekanism:alloy_infused"
+			id: "10989BD645B811A8"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "52ED5D0DAC7F4FE6"
+					item: "mekanism:alloy_infused"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 12L
+					id: "54AF69A306055962"
+					item: "everlit:guild_coin_nexus"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_nexus_t4.title}"
+			x: 3.5d
+			y: 8.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"7DEE47B11D837029"
+			]
+			description: ["{everlit.quest.shop_export_arcane_t4.text0}"]
+			hide_dependency_lines: true
+			icon: "botania:elementium_ingot"
+			id: "49439CC217B80F9E"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "6D2CB0FD314327CD"
+					item: "botania:elementium_ingot"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 12L
+					id: "270756E49787D2D3"
+					item: "everlit:guild_coin_arcane"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_arcane_t4.title}"
+			x: 5.0d
+			y: 8.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"7DEE47B11D837029"
+			]
+			description: ["{everlit.quest.shop_export_expedition_t4.text0}"]
+			hide_dependency_lines: true
+			icon: "undergarden:cloggrum_ingot"
+			id: "4AAFD86DF95E13CA"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "224A5AB689B4717F"
+					item: "undergarden:cloggrum_ingot"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 12L
+					id: "26C2AD2887FB1CD5"
+					item: "everlit:guild_coin_expedition"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_expedition_t4.title}"
+			x: 6.5d
+			y: 8.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"7DEE47B11D837029"
+			]
+			description: ["{everlit.quest.shop_export_harvest_t4.text0}"]
+			hide_dependency_lines: true
+			icon: "vinery:red_wine"
+			id: "243752AD3DF56CC9"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "4020E7E98D75238D"
+					item: "vinery:red_wine"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 12L
+					id: "18B2132B50CEC847"
+					item: "everlit:guild_coin_harvest"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_harvest_t4.title}"
+			x: 8.0d
+			y: 8.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"7DEE47B11D837029"
+			]
+			description: ["{everlit.quest.shop_export_builder_t4.text0}"]
+			hide_dependency_lines: true
+			icon: "everlit:builder_panel_t4"
+			id: "66CB59267FA38F94"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "31B421B39FF0579C"
+					item: "everlit:builder_panel_t4"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 12L
+					id: "1432F5B8776C3FB4"
+					item: "everlit:guild_coin_builder"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_builder_t4.title}"
+			x: 9.5d
+			y: 8.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"735224A267C7B83F"
+			]
+			description: ["{everlit.quest.shop_export_artisan_t5.text0}"]
+			hide_dependency_lines: true
+			icon: "pneumaticcraft:printed_circuit_board"
+			id: "1DE9B0CF4CFC07E1"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "0DC5F3EABFC67BB1"
+					item: "pneumaticcraft:printed_circuit_board"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 15L
+					id: "659EC84104BE7359"
+					item: "everlit:guild_coin_artisan"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_artisan_t5.title}"
+			x: 2.0d
+			y: 9.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"735224A267C7B83F"
+			]
+			description: ["{everlit.quest.shop_export_nexus_t5.text0}"]
+			hide_dependency_lines: true
+			icon: "mekanism:alloy_reinforced"
+			id: "08D181AB24FD2E67"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "6863D747A0F381EE"
+					item: "mekanism:alloy_reinforced"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 15L
+					id: "5C48923DDAEDCDB6"
+					item: "everlit:guild_coin_nexus"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_nexus_t5.title}"
+			x: 3.5d
+			y: 9.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"735224A267C7B83F"
+			]
+			description: ["{everlit.quest.shop_export_arcane_t5.text0}"]
+			hide_dependency_lines: true
+			icon: "botania:terrasteel_ingot"
+			id: "16E143BD3D1CCC97"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "3953BF49C4050798"
+					item: "botania:terrasteel_ingot"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 15L
+					id: "330D60B72D40999F"
+					item: "everlit:guild_coin_arcane"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_arcane_t5.title}"
+			x: 5.0d
+			y: 9.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"735224A267C7B83F"
+			]
+			description: ["{everlit.quest.shop_export_expedition_t5.text0}"]
+			hide_dependency_lines: true
+			icon: "minecraft:popped_chorus_fruit"
+			id: "3BD8417AA9A46766"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "4018E014682F1915"
+					item: "minecraft:popped_chorus_fruit"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 15L
+					id: "1FA622DBEDC2AB13"
+					item: "everlit:guild_coin_expedition"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_expedition_t5.title}"
+			x: 6.5d
+			y: 9.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"735224A267C7B83F"
+			]
+			description: ["{everlit.quest.shop_export_harvest_t5.text0}"]
+			hide_dependency_lines: true
+			icon: "vinery:chorus_wine"
+			id: "6F43DB0E8C6035CE"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "7564F17A9BA44AEE"
+					item: "vinery:chorus_wine"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 15L
+					id: "1C4EB6D00DE2B898"
+					item: "everlit:guild_coin_harvest"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_harvest_t5.title}"
+			x: 8.0d
+			y: 9.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"735224A267C7B83F"
+			]
+			description: ["{everlit.quest.shop_export_builder_t5.text0}"]
+			hide_dependency_lines: true
+			icon: "everlit:builder_panel_t5"
+			id: "60629DE4500D130D"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "2614150CB791B8B9"
+					item: "everlit:builder_panel_t5"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 15L
+					id: "5319586AEE424E8C"
+					item: "everlit:guild_coin_builder"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_builder_t5.title}"
+			x: 9.5d
+			y: 9.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"37A3746BBF0CC918"
+			]
+			description: ["{everlit.quest.shop_export_artisan_t6.text0}"]
+			hide_dependency_lines: true
+			icon: "ad_astra:desh_plate"
+			id: "032EABD388C69170"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "1FF831D3202C65E4"
+					item: "ad_astra:desh_plate"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 18L
+					id: "5780A313E74970A5"
+					item: "everlit:guild_coin_artisan"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_artisan_t6.title}"
+			x: 2.0d
+			y: 11.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"37A3746BBF0CC918"
+			]
+			description: ["{everlit.quest.shop_export_nexus_t6.text0}"]
+			hide_dependency_lines: true
+			icon: "mekanism:ultimate_control_circuit"
+			id: "5790A036FFED4811"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "122A157BA515CAA5"
+					item: "mekanism:ultimate_control_circuit"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 18L
+					id: "7E9763484E0F5D0A"
+					item: "everlit:guild_coin_nexus"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_nexus_t6.title}"
+			x: 3.5d
+			y: 11.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"37A3746BBF0CC918"
+			]
+			description: ["{everlit.quest.shop_export_arcane_t6.text0}"]
+			hide_dependency_lines: true
+			icon: "botania:life_essence"
+			id: "74C935717922C329"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "188FCEE4165F2FE0"
+					item: "botania:life_essence"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 18L
+					id: "4D1333BA9FED342D"
+					item: "everlit:guild_coin_arcane"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_arcane_t6.title}"
+			x: 5.0d
+			y: 11.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"37A3746BBF0CC918"
+			]
+			description: ["{everlit.quest.shop_export_expedition_t6.text0}"]
+			hide_dependency_lines: true
+			icon: "ad_astra:calorite_ingot"
+			id: "7E593508936AD2B2"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "39C01FF35639D8B4"
+					item: "ad_astra:calorite_ingot"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 18L
+					id: "0FD93E7A0C9D1FE7"
+					item: "everlit:guild_coin_expedition"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_expedition_t6.title}"
+			x: 6.5d
+			y: 11.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"37A3746BBF0CC918"
+			]
+			description: ["{everlit.quest.shop_export_harvest_t6.text0}"]
+			hide_dependency_lines: true
+			icon: "ad_astra:cheese"
+			id: "0FF35127E0A13393"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "0886A71529B49F98"
+					item: "ad_astra:cheese"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 18L
+					id: "65B3219C5180EEBF"
+					item: "everlit:guild_coin_harvest"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_harvest_t6.title}"
+			x: 8.0d
+			y: 11.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"37A3746BBF0CC918"
+			]
+			description: ["{everlit.quest.shop_export_builder_t6.text0}"]
+			hide_dependency_lines: true
+			icon: "everlit:builder_panel_t6"
+			id: "5F91A95D2A568E6B"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "5946C04F9BB41C8F"
+					item: "everlit:builder_panel_t6"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 18L
+					id: "5C6D64BB75435D0C"
+					item: "everlit:guild_coin_builder"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_builder_t6.title}"
+			x: 9.5d
+			y: 11.0d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"68A7DFFB58489366"
+			]
+			description: ["{everlit.quest.shop_export_artisan_t7.text0}"]
+			hide_dependency_lines: true
+			icon: "ad_astra:glacio_stone_bricks"
+			id: "07F7C6E6C74A1D64"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "080DE4EF49DD2E1D"
+					item: "ad_astra:glacio_stone_bricks"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 21L
+					id: "10800911B5BD5CE9"
+					item: "everlit:guild_coin_artisan"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_artisan_t7.title}"
+			x: 2.0d
+			y: 12.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"68A7DFFB58489366"
+			]
+			description: ["{everlit.quest.shop_export_nexus_t7.text0}"]
+			hide_dependency_lines: true
+			icon: "ad_astra:ostrum_plate"
+			id: "39200BA04958101E"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "2F2F991D6E62EB58"
+					item: "ad_astra:ostrum_plate"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 21L
+					id: "515ADDC82BBF4F86"
+					item: "everlit:guild_coin_nexus"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_nexus_t7.title}"
+			x: 3.5d
+			y: 12.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"68A7DFFB58489366"
+			]
+			description: ["{everlit.quest.shop_export_arcane_t7.text0}"]
+			hide_dependency_lines: true
+			icon: "mysticalagriculture:awakened_supremium_essence"
+			id: "7D39B816F70B372B"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "5E5B1179E8480B50"
+					item: "mysticalagriculture:awakened_supremium_essence"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 21L
+					id: "52EF77F3DA3A8DE5"
+					item: "everlit:guild_coin_arcane"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_arcane_t7.title}"
+			x: 5.0d
+			y: 12.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"68A7DFFB58489366"
+			]
+			description: ["{everlit.quest.shop_export_expedition_t7.text0}"]
+			hide_dependency_lines: true
+			icon: "botania:gaia_ingot"
+			id: "4A9D2F17BC1692EA"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "60A72AA6319B4D98"
+					item: "botania:gaia_ingot"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 21L
+					id: "313B7E083F4DF513"
+					item: "everlit:guild_coin_expedition"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_expedition_t7.title}"
+			x: 6.5d
+			y: 12.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"68A7DFFB58489366"
+			]
+			description: ["{everlit.quest.shop_export_harvest_t7.text0}"]
+			hide_dependency_lines: true
+			icon: "ad_astra:glacian_fur"
+			id: "4E5F27B449168587"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "4503BFD00DF81650"
+					item: "ad_astra:glacian_fur"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 21L
+					id: "6CC14655A3458948"
+					item: "everlit:guild_coin_harvest"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_harvest_t7.title}"
+			x: 8.0d
+			y: 12.5d
+		}
+		{
+			can_repeat: true
+			dependencies: [
+				"7AC4141C0F6E6CA3"
+				"68A7DFFB58489366"
+			]
+			description: ["{everlit.quest.shop_export_builder_t7.text0}"]
+			hide_dependency_lines: true
+			icon: "ad_astra:calorite_plate"
+			id: "77544FF8BF71D155"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "0005A5FBC5D49DC4"
+					item: "ad_astra:calorite_plate"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					consume_items: true
+					count: 21L
+					id: "31755F1D4551275A"
+					item: "everlit:guild_coin_builder"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.shop_export_builder_t7.title}"
+			x: 9.5d
+			y: 12.5d
+		}
 	]
 	subtitle: ["{everlit.chapter.shop.sub0}"]
 	title: "{everlit.chapter.shop.title}"

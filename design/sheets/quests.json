@@ -19873,7 +19873,7 @@
    "icon": "minecraft:emerald",
    "group": "affairs",
    "subtitle": [
-    "用声望币换补给、升级和摆设（可选）"
+    "用本家声望币换补给与出口件（可选）"
    ],
    "quests": [
     {
@@ -19889,7 +19889,7 @@
      "text": [
       "每件商品只收标出的行会声望币，六家不混用。一至四级灯塔各开一档。",
       "",
-      "都是省事的和好看的东西：补给、背包升级、摆设、唱片，后面有几样难找的稀罕物。做主线要用的零件这里不卖。",
+      "上方四排是补给、背包升级、摆设、唱片和稀有物品。下方五排是三至七阶出口件。点亮同阶灯塔后，每件花 3 倍阶数的供货行会声望币。火种、碎片、工艺核心和灯芯不出售。",
       "",
       "每样都可以反复买。价钱没有经过试玩校准，以后会调。 每笔交易全队只领一份商品，先领取再开启下一笔。",
       "兑换旧币时，主手拿普通书、副手拿旧币，在亮塔范围内蹲下右键本家加单柜台。整叠一比一兑换，不能换回。柜台见夜班加单页。"
@@ -20651,6 +20651,936 @@
       }
      ],
      "icon": "minecraft:netherite_scrap",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_artisan_t3",
+     "title": "3 阶出口 · 涡轮叶片",
+     "pos": [
+      2.0,
+      6.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch3_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 3 级灯塔后，用 9 枚工匠会声望币换 1 件。供枢机会、秘法会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_artisan",
+       "count": 9
+      }
+     ],
+     "rewards": [
+      {
+       "item": "pneumaticcraft:turbine_blade",
+       "count": 1
+      }
+     ],
+     "icon": "pneumaticcraft:turbine_blade",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_nexus_t3",
+     "title": "3 阶出口 · 逻辑处理器",
+     "pos": [
+      3.5,
+      6.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch3_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 3 级灯塔后，用 9 枚枢机会声望币换 1 件。供秘法会、远征会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_nexus",
+       "count": 9
+      }
+     ],
+     "rewards": [
+      {
+       "item": "ae2:logic_processor",
+       "count": 1
+      }
+     ],
+     "icon": "ae2:logic_processor",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_arcane_t3",
+     "title": "3 阶出口 · 空白石板",
+     "pos": [
+      5.0,
+      6.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch3_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 3 级灯塔后，用 9 枚秘法会声望币换 1 件。供工匠会、远征会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_arcane",
+       "count": 9
+      }
+     ],
+     "rewards": [
+      {
+       "item": "bloodmagic:blankslate",
+       "count": 1
+      }
+     ],
+     "icon": "bloodmagic:blankslate",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_expedition_t3",
+     "title": "3 阶出口 · 铁木锭",
+     "pos": [
+      6.5,
+      6.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch3_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 3 级灯塔后，用 9 枚远征会声望币换 1 件。供工匠会、枢机会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_expedition",
+       "count": 9
+      }
+     ],
+     "rewards": [
+      {
+       "item": "twilightforest:ironwood_ingot",
+       "count": 1
+      }
+     ],
+     "icon": "twilightforest:ironwood_ingot",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_harvest_t3",
+     "title": "3 阶出口 · 蜂蜜点心",
+     "pos": [
+      8.0,
+      6.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch3_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 3 级灯塔后，用 9 枚丰饶会声望币换 1 件。供营造会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_harvest",
+       "count": 9
+      }
+     ],
+     "rewards": [
+      {
+       "item": "productivebees:honey_treat",
+       "count": 1
+      }
+     ],
+     "icon": "productivebees:honey_treat",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_builder_t3",
+     "title": "3 阶出口 · 3 阶营造构件",
+     "pos": [
+      9.5,
+      6.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch3_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 3 级灯塔后，用 9 枚营造会声望币换 1 件。供丰饶会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_builder",
+       "count": 9
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:builder_panel_t3",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:builder_panel_t3",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_artisan_t4",
+     "title": "4 阶出口 · 塑料片",
+     "pos": [
+      2.0,
+      8.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch4_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 4 级灯塔后，用 12 枚工匠会声望币换 1 件。供枢机会、秘法会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_artisan",
+       "count": 12
+      }
+     ],
+     "rewards": [
+      {
+       "item": "industrialforegoing:plastic",
+       "count": 1
+      }
+     ],
+     "icon": "industrialforegoing:plastic",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_nexus_t4",
+     "title": "4 阶出口 · 灌注合金",
+     "pos": [
+      3.5,
+      8.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch4_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 4 级灯塔后，用 12 枚枢机会声望币换 1 件。供秘法会、远征会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_nexus",
+       "count": 12
+      }
+     ],
+     "rewards": [
+      {
+       "item": "mekanism:alloy_infused",
+       "count": 1
+      }
+     ],
+     "icon": "mekanism:alloy_infused",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_arcane_t4",
+     "title": "4 阶出口 · 源质钢锭",
+     "pos": [
+      5.0,
+      8.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch4_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 4 级灯塔后，用 12 枚秘法会声望币换 1 件。供工匠会、远征会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_arcane",
+       "count": 12
+      }
+     ],
+     "rewards": [
+      {
+       "item": "botania:elementium_ingot",
+       "count": 1
+      }
+     ],
+     "icon": "botania:elementium_ingot",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_expedition_t4",
+     "title": "4 阶出口 · 扼塞锭",
+     "pos": [
+      6.5,
+      8.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch4_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 4 级灯塔后，用 12 枚远征会声望币换 1 件。供工匠会、枢机会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_expedition",
+       "count": 12
+      }
+     ],
+     "rewards": [
+      {
+       "item": "undergarden:cloggrum_ingot",
+       "count": 1
+      }
+     ],
+     "icon": "undergarden:cloggrum_ingot",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_harvest_t4",
+     "title": "4 阶出口 · 红葡萄酒",
+     "pos": [
+      8.0,
+      8.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch4_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 4 级灯塔后，用 12 枚丰饶会声望币换 1 件。供营造会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_harvest",
+       "count": 12
+      }
+     ],
+     "rewards": [
+      {
+       "item": "vinery:red_wine",
+       "count": 1
+      }
+     ],
+     "icon": "vinery:red_wine",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_builder_t4",
+     "title": "4 阶出口 · 4 阶营造构件",
+     "pos": [
+      9.5,
+      8.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch4_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 4 级灯塔后，用 12 枚营造会声望币换 1 件。供丰饶会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_builder",
+       "count": 12
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:builder_panel_t4",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:builder_panel_t4",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_artisan_t5",
+     "title": "5 阶出口 · 成品电路板",
+     "pos": [
+      2.0,
+      9.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch5_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 5 级灯塔后，用 15 枚工匠会声望币换 1 件。供枢机会、秘法会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_artisan",
+       "count": 15
+      }
+     ],
+     "rewards": [
+      {
+       "item": "pneumaticcraft:printed_circuit_board",
+       "count": 1
+      }
+     ],
+     "icon": "pneumaticcraft:printed_circuit_board",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_nexus_t5",
+     "title": "5 阶出口 · 强化合金",
+     "pos": [
+      3.5,
+      9.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch5_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 5 级灯塔后，用 15 枚枢机会声望币换 1 件。供秘法会、远征会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_nexus",
+       "count": 15
+      }
+     ],
+     "rewards": [
+      {
+       "item": "mekanism:alloy_reinforced",
+       "count": 1
+      }
+     ],
+     "icon": "mekanism:alloy_reinforced",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_arcane_t5",
+     "title": "5 阶出口 · 泰拉钢锭",
+     "pos": [
+      5.0,
+      9.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch5_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 5 级灯塔后，用 15 枚秘法会声望币换 1 件。供工匠会、远征会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_arcane",
+       "count": 15
+      }
+     ],
+     "rewards": [
+      {
+       "item": "botania:terrasteel_ingot",
+       "count": 1
+      }
+     ],
+     "icon": "botania:terrasteel_ingot",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_expedition_t5",
+     "title": "5 阶出口 · 爆裂紫颂果",
+     "pos": [
+      6.5,
+      9.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch5_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 5 级灯塔后，用 15 枚远征会声望币换 1 件。供工匠会、枢机会、丰饶会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_expedition",
+       "count": 15
+      }
+     ],
+     "rewards": [
+      {
+       "item": "minecraft:popped_chorus_fruit",
+       "count": 1
+      }
+     ],
+     "icon": "minecraft:popped_chorus_fruit",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_harvest_t5",
+     "title": "5 阶出口 · 紫颂果酒",
+     "pos": [
+      8.0,
+      9.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch5_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 5 级灯塔后，用 15 枚丰饶会声望币换 1 件。供营造会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_harvest",
+       "count": 15
+      }
+     ],
+     "rewards": [
+      {
+       "item": "vinery:chorus_wine",
+       "count": 1
+      }
+     ],
+     "icon": "vinery:chorus_wine",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_builder_t5",
+     "title": "5 阶出口 · 5 阶营造构件",
+     "pos": [
+      9.5,
+      9.5
+     ],
+     "deps": [
+      "shop_intro",
+      "ch5_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 5 级灯塔后，用 15 枚营造会声望币换 1 件。供丰饶会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_builder",
+       "count": 15
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:builder_panel_t5",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:builder_panel_t5",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_artisan_t6",
+     "title": "6 阶出口 · 戴斯板",
+     "pos": [
+      2.0,
+      11.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch6_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 6 级灯塔后，用 18 枚工匠会声望币换 1 件。供枢机会、秘法会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_artisan",
+       "count": 18
+      }
+     ],
+     "rewards": [
+      {
+       "item": "ad_astra:desh_plate",
+       "count": 1
+      }
+     ],
+     "icon": "ad_astra:desh_plate",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_nexus_t6",
+     "title": "6 阶出口 · 终极控制电路",
+     "pos": [
+      3.5,
+      11.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch6_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 6 级灯塔后，用 18 枚枢机会声望币换 1 件。供工匠会、秘法会、远征会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_nexus",
+       "count": 18
+      }
+     ],
+     "rewards": [
+      {
+       "item": "mekanism:ultimate_control_circuit",
+       "count": 1
+      }
+     ],
+     "icon": "mekanism:ultimate_control_circuit",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_arcane_t6",
+     "title": "6 阶出口 · 盖亚之魂",
+     "pos": [
+      5.0,
+      11.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch6_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 6 级灯塔后，用 18 枚秘法会声望币换 1 件。供工匠会、远征会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_arcane",
+       "count": 18
+      }
+     ],
+     "rewards": [
+      {
+       "item": "botania:life_essence",
+       "count": 1
+      }
+     ],
+     "icon": "botania:life_essence",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_expedition_t6",
+     "title": "6 阶出口 · 耐热金属锭",
+     "pos": [
+      6.5,
+      11.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch6_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 6 级灯塔后，用 18 枚远征会声望币换 1 件。供枢机会、丰饶会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_expedition",
+       "count": 18
+      }
+     ],
+     "rewards": [
+      {
+       "item": "ad_astra:calorite_ingot",
+       "count": 1
+      }
+     ],
+     "icon": "ad_astra:calorite_ingot",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_harvest_t6",
+     "title": "6 阶出口 · 月球奶酪",
+     "pos": [
+      8.0,
+      11.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch6_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 6 级灯塔后，用 18 枚丰饶会声望币换 1 件。供远征会、营造会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_harvest",
+       "count": 18
+      }
+     ],
+     "rewards": [
+      {
+       "item": "ad_astra:cheese",
+       "count": 1
+      }
+     ],
+     "icon": "ad_astra:cheese",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_builder_t6",
+     "title": "6 阶出口 · 6 阶营造构件",
+     "pos": [
+      9.5,
+      11.0
+     ],
+     "deps": [
+      "shop_intro",
+      "ch6_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 6 级灯塔后，用 18 枚营造会声望币换 1 件。供丰饶会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_builder",
+       "count": 18
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:builder_panel_t6",
+       "count": 1
+      }
+     ],
+     "icon": "everlit:builder_panel_t6",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_artisan_t7",
+     "title": "7 阶出口 · 霜原石砖",
+     "pos": [
+      2.0,
+      12.5
+     ],
+     "deps": [
+      "shop_intro",
+      "final_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 7 级灯塔后，用 21 枚工匠会声望币换 1 件。供营造会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_artisan",
+       "count": 21
+      }
+     ],
+     "rewards": [
+      {
+       "item": "ad_astra:glacio_stone_bricks",
+       "count": 1
+      }
+     ],
+     "icon": "ad_astra:glacio_stone_bricks",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_nexus_t7",
+     "title": "7 阶出口 · 紫金板",
+     "pos": [
+      3.5,
+      12.5
+     ],
+     "deps": [
+      "shop_intro",
+      "final_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 7 级灯塔后，用 21 枚枢机会声望币换 1 件。供工匠会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_nexus",
+       "count": 21
+      }
+     ],
+     "rewards": [
+      {
+       "item": "ad_astra:ostrum_plate",
+       "count": 1
+      }
+     ],
+     "icon": "ad_astra:ostrum_plate",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_arcane_t7",
+     "title": "7 阶出口 · 觉醒至尊精华",
+     "pos": [
+      5.0,
+      12.5
+     ],
+     "deps": [
+      "shop_intro",
+      "final_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 7 级灯塔后，用 21 枚秘法会声望币换 1 件。供丰饶会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_arcane",
+       "count": 21
+      }
+     ],
+     "rewards": [
+      {
+       "item": "mysticalagriculture:awakened_supremium_essence",
+       "count": 1
+      }
+     ],
+     "icon": "mysticalagriculture:awakened_supremium_essence",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_expedition_t7",
+     "title": "7 阶出口 · 盖亚魂锭",
+     "pos": [
+      6.5,
+      12.5
+     ],
+     "deps": [
+      "shop_intro",
+      "final_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 7 级灯塔后，用 21 枚远征会声望币换 1 件。供秘法会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_expedition",
+       "count": 21
+      }
+     ],
+     "rewards": [
+      {
+       "item": "botania:gaia_ingot",
+       "count": 1
+      }
+     ],
+     "icon": "botania:gaia_ingot",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_harvest_t7",
+     "title": "7 阶出口 · 霜原毛皮",
+     "pos": [
+      8.0,
+      12.5
+     ],
+     "deps": [
+      "shop_intro",
+      "final_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 7 级灯塔后，用 21 枚丰饶会声望币换 1 件。供远征会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_harvest",
+       "count": 21
+      }
+     ],
+     "rewards": [
+      {
+       "item": "ad_astra:glacian_fur",
+       "count": 1
+      }
+     ],
+     "icon": "ad_astra:glacian_fur",
+     "optional": true,
+     "repeatable": true
+    },
+    {
+     "key": "shop_export_builder_t7",
+     "title": "7 阶出口 · 耐热金属板",
+     "pos": [
+      9.5,
+      12.5
+     ],
+     "deps": [
+      "shop_intro",
+      "final_light"
+     ],
+     "hide_dependency_lines": true,
+     "text": [
+      "点亮 7 级灯塔后，用 21 枚营造会声望币换 1 件。供枢机会使用。原来的同种材料仍能用。"
+     ],
+     "tasks": [
+      {
+       "submit": "everlit:guild_coin_builder",
+       "count": 21
+      }
+     ],
+     "rewards": [
+      {
+       "item": "ad_astra:calorite_plate",
+       "count": 1
+      }
+     ],
+     "icon": "ad_astra:calorite_plate",
      "optional": true,
      "repeatable": true
     }
