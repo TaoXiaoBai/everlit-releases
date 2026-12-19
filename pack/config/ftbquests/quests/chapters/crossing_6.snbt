@@ -15,6 +15,7 @@
 				""
 				"{everlit.quest.ch6_route_a1.text2}"
 				"{everlit.quest.ch6_route_a1.text3}"
+				"{everlit.quest.ch6_route_a1.text4}"
 			]
 			id: "7C4744B9956E10A4"
 			progression_mode: "linear"
@@ -37,7 +38,10 @@
 		}
 		{
 			dependencies: ["7C4744B9956E10A4"]
-			description: ["{everlit.quest.ch6_route_a2.text0}"]
+			description: [
+				"{everlit.quest.ch6_route_a2.text0}"
+				"{everlit.quest.ch6_route_a2.text1}"
+			]
 			id: "0FEDB340517169FF"
 			progression_mode: "linear"
 			tasks: [
@@ -67,6 +71,7 @@
 			description: [
 				"{everlit.quest.ch6_route_a3.text0}"
 				"{everlit.quest.ch6_route_a3.text1}"
+				"{everlit.quest.ch6_route_a3.text2}"
 			]
 			id: "4E469FD193EC9A5A"
 			progression_mode: "linear"
@@ -232,7 +237,10 @@
 		}
 		{
 			dependencies: ["3D0E6B0C2DCE8348"]
-			description: ["{everlit.quest.ch6_route_c2.text0}"]
+			description: [
+				"{everlit.quest.ch6_route_c2.text0}"
+				"{everlit.quest.ch6_route_c2.text1}"
+			]
 			id: "6AB1348FD9747090"
 			progression_mode: "linear"
 			tasks: [

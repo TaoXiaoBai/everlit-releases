@@ -29,14 +29,17 @@ function everlitCiDumpMods() {
 }
 
 var everlitCiOres = {}
+var everlitCiMachines = {}
 
 function everlitCiDumpRecipes(server) {
   var own = []
   var oreIds = []
+  var machineIds = []
   var byNamespace = {}
   var total = 0
   server.getRecipeManager().getRecipeIds().forEach(function (id) {
     var ns = String(id.getNamespace())
+    if (everlitCiMachines[String(id)]) machineIds.push(String(id))
     if (everlitCiOres[String(id)]) oreIds.push(String(id))
     byNamespace[ns] = (byNamespace[ns] || 0) + 1
     total++
@@ -44,6 +47,7 @@ function everlitCiDumpRecipes(server) {
       own.push(String(id))
     }
   })
+  JsonIO.write(EVERLIT_CI_OUT + 'machine_tiers.json', { ids: machineIds, rows: everlitCiMachines })
   JsonIO.write(EVERLIT_CI_OUT + 'ore_ids.json', { ids: oreIds })
   own.sort()
   JsonIO.write(EVERLIT_CI_OUT + 'recipes_everlit.json', { count: own.length, ids: own })
@@ -260,6 +264,21 @@ function everlitCiRecipeList(raw) {
   return recipes
 }
 
+// 工业先锋溶解成型机不通过原版 getIngredients 返回物品。按模组 matches
+// 同样的顺序读取 Ingredient.Value[]，保留重复格和每格的全部可选项。
+function everlitCiDissolutionObject(recipe) {
+  var slots = []
+  for (var slot = 0; slot < recipe.input.length; slot++) {
+    var items = recipe.input[slot].getItems().toArray()
+    var choices = []
+    for (var k = 0; k < items.length; k++) choices.push('i:' + String(items[k].id))
+    if (!choices.length) throw Error('空的溶解成型机原料格 ' + slot)
+    slots.push(choices)
+  }
+  var result = recipe.output
+  return [['i:' + String(result.id)], slots, 'industrialforegoing:dissolution_chamber', result.getCount()]
+}
+
 function everlitCiDumpRecipeObjects(server) {
   var ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
   var access = server.registryAccess()
@@ -303,6 +322,13 @@ function everlitCiDumpRecipeObjects(server) {
     }
   }
   if (!ok) throw new Error('No readable recipe objects in ' + all.length + ' entries')
+  var Resource = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  Object.keys(everlitCiMachines).forEach(function (id) {
+    if (everlitCiMachines[id].type != 'industrialforegoing:dissolution_chamber') return
+    var registered = server.getRecipeManager().byKey(new Resource(id))
+    if (!registered.isPresent()) throw Error('归位配方未注册 ' + id)
+    out[id] = everlitCiDissolutionObject(registered.get())
+  })
   JsonIO.write(EVERLIT_CI_OUT + 'recipes_all_obj.json', out)
   console.info('[everlit-ci] recipe objects: ' + all.length + ' 条，拆得出的 ' + ok + ' 条')
 }
@@ -483,6 +509,8 @@ ServerEvents.recipes(function (event) {
           (/^(thermal:(smelter|pulverizer)|mekanism:(enriching|purifying|crushing|injecting|dissolution|crystallizing)|immersiveengineering:(arc_furnace|crusher|hammer_crushing)|occultism:crushing|bloodmagic:arc|powah:energizing|create:crushing|enderio:sag_milling|tconstruct:ore_melting)$/.test(parsed.type))) {
         everlitCiOres[recipeId] = parsed
       }
+      if (global.everlitMachineTiers[recipeId] || recipeId.indexOf('everlit:home') === 0)
+        everlitCiMachines[recipeId] = parsed
       var edge = everlitCiEdges(parsed)
       allEdges[recipeId] = [everlitCiTraceType(parsed, recipe), edge.outs, edge.ins]
     } catch (error) {

@@ -421,6 +421,7 @@
 				"{everlit.quest.challenge_bridge.text0}"
 				""
 				"{everlit.quest.challenge_bridge.text2}"
+				"{everlit.quest.challenge_bridge.text3}"
 			]
 			id: "3976B4B3A5085904"
 			optional: true
@@ -837,7 +838,10 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.challenge_outbound_3.text0}"]
+			description: [
+				"{everlit.quest.challenge_outbound_3.text0}"
+				"{everlit.quest.challenge_outbound_3.text1}"
+			]
 			hide_until_deps_complete: true
 			id: "29EB6808A6CB4CA0"
 			optional: true
@@ -880,7 +884,10 @@
 		}
 		{
 			dependencies: ["781DB55A0F7D388F"]
-			description: ["{everlit.quest.challenge_outbound_4.text0}"]
+			description: [
+				"{everlit.quest.challenge_outbound_4.text0}"
+				"{everlit.quest.challenge_outbound_4.text1}"
+			]
 			hide_until_deps_complete: true
 			id: "57B9B04C52BA4EEA"
 			optional: true

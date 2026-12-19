@@ -112,6 +112,7 @@
 				"{everlit.quest.artisan3_chamber.text2}"
 				""
 				"{everlit.quest.artisan3_chamber.text4}"
+				"{everlit.quest.artisan3_chamber.text5}"
 			]
 			id: "094C685C0F623F1B"
 			rewards: [
@@ -457,7 +458,10 @@
 		}
 		{
 			dependencies: ["68A7D9D3E3BDF2DF"]
-			description: ["{everlit.quest.artisan3_smelter.text0}"]
+			description: [
+				"{everlit.quest.artisan3_smelter.text0}"
+				"{everlit.quest.artisan3_smelter.text1}"
+			]
 			id: "12116C5EC9C7C2B7"
 			optional: true
 			rewards: [
