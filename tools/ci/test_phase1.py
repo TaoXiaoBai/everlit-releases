@@ -291,6 +291,43 @@ class Expansion(unittest.TestCase):
             self.assertEqual(craft["count"], 4 if n < 5 else 16)
         self.assertEqual(self.quests["builder7_pair"]["tasks"][0]["count"], 2)
 
+    def test_line_guides_and_machine_load(self):
+        english = everlit_gen.read_json(ci_inputs.ROOT / "design/sheets/quests_en.json", {})
+        pages = [c for c in everlit_quests.chapter_pages(self.book) if c.get("group") == "guild"]
+        self.assertEqual(42, len(pages))
+        for page in pages:
+            cards = [q for q in page["quests"] if "首批流程" in q["text"]]
+            self.assertEqual(1, len(cards), page["key"])
+            card = cards[0]
+            n = card["text"].index("首批流程")
+            zh = card["text"][n:]
+            en = [english[f"everlit.quest.{card['key']}.text{i}"] for i in range(n, n + 5)]
+            self.assertEqual(en[0], "First batch")
+            for part, end in [(zh, "分流 · "), (en, "Outputs · ")]:
+                self.assertEqual(len(part), 5)
+                self.assertTrue(all(line.startswith("→ ") and len(line) > 5 for line in part[1:4]))
+                self.assertTrue(part[-1].startswith(end))
+        rows = {r["id"]: r for r in everlit_gen.read_json(ci_inputs.ROOT / "design/sheets/recipes.json", [])}
+        for n, tick in enumerate([2460, 310, 410, 410, 410, 410, 610], 1):
+            key = f"ch{n}_start" if n < 7 else "final_start"
+            text = self.quests[key]["text"]
+            zh = " ".join(text)
+            en = " ".join(english.get(f"everlit.quest.{key}.text{i}", "") for i in range(len(text)))
+            self.assertIn("估算", zh)
+            self.assertIn("estimate", en)
+            row = rows[f"kindling_nexus_t{n}"]
+            qty = int(row["outputs"][0].split("x ")[0])
+            batches = 2 ** (n + 3) // qty
+            capacity = 24000 // tick
+            count = (batches + capacity - 1) // capacity
+            if n > 1:
+                self.assertEqual(tick, row["duration"] + 10)
+                self.assertIn(f"{batches} 批用 {count} 台", zh)
+                self.assertIn(f"{batches} batches", en)
+            for version in (zh, en):
+                self.assertIn(str(tick), version)
+                self.assertIn(f"{count * row['eut'] if n > 1 else 0} EU/t", version)
+
     def test_saved_progress_baseline(self):
         before = json.loads(Path(__file__).with_name("quest_compat.json").read_text(encoding="utf-8"))
         self.assertEqual(sum(n for n, digest in before.values()), 1402)
