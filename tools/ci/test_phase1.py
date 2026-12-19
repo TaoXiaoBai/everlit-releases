@@ -417,6 +417,20 @@ class Expansion(unittest.TestCase):
                     self.assertEqual(file.read_bytes(), starter)
                 ci_inputs.configure_client_fixture(out)
                 self.assertEqual(file.read_bytes(), starter + b"renderDistance:3\nsimulationDistance:5\nmaxFps:30\nmipmapLevels:0\n")
+                fix = run / "config/modernfix-mixins.properties"
+                self.assertEqual(fix.read_bytes(), b"mixin.perf.dynamic_resources=true\n")
+                fix.write_bytes(b"mixin.perf.dynamic_resources=false\n")
+                file.write_bytes(starter)
+                ci_inputs.configure_client_fixture(out)
+                self.assertEqual(fix.read_bytes(), b"mixin.perf.dynamic_resources=false\n")
+                fix.unlink()
+                file.write_bytes(starter)
+                with patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}):
+                    ci_inputs.configure_client_fixture(out)
+                    self.assertFalse(fix.exists())
+                file.write_bytes(starter + b"renderDistance:12\n")
+                ci_inputs.configure_client_fixture(out)
+                self.assertFalse(fix.exists())
 
     def test_river_kitchen(self):
         path = ci_inputs.ROOT / "pack/kubejs/data/everlit/advancements/harvest/river_catch.json"
