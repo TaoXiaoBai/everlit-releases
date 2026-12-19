@@ -104,38 +104,46 @@ for (const files of [[harness, welcome], [welcome, harness]]) {
   assert.deepEqual(packets, ['everlit_opening'])
 }
 
-// A failed library roll is never retried. Keep enough information to tell a
-// failed clear, a full barrel and a table that yielded no page apart.
+// A chest table is filled exactly once even when the expected page is missing.
+// Include the second half of the container and count individual pages in stacks.
 const library = {table: 'minecraft:chests/stronghold_library', item: 'everlit:leaf_5'}
-function rollPage(dirty, contents, inserted) {
-  const commands = []
-  let stacks
-  const source = { runCommandSilent(cmd) {
-    commands.push(cmd)
-    stacks = commands.length == 1 ? dirty : contents
-    return commands.length == 1 ? 0 : inserted
-  }}
-  const barrel = { getBlock() { return {inventory: {
-    getSlots: () => 27, getStackInSlot(i) {
-      const entry = stacks[i]
-      return {isEmpty: () => !entry, id: entry?.[0], getCount: () => entry[1]}
-    }
-  }}}}
-  const result = ctx.everlitPlayertestLeaf(source, barrel, 8, 71, -2, library)
-  assert.deepEqual(commands, [
-    'data remove block 8 71 -2 Items',
-    'loot insert 8 71 -2 loot minecraft:chests/stronghold_library'
-  ])
-  return result
+const city = {table: 'minecraft:chests/end_city_treasure', item: 'everlit:leaf_6'}
+function chestCase(leaf, size, pageSlots, capacity = 54, dirty = false, copies = 1) {
+  let calls = 0
+  const types = {
+    Blocks: {CHEST: {defaultBlockState: () => ({})}},
+    CompoundContainer: class {
+      getContainerSize() { return capacity }
+      isEmpty() { return !dirty }
+      getItem(slot) {
+        assert.equal(calls, 1)
+        const match = pageSlots.includes(slot)
+        return {isEmpty: () => slot >= size, id: match ? leaf.item : 'minecraft:book',
+          getCount: () => match ? copies : 1}
+      }
+    },
+    'LootParams$Builder': class {
+      withParameter() { return this }
+      create() { return {} }
+    },
+    ResourceLocation: class { constructor(id) { assert.equal(id, leaf.table) } }
+  }
+  ctx.Java.loadClass = name => types[name.split('.').pop()] || class {}
+  const server = { getLootData: () => ({getLootTable: () => ({fill() { calls++ }})}) }
+  const sample = ctx.everlitPlayertestLeaf(server, {}, 8, 71, -2, leaf)
+  assert.equal(calls, 1)
+  assert.equal(sample.used, size)
+  assert.equal(sample.capacity, capacity)
+  return sample
 }
-const book = ['minecraft:book', 1]
-const page = [library.item, 1]
-const full = rollPage([], Array(27).fill(book), 27)
-assert.equal(full.used, full.capacity)
+assert.equal(chestCase(library, 30, [29]).count, 1)
+assert.equal(chestCase(city, 31, [30]).count, 1)
+const full = chestCase(city, 54, [])
 assert.equal(full.count, 0)
-assert.equal(full.items.length, 27)
-assert.equal(rollPage([book], [page], 1).dirty, 1)
-assert.equal(rollPage([], [], 0).inserted, 0)
-assert.equal(rollPage([], [page, page], 2).count, 2)
-assert.equal(rollPage([], [[library.item, 2]], 1).count, 2)
-assert.equal(rollPage([], [book, page], 2).count, 1)
+assert.equal(full.items.length, 54)
+assert.equal(chestCase(library, 30, [0, 29]).count, 2)
+assert.equal(chestCase(city, 31, [0], 54, false, 2).count, 2)
+assert.equal(chestCase(library, 0, []).inserted, 0)
+assert.throws(() => chestCase(library, 20, [12], 27), /54/)
+assert.throws(() => chestCase(city, 20, [12], 54, true), /54/)
+console.log('Chest tables: one roll, capacity, overflow, stale items and page counts passed.')

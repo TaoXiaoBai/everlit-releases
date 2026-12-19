@@ -37,26 +37,34 @@ function everlitPlayertestGroup(name, action) {
   }
 }
 
-// 保留一次实际抽取。空桶、指令结果和剩余容量分别记录，不为缺页重抽。
+// 要塞图书馆和末地城的战利品都曾超过单桶 27 格。
+// 走原版双箱的 Container 和 LootTable.fill，生成一次，逐格查收，不重抽。
 function everlitPlayertestLeaf(server, level, x, y, z, leaf) {
-  var loc = x + ' ' + y + ' ' + z
-  server.runCommandSilent('data remove block ' + loc + ' Items')
-  var before = level.getBlock(x, y, z).inventory
-  var dirty = 0
-  for (var k = 0; k < before.getSlots(); k++) {
-    if (!before.getStackInSlot(k).isEmpty()) dirty++
-  }
-  var inserted = server.runCommandSilent('loot insert ' + loc + ' loot ' + leaf.table)
-  var slots = level.getBlock(x, y, z).inventory
-  var count = 0
+  var BlockPos = Java.loadClass('net.minecraft.core.BlockPos')
+  var Blocks = Java.loadClass('net.minecraft.world.level.block.Blocks')
+  var Chest = Java.loadClass('net.minecraft.world.level.block.entity.ChestBlockEntity')
+  var Pair = Java.loadClass('net.minecraft.world.CompoundContainer')
+  var Resource = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var Vec = Java.loadClass('net.minecraft.world.phys.Vec3')
+  var Builder = Java.loadClass('net.minecraft.world.level.storage.loot.LootParams$Builder')
+  var Params = Java.loadClass('net.minecraft.world.level.storage.loot.parameters.LootContextParams')
+  var Sets = Java.loadClass('net.minecraft.world.level.storage.loot.parameters.LootContextParamSets')
+  var state = Blocks.CHEST.defaultBlockState()
+  var chest = new Pair(new Chest(new BlockPos(x, y, z), state), new Chest(new BlockPos(x + 1, y, z), state))
+  var table = server.getLootData().getLootTable(new Resource(leaf.table))
+  var params = new Builder(level).withParameter(Params.ORIGIN, new Vec(x + 0.5, y + 0.5, z + 0.5)).create(Sets.CHEST)
+  var capacity = chest.getContainerSize()
+  if (capacity != 54 || !chest.isEmpty()) throw Error('战利品测试需要空的 54 格双箱')
+  table.fill(chest, params, 0)
   var stacks = []
-  for (var u = 0; u < slots.getSlots(); u++) {
-    var item = slots.getStackInSlot(u)
-    if (item.isEmpty()) continue
-    stacks.push(String(item.id))
-    if (String(item.id) == leaf.item) count += item.getCount()
+  var count = 0
+  for (var slot = 0; slot < capacity; slot++) {
+    var stack = chest.getItem(slot)
+    if (stack.isEmpty()) continue
+    stacks.push(String(stack.id))
+    if (String(stack.id) == leaf.item) count += stack.getCount()
   }
-  var result = {dirty: dirty, inserted: inserted, used: stacks.length, capacity: slots.getSlots(), count: count}
+  var result = {dirty: 0, inserted: stacks.length, used: stacks.length, capacity: capacity, count: count}
   if (count != 1) result.items = stacks
   return result
 }
@@ -567,7 +575,7 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
       server.runCommandSilent('advancement revoke ' + everlitPlayertestTarget(player) + ' only ' + freight + 'load')
       server.runCommandSilent('advancement revoke ' + everlitPlayertestTarget(player) + ' only ' + freight + 'land')
       if (!freightStage) player.stages.remove('everlit_lit_ch4')
-      // 通过游戏的 loot 命令跑每一张真实战利品表，逐个清桶后再测下一张。
+      // 每张真实表只抽取一次，逐表使用新的空双箱。
       var leaves = global.everlitLeaves
       everlitPlayertestRecord('十八张散页的战利品表', leaves.length == 18, leaves.length)
       for (var l = 0; l < leaves.length; l++) {
