@@ -52,7 +52,7 @@ hash = "b638e967b7d7f92f563c13e6e78222d658004f2ecb284a78dac9b5d8b2d8aea1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch0_wake.snbt"
-hash = "505c371007718192add3469a34e9dba4d3e7e3ccf8b10a9cdbc5bded34d60920"
+hash = "dcae92686fb73dc7447e6df795d2588d3d912b08459f1e8a2afc81a549a8fd8c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch1_frontier.snbt"
@@ -351,6 +351,10 @@ file = "defaultconfigs/createoreexcavation-server.toml"
 hash = "10954f63d9b8eb1651234f29237d317091bf97db9534b409e5efac178ac87f3a"
 
 [[files]]
+file = "defaultconfigs/ftbchunks/ftbchunks-world.snbt"
+hash = "59a1948f57ea83b12b53cce5e665c560af0975a186e1fb4873585f9f2341ac70"
+
+[[files]]
 file = "kubejs/assets/ad_astra_giselle_addon/lang/zh_cn.json"
 hash = "5f9cf068e90650b199db9470e5e96a0e7b415e4eb39a120333495d44dbf52d18"
 
@@ -392,11 +396,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "8c75bdc3da85b2a0dcb2c092b603c5630ff15bc7b3cfc0d22fa90c5696e76726"
+hash = "2d5b53a053c451b5270601465e535e34c5660d16e66b823361bf2ee6cf663ec9"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "3df825138ea318d45ee94a1fce81efccfa57214095555bcfb244c9c308920bff"
+hash = "6ab5cb422e58b186068bfd9d2a56a803abdc0d9147bed8141f5f78735a478fd2"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -2122,6 +2126,11 @@ metafile = true
 [[files]]
 file = "mods/framedblocks.pw.toml"
 hash = "a06a97ba002c875926da3c83ef2027388c4e8a66e01b8bf1fd3d69be54bd6e64"
+metafile = true
+
+[[files]]
+file = "mods/ftb-chunks-forge.pw.toml"
+hash = "41158a94eafb6102940a635efb059c42a2894c6b06b65c10eb56c6754263336f"
 metafile = true
 
 [[files]]

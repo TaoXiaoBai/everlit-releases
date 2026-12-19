@@ -81,7 +81,7 @@ class Expansion(unittest.TestCase):
     def test_phase1_book_and_finish(self):
         # 同时核对两页清单和实际生成的任务，包含新加在页尾的可选任务。
         scope = [key for key in self.quests if reach.quest_chapter(key) == 1]
-        self.assertEqual(349, len(scope))
+        self.assertEqual(350, len(scope))
         # 仅源码仓库带设计文档。导出环境始终执行下方任务条件检查。
         docs = ci_inputs.ROOT / "docs"
         if (docs / "ch1.md").exists() or (docs / "PHASE1.md").exists():
@@ -119,6 +119,21 @@ class Expansion(unittest.TestCase):
         for key in scope:
             if key.startswith(("ch1_post", "ch1_hall", "watch_")):
                 self.assertTrue(self.quests[key].get("optional"), key)
+
+    def test_home_claim_guide(self):
+        q = self.quests["ch0_claim"]
+        self.assertTrue(q["optional"])
+        self.assertEqual(q["deps"], ["ch0_home"])
+        self.assertEqual(q["tasks"], [{"check": True}])
+        self.assertFalse(q.get("rewards"))
+        self.assertFalse(any("ch0_claim" in a.get("deps", []) for a in self.quests.values()))
+        for term in ["左键", "右键", "200", "25", "Shift", "假玩家", "Xaero"]:
+            self.assertIn(term, "".join(q["text"]))
+        mods = ci_inputs.ROOT / "pack/mods"
+        self.assertTrue((mods / "xaeros-minimap.pw.toml").exists())
+        meta = tomllib.loads((mods / "ftb-chunks-forge.pw.toml").read_text())
+        self.assertEqual(meta["side"], "both")
+        self.assertEqual(meta["update"]["curseforge"]["file-id"], 10218557)
 
     def test_saved_progress_baseline(self):
         before = json.loads(Path(__file__).with_name("quest_compat.json").read_text(encoding="utf-8"))
