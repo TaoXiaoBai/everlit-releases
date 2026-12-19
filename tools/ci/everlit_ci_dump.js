@@ -509,7 +509,7 @@ ServerEvents.recipes(function (event) {
           (/^(thermal:(smelter|pulverizer)|mekanism:(enriching|purifying|crushing|injecting|dissolution|crystallizing)|immersiveengineering:(arc_furnace|crusher|hammer_crushing)|occultism:crushing|bloodmagic:arc|powah:energizing|create:crushing|enderio:sag_milling|tconstruct:ore_melting)$/.test(parsed.type))) {
         everlitCiOres[recipeId] = parsed
       }
-      if (global.everlitMachineTiers[recipeId] || recipeId.indexOf('everlit:home') === 0)
+      if (global.everlitMachineTiers[recipeId] || global.everlitCapabilities[recipeId] || recipeId.indexOf('everlit:home') === 0)
         everlitCiMachines[recipeId] = parsed
       var edge = everlitCiEdges(parsed)
       allEdges[recipeId] = [everlitCiTraceType(parsed, recipe), edge.outs, edge.ins]

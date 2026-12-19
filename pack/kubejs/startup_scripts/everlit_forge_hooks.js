@@ -82,3 +82,42 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingHurtEvent', fu
 ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerEvent$TabListNameFormat', function (event) {
   if (global.everlitTitleFormat) global.everlitTitleFormat(event)
 })
+
+// 指定坐标的跨维传送只在第五章点灯后开放。普通传送门仍由上面的目的地门槛管理。
+global.everlitCheckWarp = function (event, player, target) {
+  if (!target || !player || !player.isPlayer() || player.level.isClientSide()) return
+  if (String(player.level.dimension) === target) return
+  var need = global.everlitDimensionGates[target]
+  if (!player.stages.has('everlit_lit_ch5') || (need && !player.stages.has(need))) {
+    event.setCanceled(true)
+    player.tell(Text.translate('everlit.travel.warp_locked'))
+  }
+}
+
+global.everlitWaystoneTravel = function (event) {
+  var context = event.getContext()
+  var destination = context.getTargetWaystone()
+  if (destination) global.everlitCheckWarp(event, context.getEntity(), String(destination.getDimension().location()))
+}
+
+ForgeEvents.onEvent('net.blay09.mods.waystones.api.WaystoneTeleportEvent$Pre', function (event) {
+  everlitGuard('传送石跨维', global.everlitWaystoneTravel, event)
+})
+
+global.everlitWarpStoneTravel = function (event) {
+  var item = event.getItemStack()
+  var id = String(item.id)
+  if (id === 'relics:magic_mirror') {
+    var player = event.getEntity()
+    if (!player.level.isClientSide() && player.getRespawnPosition())
+      global.everlitCheckWarp(event, player, String(player.getRespawnDimension().location()))
+    return
+  }
+  if (id !== 'l2complements:fragile_warp_stone' && id !== 'l2complements:reinforced_warp_stone') return
+  var tag = item.nbt
+  if (tag && tag.contains('pos')) global.everlitCheckWarp(event, event.getEntity(), String(tag.getCompound('pos').getString('dim')))
+}
+
+ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerInteractEvent$RightClickItem', function (event) {
+  everlitGuard('回程石跨维', global.everlitWarpStoneTravel, event)
+})

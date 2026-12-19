@@ -196,6 +196,24 @@ def tiered_recipes(sheets):
     return recipes
 
 
+def capability_gates(sheets):
+    result = {}
+    for number, row in enumerate(read_csv(sheets / "capability_gates.csv"), 2):
+        rid = row["recipe"]
+        field = row["field"]
+        chapter = int(row["chapter"])
+        layout = row["layout"].replace("~", " ")
+        slot = row["slot"]
+        if (chapter not in (4, 5, 6) or rid in result or not row["output"] or
+                field not in ("pattern", "ingredients", "pedestalItems") or
+                (field == "pattern") != bool(layout) or
+                not (slot.isdigit() or (slot == "add" and not layout))):
+            raise ValueError(f"capability_gates.csv 第 {number} 行无效")
+        result[rid] = [number, row["output"], f"everlit:tech_core_ch{chapter - 1}",
+                       field, slot if slot == "add" else int(slot), layout]
+    return result
+
+
 def machine_script(sheets):
     lines = [HEADER.format(source="design/sheets/homing.csv"), "global.everlitMachineTiers = {"]
     for rid, (number, item, tier, cells, layout) in machine_tiers(sheets).items():
@@ -295,6 +313,13 @@ def outputs(root: Path):
         files[f"{kjs}/server_scripts/everlit_generated_tags.js"] = build_tags(tags).encode("utf-8")
     if recipes:
         files[f"{kjs}/server_scripts/everlit_generated_recipes.js"] = build_recipes(recipes).encode("utf-8")
+    gates = capability_gates(sheets)
+    if gates:
+        source = "design/sheets/capability_gates.csv"
+        lines = [HEADER.format(source=source), "global.everlitCapabilities = {"]
+        for rid, (number, *rule) in gates.items():
+            lines.extend([f"  // {source} 第 {number} 行", f"  {js(rid)}: {js(rule)},"])
+        files[f"{kjs}/server_scripts/everlit_generated_capabilities.js"] = "\n".join([*lines, "}", ""]).encode()
     if machine_tiers(sheets):
         files[f"{kjs}/server_scripts/everlit_generated_machines.js"] = machine_script(sheets)
     ore_rows = read_csv(sheets / "ore_adjustments.csv")

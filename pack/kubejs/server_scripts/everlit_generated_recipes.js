@@ -272,9 +272,9 @@ ServerEvents.recipes(function (event) {
   // home5_quantum_link：docs/ch5.md 第 2 节；homing.csv。中间的空格放工艺核心；homing.csv 第 48 行，IV 外壳和电路
   event.remove({ id: "ae2:network/blocks/quantum_link" })
   event.shaped(Item.of("ae2:quantum_link", 1), ["@%a", "bXb", "aba"], {"X": "everlit:tech_core_ch4", "a": "ae2:quartz_glass", "b": "ae2:fluix_pearl", "@": "gtceu:iv_machine_hull", "%": "#gtceu:circuits/iv"}).id("everlit:home5_quantum_link")
-  // home5_teleporter：docs/ch5.md 第 2 节；homing.csv。下边那个钢质机壳换成工艺核心；homing.csv 第 49 行，IV 外壳和电路
+  // home5_teleporter：docs/ch5.md 第 2 节；homing.csv。下边那个钢质机壳换成工艺核心。跨维传送另付第五章核心；homing.csv 第 49 行，IV 外壳和电路
   event.remove({ id: "mekanism:teleporter" })
-  event.shaped(Item.of("mekanism:teleporter", 1), ["C@C", "%TS", "CXC"], {"X": "everlit:tech_core_ch4", "C": "#forge:circuits/basic", "T": "mekanism:teleportation_core", "S": "mekanism:steel_casing", "@": "gtceu:iv_machine_hull", "%": "#gtceu:circuits/iv"}).id("everlit:home5_teleporter")
+  event.shaped(Item.of("mekanism:teleporter", 1), ["C@C", "%TS", "CXY"], {"X": "everlit:tech_core_ch4", "C": "#forge:circuits/basic", "T": "mekanism:teleportation_core", "S": "mekanism:steel_casing", "Y": "everlit:tech_core_ch5", "@": "gtceu:iv_machine_hull", "%": "#gtceu:circuits/iv"}).id("everlit:home5_teleporter")
   // home5_gaia_pylon：docs/ch5.md 第 2 节；homing.csv。上面一排两边加上工艺核心和符文火种；2.0：火种改为任意行会的同阶火种
   event.remove({ id: "botania:gaia_pylon" })
   event.shaped(Item.of("botania:gaia_pylon", 1), ["XDK", "EPE", " D "], {"X": "everlit:tech_core_ch4", "K": "#everlit:kindling_t4", "D": "botania:pixie_dust", "E": "#botania:elementium_ingots", "P": "botania:mana_pylon"}).id("everlit:home5_gaia_pylon")

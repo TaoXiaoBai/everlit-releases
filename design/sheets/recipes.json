@@ -2668,18 +2668,19 @@
   "pattern": [
    "CSC",
    "STS",
-   "CXC"
+   "CXY"
   ],
   "key": {
    "X": "everlit:tech_core_ch4",
    "C": "#forge:circuits/basic",
    "T": "mekanism:teleportation_core",
-   "S": "mekanism:steel_casing"
+   "S": "mekanism:steel_casing",
+   "Y": "everlit:tech_core_ch5"
   },
   "replaces": [
    "mekanism:teleporter"
   ],
-  "source": "docs/ch5.md 第 2 节；homing.csv。下边那个钢质机壳换成工艺核心"
+  "source": "docs/ch5.md 第 2 节；homing.csv。下边那个钢质机壳换成工艺核心。跨维传送另付第五章核心"
  },
  {
   "id": "home5_gaia_pylon",
