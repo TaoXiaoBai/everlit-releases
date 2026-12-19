@@ -15,6 +15,7 @@
 				""
 				"{everlit.quest.ch3_route_a1.text2}"
 				"{everlit.quest.ch3_route_a1.text3}"
+				"{everlit.quest.ch3_route_a1.text4}"
 			]
 			id: "74BCA20DB9A63B6C"
 			progression_mode: "linear"
@@ -41,7 +42,10 @@
 		}
 		{
 			dependencies: ["74BCA20DB9A63B6C"]
-			description: ["{everlit.quest.ch3_route_a2.text0}"]
+			description: [
+				"{everlit.quest.ch3_route_a2.text0}"
+				"{everlit.quest.ch3_route_a2.text1}"
+			]
 			id: "60D45450CDC323EF"
 			progression_mode: "linear"
 			tasks: [
