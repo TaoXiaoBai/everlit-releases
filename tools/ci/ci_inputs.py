@@ -298,8 +298,8 @@ def configure_client_fixture(out_dir: Path):
         return
     # The 4608 MiB integrated test also loads all railway models, recipes and quests.
     # Keep the tested area local. Leave the heap, watchdog, game files and assertions intact.
-    options.write_bytes(b"lang:zh_cn\nrenderDistance:6\nsimulationDistance:5\n")
-    print("ci_inputs: 临时单人客户端视距 6 区块，模拟距离 5 区块")
+    options.write_bytes(b"lang:zh_cn\nrenderDistance:3\nsimulationDistance:5\nmaxFps:30\nmipmapLevels:0\n")
+    print("ci_inputs: 临时单人客户端视距 3，模拟距离 5，帧率上限 30，mipmap 0")
 
 
 if __name__ == "__main__":

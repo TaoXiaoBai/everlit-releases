@@ -416,7 +416,7 @@ class Expansion(unittest.TestCase):
                     ci_inputs.configure_client_fixture(out)
                     self.assertEqual(file.read_bytes(), starter)
                 ci_inputs.configure_client_fixture(out)
-                self.assertEqual(file.read_bytes(), starter + b"renderDistance:6\nsimulationDistance:5\n")
+                self.assertEqual(file.read_bytes(), starter + b"renderDistance:3\nsimulationDistance:5\nmaxFps:30\nmipmapLevels:0\n")
 
     def test_river_kitchen(self):
         path = ci_inputs.ROOT / "pack/kubejs/data/everlit/advancements/harvest/river_catch.json"
