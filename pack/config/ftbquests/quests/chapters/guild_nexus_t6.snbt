@@ -1,0 +1,420 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_nexus_t6"
+	group: "4541C4503DB78235"
+	icon: "everlit:kindling_nexus_t6"
+	id: "025B60DB3A54D635"
+	order_index: 12
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"0BA5992B86BD958D"
+				"56E8A87199AC149A"
+			]
+			description: [
+				"{everlit.quest.nexus6_intro.text0}"
+				"{everlit.quest.nexus6_intro.text1}"
+			]
+			icon: "gtceu:iv_assembler"
+			id: "5CA79BB199B29F0B"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "066822A49C88A9F2"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "6F4CA73D42FFF892"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.nexus6_intro.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5CA79BB199B29F0B"]
+			description: [
+				"{everlit.quest.nexus6_ultimate.text0}"
+				""
+				"{everlit.quest.nexus6_ultimate.text2}"
+			]
+			id: "0A69F89AF2313923"
+			rewards: [
+				{
+					id: "6EE50F684F35B5DF"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "0BF0967F8455C444"
+					item: "mekanism:ultimate_control_circuit"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus6_ultimate.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5CA79BB199B29F0B"]
+			description: [
+				"{everlit.quest.nexus6_hssg.text0}"
+				""
+				"{everlit.quest.nexus6_hssg.text2}"
+			]
+			id: "76E3B7C52622E528"
+			rewards: [
+				{
+					id: "0494332C0EFEDD14"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "3C45B7E715F0DEB2"
+					item: "gtceu:hssg_plate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus6_hssg.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"0A69F89AF2313923"
+				"76E3B7C52622E528"
+			]
+			description: [
+				"{everlit.quest.nexus6_kindling.text0}"
+				""
+				"{everlit.quest.nexus6_kindling.text2}"
+				""
+				"{everlit.quest.nexus6_kindling.text4}"
+			]
+			id: "65B7E46E7D8F732B"
+			rewards: [
+				{
+					id: "001743E87206D576"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					count: 10
+					id: "7B99B849B5B9EBA6"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "4CABCF3DAB75930A"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "77FDF9115A67B78B"
+					item: "everlit:kindling_nexus_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus6_kindling.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5CA79BB199B29F0B"]
+			description: ["{everlit.quest.nexus6_assembler.text0}"]
+			id: "1085187DDF8ED736"
+			optional: true
+			rewards: [
+				{
+					id: "5830C837815C1015"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7BAEA67FA2E19C7A"
+					item: "gtceu:iv_assembler"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus6_assembler.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["1085187DDF8ED736"]
+			description: ["{everlit.quest.nexus6_coil.text0}"]
+			id: "6A653174707CC5C0"
+			optional: true
+			rewards: [
+				{
+					id: "56D2E358BDFE4C02"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "196959C523737B16"
+					item: "gtceu:rtm_alloy_coil_block"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus6_coil.title}"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["6A653174707CC5C0"]
+			description: ["{everlit.quest.nexus6_hot.text0}"]
+			id: "1016B1A5142C872E"
+			optional: true
+			rewards: [
+				{
+					id: "33799B34B15D9CE8"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5EA49821D5B8B3D9"
+					item: "gtceu:hot_hssg_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus6_hot.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["1016B1A5142C872E"]
+			description: ["{everlit.quest.nexus6_freezer.text0}"]
+			id: "082DBBD0C2AC49A9"
+			optional: true
+			rewards: [
+				{
+					id: "411252A9F27FC116"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7A648C417E9CD42D"
+					item: "gtceu:vacuum_freezer"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus6_freezer.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["082DBBD0C2AC49A9"]
+			description: ["{everlit.quest.nexus6_cold.text0}"]
+			id: "5BE44F7012A2543F"
+			optional: true
+			rewards: [
+				{
+					id: "7BE47EDD121D5AD3"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "21A45A81B3E20164"
+					item: "gtceu:hssg_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus6_cold.title}"
+			x: 8.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["5BE44F7012A2543F"]
+			description: ["{everlit.quest.nexus6_atomic.text0}"]
+			id: "1AAA4957DB3EC38C"
+			optional: true
+			rewards: [
+				{
+					id: "4C302A8D618FA36F"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5D6CADB6C4913A32"
+					item: "mekanism:alloy_atomic"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus6_atomic.title}"
+			x: 10.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["1AAA4957DB3EC38C"]
+			description: ["{everlit.quest.nexus6_epoxy.text0}"]
+			id: "5C66A3A0162AAC36"
+			optional: true
+			rewards: [
+				{
+					id: "22D3E3682D26149E"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1A0DFFB015D184A9"
+					item: "gtceu:epoxy_printed_circuit_board"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus6_epoxy.title}"
+			x: 12.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["5C66A3A0162AAC36"]
+			description: ["{everlit.quest.nexus6_cpu.text0}"]
+			id: "37EFCCE439ED8C3C"
+			optional: true
+			rewards: [
+				{
+					id: "5B31B11F2285C322"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "23435BF3169C9743"
+					item: "gtceu:nano_processor"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus6_cpu.title}"
+			x: 12.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["37EFCCE439ED8C3C"]
+			description: ["{everlit.quest.nexus6_assembly.text0}"]
+			id: "051FD52833BD4DBB"
+			optional: true
+			rewards: [
+				{
+					id: "279B84AA3D906CFB"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7282DC9CF8D52E59"
+					item: "gtceu:nano_processor_assembly"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus6_assembly.title}"
+			x: 10.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["051FD52833BD4DBB"]
+			description: ["{everlit.quest.nexus6_computer.text0}"]
+			id: "562A706DDB674D1D"
+			optional: true
+			rewards: [
+				{
+					id: "0B365A95586AF52C"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "44F862E69362A860"
+					item: "gtceu:nano_processor_computer"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus6_computer.title}"
+			x: 8.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["562A706DDB674D1D"]
+			description: ["{everlit.quest.nexus6_shield.text0}"]
+			id: "237251EEF2D886DB"
+			optional: true
+			rewards: [
+				{
+					id: "7AEC97932381BDB3"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "79265C6E8F2334D6"
+					item: "everlit:press_nexus_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus6_shield.title}"
+			x: 6.0d
+			y: -5.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.nexus_t6.sub0}"]
+	title: "{everlit.chapter.nexus_t6.title}"
+}

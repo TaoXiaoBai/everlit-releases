@@ -225,8 +225,8 @@
 				}
 			]
 			title: "{everlit.quest.nexus_red_alloy.title}"
-			x: 14.0d
-			y: 0.0d
+			x: 12.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["698AD304AF417FAA"]
@@ -253,8 +253,8 @@
 				}
 			]
 			title: "{everlit.quest.nexus_blank.title}"
-			x: 16.0d
-			y: 0.0d
+			x: 10.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["266B2136691A333F"]
@@ -280,8 +280,8 @@
 				}
 			]
 			title: "{everlit.quest.nexus_coke_oven.title}"
-			x: 18.0d
-			y: 0.0d
+			x: 8.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["715A654F061789B8"]
@@ -309,8 +309,8 @@
 				}
 			]
 			title: "{everlit.quest.nexus_coke.title}"
-			x: 20.0d
-			y: 0.0d
+			x: 6.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["7DDBE64C9AE8E639"]
@@ -349,8 +349,8 @@
 				}
 			]
 			title: "{everlit.quest.nexus_kindling.title}"
-			x: 22.0d
-			y: 0.0d
+			x: 4.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["1656475D23019BE4"]
@@ -379,1276 +379,134 @@
 				}
 			]
 			title: "{everlit.quest.nexus_done.title}"
-			x: 24.0d
-			y: 0.0d
-		}
-		{
-			dependencies: ["3C217AAC5A460B18"]
-			description: [
-				"{everlit.quest.nexus2_intro.text0}"
-				""
-				"{everlit.quest.nexus2_intro.text2}"
-				""
-				"{everlit.quest.nexus2_intro.text4}"
-			]
-			icon: "gtceu:lv_machine_hull"
-			id: "6D5E3CF0205D2F4D"
-			progression_mode: "linear"
-			rewards: [
-				{
-					id: "1B56CB80ED662640"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			shape: "hexagon"
-			size: 1.5d
-			tasks: [
-				{
-					id: "7F0E1E38C32AB898"
-					type: "checkmark"
-				}
-			]
-			title: "{everlit.quest.nexus2_intro.title}"
-			x: 0.0d
-			y: 4.0d
-		}
-		{
-			dependencies: ["6D5E3CF0205D2F4D"]
-			description: [
-				"{everlit.quest.nexus2_steel.text0}"
-				""
-				"{everlit.quest.nexus2_steel.text2}"
-				""
-				"{everlit.quest.nexus2_steel.text4}"
-			]
-			id: "0DCA98B21ED26EC8"
-			rewards: [
-				{
-					id: "5DAB4CFCF44A2807"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					count: 16L
-					id: "7FF8AD6341624802"
-					item: "gtceu:steel_ingot"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus2_steel.title}"
 			x: 2.0d
-			y: 4.0d
+			y: 2.0d
 		}
 		{
-			dependencies: ["0DCA98B21ED26EC8"]
-			description: [
-				"{everlit.quest.nexus2_hull.text0}"
-				""
-				"{everlit.quest.nexus2_hull.text2}"
-				"{everlit.quest.nexus2_hull.text3}"
-				"{everlit.quest.nexus2_hull.text4}"
-				"{everlit.quest.nexus2_hull.text5}"
-			]
-			id: "037404417D960936"
+			dependencies: ["4D66D841D9A22411"]
+			description: ["{everlit.quest.nexus_mortar.text0}"]
+			id: "1F0DA2517A6580F4"
+			optional: true
 			rewards: [
 				{
-					id: "2D86CC2081BD15DD"
+					id: "26D5958258CF169D"
 					item: "everlit:guild_coin_nexus"
 					team_reward: true
 					type: "item"
 				}
 			]
+			shape: "rsquare"
 			tasks: [
 				{
-					id: "7EAA8519CED0E9CA"
-					item: "gtceu:lv_machine_hull"
+					id: "4A6D0A3B46187FAA"
+					item: "gtceu:iron_mortar"
 					type: "item"
 				}
 			]
-			title: "{everlit.quest.nexus2_hull.title}"
+			title: "{everlit.quest.nexus_mortar.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["1F0DA2517A6580F4"]
+			description: ["{everlit.quest.nexus_copper.text0}"]
+			id: "00BEC973B9A4FA43"
+			optional: true
+			rewards: [
+				{
+					id: "529CCD85FD942CA9"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 3L
+					id: "0C7A7E2E9EEB98FE"
+					item: "gtceu:copper_dust"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus_copper.title}"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["00BEC973B9A4FA43"]
+			description: ["{everlit.quest.nexus_tin.text0}"]
+			id: "724EB64F512E38BF"
+			optional: true
+			rewards: [
+				{
+					id: "017F06CF633F7A85"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3C37C43C96371987"
+					item: "gtceu:tin_dust"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus_tin.title}"
 			x: 4.0d
-			y: 4.0d
+			y: -3.0d
 		}
 		{
-			dependencies: ["037404417D960936"]
-			description: [
-				"{everlit.quest.nexus2_turbine.text0}"
-				""
-				"{everlit.quest.nexus2_turbine.text2}"
-				""
-				"{everlit.quest.nexus2_turbine.text4}"
-			]
-			id: "742EBB0952C760D6"
+			dependencies: ["724EB64F512E38BF"]
+			description: ["{everlit.quest.nexus_bricks.text0}"]
+			id: "14163EBC891DAE0F"
+			optional: true
 			rewards: [
 				{
-					id: "6AFBB286B6665DF6"
+					id: "1EA2A7672E954706"
 					item: "everlit:guild_coin_nexus"
 					team_reward: true
 					type: "item"
 				}
 			]
+			shape: "rsquare"
 			tasks: [
 				{
-					id: "3B7D9DB1C25FE974"
-					item: "gtceu:lv_steam_turbine"
+					id: "562E36D4BC2F8AFB"
+					item: "gtceu:coke_oven_bricks"
 					type: "item"
 				}
 			]
-			title: "{everlit.quest.nexus2_turbine.title}"
+			title: "{everlit.quest.nexus_bricks.title}"
 			x: 6.0d
-			y: 4.0d
+			y: -3.0d
 		}
 		{
-			dependencies: ["742EBB0952C760D6"]
-			description: [
-				"{everlit.quest.nexus2_tube.text0}"
-				"{everlit.quest.nexus2_tube.text1}"
-				"{everlit.quest.nexus2_tube.text2}"
-				""
-				"{everlit.quest.nexus2_tube.text4}"
-				""
-				"{everlit.quest.nexus2_tube.text6}"
-			]
-			id: "137CA36D0222996C"
+			dependencies: ["14163EBC891DAE0F"]
+			description: ["{everlit.quest.nexus_hatch.text0}"]
+			id: "6C0B6F97C4B8B0BE"
+			optional: true
 			rewards: [
 				{
-					id: "01DB6FC2911AE9B2"
+					id: "31C512546A217DAB"
 					item: "everlit:guild_coin_nexus"
 					team_reward: true
 					type: "item"
 				}
 			]
+			shape: "rsquare"
 			tasks: [
 				{
-					count: 2L
-					id: "6402B1B8D47100EE"
-					item: "gtceu:vacuum_tube"
+					id: "636993990E6BFE81"
+					item: "gtceu:coke_oven_hatch"
 					type: "item"
 				}
 			]
-			title: "{everlit.quest.nexus2_tube.title}"
+			title: "{everlit.quest.nexus_hatch.title}"
 			x: 8.0d
-			y: 4.0d
-		}
-		{
-			dependencies: ["137CA36D0222996C"]
-			description: [
-				"{everlit.quest.nexus2_circuit.text0}"
-				"{everlit.quest.nexus2_circuit.text1}"
-				"{everlit.quest.nexus2_circuit.text2}"
-				"{everlit.quest.nexus2_circuit.text3}"
-				""
-				"{everlit.quest.nexus2_circuit.text5}"
-			]
-			id: "5B0994BDAE6B2B12"
-			rewards: [
-				{
-					id: "6634D9ABEC639044"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "65D98BBA69D02B7B"
-					item: "gtceu:basic_electronic_circuit"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus2_circuit.title}"
-			x: 10.0d
-			y: 4.0d
-		}
-		{
-			dependencies: ["5B0994BDAE6B2B12"]
-			description: [
-				"{everlit.quest.nexus2_assembler.text0}"
-				""
-				"{everlit.quest.nexus2_assembler.text2}"
-			]
-			id: "474632ADE55D7BF0"
-			rewards: [
-				{
-					id: "2BC9E5205683A0EE"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "51CEA86D1FF14469"
-					item: "gtceu:lv_assembler"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus2_assembler.title}"
-			x: 12.0d
-			y: 4.0d
-		}
-		{
-			dependencies: ["474632ADE55D7BF0"]
-			description: [
-				"{everlit.quest.nexus2_kindling.text0}"
-				""
-				"{everlit.quest.nexus2_kindling.text2}"
-			]
-			id: "6725044EA5965F8E"
-			rewards: [
-				{
-					id: "2C2D65B0E0DA6F94"
-					type: "xp_levels"
-					xp_levels: 5
-				}
-				{
-					count: 10
-					id: "1DDA058F9E5A1F64"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-				{
-					id: "4A958D89916A6AF2"
-					item: "everlit:mastery_seal"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					count: 4L
-					id: "182209B518EF928A"
-					item: "everlit:kindling_nexus_t2"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus2_kindling.title}"
-			x: 14.0d
-			y: 4.0d
-		}
-		{
-			dependencies: ["6725044EA5965F8E"]
-			description: [
-				"{everlit.quest.nexus2_done.text0}"
-				""
-				"{everlit.quest.nexus2_done.text2}"
-			]
-			icon: "gtceu:basic_electronic_circuit"
-			id: "793E59D85AA19439"
-			progression_mode: "linear"
-			rewards: [
-				{
-					id: "7F8732444B50A46F"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "7759E4B0B8B6AA8C"
-					type: "checkmark"
-				}
-			]
-			title: "{everlit.quest.nexus2_done.title}"
-			x: 16.0d
-			y: 4.0d
-		}
-		{
-			dependencies: ["0F568A09C16B5C46"]
-			description: [
-				"{everlit.quest.nexus3_intro.text0}"
-				""
-				"{everlit.quest.nexus3_intro.text2}"
-				""
-				"{everlit.quest.nexus3_intro.text4}"
-			]
-			icon: "gtceu:mv_machine_hull"
-			id: "40BDB88853327A30"
-			progression_mode: "linear"
-			rewards: [
-				{
-					id: "7D2FE84C38711CB0"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			shape: "hexagon"
-			size: 1.5d
-			tasks: [
-				{
-					id: "0C59CFD101270F6D"
-					type: "checkmark"
-				}
-			]
-			title: "{everlit.quest.nexus3_intro.title}"
-			x: 0.0d
-			y: 8.0d
-		}
-		{
-			dependencies: ["40BDB88853327A30"]
-			description: [
-				"{everlit.quest.nexus3_ebf.text0}"
-				""
-				"{everlit.quest.nexus3_ebf.text2}"
-				""
-				"{everlit.quest.nexus3_ebf.text4}"
-			]
-			id: "6E1433DCF3532BD4"
-			rewards: [
-				{
-					id: "23273C25B5ED71CA"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "461B8BAB15ED31EE"
-					item: "gtceu:electric_blast_furnace"
-					type: "item"
-				}
-				{
-					count: 16L
-					id: "3AFFF430FC80E17C"
-					item: "gtceu:cupronickel_coil_block"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus3_ebf.title}"
-			x: 2.0d
-			y: 8.0d
-		}
-		{
-			dependencies: ["6E1433DCF3532BD4"]
-			description: [
-				"{everlit.quest.nexus3_aluminium.text0}"
-				""
-				"{everlit.quest.nexus3_aluminium.text2}"
-			]
-			id: "6A4911E2D2720D91"
-			rewards: [
-				{
-					id: "03FBD686193C192E"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					count: 8L
-					id: "3DBCFAD13B16E2D9"
-					item: "gtceu:aluminium_ingot"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus3_aluminium.title}"
-			x: 4.0d
-			y: 8.0d
-		}
-		{
-			dependencies: ["6A4911E2D2720D91"]
-			description: [
-				"{everlit.quest.nexus3_hull.text0}"
-				""
-				"{everlit.quest.nexus3_hull.text2}"
-				"{everlit.quest.nexus3_hull.text3}"
-				"{everlit.quest.nexus3_hull.text4}"
-				"{everlit.quest.nexus3_hull.text5}"
-			]
-			id: "18C43858698958BB"
-			rewards: [
-				{
-					id: "2BD3C944FCF4F77E"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "3D5E5B25D18B87F9"
-					item: "gtceu:mv_machine_hull"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus3_hull.title}"
-			x: 6.0d
-			y: 8.0d
-		}
-		{
-			dependencies: ["18C43858698958BB"]
-			description: [
-				"{everlit.quest.nexus3_assembler.text0}"
-				""
-				"{everlit.quest.nexus3_assembler.text2}"
-			]
-			id: "368C0BD983C0C50A"
-			rewards: [
-				{
-					id: "5AB1703835BF6112"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "33AF819BFA52642B"
-					item: "gtceu:mv_assembler"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus3_assembler.title}"
-			x: 8.0d
-			y: 8.0d
-		}
-		{
-			dependencies: ["368C0BD983C0C50A"]
-			description: [
-				"{everlit.quest.nexus3_circuit.text0}"
-				""
-				"{everlit.quest.nexus3_circuit.text2}"
-			]
-			id: "5BA4A403BC0A65C6"
-			rewards: [
-				{
-					id: "53668228096E4778"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "4E3342B284DC42F8"
-					item: "gtceu:good_electronic_circuit"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus3_circuit.title}"
-			x: 10.0d
-			y: 8.0d
-		}
-		{
-			dependencies: ["5BA4A403BC0A65C6"]
-			description: [
-				"{everlit.quest.nexus3_inscriber.text0}"
-				""
-				"{everlit.quest.nexus3_inscriber.text2}"
-				""
-				"{everlit.quest.nexus3_inscriber.text4}"
-			]
-			id: "0459162C9107BBC2"
-			rewards: [
-				{
-					id: "739A0E83F8A28F55"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "4980C85357B68B96"
-					item: "ae2:inscriber"
-					type: "item"
-				}
-				{
-					id: "645773DEE4861C3F"
-					item: "ae2:logic_processor_press"
-					type: "item"
-				}
-				{
-					id: "5D07621974E6A8B5"
-					item: "ae2:silicon_press"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus3_inscriber.title}"
-			x: 12.0d
-			y: 8.0d
-		}
-		{
-			dependencies: ["0459162C9107BBC2"]
-			description: [
-				"{everlit.quest.nexus3_processor.text0}"
-				"{everlit.quest.nexus3_processor.text1}"
-				"{everlit.quest.nexus3_processor.text2}"
-				"{everlit.quest.nexus3_processor.text3}"
-				""
-				"{everlit.quest.nexus3_processor.text5}"
-			]
-			id: "16BE8E254245274F"
-			rewards: [
-				{
-					id: "4DD043621394438F"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "1AC1CE9B60F43BE3"
-					item: "ae2:logic_processor"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus3_processor.title}"
-			x: 14.0d
-			y: 8.0d
-		}
-		{
-			dependencies: ["16BE8E254245274F"]
-			description: [
-				"{everlit.quest.nexus3_alloy.text0}"
-				""
-				"{everlit.quest.nexus3_alloy.text2}"
-				"{everlit.quest.nexus3_alloy.text3}"
-				"{everlit.quest.nexus3_alloy.text4}"
-				"{everlit.quest.nexus3_alloy.text5}"
-				""
-				"{everlit.quest.nexus3_alloy.text7}"
-			]
-			id: "2F0167885EC65BFF"
-			rewards: [
-				{
-					id: "0239087F25B00D46"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "7B17B5915B2162FA"
-					item: "enderio:void_chassis"
-					type: "item"
-				}
-				{
-					count: 2L
-					id: "61E3621DDA75C81E"
-					item: "enderio:conductive_alloy_ingot"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus3_alloy.title}"
-			x: 16.0d
-			y: 8.0d
-		}
-		{
-			dependencies: ["2F0167885EC65BFF"]
-			description: [
-				"{everlit.quest.nexus3_kindling.text0}"
-				""
-				"{everlit.quest.nexus3_kindling.text2}"
-				""
-				"{everlit.quest.nexus3_kindling.text4}"
-			]
-			id: "1AEE099B3C822747"
-			rewards: [
-				{
-					id: "0BDE1485A4AC5E7F"
-					type: "xp_levels"
-					xp_levels: 8
-				}
-				{
-					count: 10
-					id: "13E5494162CFD14F"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-				{
-					id: "2B9E77F5C671B8F8"
-					item: "everlit:mastery_seal"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					count: 4L
-					id: "1D14DC467CFA6BEB"
-					item: "everlit:kindling_nexus_t3"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus3_kindling.title}"
-			x: 18.0d
-			y: 8.0d
-		}
-		{
-			dependencies: ["1AEE099B3C822747"]
-			description: [
-				"{everlit.quest.nexus3_done.text0}"
-				""
-				"{everlit.quest.nexus3_done.text2}"
-			]
-			icon: "gtceu:good_electronic_circuit"
-			id: "674A7966692AA45D"
-			progression_mode: "linear"
-			rewards: [
-				{
-					id: "7E140403A04A8086"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "08115BE453E864D6"
-					type: "checkmark"
-				}
-			]
-			title: "{everlit.quest.nexus3_done.title}"
-			x: 20.0d
-			y: 8.0d
-		}
-		{
-			dependencies: ["781DB55A0F7D388F"]
-			description: [
-				"{everlit.quest.nexus4_intro.text0}"
-				""
-				"{everlit.quest.nexus4_intro.text2}"
-				""
-				"{everlit.quest.nexus4_intro.text4}"
-			]
-			icon: "gtceu:hv_machine_hull"
-			id: "41C41E409B516134"
-			progression_mode: "linear"
-			rewards: [
-				{
-					id: "407B1A74EB40C249"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			shape: "hexagon"
-			size: 1.5d
-			tasks: [
-				{
-					id: "11D6254A1B81F740"
-					type: "checkmark"
-				}
-			]
-			title: "{everlit.quest.nexus4_intro.title}"
-			x: 0.0d
-			y: 12.0d
-		}
-		{
-			dependencies: ["41C41E409B516134"]
-			description: [
-				"{everlit.quest.nexus4_stainless.text0}"
-				""
-				"{everlit.quest.nexus4_stainless.text2}"
-			]
-			id: "4133D4CBD8C339EF"
-			rewards: [
-				{
-					id: "14220B5D1873EDCF"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					count: 8L
-					id: "19E8DD8F90BC18BC"
-					item: "gtceu:stainless_steel_ingot"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus4_stainless.title}"
-			x: 2.0d
-			y: 12.0d
-		}
-		{
-			dependencies: ["4133D4CBD8C339EF"]
-			description: [
-				"{everlit.quest.nexus4_hull.text0}"
-				""
-				"{everlit.quest.nexus4_hull.text2}"
-				"{everlit.quest.nexus4_hull.text3}"
-				"{everlit.quest.nexus4_hull.text4}"
-				"{everlit.quest.nexus4_hull.text5}"
-				""
-				"{everlit.quest.nexus4_hull.text7}"
-			]
-			id: "3E74B3EF25DD138D"
-			rewards: [
-				{
-					id: "658673D3B9B50A52"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "7B4F22020F4A278F"
-					item: "gtceu:hv_machine_hull"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus4_hull.title}"
-			x: 4.0d
-			y: 12.0d
-		}
-		{
-			dependencies: ["3E74B3EF25DD138D"]
-			description: [
-				"{everlit.quest.nexus4_assembler.text0}"
-				""
-				"{everlit.quest.nexus4_assembler.text2}"
-			]
-			id: "40D021A161BC6F3B"
-			rewards: [
-				{
-					id: "597957B089543D0B"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "4A7AC25E755B3507"
-					item: "gtceu:hv_assembler"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus4_assembler.title}"
-			x: 6.0d
-			y: 12.0d
-		}
-		{
-			dependencies: ["40D021A161BC6F3B"]
-			description: [
-				"{everlit.quest.nexus4_circuit.text0}"
-				""
-				"{everlit.quest.nexus4_circuit.text2}"
-			]
-			id: "597E2FB7601E6ACD"
-			rewards: [
-				{
-					id: "613803D3C144B7B8"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "6525AC6B577E14E2"
-					item: "gtceu:advanced_integrated_circuit"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus4_circuit.title}"
-			x: 8.0d
-			y: 12.0d
-		}
-		{
-			dependencies: ["597E2FB7601E6ACD"]
-			description: [
-				"{everlit.quest.nexus4_casing.text0}"
-				""
-				"{everlit.quest.nexus4_casing.text2}"
-				""
-				"{everlit.quest.nexus4_casing.text4}"
-			]
-			id: "65490F265BDFA40C"
-			rewards: [
-				{
-					id: "2C1A44486EA2C7DF"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "2685BC1DF7FB5B55"
-					item: "mekanism:steel_casing"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus4_casing.title}"
-			x: 10.0d
-			y: 12.0d
-		}
-		{
-			dependencies: ["65490F265BDFA40C"]
-			description: [
-				"{everlit.quest.nexus4_infuser.text0}"
-				""
-				"{everlit.quest.nexus4_infuser.text2}"
-			]
-			id: "3A162B0CBADD746C"
-			rewards: [
-				{
-					id: "4ECAF52AFA543CA0"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "62493BD9A9957D71"
-					item: "mekanism:metallurgic_infuser"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus4_infuser.title}"
-			x: 12.0d
-			y: 12.0d
-		}
-		{
-			dependencies: ["3A162B0CBADD746C"]
-			description: [
-				"{everlit.quest.nexus4_alloy.text0}"
-				""
-				"{everlit.quest.nexus4_alloy.text2}"
-			]
-			id: "35E5B396F75B7916"
-			rewards: [
-				{
-					id: "2C8C3786D67B30A2"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					count: 4L
-					id: "7D4B7948A05EB14C"
-					item: "mekanism:alloy_infused"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus4_alloy.title}"
-			x: 14.0d
-			y: 12.0d
-		}
-		{
-			dependencies: ["35E5B396F75B7916"]
-			description: [
-				"{everlit.quest.nexus4_control.text0}"
-				""
-				"{everlit.quest.nexus4_control.text2}"
-			]
-			id: "1C2C305CFBF88302"
-			rewards: [
-				{
-					id: "68EEEDE8AAB56577"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "6EDF567726E72295"
-					item: "mekanism:advanced_control_circuit"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus4_control.title}"
-			x: 16.0d
-			y: 12.0d
-		}
-		{
-			dependencies: ["1C2C305CFBF88302"]
-			description: [
-				"{everlit.quest.nexus4_kindling.text0}"
-				""
-				"{everlit.quest.nexus4_kindling.text2}"
-				""
-				"{everlit.quest.nexus4_kindling.text4}"
-			]
-			id: "19363D7C67BB0D8D"
-			rewards: [
-				{
-					id: "7E6A689416E712B9"
-					type: "xp_levels"
-					xp_levels: 10
-				}
-				{
-					count: 10
-					id: "16E48E50B3F226E5"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-				{
-					id: "104C25C6294EFC9B"
-					item: "everlit:mastery_seal"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					count: 4L
-					id: "1576DA037AEA938A"
-					item: "everlit:kindling_nexus_t4"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus4_kindling.title}"
-			x: 18.0d
-			y: 12.0d
-		}
-		{
-			dependencies: ["19363D7C67BB0D8D"]
-			description: [
-				"{everlit.quest.nexus4_done.text0}"
-				""
-				"{everlit.quest.nexus4_done.text2}"
-			]
-			icon: "ae2:molecular_assembler"
-			id: "62EBC110874AC846"
-			rewards: [
-				{
-					id: "794623CC9A1070A2"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "472C977C34441532"
-					item: "ae2:molecular_assembler"
-					type: "item"
-				}
-				{
-					id: "61E59E6040499C08"
-					item: "ae2:crafting_unit"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus4_done.title}"
-			x: 20.0d
-			y: 12.0d
-		}
-		{
-			dependencies: ["6B08441E2D9AB83D"]
-			description: [
-				"{everlit.quest.nexus5_intro.text0}"
-				"{everlit.quest.nexus5_intro.text1}"
-			]
-			hide_until_deps_complete: true
-			icon: "gtceu:iv_machine_hull"
-			id: "2DA8E32B841D0826"
-			progression_mode: "linear"
-			rewards: [
-				{
-					id: "52FDA3C4DB4091D5"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "0ED8265E102CC44D"
-					type: "checkmark"
-				}
-			]
-			title: "{everlit.quest.nexus5_intro.title}"
-			x: 0.0d
-			y: 16.0d
-		}
-		{
-			dependencies: ["2DA8E32B841D0826"]
-			description: [
-				"{everlit.quest.nexus5_hull.text0}"
-				""
-				"{everlit.quest.nexus5_hull.text2}"
-				"{everlit.quest.nexus5_hull.text3}"
-				"{everlit.quest.nexus5_hull.text4}"
-				"{everlit.quest.nexus5_hull.text5}"
-			]
-			id: "41C298CF4150E880"
-			rewards: [
-				{
-					id: "05A854800282BE0D"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "6C1C81BF77205AE7"
-					item: "gtceu:iv_machine_hull"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus5_hull.title}"
-			x: 2.0d
-			y: 16.0d
-		}
-		{
-			dependencies: ["2DA8E32B841D0826"]
-			description: [
-				"{everlit.quest.nexus5_alloy.text0}"
-				""
-				"{everlit.quest.nexus5_alloy.text2}"
-			]
-			id: "60A764D4D41C7DC4"
-			rewards: [
-				{
-					id: "08F1F0C41677A021"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					count: 2L
-					id: "3F879EAC33EF9DE1"
-					item: "mekanism:alloy_reinforced"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus5_alloy.title}"
-			x: 4.0d
-			y: 16.0d
-		}
-		{
-			dependencies: [
-				"41C298CF4150E880"
-				"60A764D4D41C7DC4"
-			]
-			description: [
-				"{everlit.quest.nexus5_kindling.text0}"
-				""
-				"{everlit.quest.nexus5_kindling.text2}"
-				""
-				"{everlit.quest.nexus5_kindling.text4}"
-			]
-			id: "0BA5992B86BD958D"
-			rewards: [
-				{
-					count: 10
-					id: "03D43155B1D162E8"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-				{
-					id: "57BA76CDA3BC8FAB"
-					item: "everlit:mastery_seal"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					count: 16L
-					id: "44F6FA0F6CE49205"
-					item: "everlit:kindling_nexus_t5"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus5_kindling.title}"
-			x: 6.0d
-			y: 16.0d
-		}
-		{
-			dependencies: [
-				"0BA5992B86BD958D"
-				"56E8A87199AC149A"
-			]
-			description: [
-				"{everlit.quest.nexus6_intro.text0}"
-				"{everlit.quest.nexus6_intro.text1}"
-			]
-			icon: "gtceu:iv_assembler"
-			id: "5CA79BB199B29F0B"
-			progression_mode: "linear"
-			rewards: [
-				{
-					id: "066822A49C88A9F2"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					id: "6F4CA73D42FFF892"
-					type: "checkmark"
-				}
-			]
-			title: "{everlit.quest.nexus6_intro.title}"
-			x: 0.0d
-			y: 20.0d
-		}
-		{
-			dependencies: ["5CA79BB199B29F0B"]
-			description: [
-				"{everlit.quest.nexus6_ultimate.text0}"
-				""
-				"{everlit.quest.nexus6_ultimate.text2}"
-			]
-			id: "0A69F89AF2313923"
-			rewards: [
-				{
-					id: "6EE50F684F35B5DF"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					count: 2L
-					id: "0BF0967F8455C444"
-					item: "mekanism:ultimate_control_circuit"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus6_ultimate.title}"
-			x: 2.0d
-			y: 20.0d
-		}
-		{
-			dependencies: ["5CA79BB199B29F0B"]
-			description: [
-				"{everlit.quest.nexus6_hssg.text0}"
-				""
-				"{everlit.quest.nexus6_hssg.text2}"
-			]
-			id: "76E3B7C52622E528"
-			rewards: [
-				{
-					id: "0494332C0EFEDD14"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					count: 2L
-					id: "3C45B7E715F0DEB2"
-					item: "gtceu:hssg_plate"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus6_hssg.title}"
-			x: 4.0d
-			y: 20.0d
-		}
-		{
-			dependencies: [
-				"0A69F89AF2313923"
-				"76E3B7C52622E528"
-			]
-			description: [
-				"{everlit.quest.nexus6_kindling.text0}"
-				""
-				"{everlit.quest.nexus6_kindling.text2}"
-				""
-				"{everlit.quest.nexus6_kindling.text4}"
-			]
-			id: "65B7E46E7D8F732B"
-			rewards: [
-				{
-					id: "001743E87206D576"
-					type: "xp_levels"
-					xp_levels: 15
-				}
-				{
-					count: 10
-					id: "7B99B849B5B9EBA6"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-				{
-					id: "4CABCF3DAB75930A"
-					item: "everlit:mastery_seal"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					count: 16L
-					id: "77FDF9115A67B78B"
-					item: "everlit:kindling_nexus_t6"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus6_kindling.title}"
-			x: 6.0d
-			y: 20.0d
-		}
-		{
-			dependencies: [
-				"65B7E46E7D8F732B"
-				"0DDD2178F20523B1"
-			]
-			description: [
-				"{everlit.quest.nexus7_kindling.text0}"
-				""
-				"{everlit.quest.nexus7_kindling.text2}"
-				""
-				"{everlit.quest.nexus7_kindling.text4}"
-			]
-			id: "56762C1E27B4ADC8"
-			rewards: [
-				{
-					id: "3BF3433F3D6366EC"
-					type: "xp_levels"
-					xp_levels: 20
-				}
-				{
-					count: 10
-					id: "6623485D55B84A47"
-					item: "everlit:guild_coin_nexus"
-					team_reward: true
-					type: "item"
-				}
-				{
-					id: "487363886D9D20FA"
-					item: "everlit:mastery_seal"
-					team_reward: true
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					count: 16L
-					id: "4F8A1CC69BCCB67D"
-					item: "everlit:kindling_nexus_t7"
-					type: "item"
-				}
-			]
-			title: "{everlit.quest.nexus7_kindling.title}"
-			x: 0.0d
-			y: 24.0d
+			y: -3.0d
 		}
 	]
 	subtitle: ["{everlit.chapter.nexus.sub0}"]

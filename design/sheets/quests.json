@@ -4553,11 +4553,11 @@
   {
    "key": "nexus",
    "file": "guild_nexus",
-   "title": "枢机会",
+   "title": "枢机会 · 一阶",
    "icon": "gtceu:lp_steam_solid_boiler",
    "group": "guild",
    "subtitle": [
-    "蒸汽与电 · 电弧火种"
+    "青铜蒸汽与焦炉"
    ],
    "quests": [
     {
@@ -4768,8 +4768,8 @@
      "key": "nexus_red_alloy",
      "title": "红色合金",
      "pos": [
-      14,
-      0
+      12,
+      2
      ],
      "deps": [
       "nexus_smelter"
@@ -4808,8 +4808,8 @@
       "nexus_red_alloy"
      ],
      "pos": [
-      16,
-      0
+      10,
+      2
      ],
      "rewards": [
       {
@@ -4836,8 +4836,8 @@
       "nexus_blank"
      ],
      "pos": [
-      18,
-      0
+      8,
+      2
      ],
      "rewards": [
       {
@@ -4866,8 +4866,8 @@
       "nexus_coke_oven"
      ],
      "pos": [
-      20,
-      0
+      6,
+      2
      ],
      "rewards": [
       {
@@ -4880,8 +4880,8 @@
      "key": "nexus_kindling",
      "title": "电弧火种",
      "pos": [
-      22,
-      0
+      4,
+      2
      ],
      "deps": [
       "nexus_coke"
@@ -4915,8 +4915,8 @@
      "key": "nexus_done",
      "title": "蒸汽不能断",
      "pos": [
-      24,
-      0
+      2,
+      2
      ],
      "deps": [
       "nexus_kindling"
@@ -4946,7 +4946,7 @@
      "title": "枢机会：通电",
      "pos": [
       0,
-      4
+      0
      ],
      "deps": [
       "ch2_start"
@@ -4978,7 +4978,7 @@
      "title": "钢",
      "pos": [
       2,
-      4
+      0
      ],
      "deps": [
       "nexus2_intro"
@@ -5008,7 +5008,7 @@
      "title": "LV 机器外壳",
      "pos": [
       4,
-      4
+      0
      ],
      "deps": [
       "nexus2_steel"
@@ -5039,7 +5039,7 @@
      "title": "基础蒸汽轮机",
      "pos": [
       6,
-      4
+      0
      ],
      "deps": [
       "nexus2_hull"
@@ -5069,7 +5069,7 @@
      "title": "真空管",
      "pos": [
       8,
-      4
+      0
      ],
      "deps": [
       "nexus2_turbine"
@@ -5101,7 +5101,7 @@
      "title": "基础电子电路",
      "pos": [
       10,
-      4
+      0
      ],
      "deps": [
       "nexus2_tube"
@@ -5132,7 +5132,7 @@
      "title": "基础组装机",
      "pos": [
       12,
-      4
+      0
      ],
      "deps": [
       "nexus2_circuit"
@@ -5159,8 +5159,8 @@
      "key": "nexus2_kindling",
      "title": "二阶电弧火种",
      "pos": [
-      14,
-      4
+      12,
+      2
      ],
      "deps": [
       "nexus2_assembler"
@@ -5194,8 +5194,8 @@
      "key": "nexus2_done",
      "title": "电路是瓶颈",
      "pos": [
-      16,
-      4
+      10,
+      2
      ],
      "deps": [
       "nexus2_kindling"
@@ -5223,7 +5223,7 @@
      "title": "枢机会：MV",
      "pos": [
       0,
-      8
+      0
      ],
      "deps": [
       "ch3_start"
@@ -5255,7 +5255,7 @@
      "title": "电力高炉",
      "pos": [
       2,
-      8
+      0
      ],
      "deps": [
       "nexus3_intro"
@@ -5289,7 +5289,7 @@
      "title": "铝",
      "pos": [
       4,
-      8
+      0
      ],
      "deps": [
       "nexus3_ebf"
@@ -5317,7 +5317,7 @@
      "title": "MV 机器外壳",
      "pos": [
       6,
-      8
+      0
      ],
      "deps": [
       "nexus3_aluminium"
@@ -5348,7 +5348,7 @@
      "title": "进阶组装机",
      "pos": [
       8,
-      8
+      0
      ],
      "deps": [
       "nexus3_hull"
@@ -5376,7 +5376,7 @@
      "title": "MV 电路",
      "pos": [
       10,
-      8
+      0
      ],
      "deps": [
       "nexus3_assembler"
@@ -5404,7 +5404,7 @@
      "title": "压印器",
      "pos": [
       12,
-      8
+      0
      ],
      "deps": [
       "nexus3_circuit"
@@ -5441,8 +5441,8 @@
      "key": "nexus3_processor",
      "title": "逻辑处理器",
      "pos": [
-      14,
-      8
+      12,
+      2
      ],
      "deps": [
       "nexus3_inscriber"
@@ -5472,8 +5472,8 @@
      "key": "nexus3_alloy",
      "title": "导电合金",
      "pos": [
-      16,
-      8
+      10,
+      2
      ],
      "deps": [
       "nexus3_processor"
@@ -5509,8 +5509,8 @@
      "key": "nexus3_kindling",
      "title": "三阶电弧火种",
      "pos": [
-      18,
-      8
+      8,
+      2
      ],
      "deps": [
       "nexus3_alloy"
@@ -5546,8 +5546,8 @@
      "key": "nexus3_done",
      "title": "电路还是瓶颈",
      "pos": [
-      20,
-      8
+      6,
+      2
      ],
      "deps": [
       "nexus3_kindling"
@@ -5575,7 +5575,7 @@
      "title": "枢机会：HV",
      "pos": [
       0,
-      12
+      0
      ],
      "deps": [
       "ch4_start"
@@ -5607,7 +5607,7 @@
      "title": "不锈钢",
      "pos": [
       2,
-      12
+      0
      ],
      "deps": [
       "nexus4_intro"
@@ -5635,7 +5635,7 @@
      "title": "HV 机器外壳",
      "pos": [
       4,
-      12
+      0
      ],
      "deps": [
       "nexus4_stainless"
@@ -5668,7 +5668,7 @@
      "title": "进阶组装机 II",
      "pos": [
       6,
-      12
+      0
      ],
      "deps": [
       "nexus4_hull"
@@ -5696,7 +5696,7 @@
      "title": "HV 电路",
      "pos": [
       8,
-      12
+      0
      ],
      "deps": [
       "nexus4_assembler"
@@ -5724,7 +5724,7 @@
      "title": "钢质机壳",
      "pos": [
       10,
-      12
+      0
      ],
      "deps": [
       "nexus4_circuit"
@@ -5754,7 +5754,7 @@
      "title": "冶金灌注机",
      "pos": [
       12,
-      12
+      0
      ],
      "deps": [
       "nexus4_casing"
@@ -5781,8 +5781,8 @@
      "key": "nexus4_alloy",
      "title": "灌注合金",
      "pos": [
-      14,
-      12
+      12,
+      2
      ],
      "deps": [
       "nexus4_infuser"
@@ -5809,8 +5809,8 @@
      "key": "nexus4_control",
      "title": "高级控制电路",
      "pos": [
-      16,
-      12
+      10,
+      2
      ],
      "deps": [
       "nexus4_alloy"
@@ -5837,8 +5837,8 @@
      "key": "nexus4_kindling",
      "title": "四阶电弧火种",
      "pos": [
-      18,
-      12
+      8,
+      2
      ],
      "deps": [
       "nexus4_control"
@@ -5874,8 +5874,8 @@
      "key": "nexus4_done",
      "title": "让机器自己下单",
      "pos": [
-      20,
-      12
+      6,
+      2
      ],
      "deps": [
       "nexus4_kindling"
@@ -5908,7 +5908,7 @@
      "title": "枢机会：EV 与 IV",
      "pos": [
       0,
-      16
+      0
      ],
      "deps": [
       "ch5_start"
@@ -5935,8 +5935,8 @@
      "key": "nexus5_hull",
      "title": "IV 机器外壳",
      "pos": [
-      2,
-      16
+      3,
+      0
      ],
      "deps": [
       "nexus5_intro"
@@ -5966,8 +5966,8 @@
      "key": "nexus5_alloy",
      "title": "强化合金",
      "pos": [
-      4,
-      16
+      3,
+      2
      ],
      "deps": [
       "nexus5_intro"
@@ -5995,7 +5995,7 @@
      "title": "五阶电弧火种",
      "pos": [
       6,
-      16
+      0
      ],
      "deps": [
       "nexus5_hull",
@@ -6030,7 +6030,7 @@
      "title": "枢机会：IV",
      "pos": [
       0,
-      20
+      0
      ],
      "deps": [
       "nexus5_kindling",
@@ -6057,8 +6057,8 @@
      "key": "nexus6_ultimate",
      "title": "终极控制电路",
      "pos": [
-      2,
-      20
+      3,
+      0
      ],
      "deps": [
       "nexus6_intro"
@@ -6085,8 +6085,8 @@
      "key": "nexus6_hssg",
      "title": "HSS-G",
      "pos": [
-      4,
-      20
+      3,
+      2
      ],
      "deps": [
       "nexus6_intro"
@@ -6114,7 +6114,7 @@
      "title": "六阶电弧火种",
      "pos": [
       6,
-      20
+      0
      ],
      "deps": [
       "nexus6_ultimate",
@@ -6152,7 +6152,7 @@
      "title": "七阶电弧火种",
      "pos": [
       0,
-      24
+      0
      ],
      "deps": [
       "nexus6_kindling",
@@ -6184,6 +6184,1725 @@
        "count": 1
       }
      ]
+    },
+    {
+     "key": "nexus_mortar",
+     "title": "磨第一份锡",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "nexus_intro"
+     ],
+     "optional": true,
+     "text": [
+      "用铁锭和石头做铁研钵。先把铜、锡分别磨好，再按任务书的保守产量备料。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:iron_mortar",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus_copper",
+     "title": "铜粉分堆",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "nexus_mortar"
+     ],
+     "optional": true,
+     "text": [
+      "研钵磨铜锭。三份铜粉单独放一堆，混青铜前不要先烧成锭。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:copper_dust",
+       "count": 3
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus_tin",
+     "title": "锡粉单放",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "nexus_copper"
+     ],
+     "optional": true,
+     "text": [
+      "用研钵磨锡锭。给刚才的三份铜粉配一份锡粉。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:tin_dust",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus_bricks",
+     "title": "焦炉砖块",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "nexus_tin"
+     ],
+     "optional": true,
+     "text": [
+      "用焦炉砖合成砖块。搭外壳时把控制器和要接管的仓位留出来。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:coke_oven_bricks",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus_hatch",
+     "title": "杂酚油有去处",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "nexus_bricks"
+     ],
+     "optional": true,
+     "text": [
+      "用木桶、木箱和焦炉砖块做焦炉仓。把油引到储罐，确认罐里有余量再连续炼焦。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:coke_oven_hatch",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus2_furnace",
+     "title": "土高炉的炉身",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "nexus2_intro"
+     ],
+     "optional": true,
+     "text": [
+      "在工作台用耐火砖块和铁件做土高炉控制器。按 EMI 多方块图留出炉膛，开炉再做钢。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:primitive_blast_furnace",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus2_plates",
+     "title": "两块钢板",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "nexus2_furnace"
+     ],
+     "optional": true,
+     "text": [
+      "锤打钢锭做钢板。外壳和电路各有用量，最后组装火种还要另留两块。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:steel_plate",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus2_casing",
+     "title": "先做机器方块",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "nexus2_plates"
+     ],
+     "optional": true,
+     "text": [
+      "用钢板做 LV 机器方块，再按本章配方装成机器外壳。查看名称，别把方块直接当外壳。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:lv_machine_casing",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus2_magnet",
+     "title": "磁化的铁杆",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "nexus2_casing"
+     ],
+     "optional": true,
+     "text": [
+      "给电动马达备磁化铁杆。普通铁杆和磁化铁杆各放一格，避免接错供料。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:magnetic_iron_rod",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus2_motor",
+     "title": "马达分配",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "nexus2_magnet"
+     ],
+     "optional": true,
+     "text": [
+      "磁化铁杆配线材做 LV 电动马达。活塞和机械臂都会用到，先别把马达全装进机器。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:lv_electric_motor",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus2_piston",
+     "title": "电动活塞",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "nexus2_motor"
+     ],
+     "optional": true,
+     "text": [
+      "用一台 LV 电动马达配钢件做电动活塞，交给机械臂那一格。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:lv_electric_piston",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus2_arm",
+     "title": "给组装机留机械臂",
+     "pos": [
+      12,
+      -3
+     ],
+     "deps": [
+      "nexus2_piston"
+     ],
+     "optional": true,
+     "text": [
+      "LV 机械臂用到电动活塞和马达。把成品留给基础组装机，别先做别的设备。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:lv_robot_arm",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus2_glass",
+     "title": "玻璃管的模具",
+     "pos": [
+      12,
+      -5
+     ],
+     "deps": [
+      "nexus2_arm"
+     ],
+     "optional": true,
+     "text": [
+      "合金炉用玻璃粉和球型模具做玻璃管。换回火种线时取出模具，腾出第二个输入格。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:glass_tube",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus2_board",
+     "title": "树脂印刷基板",
+     "pos": [
+      10,
+      -5
+     ],
+     "deps": [
+      "nexus2_glass"
+     ],
+     "optional": true,
+     "text": [
+      "铜导线配树脂电路基板，做树脂印刷电路基板。基础电子电路用后者。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:resin_printed_circuit_board",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus2_resistor",
+     "title": "纸包电阻",
+     "pos": [
+      8,
+      -5
+     ],
+     "deps": [
+      "nexus2_board"
+     ],
+     "optional": true,
+     "text": [
+      "工作台可用纸、黏性树脂、铜导线和煤粉做电阻。配真空管装基础电子电路。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:resistor",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus2_electron",
+     "title": "工匠的电子管",
+     "pos": [
+      6,
+      -5
+     ],
+     "deps": [
+      "nexus2_resistor"
+     ],
+     "optional": true,
+     "text": [
+      "每批火种另要工匠会的两个电子管。不要把做基础电路用的真空管送进这个输入格。"
+     ],
+     "tasks": [
+      {
+       "have": "create:electron_tube",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus3_coil",
+     "title": "电力高炉线圈",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "nexus3_intro"
+     ],
+     "optional": true,
+     "text": [
+      "组装机里用白铜双导线等材料做线圈方块。搭炉时每一层使用同一种线圈。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:cupronickel_coil_block",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus3_casing",
+     "title": "铝制机器方块",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "nexus3_coil"
+     ],
+     "optional": true,
+     "text": [
+      "用铝板合成 MV 机器方块，再做外壳。先把进阶组装机的份额留出来。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:mv_machine_casing",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus3_board",
+     "title": "酚醛树脂印刷基板",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "nexus3_casing"
+     ],
+     "optional": true,
+     "text": [
+      "用银导线和酚醛树脂电路基板合成印刷基板，这是优质电子电路的底板。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:phenolic_printed_circuit_board",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus3_diode",
+     "title": "成对的二极管",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "nexus3_board"
+     ],
+     "optional": true,
+     "text": [
+      "在组装机查二极管，选用铜细线的做法时还要接熔融玻璃。优质电子电路一块用两个。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:diode",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus3_logic",
+     "title": "压印逻辑电路",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "nexus3_diode"
+     ],
+     "optional": true,
+     "text": [
+      "把逻辑压印模板留在压印器里，取出印刷逻辑电路。中间件和成品分箱。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:printed_logic_processor",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus3_silicon",
+     "title": "压印硅板",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "nexus3_logic"
+     ],
+     "optional": true,
+     "text": [
+      "换硅压印模板做印刷硅板。最后一遍取掉模板，放印刷逻辑电路、红石粉和硅板。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:printed_silicon",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus3_primitive",
+     "title": "简易合金炉",
+     "pos": [
+      12,
+      -3
+     ],
+     "deps": [
+      "nexus3_silicon"
+     ],
+     "optional": true,
+     "text": [
+      "用熔炉等材料做 Ender IO 的简易合金炉。先把后续升级用的合金分出来。"
+     ],
+     "tasks": [
+      {
+       "have": "enderio:primitive_alloy_smelter",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus3_dark",
+     "title": "玄钢先留",
+     "pos": [
+      12,
+      -5
+     ],
+     "deps": [
+      "nexus3_primitive"
+     ],
+     "optional": true,
+     "text": [
+      "从合金炉收玄钢，留给虚空框架。供热和供电两种炉子先看清输入。"
+     ],
+     "tasks": [
+      {
+       "have": "enderio:dark_steel_ingot",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus3_smelter",
+     "title": "电动合金炉",
+     "pos": [
+      10,
+      -5
+     ],
+     "deps": [
+      "nexus3_dark"
+     ],
+     "optional": true,
+     "text": [
+      "把虚空框架装进合金炉配方，接电后再安排导电合金。"
+     ],
+     "tasks": [
+      {
+       "have": "enderio:alloy_smelter",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus3_copper",
+     "title": "铜合金备料",
+     "pos": [
+      8,
+      -5
+     ],
+     "deps": [
+      "nexus3_smelter"
+     ],
+     "optional": true,
+     "text": [
+      "先炼铜合金再接导电合金那一段。每批电弧火种要两份导电合金。"
+     ],
+     "tasks": [
+      {
+       "have": "enderio:copper_alloy_ingot",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus3_shield",
+     "title": "三阶屏蔽电路",
+     "pos": [
+      6,
+      -5
+     ],
+     "deps": [
+      "nexus3_copper"
+     ],
+     "optional": true,
+     "text": [
+      "优质电子电路加铁锭冲压。铁粒另接出口，成品送 MV 组装机，配方每刻 120 EU，共 400 刻。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:press_nexus_t3",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus4_plate",
+     "title": "不锈钢板分流",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "nexus4_intro"
+     ],
+     "optional": true,
+     "text": [
+      "可用锤子把不锈钢锭打成板。每批火种留两块，机器方块的料另备。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:stainless_steel_plate",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus4_case",
+     "title": "HV 机器方块",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "nexus4_plate"
+     ],
+     "optional": true,
+     "text": [
+      "用不锈钢板做 HV 机器方块。装成外壳后，先给普通组装机分一份。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:hv_machine_casing",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus4_circuits",
+     "title": "电路组装机",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "nexus4_case"
+     ],
+     "optional": true,
+     "text": [
+      "MV 电路组装机用到 MV 机械臂和发射器。它负责装电路，火种仍进 HV 普通组装机。加工前查每条配方的电压。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:mv_circuit_assembler",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus4_ic",
+     "title": "先做优质集成电路",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "nexus4_circuits"
+     ],
+     "optional": true,
+     "text": [
+      "在电路组装机里用基础集成电路等材料做优质集成电路。每块进阶集成电路需要两块。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:good_integrated_circuit",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus4_enrichment",
+     "title": "富集仓的入口",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "nexus4_ic"
+     ],
+     "optional": true,
+     "text": [
+      "给富集仓留一个钢质机壳。先接电，再设一条线把富集后的材料交给冶金灌注机。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:enrichment_chamber",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus4_redstone",
+     "title": "富集红石",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "nexus4_enrichment"
+     ],
+     "optional": true,
+     "text": [
+      "富集仓处理红石粉，产物送灌注物那一侧。主输入分别接铁锭或锇锭。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:enriched_redstone",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus4_basic",
+     "title": "锇锭的那条线",
+     "pos": [
+      12,
+      -3
+     ],
+     "deps": [
+      "nexus4_redstone"
+     ],
+     "optional": true,
+     "text": [
+      "用红石灌注锇锭得到基础控制电路。取一片，配两份灌注合金做高级控制电路。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:basic_control_circuit",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus4_shield",
+     "title": "四阶屏蔽电路",
+     "pos": [
+      12,
+      -5
+     ],
+     "deps": [
+      "nexus4_basic"
+     ],
+     "optional": true,
+     "text": [
+      "进阶集成电路加铁锭在工作盆冲压，单收铁粒。火种用 HV 组装机，每刻 480 EU，共 400 刻。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:press_nexus_t4",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus5_ev",
+     "title": "EV 这一层",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "nexus5_intro"
+     ],
+     "optional": true,
+     "text": [
+      "先备 EV 机器外壳。任务书里的 IV 外壳另有用途，本阶火种的装配工位是 EV。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:ev_machine_hull",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus5_assembler",
+     "title": "EV 组装机",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "nexus5_ev"
+     ],
+     "optional": true,
+     "text": [
+      "用 EV 外壳和同级机械臂等部件做组装机。接电前确认输出侧留有空间。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:ev_assembler",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus5_plastic",
+     "title": "塑料印刷基板",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "nexus5_assembler"
+     ],
+     "optional": true,
+     "text": [
+      "在化学反应釜里用塑料电路基板和铜箔做印刷基板。先按 EMI 接好刻蚀液。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:plastic_printed_circuit_board",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus5_cpu",
+     "title": "微型处理器",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "nexus5_plastic"
+     ],
+     "optional": true,
+     "text": [
+      "把 CPU 芯片和塑料印刷基板送进电路组装机。贴片元件和焊料按同一条配方备齐。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:micro_processor",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus5_assembly",
+     "title": "处理器集群",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "nexus5_cpu"
+     ],
+     "optional": true,
+     "text": [
+      "用微型处理器继续组装处理器集群。核对输入需要的电感和电容，暂时别接冲压机。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:micro_processor_assembly",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus5_computer",
+     "title": "超级计算机",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "nexus5_assembly"
+     ],
+     "optional": true,
+     "text": [
+      "电路组装机再用处理器集群和印刷基板做超级计算机。这个成品才拿去冲压。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:micro_processor_computer",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus5_elite",
+     "title": "两侧放强化合金",
+     "pos": [
+      12,
+      -3
+     ],
+     "deps": [
+      "nexus5_computer"
+     ],
+     "optional": true,
+     "text": [
+      "一块高级控制电路左右各放强化合金，做精英控制电路，直接送火种组装机。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:elite_control_circuit",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus5_titanium",
+     "title": "钛板按两块分",
+     "pos": [
+      12,
+      -5
+     ],
+     "deps": [
+      "nexus5_elite"
+     ],
+     "optional": true,
+     "text": [
+      "钛锭可锤成钛板。每批送两块到组装机，另备工匠的电路板和爆裂紫颂果。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:titanium_plate",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus5_shield",
+     "title": "五阶屏蔽电路",
+     "pos": [
+      10,
+      -5
+     ],
+     "deps": [
+      "nexus5_titanium"
+     ],
+     "optional": true,
+     "text": [
+      "超级计算机配铁锭冲压，取走铁粒。送 EV 组装机，每刻 1920 EU，共 400 刻。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:press_nexus_t5",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus6_assembler",
+     "title": "IV 组装机",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "nexus6_intro"
+     ],
+     "optional": true,
+     "text": [
+      "用 IV 外壳和同级机械臂等零件做普通组装机。给下一阶也留着这台机器。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:iv_assembler",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus6_coil",
+     "title": "高温线圈",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "nexus6_assembler"
+     ],
+     "optional": true,
+     "text": [
+      "在组装机用钌钨钼合金双导线等做线圈方块。准备整套再停炉更换。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:rtm_alloy_coil_block",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus6_hot",
+     "title": "热锭先隔离",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "nexus6_coil"
+     ],
+     "optional": true,
+     "text": [
+      "电力高炉烧 HSS-G 粉得到热锭。给热锭单设输出，接到真空冷冻机。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:hot_hssg_ingot",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus6_freezer",
+     "title": "真空冷冻机",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "nexus6_hot"
+     ],
+     "optional": true,
+     "text": [
+      "控制器用防霜机械方块和 HV 电动泵等材料合成。照 EMI 核对整个多方块，再通电进料。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:vacuum_freezer",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus6_cold",
+     "title": "冷却后才能压板",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "nexus6_freezer"
+     ],
+     "optional": true,
+     "text": [
+      "真空冷冻机把热 HSS-G 锭冷却成普通锭。热锭和冷锭别共用一条无过滤回路。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:hssg_ingot",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus6_atomic",
+     "title": "原子合金",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "nexus6_cold"
+     ],
+     "optional": true,
+     "text": [
+      "用精炼黑曜石灌注强化合金，得到原子合金。制作终极控制电路前先留足两侧的量。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:alloy_atomic",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus6_epoxy",
+     "title": "环氧印刷基板",
+     "pos": [
+      12,
+      -3
+     ],
+     "deps": [
+      "nexus6_atomic"
+     ],
+     "optional": true,
+     "text": [
+      "在化学反应釜里处理环氧电路基板，配琥珀金箔做印刷基板。跟上一阶塑料板分箱。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:epoxy_printed_circuit_board",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus6_cpu",
+     "title": "纳米处理器",
+     "pos": [
+      12,
+      -5
+     ],
+     "deps": [
+      "nexus6_epoxy"
+     ],
+     "optional": true,
+     "text": [
+      "电路组装机用纳米 CPU 芯片配环氧印刷基板做纳米处理器。先核对供电上限。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:nano_processor",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus6_assembly",
+     "title": "纳米处理器集群",
+     "pos": [
+      10,
+      -5
+     ],
+     "deps": [
+      "nexus6_cpu"
+     ],
+     "optional": true,
+     "text": [
+      "纳米处理器先送到集群工位。按选定配方补齐贴片器件和焊料。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:nano_processor_assembly",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus6_computer",
+     "title": "纳米超级计算机",
+     "pos": [
+      8,
+      -5
+     ],
+     "deps": [
+      "nexus6_assembly"
+     ],
+     "optional": true,
+     "text": [
+      "用集群继续做纳米处理器超级计算机。留一台给每批六阶火种。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:nano_processor_computer",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus6_shield",
+     "title": "六阶屏蔽电路",
+     "pos": [
+      6,
+      -5
+     ],
+     "deps": [
+      "nexus6_computer"
+     ],
+     "optional": true,
+     "text": [
+      "用纳米处理器超级计算机和铁锭冲压。分流铁粒，送 IV 组装机，每刻 7680 EU，共 400 刻。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:press_nexus_t6",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus7_stock",
+     "title": "先存两个电弧火种",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "nexus6_kindling",
+      "final_start"
+     ],
+     "optional": true,
+     "text": [
+      "给冲压机单留两个六阶电弧火种。工匠和秘法要用的另存，避免混进冲压。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t6",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus7_shield",
+     "title": "七阶屏蔽电路",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "nexus7_stock"
+     ],
+     "optional": true,
+     "text": [
+      "两个六阶电弧火种配铁锭冲压。只把屏蔽电路送去组装，铁粒攒九枚回锭。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:press_nexus_t7",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus7_star",
+     "title": "量子之星",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "nexus7_shield"
+     ],
+     "optional": true,
+     "text": [
+      "在化学浸洗器里用氡处理下界之星。先备好输送氡的管道。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:quantum_star",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus7_field",
+     "title": "IV 力场发生器",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "nexus7_star"
+     ],
+     "optional": true,
+     "text": [
+      "在工作台做 IV 力场发生器，量子之星放在配方指定的位置。每批终章火种要一台。"
+     ],
+     "tasks": [
+      {
+       "have": "gtceu:iv_field_generator",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus7_plate",
+     "title": "耐热金属板",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "nexus7_field"
+     ],
+     "optional": true,
+     "text": [
+      "Ad Astra 压缩机把耐热金属锭压成板。营造会的出口件只收板材。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:calorite_plate",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus7_boiler",
+     "title": "工匠的锅炉火种",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "nexus7_plate"
+     ],
+     "optional": true,
+     "text": [
+      "每批留一个六阶锅炉火种，直接接到组装机。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_artisan_t6",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "nexus7_hunt",
+     "title": "远征的狩猎火种",
+     "pos": [
+      12,
+      -3
+     ],
+     "deps": [
+      "nexus7_boiler"
+     ],
+     "optional": true,
+     "text": [
+      "另留一个六阶狩猎火种。沿用 IV 组装机，每刻 7680 EU，这次要连续 600 刻。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_expedition_t6",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_nexus",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "tier_pages": [
+    {
+     "title": "枢机会 · 二阶",
+     "subtitle": [
+      "LV 电源与组装机"
+     ],
+     "icon": "everlit:kindling_nexus_t2"
+    },
+    {
+     "title": "枢机会 · 三阶",
+     "subtitle": [
+      "MV、逻辑处理器与导电合金"
+     ],
+     "icon": "everlit:kindling_nexus_t3"
+    },
+    {
+     "title": "枢机会 · 四阶",
+     "subtitle": [
+      "HV 电路与灌注"
+     ],
+     "icon": "everlit:kindling_nexus_t4"
+    },
+    {
+     "title": "枢机会 · 五阶",
+     "subtitle": [
+      "EV 组装与微型处理器"
+     ],
+     "icon": "everlit:kindling_nexus_t5"
+    },
+    {
+     "title": "枢机会 · 六阶",
+     "subtitle": [
+      "IV 组装、纳米处理器与 HSS-G"
+     ],
+     "icon": "everlit:kindling_nexus_t6"
+    },
+    {
+     "title": "枢机会 · 七阶",
+     "subtitle": [
+      "力场发生器与终章装配"
+     ],
+     "icon": "everlit:kindling_nexus_t7"
     }
    ]
   },
@@ -48955,7 +50674,8 @@
     "gtceu:tools/crafting_mortars"
    ],
    "quests": [
-    "nexus_dust"
+    "nexus_dust",
+    "nexus_copper"
    ]
   },
   {
@@ -48966,7 +50686,8 @@
     "gtceu:tools/crafting_mortars"
    ],
    "quests": [
-    "nexus_dust"
+    "nexus_dust",
+    "nexus_tin"
    ]
   },
   {
@@ -49188,7 +50909,8 @@
     "create:polished_rose_quartz"
    ],
    "quests": [
-    "artisan2_tube"
+    "artisan2_tube",
+    "nexus2_electron"
    ]
   },
   {
@@ -49280,7 +51002,8 @@
     "forge:plates/steel"
    ],
    "quests": [
-    "nexus2_hull"
+    "nexus2_hull",
+    "nexus2_casing"
    ]
   },
   {
@@ -49428,7 +51151,8 @@
     "forge:dusts/redstone"
    ],
    "quests": [
-    "nexus2_turbine"
+    "nexus2_turbine",
+    "nexus2_magnet"
    ]
   },
   {
@@ -49565,7 +51289,8 @@
     "forge:plates/aluminium"
    ],
    "quests": [
-    "nexus3_hull"
+    "nexus3_hull",
+    "nexus3_casing"
    ]
   },
   {
@@ -49610,7 +51335,8 @@
     "forge:ingots/gold"
    ],
    "quests": [
-    "nexus3_processor"
+    "nexus3_processor",
+    "nexus3_logic"
    ]
   },
   {
@@ -49621,7 +51347,8 @@
     "forge:silicon"
    ],
    "quests": [
-    "nexus3_processor"
+    "nexus3_processor",
+    "nexus3_silicon"
    ]
   },
   {
@@ -49655,7 +51382,8 @@
     "forge:dusts/grains_of_infinity"
    ],
    "quests": [
-    "nexus3_alloy"
+    "nexus3_alloy",
+    "nexus3_primitive"
    ]
   },
   {
@@ -49666,7 +51394,8 @@
     "forge:obsidian"
    ],
    "quests": [
-    "nexus3_alloy"
+    "nexus3_alloy",
+    "nexus3_dark"
    ]
   },
   {
@@ -49689,7 +51418,8 @@
     "enderio:void_chassis"
    ],
    "quests": [
-    "nexus3_alloy"
+    "nexus3_alloy",
+    "nexus3_smelter"
    ]
   },
   {
@@ -49711,7 +51441,8 @@
     "forge:silicon"
    ],
    "quests": [
-    "nexus3_alloy"
+    "nexus3_alloy",
+    "nexus3_copper"
    ]
   },
   {
@@ -49938,7 +51669,8 @@
    ],
    "quests": [
     "nexus4_hull",
-    "ch4_anchors"
+    "ch4_anchors",
+    "nexus5_ev"
    ]
   },
   {
@@ -49949,7 +51681,8 @@
     "forge:plates/stainless_steel"
    ],
    "quests": [
-    "nexus4_hull"
+    "nexus4_hull",
+    "nexus4_case"
    ]
   },
   {
@@ -50005,7 +51738,8 @@
     "forge:dusts/redstone"
    ],
    "quests": [
-    "nexus4_infuser"
+    "nexus4_infuser",
+    "nexus4_redstone"
    ]
   },
   {
@@ -50016,7 +51750,8 @@
     "mekanism:steel_casing"
    ],
    "quests": [
-    "nexus4_infuser"
+    "nexus4_infuser",
+    "nexus4_enrichment"
    ]
   },
   {
@@ -50038,7 +51773,8 @@
     "forge:ingots/osmium"
    ],
    "quests": [
-    "nexus4_control"
+    "nexus4_control",
+    "nexus4_basic"
    ]
   },
   {
@@ -50273,7 +52009,8 @@
     "mekanism:alloys/reinforced"
    ],
    "quests": [
-    "nexus5_alloy"
+    "nexus5_alloy",
+    "nexus5_elite"
    ],
    "ch5": true
   },
@@ -52341,7 +54078,8 @@
     "gtceu:good_electronic_circuit"
    ],
    "quests": [
-    "nexus3_kindling"
+    "nexus3_kindling",
+    "nexus3_shield"
    ]
   },
   {
@@ -52352,7 +54090,8 @@
     "gtceu:advanced_integrated_circuit"
    ],
    "quests": [
-    "nexus4_kindling"
+    "nexus4_kindling",
+    "nexus4_shield"
    ]
   },
   {
@@ -52363,7 +54102,8 @@
     "gtceu:micro_processor_computer"
    ],
    "quests": [
-    "nexus5_kindling"
+    "nexus5_kindling",
+    "nexus5_shield"
    ]
   },
   {
@@ -52374,7 +54114,8 @@
     "gtceu:nano_processor_computer"
    ],
    "quests": [
-    "nexus6_kindling"
+    "nexus6_kindling",
+    "nexus6_shield"
    ]
   },
   {
@@ -52385,7 +54126,8 @@
     "everlit:kindling_nexus_t6"
    ],
    "quests": [
-    "nexus7_kindling"
+    "nexus7_kindling",
+    "nexus7_shield"
    ]
   },
   {
@@ -53058,6 +54800,512 @@
    ],
    "input_any": [
     "gtceu:iron_plate"
+   ]
+  },
+  {
+   "claim": "用铁锭和石头做铁研钵。先把铜、锡分别磨好，再按任务书的保守产量备料。",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:iron_mortar",
+   "quests": [
+    "nexus_mortar"
+   ],
+   "input_any": [
+    "forge:ingots/iron"
+   ]
+  },
+  {
+   "claim": "用焦炉砖合成砖块。搭外壳时把控制器和要接管的仓位留出来。",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:coke_oven_bricks",
+   "quests": [
+    "nexus_bricks"
+   ],
+   "input_any": [
+    "gtceu:coke_oven_brick"
+   ]
+  },
+  {
+   "claim": "用木桶、木箱和焦炉砖块做焦炉仓。把油引到储罐，确认罐里有余量再连续炼焦。",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:coke_oven_hatch",
+   "quests": [
+    "nexus_hatch"
+   ],
+   "input_any": [
+    "gtceu:wood_drum"
+   ]
+  },
+  {
+   "claim": "在工作台用耐火砖块和铁件做土高炉控制器。按 EMI 多方块图留出炉膛，开炉再做钢。",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:primitive_blast_furnace",
+   "quests": [
+    "nexus2_furnace"
+   ],
+   "input_any": [
+    "gtceu:firebricks"
+   ]
+  },
+  {
+   "claim": "锤打钢锭做钢板。外壳和电路各有用量，最后组装火种还要另留两块。",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:steel_plate",
+   "quests": [
+    "nexus2_plates"
+   ],
+   "input_any": [
+    "forge:ingots/steel"
+   ]
+  },
+  {
+   "claim": "磁化铁杆配线材做 LV 电动马达。活塞和机械臂都会用到，先别把马达全装进机器。",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:lv_electric_motor",
+   "quests": [
+    "nexus2_motor"
+   ],
+   "input_any": [
+    "forge:rods/magnetic_iron"
+   ]
+  },
+  {
+   "claim": "用一台 LV 电动马达配钢件做电动活塞，交给机械臂那一格。",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:lv_electric_piston",
+   "quests": [
+    "nexus2_piston"
+   ],
+   "input_any": [
+    "gtceu:lv_electric_motor"
+   ]
+  },
+  {
+   "claim": "LV 机械臂用到电动活塞和马达。把成品留给基础组装机，别先做别的设备。",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:lv_robot_arm",
+   "quests": [
+    "nexus2_arm"
+   ],
+   "input_any": [
+    "gtceu:lv_electric_piston"
+   ]
+  },
+  {
+   "claim": "合金炉用玻璃粉和球型模具做玻璃管。换回火种线时取出模具，腾出第二个输入格。",
+   "type": "gtceu:alloy_smelter",
+   "output": "gtceu:glass_tube",
+   "quests": [
+    "nexus2_glass"
+   ],
+   "input_any": [
+    "gtceu:ball_casting_mold"
+   ]
+  },
+  {
+   "claim": "铜导线配树脂电路基板，做树脂印刷电路基板。基础电子电路用后者。",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:resin_printed_circuit_board",
+   "quests": [
+    "nexus2_board"
+   ],
+   "input_any": [
+    "gtceu:resin_circuit_board"
+   ]
+  },
+  {
+   "claim": "工作台可用纸、黏性树脂、铜导线和煤粉做电阻。配真空管装基础电子电路。",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:resistor",
+   "quests": [
+    "nexus2_resistor"
+   ],
+   "input_any": [
+    "gtceu:sticky_resin"
+   ]
+  },
+  {
+   "claim": "组装机里用白铜双导线等材料做线圈方块。搭炉时每一层使用同一种线圈。",
+   "type": "gtceu:assembler",
+   "output": "gtceu:cupronickel_coil_block",
+   "quests": [
+    "nexus3_coil"
+   ],
+   "input_any": [
+    "gtceu:cupronickel_double_wire"
+   ]
+  },
+  {
+   "claim": "用银导线和酚醛树脂电路基板合成印刷基板，这是优质电子电路的底板。",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:phenolic_printed_circuit_board",
+   "quests": [
+    "nexus3_board"
+   ],
+   "input_any": [
+    "gtceu:phenolic_circuit_board"
+   ]
+  },
+  {
+   "claim": "在组装机查二极管，选用铜细线的做法时还要接熔融玻璃。优质电子电路一块用两个。",
+   "type": "gtceu:assembler",
+   "output": "gtceu:diode",
+   "quests": [
+    "nexus3_diode"
+   ],
+   "input_any": [
+    "forge:fine_wires/copper"
+   ]
+  },
+  {
+   "claim": "可用锤子把不锈钢锭打成板。每批火种留两块，机器方块的料另备。",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:stainless_steel_plate",
+   "quests": [
+    "nexus4_plate"
+   ],
+   "input_any": [
+    "forge:ingots/stainless_steel"
+   ]
+  },
+  {
+   "claim": "MV 电路组装机用到 MV 机械臂和发射器。它负责装电路，火种仍进 HV 普通组装机。加工前查每条配方的电压。",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:mv_circuit_assembler",
+   "quests": [
+    "nexus4_circuits"
+   ],
+   "input_any": [
+    "gtceu:mv_emitter"
+   ]
+  },
+  {
+   "claim": "在电路组装机里用基础集成电路等材料做优质集成电路。每块进阶集成电路需要两块。",
+   "type": "gtceu:circuit_assembler",
+   "output": "gtceu:good_integrated_circuit",
+   "quests": [
+    "nexus4_ic"
+   ],
+   "input_any": [
+    "gtceu:basic_integrated_circuit"
+   ]
+  },
+  {
+   "claim": "用 EV 外壳和同级机械臂等部件做组装机。接电前确认输出侧留有空间。",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:ev_assembler",
+   "quests": [
+    "nexus5_assembler"
+   ],
+   "input_any": [
+    "gtceu:ev_machine_hull"
+   ]
+  },
+  {
+   "claim": "在化学反应釜里用塑料电路基板和铜箔做印刷基板。先按 EMI 接好刻蚀液。",
+   "type": "gtceu:chemical_reactor",
+   "output": "gtceu:plastic_printed_circuit_board",
+   "quests": [
+    "nexus5_plastic"
+   ],
+   "input_any": [
+    "gtceu:plastic_circuit_board"
+   ]
+  },
+  {
+   "claim": "把 CPU 芯片和塑料印刷基板送进电路组装机。贴片元件和焊料按同一条配方备齐。",
+   "type": "gtceu:circuit_assembler",
+   "output": "gtceu:micro_processor",
+   "quests": [
+    "nexus5_cpu"
+   ],
+   "input_any": [
+    "gtceu:cpu_chip"
+   ]
+  },
+  {
+   "claim": "用微型处理器继续组装处理器集群。核对输入需要的电感和电容，暂时别接冲压机。",
+   "type": "gtceu:circuit_assembler",
+   "output": "gtceu:micro_processor_assembly",
+   "quests": [
+    "nexus5_assembly"
+   ],
+   "input_any": [
+    "gtceu:micro_processor"
+   ]
+  },
+  {
+   "claim": "电路组装机再用处理器集群和印刷基板做超级计算机。这个成品才拿去冲压。",
+   "type": "gtceu:circuit_assembler",
+   "output": "gtceu:micro_processor_computer",
+   "quests": [
+    "nexus5_computer"
+   ],
+   "input_any": [
+    "gtceu:micro_processor_assembly"
+   ]
+  },
+  {
+   "claim": "钛锭可锤成钛板。每批送两块到组装机，另备工匠的电路板和爆裂紫颂果。",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:titanium_plate",
+   "quests": [
+    "nexus5_titanium"
+   ],
+   "input_any": [
+    "forge:ingots/titanium"
+   ]
+  },
+  {
+   "claim": "用 IV 外壳和同级机械臂等零件做普通组装机。给下一阶也留着这台机器。",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:iv_assembler",
+   "quests": [
+    "nexus6_assembler"
+   ],
+   "input_any": [
+    "gtceu:iv_machine_hull"
+   ]
+  },
+  {
+   "claim": "在组装机用钌钨钼合金双导线等做线圈方块。准备整套再停炉更换。",
+   "type": "gtceu:assembler",
+   "output": "gtceu:rtm_alloy_coil_block",
+   "quests": [
+    "nexus6_coil"
+   ],
+   "input_any": [
+    "gtceu:rtm_alloy_double_wire"
+   ]
+  },
+  {
+   "claim": "电力高炉烧 HSS-G 粉得到热锭。给热锭单设输出，接到真空冷冻机。",
+   "type": "gtceu:electric_blast_furnace",
+   "output": "gtceu:hot_hssg_ingot",
+   "quests": [
+    "nexus6_hot"
+   ],
+   "input_any": [
+    "forge:dusts/hssg"
+   ]
+  },
+  {
+   "claim": "控制器用防霜机械方块和 HV 电动泵等材料合成。照 EMI 核对整个多方块，再通电进料。",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:vacuum_freezer",
+   "quests": [
+    "nexus6_freezer"
+   ],
+   "input_any": [
+    "gtceu:hv_electric_pump"
+   ]
+  },
+  {
+   "claim": "真空冷冻机把热 HSS-G 锭冷却成普通锭。热锭和冷锭别共用一条无过滤回路。",
+   "type": "gtceu:vacuum_freezer",
+   "output": "gtceu:hssg_ingot",
+   "quests": [
+    "nexus6_cold"
+   ],
+   "input_any": [
+    "forge:hot_ingots/hssg"
+   ]
+  },
+  {
+   "claim": "用精炼黑曜石灌注强化合金，得到原子合金。制作终极控制电路前先留足两侧的量。",
+   "type": "mekanism:metallurgic_infusing",
+   "output": "mekanism:alloy_atomic",
+   "quests": [
+    "nexus6_atomic"
+   ],
+   "input_any": [
+    "mekanism:alloys/reinforced"
+   ]
+  },
+  {
+   "claim": "在化学反应釜里处理环氧电路基板，配琥珀金箔做印刷基板。跟上一阶塑料板分箱。",
+   "type": "gtceu:chemical_reactor",
+   "output": "gtceu:epoxy_printed_circuit_board",
+   "quests": [
+    "nexus6_epoxy"
+   ],
+   "input_any": [
+    "gtceu:epoxy_circuit_board"
+   ]
+  },
+  {
+   "claim": "电路组装机用纳米 CPU 芯片配环氧印刷基板做纳米处理器。先核对供电上限。",
+   "type": "gtceu:circuit_assembler",
+   "output": "gtceu:nano_processor",
+   "quests": [
+    "nexus6_cpu"
+   ],
+   "input_any": [
+    "gtceu:nano_cpu_chip"
+   ]
+  },
+  {
+   "claim": "纳米处理器先送到集群工位。按选定配方补齐贴片器件和焊料。",
+   "type": "gtceu:circuit_assembler",
+   "output": "gtceu:nano_processor_assembly",
+   "quests": [
+    "nexus6_assembly"
+   ],
+   "input_any": [
+    "gtceu:nano_processor"
+   ]
+  },
+  {
+   "claim": "用集群继续做纳米处理器超级计算机。留一台给每批六阶火种。",
+   "type": "gtceu:circuit_assembler",
+   "output": "gtceu:nano_processor_computer",
+   "quests": [
+    "nexus6_computer"
+   ],
+   "input_any": [
+    "gtceu:nano_processor_assembly"
+   ]
+  },
+  {
+   "claim": "在化学浸洗器里用氡处理下界之星。先备好输送氡的管道。",
+   "type": "gtceu:chemical_bath",
+   "output": "gtceu:quantum_star",
+   "quests": [
+    "nexus7_star"
+   ],
+   "input_any": [
+    "forge:gems/nether_star"
+   ]
+  },
+  {
+   "claim": "在工作台做 IV 力场发生器，量子之星放在配方指定的位置。每批终章火种要一台。",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:iv_field_generator",
+   "quests": [
+    "nexus7_field"
+   ],
+   "input_any": [
+    "gtceu:quantum_star"
+   ]
+  },
+  {
+   "claim": "Ad Astra 压缩机把耐热金属锭压成板。营造会的出口件只收板材。",
+   "type": "ad_astra:compressing",
+   "output": "ad_astra:calorite_plate",
+   "quests": [
+    "nexus7_plate"
+   ],
+   "input_any": [
+    "ad_astra:calorite_ingots"
+   ]
+  },
+  {
+   "claim": "电弧火种终合成",
+   "type": "gtceu:alloy_smelter",
+   "output": "everlit:kindling_nexus_t1",
+   "quests": [
+    "nexus_kindling"
+   ],
+   "input_any": [
+    "gtceu:coke_gem"
+   ]
+  },
+  {
+   "claim": "二阶电弧火种终合成",
+   "type": "gtceu:assembler",
+   "output": "everlit:kindling_nexus_t2",
+   "quests": [
+    "nexus2_kindling"
+   ],
+   "input_any": [
+    "gtceu:basic_electronic_circuit"
+   ]
+  },
+  {
+   "claim": "三阶电弧火种终合成",
+   "type": "gtceu:assembler",
+   "output": "everlit:kindling_nexus_t3",
+   "quests": [
+    "nexus3_kindling"
+   ],
+   "input_any": [
+    "everlit:press_nexus_t3"
+   ]
+  },
+  {
+   "claim": "四阶电弧火种终合成",
+   "type": "gtceu:assembler",
+   "output": "everlit:kindling_nexus_t4",
+   "quests": [
+    "nexus4_kindling"
+   ],
+   "input_any": [
+    "everlit:press_nexus_t4"
+   ]
+  },
+  {
+   "claim": "五阶电弧火种终合成",
+   "type": "gtceu:assembler",
+   "output": "everlit:kindling_nexus_t5",
+   "quests": [
+    "nexus5_kindling"
+   ],
+   "input_any": [
+    "everlit:press_nexus_t5"
+   ]
+  },
+  {
+   "claim": "六阶电弧火种终合成",
+   "type": "gtceu:assembler",
+   "output": "everlit:kindling_nexus_t6",
+   "quests": [
+    "nexus6_kindling"
+   ],
+   "input_any": [
+    "everlit:press_nexus_t6"
+   ]
+  },
+  {
+   "claim": "七阶电弧火种终合成",
+   "type": "gtceu:assembler",
+   "output": "everlit:kindling_nexus_t7",
+   "quests": [
+    "nexus7_kindling"
+   ],
+   "input_any": [
+    "everlit:press_nexus_t7"
+   ]
+  },
+  {
+   "claim": "合金炉加工火种胚",
+   "type": "gtceu:alloy_smelter",
+   "output": "everlit:kindling_blank_nexus_t1",
+   "quests": [
+    "nexus_blank"
+   ],
+   "input_any": [
+    "gtceu:red_alloy_ingot"
+   ]
+  },
+  {
+   "claim": "原子合金配精英控制电路",
+   "type": "minecraft:crafting_shaped",
+   "output": "mekanism:ultimate_control_circuit",
+   "quests": [
+    "nexus6_ultimate"
+   ],
+   "input_any": [
+    "mekanism:alloys/atomic"
+   ]
+  },
+  {
+   "claim": "HSS-G 锭锤成板",
+   "type": "minecraft:crafting_shaped",
+   "output": "gtceu:hssg_plate",
+   "quests": [
+    "nexus6_hssg"
+   ],
+   "input_any": [
+    "forge:ingots/hssg"
    ]
   }
  ],

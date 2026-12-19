@@ -123,7 +123,7 @@ class Expansion(unittest.TestCase):
     def test_phase1_book_and_finish(self):
         # 同时核对两页清单和实际生成的任务，包含新加在页尾的可选任务。
         scope = [key for key in self.quests if reach.quest_chapter(key) == 1]
-        self.assertEqual(353, len(scope))
+        self.assertEqual(358, len(scope))
         # 仅源码仓库带设计文档。导出环境始终执行下方任务条件检查。
         docs = ci_inputs.ROOT / "docs"
         if (docs / "ch1.md").exists() or (docs / "PHASE1.md").exists():
@@ -177,19 +177,19 @@ class Expansion(unittest.TestCase):
         self.assertEqual(meta["side"], "both")
         self.assertEqual(meta["update"]["curseforge"]["file-id"], 10218557)
 
-    def test_artisan_tier_pages(self):
-        source = self.pages["artisan"]["quests"]
+    def assert_guild_pages(self, guild, old, sizes):
+        source = self.pages[guild]["quests"]
         pages = [p for p in everlit_quests.chapter_pages(self.book)
-                 if p["key"] == "artisan" or p["key"].startswith("artisan_t")]
-        self.assertEqual([len(p["quests"]) for p in pages], [16, 16, 17, 13, 13, 10, 8])
-        self.assertEqual(len(source), 93)
+                 if p["key"] == guild or p["key"].startswith(guild + "_t")]
+        self.assertEqual([len(p["quests"]) for p in pages], sizes)
+        self.assertEqual(len(source), sum(sizes))
         files = everlit_quests.build(self.book)
         found = []
         for tier, page in enumerate(pages, 1):
             suffix = "" if tier == 1 else f"_t{tier}"
-            self.assertEqual(page["file"], "guild_artisan" + suffix)
+            self.assertEqual(page["file"], "guild_" + guild + suffix)
             text = files[f"{everlit_quests.QUEST_DIR}/chapters/{page['file']}.snbt"]
-            self.assertIn(everlit_quests.object_id("chapter", "artisan" + suffix), text)
+            self.assertIn(everlit_quests.object_id("chapter", guild + suffix), text)
             for q in page["quests"]:
                 self.assertEqual(reach.quest_chapter(q["key"]), tier)
                 found.append(q["key"])
@@ -197,16 +197,27 @@ class Expansion(unittest.TestCase):
                 for obj in [task] + task["tasks"] + task.get("rewards", []):
                     self.assertIn(obj["id"], text)
         self.assertCountEqual(found, [q["key"] for q in source])
-        for q in source[48:]:
+        for q in source[old:]:
             self.assertTrue(q["optional"])
             self.assertTrue(all("have" in t for t in q["tasks"]))
-            self.assertEqual(q["rewards"], [{"item": COIN + "artisan", "count": 1}])
+            self.assertEqual(q["rewards"], [{"item": COIN + guild, "count": 1}])
         outputs = {f["output"] for f in self.book["facts"]
-                   if any(k.startswith("artisan") for k in f["quests"])}
-        self.assertTrue({f"everlit:kindling_artisan_t{n}" for n in range(1, 8)} <= outputs)
+                   if any(k.startswith(guild) for k in f["quests"])}
+        self.assertTrue({f"everlit:kindling_{guild}_t{n}" for n in range(1, 8)} <= outputs)
+        return outputs
+
+    def test_artisan_tier_pages(self):
+        outputs = self.assert_guild_pages("artisan", 48, [16, 16, 17, 13, 13, 10, 8])
         self.assertTrue({"pneumaticcraft:empty_pcb", "pneumaticcraft:transistor",
                          "pneumaticcraft:capacitor", "ad_astra:ostrum_plate",
                          "everlit:press_artisan_t7", "create:mechanical_mixer"} <= outputs)
+
+    def test_nexus_tier_pages(self):
+        outputs = self.assert_guild_pages("nexus", 53, [18, 20, 22, 19, 13, 15, 8])
+        self.assertTrue({"gtceu:mv_circuit_assembler", "gtceu:iv_assembler",
+                         "gtceu:iv_field_generator", "gtceu:hot_hssg_ingot",
+                         "gtceu:micro_processor_computer", "gtceu:nano_processor_computer"} <= outputs)
+        self.assertTrue({f"everlit:press_nexus_t{n}" for n in range(3, 8)} <= outputs)
 
     def test_saved_progress_baseline(self):
         before = json.loads(Path(__file__).with_name("quest_compat.json").read_text(encoding="utf-8"))
