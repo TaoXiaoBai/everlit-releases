@@ -41,6 +41,16 @@ ServerEvents.recipes(function (event) {
   event.shapeless(Item.of("everlit:kindling_blank_builder_t1", 4), ["everlit:builder_panel_t1", "everlit:builder_panel_t1", "everlit:builder_panel_t1", "everlit:builder_panel_t1", "everlit:permit_t1"]).keepIngredient("everlit:permit_t1").id("everlit:kindling_blank_builder_t1")
   // kindling_builder_t1：D-62，营造会第 7 步。熔炉烧，一个火种胚出一个火种
   event.custom({"type": "minecraft:smelting", "ingredient": {"item": "everlit:kindling_blank_builder_t1"}, "result": "everlit:kindling_builder_t1", "experience": 0.35, "cookingtime": 200}).id("everlit:kindling_builder_t1")
+  // supply_electron_lv：docs/ch2.md §3，电子管自动装配，保留手工配方
+  event.recipes.gtceu.assembler("everlit:supply_electron_lv").itemInputs("create:polished_rose_quartz", "gtceu:iron_plate").itemOutputs("create:electron_tube").duration(80).EUt(30)
+  // supply_electron_altar：docs/ch2.md §3，电子管用铁锭代替压好的铁板
+  event.custom({"type": "botania:runic_altar", "ingredients": [{"item": "create:polished_rose_quartz"}, {"item": "minecraft:iron_ingot"}], "mana": 2000, "output": {"item": "create:electron_tube", "count": 1}}).id("everlit:supply_electron_altar")
+  // supply_vacuum_altar：docs/ch2.md §3，保留真空管的六件原料，缺管材时仍走 D-63
+  event.custom({"type": "botania:runic_altar", "ingredients": [{"item": "gtceu:steel_bolt"}, {"item": "gtceu:steel_bolt"}, {"item": "gtceu:glass_tube"}, {"item": "gtceu:copper_single_wire"}, {"item": "gtceu:copper_single_wire"}, {"item": "gtceu:copper_single_wire"}], "mana": 3000, "output": {"item": "gtceu:vacuum_tube", "count": 1}}).id("everlit:supply_vacuum_altar")
+  // supply_fire_lv：docs/ch2.md §3，用原祭坛五件原料和封顶活石装配一对火之符文
+  event.recipes.gtceu.assembler("everlit:supply_fire_lv").itemInputs("botania:mana_powder", "botania:manasteel_ingot", "minecraft:nether_brick", "minecraft:gunpowder", "minecraft:nether_wart", "botania:livingrock").itemOutputs("2x botania:rune_fire").duration(200).EUt(30)
+  // supply_baguette_altar：docs/ch2.md §3，保留面包坊原料与每批三根法棍的产量
+  event.custom({"type": "botania:runic_altar", "ingredients": [{"item": "bakery:sweet_dough"}, {"item": "bakery:dough"}, {"item": "bakery:yeast"}], "mana": 2000, "output": {"item": "bakery:baguette", "count": 3}}).id("everlit:supply_baguette_altar")
   // kindling_artisan_t2：docs/ch2.md 第 3 节，工匠会。三乘三的动力合成器；烈焰粉来自远征会
   event.custom({"type": "create:mechanical_crafting", "acceptMirrored": false, "key": {"B": {"tag": "forge:plates/brass"}, "P": {"item": "minecraft:blaze_powder"}, "T": {"item": "create:electron_tube"}, "M": {"item": "create:precision_mechanism"}}, "pattern": ["BPB", "TMT", "BPB"], "result": {"item": "everlit:kindling_artisan_t2", "count": 4}}).id("everlit:kindling_artisan_t2")
   // kindling_nexus_t2：docs/ch2.md 第 3 节，枢机会。LV 组装机，耗电 30；电子管来自工匠会
