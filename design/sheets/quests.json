@@ -52688,6 +52688,1466 @@
    ]
   },
   {
+   "key": "journal_4",
+   "file": "journal_4",
+   "title": "港口手记 · 种子的去路",
+   "group": "guide",
+   "icon": "minecraft:writable_book",
+   "subtitle": [
+    "拿到散页即可登记，顺序不限。只在新生成的战利品里寻找。"
+   ],
+   "quests": [
+    {
+     "key": "leaf_19",
+     "title": "数到春天",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "沙漠神殿粮仓。麦子按粒分。轮到我，秤盘里剩下三颗。管仓的又塞给我一只花盆。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_19",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_20",
+     "title": "一滴的分量",
+     "pos": [
+      3,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "沙漠神殿实验室。玻璃管每晚凝出一滴水。今早水珠不见了，盆沿多了一串蚂蚁的脚印。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_20",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_21",
+     "title": "扉页",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "沙漠神殿藏书室。翻遍农书，最后在借书人的名单里找到了雨。她住在东边第七口井旁。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_21",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_22",
+     "title": "井盖",
+     "pos": [
+      9,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "沙漠神殿库房。井已经搬空，只剩一扇木盖。背面有雨画的引水沟，尽头是我的窗子。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_22",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_23",
+     "title": "刻度",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "沙漠神殿墓室。墓墙上半人高的水痕还在。老人说她小时候能坐着洗衣盆划过这片沙。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_23",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_24",
+     "title": "湿袖",
+     "pos": [
+      3,
+      2
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "沙漠神殿衣帽间。一件旧外套的袖口长出青苔。雨把它挂在风口，叫我们沿着风找水。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_24",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_25",
+     "title": "过界",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "丛林神庙营地。沙地和草地各睡了一半身子。天亮时，左耳朵里全是蛙声。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_25",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_26",
+     "title": "第一茬",
+     "pos": [
+      9,
+      2
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "丛林神庙藏宝室。三颗麦子都冒了芽。雨在花盆下垫了一张欠条，写着秋天还粮仓三十颗。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_26",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_27",
+     "title": "脚印向北",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "废弃神殿入口。石阶上的泥点一路往北，每隔十步就漏一粒麦子。我跟着捡了半天。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_27",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_28",
+     "title": "路标",
+     "pos": [
+      3,
+      4
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "废弃神殿地图箱。送粮人折回来了。他看了一眼我的口袋，叹着气叫我把路撒回去。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_28",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_29",
+     "title": "半张收条",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "鸟舍普通箱。白鸽啄走收条的一角，恰好是写着数目的那一角。管仓的笑得露出两颗金牙。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_29",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_30",
+     "title": "清账",
+     "pos": [
+      9,
+      4
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "鸟舍宝箱。秋末，港口每条船上都长了一小片麦田。账本上那一栏改成了金黄色。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_30",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "journal_5",
+   "file": "journal_5",
+   "title": "港口手记 · 换班铃",
+   "group": "guide",
+   "icon": "minecraft:writable_book",
+   "subtitle": [
+    "拿到散页即可登记，顺序不限。只在新生成的战利品里寻找。"
+   ],
+   "quests": [
+    {
+     "key": "leaf_31",
+     "title": "缺一拍",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "下界要塞长廊。长廊里每七步响一次铃。第七响总是迟到，像谁在犹豫要不要下班。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_31",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_32",
+     "title": "空吊床",
+     "pos": [
+      3,
+      0
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "下界要塞宿舍。绳结还在晃。枕下压着六块没吃完的面包，每块都只咬了一口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_32",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_33",
+     "title": "换货",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "下界要塞库房。守库人收下六块面包，换给我六只旧铜铃。铃舌都让人用羊毛裹了。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_33",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_34",
+     "title": "合奏",
+     "pos": [
+      9,
+      0
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "下界要塞机关室。我们同时摇铃，墙里的齿轮跟着转了一圈。隔壁传来一声喷嚏。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_34",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_35",
+     "title": "藏音",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "下界要塞黑曜石房。敲开黑石，里面坐着打盹的铸钟人。他说这里是唯一听不见自己手艺的地方。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_35",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_36",
+     "title": "愿望单",
+     "pos": [
+      3,
+      2
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "下界要塞礼拜堂。供桌上放了一张排班表。大家的愿望挤在同一格，都想在周三夜里看海。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_36",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_37",
+     "title": "改道",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "下界要塞信标桥柱。把铃绳接上信标。桥这头亮一次，那头便有六个人同时穿上外套。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_37",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_38",
+     "title": "第七人",
+     "pos": [
+      9,
+      2
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "下界要塞主堡。周三，铸钟人独自守桥。他把第七只铃倒过来，盛了一碗从港口带来的海水。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_38",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "journal_6",
+   "file": "journal_6",
+   "title": "港口手记 · 永远的黄昏",
+   "group": "guide",
+   "icon": "minecraft:writable_book",
+   "subtitle": [
+    "拿到散页即可登记，顺序不限。只在新生成的战利品里寻找。"
+   ],
+   "quests": [
+    {
+     "key": "leaf_39",
+     "title": "右手法则",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "暮色树篱迷宫。右手扶墙走了一天，带回满袖叶子。左手牵着的小孩早把出口画好了。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_39",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_40",
+     "title": "一人高",
+     "pos": [
+      3,
+      0
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "暮色小型矿山。小山里面刚够我站直。孩子在石头上刻了一道线，说等明年再比。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_40",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_41",
+     "title": "两人高",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "暮色中型矿山。中间那座山够两个人叠起来。她坐在我肩上刻了第二道线，署了两个人的名字。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_41",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_42",
+     "title": "够不到的线",
+     "pos": [
+      9,
+      0
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "暮色大型矿山。大山顶上垂着密密麻麻的石笋。她指着最高处说，那是山在量自己的个子。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_42",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_43",
+     "title": "夹在书里",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "暮色巫妖塔书房。年份从书脊上褪尽了。我们把一枚绿叶夹在第七页，约好等它黄了再走。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_43",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_44",
+     "title": "等待",
+     "pos": [
+      3,
+      2
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "暮色地下迷宫房间。翻过三百次书，叶子照旧是绿的。孩子的门牙倒是换了两颗。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_44",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_45",
+     "title": "金箔",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "暮色地下迷宫宝库。她从宝箱上揭下一点金箔，贴在叶子上。我们总算可以动身了。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_45",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_46",
+     "title": "借梯",
+     "pos": [
+      9,
+      2
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "暮色黑暗高塔藏物箱。守塔人只肯借半截梯子。她把借条折成台阶，放在缺的那一头。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_46",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_47",
+     "title": "小钥匙",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "暮色黑暗高塔钥匙箱。钥匙孔比她的手还低。开门时她扶住门，让我弯着腰先过去。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_47",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_48",
+     "title": "回头看",
+     "pos": [
+      3,
+      4
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "暮色极光宫殿房间。极光映出一高一矮两个影子。高的那个已经是她了。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_48",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_49",
+     "title": "回港票",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "天境废弃传送门。票根上还印着儿童半价。她补了差额，顺手替我买了老人票。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_49",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "journal_7",
+   "file": "journal_7",
+   "title": "港口手记 · 静水来信",
+   "group": "guide",
+   "icon": "minecraft:writable_book",
+   "subtitle": [
+    "拿到散页即可登记，顺序不限。只在新生成的战利品里寻找。"
+   ],
+   "quests": [
+    {
+     "key": "leaf_50",
+     "title": "无声信",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "幽暗地底墓穴。信使蒙着口，递来一只塞紧的空瓶。瓶壁上只有我呼出的那点雾。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_50",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_51",
+     "title": "显影",
+     "pos": [
+      3,
+      0
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "彼界古庙储藏室。库房里一冷，雾便结出了字。第一行叮嘱我，千万不要念出声。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_51",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_52",
+     "title": "收件人",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "彼界古庙地下室。瓶底写着寄给最安静的水。我蹲在地下室里听遍了每一道裂缝。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_52",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_53",
+     "title": "投递",
+     "pos": [
+      9,
+      0
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "彼界古庙喷泉。我用掌心接住泉水，把瓶口浸进去。墨迹像鱼一样游走了。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_53",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_54",
+     "title": "回信",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "彼界古庙密室。隔墙传来两下轻响。空瓶重了一点，里面装着港口下过的第一场雨。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_54",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_55",
+     "title": "留给晴天",
+     "pos": [
+      3,
+      2
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "彼界古庙顶层。我把回信交给修灯人。他把雨封进灯罩，往后每个晴夜都能看见一圈虹。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_55",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "journal_8",
+   "file": "journal_8",
+   "title": "港口手记 · 城下食堂",
+   "group": "guide",
+   "icon": "minecraft:writable_book",
+   "subtitle": [
+    "拿到散页即可登记，顺序不限。只在新生成的战利品里寻找。"
+   ],
+   "quests": [
+    {
+     "key": "leaf_56",
+     "title": "订餐簿",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "改建要塞宿舍。要塞早已空了，床头的订餐簿却每晚多出一笔。字迹跟我小时候一样歪。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_56",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_57",
+     "title": "大锅",
+     "pos": [
+      3,
+      0
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "改建要塞军械库。最大的头盔能盛七碗汤。盔顶有个箭眼，只好拿一颗土豆堵住。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_57",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_58",
+     "title": "点菜",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "改建要塞牢房。铁栏后伸出一截纸条。不要葱。隔了一会又递来一张，葱给隔壁。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_58",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_59",
+     "title": "同桌",
+     "pos": [
+      9,
+      0
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "改建要塞餐厅。摆下七副碗筷，凳子却只有六张。我坐上装面粉的袋子，下面传来一声抗议。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_59",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_60",
+     "title": "小客人",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "改建要塞地穴。掀开地板，六只小蠹虫正推着第七张凳子往上爬。最小的一只背着葱。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_60",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_61",
+     "title": "认字课",
+     "pos": [
+      3,
+      2
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "改建要塞大图书馆。借来的食谱只剩下插图。虫子排成一个歪歪的盐字，我才认出那笔迹。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_61",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_62",
+     "title": "机关菜",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "改建要塞陷阱间。压力板下的机关修好了。现在踩上去，头顶会掉下一粒刚磨好的胡椒。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_62",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_63",
+     "title": "散席",
+     "pos": [
+      9,
+      2
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "改建要塞宝库。七只碗洗好叠齐。箱底压着明晚的预订，字比昨天端正了一点。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_63",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "journal_9",
+   "file": "journal_9",
+   "title": "港口手记 · 找船",
+   "group": "guide",
+   "icon": "minecraft:writable_book",
+   "subtitle": [
+    "拿到散页即可登记，顺序不限。只在新生成的战利品里寻找。"
+   ],
+   "quests": [
+    {
+     "key": "leaf_64",
+     "title": "空白船名",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "村庄抄写员家。海难名册上只有一行空白。抄写员说那条船出港时，油漆还没干。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_64",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_65",
+     "title": "拓片",
+     "pos": [
+      3,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "冰火墓地。墓碑背面拓出半个字，像一扇门。看碑人替我把纸翻过来，原来是月。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_65",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_66",
+     "title": "陪葬品",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "冰火陵墓。墓主带走了三百枚金币，却把一只木头月亮留给了门外的孩子。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_66",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_67",
+     "title": "系缆",
+     "pos": [
+      9,
+      0
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "寒海冰迷宫营地。孩子把木月亮系在绳头抛进雾里。收绳时，多了个我只在船上见过的结。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_67",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_68",
+     "title": "慢潮",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "寒海冰迷宫普通箱。结冰的海也有潮汐。每天早上，结绳都把营地往北拖一寸。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_68",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_69",
+     "title": "船舷",
+     "pos": [
+      3,
+      2
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "寒海哨站船货箱。冰墙里露出一段船舷，漆皮黏在手套上。孩子说那是她调的蓝。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_69",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_70",
+     "title": "补字",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "寒海避难所船货箱。她借我的手套在月字旁按了一枚蓝指印。回港后，抄写员郑重地写下蓝月号。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_70",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "journal_10",
+   "file": "journal_10",
+   "title": "港口手记 · 修表匠的远行",
+   "group": "guide",
+   "icon": "minecraft:writable_book",
+   "subtitle": [
+    "拿到散页即可登记，顺序不限。只在新生成的战利品里寻找。"
+   ],
+   "quests": [
+    {
+     "key": "leaf_71",
+     "title": "沙漏停摆",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "灾变沙漠村落宝箱。最后一粒沙卡在细颈里。老人说别敲，等他孙女的船靠岸再让今天过去。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_71",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_72",
+     "title": "校音",
+     "pos": [
+      3,
+      0
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "灾变紫晶巢穴。我用一根紫晶给怀表校音。表停了好几年，敲一下，竟还记得港口的钟声。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_72",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_73",
+     "title": "迟到的影子",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "灾变废弃尖塔。塔尖的影子比表针慢半刻。我坐下来等它，口袋里留了块饼。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_73",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_74",
+     "title": "分食",
+     "pos": [
+      9,
+      0
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "灾变废弃尖塔宝箱。等影子追上来，饼也有了影子。我把黑的那半分给它。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_74",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_75",
+     "title": "报时员",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "灾变卫城宝箱。城里每只钟都指向不同的时刻。卖花人每天挑最早的一只开摊，最晚的一只收摊。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_75",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_76",
+     "title": "解冻",
+     "pos": [
+      3,
+      2
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "灾变霜冻监狱宝箱。铁窗里冻着一封电报。我用掌心暖开最后几个字，船已到港，人已上岸。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_76",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
+   "key": "journal_11",
+   "file": "journal_11",
+   "title": "港口手记 · 天上灯市",
+   "group": "guide",
+   "icon": "minecraft:writable_book",
+   "subtitle": [
+    "拿到散页即可登记，顺序不限。只在新生成的战利品里寻找。"
+   ],
+   "quests": [
+    {
+     "key": "leaf_77",
+     "title": "倒挂的港口",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "月球村民居。月球上第一户人家把港口的画倒挂着。主人推开窗给我看，方向刚好。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_77",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_78",
+     "title": "灯钩",
+     "pos": [
+      3,
+      0
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "月球村铁匠铺。铁匠做了两面都能挂灯的钩子。他说总有人从另一头看过来。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_78",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_79",
+     "title": "试灯",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "月球地牢。地牢尽头那盏灯闪了三下。我们等了很久，地球边上才有一粒光也闪了三下。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_79",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "leaf_80",
+     "title": "晚市",
+     "pos": [
+      9,
+      0
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "火星神殿。火星的摊位卖一颗颗蓝色的小玻璃珠。举到眼前，隔着珠子，家家户户的灯都亮了。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:leaf_80",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
+  },
+  {
    "key": "parcel",
    "file": "parcel",
    "title": "仓库 · 按单分流",
@@ -65149,6 +66609,254 @@
   {
    "table": "minecraft:chests/bastion_treasure",
    "item": "everlit:leaf_18"
+  },
+  {
+   "table": "betterdeserttemples:chests/food_storage",
+   "item": "everlit:leaf_19"
+  },
+  {
+   "table": "betterdeserttemples:chests/lab",
+   "item": "everlit:leaf_20"
+  },
+  {
+   "table": "betterdeserttemples:chests/library",
+   "item": "everlit:leaf_21"
+  },
+  {
+   "table": "betterdeserttemples:chests/storage",
+   "item": "everlit:leaf_22"
+  },
+  {
+   "table": "betterdeserttemples:chests/tomb",
+   "item": "everlit:leaf_23"
+  },
+  {
+   "table": "betterdeserttemples:chests/wardrobe",
+   "item": "everlit:leaf_24"
+  },
+  {
+   "table": "betterjungletemples:chests/campsite",
+   "item": "everlit:leaf_25"
+  },
+  {
+   "table": "betterjungletemples:chests/treasure",
+   "item": "everlit:leaf_26"
+  },
+  {
+   "table": "dungeons_arise:chests/abandoned_temple/abandoned_temple_entrance",
+   "item": "everlit:leaf_27"
+  },
+  {
+   "table": "dungeons_arise:chests/abandoned_temple/abandoned_temple_map",
+   "item": "everlit:leaf_28"
+  },
+  {
+   "table": "dungeons_arise:chests/aviary/aviary_normal",
+   "item": "everlit:leaf_29"
+  },
+  {
+   "table": "dungeons_arise:chests/aviary/aviary_treasure",
+   "item": "everlit:leaf_30"
+  },
+  {
+   "table": "betterfortresses:chests/hall",
+   "item": "everlit:leaf_31"
+  },
+  {
+   "table": "betterfortresses:chests/quarters",
+   "item": "everlit:leaf_32"
+  },
+  {
+   "table": "betterfortresses:chests/storage",
+   "item": "everlit:leaf_33"
+  },
+  {
+   "table": "betterfortresses:chests/puzzle",
+   "item": "everlit:leaf_34"
+  },
+  {
+   "table": "betterfortresses:chests/obsidian",
+   "item": "everlit:leaf_35"
+  },
+  {
+   "table": "betterfortresses:chests/worship",
+   "item": "everlit:leaf_36"
+  },
+  {
+   "table": "betterfortresses:chests/beacon",
+   "item": "everlit:leaf_37"
+  },
+  {
+   "table": "betterfortresses:chests/keep",
+   "item": "everlit:leaf_38"
+  },
+  {
+   "table": "twilightforest:chests/hedge_maze",
+   "item": "everlit:leaf_39"
+  },
+  {
+   "table": "twilightforest:chests/hill_1",
+   "item": "everlit:leaf_40"
+  },
+  {
+   "table": "twilightforest:chests/hill_2",
+   "item": "everlit:leaf_41"
+  },
+  {
+   "table": "twilightforest:chests/hill_3",
+   "item": "everlit:leaf_42"
+  },
+  {
+   "table": "twilightforest:chests/tower_library",
+   "item": "everlit:leaf_43"
+  },
+  {
+   "table": "twilightforest:chests/labyrinth_room",
+   "item": "everlit:leaf_44"
+  },
+  {
+   "table": "twilightforest:chests/labyrinth_vault",
+   "item": "everlit:leaf_45"
+  },
+  {
+   "table": "twilightforest:chests/darktower_cache",
+   "item": "everlit:leaf_46"
+  },
+  {
+   "table": "twilightforest:chests/darktower_key",
+   "item": "everlit:leaf_47"
+  },
+  {
+   "table": "twilightforest:chests/aurora_room",
+   "item": "everlit:leaf_48"
+  },
+  {
+   "table": "aether:chests/ruined_portal",
+   "item": "everlit:leaf_49"
+  },
+  {
+   "table": "undergarden:chests/catacombs",
+   "item": "everlit:leaf_50"
+  },
+  {
+   "table": "deeperdarker:chests/ancient_temple_storage",
+   "item": "everlit:leaf_51"
+  },
+  {
+   "table": "deeperdarker:chests/ancient_temple_basement",
+   "item": "everlit:leaf_52"
+  },
+  {
+   "table": "deeperdarker:chests/ancient_temple_fountain",
+   "item": "everlit:leaf_53"
+  },
+  {
+   "table": "deeperdarker:chests/ancient_temple_secret",
+   "item": "everlit:leaf_54"
+  },
+  {
+   "table": "deeperdarker:chests/ancient_temple_apex",
+   "item": "everlit:leaf_55"
+  },
+  {
+   "table": "betterstrongholds:chests/common",
+   "item": "everlit:leaf_56"
+  },
+  {
+   "table": "betterstrongholds:chests/armoury",
+   "item": "everlit:leaf_57"
+  },
+  {
+   "table": "betterstrongholds:chests/prison_lg",
+   "item": "everlit:leaf_58"
+  },
+  {
+   "table": "betterstrongholds:chests/mess",
+   "item": "everlit:leaf_59"
+  },
+  {
+   "table": "betterstrongholds:chests/crypt",
+   "item": "everlit:leaf_60"
+  },
+  {
+   "table": "betterstrongholds:chests/grand_library",
+   "item": "everlit:leaf_61"
+  },
+  {
+   "table": "betterstrongholds:chests/trap",
+   "item": "everlit:leaf_62"
+  },
+  {
+   "table": "betterstrongholds:chests/treasure",
+   "item": "everlit:leaf_63"
+  },
+  {
+   "table": "iceandfire:chest/village_scribe",
+   "item": "everlit:leaf_64"
+  },
+  {
+   "table": "iceandfire:chest/graveyard",
+   "item": "everlit:leaf_65"
+  },
+  {
+   "table": "iceandfire:chest/mausoleum_chest",
+   "item": "everlit:leaf_66"
+  },
+  {
+   "table": "aquamirae:chests/maze_camp_chest",
+   "item": "everlit:leaf_67"
+  },
+  {
+   "table": "aquamirae:chests/maze_common_chest",
+   "item": "everlit:leaf_68"
+  },
+  {
+   "table": "aquamirae:chests/ship_1",
+   "item": "everlit:leaf_69"
+  },
+  {
+   "table": "aquamirae:chests/ship_2",
+   "item": "everlit:leaf_70"
+  },
+  {
+   "table": "cataclysm:chests/desert_treasure",
+   "item": "everlit:leaf_71"
+  },
+  {
+   "table": "cataclysm:chests/amethyst_nest_chest",
+   "item": "everlit:leaf_72"
+  },
+  {
+   "table": "cataclysm:chests/abandoned",
+   "item": "everlit:leaf_73"
+  },
+  {
+   "table": "cataclysm:chests/abandoned_treasure",
+   "item": "everlit:leaf_74"
+  },
+  {
+   "table": "cataclysm:chests/acropolis_treasure",
+   "item": "everlit:leaf_75"
+  },
+  {
+   "table": "cataclysm:chests/frosted_prison_treasure",
+   "item": "everlit:leaf_76"
+  },
+  {
+   "table": "ad_astra:chests/village/moon/house",
+   "item": "everlit:leaf_77"
+  },
+  {
+   "table": "ad_astra:chests/village/moon/blacksmith",
+   "item": "everlit:leaf_78"
+  },
+  {
+   "table": "ad_astra:chests/dungeon/moon/dungeon_chest",
+   "item": "everlit:leaf_79"
+  },
+  {
+   "table": "ad_astra:chests/temple/mars/temple",
+   "item": "everlit:leaf_80"
   }
  ],
  "stations": [
