@@ -81,6 +81,26 @@ def infusion_recipes(recipes, dump):
         yield rid, kind, outs, ins
 
 
+def shop_export(quest, desk, tier, lit, have):
+    """Return one renewable source, only after this exact tier has been lit.
+
+    A player can earn the supplying guild's tokens even without making its kindling.
+    Require a book, the desk and every rotating order item. This models sources,
+    not a free balance, a rate of earning or the time needed to refill the quota.
+    """
+    guild = desk["guild"]
+    light = f"ch{tier}_light" if tier < 7 else "final_light"
+    if (not lit or quest.get("deps") != ["shop_intro", light] or quest.get("min_deps")
+            or not quest.get("repeatable")
+            or quest["tasks"] != [{"submit": "everlit:guild_coin_" + guild, "count": 3 * tier}]):
+        return None
+    needs = {"i:minecraft:book", "i:" + desk["block"]}
+    needs.update("i:" + item for item, _ in desk["orders"])
+    if not needs <= have:
+        return None
+    return "i:" + quest["rewards"][0]["item"]
+
+
 def main(out_dir: Path) -> int:
     reg = out_dir / "registry"
     obj = load(reg / "recipes_all_obj.json")
@@ -362,6 +382,8 @@ def main(out_dir: Path) -> int:
         report[n] = {"natural": len([t for t in natural if gate_of(t) <= n]), "reachable": len(have), "required": len(need), "unreachable": details[n]}
         report[n].update(project_routes=rows, previous_complete=previous_complete, lit=lit, complete=complete)
         previous_complete = complete
+        if n == 7:
+            have_after_final = have
         print(f"| {n} | {report[n]['natural']} | {len(have)} | {len(need)} | {len(bad)} |")
     print("\n按物品推算的主线（不模拟数量、进度触发、能源或实地探索）：\n")
     for n in CHAPTERS:
@@ -384,15 +406,19 @@ def main(out_dir: Path) -> int:
     non_tech_recipes = [(rid, outs, ins) for rid, rtype, outs, ins in recipes
                         if str(rtype).split(":")[0] not in tech_ns]
 
-    def route_items(n, guilds, previous_ok, *, no_tech=False, no_boss=False, exclusive=False):
+    def route_items(n, guilds, previous_ok, *, no_tech=False, no_boss=False, exclusive=False,
+                    skipped=None, carried=()):
         # 单独推导各档能拿到的物品。未选行会的火种不能借来造塔或解锁碎片。
         blocked = set()
         if exclusive:
             blocked.update(f"i:everlit:kindling_{g}_t{n}" for g in GUILDS)
             blocked.difference_update(guilds)
+        if skipped:
+            blocked.update(f"i:everlit:kindling_{skipped}_t{t}" for t in CHAPTERS)
         if no_boss:
             blocked.update(o for _, kind, outs, _, _ in manual if kind == "loot" for o in outs)
         have = {t for t in natural if gate_of(t) <= n and t not in blocked}
+        have.update(set(carried) - blocked)
         edges = non_tech_recipes.copy() if no_tech else [(rid, outs, ins) for rid, _, outs, ins in recipes]
         for rid, kind, outs, ins, ch in manual:
             if ch > n or (no_boss and kind == "loot"):
@@ -488,6 +514,43 @@ def main(out_dir: Path) -> int:
         for line in no_tech_trace:
             print(f"- {line}")
     report["no_tech"] = no_tech_report
+    # 从首塔开始，每次去掉一家全部火种。先点灯，才允许该档商店的货进入后续可达集。
+    # 终章需六家全交，七阶货只在终章完成后检验，不能反过来证明七级塔可点亮。
+    exports = {q["key"]: q for page in sheet["chapters"] for q in page["quests"]
+               if q["key"].startswith("shop_export_")}
+    desks = {d["guild"]: d for d in sheet.get("dispatch", [])}
+    report["without_guild"] = {}
+    print("\n### 缺一行会的点灯与出口件（只核对物品来源，不计备料工时）\n")
+    for skipped in GUILDS:
+        carried = set()
+        stages = []
+        purchases = []
+        for n in range(1, 7):
+            selected = [f"i:everlit:kindling_{g}_t{n}" for g in GUILDS if g != skipped]
+            have, _, _ = route_items(n, selected, True, skipped=skipped, carried=carried)
+            if any(f"i:everlit:kindling_{skipped}_t{t}" in have for t in CHAPTERS):
+                break
+            shard = f"i:everlit:beacon_shard_ch{n}"
+            if shard not in have or f"i:everlit:tech_core_ch{n}" not in have:
+                break
+            if n == 1 and not nether_prep <= have:
+                break
+            if not all((t in have or any(x in have for x in tag_members.get(t, []))) for t in commissioning[n]):
+                break
+            stages.append(n)
+            if n >= 3:
+                offer = exports.get(f"shop_export_{skipped}_t{n}")
+                item = shop_export(offer, desks[skipped], n, shard in have, have) if offer else None
+                if not item:
+                    break
+                purchases.append(item)
+                have.add(item)
+            carried = have
+        last = exports.get(f"shop_export_{skipped}_t7")
+        item = shop_export(last, desks[skipped], 7, report[7]["complete"], have_after_final) if last else None
+        complete = len(stages) == 6 and len(purchases) == 4 and bool(item)
+        report["without_guild"][skipped] = dict(lit=stages, purchases=purchases, postgame=item, complete=complete)
+        print(f"- {skipped}：前六章点亮 {len(stages)}，三至六阶可购 {len(purchases)}，终章全交后可购 {item or '无'}")
     # 点名的几样开局物品：服务器加载完以后，游戏里到底有哪些做法
     # 从配方查询里藏起来的物品（tags.csv 的 c:hidden_from_recipe_viewers）：确认它们确实没有任何配方能做出来
     hidden = []
@@ -518,8 +581,9 @@ def main(out_dir: Path) -> int:
     (out_dir / "reach.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     if (not all(report[i]["complete"] for i in CHAPTERS)
             or not all(no_tech_report[n]["enough"] for n in (1, 2))
-            or not all(route["complete"] for route in report["phase1"].values())):
-        print("主线或前两章非科技路线中断。")
+            or not all(route["complete"] for route in report["phase1"].values())
+            or not all(route["complete"] for route in report["without_guild"].values())):
+        print("主线、前两章非科技路线或缺一行会的出口路线中断。")
         return 1
     return 0
 

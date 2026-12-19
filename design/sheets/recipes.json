@@ -1158,10 +1158,10 @@
      "tag": "forge:ingots/invar"
     },
     {
-     "item": "twilightforest:ironwood_ingot"
+     "tag": "everlit:export_expedition_t3"
     },
     {
-     "item": "bloodmagic:blankslate"
+     "tag": "everlit:export_arcane_t3"
     }
    ],
    "pressure": 3.0,
@@ -1178,8 +1178,8 @@
   "refs": [
    "pneumaticcraft:turbine_rotor",
    "thermal:invar_ingot",
-   "twilightforest:ironwood_ingot",
-   "bloodmagic:blankslate",
+   "#everlit:export_expedition_t3",
+   "#everlit:export_arcane_t3",
    "immersiveengineering:slag"
   ],
   "source": "docs/ch3.md 第 3 节，工匠会。压力室，3 巴；铁木锭来自远征会，Blank Slate 来自秘法会。副产物：一份炉渣，去向：机械动力粉碎轮碾碎，或切石机切成炉渣砖"
@@ -1192,8 +1192,8 @@
    "gtceu:good_electronic_circuit",
    "2x enderio:conductive_alloy_ingot",
    "ae2:logic_processor",
-   "pneumaticcraft:turbine_blade",
-   "twilightforest:ironwood_ingot"
+   "#everlit:export_artisan_t3",
+   "#everlit:export_expedition_t3"
   ],
   "outputs": [
    "4x everlit:kindling_nexus_t3"
@@ -1210,8 +1210,8 @@
   "ingredients": [
    "bloodmagic:reinforcedslate",
    "2x occultism:otherstone",
-   "ae2:logic_processor",
-   "pneumaticcraft:turbine_blade"
+   "#everlit:export_nexus_t3",
+   "#everlit:export_artisan_t3"
   ],
   "source": "docs/ch3.md 第 3 节，秘法会。逻辑处理器来自枢机会，Turbine Blade 来自工匠会"
  },
@@ -1247,8 +1247,8 @@
    "2x twilightforest:raven_feather",
    "aether:aechor_petal",
    "twilightforest:torchberries",
-   "bloodmagic:blankslate",
-   "ae2:logic_processor",
+   "#everlit:export_arcane_t3",
+   "#everlit:export_nexus_t3",
    "everlit:hunt_license_ch3"
   ],
   "source": "docs/ch3.md 第 3 节，远征会。Blank Slate 来自秘法会，逻辑处理器来自枢机会；2.0：加三阶猎证，不消耗",
@@ -1280,7 +1280,7 @@
      "item": "farmersdelight:mushroom_rice"
     },
     {
-     "item": "everlit:builder_panel_t3"
+     "tag": "everlit:export_builder_t3"
     }
    ],
    "result": {
@@ -1295,7 +1295,7 @@
    "productivebees:honey_treat",
    "farmersdelight:roasted_mutton_chops",
    "farmersdelight:mushroom_rice",
-   "everlit:builder_panel_t3"
+   "#everlit:export_builder_t3"
   ],
   "source": "docs/ch3.md（2.0 产线加深），丰饶会：厨锅。蜂蜜酒、蜂蜜点心、蜂蜡（离心机）、两道菜，加一个营造构件"
  },
@@ -1357,7 +1357,7 @@
   "count": 4,
   "ingredients": [
    "4x everlit:builder_panel_t3",
-   "productivebees:honey_treat",
+   "#everlit:export_harvest_t3",
    "everlit:permit_t3"
   ],
   "keep": [
@@ -1717,10 +1717,10 @@
      "item": "create:precision_mechanism"
     },
     {
-     "item": "undergarden:cloggrum_ingot"
+     "tag": "everlit:export_expedition_t4"
     },
     {
-     "item": "botania:elementium_ingot"
+     "tag": "everlit:export_arcane_t4"
     }
    ],
    "inputFluid": "{Amount:250,FluidName:\"industrialforegoing:latex\"}",
@@ -1734,8 +1734,8 @@
   "refs": [
    "industrialforegoing:plastic",
    "create:precision_mechanism",
-   "undergarden:cloggrum_ingot",
-   "botania:elementium_ingot"
+   "#everlit:export_expedition_t4",
+   "#everlit:export_arcane_t4"
   ],
   "source": "docs/ch4.md 第 3 节，工匠会。溶解成型机，胶乳 250；扼塞锭来自远征会，源质钢锭来自秘法会。副产物：250 毫桶污泥，去向：污泥精炼机（Sludge Refiner）；不抽走会堵住溶解成型机的输出槽"
  },
@@ -1747,8 +1747,8 @@
    "gtceu:advanced_integrated_circuit",
    "mekanism:advanced_control_circuit",
    "2x gtceu:stainless_steel_plate",
-   "industrialforegoing:plastic",
-   "undergarden:cloggrum_ingot"
+   "#everlit:export_artisan_t4",
+   "#everlit:export_expedition_t4"
   ],
   "outputs": [
    "4x everlit:kindling_nexus_t4"
@@ -1765,8 +1765,8 @@
   "ingredients": [
    "bloodmagic:infusedslate",
    "botania:elementium_ingot",
-   "mekanism:alloy_infused",
-   "industrialforegoing:plastic"
+   "#everlit:export_nexus_t4",
+   "#everlit:export_artisan_t4"
   ],
   "source": "docs/ch4.md 第 3 节，秘法会。灌注合金来自枢机会，塑料片来自工匠会"
  },
@@ -1802,8 +1802,8 @@
    "2x deeperdarker:sculk_bone",
    "undergarden:brute_tusk",
    "deeperdarker:soul_dust",
-   "botania:elementium_ingot",
-   "mekanism:alloy_infused",
+   "#everlit:export_arcane_t4",
+   "#everlit:export_nexus_t4",
    "everlit:hunt_license_ch4"
   ],
   "source": "docs/ch4.md 第 3 节，远征会。源质钢锭来自秘法会，灌注合金来自枢机会；2.0：加四阶猎证，不消耗",
@@ -1837,7 +1837,7 @@
      "item": "bakery:chocolate_gateau"
     },
     {
-     "item": "everlit:builder_panel_t4"
+     "tag": "everlit:export_builder_t4"
     }
    ],
    "results": [
@@ -1858,7 +1858,7 @@
    "farmersdelight:baked_cod_stew",
    "vinery:cristel_wine",
    "bakery:chocolate_gateau",
-   "everlit:builder_panel_t4",
+   "#everlit:export_builder_t4",
    "farmersdelight:organic_compost"
   ],
   "source": "docs/ch4.md（2.0 产线加深），丰饶会：机械动力搅拌盆加热。四道汤、水晶葡萄酒、巧克力蛋糕，加一个营造构件。副产物：一块有机堆肥，去向：切片模组的搅拌配方做肥料，或直接铺地"
@@ -1917,7 +1917,7 @@
   "count": 4,
   "ingredients": [
    "4x everlit:builder_panel_t4",
-   "vinery:red_wine",
+   "#everlit:export_harvest_t4",
    "everlit:permit_t4"
   ],
   "keep": [
@@ -2285,10 +2285,10 @@
      "item": "create:precision_mechanism"
     },
     {
-     "item": "botania:terrasteel_ingot"
+     "tag": "everlit:export_arcane_t5"
     },
     {
-     "item": "minecraft:popped_chorus_fruit"
+     "tag": "everlit:export_expedition_t5"
     }
    ],
    "pressure": 4.5,
@@ -2305,8 +2305,8 @@
   "refs": [
    "pneumaticcraft:printed_circuit_board",
    "create:precision_mechanism",
-   "botania:terrasteel_ingot",
-   "minecraft:popped_chorus_fruit",
+   "#everlit:export_arcane_t5",
+   "#everlit:export_expedition_t5",
    "pneumaticcraft:failed_pcb"
   ],
   "source": "docs/ch5.md 第 3 节，工匠会。压力室，4.5 巴；泰拉钢锭来自秘法会，爆裂紫颂果来自远征会。副产物：一块废电路板，去向：高炉烧回空电路板，再进 UV 光箱"
@@ -2319,8 +2319,8 @@
    "gtceu:micro_processor_computer",
    "mekanism:elite_control_circuit",
    "2x gtceu:titanium_plate",
-   "pneumaticcraft:printed_circuit_board",
-   "minecraft:popped_chorus_fruit"
+   "#everlit:export_artisan_t5",
+   "#everlit:export_expedition_t5"
   ],
   "outputs": [
    "16x everlit:kindling_nexus_t5"
@@ -2337,8 +2337,8 @@
   "ingredients": [
    "bloodmagic:demonslate",
    "botania:terrasteel_ingot",
-   "mekanism:alloy_reinforced",
-   "pneumaticcraft:printed_circuit_board"
+   "#everlit:export_nexus_t5",
+   "#everlit:export_artisan_t5"
   ],
   "source": "docs/ch5.md 第 3 节，秘法会。强化合金来自枢机会，Finished PCB 来自工匠会"
  },
@@ -2374,8 +2374,8 @@
    "2x minecraft:popped_chorus_fruit",
    "minecraft:shulker_shell",
    "minecraft:phantom_membrane",
-   "botania:terrasteel_ingot",
-   "mekanism:alloy_reinforced",
+   "#everlit:export_arcane_t5",
+   "#everlit:export_nexus_t5",
    "everlit:hunt_license_ch5"
   ],
   "source": "docs/ch5.md 第 3 节，远征会。泰拉钢锭来自秘法会，强化合金来自枢机会；2.0：加五阶猎证，不消耗",
@@ -2695,19 +2695,19 @@
      "item": "farmersdelight:stuffed_pumpkin_block"
     },
     {
-     "item": "minecraft:popped_chorus_fruit"
+     "tag": "everlit:export_expedition_t5"
     },
     {
-     "item": "minecraft:popped_chorus_fruit"
-    },
-    {
-     "item": "mysticalagriculture:supremium_essence"
+     "tag": "everlit:export_expedition_t5"
     },
     {
      "item": "mysticalagriculture:supremium_essence"
     },
     {
-     "item": "everlit:builder_panel_t5"
+     "item": "mysticalagriculture:supremium_essence"
+    },
+    {
+     "tag": "everlit:export_builder_t5"
     }
    ],
    "results": [
@@ -2727,9 +2727,9 @@
    "farmersdelight:shepherds_pie_block",
    "farmersdelight:roast_chicken_block",
    "farmersdelight:stuffed_pumpkin_block",
-   "minecraft:popped_chorus_fruit",
+   "#everlit:export_expedition_t5",
    "mysticalagriculture:supremium_essence",
-   "everlit:builder_panel_t5",
+   "#everlit:export_builder_t5",
    "mysticalagriculture:inferium_essence"
   ],
   "source": "docs/ch5.md（2.0 产线加深），丰饶会：机械动力搅拌盆超级加热。四种宴席、爆裂紫颂果、神秘农业至尊精华，加一个营造构件。副产物：四个下级精华，去向：灌注升阶成上一级精华"
@@ -2792,7 +2792,7 @@
   "count": 16,
   "ingredients": [
    "4x everlit:builder_panel_t5",
-   "vinery:chorus_wine",
+   "#everlit:export_harvest_t5",
    "everlit:permit_t5"
   ],
   "keep": [
@@ -2818,10 +2818,10 @@
      "item": "pneumaticcraft:printed_circuit_board"
     },
     {
-     "item": "mekanism:ultimate_control_circuit"
+     "tag": "everlit:export_nexus_t6"
     },
     {
-     "item": "botania:life_essence"
+     "tag": "everlit:export_arcane_t6"
     }
    ],
    "pressure": 4.5,
@@ -2838,8 +2838,8 @@
   "refs": [
    "ad_astra:desh_plate",
    "pneumaticcraft:printed_circuit_board",
-   "mekanism:ultimate_control_circuit",
-   "botania:life_essence",
+   "#everlit:export_nexus_t6",
+   "#everlit:export_arcane_t6",
    "everlit:kindling_artisan_t6",
    "pneumaticcraft:failed_pcb"
   ],
@@ -2853,8 +2853,8 @@
    "gtceu:nano_processor_computer",
    "mekanism:ultimate_control_circuit",
    "2x gtceu:hssg_plate",
-   "ad_astra:desh_plate",
-   "ad_astra:calorite_ingot"
+   "#everlit:export_artisan_t6",
+   "#everlit:export_expedition_t6"
   ],
   "outputs": [
    "16x everlit:kindling_nexus_t6"
@@ -2871,8 +2871,8 @@
   "ingredients": [
    "bloodmagic:etherealslate",
    "botania:life_essence",
-   "mekanism:ultimate_control_circuit",
-   "ad_astra:desh_plate"
+   "#everlit:export_nexus_t6",
+   "#everlit:export_artisan_t6"
   ],
   "source": "docs/ch6.md 第 3 节，秘法会。终极控制电路来自枢机会，戴斯板来自工匠会"
  },
@@ -2906,9 +2906,9 @@
   "ingredients": [
    "2x ad_astra:calorite_ingot",
    "ad_astra:ice_shard",
-   "ad_astra:cheese",
-   "botania:life_essence",
-   "mekanism:ultimate_control_circuit",
+   "#everlit:export_harvest_t6",
+   "#everlit:export_arcane_t6",
+   "#everlit:export_nexus_t6",
    "everlit:hunt_license_ch6"
   ],
   "keep": [
@@ -2942,10 +2942,10 @@
      "item": "mysticalagriculture:awakened_supremium_essence"
     },
     {
-     "item": "ad_astra:calorite_ingot"
+     "tag": "everlit:export_expedition_t6"
     },
     {
-     "item": "everlit:builder_panel_t6"
+     "tag": "everlit:export_builder_t6"
     }
    ],
    "results": [
@@ -2965,8 +2965,8 @@
    "ad_astra:aeronos_mushroom",
    "ad_astra:strophar_mushroom",
    "mysticalagriculture:awakened_supremium_essence",
-   "ad_astra:calorite_ingot",
-   "everlit:builder_panel_t6",
+   "#everlit:export_expedition_t6",
+   "#everlit:export_builder_t6",
    "everlit:kindling_harvest_t6",
    "mysticalagriculture:inferium_essence"
   ],
@@ -3032,7 +3032,7 @@
   "count": 16,
   "ingredients": [
    "4x everlit:builder_panel_t6",
-   "2x ad_astra:cheese",
+   "2x #everlit:export_harvest_t6",
    "everlit:permit_t6"
   ],
   "keep": [
@@ -3258,7 +3258,7 @@
     {
      "type": "pneumaticcraft:stacked_item",
      "count": 2,
-     "item": "ad_astra:ostrum_plate"
+     "tag": "everlit:export_nexus_t7"
     }
    ],
    "pressure": 4.5,
@@ -3273,7 +3273,7 @@
    "everlit:kindling_artisan_t6",
    "everlit:kindling_nexus_t6",
    "everlit:kindling_arcane_t6",
-   "ad_astra:ostrum_plate",
+   "#everlit:export_nexus_t7",
    "everlit:kindling_artisan_t7"
   ],
   "source": "docs/final.md 第 2 节，工匠会：压力室 4.5 巴，自家六阶火种 ×2、枢机会和秘法会的六阶火种各一、紫金板 ×2"
@@ -3287,7 +3287,7 @@
    "everlit:kindling_artisan_t6",
    "everlit:kindling_expedition_t6",
    "gtceu:iv_field_generator",
-   "ad_astra:calorite_plate"
+   "#everlit:export_builder_t7"
   ],
   "outputs": [
    "16x everlit:kindling_nexus_t7"
@@ -3305,7 +3305,7 @@
    "2x everlit:kindling_arcane_t6",
    "everlit:kindling_nexus_t6",
    "everlit:kindling_harvest_t6",
-   "botania:gaia_ingot"
+   "#everlit:export_expedition_t7"
   ],
   "source": "docs/final.md 第 2 节，秘法会：自家六阶火种 ×2、枢机会和丰饶会的六阶火种各一、盖亚魂锭"
  },
@@ -3341,7 +3341,7 @@
    "everlit:kindling_arcane_t6",
    "everlit:kindling_builder_t6",
    "minecraft:nether_star",
-   "ad_astra:glacian_fur",
+   "#everlit:export_harvest_t7",
    "everlit:hunt_license_ch6"
   ],
   "keep": [
@@ -3372,10 +3372,10 @@
      "item": "ad_astra:cheese_block"
     },
     {
-     "item": "mysticalagriculture:awakened_supremium_essence"
+     "tag": "everlit:export_arcane_t7"
     },
     {
-     "item": "mysticalagriculture:awakened_supremium_essence"
+     "tag": "everlit:export_arcane_t7"
     }
    ],
    "results": [
@@ -3395,7 +3395,7 @@
    "everlit:kindling_expedition_t6",
    "everlit:kindling_builder_t6",
    "ad_astra:cheese_block",
-   "mysticalagriculture:awakened_supremium_essence",
+   "#everlit:export_arcane_t7",
    "everlit:kindling_harvest_t7",
    "mysticalagriculture:inferium_essence"
   ],
@@ -3410,7 +3410,7 @@
    "2x everlit:kindling_builder_t6",
    "everlit:kindling_artisan_t6",
    "everlit:kindling_harvest_t6",
-   "2x ad_astra:glacio_stone_bricks",
+   "2x #everlit:export_artisan_t7",
    "everlit:permit_t7"
   ],
   "keep": [
