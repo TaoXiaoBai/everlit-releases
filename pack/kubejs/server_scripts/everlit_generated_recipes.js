@@ -410,4 +410,37 @@ ServerEvents.recipes(function (event) {
   // home_draconicevolution_crafting_core：homing.csv · Draconic Evolution · 聚合装置的合成核心
   event.remove({ id: "draconicevolution:machines/crafting_core" })
   event.shaped(Item.of("draconicevolution:crafting_core", 1), ["XBA", "BCB", "ABA"], {"A": "#forge:storage_blocks/lapis", "B": "#forge:gems/diamond", "C": "draconicevolution:draconium_core", "X": "everlit:tech_core_ch5"}).id("everlit:home_draconicevolution_crafting_core")
+  // home_rail_semaphore：货场 2 阶，一批四个臂板信号机
+  event.remove({ id: "railways:crafting/semaphore" })
+  event.shaped(Item.of("railways:semaphore", 4), [" S ", "FCT", "XS "], {"C": "create:andesite_casing", "F": "#minecraft:fences", "S": "#railways:internal/plates/iron_plates", "T": "create:electron_tube", "X": "everlit:tech_core_ch1"}).id("everlit:home_rail_semaphore")
+  // home_rail_track_coupler：货场 2 阶，列车连接器
+  event.remove({ id: "railways:crafting/track_coupler" })
+  event.shaped(Item.of("railways:track_coupler", 1), [" = ", "X# ", " T "], {"#": "minecraft:redstone", "=": "#railways:internal/plates/iron_plates", "T": "create:railway_casing", "X": "everlit:tech_core_ch1"}).id("everlit:home_rail_track_coupler")
+  // home_rail_vein_finder：货场 3 阶，探矿器
+  event.remove({ id: "createoreexcavation:vein_finder" })
+  event.shaped(Item.of("createoreexcavation:vein_finder", 1), ["eaX", "rs ", "  s"], {"a": "#forge:gems/amethyst", "e": "minecraft:ender_eye", "r": "#forge:ores/redstone", "s": "#forge:rods/wooden", "X": "everlit:tech_core_ch2"}).id("everlit:home_rail_vein_finder")
+  // home_rail_vein_atlas：货场 3 阶，矿脉图册
+  event.remove({ id: "createoreexcavation:vein_atlas" })
+  event.shaped(Item.of("createoreexcavation:vein_atlas", 1), ["caX", "mb "], {"a": "#forge:gems/amethyst", "b": "minecraft:writable_book", "c": "#forge:chests", "m": "minecraft:map", "X": "everlit:tech_core_ch2"}).id("everlit:home_rail_vein_atlas")
+  // home_rail_sample_drill：货场 3 阶，取样钻机
+  event.remove({ id: "createoreexcavation:sample_drill" })
+  event.custom({"type": "create:mechanical_crafting", "acceptMirrored": true, "key": {"C": {"item": "create:brass_casing"}, "D": {"item": "create:mechanical_drill"}, "b": {"tag": "forge:plates/brass"}, "e": {"item": "create:electron_tube"}, "m": {"item": "create:precision_mechanism"}, "s": {"item": "create:sturdy_sheet"}, "X": {"item": "everlit:tech_core_ch2"}}, "pattern": ["beb", "mCX", "sDs"], "result": {"item": "createoreexcavation:sample_drill"}}).id("everlit:home_rail_sample_drill")
+  // home_rail_drilling_machine：货场 3 阶，五乘五钻机
+  event.remove({ id: "createoreexcavation:drilling_machine" })
+  event.custom({"type": "create:mechanical_crafting", "acceptMirrored": true, "key": {"B": {"tag": "forge:storage_blocks/brass"}, "C": {"item": "create:brass_casing"}, "D": {"item": "create:mechanical_drill"}, "F": {"item": "create:brass_tunnel"}, "S": {"item": "create:spout"}, "b": {"tag": "forge:plates/brass"}, "e": {"item": "create:electron_tube"}, "m": {"item": "create:precision_mechanism"}, "s": {"item": "create:sturdy_sheet"}, "t": {"item": "create:copper_casing"}, "X": {"item": "everlit:tech_core_ch2"}}, "pattern": ["BbtbB", "beSeb", "CmDmF", "bsssb", "BbXbB"], "result": {"item": "createoreexcavation:drilling_machine"}}).id("everlit:home_rail_drilling_machine")
+  // home_rail_extractor：货场 3 阶，五乘五流体抽取机
+  event.remove({ id: "createoreexcavation:extractor" })
+  event.custom({"type": "create:mechanical_crafting", "acceptMirrored": true, "key": {"B": {"tag": "forge:storage_blocks/brass"}, "C": {"item": "create:brass_casing"}, "D": {"item": "create:mechanical_drill"}, "H": {"item": "create:hose_pulley"}, "P": {"item": "create:mechanical_pump"}, "b": {"tag": "forge:plates/brass"}, "e": {"item": "create:electron_tube"}, "m": {"item": "create:precision_mechanism"}, "s": {"item": "create:sturdy_sheet"}, "X": {"item": "everlit:tech_core_ch2"}}, "pattern": ["BbPbB", "beHeb", "CmDmb", "bsssb", "BbXbB"], "result": {"item": "createoreexcavation:extractor"}}).id("everlit:home_rail_extractor")
+  // home_rail_generator_coil：货场 3 阶，货场发电线圈
+  event.remove({ id: "create_new_age:shaped/generator_coil" })
+  event.shaped(Item.of("create_new_age:generator_coil", 1), ["CCC", "CAC", "CXC"], {"A": "create:andesite_alloy_block", "C": "#forge:ingots/copper", "X": "everlit:tech_core_ch2"}).id("everlit:home_rail_generator_coil")
+  // home_rail_diesel_engine：货场 4 阶，柴油引擎
+  event.remove({ id: "createdieselgenerators:crafting/diesel_engine" })
+  event.shaped(Item.of("createdieselgenerators:diesel_engine", 1), ["XQ ", "PBP", "SFS"], {"P": "createdieselgenerators:engine_piston", "Q": "minecraft:flint_and_steel", "B": "#forge:storage_blocks/brass", "S": "minecraft:polished_blackstone_slab", "F": "create:fluid_tank", "X": "everlit:tech_core_ch3"}).id("everlit:home_rail_diesel_engine")
+  // home_rail_huge_diesel_engine：货场 4 阶，巨型柴油引擎
+  event.remove({ id: "createdieselgenerators:crafting/huge_diesel_engine" })
+  event.shaped(Item.of("createdieselgenerators:huge_diesel_engine", 1), ["AFA", "SES", "PBX"], {"E": "create:steam_engine", "B": "#forge:storage_blocks/brass", "S": "#forge:plates/brass", "F": "minecraft:flint_and_steel", "A": "create:andesite_alloy", "P": "create:fluid_pipe", "X": "everlit:tech_core_ch3"}).id("everlit:home_rail_huge_diesel_engine")
+  // home_rail_cannon_mount：货场 4 阶，运输用炮架
+  event.remove({ id: "createbigcannons:cannon_mount" })
+  event.shaped(Item.of("createbigcannons:cannon_mount", 1), ["ISI", "SCS", "GXG"], {"C": "create:andesite_casing", "G": "#createbigcannons:gunpowder", "I": "#forge:plates/iron", "S": "create:shaft", "X": "everlit:tech_core_ch3"}).id("everlit:home_rail_cannon_mount")
 })

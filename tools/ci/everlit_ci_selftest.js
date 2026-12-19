@@ -1021,6 +1021,49 @@ function everlitSelftestCrafting(server) {
 }
 
 // 每条配方都要在游戏里，类型要对；被替换掉的旧配方都不能还在。清单是 recipes_expected.json。
+function everlitSelftestRailRecipes(server) {
+  var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var manager = server.getRecipeManager()
+  function recipe(id) { return manager.byKey(new ResourceLocation(id)).orElse(null) }
+  var ns = 'createoreexcavation:'
+  var open = ['coal', 'copper', 'iron', 'zinc']
+  var closed = ['diamond', 'emerald', 'glowstone', 'gold', 'hardened_diamond',
+    'lapis', 'nether_gold', 'netherite', 'quartz', 'redstone']
+  open.forEach(function (id) {
+    var vein = recipe(ns + 'ore_vein_type/' + id)
+    var drill = recipe(ns + 'drilling/' + id)
+    var finite = vein != null && !vein.isInfiniteClient()
+    everlitSelftestRecord('货场矿脉有储量上限 ' + id, finite && drill != null, 'finite=' + finite + ' drill=' + (drill != null))
+  })
+  var left = []
+  closed.forEach(function (id) {
+    if (recipe(ns + 'ore_vein_type/' + id) != null || recipe(ns + 'drilling/' + id) != null) left.push(id)
+  })
+  everlitSelftestRecord('货场其余十种矿脉与钻取配方均关闭', !left.length, left.join(','))
+  var arms = ['cannon_builder', 'cannon_carriage', 'fixed_cannon_mount', 'powder_charge',
+    'empty_powder_charge', 'he_shell', 'solid_shot', 'ap_shell', 'log_cannon_chamber',
+    'wrought_iron_cannon_chamber', 'cutting/large_cast_mould', 'sequenced_assembly/pressing_big_cartridge',
+    'compacting/packed_gunpowder', 'big_cartridge_filling', 'machine_gun_round', 'hardened_nitro']
+  var leaks = arms.filter(function (id) { return recipe('createbigcannons:' + id) != null })
+  everlitSelftestRecord('货场炮架保留，炮身、铸模、发射药与弹药入口关闭',
+    !leaks.length && recipe('everlit:home_rail_cannon_mount') != null &&
+    recipe('enderio:smelting/createbigcannons/hardened_nitro') == null, leaks.join(','))
+  // 动力合成器按实际加载的配方逐格核对，再由带动力的机组实做。
+  var core = Item.of('everlit:tech_core_ch2')
+  var early = Item.of('everlit:tech_core_ch1')
+  var empty = Item.of('minecraft:air')
+  var machinery = ['sample_drill', 'drilling_machine', 'extractor']
+  machinery.forEach(function (id) {
+    var ingredients = recipe('everlit:home_rail_' + id).getIngredients()
+    var required = 0
+    for (var i = 0; i < ingredients.size(); i++) {
+      var input = ingredients.get(i)
+      if (input.test(core) && !input.test(early) && !input.test(empty)) required++
+    }
+    everlitSelftestRecord('动力合成器必须放二章工艺核心 ' + id, required == 1, '必需格数 ' + required)
+  })
+}
+
 function everlitSelftestMachines(server) {
   var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
   var ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
@@ -1518,7 +1561,7 @@ function everlitRigState(level, x, y, z) {
 
 function everlitRigFloor(level, x, y, z) {
   // 台子底下铺一层玻璃，四周留空：掉出来的东西落在玻璃上，好数
-  for (var dx = -3; dx <= 5; dx++) {
+  for (var dx = -3; dx <= 7; dx++) {
     for (var dz = -3; dz <= 5; dz++) {
       level.getBlock(x + dx, y - 1, z + dz).set('minecraft:glass')
     }
@@ -1732,29 +1775,31 @@ function everlitRigMixing(level, rig, run) {
   }
 }
 
-// Create 动力合成器：三乘三竖着摆，朝北；上两排箭头朝下，最下一排朝同一侧，最后一台就是出口。背后放创造马达。
+// Create 动力合成器：三乘三或五乘五竖着摆，朝北；除底排外箭头朝下，最下一排朝同一侧，最后一台就是出口。背后放创造马达。
 function everlitRigCrafter(level, rig, run) {
   var x = rig.x
   var y = rig.y
   var z = rig.z
   var grid = run.get('grid')
+  var side = Math.sqrt(grid.size())
+  if (side != 3 && side != 5) throw new Error('未知的合成器阵列 ' + grid.size())
   var positions = []
   // 动力合成器也没有传动轴，只能靠齿轮：在左边中间那台旁边放一个朝南北轴的小齿轮，马达在齿轮后面
   everlitRigPlace(level, x - 1, y + 1, z + 1, 'create:creative_motor[facing=north]{ScrollValue:64}')
   everlitRigPlace(level, x - 1, y + 1, z, 'create:cogwheel[axis=z]')
-  for (var row = 0; row < 3; row++) {
-    for (var col = 0; col < 3; col++) {
+  for (var row = 0; row < side; row++) {
+    for (var col = 0; col < side; col++) {
       var px = x + col
-      var py = y + 2 - row
-      var pointing = row < 2 ? 'down' : 'right'
+      var py = y + side - 1 - row
+      var pointing = row < side - 1 ? 'down' : 'right'
       everlitRigPlace(level, px, py, z, 'create:mechanical_crafter[facing=north,pointing=' + pointing + ']')
       positions.push([px, py, z])
     }
   }
-  rig.notes.push('马达 ' + everlitRigState(level, x - 1, y + 1, z + 1) + '；齿轮 ' + everlitRigState(level, x - 1, y + 1, z) + '；左上合成器 ' + everlitRigState(level, x, y + 2, z))
+  rig.notes.push('马达 ' + everlitRigState(level, x - 1, y + 1, z + 1) + '；齿轮 ' + everlitRigState(level, x - 1, y + 1, z) + '；左上合成器 ' + everlitRigState(level, x, y + side - 1, z))
   rig.kick = [[x - 1, y + 1, z + 1]]
   var refused = []
-  for (var i = 0; i < 9; i++) {
+  for (var i = 0; i < grid.size(); i++) {
     var cell = everlitSelftestStr(grid.get(i))
     if (cell == '') {
       continue
@@ -1764,11 +1809,11 @@ function everlitRigCrafter(level, rig, run) {
       refused.push((i + 1) + ' 号格 ' + cell)
     }
   }
-  rig.notes.push(refused.length ? '没放进去：' + refused.join('；') : '九台合成器都放了材料')
+  rig.notes.push(refused.length ? '没放进去：' + refused.join('；') : positions.length + ' 台合成器都放了材料')
   rig.be = null
   rig.extraContents = function () {
     // 最后一台（右下，箭头朝右）把成品往右边吐出来，落在玻璃地板上
-    var all = everlitRigDropped(level, x + 3, y, z, 3)
+    var all = everlitRigDropped(level, x + side, y, z, 3)
     for (var j = 0; j < positions.length; j++) {
       var c = everlitRigContents(level.getBlockEntity(everlitRigPos(positions[j][0], positions[j][1], positions[j][2])))
       for (var k = 0; k < c.length; k++) {
@@ -2631,6 +2676,7 @@ ServerEvents.loaded(function (event) {
   everlitSelftestGroup('假玩家', function () { everlitSelftestPlayer(server) })
   everlitSelftestGroup('二级以上的灯塔', function () { everlitSelftestBeaconLevels(server) })
   everlitSelftestGroup('合成', function () { everlitSelftestCrafting(server) })
+  everlitSelftestGroup('货场归位', function () { everlitSelftestRailRecipes(server) })
   everlitSelftestGroup('机器配方', function () { everlitSelftestMachines(server) })
   everlitSelftestGroup('首领掉落', function () { everlitSelftestLootStart(server) })
   everlitSelftestGroup('机器实跑', function () { everlitSelftestMachineRunsStart(server) })
