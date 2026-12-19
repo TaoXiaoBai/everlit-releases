@@ -431,6 +431,42 @@ class Expansion(unittest.TestCase):
         self.assertTrue({"#everlit:kindling_t1", "everlit:tech_core_ch1", "botanicalmachinery:mana_emerald"}
                         <= set(altar["key"].values()))
 
+    def test_nexus_grid_anchors(self):
+        import csv
+        sheets = ci_inputs.ROOT / "design/sheets"
+        expected = {
+            "computercraft:computer_normal": 2, "powah:dielectric_casing": 3,
+            "thermal:energy_duct": 3, "thermal:fluid_duct": 3, "thermal:fluid_duct_windowed": 3,
+            "bigreactors:basic_reactorcontroller": 4, "bigreactors:reinforced_reactorcontroller": 4,
+            "appmek:chemical_cell_housing": 4, "advanced_ae:reaction_chamber": 5,
+            "draconicevolution:crafting_core": 6,
+        }
+        with (sheets / "homing.csv").open(encoding="utf-8") as f:
+            anchors = {r["item"]: int(r["chapter"]) for r in csv.DictReader(f) if r["category"] == "锚点件"}
+        recipes = json.loads((sheets / "recipes.json").read_text(encoding="utf-8"))
+        removed = [rid for r in recipes for rid in r.get("replaces", [])]
+        # The native upgrade consumes the original PC and preserves its data. No direct gold shortcut.
+        self.assertIn("computercraft:computer_advanced", removed)
+        self.assertNotIn("computercraft:computer_advanced_upgrade", removed)
+        self.assertFalse(any(r.get("output") == "computercraft:computer_advanced" for r in recipes))
+        for item, chapter in expected.items():
+            self.assertEqual(anchors[item], chapter)
+            direct = [r for r in recipes if r.get("output") == item]
+            self.assertEqual(len(direct), 1, item)
+            r = direct[0]
+            self.assertEqual(r["count"], 4 if item.startswith("thermal:") else 1)
+            self.assertEqual(ci_inputs._grid(r).count(f"everlit:tech_core_ch{chapter - 1}"), 1)
+            if item.startswith("bigreactors:"):
+                tier = item.split(":")[1].split("_")[0]
+                self.assertEqual(set(r["replaces"]), {
+                    f"bigreactors:reactor/{tier}/controller_ingots_{m}" for m in ("uranium", "yellorium")
+                })
+            pages = [q for k, q in self.quests.items() if k.startswith("gridkit_")
+                     and any(t.get("have") == item for t in q["tasks"])]
+            self.assertEqual(len(pages), 1)
+            self.assertTrue(pages[0]["optional"])
+            self.assertIn(f"ch{chapter - 1}_light", pages[0]["deps"])
+
     def test_single_dock_chain(self):
         import csv
         import graphlib

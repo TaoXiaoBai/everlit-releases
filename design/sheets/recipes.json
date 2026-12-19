@@ -3696,5 +3696,221 @@
    "botanicalmachinery:runic_altar"
   ],
   "source": "第二章的魔力绿宝石替代做法，同样需要工艺核心与一阶火种。"
+ },
+ {
+  "id": "home_computercraft_computer_normal",
+  "type": "shaped",
+  "output": "computercraft:computer_normal",
+  "count": 1,
+  "pattern": [
+   "SXS",
+   "SRS",
+   "SGS"
+  ],
+  "key": {
+   "S": "#forge:stone",
+   "G": "#forge:glass_panes",
+   "R": "#forge:dusts/redstone",
+   "X": "everlit:tech_core_ch1"
+  },
+  "replaces": [
+   "computercraft:computer_normal",
+   "computercraft:computer_advanced"
+  ],
+  "source": "homing.csv · CC: Tweaked · 普通电脑带核心，高级电脑只允许从普通电脑升级"
+ },
+ {
+  "id": "home_powah_dielectric_casing",
+  "type": "shaped",
+  "output": "powah:dielectric_casing",
+  "count": 1,
+  "pattern": [
+   "ihi",
+   "vXv",
+   "ihi"
+  ],
+  "key": {
+   "v": "powah:dielectric_rod",
+   "h": "powah:dielectric_rod_horizontal",
+   "i": "minecraft:iron_ingot",
+   "X": "everlit:tech_core_ch2"
+  },
+  "replaces": [
+   "powah:crafting/dielectric_casing"
+  ],
+  "source": "homing.csv · Powah! · 供电设备的介电机壳"
+ },
+ {
+  "id": "home_thermal_energy_duct",
+  "type": "shaped",
+  "output": "thermal:energy_duct",
+  "count": 4,
+  "pattern": [
+   "RXR",
+   "LGL",
+   "RRR"
+  ],
+  "key": {
+   "G": "#forge:glass",
+   "L": "#forge:ingots/lead",
+   "R": "#forge:dusts/redstone",
+   "X": "everlit:tech_core_ch2"
+  },
+  "replaces": [
+   "thermal:energy_duct_4"
+  ],
+  "source": "homing.csv · Thermal Dynamics · 每批四根能量管道"
+ },
+ {
+  "id": "home_thermal_fluid_duct",
+  "type": "shaped",
+  "output": "thermal:fluid_duct",
+  "count": 4,
+  "pattern": [
+   " X ",
+   "CLC"
+  ],
+  "key": {
+   "C": "#forge:ingots/bronze",
+   "L": "#forge:ingots/lead",
+   "X": "everlit:tech_core_ch2"
+  },
+  "replaces": [
+   "thermal:fluid_duct_4"
+  ],
+  "source": "homing.csv · Thermal Dynamics · 每批四根普通流体管道"
+ },
+ {
+  "id": "home_thermal_fluid_duct_windowed",
+  "type": "shaped",
+  "output": "thermal:fluid_duct_windowed",
+  "count": 4,
+  "pattern": [
+   " X ",
+   "CGC"
+  ],
+  "key": {
+   "C": "#forge:ingots/bronze",
+   "G": "#thermal:glass/hardened",
+   "X": "everlit:tech_core_ch2"
+  },
+  "replaces": [
+   "thermal:fluid_duct_windowed_4"
+  ],
+  "source": "homing.csv · Thermal Dynamics · 每批四根透明流体管道"
+ },
+ {
+  "id": "home_bigreactors_basic_reactorcontroller",
+  "type": "shaped",
+  "output": "bigreactors:basic_reactorcontroller",
+  "count": 1,
+  "pattern": [
+   "XKC",
+   "YDY",
+   "CRC"
+  ],
+  "key": {
+   "C": "bigreactors:basic_reactorcasing",
+   "D": "#forge:gems/diamond",
+   "R": "#forge:dusts/redstone",
+   "K": "minecraft:comparator",
+   "Y": "#forge:ingots/uranium",
+   "X": "everlit:tech_core_ch3"
+  },
+  "replaces": [
+   "bigreactors:reactor/basic/controller_ingots_uranium",
+   "bigreactors:reactor/basic/controller_ingots_yellorium"
+  ],
+  "source": "homing.csv · Extreme Reactors · 基础反应堆控制器，每座一个"
+ },
+ {
+  "id": "home_bigreactors_reinforced_reactorcontroller",
+  "type": "shaped",
+  "output": "bigreactors:reinforced_reactorcontroller",
+  "count": 1,
+  "pattern": [
+   "XKC",
+   "YDY",
+   "CRC"
+  ],
+  "key": {
+   "C": "bigreactors:reinforced_reactorcasing",
+   "D": "#forge:storage_blocks/diamond",
+   "R": "#forge:dusts/redstone",
+   "K": "minecraft:comparator",
+   "Y": "#forge:ingots/uranium",
+   "X": "everlit:tech_core_ch3"
+  },
+  "replaces": [
+   "bigreactors:reactor/reinforced/controller_ingots_uranium",
+   "bigreactors:reactor/reinforced/controller_ingots_yellorium"
+  ],
+  "source": "homing.csv · Extreme Reactors · 强化反应堆控制器，每座一个"
+ },
+ {
+  "id": "home_appmek_chemical_cell_housing",
+  "type": "shaped",
+  "output": "appmek:chemical_cell_housing",
+  "count": 1,
+  "pattern": [
+   "QRQ",
+   "RXR",
+   "OOO"
+  ],
+  "key": {
+   "O": "#forge:ingots/osmium",
+   "Q": "ae2:quartz_glass",
+   "R": "#forge:dusts/redstone",
+   "X": "everlit:tech_core_ch3"
+  },
+  "replaces": [
+   "appmek:chemical_cell_housing"
+  ],
+  "source": "homing.csv · Applied Mekanistics · ME 化学品元件外壳"
+ },
+ {
+  "id": "home_advanced_ae_reaction_chamber",
+  "type": "shaped",
+  "output": "advanced_ae:reaction_chamber",
+  "count": 1,
+  "pattern": [
+   "XME",
+   "FVF",
+   "GBG"
+  ],
+  "key": {
+   "B": "minecraft:bucket",
+   "E": "ae2:fluix_dust",
+   "F": "ae2:fluix_dust",
+   "G": "minecraft:glowstone_dust",
+   "M": "ae2:condenser",
+   "V": "ae2:vibration_chamber",
+   "X": "everlit:tech_core_ch4"
+  },
+  "replaces": [
+   "advanced_ae:reactionchamber"
+  ],
+  "source": "homing.csv · AdvancedAE · 量子部件加工用反应室"
+ },
+ {
+  "id": "home_draconicevolution_crafting_core",
+  "type": "shaped",
+  "output": "draconicevolution:crafting_core",
+  "count": 1,
+  "pattern": [
+   "XBA",
+   "BCB",
+   "ABA"
+  ],
+  "key": {
+   "A": "#forge:storage_blocks/lapis",
+   "B": "#forge:gems/diamond",
+   "C": "draconicevolution:draconium_core",
+   "X": "everlit:tech_core_ch5"
+  },
+  "replaces": [
+   "draconicevolution:machines/crafting_core"
+  ],
+  "source": "homing.csv · Draconic Evolution · 聚合装置的合成核心"
  }
 ]

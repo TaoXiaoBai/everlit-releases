@@ -1,0 +1,316 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "works_nexus_grid"
+	group: "6158DAFE3B9418F5"
+	icon: "computercraft:computer_normal"
+	id: "707C22171D27C991"
+	order_index: 16
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["095663093F98233E"]
+			description: ["{everlit.quest.gridkit_terminal.text0}"]
+			hide_until_deps_complete: true
+			icon: "computercraft:computer_normal"
+			id: "14ED8111EA0C53EE"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0EFCF73842EC4BCA"
+					item: "computercraft:computer_normal"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.gridkit_terminal.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["095663093F98233E"]
+			description: ["{everlit.quest.gridkit_upgrade.text0}"]
+			hide_until_deps_complete: true
+			icon: "computercraft:computer_advanced"
+			id: "509F64DCAB518271"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "126DA80A59E739BD"
+					item: "computercraft:computer_advanced"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.gridkit_upgrade.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["42A02738B7A4E4CA"]
+			description: ["{everlit.quest.gridkit_rods.text0}"]
+			hide_until_deps_complete: true
+			icon: "powah:dielectric_rod"
+			id: "317B12C0A288C9AE"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "62FA0ACBAEDABE83"
+					item: "powah:dielectric_rod"
+					type: "item"
+				}
+				{
+					id: "7B7DB6E1B1C3B57B"
+					item: "powah:dielectric_rod_horizontal"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.gridkit_rods.title}"
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"42A02738B7A4E4CA"
+				"317B12C0A288C9AE"
+			]
+			description: ["{everlit.quest.gridkit_dielectric.text0}"]
+			hide_until_deps_complete: true
+			icon: "powah:dielectric_casing"
+			id: "200185C16A5F799C"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6A076E5936FA6367"
+					item: "powah:dielectric_casing"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.gridkit_dielectric.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42A02738B7A4E4CA"]
+			description: ["{everlit.quest.gridkit_ducts.text0}"]
+			hide_until_deps_complete: true
+			icon: "thermal:energy_duct"
+			id: "348B665638454397"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "27A34AB37FE82B15"
+					item: "thermal:energy_duct"
+					type: "item"
+				}
+				{
+					id: "70484B1911B67B99"
+					item: "thermal:fluid_duct"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.gridkit_ducts.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["42A02738B7A4E4CA"]
+			description: ["{everlit.quest.gridkit_glass.text0}"]
+			hide_until_deps_complete: true
+			icon: "thermal:fluid_duct_windowed"
+			id: "0236B5AA9A8C006F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "44FFD65719E1F874"
+					item: "thermal:fluid_duct_windowed"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.gridkit_glass.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["75D6B57102F233CA"]
+			description: ["{everlit.quest.gridkit_basic_case.text0}"]
+			hide_until_deps_complete: true
+			icon: "bigreactors:basic_reactorcasing"
+			id: "20D3137907008EDB"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "457036EE0D76F988"
+					item: "bigreactors:basic_reactorcasing"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.gridkit_basic_case.title}"
+			x: 8.0d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"75D6B57102F233CA"
+				"20D3137907008EDB"
+			]
+			description: ["{everlit.quest.gridkit_basic.text0}"]
+			hide_until_deps_complete: true
+			icon: "bigreactors:basic_reactorcontroller"
+			id: "29B58BCA4C642200"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "09020238025E874A"
+					item: "bigreactors:basic_reactorcontroller"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.gridkit_basic.title}"
+			x: 10.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["75D6B57102F233CA"]
+			description: ["{everlit.quest.gridkit_reinforced_case.text0}"]
+			hide_until_deps_complete: true
+			icon: "bigreactors:reinforced_reactorcasing"
+			id: "0757F95D3E984713"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1B4D1B667BC174D0"
+					item: "bigreactors:reinforced_reactorcasing"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.gridkit_reinforced_case.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"75D6B57102F233CA"
+				"0757F95D3E984713"
+			]
+			description: ["{everlit.quest.gridkit_reinforced.text0}"]
+			hide_until_deps_complete: true
+			icon: "bigreactors:reinforced_reactorcontroller"
+			id: "393E52236B7C4419"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2A896F5662274413"
+					item: "bigreactors:reinforced_reactorcontroller"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.gridkit_reinforced.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["75D6B57102F233CA"]
+			description: ["{everlit.quest.gridkit_housing.text0}"]
+			hide_until_deps_complete: true
+			icon: "appmek:chemical_cell_housing"
+			id: "77DE683AB3DE93EC"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "11E37E3B61E9B757"
+					item: "appmek:chemical_cell_housing"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.gridkit_housing.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7DEE47B11D837029"]
+			description: ["{everlit.quest.gridkit_reaction.text0}"]
+			hide_until_deps_complete: true
+			icon: "advanced_ae:reaction_chamber"
+			id: "3AB5351388A21060"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2A256E17E06768F3"
+					item: "advanced_ae:reaction_chamber"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.gridkit_reaction.title}"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["735224A267C7B83F"]
+			description: ["{everlit.quest.gridkit_draconium.text0}"]
+			hide_until_deps_complete: true
+			icon: "draconicevolution:draconium_core"
+			id: "6161E13FAEB21634"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1977E7BA366A0F2D"
+					item: "draconicevolution:draconium_core"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.gridkit_draconium.title}"
+			x: 16.0d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"735224A267C7B83F"
+				"6161E13FAEB21634"
+			]
+			description: ["{everlit.quest.gridkit_fusion.text0}"]
+			hide_until_deps_complete: true
+			icon: "draconicevolution:crafting_core"
+			id: "34A84A6F0DF21769"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "00667DAA2D60C6D0"
+					item: "draconicevolution:crafting_core"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.gridkit_fusion.title}"
+			x: 16.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.nexus_grid.sub0}"]
+	title: "{everlit.chapter.nexus_grid.title}"
+}
