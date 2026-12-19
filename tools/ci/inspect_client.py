@@ -75,6 +75,9 @@ def profile_client(out):
                 actual = actual.get(part) if isinstance(actual, dict) else None
             if actual != target:
                 errors.append(f"{name} {key}={actual}，应为 {target}")
+    # 模型按需加载是整合包自己带的设置。不开时 4608 MiB 的堆进不了世界（issue #194）。
+    if "mixin.perf.dynamic_resources=true" not in values.get("modernfix-mixins.properties", []):
+        errors.append("modernfix-mixins.properties 里没有 mixin.perf.dynamic_resources=true")
     return errors
 
 
