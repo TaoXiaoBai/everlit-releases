@@ -230,6 +230,11 @@ def main(argv):
     popups = sorted({part for s in screens for part in s.split(" -> ") if re.search(r"Welcome|Warning|Notice|Changelog", part.rsplit(".", 1)[-1])})
     popup_ok = not popups
     print(f"| 第一次启动没有别的模组弹出的提示界面 | {'通过' if popup_ok else '**不符**'} | {'没有' if popup_ok else '；'.join(popups)} |")
+    # 主菜单要是原版那一个：全景和标题由本包的贴图顶替。别的模组把主菜单整个换掉的话，这些贴图就白画了。
+    menus = sorted({part for s in screens for part in s.split(" -> ") if re.search(r"MainMenu|TitleScreen", part.rsplit(".", 1)[-1])})
+    menu_ok = menus == ["net.minecraft.client.gui.screens.TitleScreen"] or not screens
+    if screens:
+        print(f"| 主菜单是原版界面 | {'通过' if menu_ok else '**不符**'} | {'；'.join(menus) or '没有记录到主菜单'} |")
     hold = [line.split("[everlit-ci] hold: ", 1)[1].strip() for line in text if "[everlit-ci] hold: 放行" in line]
     hold_ok = hold_complete(hold)
     if joined:
@@ -307,7 +312,7 @@ def main(argv):
         print("\n日志末尾：\n\n```")
         print("\n".join(x[:300] for x in text[-60:]))
         print("```")
-    ok = outcome == "success" and joined and not compat and not structures and not resets and not crashes and not resource_own and player_ok and hold_ok and not oom and emi_ok and text_ok and lang_ok and forge_ok and popup_ok and opening_ok and names_ok and not broken
+    ok = outcome == "success" and joined and not compat and not structures and not resets and not crashes and not resource_own and menu_ok and player_ok and hold_ok and not oom and emi_ok and text_ok and lang_ok and forge_ok and popup_ok and opening_ok and names_ok and not broken
     desc = f"{'进了世界' if joined else '没进世界'}；ERROR {levels['ERROR']}；本包资源报错 {len(resource_own)}"
     if structures:
         desc += f"；悬挂位置异常 {structures['anchor']}，感测体监听异常 {structures['sensor']}"

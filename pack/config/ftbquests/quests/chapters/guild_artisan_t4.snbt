@@ -79,7 +79,6 @@
 				"{everlit.quest.artisan4_extractor.text0}"
 				""
 				"{everlit.quest.artisan4_extractor.text2}"
-				"{everlit.quest.artisan4_extractor.text3}"
 			]
 			id: "24D40530C8B80DE5"
 			rewards: [
@@ -107,7 +106,6 @@
 				"{everlit.quest.artisan4_latex.text0}"
 				""
 				"{everlit.quest.artisan4_latex.text2}"
-				"{everlit.quest.artisan4_latex.text3}"
 			]
 			id: "04BFEE0A1694F506"
 			rewards: [
@@ -168,7 +166,6 @@
 				"{everlit.quest.artisan4_chamber.text0}"
 				""
 				"{everlit.quest.artisan4_chamber.text2}"
-				"{everlit.quest.artisan4_chamber.text3}"
 			]
 			id: "56CAF86CF586E02C"
 			rewards: [
@@ -339,10 +336,7 @@
 		}
 		{
 			dependencies: ["62B6F38F549EBFF0"]
-			description: [
-				"{everlit.quest.artisan4_refiner.text0}"
-				"{everlit.quest.artisan4_refiner.text1}"
-			]
+			description: ["{everlit.quest.artisan4_refiner.text0}"]
 			id: "13A0BA39F29EA2B3"
 			optional: true
 			rewards: [

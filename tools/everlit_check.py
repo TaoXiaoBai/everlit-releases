@@ -123,9 +123,6 @@ def _known_items(root: Path):
         extra = root / "design/sheets/workshop_items.json"
         if extra.is_file():
             known.update(json.loads(extra.read_text(encoding="utf-8")))
-        machine_items = root / "design/sheets/machine_items.json"
-        if machine_items.exists():
-            known.update(json.loads(machine_items.read_text(encoding="utf-8")))
     return known, have_snapshot
 
 
