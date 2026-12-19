@@ -1,0 +1,238 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_nexus_t7"
+	group: "4541C4503DB78235"
+	icon: "everlit:kindling_nexus_t7"
+	id: "08ECCBA18CD1BEFB"
+	order_index: 13
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"65B7E46E7D8F732B"
+				"0DDD2178F20523B1"
+			]
+			description: [
+				"{everlit.quest.nexus7_kindling.text0}"
+				""
+				"{everlit.quest.nexus7_kindling.text2}"
+				""
+				"{everlit.quest.nexus7_kindling.text4}"
+			]
+			id: "56762C1E27B4ADC8"
+			rewards: [
+				{
+					id: "3BF3433F3D6366EC"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+				{
+					count: 10
+					id: "6623485D55B84A47"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "487363886D9D20FA"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "4F8A1CC69BCCB67D"
+					item: "everlit:kindling_nexus_t7"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus7_kindling.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"65B7E46E7D8F732B"
+				"0DDD2178F20523B1"
+			]
+			description: ["{everlit.quest.nexus7_stock.text0}"]
+			id: "365D298B5EEFEA32"
+			optional: true
+			rewards: [
+				{
+					id: "2C097F7A93316229"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "5D9AB6AC707E31AB"
+					item: "everlit:kindling_nexus_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus7_stock.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["365D298B5EEFEA32"]
+			description: ["{everlit.quest.nexus7_shield.text0}"]
+			id: "138750837E968002"
+			optional: true
+			rewards: [
+				{
+					id: "7D33D2BC6A1FCC5D"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0ABAB4D5D2F8937E"
+					item: "everlit:press_nexus_t7"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus7_shield.title}"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["138750837E968002"]
+			description: ["{everlit.quest.nexus7_star.text0}"]
+			id: "5F6E9A3DD5F20AD3"
+			optional: true
+			rewards: [
+				{
+					id: "3232480361C2D4B0"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "489AECFA9723980B"
+					item: "gtceu:quantum_star"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus7_star.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["5F6E9A3DD5F20AD3"]
+			description: ["{everlit.quest.nexus7_field.text0}"]
+			id: "0A067FC9E42C0D91"
+			optional: true
+			rewards: [
+				{
+					id: "33F87645BBCBC52B"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "40E8FE3BA185BEE2"
+					item: "gtceu:iv_field_generator"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus7_field.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["0A067FC9E42C0D91"]
+			description: ["{everlit.quest.nexus7_plate.text0}"]
+			id: "6B8D29C8B042420C"
+			optional: true
+			rewards: [
+				{
+					id: "5419B066B47646E8"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4B78C5FA663E4E80"
+					item: "ad_astra:calorite_plate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus7_plate.title}"
+			x: 8.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["6B8D29C8B042420C"]
+			description: ["{everlit.quest.nexus7_boiler.text0}"]
+			id: "081407802E109467"
+			optional: true
+			rewards: [
+				{
+					id: "61623B90E0FB1E72"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "30406A22C98A9F5B"
+					item: "everlit:kindling_artisan_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus7_boiler.title}"
+			x: 10.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["081407802E109467"]
+			description: ["{everlit.quest.nexus7_hunt.text0}"]
+			id: "3813E25F86D9E52B"
+			optional: true
+			rewards: [
+				{
+					id: "32D9ADAA777E3A1A"
+					item: "everlit:guild_coin_nexus"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0B5FB9BB86D61C8D"
+					item: "everlit:kindling_expedition_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.nexus7_hunt.title}"
+			x: 12.0d
+			y: -3.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.nexus_t7.sub0}"]
+	title: "{everlit.chapter.nexus_t7.title}"
+}
