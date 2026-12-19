@@ -833,6 +833,17 @@ class Expansion(unittest.TestCase):
                 self.assertIn(b"renderDistance:3", options.read_bytes())
                 self.assertTrue(fix.exists())
 
+    def test_pack_ships_dynamic_resources(self):
+        """整合包自带的 ModernFix 设置里要有模型按需加载，而且这个文件不标 preserve：升级时要能送到已有的实例里。"""
+        import tomllib
+        text = (ci_inputs.ROOT / "pack/config/modernfix-mixins.properties").read_text(encoding="ascii")
+        lines = [line.strip() for line in text.splitlines() if line.strip() and not line.startswith("#")]
+        self.assertEqual(lines, ["mixin.perf.dynamic_resources=true"])
+        index = tomllib.loads((ci_inputs.ROOT / "pack/index.toml").read_text(encoding="utf-8"))
+        entry = [e for e in index["files"] if e["file"] == "config/modernfix-mixins.properties"]
+        self.assertEqual(len(entry), 1)
+        self.assertIsNot(entry[0].get("preserve"), True)
+
     def test_client_profile_not_left_on_player(self):
         """量内存用的开关不能留在主干上：留着的话每一轮都不再测功能。"""
         profile = ci_inputs.ROOT / "tools/ci/client_profile.txt"
