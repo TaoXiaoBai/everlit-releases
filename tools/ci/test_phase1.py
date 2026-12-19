@@ -328,6 +328,33 @@ class Expansion(unittest.TestCase):
                 self.assertIn(str(tick), version)
                 self.assertIn(f"{count * row['eut'] if n > 1 else 0} EU/t", version)
 
+    def test_added_marks_and_licence_copies(self):
+        root = ci_inputs.ROOT
+        marks = everlit_gen.read_csv(root / "design/sheets/loot.csv")
+        rows = {r["id"]: r for r in everlit_gen.read_json(root / "design/sheets/recipes.json", [])}
+        allquests = {q["key"]: q for _, q in everlit_quests.all_quests(self.book)}
+        for n in range(1, 7):
+            licence = f"everlit:hunt_license_ch{n}"
+            originals = [r["item"] for r in marks[:20] if r["chapter"] == str(n)]
+            self.assertCountEqual(rows[f"hunt_license_ch{n}"]["ingredients"], originals + ["minecraft:paper"])
+            if n not in (3, 4, 5):
+                self.assertNotIn(f"hunt_copy_ch{n}", rows)
+                continue
+            additional = [r["item"] for r in marks[20:] if r["chapter"] == str(n)]
+            copy = rows[f"hunt_copy_ch{n}"]
+            self.assertEqual(copy["ingredients"], [licence, "minecraft:paper"] + additional)
+            self.assertEqual((copy["output"], copy["count"], copy["keep"]), (licence, 1, [licence]))
+            card = allquests[f"expedition{n}_field_copy"]
+            self.assertEqual(card["tasks"], [{"have": licence, "count": 2}])
+            self.assertIn(f"expedition{n}_license", card["deps"])
+            fields = [allquests[k] for k in card["deps"] if "_field_" in k]
+            self.assertCountEqual([f["tasks"][0]["have"] for f in fields], additional)
+            for q in fields + [card]:
+                self.assertTrue(q["optional"])
+                self.assertFalse(q.get("rewards"))
+                self.assertFalse(any(q["key"] in x.get("deps", []) and not x.get("optional")
+                                     for x in allquests.values()))
+
     def test_saved_progress_baseline(self):
         before = json.loads(Path(__file__).with_name("quest_compat.json").read_text(encoding="utf-8"))
         self.assertEqual(sum(n for n, digest in before.values()), 1402)

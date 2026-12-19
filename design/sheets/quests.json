@@ -35847,6 +35847,256 @@
      ],
      "optional": true,
      "icon": "everlit:mark_ice_dragon"
+    },
+    {
+     "key": "expedition3_field_gorgon",
+     "title": "追踪 · 蛇发女妖",
+     "pos": [
+      -8,
+      22
+     ],
+     "deps": [
+      "expedition3_intro"
+     ],
+     "text": [
+      "在蛇发女妖神庙准备好遮挡视线的掩体。符合条件的目标每次掉两枚。背包登记一枚，另一枚可制3阶猎证副本。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_gorgon",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:mark_gorgon"
+    },
+    {
+     "key": "expedition3_field_cyclops",
+     "title": "追踪 · 独眼巨人",
+     "pos": [
+      -6,
+      22
+     ],
+     "deps": [
+      "expedition3_intro"
+     ],
+     "text": [
+      "在海边留意独眼巨人的洞穴，先看清退路。符合条件的目标每次掉两枚。背包登记一枚，另一枚可制3阶猎证副本。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_cyclops",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:mark_cyclops"
+    },
+    {
+     "key": "expedition4_field_hydra",
+     "title": "追踪 · 九头蛇",
+     "pos": [
+      -4,
+      22
+     ],
+     "deps": [
+      "expedition4_intro"
+     ],
+     "text": [
+      "在沼泽寻找九头蛇，出发前准备解毒。符合条件的目标每次掉两枚。背包登记一枚，另一枚可制4阶猎证副本。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_hydra",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:mark_hydra"
+    },
+    {
+     "key": "expedition4_field_fire_dragon",
+     "title": "追踪 · 火龙",
+     "pos": [
+      -2,
+      22
+     ],
+     "deps": [
+      "expedition4_intro"
+     ],
+     "text": [
+      "辨认焦黑的龙巢，只登记野生火龙的印记。符合条件的目标每次掉两枚。背包登记一枚，另一枚可制4阶猎证副本。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_fire_dragon",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:mark_fire_dragon"
+    },
+    {
+     "key": "expedition4_field_ice_dragon",
+     "title": "追踪 · 冰龙",
+     "pos": [
+      0,
+      22
+     ],
+     "deps": [
+      "expedition4_intro"
+     ],
+     "text": [
+      "在寒冷地区寻找冰龙巢，只收野生冰龙印记。符合条件的目标每次掉两枚。背包登记一枚，另一枚可制4阶猎证副本。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_ice_dragon",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:mark_ice_dragon"
+    },
+    {
+     "key": "expedition4_field_lightning_dragon",
+     "title": "追踪 · 电龙",
+     "pos": [
+      2,
+      22
+     ],
+     "deps": [
+      "expedition4_intro"
+     ],
+     "text": [
+      "留意带有雷击痕迹的龙巢，驯养电龙不出印记。符合条件的目标每次掉两枚。背包登记一枚，另一枚可制4阶猎证副本。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_lightning_dragon",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:mark_lightning_dragon"
+    },
+    {
+     "key": "expedition5_field_luxtructosaurus",
+     "title": "追踪 · 暝煌龙",
+     "pos": [
+      4,
+      22
+     ],
+     "deps": [
+      "expedition5_intro"
+     ],
+     "text": [
+      "先定位史前洞穴，再寻找火山。符合条件的目标每次掉两枚。背包登记一枚，另一枚可制5阶猎证副本。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_luxtructosaurus",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:mark_luxtructosaurus"
+    },
+    {
+     "key": "expedition5_field_captain_cornelia",
+     "title": "追踪 · 船长科妮莉亚亡灵",
+     "pos": [
+      6,
+      22
+     ],
+     "deps": [
+      "expedition5_intro"
+     ],
+     "text": [
+      "在寒海寻找船长的线索，先备水下呼吸和回程用品。符合条件的目标每次掉两枚。背包登记一枚，另一枚可制5阶猎证副本。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:mark_captain_cornelia",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:mark_captain_cornelia"
+    },
+    {
+     "key": "expedition3_field_copy",
+     "title": "3 阶猎证副本",
+     "pos": [
+      -7,
+      26
+     ],
+     "deps": [
+      "expedition3_field_gorgon",
+      "expedition3_field_cyclops",
+      "expedition3_license"
+     ],
+     "text": [
+      "先做好原证。工作台放入原证、一张纸和蛇发女妖、独眼巨人印记各一枚。取走副本，原证留在格中。把两张一起拿在背包里登记，留一张给备用工位。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:hunt_license_ch3",
+       "count": 2
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:hunt_license_ch3"
+    },
+    {
+     "key": "expedition4_field_copy",
+     "title": "4 阶猎证副本",
+     "pos": [
+      -1,
+      26
+     ],
+     "deps": [
+      "expedition4_field_hydra",
+      "expedition4_field_fire_dragon",
+      "expedition4_field_ice_dragon",
+      "expedition4_field_lightning_dragon",
+      "expedition4_license"
+     ],
+     "text": [
+      "先做好原证。工作台放入原证、一张纸和九头蛇、火龙、冰龙、电龙印记各一枚。取走副本，原证留在格中。把两张一起拿在背包里登记，留一张给备用工位。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:hunt_license_ch4",
+       "count": 2
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:hunt_license_ch4"
+    },
+    {
+     "key": "expedition5_field_copy",
+     "title": "5 阶猎证副本",
+     "pos": [
+      5,
+      26
+     ],
+     "deps": [
+      "expedition5_field_luxtructosaurus",
+      "expedition5_field_captain_cornelia",
+      "expedition5_license"
+     ],
+     "text": [
+      "先做好原证。工作台放入原证、一张纸和暝煌龙、船长科妮莉亚亡灵印记各一枚。取走副本，原证留在格中。把两张一起拿在背包里登记，留一张给备用工位。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:hunt_license_ch5",
+       "count": 2
+      }
+     ],
+     "optional": true,
+     "icon": "everlit:hunt_license_ch5"
     }
    ]
   },
@@ -61718,6 +61968,39 @@
    ],
    "input_any": [
     "minecraft:gravel"
+   ]
+  },
+  {
+   "claim": "有原证才能做副本 3",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:hunt_license_ch3",
+   "quests": [
+    "expedition3_field_copy"
+   ],
+   "input_any": [
+    "everlit:mark_gorgon"
+   ]
+  },
+  {
+   "claim": "有原证才能做副本 4",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:hunt_license_ch4",
+   "quests": [
+    "expedition4_field_copy"
+   ],
+   "input_any": [
+    "everlit:mark_hydra"
+   ]
+  },
+  {
+   "claim": "有原证才能做副本 5",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:hunt_license_ch5",
+   "quests": [
+    "expedition5_field_copy"
+   ],
+   "input_any": [
+    "everlit:mark_luxtructosaurus"
    ]
   }
  ],

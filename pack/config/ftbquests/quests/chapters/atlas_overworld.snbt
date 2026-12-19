@@ -855,6 +855,221 @@
 			x: -4.0d
 			y: 18.0d
 		}
+		{
+			dependencies: ["3CBF20E1EBEBCBC9"]
+			description: ["{everlit.quest.expedition3_field_gorgon.text0}"]
+			icon: "everlit:mark_gorgon"
+			id: "5AC7F86C5499B1B7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6C71AC427CDEBE03"
+					item: "everlit:mark_gorgon"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_field_gorgon.title}"
+			x: -8.0d
+			y: 22.0d
+		}
+		{
+			dependencies: ["3CBF20E1EBEBCBC9"]
+			description: ["{everlit.quest.expedition3_field_cyclops.text0}"]
+			icon: "everlit:mark_cyclops"
+			id: "778C90AA947C046A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "60F69D2A5D1B895E"
+					item: "everlit:mark_cyclops"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_field_cyclops.title}"
+			x: -6.0d
+			y: 22.0d
+		}
+		{
+			dependencies: ["5BDA5FC444845E3E"]
+			description: ["{everlit.quest.expedition4_field_hydra.text0}"]
+			icon: "everlit:mark_hydra"
+			id: "3916D80985C499C0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "46510DC0B53F674D"
+					item: "everlit:mark_hydra"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition4_field_hydra.title}"
+			x: -4.0d
+			y: 22.0d
+		}
+		{
+			dependencies: ["5BDA5FC444845E3E"]
+			description: ["{everlit.quest.expedition4_field_fire_dragon.text0}"]
+			icon: "everlit:mark_fire_dragon"
+			id: "251160F110FBC0A2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3E7F4FBDD9F6DAE8"
+					item: "everlit:mark_fire_dragon"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition4_field_fire_dragon.title}"
+			x: -2.0d
+			y: 22.0d
+		}
+		{
+			dependencies: ["5BDA5FC444845E3E"]
+			description: ["{everlit.quest.expedition4_field_ice_dragon.text0}"]
+			icon: "everlit:mark_ice_dragon"
+			id: "3B4DF2EE521A836D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "13795CE48F4BB93B"
+					item: "everlit:mark_ice_dragon"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition4_field_ice_dragon.title}"
+			x: 0.0d
+			y: 22.0d
+		}
+		{
+			dependencies: ["5BDA5FC444845E3E"]
+			description: ["{everlit.quest.expedition4_field_lightning_dragon.text0}"]
+			icon: "everlit:mark_lightning_dragon"
+			id: "6FFA4DB4BBC515CB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0282F11422D35F98"
+					item: "everlit:mark_lightning_dragon"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition4_field_lightning_dragon.title}"
+			x: 2.0d
+			y: 22.0d
+		}
+		{
+			dependencies: ["46B1A5CFCE1CB1FC"]
+			description: ["{everlit.quest.expedition5_field_luxtructosaurus.text0}"]
+			icon: "everlit:mark_luxtructosaurus"
+			id: "7C8E201BA41E6A2F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "60A249FDAA1FB64A"
+					item: "everlit:mark_luxtructosaurus"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_field_luxtructosaurus.title}"
+			x: 4.0d
+			y: 22.0d
+		}
+		{
+			dependencies: ["46B1A5CFCE1CB1FC"]
+			description: ["{everlit.quest.expedition5_field_captain_cornelia.text0}"]
+			icon: "everlit:mark_captain_cornelia"
+			id: "375C2D23A201D4BF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1B285A0E67D659F8"
+					item: "everlit:mark_captain_cornelia"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_field_captain_cornelia.title}"
+			x: 6.0d
+			y: 22.0d
+		}
+		{
+			dependencies: [
+				"5AC7F86C5499B1B7"
+				"778C90AA947C046A"
+				"6D77FF566A4D13F2"
+			]
+			description: ["{everlit.quest.expedition3_field_copy.text0}"]
+			icon: "everlit:hunt_license_ch3"
+			id: "5D377181D0031F17"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "2DE1A853939C51C5"
+					item: "everlit:hunt_license_ch3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_field_copy.title}"
+			x: -7.0d
+			y: 26.0d
+		}
+		{
+			dependencies: [
+				"3916D80985C499C0"
+				"251160F110FBC0A2"
+				"3B4DF2EE521A836D"
+				"6FFA4DB4BBC515CB"
+				"6F41B7FFE33E1A82"
+			]
+			description: ["{everlit.quest.expedition4_field_copy.text0}"]
+			icon: "everlit:hunt_license_ch4"
+			id: "19E7518E58717F6E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "225075511C8C1029"
+					item: "everlit:hunt_license_ch4"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition4_field_copy.title}"
+			x: -1.0d
+			y: 26.0d
+		}
+		{
+			dependencies: [
+				"7C8E201BA41E6A2F"
+				"375C2D23A201D4BF"
+				"774A2631A209EBC3"
+			]
+			description: ["{everlit.quest.expedition5_field_copy.text0}"]
+			icon: "everlit:hunt_license_ch5"
+			id: "767664EBB754432B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "72616049A33E163C"
+					item: "everlit:hunt_license_ch5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition5_field_copy.title}"
+			x: 5.0d
+			y: 26.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.atlas1.sub0}"]
 	title: "{everlit.chapter.atlas1.title}"
