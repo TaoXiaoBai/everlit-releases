@@ -630,8 +630,22 @@ class Expansion(unittest.TestCase):
                 self.assertEqual(q["tasks"][0]["advancement"], "everlit:freight/" + q["key"])
                 prev = q["key"]
         pages = self.book["leaves"]
-        self.assertEqual(len({t["table"] for t in pages}), 18)
-        self.assertCountEqual([t["item"] for t in pages],
+        self.assertEqual(len(pages), 80)
+        self.assertEqual(len({t["table"] for t in pages}), 80)
+        self.assertEqual([t["item"] for t in pages], [f"everlit:leaf_{n}" for n in range(1, 81)])
+        for i, leaf in enumerate(pages, 1):
+            key = f"leaf_{i}"
+            q = self.quests[key]
+            self.assertEqual(q["tasks"], [{"have": leaf["item"], "count": 1}])
+            self.assertRegex(leaf["table"], r"^[a-z0-9_]+:chests?/[a-z0-9_/]+$")
+            if i > 18:
+                self.assertTrue(q["optional"] and q["hide_until_deps_complete"])
+                self.assertRegex(q["deps"][0], r"^ch[1-6]_start$")
+                self.assertFalse(q.get("rewards"))
+                self.assertTrue(q["text"][0])
+        for q in self.quests.values():
+            self.assertFalse(set(q.get("deps", [])) & {f"leaf_{i}" for i in range(19, 81)})
+        self.assertCountEqual([t["item"] for t in pages[:18]],
                               [self.quests[key]["tasks"][0]["have"] for k in ("leaf_return","journal_end_0","journal_end_1") for key in self.quests[k]["deps"]])
 
     def test_final_gates_cannot_be_skipped(self):

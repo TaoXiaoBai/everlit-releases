@@ -624,7 +624,7 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
       if (!freightStage) player.stages.remove('everlit_lit_ch4')
       // 每张真实表只抽取一次，逐表使用新的空双箱。
       var leaves = global.everlitLeaves
-      everlitPlayertestRecord('十八张散页的战利品表', leaves.length == 18, leaves.length)
+      everlitPlayertestRecord('八十张散页的战利品表', leaves.length == 80, leaves.length)
       for (var l = 0; l < leaves.length; l++) {
         var leaf = leaves[l]
         var sample = everlitPlayertestLeaf(server, level, x, y, z, leaf)

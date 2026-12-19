@@ -1,0 +1,242 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "journal_4"
+	group: "077C3C352C5F6793"
+	icon: "minecraft:writable_book"
+	id: "2F543BFF3E47FD1D"
+	order_index: 24
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.leaf_19.text0}"]
+			hide_until_deps_complete: true
+			id: "7ADC57AD4A1904AC"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3621ADD8415D4412"
+					item: "everlit:leaf_19"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.leaf_19.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.leaf_20.text0}"]
+			hide_until_deps_complete: true
+			id: "2AE615D61F613E17"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "140E204DBC74A346"
+					item: "everlit:leaf_20"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.leaf_20.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.leaf_21.text0}"]
+			hide_until_deps_complete: true
+			id: "1F37A4FE2794D6D1"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5F9639F20D85BB66"
+					item: "everlit:leaf_21"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.leaf_21.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.leaf_22.text0}"]
+			hide_until_deps_complete: true
+			id: "76F0B8FDFCF7A206"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "678BCDD5523CE709"
+					item: "everlit:leaf_22"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.leaf_22.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.leaf_23.text0}"]
+			hide_until_deps_complete: true
+			id: "2AE017C4D9ED8B81"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1237671548690B8D"
+					item: "everlit:leaf_23"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.leaf_23.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.leaf_24.text0}"]
+			hide_until_deps_complete: true
+			id: "4DD286ECA465CE6F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6100C7CB500D18AA"
+					item: "everlit:leaf_24"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.leaf_24.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.leaf_25.text0}"]
+			hide_until_deps_complete: true
+			id: "3AAF6CA3784CE325"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3DBE01FCCB7B9B32"
+					item: "everlit:leaf_25"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.leaf_25.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.leaf_26.text0}"]
+			hide_until_deps_complete: true
+			id: "50E060A99F877F99"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "21B9C54A1F2EF4AE"
+					item: "everlit:leaf_26"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.leaf_26.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.leaf_27.text0}"]
+			hide_until_deps_complete: true
+			id: "079B86761D5E634C"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0F60182612EC3B6F"
+					item: "everlit:leaf_27"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.leaf_27.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.leaf_28.text0}"]
+			hide_until_deps_complete: true
+			id: "2CCCD7773FFCD2FC"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "15950EDF7686365B"
+					item: "everlit:leaf_28"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.leaf_28.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.leaf_29.text0}"]
+			hide_until_deps_complete: true
+			id: "399F9F770F5489B0"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2A4FADB36420DAD2"
+					item: "everlit:leaf_29"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.leaf_29.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.leaf_30.text0}"]
+			hide_until_deps_complete: true
+			id: "54721CCBACCF3E7A"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "506903789FD3101A"
+					item: "everlit:leaf_30"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.leaf_30.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.journal_4.sub0}"]
+	title: "{everlit.chapter.journal_4.title}"
+}
