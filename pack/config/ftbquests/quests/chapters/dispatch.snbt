@@ -3,7 +3,7 @@
 	default_quest_shape: ""
 	filename: "dispatch"
 	group: "7660FC59354EE71A"
-	icon: "everlit:guild_coin"
+	icon: "everlit:mastery_seal"
 	id: "04E5A9D28C74839F"
 	order_index: 4
 	quest_links: [ ]
@@ -14,6 +14,7 @@
 				"{everlit.quest.master_artisan_desk.text0}"
 				"{everlit.quest.master_artisan_desk.text1}"
 				"{everlit.quest.master_artisan_desk.text2}"
+				"{everlit.quest.master_artisan_desk.text3}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:stonecutter"
@@ -57,7 +58,7 @@
 					consume_items: true
 					count: 8L
 					id: "2744406288668192"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_artisan"
 					type: "item"
 				}
 			]
@@ -88,7 +89,7 @@
 					consume_items: true
 					count: 16L
 					id: "7C3D9EDBA9015F39"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_artisan"
 					type: "item"
 				}
 			]
@@ -119,7 +120,7 @@
 					consume_items: true
 					count: 16L
 					id: "19C8FDE0703C32D6"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_artisan"
 					type: "item"
 				}
 			]
@@ -132,7 +133,10 @@
 				"7B929CF165742F5A"
 				"70A99421046740DC"
 			]
-			description: ["{everlit.quest.master_artisan_lead.text0}"]
+			description: [
+				"{everlit.quest.master_artisan_lead.text0}"
+				"{everlit.quest.master_artisan_lead.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:stonecutter"
 			id: "5207C743F9E196A9"
@@ -153,7 +157,13 @@
 					consume_items: true
 					count: 32L
 					id: "45FFE5AE936827A3"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_artisan"
+					type: "item"
+				}
+				{
+					consume_items: true
+					id: "5E24F4F64DE085A5"
+					item: "everlit:mastery_seal"
 					type: "item"
 				}
 			]
@@ -167,6 +177,7 @@
 				"{everlit.quest.master_nexus_desk.text0}"
 				"{everlit.quest.master_nexus_desk.text1}"
 				"{everlit.quest.master_nexus_desk.text2}"
+				"{everlit.quest.master_nexus_desk.text3}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smithing_table"
@@ -210,7 +221,7 @@
 					consume_items: true
 					count: 8L
 					id: "36FFF7882153433F"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_nexus"
 					type: "item"
 				}
 			]
@@ -241,7 +252,7 @@
 					consume_items: true
 					count: 16L
 					id: "5E8ADC6DF6B50CFB"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_nexus"
 					type: "item"
 				}
 			]
@@ -272,7 +283,7 @@
 					consume_items: true
 					count: 16L
 					id: "76A09C856D0C2E5F"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_nexus"
 					type: "item"
 				}
 			]
@@ -285,7 +296,10 @@
 				"39F836508EDD493C"
 				"0754E9B93FFA7393"
 			]
-			description: ["{everlit.quest.master_nexus_lead.text0}"]
+			description: [
+				"{everlit.quest.master_nexus_lead.text0}"
+				"{everlit.quest.master_nexus_lead.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smithing_table"
 			id: "6B552901E847A1E9"
@@ -306,7 +320,13 @@
 					consume_items: true
 					count: 32L
 					id: "2BFDAB13B19E4135"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_nexus"
+					type: "item"
+				}
+				{
+					consume_items: true
+					id: "0E2A90DACAE9D8AA"
+					item: "everlit:mastery_seal"
 					type: "item"
 				}
 			]
@@ -320,6 +340,7 @@
 				"{everlit.quest.master_arcane_desk.text0}"
 				"{everlit.quest.master_arcane_desk.text1}"
 				"{everlit.quest.master_arcane_desk.text2}"
+				"{everlit.quest.master_arcane_desk.text3}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:lectern"
@@ -363,7 +384,7 @@
 					consume_items: true
 					count: 8L
 					id: "3FB6509138C2995B"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_arcane"
 					type: "item"
 				}
 			]
@@ -394,7 +415,7 @@
 					consume_items: true
 					count: 16L
 					id: "5BDEFA079E46A7BB"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_arcane"
 					type: "item"
 				}
 			]
@@ -425,7 +446,7 @@
 					consume_items: true
 					count: 16L
 					id: "198630C7830D4552"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_arcane"
 					type: "item"
 				}
 			]
@@ -438,7 +459,10 @@
 				"62558755AA8C103B"
 				"2911C595B2F45BCD"
 			]
-			description: ["{everlit.quest.master_arcane_lead.text0}"]
+			description: [
+				"{everlit.quest.master_arcane_lead.text0}"
+				"{everlit.quest.master_arcane_lead.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:lectern"
 			id: "00E2D3C613825A59"
@@ -459,7 +483,13 @@
 					consume_items: true
 					count: 32L
 					id: "6C4F2D18469CE260"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_arcane"
+					type: "item"
+				}
+				{
+					consume_items: true
+					id: "529BCAB5BAFD6320"
+					item: "everlit:mastery_seal"
 					type: "item"
 				}
 			]
@@ -473,6 +503,7 @@
 				"{everlit.quest.master_expedition_desk.text0}"
 				"{everlit.quest.master_expedition_desk.text1}"
 				"{everlit.quest.master_expedition_desk.text2}"
+				"{everlit.quest.master_expedition_desk.text3}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:cartography_table"
@@ -516,7 +547,7 @@
 					consume_items: true
 					count: 8L
 					id: "3ED0AA472F2D12C6"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_expedition"
 					type: "item"
 				}
 			]
@@ -547,7 +578,7 @@
 					consume_items: true
 					count: 16L
 					id: "704D195B4773354B"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_expedition"
 					type: "item"
 				}
 			]
@@ -578,7 +609,7 @@
 					consume_items: true
 					count: 16L
 					id: "086631C65BADA4DE"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_expedition"
 					type: "item"
 				}
 			]
@@ -591,7 +622,10 @@
 				"38DE0687168F1D4A"
 				"4E4723EB1E49D486"
 			]
-			description: ["{everlit.quest.master_expedition_lead.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_lead.text0}"
+				"{everlit.quest.master_expedition_lead.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:cartography_table"
 			id: "2EFA670F09BB8F1D"
@@ -612,7 +646,13 @@
 					consume_items: true
 					count: 32L
 					id: "5E719169A96CD8A2"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_expedition"
+					type: "item"
+				}
+				{
+					consume_items: true
+					id: "54CD32EC9A3393DB"
+					item: "everlit:mastery_seal"
 					type: "item"
 				}
 			]
@@ -626,6 +666,7 @@
 				"{everlit.quest.master_harvest_desk.text0}"
 				"{everlit.quest.master_harvest_desk.text1}"
 				"{everlit.quest.master_harvest_desk.text2}"
+				"{everlit.quest.master_harvest_desk.text3}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smoker"
@@ -669,7 +710,7 @@
 					consume_items: true
 					count: 8L
 					id: "119246610B0BF738"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_harvest"
 					type: "item"
 				}
 			]
@@ -700,7 +741,7 @@
 					consume_items: true
 					count: 16L
 					id: "03DB771F3E1F73B3"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_harvest"
 					type: "item"
 				}
 			]
@@ -731,7 +772,7 @@
 					consume_items: true
 					count: 16L
 					id: "4A606D63589E11DB"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_harvest"
 					type: "item"
 				}
 			]
@@ -744,7 +785,10 @@
 				"32A6EC777F00757F"
 				"367E41D2BA4958E5"
 			]
-			description: ["{everlit.quest.master_harvest_lead.text0}"]
+			description: [
+				"{everlit.quest.master_harvest_lead.text0}"
+				"{everlit.quest.master_harvest_lead.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smoker"
 			id: "7A70F100F18F7CA0"
@@ -765,7 +809,13 @@
 					consume_items: true
 					count: 32L
 					id: "6D1B84228CB4A98D"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_harvest"
+					type: "item"
+				}
+				{
+					consume_items: true
+					id: "26777D4FDCA9AA8F"
+					item: "everlit:mastery_seal"
 					type: "item"
 				}
 			]
@@ -779,6 +829,7 @@
 				"{everlit.quest.master_builder_desk.text0}"
 				"{everlit.quest.master_builder_desk.text1}"
 				"{everlit.quest.master_builder_desk.text2}"
+				"{everlit.quest.master_builder_desk.text3}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:crafting_table"
@@ -822,7 +873,7 @@
 					consume_items: true
 					count: 8L
 					id: "5C2E3BD84E8DE272"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_builder"
 					type: "item"
 				}
 			]
@@ -853,7 +904,7 @@
 					consume_items: true
 					count: 16L
 					id: "339B045A634E4664"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_builder"
 					type: "item"
 				}
 			]
@@ -884,7 +935,7 @@
 					consume_items: true
 					count: 16L
 					id: "63078DABE21673D5"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_builder"
 					type: "item"
 				}
 			]
@@ -897,7 +948,10 @@
 				"6253833D0A25C2C0"
 				"1CBC6885C525E1CC"
 			]
-			description: ["{everlit.quest.master_builder_lead.text0}"]
+			description: [
+				"{everlit.quest.master_builder_lead.text0}"
+				"{everlit.quest.master_builder_lead.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:crafting_table"
 			id: "0A0D4340DB01E173"
@@ -918,7 +972,13 @@
 					consume_items: true
 					count: 32L
 					id: "0B7C7CE52E5D28D6"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_builder"
+					type: "item"
+				}
+				{
+					consume_items: true
+					id: "163DD088E32D5263"
+					item: "everlit:mastery_seal"
 					type: "item"
 				}
 			]
@@ -928,7 +988,10 @@
 		}
 		{
 			dependencies: ["5207C743F9E196A9"]
-			description: ["{everlit.quest.master_artisan_pack.text0}"]
+			description: [
+				"{everlit.quest.master_artisan_pack.text0}"
+				"{everlit.quest.master_artisan_pack.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:stonecutter"
 			id: "5B332613D7F14874"
@@ -949,7 +1012,13 @@
 					consume_items: true
 					count: 24L
 					id: "713AFB2A4D1F18FA"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_artisan"
+					type: "item"
+				}
+				{
+					consume_items: true
+					id: "557965FED33DB216"
+					item: "everlit:mastery_seal"
 					type: "item"
 				}
 			]
@@ -959,7 +1028,10 @@
 		}
 		{
 			dependencies: ["5207C743F9E196A9"]
-			description: ["{everlit.quest.master_artisan_rest.text0}"]
+			description: [
+				"{everlit.quest.master_artisan_rest.text0}"
+				"{everlit.quest.master_artisan_rest.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:stonecutter"
 			id: "5D7369BAA0EBEE85"
@@ -980,7 +1052,13 @@
 					consume_items: true
 					count: 24L
 					id: "6B3AC21A72CFCE2C"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_artisan"
+					type: "item"
+				}
+				{
+					consume_items: true
+					id: "647A4E315D9ECB0E"
+					item: "everlit:mastery_seal"
 					type: "item"
 				}
 			]
@@ -990,7 +1068,10 @@
 		}
 		{
 			dependencies: ["6B552901E847A1E9"]
-			description: ["{everlit.quest.master_nexus_pack.text0}"]
+			description: [
+				"{everlit.quest.master_nexus_pack.text0}"
+				"{everlit.quest.master_nexus_pack.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smithing_table"
 			id: "4424A8B20F57D1C1"
@@ -1011,7 +1092,13 @@
 					consume_items: true
 					count: 24L
 					id: "41529E3DD10B25D9"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_nexus"
+					type: "item"
+				}
+				{
+					consume_items: true
+					id: "5C54322038F624A3"
+					item: "everlit:mastery_seal"
 					type: "item"
 				}
 			]
@@ -1021,7 +1108,10 @@
 		}
 		{
 			dependencies: ["6B552901E847A1E9"]
-			description: ["{everlit.quest.master_nexus_rest.text0}"]
+			description: [
+				"{everlit.quest.master_nexus_rest.text0}"
+				"{everlit.quest.master_nexus_rest.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smithing_table"
 			id: "1D0CE4EE095CA353"
@@ -1042,7 +1132,13 @@
 					consume_items: true
 					count: 24L
 					id: "49440ABBB93F7FE7"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_nexus"
+					type: "item"
+				}
+				{
+					consume_items: true
+					id: "1B73D5480ED00300"
+					item: "everlit:mastery_seal"
 					type: "item"
 				}
 			]
@@ -1052,7 +1148,10 @@
 		}
 		{
 			dependencies: ["00E2D3C613825A59"]
-			description: ["{everlit.quest.master_arcane_pack.text0}"]
+			description: [
+				"{everlit.quest.master_arcane_pack.text0}"
+				"{everlit.quest.master_arcane_pack.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:lectern"
 			id: "5D7BA30E7995FB34"
@@ -1073,7 +1172,13 @@
 					consume_items: true
 					count: 24L
 					id: "62D3FA70CE774C35"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_arcane"
+					type: "item"
+				}
+				{
+					consume_items: true
+					id: "25A05EFE76917CF7"
+					item: "everlit:mastery_seal"
 					type: "item"
 				}
 			]
@@ -1083,7 +1188,10 @@
 		}
 		{
 			dependencies: ["00E2D3C613825A59"]
-			description: ["{everlit.quest.master_arcane_rest.text0}"]
+			description: [
+				"{everlit.quest.master_arcane_rest.text0}"
+				"{everlit.quest.master_arcane_rest.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:lectern"
 			id: "0BCA108E3E5DA10D"
@@ -1104,7 +1212,13 @@
 					consume_items: true
 					count: 24L
 					id: "471733797D9AD067"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_arcane"
+					type: "item"
+				}
+				{
+					consume_items: true
+					id: "1E66E1676C8ADF2B"
+					item: "everlit:mastery_seal"
 					type: "item"
 				}
 			]
@@ -1114,7 +1228,10 @@
 		}
 		{
 			dependencies: ["2EFA670F09BB8F1D"]
-			description: ["{everlit.quest.master_expedition_pack.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_pack.text0}"
+				"{everlit.quest.master_expedition_pack.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:cartography_table"
 			id: "75097879011E02B0"
@@ -1135,7 +1252,13 @@
 					consume_items: true
 					count: 24L
 					id: "46153101FC36337E"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_expedition"
+					type: "item"
+				}
+				{
+					consume_items: true
+					id: "752D7EFA360AE558"
+					item: "everlit:mastery_seal"
 					type: "item"
 				}
 			]
@@ -1145,7 +1268,10 @@
 		}
 		{
 			dependencies: ["2EFA670F09BB8F1D"]
-			description: ["{everlit.quest.master_expedition_rest.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_rest.text0}"
+				"{everlit.quest.master_expedition_rest.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:cartography_table"
 			id: "46CB3CEDF3DA8AF7"
@@ -1166,7 +1292,13 @@
 					consume_items: true
 					count: 24L
 					id: "0BBC93490E21406E"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_expedition"
+					type: "item"
+				}
+				{
+					consume_items: true
+					id: "408815164F47A751"
+					item: "everlit:mastery_seal"
 					type: "item"
 				}
 			]
@@ -1176,7 +1308,10 @@
 		}
 		{
 			dependencies: ["7A70F100F18F7CA0"]
-			description: ["{everlit.quest.master_harvest_pack.text0}"]
+			description: [
+				"{everlit.quest.master_harvest_pack.text0}"
+				"{everlit.quest.master_harvest_pack.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smoker"
 			id: "44DEB26A82049182"
@@ -1197,7 +1332,13 @@
 					consume_items: true
 					count: 24L
 					id: "08444A6EA87235A3"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_harvest"
+					type: "item"
+				}
+				{
+					consume_items: true
+					id: "1DDF90D41E92823F"
+					item: "everlit:mastery_seal"
 					type: "item"
 				}
 			]
@@ -1207,7 +1348,10 @@
 		}
 		{
 			dependencies: ["7A70F100F18F7CA0"]
-			description: ["{everlit.quest.master_harvest_rest.text0}"]
+			description: [
+				"{everlit.quest.master_harvest_rest.text0}"
+				"{everlit.quest.master_harvest_rest.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smoker"
 			id: "3C0C5DF7091D4852"
@@ -1228,7 +1372,13 @@
 					consume_items: true
 					count: 24L
 					id: "7AC68F5C1967FB5F"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_harvest"
+					type: "item"
+				}
+				{
+					consume_items: true
+					id: "43C3C0B00557EA1E"
+					item: "everlit:mastery_seal"
 					type: "item"
 				}
 			]
@@ -1238,7 +1388,10 @@
 		}
 		{
 			dependencies: ["0A0D4340DB01E173"]
-			description: ["{everlit.quest.master_builder_pack.text0}"]
+			description: [
+				"{everlit.quest.master_builder_pack.text0}"
+				"{everlit.quest.master_builder_pack.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:crafting_table"
 			id: "1C4CC3611F29AD51"
@@ -1259,7 +1412,13 @@
 					consume_items: true
 					count: 24L
 					id: "57E4D512746484B9"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_builder"
+					type: "item"
+				}
+				{
+					consume_items: true
+					id: "79B68E7EC89C4005"
+					item: "everlit:mastery_seal"
 					type: "item"
 				}
 			]
@@ -1269,7 +1428,10 @@
 		}
 		{
 			dependencies: ["0A0D4340DB01E173"]
-			description: ["{everlit.quest.master_builder_rest.text0}"]
+			description: [
+				"{everlit.quest.master_builder_rest.text0}"
+				"{everlit.quest.master_builder_rest.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:crafting_table"
 			id: "243A289FA9D575DC"
@@ -1290,7 +1452,13 @@
 					consume_items: true
 					count: 24L
 					id: "4C878CE734C8DB3D"
-					item: "everlit:guild_coin"
+					item: "everlit:guild_coin_builder"
+					type: "item"
+				}
+				{
+					consume_items: true
+					id: "5E4F7EA646A1FB23"
+					item: "everlit:mastery_seal"
 					type: "item"
 				}
 			]

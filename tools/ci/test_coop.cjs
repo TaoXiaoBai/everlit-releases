@@ -11,7 +11,7 @@ for(const file of ['generated_station','station','generated_harbor','harbor','ge
  vm.runInContext(fs.readFileSync('pack/kubejs/server_scripts/everlit_'+file+'.js','utf8'),ctx)
 let stamps=[]
 ctx.global.everlitCrewStamp=(s,p,k)=>stamps.push(k)
-ctx.global.everlitParty=()=>null;let covered=true, coins=0, off
+ctx.global.everlitParty=()=>null;let covered=true, coins=0, off, deskGuild
 let now=0;ctx.global.everlitBeacon={now:()=>now,covers(){return covered}}
 const beacons=fs.readFileSync('pack/kubejs/server_scripts/everlit_beacon.js','utf8')
 vm.runInContext(beacons.slice(beacons.indexOf('global.everlitAccountId ='),beacons.indexOf('function everlitGridUse')),ctx)
@@ -25,9 +25,10 @@ const server={persistentData:{
 const level={dimension:'minecraft:overworld',isLoaded:()=>true,getBlock:(...args)=>({id:world.get(args.join(','))||'minecraft:air'})}
 const player={level,stages:{has:k=>stages.has(k)},uuid:'00000000-0000-4000-8000-000000000001',getOffhandItem:()=>off,
  isShiftKeyDown:()=>true,isSpectator:()=>false,getAdvancements:()=>({award(adv){if(seen.has(adv))return false;seen.add(adv);return true},getOrStartProgress:adv=>({isDone:()=>seen.has(adv)})}),
- give(pay){assert.equal(pay.id,'everlit:guild_coin');coins+=pay.count}, potionEffects:{add:(...args)=>effects.push(args)}, tell(){}}
+ give(pay){assert.equal(pay.id,'everlit:guild_coin_'+deskGuild);coins+=pay.count}, potionEffects:{add:(...args)=>effects.push(args)}, tell(){}}
 let cargo
 function click(held,id) {
+ deskGuild=ctx.global.everlitDispatchDesks.find(d=>d.block===id)?.guild
  const event={hand:'MAIN_HAND',item:slot('minecraft:'+held),block:{id,x:0,y:0,z:0,inventory:{getSlots:()=>1,getStackInSlot:()=>slot(cargo)}},player,server,cancel(){this.done=true}}
  for (const [block,fn] of callbacks) if (!block||block===id) fn(event)
  assert(event.done)
@@ -49,6 +50,13 @@ for (const d of ctx.global.everlitDispatchDesks) {
  off=slot(...d.orders[0]);desk();assert.equal(coins,0)
  stages.add('everlit_lit_ch1');covered=false;desk();assert.equal(coins,0);covered=true
  off=slot(...d.orders[0],{});desk();assert.equal(coins,0)
+ // Conversion must not pay twice, advance the order, consume a credit or mint from new tokens.
+ off=slot('everlit:guild_coin',64);covered=false;desk();assert.equal(off.count,64);covered=true
+ desk();desk();assert.equal(off.count,0);assert.equal(coins,64)
+ for(const other of ctx.global.everlitDispatchDesks){
+   off=slot('everlit:guild_coin_'+other.guild,64);desk();assert.equal(off.count,64)
+ }
+ assert.equal(coins,64);assert.equal(balances.size,0);assert.equal(seen.size,0);coins=0
  now=0
  for (let i=0;i<12;i++) {
   if(i>=3) {
@@ -323,7 +331,8 @@ console.log('Flat and grouped recipe exports preserve every object')
 
   // Migrate an old UUID receipt once. A second login must neither pay nor mark a second copy.
   vm.runInContext(fs.readFileSync('pack/kubejs/server_scripts/everlit_generated_receipts.js','utf8'),ctx)
-  const receipt=ctx.global.everlitOldSharedRewards[0]
+  const receipt='3CEC670DDAC9A33E' // 2.0.1 first freight payout
+  assert(ctx.global.everlitOldSharedRewards.includes(receipt))
   const reward={getCodeString:()=>receipt,isTeamReward:()=>true}
   const oldKey=A.replaceAll('-','')+':'+receipt.toLowerCase()
   const oldClaims={
@@ -357,7 +366,7 @@ console.log('Flat and grouped recipe exports preserve every object')
   session(B,'legacy',[A,B])
   assert.equal(shift(d,'preview'),0)
   const b=shift(d)
-  assert.deepEqual([board,a,b,coins],[8,9,9,18])
+  assert.deepEqual([board,a,b,coins],[6,7,9,18])
   assert.equal(a+b+cost,board+coins)
   assert.equal(balances.get('everlit_orders_artisan_'+B+'_stock_paid'),3)
   console.log('Legacy mark without reissue, single board payout, personal debit and late delivery passed')
@@ -391,6 +400,8 @@ console.log('Flat and grouped recipe exports preserve every object')
     stages.clear();balances.clear();completed.clear();session(A)
     tower.level=1;intact=true;covered=true;coins=0;now=0
     const plans=guilds.map(g=>lines.find(r=>r.stage.startsWith('everlit_master_'+g+'_')))
+    const purse=Object.fromEntries(guilds.map(g=>[g,0]))
+    const seals={count:0}
     const queue=guilds.map(g=>'master_'+g+'_pay')
     for(const [i,g] of guilds.entries()){
       queue.push(...['aid','choice','lead'].map(s=>'master_'+g+'_'+s),plans[i].stage.slice(8)+'open')
@@ -402,20 +413,31 @@ console.log('Flat and grouped recipe exports preserve every object')
       now+=24000;stages.add('everlit_lit_ch'+t)
       for(const g of guilds){
         if(withStock)completed.add(stock[t-1].goals[g])
+        // A conservative route counts just the tier finish, not every optional guild step.
+        const finish=quests.get(g+(t===1?'':t)+'_kindling').rewards
+        const bonus=finish.find(r=>r.item==='everlit:guild_coin_'+g).count
+        purse[g]+=bonus;coins+=bonus
+        seals.count+=finish.find(r=>r.item==='everlit:mastery_seal').count
         // No tier 1 surplus: all 24 go to tribute and the tower.
         if(t>1 && surplus){
           const job=quests.get('board_'+g+'_t'+t)
           assert(job.repeatable);assert.equal(job.tasks[0].count,8)
-          coins+=job.rewards[0].count
+          assert.equal(job.rewards[0].item,'everlit:guild_coin_'+g)
+          purse[g]+=job.rewards[0].count;coins+=job.rewards[0].count
         }
-        assert(shift(desks.find(d=>d.guild===g))>0)
+        const pay=shift(desks.find(d=>d.guild===g))
+        assert(pay>0);purse[g]+=pay
       }
       while(queue.length) {
         const q=quests.get(queue[0]), cost=q.tasks[0].count
-        if(coins-spent<cost)break
+        const g=q.key.split('_')[1], required=q.tasks[1]?.count||0
+        assert.equal(q.tasks[0].submit,'everlit:guild_coin_'+g)
+        if(purse[g]<cost || seals.count<required)break
+        purse[g]-=cost;seals.count-=required
         assert(q.deps.every(k=>k.endsWith('_desk') || stages.has('everlit_'+k)))
         spent+=cost;stages.add(q.rewards[0].stage);queue.shift()
       }
+      assert.equal(Object.values(purse).reduce((a,b)=>a+b,0),coins-spent)
       let usable=0
       for(const plan of plans){
         off=slot(plan.input,plan.cost);received=[]
@@ -436,8 +458,8 @@ console.log('Flat and grouped recipe exports preserve every object')
       const before=route(guilds,false,surplus),after=route(guilds,true,surplus)
       console.log(guilds.join('/'),surplus?'one board each from II':'no board',
         '[earned,spent,pay,usable,trim]',JSON.stringify(before),'->',JSON.stringify(after))
-      assert.deepEqual(after[0],[15,8,1,0,0])
-      assert.equal(before[0][0],3)
+      assert.deepEqual(after[0],[45,24,3,0,0])
+      assert.equal(before[0][0],33)
       assert(after.some((r,i)=>r[3]>before[i][3]))
     }
   }

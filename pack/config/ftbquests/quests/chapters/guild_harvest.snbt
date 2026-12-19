@@ -16,10 +16,20 @@
 				"{everlit.quest.harvest_intro.text2}"
 				""
 				"{everlit.quest.harvest_intro.text4}"
+				"{everlit.quest.harvest_intro.text5}"
 			]
 			icon: "farmersdelight:cooking_pot"
 			id: "7207EDB84AFAB88C"
 			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "0AE50E69D6F39B18"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -41,6 +51,14 @@
 			]
 			id: "16B191AA6A405989"
 			optional: true
+			rewards: [
+				{
+					id: "15AC759110E941AD"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -72,6 +90,14 @@
 			]
 			id: "76A0BA30234192BB"
 			optional: true
+			rewards: [
+				{
+					id: "1C845FA205C6528B"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -94,6 +120,14 @@
 			]
 			id: "67AD5F495E5C7872"
 			optional: true
+			rewards: [
+				{
+					id: "1A2A974B67F06B94"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -111,6 +145,14 @@
 			description: ["{everlit.quest.harvest_canvas.text0}"]
 			id: "1B360EDB4525EE45"
 			optional: true
+			rewards: [
+				{
+					id: "34B1A527952CFCA2"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -128,6 +170,14 @@
 			description: ["{everlit.quest.harvest_beef_stew.text0}"]
 			id: "48C95240FA82E2E8"
 			optional: true
+			rewards: [
+				{
+					id: "55441F17C0E55793"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -145,6 +195,14 @@
 			description: ["{everlit.quest.harvest_vegetable_soup.text0}"]
 			id: "5AB657ECA889C149"
 			optional: true
+			rewards: [
+				{
+					id: "65A395863FDE0614"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -162,6 +220,14 @@
 			description: ["{everlit.quest.harvest_fried_rice.text0}"]
 			id: "5475D85E0B509112"
 			optional: true
+			rewards: [
+				{
+					id: "15CDFC4874FCB420"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -179,6 +245,14 @@
 			description: ["{everlit.quest.harvest_fish_stew.text0}"]
 			id: "5809BD9AC8862005"
 			optional: true
+			rewards: [
+				{
+					id: "2F189215C11A01D2"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -206,6 +280,14 @@
 			]
 			id: "0DBDB53F054EA11F"
 			optional: true
+			rewards: [
+				{
+					id: "1225F4BF22685A00"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -228,6 +310,19 @@
 					id: "3B0A4CE2F5505A0E"
 					type: "xp_levels"
 					xp_levels: 3
+				}
+				{
+					count: 10
+					id: "6C5A0FED990A6AC1"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "4ED456B061735F4D"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
 				}
 			]
 			tasks: [
@@ -252,6 +347,15 @@
 			icon: "minecraft:chest"
 			id: "1E88C8CF92A5C925"
 			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "45FFF000A07CC955"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -273,6 +377,15 @@
 			icon: "farmersdelight:skillet"
 			id: "614B498327427552"
 			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "3A9DAD31BCE1CC44"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -290,6 +403,14 @@
 			description: ["{everlit.quest.harvest2_pasta.text0}"]
 			id: "7B3ABDA51AAB8418"
 			optional: true
+			rewards: [
+				{
+					id: "1F13CD0B0F04FAB3"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -307,6 +428,14 @@
 			description: ["{everlit.quest.harvest2_ratatouille.text0}"]
 			id: "3343775390EE6D5D"
 			optional: true
+			rewards: [
+				{
+					id: "04C8FF85E1434936"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -324,6 +453,14 @@
 			description: ["{everlit.quest.harvest2_steak.text0}"]
 			id: "26E5F8B0B4B8DAD2"
 			optional: true
+			rewards: [
+				{
+					id: "28DE430A12F0C3EC"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -345,6 +482,14 @@
 			]
 			id: "7693F0E1CE4AD303"
 			optional: true
+			rewards: [
+				{
+					id: "306CBBE9C7107023"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -366,6 +511,14 @@
 			]
 			id: "285D2338242DE263"
 			optional: true
+			rewards: [
+				{
+					id: "0C2E819730372B57"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -400,6 +553,19 @@
 					type: "xp_levels"
 					xp_levels: 5
 				}
+				{
+					count: 10
+					id: "4B43D1742EC034AF"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "04ED8E83AAEFF2D1"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
 			]
 			tasks: [
 				{
@@ -423,6 +589,15 @@
 			icon: "farmersdelight:cooking_pot"
 			id: "12ECBCA3DFDDFFFD"
 			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "0E32A6AB8A8A082E"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -440,6 +615,14 @@
 			description: ["{everlit.quest.harvest3_mutton.text0}"]
 			id: "661045A2D87F7EF1"
 			optional: true
+			rewards: [
+				{
+					id: "0D55E4E84202549F"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -457,6 +640,14 @@
 			description: ["{everlit.quest.harvest3_rice.text0}"]
 			id: "061676D14A3E70D8"
 			optional: true
+			rewards: [
+				{
+					id: "6C3F4265E1562AC9"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -478,6 +669,14 @@
 			]
 			id: "17117F59E57924FE"
 			optional: true
+			rewards: [
+				{
+					id: "2A5FE87E0BF47A42"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -501,6 +700,14 @@
 			]
 			id: "21F1B397F952235E"
 			optional: true
+			rewards: [
+				{
+					id: "1396B18328A17A41"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -539,6 +746,19 @@
 					type: "xp_levels"
 					xp_levels: 8
 				}
+				{
+					count: 10
+					id: "10500FB096C2F6E5"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "3D6E1FD8C42633BE"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
 			]
 			tasks: [
 				{
@@ -562,6 +782,15 @@
 			icon: "farmersdelight:cooking_pot"
 			id: "3E44C236AC8C3304"
 			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "7F0A23A3356D3D87"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
@@ -579,6 +808,14 @@
 			description: ["{everlit.quest.harvest4_pumpkin.text0}"]
 			id: "61A28B8D913F7FB0"
 			optional: true
+			rewards: [
+				{
+					id: "78CD44518AD29CD9"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -596,6 +833,14 @@
 			description: ["{everlit.quest.harvest4_noodle.text0}"]
 			id: "4C7889AA046621E6"
 			optional: true
+			rewards: [
+				{
+					id: "15C9CD9A407ADCE9"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -613,6 +858,14 @@
 			description: ["{everlit.quest.harvest4_chicken.text0}"]
 			id: "68D6C99F7A8FBB6B"
 			optional: true
+			rewards: [
+				{
+					id: "15D0C52F16E7119E"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -630,6 +883,14 @@
 			description: ["{everlit.quest.harvest4_cod.text0}"]
 			id: "65AE2860BAA5DE48"
 			optional: true
+			rewards: [
+				{
+					id: "55A9A04A5BCCF31D"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+			]
 			shape: "rsquare"
 			tasks: [
 				{
@@ -663,6 +924,19 @@
 					type: "xp_levels"
 					xp_levels: 10
 				}
+				{
+					count: 10
+					id: "19EF32AEE66F756F"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "49330C3A8A779007"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
 			]
 			tasks: [
 				{
@@ -694,6 +968,19 @@
 					id: "426E5ECDF7FF3A50"
 					type: "xp_levels"
 					xp_levels: 15
+				}
+				{
+					count: 10
+					id: "044A155B162BE975"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "0F25DC8F4DB6F68C"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
 				}
 			]
 			tasks: [
@@ -727,6 +1014,19 @@
 					type: "xp_levels"
 					xp_levels: 15
 				}
+				{
+					count: 10
+					id: "3A67655687C7E428"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "1F5586561EEB6C93"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
 			]
 			tasks: [
 				{
@@ -756,6 +1056,19 @@
 					id: "554DC14DD8568D57"
 					type: "xp_levels"
 					xp_levels: 20
+				}
+				{
+					count: 10
+					id: "63AF1D623514CB4F"
+					item: "everlit:guild_coin_harvest"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "4F89AD9AAEA6DCFD"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
 				}
 			]
 			tasks: [

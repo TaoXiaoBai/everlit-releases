@@ -398,14 +398,14 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
     if (n == 1) {
       // 与灯下人家复用烟熏炉。查单、扣货、换单、持久进度和奖励各自核算。
       var orders = 'everlit_orders_harvest_' + global.everlitAccountId(player)
-      var coins = everlitPlayertestCount(player, 'everlit:guild_coin')
+      var coins = everlitPlayertestCount(player, 'everlit:guild_coin_harvest')
       player.setItemInHand(Hand.MAIN_HAND, Item.of('minecraft:book'))
       hold('minecraft:baked_potato', 15)
       visit()
       everlitPlayertestRecord('加单不足不扣货', left() == 15 && server.persistentData.getInt(orders) == 0, left())
       hold('minecraft:baked_potato', 17)
       visit()
-      everlitPlayertestRecord('加单首笔扣货与付币', left() == 1 && server.persistentData.getInt(orders) == 1 && everlitPlayertestCount(player, 'everlit:guild_coin') == coins + 1, left())
+      everlitPlayertestRecord('加单首笔扣货与付币', left() == 1 && server.persistentData.getInt(orders) == 1 && everlitPlayertestCount(player, 'everlit:guild_coin_harvest') == coins + 1, left())
       player.stages.add('everlit_master_harvest_choice')
       hold('minecraft:paper', 1)
       visit()
@@ -414,7 +414,7 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
       player.stages.add('everlit_master_harvest_pay')
       hold('minecraft:cooked_cod', 8)
       visit()
-      everlitPlayertestRecord('熟手额外付币', left() == 0 && everlitPlayertestCount(player, 'everlit:guild_coin') == coins + 3, '')
+      everlitPlayertestRecord('熟手额外付币', left() == 0 && everlitPlayertestCount(player, 'everlit:guild_coin_harvest') == coins + 3, '')
       player.stages.add('everlit_master_harvest_aid')
       player.stages.add('everlit_master_harvest_lead')
       server.persistentData.putInt(orders, 9)
@@ -422,10 +422,17 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
       hold('minecraft:baked_potato', 64)
       visit()
       everlitPlayertestRecord('领班满档只付三枚并给增益', left() == 0 && player.potionEffects.isActive('minecraft:regeneration') &&
-        everlitPlayertestCount(player, 'everlit:guild_coin') == coins + 6 && server.persistentData.getInt(orders) == 9, left())
+        everlitPlayertestCount(player, 'everlit:guild_coin_harvest') == coins + 6 && server.persistentData.getInt(orders) == 9, left())
       var quotaKey = 'everlit_dispatch_full_' + global.everlitAccountId(player)
       var now = global.everlitBeacon.now(server)
-      var paid = function () { return everlitPlayertestCount(player, 'everlit:guild_coin') - coins }
+      var builderCoins = everlitPlayertestCount(player, 'everlit:guild_coin_builder')
+      var paid = function () { return everlitPlayertestCount(player, 'everlit:guild_coin_harvest') - coins }
+      var building = function () { return everlitPlayertestCount(player, 'everlit:guild_coin_builder') - builderCoins }
+      hold('everlit:guild_coin', 3)
+      visit()
+      everlitPlayertestRecord('满额可等额兑换旧币且不触发加单', left() == 0 && paid() == 9 &&
+        Number(server.persistentData.getLong(quotaKey)) == now + 24000 && server.persistentData.getInt(orders) == 9, left())
+      coins += 3
       hold('minecraft:bread', 32)
       visit()
       everlitPlayertestRecord('满额拒绝第四单且不扣货', left() == 32 && paid() == 6 &&
@@ -438,10 +445,10 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
       level.getBlock(x, y, z).set('minecraft:crafting_table')
       hold('minecraft:stone_bricks', 16)
       visit()
-      everlitPlayertestRecord('切换行会不能绕过限额', left() == 16 && paid() == 6, left())
+      everlitPlayertestRecord('切换行会不能绕过限额', left() == 16 && paid() == 6 && building() == 0, left())
       server.persistentData.putLong(quotaKey, now + 16000)
       visit()
-      everlitPlayertestRecord('恢复一单可以在另一家交付', left() == 0 && paid() == 7 &&
+      everlitPlayertestRecord('恢复一单可以在另一家交付', left() == 0 && paid() == 6 && building() == 1 &&
         Number(server.persistentData.getLong(quotaKey)) == now + 24000, left())
       server.persistentData.remove(quotaKey)
       level.getBlock(x, y, z).set('minecraft:smoker')
@@ -452,7 +459,7 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
       server.persistentData.putInt(orders + '_slot', 1)
       hold('minecraft:bread', 25)
       visit()
-      everlitPlayertestRecord('合箱扣二十四且仍只占一单', left() == 1 && paid() == 10 &&
+      everlitPlayertestRecord('合箱扣二十四且仍只占一单', left() == 1 && paid() == 9 && building() == 1 &&
         Number(server.persistentData.getLong(quotaKey)) == now + 8000, left())
       everlitPlayertestRecord('长班交货得到增益', player.potionEffects.isActive('minecraft:regeneration'), '')
       player.stages.remove('everlit_master_harvest_pack')
@@ -467,7 +474,8 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
       player.stages.remove('everlit_master_harvest_aid')
       player.stages.remove('everlit_master_harvest_lead')
       player.stages.remove('everlit_master_harvest_pay')
-      server.runCommandSilent('clear ' + everlitPlayertestTarget(player) + ' everlit:guild_coin 10')
+      server.runCommandSilent('clear ' + everlitPlayertestTarget(player) + ' everlit:guild_coin_harvest 12')
+      server.runCommandSilent('clear ' + everlitPlayertestTarget(player) + ' everlit:guild_coin_builder 1')
       server.persistentData.remove(orders)
       server.persistentData.remove(orders + '_slot')
       var timer = 'everlit_stopwatch_' + global.everlitAccountId(player)
@@ -674,9 +682,9 @@ function everlitPlayertestQuestbook(server, player) {
   // 抽查委托板、两个换过货的商店栏位（保留旧编号）：用指令标成完成，领奖，看背包里是不是多了该给的东西。
   // 这样测的是“奖励接对了”；“交上去的东西被收走”这一步指令会跳过，没有测到。
   var trades = [
-    ['board_artisan_t1', 'everlit:guild_coin', 2],
-    ['board_harvest_t5', 'everlit:guild_coin', 32],
-    ['board_builder_t5', 'everlit:guild_coin', 32],
+    ['board_artisan_t1', 'everlit:guild_coin_artisan', 2],
+    ['board_harvest_t5', 'everlit:guild_coin_harvest', 10],
+    ['board_builder_t5', 'everlit:guild_coin_builder', 10],
     ['shop_ender_pearl', 'minecraft:glow_item_frame', 4],
     ['shop_shulker_shell', 'minecraft:spore_blossom', 2]
   ]
@@ -1459,7 +1467,7 @@ function everlitPlayertestParty(server, player) {
     report('两人读取同一任务进度', String(TeamData.get(fake).getTeamId()) == String(TeamData.get(player).getTeamId()), '')
     var Compound = Java.loadClass('net.minecraft.nbt.CompoundTag')
     var prior = new Compound()
-    var sample = global.everlitOldSharedRewards[0]
+    var sample = '3CEC670DDAC9A33E'
     prior.putLong(account.replace(/-/g, '') + ':' + sample, 1234567)
     var records = TeamData.get(player)
     var migrated = global.everlitMigrateClaims(player, records, prior)
