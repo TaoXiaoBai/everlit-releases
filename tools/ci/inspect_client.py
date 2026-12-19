@@ -81,6 +81,23 @@ def profile_client(out):
     return errors
 
 
+def client_mod_errors(specs, installed):
+    """核对 packwiz 安装时的清单。之后测试器还会向 run/mods 添加测试模组。"""
+    import tomllib
+    expected = set()
+    for spec in specs.glob("*.pw.toml"):
+        meta = tomllib.loads(spec.read_text(encoding="utf-8"))
+        if meta["side"] in ("client", "both"):
+            expected.add(meta["filename"])
+    if not expected:
+        return ["未找到客户端模组清单"]
+    if not installed.is_file():
+        return ["缺少安装后的 mods.txt"]
+    actual = {line for line in installed.read_text(encoding="utf-8").splitlines() if line.endswith(".jar")}
+    return (["少装 " + name for name in sorted(expected - actual)] +
+            ["多装 " + name for name in sorted(actual - expected)])
+
+
 def main(argv):
     out = Path(argv[1])
     resets = profile_client(out)
@@ -122,6 +139,11 @@ def main(argv):
     if mods_txt.exists():
         mods = len([x for x in mods_txt.read_text().splitlines() if x.strip()])
     print(f"| 客户端模组文件数 | 记录 | {mods} |")
+    side_errors = []
+    if out == Path("build/client"):
+        side_errors = client_mod_errors(Path("pack/mods"), mods_txt)
+        print(f"| 客户端与专服的模组分配 | {'**不符**' if side_errors else '通过'} | "
+              f"{'、'.join(side_errors[:10]) or '装齐共用与客户端模组，没有混入专服模组'} |")
     oom = any("OutOfMemoryError" in line or "Out of memory" in line for line in text)
     if oom:
         print("| 内存 | **不符** | 日志里有内存耗尽的记录 |")
@@ -307,7 +329,7 @@ def main(argv):
         print("\n日志末尾：\n\n```")
         print("\n".join(x[:300] for x in text[-60:]))
         print("```")
-    ok = outcome == "success" and joined and not compat and not structures and not resets and not crashes and not resource_own and player_ok and hold_ok and not oom and emi_ok and text_ok and lang_ok and forge_ok and popup_ok and opening_ok and names_ok and not broken
+    ok = not side_errors and outcome == "success" and joined and not compat and not structures and not resets and not crashes and not resource_own and player_ok and hold_ok and not oom and emi_ok and text_ok and lang_ok and forge_ok and popup_ok and opening_ok and names_ok and not broken
     desc = f"{'进了世界' if joined else '没进世界'}；ERROR {levels['ERROR']}；本包资源报错 {len(resource_own)}"
     if structures:
         desc += f"；悬挂位置异常 {structures['anchor']}，感测体监听异常 {structures['sensor']}"
