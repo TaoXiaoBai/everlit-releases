@@ -487,4 +487,10 @@ ServerEvents.recipes(function (event) {
   event.custom({"type": "create:compacting", "ingredients": [{"item": "everlit:kindling_artisan_t6"}, {"item": "everlit:kindling_artisan_t6"}, {"item": "minecraft:gold_ingot"}], "results": [{"item": "everlit:press_artisan_t7"}, {"item": "minecraft:gold_nugget"}]}).id("everlit:press_artisan_t7")
   // press_builder_t7：docs/PRODUCTION.md 第 7 阶，冲压后分流沙砾
   event.custom({"type": "create:compacting", "ingredients": [{"item": "everlit:kindling_builder_t6"}, {"item": "everlit:kindling_builder_t6"}, {"item": "minecraft:stone_bricks"}], "results": [{"item": "everlit:press_builder_t7"}, {"item": "minecraft:gravel"}]}).id("everlit:press_builder_t7")
+  // hunt_copy_ch3：三至五阶猎证副本。须有原证，保留原证，消耗纸和各一枚新增印记。
+  event.shapeless(Item.of("everlit:hunt_license_ch3", 1), ["everlit:hunt_license_ch3", "minecraft:paper", "everlit:mark_gorgon", "everlit:mark_cyclops"]).keepIngredient("everlit:hunt_license_ch3").id("everlit:hunt_copy_ch3")
+  // hunt_copy_ch4：三至五阶猎证副本。须有原证，保留原证，消耗纸和各一枚新增印记。
+  event.shapeless(Item.of("everlit:hunt_license_ch4", 1), ["everlit:hunt_license_ch4", "minecraft:paper", "everlit:mark_hydra", "everlit:mark_fire_dragon", "everlit:mark_ice_dragon", "everlit:mark_lightning_dragon"]).keepIngredient("everlit:hunt_license_ch4").id("everlit:hunt_copy_ch4")
+  // hunt_copy_ch5：三至五阶猎证副本。须有原证，保留原证，消耗纸和各一枚新增印记。
+  event.shapeless(Item.of("everlit:hunt_license_ch5", 1), ["everlit:hunt_license_ch5", "minecraft:paper", "everlit:mark_luxtructosaurus", "everlit:mark_captain_cornelia"]).keepIngredient("everlit:hunt_license_ch5").id("everlit:hunt_copy_ch5")
 })
