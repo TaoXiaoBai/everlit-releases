@@ -123,7 +123,7 @@ class Expansion(unittest.TestCase):
     def test_phase1_book_and_finish(self):
         # 同时核对两页清单和实际生成的任务，包含新加在页尾的可选任务。
         scope = [key for key in self.quests if reach.quest_chapter(key) == 1]
-        self.assertEqual(358, len(scope))
+        self.assertEqual(363, len(scope))
         # 仅源码仓库带设计文档。导出环境始终执行下方任务条件检查。
         docs = ci_inputs.ROOT / "docs"
         if (docs / "ch1.md").exists() or (docs / "PHASE1.md").exists():
@@ -218,6 +218,20 @@ class Expansion(unittest.TestCase):
                          "gtceu:iv_field_generator", "gtceu:hot_hssg_ingot",
                          "gtceu:micro_processor_computer", "gtceu:nano_processor_computer"} <= outputs)
         self.assertTrue({f"everlit:press_nexus_t{n}" for n in range(3, 8)} <= outputs)
+
+    def test_arcane_tier_pages(self):
+        outputs = self.assert_guild_pages("arcane", 52, [18, 12, 17, 17, 9, 12, 7])
+        self.assertTrue({"botania:alfheim_portal", "botania:gaia_ingot", "botania:natura_pylon",
+                         "bloodmagic:etherealslate", "botania:mana_pool"} <= outputs)
+        self.assertTrue({f"everlit:kindling_blank_arcane_t{n}" for n in (1, 3, 4, 5, 6, 7)} <= outputs)
+        self.assertEqual(self.quests["arcane4_first"]["deps"], ["arcane4_spark"])
+        self.assertEqual(self.quests["arcane4_diamond"]["deps"], ["arcane4_intro"])
+        rows = {r["id"]: r for r in everlit_gen.read_json(ci_inputs.ROOT / "design/sheets/recipes.json", [])}
+        for n, cost, tier in [(3, 1000, 2), (4, 2000, 3), (5, 4000, 4), (6, 8000, 4), (7, 12000, 4)]:
+            infusion = rows[f"kindling_arcane_t{n}"]["json"]
+            self.assertEqual((infusion["altarSyphon"], infusion["upgradeLevel"] + 1), (cost, tier))
+            if n >= 5:
+                self.assertEqual(self.quests[f"arcane{n}_blanks"]["tasks"][0]["count"], 16)
 
     def test_saved_progress_baseline(self):
         before = json.loads(Path(__file__).with_name("quest_compat.json").read_text(encoding="utf-8"))

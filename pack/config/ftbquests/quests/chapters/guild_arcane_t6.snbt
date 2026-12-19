@@ -1,0 +1,347 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_arcane_t6"
+	group: "4541C4503DB78235"
+	icon: "everlit:kindling_arcane_t6"
+	id: "695DDE1B6539B4C9"
+	order_index: 19
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"052E5CF0056A39B8"
+				"56E8A87199AC149A"
+			]
+			description: [
+				"{everlit.quest.arcane6_intro.text0}"
+				"{everlit.quest.arcane6_intro.text1}"
+			]
+			icon: "botania:life_essence"
+			id: "5BED730EC4B1CE42"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "7004D2D599B29CA9"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "3422A883C3ECFE23"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.arcane6_intro.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5BED730EC4B1CE42"]
+			description: [
+				"{everlit.quest.arcane6_gaia.text0}"
+				""
+				"{everlit.quest.arcane6_gaia.text2}"
+			]
+			id: "43F4233793DCF102"
+			rewards: [
+				{
+					id: "04C17C991A2431A1"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "28FBC87C174599B0"
+					item: "botania:life_essence"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane6_gaia.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5BED730EC4B1CE42"]
+			description: [
+				"{everlit.quest.arcane6_ethereal.text0}"
+				""
+				"{everlit.quest.arcane6_ethereal.text2}"
+			]
+			id: "0663748B69EB04DE"
+			rewards: [
+				{
+					id: "3994E694FA5CD8D2"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "2AE669EB084468A5"
+					item: "bloodmagic:etherealslate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane6_ethereal.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"43F4233793DCF102"
+				"0663748B69EB04DE"
+			]
+			description: [
+				"{everlit.quest.arcane6_kindling.text0}"
+				""
+				"{everlit.quest.arcane6_kindling.text2}"
+				""
+				"{everlit.quest.arcane6_kindling.text4}"
+			]
+			id: "3720C1DA85A1F0F3"
+			rewards: [
+				{
+					id: "162216E72119C5F6"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					count: 10
+					id: "395C858077F08FAC"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "24CEDD56264E70F1"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "3D184AFADE39665D"
+					item: "everlit:kindling_arcane_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane6_kindling.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5BED730EC4B1CE42"]
+			description: ["{everlit.quest.arcane6_dust.text0}"]
+			id: "668FE44F88EC8043"
+			optional: true
+			rewards: [
+				{
+					id: "0B3CD0ED69CF47F9"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "25F72E94C1161B00"
+					item: "botania:pixie_dust"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane6_dust.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["668FE44F88EC8043"]
+			description: ["{everlit.quest.arcane6_pylon.text0}"]
+			id: "6C3B7D3389F07C7F"
+			optional: true
+			rewards: [
+				{
+					id: "2A92D874786344CE"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "2A0EC17FC17FC4FE"
+					item: "botania:gaia_pylon"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane6_pylon.title}"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["6C3B7D3389F07C7F"]
+			description: ["{everlit.quest.arcane6_ingot.text0}"]
+			id: "471031163D1803D2"
+			optional: true
+			rewards: [
+				{
+					id: "27F7D7E744F266C0"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5AB03B630440273E"
+					item: "botania:gaia_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane6_ingot.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["471031163D1803D2"]
+			description: ["{everlit.quest.arcane6_beacons.text0}"]
+			id: "68211857B32EB7F0"
+			optional: true
+			rewards: [
+				{
+					id: "6C89E5B2F7A9659B"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 4L
+					id: "37F9E2CF9E33A395"
+					item: "minecraft:beacon"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane6_beacons.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["68211857B32EB7F0"]
+			description: ["{everlit.quest.arcane6_press.text0}"]
+			id: "1376A270A89DE47C"
+			optional: true
+			rewards: [
+				{
+					id: "166F2F0B64E4695A"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7E94D4E15D28F71A"
+					item: "everlit:press_arcane_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane6_press.title}"
+			x: 8.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["1376A270A89DE47C"]
+			description: ["{everlit.quest.arcane6_control.text0}"]
+			id: "7DB285654F2E8DA4"
+			optional: true
+			rewards: [
+				{
+					id: "111C3CF55166E147"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2449E3EEAEF8077E"
+					item: "mekanism:ultimate_control_circuit"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane6_control.title}"
+			x: 10.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7DB285654F2E8DA4"]
+			description: ["{everlit.quest.arcane6_desh.text0}"]
+			id: "30544EE7EBB8E61B"
+			optional: true
+			rewards: [
+				{
+					id: "4F70D679CB537AD8"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "548BBF9E1287F9CC"
+					item: "ad_astra:desh_plate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane6_desh.title}"
+			x: 12.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["30544EE7EBB8E61B"]
+			description: ["{everlit.quest.arcane6_blanks.text0}"]
+			id: "170430AE83B3D457"
+			optional: true
+			rewards: [
+				{
+					id: "5E55BEE5C742F60D"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 16L
+					id: "3BB6F3D8D5258377"
+					item: "everlit:kindling_blank_arcane_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane6_blanks.title}"
+			x: 12.0d
+			y: -5.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.arcane_t6.sub0}"]
+	title: "{everlit.chapter.arcane_t6.title}"
+}
