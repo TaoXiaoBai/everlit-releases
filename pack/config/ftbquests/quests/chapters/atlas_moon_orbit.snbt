@@ -1,0 +1,54 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "atlas_moon_orbit"
+	group: "077C3C352C5F6793"
+	icon: "minecraft:spyglass"
+	id: "5ADCB532F9F0445B"
+	order_index: 39
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.travel_moon_orbit_enter.text0}"]
+			icon: "minecraft:spyglass"
+			id: "724DCD48F92D8443"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/moon_orbit/enter"
+					criterion: ""
+					id: "44176EE48336D74A"
+					title: "{everlit.quest.travel_moon_orbit_enter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_moon_orbit_enter.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["724DCD48F92D8443"]
+			description: ["{everlit.quest.travel_moon_orbit_leave.text0}"]
+			icon: "minecraft:compass"
+			id: "2C45481322D5E2CD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/moon_orbit/leave"
+					criterion: ""
+					id: "0734E3D4F94D1AF6"
+					title: "{everlit.quest.travel_moon_orbit_leave.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_moon_orbit_leave.title}"
+			x: -3.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.travel_moon_orbit.sub0}"]
+	title: "{everlit.chapter.travel_moon_orbit.title}"
+}

@@ -1,0 +1,54 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "atlas_mercury"
+	group: "077C3C352C5F6793"
+	icon: "ad_astra:mercury_stone_bricks"
+	id: "5347CACE89927FE4"
+	order_index: 44
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.travel_mercury_enter.text0}"]
+			icon: "ad_astra:mercury_stone_bricks"
+			id: "690A74C7298D086C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/mercury/enter"
+					criterion: ""
+					id: "1AD38C31B17ADAE6"
+					title: "{everlit.quest.travel_mercury_enter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_mercury_enter.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["690A74C7298D086C"]
+			description: ["{everlit.quest.travel_mercury_leave.text0}"]
+			icon: "minecraft:compass"
+			id: "5B912608E3D3C327"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/mercury/leave"
+					criterion: ""
+					id: "534E44F9EA20D758"
+					title: "{everlit.quest.travel_mercury_leave.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_mercury_leave.title}"
+			x: -3.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.travel_mercury.sub0}"]
+	title: "{everlit.chapter.travel_mercury.title}"
+}

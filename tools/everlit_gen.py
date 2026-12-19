@@ -264,6 +264,28 @@ def outputs(root: Path):
     if quests:
         for rel, text in everlit_quests.build(quests).items():
             files[rel] = text.encode("utf-8")
+        for page in quests.get("dimension_atlas", []):
+            dimension = page["dimension"]
+            folder = f"{kjs}/data/everlit/advancements/atlas/{page['key']}"
+            # location 也能让更新时已经在线路终点的玩家登记。返程必须真的离开。
+            def location_test(**extra):
+                return [{"condition": "minecraft:entity_properties", "entity": "this",
+                         "predicate": {"location": {"dimension": dimension, **extra}}}]
+
+            events = {
+                "enter": ("minecraft:location", {"player": location_test()}),
+                "leave": ("minecraft:changed_dimension", {"from": dimension}),
+            }
+            for site in page["sites"]:
+                events[site["key"]] = ("minecraft:location", {"player": location_test(structure=site["id"])})
+            for boss in page["bosses"]:
+                events[boss["key"]] = ("minecraft:player_killed_entity", {
+                    "player": location_test(),
+                    "entity": {"type": boss["id"], "location": {"dimension": dimension}},
+                })
+            for key, (trigger, conditions) in events.items():
+                spec = {"criteria": {"survey": {"trigger": trigger, "conditions": conditions}}}
+                files[f"{folder}/{key}.json"] = (json.dumps(spec, indent=2) + "\n").encode("utf-8")
         if quests.get("hive_dimension"):
             for key, side in (("enter", "to"), ("leave", "from")):
                 criteria = {"criteria": {"travel": {

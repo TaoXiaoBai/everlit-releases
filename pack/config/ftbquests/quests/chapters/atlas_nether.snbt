@@ -1,0 +1,234 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "atlas_nether"
+	group: "077C3C352C5F6793"
+	icon: "minecraft:netherrack"
+	id: "7D670F31518EF243"
+	order_index: 30
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.travel_nether_enter.text0}"]
+			icon: "minecraft:netherrack"
+			id: "2228DE0F1D7DB976"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/nether/enter"
+					criterion: ""
+					id: "6C4B7E7CA89AFD36"
+					title: "{everlit.quest.travel_nether_enter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_nether_enter.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2228DE0F1D7DB976"]
+			description: ["{everlit.quest.travel_nether_leave.text0}"]
+			icon: "minecraft:compass"
+			id: "787CED785946AFE0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/nether/leave"
+					criterion: ""
+					id: "02C09F193B7DDA8D"
+					title: "{everlit.quest.travel_nether_leave.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_nether_leave.title}"
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2228DE0F1D7DB976"]
+			description: ["{everlit.quest.travel_nether_site_fortress.text0}"]
+			icon: "minecraft:map"
+			id: "275A4D6AAA1B9D6C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/nether/site_fortress"
+					criterion: ""
+					id: "635C10D7D9C66388"
+					title: "{everlit.quest.travel_nether_site_fortress.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_nether_site_fortress.title}"
+			x: 6.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["2228DE0F1D7DB976"]
+			description: ["{everlit.quest.travel_nether_site_bastion_remnant.text0}"]
+			icon: "minecraft:map"
+			id: "44636EE538E32439"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/nether/site_bastion_remnant"
+					criterion: ""
+					id: "1234C6B7506C651C"
+					title: "{everlit.quest.travel_nether_site_bastion_remnant.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_nether_site_bastion_remnant.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["2228DE0F1D7DB976"]
+			description: ["{everlit.quest.travel_nether_site_soul_black_smith.text0}"]
+			icon: "minecraft:map"
+			id: "228A16F091FC7803"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/nether/site_soul_black_smith"
+					criterion: ""
+					id: "66DF7EAAB3213D69"
+					title: "{everlit.quest.travel_nether_site_soul_black_smith.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_nether_site_soul_black_smith.title}"
+			x: 6.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["2228DE0F1D7DB976"]
+			description: ["{everlit.quest.travel_nether_site_burning_arena.text0}"]
+			icon: "minecraft:map"
+			id: "124352504D8855D2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/nether/site_burning_arena"
+					criterion: ""
+					id: "0494D2633B3840DF"
+					title: "{everlit.quest.travel_nether_site_burning_arena.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_nether_site_burning_arena.title}"
+			x: 6.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["2228DE0F1D7DB976"]
+			description: ["{everlit.quest.travel_nether_site_nether_reactor.text0}"]
+			icon: "minecraft:map"
+			id: "0C2933B96FEA2D10"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/nether/site_nether_reactor"
+					criterion: ""
+					id: "33AE6FF8FE639970"
+					title: "{everlit.quest.travel_nether_site_nether_reactor.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_nether_site_nether_reactor.title}"
+			x: 6.0d
+			y: -9.0d
+		}
+		{
+			dependencies: ["2228DE0F1D7DB976"]
+			description: ["{everlit.quest.travel_nether_site_forbidden_castle.text0}"]
+			icon: "minecraft:map"
+			id: "6F94B7EDCFD445CA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/nether/site_forbidden_castle"
+					criterion: ""
+					id: "21892E6A80E6CC0E"
+					title: "{everlit.quest.travel_nether_site_forbidden_castle.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_nether_site_forbidden_castle.title}"
+			x: 6.0d
+			y: -11.0d
+		}
+		{
+			dependencies: ["2228DE0F1D7DB976"]
+			description: ["{everlit.quest.travel_nether_hunt_netherite_monstrosity.text0}"]
+			icon: "minecraft:iron_sword"
+			id: "3CDF5860E153C7C6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/nether/hunt_netherite_monstrosity"
+					criterion: ""
+					id: "2BCBBB4AA1340242"
+					title: "{everlit.quest.travel_nether_hunt_netherite_monstrosity.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_nether_hunt_netherite_monstrosity.title}"
+			x: 6.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["2228DE0F1D7DB976"]
+			description: ["{everlit.quest.travel_nether_hunt_ignis.text0}"]
+			icon: "minecraft:iron_sword"
+			id: "78081F261E1FD155"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/nether/hunt_ignis"
+					criterion: ""
+					id: "7FC445B8E8384928"
+					title: "{everlit.quest.travel_nether_hunt_ignis.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_nether_hunt_ignis.title}"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["2228DE0F1D7DB976"]
+			description: ["{everlit.quest.travel_nether_hunt_wither.text0}"]
+			icon: "minecraft:iron_sword"
+			id: "47F009D3D81B62F2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/nether/hunt_wither"
+					criterion: ""
+					id: "755CF351BEE504EF"
+					title: "{everlit.quest.travel_nether_hunt_wither.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_nether_hunt_wither.title}"
+			x: 6.0d
+			y: 5.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.travel_nether.sub0}"]
+	title: "{everlit.chapter.travel_nether.title}"
+}

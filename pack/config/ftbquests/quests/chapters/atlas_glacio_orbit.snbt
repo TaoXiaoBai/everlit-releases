@@ -1,0 +1,54 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "atlas_glacio_orbit"
+	group: "077C3C352C5F6793"
+	icon: "minecraft:spyglass"
+	id: "3D5AC875DA38C88D"
+	order_index: 47
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.travel_glacio_orbit_enter.text0}"]
+			icon: "minecraft:spyglass"
+			id: "7BDEBB9426DB5360"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/glacio_orbit/enter"
+					criterion: ""
+					id: "4DC68BDBADACB6A3"
+					title: "{everlit.quest.travel_glacio_orbit_enter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_glacio_orbit_enter.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7BDEBB9426DB5360"]
+			description: ["{everlit.quest.travel_glacio_orbit_leave.text0}"]
+			icon: "minecraft:compass"
+			id: "7609AD8F5E34E1BA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/glacio_orbit/leave"
+					criterion: ""
+					id: "7369168272C44428"
+					title: "{everlit.quest.travel_glacio_orbit_leave.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_glacio_orbit_leave.title}"
+			x: -3.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.travel_glacio_orbit.sub0}"]
+	title: "{everlit.chapter.travel_glacio_orbit.title}"
+}

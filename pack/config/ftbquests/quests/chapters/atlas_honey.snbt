@@ -1,0 +1,114 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "atlas_honey"
+	group: "077C3C352C5F6793"
+	icon: "minecraft:honeycomb"
+	id: "5BD0C3E7E6AC77DB"
+	order_index: 36
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["66C51986165C4463"]
+			description: ["{everlit.quest.travel_honey_enter.text0}"]
+			icon: "minecraft:honeycomb"
+			id: "21A765A00BF48FCC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/honey/enter"
+					criterion: ""
+					id: "58CBF5C7FBC7A01F"
+					title: "{everlit.quest.travel_honey_enter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_honey_enter.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["21A765A00BF48FCC"]
+			description: ["{everlit.quest.travel_honey_leave.text0}"]
+			icon: "minecraft:compass"
+			id: "39BCFDC736803C4F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/honey/leave"
+					criterion: ""
+					id: "645085EDC1BC32C2"
+					title: "{everlit.quest.travel_honey_leave.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_honey_leave.title}"
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["21A765A00BF48FCC"]
+			description: ["{everlit.quest.travel_honey_site_hive_temple.text0}"]
+			icon: "minecraft:map"
+			id: "6D62E7CAE26117AC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/honey/site_hive_temple"
+					criterion: ""
+					id: "2598CA3FC305C77D"
+					title: "{everlit.quest.travel_honey_site_hive_temple.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_honey_site_hive_temple.title}"
+			x: 6.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["21A765A00BF48FCC"]
+			description: ["{everlit.quest.travel_honey_site_ancient_shrine.text0}"]
+			icon: "minecraft:map"
+			id: "2D9345D06ECA9C50"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/honey/site_ancient_shrine"
+					criterion: ""
+					id: "7F97DE622B66C8DB"
+					title: "{everlit.quest.travel_honey_site_ancient_shrine.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_honey_site_ancient_shrine.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["21A765A00BF48FCC"]
+			description: ["{everlit.quest.travel_honey_site_mite_fortress.text0}"]
+			icon: "minecraft:map"
+			id: "63F11880F3210070"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/honey/site_mite_fortress"
+					criterion: ""
+					id: "5B8041BBB2CAA3A1"
+					title: "{everlit.quest.travel_honey_site_mite_fortress.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_honey_site_mite_fortress.title}"
+			x: 6.0d
+			y: -5.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.travel_honey.sub0}"]
+	title: "{everlit.chapter.travel_honey.title}"
+}

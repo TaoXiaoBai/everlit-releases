@@ -1,0 +1,74 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "atlas_mars"
+	group: "077C3C352C5F6793"
+	icon: "ad_astra:mars_stone_bricks"
+	id: "36A0B57DD4BF5983"
+	order_index: 40
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.travel_mars_enter.text0}"]
+			icon: "ad_astra:mars_stone_bricks"
+			id: "21C742A77A0F911F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/mars/enter"
+					criterion: ""
+					id: "175F7F4B9EB514E7"
+					title: "{everlit.quest.travel_mars_enter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_mars_enter.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["21C742A77A0F911F"]
+			description: ["{everlit.quest.travel_mars_leave.text0}"]
+			icon: "minecraft:compass"
+			id: "75F4321EB753F412"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/mars/leave"
+					criterion: ""
+					id: "0FADE47087614C27"
+					title: "{everlit.quest.travel_mars_leave.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_mars_leave.title}"
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["21C742A77A0F911F"]
+			description: ["{everlit.quest.travel_mars_site_mars_temple.text0}"]
+			icon: "minecraft:map"
+			id: "425117AE99C5B435"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/mars/site_mars_temple"
+					criterion: ""
+					id: "10871D8A2FC78F2A"
+					title: "{everlit.quest.travel_mars_site_mars_temple.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_mars_site_mars_temple.title}"
+			x: 6.0d
+			y: -1.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.travel_mars.sub0}"]
+	title: "{everlit.chapter.travel_mars.title}"
+}

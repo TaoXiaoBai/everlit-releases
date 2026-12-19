@@ -1,0 +1,114 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "atlas_moon"
+	group: "077C3C352C5F6793"
+	icon: "ad_astra:moon_stone_bricks"
+	id: "5A9C106A8A85F7A2"
+	order_index: 38
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.travel_moon_enter.text0}"]
+			icon: "ad_astra:moon_stone_bricks"
+			id: "425F8A50986E79B7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/moon/enter"
+					criterion: ""
+					id: "6B5B902AA4CFC10E"
+					title: "{everlit.quest.travel_moon_enter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_moon_enter.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["425F8A50986E79B7"]
+			description: ["{everlit.quest.travel_moon_leave.text0}"]
+			icon: "minecraft:compass"
+			id: "256C0FF221EBA43F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/moon/leave"
+					criterion: ""
+					id: "520AA312E4A32386"
+					title: "{everlit.quest.travel_moon_leave.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_moon_leave.title}"
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["425F8A50986E79B7"]
+			description: ["{everlit.quest.travel_moon_site_lunar_tower.text0}"]
+			icon: "minecraft:map"
+			id: "1ECFBA76048FFBC5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/moon/site_lunar_tower"
+					criterion: ""
+					id: "6378F17E0EDF8FBD"
+					title: "{everlit.quest.travel_moon_site_lunar_tower.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_moon_site_lunar_tower.title}"
+			x: 6.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["425F8A50986E79B7"]
+			description: ["{everlit.quest.travel_moon_site_lunarian_village.text0}"]
+			icon: "minecraft:map"
+			id: "0D58BBB3860D54F0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/moon/site_lunarian_village"
+					criterion: ""
+					id: "3A2A6862EA9D47B5"
+					title: "{everlit.quest.travel_moon_site_lunarian_village.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_moon_site_lunarian_village.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["425F8A50986E79B7"]
+			description: ["{everlit.quest.travel_moon_site_moon_dungeon.text0}"]
+			icon: "minecraft:map"
+			id: "60266BEC8EED2870"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/moon/site_moon_dungeon"
+					criterion: ""
+					id: "0BCA31A80EEC6B95"
+					title: "{everlit.quest.travel_moon_site_moon_dungeon.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_moon_site_moon_dungeon.title}"
+			x: 6.0d
+			y: -5.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.travel_moon.sub0}"]
+	title: "{everlit.chapter.travel_moon.title}"
+}

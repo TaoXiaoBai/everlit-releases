@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "survey": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "dimension": "deeperdarker:otherside"
+              }
+            }
+          }
+        ],
+        "entity": {
+          "type": "deeperdarker:stalker",
+          "location": {
+            "dimension": "deeperdarker:otherside"
+          }
+        }
+      }
+    }
+  }
+}

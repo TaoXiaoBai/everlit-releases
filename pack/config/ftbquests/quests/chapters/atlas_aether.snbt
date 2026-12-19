@@ -1,0 +1,174 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "atlas_aether"
+	group: "077C3C352C5F6793"
+	icon: "aether:holystone_bricks"
+	id: "5E9CAD683223AACC"
+	order_index: 32
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.travel_aether_enter.text0}"]
+			icon: "aether:holystone_bricks"
+			id: "5BDB01551BC85717"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/aether/enter"
+					criterion: ""
+					id: "5C63ED810E93581D"
+					title: "{everlit.quest.travel_aether_enter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_aether_enter.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5BDB01551BC85717"]
+			description: ["{everlit.quest.travel_aether_leave.text0}"]
+			icon: "minecraft:compass"
+			id: "173BC29D2047F7BC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/aether/leave"
+					criterion: ""
+					id: "32196AB33FF9F4D4"
+					title: "{everlit.quest.travel_aether_leave.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_aether_leave.title}"
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5BDB01551BC85717"]
+			description: ["{everlit.quest.travel_aether_site_bronze_dungeon.text0}"]
+			icon: "minecraft:map"
+			id: "6470D6A2BD4AAD77"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/aether/site_bronze_dungeon"
+					criterion: ""
+					id: "44ED07EB7041FF28"
+					title: "{everlit.quest.travel_aether_site_bronze_dungeon.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_aether_site_bronze_dungeon.title}"
+			x: 6.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["5BDB01551BC85717"]
+			description: ["{everlit.quest.travel_aether_site_silver_dungeon.text0}"]
+			icon: "minecraft:map"
+			id: "28CF72504C5D194A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/aether/site_silver_dungeon"
+					criterion: ""
+					id: "4B63A9E780680027"
+					title: "{everlit.quest.travel_aether_site_silver_dungeon.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_aether_site_silver_dungeon.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["5BDB01551BC85717"]
+			description: ["{everlit.quest.travel_aether_site_gold_dungeon.text0}"]
+			icon: "minecraft:map"
+			id: "12AFB09AA06601AB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/aether/site_gold_dungeon"
+					criterion: ""
+					id: "70C3A64016F7D93C"
+					title: "{everlit.quest.travel_aether_site_gold_dungeon.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_aether_site_gold_dungeon.title}"
+			x: 6.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["5BDB01551BC85717"]
+			description: ["{everlit.quest.travel_aether_hunt_slider.text0}"]
+			icon: "minecraft:iron_sword"
+			id: "32D9A1397972F435"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/aether/hunt_slider"
+					criterion: ""
+					id: "44DBAA2122A4A97C"
+					title: "{everlit.quest.travel_aether_hunt_slider.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_aether_hunt_slider.title}"
+			x: 6.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["5BDB01551BC85717"]
+			description: ["{everlit.quest.travel_aether_hunt_valkyrie_queen.text0}"]
+			icon: "minecraft:iron_sword"
+			id: "6E8225D9DAD4072D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/aether/hunt_valkyrie_queen"
+					criterion: ""
+					id: "1DA796495D34465D"
+					title: "{everlit.quest.travel_aether_hunt_valkyrie_queen.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_aether_hunt_valkyrie_queen.title}"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["5BDB01551BC85717"]
+			description: ["{everlit.quest.travel_aether_hunt_sun_spirit.text0}"]
+			icon: "minecraft:iron_sword"
+			id: "5A50CAEA506860CC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/aether/hunt_sun_spirit"
+					criterion: ""
+					id: "008A8D15279B197D"
+					title: "{everlit.quest.travel_aether_hunt_sun_spirit.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_aether_hunt_sun_spirit.title}"
+			x: 6.0d
+			y: 5.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.travel_aether.sub0}"]
+	title: "{everlit.chapter.travel_aether.title}"
+}
