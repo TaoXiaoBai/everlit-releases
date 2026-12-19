@@ -7909,11 +7909,11 @@
   {
    "key": "arcane",
    "file": "guild_arcane",
-   "title": "秘法会",
+   "title": "秘法会 · 一阶",
    "icon": "botania:mana_pool",
    "group": "guild",
    "subtitle": [
-    "花与魔力 · 符文火种"
+    "第一池魔力与魔源宝石"
    ],
    "quests": [
     {
@@ -8123,8 +8123,8 @@
      "key": "arcane_jar",
      "title": "魔源罐",
      "pos": [
-      14,
-      0
+      12,
+      2
      ],
      "deps": [
       "arcane_powder"
@@ -8151,8 +8151,8 @@
      "key": "arcane_imbue",
      "title": "灌注室",
      "pos": [
-      16,
-      0
+      10,
+      2
      ],
      "deps": [
       "arcane_jar"
@@ -8177,8 +8177,8 @@
      "key": "arcane_gem",
      "title": "魔源宝石",
      "pos": [
-      18,
-      0
+      8,
+      2
      ],
      "deps": [
       "arcane_imbue"
@@ -8203,8 +8203,8 @@
      "key": "arcane_blank",
      "title": "火种胚",
      "pos": [
-      20,
-      0
+      6,
+      2
      ],
      "deps": [
       "arcane_gem"
@@ -8231,8 +8231,8 @@
      "key": "arcane_kindling",
      "title": "符文火种",
      "pos": [
-      22,
-      0
+      4,
+      2
      ],
      "deps": [
       "arcane_blank"
@@ -8266,8 +8266,8 @@
      "key": "arcane_done",
      "title": "多种几朵花",
      "pos": [
-      24,
-      0
+      2,
+      2
      ],
      "deps": [
       "arcane_kindling"
@@ -8295,7 +8295,7 @@
      "title": "秘法会：符文",
      "pos": [
       0,
-      4
+      0
      ],
      "deps": [
       "ch2_start"
@@ -8327,7 +8327,7 @@
      "title": "符文祭坛",
      "pos": [
       2,
-      4
+      0
      ],
      "deps": [
       "arcane2_intro"
@@ -8362,7 +8362,7 @@
      "title": "火之符文",
      "pos": [
       4,
-      4
+      0
      ],
      "deps": [
       "arcane2_altar"
@@ -8394,7 +8394,7 @@
      "title": "火之精华",
      "pos": [
       6,
-      4
+      0
      ],
      "deps": [
       "arcane2_rune"
@@ -8422,7 +8422,7 @@
      "title": "二阶符文火种",
      "pos": [
       8,
-      4
+      0
      ],
      "deps": [
       "arcane2_essence"
@@ -8459,7 +8459,7 @@
      "title": "魔力要跟上",
      "pos": [
       10,
-      4
+      0
      ],
      "deps": [
       "arcane2_kindling"
@@ -8486,8 +8486,8 @@
      "key": "arcane2_apparatus",
      "title": "附魔装置",
      "pos": [
-      4,
-      6
+      0,
+      2
      ],
      "deps": [
       "arcane2_altar"
@@ -8515,8 +8515,8 @@
      "key": "arcane2_spells",
      "title": "铁魔法",
      "pos": [
-      6,
-      6
+      4,
+      2
      ],
      "deps": [
       "arcane2_altar"
@@ -8547,7 +8547,7 @@
      "title": "秘法会：血与灵",
      "pos": [
       0,
-      8
+      0
      ],
      "deps": [
       "ch3_start"
@@ -8579,7 +8579,7 @@
      "title": "血之祭坛",
      "pos": [
       2,
-      8
+      0
      ],
      "deps": [
       "arcane3_intro"
@@ -8613,7 +8613,7 @@
      "title": "虚弱气血宝珠",
      "pos": [
       4,
-      8
+      0
      ],
      "deps": [
       "arcane3_altar"
@@ -8641,7 +8641,7 @@
      "title": "空白石板",
      "pos": [
       6,
-      8
+      0
      ],
      "deps": [
       "arcane3_orb"
@@ -8669,7 +8669,7 @@
      "title": "二级祭坛",
      "pos": [
       8,
-      8
+      0
      ],
      "deps": [
       "arcane3_slate"
@@ -8699,7 +8699,7 @@
      "title": "强化石板",
      "pos": [
       10,
-      8
+      0
      ],
      "deps": [
       "arcane3_tier2"
@@ -8725,7 +8725,7 @@
      "title": "异界石",
      "pos": [
       12,
-      8
+      0
      ],
      "deps": [
       "arcane3_reinforced"
@@ -8754,8 +8754,8 @@
      "key": "arcane3_blank",
      "title": "三阶符文火种胚",
      "pos": [
-      14,
-      8
+      12,
+      2
      ],
      "deps": [
       "arcane3_otherstone"
@@ -8782,8 +8782,8 @@
      "key": "arcane3_kindling",
      "title": "三阶符文火种",
      "pos": [
-      16,
-      8
+      10,
+      2
      ],
      "deps": [
       "arcane3_blank"
@@ -8815,8 +8815,8 @@
      "key": "arcane3_done",
      "title": "血要管够",
      "pos": [
-      18,
-      8
+      8,
+      2
      ],
      "deps": [
       "arcane3_kindling"
@@ -8843,8 +8843,8 @@
      "key": "arcane3_bowl",
      "title": "黄金献祭之碗",
      "pos": [
-      4,
-      10
+      6,
+      2
      ],
      "deps": [
       "arcane3_otherstone"
@@ -8874,8 +8874,8 @@
      "key": "arcane3_forge",
      "title": "狱火熔炉",
      "pos": [
-      6,
-      10
+      4,
+      2
      ],
      "deps": [
       "arcane3_slate"
@@ -8904,7 +8904,7 @@
      "title": "秘法会：三级祭坛与精灵门",
      "pos": [
       0,
-      12
+      0
      ],
      "deps": [
       "ch4_start"
@@ -8936,7 +8936,7 @@
      "title": "三级祭坛",
      "pos": [
       2,
-      12
+      0
      ],
      "deps": [
       "arcane4_intro"
@@ -8970,7 +8970,7 @@
      "title": "灌输石板",
      "pos": [
       4,
-      12
+      0
      ],
      "deps": [
       "arcane4_tier3"
@@ -8996,7 +8996,7 @@
      "title": "精灵门",
      "pos": [
       6,
-      12
+      0
      ],
      "deps": [
       "arcane4_imbued"
@@ -9024,7 +9024,7 @@
      "title": "源质钢锭",
      "pos": [
       8,
-      12
+      0
      ],
      "deps": [
       "arcane4_gateway"
@@ -9052,7 +9052,7 @@
      "title": "四阶符文火种胚",
      "pos": [
       10,
-      12
+      0
      ],
      "deps": [
       "arcane4_elementium"
@@ -9080,7 +9080,7 @@
      "title": "四阶符文火种",
      "pos": [
       12,
-      12
+      0
      ],
      "deps": [
       "arcane4_blank"
@@ -9112,8 +9112,8 @@
      "key": "arcane4_done",
      "title": "自动献祭",
      "pos": [
-      14,
-      12
+      12,
+      2
      ],
      "deps": [
       "arcane4_kindling"
@@ -9140,8 +9140,8 @@
      "key": "arcane4_arc",
      "title": "炼金反应室",
      "pos": [
-      4,
-      14
+      10,
+      2
      ],
      "deps": [
       "arcane4_imbued"
@@ -9169,8 +9169,8 @@
      "key": "arcane4_terra",
      "title": "泰拉凝聚板",
      "pos": [
-      6,
-      14
+      8,
+      2
      ],
      "deps": [
       "arcane4_gateway"
@@ -9199,7 +9199,7 @@
      "title": "秘法会：泰拉钢与四级祭坛",
      "pos": [
       0,
-      18
+      0
      ],
      "deps": [
       "ch5_start"
@@ -9226,8 +9226,8 @@
      "key": "arcane5_terrasteel",
      "title": "泰拉钢锭",
      "pos": [
-      2,
-      18
+      3,
+      0
      ],
      "deps": [
       "arcane5_intro"
@@ -9254,8 +9254,8 @@
      "key": "arcane5_demon",
      "title": "恶魔石板",
      "pos": [
-      4,
-      18
+      3,
+      2
      ],
      "deps": [
       "arcane5_intro"
@@ -9283,7 +9283,7 @@
      "title": "五阶符文火种",
      "pos": [
       6,
-      18
+      0
      ],
      "deps": [
       "arcane5_terrasteel",
@@ -9318,7 +9318,7 @@
      "title": "秘法会：盖亚与五级祭坛",
      "pos": [
       0,
-      22
+      0
      ],
      "deps": [
       "arcane5_kindling",
@@ -9345,8 +9345,8 @@
      "key": "arcane6_gaia",
      "title": "盖亚之魂",
      "pos": [
-      2,
-      22
+      3,
+      0
      ],
      "deps": [
       "arcane6_intro"
@@ -9373,8 +9373,8 @@
      "key": "arcane6_ethereal",
      "title": "以太石板",
      "pos": [
-      4,
-      22
+      3,
+      2
      ],
      "deps": [
       "arcane6_intro"
@@ -9402,7 +9402,7 @@
      "title": "六阶符文火种",
      "pos": [
       6,
-      22
+      0
      ],
      "deps": [
       "arcane6_gaia",
@@ -9440,7 +9440,7 @@
      "title": "七阶符文火种",
      "pos": [
       0,
-      26
+      0
      ],
      "deps": [
       "arcane6_kindling",
@@ -9472,6 +9472,1131 @@
        "count": 1
       }
      ]
+    },
+    {
+     "key": "arcane_apothecary",
+     "title": "先给花药台加水",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "arcane_intro"
+     ],
+     "optional": true,
+     "text": [
+      "用圆石和花瓣合成花药台。先倒水再投花瓣，每做完一朵花检查水位。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:apothecary_default",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane_white",
+     "title": "四片白花瓣",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "arcane_apothecary"
+     ],
+     "optional": true,
+     "text": [
+      "把白色神秘花拆成花瓣，给第一朵白雏菊留四片，最后再投种子。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:white_petal",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane_wood",
+     "title": "白雏菊旁的原木",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "arcane_white"
+     ],
+     "optional": true,
+     "text": [
+      "把原木放在白雏菊旁边，等它转成活木。活石和活木可以分两轮处理。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:livingwood_log",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane_twig",
+     "title": "活木枝",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "arcane_wood"
+     ],
+     "optional": true,
+     "text": [
+      "用活木原木做活木枝，配两种花瓣做森林法杖。切到绑定模式，对准魔力池检查发射器。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:livingwood_twig",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane_petals",
+     "title": "火红莲的配色",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "arcane_twig"
+     ],
+     "optional": true,
+     "text": [
+      "两片棕色、一片红色和一片淡灰色花瓣放进花药台，最后投种子。火红莲用来消耗燃料产魔力。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:brown_petal",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane2_source",
+     "title": "农田旁的魔源",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "arcane2_intro"
+     ],
+     "optional": true,
+     "text": [
+      "用小麦、魔源宝石和金锭做农业魔源通道。让附近作物生长，观察魔源罐里的存量。"
+     ],
+     "tasks": [
+      {
+       "have": "ars_nouveau:agronomic_sourcelink",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane2_pedestal",
+     "title": "给三样材料留位",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "arcane2_source"
+     ],
+     "optional": true,
+     "text": [
+      "用魔源石等材料做三个奥术基座。放在灌注室周围，每个摆一种火之精华的材料。"
+     ],
+     "tasks": [
+      {
+       "have": "ars_nouveau:arcane_pedestal",
+       "count": 3
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane2_pearl",
+     "title": "额外的魔力珍珠",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "arcane2_pedestal"
+     ],
+     "optional": true,
+     "text": [
+      "末影珍珠投入魔力池做魔力珍珠。没有真空管时，在祭坛本身的用料之外，每批再留一颗。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:mana_pearl",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane2_runes",
+     "title": "两枚符文一批",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "arcane2_pearl"
+     ],
+     "optional": true,
+     "text": [
+      "一炉火之符文出两个。不接真空管就都留下，配魔力珍珠每批做两个火种。有真空管时一枚符文就能做四个。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:rune_fire",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane3_apprentice",
+     "title": "学徒气血宝珠",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "arcane3_intro"
+     ],
+     "optional": true,
+     "text": [
+      "二级血坛放红石块，消耗 5000 LP。把宝珠取出，给石板留空位。"
+     ],
+     "tasks": [
+      {
+       "have": "bloodmagic:apprenticebloodorb",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane3_sacrifice",
+     "title": "另一把献祭工具",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "arcane3_apprentice"
+     ],
+     "optional": true,
+     "text": [
+      "铁剑在二级血坛消耗 3000 LP，做出献祭匕首。它用于祭坛附近的怪物献祭。"
+     ],
+     "tasks": [
+      {
+       "have": "bloodmagic:daggerofsacrifice",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane3_press",
+     "title": "石板先冲压",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "arcane3_sacrifice"
+     ],
+     "optional": true,
+     "text": [
+      "强化石板配石英块冲压。取走下界石英，只把三阶刻纹石坯送去工作台。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:press_arcane_t3",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane3_logic",
+     "title": "枢机的处理器",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "arcane3_press"
+     ],
+     "optional": true,
+     "text": [
+      "拿一块成品逻辑处理器。印刷逻辑电路还差压印器最后一步，不能直接合胚。"
+     ],
+     "tasks": [
+      {
+       "have": "ae2:logic_processor",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane3_blade",
+     "title": "工匠的扇叶",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "arcane3_logic"
+     ],
+     "optional": true,
+     "text": [
+      "每批留一片涡轮扇叶。工匠把它组装成转子之前，先给秘法会分一份。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:turbine_blade",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane4_diamond",
+     "title": "先做魔力钻石",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "arcane4_intro"
+     ],
+     "optional": true,
+     "text": [
+      "钻石投入魔力池变成魔力钻石。精灵门核心也要泰拉钢粒，先看本页凝聚板的配方，别等开门后再备料。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:mana_diamond",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane4_spark",
+     "title": "两端装火花",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "arcane4_diamond"
+     ],
+     "optional": true,
+     "text": [
+      "用烈焰粉、金粒和花瓣做火花。魔力池和凝聚板各放一个，开始前确认魔力储备足够。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:spark",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane4_first",
+     "title": "精灵门之前的泰拉钢",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "arcane4_spark"
+     ],
+     "optional": true,
+     "text": [
+      "先做泰拉凝聚板。魔力钢、魔力珍珠和魔力钻石各一个，用 50 万魔力凝聚成锭。后面开放登记时，拿起原板即可，不必重做。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:terrasteel_ingot",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane4_mana",
+     "title": "魔力水晶",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "arcane4_first"
+     ],
+     "optional": true,
+     "text": [
+      "用魔力钻石、金锭和魔力钢做魔力水晶，给精灵门两侧各留一份。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:mana_pylon",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane4_natura",
+     "title": "自然水晶",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "arcane4_mana"
+     ],
+     "optional": true,
+     "text": [
+      "魔力水晶配末影之眼和泰拉钢粒升级。把两座自然水晶分别安在门旁的魔力池上。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:natura_pylon",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane4_glow",
+     "title": "微光活木",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "arcane4_natura"
+     ],
+     "optional": true,
+     "text": [
+      "用活木和荧石粉做微光活木。按辞典区分框架上发光和普通的部分。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:glimmering_livingwood",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane4_press",
+     "title": "灌输石板的出口",
+     "pos": [
+      12,
+      -3
+     ],
+     "deps": [
+      "arcane4_glow"
+     ],
+     "optional": true,
+     "text": [
+      "灌输石板与石英块冲压成四阶刻纹石坯。下界石英满仓时，先清空副产物出口。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:press_arcane_t4",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane5_orb",
+     "title": "核对四级祭坛",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "arcane5_intro"
+     ],
+     "optional": true,
+     "text": [
+      "选做。把虚弱血之碎片放在四级血坛，耗 40000 LP 可得大师气血宝珠。做这一批胚之前给祭坛补液。"
+     ],
+     "tasks": [
+      {
+       "have": "bloodmagic:masterbloodorb",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane5_press",
+     "title": "压恶魔石板",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "arcane5_orb"
+     ],
+     "optional": true,
+     "text": [
+      "恶魔石板和石英块在工作盆里冲压。把刻纹石坯送工作台，下界石英收回仓库。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:press_arcane_t5",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane5_alloy",
+     "title": "枢机的强化合金",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "arcane5_press"
+     ],
+     "optional": true,
+     "text": [
+      "给每批火种留一份强化合金。拿到灌注合金时，还差钻石灌注这一步。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:alloy_reinforced",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane5_board",
+     "title": "工匠的成品板",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "arcane5_alloy"
+     ],
+     "optional": true,
+     "text": [
+      "取成品电路板。未装板的晶体管和电容器要先交给工匠完成装配。"
+     ],
+     "tasks": [
+      {
+       "have": "pneumaticcraft:printed_circuit_board",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane5_blanks",
+     "title": "一批十六个胚",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "arcane5_board"
+     ],
+     "optional": true,
+     "text": [
+      "刻纹石坯配泰拉钢、强化合金、成品电路板。四级血坛每个胚耗 4000 LP，一批共 64000 LP，分次补充。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_blank_arcane_t5",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane6_dust",
+     "title": "精灵的回礼",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "arcane6_intro"
+     ],
+     "optional": true,
+     "text": [
+      "把魔力珍珠投入开启的精灵门，换出精灵尘。先给盖亚水晶留料。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:pixie_dust",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane6_pylon",
+     "title": "仪式四角",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "arcane6_dust"
+     ],
+     "optional": true,
+     "text": [
+      "用第四章工艺核心和四阶火种等材料做盖亚水晶。按辞典的仪式图摆好四座，先拿泰拉钢锭挑战第一形态。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:gaia_pylon",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane6_ingot",
+     "title": "第二次仪式",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "arcane6_pylon"
+     ],
+     "optional": true,
+     "text": [
+      "四个盖亚之魂围着一个泰拉钢锭做盖亚魂锭。召唤和下阶合胚各要一份，给本阶火种的散魂另留。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:gaia_ingot",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane6_beacons",
+     "title": "五级祭坛的四角",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "arcane6_ingot"
+     ],
+     "optional": true,
+     "text": [
+      "四角各备一座原版信标。照血魔法手册核对符文圈，先让祭坛升到五级再做以太石板。"
+     ],
+     "tasks": [
+      {
+       "have": "minecraft:beacon",
+       "count": 4
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane6_press",
+     "title": "以太石板与冲压机",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "arcane6_beacons"
+     ],
+     "optional": true,
+     "text": [
+      "恶魔石板在五级血坛耗 30000 LP 做以太石板。再加石英块冲压，单收下界石英。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:press_arcane_t6",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane6_control",
+     "title": "终极控制电路",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "arcane6_press"
+     ],
+     "optional": true,
+     "text": [
+      "从枢机会领一片终极控制电路。六阶合胚要原件，别换成屏蔽电路。"
+     ],
+     "tasks": [
+      {
+       "have": "mekanism:ultimate_control_circuit",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane6_desh",
+     "title": "戴斯板",
+     "pos": [
+      12,
+      -3
+     ],
+     "deps": [
+      "arcane6_control"
+     ],
+     "optional": true,
+     "text": [
+      "工匠会每批供一块戴斯板。合胚时再加一份散装盖亚之魂。"
+     ],
+     "tasks": [
+      {
+       "have": "ad_astra:desh_plate",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane6_blanks",
+     "title": "五级制板，四级灌胚",
+     "pos": [
+      12,
+      -5
+     ],
+     "deps": [
+      "arcane6_desh"
+     ],
+     "optional": true,
+     "text": [
+      "工作台一批出十六个胚。以太石板要求五级，但胚在四级以上就能灌注，每个 8000 LP，整批 128000 LP。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_blank_arcane_t6",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane7_stock",
+     "title": "留下本家两份",
+     "pos": [
+      0,
+      -3
+     ],
+     "deps": [
+      "arcane6_kindling",
+      "final_start"
+     ],
+     "optional": true,
+     "text": [
+      "每批先取两个六阶符文火种，分给其他行会的先入库。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_arcane_t6",
+       "count": 2
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane7_press",
+     "title": "最后一块刻纹石坯",
+     "pos": [
+      2,
+      -3
+     ],
+     "deps": [
+      "arcane7_stock"
+     ],
+     "optional": true,
+     "text": [
+      "两个六阶符文火种配一块石英块冲压。给下界石英留出口，主料送工作台。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:press_arcane_t7",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane7_arc",
+     "title": "六阶电弧",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "arcane7_press"
+     ],
+     "optional": true,
+     "text": [
+      "从枢机线取一个六阶电弧火种。它直接参与合胚。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_nexus_t6",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane7_stove",
+     "title": "六阶灶台",
+     "pos": [
+      6,
+      -3
+     ],
+     "deps": [
+      "arcane7_arc"
+     ],
+     "optional": true,
+     "text": [
+      "从丰饶线取一个六阶灶台火种。这批只需一个。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_harvest_t6",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane7_spirit",
+     "title": "留给火种的盖亚魂锭",
+     "pos": [
+      8,
+      -3
+     ],
+     "deps": [
+      "arcane7_stove"
+     ],
+     "optional": true,
+     "text": [
+      "用四个盖亚之魂和一个泰拉钢锭做盖亚魂锭。给火种留一枚，不要全部用去召唤。"
+     ],
+     "tasks": [
+      {
+       "have": "botania:gaia_ingot",
+       "count": 1
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "key": "arcane7_blanks",
+     "title": "整批的 LP 预算",
+     "pos": [
+      10,
+      -3
+     ],
+     "deps": [
+      "arcane7_spirit"
+     ],
+     "optional": true,
+     "text": [
+      "工作台合出十六个胚。四级以上祭坛每个胚耗 12000 LP，共 192000 LP。分次补液，先试一个再接自动输入。"
+     ],
+     "tasks": [
+      {
+       "have": "everlit:kindling_blank_arcane_t7",
+       "count": 16
+      }
+     ],
+     "rewards": [
+      {
+       "item": "everlit:guild_coin_arcane",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "tier_pages": [
+    {
+     "title": "秘法会 · 二阶",
+     "subtitle": [
+      "火之符文与两条供料路线"
+     ],
+     "icon": "everlit:kindling_arcane_t2"
+    },
+    {
+     "title": "秘法会 · 三阶",
+     "subtitle": [
+      "血之祭坛与二级符文圈"
+     ],
+     "icon": "everlit:kindling_arcane_t3"
+    },
+    {
+     "title": "秘法会 · 四阶",
+     "subtitle": [
+      "先备泰拉钢，再开精灵门"
+     ],
+     "icon": "everlit:kindling_arcane_t4"
+    },
+    {
+     "title": "秘法会 · 五阶",
+     "subtitle": [
+      "恶魔石板与四级祭坛"
+     ],
+     "icon": "everlit:kindling_arcane_t5"
+    },
+    {
+     "title": "秘法会 · 六阶",
+     "subtitle": [
+      "盖亚仪式与以太石板"
+     ],
+     "icon": "everlit:kindling_arcane_t6"
+    },
+    {
+     "title": "秘法会 · 七阶",
+     "subtitle": [
+      "盖亚魂锭与逐胚灌注"
+     ],
+     "icon": "everlit:kindling_arcane_t7"
     }
    ]
   },
@@ -51070,7 +52195,8 @@
     "minecraft:nether_wart"
    ],
    "quests": [
-    "arcane2_rune"
+    "arcane2_rune",
+    "arcane2_runes"
    ]
   },
   {
@@ -51105,7 +52231,8 @@
     "minecraft:ender_pearl"
    ],
    "quests": [
-    "arcane2_altar"
+    "arcane2_altar",
+    "arcane2_pearl"
    ]
   },
   {
@@ -51208,7 +52335,8 @@
     "forge:ingots/gold"
    ],
    "quests": [
-    "artisan3_blade"
+    "artisan3_blade",
+    "arcane3_blade"
    ]
   },
   {
@@ -51359,7 +52487,8 @@
     "ae2:printed_silicon"
    ],
    "quests": [
-    "nexus3_processor"
+    "nexus3_processor",
+    "arcane3_logic"
    ]
   },
   {
@@ -51498,7 +52627,8 @@
     "forge:storage_blocks/redstone"
    ],
    "quests": [
-    "arcane3_tier2"
+    "arcane3_tier2",
+    "arcane3_apprentice"
    ]
   },
   {
@@ -51866,7 +52996,8 @@
    ],
    "quests": [
     "arcane4_terra",
-    "ch4_anchors"
+    "ch4_anchors",
+    "arcane4_first"
    ]
   },
   {
@@ -51877,7 +53008,8 @@
     "botania:mana_pearl"
    ],
    "quests": [
-    "arcane4_terra"
+    "arcane4_terra",
+    "arcane4_first"
    ]
   },
   {
@@ -51949,7 +53081,8 @@
     "everlit:tech_core_ch4"
    ],
    "quests": [
-    "ch5_anchors"
+    "ch5_anchors",
+    "arcane6_pylon"
    ],
    "ch5": true
   },
@@ -51997,7 +53130,8 @@
     "mekanism:alloys/infused"
    ],
    "quests": [
-    "nexus5_alloy"
+    "nexus5_alloy",
+    "arcane5_alloy"
    ],
    "ch5": true
   },
@@ -52023,7 +53157,8 @@
    ],
    "quests": [
     "artisan5_pcb",
-    "artisan6_pcb"
+    "artisan6_pcb",
+    "arcane5_board"
    ],
    "ch5": true
   },
@@ -52060,7 +53195,8 @@
     "botania:life_essence"
    ],
    "quests": [
-    "challenge_gaia_ingot"
+    "challenge_gaia_ingot",
+    "arcane7_spirit"
    ]
   },
   {
@@ -52082,7 +53218,8 @@
     "mekanism:alloys/atomic"
    ],
    "quests": [
-    "challenge_ultimate"
+    "challenge_ultimate",
+    "arcane6_control"
    ]
   },
   {
@@ -54138,7 +55275,8 @@
     "bloodmagic:reinforcedslate"
    ],
    "quests": [
-    "arcane3_blank"
+    "arcane3_blank",
+    "arcane3_press"
    ]
   },
   {
@@ -54149,7 +55287,8 @@
     "bloodmagic:infusedslate"
    ],
    "quests": [
-    "arcane4_blank"
+    "arcane4_blank",
+    "arcane4_press"
    ]
   },
   {
@@ -54160,7 +55299,8 @@
     "bloodmagic:demonslate"
    ],
    "quests": [
-    "arcane5_kindling"
+    "arcane5_kindling",
+    "arcane5_press"
    ]
   },
   {
@@ -54171,7 +55311,8 @@
     "bloodmagic:etherealslate"
    ],
    "quests": [
-    "arcane6_kindling"
+    "arcane6_kindling",
+    "arcane6_press"
    ]
   },
   {
@@ -54182,7 +55323,8 @@
     "everlit:kindling_arcane_t6"
    ],
    "quests": [
-    "arcane7_kindling"
+    "arcane7_kindling",
+    "arcane7_press"
    ]
   },
   {
@@ -54576,7 +55718,8 @@
    "type": "ad_astra:compressing",
    "output": "ad_astra:desh_plate",
    "quests": [
-    "artisan6_batch"
+    "artisan6_batch",
+    "arcane6_desh"
    ],
    "input_any": [
     "ad_astra:desh_ingots"
@@ -55306,6 +56449,402 @@
    ],
    "input_any": [
     "forge:ingots/hssg"
+   ]
+  },
+  {
+   "claim": "用圆石和花瓣合成花药台。先倒水再投花瓣，每做完一朵花检查水位。",
+   "type": "minecraft:crafting_shaped",
+   "output": "botania:apothecary_default",
+   "quests": [
+    "arcane_apothecary"
+   ],
+   "input_any": [
+    "minecraft:cobblestone"
+   ]
+  },
+  {
+   "claim": "把白色神秘花拆成花瓣，给第一朵白雏菊留四片，最后再投种子。",
+   "type": "minecraft:crafting_shapeless",
+   "output": "botania:white_petal",
+   "quests": [
+    "arcane_white"
+   ],
+   "input_any": [
+    "botania:white_mystical_flower"
+   ]
+  },
+  {
+   "claim": "把原木放在白雏菊旁边，等它转成活木。活石和活木可以分两轮处理。",
+   "type": "botania:state_copying_pure_daisy",
+   "output": "botania:livingwood_log",
+   "quests": [
+    "arcane_wood"
+   ],
+   "input_any": [
+    "minecraft:logs"
+   ]
+  },
+  {
+   "claim": "用活木原木做活木枝，配两种花瓣做森林法杖。切到绑定模式，对准魔力池检查发射器。",
+   "type": "minecraft:crafting_shaped",
+   "output": "botania:livingwood_twig",
+   "quests": [
+    "arcane_twig"
+   ],
+   "input_any": [
+    "botania:livingwood_logs"
+   ]
+  },
+  {
+   "claim": "用小麦、魔源宝石和金锭做农业魔源通道。让附近作物生长，观察魔源罐里的存量。",
+   "type": "minecraft:crafting_shaped",
+   "output": "ars_nouveau:agronomic_sourcelink",
+   "quests": [
+    "arcane2_source"
+   ],
+   "input_any": [
+    "minecraft:wheat"
+   ]
+  },
+  {
+   "claim": "用魔源石等材料做三个奥术基座。放在灌注室周围，每个摆一种火之精华的材料。",
+   "type": "minecraft:crafting_shaped",
+   "output": "ars_nouveau:arcane_pedestal",
+   "quests": [
+    "arcane2_pedestal"
+   ],
+   "input_any": [
+    "ars_nouveau:sourcestone"
+   ]
+  },
+  {
+   "claim": "铁剑在二级血坛消耗 3000 LP，做出献祭匕首。它用于祭坛附近的怪物献祭。",
+   "type": "bloodmagic:altar",
+   "output": "bloodmagic:daggerofsacrifice",
+   "quests": [
+    "arcane3_sacrifice"
+   ],
+   "input_any": [
+    "minecraft:iron_sword"
+   ]
+  },
+  {
+   "claim": "钻石投入魔力池变成魔力钻石。精灵门核心也要泰拉钢粒，先看本页凝聚板的配方，别等开门后再备料。",
+   "type": "botania:mana_infusion",
+   "output": "botania:mana_diamond",
+   "quests": [
+    "arcane4_diamond"
+   ],
+   "input_any": [
+    "forge:gems/diamond"
+   ]
+  },
+  {
+   "claim": "用烈焰粉、金粒和花瓣做火花。魔力池和凝聚板各放一个，开始前确认魔力储备足够。",
+   "type": "minecraft:crafting_shaped",
+   "output": "botania:spark",
+   "quests": [
+    "arcane4_spark"
+   ],
+   "input_any": [
+    "minecraft:blaze_powder"
+   ]
+  },
+  {
+   "claim": "用魔力钻石、金锭和魔力钢做魔力水晶，给精灵门两侧各留一份。",
+   "type": "minecraft:crafting_shaped",
+   "output": "botania:mana_pylon",
+   "quests": [
+    "arcane4_mana"
+   ],
+   "input_any": [
+    "botania:mana_diamond_gems"
+   ]
+  },
+  {
+   "claim": "魔力水晶配末影之眼和泰拉钢粒升级。把两座自然水晶分别安在门旁的魔力池上。",
+   "type": "minecraft:crafting_shaped",
+   "output": "botania:natura_pylon",
+   "quests": [
+    "arcane4_natura"
+   ],
+   "input_any": [
+    "botania:mana_pylon"
+   ]
+  },
+  {
+   "claim": "用活木和荧石粉做微光活木。按辞典区分框架上发光和普通的部分。",
+   "type": "minecraft:crafting_shapeless",
+   "output": "botania:glimmering_livingwood",
+   "quests": [
+    "arcane4_glow"
+   ],
+   "input_any": [
+    "minecraft:glowstone_dust"
+   ]
+  },
+  {
+   "claim": "选做。把虚弱血之碎片放在四级血坛，耗 40000 LP 可得大师气血宝珠。做这一批胚之前给祭坛补液。",
+   "type": "bloodmagic:altar",
+   "output": "bloodmagic:masterbloodorb",
+   "quests": [
+    "arcane5_orb"
+   ],
+   "input_any": [
+    "bloodmagic:weakbloodshard"
+   ]
+  },
+  {
+   "claim": "刻纹石坯配泰拉钢、强化合金、成品电路板。四级血坛每个胚耗 4000 LP，一批共 64000 LP，分次补充。",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kindling_blank_arcane_t5",
+   "quests": [
+    "arcane5_blanks"
+   ],
+   "input_any": [
+    "everlit:press_arcane_t5"
+   ]
+  },
+  {
+   "claim": "把魔力珍珠投入开启的精灵门，换出精灵尘。先给盖亚水晶留料。",
+   "type": "botania:elven_trade",
+   "output": "botania:pixie_dust",
+   "quests": [
+    "arcane6_dust"
+   ],
+   "input_any": [
+    "botania:mana_pearl"
+   ]
+  },
+  {
+   "claim": "四个盖亚之魂围着一个泰拉钢锭做盖亚魂锭。召唤和下阶合胚各要一份，给本阶火种的散魂另留。",
+   "type": "minecraft:crafting_shaped",
+   "output": "botania:gaia_ingot",
+   "quests": [
+    "arcane6_ingot"
+   ],
+   "input_any": [
+    "botania:life_essence"
+   ]
+  },
+  {
+   "claim": "工作台一批出十六个胚。以太石板要求五级，但胚在四级以上就能灌注，每个 8000 LP，整批 128000 LP。",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kindling_blank_arcane_t6",
+   "quests": [
+    "arcane6_blanks"
+   ],
+   "input_any": [
+    "everlit:press_arcane_t6"
+   ]
+  },
+  {
+   "claim": "工作台合出十六个胚。四级以上祭坛每个胚耗 12000 LP，共 192000 LP。分次补液，先试一个再接自动输入。",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kindling_blank_arcane_t7",
+   "quests": [
+    "arcane7_blanks"
+   ],
+   "input_any": [
+    "everlit:press_arcane_t7"
+   ]
+  },
+  {
+   "claim": "魔力池的配方依据",
+   "type": "minecraft:crafting_shaped",
+   "output": "botania:mana_pool",
+   "quests": [
+    "arcane_pool"
+   ],
+   "input_any": [
+    "botania:livingrock"
+   ]
+  },
+  {
+   "claim": "活木枝的配方依据",
+   "type": "botania:twig_wand",
+   "output": "botania:twig_wand",
+   "quests": [
+    "arcane_twig"
+   ],
+   "input_any": [
+    "botania:livingwood_twig"
+   ]
+  },
+  {
+   "claim": "火红莲的配色的配方依据",
+   "type": "botania:petal_apothecary",
+   "output": "botania:endoflame",
+   "quests": [
+    "arcane_petals"
+   ],
+   "input_any": [
+    "botania:petals/brown"
+   ]
+  },
+  {
+   "claim": "魔源罐的配方依据",
+   "type": "minecraft:crafting_shaped",
+   "output": "ars_nouveau:source_jar",
+   "quests": [
+    "arcane_jar"
+   ],
+   "input_any": [
+    "ars_nouveau:archwood_slab"
+   ]
+  },
+  {
+   "claim": "灌注室的配方依据",
+   "type": "minecraft:crafting_shaped",
+   "output": "ars_nouveau:imbuement_chamber",
+   "quests": [
+    "arcane_imbue"
+   ],
+   "input_any": [
+    "ars_nouveau:archwood_planks"
+   ]
+  },
+  {
+   "claim": "血之祭坛的配方依据",
+   "type": "minecraft:crafting_shaped",
+   "output": "bloodmagic:sacrificialdagger",
+   "quests": [
+    "arcane3_altar"
+   ],
+   "input_any": [
+    "forge:ingots/gold"
+   ]
+  },
+  {
+   "claim": "精灵门的配方依据",
+   "type": "minecraft:crafting_shaped",
+   "output": "botania:alfheim_portal",
+   "quests": [
+    "arcane4_gateway"
+   ],
+   "input_any": [
+    "botania:terrasteel_nuggets"
+   ]
+  },
+  {
+   "claim": "以太石板的配方依据",
+   "type": "bloodmagic:altar",
+   "output": "bloodmagic:etherealslate",
+   "quests": [
+    "arcane6_ethereal"
+   ],
+   "input_any": [
+    "bloodmagic:demonslate"
+   ]
+  },
+  {
+   "claim": "二阶符文火种的配方依据",
+   "type": "botania:runic_altar",
+   "output": "everlit:kindling_arcane_t2",
+   "quests": [
+    "arcane2_kindling"
+   ],
+   "input_any": [
+    "gtceu:vacuum_tube"
+   ]
+  },
+  {
+   "claim": "符文火种胚 1",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kindling_blank_arcane_t1",
+   "quests": [
+    "arcane_blank"
+   ],
+   "input_any": [
+    "ars_nouveau:source_gem"
+   ]
+  },
+  {
+   "claim": "符文火种灌注 1",
+   "type": "botania:mana_infusion",
+   "output": "everlit:kindling_arcane_t1",
+   "quests": [
+    "arcane_kindling"
+   ],
+   "input_any": [
+    "everlit:kindling_blank_arcane_t1"
+   ]
+  },
+  {
+   "claim": "符文火种胚 3",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kindling_blank_arcane_t3",
+   "quests": [
+    "arcane3_blank"
+   ],
+   "input_any": [
+    "everlit:press_arcane_t3"
+   ]
+  },
+  {
+   "claim": "符文火种灌注 3",
+   "type": "bloodmagic:altar",
+   "output": "everlit:kindling_arcane_t3",
+   "quests": [
+    "arcane3_kindling"
+   ],
+   "input_any": [
+    "everlit:kindling_blank_arcane_t3"
+   ]
+  },
+  {
+   "claim": "符文火种胚 4",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kindling_blank_arcane_t4",
+   "quests": [
+    "arcane4_blank"
+   ],
+   "input_any": [
+    "everlit:press_arcane_t4"
+   ]
+  },
+  {
+   "claim": "符文火种灌注 4",
+   "type": "bloodmagic:altar",
+   "output": "everlit:kindling_arcane_t4",
+   "quests": [
+    "arcane4_kindling"
+   ],
+   "input_any": [
+    "everlit:kindling_blank_arcane_t4"
+   ]
+  },
+  {
+   "claim": "符文火种灌注 5",
+   "type": "bloodmagic:altar",
+   "output": "everlit:kindling_arcane_t5",
+   "quests": [
+    "arcane5_kindling"
+   ],
+   "input_any": [
+    "everlit:kindling_blank_arcane_t5"
+   ]
+  },
+  {
+   "claim": "符文火种灌注 6",
+   "type": "bloodmagic:altar",
+   "output": "everlit:kindling_arcane_t6",
+   "quests": [
+    "arcane6_kindling"
+   ],
+   "input_any": [
+    "everlit:kindling_blank_arcane_t6"
+   ]
+  },
+  {
+   "claim": "符文火种灌注 7",
+   "type": "bloodmagic:altar",
+   "output": "everlit:kindling_arcane_t7",
+   "quests": [
+    "arcane7_kindling"
+   ],
+   "input_any": [
+    "everlit:kindling_blank_arcane_t7"
    ]
   }
  ],

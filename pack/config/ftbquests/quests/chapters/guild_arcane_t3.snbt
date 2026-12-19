@@ -1,0 +1,495 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_arcane_t3"
+	group: "4541C4503DB78235"
+	icon: "everlit:kindling_arcane_t3"
+	id: "5BBF2FD1FA9AD0AF"
+	order_index: 16
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.arcane3_intro.text0}"
+				""
+				"{everlit.quest.arcane3_intro.text2}"
+				""
+				"{everlit.quest.arcane3_intro.text4}"
+			]
+			icon: "bloodmagic:sacrificialdagger"
+			id: "429884BC59FC8A45"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "48CB52EF35CAD927"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "7CC26B0BB10F746F"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.arcane3_intro.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["429884BC59FC8A45"]
+			description: [
+				"{everlit.quest.arcane3_altar.text0}"
+				""
+				"{everlit.quest.arcane3_altar.text2}"
+				""
+				"{everlit.quest.arcane3_altar.text4}"
+			]
+			id: "02FF088996BD652C"
+			rewards: [
+				{
+					id: "3C20A93AF1F5158C"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "41BCE8FEC1124D2E"
+					item: "bloodmagic:altar"
+					type: "item"
+				}
+				{
+					id: "401D709FA908FD56"
+					item: "bloodmagic:sacrificialdagger"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_altar.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["02FF088996BD652C"]
+			description: [
+				"{everlit.quest.arcane3_orb.text0}"
+				""
+				"{everlit.quest.arcane3_orb.text2}"
+			]
+			id: "4054926E06048A4A"
+			rewards: [
+				{
+					id: "1D38E44B5424748E"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "50B11C6B921FD97E"
+					item: "bloodmagic:weakbloodorb"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_orb.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4054926E06048A4A"]
+			description: [
+				"{everlit.quest.arcane3_slate.text0}"
+				""
+				"{everlit.quest.arcane3_slate.text2}"
+			]
+			id: "6551B0FDFAF92C98"
+			rewards: [
+				{
+					id: "28DE681F728A3129"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "7A76BB6A0B09265F"
+					item: "bloodmagic:blankslate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_slate.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6551B0FDFAF92C98"]
+			description: [
+				"{everlit.quest.arcane3_tier2.text0}"
+				""
+				"{everlit.quest.arcane3_tier2.text2}"
+				""
+				"{everlit.quest.arcane3_tier2.text4}"
+			]
+			id: "30357E2C57B5D143"
+			rewards: [
+				{
+					id: "258FD3EADCC8788D"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "34566D5864477ADB"
+					item: "bloodmagic:blankrune"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_tier2.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["30357E2C57B5D143"]
+			description: ["{everlit.quest.arcane3_reinforced.text0}"]
+			id: "35CB52A54FCF06B9"
+			rewards: [
+				{
+					id: "1A457139C9C26DFF"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "35A85189AB0E3F96"
+					item: "bloodmagic:reinforcedslate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_reinforced.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["35CB52A54FCF06B9"]
+			description: [
+				"{everlit.quest.arcane3_otherstone.text0}"
+				""
+				"{everlit.quest.arcane3_otherstone.text2}"
+				"{everlit.quest.arcane3_otherstone.text3}"
+				"{everlit.quest.arcane3_otherstone.text4}"
+			]
+			id: "5D827F2728C4D495"
+			rewards: [
+				{
+					id: "2DA0638B45FB953C"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "0BE5808C108ACC8C"
+					item: "occultism:otherstone"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_otherstone.title}"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5D827F2728C4D495"]
+			description: [
+				"{everlit.quest.arcane3_blank.text0}"
+				""
+				"{everlit.quest.arcane3_blank.text2}"
+			]
+			id: "0CAB50CEB4E72C9B"
+			rewards: [
+				{
+					id: "7B2C1BBFC0C0312F"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "4CCA344B7C0EAE72"
+					item: "everlit:kindling_blank_arcane_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_blank.title}"
+			x: 12.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0CAB50CEB4E72C9B"]
+			description: ["{everlit.quest.arcane3_kindling.text0}"]
+			id: "3C29DDE417040FAA"
+			rewards: [
+				{
+					id: "4264F0FDAD67A11E"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					count: 10
+					id: "44A7327B67EA5883"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "7502FA7CCFD61B6A"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "2C3769C59A5B4EDC"
+					item: "everlit:kindling_arcane_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_kindling.title}"
+			x: 10.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C29DDE417040FAA"]
+			description: [
+				"{everlit.quest.arcane3_done.text0}"
+				""
+				"{everlit.quest.arcane3_done.text2}"
+			]
+			icon: "bloodmagic:daggerofsacrifice"
+			id: "276BEF63A0D93B11"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "088AC951938B726F"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "6CCAD9E9F21C2A8E"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.arcane3_done.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5D827F2728C4D495"]
+			description: [
+				"{everlit.quest.arcane3_bowl.text0}"
+				""
+				"{everlit.quest.arcane3_bowl.text2}"
+				""
+				"{everlit.quest.arcane3_bowl.text4}"
+			]
+			id: "1204F59E2E9F4698"
+			optional: true
+			rewards: [
+				{
+					id: "57ACCF058FE5216D"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3CE2B99F82A90E77"
+					item: "occultism:golden_sacrificial_bowl"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_bowl.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6551B0FDFAF92C98"]
+			description: [
+				"{everlit.quest.arcane3_forge.text0}"
+				""
+				"{everlit.quest.arcane3_forge.text2}"
+			]
+			id: "2B987C396AE4D6A9"
+			optional: true
+			rewards: [
+				{
+					id: "0E805EB7FB140C33"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6DCFC0DBE2C6B0E3"
+					item: "bloodmagic:soulforge"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_forge.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["429884BC59FC8A45"]
+			description: ["{everlit.quest.arcane3_apprentice.text0}"]
+			id: "243E0B48A6EE9854"
+			optional: true
+			rewards: [
+				{
+					id: "3206B5BDA2CD66D0"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7A981A2080B45DD4"
+					item: "bloodmagic:apprenticebloodorb"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_apprentice.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["243E0B48A6EE9854"]
+			description: ["{everlit.quest.arcane3_sacrifice.text0}"]
+			id: "48E036A056BABEC0"
+			optional: true
+			rewards: [
+				{
+					id: "2F43DCC729688CF6"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "213E96C0E6A62A45"
+					item: "bloodmagic:daggerofsacrifice"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_sacrifice.title}"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["48E036A056BABEC0"]
+			description: ["{everlit.quest.arcane3_press.text0}"]
+			id: "14653952311F0AE9"
+			optional: true
+			rewards: [
+				{
+					id: "346BC1815DECBC4E"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2CEC7BC3D915E504"
+					item: "everlit:press_arcane_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_press.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["14653952311F0AE9"]
+			description: ["{everlit.quest.arcane3_logic.text0}"]
+			id: "45637CD2D2E024C0"
+			optional: true
+			rewards: [
+				{
+					id: "13AA3705842BA595"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5C74333FEFB879ED"
+					item: "ae2:logic_processor"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_logic.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["45637CD2D2E024C0"]
+			description: ["{everlit.quest.arcane3_blade.text0}"]
+			id: "1914DA5E93302634"
+			optional: true
+			rewards: [
+				{
+					id: "03D32344CFE00B26"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "071B7F95A972D802"
+					item: "pneumaticcraft:turbine_blade"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane3_blade.title}"
+			x: 8.0d
+			y: -3.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.arcane_t3.sub0}"]
+	title: "{everlit.chapter.arcane_t3.title}"
+}

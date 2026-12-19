@@ -1,0 +1,214 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_arcane_t7"
+	group: "4541C4503DB78235"
+	icon: "everlit:kindling_arcane_t7"
+	id: "666302C1B7D9BC36"
+	order_index: 20
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"3720C1DA85A1F0F3"
+				"0DDD2178F20523B1"
+			]
+			description: [
+				"{everlit.quest.arcane7_kindling.text0}"
+				""
+				"{everlit.quest.arcane7_kindling.text2}"
+				""
+				"{everlit.quest.arcane7_kindling.text4}"
+			]
+			id: "71B29E8F478CFA1B"
+			rewards: [
+				{
+					id: "15AD48B8887E3B0A"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+				{
+					count: 10
+					id: "0BFDC7B23E99E30B"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "63C23A3C931A74ED"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "0A7588F54C3458DC"
+					item: "everlit:kindling_arcane_t7"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane7_kindling.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"3720C1DA85A1F0F3"
+				"0DDD2178F20523B1"
+			]
+			description: ["{everlit.quest.arcane7_stock.text0}"]
+			id: "5E5658306584EBA7"
+			optional: true
+			rewards: [
+				{
+					id: "3F4A0FB8971D93DA"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "192CCE809BD345F4"
+					item: "everlit:kindling_arcane_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane7_stock.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["5E5658306584EBA7"]
+			description: ["{everlit.quest.arcane7_press.text0}"]
+			id: "79B3B24E3C36AC9D"
+			optional: true
+			rewards: [
+				{
+					id: "09D2B2394969F9D3"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "49B2EB2D597C723D"
+					item: "everlit:press_arcane_t7"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane7_press.title}"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["79B3B24E3C36AC9D"]
+			description: ["{everlit.quest.arcane7_arc.text0}"]
+			id: "22A3A0D5B9B84206"
+			optional: true
+			rewards: [
+				{
+					id: "1C58A55649EA7112"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1EC83A07DE4248DE"
+					item: "everlit:kindling_nexus_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane7_arc.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["22A3A0D5B9B84206"]
+			description: ["{everlit.quest.arcane7_stove.text0}"]
+			id: "46EE191FBE291FFC"
+			optional: true
+			rewards: [
+				{
+					id: "026A8CEC9EAEF331"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "648A7D0DA7476C0E"
+					item: "everlit:kindling_harvest_t6"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane7_stove.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["46EE191FBE291FFC"]
+			description: ["{everlit.quest.arcane7_spirit.text0}"]
+			id: "0A626EADCCF0D6A6"
+			optional: true
+			rewards: [
+				{
+					id: "16F2983ED51C6514"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6886B850D85B1F09"
+					item: "botania:gaia_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane7_spirit.title}"
+			x: 8.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["0A626EADCCF0D6A6"]
+			description: ["{everlit.quest.arcane7_blanks.text0}"]
+			id: "304AA10B333B2B97"
+			optional: true
+			rewards: [
+				{
+					id: "52BC97298F978F25"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 16L
+					id: "43C1805A87F3D9EE"
+					item: "everlit:kindling_blank_arcane_t7"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane7_blanks.title}"
+			x: 10.0d
+			y: -3.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.arcane_t7.sub0}"]
+	title: "{everlit.chapter.arcane_t7.title}"
+}

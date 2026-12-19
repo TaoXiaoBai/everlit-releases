@@ -1,0 +1,262 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_arcane_t5"
+	group: "4541C4503DB78235"
+	icon: "everlit:kindling_arcane_t5"
+	id: "6B7758B4A78332B3"
+	order_index: 18
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: [
+				"{everlit.quest.arcane5_intro.text0}"
+				"{everlit.quest.arcane5_intro.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "botania:terrasteel_ingot"
+			id: "0777D2BCAF5599D2"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "0952A10FB4E1E5EC"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5A28787E9383B5C0"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.arcane5_intro.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0777D2BCAF5599D2"]
+			description: [
+				"{everlit.quest.arcane5_terrasteel.text0}"
+				""
+				"{everlit.quest.arcane5_terrasteel.text2}"
+			]
+			id: "52FD90A3A8997F0A"
+			rewards: [
+				{
+					id: "0F0BC019502CC875"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "22965E9524C922FC"
+					item: "botania:terrasteel_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane5_terrasteel.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0777D2BCAF5599D2"]
+			description: [
+				"{everlit.quest.arcane5_demon.text0}"
+				""
+				"{everlit.quest.arcane5_demon.text2}"
+			]
+			id: "7ACD3A564DB80186"
+			rewards: [
+				{
+					id: "2822364E69887712"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1DF70FDF0FDC3281"
+					item: "bloodmagic:demonslate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane5_demon.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"52FD90A3A8997F0A"
+				"7ACD3A564DB80186"
+			]
+			description: [
+				"{everlit.quest.arcane5_kindling.text0}"
+				""
+				"{everlit.quest.arcane5_kindling.text2}"
+				""
+				"{everlit.quest.arcane5_kindling.text4}"
+			]
+			id: "052E5CF0056A39B8"
+			rewards: [
+				{
+					count: 10
+					id: "50CB3EB62C1A83BF"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "31110ADFCBD9F118"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "1E46AF7D6DB7F578"
+					item: "everlit:kindling_arcane_t5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane5_kindling.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0777D2BCAF5599D2"]
+			description: ["{everlit.quest.arcane5_orb.text0}"]
+			id: "68C645FC74D75277"
+			optional: true
+			rewards: [
+				{
+					id: "7E4A1A0A904B250B"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "39259F6A78BED953"
+					item: "bloodmagic:masterbloodorb"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane5_orb.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["68C645FC74D75277"]
+			description: ["{everlit.quest.arcane5_press.text0}"]
+			id: "310321842094092D"
+			optional: true
+			rewards: [
+				{
+					id: "3B7B6D74D2A299E5"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7AC8132C4B5410AD"
+					item: "everlit:press_arcane_t5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane5_press.title}"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["310321842094092D"]
+			description: ["{everlit.quest.arcane5_alloy.text0}"]
+			id: "2AA853E0D82DA6E6"
+			optional: true
+			rewards: [
+				{
+					id: "625E1641D4278B81"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "426A1691ABF435B4"
+					item: "mekanism:alloy_reinforced"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane5_alloy.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["2AA853E0D82DA6E6"]
+			description: ["{everlit.quest.arcane5_board.text0}"]
+			id: "56FB2DFBF0362A6C"
+			optional: true
+			rewards: [
+				{
+					id: "2492DA84FF40FC68"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "473B5B54389067CC"
+					item: "pneumaticcraft:printed_circuit_board"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane5_board.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["56FB2DFBF0362A6C"]
+			description: ["{everlit.quest.arcane5_blanks.text0}"]
+			id: "241F91EBC883D7FD"
+			optional: true
+			rewards: [
+				{
+					id: "1D56DCB50DC59DFC"
+					item: "everlit:guild_coin_arcane"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 16L
+					id: "0B011449AE95DB4C"
+					item: "everlit:kindling_blank_arcane_t5"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.arcane5_blanks.title}"
+			x: 8.0d
+			y: -3.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.arcane_t5.sub0}"]
+	title: "{everlit.chapter.arcane_t5.title}"
+}
