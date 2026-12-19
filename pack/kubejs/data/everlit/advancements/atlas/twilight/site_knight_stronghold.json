@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "survey": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "dimension": "twilightforest:twilight_forest",
+                "structure": "twilightforest:knight_stronghold"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

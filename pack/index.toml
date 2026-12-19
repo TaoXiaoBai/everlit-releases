@@ -39,8 +39,80 @@ file = "config/ftbquests/quests/chapters/apiary.snbt"
 hash = "e612f2bb66590532d6cecf2d77d4eab9d085e1764d8be3488e2c4449f599cbc0"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/atlas_aether.snbt"
+hash = "251e3debf569c16190a37346ca48fcc6cebdc433fe3e263d6638e1eed68fa488"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/atlas_earth_orbit.snbt"
+hash = "e00d605d6b0d1bfedc130e28224db93d0c4d1eb4f1dc8671db58dedabaed1fd8"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/atlas_end.snbt"
+hash = "b5611ad131d2b4c95933d41141eb1980425e7d4f77bd44a648360576129ce237"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/atlas_glacio.snbt"
+hash = "c8f984a9ef2b1e6ba6a346e8a531242c8401c59bad9172bebc14e422acbc1644"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/atlas_glacio_orbit.snbt"
+hash = "454c1588ca2b8e5621a19c9ee09f304c31190df3ffa6b4cb3c93388f1abe79ad"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/atlas_honey.snbt"
+hash = "6926d511d9b6f8ce3b0f4bc9f919852b63541a46897fc0f34a5b512f272a1569"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/atlas_mars.snbt"
+hash = "2ed3702c257bfca731fd9ddfa97c407c710a144b1aa2d0542096db5bc3cdaa97"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/atlas_mars_orbit.snbt"
+hash = "4d16841afc577f69e4c997de5670be7e12bc69a992bebd6c86468b8a45a90f3e"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/atlas_mercury.snbt"
+hash = "e5417f8613b1952ce179fbb4c3298d59092e31d30bb1fe640267183ae8378dc6"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/atlas_mercury_orbit.snbt"
+hash = "13d9a986bea572c7abcfc5d5bbe69cebceb7620f46d70736dca0cd8ced5ce724"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/atlas_moon.snbt"
+hash = "71d1c8b9bcfa19755dff468686e094dfb8ebb3eb912a61e0474480d651444bcc"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/atlas_moon_orbit.snbt"
+hash = "2639c739c864d9481282e094e8722cd2dca31aa723e9dbee937ae44f1520b71c"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/atlas_nether.snbt"
+hash = "9634739c813a4ad9dabb8dc3c8f54babe32f17e2e299c139d553434695fa3df4"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/atlas_otherside.snbt"
+hash = "437083e3e64f1a68138006158bee0b043089619c2a6bb79122a82f7429540613"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/atlas_overworld.snbt"
 hash = "41a011be3f143959346adc0765e28224c16bd7798add5845170675a1168ce37d"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/atlas_twilight.snbt"
+hash = "eb9b2e44ff93289ad9f23a20a4c7fb7666a5995980e66b55422fab855c69e58a"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/atlas_undergarden.snbt"
+hash = "88b391e9616f9b4ad98e6c9f4d17fae2fb03aea93a0e230b042a7b48f7b7017e"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/atlas_venus.snbt"
+hash = "e5e976fac0cd008ac28cb6c8d958cb924966e220061f24ebfda23ba89cb02590"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/atlas_venus_orbit.snbt"
+hash = "f316a38503da75cb7d10c258447a629ecbe514ef11d33a8f51cf7483c4a723b2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/botanic_works.snbt"
@@ -540,11 +612,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "71cd9afcb40343f0b11066c5723dd0658abca1d53b70cfe53583df65216dab7a"
+hash = "6da2484872575902d4b5ac9ef00156f747c0b5b083503ff28dc1a12b679f567c"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "3b8f03e40d839b41c7d529beb4c61da5e2cef60fceb9236b994f3afef15bcca8"
+hash = "f0420b1916be8de7c1aba42d7ce8637611f227ab5f2d179abc7ac5580f3788e9"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -1437,6 +1509,354 @@ hash = "c3a937598aa9d3d507807ac0642914aae9008aa06eff446df3b18139c06ccd39"
 [[files]]
 file = "kubejs/data/ctov/tags/items/wares/sealed_delivery_agreement.json"
 hash = "6cdf779e8db4aec318b68e0091aa1f8c0a2ae31f01909772282cf22a709559a5"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/aether/enter.json"
+hash = "779ce76da1f0dedc61e4c58c362c52f12d83f6605dcdfcf9909a9dcc30a96e61"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/aether/hunt_slider.json"
+hash = "384f299c663e15d7c7c38d236d9413bfb967b1092ba2d6929622e5f0c47bf3c5"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/aether/hunt_sun_spirit.json"
+hash = "3111e1a9efeee5bd5fd0fe5b367f96807c139922a1b3f3f3d7090d703f09c949"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/aether/hunt_valkyrie_queen.json"
+hash = "afee456091087298ac79b16c54fb2d55cbd12b184b5147639dce0577127fb588"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/aether/leave.json"
+hash = "e4713a08c517ca381559514d47c1cbbc671eef44507895a0b6cc652ac7a6b5cd"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/aether/site_bronze_dungeon.json"
+hash = "d0d922ad40151d0eb4741717ebd008443ec3cff2a84a4e347ba809a46d5d79e6"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/aether/site_gold_dungeon.json"
+hash = "8b97c76272f6273366e2c6df0db356b0bd5bde2fee361621894265aa37af570d"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/aether/site_silver_dungeon.json"
+hash = "9a2404c197fc81bf218d809cb873fd18ecbc68000ccc7c79427454d20f249989"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/earth_orbit/enter.json"
+hash = "b950486ff0238082e7dc40d902e50af5cae72ca6410192e572b8ce8f49a3deda"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/earth_orbit/leave.json"
+hash = "03bafc828df607ae8f12e2632262b20e1658157cf1cd2f17e94ff6d26c1417d4"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/end/enter.json"
+hash = "b5219d43c78b2803d148c1117d6a6ce2fb87fc537ee41b78789957db01827ebb"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/end/hunt_ender_dragon.json"
+hash = "14c479fd6a8430c0c5c65094c707e40cfb24650c0165617f93d24d2d6a390a10"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/end/hunt_ender_guardian.json"
+hash = "ce09cfbc7ca009ab95de962b26b9ea8d955f32a63890ded653164f5708e353cd"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/end/leave.json"
+hash = "58264b55f44e055de5ebdbcec85ccb19137226818ebd76afd602a2b3560c7812"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/end/site_dragon_skeleton.json"
+hash = "06d563f3b1fa5be8ab8977259f21b0cb1216102f31b33788d43c43b156af80cf"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/end/site_end_city.json"
+hash = "c4d7c59bcc450971a7b4248bb66b717d332818ce594b3063857bb41035fff2e3"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/end/site_ruined_citadel.json"
+hash = "4b673715de4bddaa08789db51c55c127fa14320e09c471c2fa0fa44efc05b962"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/glacio/enter.json"
+hash = "9a59e4e922cde23afc6940fba2a43a85dddad55a39634f24a4d54b2b263021e2"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/glacio/leave.json"
+hash = "93d104c874a41cff9f9d53315ef9af2995a7990744808803a6f5ea51782696e9"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/glacio_orbit/enter.json"
+hash = "2f2e24a9ba174d0fbde1e584b6add8e95a1183fcaeb231d18b454074a056327e"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/glacio_orbit/leave.json"
+hash = "76d10b13f8c9a85486bb92b13c6377d8844df0661ed5c813d6067ce8f5ec23b8"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/honey/enter.json"
+hash = "092664b36490342866a68318f4e2dea2cdbca8d36300a38ea219fe04eaf39e00"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/honey/leave.json"
+hash = "d4412b252b37848c6b5e591c4dd0701ac0a02507a809ffddad6cc8a6df2cebc3"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/honey/site_ancient_shrine.json"
+hash = "4859bffc35c6da4c8edfa2945ea89415e2227e39197a94bbf53db331dcfbe9bb"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/honey/site_hive_temple.json"
+hash = "8d0e19927392381cc43b62c4211405f8ec4837f27696534f3cdd8b288330b85c"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/honey/site_mite_fortress.json"
+hash = "bcd5f672539aeafb270faaefde94cd1a25861437b6b8cbfa9c3dbffa54bcca1a"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/mars/enter.json"
+hash = "7c3ef10c178befba887ce0121ae1e0818a93f68bd2f3dbade53f84d14f3b7205"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/mars/leave.json"
+hash = "5fc3aff9a0949d4b141d2c0f18bb1b6eaa8a1319f480700744b4413465fb0688"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/mars/site_mars_temple.json"
+hash = "cdfed9134810ef058b2a0e87c61d1ad1790c5319390043cb0965c59d65e8772e"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/mars_orbit/enter.json"
+hash = "5c1c9ff585926af9359a14e6b8951c797eeed0037ce91b332d08422853340315"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/mars_orbit/leave.json"
+hash = "bff45fca39811423b562d394b8de95a4881606bd877c54a701dd77e51a37de22"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/mercury/enter.json"
+hash = "71f90001e82b20d0ccd2999311b877879228d9f25f0b50438ed039ddef2baabe"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/mercury/leave.json"
+hash = "1f938bf4cfc19abdbbffea9eb13ba378b488336c3576bf7331c2121acb2bddbc"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/mercury_orbit/enter.json"
+hash = "986ae8ee8b496f629583dae603637e375276712a13ef8aa61eb221fedb5056bd"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/mercury_orbit/leave.json"
+hash = "739c5f1dbfab7e8f90007ab2a4644f44b919618b3af0fa7cdce5b7551bf274bc"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/moon/enter.json"
+hash = "ac55c01180c91fff47327ca248ecfc0d838878beb042540b917823bed373fa84"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/moon/leave.json"
+hash = "cc292de5b9213cb5abe4b8d3a206ca01a9039002a4e92a4d9205044294458a54"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/moon/site_lunar_tower.json"
+hash = "b83e2612791eee21620d49b433530f15d2595175098d1b9171a78c3bc2fca758"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/moon/site_lunarian_village.json"
+hash = "9a37335ad4c8e00bcb2331ad1ffc92d21b0afec62745a6b0cddc69f5ebd1784e"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/moon/site_moon_dungeon.json"
+hash = "06db0729862582790c6ff33b957c6b10e7cf1a083a0c521adeca57ef1ecc1a81"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/moon_orbit/enter.json"
+hash = "b6317c78a6c9a48e53e71d37ae13ff9884003562550c218e95a8a55984cccb24"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/moon_orbit/leave.json"
+hash = "792a32ed97b2e30805b825fab3c7b46cbc9e57476ddda053513b2ec629a79a12"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/nether/enter.json"
+hash = "52b9058f571b7b51d39d54df058decd2be5f3840df9cd2c8bce2bd9bdba73609"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/nether/hunt_ignis.json"
+hash = "2f35e7a9fad12b104f1dec838784cdbf08bcc7823b011a5dc63ec025ab2d545d"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/nether/hunt_netherite_monstrosity.json"
+hash = "d2031841573b63cbde88f20421d1a4d9ac83802ded840e988e4df119b7a2f952"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/nether/hunt_wither.json"
+hash = "2ef3eb97468a43ad135fc0cab6a187bd52ca9b311b78738d46f18f8750158f78"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/nether/leave.json"
+hash = "0afa4e2985f4d8c2d89f45c1c7f03acebe3d9416b799f4b4067dfdafadc291cb"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/nether/site_bastion_remnant.json"
+hash = "62d2cef36d5b7bd11c6b36fc117731841dc21d018fa9c1cbc8c9ffb4225c6865"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/nether/site_burning_arena.json"
+hash = "325623d4e2f92d33b15a95344fefbcf8b1948c0fd34e641465ee4bef74c20edd"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/nether/site_forbidden_castle.json"
+hash = "68ca829015a092b569aedef3587e70e77ca245520bca37d157d94780e0fa65c2"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/nether/site_fortress.json"
+hash = "421a424019c8cba8545e0af27429c970ac52d6f7d2c0f78838b5b1cbd9bc4b57"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/nether/site_nether_reactor.json"
+hash = "4960f542138aa2358d2b4b45d209f96c5a4c0c506304959905f223df8b06e836"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/nether/site_soul_black_smith.json"
+hash = "8bdba79d5f70cd485ab3405e09b7962825a7f8c7dbc9a076c9d8ab9d03b1ea79"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/otherside/enter.json"
+hash = "ffc729ae154f827b6e86609153e325930bd45c80692a0708d27d15b2e765a911"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/otherside/hunt_stalker.json"
+hash = "9c4b8c7dcae81077d5a253af11beea1a68e702a1a56f867f09d9690b15d943cc"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/otherside/leave.json"
+hash = "e4d0bc93cbf0057fb320ad7dbf66b9094b4a6296f0e981e81df749442ec008b7"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/otherside/site_ancient_temple.json"
+hash = "80911475af9ab5bb2a1f785b6b11177a77ecf3a2fbc85f5951f261e980064838"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/twilight/enter.json"
+hash = "fa98950e1330e525acfdc18e9e4217fb7c61f825939a21bc5b2c9bbf377da5e6"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/twilight/hunt_alpha_yeti.json"
+hash = "358422df9c65c0c3b6284295040eb001e121f413cb8a45ddc1cbca3b57544784"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/twilight/hunt_hydra.json"
+hash = "6f03e2f8f2784be4e34e6bd0f64b5354ac3c8443cc0030f757c0bdfa5f839e00"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/twilight/hunt_knight_phantom.json"
+hash = "0e652032f0ba65c87f10d79223da591b74b9cf402fc9dcae25b1c0b9917431f8"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/twilight/hunt_lich.json"
+hash = "db4552a95fdb2c3f2d3f40c817d0c0d1c6059385a13d92723735b6fc74b02d2b"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/twilight/hunt_minoshroom.json"
+hash = "57e544d2a887e84cbf79f272426c4e4efb6618e1bf6c062d27331a6d147de8a8"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/twilight/hunt_naga.json"
+hash = "3418f70c83ad594fe29b43b3e60b5a877b8175b0db79b9d1d9ae5a80d2aaf992"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/twilight/hunt_snow_queen.json"
+hash = "a22a5273a3fa25e9fb62c62595bc34592f3f5d3dfc1bf75bdd46a532c51f878a"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/twilight/hunt_ur_ghast.json"
+hash = "77cee8edd361756b378e3862c5585e510248a1f31f2cdbe035ab025f77871bf3"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/twilight/leave.json"
+hash = "459c88f0dbecc9710f5776a734e7f44a4d0a91e07269889d32984cb886112f75"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/twilight/site_aurora_palace.json"
+hash = "a89c7e2c45ca079d14bf675b5280ee7303ab246bb6ed8894ba92755874052bd7"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/twilight/site_dark_tower.json"
+hash = "d09799af42129a055a1fb1ae1012f9358d4ff23e7a21773ffe434a52606892ac"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/twilight/site_hydra_lair.json"
+hash = "5c5796d434b9c3335abea62fee840fa58025a3af07c76f4c3b6f04952b376354"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/twilight/site_knight_stronghold.json"
+hash = "52dc62de0d6f19d88a02b7b4ea97986f4faa8e75f1fa88d14deb3e9275028065"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/twilight/site_labyrinth.json"
+hash = "2e72ba0bd9e54e09c6297ad0b98989844d0f265ccb0de11089b948805caa78b1"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/twilight/site_lich_tower.json"
+hash = "68d29cc591ae339a116b71cb0be0388257ecf164918ea93b8c849cc1d70bafd1"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/twilight/site_naga_courtyard.json"
+hash = "38cb50bcf5893a8830894f2469626d7a08a4bdcc327a025a80d8c5d146ff0b24"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/twilight/site_yeti_cave.json"
+hash = "aed2aeeef79a2136d48ec2cf2d9ebf31c67807ce759bacffa2667788f0fb1cc8"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/undergarden/enter.json"
+hash = "7bf560df9d8916cb5eb5131e184e8fa53cff843d190dc1ee4923a2edb32f9b34"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/undergarden/hunt_forgotten_guardian.json"
+hash = "fbdc5a63b7e8e4710dc521efbc0aebf441fb7e49213bde54fa4f8d50fb5f0790"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/undergarden/leave.json"
+hash = "c6270e3aa8246a7b775d82b6194f3b93638a34f483fb1636b8f4f151ee485cfb"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/undergarden/site_catacombs.json"
+hash = "fcacf71044f20e0bec940460530c67165821b567afafcd316f37505219c1b884"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/undergarden/site_forgotten_vestige.json"
+hash = "25bb9079e51320749b69a21170c48e4d0b96b950d13b7ae2cabd0e28772e24c0"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/venus/enter.json"
+hash = "7ca3487584b5d2f04fa0e3c89bf5f2281e42b376445b0d8598eca9ce124a0e5d"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/venus/leave.json"
+hash = "3fd450c2fc33df4d196003b7d13d3b67a14b290fa10babef0c49e8dcd8075a60"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/venus/site_pygro_tower.json"
+hash = "8d3699c4a2102bba8db440f9cdbd3acab4ed9ec5395c13fc3d21b8bdbbd4723f"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/venus/site_pygro_village.json"
+hash = "1bcd34945f09e149fbb14cc685d4a579190738d98feb0dba8e5bb1743dbd4606"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/venus/site_venus_bullet.json"
+hash = "df5acb6cead68031ec49b996c755b13d48dfaec3440d1ad5a45b86da6680de79"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/venus_orbit/enter.json"
+hash = "aeb2f2c95b96468a35f09a0558b8534ba96cd7e4ae0fe765861995eb3276134c"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/atlas/venus_orbit/leave.json"
+hash = "eb5bd64363004518f6d768e9391f673d70bec5b33cb5d3f0b1ebbcfddcda9d25"
 
 [[files]]
 file = "kubejs/data/everlit/advancements/beacon/lit_l1.json"

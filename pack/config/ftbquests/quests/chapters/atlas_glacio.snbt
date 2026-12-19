@@ -1,0 +1,54 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "atlas_glacio"
+	group: "077C3C352C5F6793"
+	icon: "ad_astra:glacio_stone_bricks"
+	id: "03305D6179E2C18D"
+	order_index: 46
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.travel_glacio_enter.text0}"]
+			icon: "ad_astra:glacio_stone_bricks"
+			id: "14354EFD9914E53A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/glacio/enter"
+					criterion: ""
+					id: "242A021FCD6F79F0"
+					title: "{everlit.quest.travel_glacio_enter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_glacio_enter.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["14354EFD9914E53A"]
+			description: ["{everlit.quest.travel_glacio_leave.text0}"]
+			icon: "minecraft:compass"
+			id: "0CBC3D986D17EC36"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/glacio/leave"
+					criterion: ""
+					id: "2E980B56FD477F5F"
+					title: "{everlit.quest.travel_glacio_leave.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_glacio_leave.title}"
+			x: -3.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.travel_glacio.sub0}"]
+	title: "{everlit.chapter.travel_glacio.title}"
+}

@@ -355,6 +355,53 @@ class Expansion(unittest.TestCase):
                 self.assertFalse(any(q["key"] in x.get("deps", []) and not x.get("optional")
                                      for x in allquests.values()))
 
+    def test_dimension_atlas_criteria(self):
+        import re
+        root = ci_inputs.ROOT
+        hooks = (root / "pack/kubejs/startup_scripts/everlit_forge_hooks.js").read_text(encoding="utf-8")
+        gates = set(re.findall(r"'([^']+:[^']+)': 'everlit_lit_ch[1-5]'", hooks))
+        pages = self.book["dimension_atlas"]
+        self.assertEqual(len(pages), 18)
+        self.assertEqual({p["dimension"] for p in pages}, gates | {self.book["hive_dimension"]})
+        registered = {kind: set(json.loads((root / "registry-snapshot" / (kind + ".json")).read_text())["ids"])
+                      for kind in ("structures", "entity_types", "dimensions")}
+        self.assertLessEqual(gates, registered["dimensions"])
+        new_keys = set()
+        for page in pages:
+            dim = page["dimension"]
+            quests = self.pages["travel_" + page["key"]]["quests"]
+            expected = {x["key"]: x["id"] for kind in ("sites", "bosses") for x in page[kind]}
+            self.assertEqual(len(quests), 2 + len(expected))
+            for q in quests:
+                new_keys.add(q["key"])
+                self.assertTrue(q["optional"])
+                self.assertFalse(q.get("rewards"))
+                self.assertEqual(len(q["tasks"]), 1)
+                path = q["tasks"][0]["advancement"]
+                self.assertTrue(path.startswith(f"everlit:atlas/{page['key']}/"))
+                key = path.split("/")[-1]
+                adv = root / "pack/kubejs/data/everlit/advancements" / (path.split(":")[1] + ".json")
+                condition = json.loads(adv.read_text())["criteria"]["survey"]
+                c = condition["conditions"]
+                if key == "leave":
+                    self.assertEqual((condition["trigger"], c), ("minecraft:changed_dimension", {"from": dim}))
+                    continue
+                loc = c["player"][0]["predicate"]["location"]
+                self.assertEqual(loc["dimension"], dim)
+                if key.startswith("hunt_"):
+                    self.assertEqual(condition["trigger"], "minecraft:player_killed_entity")
+                    self.assertEqual(c["entity"], {"type": expected[key], "location": {"dimension": dim}})
+                    self.assertIn(expected[key], registered["entity_types"])
+                else:
+                    self.assertEqual(condition["trigger"], "minecraft:location")
+                    if key != "enter":
+                        self.assertEqual(loc["structure"], expected[key])
+                        self.assertIn(expected[key], registered["structures"])
+        self.assertEqual(len(new_keys), 87)
+        for q in self.quests.values():
+            if q["key"] not in new_keys:
+                self.assertFalse(new_keys.intersection(q.get("deps", [])))
+
     def test_saved_progress_baseline(self):
         before = json.loads(Path(__file__).with_name("quest_compat.json").read_text(encoding="utf-8"))
         self.assertEqual(sum(n for n, digest in before.values()), 1402)

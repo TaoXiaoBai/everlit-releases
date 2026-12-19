@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "survey": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "dimension": "twilightforest:twilight_forest"
+              }
+            }
+          }
+        ],
+        "entity": {
+          "type": "twilightforest:hydra",
+          "location": {
+            "dimension": "twilightforest:twilight_forest"
+          }
+        }
+      }
+    }
+  }
+}

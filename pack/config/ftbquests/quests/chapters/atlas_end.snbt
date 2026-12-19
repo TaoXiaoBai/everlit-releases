@@ -1,0 +1,154 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "atlas_end"
+	group: "077C3C352C5F6793"
+	icon: "minecraft:end_stone"
+	id: "6B9EB0E3B17AAEA8"
+	order_index: 35
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.travel_end_enter.text0}"]
+			icon: "minecraft:end_stone"
+			id: "76BDA1DF60017155"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/end/enter"
+					criterion: ""
+					id: "28707ACE53EEE9B0"
+					title: "{everlit.quest.travel_end_enter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_end_enter.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["76BDA1DF60017155"]
+			description: ["{everlit.quest.travel_end_leave.text0}"]
+			icon: "minecraft:compass"
+			id: "234729A7522E575A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/end/leave"
+					criterion: ""
+					id: "5EAE2872055B03AA"
+					title: "{everlit.quest.travel_end_leave.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_end_leave.title}"
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["76BDA1DF60017155"]
+			description: ["{everlit.quest.travel_end_site_end_city.text0}"]
+			icon: "minecraft:map"
+			id: "2FF8E58C5474B5A1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/end/site_end_city"
+					criterion: ""
+					id: "6CB0FF7D445B4998"
+					title: "{everlit.quest.travel_end_site_end_city.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_end_site_end_city.title}"
+			x: 6.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["76BDA1DF60017155"]
+			description: ["{everlit.quest.travel_end_site_ruined_citadel.text0}"]
+			icon: "minecraft:map"
+			id: "1E71A886889FBCC8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/end/site_ruined_citadel"
+					criterion: ""
+					id: "647B43AFEB825B59"
+					title: "{everlit.quest.travel_end_site_ruined_citadel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_end_site_ruined_citadel.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["76BDA1DF60017155"]
+			description: ["{everlit.quest.travel_end_site_dragon_skeleton.text0}"]
+			icon: "minecraft:map"
+			id: "5D3AAD2CD12AD18B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/end/site_dragon_skeleton"
+					criterion: ""
+					id: "657B635EF4A78702"
+					title: "{everlit.quest.travel_end_site_dragon_skeleton.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_end_site_dragon_skeleton.title}"
+			x: 6.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["76BDA1DF60017155"]
+			description: ["{everlit.quest.travel_end_hunt_ender_dragon.text0}"]
+			icon: "minecraft:iron_sword"
+			id: "6FD577E7B75E8DD5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/end/hunt_ender_dragon"
+					criterion: ""
+					id: "3F965509A98408AF"
+					title: "{everlit.quest.travel_end_hunt_ender_dragon.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_end_hunt_ender_dragon.title}"
+			x: 6.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["76BDA1DF60017155"]
+			description: ["{everlit.quest.travel_end_hunt_ender_guardian.text0}"]
+			icon: "minecraft:iron_sword"
+			id: "565A0C1555571CD6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/end/hunt_ender_guardian"
+					criterion: ""
+					id: "7FE96CB705E902A0"
+					title: "{everlit.quest.travel_end_hunt_ender_guardian.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_end_hunt_ender_guardian.title}"
+			x: 6.0d
+			y: 3.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.travel_end.sub0}"]
+	title: "{everlit.chapter.travel_end.title}"
+}

@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "survey": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "dimension": "aether:the_aether"
+              }
+            }
+          }
+        ],
+        "entity": {
+          "type": "aether:sun_spirit",
+          "location": {
+            "dimension": "aether:the_aether"
+          }
+        }
+      }
+    }
+  }
+}

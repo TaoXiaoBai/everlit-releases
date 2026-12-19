@@ -1,0 +1,54 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "atlas_mercury_orbit"
+	group: "077C3C352C5F6793"
+	icon: "minecraft:spyglass"
+	id: "25C9875D83B821CB"
+	order_index: 45
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.travel_mercury_orbit_enter.text0}"]
+			icon: "minecraft:spyglass"
+			id: "4FCB9DD3D7FA5A0C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/mercury_orbit/enter"
+					criterion: ""
+					id: "2F57C580C0F5BE93"
+					title: "{everlit.quest.travel_mercury_orbit_enter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_mercury_orbit_enter.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4FCB9DD3D7FA5A0C"]
+			description: ["{everlit.quest.travel_mercury_orbit_leave.text0}"]
+			icon: "minecraft:compass"
+			id: "3A17170126481E0B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/mercury_orbit/leave"
+					criterion: ""
+					id: "2DD2C2429F9F0B50"
+					title: "{everlit.quest.travel_mercury_orbit_leave.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_mercury_orbit_leave.title}"
+			x: -3.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.travel_mercury_orbit.sub0}"]
+	title: "{everlit.chapter.travel_mercury_orbit.title}"
+}

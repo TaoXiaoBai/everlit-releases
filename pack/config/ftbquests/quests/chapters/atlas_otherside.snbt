@@ -1,0 +1,94 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "atlas_otherside"
+	group: "077C3C352C5F6793"
+	icon: "deeperdarker:sculk_bone"
+	id: "68302B9427B08623"
+	order_index: 34
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.travel_otherside_enter.text0}"]
+			icon: "deeperdarker:sculk_bone"
+			id: "68AB6B412745FBF3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/otherside/enter"
+					criterion: ""
+					id: "7A708CAE96FB6129"
+					title: "{everlit.quest.travel_otherside_enter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_otherside_enter.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["68AB6B412745FBF3"]
+			description: ["{everlit.quest.travel_otherside_leave.text0}"]
+			icon: "minecraft:compass"
+			id: "28F950EEFB7446D6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/otherside/leave"
+					criterion: ""
+					id: "230C6701D17041EB"
+					title: "{everlit.quest.travel_otherside_leave.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_otherside_leave.title}"
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["68AB6B412745FBF3"]
+			description: ["{everlit.quest.travel_otherside_site_ancient_temple.text0}"]
+			icon: "minecraft:map"
+			id: "440E65A472A11BFB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/otherside/site_ancient_temple"
+					criterion: ""
+					id: "453DBC50B72F33DC"
+					title: "{everlit.quest.travel_otherside_site_ancient_temple.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_otherside_site_ancient_temple.title}"
+			x: 6.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["68AB6B412745FBF3"]
+			description: ["{everlit.quest.travel_otherside_hunt_stalker.text0}"]
+			icon: "minecraft:iron_sword"
+			id: "609752A95A86F9D1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/otherside/hunt_stalker"
+					criterion: ""
+					id: "234203BEA9BB5F5D"
+					title: "{everlit.quest.travel_otherside_hunt_stalker.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_otherside_hunt_stalker.title}"
+			x: 6.0d
+			y: 1.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.travel_otherside.sub0}"]
+	title: "{everlit.chapter.travel_otherside.title}"
+}

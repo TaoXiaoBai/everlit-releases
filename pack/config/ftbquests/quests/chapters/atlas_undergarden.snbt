@@ -1,0 +1,114 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "atlas_undergarden"
+	group: "077C3C352C5F6793"
+	icon: "undergarden:cloggrum_ingot"
+	id: "59F267B59A5ACA7D"
+	order_index: 33
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.travel_undergarden_enter.text0}"]
+			icon: "undergarden:cloggrum_ingot"
+			id: "3F902C6B1B94CF28"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/undergarden/enter"
+					criterion: ""
+					id: "667B2A8B775DC33D"
+					title: "{everlit.quest.travel_undergarden_enter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_undergarden_enter.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3F902C6B1B94CF28"]
+			description: ["{everlit.quest.travel_undergarden_leave.text0}"]
+			icon: "minecraft:compass"
+			id: "49717F79FC35F957"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/undergarden/leave"
+					criterion: ""
+					id: "4749E1821481EA25"
+					title: "{everlit.quest.travel_undergarden_leave.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_undergarden_leave.title}"
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3F902C6B1B94CF28"]
+			description: ["{everlit.quest.travel_undergarden_site_catacombs.text0}"]
+			icon: "minecraft:map"
+			id: "4F506CF0B1192FD8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/undergarden/site_catacombs"
+					criterion: ""
+					id: "12B5E2A11451C6B0"
+					title: "{everlit.quest.travel_undergarden_site_catacombs.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_undergarden_site_catacombs.title}"
+			x: 6.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["3F902C6B1B94CF28"]
+			description: ["{everlit.quest.travel_undergarden_site_forgotten_vestige.text0}"]
+			icon: "minecraft:map"
+			id: "0CA626BE098372DB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/undergarden/site_forgotten_vestige"
+					criterion: ""
+					id: "75A97A09C018F65A"
+					title: "{everlit.quest.travel_undergarden_site_forgotten_vestige.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_undergarden_site_forgotten_vestige.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["3F902C6B1B94CF28"]
+			description: ["{everlit.quest.travel_undergarden_hunt_forgotten_guardian.text0}"]
+			icon: "minecraft:iron_sword"
+			id: "6B8C9D33438C9EDB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:atlas/undergarden/hunt_forgotten_guardian"
+					criterion: ""
+					id: "733FDBDB60A761F6"
+					title: "{everlit.quest.travel_undergarden_hunt_forgotten_guardian.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.travel_undergarden_hunt_forgotten_guardian.title}"
+			x: 6.0d
+			y: 1.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.travel_undergarden.sub0}"]
+	title: "{everlit.chapter.travel_undergarden.title}"
+}
