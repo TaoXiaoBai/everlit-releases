@@ -5,6 +5,7 @@
 """
 import csv
 import json
+import re
 import struct
 import zlib
 from pathlib import Path
@@ -196,6 +197,30 @@ def tiered_recipes(sheets):
     return recipes
 
 
+def loot_limits(sheets):
+    limits = {}
+    for name in ("reach_gates", "loot_materials", "homing", "items", "capability_gates"):
+        for row in read_csv(sheets / (name + ".csv")):
+            if name == "items":
+                if row["family"] not in ("intermediate", "tech_core", "kindling", "wick", "relay"):
+                    continue
+                key = "everlit:" + row["id"]
+            elif name == "homing":
+                if row["category"] not in ("锚点件", "机器"):
+                    continue
+                key = row["item"]
+            elif name == "capability_gates":
+                key = row["output"]
+            else:
+                key = row["pattern"]
+            chapter = int(row["chapter"])
+            if not 1 <= chapter <= 7 or not re.fullmatch(r"[a-z0-9_.-]+:(?:[a-z0-9_/.-]+|\*)", key):
+                raise ValueError(f"{name}.csv 战利品章数或物品不正确 {key}")
+            if chapter > 1:
+                limits[key] = max(chapter, limits.get(key, 1))
+    return dict(sorted(limits.items()))
+
+
 def capability_gates(sheets):
     result = {}
     for number, row in enumerate(read_csv(sheets / "capability_gates.csv"), 2):
@@ -313,6 +338,12 @@ def outputs(root: Path):
         files[f"{kjs}/server_scripts/everlit_generated_tags.js"] = build_tags(tags).encode("utf-8")
     if recipes:
         files[f"{kjs}/server_scripts/everlit_generated_recipes.js"] = build_recipes(recipes).encode("utf-8")
+    if (sheets / "loot_materials.csv").exists():
+        source = "design/sheets/{reach_gates,loot_materials,homing,items,capability_gates}.csv"
+        lines = [HEADER.format(source=source), "global.everlitLootLimits = {"]
+        for key, chapter in loot_limits(sheets).items():
+            lines.append(f"  {js(key)}: {chapter},")
+        files[f"{kjs}/server_scripts/everlit_generated_loot_limits.js"] = "\n".join([*lines, "}", ""]).encode()
     gates = capability_gates(sheets)
     if gates:
         source = "design/sheets/capability_gates.csv"
