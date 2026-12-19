@@ -81,3 +81,25 @@ state = start()
 for (let t = 1; t <= 4; t++) assert.equal(wait(state, t * 100000, 355 + t, false, true), 'wait')
 assert.equal(wait(state, 480000, 360, false, true), 'timeout')
 console.log('Player target, reset, write failure, retained assertions, readiness, idle and hard deadlines passed.')
+// Exercise the two observed file orders. KubeJS loads higher priorities first.
+const welcome = fs.readFileSync('pack/kubejs/server_scripts/everlit_welcome.js', 'utf8')
+const harness = fs.readFileSync('tools/ci/everlit_ci_playertest.js', 'utf8')
+function priority(src) { return Number(/^\/\/ priority: (-?\d+)\r?\n/.exec(src)?.[1] || 0) }
+for (const files of [[harness, welcome], [welcome, harness]]) {
+  const callbacks = [], stages = new Set(), inventory = [], packets = []
+  const login = vm.createContext({
+    global: {}, PlayerEvents: {loggedIn: fn => callbacks.push(fn)}, ServerEvents: {commandRegistry() {}},
+    Item: {of: id => ({id, isEmpty: () => false, getCount: () => 1})}, Text: {translate: key => key},
+    console: {info() {}}
+  })
+  for (const src of files.sort((a, b) => priority(b) - priority(a))) vm.runInContext(src, login)
+  // Run the complete first-login and replay checks, stop before the unrelated progression tests.
+  for (const fn of ['Run', 'Write', 'QuestbookAttempt']) login['everlitPlayertest' + fn] = () => {}
+  const player = {
+    stages, give: item => inventory.push(item), tell() {}, sendData: key => packets.push(key),
+    getInventory: () => ({getContainerSize: () => inventory.length, getItem: i => inventory[i]})
+  }
+  for (const fn of callbacks) fn({player, server: {scheduleInTicks() {}}})
+  assert.deepEqual(Array.from(login.EVERLIT_PLAYERTEST_RESULTS, r => r.ok), [true, true])
+  assert.deepEqual(packets, ['everlit_opening'])
+}
