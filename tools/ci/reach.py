@@ -27,6 +27,36 @@ GUILDS = ("artisan", "nexus", "arcane", "expedition", "harvest", "builder")
 TRIBUTES = {1: 3, 2: 3, 3: 4, 4: 4, 5: 5, 6: 5, 7: 6}
 
 
+# 第二章跨行会供料。分别检查每个配方的材料，不能只看成品是否可得。
+# D-58 要求营造构件在盆里压制，D-63 允许丰饶会在做火种时用草秆替代。
+EARLY_SUPPLY = {
+    "minecraft:blaze_powder": ("create:crushing/blaze_rod", "occultism:crushing/blaze_powder_from_rod"),
+    "create:electron_tube": ("everlit:assembler/supply_electron_lv", "everlit:supply_electron_altar"),
+    "gtceu:vacuum_tube": ("gtceu:assembler/vacuum_tube_plain", "everlit:supply_vacuum_altar"),
+    "botania:rune_fire": ("everlit:assembler/supply_fire_lv", "botania:runic_altar/fire"),
+    "bakery:baguette": ("bakery:stove/baguette", "everlit:supply_baguette_altar"),
+    "everlit:builder_panel_t2": ("everlit:builder_panel_t2",),
+    "everlit:kindling_harvest_t2": ("everlit:kindling_harvest_t2", "everlit:kindling_harvest_t2_straw"),
+    "everlit:kindling_arcane_t2": ("everlit:kindling_arcane_t2", "everlit:kindling_arcane_t2_rune"),
+}
+
+
+def early_supply(recipes, available):
+    wanted = {rid: "i:" + item for item, ids in EARLY_SUPPLY.items() for rid in ids}
+    found = {rid: (outs, ins) for rid, _, outs, ins in recipes if rid in wanted}
+    failed = {}
+    for rid, product in wanted.items():
+        outs, ins = found.get(rid, ([], []))
+        if product not in outs or not ins:
+            failed[rid] = [f"缺配方、原料或目标产物 {product}"]
+            continue
+        missing = ["/".join(group) for group in ins
+                   if not any(t != product and available(t) for t in group)]
+        if missing:
+            failed[rid] = missing
+    return {"checked": len(wanted), "failed": failed}
+
+
 def load(path: Path, default=None):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 
@@ -382,6 +412,11 @@ def main(out_dir: Path) -> int:
         report[n] = {"natural": len([t for t in natural if gate_of(t) <= n]), "reachable": len(have), "required": len(need), "unreachable": details[n]}
         report[n].update(project_routes=rows, previous_complete=previous_complete, lit=lit, complete=complete)
         previous_complete = complete
+        if n == 2:
+            supply = report[n]["supply"] = early_supply(recipes, ok)
+            print(f"第二章交叉供料 {supply['checked']} 条，未通过 {len(supply['failed'])} 条")
+            for rid, reasons in supply["failed"].items():
+                print(f"- {rid}：{'、'.join(reasons)}")
         if n == 7:
             have_after_final = have
         print(f"| {n} | {report[n]['natural']} | {len(have)} | {len(need)} | {len(bad)} |")
@@ -579,11 +614,12 @@ def main(out_dir: Path) -> int:
                     ways.append(f"`{rid}`（{rtype}，JSON）：" + " + ".join(alts[0][2:] for alts in ins))
             print(f"| `{item}` | {'<br>'.join(ways[:12]) if ways else '**没有任何做法**'}{'<br>……共 ' + str(len(ways)) + ' 种' if len(ways) > 12 else ''} |")
     (out_dir / "reach.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
-    if (not all(report[i]["complete"] for i in CHAPTERS)
+    if (report[2]["supply"]["failed"]
+            or not all(report[i]["complete"] for i in CHAPTERS)
             or not all(no_tech_report[n]["enough"] for n in (1, 2))
             or not all(route["complete"] for route in report["phase1"].values())
             or not all(route["complete"] for route in report["without_guild"].values())):
-        print("主线、前两章非科技路线或缺一行会的出口路线中断。")
+        print("主线、第二章交叉供料、前两章非科技路线或缺一行会的出口路线中断。")
         return 1
     return 0
 

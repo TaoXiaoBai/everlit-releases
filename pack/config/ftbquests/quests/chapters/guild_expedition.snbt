@@ -425,6 +425,8 @@
 				"{everlit.quest.expedition2_drops.text0}"
 				"{everlit.quest.expedition2_drops.text1}"
 				"{everlit.quest.expedition2_drops.text2}"
+				""
+				"{everlit.quest.expedition2_drops.text4}"
 			]
 			id: "082E00C1EA34F6EA"
 			rewards: [
@@ -461,7 +463,11 @@
 		}
 		{
 			dependencies: ["082E00C1EA34F6EA"]
-			description: ["{everlit.quest.expedition2_rune.text0}"]
+			description: [
+				"{everlit.quest.expedition2_rune.text0}"
+				""
+				"{everlit.quest.expedition2_rune.text2}"
+			]
 			id: "1E3801E7967F8460"
 			rewards: [
 				{

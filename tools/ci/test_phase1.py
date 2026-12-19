@@ -78,6 +78,48 @@ class Expansion(unittest.TestCase):
         self.pages = {c["key"]: c for c in self.book["chapters"]}
         self.quests = {q["key"]: q for c in self.pages.values() for q in c["quests"]}
 
+    def test_cross_supply_methods_are_checked_individually(self):
+        recipes = [(rid, "test", ["i:" + item], [["i:seed"]])
+                   for item, ids in reach.EARLY_SUPPLY.items() for rid in ids]
+        self.assertEqual(15, len(recipes))
+        available = {"i:seed", "i:botania:rune_fire"}.__contains__
+        self.assertEqual(reach.early_supply(recipes, available)["failed"], {})
+        rid = "everlit:assembler/supply_fire_lv"
+        without = [row for row in recipes if row[0] != rid]
+        self.assertEqual(set(reach.early_supply(without, available)["failed"]), {rid})
+        for out, ins in [("i:other", [["i:seed"]]), ("i:botania:rune_fire", []),
+                         ("i:botania:rune_fire", [["i:botania:rune_fire"]]),
+                         ("i:botania:rune_fire", [["i:seed"], ["i:too_late"]])]:
+            bad = without + [(rid, "gtceu:assembler", [out], ins)]
+            self.assertEqual(set(reach.early_supply(bad, available)["failed"]), {rid})
+
+    def test_early_supply_batches_and_preserved_shortcuts(self):
+        recipes = everlit_gen.read_json(ci_inputs.ROOT / "design/sheets/recipes.json", [])
+        rows = {row["id"]: row for row in recipes}
+        runs = {r["id"]: r for r in ci_inputs.machine_runs(recipes) if r["id"].startswith("supply_")}
+        self.assertEqual({k: r["outputs"] for k, r in runs.items()}, {
+            "supply_electron_lv": [["create:electron_tube", 1]],
+            "supply_electron_altar": [["create:electron_tube", 1]],
+            "supply_fire_lv": [["botania:rune_fire", 2]],
+            "supply_vacuum_altar": [["gtceu:vacuum_tube", 1]],
+            "supply_baguette_altar": [["bakery:baguette", 3]],
+        })
+        for key, run in runs.items():
+            if key.endswith("_lv"):
+                self.assertEqual((run["block"], run["eut"]), ("gtceu:lv_assembler", 30))
+            else:
+                self.assertEqual(run["kind"], "botania:runic_altar")
+                self.assertGreater(run["mana"], 0)
+        self.assertEqual(rows["builder_panel_t2"]["json"]["type"], "create:compacting")
+        for guild, shortcut, result, part in [
+            ("arcane", "_rune", "output", "gtceu:vacuum_tube"),
+            ("harvest", "_straw", "result", "everlit:builder_panel_t2"),
+        ]:
+            key = f"kindling_{guild}_t2"
+            self.assertIn(part, rows[key]["refs"])
+            self.assertNotIn(part, rows[key + shortcut]["refs"])
+            self.assertEqual([rows[k]["json"][result]["count"] for k in (key, key + shortcut)], [4, 2])
+
     def test_phase1_book_and_finish(self):
         # 同时核对两页清单和实际生成的任务，包含新加在页尾的可选任务。
         scope = [key for key in self.quests if reach.quest_chapter(key) == 1]
