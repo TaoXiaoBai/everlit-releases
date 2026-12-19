@@ -26,6 +26,7 @@ import everlit_gen
 import everlit_quests
 import reach
 import verify_boot
+import ore_yields
 import wait_selftest
 import structure_inventory
 
@@ -70,6 +71,36 @@ def legacy_page(chapter, count):
             part.pop("team_reward", None)
         data.append({k: obj[k] for k in fields if k in obj})
     return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+
+
+class OreYields(unittest.TestCase):
+    def test_batches_and_extra_roll(self):
+        raw = {'type': 'mekanism:injecting', 'itemInput': {'ingredient': {'tag': 'forge:raw_materials/iron'},
+               'amount': 3}, 'output': {'count': 8}}
+        self.assertAlmostEqual(ore_yields.max_output('test', raw, {}, {}), 8 / 3)
+        raw['itemInput'] = {'ingredient': {'tag': 'forge:storage_blocks/raw_iron'}}
+        raw['output']['count'] = 24
+        self.assertAlmostEqual(ore_yields.max_output('test', raw, {}, {}), 24 / 9)
+        recipe = {'type': 'create:crushing', 'ingredients': [{'item': 'minecraft:iron_ore'}],
+                  'results': [{'item': 'create:crushed_raw_iron', 'count': 2},
+                              {'item': 'create:crushed_raw_iron', 'chance': 0.01},
+                              {'item': 'minecraft:gravel'}]}
+        self.assertEqual(ore_yields.max_output('test', recipe, {}, {}), 3)
+
+    def test_thermal_and_slurry(self):
+        r = {'type': 'thermal:smelter', 'ingredient': {'item': 'minecraft:ancient_debris'},
+             'result': [{'item': 'minecraft:netherite_scrap', 'count': 2, 'locked': True}]}
+        with self.assertRaises(ValueError):
+            ore_yields.max_output('test', r, {}, {})
+        r['result'][0]['chance'] = 1
+        self.assertEqual(ore_yields.max_output('test', r, {}, {}), 2)
+        slurry = {'type': 'mekanism:dissolution', 'itemInput': {'ingredient': {'tag': 'forge:ores/iron'}},
+                  'output': {'amount': 1000, 'slurry': 'mekanism:dirty_iron'}}
+        step = {'input': {'amount': 200}, 'output': {'item': 'mekanism:crystal_iron'}}
+        table = {'mekanism:processing/iron/crystal/from_slurry': step}
+        self.assertEqual(ore_yields.max_output('test', slurry, table, {}), 5)
+        step['input']['amount'] = 150
+        self.assertGreater(ore_yields.max_output('test', slurry, table, {}), 5)
 
 
 class Expansion(unittest.TestCase):

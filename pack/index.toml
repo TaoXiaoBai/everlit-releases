@@ -599,6 +599,10 @@ file = "config/supplementaries-client.toml"
 hash = "e44c5f1cd8e428deaf2ab3b0ecdce9668f741bf2c8b21bc524b8b7e61e9111f1"
 
 [[files]]
+file = "config/tconstruct-common.toml"
+hash = "1b3b65d4a0d4536d1d153d6e36f9f6f048cd871790a3b3b8779d106ee9583508"
+
+[[files]]
 file = "defaultconfigs/createbigcannons-server.toml"
 hash = "d8f07a36ccb8fafcee902b8e0a5ff8c323eeccf769f3b6840b3884f079269fe9"
 
@@ -609,6 +613,10 @@ hash = "10954f63d9b8eb1651234f29237d317091bf97db9534b409e5efac178ac87f3a"
 [[files]]
 file = "defaultconfigs/ftbchunks/ftbchunks-world.snbt"
 hash = "59a1948f57ea83b12b53cce5e665c560af0975a186e1fb4873585f9f2341ac70"
+
+[[files]]
+file = "defaultconfigs/occultism-server.toml"
+hash = "30d8699b4e9bf56c5a7384508738176370c3dda8ec70f80311691651d8d99a32"
 
 [[files]]
 file = "kubejs/assets/ad_astra_giselle_addon/lang/zh_cn.json"
@@ -2767,6 +2775,10 @@ file = "kubejs/server_scripts/everlit_generated_loot.js"
 hash = "5851fbd5d5221d816d13db9489f692bc3044c58825e545d6b15c29714b5ddc03"
 
 [[files]]
+file = "kubejs/server_scripts/everlit_generated_ore.js"
+hash = "5ec47814c43628ba823e2eb194a7bd85fd7f4ebcee0db2e34c22c74607630bcc"
+
+[[files]]
 file = "kubejs/server_scripts/everlit_generated_quay.js"
 hash = "eed4e2933d006c0d4b10d87efabc3d3d451a13b15c8eaf038da38cab4396878c"
 
@@ -2780,7 +2792,7 @@ hash = "8d42752ddfa381a89c4e7cbc95982dfdc6cb66bc6b8bd6d4f109642dc6fee543"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_recipes.js"
-hash = "22c7e1f53b376ba07f6a55cec0575ec41e1836edcf649856242f257f792eddee"
+hash = "980f8b98d23d1ca4201b3c5cab7f2f12532aa8d20f4fca728be988eaae930afe"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_station.js"
@@ -2809,6 +2821,10 @@ hash = "b382e1ba7bd60e7cfd68b76e80f6ad060a6a7086a0a711e2b89c162def5c8891"
 [[files]]
 file = "kubejs/server_scripts/everlit_optional_data.js"
 hash = "c4d92a5190ea4221c5354327833df5105a1d2406a2d682470a046e77244b46df"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_ore.js"
+hash = "2007d1d261524a03143d687d64c675879f4dcbe5c8b5e1142c71b736e52be0e1"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_party.js"

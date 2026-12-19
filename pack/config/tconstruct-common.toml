@@ -1,0 +1,12 @@
+# 180 mB 的矿石配方本身已有两锭，避免熔炉再次放大。
+[recipes.ore_rates.melter]
+nuggetsPerMetal = 9
+shardsPerGem = 8
+
+[recipes.ore_rates.smeltery]
+nuggetsPerMetal = 9
+shardsPerGem = 8
+
+[recipes.ore_rates.foundry]
+nuggetsPerMetal = 9
+shardsPerGem = 4
