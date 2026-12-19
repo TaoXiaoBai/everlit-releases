@@ -107,6 +107,22 @@ class PowerLimits(unittest.TestCase):
 
 
 class MachineTiers(unittest.TestCase):
+    def test_travel_parts_and_gates(self):
+        sheets = ci_inputs.ROOT / "design/sheets"
+        rows = everlit_gen.capability_gates(sheets)
+        for rid in ("ae2:transform/entangled_singularity", "ae2:transform/entangled_singularity_from_pearl"):
+            self.assertEqual(rows[rid][1:5],
+                             ["ae2:quantum_entangled_singularity", "everlit:tech_core_ch5", "ingredients", "add"])
+        recipes = {r["output"]: r for r in everlit_gen.tiered_recipes(sheets) if "output" in r}
+        self.assertNotIn("everlit:tech_core_ch5", recipes["ae2:quantum_link"]["key"].values())
+        teleporter = recipes["mekanism:teleporter"]
+        used = [teleporter["key"][c] for line in teleporter["pattern"] for c in line if c != " "]
+        for key in ["everlit:tech_core_ch4", "everlit:tech_core_ch5", "gtceu:iv_machine_hull",
+                    "#gtceu:circuits/iv", "mekanism:teleportation_core"]:
+            self.assertEqual(used.count(key), 1)
+        tier = everlit_gen.machine_tiers(sheets)["mekanism:digital_miner"][2]
+        self.assertEqual(everlit_gen.MACHINE_CHAPTER[tier], 4)
+
     def test_preserve_anchor_ingredients(self):
         sheets = ci_inputs.ROOT / "design/sheets"
         original = {r["id"]: r for r in everlit_gen.read_json(sheets / "recipes.json", [])}

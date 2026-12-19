@@ -113,6 +113,52 @@ def load(path: Path):
 
 
 
+def verify_capabilities(reg, sheets):
+    gates = everlit_gen.capability_gates(sheets)
+    table = load(reg / 'machine_tiers.json') or {}
+    loaded = set(table.get("ids", []))
+    recipes = table.get("rows", {})
+    if not gates or not loaded:
+        return False, "缺少能力门槛或实际配方"
+    expected = {}
+    bad = []
+    for rid, (_, item, core, field, slot, layout) in gates.items():
+        expected.setdefault("i:" + item, set()).add(rid)
+        entry = recipes.get(rid, {})
+        result = entry.get("output", entry.get("result", {}))
+        if rid not in loaded or result.get("item") != item:
+            bad.append(rid + " 无实际产物")
+            continue
+        if field == "pattern":
+            grid = "".join(entry.get("pattern", []))
+            present = (grid.count("!") == 1 and grid[slot:slot+1] == "!" and
+                       entry.get("key", {}).get("!") == {"item": core})
+        else:
+            present = entry.get(field, []).count({"item": core}) == 1
+        if not present:
+            bad.append(rid + " 缺少 " + core)
+    anchor = recipes.get("everlit:home5_teleporter", {})
+    used = [anchor["key"][k] for row in anchor.get("pattern", []) for k in row if k != " "]
+    if not all({"item": "everlit:tech_core_ch" + ch} in used for ch in ("4", "5")):
+        bad.append("传送机需要第四和第五章核心")
+    edges = load(reg / "recipes_all_json.json") or {}
+    obj = load(reg / "recipes_all_obj.json") or {}
+    if not obj or not edges:
+        return False, "缺少可查替代做法的配方图"
+    for rid in edges.keys() | obj.keys():
+        _, outs, ins = edges.get(rid, ("", [], []))
+        if rid in obj:
+            outs, ins = obj[rid][:2]
+        for product in set(outs) & expected.keys():
+            if rid in expected[product]:
+                continue
+            # 重置稳定卷轴坐标的原料就是已制作的稳定卷轴。
+            if rid == "ars_nouveau:reset_stable_warp_scroll" and [product] in ins:
+                continue
+            bad.append(f"{product} 可从 {rid} 绕过")
+    return not bad, "、".join(sorted(bad)[:10]) if bad else f"{len(gates)} 条能力配方及传送机双核心"
+
+
 def verify_machine_tiers(reg, sheets):
     """配方对象与序列化输入交叉核对。只有用原机重新绑定灵魂才是允许的同物品产出。"""
     tiers = everlit_gen.machine_tiers(sheets)
@@ -231,6 +277,7 @@ def main(out_dir: Path) -> int:
             missing = [r["id"] for r in blocks if f"{NS}:{r['id']}" not in have_blocks]
             report("自定义方块已注册", not missing, f"{len(blocks) - len(missing)}/{len(blocks)}" + (f"；缺 {missing}" if missing else ""))
 
+    report("采矿、飞行和跨维传送门槛", *verify_capabilities(reg, sheets))
     report("非 GT 机器需要对应外壳与电路", *verify_machine_tiers(reg, sheets))
     report("新世界柴油机、燃气机的发电配置", *power_limits.verify(ROOT / "build" / "server"))
     report("各章矿物增产不超过阶梯", *ore_yields.verify(

@@ -672,11 +672,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "c89c4613ee8544a62e38f8e92e9ef151bd82e1fa599771a3568a03ac651c2319"
+hash = "d86666d00a8e4b895bfc13fc85a70eb8d125bb4cc73691d29fafb2315f131d29"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "4ed811583edb060cefaa576e12f41ed9d88c9cb7863e4e71c781bc23337e755c"
+hash = "e8aa15ed064e63f7962d8fb41a43a41ef19f21cbf6ed7ad6cf99ff9ce2d5372c"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -2751,12 +2751,20 @@ file = "kubejs/server_scripts/everlit_beacon.js"
 hash = "ebcda70b7c8cfd59e68e584b200dd9432307c56475d90441e7894d439b7f84f6"
 
 [[files]]
+file = "kubejs/server_scripts/everlit_capabilities.js"
+hash = "9834c5e7b95fe2c72ca2e64879bd4c18aa0bb7219639a86fd9e531acaa481ac5"
+
+[[files]]
 file = "kubejs/server_scripts/everlit_danger.js"
 hash = "f87ebe343f1d994f1350f6931ac07bc397e50a0c6b928bffdac2eed56657e82b"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_freight.js"
 hash = "d7144a7d22829f5338f4357aeda6e08535d7ad7040729d774bbe1adae07b2da7"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_generated_capabilities.js"
+hash = "2187ebcf38e5f000c5b47fb5088c3be7fbf5dd3a6dad25bc1021ba6e70f9e275"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_crew.js"
@@ -2808,7 +2816,7 @@ hash = "8d42752ddfa381a89c4e7cbc95982dfdc6cb66bc6b8bd6d4f109642dc6fee543"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_recipes.js"
-hash = "2b9e252be7e504b11dc15bc65bb340f552bf30f0685b6c8ef85c0eaaba057e25"
+hash = "e081c562b1129171802abbab2012ece69c2e4e3eb2b93847b31c862133afc5a8"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_station.js"
@@ -2880,7 +2888,7 @@ hash = "2ab7d363e839ee79fde36293de35cc31b289ed1eb0ac0672a22fbf11d28c127c"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_forge_hooks.js"
-hash = "7a2a9cf00635c9036642e083bc67c025cce67f4bcb885d686157019603110ffc"
+hash = "e2e4582aef009fc5bf656c8eee551e1d1e8885e7b7d0adcad4c646357646e5ae"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_generated_registry.js"

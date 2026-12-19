@@ -307,6 +307,49 @@ function everlitSelftestLocate(server) {
 
 // ---------- 搭灯塔 ----------
 
+function everlitSelftestWarp(level) {
+  var Fake = Java.loadClass('net.minecraftforge.common.util.FakePlayerFactory')
+  var fake = Fake.getMinecraft(level)
+  var Loc = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var UUID = Java.loadClass('java.util.UUID')
+  var Level = Java.loadClass('net.minecraft.world.level.Level')
+  var Way = Java.loadClass('net.blay09.mods.waystones.core.Waystone')
+  var Origin = Java.loadClass('net.blay09.mods.waystones.api.WaystoneOrigin')
+  var Context = Java.loadClass('net.blay09.mods.waystones.core.WaystoneTeleportContext')
+  var Pre = Java.loadClass('net.blay09.mods.waystones.api.WaystoneTeleportEvent$Pre')
+  var Balm = Java.loadClass('net.blay09.mods.balm.api.Balm')
+  var Hand = Java.loadClass('net.minecraft.world.InteractionHand')
+  var Hooks = Java.loadClass('net.minecraftforge.common.ForgeHooks')
+  var previous = fake.getItemInHand(Hand.MAIN_HAND)
+  var before = fake.getRespawnPosition()
+  var dimension = fake.getRespawnDimension()
+  var angle = fake.getRespawnAngle()
+  var forced = fake.isRespawnForced()
+  function useItem(item) {
+    fake.setItemInHand(Hand.MAIN_HAND, item)
+    return Hooks.onItemRightClick(fake, Hand.MAIN_HAND) != null
+  }
+  try {
+    for (var i = 0; i < 2; i++) {
+      var cross = i === 1
+      var dest = cross ? Level.NETHER : Level.OVERWORLD
+      var label = cross ? '未点灯跨维拦截' : '同维放行'
+      var way = new Way(new Loc('waystones:waystone'), UUID.randomUUID(), dest, fake.blockPosition(), Origin.WILDERNESS, null)
+      var pre = new Pre(new Context(fake, way, null))
+      Balm.getEvents().fireEvent(pre)
+      everlitSelftestRecord('传送石碑' + label, pre.isCanceled() === cross, pre.isCanceled())
+      var stone = Item.of('l2complements:reinforced_warp_stone', {pos:{dim:String(dest.location())}})
+      everlitSelftestRecord('回程石' + label, useItem(stone) === cross, dest.location())
+      fake.setRespawnPosition(dest, fake.blockPosition(), 0, true, false)
+      everlitSelftestRecord('魔镜' + label, useItem(Item.of('relics:magic_mirror')) === cross, dest.location())
+    }
+    everlitSelftestRecord('跨维传送事件没有捕获异常', !global.everlitHookErrors['传送石跨维'] && !global.everlitHookErrors['回程石跨维'], '')
+  } finally {
+    fake.setItemInHand(Hand.MAIN_HAND, previous)
+    fake.setRespawnPosition(dimension, before, angle, forced, false)
+  }
+}
+
 function everlitSelftestDamageSource(level, attacker, target, record) {
   // 必须传真实 DamageSource。KubeJS 在此类上给三个方法都改了脚本名。
   var Hurt = Java.loadClass('net.minecraftforge.event.entity.living.LivingHurtEvent')
@@ -813,6 +856,7 @@ function everlitSelftestPlayer(server) {
     everlitSelftestRecord('半径内的友好生物照常生成', cow.isSpawnCancelled() == false, '')
     var fromSpawner = fire('minecraft:zombie', 5, MobSpawnType.SPAWNER)
     everlitSelftestRecord('半径内刷怪笼刷出的怪不受影响', fromSpawner.isSpawnCancelled() == false, '')
+    everlitSelftestGroup('跨维传送', function () { everlitSelftestWarp(level) })
     everlitSelftestGroup('塔外威胁', function () { everlitSelftestDanger(server, level, x, y, z) })
     api.unregister(server, dim, x, y, z)
     var afterUnregister = fire('minecraft:zombie', 5, MobSpawnType.NATURAL)
