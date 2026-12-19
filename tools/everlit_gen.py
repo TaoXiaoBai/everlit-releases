@@ -254,6 +254,12 @@ def outputs(root: Path):
     loot = read_csv(sheets / "loot.csv")
     if loot:
         files[f"{kjs}/server_scripts/everlit_generated_loot.js"] = build_loot(loot).encode("utf-8")
+        # Keep all hunt targets exempt even if a mod omits its own boss tag.
+        exempt = sorted({r["entity"] for r in loot} | {"minecraft:ender_dragon", "minecraft:warden", "minecraft:wither"})
+        optional = ["#forge:bosses", "#c:bosses", "#twilightforest:bosses", "#the_bumblezone:bosses"]
+        values = exempt + [{"id": tag, "required": False} for tag in optional]
+        files[f"{kjs}/data/everlit/tags/entity_types/danger_exempt.json"] = (
+            json.dumps({"replace": False, "values": values}, indent=2) + "\n").encode("utf-8")
     quests = everlit_quests.load(root)
     if quests:
         for rel, text in everlit_quests.build(quests).items():

@@ -841,7 +841,6 @@ ServerEvents.tick(function (event) {
 global.everlitSpawnChecks = 0
 global.everlitSpawnHook = function (event) {
   global.everlitSpawnChecks++
-  if (EVERLIT_BEACON_CACHE != null && EVERLIT_BEACON_CACHE.length == 0) return
   if (String(event.getSpawnType()) != 'NATURAL') {
     return
   }
@@ -852,5 +851,7 @@ global.everlitSpawnHook = function (event) {
   var level = event.getLevel().getLevel()
   if (everlitBeaconCovers(level.getServer(), String(level.dimension), event.getX(), event.getZ())) {
     event.setSpawnCancelled(true)
+  } else if (global.everlitDanger) {
+    global.everlitDanger.spawn(mob, level.getServer(), String(level.dimension))
   }
 }
