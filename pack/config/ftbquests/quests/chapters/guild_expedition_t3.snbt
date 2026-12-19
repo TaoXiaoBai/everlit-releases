@@ -1,0 +1,588 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guild_expedition_t3"
+	group: "4541C4503DB78235"
+	icon: "everlit:kindling_expedition_t3"
+	id: "7893919BC1950B5B"
+	order_index: 23
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.expedition3_intro.text0}"
+				""
+				"{everlit.quest.expedition3_intro.text2}"
+				""
+				"{everlit.quest.expedition3_intro.text4}"
+			]
+			icon: "twilightforest:raven_feather"
+			id: "3CBF20E1EBEBCBC9"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "3FEC9F539D669C59"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "4B1ACF15F4B05162"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.expedition3_intro.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3CBF20E1EBEBCBC9"]
+			description: [
+				"{everlit.quest.expedition3_twilight.text0}"
+				"{everlit.quest.expedition3_twilight.text1}"
+			]
+			id: "27249869D48BF579"
+			rewards: [
+				{
+					id: "1013E55056640BFD"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "5FA64367A7C88C95"
+					item: "twilightforest:raven_feather"
+					type: "item"
+				}
+				{
+					id: "12D164336AB00454"
+					item: "twilightforest:torchberries"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_twilight.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["27249869D48BF579"]
+			description: [
+				"{everlit.quest.expedition3_aether.text0}"
+				"{everlit.quest.expedition3_aether.text1}"
+			]
+			id: "5BCFE2C398FF6890"
+			rewards: [
+				{
+					id: "18C38780E87E27E0"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "6B1A6037A66DB95F"
+					item: "aether:swet_ball"
+					type: "item"
+				}
+				{
+					id: "1869A994370AB6D9"
+					item: "aether:aechor_petal"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_aether.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5BCFE2C398FF6890"]
+			description: [
+				"{everlit.quest.expedition3_ironwood.text0}"
+				""
+				"{everlit.quest.expedition3_ironwood.text2}"
+				""
+				"{everlit.quest.expedition3_ironwood.text4}"
+			]
+			id: "141E34D0EEECE0EE"
+			rewards: [
+				{
+					id: "7322383955CB342C"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "6730680F211C676B"
+					item: "twilightforest:ironwood_ingot"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_ironwood.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"141E34D0EEECE0EE"
+				"6D77FF566A4D13F2"
+			]
+			description: [
+				"{everlit.quest.expedition3_kindling.text0}"
+				""
+				"{everlit.quest.expedition3_kindling.text2}"
+			]
+			id: "1B1118834ABDADD5"
+			rewards: [
+				{
+					id: "4557F820D280CF53"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					count: 10
+					id: "5FAD244D602FAF92"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+				{
+					id: "6FAEC6DB43F3CA74"
+					item: "everlit:mastery_seal"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "36633638D5FBD2DD"
+					item: "everlit:kindling_expedition_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_kindling.title}"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1B1118834ABDADD5"]
+			description: [
+				"{everlit.quest.expedition3_done.text0}"
+				""
+				"{everlit.quest.expedition3_done.text2}"
+			]
+			icon: "waystones:waystone"
+			id: "2DC017044E41D07A"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "66C5248E4A1B5198"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "54C635E7AF8DDDC2"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.expedition3_done.title}"
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["27249869D48BF579"]
+			description: [
+				"{everlit.quest.expedition3_naga.text0}"
+				""
+				"{everlit.quest.expedition3_naga.text2}"
+				""
+				"{everlit.quest.expedition3_naga.text4}"
+			]
+			id: "144F22375560D676"
+			rewards: [
+				{
+					id: "34BC4BCB00FBEE6C"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "35A676C612463514"
+					item: "everlit:mark_naga"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_naga.title}"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["27249869D48BF579"]
+			description: [
+				"{everlit.quest.expedition3_lich.text0}"
+				""
+				"{everlit.quest.expedition3_lich.text2}"
+				""
+				"{everlit.quest.expedition3_lich.text4}"
+			]
+			id: "378FF3D0350D3BFA"
+			rewards: [
+				{
+					id: "7D87D7682581F741"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "14241977040A8317"
+					item: "everlit:mark_lich"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_lich.title}"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["5BCFE2C398FF6890"]
+			description: [
+				"{everlit.quest.expedition3_slider.text0}"
+				""
+				"{everlit.quest.expedition3_slider.text2}"
+				""
+				"{everlit.quest.expedition3_slider.text4}"
+			]
+			id: "244A58456647C9B8"
+			rewards: [
+				{
+					id: "27B5F9F315F26C0F"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5057C56250DBF59F"
+					item: "everlit:mark_slider"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_slider.title}"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["5BCFE2C398FF6890"]
+			description: [
+				"{everlit.quest.expedition3_valkyrie_queen.text0}"
+				""
+				"{everlit.quest.expedition3_valkyrie_queen.text2}"
+				""
+				"{everlit.quest.expedition3_valkyrie_queen.text4}"
+			]
+			id: "6B3B859E871D9669"
+			rewards: [
+				{
+					id: "09E725CE48D10A85"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4A59B31DD4926FE6"
+					item: "everlit:mark_valkyrie_queen"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_valkyrie_queen.title}"
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"144F22375560D676"
+				"378FF3D0350D3BFA"
+				"244A58456647C9B8"
+				"6B3B859E871D9669"
+			]
+			description: [
+				"{everlit.quest.expedition3_license.text0}"
+				""
+				"{everlit.quest.expedition3_license.text2}"
+			]
+			icon: "everlit:hunt_license_ch3"
+			id: "6D77FF566A4D13F2"
+			rewards: [
+				{
+					id: "2FC711FB1ED3548F"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "17275C31D98A427E"
+					item: "everlit:hunt_license_ch3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_license.title}"
+			x: 6.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["3CBF20E1EBEBCBC9"]
+			description: ["{everlit.quest.expedition3_meal.text0}"]
+			id: "5E85A4F6835A7941"
+			optional: true
+			rewards: [
+				{
+					id: "45B3C7CE69FC9F36"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 9L
+					id: "2BBFEB344198A9BE"
+					item: "minecraft:bone_meal"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_meal.title}"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["5E85A4F6835A7941"]
+			description: ["{everlit.quest.expedition3_block.text0}"]
+			id: "7353302EB702910E"
+			optional: true
+			rewards: [
+				{
+					id: "6D4125EFBED1DEC7"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "284859EB4567DE8C"
+					item: "minecraft:bone_block"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_block.title}"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7353302EB702910E"]
+			description: ["{everlit.quest.expedition3_basin.text0}"]
+			id: "063EEE1ACDDB982C"
+			optional: true
+			rewards: [
+				{
+					id: "4795826024E1CF9D"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "36FB79EAA7741807"
+					item: "create:basin"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_basin.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["063EEE1ACDDB982C"]
+			description: ["{everlit.quest.expedition3_press.text0}"]
+			id: "079A855F09F86E75"
+			optional: true
+			rewards: [
+				{
+					id: "407599D43B2A84C3"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1994DD2B7CE7795C"
+					item: "create:mechanical_press"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_press.title}"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["079A855F09F86E75"]
+			description: ["{everlit.quest.expedition3_swet.text0}"]
+			id: "5282CC7EE6C8C717"
+			optional: true
+			rewards: [
+				{
+					id: "32D9CEE43548380B"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "174BDD0EE970A934"
+					item: "aether:swet_ball"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_swet.title}"
+			x: 8.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["5282CC7EE6C8C717"]
+			description: ["{everlit.quest.expedition3_sealed.text0}"]
+			id: "51E9B869892D7BF3"
+			optional: true
+			rewards: [
+				{
+					id: "5359FBBACEAE7B95"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "336C09CA17616A78"
+					item: "everlit:press_expedition_t3"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_sealed.title}"
+			x: 10.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["51E9B869892D7BF3"]
+			description: ["{everlit.quest.expedition3_feathers.text0}"]
+			id: "3FCC766488F5E8A3"
+			optional: true
+			rewards: [
+				{
+					id: "2A69BDD03106B495"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "19AD90F81D6D4D71"
+					item: "twilightforest:raven_feather"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_feathers.title}"
+			x: 12.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["3FCC766488F5E8A3"]
+			description: ["{everlit.quest.expedition3_slate.text0}"]
+			id: "7687FADAFAA04E8A"
+			optional: true
+			rewards: [
+				{
+					id: "7D9630B358F6579B"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "33AB3E0696DA617F"
+					item: "bloodmagic:blankslate"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_slate.title}"
+			x: 12.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["7687FADAFAA04E8A"]
+			description: ["{everlit.quest.expedition3_logic.text0}"]
+			id: "0EE4E436DB65E61C"
+			optional: true
+			rewards: [
+				{
+					id: "1F28919A4CEF414E"
+					item: "everlit:guild_coin_expedition"
+					team_reward: true
+					type: "item"
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "508A195A197D5312"
+					item: "ae2:logic_processor"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition3_logic.title}"
+			x: 10.0d
+			y: -5.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.expedition_t3.sub0}"]
+	title: "{everlit.chapter.expedition_t3.title}"
+}
