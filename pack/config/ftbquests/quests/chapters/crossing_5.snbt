@@ -15,6 +15,7 @@
 				""
 				"{everlit.quest.ch5_route_a1.text2}"
 				"{everlit.quest.ch5_route_a1.text3}"
+				"{everlit.quest.ch5_route_a1.text4}"
 			]
 			id: "10C660A54F8FCE0E"
 			progression_mode: "linear"
@@ -38,7 +39,10 @@
 		}
 		{
 			dependencies: ["10C660A54F8FCE0E"]
-			description: ["{everlit.quest.ch5_route_a2.text0}"]
+			description: [
+				"{everlit.quest.ch5_route_a2.text0}"
+				"{everlit.quest.ch5_route_a2.text1}"
+			]
 			id: "443CACD81544A3BF"
 			progression_mode: "linear"
 			tasks: [
@@ -63,6 +67,7 @@
 			description: [
 				"{everlit.quest.ch5_route_a3.text0}"
 				"{everlit.quest.ch5_route_a3.text1}"
+				"{everlit.quest.ch5_route_a3.text2}"
 			]
 			id: "06C9AC9B183477A4"
 			progression_mode: "linear"

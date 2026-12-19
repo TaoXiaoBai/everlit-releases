@@ -86,7 +86,10 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.mobile_works_4.text0}"]
+			description: [
+				"{everlit.quest.mobile_works_4.text0}"
+				"{everlit.quest.mobile_works_4.text1}"
+			]
 			hide_until_deps_complete: true
 			id: "406AAF98CB01782A"
 			optional: true
@@ -105,7 +108,10 @@
 		}
 		{
 			dependencies: ["406AAF98CB01782A"]
-			description: ["{everlit.quest.mobile_works_5.text0}"]
+			description: [
+				"{everlit.quest.mobile_works_5.text0}"
+				"{everlit.quest.mobile_works_5.text1}"
+			]
 			hide_until_deps_complete: true
 			id: "7F3AB538BCA0F893"
 			optional: true
