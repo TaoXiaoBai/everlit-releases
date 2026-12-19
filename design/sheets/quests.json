@@ -26666,7 +26666,7 @@
    "icon": "everlit:guild_coin_artisan",
    "group": "affairs",
    "subtitle": [
-    "交火种，换声望币（可选，可以反复做）"
+    "火种单与每周轮换的产物单。每单全队冷却 20 小时。"
    ],
    "quests": [
     {
@@ -26680,10 +26680,10 @@
       "ch1_light"
      ],
      "text": [
-      "行会一直在收火种，多少都要。",
+      "每家每阶有一张固定火种单、两张轮换产物单。一、三、五、七阶各多一张跨行会联单。",
       "",
       "每张委托收八个火种，一至七阶分别付 2、4、6、8、10、12、14 枚本家声望币。六家不能混用。",
-      "委托可以反复接。生活行会的灶台火种和窑炉火种也收，价钱一样。",
+      "火种单领奖后等现实 20 小时。产物单和联单独立计时，完成本阶火种再查看。塔内加单柜台仍是个人短单，不占团队额度。",
       "",
       "声望币拿去行会商店换东西。 队内一起交，整笔只发一份声望币，先商量好由谁领取。"
      ],
@@ -26709,7 +26709,12 @@
       "artisan_kindling"
      ],
      "text": [
-      "交八个一阶锅炉火种，换 2 枚工匠会声望币。可以反复交。"
+      "交八个一阶锅炉火种，换 2 枚工匠会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order artisan 1",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -26725,7 +26730,8 @@
      ],
      "icon": "everlit:kindling_artisan_t1",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_artisan_t2",
@@ -26739,7 +26745,11 @@
       "artisan2_kindling"
      ],
      "text": [
-      "交八个二阶锅炉火种，换 4 枚工匠会声望币。可以反复交。"
+      "交八个二阶锅炉火种，换 4 枚工匠会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order artisan 2",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -26755,7 +26765,8 @@
      ],
      "icon": "everlit:kindling_artisan_t2",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_artisan_t3",
@@ -26769,7 +26780,12 @@
       "artisan3_kindling"
      ],
      "text": [
-      "交八个三阶锅炉火种，换 6 枚工匠会声望币。可以反复交。"
+      "交八个三阶锅炉火种，换 6 枚工匠会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order artisan 3",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -26785,7 +26801,8 @@
      ],
      "icon": "everlit:kindling_artisan_t3",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_artisan_t4",
@@ -26799,7 +26816,11 @@
       "artisan4_kindling"
      ],
      "text": [
-      "交八个四阶锅炉火种，换 8 枚工匠会声望币。可以反复交。"
+      "交八个四阶锅炉火种，换 8 枚工匠会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order artisan 4",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -26815,7 +26836,8 @@
      ],
      "icon": "everlit:kindling_artisan_t4",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_nexus_t1",
@@ -26829,7 +26851,12 @@
       "nexus_kindling"
      ],
      "text": [
-      "交八个一阶电弧火种，换 2 枚枢机会声望币。可以反复交。"
+      "交八个一阶电弧火种，换 2 枚枢机会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order nexus 1",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -26845,7 +26872,8 @@
      ],
      "icon": "everlit:kindling_nexus_t1",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_nexus_t2",
@@ -26859,7 +26887,11 @@
       "nexus2_kindling"
      ],
      "text": [
-      "交八个二阶电弧火种，换 4 枚枢机会声望币。可以反复交。"
+      "交八个二阶电弧火种，换 4 枚枢机会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order nexus 2",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -26875,7 +26907,8 @@
      ],
      "icon": "everlit:kindling_nexus_t2",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_nexus_t3",
@@ -26889,7 +26922,12 @@
       "nexus3_kindling"
      ],
      "text": [
-      "交八个三阶电弧火种，换 6 枚枢机会声望币。可以反复交。"
+      "交八个三阶电弧火种，换 6 枚枢机会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order nexus 3",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -26905,7 +26943,8 @@
      ],
      "icon": "everlit:kindling_nexus_t3",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_nexus_t4",
@@ -26919,7 +26958,11 @@
       "nexus4_kindling"
      ],
      "text": [
-      "交八个四阶电弧火种，换 8 枚枢机会声望币。可以反复交。"
+      "交八个四阶电弧火种，换 8 枚枢机会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order nexus 4",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -26935,7 +26978,8 @@
      ],
      "icon": "everlit:kindling_nexus_t4",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_arcane_t1",
@@ -26949,7 +26993,12 @@
       "arcane_kindling"
      ],
      "text": [
-      "交八个一阶符文火种，换 2 枚秘法会声望币。可以反复交。"
+      "交八个一阶符文火种，换 2 枚秘法会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order arcane 1",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -26965,7 +27014,8 @@
      ],
      "icon": "everlit:kindling_arcane_t1",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_arcane_t2",
@@ -26979,7 +27029,11 @@
       "arcane2_kindling"
      ],
      "text": [
-      "交八个二阶符文火种，换 4 枚秘法会声望币。可以反复交。"
+      "交八个二阶符文火种，换 4 枚秘法会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order arcane 2",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -26995,7 +27049,8 @@
      ],
      "icon": "everlit:kindling_arcane_t2",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_arcane_t3",
@@ -27009,7 +27064,12 @@
       "arcane3_kindling"
      ],
      "text": [
-      "交八个三阶符文火种，换 6 枚秘法会声望币。可以反复交。"
+      "交八个三阶符文火种，换 6 枚秘法会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order arcane 3",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27025,7 +27085,8 @@
      ],
      "icon": "everlit:kindling_arcane_t3",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_arcane_t4",
@@ -27039,7 +27100,11 @@
       "arcane4_kindling"
      ],
      "text": [
-      "交八个四阶符文火种，换 8 枚秘法会声望币。可以反复交。"
+      "交八个四阶符文火种，换 8 枚秘法会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order arcane 4",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27055,7 +27120,8 @@
      ],
      "icon": "everlit:kindling_arcane_t4",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_expedition_t1",
@@ -27069,7 +27135,12 @@
       "expedition_kindling"
      ],
      "text": [
-      "交八个一阶狩猎火种，换 2 枚远征会声望币。可以反复交。"
+      "交八个一阶狩猎火种，换 2 枚远征会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order expedition 1",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27085,7 +27156,8 @@
      ],
      "icon": "everlit:kindling_expedition_t1",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_expedition_t2",
@@ -27099,7 +27171,11 @@
       "expedition2_kindling"
      ],
      "text": [
-      "交八个二阶狩猎火种，换 4 枚远征会声望币。可以反复交。"
+      "交八个二阶狩猎火种，换 4 枚远征会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order expedition 2",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27115,7 +27191,8 @@
      ],
      "icon": "everlit:kindling_expedition_t2",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_expedition_t3",
@@ -27129,7 +27206,12 @@
       "expedition3_kindling"
      ],
      "text": [
-      "交八个三阶狩猎火种，换 6 枚远征会声望币。可以反复交。"
+      "交八个三阶狩猎火种，换 6 枚远征会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order expedition 3",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27145,7 +27227,8 @@
      ],
      "icon": "everlit:kindling_expedition_t3",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_expedition_t4",
@@ -27159,7 +27242,11 @@
       "expedition4_kindling"
      ],
      "text": [
-      "交八个四阶狩猎火种，换 8 枚远征会声望币。可以反复交。"
+      "交八个四阶狩猎火种，换 8 枚远征会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order expedition 4",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27175,7 +27262,8 @@
      ],
      "icon": "everlit:kindling_expedition_t4",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_harvest_t1",
@@ -27189,7 +27277,12 @@
       "harvest_kindling"
      ],
      "text": [
-      "交八个一阶灶台火种，换 2 枚丰饶会声望币。可以反复交。"
+      "交八个一阶灶台火种，换 2 枚丰饶会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order harvest 1",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27205,7 +27298,8 @@
      ],
      "icon": "everlit:kindling_harvest_t1",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_harvest_t2",
@@ -27219,7 +27313,11 @@
       "harvest2_kindling"
      ],
      "text": [
-      "交八个二阶灶台火种，换 4 枚丰饶会声望币。可以反复交。"
+      "交八个二阶灶台火种，换 4 枚丰饶会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order harvest 2",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27235,7 +27333,8 @@
      ],
      "icon": "everlit:kindling_harvest_t2",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_harvest_t3",
@@ -27249,7 +27348,12 @@
       "harvest3_kindling"
      ],
      "text": [
-      "交八个三阶灶台火种，换 6 枚丰饶会声望币。可以反复交。"
+      "交八个三阶灶台火种，换 6 枚丰饶会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order harvest 3",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27265,7 +27369,8 @@
      ],
      "icon": "everlit:kindling_harvest_t3",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_harvest_t4",
@@ -27279,7 +27384,11 @@
       "harvest4_kindling"
      ],
      "text": [
-      "交八个四阶灶台火种，换 8 枚丰饶会声望币。可以反复交。"
+      "交八个四阶灶台火种，换 8 枚丰饶会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order harvest 4",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27295,7 +27404,8 @@
      ],
      "icon": "everlit:kindling_harvest_t4",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_builder_t1",
@@ -27309,7 +27419,12 @@
       "builder_kindling"
      ],
      "text": [
-      "交八个一阶窑炉火种，换 2 枚营造会声望币。可以反复交。"
+      "交八个一阶窑炉火种，换 2 枚营造会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order builder 1",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27325,7 +27440,8 @@
      ],
      "icon": "everlit:kindling_builder_t1",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_builder_t2",
@@ -27339,7 +27455,11 @@
       "builder2_kindling"
      ],
      "text": [
-      "交八个二阶窑炉火种，换 4 枚营造会声望币。可以反复交。"
+      "交八个二阶窑炉火种，换 4 枚营造会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order builder 2",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27355,7 +27475,8 @@
      ],
      "icon": "everlit:kindling_builder_t2",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_builder_t3",
@@ -27369,7 +27490,12 @@
       "builder3_kindling"
      ],
      "text": [
-      "交八个三阶窑炉火种，换 6 枚营造会声望币。可以反复交。"
+      "交八个三阶窑炉火种，换 6 枚营造会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order builder 3",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27385,7 +27511,8 @@
      ],
      "icon": "everlit:kindling_builder_t3",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_builder_t4",
@@ -27399,7 +27526,11 @@
       "builder4_kindling"
      ],
      "text": [
-      "交八个四阶窑炉火种，换 8 枚营造会声望币。可以反复交。"
+      "交八个四阶窑炉火种，换 8 枚营造会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order builder 4",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27415,7 +27546,8 @@
      ],
      "icon": "everlit:kindling_builder_t4",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_artisan_t5",
@@ -27429,7 +27561,12 @@
       "artisan5_kindling"
      ],
      "text": [
-      "交八个五阶锅炉火种，换 10 枚工匠会声望币。可以反复交。"
+      "交八个五阶锅炉火种，换 10 枚工匠会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order artisan 5",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27445,7 +27582,8 @@
      ],
      "icon": "everlit:kindling_artisan_t5",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_nexus_t5",
@@ -27459,7 +27597,12 @@
       "nexus5_kindling"
      ],
      "text": [
-      "交八个五阶电弧火种，换 10 枚枢机会声望币。可以反复交。"
+      "交八个五阶电弧火种，换 10 枚枢机会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order nexus 5",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27475,7 +27618,8 @@
      ],
      "icon": "everlit:kindling_nexus_t5",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_arcane_t5",
@@ -27489,7 +27633,12 @@
       "arcane5_kindling"
      ],
      "text": [
-      "交八个五阶符文火种，换 10 枚秘法会声望币。可以反复交。"
+      "交八个五阶符文火种，换 10 枚秘法会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order arcane 5",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27505,7 +27654,8 @@
      ],
      "icon": "everlit:kindling_arcane_t5",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_expedition_t5",
@@ -27519,7 +27669,12 @@
       "expedition5_kindling"
      ],
      "text": [
-      "交八个五阶狩猎火种，换 10 枚远征会声望币。可以反复交。"
+      "交八个五阶狩猎火种，换 10 枚远征会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order expedition 5",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27535,7 +27690,8 @@
      ],
      "icon": "everlit:kindling_expedition_t5",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_harvest_t5",
@@ -27549,7 +27705,12 @@
       "harvest5_kindling"
      ],
      "text": [
-      "交八个五阶灶台火种，换 10 枚丰饶会声望币。可以反复交。"
+      "交八个五阶灶台火种，换 10 枚丰饶会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order harvest 5",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27565,7 +27726,8 @@
      ],
      "icon": "everlit:kindling_harvest_t5",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_builder_t5",
@@ -27579,7 +27741,12 @@
       "builder5_kindling"
      ],
      "text": [
-      "交八个五阶窑炉火种，换 10 枚营造会声望币。可以反复交。"
+      "交八个五阶窑炉火种，换 10 枚营造会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order builder 5",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27595,7 +27762,8 @@
      ],
      "icon": "everlit:kindling_builder_t5",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_artisan_t6",
@@ -27609,7 +27777,11 @@
       "artisan6_kindling"
      ],
      "text": [
-      "交八个六阶锅炉火种，换 12 枚工匠会声望币。可以反复交。"
+      "交八个六阶锅炉火种，换 12 枚工匠会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order artisan 6",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27625,7 +27797,8 @@
      ],
      "icon": "everlit:kindling_artisan_t6",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_nexus_t6",
@@ -27639,7 +27812,11 @@
       "nexus6_kindling"
      ],
      "text": [
-      "交八个六阶电弧火种，换 12 枚枢机会声望币。可以反复交。"
+      "交八个六阶电弧火种，换 12 枚枢机会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order nexus 6",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27655,7 +27832,8 @@
      ],
      "icon": "everlit:kindling_nexus_t6",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_arcane_t6",
@@ -27669,7 +27847,11 @@
       "arcane6_kindling"
      ],
      "text": [
-      "交八个六阶符文火种，换 12 枚秘法会声望币。可以反复交。"
+      "交八个六阶符文火种，换 12 枚秘法会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order arcane 6",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27685,7 +27867,8 @@
      ],
      "icon": "everlit:kindling_arcane_t6",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_expedition_t6",
@@ -27699,7 +27882,11 @@
       "expedition6_kindling"
      ],
      "text": [
-      "交八个六阶狩猎火种，换 12 枚远征会声望币。可以反复交。"
+      "交八个六阶狩猎火种，换 12 枚远征会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order expedition 6",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27715,7 +27902,8 @@
      ],
      "icon": "everlit:kindling_expedition_t6",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_harvest_t6",
@@ -27729,7 +27917,11 @@
       "harvest6_kindling"
      ],
      "text": [
-      "交八个六阶灶台火种，换 12 枚丰饶会声望币。可以反复交。"
+      "交八个六阶灶台火种，换 12 枚丰饶会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order harvest 6",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27745,7 +27937,8 @@
      ],
      "icon": "everlit:kindling_harvest_t6",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_builder_t6",
@@ -27759,7 +27952,11 @@
       "builder6_kindling"
      ],
      "text": [
-      "交八个六阶窑炉火种，换 12 枚营造会声望币。可以反复交。"
+      "交八个六阶窑炉火种，换 12 枚营造会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order builder 6",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27775,7 +27972,8 @@
      ],
      "icon": "everlit:kindling_builder_t6",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_artisan_t7",
@@ -27789,7 +27987,12 @@
       "artisan7_kindling"
      ],
      "text": [
-      "交八个七阶锅炉火种，换 14 枚工匠会声望币。可以反复交。"
+      "交八个七阶锅炉火种，换 14 枚工匠会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order artisan 7",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27805,7 +28008,8 @@
      ],
      "icon": "everlit:kindling_artisan_t7",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_nexus_t7",
@@ -27819,7 +28023,12 @@
       "nexus7_kindling"
      ],
      "text": [
-      "交八个七阶电弧火种，换 14 枚枢机会声望币。可以反复交。"
+      "交八个七阶电弧火种，换 14 枚枢机会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order nexus 7",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27835,7 +28044,8 @@
      ],
      "icon": "everlit:kindling_nexus_t7",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_arcane_t7",
@@ -27849,7 +28059,12 @@
       "arcane7_kindling"
      ],
      "text": [
-      "交八个七阶符文火种，换 14 枚秘法会声望币。可以反复交。"
+      "交八个七阶符文火种，换 14 枚秘法会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order arcane 7",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27865,7 +28080,8 @@
      ],
      "icon": "everlit:kindling_arcane_t7",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_expedition_t7",
@@ -27879,7 +28095,12 @@
       "expedition7_kindling"
      ],
      "text": [
-      "交八个七阶狩猎火种，换 14 枚远征会声望币。可以反复交。"
+      "交八个七阶狩猎火种，换 14 枚远征会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order expedition 7",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27895,7 +28116,8 @@
      ],
      "icon": "everlit:kindling_expedition_t7",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_harvest_t7",
@@ -27909,7 +28131,12 @@
       "harvest7_kindling"
      ],
      "text": [
-      "交八个七阶灶台火种，换 14 枚丰饶会声望币。可以反复交。"
+      "交八个七阶灶台火种，换 14 枚丰饶会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order harvest 7",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27925,7 +28152,8 @@
      ],
      "icon": "everlit:kindling_harvest_t7",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     },
     {
      "key": "board_builder_t7",
@@ -27939,7 +28167,12 @@
       "builder7_kindling"
      ],
      "text": [
-      "交八个七阶窑炉火种，换 14 枚营造会声望币。可以反复交。"
+      "交八个七阶窑炉火种，换 14 枚营造会声望币。领奖后全队等 20 小时。",
+      "查看本周产物、价格与冷却",
+      "/everlit_order builder 7",
+      "每周一 UTC 零点轮换。查看后在命令末尾加 a 或 b 交对应产物。每交五次多交一批，报酬同步增加，最多三批。",
+      "联单加 pair。两家货备齐再交，按发单行会付币。",
+      "从主背包和快捷栏扣料，交货人收币。改名和带附加数据的物品请另存。"
      ],
      "tasks": [
       {
@@ -27955,7 +28188,8 @@
      ],
      "icon": "everlit:kindling_builder_t7",
      "optional": true,
-     "repeatable": true
+     "repeatable": true,
+     "repeat_cooldown": 72000
     }
    ]
   },
@@ -69292,5 +69526,616 @@
    "sites": [],
    "bosses": []
   }
- ]
+ ],
+ "weekly_orders": {
+  "pools": {
+   "artisan": [
+    [
+     [
+      "create:andesite_alloy",
+      8
+     ],
+     [
+      "create:shaft",
+      16
+     ],
+     [
+      "gtceu:iron_plate",
+      8
+     ]
+    ],
+    [
+     [
+      "gtceu:brass_ingot",
+      8
+     ],
+     [
+      "gtceu:brass_plate",
+      4
+     ],
+     [
+      "create:electron_tube",
+      4
+     ]
+    ],
+    [
+     [
+      "pneumaticcraft:ingot_iron_compressed",
+      12
+     ],
+     [
+      "pneumaticcraft:pressure_tube",
+      8
+     ],
+     [
+      "pneumaticcraft:turbine_blade",
+      4
+     ]
+    ],
+    [
+     [
+      "industrialforegoing:dryrubber",
+      16
+     ],
+     [
+      "industrialforegoing:plastic",
+      8
+     ],
+     [
+      "create:precision_mechanism",
+      2
+     ]
+    ],
+    [
+     [
+      "pneumaticcraft:empty_pcb",
+      4
+     ],
+     [
+      "pneumaticcraft:transistor",
+      8
+     ],
+     [
+      "pneumaticcraft:capacitor",
+      8
+     ]
+    ],
+    [
+     [
+      "ad_astra:desh_plate",
+      4
+     ],
+     [
+      "ad_astra:desh_ingot",
+      6
+     ],
+     [
+      "pneumaticcraft:printed_circuit_board",
+      2
+     ]
+    ],
+    [
+     [
+      "ad_astra:raw_ostrum",
+      4
+     ],
+     [
+      "ad_astra:ostrum_ingot",
+      4
+     ],
+     [
+      "ad_astra:ostrum_plate",
+      2
+     ]
+    ]
+   ],
+   "nexus": [
+    [
+     [
+      "gtceu:bronze_dust",
+      8
+     ],
+     [
+      "gtceu:bronze_ingot",
+      8
+     ],
+     [
+      "gtceu:bronze_plate",
+      4
+     ]
+    ],
+    [
+     [
+      "gtceu:steel_ingot",
+      8
+     ],
+     [
+      "gtceu:vacuum_tube",
+      4
+     ],
+     [
+      "gtceu:basic_electronic_circuit",
+      2
+     ]
+    ],
+    [
+     [
+      "gtceu:aluminium_ingot",
+      8
+     ],
+     [
+      "gtceu:cupronickel_coil_block",
+      1
+     ],
+     [
+      "ae2:logic_processor",
+      4
+     ]
+    ],
+    [
+     [
+      "gtceu:stainless_steel_ingot",
+      8
+     ],
+     [
+      "gtceu:advanced_integrated_circuit",
+      2
+     ],
+     [
+      "mekanism:alloy_infused",
+      8
+     ]
+    ],
+    [
+     [
+      "mekanism:alloy_reinforced",
+      4
+     ],
+     [
+      "gtceu:plastic_printed_circuit_board",
+      2
+     ],
+     [
+      "gtceu:micro_processor",
+      2
+     ]
+    ],
+    [
+     [
+      "mekanism:ultimate_control_circuit",
+      2
+     ],
+     [
+      "gtceu:hssg_plate",
+      4
+     ],
+     [
+      "gtceu:nano_processor",
+      2
+     ]
+    ],
+    [
+     [
+      "gtceu:quantum_star",
+      1
+     ],
+     [
+      "ad_astra:calorite_plate",
+      4
+     ],
+     [
+      "gtceu:iv_field_generator",
+      1
+     ]
+    ]
+   ],
+   "arcane": [
+    [
+     [
+      "botania:livingrock",
+      16
+     ],
+     [
+      "botania:manasteel_ingot",
+      4
+     ],
+     [
+      "botania:pure_daisy",
+      2
+     ]
+    ],
+    [
+     [
+      "botania:rune_fire",
+      2
+     ],
+     [
+      "ars_nouveau:fire_essence",
+      4
+     ],
+     [
+      "ars_nouveau:source_gem",
+      8
+     ]
+    ],
+    [
+     [
+      "bloodmagic:blankslate",
+      8
+     ],
+     [
+      "bloodmagic:blankrune",
+      2
+     ],
+     [
+      "bloodmagic:reinforcedslate",
+      4
+     ]
+    ],
+    [
+     [
+      "bloodmagic:infusedslate",
+      4
+     ],
+     [
+      "botania:elementium_ingot",
+      4
+     ],
+     [
+      "botania:mana_diamond",
+      2
+     ]
+    ],
+    [
+     [
+      "botania:terrasteel_ingot",
+      1
+     ],
+     [
+      "bloodmagic:demonslate",
+      4
+     ],
+     [
+      "botania:elementium_ingot",
+      8
+     ]
+    ],
+    [
+     [
+      "bloodmagic:etherealslate",
+      4
+     ],
+     [
+      "botania:pixie_dust",
+      2
+     ],
+     [
+      "botania:gaia_ingot",
+      1
+     ]
+    ],
+    [
+     [
+      "botania:gaia_ingot",
+      2
+     ],
+     [
+      "everlit:kindling_blank_arcane_t7",
+      4
+     ],
+     [
+      "bloodmagic:etherealslate",
+      8
+     ]
+    ]
+   ],
+   "expedition": [
+    [
+     [
+      "minecraft:bone",
+      16
+     ],
+     [
+      "minecraft:spider_eye",
+      8
+     ],
+     [
+      "minecraft:gunpowder",
+      12
+     ]
+    ],
+    [
+     [
+      "minecraft:blaze_powder",
+      12
+     ],
+     [
+      "minecraft:magma_cream",
+      6
+     ],
+     [
+      "minecraft:nether_wart",
+      16
+     ]
+    ],
+    [
+     [
+      "twilightforest:raven_feather",
+      3
+     ],
+     [
+      "twilightforest:torchberries",
+      8
+     ],
+     [
+      "aether:swet_ball",
+      8
+     ]
+    ],
+    [
+     [
+      "undergarden:utheric_shard",
+      4
+     ],
+     [
+      "undergarden:brute_tusk",
+      2
+     ],
+     [
+      "deeperdarker:sculk_bone",
+      4
+     ]
+    ],
+    [
+     [
+      "minecraft:shulker_shell",
+      2
+     ],
+     [
+      "minecraft:phantom_membrane",
+      4
+     ],
+     [
+      "minecraft:popped_chorus_fruit",
+      8
+     ]
+    ],
+    [
+     [
+      "ad_astra:ice_shard",
+      4
+     ],
+     [
+      "ad_astra:calorite_ingot",
+      4
+     ],
+     [
+      "ad_astra:cheese",
+      4
+     ]
+    ],
+    [
+     [
+      "minecraft:nether_star",
+      1
+     ],
+     [
+      "ad_astra:glacian_fur",
+      4
+     ],
+     [
+      "ad_astra:ice_shard",
+      8
+     ]
+    ]
+   ],
+   "harvest": [
+    [
+     [
+      "farmersdelight:straw",
+      8
+     ],
+     [
+      "farmersdelight:tomato_sauce",
+      4
+     ],
+     [
+      "farmersdelight:vegetable_soup",
+      2
+     ]
+    ],
+    [
+     [
+      "farmersdelight:pasta_with_meatballs",
+      3
+     ],
+     [
+      "farmersdelight:ratatouille",
+      3
+     ],
+     [
+      "bakery:baguette",
+      4
+     ]
+    ],
+    [
+     [
+      "farmersdelight:mushroom_rice",
+      4
+     ],
+     [
+      "farmersdelight:roasted_mutton_chops",
+      3
+     ],
+     [
+      "minecraft:honeycomb",
+      16
+     ]
+    ],
+    [
+     [
+      "farmersdelight:pumpkin_soup",
+      4
+     ],
+     [
+      "farmersdelight:chicken_soup",
+      4
+     ],
+     [
+      "farmersdelight:baked_cod_stew",
+      3
+     ]
+    ],
+    [
+     [
+      "create:blaze_cake_base",
+      4
+     ],
+     [
+      "farmersdelight:honey_glazed_ham_block",
+      1
+     ],
+     [
+      "farmersdelight:shepherds_pie_block",
+      1
+     ]
+    ],
+    [
+     [
+      "ad_astra:cheese",
+      4
+     ],
+     [
+      "ad_astra:aeronos_mushroom",
+      8
+     ],
+     [
+      "ad_astra:strophar_mushroom",
+      8
+     ]
+    ],
+    [
+     [
+      "ad_astra:cheese_block",
+      2
+     ],
+     [
+      "mysticalagriculture:awakened_supremium_essence",
+      1
+     ],
+     [
+      "ad_astra:cheese",
+      12
+     ]
+    ]
+   ],
+   "builder": [
+    [
+     [
+      "minecraft:stone_bricks",
+      32
+     ],
+     [
+      "minecraft:glass",
+      24
+     ],
+     [
+      "minecraft:bricks",
+      12
+     ]
+    ],
+    [
+     [
+      "minecraft:nether_bricks",
+      16
+     ],
+     [
+      "minecraft:glass",
+      32
+     ],
+     [
+      "minecraft:stone_bricks",
+      48
+     ]
+    ],
+    [
+     [
+      "aether:holystone_bricks",
+      24
+     ],
+     [
+      "twilightforest:twilight_oak_planks",
+      32
+     ],
+     [
+      "aether:quicksoil_glass",
+      16
+     ]
+    ],
+    [
+     [
+      "undergarden:depthrock_bricks",
+      24
+     ],
+     [
+      "undergarden:smogstem_planks",
+      32
+     ],
+     [
+      "minecraft:nether_bricks",
+      32
+     ]
+    ],
+    [
+     [
+      "minecraft:purpur_block",
+      24
+     ],
+     [
+      "minecraft:end_stone_bricks",
+      32
+     ],
+     [
+      "minecraft:end_rod",
+      8
+     ]
+    ],
+    [
+     [
+      "ad_astra:moon_stone_bricks",
+      24
+     ],
+     [
+      "ad_astra:mars_stone_bricks",
+      24
+     ],
+     [
+      "ad_astra:venus_stone_bricks",
+      24
+     ]
+    ],
+    [
+     [
+      "ad_astra:glacio_stone_bricks",
+      24
+     ],
+     [
+      "ad_astra:mercury_stone_bricks",
+      24
+     ],
+     [
+      "ad_astra:permafrost_bricks",
+      16
+     ]
+    ]
+   ]
+  },
+  "joint_tiers": [
+   1,
+   3,
+   5,
+   7
+  ],
+  "cooldown_seconds": 72000
+ }
 }

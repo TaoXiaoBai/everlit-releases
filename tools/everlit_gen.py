@@ -348,6 +348,21 @@ def outputs(root: Path):
             header = HEADER.format(source="design/sheets/quests.json (tower_work)")
             source = header + "global.everlitTowerWork = " + json.dumps(work, indent=2) + "\n"
             files[f"{kjs}/server_scripts/everlit_generated_work.js"] = source.encode("utf-8")
+        if orders := quests.get("weekly_orders"):
+            ids = {"board": everlit_quests.object_id("quest", "board_intro")}
+            for guild in orders["pools"]:
+                ids[guild] = [everlit_quests.object_id("quest", f"{guild}{n if n > 1 else ''}_kindling")
+                              for n in range(1, 8)]
+            goals = {ids["board"]} | {goal for g in orders["pools"] for goal in ids[g]}
+            pages = {everlit_quests.object_id("quest", q["key"]): everlit_quests.object_id("chapter", page["key"])
+                     for page in everlit_quests.chapter_pages(quests) for q in page["quests"]
+                     if everlit_quests.object_id("quest", q["key"]) in goals}
+            if set(pages) != goals:
+                raise ValueError("Missing weekly order prerequisite")
+            data = dict(orders, goals=ids, pages=pages, guilds=list(orders["pools"]))
+            source = HEADER.format(source="design/sheets/quests.json (weekly_orders)")
+            source += "global.everlitWeekly = " + json.dumps(data, indent=2) + "\n"
+            files[f"{kjs}/server_scripts/everlit_generated_weekly.js"] = source.encode("utf-8")
         leaves = quests.get("leaves", [])
         if leaves:
             lines = [HEADER.format(source="design/sheets/quests.json (leaves)"),

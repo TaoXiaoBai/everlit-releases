@@ -24,7 +24,7 @@ hash = "e03ef76ff048aff5a9b1c8389a11ccdc31f409cea9dcec5f9dc354ebe648a135"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/affairs_board.snbt"
-hash = "d4dd0b5f1884a242da89e081491b431116fcd5daf3116aae35a894fc1feee521"
+hash = "f7b97aace5682b5fd50ca466f4d88b4f9e248462af5ed9344553eb2e2063dacd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/affairs_challenge.snbt"
@@ -652,11 +652,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "7b796e00fc15b151b76e9881af65eae5ae8161e2fab4f32d605a6fd80e68c9fe"
+hash = "161b95c3c44144d381c1aa230f9b1a7f5b39b0a85eaa422131439716d02d5705"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "dfd5f513500e5757464f6776246b409577e63ba939735c19b3167b630b2d34fb"
+hash = "0e5730787ac983e55bd1ef95d6aa1b407fa5e70e382fd01c6fcb8b74447c8bca"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -2791,6 +2791,10 @@ file = "kubejs/server_scripts/everlit_generated_tags.js"
 hash = "8a313f7500cbd38309f44110a1d645402ff0420db8b1d62fad7adb3f6aa5512b"
 
 [[files]]
+file = "kubejs/server_scripts/everlit_generated_weekly.js"
+hash = "2db27b61cb2e85b3b80cca3faca1e825e2efe06547cd7cb8f2d1bbcb1913e1f1"
+
+[[files]]
 file = "kubejs/server_scripts/everlit_generated_work.js"
 hash = "33bc81f89e4f25879c01d225b9aef6647df492cd5d7348323089ae1a39843241"
 
@@ -2829,6 +2833,10 @@ hash = "45bbe1e4117c7b6cac74495ee65cb846e081b26c91039612a11d7201bbcc1f9a"
 [[files]]
 file = "kubejs/server_scripts/everlit_titles.js"
 hash = "239611463f004ef974eaafd5cf7e2f36ef3b25b94125b340d96817a4eaa0f63f"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_weekly.js"
+hash = "0ab9be48a5de194b0ebca362b8daa38705d3c3b8f7b8d8a93e1320e7d6c28416"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_welcome.js"

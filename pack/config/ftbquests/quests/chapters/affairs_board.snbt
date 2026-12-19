@@ -39,10 +39,18 @@
 				"1D8DED735D6CDA4D"
 				"5566E741678C492E"
 			]
-			description: ["{everlit.quest.board_artisan_t1.text0}"]
+			description: [
+				"{everlit.quest.board_artisan_t1.text0}"
+				"{everlit.quest.board_artisan_t1.text1}"
+				"{everlit.quest.board_artisan_t1.text2}"
+				"{everlit.quest.board_artisan_t1.text3}"
+				"{everlit.quest.board_artisan_t1.text4}"
+				"{everlit.quest.board_artisan_t1.text5}"
+			]
 			icon: "everlit:kindling_artisan_t1"
 			id: "7113BF49EB9B40E1"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 2
@@ -72,10 +80,17 @@
 				"1D8DED735D6CDA4D"
 				"395841473F1F8C4A"
 			]
-			description: ["{everlit.quest.board_artisan_t2.text0}"]
+			description: [
+				"{everlit.quest.board_artisan_t2.text0}"
+				"{everlit.quest.board_artisan_t2.text1}"
+				"{everlit.quest.board_artisan_t2.text2}"
+				"{everlit.quest.board_artisan_t2.text3}"
+				"{everlit.quest.board_artisan_t2.text4}"
+			]
 			icon: "everlit:kindling_artisan_t2"
 			id: "2443F51A533C9EC3"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 4
@@ -105,10 +120,18 @@
 				"1D8DED735D6CDA4D"
 				"2A2CFCD6E4B06D5E"
 			]
-			description: ["{everlit.quest.board_artisan_t3.text0}"]
+			description: [
+				"{everlit.quest.board_artisan_t3.text0}"
+				"{everlit.quest.board_artisan_t3.text1}"
+				"{everlit.quest.board_artisan_t3.text2}"
+				"{everlit.quest.board_artisan_t3.text3}"
+				"{everlit.quest.board_artisan_t3.text4}"
+				"{everlit.quest.board_artisan_t3.text5}"
+			]
 			icon: "everlit:kindling_artisan_t3"
 			id: "26F27DBFDF02F983"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 6
@@ -138,10 +161,17 @@
 				"1D8DED735D6CDA4D"
 				"15C350C34084740C"
 			]
-			description: ["{everlit.quest.board_artisan_t4.text0}"]
+			description: [
+				"{everlit.quest.board_artisan_t4.text0}"
+				"{everlit.quest.board_artisan_t4.text1}"
+				"{everlit.quest.board_artisan_t4.text2}"
+				"{everlit.quest.board_artisan_t4.text3}"
+				"{everlit.quest.board_artisan_t4.text4}"
+			]
 			icon: "everlit:kindling_artisan_t4"
 			id: "629B02CF26ECCE6A"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 8
@@ -171,10 +201,18 @@
 				"1D8DED735D6CDA4D"
 				"1656475D23019BE4"
 			]
-			description: ["{everlit.quest.board_nexus_t1.text0}"]
+			description: [
+				"{everlit.quest.board_nexus_t1.text0}"
+				"{everlit.quest.board_nexus_t1.text1}"
+				"{everlit.quest.board_nexus_t1.text2}"
+				"{everlit.quest.board_nexus_t1.text3}"
+				"{everlit.quest.board_nexus_t1.text4}"
+				"{everlit.quest.board_nexus_t1.text5}"
+			]
 			icon: "everlit:kindling_nexus_t1"
 			id: "7EDD14B6596EBFF8"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 2
@@ -204,10 +242,17 @@
 				"1D8DED735D6CDA4D"
 				"6725044EA5965F8E"
 			]
-			description: ["{everlit.quest.board_nexus_t2.text0}"]
+			description: [
+				"{everlit.quest.board_nexus_t2.text0}"
+				"{everlit.quest.board_nexus_t2.text1}"
+				"{everlit.quest.board_nexus_t2.text2}"
+				"{everlit.quest.board_nexus_t2.text3}"
+				"{everlit.quest.board_nexus_t2.text4}"
+			]
 			icon: "everlit:kindling_nexus_t2"
 			id: "5BC7A372D0B579E5"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 4
@@ -237,10 +282,18 @@
 				"1D8DED735D6CDA4D"
 				"1AEE099B3C822747"
 			]
-			description: ["{everlit.quest.board_nexus_t3.text0}"]
+			description: [
+				"{everlit.quest.board_nexus_t3.text0}"
+				"{everlit.quest.board_nexus_t3.text1}"
+				"{everlit.quest.board_nexus_t3.text2}"
+				"{everlit.quest.board_nexus_t3.text3}"
+				"{everlit.quest.board_nexus_t3.text4}"
+				"{everlit.quest.board_nexus_t3.text5}"
+			]
 			icon: "everlit:kindling_nexus_t3"
 			id: "51555A8AF6594D3E"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 6
@@ -270,10 +323,17 @@
 				"1D8DED735D6CDA4D"
 				"19363D7C67BB0D8D"
 			]
-			description: ["{everlit.quest.board_nexus_t4.text0}"]
+			description: [
+				"{everlit.quest.board_nexus_t4.text0}"
+				"{everlit.quest.board_nexus_t4.text1}"
+				"{everlit.quest.board_nexus_t4.text2}"
+				"{everlit.quest.board_nexus_t4.text3}"
+				"{everlit.quest.board_nexus_t4.text4}"
+			]
 			icon: "everlit:kindling_nexus_t4"
 			id: "29277A0719AE3971"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 8
@@ -303,10 +363,18 @@
 				"1D8DED735D6CDA4D"
 				"3B945C6277A70182"
 			]
-			description: ["{everlit.quest.board_arcane_t1.text0}"]
+			description: [
+				"{everlit.quest.board_arcane_t1.text0}"
+				"{everlit.quest.board_arcane_t1.text1}"
+				"{everlit.quest.board_arcane_t1.text2}"
+				"{everlit.quest.board_arcane_t1.text3}"
+				"{everlit.quest.board_arcane_t1.text4}"
+				"{everlit.quest.board_arcane_t1.text5}"
+			]
 			icon: "everlit:kindling_arcane_t1"
 			id: "0EE82364CD1E506C"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 2
@@ -336,10 +404,17 @@
 				"1D8DED735D6CDA4D"
 				"04525C730756C8A0"
 			]
-			description: ["{everlit.quest.board_arcane_t2.text0}"]
+			description: [
+				"{everlit.quest.board_arcane_t2.text0}"
+				"{everlit.quest.board_arcane_t2.text1}"
+				"{everlit.quest.board_arcane_t2.text2}"
+				"{everlit.quest.board_arcane_t2.text3}"
+				"{everlit.quest.board_arcane_t2.text4}"
+			]
 			icon: "everlit:kindling_arcane_t2"
 			id: "6F35CC6CA3FEC4C3"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 4
@@ -369,10 +444,18 @@
 				"1D8DED735D6CDA4D"
 				"3C29DDE417040FAA"
 			]
-			description: ["{everlit.quest.board_arcane_t3.text0}"]
+			description: [
+				"{everlit.quest.board_arcane_t3.text0}"
+				"{everlit.quest.board_arcane_t3.text1}"
+				"{everlit.quest.board_arcane_t3.text2}"
+				"{everlit.quest.board_arcane_t3.text3}"
+				"{everlit.quest.board_arcane_t3.text4}"
+				"{everlit.quest.board_arcane_t3.text5}"
+			]
 			icon: "everlit:kindling_arcane_t3"
 			id: "57FF76ADB9B0F479"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 6
@@ -402,10 +485,17 @@
 				"1D8DED735D6CDA4D"
 				"7B2F8A208239B48D"
 			]
-			description: ["{everlit.quest.board_arcane_t4.text0}"]
+			description: [
+				"{everlit.quest.board_arcane_t4.text0}"
+				"{everlit.quest.board_arcane_t4.text1}"
+				"{everlit.quest.board_arcane_t4.text2}"
+				"{everlit.quest.board_arcane_t4.text3}"
+				"{everlit.quest.board_arcane_t4.text4}"
+			]
 			icon: "everlit:kindling_arcane_t4"
 			id: "29FA77E8A49996A2"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 8
@@ -435,10 +525,18 @@
 				"1D8DED735D6CDA4D"
 				"2BF7C21C8F620F86"
 			]
-			description: ["{everlit.quest.board_expedition_t1.text0}"]
+			description: [
+				"{everlit.quest.board_expedition_t1.text0}"
+				"{everlit.quest.board_expedition_t1.text1}"
+				"{everlit.quest.board_expedition_t1.text2}"
+				"{everlit.quest.board_expedition_t1.text3}"
+				"{everlit.quest.board_expedition_t1.text4}"
+				"{everlit.quest.board_expedition_t1.text5}"
+			]
 			icon: "everlit:kindling_expedition_t1"
 			id: "4DEF6834778242B4"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 2
@@ -468,10 +566,17 @@
 				"1D8DED735D6CDA4D"
 				"56BC97677A2FE938"
 			]
-			description: ["{everlit.quest.board_expedition_t2.text0}"]
+			description: [
+				"{everlit.quest.board_expedition_t2.text0}"
+				"{everlit.quest.board_expedition_t2.text1}"
+				"{everlit.quest.board_expedition_t2.text2}"
+				"{everlit.quest.board_expedition_t2.text3}"
+				"{everlit.quest.board_expedition_t2.text4}"
+			]
 			icon: "everlit:kindling_expedition_t2"
 			id: "77710A6B63FDF4C1"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 4
@@ -501,10 +606,18 @@
 				"1D8DED735D6CDA4D"
 				"1B1118834ABDADD5"
 			]
-			description: ["{everlit.quest.board_expedition_t3.text0}"]
+			description: [
+				"{everlit.quest.board_expedition_t3.text0}"
+				"{everlit.quest.board_expedition_t3.text1}"
+				"{everlit.quest.board_expedition_t3.text2}"
+				"{everlit.quest.board_expedition_t3.text3}"
+				"{everlit.quest.board_expedition_t3.text4}"
+				"{everlit.quest.board_expedition_t3.text5}"
+			]
 			icon: "everlit:kindling_expedition_t3"
 			id: "6735D858888EB3EC"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 6
@@ -534,10 +647,17 @@
 				"1D8DED735D6CDA4D"
 				"2B906F910FF333FA"
 			]
-			description: ["{everlit.quest.board_expedition_t4.text0}"]
+			description: [
+				"{everlit.quest.board_expedition_t4.text0}"
+				"{everlit.quest.board_expedition_t4.text1}"
+				"{everlit.quest.board_expedition_t4.text2}"
+				"{everlit.quest.board_expedition_t4.text3}"
+				"{everlit.quest.board_expedition_t4.text4}"
+			]
 			icon: "everlit:kindling_expedition_t4"
 			id: "2FE572822B3ECBF8"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 8
@@ -567,10 +687,18 @@
 				"1D8DED735D6CDA4D"
 				"20D4680DFA7BA7F5"
 			]
-			description: ["{everlit.quest.board_harvest_t1.text0}"]
+			description: [
+				"{everlit.quest.board_harvest_t1.text0}"
+				"{everlit.quest.board_harvest_t1.text1}"
+				"{everlit.quest.board_harvest_t1.text2}"
+				"{everlit.quest.board_harvest_t1.text3}"
+				"{everlit.quest.board_harvest_t1.text4}"
+				"{everlit.quest.board_harvest_t1.text5}"
+			]
 			icon: "everlit:kindling_harvest_t1"
 			id: "0C461555C41A725D"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 2
@@ -600,10 +728,17 @@
 				"1D8DED735D6CDA4D"
 				"1CD41E492B3958CA"
 			]
-			description: ["{everlit.quest.board_harvest_t2.text0}"]
+			description: [
+				"{everlit.quest.board_harvest_t2.text0}"
+				"{everlit.quest.board_harvest_t2.text1}"
+				"{everlit.quest.board_harvest_t2.text2}"
+				"{everlit.quest.board_harvest_t2.text3}"
+				"{everlit.quest.board_harvest_t2.text4}"
+			]
 			icon: "everlit:kindling_harvest_t2"
 			id: "69F4166B0FA2E99C"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 4
@@ -633,10 +768,18 @@
 				"1D8DED735D6CDA4D"
 				"36F6A254FCF576E3"
 			]
-			description: ["{everlit.quest.board_harvest_t3.text0}"]
+			description: [
+				"{everlit.quest.board_harvest_t3.text0}"
+				"{everlit.quest.board_harvest_t3.text1}"
+				"{everlit.quest.board_harvest_t3.text2}"
+				"{everlit.quest.board_harvest_t3.text3}"
+				"{everlit.quest.board_harvest_t3.text4}"
+				"{everlit.quest.board_harvest_t3.text5}"
+			]
 			icon: "everlit:kindling_harvest_t3"
 			id: "108BFB797E059818"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 6
@@ -666,10 +809,17 @@
 				"1D8DED735D6CDA4D"
 				"1794625B42F06D02"
 			]
-			description: ["{everlit.quest.board_harvest_t4.text0}"]
+			description: [
+				"{everlit.quest.board_harvest_t4.text0}"
+				"{everlit.quest.board_harvest_t4.text1}"
+				"{everlit.quest.board_harvest_t4.text2}"
+				"{everlit.quest.board_harvest_t4.text3}"
+				"{everlit.quest.board_harvest_t4.text4}"
+			]
 			icon: "everlit:kindling_harvest_t4"
 			id: "15DAC7B18B0A8E75"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 8
@@ -699,10 +849,18 @@
 				"1D8DED735D6CDA4D"
 				"657666AF7F38708F"
 			]
-			description: ["{everlit.quest.board_builder_t1.text0}"]
+			description: [
+				"{everlit.quest.board_builder_t1.text0}"
+				"{everlit.quest.board_builder_t1.text1}"
+				"{everlit.quest.board_builder_t1.text2}"
+				"{everlit.quest.board_builder_t1.text3}"
+				"{everlit.quest.board_builder_t1.text4}"
+				"{everlit.quest.board_builder_t1.text5}"
+			]
 			icon: "everlit:kindling_builder_t1"
 			id: "30165A7972AA66D2"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 2
@@ -732,10 +890,17 @@
 				"1D8DED735D6CDA4D"
 				"10720C0113DB19B2"
 			]
-			description: ["{everlit.quest.board_builder_t2.text0}"]
+			description: [
+				"{everlit.quest.board_builder_t2.text0}"
+				"{everlit.quest.board_builder_t2.text1}"
+				"{everlit.quest.board_builder_t2.text2}"
+				"{everlit.quest.board_builder_t2.text3}"
+				"{everlit.quest.board_builder_t2.text4}"
+			]
 			icon: "everlit:kindling_builder_t2"
 			id: "6E77704E8D459860"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 4
@@ -765,10 +930,18 @@
 				"1D8DED735D6CDA4D"
 				"733048C634C2A641"
 			]
-			description: ["{everlit.quest.board_builder_t3.text0}"]
+			description: [
+				"{everlit.quest.board_builder_t3.text0}"
+				"{everlit.quest.board_builder_t3.text1}"
+				"{everlit.quest.board_builder_t3.text2}"
+				"{everlit.quest.board_builder_t3.text3}"
+				"{everlit.quest.board_builder_t3.text4}"
+				"{everlit.quest.board_builder_t3.text5}"
+			]
 			icon: "everlit:kindling_builder_t3"
 			id: "17D92C08F020DBDF"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 6
@@ -798,10 +971,17 @@
 				"1D8DED735D6CDA4D"
 				"40BBCED8258C50FC"
 			]
-			description: ["{everlit.quest.board_builder_t4.text0}"]
+			description: [
+				"{everlit.quest.board_builder_t4.text0}"
+				"{everlit.quest.board_builder_t4.text1}"
+				"{everlit.quest.board_builder_t4.text2}"
+				"{everlit.quest.board_builder_t4.text3}"
+				"{everlit.quest.board_builder_t4.text4}"
+			]
 			icon: "everlit:kindling_builder_t4"
 			id: "3635AED8C9030438"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 8
@@ -831,10 +1011,18 @@
 				"1D8DED735D6CDA4D"
 				"086AA245CFA56D79"
 			]
-			description: ["{everlit.quest.board_artisan_t5.text0}"]
+			description: [
+				"{everlit.quest.board_artisan_t5.text0}"
+				"{everlit.quest.board_artisan_t5.text1}"
+				"{everlit.quest.board_artisan_t5.text2}"
+				"{everlit.quest.board_artisan_t5.text3}"
+				"{everlit.quest.board_artisan_t5.text4}"
+				"{everlit.quest.board_artisan_t5.text5}"
+			]
 			icon: "everlit:kindling_artisan_t5"
 			id: "408E949803D505F8"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 10
@@ -864,10 +1052,18 @@
 				"1D8DED735D6CDA4D"
 				"0BA5992B86BD958D"
 			]
-			description: ["{everlit.quest.board_nexus_t5.text0}"]
+			description: [
+				"{everlit.quest.board_nexus_t5.text0}"
+				"{everlit.quest.board_nexus_t5.text1}"
+				"{everlit.quest.board_nexus_t5.text2}"
+				"{everlit.quest.board_nexus_t5.text3}"
+				"{everlit.quest.board_nexus_t5.text4}"
+				"{everlit.quest.board_nexus_t5.text5}"
+			]
 			icon: "everlit:kindling_nexus_t5"
 			id: "3A11519F3390AF44"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 10
@@ -897,10 +1093,18 @@
 				"1D8DED735D6CDA4D"
 				"052E5CF0056A39B8"
 			]
-			description: ["{everlit.quest.board_arcane_t5.text0}"]
+			description: [
+				"{everlit.quest.board_arcane_t5.text0}"
+				"{everlit.quest.board_arcane_t5.text1}"
+				"{everlit.quest.board_arcane_t5.text2}"
+				"{everlit.quest.board_arcane_t5.text3}"
+				"{everlit.quest.board_arcane_t5.text4}"
+				"{everlit.quest.board_arcane_t5.text5}"
+			]
 			icon: "everlit:kindling_arcane_t5"
 			id: "23132D6DCE4F27EE"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 10
@@ -930,10 +1134,18 @@
 				"1D8DED735D6CDA4D"
 				"025DE078D1D0CD14"
 			]
-			description: ["{everlit.quest.board_expedition_t5.text0}"]
+			description: [
+				"{everlit.quest.board_expedition_t5.text0}"
+				"{everlit.quest.board_expedition_t5.text1}"
+				"{everlit.quest.board_expedition_t5.text2}"
+				"{everlit.quest.board_expedition_t5.text3}"
+				"{everlit.quest.board_expedition_t5.text4}"
+				"{everlit.quest.board_expedition_t5.text5}"
+			]
 			icon: "everlit:kindling_expedition_t5"
 			id: "2411BCBE3200CFAF"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 10
@@ -963,10 +1175,18 @@
 				"1D8DED735D6CDA4D"
 				"6FFBB815B2A9F56D"
 			]
-			description: ["{everlit.quest.board_harvest_t5.text0}"]
+			description: [
+				"{everlit.quest.board_harvest_t5.text0}"
+				"{everlit.quest.board_harvest_t5.text1}"
+				"{everlit.quest.board_harvest_t5.text2}"
+				"{everlit.quest.board_harvest_t5.text3}"
+				"{everlit.quest.board_harvest_t5.text4}"
+				"{everlit.quest.board_harvest_t5.text5}"
+			]
 			icon: "everlit:kindling_harvest_t5"
 			id: "64B83D0587A8B5C5"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 10
@@ -996,10 +1216,18 @@
 				"1D8DED735D6CDA4D"
 				"09382C0312D80100"
 			]
-			description: ["{everlit.quest.board_builder_t5.text0}"]
+			description: [
+				"{everlit.quest.board_builder_t5.text0}"
+				"{everlit.quest.board_builder_t5.text1}"
+				"{everlit.quest.board_builder_t5.text2}"
+				"{everlit.quest.board_builder_t5.text3}"
+				"{everlit.quest.board_builder_t5.text4}"
+				"{everlit.quest.board_builder_t5.text5}"
+			]
 			icon: "everlit:kindling_builder_t5"
 			id: "3B2A8458AD6D73B9"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 10
@@ -1029,10 +1257,17 @@
 				"1D8DED735D6CDA4D"
 				"50FEA1444BAC5C81"
 			]
-			description: ["{everlit.quest.board_artisan_t6.text0}"]
+			description: [
+				"{everlit.quest.board_artisan_t6.text0}"
+				"{everlit.quest.board_artisan_t6.text1}"
+				"{everlit.quest.board_artisan_t6.text2}"
+				"{everlit.quest.board_artisan_t6.text3}"
+				"{everlit.quest.board_artisan_t6.text4}"
+			]
 			icon: "everlit:kindling_artisan_t6"
 			id: "0455E28D930CF139"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 12
@@ -1062,10 +1297,17 @@
 				"1D8DED735D6CDA4D"
 				"65B7E46E7D8F732B"
 			]
-			description: ["{everlit.quest.board_nexus_t6.text0}"]
+			description: [
+				"{everlit.quest.board_nexus_t6.text0}"
+				"{everlit.quest.board_nexus_t6.text1}"
+				"{everlit.quest.board_nexus_t6.text2}"
+				"{everlit.quest.board_nexus_t6.text3}"
+				"{everlit.quest.board_nexus_t6.text4}"
+			]
 			icon: "everlit:kindling_nexus_t6"
 			id: "442260DD4EEED995"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 12
@@ -1095,10 +1337,17 @@
 				"1D8DED735D6CDA4D"
 				"3720C1DA85A1F0F3"
 			]
-			description: ["{everlit.quest.board_arcane_t6.text0}"]
+			description: [
+				"{everlit.quest.board_arcane_t6.text0}"
+				"{everlit.quest.board_arcane_t6.text1}"
+				"{everlit.quest.board_arcane_t6.text2}"
+				"{everlit.quest.board_arcane_t6.text3}"
+				"{everlit.quest.board_arcane_t6.text4}"
+			]
 			icon: "everlit:kindling_arcane_t6"
 			id: "1B1164D7D2BDC7E3"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 12
@@ -1128,10 +1377,17 @@
 				"1D8DED735D6CDA4D"
 				"5C74B268F00A1EB6"
 			]
-			description: ["{everlit.quest.board_expedition_t6.text0}"]
+			description: [
+				"{everlit.quest.board_expedition_t6.text0}"
+				"{everlit.quest.board_expedition_t6.text1}"
+				"{everlit.quest.board_expedition_t6.text2}"
+				"{everlit.quest.board_expedition_t6.text3}"
+				"{everlit.quest.board_expedition_t6.text4}"
+			]
 			icon: "everlit:kindling_expedition_t6"
 			id: "1E9835171933BCD7"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 12
@@ -1161,10 +1417,17 @@
 				"1D8DED735D6CDA4D"
 				"7BD0974E3A6967CD"
 			]
-			description: ["{everlit.quest.board_harvest_t6.text0}"]
+			description: [
+				"{everlit.quest.board_harvest_t6.text0}"
+				"{everlit.quest.board_harvest_t6.text1}"
+				"{everlit.quest.board_harvest_t6.text2}"
+				"{everlit.quest.board_harvest_t6.text3}"
+				"{everlit.quest.board_harvest_t6.text4}"
+			]
 			icon: "everlit:kindling_harvest_t6"
 			id: "085FA8DD0E046A4E"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 12
@@ -1194,10 +1457,17 @@
 				"1D8DED735D6CDA4D"
 				"1C8BCFA6540E7459"
 			]
-			description: ["{everlit.quest.board_builder_t6.text0}"]
+			description: [
+				"{everlit.quest.board_builder_t6.text0}"
+				"{everlit.quest.board_builder_t6.text1}"
+				"{everlit.quest.board_builder_t6.text2}"
+				"{everlit.quest.board_builder_t6.text3}"
+				"{everlit.quest.board_builder_t6.text4}"
+			]
 			icon: "everlit:kindling_builder_t6"
 			id: "16A04A49DF181F5E"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 12
@@ -1227,10 +1497,18 @@
 				"1D8DED735D6CDA4D"
 				"7A11409289F0E020"
 			]
-			description: ["{everlit.quest.board_artisan_t7.text0}"]
+			description: [
+				"{everlit.quest.board_artisan_t7.text0}"
+				"{everlit.quest.board_artisan_t7.text1}"
+				"{everlit.quest.board_artisan_t7.text2}"
+				"{everlit.quest.board_artisan_t7.text3}"
+				"{everlit.quest.board_artisan_t7.text4}"
+				"{everlit.quest.board_artisan_t7.text5}"
+			]
 			icon: "everlit:kindling_artisan_t7"
 			id: "578E6FAA1B1CFF97"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 14
@@ -1260,10 +1538,18 @@
 				"1D8DED735D6CDA4D"
 				"56762C1E27B4ADC8"
 			]
-			description: ["{everlit.quest.board_nexus_t7.text0}"]
+			description: [
+				"{everlit.quest.board_nexus_t7.text0}"
+				"{everlit.quest.board_nexus_t7.text1}"
+				"{everlit.quest.board_nexus_t7.text2}"
+				"{everlit.quest.board_nexus_t7.text3}"
+				"{everlit.quest.board_nexus_t7.text4}"
+				"{everlit.quest.board_nexus_t7.text5}"
+			]
 			icon: "everlit:kindling_nexus_t7"
 			id: "50A1BB9D52D3C4C7"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 14
@@ -1293,10 +1579,18 @@
 				"1D8DED735D6CDA4D"
 				"71B29E8F478CFA1B"
 			]
-			description: ["{everlit.quest.board_arcane_t7.text0}"]
+			description: [
+				"{everlit.quest.board_arcane_t7.text0}"
+				"{everlit.quest.board_arcane_t7.text1}"
+				"{everlit.quest.board_arcane_t7.text2}"
+				"{everlit.quest.board_arcane_t7.text3}"
+				"{everlit.quest.board_arcane_t7.text4}"
+				"{everlit.quest.board_arcane_t7.text5}"
+			]
 			icon: "everlit:kindling_arcane_t7"
 			id: "69F0B9A4FE756110"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 14
@@ -1326,10 +1620,18 @@
 				"1D8DED735D6CDA4D"
 				"4BACA88B8C8D27F5"
 			]
-			description: ["{everlit.quest.board_expedition_t7.text0}"]
+			description: [
+				"{everlit.quest.board_expedition_t7.text0}"
+				"{everlit.quest.board_expedition_t7.text1}"
+				"{everlit.quest.board_expedition_t7.text2}"
+				"{everlit.quest.board_expedition_t7.text3}"
+				"{everlit.quest.board_expedition_t7.text4}"
+				"{everlit.quest.board_expedition_t7.text5}"
+			]
 			icon: "everlit:kindling_expedition_t7"
 			id: "7C1ADE7819CC0F05"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 14
@@ -1359,10 +1661,18 @@
 				"1D8DED735D6CDA4D"
 				"139CB9C3E3BE8477"
 			]
-			description: ["{everlit.quest.board_harvest_t7.text0}"]
+			description: [
+				"{everlit.quest.board_harvest_t7.text0}"
+				"{everlit.quest.board_harvest_t7.text1}"
+				"{everlit.quest.board_harvest_t7.text2}"
+				"{everlit.quest.board_harvest_t7.text3}"
+				"{everlit.quest.board_harvest_t7.text4}"
+				"{everlit.quest.board_harvest_t7.text5}"
+			]
 			icon: "everlit:kindling_harvest_t7"
 			id: "73D685433E05FD94"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 14
@@ -1392,10 +1702,18 @@
 				"1D8DED735D6CDA4D"
 				"13977528BB150C19"
 			]
-			description: ["{everlit.quest.board_builder_t7.text0}"]
+			description: [
+				"{everlit.quest.board_builder_t7.text0}"
+				"{everlit.quest.board_builder_t7.text1}"
+				"{everlit.quest.board_builder_t7.text2}"
+				"{everlit.quest.board_builder_t7.text3}"
+				"{everlit.quest.board_builder_t7.text4}"
+				"{everlit.quest.board_builder_t7.text5}"
+			]
 			icon: "everlit:kindling_builder_t7"
 			id: "49ED86D2F25C47F5"
 			optional: true
+			repeat_cooldown: 72000
 			rewards: [
 				{
 					count: 14

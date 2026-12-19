@@ -226,6 +226,9 @@ def _quest(quest: dict) -> dict:
         out["optional"] = True
     if quest.get("repeatable"):
         out["can_repeat"] = True
+        if "repeat_cooldown" in quest:
+            # FTB Quests 2001.4.22 stores the duration in seconds, relative to reward claim.
+            out["repeat_cooldown"] = int(quest["repeat_cooldown"])
     shape = quest.get("shape") or ("rsquare" if quest.get("optional") else "")
     if shape:
         out["shape"] = shape
