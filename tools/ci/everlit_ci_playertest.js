@@ -37,6 +37,30 @@ function everlitPlayertestGroup(name, action) {
   }
 }
 
+// 保留一次实际抽取。空桶、指令结果和剩余容量分别记录，不为缺页重抽。
+function everlitPlayertestLeaf(server, level, x, y, z, leaf) {
+  var loc = x + ' ' + y + ' ' + z
+  server.runCommandSilent('data remove block ' + loc + ' Items')
+  var before = level.getBlock(x, y, z).inventory
+  var dirty = 0
+  for (var k = 0; k < before.getSlots(); k++) {
+    if (!before.getStackInSlot(k).isEmpty()) dirty++
+  }
+  var inserted = server.runCommandSilent('loot insert ' + loc + ' loot ' + leaf.table)
+  var slots = level.getBlock(x, y, z).inventory
+  var count = 0
+  var stacks = []
+  for (var u = 0; u < slots.getSlots(); u++) {
+    var item = slots.getStackInSlot(u)
+    if (item.isEmpty()) continue
+    stacks.push(String(item.id))
+    if (String(item.id) == leaf.item) count += item.getCount()
+  }
+  var result = {dirty: dirty, inserted: inserted, used: stacks.length, capacity: slots.getSlots(), count: count}
+  if (count != 1) result.items = stacks
+  return result
+}
+
 function everlitPlayertestRun(server, player) {
   var api = global.everlitBeacon
   var ForgeHooks = Java.loadClass('net.minecraftforge.common.ForgeHooks')
@@ -548,15 +572,9 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
       everlitPlayertestRecord('十八张散页的战利品表', leaves.length == 18, leaves.length)
       for (var l = 0; l < leaves.length; l++) {
         var leaf = leaves[l]
-        server.runCommandSilent('data remove block ' + x + ' ' + y + ' ' + z + ' Items')
-        server.runCommandSilent('loot insert ' + x + ' ' + y + ' ' + z + ' loot ' + leaf.table)
-        var slots = level.getBlock(x, y, z).inventory
-        var count = 0
-        for (var u = 0; u < slots.getSlots(); u++) {
-          var item = slots.getStackInSlot(u)
-          if (String(item.id) == leaf.item) count += item.getCount()
-        }
-        everlitPlayertestRecord('散页入箱 ' + leaf.table, count == 1, count)
+        var sample = everlitPlayertestLeaf(server, level, x, y, z, leaf)
+        everlitPlayertestRecord('散页入箱 ' + leaf.table,
+          sample.dirty == 0 && sample.inserted > 0 && sample.count == 1, JSON.stringify(sample))
       }
       server.runCommandSilent('advancement revoke ' + everlitPlayertestTarget(player) + ' only everlit:quay/2c')
     }
