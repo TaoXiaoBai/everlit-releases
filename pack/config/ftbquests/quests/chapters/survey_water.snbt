@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "survey_water"
+	group: "4D837B0DA1C339C3"
+	icon: "minecraft:oak_boat"
+	id: "35EF3C3BEFB96125"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.q.3a3b770b91e2bd83.d0}"
+				"{everlit.q.3a3b770b91e2bd83.d1}"
+			]
+			icon: "minecraft:oak_boat"
+			id: "3A3B770B91E2BD83"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_river"
+					criterion: ""
+					id: "7167D542853CEF6E"
+					title: "{everlit.q.3a3b770b91e2bd83.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_river.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3A3B770B91E2BD83"]
+			description: [
+				"{everlit.q.58613dd8bda487d8.d0}"
+				"{everlit.q.58613dd8bda487d8.d1}"
+			]
+			icon: "minecraft:sugar_cane"
+			id: "58613DD8BDA487D8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_beach"
+					criterion: ""
+					id: "2B5CC21B95BE2D57"
+					title: "{everlit.q.58613dd8bda487d8.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_beach.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["58613DD8BDA487D8"]
+			description: [
+				"{everlit.q.10f6beefd83d84de.d0}"
+				"{everlit.q.10f6beefd83d84de.d1}"
+			]
+			icon: "minecraft:stonecutter"
+			id: "10F6BEEFD83D84DE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_stony_shore"
+					criterion: ""
+					id: "500CEE4B9F68EDA7"
+					title: "{everlit.q.10f6beefd83d84de.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_stony_shore.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["10F6BEEFD83D84DE"]
+			description: [
+				"{everlit.q.1efc38f2cff6dca9.d0}"
+				"{everlit.q.1efc38f2cff6dca9.d1}"
+			]
+			icon: "minecraft:fishing_rod"
+			id: "1EFC38F2CFF6DCA9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_ocean"
+					criterion: ""
+					id: "07DE1D8BBF3E8F9A"
+					title: "{everlit.q.1efc38f2cff6dca9.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_ocean.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.q.35064e5e01687dcc.d0}"
+				"{everlit.q.35064e5e01687dcc.d1}"
+			]
+			icon: "minecraft:nautilus_shell"
+			id: "35064E5E01687DCC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_deep_ocean"
+					criterion: ""
+					id: "6A08FC2A6A3B1286"
+					title: "{everlit.q.35064e5e01687dcc.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_deep_ocean.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["35064E5E01687DCC"]
+			description: [
+				"{everlit.q.2e6f6204169a5823.d0}"
+				"{everlit.q.2e6f6204169a5823.d1}"
+			]
+			icon: "minecraft:seagrass"
+			id: "2E6F6204169A5823"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_lukewarm_ocean"
+					criterion: ""
+					id: "5DD4542C3F6AAC35"
+					title: "{everlit.q.2e6f6204169a5823.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_lukewarm_ocean.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2E6F6204169A5823"]
+			description: [
+				"{everlit.q.3bd724f0c4449bc6.d0}"
+				"{everlit.q.3bd724f0c4449bc6.d1}"
+			]
+			icon: "minecraft:sea_pickle"
+			id: "3BD724F0C4449BC6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_deep_lukewarm_ocean"
+					criterion: ""
+					id: "2BDA11BDB845E4C8"
+					title: "{everlit.q.3bd724f0c4449bc6.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_deep_lukewarm_ocean.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3BD724F0C4449BC6"]
+			description: [
+				"{everlit.q.2c266cc806f0d551.d0}"
+				"{everlit.q.2c266cc806f0d551.d1}"
+			]
+			icon: "minecraft:tropical_fish_bucket"
+			id: "2C266CC806F0D551"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_warm_ocean"
+					criterion: ""
+					id: "37E3CA2470A9A884"
+					title: "{everlit.q.2c266cc806f0d551.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_warm_ocean.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.q.3b6ccea960a11b88.d0}"
+				"{everlit.q.3b6ccea960a11b88.d1}"
+			]
+			icon: "minecraft:kelp"
+			id: "3B6CCEA960A11B88"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_cold_ocean"
+					criterion: ""
+					id: "27AB4F8E5AA14219"
+					title: "{everlit.q.3b6ccea960a11b88.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_cold_ocean.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3B6CCEA960A11B88"]
+			description: [
+				"{everlit.q.54f7edc7ac12c743.d0}"
+				"{everlit.q.54f7edc7ac12c743.d1}"
+			]
+			icon: "minecraft:prismarine_shard"
+			id: "54F7EDC7AC12C743"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_deep_cold_ocean"
+					criterion: ""
+					id: "3ACC936FDDC5520B"
+					title: "{everlit.q.54f7edc7ac12c743.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_deep_cold_ocean.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["54F7EDC7AC12C743"]
+			description: [
+				"{everlit.q.060c6a73c7d9e9a2.d0}"
+				"{everlit.q.060c6a73c7d9e9a2.d1}"
+			]
+			icon: "minecraft:lily_pad"
+			id: "060C6A73C7D9E9A2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_swamp"
+					criterion: ""
+					id: "09DAAEBC1F4FE849"
+					title: "{everlit.q.060c6a73c7d9e9a2.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_swamp.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["060C6A73C7D9E9A2"]
+			description: [
+				"{everlit.q.6e51a8da45294055.d0}"
+				"{everlit.q.6e51a8da45294055.d1}"
+			]
+			icon: "minecraft:mangrove_propagule"
+			id: "6E51A8DA45294055"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_mangrove_swamp"
+					criterion: ""
+					id: "3F3DCE3F90FA966E"
+					title: "{everlit.q.6e51a8da45294055.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_mangrove_swamp.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.survey_water.sub0}"]
+	title: "{everlit.chapter.survey_water.title}"
+}
