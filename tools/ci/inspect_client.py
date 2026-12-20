@@ -173,6 +173,21 @@ def client_mod_errors(specs, installed):
             ["多装 " + name for name in sorted(actual - expected)])
 
 
+
+VANILLA_MENU = "net.minecraft.client.gui.screens.TitleScreen"
+
+
+def menu_check(screens):
+    """主菜单必须实际记录到原版界面。没有界面记录不算通过：那只说明没看到。"""
+    menus = sorted({part for s in screens for part in s.split(" -> ")
+                    if re.search(r"MainMenu|TitleScreen", part.rsplit(".", 1)[-1])})
+    if not screens:
+        return False, "日志里没有界面切换记录，无法确认主菜单"
+    if not menus:
+        return False, "没有记录到主菜单"
+    return menus == [VANILLA_MENU], "；".join(menus)
+
+
 def main(argv):
     out = Path(argv[1])
     resets = profile_client(out)
@@ -327,6 +342,9 @@ def main(argv):
     popups = sorted({part for s in screens for part in s.split(" -> ") if re.search(r"Welcome|Warning|Notice|Changelog", part.rsplit(".", 1)[-1])})
     popup_ok = not popups
     print(f"| 第一次启动没有别的模组弹出的提示界面 | {'通过' if popup_ok else '**不符**'} | {'没有' if popup_ok else '；'.join(popups)} |")
+    # 主菜单要是原版那一个：全景和标题由本包的贴图顶替。别的模组把主菜单整个换掉的话，这些贴图就白画了。
+    menu_ok, menu_note = menu_check(screens)
+    print(f"| 主菜单是原版界面 | {'通过' if menu_ok else '**不符**'} | {menu_note} |")
     hold = [line.split("[everlit-ci] hold: ", 1)[1].strip() for line in text if "[everlit-ci] hold: 放行" in line]
     hold_ok = hold_complete(hold)
     if joined:
@@ -411,7 +429,7 @@ def main(argv):
         print("\n日志末尾：\n\n```")
         print("\n".join(x[:300] for x in text[-60:]))
         print("```")
-    ok = not missing_models and not side_errors and outcome == "success" and joined and not compat and not structures and not resets and not crashes and not resource_own and player_ok and hold_ok and not oom and emi_ok and text_ok and lang_ok and forge_ok and popup_ok and opening_ok and names_ok and not broken
+    ok = not missing_models and not side_errors and outcome == "success" and joined and not compat and not structures and not resets and not crashes and not resource_own and menu_ok and player_ok and hold_ok and not oom and emi_ok and text_ok and lang_ok and forge_ok and popup_ok and opening_ok and names_ok and not broken
     desc = f"{'进了世界' if joined else '没进世界'}；ERROR {levels['ERROR']}；本包资源报错 {len(resource_own)}"
     if unexpected:
         desc += f"；基线外 {sum(unexpected.values())} 行"
