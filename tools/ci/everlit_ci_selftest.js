@@ -330,9 +330,12 @@ function everlitCheckOreSupply(server, raw, ingot) {
   var detail = String(match.get().getId()) + ' → ' + made.id + ' × ' + made.getCount()
   everlitSelftestRecord('矿物熔炼 ' + raw, String(made.id) == ingot && made.getCount() == 1, detail)
   if (ingot == 'gtceu:uranium_ingot') {
-    var Helper = Java.loadClass('it.zerono.mods.extremereactors.gamecontent.multiblock.reactor.ReactantHelper')
-    var Reactant = Java.loadClass('it.zerono.mods.extremereactors.api.reactor.ReactantType')
-    everlitSelftestRecord('反应堆接受 ' + raw + ' 的熔炼产物', Helper.isValidSource(Reactant.Fuel, made), detail)
+    // isValidSource 同时接受固体和流体，Rhino 会把 ItemStack 视为两者。直接查固体映射。
+    var Mappings = Java.loadClass('it.zerono.mods.extremereactors.api.reactor.ReactantMappingsRegistry')
+    var fuel = Mappings.getFromSolid(made)
+    var usable = fuel.isPresent() && fuel.get().getProduct().getType().isFuel() && fuel.get().getProductAmount() > 0
+    everlitSelftestRecord('反应堆接受 ' + raw + ' 的熔炼产物', usable, detail +
+      (fuel.isPresent() ? '，燃料量 ' + fuel.get().getProductAmount() : '，无固体映射'))
   }
 }
 
