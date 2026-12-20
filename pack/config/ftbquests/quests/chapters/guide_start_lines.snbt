@@ -1,0 +1,162 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guide_start_lines"
+	group: "077C3C352C5F6793"
+	icon: "minecraft:chest"
+	id: "6B86E084EBF4606B"
+	order_index: 59
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_lines_sophisticated_backpacks.text0}"
+				"{everlit.quest.start_lines_sophisticated_backpacks.text1}"
+				"{everlit.quest.start_lines_sophisticated_backpacks.text2}"
+			]
+			icon: "minecraft:chest"
+			id: "13E86550FE5325CE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7B0E527663EDEE6A"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_lines_sophisticated_backpacks.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_lines_enderio.text0}"
+				"{everlit.quest.start_lines_enderio.text1}"
+				"{everlit.quest.start_lines_enderio.text2}"
+			]
+			icon: "minecraft:chest"
+			id: "5B0DB5C5EAB8A5AE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "335EC74C7A81409D"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_lines_enderio.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_lines_modular_routers.text0}"
+				"{everlit.quest.start_lines_modular_routers.text1}"
+				"{everlit.quest.start_lines_modular_routers.text2}"
+				"{everlit.quest.start_lines_modular_routers.text3}"
+			]
+			icon: "minecraft:chest"
+			id: "49D0D8276F4B2F7A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "59E5919A68EFE1E5"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_lines_modular_routers.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_lines_ae2.text0}"
+				"{everlit.quest.start_lines_ae2.text1}"
+				"{everlit.quest.start_lines_ae2.text2}"
+			]
+			icon: "minecraft:chest"
+			id: "64660D4892EF4F2D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "20587F2C456CB138"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_lines_ae2.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_lines_mega_cells.text0}"
+				"{everlit.quest.start_lines_mega_cells.text1}"
+				"{everlit.quest.start_lines_mega_cells.text2}"
+			]
+			icon: "minecraft:chest"
+			id: "662F702B071D8C54"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6CD2CF88AE7CDFF5"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_lines_mega_cells.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_lines_applied_mekanistics.text0}"
+				"{everlit.quest.start_lines_applied_mekanistics.text1}"
+				"{everlit.quest.start_lines_applied_mekanistics.text2}"
+			]
+			icon: "minecraft:chest"
+			id: "6ADA3FFAC9422FD6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2DCCB1B74E78546C"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_lines_applied_mekanistics.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_lines_cc_tweaked.text0}"
+				"{everlit.quest.start_lines_cc_tweaked.text1}"
+				"{everlit.quest.start_lines_cc_tweaked.text2}"
+			]
+			icon: "minecraft:chest"
+			id: "1F56543603917141"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7393B1AC3852B008"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_lines_cc_tweaked.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.start_lines.sub0}"]
+	title: "{everlit.chapter.start_lines.title}"
+}

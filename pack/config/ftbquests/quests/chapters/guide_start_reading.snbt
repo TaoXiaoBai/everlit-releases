@@ -1,0 +1,162 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guide_start_reading"
+	group: "077C3C352C5F6793"
+	icon: "minecraft:book"
+	id: "346F5810F46E3A2D"
+	order_index: 57
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_reading_emi.text0}"
+				"{everlit.quest.start_reading_emi.text1}"
+				"{everlit.quest.start_reading_emi.text2}"
+			]
+			icon: "minecraft:book"
+			id: "6243EEEEE89FAD2A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "160FCBFE26103729"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_reading_emi.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_reading_jade.text0}"
+				"{everlit.quest.start_reading_jade.text1}"
+				"{everlit.quest.start_reading_jade.text2}"
+			]
+			icon: "minecraft:book"
+			id: "3AE9798EFE93CCD0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0B8AAD20D2E3EA9E"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_reading_jade.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_reading_ftb_quests_forge.text0}"
+				"{everlit.quest.start_reading_ftb_quests_forge.text1}"
+				"{everlit.quest.start_reading_ftb_quests_forge.text2}"
+			]
+			icon: "minecraft:book"
+			id: "52BA1FDF25613524"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "22997600199FF0A7"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_reading_ftb_quests_forge.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_reading_mouse_tweaks.text0}"
+				"{everlit.quest.start_reading_mouse_tweaks.text1}"
+				"{everlit.quest.start_reading_mouse_tweaks.text2}"
+			]
+			icon: "minecraft:book"
+			id: "643E7625F9A12644"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6DC8B570A0F15165"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_reading_mouse_tweaks.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_reading_xaeros_minimap.text0}"
+				"{everlit.quest.start_reading_xaeros_minimap.text1}"
+				"{everlit.quest.start_reading_xaeros_minimap.text2}"
+			]
+			icon: "minecraft:book"
+			id: "10258A578C5CD1E0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4A6FC321F46E13AD"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_reading_xaeros_minimap.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_reading_gravestone_mod.text0}"
+				"{everlit.quest.start_reading_gravestone_mod.text1}"
+				"{everlit.quest.start_reading_gravestone_mod.text2}"
+			]
+			icon: "minecraft:book"
+			id: "0CEE1281DAE1165C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "10478686B775EF22"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_reading_gravestone_mod.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_reading_natures_compass.text0}"
+				"{everlit.quest.start_reading_natures_compass.text1}"
+				"{everlit.quest.start_reading_natures_compass.text2}"
+				"{everlit.quest.start_reading_natures_compass.text3}"
+			]
+			icon: "minecraft:book"
+			id: "7D52E866C2797C43"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "193D66DB60C069F5"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_reading_natures_compass.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.start_reading.sub0}"]
+	title: "{everlit.chapter.start_reading.title}"
+}

@@ -1,0 +1,164 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guide_start_rotation"
+	group: "077C3C352C5F6793"
+	icon: "minecraft:redstone"
+	id: "5955D0BF55507CAE"
+	order_index: 60
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_rotation_createaddition.text0}"
+				"{everlit.quest.start_rotation_createaddition.text1}"
+				"{everlit.quest.start_rotation_createaddition.text2}"
+				"{everlit.quest.start_rotation_createaddition.text3}"
+			]
+			icon: "minecraft:redstone"
+			id: "28A856464567D3FC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1ED8FF3C7C186914"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_rotation_createaddition.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_rotation_create_ore_excavation.text0}"
+				"{everlit.quest.start_rotation_create_ore_excavation.text1}"
+				"{everlit.quest.start_rotation_create_ore_excavation.text2}"
+			]
+			icon: "minecraft:redstone"
+			id: "58C42C29242CADB3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5FA4E3CF14AFC25B"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_rotation_create_ore_excavation.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_rotation_create_diesel_generators.text0}"
+				"{everlit.quest.start_rotation_create_diesel_generators.text1}"
+				"{everlit.quest.start_rotation_create_diesel_generators.text2}"
+				"{everlit.quest.start_rotation_create_diesel_generators.text3}"
+			]
+			icon: "minecraft:redstone"
+			id: "78BCF19EF128FE91"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "26837516CF4D9A4D"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_rotation_create_diesel_generators.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_rotation_extreme_reactors.text0}"
+				"{everlit.quest.start_rotation_extreme_reactors.text1}"
+				"{everlit.quest.start_rotation_extreme_reactors.text2}"
+			]
+			icon: "minecraft:redstone"
+			id: "14D7DB5D0306AA31"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "715010647CE16E68"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_rotation_extreme_reactors.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_rotation_draconic_evolution.text0}"
+				"{everlit.quest.start_rotation_draconic_evolution.text1}"
+				"{everlit.quest.start_rotation_draconic_evolution.text2}"
+			]
+			icon: "minecraft:redstone"
+			id: "482AA3E8DE2985A4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1FBF8CEEA02E94AA"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_rotation_draconic_evolution.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_rotation_create_steam_n_rails.text0}"
+				"{everlit.quest.start_rotation_create_steam_n_rails.text1}"
+				"{everlit.quest.start_rotation_create_steam_n_rails.text2}"
+			]
+			icon: "minecraft:redstone"
+			id: "5DC6D9BD98154793"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "70D5D7DE4664FF9C"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_rotation_create_steam_n_rails.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_rotation_create_big_cannons.text0}"
+				"{everlit.quest.start_rotation_create_big_cannons.text1}"
+				"{everlit.quest.start_rotation_create_big_cannons.text2}"
+				"{everlit.quest.start_rotation_create_big_cannons.text3}"
+			]
+			icon: "minecraft:redstone"
+			id: "17EFE15EFB9623B5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4904ED58C3D15E3F"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_rotation_create_big_cannons.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.start_rotation.sub0}"]
+	title: "{everlit.chapter.start_rotation.title}"
+}

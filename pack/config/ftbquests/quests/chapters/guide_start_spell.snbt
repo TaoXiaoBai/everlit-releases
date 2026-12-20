@@ -1,0 +1,162 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guide_start_spell"
+	group: "077C3C352C5F6793"
+	icon: "minecraft:amethyst_shard"
+	id: "2963D7D899F1D1C9"
+	order_index: 61
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_spell_botania.text0}"
+				"{everlit.quest.start_spell_botania.text1}"
+				"{everlit.quest.start_spell_botania.text2}"
+			]
+			icon: "minecraft:amethyst_shard"
+			id: "2BE7CEAF27BA05EF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7F5163316F248393"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_spell_botania.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_spell_irons_spells_n_spellbooks.text0}"
+				"{everlit.quest.start_spell_irons_spells_n_spellbooks.text1}"
+				"{everlit.quest.start_spell_irons_spells_n_spellbooks.text2}"
+				"{everlit.quest.start_spell_irons_spells_n_spellbooks.text3}"
+			]
+			icon: "minecraft:amethyst_shard"
+			id: "3981753CF68E7D55"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "639908182E7B2E28"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_spell_irons_spells_n_spellbooks.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_spell_blood_magic.text0}"
+				"{everlit.quest.start_spell_blood_magic.text1}"
+				"{everlit.quest.start_spell_blood_magic.text2}"
+			]
+			icon: "minecraft:amethyst_shard"
+			id: "40821F5D5909D20F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0C008FF9BAA8BA98"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_spell_blood_magic.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_spell_botanical_machinery.text0}"
+				"{everlit.quest.start_spell_botanical_machinery.text1}"
+				"{everlit.quest.start_spell_botanical_machinery.text2}"
+			]
+			icon: "minecraft:amethyst_shard"
+			id: "380D7B3F9E17DF8D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0CC29804AB6CF65D"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_spell_botanical_machinery.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_spell_artifacts.text0}"
+				"{everlit.quest.start_spell_artifacts.text1}"
+				"{everlit.quest.start_spell_artifacts.text2}"
+			]
+			icon: "minecraft:amethyst_shard"
+			id: "2B7B5B8DEBC37225"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6E1C85C5E08325A9"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_spell_artifacts.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_spell_l2_complements.text0}"
+				"{everlit.quest.start_spell_l2_complements.text1}"
+				"{everlit.quest.start_spell_l2_complements.text2}"
+			]
+			icon: "minecraft:amethyst_shard"
+			id: "2D8FC45C3529095B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "482A2B5E9E87A12A"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_spell_l2_complements.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_spell_simply_swords.text0}"
+				"{everlit.quest.start_spell_simply_swords.text1}"
+				"{everlit.quest.start_spell_simply_swords.text2}"
+			]
+			icon: "minecraft:amethyst_shard"
+			id: "66BDC0504BB96A8C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7455E8FFE7B73076"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_spell_simply_swords.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.start_spell.sub0}"]
+	title: "{everlit.chapter.start_spell.title}"
+}

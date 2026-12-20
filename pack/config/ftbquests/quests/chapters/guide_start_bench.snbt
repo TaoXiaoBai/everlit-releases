@@ -1,0 +1,164 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guide_start_bench"
+	group: "077C3C352C5F6793"
+	icon: "minecraft:anvil"
+	id: "7CDC1F61157FA62D"
+	order_index: 58
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_bench_tinkers_construct.text0}"
+				"{everlit.quest.start_bench_tinkers_construct.text1}"
+				"{everlit.quest.start_bench_tinkers_construct.text2}"
+				"{everlit.quest.start_bench_tinkers_construct.text3}"
+			]
+			icon: "minecraft:anvil"
+			id: "4665CD215014C32D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "16C852FA062CE6F0"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_bench_tinkers_construct.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_bench_create.text0}"
+				"{everlit.quest.start_bench_create.text1}"
+				"{everlit.quest.start_bench_create.text2}"
+				"{everlit.quest.start_bench_create.text3}"
+			]
+			icon: "minecraft:anvil"
+			id: "1B67A75C82247EAF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0422B681B3347751"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_bench_create.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_bench_gregtechceu_modern.text0}"
+				"{everlit.quest.start_bench_gregtechceu_modern.text1}"
+				"{everlit.quest.start_bench_gregtechceu_modern.text2}"
+			]
+			icon: "minecraft:anvil"
+			id: "44688096E74055E2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4B88EC7C75EAA02F"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_bench_gregtechceu_modern.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_bench_immersiveengineering.text0}"
+				"{everlit.quest.start_bench_immersiveengineering.text1}"
+				"{everlit.quest.start_bench_immersiveengineering.text2}"
+			]
+			icon: "minecraft:anvil"
+			id: "0E9E7218B7ADC7C6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "48A08C9073A5A1E9"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_bench_immersiveengineering.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_bench_pneumaticcraft_repressurized.text0}"
+				"{everlit.quest.start_bench_pneumaticcraft_repressurized.text1}"
+				"{everlit.quest.start_bench_pneumaticcraft_repressurized.text2}"
+				"{everlit.quest.start_bench_pneumaticcraft_repressurized.text3}"
+			]
+			icon: "minecraft:anvil"
+			id: "5D1FA1ECFAD84F57"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "647AD04EDE1947D5"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_bench_pneumaticcraft_repressurized.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_bench_thermal_expansion.text0}"
+				"{everlit.quest.start_bench_thermal_expansion.text1}"
+				"{everlit.quest.start_bench_thermal_expansion.text2}"
+			]
+			icon: "minecraft:anvil"
+			id: "7E330A65F109B37B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "401B2E5E6C3AA95B"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_bench_thermal_expansion.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_bench_mekanism.text0}"
+				"{everlit.quest.start_bench_mekanism.text1}"
+				"{everlit.quest.start_bench_mekanism.text2}"
+			]
+			icon: "minecraft:anvil"
+			id: "66F52DC814FCBBA1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "39F1072303B6D20E"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_bench_mekanism.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.start_bench.sub0}"]
+	title: "{everlit.chapter.start_bench.title}"
+}
