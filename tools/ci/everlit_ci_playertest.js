@@ -859,6 +859,23 @@ function everlitPlayertestQuestbook(server, player) {
     server.runCommandSilent('clear ' + everlitPlayertestTarget(player) + ' ' + shard)
     note(label + '重置后“点灯”回到未完成', !data.isCompleted(quest), '')
   }
+  // 收支表把七张固定单记为团队每轮 56 枚。逐张读取 FTB 载入的奖品与冷却，不领取。
+  var guilds = ['artisan', 'nexus', 'arcane', 'expedition', 'harvest', 'builder']
+  for (var gi = 0; gi < guilds.length; gi++) {
+    var totalCoins = 0
+    for (var tier = 1; tier <= 7; tier++) {
+      var orderKey = 'board_' + guilds[gi] + '_t' + tier
+      var orderQuest = byCode[everlitPlayertestStr(expected.get('ids').get(orderKey))]
+      var payments = orderQuest && orderQuest.getRewards()
+      var payment = payments && payments.size() == 1 && payments.get(0)
+      var coins = payment ? payment.getCount() : 0
+      note(orderKey + ' 团队单金额和冷却', !!payment && payment.isTeamReward() &&
+        String(payment.getItem().id) == 'everlit:guild_coin_' + guilds[gi] && coins == 2 * tier &&
+        orderQuest.canBeRepeated() && orderQuest.getRepeatCooldown() == 72000, coins)
+      totalCoins += coins
+    }
+    note(guilds[gi] + ' 固定单一轮金额', totalCoins == 56, totalCoins)
+  }
   // 抽查委托板、两个换过货的商店栏位（保留旧编号）：用指令标成完成，领奖，看背包里是不是多了该给的东西。
   // 这样测的是“奖励接对了”；“交上去的东西被收走”这一步指令会跳过，没有测到。
   var trades = [
@@ -958,7 +975,6 @@ function everlitPlayertestQuestbook(server, player) {
   function available(key) {
     return data.canStartTasks(byCode[projectId(key)])
   }
-  var guilds = ['artisan', 'nexus', 'arcane', 'expedition', 'harvest', 'builder']
   // 同时查可见性和能否勾选。第四章未选某一家，也要能在第五章转行。
   function checkFifthEntry(key, open) {
     var quest = byCode[projectId(key)]
