@@ -10,7 +10,10 @@
 	quests: [
 		{
 			dependencies: ["2EFA670F09BB8F1D"]
-			description: ["{everlit.quest.master_expedition_torch_open.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_torch_open.text0}"
+				"{everlit.quest.master_expedition_torch_open.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:torch"
 			id: "7683197A2B321C20"
@@ -41,7 +44,10 @@
 		}
 		{
 			dependencies: ["7683197A2B321C20"]
-			description: ["{everlit.quest.master_expedition_torch_trim.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_torch_trim.text0}"
+				"{everlit.quest.master_expedition_torch_trim.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:torch"
 			id: "2240F2F924B04B4D"
@@ -72,7 +78,10 @@
 		}
 		{
 			dependencies: ["2240F2F924B04B4D"]
-			description: ["{everlit.quest.master_expedition_torch_batch.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_torch_batch.text0}"
+				"{everlit.quest.master_expedition_torch_batch.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:torch"
 			id: "275FEB5C2EB2A33E"
@@ -103,7 +112,10 @@
 		}
 		{
 			dependencies: ["275FEB5C2EB2A33E"]
-			description: ["{everlit.quest.master_expedition_torch_save.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_torch_save.text0}"
+				"{everlit.quest.master_expedition_torch_save.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:torch"
 			id: "77064304752CBF61"
@@ -134,7 +146,10 @@
 		}
 		{
 			dependencies: ["2EFA670F09BB8F1D"]
-			description: ["{everlit.quest.master_expedition_arrow_open.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_arrow_open.text0}"
+				"{everlit.quest.master_expedition_arrow_open.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:arrow"
 			id: "7E65330051B368F2"
@@ -165,7 +180,10 @@
 		}
 		{
 			dependencies: ["7E65330051B368F2"]
-			description: ["{everlit.quest.master_expedition_arrow_trim.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_arrow_trim.text0}"
+				"{everlit.quest.master_expedition_arrow_trim.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:arrow"
 			id: "56092B81B03E14B5"
@@ -196,7 +214,10 @@
 		}
 		{
 			dependencies: ["56092B81B03E14B5"]
-			description: ["{everlit.quest.master_expedition_arrow_batch.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_arrow_batch.text0}"
+				"{everlit.quest.master_expedition_arrow_batch.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:arrow"
 			id: "1AD15DE107059DD1"
@@ -227,7 +248,10 @@
 		}
 		{
 			dependencies: ["1AD15DE107059DD1"]
-			description: ["{everlit.quest.master_expedition_arrow_save.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_arrow_save.text0}"
+				"{everlit.quest.master_expedition_arrow_save.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:arrow"
 			id: "173EB4E2A058EE69"
@@ -258,7 +282,10 @@
 		}
 		{
 			dependencies: ["2EFA670F09BB8F1D"]
-			description: ["{everlit.quest.master_expedition_oak_boat_open.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_oak_boat_open.text0}"
+				"{everlit.quest.master_expedition_oak_boat_open.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:oak_boat"
 			id: "3C2B0BF72342F3B1"
@@ -289,7 +316,10 @@
 		}
 		{
 			dependencies: ["3C2B0BF72342F3B1"]
-			description: ["{everlit.quest.master_expedition_oak_boat_trim.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_oak_boat_trim.text0}"
+				"{everlit.quest.master_expedition_oak_boat_trim.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:oak_boat"
 			id: "79A4664178DD311D"
@@ -320,7 +350,10 @@
 		}
 		{
 			dependencies: ["79A4664178DD311D"]
-			description: ["{everlit.quest.master_expedition_oak_boat_batch.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_oak_boat_batch.text0}"
+				"{everlit.quest.master_expedition_oak_boat_batch.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:oak_boat"
 			id: "64B7FC0F9A7FF505"
@@ -351,7 +384,10 @@
 		}
 		{
 			dependencies: ["64B7FC0F9A7FF505"]
-			description: ["{everlit.quest.master_expedition_oak_boat_save.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_oak_boat_save.text0}"
+				"{everlit.quest.master_expedition_oak_boat_save.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:oak_boat"
 			id: "7BCE714C74DAE6CA"
@@ -382,7 +418,10 @@
 		}
 		{
 			dependencies: ["2EFA670F09BB8F1D"]
-			description: ["{everlit.quest.master_expedition_white_bed_open.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_white_bed_open.text0}"
+				"{everlit.quest.master_expedition_white_bed_open.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:white_bed"
 			id: "13353997150507E1"
@@ -413,7 +452,10 @@
 		}
 		{
 			dependencies: ["13353997150507E1"]
-			description: ["{everlit.quest.master_expedition_white_bed_trim.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_white_bed_trim.text0}"
+				"{everlit.quest.master_expedition_white_bed_trim.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:white_bed"
 			id: "36D315BD4FB34ABD"
@@ -444,7 +486,10 @@
 		}
 		{
 			dependencies: ["36D315BD4FB34ABD"]
-			description: ["{everlit.quest.master_expedition_white_bed_batch.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_white_bed_batch.text0}"
+				"{everlit.quest.master_expedition_white_bed_batch.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:white_bed"
 			id: "466C729B6FEF3021"
@@ -475,7 +520,10 @@
 		}
 		{
 			dependencies: ["466C729B6FEF3021"]
-			description: ["{everlit.quest.master_expedition_white_bed_save.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_white_bed_save.text0}"
+				"{everlit.quest.master_expedition_white_bed_save.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:white_bed"
 			id: "6943D2E93F4AAAE6"
@@ -506,7 +554,10 @@
 		}
 		{
 			dependencies: ["2EFA670F09BB8F1D"]
-			description: ["{everlit.quest.master_expedition_leather_helmet_open.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_leather_helmet_open.text0}"
+				"{everlit.quest.master_expedition_leather_helmet_open.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:leather_helmet"
 			id: "26CAED127A255E04"
@@ -537,7 +588,10 @@
 		}
 		{
 			dependencies: ["26CAED127A255E04"]
-			description: ["{everlit.quest.master_expedition_leather_helmet_trim.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_leather_helmet_trim.text0}"
+				"{everlit.quest.master_expedition_leather_helmet_trim.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:leather_helmet"
 			id: "2AF2D78073570D04"
@@ -568,7 +622,10 @@
 		}
 		{
 			dependencies: ["2AF2D78073570D04"]
-			description: ["{everlit.quest.master_expedition_leather_helmet_batch.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_leather_helmet_batch.text0}"
+				"{everlit.quest.master_expedition_leather_helmet_batch.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:leather_helmet"
 			id: "308CA66422CA4C2B"
@@ -599,7 +656,10 @@
 		}
 		{
 			dependencies: ["308CA66422CA4C2B"]
-			description: ["{everlit.quest.master_expedition_leather_helmet_save.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_leather_helmet_save.text0}"
+				"{everlit.quest.master_expedition_leather_helmet_save.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:leather_helmet"
 			id: "464CE8917803D7AB"
@@ -630,7 +690,10 @@
 		}
 		{
 			dependencies: ["2EFA670F09BB8F1D"]
-			description: ["{everlit.quest.master_expedition_fishing_rod_open.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_fishing_rod_open.text0}"
+				"{everlit.quest.master_expedition_fishing_rod_open.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:fishing_rod"
 			id: "0D8954AABF724E1F"
@@ -661,7 +724,10 @@
 		}
 		{
 			dependencies: ["0D8954AABF724E1F"]
-			description: ["{everlit.quest.master_expedition_fishing_rod_trim.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_fishing_rod_trim.text0}"
+				"{everlit.quest.master_expedition_fishing_rod_trim.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:fishing_rod"
 			id: "68C54AC6840E8341"
@@ -692,7 +758,10 @@
 		}
 		{
 			dependencies: ["68C54AC6840E8341"]
-			description: ["{everlit.quest.master_expedition_fishing_rod_batch.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_fishing_rod_batch.text0}"
+				"{everlit.quest.master_expedition_fishing_rod_batch.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:fishing_rod"
 			id: "2A06A944C044F28B"
@@ -723,7 +792,10 @@
 		}
 		{
 			dependencies: ["2A06A944C044F28B"]
-			description: ["{everlit.quest.master_expedition_fishing_rod_save.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_fishing_rod_save.text0}"
+				"{everlit.quest.master_expedition_fishing_rod_save.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:fishing_rod"
 			id: "20A1C545ECB94104"
