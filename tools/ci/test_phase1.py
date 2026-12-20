@@ -270,6 +270,71 @@ class Expansion(unittest.TestCase):
         self.pages = {c["key"]: c for c in self.book["chapters"]}
         self.quests = {q["key"]: q for c in self.pages.values() for q in c["quests"]}
 
+    def test_photo_album_conditions(self):
+        root = ci_inputs.ROOT
+        pages = [p for p in self.pages.values() if p["group"] == "album"]
+        self.assertEqual(len(pages), 20)
+        ids = {t["key"] for p in pages for t in p["quests"]}
+        self.assertEqual({k for k, q in self.quests.items() if "album" in q}, ids)
+        self.assertIn("exposure:camera", self.book["trace_only"])
+        sites, subjects = set(), set()
+        records = root / "pack/kubejs/data/everlit/advancements/album"
+        self.assertEqual({p.stem for p in records.glob("*.json")}, {k[6:] for k in ids})
+        for k, q in self.quests.items():
+            if k not in ids:
+                self.assertFalse(ids.intersection(q.get("deps", [])), k)
+        for page in pages:
+            rows = page["quests"]
+            self.assertEqual(len(rows), 12)
+            self.assertEqual(len({q["icon"] for q in rows}), len(rows))
+            for i, q in enumerate(rows):
+                k = q["key"]
+                self.assertTrue(q["optional"])
+                self.assertFalse(q.get("rewards") or q.get("hide_until_deps_complete"))
+                self.assertEqual(len(q["deps"]), 1)
+                if q["pos"][0] == 0:
+                    self.assertRegex(q["deps"][0], r"^ch[1-6]_start$")
+                else:
+                    self.assertEqual(q["deps"], [rows[i-1]["key"]])
+                    self.assertEqual(q["pos"][1], rows[i-1]["pos"][1])
+                self.assertEqual(q["tasks"], [{"advancement": "everlit:album/" + k[6:], "name": q["title"]}])
+                data = json.loads((records / (k[6:] + ".json")).read_text())
+                spec = q["album"]
+                self.assertEqual(data, {"criteria": {"shot": {
+                    "trigger": "exposure:frame_exposed", "conditions": spec}}})
+                if "camera" in spec:
+                    site = spec["camera"]["location"]["structure"]
+                    self.assertEqual(spec, {"camera": {"location": {"structure": site}}})
+                    self.assertIn(site, q["text"][0])
+                    self.assertNotIn(site, sites)
+                    sites.add(site)
+                    continue
+                self.assertEqual(set(spec), {"frame"})
+                frame = spec["frame"]
+                self.assertLessEqual(set(frame), {"entities_in_frame", "day_time", "type"})
+                if "type" in frame:
+                    self.assertIn(frame["type"], ("color", "black_and_white"))
+                    self.assertIn("彩色" if frame["type"] == "color" else "黑白", q["text"][0])
+                if "day_time" in frame:
+                    bounds = frame["day_time"]
+                    self.assertIn(bounds, ({"min": 0, "max": 11999}, {"min": 13000, "max": 22999}))
+                    self.assertIn(f"{bounds['min']}–{bounds['max']}", q["text"][0])
+                self.assertIn(len(frame["entities_in_frame"]), (1, 2))
+                for target in frame["entities_in_frame"]:
+                    self.assertLessEqual(set(target), {"type", "distance"})
+                    species = target["type"]
+                    self.assertNotIn(species, subjects)
+                    subjects.add(species)
+                    if "distance" in target:
+                        [(op, d)] = target["distance"].items()
+                        self.assertIn(op, ("min", "max"))
+                        self.assertTrue(1 <= d <= 12)
+                        self.assertIn(("至少" if op == "min" else "不超过") + f" {d} 格", q["text"][0])
+        self.assertEqual((len(ids), len(subjects), len(sites)), (240, 196, 48))
+        for kind, wanted in (("structures", sites), ("entity_types", subjects)):
+            registry = json.loads((root / "registry-snapshot" / (kind + ".json")).read_text())
+            self.assertFalse(wanted.difference(registry["ids"]), kind)
+
     def test_practice_tracks_distinct_optional_advancements(self):
         pages = [c for c in self.pages.values() if c["group"] == "practice"]
         self.assertEqual(38, len(pages))

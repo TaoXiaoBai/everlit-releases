@@ -384,6 +384,7 @@ def main(out_dir: Path) -> int:
     items = everlit_gen.read_csv(sheets / "items.csv")
     dumped_items = load(reg / "items.json")
     dumped_blocks = load(reg / "blocks.json")
+    sheet = everlit_quests.load(ROOT)
     if dumped_items is None:
         report("注册表导出", False, "没有 items.json")
     else:
@@ -393,7 +394,6 @@ def main(out_dir: Path) -> int:
         override = ROOT / "pack/kubejs/data/megacells/loot_tables/blocks/mega_emc_interface.json"
         report("MEGA Cells 可选接口", not override.exists() or emc not in have,
                "没有注册 EMC 接口" if emc not in have else "已注册接口，禁止覆盖其掉落表")
-        sheet = everlit_quests.load(ROOT)
         expansion = {t[field] for _, q in everlit_quests.all_quests(sheet) for t in q["tasks"]
                      for field in ("have", "submit") if field in t and not t[field].startswith("#")}
         expansion.update(value for _, value in everlit_quests.item_refs(sheet) if not value.startswith("#"))
@@ -428,11 +428,22 @@ def main(out_dir: Path) -> int:
     unlock = "industrialforegoing:recipes/misc/simulated_hydroponic_bed"
     registered = (load(reg / "advancements.json") or {}).get("ids", [])
     report("模拟水培床配方解锁进度", unlock in registered, unlock)
-    practice = {task["advancement"] for page, q in everlit_quests.all_quests(everlit_quests.load(ROOT))
+    practice = {task["advancement"] for page, q in everlit_quests.all_quests(sheet)
                 if page["group"] == "practice" for task in q["tasks"]}
     missing = sorted(practice.difference(registered))
     report("实习手册进度已加载", bool(practice) and not missing,
            f"{len(practice) - len(missing)}/{len(practice)}，缺 {missing[:10]}")
+    album = [q for page, q in everlit_quests.all_quests(sheet) if page["group"] == "album"]
+    subjects = {t["type"] for q in album for t in q["album"].get("frame", {}).get("entities_in_frame", [])}
+    sites = {q["album"]["camera"]["location"]["structure"] for q in album if "camera" in q["album"]}
+    for label, wanted, actual in (
+        ("摄影进度", {q["tasks"][0]["advancement"] for q in album}, registered),
+        ("生物", subjects, (load(reg / "entity_types.json") or {}).get("ids", [])),
+        ("结构", sites, (load(reg / "structures.json") or {}).get("ids", [])),
+    ):
+        missing = sorted(wanted.difference(actual))
+        report("远征影集 · " + label, bool(wanted) and not missing,
+               f"{len(wanted) - len(missing)}/{len(wanted)}，缺 {missing[:10]}")
     dimensions = (load(reg / "dimensions.json") or {}).get("ids", [])
     for name in ("minecraft:the_nether", "minecraft:the_end", "the_bumblezone:the_bumblezone"):
         report("地形与维度注册 " + name, name in dimensions, name)
@@ -500,7 +511,6 @@ def main(out_dir: Path) -> int:
             bad.append("没有跑到最后一步")
         report("重启后自测", bool(results) and not bad, f"{len(results) - len([r for r in results if not r.get('ok')])}/{len(results)}" + (f"；未通过：{'；'.join(bad)}" if bad else ""))
 
-    sheet = everlit_quests.load(ROOT)
     extra_sections = list(selftest_notes)
     if sheet:
         tag_dump = load(reg / "item_tags_everlit.json") or {}

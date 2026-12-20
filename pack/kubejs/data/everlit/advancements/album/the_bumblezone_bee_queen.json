@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "shot": {
+      "trigger": "exposure:frame_exposed",
+      "conditions": {
+        "frame": {
+          "entities_in_frame": [
+            {
+              "type": "the_bumblezone:bee_queen",
+              "distance": {
+                "min": 7
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

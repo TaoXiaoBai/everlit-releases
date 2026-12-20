@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "shot": {
+      "trigger": "exposure:frame_exposed",
+      "conditions": {
+        "frame": {
+          "entities_in_frame": [
+            {
+              "type": "alexscaves:gossamer_worm"
+            }
+          ],
+          "type": "black_and_white"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "album_rainwood"
+	group: "30FF1C4D65DD4870"
+	icon: "minecraft:jungle_sapling"
+	id: "71B19823988E19FE"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.album_minecraft_panda.text0}"
+				"{everlit.quest.album_minecraft_panda.text1}"
+			]
+			icon: "minecraft:bamboo"
+			id: "179F0C70EF30D601"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_panda"
+					criterion: ""
+					id: "7E4F58AA08B73268"
+					title: "{everlit.quest.album_minecraft_panda.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_panda.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["179F0C70EF30D601"]
+			description: [
+				"{everlit.quest.album_minecraft_ocelot.text0}"
+				"{everlit.quest.album_minecraft_ocelot.text1}"
+			]
+			icon: "minecraft:salmon"
+			id: "28A8032A5FB8540C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_ocelot"
+					criterion: ""
+					id: "662F7873B56FADD3"
+					title: "{everlit.quest.album_minecraft_ocelot.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_ocelot.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["28A8032A5FB8540C"]
+			description: [
+				"{everlit.quest.album_minecraft_parrot.text0}"
+				"{everlit.quest.album_minecraft_parrot.text1}"
+			]
+			icon: "minecraft:melon_slice"
+			id: "3F24FF2DD20E321C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_parrot"
+					criterion: ""
+					id: "3A0722208A503FCE"
+					title: "{everlit.quest.album_minecraft_parrot.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_parrot.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3F24FF2DD20E321C"]
+			description: [
+				"{everlit.quest.album_alexsmobs_toucan.text0}"
+				"{everlit.quest.album_alexsmobs_toucan.text1}"
+			]
+			icon: "minecraft:cocoa_beans"
+			id: "0B539BAF73420D82"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_toucan"
+					criterion: ""
+					id: "4A50AFA34EB0BFFC"
+					title: "{everlit.quest.album_alexsmobs_toucan.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_toucan.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.album_alexsmobs_capuchin_monkey.text0}"
+				"{everlit.quest.album_alexsmobs_capuchin_monkey.text1}"
+			]
+			icon: "minecraft:melon_seeds"
+			id: "01E5F582EEF9EB64"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_capuchin_monkey"
+					criterion: ""
+					id: "583544B0218AA28C"
+					title: "{everlit.quest.album_alexsmobs_capuchin_monkey.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_capuchin_monkey.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["01E5F582EEF9EB64"]
+			description: [
+				"{everlit.quest.album_alexsmobs_gorilla.text0}"
+				"{everlit.quest.album_alexsmobs_gorilla.text1}"
+			]
+			icon: "minecraft:jungle_log"
+			id: "56FED85397051989"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_gorilla"
+					criterion: ""
+					id: "6CF38B7459131D6D"
+					title: "{everlit.quest.album_alexsmobs_gorilla.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_gorilla.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["56FED85397051989"]
+			description: [
+				"{everlit.quest.album_alexsmobs_tiger.text0}"
+				"{everlit.quest.album_alexsmobs_tiger.text1}"
+			]
+			icon: "minecraft:orange_dye"
+			id: "4B4961DBD288090F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_tiger"
+					criterion: ""
+					id: "1ECB65E6E669952F"
+					title: "{everlit.quest.album_alexsmobs_tiger.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_tiger.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4B4961DBD288090F"]
+			description: [
+				"{everlit.quest.album_alexsmobs_potoo.text0}"
+				"{everlit.quest.album_alexsmobs_potoo.text1}"
+			]
+			icon: "minecraft:black_dye"
+			id: "2FC7B4B86F6BE0F4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_potoo"
+					criterion: ""
+					id: "0EEA59C30188B6F2"
+					title: "{everlit.quest.album_alexsmobs_potoo.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_potoo.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.album_naturalist_coral_snake.text0}"
+				"{everlit.quest.album_naturalist_coral_snake.text1}"
+			]
+			icon: "minecraft:redstone"
+			id: "00A259E7B49205F6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/naturalist_coral_snake"
+					criterion: ""
+					id: "3DE70F110BD2F737"
+					title: "{everlit.quest.album_naturalist_coral_snake.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_naturalist_coral_snake.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["00A259E7B49205F6"]
+			description: [
+				"{everlit.quest.album_alexsmobs_flutter.text0}"
+				"{everlit.quest.album_alexsmobs_flutter.text1}"
+			]
+			icon: "minecraft:spore_blossom"
+			id: "720565590D8F7A94"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_flutter"
+					criterion: ""
+					id: "02BCA0D18293AE7A"
+					title: "{everlit.quest.album_alexsmobs_flutter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_flutter.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["720565590D8F7A94"]
+			description: [
+				"{everlit.quest.album_alexsmobs_sugar_glider.text0}"
+				"{everlit.quest.album_alexsmobs_sugar_glider.text1}"
+			]
+			icon: "minecraft:jungle_leaves"
+			id: "28E9173D80CD0880"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_sugar_glider"
+					criterion: ""
+					id: "39D90CCC12F8344C"
+					title: "{everlit.quest.album_alexsmobs_sugar_glider.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_sugar_glider.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["28E9173D80CD0880"]
+			description: [
+				"{everlit.quest.album_alexsmobs_komodo_dragon.text0}"
+				"{everlit.quest.album_alexsmobs_komodo_dragon.text1}"
+			]
+			icon: "minecraft:fermented_spider_eye"
+			id: "6B97151409D6E552"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_komodo_dragon"
+					criterion: ""
+					id: "699F19BE5E0C5AD3"
+					title: "{everlit.quest.album_alexsmobs_komodo_dragon.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_komodo_dragon.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.album_rainwood.sub0}"]
+	title: "{everlit.chapter.album_rainwood.title}"
+}

@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "album_deepsea"
+	group: "30FF1C4D65DD4870"
+	icon: "minecraft:conduit"
+	id: "4F17261AFD0FFCF9"
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.album_minecraft_cod_minecraft_salmon.text0}"
+				"{everlit.quest.album_minecraft_cod_minecraft_salmon.text1}"
+			]
+			icon: "minecraft:fishing_rod"
+			id: "7DDF5893DFFD5AC5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_cod_minecraft_salmon"
+					criterion: ""
+					id: "51E174AC67C08770"
+					title: "{everlit.quest.album_minecraft_cod_minecraft_salmon.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_cod_minecraft_salmon.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7DDF5893DFFD5AC5"]
+			description: [
+				"{everlit.quest.album_minecraft_squid.text0}"
+				"{everlit.quest.album_minecraft_squid.text1}"
+			]
+			icon: "minecraft:ink_sac"
+			id: "6FB56FEBA70A6502"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_squid"
+					criterion: ""
+					id: "423E4F549D7B3CEF"
+					title: "{everlit.quest.album_minecraft_squid.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_squid.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6FB56FEBA70A6502"]
+			description: [
+				"{everlit.quest.album_minecraft_glow_squid.text0}"
+				"{everlit.quest.album_minecraft_glow_squid.text1}"
+			]
+			icon: "minecraft:glow_ink_sac"
+			id: "6DD383D41C200A45"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_glow_squid"
+					criterion: ""
+					id: "33082AFEBA1E652E"
+					title: "{everlit.quest.album_minecraft_glow_squid.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_glow_squid.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6DD383D41C200A45"]
+			description: [
+				"{everlit.quest.album_minecraft_drowned.text0}"
+				"{everlit.quest.album_minecraft_drowned.text1}"
+			]
+			icon: "minecraft:rotten_flesh"
+			id: "3FDC9A4D034194A2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_drowned"
+					criterion: ""
+					id: "5B77F72A3DA681ED"
+					title: "{everlit.quest.album_minecraft_drowned.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_drowned.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.album_minecraft_guardian.text0}"
+				"{everlit.quest.album_minecraft_guardian.text1}"
+			]
+			icon: "minecraft:prismarine"
+			id: "4D2A653956FB1F05"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_guardian"
+					criterion: ""
+					id: "4A990B54AF48A8D2"
+					title: "{everlit.quest.album_minecraft_guardian.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_guardian.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4D2A653956FB1F05"]
+			description: [
+				"{everlit.quest.album_alexsmobs_comb_jelly.text0}"
+				"{everlit.quest.album_alexsmobs_comb_jelly.text1}"
+			]
+			icon: "minecraft:sea_lantern"
+			id: "3F5CD0C482C5B81D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_comb_jelly"
+					criterion: ""
+					id: "221987062826FA15"
+					title: "{everlit.quest.album_alexsmobs_comb_jelly.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_comb_jelly.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3F5CD0C482C5B81D"]
+			description: [
+				"{everlit.quest.album_alexsmobs_cachalot_whale.text0}"
+				"{everlit.quest.album_alexsmobs_cachalot_whale.text1}"
+			]
+			icon: "minecraft:spyglass"
+			id: "2FFDEC881AF54268"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_cachalot_whale"
+					criterion: ""
+					id: "405C9CCB56316945"
+					title: "{everlit.quest.album_alexsmobs_cachalot_whale.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_cachalot_whale.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2FFDEC881AF54268"]
+			description: [
+				"{everlit.quest.album_alexsmobs_giant_squid.text0}"
+				"{everlit.quest.album_alexsmobs_giant_squid.text1}"
+			]
+			icon: "minecraft:black_dye"
+			id: "05479AA33308FFB3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_giant_squid"
+					criterion: ""
+					id: "0B934ECB30A6E102"
+					title: "{everlit.quest.album_alexsmobs_giant_squid.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_giant_squid.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.album_alexsmobs_frilled_shark.text0}"
+				"{everlit.quest.album_alexsmobs_frilled_shark.text1}"
+			]
+			icon: "minecraft:prismarine_bricks"
+			id: "7A560EC885B0AEE0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_frilled_shark"
+					criterion: ""
+					id: "22FB3B50FB43A5AE"
+					title: "{everlit.quest.album_alexsmobs_frilled_shark.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_frilled_shark.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7A560EC885B0AEE0"]
+			description: [
+				"{everlit.quest.album_alexsmobs_blobfish.text0}"
+				"{everlit.quest.album_alexsmobs_blobfish.text1}"
+			]
+			icon: "minecraft:water_bucket"
+			id: "37A51A2AF919E4CF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_blobfish"
+					criterion: ""
+					id: "7A226E71435A7268"
+					title: "{everlit.quest.album_alexsmobs_blobfish.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_blobfish.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["37A51A2AF919E4CF"]
+			description: [
+				"{everlit.quest.album_aquamirae_anglerfish.text0}"
+				"{everlit.quest.album_aquamirae_anglerfish.text1}"
+			]
+			icon: "minecraft:soul_lantern"
+			id: "5C8517016780C5DB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/aquamirae_anglerfish"
+					criterion: ""
+					id: "1C569D8015516521"
+					title: "{everlit.quest.album_aquamirae_anglerfish.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_aquamirae_anglerfish.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5C8517016780C5DB"]
+			description: [
+				"{everlit.quest.album_aquamirae_spinefish.text0}"
+				"{everlit.quest.album_aquamirae_spinefish.text1}"
+			]
+			icon: "minecraft:bone"
+			id: "286F2F25E5059D4B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/aquamirae_spinefish"
+					criterion: ""
+					id: "12E40EA396F82B83"
+					title: "{everlit.quest.album_aquamirae_spinefish.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_aquamirae_spinefish.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.album_deepsea.sub0}"]
+	title: "{everlit.chapter.album_deepsea.title}"
+}

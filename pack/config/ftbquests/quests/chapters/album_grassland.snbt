@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "album_grassland"
+	group: "30FF1C4D65DD4870"
+	icon: "minecraft:acacia_sapling"
+	id: "520DA2EBC57C7170"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.album_alexsmobs_gazelle.text0}"
+				"{everlit.quest.album_alexsmobs_gazelle.text1}"
+			]
+			icon: "minecraft:grass"
+			id: "1F8FCD8AA5F80D60"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_gazelle"
+					criterion: ""
+					id: "0016B0491D9E01B6"
+					title: "{everlit.quest.album_alexsmobs_gazelle.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_gazelle.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1F8FCD8AA5F80D60"]
+			description: [
+				"{everlit.quest.album_naturalist_giraffe.text0}"
+				"{everlit.quest.album_naturalist_giraffe.text1}"
+			]
+			icon: "minecraft:acacia_leaves"
+			id: "44DA88B86692A67B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/naturalist_giraffe"
+					criterion: ""
+					id: "082D9D42485ED2CC"
+					title: "{everlit.quest.album_naturalist_giraffe.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_naturalist_giraffe.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["44DA88B86692A67B"]
+			description: [
+				"{everlit.quest.album_naturalist_zebra.text0}"
+				"{everlit.quest.album_naturalist_zebra.text1}"
+			]
+			icon: "minecraft:white_carpet"
+			id: "0A38CB14394F84CD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/naturalist_zebra"
+					criterion: ""
+					id: "416E64A4FC045269"
+					title: "{everlit.quest.album_naturalist_zebra.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_naturalist_zebra.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0A38CB14394F84CD"]
+			description: [
+				"{everlit.quest.album_alexsmobs_elephant.text0}"
+				"{everlit.quest.album_alexsmobs_elephant.text1}"
+			]
+			icon: "minecraft:acacia_log"
+			id: "6B653ED3585F0C3D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_elephant"
+					criterion: ""
+					id: "08FD0CB9FEF6FE4D"
+					title: "{everlit.quest.album_alexsmobs_elephant.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_elephant.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.album_alexsmobs_rhinoceros.text0}"
+				"{everlit.quest.album_alexsmobs_rhinoceros.text1}"
+			]
+			icon: "minecraft:anvil"
+			id: "6DF854026DCDB777"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_rhinoceros"
+					criterion: ""
+					id: "1C36C540139ACE0B"
+					title: "{everlit.quest.album_alexsmobs_rhinoceros.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_rhinoceros.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6DF854026DCDB777"]
+			description: [
+				"{everlit.quest.album_naturalist_lion.text0}"
+				"{everlit.quest.album_naturalist_lion.text1}"
+			]
+			icon: "minecraft:yellow_wool"
+			id: "702C561A2F1395BC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/naturalist_lion"
+					criterion: ""
+					id: "36F6287E975BDFA3"
+					title: "{everlit.quest.album_naturalist_lion.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_naturalist_lion.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["702C561A2F1395BC"]
+			description: [
+				"{everlit.quest.album_alexsmobs_emu.text0}"
+				"{everlit.quest.album_alexsmobs_emu.text1}"
+			]
+			icon: "minecraft:egg"
+			id: "3470A3BDC3C1B4EB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_emu"
+					criterion: ""
+					id: "7E3AD964B553FDF7"
+					title: "{everlit.quest.album_alexsmobs_emu.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_emu.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3470A3BDC3C1B4EB"]
+			description: [
+				"{everlit.quest.album_alexsmobs_kangaroo.text0}"
+				"{everlit.quest.album_alexsmobs_kangaroo.text1}"
+			]
+			icon: "minecraft:rabbit_hide"
+			id: "2A19AB5E982F7A02"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_kangaroo"
+					criterion: ""
+					id: "6CE9097323F09E25"
+					title: "{everlit.quest.album_alexsmobs_kangaroo.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_kangaroo.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.album_minecraft_camel.text0}"
+				"{everlit.quest.album_minecraft_camel.text1}"
+			]
+			icon: "minecraft:cactus"
+			id: "5147E2E8DCBD6CC8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_camel"
+					criterion: ""
+					id: "563D661947B76D59"
+					title: "{everlit.quest.album_minecraft_camel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_camel.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5147E2E8DCBD6CC8"]
+			description: [
+				"{everlit.quest.album_alexsmobs_roadrunner.text0}"
+				"{everlit.quest.album_alexsmobs_roadrunner.text1}"
+			]
+			icon: "minecraft:sand"
+			id: "10995679CBB014B4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_roadrunner"
+					criterion: ""
+					id: "1E1DCD09F15A3839"
+					title: "{everlit.quest.album_alexsmobs_roadrunner.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_roadrunner.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["10995679CBB014B4"]
+			description: [
+				"{everlit.quest.album_alexsmobs_jerboa.text0}"
+				"{everlit.quest.album_alexsmobs_jerboa.text1}"
+			]
+			icon: "minecraft:dead_bush"
+			id: "4B8B2DD912A91703"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_jerboa"
+					criterion: ""
+					id: "5263501A7BCD0CC5"
+					title: "{everlit.quest.album_alexsmobs_jerboa.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_jerboa.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4B8B2DD912A91703"]
+			description: [
+				"{everlit.quest.album_alexsmobs_rattlesnake.text0}"
+				"{everlit.quest.album_alexsmobs_rattlesnake.text1}"
+			]
+			icon: "minecraft:terracotta"
+			id: "6EA140CA7034EBD9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_rattlesnake"
+					criterion: ""
+					id: "0032E93488FB18E8"
+					title: "{everlit.quest.album_alexsmobs_rattlesnake.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_rattlesnake.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.album_grassland.sub0}"]
+	title: "{everlit.chapter.album_grassland.title}"
+}

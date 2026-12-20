@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "shot": {
+      "trigger": "exposure:frame_exposed",
+      "conditions": {
+        "frame": {
+          "entities_in_frame": [
+            {
+              "type": "naturalist:lion",
+              "distance": {
+                "min": 10
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

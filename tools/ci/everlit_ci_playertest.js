@@ -126,6 +126,43 @@ function everlitPlayertestRun(server, player) {
 
   everlitPlayertestRecord('记录：登录的是真玩家', true, String(player.username) + '；类 ' + String(player.getClass().getName()))
 
+  // 只把构造的取景数据交给运行中的 Exposure 条件，不调用拍摄事件、不发放进度。
+  everlitPlayertestGroup('远征影集取景判定', function () {
+    var Frame = Java.loadClass('io.github.mortuusars.exposure.world.camera.frame.Frame')
+    var Subject = Java.loadClass('io.github.mortuusars.exposure.world.camera.frame.EntityInFrame')
+    var Photographer = Java.loadClass('io.github.mortuusars.exposure.world.camera.frame.Photographer')
+    var Film = Java.loadClass('io.github.mortuusars.exposure.world.camera.ExposureType')
+    var Identifier = Java.loadClass('io.github.mortuusars.exposure.world.level.storage.ExposureIdentifier')
+    var Extra = Java.loadClass('io.github.mortuusars.exposure.util.ExtraData')
+    var List = Java.loadClass('java.util.ArrayList')
+    var Tag = Java.loadClass('net.minecraft.nbt.CompoundTag')
+    function check(name, key, entities, distance, film, time, expected) {
+      var subjects = new List()
+      entities.forEach(function (id) {
+        subjects.add(new Subject(new ResourceLocation(id), id, player.blockPosition(), distance, Extra.EMPTY))
+      })
+      var tag = new Tag()
+      tag.putInt('focal_length', 35)
+      tag.putInt('light_level', 12)
+      tag.putInt('day_time', time)
+      var sample = new Frame(Identifier.id('everlit_test'), film, Photographer.EMPTY, subjects, tag)
+      var entry = server.getAdvancements().getAdvancement(new ResourceLocation('everlit', 'album/' + key))
+      var trigger = entry.getCriteria().get('shot').getTrigger()
+      var ok = trigger.matches(player, player, Item.of('exposure:camera'), sample, new List(), new List())
+      var progress = player.getAdvancements().getOrStartProgress(entry)
+      everlitPlayertestRecord('远征影集 · ' + name, !!ok === expected && !progress.isDone(), key)
+    }
+    check('近景边界', 'minecraft_sheep', ['minecraft:sheep'], 5, Film.COLOR, 6000, true)
+    check('超出近景', 'minecraft_sheep', ['minecraft:sheep'], 6, Film.COLOR, 6000, false)
+    check('鸡牛同框', 'minecraft_chicken_minecraft_cow', ['minecraft:cow', 'minecraft:chicken'], 4, Film.COLOR, 6000, true)
+    check('单只不计同框', 'minecraft_chicken_minecraft_cow', ['minecraft:cow'], 4, Film.COLOR, 6000, false)
+    check('彩色底片', 'minecraft_pig', ['minecraft:pig'], 3, Film.COLOR, 6000, true)
+    check('黑白不能代彩色', 'minecraft_pig', ['minecraft:pig'], 3, Film.BLACK_AND_WHITE, 6000, false)
+    check('夜间取景', 'alexsmobs_raccoon', ['alexsmobs:raccoon'], 6, Film.COLOR, 13000, true)
+    check('日间不能代夜间', 'alexsmobs_raccoon', ['alexsmobs:raccoon'], 6, Film.COLOR, 6000, false)
+    check('主世界不计下界机位', 'site_incendium_quartz_kitchen', [], 0, Film.COLOR, 6000, false)
+  })
+
   everlitPlayertestGroup('单人世界近战条件', function () {
     var Predicate = Java.loadClass('net.minecraft.advancements.critereon.EntityPredicate')
     var previous = player.getItemInHand(InteractionHand.MAIN_HAND).copy()

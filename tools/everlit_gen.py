@@ -404,6 +404,14 @@ def outputs(root: Path):
     if quests:
         for rel, text in everlit_quests.build(quests).items():
             files[rel] = text.encode("utf-8")
+        # 拍摄条件用 Exposure 的取景记录。机位和画面内实体是两种不同的判定。
+        for page, quest in everlit_quests.all_quests(quests):
+            if page["group"] != "album":
+                continue
+            key = quest["key"].removeprefix("album_")
+            frame = {"trigger": "exposure:frame_exposed", "conditions": quest["album"]}
+            path = f"{kjs}/data/everlit/advancements/album/{key}.json"
+            files[path] = (json.dumps({"criteria": {"shot": frame}}, indent=2) + "\n").encode()
         for page in quests.get("dimension_atlas", []):
             dimension = page["dimension"]
             folder = f"{kjs}/data/everlit/advancements/atlas/{page['key']}"
