@@ -270,6 +270,34 @@ class Expansion(unittest.TestCase):
         self.pages = {c["key"]: c for c in self.book["chapters"]}
         self.quests = {q["key"]: q for c in self.pages.values() for q in c["quests"]}
 
+    def test_practice_tracks_distinct_optional_advancements(self):
+        pages = [c for c in self.pages.values() if c["group"] == "practice"]
+        self.assertEqual(38, len(pages))
+        for c in pages:
+            icons = [q["icon"] for q in c["quests"]]
+            self.assertEqual(len(set(icons)), len(icons), c["key"])
+        practice = {q["key"] for c in pages for q in c["quests"]}
+        self.assertEqual(615, len(practice))
+        seen = {t["advancement"] for k, q in self.quests.items() if k not in practice
+                for t in q["tasks"] if "advancement" in t}
+        for k, q in self.quests.items():
+            if k not in practice:
+                self.assertFalse(practice.intersection(q.get("deps", [])), k)
+                continue
+            self.assertTrue(q.get("optional"), k)
+            self.assertFalse(q.get("rewards") or q.get("hide_until_deps_complete"), k)
+            self.assertEqual(1, len(q["deps"]), k)
+            self.assertEqual(1, len(q["tasks"]), k)
+            task = q["tasks"][0]
+            self.assertEqual({"advancement", "name"}, set(task), k)
+            goal = task["advancement"]
+            self.assertNotIn(goal, seen, k)
+            self.assertFalse(goal.partition(":")[2].startswith("recipes/"), k)
+            seen.add(goal)
+            # 部分模组的进度图标靠 NBT 指定生物或模型，不能只取占位物品。
+            self.assertNotIn(q["icon"], {"alexsmobs:tab_icon", "citadel:fancy_item",
+                                         "occultism:advancement_icon", "occultism:jei_dummy/none"}, k)
+
     def test_cross_supply_methods_are_checked_individually(self):
         recipes = [(rid, "test", ["i:" + item], [["i:seed"]])
                    for item, ids in reach.EARLY_SUPPLY.items() for rid in ids]

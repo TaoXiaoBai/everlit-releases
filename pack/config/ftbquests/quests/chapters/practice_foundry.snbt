@@ -1,0 +1,477 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_foundry"
+	group: "58D58CF8C5B3B17C"
+	icon: "minecraft:emerald"
+	id: "6DCAD1605E112048"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_immersiveengineering_main_villager.text0}"]
+			icon: "minecraft:emerald"
+			id: "6DB006F42001B774"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:main/villager"
+					criterion: ""
+					id: "2BC0A6E4643899E9"
+					title: "{everlit.quest.practice_immersiveengineering_main_villager.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_main_villager.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6DB006F42001B774"]
+			description: ["{everlit.quest.practice_immersiveengineering_main_buy_oremap.text0}"]
+			icon: "minecraft:filled_map"
+			id: "5EB0C43C91A9A40F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:main/buy_oremap"
+					criterion: ""
+					id: "24591ED61D660944"
+					title: "{everlit.quest.practice_immersiveengineering_main_buy_oremap.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_main_buy_oremap.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_immersiveengineering_main_buy_shaderbag.text0}"]
+			icon: "immersiveengineering:shader_bag_common"
+			id: "320F85E8DEA9E971"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:main/buy_shaderbag"
+					criterion: ""
+					id: "3681DE6738F4B932"
+					title: "{everlit.quest.practice_immersiveengineering_main_buy_shaderbag.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_main_buy_shaderbag.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_immersiveengineering_main_mb_cokeoven.text0}"]
+			icon: "immersiveengineering:coke_oven"
+			id: "154E010F8E04EFE6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:main/mb_cokeoven"
+					criterion: ""
+					id: "50E09492DDFD05A4"
+					title: "{everlit.quest.practice_immersiveengineering_main_mb_cokeoven.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_main_mb_cokeoven.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["154E010F8E04EFE6"]
+			description: ["{everlit.quest.practice_immersiveengineering_main_creosote.text0}"]
+			icon: "immersiveengineering:creosote_bucket"
+			id: "13D2E2576B9451D3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:main/creosote"
+					criterion: ""
+					id: "2D4D004F10E619EC"
+					title: "{everlit.quest.practice_immersiveengineering_main_creosote.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_main_creosote.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["13D2E2576B9451D3"]
+			description: ["{everlit.quest.practice_immersiveengineering_main_craft_treatedwood.text0}"]
+			icon: "immersiveengineering:treated_wood_horizontal"
+			id: "3C2A4D2D429F3FAA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:main/craft_treatedwood"
+					criterion: ""
+					id: "155BB640529039BF"
+					title: "{everlit.quest.practice_immersiveengineering_main_craft_treatedwood.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_main_craft_treatedwood.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_immersiveengineering_main_mb_blastfurnace.text0}"]
+			icon: "immersiveengineering:blast_furnace"
+			id: "2A4D84547793C6B2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:main/mb_blastfurnace"
+					criterion: ""
+					id: "680D2D1B50CCE22E"
+					title: "{everlit.quest.practice_immersiveengineering_main_mb_blastfurnace.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_main_mb_blastfurnace.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2A4D84547793C6B2"]
+			description: ["{everlit.quest.practice_immersiveengineering_multiblocks_mb_improvedblastfurnace.text0}"]
+			icon: "immersiveengineering:advanced_blast_furnace"
+			id: "1612D0CF449462F9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:multiblocks/mb_improvedblastfurnace"
+					criterion: ""
+					id: "4F0CD908318DA267"
+					title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_improvedblastfurnace.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_improvedblastfurnace.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_immersiveengineering_main_place_dynamo.text0}"]
+			icon: "immersiveengineering:dynamo"
+			id: "542EA05EE3B35ACE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:main/place_dynamo"
+					criterion: ""
+					id: "6116655BC7396018"
+					title: "{everlit.quest.practice_immersiveengineering_main_place_dynamo.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_main_place_dynamo.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["542EA05EE3B35ACE"]
+			description: ["{everlit.quest.practice_immersiveengineering_main_place_windmill.text0}"]
+			icon: "immersiveengineering:windmill"
+			id: "594D788B93AD2B4A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:main/place_windmill"
+					criterion: ""
+					id: "2EF372730DD94803"
+					title: "{everlit.quest.practice_immersiveengineering_main_place_windmill.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_main_place_windmill.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_immersiveengineering_main_craft_heater.text0}"]
+			icon: "immersiveengineering:furnace_heater"
+			id: "776E50FF94711493"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:main/craft_heater"
+					criterion: ""
+					id: "2E9A4C4EB77C4B7C"
+					title: "{everlit.quest.practice_immersiveengineering_main_craft_heater.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_main_craft_heater.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_immersiveengineering_tools_craft_powerpack.text0}"]
+			icon: "immersiveengineering:powerpack"
+			id: "1A56744BA2A7116A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:tools/craft_powerpack"
+					criterion: ""
+					id: "5E6C2A0457FEA833"
+					title: "{everlit.quest.practice_immersiveengineering_tools_craft_powerpack.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_tools_craft_powerpack.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_immersiveengineering_multiblocks_mb_excavator.text0}"]
+			icon: "immersiveengineering:excavator"
+			id: "5903723AFE72B85D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:multiblocks/mb_excavator"
+					criterion: ""
+					id: "2C884DFA5BF3651E"
+					title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_excavator.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_excavator.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_immersiveengineering_multiblocks_mb_crusher.text0}"]
+			icon: "immersiveengineering:crusher"
+			id: "7A9CC9D0D9F86774"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:multiblocks/mb_crusher"
+					criterion: ""
+					id: "5BBEC560C7B433EA"
+					title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_crusher.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_crusher.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_immersiveengineering_multiblocks_mb_metalpress.text0}"]
+			icon: "immersiveengineering:metal_press"
+			id: "30841578891DE4EF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:multiblocks/mb_metalpress"
+					criterion: ""
+					id: "7D1ED1480AEF9E93"
+					title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_metalpress.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_metalpress.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_immersiveengineering_multiblocks_mb_arcfurnace.text0}"]
+			icon: "immersiveengineering:arc_furnace"
+			id: "5C8005AC694F855F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:multiblocks/mb_arcfurnace"
+					criterion: ""
+					id: "28D1F7636E15340E"
+					title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_arcfurnace.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_arcfurnace.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_immersiveengineering_multiblocks_mb_silo.text0}"]
+			icon: "immersiveengineering:silo"
+			id: "732EAE66B4F414D2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:multiblocks/mb_silo"
+					criterion: ""
+					id: "177811A25B02712C"
+					title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_silo.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_silo.title}"
+			x: 8.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_immersiveengineering_multiblocks_mb_squeezer.text0}"]
+			icon: "immersiveengineering:squeezer"
+			id: "0151AAB30AEC1EC1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:multiblocks/mb_squeezer"
+					criterion: ""
+					id: "5D9B18E8CDC1BE58"
+					title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_squeezer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_squeezer.title}"
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_immersiveengineering_multiblocks_mb_fermenter.text0}"]
+			icon: "immersiveengineering:fermenter"
+			id: "7DE56F57E67E8CA1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:multiblocks/mb_fermenter"
+					criterion: ""
+					id: "792B9BD60C9BE3C2"
+					title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_fermenter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_fermenter.title}"
+			x: 2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_immersiveengineering_multiblocks_mb_refinery.text0}"]
+			icon: "immersiveengineering:refinery"
+			id: "32BC14A347C858DD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:multiblocks/mb_refinery"
+					criterion: ""
+					id: "4301B1448A48EA1F"
+					title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_refinery.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_refinery.title}"
+			x: 4.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_immersiveengineering_multiblocks_mb_tank.text0}"]
+			icon: "immersiveengineering:tank"
+			id: "1574DA3613471CE1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:multiblocks/mb_tank"
+					criterion: ""
+					id: "55763C78464FCB2B"
+					title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_tank.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_tank.title}"
+			x: 6.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_immersiveengineering_multiblocks_mb_dieselgen.text0}"]
+			icon: "immersiveengineering:diesel_generator"
+			id: "52ACEDBB1221FA6B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:multiblocks/mb_dieselgen"
+					criterion: ""
+					id: "73712235089F3474"
+					title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_dieselgen.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_dieselgen.title}"
+			x: 8.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_immersiveengineering_multiblocks_mb_mixer.text0}"]
+			icon: "immersiveengineering:mixer"
+			id: "6026124B7F48E49A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "immersiveengineering:multiblocks/mb_mixer"
+					criterion: ""
+					id: "25F49443E2A9FF6F"
+					title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_mixer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_immersiveengineering_multiblocks_mb_mixer.title}"
+			x: 10.0d
+			y: 8.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_foundry.sub0}"
+		"{everlit.chapter.practice_foundry.sub1}"
+	]
+	title: "{everlit.chapter.practice_foundry.title}"
+}

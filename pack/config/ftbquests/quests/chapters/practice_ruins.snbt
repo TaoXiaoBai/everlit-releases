@@ -1,0 +1,297 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_ruins"
+	group: "58D58CF8C5B3B17C"
+	icon: "minecraft:netherite_ingot"
+	id: "07D1196B203E0A6E"
+	order_index: 30
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_dungeons_arise_find_foundry.text0}"]
+			icon: "minecraft:netherite_ingot"
+			id: "4FF1779B59ED5058"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_foundry"
+					criterion: ""
+					id: "198F12391156432C"
+					title: "{everlit.quest.practice_dungeons_arise_find_foundry.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_dungeons_arise_find_foundry.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_dungeons_arise_find_mechanical_nest.text0}"]
+			icon: "minecraft:observer"
+			id: "149F91690D0A6F89"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_mechanical_nest"
+					criterion: ""
+					id: "2C2261D1044B759C"
+					title: "{everlit.quest.practice_dungeons_arise_find_mechanical_nest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_dungeons_arise_find_mechanical_nest.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_dungeons_arise_find_scorched_mines.text0}"]
+			icon: "minecraft:blaze_powder"
+			id: "1D74D3EF03505503"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_scorched_mines"
+					criterion: ""
+					id: "06C258753CF5B022"
+					title: "{everlit.quest.practice_dungeons_arise_find_scorched_mines.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_dungeons_arise_find_scorched_mines.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_dungeons_arise_find_mushroom_mines.text0}"]
+			icon: "minecraft:iron_pickaxe"
+			id: "67AE7C0D27AA3193"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_mushroom_mines"
+					criterion: ""
+					id: "11D9E65D0A00B78E"
+					title: "{everlit.quest.practice_dungeons_arise_find_mushroom_mines.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_dungeons_arise_find_mushroom_mines.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_dungeons_arise_find_giant_mushroom.text0}"]
+			icon: "minecraft:red_mushroom_block"
+			id: "1D968E1F2B9DB7EA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_giant_mushroom"
+					criterion: ""
+					id: "77959D6215E1B310"
+					title: "{everlit.quest.practice_dungeons_arise_find_giant_mushroom.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_dungeons_arise_find_giant_mushroom.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_dungeons_arise_find_keep_kayra.text0}"]
+			icon: "minecraft:lily_pad"
+			id: "0E992E19055B29BC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_keep_kayra"
+					criterion: ""
+					id: "5D252638569D3E78"
+					title: "{everlit.quest.practice_dungeons_arise_find_keep_kayra.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_dungeons_arise_find_keep_kayra.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_dungeons_arise_find_plague_asylum.text0}"]
+			icon: "minecraft:splash_potion"
+			id: "591AA54A285C0EA2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_plague_asylum"
+					criterion: ""
+					id: "60F1FE469B314A5C"
+					title: "{everlit.quest.practice_dungeons_arise_find_plague_asylum.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_dungeons_arise_find_plague_asylum.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_dungeons_arise_find_shiraz_palace.text0}"]
+			icon: "minecraft:totem_of_undying"
+			id: "56D43D8FDBC895A5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_shiraz_palace"
+					criterion: ""
+					id: "44895C51FD6FF898"
+					title: "{everlit.quest.practice_dungeons_arise_find_shiraz_palace.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_dungeons_arise_find_shiraz_palace.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_dungeons_arise_find_thornborn_towers.text0}"]
+			icon: "minecraft:rose_bush"
+			id: "78F56E576E60814B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_thornborn_towers"
+					criterion: ""
+					id: "4189448911FD3B75"
+					title: "{everlit.quest.practice_dungeons_arise_find_thornborn_towers.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_dungeons_arise_find_thornborn_towers.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_dungeons_arise_find_heavenly_challenger.text0}"]
+			icon: "minecraft:netherite_chestplate"
+			id: "3CF6D741D28D5904"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_heavenly_challenger"
+					criterion: ""
+					id: "48C5CDACA48F5BE9"
+					title: "{everlit.quest.practice_dungeons_arise_find_heavenly_challenger.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_dungeons_arise_find_heavenly_challenger.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_dungeons_arise_find_heavenly_conqueror.text0}"]
+			icon: "minecraft:golden_chestplate"
+			id: "33C406695E1885B1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_heavenly_conqueror"
+					criterion: ""
+					id: "09135F2FBB082729"
+					title: "{everlit.quest.practice_dungeons_arise_find_heavenly_conqueror.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_dungeons_arise_find_heavenly_conqueror.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_dungeons_arise_find_heavenly_rider.text0}"]
+			icon: "minecraft:saddle"
+			id: "6466CE10A12D0EA5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_heavenly_rider"
+					criterion: ""
+					id: "6BB3AB955DEC8EEE"
+					title: "{everlit.quest.practice_dungeons_arise_find_heavenly_rider.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_dungeons_arise_find_heavenly_rider.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_dungeons_arise_find_typhon.text0}"]
+			icon: "minecraft:fire_coral"
+			id: "1A03D107AA6EDFBB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_typhon"
+					criterion: ""
+					id: "14F6698B4694509D"
+					title: "{everlit.quest.practice_dungeons_arise_find_typhon.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_dungeons_arise_find_typhon.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_dungeons_arise_find_ceryneian_hind.text0}"]
+			icon: "minecraft:bone"
+			id: "67DF08500FD0185D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_ceryneian_hind"
+					criterion: ""
+					id: "320ADE1283364B0C"
+					title: "{everlit.quest.practice_dungeons_arise_find_ceryneian_hind.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_dungeons_arise_find_ceryneian_hind.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_ruins.sub0}"
+		"{everlit.chapter.practice_ruins.sub1}"
+	]
+	title: "{everlit.chapter.practice_ruins.title}"
+}

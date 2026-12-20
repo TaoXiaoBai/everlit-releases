@@ -1,0 +1,237 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_drone"
+	group: "58D58CF8C5B3B17C"
+	icon: "pneumaticcraft:programmer"
+	id: "755F34760CCB8375"
+	order_index: 10
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_pneumaticcraft_programmer.text0}"]
+			icon: "pneumaticcraft:programmer"
+			id: "40A2DB270621B67C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "pneumaticcraft:programmer"
+					criterion: ""
+					id: "4E28100ABC4E67B9"
+					title: "{everlit.quest.practice_pneumaticcraft_programmer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_pneumaticcraft_programmer.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["40A2DB270621B67C"]
+			description: ["{everlit.quest.practice_pneumaticcraft_programming_puzzle.text0}"]
+			icon: "pneumaticcraft:programming_puzzle"
+			id: "0D5A78278B9E729A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "pneumaticcraft:programming_puzzle"
+					criterion: ""
+					id: "58EB05FE9F40B817"
+					title: "{everlit.quest.practice_pneumaticcraft_programming_puzzle.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_pneumaticcraft_programming_puzzle.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0D5A78278B9E729A"]
+			description: ["{everlit.quest.practice_pneumaticcraft_program_drone.text0}"]
+			icon: "pneumaticcraft:drone"
+			id: "0F51C2184BD07E6E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "pneumaticcraft:program_drone"
+					criterion: ""
+					id: "2CDDA34FFCEE4FEF"
+					title: "{everlit.quest.practice_pneumaticcraft_program_drone.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_pneumaticcraft_program_drone.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_pneumaticcraft_programmable_controller.text0}"]
+			icon: "pneumaticcraft:programmable_controller"
+			id: "4167EB95BFF25AF4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "pneumaticcraft:programmable_controller"
+					criterion: ""
+					id: "05660733649CB4C8"
+					title: "{everlit.quest.practice_pneumaticcraft_programmable_controller.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_pneumaticcraft_programmable_controller.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_pneumaticcraft_logistics_frame.text0}"]
+			icon: "pneumaticcraft:logistics_frame_passive_provider"
+			id: "11B309D1B286F140"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "pneumaticcraft:logistics_frame"
+					criterion: ""
+					id: "403FD40C6729E321"
+					title: "{everlit.quest.practice_pneumaticcraft_logistics_frame.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_pneumaticcraft_logistics_frame.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_pneumaticcraft_logistics_configurator.text0}"]
+			icon: "pneumaticcraft:logistics_configurator"
+			id: "08DAAB9762FD4DD1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "pneumaticcraft:logistics_configurator"
+					criterion: ""
+					id: "295A6D5C6674EA95"
+					title: "{everlit.quest.practice_pneumaticcraft_logistics_configurator.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_pneumaticcraft_logistics_configurator.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["08DAAB9762FD4DD1"]
+			description: ["{everlit.quest.practice_pneumaticcraft_logistics_drone.text0}"]
+			icon: "pneumaticcraft:logistics_drone"
+			id: "0868E93EBEC9615B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "pneumaticcraft:logistics_drone"
+					criterion: ""
+					id: "6AFBC32E435CAE2F"
+					title: "{everlit.quest.practice_pneumaticcraft_logistics_drone.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_pneumaticcraft_logistics_drone.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_pneumaticcraft_aerial_interface.text0}"]
+			icon: "pneumaticcraft:aerial_interface"
+			id: "1C2E28BA394D4276"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "pneumaticcraft:aerial_interface"
+					criterion: ""
+					id: "1E59977E58B52C88"
+					title: "{everlit.quest.practice_pneumaticcraft_aerial_interface.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_pneumaticcraft_aerial_interface.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_pneumaticcraft_pneumatic_armor.text0}"]
+			icon: "pneumaticcraft:pneumatic_helmet"
+			id: "275094577B740CC2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "pneumaticcraft:pneumatic_armor"
+					criterion: ""
+					id: "36C9EF30D7D54566"
+					title: "{everlit.quest.practice_pneumaticcraft_pneumatic_armor.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_pneumaticcraft_pneumatic_armor.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["275094577B740CC2"]
+			description: ["{everlit.quest.practice_pneumaticcraft_flight.text0}"]
+			icon: "pneumaticcraft:jet_boots_upgrade_1"
+			id: "549F8593D183F622"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "pneumaticcraft:flight"
+					criterion: ""
+					id: "44ADEB59C9F569EE"
+					title: "{everlit.quest.practice_pneumaticcraft_flight.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_pneumaticcraft_flight.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_pneumaticcraft_amadron_tablet.text0}"]
+			icon: "pneumaticcraft:amadron_tablet"
+			id: "78099503533428D2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "pneumaticcraft:amadron_tablet"
+					criterion: ""
+					id: "5D86976B7CF6A63B"
+					title: "{everlit.quest.practice_pneumaticcraft_amadron_tablet.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_pneumaticcraft_amadron_tablet.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_drone.sub0}"
+		"{everlit.chapter.practice_drone.sub1}"
+	]
+	title: "{everlit.chapter.practice_drone.title}"
+}

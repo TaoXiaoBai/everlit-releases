@@ -1,0 +1,357 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_coast"
+	group: "58D58CF8C5B3B17C"
+	icon: "minecraft:melon"
+	id: "3334FEAA36C88BFC"
+	order_index: 17
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_naturalist_husbandry_feed_hippo_melon.text0}"]
+			icon: "minecraft:melon"
+			id: "7DB9DC6E723B0840"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "naturalist:husbandry/feed_hippo_melon"
+					criterion: ""
+					id: "70E04E0E38945E9E"
+					title: "{everlit.quest.practice_naturalist_husbandry_feed_hippo_melon.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_naturalist_husbandry_feed_hippo_melon.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_breed_crocodile.text0}"]
+			icon: "alexsmobs:crocodile_egg"
+			id: "40FB562EDCE65275"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/breed_crocodile"
+					criterion: ""
+					id: "21D20C771C2FB9CE"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_breed_crocodile.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_breed_crocodile.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["40FB562EDCE65275"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_crocodile_chestplate.text0}"]
+			icon: "alexsmobs:crocodile_chestplate"
+			id: "16209C31CB119608"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/crocodile_chestplate"
+					criterion: ""
+					id: "098D59B5412122E2"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_crocodile_chestplate.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_crocodile_chestplate.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_spiked_scute.text0}"]
+			icon: "alexsmobs:spiked_scute"
+			id: "590B211EDBE93E7C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/spiked_scute"
+					criterion: ""
+					id: "5818F1321AB75AC4"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_spiked_scute.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_spiked_scute.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["590B211EDBE93E7C"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_spiked_turtle_shell.text0}"]
+			icon: "alexsmobs:spiked_turtle_shell"
+			id: "7AFB19BA1E18BF76"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/spiked_turtle_shell"
+					criterion: ""
+					id: "50FF44A0EC1A2CA7"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_spiked_turtle_shell.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_spiked_turtle_shell.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_tame_mantis_shrimp.text0}"]
+			icon: "minecraft:tropical_fish"
+			id: "7BC21E8026D438E1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/tame_mantis_shrimp"
+					criterion: ""
+					id: "54295A9811BCAA74"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_tame_mantis_shrimp.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_tame_mantis_shrimp.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_orcas_might.text0}"]
+			icon: "minecraft:heart_of_the_sea"
+			id: "5308BBC8692D9FC5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/orcas_might"
+					criterion: ""
+					id: "4486ECA21BDF7C2D"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_orcas_might.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_orcas_might.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_save_cachalot_whale.text0}"]
+			icon: "alexsmobs:ambergris"
+			id: "1CFBC33A4AD76FC4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/save_cachalot_whale"
+					criterion: ""
+					id: "4CFA6B276692BEB3"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_save_cachalot_whale.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_save_cachalot_whale.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_lost_tentacle.text0}"]
+			icon: "alexsmobs:lost_tentacle"
+			id: "24FA15CBECD539CA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/lost_tentacle"
+					criterion: ""
+					id: "3B4EA5E05BB7A828"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_lost_tentacle.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_lost_tentacle.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["24FA15CBECD539CA"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_squid_grapple.text0}"]
+			icon: "alexsmobs:squid_grapple"
+			id: "149A535439EA5BC3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/squid_grapple"
+					criterion: ""
+					id: "2060C31B9D6B54E1"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_squid_grapple.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_squid_grapple.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_fish_bones.text0}"]
+			icon: "alexsmobs:fish_bones"
+			id: "50DB53472D877299"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/fish_bones"
+					criterion: ""
+					id: "694EA69C3AA79B6D"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_fish_bones.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_fish_bones.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_echolocator.text0}"]
+			icon: "alexsmobs:echolocator"
+			id: "1A6650DC96A1C3B2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/echolocator"
+					criterion: ""
+					id: "3A5454D9DD0DAA5B"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_echolocator.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_echolocator.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1A6650DC96A1C3B2"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_strange_fish_finder.text0}"]
+			icon: "alexsmobs:pupfish_locator"
+			id: "0247CCE6B42C2406"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/strange_fish_finder"
+					criterion: ""
+					id: "2FD09138A2B978C4"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_strange_fish_finder.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_strange_fish_finder.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0247CCE6B42C2406"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_devils_hole_pupfish_bucket.text0}"]
+			icon: "alexsmobs:devils_hole_pupfish_bucket"
+			id: "59CE31BD828B57FE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/devils_hole_pupfish_bucket"
+					criterion: ""
+					id: "19BB53CFEFF05334"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_devils_hole_pupfish_bucket.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_devils_hole_pupfish_bucket.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_rainbow_jelly.text0}"]
+			icon: "alexsmobs:rainbow_jelly"
+			id: "6548D9A938576400"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/rainbow_jelly"
+					criterion: ""
+					id: "6EBF4DF554D0D9E5"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_rainbow_jelly.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_rainbow_jelly.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["6548D9A938576400"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_rainbow_glass.text0}"]
+			icon: "alexsmobs:rainbow_glass"
+			id: "3C9289EEDCD20180"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/rainbow_glass"
+					criterion: ""
+					id: "0CBD0B68ED597FD0"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_rainbow_glass.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_rainbow_glass.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_seagull_steal.text0}"]
+			icon: "minecraft:bread"
+			id: "69AB66753A5E6A13"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/seagull_steal"
+					criterion: ""
+					id: "0A30CDFE766B778B"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_seagull_steal.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_seagull_steal.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_coast.sub0}"
+		"{everlit.chapter.practice_coast.sub1}"
+	]
+	title: "{everlit.chapter.practice_coast.title}"
+}

@@ -1,0 +1,337 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_ranges"
+	group: "58D58CF8C5B3B17C"
+	icon: "minecraft:shield"
+	id: "31826C2CB05776AB"
+	order_index: 33
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_story_deflect_arrow.text0}"]
+			icon: "minecraft:shield"
+			id: "706B0C12D15F4B2E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:story/deflect_arrow"
+					criterion: ""
+					id: "1D9CFF862DC42E67"
+					title: "{everlit.quest.practice_minecraft_story_deflect_arrow.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_story_deflect_arrow.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_adventure_bullseye.text0}"]
+			icon: "minecraft:target"
+			id: "655AD9EDAD164A7E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:adventure/bullseye"
+					criterion: ""
+					id: "527AD722E1699C8F"
+					title: "{everlit.quest.practice_minecraft_adventure_bullseye.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_adventure_bullseye.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_adventure_sniper_duel.text0}"]
+			icon: "minecraft:arrow"
+			id: "220801C0A58552AE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:adventure/sniper_duel"
+					criterion: ""
+					id: "34A2C84165F0307A"
+					title: "{everlit.quest.practice_minecraft_adventure_sniper_duel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_adventure_sniper_duel.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_adventure_whos_the_pillager_now.text0}"]
+			icon: "minecraft:crossbow"
+			id: "1627F905C3130713"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:adventure/whos_the_pillager_now"
+					criterion: ""
+					id: "45AFD317573EE97F"
+					title: "{everlit.quest.practice_minecraft_adventure_whos_the_pillager_now.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_adventure_whos_the_pillager_now.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_adventure_two_birds_one_arrow.text0}"]
+			icon: "minecraft:phantom_membrane"
+			id: "34A23DFCB23AB824"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:adventure/two_birds_one_arrow"
+					criterion: ""
+					id: "0CE90F00AA1E5FFA"
+					title: "{everlit.quest.practice_minecraft_adventure_two_birds_one_arrow.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_adventure_two_birds_one_arrow.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_adventure_throw_trident.text0}"]
+			icon: "minecraft:trident"
+			id: "3AE4C75CEEE8C0EA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:adventure/throw_trident"
+					criterion: ""
+					id: "694097606750FD15"
+					title: "{everlit.quest.practice_minecraft_adventure_throw_trident.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_adventure_throw_trident.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_adventure_walk_on_powder_snow_with_leather_boots.text0}"]
+			icon: "minecraft:leather_boots"
+			id: "218FEA9E15FBB5A3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:adventure/walk_on_powder_snow_with_leather_boots"
+					criterion: ""
+					id: "14992EF11AC92B84"
+					title: "{everlit.quest.practice_minecraft_adventure_walk_on_powder_snow_with_leather_boots.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_adventure_walk_on_powder_snow_with_leather_boots.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_husbandry_ride_a_boat_with_a_goat.text0}"]
+			icon: "minecraft:oak_boat"
+			id: "543153F7209FA5A0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/ride_a_boat_with_a_goat"
+					criterion: ""
+					id: "415E2A5ED1EE53EA"
+					title: "{everlit.quest.practice_minecraft_husbandry_ride_a_boat_with_a_goat.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_husbandry_ride_a_boat_with_a_goat.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_adventure_spyglass_at_parrot.text0}"]
+			icon: "minecraft:spyglass"
+			id: "2B46225079F80DA7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:adventure/spyglass_at_parrot"
+					criterion: ""
+					id: "023F2825850A06D9"
+					title: "{everlit.quest.practice_minecraft_adventure_spyglass_at_parrot.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_adventure_spyglass_at_parrot.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_adventure_trim_with_any_armor_pattern.text0}"]
+			icon: "minecraft:dune_armor_trim_smithing_template"
+			id: "0ACE512E7DEB6DAD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:adventure/trim_with_any_armor_pattern"
+					criterion: ""
+					id: "5B873DE90766F8F2"
+					title: "{everlit.quest.practice_minecraft_adventure_trim_with_any_armor_pattern.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_adventure_trim_with_any_armor_pattern.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_husbandry_tactical_fishing.text0}"]
+			icon: "minecraft:pufferfish_bucket"
+			id: "5FEE1E674B5B6422"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/tactical_fishing"
+					criterion: ""
+					id: "6180D7AE87C1919E"
+					title: "{everlit.quest.practice_minecraft_husbandry_tactical_fishing.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_husbandry_tactical_fishing.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_husbandry_axolotl_in_a_bucket.text0}"]
+			icon: "minecraft:axolotl_bucket"
+			id: "47F322E63BE771B1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/axolotl_in_a_bucket"
+					criterion: ""
+					id: "74BF1DDDD85DDA2D"
+					title: "{everlit.quest.practice_minecraft_husbandry_axolotl_in_a_bucket.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_husbandry_axolotl_in_a_bucket.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["47F322E63BE771B1"]
+			description: ["{everlit.quest.practice_minecraft_husbandry_kill_axolotl_target.text0}"]
+			icon: "minecraft:tropical_fish_bucket"
+			id: "152481145D8ACD00"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/kill_axolotl_target"
+					criterion: ""
+					id: "5ECFCE5804D46244"
+					title: "{everlit.quest.practice_minecraft_husbandry_kill_axolotl_target.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_husbandry_kill_axolotl_target.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_husbandry_tadpole_in_a_bucket.text0}"]
+			icon: "minecraft:tadpole_bucket"
+			id: "5529A78E2CB8BD9D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/tadpole_in_a_bucket"
+					criterion: ""
+					id: "1CF8B22EAD2DAB84"
+					title: "{everlit.quest.practice_minecraft_husbandry_tadpole_in_a_bucket.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_husbandry_tadpole_in_a_bucket.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5529A78E2CB8BD9D"]
+			description: ["{everlit.quest.practice_minecraft_husbandry_leash_all_frog_variants.text0}"]
+			icon: "minecraft:lead"
+			id: "4F96700709775136"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/leash_all_frog_variants"
+					criterion: ""
+					id: "4F1145CCD20A0A53"
+					title: "{everlit.quest.practice_minecraft_husbandry_leash_all_frog_variants.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_husbandry_leash_all_frog_variants.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4F96700709775136"]
+			description: ["{everlit.quest.practice_minecraft_husbandry_froglights.text0}"]
+			icon: "minecraft:verdant_froglight"
+			id: "44771179593139B0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/froglights"
+					criterion: ""
+					id: "6D6EB938F46E6CFC"
+					title: "{everlit.quest.practice_minecraft_husbandry_froglights.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_husbandry_froglights.title}"
+			x: 10.0d
+			y: 4.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_ranges.sub0}"
+		"{everlit.chapter.practice_ranges.sub1}"
+	]
+	title: "{everlit.chapter.practice_ranges.title}"
+}

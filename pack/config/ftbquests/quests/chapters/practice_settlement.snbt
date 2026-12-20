@@ -1,0 +1,417 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_settlement"
+	group: "58D58CF8C5B3B17C"
+	icon: "minecolonies:resourcescroll"
+	id: "2F0F320FFB9D5ADF"
+	order_index: 11
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_minecolonies_fulfill_request.text0}"]
+			icon: "minecolonies:resourcescroll"
+			id: "1A3A496158E28404"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:minecolonies/fulfill_request"
+					criterion: ""
+					id: "1AF080ADB9DD7D15"
+					title: "{everlit.quest.practice_minecolonies_minecolonies_fulfill_request.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_minecolonies_fulfill_request.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_minecolonies_build_builder.text0}"]
+			icon: "minecolonies:blockhutbuilder"
+			id: "54368F1545A4709E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:minecolonies/build_builder"
+					criterion: ""
+					id: "495C02CB81846E81"
+					title: "{everlit.quest.practice_minecolonies_minecolonies_build_builder.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_minecolonies_build_builder.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_minecolonies_build_citizen.text0}"]
+			icon: "minecolonies:blockhutcitizen"
+			id: "3A6005D1CB0BF0E1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:minecolonies/build_citizen"
+					criterion: ""
+					id: "10F483A1EC3D1993"
+					title: "{everlit.quest.practice_minecolonies_minecolonies_build_citizen.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_minecolonies_build_citizen.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_minecolonies_build_tavern.text0}"]
+			icon: "minecolonies:blockhuttavern"
+			id: "15549AB62CB20201"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:minecolonies/build_tavern"
+					criterion: ""
+					id: "51DF4CE78D295108"
+					title: "{everlit.quest.practice_minecolonies_minecolonies_build_tavern.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_minecolonies_build_tavern.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_minecolonies_citizen_eat_food_first.text0}"]
+			icon: "minecraft:cooked_beef"
+			id: "1D0320729BC4F7BF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:minecolonies/citizen_eat_food_first"
+					criterion: ""
+					id: "57EC0E1729E239CF"
+					title: "{everlit.quest.practice_minecolonies_minecolonies_citizen_eat_food_first.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_minecolonies_citizen_eat_food_first.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_production_build_delivery_person.text0}"]
+			icon: "minecolonies:blockhutdeliveryman"
+			id: "3124DFAA287607CD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/build_delivery_person"
+					criterion: ""
+					id: "3AA620DBB095C2AA"
+					title: "{everlit.quest.practice_minecolonies_production_build_delivery_person.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_build_delivery_person.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_production_post_and_stash.text0}"]
+			icon: "minecolonies:blockpostbox"
+			id: "074D16C82E200AFF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/post_and_stash"
+					criterion: ""
+					id: "4188C0407EEEFA74"
+					title: "{everlit.quest.practice_minecolonies_production_post_and_stash.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_post_and_stash.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_production_build_lumberjack.text0}"]
+			icon: "minecolonies:blockhutlumberjack"
+			id: "7AC59CCBCB6056F4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/build_lumberjack"
+					criterion: ""
+					id: "7C2515B430FD5D04"
+					title: "{everlit.quest.practice_minecolonies_production_build_lumberjack.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_build_lumberjack.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_production_build_sawmill.text0}"]
+			icon: "minecolonies:blockhutsawmill"
+			id: "7A8D6115C2F7D047"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/build_sawmill"
+					criterion: ""
+					id: "4C871214847DE4DE"
+					title: "{everlit.quest.practice_minecolonies_production_build_sawmill.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_build_sawmill.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7A8D6115C2F7D047"]
+			description: ["{everlit.quest.practice_minecolonies_minecolonies_building_add_recipe_door.text0}"]
+			icon: "minecraft:oak_door"
+			id: "2A2AD3BD0C476720"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:minecolonies/building_add_recipe_door"
+					criterion: ""
+					id: "7DB1341B174FEA82"
+					title: "{everlit.quest.practice_minecolonies_minecolonies_building_add_recipe_door.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_minecolonies_building_add_recipe_door.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_minecolonies_build_guard_tower.text0}"]
+			icon: "minecolonies:blockhutguardtower"
+			id: "7DB35F3747B8DE1B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:minecolonies/build_guard_tower"
+					criterion: ""
+					id: "55938730F6863401"
+					title: "{everlit.quest.practice_minecolonies_minecolonies_build_guard_tower.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_minecolonies_build_guard_tower.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_military_build_barracks.text0}"]
+			icon: "minecolonies:blockhutbarracks"
+			id: "18FB1F7C76304FED"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:military/build_barracks"
+					criterion: ""
+					id: "2B3CB8979143D064"
+					title: "{everlit.quest.practice_minecolonies_military_build_barracks.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_military_build_barracks.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["18FB1F7C76304FED"]
+			description: ["{everlit.quest.practice_minecolonies_military_build_barracks_tower.text0}"]
+			icon: "minecolonies:blockhutbarrackstower"
+			id: "6B7DCB1E0D7251F8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:military/build_barracks_tower"
+					criterion: ""
+					id: "3D7A9AA169541D0F"
+					title: "{everlit.quest.practice_minecolonies_military_build_barracks_tower.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_military_build_barracks_tower.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_military_build_archery.text0}"]
+			icon: "minecolonies:blockhutarchery"
+			id: "40005677C5B1149D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:military/build_archery"
+					criterion: ""
+					id: "27AB4ED46BAE12FA"
+					title: "{everlit.quest.practice_minecolonies_military_build_archery.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_military_build_archery.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_military_build_combat_academy.text0}"]
+			icon: "minecolonies:blockhutcombatacademy"
+			id: "6ED725479EE6BD73"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:military/build_combat_academy"
+					criterion: ""
+					id: "454981B21846D4C5"
+					title: "{everlit.quest.practice_minecolonies_military_build_combat_academy.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_military_build_combat_academy.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_military_army_8.text0}"]
+			icon: "minecraft:stone_sword"
+			id: "3A7A49E9127D6000"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:military/army_8"
+					criterion: ""
+					id: "78BDFB84567EC3ED"
+					title: "{everlit.quest.practice_minecolonies_military_army_8.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_military_army_8.title}"
+			x: 10.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_production_build_library.text0}"]
+			icon: "minecolonies:blockhutlibrary"
+			id: "69583C94761E1C3B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/build_library"
+					criterion: ""
+					id: "1E521CCC2EEAE43B"
+					title: "{everlit.quest.practice_minecolonies_production_build_library.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_build_library.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_production_build_enchanter.text0}"]
+			icon: "minecolonies:blockhutenchanter"
+			id: "3BD1A4D4E49154A5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/build_enchanter"
+					criterion: ""
+					id: "7FB8542E92BF307C"
+					title: "{everlit.quest.practice_minecolonies_production_build_enchanter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_build_enchanter.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_minecolonies_build_mysticalsite.text0}"]
+			icon: "minecolonies:blockhutmysticalsite"
+			id: "27873B63026AB6DA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:minecolonies/build_mysticalsite"
+					criterion: ""
+					id: "6A2ACF41104BA332"
+					title: "{everlit.quest.practice_minecolonies_minecolonies_build_mysticalsite.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_minecolonies_build_mysticalsite.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_minecolonies_undertaker_totem.text0}"]
+			icon: "minecraft:totem_of_undying"
+			id: "53BA6C9257A88E02"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:minecolonies/undertaker_totem"
+					criterion: ""
+					id: "2FE122BB1A8CDE12"
+					title: "{everlit.quest.practice_minecolonies_minecolonies_undertaker_totem.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_minecolonies_undertaker_totem.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_settlement.sub0}"
+		"{everlit.chapter.practice_settlement.sub1}"
+	]
+	title: "{everlit.chapter.practice_settlement.title}"
+}

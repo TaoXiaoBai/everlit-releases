@@ -1,0 +1,297 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_beekeeping"
+	group: "58D58CF8C5B3B17C"
+	icon: "productivebees:nest_locator"
+	id: "2573D8256413F5D8"
+	order_index: 15
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_productivebees_husbandry_bee_cage_nest_locator.text0}"]
+			icon: "productivebees:nest_locator"
+			id: "10458ED24FACAD4C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "productivebees:husbandry/bee_cage/nest_locator"
+					criterion: ""
+					id: "466F44E5B5D6B8FD"
+					title: "{everlit.quest.practice_productivebees_husbandry_bee_cage_nest_locator.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_productivebees_husbandry_bee_cage_nest_locator.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_productivebees_husbandry_bee_cage_overworld_nest.text0}"]
+			icon: "productivebees:oak_wood_nest"
+			id: "337B8C482AE130CB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "productivebees:husbandry/bee_cage/overworld_nest"
+					criterion: ""
+					id: "1321FD2748BE11BE"
+					title: "{everlit.quest.practice_productivebees_husbandry_bee_cage_overworld_nest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_productivebees_husbandry_bee_cage_overworld_nest.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_productivebees_husbandry_bee_cage_calm_bee.text0}"]
+			icon: "productivebees:honey_treat"
+			id: "0E0DFB5FFB46912C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "productivebees:husbandry/bee_cage/calm_bee"
+					criterion: ""
+					id: "20E0693077F17378"
+					title: "{everlit.quest.practice_productivebees_husbandry_bee_cage_calm_bee.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_productivebees_husbandry_bee_cage_calm_bee.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_productivebees_husbandry_bee_cage_overworld_nest_treat_on_nest_bumblebee_rider_treat_on_stick.text0}"]
+			icon: "productivebees:treat_on_a_stick"
+			id: "4D600065690E5E9C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "productivebees:husbandry/bee_cage/overworld_nest/treat_on_nest/bumblebee_rider/treat_on_stick"
+					criterion: ""
+					id: "5230298D36835CA4"
+					title: "{everlit.quest.practice_productivebees_husbandry_bee_cage_overworld_nest_treat_on_nest_bumblebee_rider_treat_on_stick.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_productivebees_husbandry_bee_cage_overworld_nest_treat_on_nest_bumblebee_rider_treat_on_stick.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_productivebees_husbandry_bee_cage_overworld_nest_treat_on_nest_bumblebee_rider.text0}"]
+			icon: "minecraft:saddle"
+			id: "1231C655687C5A3A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "productivebees:husbandry/bee_cage/overworld_nest/treat_on_nest/bumblebee_rider"
+					criterion: ""
+					id: "6C54C6E198280775"
+					title: "{everlit.quest.practice_productivebees_husbandry_bee_cage_overworld_nest_treat_on_nest_bumblebee_rider.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_productivebees_husbandry_bee_cage_overworld_nest_treat_on_nest_bumblebee_rider.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_productivebees_husbandry_advanced_beehive.text0}"]
+			icon: "productivebees:advanced_oak_beehive"
+			id: "1455B4632E2EC797"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "productivebees:husbandry/advanced_beehive"
+					criterion: ""
+					id: "1E013B77C7B01E7D"
+					title: "{everlit.quest.practice_productivebees_husbandry_advanced_beehive.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_productivebees_husbandry_advanced_beehive.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1455B4632E2EC797"]
+			description: ["{everlit.quest.practice_productivebees_husbandry_advanced_beehive_expansion_box.text0}"]
+			icon: "productivebees:expansion_box_oak"
+			id: "05D244C8C33B5B4A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "productivebees:husbandry/advanced_beehive/expansion_box"
+					criterion: ""
+					id: "009E6FE41EB0EDC0"
+					title: "{everlit.quest.practice_productivebees_husbandry_advanced_beehive_expansion_box.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_productivebees_husbandry_advanced_beehive_expansion_box.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_productivebees_husbandry_advanced_beehive_expansion_box_hive_upgrades.text0}"]
+			icon: "productivebees:upgrade_base"
+			id: "5EF62CDE768EB430"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "productivebees:husbandry/advanced_beehive/expansion_box/hive_upgrades"
+					criterion: ""
+					id: "7D2A6AE262C9E56D"
+					title: "{everlit.quest.practice_productivebees_husbandry_advanced_beehive_expansion_box_hive_upgrades.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_productivebees_husbandry_advanced_beehive_expansion_box_hive_upgrades.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_productivebees_husbandry_bee_cage_professional_bee_feeding_slab.text0}"]
+			icon: "productivebees:feeder"
+			id: "5F12566AD0608DAF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "productivebees:husbandry/bee_cage/professional_bee/feeding_slab"
+					criterion: ""
+					id: "49DCD1AAE349AF93"
+					title: "{everlit.quest.practice_productivebees_husbandry_bee_cage_professional_bee_feeding_slab.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_productivebees_husbandry_bee_cage_professional_bee_feeding_slab.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_productivebees_husbandry_bee_cage_professional_bee_feeding_slab_honeylogged.text0}"]
+			icon: "productivebees:honey_bucket"
+			id: "791D979E712C32D0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "productivebees:husbandry/bee_cage/professional_bee/feeding_slab/honeylogged"
+					criterion: ""
+					id: "648C17D8FFAC9A93"
+					title: "{everlit.quest.practice_productivebees_husbandry_bee_cage_professional_bee_feeding_slab_honeylogged.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_productivebees_husbandry_bee_cage_professional_bee_feeding_slab_honeylogged.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_productivebees_husbandry_bee_cage_quartz_nest.text0}"]
+			icon: "productivebees:nether_quartz_nest"
+			id: "668C9FEC67547050"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "productivebees:husbandry/bee_cage/quartz_nest"
+					criterion: ""
+					id: "7C488569F01926E6"
+					title: "{everlit.quest.practice_productivebees_husbandry_bee_cage_quartz_nest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_productivebees_husbandry_bee_cage_quartz_nest.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["668C9FEC67547050"]
+			description: ["{everlit.quest.practice_productivebees_husbandry_bee_cage_quartz_nest_catch_crystalline_bee.text0}"]
+			icon: "productivebees:configurable_honeycomb"
+			id: "3C091A092B7B1E20"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "productivebees:husbandry/bee_cage/quartz_nest/catch_crystalline_bee"
+					criterion: ""
+					id: "262A49D8024F1594"
+					title: "{everlit.quest.practice_productivebees_husbandry_bee_cage_quartz_nest_catch_crystalline_bee.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_productivebees_husbandry_bee_cage_quartz_nest_catch_crystalline_bee.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_productivebees_husbandry_advanced_beehive_dragon_egg_hive_convert_egg.text0}"]
+			icon: "productivebees:inactive_dragon_egg"
+			id: "2C712512226A9113"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "productivebees:husbandry/advanced_beehive/dragon_egg_hive/convert_egg"
+					criterion: ""
+					id: "65370C6712F07C28"
+					title: "{everlit.quest.practice_productivebees_husbandry_advanced_beehive_dragon_egg_hive_convert_egg.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_productivebees_husbandry_advanced_beehive_dragon_egg_hive_convert_egg.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["2C712512226A9113"]
+			description: ["{everlit.quest.practice_productivebees_husbandry_advanced_beehive_dragon_egg_hive.text0}"]
+			icon: "productivebees:dragon_egg_hive"
+			id: "594D51B59FA19169"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "productivebees:husbandry/advanced_beehive/dragon_egg_hive"
+					criterion: ""
+					id: "1961FFC69938B7D6"
+					title: "{everlit.quest.practice_productivebees_husbandry_advanced_beehive_dragon_egg_hive.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_productivebees_husbandry_advanced_beehive_dragon_egg_hive.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_beekeeping.sub0}"
+		"{everlit.chapter.practice_beekeeping.sub1}"
+	]
+	title: "{everlit.chapter.practice_beekeeping.title}"
+}

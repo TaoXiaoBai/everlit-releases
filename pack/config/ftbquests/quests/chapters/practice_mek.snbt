@@ -1,0 +1,537 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_mek"
+	group: "58D58CF8C5B3B17C"
+	icon: "mekanism:configurator"
+	id: "084A471B0F805C14"
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_configurator.text0}"]
+			icon: "mekanism:configurator"
+			id: "1C192FD5C9F6B803"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:configurator"
+					criterion: ""
+					id: "63B465360B94D5A5"
+					title: "{everlit.quest.practice_mekanism_configurator.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_configurator.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_network_reader.text0}"]
+			icon: "mekanism:network_reader"
+			id: "47C60B6B850CCDAE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:network_reader"
+					criterion: ""
+					id: "35A7914766B2D06A"
+					title: "{everlit.quest.practice_mekanism_network_reader.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_network_reader.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["47C60B6B850CCDAE"]
+			description: ["{everlit.quest.practice_mekanism_alloy_upgrading.text0}"]
+			icon: "mekanism:alloy_infused"
+			id: "7F19897B6527883E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:alloy_upgrading"
+					criterion: ""
+					id: "1CFD2993FBE65430"
+					title: "{everlit.quest.practice_mekanism_alloy_upgrading.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_alloy_upgrading.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_configuration_copying.text0}"]
+			icon: "mekanism:configuration_card"
+			id: "282A39A0C8CCA99D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:configuration_copying"
+					criterion: ""
+					id: "188407B323FA33AB"
+					title: "{everlit.quest.practice_mekanism_configuration_copying.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_configuration_copying.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_cleaning_gauges.text0}"]
+			icon: "mekanism:gauge_dropper"
+			id: "093BD887839D8EE1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:cleaning_gauges"
+					criterion: ""
+					id: "778F3EA6EEB53A77"
+					title: "{everlit.quest.practice_mekanism_cleaning_gauges.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_cleaning_gauges.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_pump.text0}"]
+			icon: "mekanism:electric_pump"
+			id: "7826F0CF884633BA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:pump"
+					criterion: ""
+					id: "4530946F8652F4FC"
+					title: "{everlit.quest.practice_mekanism_pump.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_pump.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_fluid_transport.text0}"]
+			icon: "mekanism:basic_mechanical_pipe"
+			id: "30DDA30EE2CB7242"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:fluid_transport"
+					criterion: ""
+					id: "6213830CC269B410"
+					title: "{everlit.quest.practice_mekanism_fluid_transport.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_fluid_transport.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["30DDA30EE2CB7242"]
+			description: ["{everlit.quest.practice_mekanism_plenisher.text0}"]
+			icon: "mekanism:fluidic_plenisher"
+			id: "6DC69950D64D5AED"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:plenisher"
+					criterion: ""
+					id: "172875FA08F06260"
+					title: "{everlit.quest.practice_mekanism_plenisher.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_plenisher.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_chemical_transport.text0}"]
+			icon: "mekanism:basic_pressurized_tube"
+			id: "6815AFA791F004D4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:chemical_transport"
+					criterion: ""
+					id: "541DA4FF7A0CBBFF"
+					title: "{everlit.quest.practice_mekanism_chemical_transport.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_chemical_transport.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_heat_transport.text0}"]
+			icon: "mekanism:basic_thermodynamic_conductor"
+			id: "38C3A2406E49DC36"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:heat_transport"
+					criterion: ""
+					id: "0B94F5135E119848"
+					title: "{everlit.quest.practice_mekanism_heat_transport.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_heat_transport.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_restrictive_item_transport.text0}"]
+			icon: "mekanism:restrictive_transporter"
+			id: "235DAF1F7F50735B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:restrictive_item_transport"
+					criterion: ""
+					id: "6BCF4052EDB9997E"
+					title: "{everlit.quest.practice_mekanism_restrictive_item_transport.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_restrictive_item_transport.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_diversion_item_transport.text0}"]
+			icon: "mekanism:diversion_transporter"
+			id: "62E599223FBBCC70"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:diversion_item_transport"
+					criterion: ""
+					id: "23792E4A9A23D6F1"
+					title: "{everlit.quest.practice_mekanism_diversion_item_transport.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_diversion_item_transport.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_simple_mass_storage.text0}"]
+			icon: "mekanism:basic_bin"
+			id: "0B3CF056313739F0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:simple_mass_storage"
+					criterion: ""
+					id: "501FFEC516CE78B1"
+					title: "{everlit.quest.practice_mekanism_simple_mass_storage.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_simple_mass_storage.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_moving_blocks.text0}"]
+			icon: "mekanism:cardboard_box"
+			id: "697A15BE14967C00"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:moving_blocks"
+					criterion: ""
+					id: "73E25F5A611519B8"
+					title: "{everlit.quest.practice_mekanism_moving_blocks.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_moving_blocks.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_robit.text0}"]
+			icon: "mekanism:robit"
+			id: "37C03E28B544843D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:robit"
+					criterion: ""
+					id: "4B548384B59E1BE6"
+					title: "{everlit.quest.practice_mekanism_robit.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_robit.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_seismic_vibrations.text0}"]
+			icon: "mekanism:seismic_vibrator"
+			id: "21BBDEFE9FE793E8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:seismic_vibrations"
+					criterion: ""
+					id: "74168462AA4A62A9"
+					title: "{everlit.quest.practice_mekanism_seismic_vibrations.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_seismic_vibrations.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_stone_generator.text0}"]
+			icon: "mekanism:upgrade_stone_generator"
+			id: "6AD0CA921D56E7DA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:stone_generator"
+					criterion: ""
+					id: "2179340950DA99ED"
+					title: "{everlit.quest.practice_mekanism_stone_generator.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_stone_generator.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_sawmill.text0}"]
+			icon: "mekanism:precision_sawmill"
+			id: "0E838D98F18BE928"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:sawmill"
+					criterion: ""
+					id: "55896F516EB33D41"
+					title: "{everlit.quest.practice_mekanism_sawmill.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_sawmill.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_liquifier.text0}"]
+			icon: "mekanism:nutritional_liquifier"
+			id: "1F141166B88A20EA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:liquifier"
+					criterion: ""
+					id: "6A7CB6CCE370545E"
+					title: "{everlit.quest.practice_mekanism_liquifier.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_liquifier.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["1F141166B88A20EA"]
+			description: ["{everlit.quest.practice_mekanism_full_canteen.text0}"]
+			icon: "mekanism:canteen"
+			id: "2C9E1AF86F1E2E77"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:full_canteen"
+					criterion: ""
+					id: "591E5146713DE75E"
+					title: "{everlit.quest.practice_mekanism_full_canteen.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_full_canteen.title}"
+			x: 8.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_basic_qio_drive.text0}"]
+			icon: "mekanism:qio_drive_base"
+			id: "68529F0037B1279D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:basic_qio_drive"
+					criterion: ""
+					id: "37D63E4B397517A1"
+					title: "{everlit.quest.practice_mekanism_basic_qio_drive.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_basic_qio_drive.title}"
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["68529F0037B1279D"]
+			description: ["{everlit.quest.practice_mekanism_qio_drive_array.text0}"]
+			icon: "mekanism:qio_drive_array"
+			id: "411B41FC84E4678C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:qio_drive_array"
+					criterion: ""
+					id: "28135DFC6AE5CBB1"
+					title: "{everlit.quest.practice_mekanism_qio_drive_array.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_qio_drive_array.title}"
+			x: 2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_qio_importer.text0}"]
+			icon: "mekanism:qio_importer"
+			id: "43D8C7D1E216E43B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:qio_importer"
+					criterion: ""
+					id: "4B03F65D68EC5679"
+					title: "{everlit.quest.practice_mekanism_qio_importer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_qio_importer.title}"
+			x: 4.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_qio_exporter.text0}"]
+			icon: "mekanism:qio_exporter"
+			id: "308CA22D84D52D67"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:qio_exporter"
+					criterion: ""
+					id: "16D47F3796EC1AEE"
+					title: "{everlit.quest.practice_mekanism_qio_exporter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_qio_exporter.title}"
+			x: 6.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_qio_redstone_adapter.text0}"]
+			icon: "mekanism:qio_redstone_adapter"
+			id: "69550D35711CBB01"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:qio_redstone_adapter"
+					criterion: ""
+					id: "0879D038A68EEFD1"
+					title: "{everlit.quest.practice_mekanism_qio_redstone_adapter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_qio_redstone_adapter.title}"
+			x: 8.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_mekanism_portable_qio_dashboard.text0}"]
+			icon: "mekanism:portable_qio_dashboard"
+			id: "7A8A152B144EEF0E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mekanism:portable_qio_dashboard"
+					criterion: ""
+					id: "77932391358C3B3B"
+					title: "{everlit.quest.practice_mekanism_portable_qio_dashboard.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mekanism_portable_qio_dashboard.title}"
+			x: 10.0d
+			y: 8.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_mek.sub0}"
+		"{everlit.chapter.practice_mek.sub1}"
+	]
+	title: "{everlit.chapter.practice_mek.title}"
+}

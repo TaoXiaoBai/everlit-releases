@@ -1,0 +1,397 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_drive"
+	group: "58D58CF8C5B3B17C"
+	icon: "create:water_wheel"
+	id: "1D6AF6A1726F2BC5"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_water_wheel.text0}"]
+			icon: "create:water_wheel"
+			id: "5C608768B90E2B5C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:water_wheel"
+					criterion: ""
+					id: "74F156A41D4DA958"
+					title: "{everlit.quest.practice_create_water_wheel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_water_wheel.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_shifting_gears.text0}"]
+			icon: "create:cogwheel"
+			id: "24D9248F89190B25"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:shifting_gears"
+					criterion: ""
+					id: "2656B7AEA26B19C7"
+					title: "{everlit.quest.practice_create_shifting_gears.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_shifting_gears.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_stressometer.text0}"]
+			icon: "create:stressometer"
+			id: "2B92755C9C0731A5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:stressometer"
+					criterion: ""
+					id: "3530D9B8BD8F2648"
+					title: "{everlit.quest.practice_create_stressometer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_stressometer.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_speed_controller.text0}"]
+			icon: "create:rotation_speed_controller"
+			id: "03FADDB183962058"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:speed_controller"
+					criterion: ""
+					id: "7206F412C5B660FA"
+					title: "{everlit.quest.practice_create_speed_controller.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_speed_controller.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_windmill_maxed.text0}"]
+			icon: "create:white_sail"
+			id: "6454F8449E877521"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:windmill_maxed"
+					criterion: ""
+					id: "3AAE282B8D61AB82"
+					title: "{everlit.quest.practice_create_windmill_maxed.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_windmill_maxed.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_connected_kinetic_battery.text0}"]
+			icon: "create_connected:kinetic_battery"
+			id: "65E0C3E951D30B8C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create_connected:kinetic_battery"
+					criterion: ""
+					id: "6627A292C43D37A0"
+					title: "{everlit.quest.practice_create_connected_kinetic_battery.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_connected_kinetic_battery.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_connected_overstress_clutch.text0}"]
+			icon: "create_connected:overstress_clutch"
+			id: "4129870AD175AF62"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create_connected:overstress_clutch"
+					criterion: ""
+					id: "07C265E067AEEC44"
+					title: "{everlit.quest.practice_create_connected_overstress_clutch.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_connected_overstress_clutch.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_connected_shear_pin.text0}"]
+			icon: "create_connected:shear_pin"
+			id: "6CDE97F9F91D8354"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create_connected:shear_pin"
+					criterion: ""
+					id: "565BCBCDE7237237"
+					title: "{everlit.quest.practice_create_connected_shear_pin.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_connected_shear_pin.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_connected_sequenced_pulse_generator.text0}"]
+			icon: "create_connected:sequenced_pulse_generator"
+			id: "1874FDCAF3D00234"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create_connected:sequenced_pulse_generator"
+					criterion: ""
+					id: "2AC7A7D231854D4B"
+					title: "{everlit.quest.practice_create_connected_sequenced_pulse_generator.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_connected_sequenced_pulse_generator.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_linked_controller.text0}"]
+			icon: "create:linked_controller"
+			id: "2C6D7C938B8BBC72"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:linked_controller"
+					criterion: ""
+					id: "0DB6D6E88D93D24D"
+					title: "{everlit.quest.practice_create_linked_controller.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_linked_controller.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_crushing_wheel.text0}"]
+			icon: "create:crushing_wheel"
+			id: "41C582DE25EC570D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:crushing_wheel"
+					criterion: ""
+					id: "37D59265556AA7B7"
+					title: "{everlit.quest.practice_create_crushing_wheel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_crushing_wheel.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["41C582DE25EC570D"]
+			description: ["{everlit.quest.practice_create_crusher_maxed_0000.text0}"]
+			icon: "create:speedometer"
+			id: "1AAB3ED7B39FE0D4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:crusher_maxed_0000"
+					criterion: ""
+					id: "57F814761F55F215"
+					title: "{everlit.quest.practice_create_crusher_maxed_0000.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_crusher_maxed_0000.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_saw_processing.text0}"]
+			icon: "create:mechanical_saw"
+			id: "25A9C3E9E3C78113"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:saw_processing"
+					criterion: ""
+					id: "0F93548338EE0C01"
+					title: "{everlit.quest.practice_create_saw_processing.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_saw_processing.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_deployer.text0}"]
+			icon: "create:deployer"
+			id: "530D6D707F47BBC1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:deployer"
+					criterion: ""
+					id: "2B6C47B7DC1E970B"
+					title: "{everlit.quest.practice_create_deployer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_deployer.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_mechanical_crafter.text0}"]
+			icon: "create:mechanical_crafter"
+			id: "73A3094D14A081A3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:mechanical_crafter"
+					criterion: ""
+					id: "7E45BB3DEA3C5E8D"
+					title: "{everlit.quest.practice_create_mechanical_crafter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_mechanical_crafter.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_steam_engine.text0}"]
+			icon: "create:steam_engine"
+			id: "13DF162B703CA2BD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:steam_engine"
+					criterion: ""
+					id: "023E55D01DEF31BE"
+					title: "{everlit.quest.practice_create_steam_engine.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_steam_engine.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_steam_whistle.text0}"]
+			icon: "create:steam_whistle"
+			id: "008EFC4F73100B06"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:steam_whistle"
+					criterion: ""
+					id: "53118B536D8DB9DC"
+					title: "{everlit.quest.practice_create_steam_whistle.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_steam_whistle.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_steam_engine_maxed.text0}"]
+			icon: "create:fluid_tank"
+			id: "0B0F699C9BD15384"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:steam_engine_maxed"
+					criterion: ""
+					id: "36F4A5D49FA98853"
+					title: "{everlit.quest.practice_create_steam_engine_maxed.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_steam_engine_maxed.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_pipe_organ.text0}"]
+			icon: "minecraft:note_block"
+			id: "2249D5A3294AAA6D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:pipe_organ"
+					criterion: ""
+					id: "4EC130B060463EA2"
+					title: "{everlit.quest.practice_create_pipe_organ.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_pipe_organ.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_drive.sub0}"
+		"{everlit.chapter.practice_drive.sub1}"
+	]
+	title: "{everlit.chapter.practice_drive.title}"
+}

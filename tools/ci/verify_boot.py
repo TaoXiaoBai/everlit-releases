@@ -428,6 +428,11 @@ def main(out_dir: Path) -> int:
     unlock = "industrialforegoing:recipes/misc/simulated_hydroponic_bed"
     registered = (load(reg / "advancements.json") or {}).get("ids", [])
     report("模拟水培床配方解锁进度", unlock in registered, unlock)
+    practice = {task["advancement"] for page, q in everlit_quests.all_quests(everlit_quests.load(ROOT))
+                if page["group"] == "practice" for task in q["tasks"]}
+    missing = sorted(practice.difference(registered))
+    report("实习手册进度已加载", bool(practice) and not missing,
+           f"{len(practice) - len(missing)}/{len(practice)}，缺 {missing[:10]}")
     dimensions = (load(reg / "dimensions.json") or {}).get("ids", [])
     for name in ("minecraft:the_nether", "minecraft:the_end", "the_bumblezone:the_bumblezone"):
         report("地形与维度注册 " + name, name in dimensions, name)

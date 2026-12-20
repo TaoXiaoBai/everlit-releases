@@ -1,0 +1,237 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_beasts"
+	group: "58D58CF8C5B3B17C"
+	icon: "minecraft:diamond_pickaxe"
+	id: "4F4779A40A2E5A4B"
+	order_index: 36
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_mowziesmobs_kill_grottol_fortune.text0}"]
+			icon: "minecraft:diamond_pickaxe"
+			id: "675CCEE5D1EF2D5F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mowziesmobs:kill_grottol_fortune"
+					criterion: ""
+					id: "3DC761A0598E488A"
+					title: "{everlit.quest.practice_mowziesmobs_kill_grottol_fortune.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mowziesmobs_kill_grottol_fortune.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_mowziesmobs_kill_grottol_silk_touch.text0}"]
+			icon: "mowziesmobs:captured_grottol"
+			id: "3D04EF2F2E5F60A1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mowziesmobs:kill_grottol_silk_touch"
+					criterion: ""
+					id: "5F4D2ECA03B4B2B9"
+					title: "{everlit.quest.practice_mowziesmobs_kill_grottol_silk_touch.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mowziesmobs_kill_grottol_silk_touch.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_mowziesmobs_kill_bluff.text0}"]
+			icon: "mowziesmobs:bluff_rod"
+			id: "09618EDBABBDE5A7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mowziesmobs:kill_bluff"
+					criterion: ""
+					id: "6CABA6D90CD34A65"
+					title: "{everlit.quest.practice_mowziesmobs_kill_bluff.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mowziesmobs_kill_bluff.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_mowziesmobs_kill_naga.text0}"]
+			icon: "mowziesmobs:naga_fang"
+			id: "2C143DEF79492B44"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mowziesmobs:kill_naga"
+					criterion: ""
+					id: "5D47497EC6C81ADA"
+					title: "{everlit.quest.practice_mowziesmobs_kill_naga.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mowziesmobs_kill_naga.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_mowziesmobs_sculptor_challenge.text0}"]
+			icon: "mowziesmobs:earthrend_gauntlet"
+			id: "3E935E2026072851"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mowziesmobs:sculptor_challenge"
+					criterion: ""
+					id: "5FB8ABA3ED368578"
+					title: "{everlit.quest.practice_mowziesmobs_sculptor_challenge.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mowziesmobs_sculptor_challenge.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_mowziesmobs_sneak_grove.text0}"]
+			icon: "mowziesmobs:umvuthana_mask_fear"
+			id: "3258944AB30B46D5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mowziesmobs:sneak_grove"
+					criterion: ""
+					id: "64AAA5BE4BE1667B"
+					title: "{everlit.quest.practice_mowziesmobs_sneak_grove.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mowziesmobs_sneak_grove.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_mowziesmobs_suns_blessing.text0}"]
+			icon: "mowziesmobs:grant_suns_blessing"
+			id: "008CBF604CC2D3A8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mowziesmobs:suns_blessing"
+					criterion: ""
+					id: "018E2183351246B8"
+					title: "{everlit.quest.practice_mowziesmobs_suns_blessing.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mowziesmobs_suns_blessing.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_mowziesmobs_steal_ice_crystal.text0}"]
+			icon: "minecraft:potion"
+			id: "5F01C539773B0C2B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "mowziesmobs:steal_ice_crystal"
+					criterion: ""
+					id: "13A87FCA25BFB579"
+					title: "{everlit.quest.practice_mowziesmobs_steal_ice_crystal.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_mowziesmobs_steal_ice_crystal.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_cataclysm_kill_clawdian.text0}"]
+			icon: "cataclysm:chitin_claw"
+			id: "3B16D17B1160E577"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "cataclysm:kill_clawdian"
+					criterion: ""
+					id: "428E56CECFF312DA"
+					title: "{everlit.quest.practice_cataclysm_kill_clawdian.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_cataclysm_kill_clawdian.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_cataclysm_kill_revenant.text0}"]
+			icon: "cataclysm:burning_ashes"
+			id: "238F75C46C09FEB7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "cataclysm:kill_revenant"
+					criterion: ""
+					id: "4C6D94A59A2E5FDB"
+					title: "{everlit.quest.practice_cataclysm_kill_revenant.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_cataclysm_kill_revenant.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.practice_cataclysm_kill_ender_golem.text0}"]
+			icon: "cataclysm:void_core"
+			id: "15B0E3BCFDD7800D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "cataclysm:kill_ender_golem"
+					criterion: ""
+					id: "1D54CB3FEF449619"
+					title: "{everlit.quest.practice_cataclysm_kill_ender_golem.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_cataclysm_kill_ender_golem.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_beasts.sub0}"
+		"{everlit.chapter.practice_beasts.sub1}"
+	]
+	title: "{everlit.chapter.practice_beasts.title}"
+}

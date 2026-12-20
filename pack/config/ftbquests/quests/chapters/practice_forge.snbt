@@ -1,0 +1,277 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_forge"
+	group: "58D58CF8C5B3B17C"
+	icon: "tconstruct:encyclopedia"
+	id: "5A53A9A7CD2E5AB1"
+	order_index: 27
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_tconstruct_foundry_encyclopedia.text0}"]
+			icon: "tconstruct:encyclopedia"
+			id: "7268E7CEFD63516A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "tconstruct:foundry/encyclopedia"
+					criterion: ""
+					id: "046D7F2BC27B4AD6"
+					title: "{everlit.quest.practice_tconstruct_foundry_encyclopedia.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_tconstruct_foundry_encyclopedia.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_tconstruct_smeltery_mighty_smelting.text0}"]
+			icon: "tconstruct:mighty_smelting"
+			id: "59676029D1507063"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "tconstruct:smeltery/mighty_smelting"
+					criterion: ""
+					id: "7122CC795EF05CB1"
+					title: "{everlit.quest.practice_tconstruct_smeltery_mighty_smelting.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_tconstruct_smeltery_mighty_smelting.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_tconstruct_foundry_fantastic_foundry.text0}"]
+			icon: "tconstruct:fantastic_foundry"
+			id: "494A016BE4F99227"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "tconstruct:foundry/fantastic_foundry"
+					criterion: ""
+					id: "1AD738C4FF4A9290"
+					title: "{everlit.quest.practice_tconstruct_foundry_fantastic_foundry.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_tconstruct_foundry_fantastic_foundry.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_tconstruct_foundry_alloyer.text0}"]
+			icon: "tconstruct:scorched_alloyer"
+			id: "46BCD6FFD671FB9C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "tconstruct:foundry/alloyer"
+					criterion: ""
+					id: "677D544DEB4970F5"
+					title: "{everlit.quest.practice_tconstruct_foundry_alloyer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_tconstruct_foundry_alloyer.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["46BCD6FFD671FB9C"]
+			description: ["{everlit.quest.practice_tconstruct_foundry_structure.text0}"]
+			icon: "tconstruct:foundry_controller"
+			id: "368B5C2FA2EE0A18"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "tconstruct:foundry/structure"
+					criterion: ""
+					id: "0ACB725D009B2DCB"
+					title: "{everlit.quest.practice_tconstruct_foundry_structure.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_tconstruct_foundry_structure.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_tconstruct_smeltery_tinkers_anvil.text0}"]
+			icon: "tconstruct:tinkers_anvil"
+			id: "4F3E32FB81ACE069"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "tconstruct:smeltery/tinkers_anvil"
+					criterion: ""
+					id: "4042DCEA6692C4C7"
+					title: "{everlit.quest.practice_tconstruct_smeltery_tinkers_anvil.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_tconstruct_smeltery_tinkers_anvil.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_tconstruct_tools_netherite_tier.text0}"]
+			icon: "minecraft:netherite_ingot"
+			id: "726012720EAE4F91"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "tconstruct:tools/netherite_tier"
+					criterion: ""
+					id: "23D1F6F96E7BA5A1"
+					title: "{everlit.quest.practice_tconstruct_tools_netherite_tier.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_tconstruct_tools_netherite_tier.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_tconstruct_tools_perfect_aim.text0}"]
+			icon: "minecraft:target"
+			id: "71F8E349BCAE4BD5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "tconstruct:tools/perfect_aim"
+					criterion: ""
+					id: "24FA91647D0CCA65"
+					title: "{everlit.quest.practice_tconstruct_tools_perfect_aim.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_tconstruct_tools_perfect_aim.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_tconstruct_foundry_plate_armor.text0}"]
+			icon: "tconstruct:plate_chestplate"
+			id: "419938992BEBED4C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "tconstruct:foundry/plate_armor"
+					criterion: ""
+					id: "5141CD906454AE3C"
+					title: "{everlit.quest.practice_tconstruct_foundry_plate_armor.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_tconstruct_foundry_plate_armor.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_tconstruct_world_piggybackpack.text0}"]
+			icon: "tconstruct:piggy_backpack"
+			id: "6DF1E65B629843F9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "tconstruct:world/piggybackpack"
+					criterion: ""
+					id: "6BF505E7B2167F05"
+					title: "{everlit.quest.practice_tconstruct_world_piggybackpack.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_tconstruct_world_piggybackpack.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_tconstruct_world_blood_island.text0}"]
+			icon: "tconstruct:blood_slime_sapling"
+			id: "2C6FDD1A398405E2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "tconstruct:world/blood_island"
+					criterion: ""
+					id: "69CB86D8A259EDD7"
+					title: "{everlit.quest.practice_tconstruct_world_blood_island.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_tconstruct_world_blood_island.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.practice_tconstruct_world_ender_island.text0}"]
+			icon: "tconstruct:ender_slime_sapling"
+			id: "51804591A35F655E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "tconstruct:world/ender_island"
+					criterion: ""
+					id: "3DA1500D1302856C"
+					title: "{everlit.quest.practice_tconstruct_world_ender_island.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_tconstruct_world_ender_island.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_tconstruct_world_slimesuit.text0}"]
+			icon: "tconstruct:slimy_chestplate"
+			id: "50625320936A4CF4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "tconstruct:world/slimesuit"
+					criterion: ""
+					id: "3D3F246F637F99E5"
+					title: "{everlit.quest.practice_tconstruct_world_slimesuit.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_tconstruct_world_slimesuit.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_forge.sub0}"
+		"{everlit.chapter.practice_forge.sub1}"
+	]
+	title: "{everlit.chapter.practice_forge.title}"
+}

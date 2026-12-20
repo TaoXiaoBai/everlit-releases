@@ -1,0 +1,317 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_pipes"
+	group: "58D58CF8C5B3B17C"
+	icon: "create:mechanical_pump"
+	id: "27251F1ABDA52C5F"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_mechanical_pump_0.text0}"]
+			icon: "create:mechanical_pump"
+			id: "276BA704FEC7BCA1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:mechanical_pump_0"
+					criterion: ""
+					id: "41DAB334A0A333FD"
+					title: "{everlit.quest.practice_create_mechanical_pump_0.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_mechanical_pump_0.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["276BA704FEC7BCA1"]
+			description: ["{everlit.quest.practice_create_water_supply.text0}"]
+			icon: "minecraft:water_bucket"
+			id: "245B3A8E2B1FFC81"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:water_supply"
+					criterion: ""
+					id: "52116D2768D6B543"
+					title: "{everlit.quest.practice_create_water_supply.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_water_supply.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["245B3A8E2B1FFC81"]
+			description: ["{everlit.quest.practice_create_glass_pipe.text0}"]
+			icon: "create:fluid_pipe"
+			id: "21718DD4AD2E2DA6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:glass_pipe"
+					criterion: ""
+					id: "6120FD3A44514A00"
+					title: "{everlit.quest.practice_create_glass_pipe.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_glass_pipe.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_hose_pulley.text0}"]
+			icon: "create:hose_pulley"
+			id: "42A12FEAD8BB72C5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:hose_pulley"
+					criterion: ""
+					id: "41E9B6AE8FA88300"
+					title: "{everlit.quest.practice_create_hose_pulley.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_hose_pulley.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42A12FEAD8BB72C5"]
+			description: ["{everlit.quest.practice_create_hose_pulley_lava.text0}"]
+			icon: "minecraft:lava_bucket"
+			id: "62D1015B6B30F559"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:hose_pulley_lava"
+					criterion: ""
+					id: "7FA8554B4E4D9076"
+					title: "{everlit.quest.practice_create_hose_pulley_lava.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_hose_pulley_lava.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_drain.text0}"]
+			icon: "create:item_drain"
+			id: "4950EBA705333D21"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:drain"
+					criterion: ""
+					id: "40D0F92E348C43D6"
+					title: "{everlit.quest.practice_create_drain.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_drain.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4950EBA705333D21"]
+			description: ["{everlit.quest.practice_create_chained_drain.text0}"]
+			icon: "create:belt_connector"
+			id: "781ABE3ACCE75598"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:chained_drain"
+					criterion: ""
+					id: "44554D14974F0DC6"
+					title: "{everlit.quest.practice_create_chained_drain.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_chained_drain.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_spout.text0}"]
+			icon: "create:spout"
+			id: "440EDBB5F3B9750F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:spout"
+					criterion: ""
+					id: "57B71F4D3387A42C"
+					title: "{everlit.quest.practice_create_spout.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_spout.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_honey_drain.text0}"]
+			icon: "minecraft:beehive"
+			id: "626C69C0DBE4ABFF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:honey_drain"
+					criterion: ""
+					id: "69BD7065C67B18E1"
+					title: "{everlit.quest.practice_create_honey_drain.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_honey_drain.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_chocolate_bucket.text0}"]
+			icon: "create:chocolate_bucket"
+			id: "773FF11931B6D16E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:chocolate_bucket"
+					criterion: ""
+					id: "4E8281C28B5EE56B"
+					title: "{everlit.quest.practice_create_chocolate_bucket.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_chocolate_bucket.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_backtank.text0}"]
+			icon: "create:copper_backtank"
+			id: "5E8D13AAE528AC1C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:backtank"
+					criterion: ""
+					id: "6C70A295DDA67A8B"
+					title: "{everlit.quest.practice_create_backtank.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_backtank.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5E8D13AAE528AC1C"]
+			description: ["{everlit.quest.practice_create_diving_suit.text0}"]
+			icon: "create:copper_diving_helmet"
+			id: "74C7EB3C194E5F97"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:diving_suit"
+					criterion: ""
+					id: "0E9474022A8177C7"
+					title: "{everlit.quest.practice_create_diving_suit.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_diving_suit.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_chute.text0}"]
+			icon: "create:chute"
+			id: "4F9370129BD977D9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:chute"
+					criterion: ""
+					id: "040227B4E84F4879"
+					title: "{everlit.quest.practice_create_chute.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_chute.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_funnel.text0}"]
+			icon: "create:andesite_funnel"
+			id: "42A62645C053301B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:funnel"
+					criterion: ""
+					id: "59C38F7CE4871B0C"
+					title: "{everlit.quest.practice_create_funnel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_funnel.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_create_portable_storage_interface.text0}"]
+			icon: "create:portable_storage_interface"
+			id: "27B999153E1D355D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:portable_storage_interface"
+					criterion: ""
+					id: "7EFCED1EB3325F9B"
+					title: "{everlit.quest.practice_create_portable_storage_interface.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_portable_storage_interface.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_pipes.sub0}"
+		"{everlit.chapter.practice_pipes.sub1}"
+	]
+	title: "{everlit.chapter.practice_pipes.title}"
+}
