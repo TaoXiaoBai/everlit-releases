@@ -289,7 +289,9 @@ def main(out_dir: Path) -> int:
     homing = ROOT / "design" / "sheets" / "homing.csv"
     if homing.exists():
         items = sorted(set(items) | {row["item"] for row in everlit_gen.read_csv(homing) if row["category"] == "锚点件"})
-    (out_dir / "recipes_wanted.json").write_text(json.dumps({"items": items, "namespaces": namespaces}), encoding="utf-8")
+    wanted = {"items": items, "namespaces": namespaces,
+              "fact_outputs": sorted({fact["output"] for fact in (sheet or {}).get("facts", [])})}
+    (out_dir / "recipes_wanted.json").write_text(json.dumps(wanted), encoding="utf-8")
     (out_dir / "quests_expected.json").write_text(json.dumps(expected, ensure_ascii=False), encoding="utf-8")
     print(f"ci_inputs: 标签 {len(tags)} 个，要追配方的物品 {len(items)} 个，任务 {expected['quests']} 个")
     return 0

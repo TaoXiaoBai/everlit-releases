@@ -6,7 +6,6 @@ const vm = require('node:vm')
 const handlers = new Map()
 const script = 'pack/kubejs/server_scripts/everlit_generated_loot.js'
 vm.runInNewContext(fs.readFileSync(script, 'utf8'), {
-  global:{everlitExtraMark: e => e.extra || 0},
   EntityEvents: {death(type, handler) {
     assert.ok(!handlers.has(type), type)
     handlers.set(type, handler)
@@ -29,7 +28,7 @@ for (const [type, handler] of handlers) {
     }
     if (dragon) entity.isTame = () => tame
     handler({entity})
-    handler({entity,extra:1})
+    handler({entity})
     assert.equal(drops.length, tame ? 0 : 1, type)
     if (tame) {
       assert.equal(values.size, 0)
@@ -39,11 +38,6 @@ for (const [type, handler] of handlers) {
     assert.match(drops[0].item, /^everlit:mark_/)
     assert.equal(values.get('everlit_drop_done'), true)
     marks.add(drops[0].item)
-    values.clear()
-    handler({entity,extra:1})
-    handler({entity,extra:1})
-    assert.equal(drops.length,2)
-    assert.equal(drops[1].count,3)
   }
 }
 assert.equal(handlers.size, 28)

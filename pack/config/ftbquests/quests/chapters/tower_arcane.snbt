@@ -10,10 +10,7 @@
 	quests: [
 		{
 			dependencies: ["00E2D3C613825A59"]
-			description: [
-				"{everlit.quest.master_arcane_bone_meal_open.text0}"
-				"{everlit.quest.master_arcane_bone_meal_open.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_bone_meal_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:bone_meal"
 			id: "6CE8E7E01B1F16D3"
@@ -44,10 +41,7 @@
 		}
 		{
 			dependencies: ["6CE8E7E01B1F16D3"]
-			description: [
-				"{everlit.quest.master_arcane_bone_meal_trim.text0}"
-				"{everlit.quest.master_arcane_bone_meal_trim.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_bone_meal_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:bone_meal"
 			id: "4BE7030CECEFB390"
@@ -78,10 +72,7 @@
 		}
 		{
 			dependencies: ["4BE7030CECEFB390"]
-			description: [
-				"{everlit.quest.master_arcane_bone_meal_batch.text0}"
-				"{everlit.quest.master_arcane_bone_meal_batch.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_bone_meal_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:bone_meal"
 			id: "1830BD7CF7181386"
@@ -112,10 +103,7 @@
 		}
 		{
 			dependencies: ["1830BD7CF7181386"]
-			description: [
-				"{everlit.quest.master_arcane_bone_meal_save.text0}"
-				"{everlit.quest.master_arcane_bone_meal_save.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_bone_meal_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:bone_meal"
 			id: "2A6CD841AC35E947"
@@ -146,10 +134,7 @@
 		}
 		{
 			dependencies: ["00E2D3C613825A59"]
-			description: [
-				"{everlit.quest.master_arcane_magenta_dye_open.text0}"
-				"{everlit.quest.master_arcane_magenta_dye_open.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_magenta_dye_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:magenta_dye"
 			id: "6C62DE5B8F951306"
@@ -180,10 +165,7 @@
 		}
 		{
 			dependencies: ["6C62DE5B8F951306"]
-			description: [
-				"{everlit.quest.master_arcane_magenta_dye_trim.text0}"
-				"{everlit.quest.master_arcane_magenta_dye_trim.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_magenta_dye_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:magenta_dye"
 			id: "56C1974408102BBE"
@@ -214,10 +196,7 @@
 		}
 		{
 			dependencies: ["56C1974408102BBE"]
-			description: [
-				"{everlit.quest.master_arcane_magenta_dye_batch.text0}"
-				"{everlit.quest.master_arcane_magenta_dye_batch.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_magenta_dye_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:magenta_dye"
 			id: "759E2B2AACA19528"
@@ -248,10 +227,7 @@
 		}
 		{
 			dependencies: ["759E2B2AACA19528"]
-			description: [
-				"{everlit.quest.master_arcane_magenta_dye_save.text0}"
-				"{everlit.quest.master_arcane_magenta_dye_save.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_magenta_dye_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:magenta_dye"
 			id: "6BE9CA7B567FFB8B"
@@ -282,10 +258,7 @@
 		}
 		{
 			dependencies: ["00E2D3C613825A59"]
-			description: [
-				"{everlit.quest.master_arcane_blue_dye_open.text0}"
-				"{everlit.quest.master_arcane_blue_dye_open.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_blue_dye_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:blue_dye"
 			id: "618D03EE25E411EF"
@@ -316,10 +289,7 @@
 		}
 		{
 			dependencies: ["618D03EE25E411EF"]
-			description: [
-				"{everlit.quest.master_arcane_blue_dye_trim.text0}"
-				"{everlit.quest.master_arcane_blue_dye_trim.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_blue_dye_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:blue_dye"
 			id: "22FE08057DF6B6BF"
@@ -350,10 +320,7 @@
 		}
 		{
 			dependencies: ["22FE08057DF6B6BF"]
-			description: [
-				"{everlit.quest.master_arcane_blue_dye_batch.text0}"
-				"{everlit.quest.master_arcane_blue_dye_batch.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_blue_dye_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:blue_dye"
 			id: "5A37ED8D6AB943BE"
@@ -384,10 +351,7 @@
 		}
 		{
 			dependencies: ["5A37ED8D6AB943BE"]
-			description: [
-				"{everlit.quest.master_arcane_blue_dye_save.text0}"
-				"{everlit.quest.master_arcane_blue_dye_save.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_blue_dye_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:blue_dye"
 			id: "46F2B3244E88F579"
@@ -418,10 +382,7 @@
 		}
 		{
 			dependencies: ["00E2D3C613825A59"]
-			description: [
-				"{everlit.quest.master_arcane_paper_open.text0}"
-				"{everlit.quest.master_arcane_paper_open.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_paper_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:paper"
 			id: "2C1EA476AFBA3C6C"
@@ -452,10 +413,7 @@
 		}
 		{
 			dependencies: ["2C1EA476AFBA3C6C"]
-			description: [
-				"{everlit.quest.master_arcane_paper_trim.text0}"
-				"{everlit.quest.master_arcane_paper_trim.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_paper_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:paper"
 			id: "58AF578FDFF2B516"
@@ -486,10 +444,7 @@
 		}
 		{
 			dependencies: ["58AF578FDFF2B516"]
-			description: [
-				"{everlit.quest.master_arcane_paper_batch.text0}"
-				"{everlit.quest.master_arcane_paper_batch.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_paper_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:paper"
 			id: "06F5F7DB0F6D1A8A"
@@ -520,10 +475,7 @@
 		}
 		{
 			dependencies: ["06F5F7DB0F6D1A8A"]
-			description: [
-				"{everlit.quest.master_arcane_paper_save.text0}"
-				"{everlit.quest.master_arcane_paper_save.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_paper_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:paper"
 			id: "3265BAA55511CF4F"
@@ -554,10 +506,7 @@
 		}
 		{
 			dependencies: ["00E2D3C613825A59"]
-			description: [
-				"{everlit.quest.master_arcane_book_open.text0}"
-				"{everlit.quest.master_arcane_book_open.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_book_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:book"
 			id: "3E0ACF2B003CFDF4"
@@ -588,10 +537,7 @@
 		}
 		{
 			dependencies: ["3E0ACF2B003CFDF4"]
-			description: [
-				"{everlit.quest.master_arcane_book_trim.text0}"
-				"{everlit.quest.master_arcane_book_trim.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_book_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:book"
 			id: "0D8329D5C291A06D"
@@ -622,10 +568,7 @@
 		}
 		{
 			dependencies: ["0D8329D5C291A06D"]
-			description: [
-				"{everlit.quest.master_arcane_book_batch.text0}"
-				"{everlit.quest.master_arcane_book_batch.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_book_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:book"
 			id: "5A0CC7513783D505"
@@ -656,10 +599,7 @@
 		}
 		{
 			dependencies: ["5A0CC7513783D505"]
-			description: [
-				"{everlit.quest.master_arcane_book_save.text0}"
-				"{everlit.quest.master_arcane_book_save.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_book_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:book"
 			id: "0F80AAAA28FA359B"
@@ -690,10 +630,7 @@
 		}
 		{
 			dependencies: ["00E2D3C613825A59"]
-			description: [
-				"{everlit.quest.master_arcane_spectral_arrow_open.text0}"
-				"{everlit.quest.master_arcane_spectral_arrow_open.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_spectral_arrow_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:spectral_arrow"
 			id: "4FD4408942C4951A"
@@ -724,10 +661,7 @@
 		}
 		{
 			dependencies: ["4FD4408942C4951A"]
-			description: [
-				"{everlit.quest.master_arcane_spectral_arrow_trim.text0}"
-				"{everlit.quest.master_arcane_spectral_arrow_trim.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_spectral_arrow_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:spectral_arrow"
 			id: "28B281B43C49D6FC"
@@ -758,10 +692,7 @@
 		}
 		{
 			dependencies: ["28B281B43C49D6FC"]
-			description: [
-				"{everlit.quest.master_arcane_spectral_arrow_batch.text0}"
-				"{everlit.quest.master_arcane_spectral_arrow_batch.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_spectral_arrow_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:spectral_arrow"
 			id: "0F34CF20CEF7BBA0"
@@ -792,10 +723,7 @@
 		}
 		{
 			dependencies: ["0F34CF20CEF7BBA0"]
-			description: [
-				"{everlit.quest.master_arcane_spectral_arrow_save.text0}"
-				"{everlit.quest.master_arcane_spectral_arrow_save.text1}"
-			]
+			description: ["{everlit.quest.master_arcane_spectral_arrow_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:spectral_arrow"
 			id: "24C9F3758A6C3F35"

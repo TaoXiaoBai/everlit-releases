@@ -394,7 +394,7 @@ ServerEvents.loaded(function (event) {
 
 // 任务书的文字里写了一些模组的做法（“石磨磨砂砾出燧石”之类）。这里把“谁能做出这些物品”的真实配方导出来，
 // 由 verify_boot.py 拿去和 design/sheets/quests.json 里的 facts 逐条核对。
-// 要查哪些物品由 boot_test.sh 写在 recipes_wanted.json 里。原生配方按物品和类型各记前 6 条，脚本新增的另计。
+// 要查哪些物品由 boot_test.sh 写在 recipes_wanted.json 里。任务书做法必须查全。仅供参考的物品按类型各记前 6 条，脚本新增的另计。
 var EVERLIT_CI_TRACE_KEYS = { result: true, results: true, output: true, outputs: true, itemOutputs: true }
 
 // 产物可能不在最外层：有的模组把真正的配方包在里面一层（例如 Botania 的 gog_alternation 有 base 和 gog 两份）。
@@ -450,6 +450,11 @@ ServerEvents.recipes(function (event) {
     return
   }
   var items = []
+  var complete = {}
+  var outputs = wanted.get('fact_outputs')
+  if (outputs != null) {
+    for (var o = 0; o < outputs.size(); o++) complete[String(outputs.get(o))] = true
+  }
   var list = wanted.get('items')
   for (var i = 0; i < list.size(); i++) {
     items.push(String(list.get(i)))
@@ -542,8 +547,8 @@ ServerEvents.recipes(function (event) {
       if (everlitCiTraceProduces(parsed, quoted, 0)) {
         var type = everlitCiTraceType(parsed, recipe)
         var count = perType[items[k]][type] || 0
-        // 例如六种鱼类切配已占满骨粉名额。保留后续新增的切胚配方，才能核对副产物。
-        if (fresh || count < 6) {
+        // 同类配方顺序会随模组变化。旧输入没有事实清单时也查全，避免把未采到误判为不存在。
+        if (fresh || outputs == null || complete[items[k]] === true || count < 6) {
           perType[items[k]][type] = count + 1
           out[items[k]].push({ id: recipeId, type: type, json: parsed })
         }

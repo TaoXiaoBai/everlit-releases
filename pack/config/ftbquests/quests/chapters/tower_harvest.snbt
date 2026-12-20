@@ -10,10 +10,7 @@
 	quests: [
 		{
 			dependencies: ["7A70F100F18F7CA0"]
-			description: [
-				"{everlit.quest.master_harvest_bread_open.text0}"
-				"{everlit.quest.master_harvest_bread_open.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_bread_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:bread"
 			id: "189070EB2FC83E88"
@@ -44,10 +41,7 @@
 		}
 		{
 			dependencies: ["189070EB2FC83E88"]
-			description: [
-				"{everlit.quest.master_harvest_bread_trim.text0}"
-				"{everlit.quest.master_harvest_bread_trim.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_bread_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:bread"
 			id: "5322188B6BA03D6E"
@@ -78,10 +72,7 @@
 		}
 		{
 			dependencies: ["5322188B6BA03D6E"]
-			description: [
-				"{everlit.quest.master_harvest_bread_batch.text0}"
-				"{everlit.quest.master_harvest_bread_batch.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_bread_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:bread"
 			id: "3A708F33607A1448"
@@ -112,10 +103,7 @@
 		}
 		{
 			dependencies: ["3A708F33607A1448"]
-			description: [
-				"{everlit.quest.master_harvest_bread_save.text0}"
-				"{everlit.quest.master_harvest_bread_save.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_bread_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:bread"
 			id: "58D8DCB3B10152FF"
@@ -146,10 +134,7 @@
 		}
 		{
 			dependencies: ["7A70F100F18F7CA0"]
-			description: [
-				"{everlit.quest.master_harvest_baked_potato_open.text0}"
-				"{everlit.quest.master_harvest_baked_potato_open.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_baked_potato_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:baked_potato"
 			id: "7F31BB6E0379C4E0"
@@ -180,10 +165,7 @@
 		}
 		{
 			dependencies: ["7F31BB6E0379C4E0"]
-			description: [
-				"{everlit.quest.master_harvest_baked_potato_trim.text0}"
-				"{everlit.quest.master_harvest_baked_potato_trim.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_baked_potato_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:baked_potato"
 			id: "12D291EBA121828B"
@@ -214,10 +196,7 @@
 		}
 		{
 			dependencies: ["12D291EBA121828B"]
-			description: [
-				"{everlit.quest.master_harvest_baked_potato_batch.text0}"
-				"{everlit.quest.master_harvest_baked_potato_batch.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_baked_potato_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:baked_potato"
 			id: "18F023932466E46B"
@@ -248,10 +227,7 @@
 		}
 		{
 			dependencies: ["18F023932466E46B"]
-			description: [
-				"{everlit.quest.master_harvest_baked_potato_save.text0}"
-				"{everlit.quest.master_harvest_baked_potato_save.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_baked_potato_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:baked_potato"
 			id: "3A998FE8CB04F6AF"
@@ -282,10 +258,7 @@
 		}
 		{
 			dependencies: ["7A70F100F18F7CA0"]
-			description: [
-				"{everlit.quest.master_harvest_cooked_cod_open.text0}"
-				"{everlit.quest.master_harvest_cooked_cod_open.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_cooked_cod_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:cooked_cod"
 			id: "49B8113CCCA76406"
@@ -316,10 +289,7 @@
 		}
 		{
 			dependencies: ["49B8113CCCA76406"]
-			description: [
-				"{everlit.quest.master_harvest_cooked_cod_trim.text0}"
-				"{everlit.quest.master_harvest_cooked_cod_trim.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_cooked_cod_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:cooked_cod"
 			id: "526D724304C3296E"
@@ -350,10 +320,7 @@
 		}
 		{
 			dependencies: ["526D724304C3296E"]
-			description: [
-				"{everlit.quest.master_harvest_cooked_cod_batch.text0}"
-				"{everlit.quest.master_harvest_cooked_cod_batch.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_cooked_cod_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:cooked_cod"
 			id: "7AA39A57425E259B"
@@ -384,10 +351,7 @@
 		}
 		{
 			dependencies: ["7AA39A57425E259B"]
-			description: [
-				"{everlit.quest.master_harvest_cooked_cod_save.text0}"
-				"{everlit.quest.master_harvest_cooked_cod_save.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_cooked_cod_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:cooked_cod"
 			id: "1D49C5E039736765"
@@ -418,10 +382,7 @@
 		}
 		{
 			dependencies: ["7A70F100F18F7CA0"]
-			description: [
-				"{everlit.quest.master_harvest_cooked_salmon_open.text0}"
-				"{everlit.quest.master_harvest_cooked_salmon_open.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_cooked_salmon_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:cooked_salmon"
 			id: "11579946C87AFE4E"
@@ -452,10 +413,7 @@
 		}
 		{
 			dependencies: ["11579946C87AFE4E"]
-			description: [
-				"{everlit.quest.master_harvest_cooked_salmon_trim.text0}"
-				"{everlit.quest.master_harvest_cooked_salmon_trim.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_cooked_salmon_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:cooked_salmon"
 			id: "7C933C379B819C3C"
@@ -486,10 +444,7 @@
 		}
 		{
 			dependencies: ["7C933C379B819C3C"]
-			description: [
-				"{everlit.quest.master_harvest_cooked_salmon_batch.text0}"
-				"{everlit.quest.master_harvest_cooked_salmon_batch.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_cooked_salmon_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:cooked_salmon"
 			id: "3AD4A614191784B3"
@@ -520,10 +475,7 @@
 		}
 		{
 			dependencies: ["3AD4A614191784B3"]
-			description: [
-				"{everlit.quest.master_harvest_cooked_salmon_save.text0}"
-				"{everlit.quest.master_harvest_cooked_salmon_save.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_cooked_salmon_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:cooked_salmon"
 			id: "1D2C505D512F6CB6"
@@ -554,10 +506,7 @@
 		}
 		{
 			dependencies: ["7A70F100F18F7CA0"]
-			description: [
-				"{everlit.quest.master_harvest_cooked_beef_open.text0}"
-				"{everlit.quest.master_harvest_cooked_beef_open.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_cooked_beef_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:cooked_beef"
 			id: "7856DE162D4726F8"
@@ -588,10 +537,7 @@
 		}
 		{
 			dependencies: ["7856DE162D4726F8"]
-			description: [
-				"{everlit.quest.master_harvest_cooked_beef_trim.text0}"
-				"{everlit.quest.master_harvest_cooked_beef_trim.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_cooked_beef_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:cooked_beef"
 			id: "6A12D9F0EB7F0AF7"
@@ -622,10 +568,7 @@
 		}
 		{
 			dependencies: ["6A12D9F0EB7F0AF7"]
-			description: [
-				"{everlit.quest.master_harvest_cooked_beef_batch.text0}"
-				"{everlit.quest.master_harvest_cooked_beef_batch.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_cooked_beef_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:cooked_beef"
 			id: "7FA374C4DC61F9C4"
@@ -656,10 +599,7 @@
 		}
 		{
 			dependencies: ["7FA374C4DC61F9C4"]
-			description: [
-				"{everlit.quest.master_harvest_cooked_beef_save.text0}"
-				"{everlit.quest.master_harvest_cooked_beef_save.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_cooked_beef_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:cooked_beef"
 			id: "646D45A72AC5E260"
@@ -690,10 +630,7 @@
 		}
 		{
 			dependencies: ["7A70F100F18F7CA0"]
-			description: [
-				"{everlit.quest.master_harvest_pumpkin_pie_open.text0}"
-				"{everlit.quest.master_harvest_pumpkin_pie_open.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_pumpkin_pie_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:pumpkin_pie"
 			id: "131FAD562B734BE1"
@@ -724,10 +661,7 @@
 		}
 		{
 			dependencies: ["131FAD562B734BE1"]
-			description: [
-				"{everlit.quest.master_harvest_pumpkin_pie_trim.text0}"
-				"{everlit.quest.master_harvest_pumpkin_pie_trim.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_pumpkin_pie_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:pumpkin_pie"
 			id: "57332DAC2F91570E"
@@ -758,10 +692,7 @@
 		}
 		{
 			dependencies: ["57332DAC2F91570E"]
-			description: [
-				"{everlit.quest.master_harvest_pumpkin_pie_batch.text0}"
-				"{everlit.quest.master_harvest_pumpkin_pie_batch.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_pumpkin_pie_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:pumpkin_pie"
 			id: "14E167506F60918F"
@@ -792,10 +723,7 @@
 		}
 		{
 			dependencies: ["14E167506F60918F"]
-			description: [
-				"{everlit.quest.master_harvest_pumpkin_pie_save.text0}"
-				"{everlit.quest.master_harvest_pumpkin_pie_save.text1}"
-			]
+			description: ["{everlit.quest.master_harvest_pumpkin_pie_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:pumpkin_pie"
 			id: "59A9687D114A4598"
