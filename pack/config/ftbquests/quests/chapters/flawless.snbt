@@ -1,0 +1,94 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "flawless"
+	group: "7660FC59354EE71A"
+	icon: "minecraft:shield"
+	id: "3F6C116F757BDFE7"
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: [
+				"{everlit.quest.flawless_wither.text0}"
+				"{everlit.quest.flawless_wither.text1}"
+				"{everlit.quest.flawless_wither.text2}"
+				"{everlit.quest.flawless_wither.text3}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:nether_star"
+			id: "028BD20E8A2EF342"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:trial/flawless_wither"
+					criterion: ""
+					id: "37FCF8003A4C56C4"
+					title: "{everlit.quest.flawless_wither.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.flawless_wither.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: [
+				"{everlit.quest.flawless_guardian.text0}"
+				"{everlit.quest.flawless_guardian.text1}"
+				"{everlit.quest.flawless_guardian.text2}"
+				"{everlit.quest.flawless_guardian.text3}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:wet_sponge"
+			id: "48BFA30C7A4951EE"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:trial/flawless_guardian"
+					criterion: ""
+					id: "5496332EA82919C9"
+					title: "{everlit.quest.flawless_guardian.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.flawless_guardian.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4F7D7EF6DCA83401"]
+			description: [
+				"{everlit.quest.flawless_warden.text0}"
+				"{everlit.quest.flawless_warden.text1}"
+				"{everlit.quest.flawless_warden.text2}"
+				"{everlit.quest.flawless_warden.text3}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:sculk_catalyst"
+			id: "351CBE3E0650B8D6"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:trial/flawless_warden"
+					criterion: ""
+					id: "76B3FBAD348D0A8E"
+					title: "{everlit.quest.flawless_warden.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.flawless_warden.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+	]
+	title: "{everlit.chapter.flawless.title}"
+}

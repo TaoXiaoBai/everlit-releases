@@ -104,3 +104,6 @@ ServerEvents.commandRegistry(function (event) {
   })
   event.register(root)
 })
+
+global.everlitTrialEligible = everlitTrialEligible
+global.everlitTrialProgress = everlitTrialProgress
