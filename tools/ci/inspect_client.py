@@ -35,6 +35,63 @@ def menu_timing(lines, limit=180):
     return "**告警**", "未找到启动或主菜单事件，无法计时"
 
 
+# 仅供摘要分组。不得跳过崩溃、兼容性、资源、联网或游戏自测的既有检查。
+# 键为来源与完整首行，必要时还要对照紧跟的异常栈和调用方。
+ERROR_BASELINE = {
+    ("EMI/", "Exception thrown registering repair recipes"):
+        (28, ("java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0",
+              "dev.emi.emi.VanillaPlugin.addRepair(VanillaPlugin.java:")),
+    ("pneumaticcraft/", "detected someone trying to get recipes for PneumaticCraftRecipeType"
+     "[pneumaticcraft:fuel_quality] with no world available - returning empty recipe list"): (24, ()),
+    ("net.minecraft.client.Minecraft/", "Failed to verify authentication"):
+        (1, ("com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401",)),
+    ("net.minecraft.client.multiplayer.AccountProfileKeyPairManager/", "Failed to retrieve profile key pair"):
+        (1, ("java.io.IOException: Could not retrieve profile key pair",)),
+    ("net.minecraft.client.sounds.SoundEngine/SOUNDS", "Error starting SoundSystem. Turning off sounds & music"):
+        (1, ("java.lang.IllegalStateException: Failed to open OpenAL device",)),
+    ("structurize/", "-" * 65): (1, ("Invalid DataFixer detected", "org.embeddedt.modernfix.dfu.LazyDataFixer")),
+    ("ModernFix/", "A mod is calling registerReloadListener at the wrong time. This will cause random concurrency "
+     "crashes when ModernFix is not installed. Please report this to them. If you are a modder, refer to "
+     "https://github.com/embeddedt/ModernFix/wiki/registerReloadListener-called-on-wrong-thread for more information."):
+        (1, ("it.zerono.mods.zerocore.internal.proxy.ClientProxy.addResourceReloadListener",)),
+    ("Embeddium-MixinTaintDetector/", "Mod mixin into Embeddium internals detected. This instance is now tainted. "
+     "The Embeddium team does not provide any guarantee of support for issues encountered while such mods are installed."):
+        (1, ("Mod(s) [fusion] are modifying Embeddium class me.jellysquid.mods.sodium.client.world.WorldSlice",)),
+}
+
+
+def new_errors(lines):
+    seen, new = Counter(), Counter()
+    for i, line in enumerate(lines):
+        match = LINE.match(line)
+        if not match or match["level"] not in ("ERROR", "FATAL"):
+            continue
+        key = match["logger"], match["msg"].strip()
+        limit, expected = ERROR_BASELINE.get(key, (0, ()))
+        following = []
+        for detail in lines[i+1:i+7]:
+            if LINE.match(detail):
+                if not following and key[0] == "Embeddium-MixinTaintDetector/" and "/WARN]" in detail:
+                    following.append(detail)
+                break
+            following.append(detail)
+        stack = "\n".join(following)
+        if key[0] == "EMI/" and limit:
+            site = re.search(r"dev\.emi\.emi\.VanillaPlugin\.addRepair\(VanillaPlugin\.java:(\d+)\)", stack)
+            location = site[1] if site else ""
+            limit = {"498": 17, "502": 11}.get(location, 0)
+            key = (key[0], key[1] + " @" + location)
+        seen[key] += 1
+        if match["level"] == "FATAL" or seen[key] > limit or any(x not in stack for x in expected):
+            new[key] += 1
+    return new
+
+
+def model_errors(lines):
+    return [key for key in ("industrialforegoing:transporter#inventory", "supplementaries:block/hanging_flower_pot_rope")
+            if any(f"Exception baking {key}:" in line for line in lines)]
+
+
 def structure_errors(lines):
     # 锚点随模板而异。只识别这两类游戏报错，不依赖某份存档的坐标。
     counts = Counter()
@@ -140,7 +197,7 @@ def main(argv):
     structures = structure_errors(text)
     print(f"| 结构放置 | {'**不符**' if structures else '通过'} | 悬挂位置异常 {structures['anchor']}，感测体监听异常 {structures['sensor']} |")
     print(f"| 已修复资源的加载错误 | {'**不符**' if compat else '通过'} | {'、'.join(compat) or '0 项'} |")
-    levels, resource_all, resource_own, errors = Counter(), [], [], Counter()
+    levels, resource_all, resource_own = Counter(), [], []
     joined = False
     for line in text:
         if "joined the game" in line or "Preparing spawn area" in line or "Saving and pausing game" in line:
@@ -148,8 +205,6 @@ def main(argv):
         m = LINE.match(line)
         if m:
             levels[m["level"]] += 1
-            if m["level"] in ("ERROR", "FATAL"):
-                errors[m["logger"]] += 1
         if RESOURCE.search(line):
             resource_all.append(line)
             if "everlit" in line:
@@ -330,9 +385,16 @@ def main(argv):
         if repair:
             print(f"| EMI 的修理配方报错 | {'记录' if repair <= 28 else '**不符**'} | {repair} 条（天境空修理标签基线 28 条） |")
             emi_ok = emi_ok and repair <= 28
-    if errors:
-        top = "；".join(f"{k} {v}" for k, v in errors.most_common(6))
-        print(f"| ERROR 最多的来源 | 记录 | {top} |")
+    missing_models = model_errors(text)
+    print(f"| 传送器和悬挂花盆绳模型 | {'**不符**' if missing_models else '通过'} | "
+          f"{'、'.join(missing_models) or '未发现烘焙错误'} |")
+    unexpected = new_errors(text)
+    if unexpected:
+        print(f"| 基线外 ERROR 或 FATAL | 提示 | {sum(unexpected.values())} 行，见下方 |")
+        print("\n基线外的日志（前 10 类）\n\n```")
+        for (logger, msg), count in unexpected.most_common(10):
+            print(f"{count} × {logger} {msg[:260]}")
+        print("```")
     if screens:
         print("\n界面切换记录（最后 25 次）：\n\n```")
         print("\n".join(screens[-25:]))
@@ -349,8 +411,10 @@ def main(argv):
         print("\n日志末尾：\n\n```")
         print("\n".join(x[:300] for x in text[-60:]))
         print("```")
-    ok = not side_errors and outcome == "success" and joined and not compat and not structures and not resets and not crashes and not resource_own and player_ok and hold_ok and not oom and emi_ok and text_ok and lang_ok and forge_ok and popup_ok and opening_ok and names_ok and not broken
+    ok = not missing_models and not side_errors and outcome == "success" and joined and not compat and not structures and not resets and not crashes and not resource_own and player_ok and hold_ok and not oom and emi_ok and text_ok and lang_ok and forge_ok and popup_ok and opening_ok and names_ok and not broken
     desc = f"{'进了世界' if joined else '没进世界'}；ERROR {levels['ERROR']}；本包资源报错 {len(resource_own)}"
+    if unexpected:
+        desc += f"；基线外 {sum(unexpected.values())} 行"
     if structures:
         desc += f"；悬挂位置异常 {structures['anchor']}，感测体监听异常 {structures['sensor']}"
     print(f"\nstate={'success' if ok else 'failure'}\ndesc={desc}")

@@ -1496,6 +1496,27 @@ class ServerWait(unittest.TestCase):
 
 
 class PhaseOne(unittest.TestCase):
+    def test_client_error_report_uses_source_stack_and_count(self):
+        report = inspect_client.new_errors
+        def error(logger, msg):
+            return f"[00:04] [main/ERROR] [{logger}]: {msg}"
+        fuel = next(key for key in inspect_client.ERROR_BASELINE if key[0] == "pneumaticcraft/")
+        raw = error(*fuel)
+        self.assertFalse(report([raw] * 24))
+        self.assertEqual(sum(report([raw] * 25).values()), 1)
+        self.assertEqual(sum(report([raw + "!", raw.replace("ERROR", "FATAL"), raw.replace("pneumaticcraft/", "other/")]).values()), 3)
+        emi = [error("EMI/", "Exception thrown registering repair recipes"),
+               "java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0",
+               "at dev.emi.emi.VanillaPlugin.addRepair(VanillaPlugin.java:498)"]
+        self.assertFalse(report(emi * 17))
+        self.assertEqual(sum(report(emi * 18).values()), 1)
+        self.assertTrue(report(emi[:1] + ["new cause"] + emi))
+        self.assertTrue(report(emi[:2] + [emi[2].replace("498", "501")]))
+        for name in ("industrialforegoing:transporter#inventory", "supplementaries:block/hanging_flower_pot_rope"):
+            lines = [error("ModernFix/", "Exception baking " + name + ": missing")]
+            self.assertTrue(report(lines))
+            self.assertEqual(inspect_client.model_errors(lines), [name])
+
     def test_client_requires_unambiguous_completion(self):
         ready = "放行。EMI 载入完=true，真玩家自测结束=true，超时=false，等了约 228 秒"
         late = "放行。EMI 载入完=true，真玩家自测结束=false，超时=true，等了约 240 秒"
