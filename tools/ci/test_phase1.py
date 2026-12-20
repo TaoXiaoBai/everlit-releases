@@ -1036,6 +1036,45 @@ class Expansion(unittest.TestCase):
         for lines in ([], [vanilla, start], [start, other], [start, vanilla + " -> 无"]):
             self.assertIn("无法计时", inspect_client.menu_timing(lines)[1])
 
+    def test_recipe_yield_claims(self):
+        data = json.loads(Path("design/sheets/quests.json").read_text())
+        recipes = json.loads(Path("design/sheets/recipes.json").read_text())
+        lookup = {q["key"]: q for _, q in everlit_quests.all_quests(data)}
+        self.assertEqual(everlit_quests.validate_yields(data, recipes), [])
+        for key, before, after in (
+            ("ch5_arcane_first", "火种胚一次合成出十六个", "最后一步每做一次出十六个"),
+            ("arcane2_kindling", "一次只出两个", "一次只出四个"),
+            ("harvest5_kindling", "多出四个", "多出五个"),
+            ("artisan3_invar", "出三个殷钢锭", "出两个殷钢锭"),
+            ("ch3_arcane_first", "得到 1 个", "得到 4 个"),
+        ):
+            original = lookup[key]["text"]
+            lookup[key]["text"] = [x.replace(before, after) for x in original]
+            self.assertIn(key, str(everlit_quests.validate_yields(data, recipes)))
+            lookup[key]["text"] = original
+        for recipe in recipes:
+            if recipe["id"] == "kindling_nexus_t5":
+                recipe["outputs"] = ["8x everlit:kindling_nexus_t5"]
+                break
+        self.assertIn("ch5_nexus_first", str(everlit_quests.validate_yields(data, recipes)))
+        new = {"chapters": [{"quests": [{"key": "new", "text": ["工作台一次出三块。"]}]}]}
+        self.assertIn("Q-09", str(everlit_quests.validate_yields(new, [])))
+        new["chapters"][0]["quests"][0]["text"] = ["分出两个作备用，留出一格。"]
+        self.assertEqual(everlit_quests.validate_yields(new, []), [])
+
+    def test_mod_recipe_batch(self):
+        fact = {"output": "a:ingot", "batch_count": 3, "batch_tags": {"iron": 2, "nickel": 1}}
+        sample = {"result": [{"item": "a:ingot", "count": 3}],
+                  "ingredients": [{"value": [{"tag": "iron"}, {"tag": "dust"}], "count": 2},
+                                  {"tag": "nickel"}]}
+        self.assertTrue(verify_boot.batch_matches(sample, fact))
+        for prop in ({"chance": 0.5}, {"count": 1}, {"item": "b:ingot"}):
+            other = copy.deepcopy(sample)
+            other["result"][0].update(prop)
+            self.assertFalse(verify_boot.batch_matches(other, fact))
+        sample["ingredients"][0]["count"] = 1
+        self.assertFalse(verify_boot.batch_matches(sample, fact))
+
     def test_river_kitchen(self):
         path = ci_inputs.ROOT / "pack/kubejs/data/everlit/advancements/harvest/river_catch.json"
         catch = json.loads(path.read_text())["criteria"]["catch"]

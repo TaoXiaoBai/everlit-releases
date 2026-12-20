@@ -756,7 +756,10 @@
        "xp_levels": 3
       }
      ],
-     "optional": true
+     "optional": true,
+     "yields": {
+      "最后一步每做一次出{}个": "kindling_artisan_t1"
+     }
     },
     {
      "key": "ch1_artisan_stock",
@@ -803,7 +806,10 @@
        "have": "everlit:beacon_casing_t1",
        "count": 33
       }
-     ]
+     ],
+     "yields": {
+      "出{}块外壳": "beacon_casing_t1"
+     }
     },
     {
      "key": "ch1_nexus_door",
@@ -854,7 +860,10 @@
        "xp_levels": 3
       }
      ],
-     "optional": true
+     "optional": true,
+     "yields": {
+      "最后一步每做一次出{}个": "kindling_nexus_t1"
+     }
     },
     {
      "key": "ch1_nexus_stock",
@@ -952,7 +961,11 @@
        "xp_levels": 3
       }
      ],
-     "optional": true
+     "optional": true,
+     "yields": {
+      "火种胚出{}个": "kindling_blank_arcane_t1",
+      "每个火种胚变成{}个火种": "kindling_arcane_t1"
+     }
     },
     {
      "key": "ch1_arcane_stock",
@@ -999,7 +1012,10 @@
        "have": "everlit:beacon_lens_t1",
        "count": 8
       }
-     ]
+     ],
+     "yields": {
+      "出{}块": "beacon_lens_t1"
+     }
     },
     {
      "key": "ch1_expedition_door",
@@ -1050,7 +1066,11 @@
        "xp_levels": 3
       }
      ],
-     "optional": true
+     "optional": true,
+     "yields": {
+      "火种胚出{}个": "kindling_blank_expedition_t1",
+      "每个火种胚变成{}个火种": "kindling_expedition_t1"
+     }
     },
     {
      "key": "ch1_expedition_stock",
@@ -1318,7 +1338,16 @@
       {
        "xp_levels": 5
       }
-     ]
+     ],
+     "yields": {
+      "出{}个第": "tech_core_ch1",
+      "、{}个黄铜机壳": "home_brass_casing",
+      "或{}个同种工程块": [
+       "home_light_engineering",
+       "home_heavy_engineering",
+       "home_rs_engineering"
+      ]
+     }
     },
     {
      "key": "ch1_done",
@@ -1535,7 +1564,10 @@
       {
        "xp_levels": 3
       }
-     ]
+     ],
+     "yields": {
+      "取出{}个胚": "kindling_blank_harvest_t1"
+     }
     },
     {
      "key": "ch1_harvest_stock",
@@ -1605,7 +1637,10 @@
       {
        "xp_levels": 3
       }
-     ]
+     ],
+     "yields": {
+      "许可证做{}个胚": "kindling_blank_builder_t1"
+     }
     },
     {
      "key": "ch1_builder_stock",
@@ -2133,7 +2168,10 @@
        "item": "everlit:guild_coin_artisan",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个一阶锅炉火种胚": "kindling_blank_artisan_t1"
+     }
     },
     {
      "key": "artisan_fan",
@@ -2200,7 +2238,11 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个一阶锅炉火种": "kindling_artisan_t1",
+      "多出{}份灰烬": "kindling_artisan_t1#2"
+     }
     },
     {
      "key": "artisan_done",
@@ -2410,7 +2452,10 @@
        "item": "everlit:guild_coin_artisan",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个黄铜机壳": "home_brass_casing"
+     }
     },
     {
      "key": "artisan2_crafter",
@@ -2504,7 +2549,10 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个二阶锅炉火种": "kindling_artisan_t2"
+     }
     },
     {
      "key": "artisan2_done",
@@ -2628,7 +2676,10 @@
        "item": "everlit:guild_coin_artisan",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "一次出{}根": "home_pressure_tube"
+     }
     },
     {
      "key": "artisan3_chamber",
@@ -2794,7 +2845,11 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个三阶锅炉火种": "kindling_artisan_t3",
+      "多出{}份矿渣": "kindling_artisan_t3#2"
+     }
     },
     {
      "key": "artisan3_done",
@@ -3073,7 +3128,10 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个四阶锅炉火种": "kindling_artisan_t4"
+     }
     },
     {
      "key": "artisan4_done",
@@ -3200,7 +3258,11 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个五阶锅炉火种": "kindling_artisan_t5",
+      "多出{}块废电路板": "kindling_artisan_t5#2"
+     }
     },
     {
      "key": "artisan6_intro",
@@ -3300,7 +3362,11 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个六阶锅炉火种": "kindling_artisan_t6",
+      "多出{}块废电路板": "kindling_artisan_t6#2"
+     }
     },
     {
      "key": "artisan7_kindling",
@@ -3338,7 +3404,12 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个七阶锅炉火种": "kindling_artisan_t7",
+      "压出{}个七阶": "press_artisan_t7",
+      "和{}份金粒": "press_artisan_t7#2"
+     }
     },
     {
      "key": "artisan_whisk",
@@ -4884,7 +4955,10 @@
        "item": "everlit:guild_coin_nexus",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个一阶电弧火种胚": "kindling_blank_nexus_t1"
+     }
     },
     {
      "key": "nexus_coke_oven",
@@ -4977,7 +5051,10 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个一阶电弧火种": "kindling_nexus_t1"
+     }
     },
     {
      "key": "nexus_done",
@@ -5168,7 +5245,11 @@
        "item": "everlit:guild_coin_nexus",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "一次出{}个": "kindling_arcane_t2",
+      "不用的只出{}个": "kindling_arcane_t2_rune"
+     }
     },
     {
      "key": "nexus2_circuit",
@@ -5262,7 +5343,10 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个二阶电弧火种": "kindling_nexus_t2"
+     }
     },
     {
      "key": "nexus2_done",
@@ -5621,7 +5705,12 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个三阶电弧火种": "kindling_nexus_t3",
+      "压出{}个三阶": "press_nexus_t3",
+      "和{}份铁粒": "press_nexus_t3#2"
+     }
     },
     {
      "key": "nexus3_done",
@@ -5956,7 +6045,12 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个四阶电弧火种": "kindling_nexus_t4",
+      "压出{}个四阶": "press_nexus_t4",
+      "和{}份铁粒": "press_nexus_t4#2"
+     }
     },
     {
      "key": "nexus4_done",
@@ -6120,7 +6214,12 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个五阶电弧火种": "kindling_nexus_t5",
+      "压出{}个五阶": "press_nexus_t5",
+      "和{}份铁粒": "press_nexus_t5#2"
+     }
     },
     {
      "key": "nexus6_intro",
@@ -6249,7 +6348,12 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个六阶电弧火种": "kindling_nexus_t6",
+      "压出{}个六阶": "press_nexus_t6",
+      "和{}份铁粒": "press_nexus_t6#2"
+     }
     },
     {
      "key": "nexus7_kindling",
@@ -6287,7 +6391,12 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个七阶电弧火种": "kindling_nexus_t7",
+      "压出{}个七阶": "press_nexus_t7",
+      "和{}份铁粒": "press_nexus_t7#2"
+     }
     },
     {
      "key": "nexus_mortar",
@@ -8348,7 +8457,10 @@
        "item": "everlit:guild_coin_arcane",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个一阶符文火种胚": "kindling_blank_arcane_t1"
+     }
     },
     {
      "key": "arcane_kindling",
@@ -8383,7 +8495,10 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "变成{}个一阶符文火种": "kindling_arcane_t1"
+     }
     },
     {
      "key": "arcane_done",
@@ -8449,7 +8564,11 @@
        "item": "everlit:guild_coin_arcane",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "真空管，每批出{}个火种": "kindling_arcane_t2",
+      "魔力珍珠，每批出{}个": "kindling_arcane_t2_rune"
+     }
     },
     {
      "key": "arcane2_altar",
@@ -8516,7 +8635,10 @@
        "item": "everlit:guild_coin_arcane",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "秒出{}枚火之符文": "supply_fire_lv"
+     }
     },
     {
      "key": "arcane2_essence",
@@ -8581,7 +8703,11 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个二阶符文火种": "kindling_arcane_t2",
+      "一次只出{}个": "kindling_arcane_t2_rune"
+     }
     },
     {
      "key": "arcane2_done",
@@ -8911,7 +9037,12 @@
        "item": "everlit:guild_coin_arcane",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个三阶符文火种胚": "kindling_blank_arcane_t3",
+      "压出{}个三阶": "press_arcane_t3",
+      "和{}份下界石英": "press_arcane_t3#2"
+     }
     },
     {
      "key": "arcane3_kindling",
@@ -8944,7 +9075,10 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "变成{}个三阶符文火种": "kindling_arcane_t3"
+     }
     },
     {
      "key": "arcane3_done",
@@ -9214,7 +9348,12 @@
        "item": "everlit:guild_coin_arcane",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个四阶符文火种胚": "kindling_blank_arcane_t4",
+      "压出{}个四阶": "press_arcane_t4",
+      "和{}份下界石英": "press_arcane_t4#2"
+     }
     },
     {
      "key": "arcane4_kindling",
@@ -9247,7 +9386,10 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "变成{}个四阶符文火种": "kindling_arcane_t4"
+     }
     },
     {
      "key": "arcane4_done",
@@ -9458,7 +9600,12 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个五阶符文火种胚": "kindling_blank_arcane_t5",
+      "压出{}个五阶": "press_arcane_t5",
+      "和{}份下界石英": "press_arcane_t5#2"
+     }
     },
     {
      "key": "arcane6_intro",
@@ -9586,7 +9733,12 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个六阶符文火种胚": "kindling_blank_arcane_t6",
+      "压出{}个六阶": "press_arcane_t6",
+      "和{}份下界石英": "press_arcane_t6#2"
+     }
     },
     {
      "key": "arcane7_kindling",
@@ -9624,7 +9776,12 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个七阶符文火种胚": "kindling_blank_arcane_t7",
+      "压出{}个七阶": "press_arcane_t7",
+      "和{}份下界石英": "press_arcane_t7#2"
+     }
     },
     {
      "key": "arcane_apothecary",
@@ -9867,7 +10024,11 @@
        "item": "everlit:guild_coin_arcane",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "就能做{}个": "kindling_arcane_t2",
+      "每批做{}个火种": "kindling_arcane_t2_rune"
+     }
     },
     {
      "key": "arcane3_apprentice",
@@ -10542,7 +10703,10 @@
        "item": "everlit:guild_coin_arcane",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个胚": "kindling_blank_arcane_t6"
+     }
     },
     {
      "key": "arcane7_stock",
@@ -10711,7 +10875,10 @@
        "item": "everlit:guild_coin_arcane",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个胚": "kindling_blank_arcane_t7"
+     }
     }
    ],
    "tier_pages": [
@@ -10959,7 +11126,10 @@
        "item": "everlit:guild_coin_expedition",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个一阶狩猎火种胚": "kindling_blank_expedition_t1"
+     }
     },
     {
      "key": "expedition_kindling",
@@ -10994,7 +11164,11 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个一阶狩猎火种": "kindling_expedition_t1",
+      "掉出{}份骨粉": "kindling_expedition_t1#2"
+     }
     },
     {
      "key": "expedition_farm",
@@ -11149,7 +11323,10 @@
        "item": "everlit:guild_coin_expedition",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}张一阶猎证": "hunt_license_ch1"
+     }
     },
     {
      "key": "expedition2_intro",
@@ -11253,7 +11430,10 @@
        "item": "everlit:guild_coin_expedition",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "秒出{}枚": "supply_fire_lv"
+     }
     },
     {
      "key": "expedition2_kindling",
@@ -11287,7 +11467,10 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个二阶狩猎火种": "kindling_expedition_t2"
+     }
     },
     {
      "key": "expedition2_done",
@@ -11599,7 +11782,12 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个三阶狩猎火种": "kindling_expedition_t3",
+      "压出{}个三阶": "press_expedition_t3",
+      "和{}份骨粉": "press_expedition_t3#2"
+     }
     },
     {
      "key": "expedition3_done",
@@ -11909,7 +12097,12 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个四阶狩猎火种": "kindling_expedition_t4",
+      "压出{}个四阶": "press_expedition_t4",
+      "和{}份骨粉": "press_expedition_t4#2"
+     }
     },
     {
      "key": "expedition4_done",
@@ -12149,7 +12342,12 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个五阶狩猎火种": "kindling_expedition_t5",
+      "压出{}个五阶": "press_expedition_t5",
+      "和{}份骨粉": "press_expedition_t5#2"
+     }
     },
     {
      "key": "expedition5_ender_guardian",
@@ -12262,7 +12460,10 @@
        "item": "everlit:guild_coin_expedition",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}张二阶猎证": "hunt_license_ch2"
+     }
     },
     {
      "key": "expedition3_license",
@@ -12294,7 +12495,10 @@
        "item": "everlit:guild_coin_expedition",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}张三阶猎证": "hunt_license_ch3"
+     }
     },
     {
      "key": "expedition4_license",
@@ -12326,7 +12530,10 @@
        "item": "everlit:guild_coin_expedition",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}张四阶猎证": "hunt_license_ch4"
+     }
     },
     {
      "key": "expedition5_license",
@@ -12357,7 +12564,10 @@
        "item": "everlit:guild_coin_expedition",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}张五阶猎证": "hunt_license_ch5"
+     }
     },
     {
      "key": "expedition6_intro",
@@ -12535,7 +12745,10 @@
        "item": "everlit:guild_coin_expedition",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}张六阶猎证": "hunt_license_ch6"
+     }
     },
     {
      "key": "expedition6_kindling",
@@ -12571,7 +12784,12 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个六阶狩猎火种": "kindling_expedition_t6",
+      "压出{}个六阶": "press_expedition_t6",
+      "和{}份骨粉": "press_expedition_t6#2"
+     }
     },
     {
      "key": "expedition7_kindling",
@@ -12609,7 +12827,12 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个七阶狩猎火种": "kindling_expedition_t7",
+      "压出{}个七阶": "press_expedition_t7",
+      "和{}份骨粉": "press_expedition_t7#2"
+     }
     },
     {
      "key": "expedition_paper",
@@ -14136,7 +14359,10 @@
        "item": "everlit:guild_coin_harvest",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个一阶灶台火种胚": "kindling_blank_harvest_t1"
+     }
     },
     {
      "key": "harvest_kindling",
@@ -14417,7 +14643,11 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个二阶灶台火种": "kindling_harvest_t2",
+      "一次只出{}个": "kindling_harvest_t2_straw"
+     }
     },
     {
      "key": "harvest3_intro",
@@ -14607,7 +14837,10 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个三阶灶台火种": "kindling_harvest_t3"
+     }
     },
     {
      "key": "harvest4_intro",
@@ -14792,7 +15025,11 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个四阶灶台火种": "kindling_harvest_t4",
+      "多出{}块有机堆肥": "kindling_harvest_t4#2"
+     }
     },
     {
      "key": "harvest5_kindling",
@@ -14830,7 +15067,11 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个五阶灶台火种": "kindling_harvest_t5",
+      "多出{}个下级精华": "kindling_harvest_t5#2"
+     }
     },
     {
      "key": "harvest6_kindling",
@@ -14868,7 +15109,11 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个六阶灶台火种": "kindling_harvest_t6",
+      "多出{}个下级精华": "kindling_harvest_t6#2"
+     }
     },
     {
      "key": "harvest7_kindling",
@@ -14904,7 +15149,11 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个七阶灶台火种": "kindling_harvest_t7",
+      "多出{}个下级精华": "kindling_harvest_t7#2"
+     }
     },
     {
      "key": "harvest_pot",
@@ -15255,7 +15504,10 @@
        "item": "everlit:guild_coin_harvest",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "一次收{}个火种": "kindling_harvest_t2"
+     }
     },
     {
      "key": "harvest2_straw",
@@ -15282,7 +15534,10 @@
        "item": "everlit:guild_coin_harvest",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "一次出{}个": "kindling_harvest_t2_straw"
+     }
     },
     {
      "key": "harvest3_comb",
@@ -15660,7 +15915,11 @@
        "item": "everlit:guild_coin_harvest",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "另出{}个有机堆肥": "kindling_harvest_t4#2",
+      "一批{}个四阶火种": "kindling_harvest_t4"
+     }
     },
     {
      "key": "harvest5_base",
@@ -15937,7 +16196,11 @@
        "item": "everlit:guild_coin_harvest",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "搅拌出{}个火种": "kindling_harvest_t5",
+      "和{}份下级精华": "kindling_harvest_t5#2"
+     }
     },
     {
      "key": "harvest6_cheese",
@@ -16106,7 +16369,11 @@
        "item": "everlit:guild_coin_harvest",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "一次收{}个火种": "kindling_harvest_t6",
+      "和{}份下级精华": "kindling_harvest_t6#2"
+     }
     },
     {
      "key": "harvest7_pair",
@@ -16523,7 +16790,11 @@
        "item": "everlit:guild_coin_builder",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "一次出{}个一阶营造构件": "builder_panel_t1",
+      "同时出{}份沙砾": "builder_panel_t1#2"
+     }
     },
     {
      "key": "builder_blank",
@@ -16551,7 +16822,10 @@
        "item": "everlit:guild_coin_builder",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个一阶窑炉火种胚": "kindling_blank_builder_t1"
+     }
     },
     {
      "key": "builder_kindling",
@@ -16584,7 +16858,10 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个一阶窑炉火种": "kindling_builder_t1"
+     }
     },
     {
      "key": "builder_fuel",
@@ -16722,7 +16999,10 @@
        "item": "everlit:guild_coin_builder",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "一次出{}个二阶营造构件": "builder_panel_t2"
+     }
     },
     {
      "key": "builder2_kindling",
@@ -16760,7 +17040,10 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个二阶窑炉火种": "kindling_builder_t2"
+     }
     },
     {
      "key": "builder3_permit",
@@ -16871,7 +17154,12 @@
        "item": "everlit:guild_coin_builder",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "一次出{}个三阶营造构件": "builder_panel_t3",
+      "每次压出{}个营造构件": "builder_panel_t3",
+      "落下{}份沙砾": "builder_panel_t3#2"
+     }
     },
     {
      "key": "builder3_kindling",
@@ -16907,7 +17195,10 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个三阶窑炉火种": "kindling_builder_t3"
+     }
     },
     {
      "key": "builder4_permit",
@@ -17016,7 +17307,12 @@
        "item": "everlit:guild_coin_builder",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "一次出{}个四阶营造构件": "builder_panel_t4",
+      "每次压出{}个营造构件": "builder_panel_t4",
+      "落下{}份沙砾": "builder_panel_t4#2"
+     }
     },
     {
      "key": "builder4_kindling",
@@ -17052,7 +17348,10 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个四阶窑炉火种": "kindling_builder_t4"
+     }
     },
     {
      "key": "builder5_permit",
@@ -17161,7 +17460,12 @@
        "item": "everlit:guild_coin_builder",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "一次出{}个五阶营造构件": "builder_panel_t5",
+      "每次压出{}个营造构件": "builder_panel_t5",
+      "落下{}份沙砾": "builder_panel_t5#2"
+     }
     },
     {
      "key": "builder5_kindling",
@@ -17195,7 +17499,10 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个五阶窑炉火种": "kindling_builder_t5"
+     }
     },
     {
      "key": "builder6_permit",
@@ -17302,7 +17609,12 @@
        "item": "everlit:guild_coin_builder",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "一次出{}个六阶营造构件": "builder_panel_t6",
+      "每次压出{}个营造构件": "builder_panel_t6",
+      "落下{}份沙砾": "builder_panel_t6#2"
+     }
     },
     {
      "key": "builder6_kindling",
@@ -17336,7 +17648,10 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个六阶窑炉火种": "kindling_builder_t6"
+     }
     },
     {
      "key": "builder7_permit",
@@ -17450,7 +17765,12 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "出{}个七阶窑炉火种": "kindling_builder_t7",
+      "压出{}个七阶": "press_builder_t7",
+      "和{}份沙砾": "press_builder_t7#2"
+     }
     },
     {
      "key": "builder_sawbench",
@@ -18153,7 +18473,10 @@
        "item": "everlit:guild_coin_builder",
        "count": 1
       }
-     ]
+     ],
+     "yields": {
+      "每次出{}个火种": "kindling_builder_t5"
+     }
     },
     {
      "key": "builder6_bricks",
@@ -18598,7 +18921,15 @@
        "check": true
       }
      ],
-     "icon": "everlit:tech_core_ch1"
+     "icon": "everlit:tech_core_ch1",
+     "yields": {
+      "黄铜机壳。一个核心出{}个": "home_brass_casing",
+      "红石工程块。一个核心出{}个": [
+       "home_light_engineering",
+       "home_heavy_engineering",
+       "home_rs_engineering"
+      ]
+     }
     },
     {
      "key": "ch2_nether",
@@ -18801,7 +19132,10 @@
        "xp_levels": 5
       }
      ],
-     "optional": true
+     "optional": true,
+     "yields": {
+      "最后一步每做一次出{}个": "kindling_artisan_t2"
+     }
     },
     {
      "key": "ch2_artisan_stock",
@@ -18897,7 +19231,10 @@
        "xp_levels": 5
       }
      ],
-     "optional": true
+     "optional": true,
+     "yields": {
+      "最后一步每做一次出{}个": "kindling_nexus_t2"
+     }
     },
     {
      "key": "ch2_nexus_stock",
@@ -18944,7 +19281,10 @@
        "have": "everlit:beacon_coil_t2",
        "count": 8
       }
-     ]
+     ],
+     "yields": {
+      "出{}个线圈": "beacon_coil_t2"
+     }
     },
     {
      "key": "ch2_arcane_door",
@@ -18993,7 +19333,10 @@
        "xp_levels": 5
       }
      ],
-     "optional": true
+     "optional": true,
+     "yields": {
+      "每批{}个": "kindling_arcane_t2_rune"
+     }
     },
     {
      "key": "ch2_arcane_stock",
@@ -19016,7 +19359,10 @@
        "count": 32
       }
      ],
-     "optional": true
+     "optional": true,
+     "yields": {
+      "一次只出{}个": "kindling_arcane_t2_rune"
+     }
     },
     {
      "key": "ch2_lens",
@@ -19040,7 +19386,10 @@
        "have": "everlit:beacon_lens_t2",
        "count": 8
       }
-     ]
+     ],
+     "yields": {
+      "出{}块": "beacon_lens_t2"
+     }
     },
     {
      "key": "ch2_expedition_door",
@@ -19089,7 +19438,10 @@
        "xp_levels": 5
       }
      ],
-     "optional": true
+     "optional": true,
+     "yields": {
+      "最后一步每做一次出{}个": "kindling_expedition_t2"
+     }
     },
     {
      "key": "ch2_expedition_stock",
@@ -19347,7 +19699,10 @@
       {
        "xp_levels": 8
       }
-     ]
+     ],
+     "yields": {
+      "出{}个第": "tech_core_ch2"
+     }
     },
     {
      "key": "ch2_done",
@@ -19956,7 +20311,10 @@
        "check": true
       }
      ],
-     "icon": "everlit:tech_core_ch2"
+     "icon": "everlit:tech_core_ch2",
+     "yields": {
+      "核心出{}根": "home_pressure_tube"
+     }
     },
     {
      "key": "ch3_twilight",
@@ -20186,7 +20544,10 @@
        "xp_levels": 8
       }
      ],
-     "optional": true
+     "optional": true,
+     "yields": {
+      "最后一步每做一次出{}个": "kindling_artisan_t3"
+     }
     },
     {
      "key": "ch3_artisan_stock",
@@ -20282,7 +20643,10 @@
        "xp_levels": 8
       }
      ],
-     "optional": true
+     "optional": true,
+     "yields": {
+      "最后一步每做一次出{}个": "kindling_nexus_t3"
+     }
     },
     {
      "key": "ch3_nexus_stock",
@@ -20329,7 +20693,10 @@
        "have": "everlit:beacon_coil_t3",
        "count": 8
       }
-     ]
+     ],
+     "yields": {
+      "出{}个线圈": "beacon_coil_t3"
+     }
     },
     {
      "key": "ch3_arcane_door",
@@ -20378,7 +20745,11 @@
        "xp_levels": 8
       }
      ],
-     "optional": true
+     "optional": true,
+     "yields": {
+      "一次合成出{}个火种胚": "kindling_blank_arcane_t3",
+      "得到{}个符文火种": "kindling_arcane_t3"
+     }
     },
     {
      "key": "ch3_arcane_stock",
@@ -20425,7 +20796,10 @@
        "have": "everlit:beacon_lens_t3",
        "count": 8
       }
-     ]
+     ],
+     "yields": {
+      "出{}块": "beacon_lens_t3"
+     }
     },
     {
      "key": "ch3_expedition_door",
@@ -20474,7 +20848,10 @@
        "xp_levels": 8
       }
      ],
-     "optional": true
+     "optional": true,
+     "yields": {
+      "最后一步每做一次出{}个": "kindling_expedition_t3"
+     }
     },
     {
      "key": "ch3_expedition_stock",
@@ -20732,7 +21109,10 @@
       {
        "xp_levels": 10
       }
-     ]
+     ],
+     "yields": {
+      "出{}个第": "tech_core_ch3"
+     }
     },
     {
      "key": "ch3_done",
@@ -21568,7 +21948,10 @@
        "xp_levels": 10
       }
      ],
-     "optional": true
+     "optional": true,
+     "yields": {
+      "最后一步每做一次出{}个": "kindling_artisan_t4"
+     }
     },
     {
      "key": "ch4_artisan_stock",
@@ -21664,7 +22047,10 @@
        "xp_levels": 10
       }
      ],
-     "optional": true
+     "optional": true,
+     "yields": {
+      "最后一步每做一次出{}个": "kindling_nexus_t4"
+     }
     },
     {
      "key": "ch4_nexus_stock",
@@ -21711,7 +22097,10 @@
        "have": "everlit:beacon_coil_t4",
        "count": 16
       }
-     ]
+     ],
+     "yields": {
+      "出{}个线圈": "beacon_coil_t4"
+     }
     },
     {
      "key": "ch4_arcane_door",
@@ -21760,7 +22149,11 @@
        "xp_levels": 10
       }
      ],
-     "optional": true
+     "optional": true,
+     "yields": {
+      "一次合成出{}个火种胚": "kindling_blank_arcane_t4",
+      "得到{}个符文火种": "kindling_arcane_t4"
+     }
     },
     {
      "key": "ch4_arcane_stock",
@@ -21807,7 +22200,10 @@
        "have": "everlit:beacon_lens_t4",
        "count": 16
       }
-     ]
+     ],
+     "yields": {
+      "出{}块": "beacon_lens_t4"
+     }
     },
     {
      "key": "ch4_expedition_door",
@@ -21856,7 +22252,10 @@
        "xp_levels": 10
       }
      ],
-     "optional": true
+     "optional": true,
+     "yields": {
+      "最后一步每做一次出{}个": "kindling_expedition_t4"
+     }
     },
     {
      "key": "ch4_expedition_stock",
@@ -21929,7 +22328,10 @@
        "have": "everlit:beacon_casing_t2",
        "count": 113
       }
-     ]
+     ],
+     "yields": {
+      "一次出{}块": "beacon_casing_t2"
+     }
     },
     {
      "key": "ch4_blueprint",
@@ -22141,7 +22543,10 @@
       {
        "xp_levels": 15
       }
-     ]
+     ],
+     "yields": {
+      "出{}个第": "tech_core_ch4"
+     }
     },
     {
      "key": "ch4_done",
@@ -22947,7 +23352,10 @@
        "xp_levels": 10
       }
      ],
-     "optional": true
+     "optional": true,
+     "yields": {
+      "最后一步每做一次出{}个": "kindling_artisan_t5"
+     }
     },
     {
      "key": "ch5_artisan_stock",
@@ -23020,7 +23428,10 @@
        "xp_levels": 10
       }
      ],
-     "optional": true
+     "optional": true,
+     "yields": {
+      "最后一步每做一次出{}个": "kindling_nexus_t5"
+     }
     },
     {
      "key": "ch5_nexus_stock",
@@ -23093,7 +23504,10 @@
        "xp_levels": 10
       }
      ],
-     "optional": true
+     "optional": true,
+     "yields": {
+      "火种胚一次合成出{}个": "kindling_blank_arcane_t5"
+     }
     },
     {
      "key": "ch5_arcane_stock",
@@ -23166,7 +23580,10 @@
        "xp_levels": 10
       }
      ],
-     "optional": true
+     "optional": true,
+     "yields": {
+      "最后一步每做一次出{}个": "kindling_expedition_t5"
+     }
     },
     {
      "key": "ch5_expedition_stock",
@@ -23237,7 +23654,10 @@
        "have": "everlit:beacon_coil_t5",
        "count": 16
       }
-     ]
+     ],
+     "yields": {
+      "出{}个线圈": "beacon_coil_t5"
+     }
     },
     {
      "key": "ch5_lens",
@@ -23261,7 +23681,10 @@
        "have": "everlit:beacon_lens_t5",
        "count": 16
       }
-     ]
+     ],
+     "yields": {
+      "出{}块": "beacon_lens_t5"
+     }
     },
     {
      "key": "ch5_wick",
@@ -23473,7 +23896,10 @@
       {
        "xp_levels": 15
       }
-     ]
+     ],
+     "yields": {
+      "出{}个第": "tech_core_ch5"
+     }
     },
     {
      "key": "ch5_done",
@@ -24743,7 +25169,10 @@
        "have": "everlit:beacon_coil_t6",
        "count": 16
       }
-     ]
+     ],
+     "yields": {
+      "出{}个线圈": "beacon_coil_t6"
+     }
     },
     {
      "key": "ch6_lens",
@@ -24767,7 +25196,10 @@
        "have": "everlit:beacon_lens_t6",
        "count": 16
       }
-     ]
+     ],
+     "yields": {
+      "出{}块": "beacon_lens_t6"
+     }
     },
     {
      "key": "ch6_wick",
@@ -25105,7 +25537,10 @@
       {
        "xp_levels": 15
       }
-     ]
+     ],
+     "yields": {
+      "出{}个第": "tech_core_ch6"
+     }
     },
     {
      "key": "ch6_done",
@@ -57824,7 +58259,13 @@
      ],
      "icon": "thermal:energy_duct",
      "optional": true,
-     "hide_until_deps_complete": true
+     "hide_until_deps_complete": true,
+     "yields": {
+      "每批{}根": [
+       "home_thermal_energy_duct",
+       "home_thermal_fluid_duct"
+      ]
+     }
     },
     {
      "key": "gridkit_glass",
@@ -57847,7 +58288,10 @@
      ],
      "icon": "thermal:fluid_duct_windowed",
      "optional": true,
-     "hide_until_deps_complete": true
+     "hide_until_deps_complete": true,
+     "yields": {
+      "每{}根用一个": "home_thermal_fluid_duct_windowed"
+     }
     },
     {
      "key": "gridkit_basic_case",
@@ -63966,7 +64410,11 @@
    ],
    "quests": [
     "artisan2_brass"
-   ]
+   ],
+   "batch_count": 2,
+   "batch_text": {
+    "artisan2_brass": "搅拌出{}个黄铜锭"
+   }
   },
   {
    "claim": "冲压机把黄铜锭压成黄铜板",
@@ -64024,7 +64472,11 @@
    ],
    "quests": [
     "artisan2_crafter"
-   ]
+   ],
+   "batch_count": 3,
+   "batch_text": {
+    "artisan2_crafter": "一次出{}台"
+   }
   },
   {
    "claim": "精密构件由金板序列装配而成",
@@ -64176,7 +64628,12 @@
     "arcane2_rune",
     "arcane2_runes",
     "expedition2_wart"
-   ]
+   ],
+   "batch_count": 2,
+   "batch_text": {
+    "arcane2_rune": "出{}个火之符文",
+    "arcane2_runes": "火之符文出{}个"
+   }
   },
   {
    "claim": "灌注室配三个基座（打火石、火把、火药）做火之精华",
@@ -64339,7 +64796,15 @@
    ],
    "quests": [
     "artisan3_invar"
-   ]
+   ],
+   "batch_count": 3,
+   "batch_text": {
+    "artisan3_invar": "出{}个殷钢锭"
+   },
+   "batch_tags": {
+    "forge:ingots/iron": 2,
+    "forge:ingots/nickel": 1
+   }
   },
   {
    "claim": "机器框架的配方要用第二章工艺核心",
@@ -64668,7 +65133,11 @@
    ],
    "quests": [
     "expedition3_ironwood"
-   ]
+   ],
+   "batch_count": 2,
+   "batch_text": {
+    "expedition3_ironwood": "出{}个粗铁木"
+   }
   },
   {
    "claim": "熔炉把粗铁木烧成铁木锭",
@@ -64876,7 +65345,11 @@
    "quests": [
     "nexus4_alloy",
     "expedition4_alloy"
-   ]
+   ],
+   "batch_count": 1,
+   "batch_text": {
+    "nexus4_alloy": "出{}个灌注合金"
+   }
   },
   {
    "claim": "冶金灌注机用锇锭和红石灌注物做基础控制电路",
@@ -65119,7 +65592,11 @@
     "arcane5_alloy",
     "expedition5_alloy"
    ],
-   "ch5": true
+   "ch5": true,
+   "batch_count": 1,
+   "batch_text": {
+    "nexus5_alloy": "出{}个强化合金"
+   }
   },
   {
    "claim": "强化合金和高级控制电路合成精英控制电路",
@@ -65360,7 +65837,11 @@
    ],
    "quests": [
     "guide_tc_grout"
-   ]
+   ],
+   "batch_count": 2,
+   "batch_text": {
+    "guide_tc_grout": "一次出{}个砖泥"
+   }
   },
   {
    "claim": "熔炉把砖泥烧成焦黑砖",
@@ -65442,7 +65923,11 @@
    ],
    "quests": [
     "guide_tc_pattern"
-   ]
+   ],
+   "batch_count": 6,
+   "batch_text": {
+    "guide_tc_pattern": "一次出{}个空白模具"
+   }
   },
   {
    "claim": "一本书加一个模具合出《材料与你》",
@@ -65521,7 +66006,11 @@
    ],
    "quests": [
     "harvest_canvas"
-   ]
+   ],
+   "batch_count": 1,
+   "batch_text": {
+    "harvest_canvas": "出{}块粗布"
+   }
   },
   {
    "claim": "动力锯把去皮橡木原木锯成六块木板",
@@ -65653,7 +66142,11 @@
    ],
    "quests": [
     "guide_create_funnel"
-   ]
+   ],
+   "batch_count": 2,
+   "batch_text": {
+    "guide_create_funnel": "一次出{}个"
+   }
   },
   {
    "claim": "安山合金加安山机壳合成置物台",
@@ -65687,7 +66180,11 @@
    ],
    "quests": [
     "guide_create_chute"
-   ]
+   ],
+   "batch_count": 4,
+   "batch_text": {
+    "guide_create_chute": "一次出{}个"
+   }
   },
   {
    "claim": "铜锭对去皮原木用出铜机壳",
@@ -70102,6 +70599,36 @@
     "harvest3_treat",
     "harvest3_kindling"
    ]
+  },
+  {
+   "claim": "切石机用锌锭切伪装梁",
+   "type": "minecraft:stonecutting",
+   "output": "copycats:copycat_beam",
+   "input_any": [
+    "forge:ingots/zinc"
+   ],
+   "quests": [
+    "platform_beam"
+   ],
+   "batch_count": 4,
+   "batch_text": {
+    "platform_beam": "切出{}根伪装梁"
+   }
+  },
+  {
+   "claim": "切石机用锌锭切伪装台阶",
+   "type": "minecraft:stonecutting",
+   "output": "copycats:copycat_slab",
+   "input_any": [
+    "forge:ingots/zinc"
+   ],
+   "quests": [
+    "platform_slab"
+   ],
+   "batch_count": 2,
+   "batch_text": {
+    "platform_slab": "切出{}块伪装台阶"
+   }
   }
  ],
  "trace_only": [

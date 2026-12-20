@@ -16,6 +16,7 @@
   Q-03 任务书：同一章里的任务在画面上不重叠
   Q-04 任务书：前置都存在，不成环，只有一个起点
   Q-05 任务书：用到的物品和标签都存在
+  Q-09 任务书：已登记的产量文字与配方一致
   Q-06 任务书：文字依赖的模组做法都列在 facts 里，引用的物品存在
   G-01 生成物与源表一致
 """
@@ -322,7 +323,9 @@ def rule_quests(root: Path):
     own_tags = {row["tag"] for row in _csv(root / "design" / "sheets" / "tags.csv") if row["kind"] == "item"}
     english_path = root / "design" / "sheets" / "quests_en.json"
     english = json.loads(english_path.read_text(encoding="utf-8")) if english_path.exists() else {}
-    return everlit_quests.validate(sheet, known, have_snapshot, own_tags, english, _known_advancements(root))
+    errors = everlit_quests.validate(sheet, known, have_snapshot, own_tags, english, _known_advancements(root))
+    recipes = everlit_gen.read_json(root / "design" / "sheets" / "recipes.json", [])
+    return errors + everlit_quests.validate_yields(sheet, recipes)
 
 
 def _known_advancements(root: Path):

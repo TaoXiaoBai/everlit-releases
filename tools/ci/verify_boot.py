@@ -51,6 +51,37 @@ def gt_item_count(recipe, side, names):
     return total
 
 
+def batch_matches(raw, fact):
+    """同一配方上查确定产量。Thermal 的同槽候选原料只计一次。"""
+    target = fact["output"]
+    results = raw.get("results", raw.get("result", raw.get("output")))
+    if not isinstance(results, list):
+        results = [results]
+    amount = 0
+    for part in results:
+        if part == target:
+            amount += raw.get("count", 1)
+        elif isinstance(part, dict) and part.get("item") == target and part.get("chance", 1) == 1:
+            amount += part.get("count", 1)
+    if amount != fact["batch_count"]:
+        return False
+    tags = fact.get("batch_tags")
+    if tags:
+        ingredients = raw.get("ingredients", [])
+        if len(tags) != len(ingredients):
+            return False
+        for slot in ingredients:
+            candidates = slot.get("value", [slot])
+            found = {x["tag"] for x in candidates if x.get("tag") in tags}
+            if len(found) != 1:
+                return False
+            name = found.pop()
+            if tags[name] != slot.get("count", 1):
+                return False
+            tags = {k: v for k, v in tags.items() if k != name}
+    return True
+
+
 def check_fact(fact, trace_items):
     """返回 (是否成立, 说明)。"""
     recipes = trace_items.get(fact["output"], [])
@@ -65,6 +96,9 @@ def check_fact(fact, trace_items):
         wanted = fact.get("input_any") or []
         if wanted and not any(f'"{x}"' in body for x in wanted):
             reasons.append(f"{recipe['id']} 的原料里没有 {wanted}")
+            continue
+        if "batch_count" in fact and not batch_matches(recipe["json"], fact):
+            reasons.append(f"{recipe['id']} 的批量或原料数量不合，预期 {fact['batch_count']}")
             continue
         if "craft_inputs" in fact:
             # 同样的铜锡粉格子可列出两种不同产量。这里核对声明的产量，
