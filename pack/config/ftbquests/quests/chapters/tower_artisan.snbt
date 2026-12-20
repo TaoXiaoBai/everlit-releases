@@ -10,10 +10,7 @@
 	quests: [
 		{
 			dependencies: ["5207C743F9E196A9"]
-			description: [
-				"{everlit.quest.master_artisan_stone_open.text0}"
-				"{everlit.quest.master_artisan_stone_open.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_stone_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:stone"
 			id: "6732D7B43BCF03DF"
@@ -44,10 +41,7 @@
 		}
 		{
 			dependencies: ["6732D7B43BCF03DF"]
-			description: [
-				"{everlit.quest.master_artisan_stone_trim.text0}"
-				"{everlit.quest.master_artisan_stone_trim.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_stone_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:stone"
 			id: "0EAFFBC1E48B5426"
@@ -78,10 +72,7 @@
 		}
 		{
 			dependencies: ["0EAFFBC1E48B5426"]
-			description: [
-				"{everlit.quest.master_artisan_stone_batch.text0}"
-				"{everlit.quest.master_artisan_stone_batch.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_stone_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:stone"
 			id: "01E61C1A6494D202"
@@ -112,10 +103,7 @@
 		}
 		{
 			dependencies: ["01E61C1A6494D202"]
-			description: [
-				"{everlit.quest.master_artisan_stone_save.text0}"
-				"{everlit.quest.master_artisan_stone_save.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_stone_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:stone"
 			id: "350E04426C1A87D7"
@@ -146,10 +134,7 @@
 		}
 		{
 			dependencies: ["5207C743F9E196A9"]
-			description: [
-				"{everlit.quest.master_artisan_brick_open.text0}"
-				"{everlit.quest.master_artisan_brick_open.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_brick_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:brick"
 			id: "66BAF69326A3D88B"
@@ -180,10 +165,7 @@
 		}
 		{
 			dependencies: ["66BAF69326A3D88B"]
-			description: [
-				"{everlit.quest.master_artisan_brick_trim.text0}"
-				"{everlit.quest.master_artisan_brick_trim.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_brick_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:brick"
 			id: "6BA91EFE022917DC"
@@ -214,10 +196,7 @@
 		}
 		{
 			dependencies: ["6BA91EFE022917DC"]
-			description: [
-				"{everlit.quest.master_artisan_brick_batch.text0}"
-				"{everlit.quest.master_artisan_brick_batch.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_brick_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:brick"
 			id: "2E7BF4A0FBA2E4FA"
@@ -248,10 +227,7 @@
 		}
 		{
 			dependencies: ["2E7BF4A0FBA2E4FA"]
-			description: [
-				"{everlit.quest.master_artisan_brick_save.text0}"
-				"{everlit.quest.master_artisan_brick_save.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_brick_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:brick"
 			id: "19DF50F265666AA9"
@@ -282,10 +258,7 @@
 		}
 		{
 			dependencies: ["5207C743F9E196A9"]
-			description: [
-				"{everlit.quest.master_artisan_glass_open.text0}"
-				"{everlit.quest.master_artisan_glass_open.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_glass_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:glass"
 			id: "29D28D3E228C3DA4"
@@ -316,10 +289,7 @@
 		}
 		{
 			dependencies: ["29D28D3E228C3DA4"]
-			description: [
-				"{everlit.quest.master_artisan_glass_trim.text0}"
-				"{everlit.quest.master_artisan_glass_trim.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_glass_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:glass"
 			id: "26F6C8A5B9077C31"
@@ -350,10 +320,7 @@
 		}
 		{
 			dependencies: ["26F6C8A5B9077C31"]
-			description: [
-				"{everlit.quest.master_artisan_glass_batch.text0}"
-				"{everlit.quest.master_artisan_glass_batch.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_glass_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:glass"
 			id: "79898B86B172297D"
@@ -384,10 +351,7 @@
 		}
 		{
 			dependencies: ["79898B86B172297D"]
-			description: [
-				"{everlit.quest.master_artisan_glass_save.text0}"
-				"{everlit.quest.master_artisan_glass_save.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_glass_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:glass"
 			id: "6C0DA92DF0B41730"
@@ -418,10 +382,7 @@
 		}
 		{
 			dependencies: ["5207C743F9E196A9"]
-			description: [
-				"{everlit.quest.master_artisan_iron_ingot_open.text0}"
-				"{everlit.quest.master_artisan_iron_ingot_open.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_iron_ingot_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:iron_ingot"
 			id: "3DE8184E93D2AE95"
@@ -452,10 +413,7 @@
 		}
 		{
 			dependencies: ["3DE8184E93D2AE95"]
-			description: [
-				"{everlit.quest.master_artisan_iron_ingot_trim.text0}"
-				"{everlit.quest.master_artisan_iron_ingot_trim.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_iron_ingot_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:iron_ingot"
 			id: "7B4928C98B0DA09B"
@@ -486,10 +444,7 @@
 		}
 		{
 			dependencies: ["7B4928C98B0DA09B"]
-			description: [
-				"{everlit.quest.master_artisan_iron_ingot_batch.text0}"
-				"{everlit.quest.master_artisan_iron_ingot_batch.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_iron_ingot_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:iron_ingot"
 			id: "67B084ED28E5A378"
@@ -520,10 +475,7 @@
 		}
 		{
 			dependencies: ["67B084ED28E5A378"]
-			description: [
-				"{everlit.quest.master_artisan_iron_ingot_save.text0}"
-				"{everlit.quest.master_artisan_iron_ingot_save.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_iron_ingot_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:iron_ingot"
 			id: "6BD847E78C8F16DE"
@@ -554,10 +506,7 @@
 		}
 		{
 			dependencies: ["5207C743F9E196A9"]
-			description: [
-				"{everlit.quest.master_artisan_copper_ingot_open.text0}"
-				"{everlit.quest.master_artisan_copper_ingot_open.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_copper_ingot_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:copper_ingot"
 			id: "4E1FB51A89462504"
@@ -588,10 +537,7 @@
 		}
 		{
 			dependencies: ["4E1FB51A89462504"]
-			description: [
-				"{everlit.quest.master_artisan_copper_ingot_trim.text0}"
-				"{everlit.quest.master_artisan_copper_ingot_trim.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_copper_ingot_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:copper_ingot"
 			id: "1D7D2173EA1526EB"
@@ -622,10 +568,7 @@
 		}
 		{
 			dependencies: ["1D7D2173EA1526EB"]
-			description: [
-				"{everlit.quest.master_artisan_copper_ingot_batch.text0}"
-				"{everlit.quest.master_artisan_copper_ingot_batch.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_copper_ingot_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:copper_ingot"
 			id: "58894615E6174235"
@@ -656,10 +599,7 @@
 		}
 		{
 			dependencies: ["58894615E6174235"]
-			description: [
-				"{everlit.quest.master_artisan_copper_ingot_save.text0}"
-				"{everlit.quest.master_artisan_copper_ingot_save.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_copper_ingot_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:copper_ingot"
 			id: "04D503F90E22FE47"
@@ -690,10 +630,7 @@
 		}
 		{
 			dependencies: ["5207C743F9E196A9"]
-			description: [
-				"{everlit.quest.master_artisan_gold_ingot_open.text0}"
-				"{everlit.quest.master_artisan_gold_ingot_open.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_gold_ingot_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:gold_ingot"
 			id: "2507426E448A5E2A"
@@ -724,10 +661,7 @@
 		}
 		{
 			dependencies: ["2507426E448A5E2A"]
-			description: [
-				"{everlit.quest.master_artisan_gold_ingot_trim.text0}"
-				"{everlit.quest.master_artisan_gold_ingot_trim.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_gold_ingot_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:gold_ingot"
 			id: "2780A8A3365A4545"
@@ -758,10 +692,7 @@
 		}
 		{
 			dependencies: ["2780A8A3365A4545"]
-			description: [
-				"{everlit.quest.master_artisan_gold_ingot_batch.text0}"
-				"{everlit.quest.master_artisan_gold_ingot_batch.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_gold_ingot_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:gold_ingot"
 			id: "25F9ACE139271E4E"
@@ -792,10 +723,7 @@
 		}
 		{
 			dependencies: ["25F9ACE139271E4E"]
-			description: [
-				"{everlit.quest.master_artisan_gold_ingot_save.text0}"
-				"{everlit.quest.master_artisan_gold_ingot_save.text1}"
-			]
+			description: ["{everlit.quest.master_artisan_gold_ingot_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:gold_ingot"
 			id: "791EBB5133AC1FCD"

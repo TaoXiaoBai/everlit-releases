@@ -307,8 +307,7 @@ def build_loot(rows):
         lines.append("    return")
         lines.append("  }")
         lines.append("  entity.persistentData.putBoolean('everlit_drop_done', true)")
-        lines.append("  var extra = global.everlitExtraMark(event)")
-        lines.append(f"  entity.block.popItem(Item.of({js(row['item'])}, {int(row['count'])} + extra))")
+        lines.append(f"  entity.block.popItem(Item.of({js(row['item'])}, {int(row['count'])}))")
         lines.append("})\n")
     return "\n".join(lines).rstrip("\n") + "\n"
 
@@ -493,26 +492,6 @@ def outputs(root: Path):
                 raise ValueError("Each of the 180 mastery rewards needs its own stage")
             header = HEADER.format(source="design/sheets/quests.json (mastery)")
             source = header + "global.everlitMasteryStages = " + json.dumps(mastery, indent=2) + "\n"
-            perks = quests.get("mastery_perks", {})
-            nodes = [stage for row in perks.values() for stage in row]
-            if (len(perks) != 34 or any(len(row) != 5 for row in perks.values()) or set(nodes) - set(mastery)
-                    or len(nodes) != len(set(nodes))):
-                raise ValueError("Each player bonus requires five distinct existing mastery stages")
-            source += "global.everlitPerks = " + json.dumps(perks, indent=2) + "\n"
-            # Only explicit fixed commissions and quest shop purchases pay a personal bonus.
-            trades = {}
-            for chapter, quest in everlit_quests.all_quests(quests):
-                if chapter["key"] not in ("board", "shop") or not quest.get("repeatable"):
-                    continue
-                sale = chapter["key"] == "shop"
-                item = quest["tasks" if sale else "rewards"][0]
-                prefix = "everlit:guild_coin_"
-                denomination = item["submit" if sale else "item"]
-                if not denomination.startswith(prefix):
-                    raise ValueError(f"Expected guild currency for {quest['key']}")
-                trades[everlit_quests.object_id("quest", quest["key"])] = [
-                    "refund" if sale else "commission", denomination[len(prefix):], item.get("count", 1)]
-            source += "global.everlitPerkTrades = " + json.dumps(trades, indent=2) + "\n"
             files[f"{kjs}/server_scripts/everlit_generated_mastery.js"] = source.encode("utf-8")
         if orders := quests.get("weekly_orders"):
             ids = {"board": everlit_quests.object_id("quest", "board_intro")}

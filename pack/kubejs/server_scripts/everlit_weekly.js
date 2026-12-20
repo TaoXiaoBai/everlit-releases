@@ -97,8 +97,6 @@ function everlitOrderRun(player, account, guild, tier, slot, deliver, stamp) {
     return false
   }
   var viewer = global.everlitAccountId(player) + '/' + slot
-  row.amount += global.everlitPerkPayment(player, 'commission', guild, row.amount)
-  row.quote += '/' + row.amount
   var pay = everlitOrderLot(row.currency, row.amount)
   if (!deliver) {
     var detail = null

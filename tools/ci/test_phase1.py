@@ -1853,6 +1853,10 @@ class PhaseOne(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory)
             ci_inputs.main(out)
+            wanted = json.loads((out / "recipes_wanted.json").read_text(encoding="utf-8"))
+            outputs = {f["output"] for f in everlit_quests.load(ci_inputs.ROOT)["facts"]}
+            self.assertEqual(sorted(outputs), wanted["fact_outputs"])
+            self.assertTrue(outputs.issubset(wanted["items"]))
             expected = json.loads((out / "quests_expected.json").read_text(encoding="utf-8"))
             runs = json.loads((out / "machines_expected.json").read_text(encoding="utf-8"))["runs"]
             crafts = json.loads((out / "crafts_expected.json").read_text(encoding="utf-8"))["crafts"]
@@ -2263,6 +2267,21 @@ class PhaseOne(unittest.TestCase):
         for n in (5, 6):
             for boss in quests[f"expedition{n}_license"]["deps"]:
                 self.assertFalse(quests[boss].get("optional"), boss)
+
+    def test_bone_meal_late_or_missing(self):
+        output = "minecraft:bone_meal"
+        fact, = [f for f in everlit_quests.load(ci_inputs.ROOT)["facts"] if f["output"] == output
+                 and f["type"] == "minecraft:crafting_shapeless" and "minecraft:bone" in f["input_any"]]
+        def recipe(name, item, kind=fact["type"]):
+            return {"type": kind, "id": name, "json": {"ingredients": [{"item": item}],
+                    "result": {"item": output, "count": 3}}}
+        trace = {output: [recipe(f"test:alt{i}", "minecraft:bone_block") for i in range(6)]}
+        self.assertFalse(verify_boot.check_fact(fact, trace)[0])
+        trace[output].append(recipe("test:wrong_type", "minecraft:bone", "test:grinding"))
+        self.assertFalse(verify_boot.check_fact(fact, trace)[0])
+        trace[output].append(recipe(output, "minecraft:bone"))
+        self.assertEqual((True, output), verify_boot.check_fact(fact, trace))
+        self.assertFalse(verify_boot.check_fact(fact, {output: []})[0])
 
     def test_bronze_dust_overlapping_recipes(self):
         fact, = [f for f in everlit_quests.load(ci_inputs.ROOT)["facts"] if "craft_inputs" in f

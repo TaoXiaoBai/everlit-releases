@@ -18,7 +18,7 @@ function stack(id, amount = 1, tagged = false) {
 }
 function load() {
   const c = vm.createContext({ServerEvents: {commandRegistry() {}}, Java: {loadClass: k => hooks[k]},
-    global: {everlitPerkPayment: p => p.bonus || 0, everlitAccountId: p => p.id, everlitParty: () => party}, Item: {of: stack},
+    global: {everlitAccountId: p => p.id, everlitParty: () => party}, Item: {of: stack},
     Text: {translate(k, ...args) {
       for (const l of ['zh_cn', 'en_us']) assert.equal(lang[l][k].split('%s').length - 1, args.length)
       return [k, ...args]
@@ -95,11 +95,6 @@ alice.inv[1] = stack(id2, n2, true)
 assert.ok(!run(alice, true))
 assert.equal(alice.inv[0].amount, n)
 alice.inv[2] = stack(id2, n2)
-alice.bonus = 3
-assert.ok(!run(alice, true)) // an old quote cannot pay at a changed rank
-assert.equal(alice.inv[0].amount, n)
-alice.bonus = 0
-assert.ok(run(alice, false))
 assert.ok(run(alice, true))
 assert.equal(alice.paid[0].amount, 6)
 assert.equal(alice.inv[1].amount, n2)

@@ -10,10 +10,7 @@
 	quests: [
 		{
 			dependencies: ["6B552901E847A1E9"]
-			description: [
-				"{everlit.quest.master_nexus_lightning_rod_open.text0}"
-				"{everlit.quest.master_nexus_lightning_rod_open.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_lightning_rod_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:lightning_rod"
 			id: "48238B611DFE969B"
@@ -44,10 +41,7 @@
 		}
 		{
 			dependencies: ["48238B611DFE969B"]
-			description: [
-				"{everlit.quest.master_nexus_lightning_rod_trim.text0}"
-				"{everlit.quest.master_nexus_lightning_rod_trim.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_lightning_rod_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:lightning_rod"
 			id: "71C82F7679258B1C"
@@ -78,10 +72,7 @@
 		}
 		{
 			dependencies: ["71C82F7679258B1C"]
-			description: [
-				"{everlit.quest.master_nexus_lightning_rod_batch.text0}"
-				"{everlit.quest.master_nexus_lightning_rod_batch.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_lightning_rod_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:lightning_rod"
 			id: "69227D0744D79308"
@@ -112,10 +103,7 @@
 		}
 		{
 			dependencies: ["69227D0744D79308"]
-			description: [
-				"{everlit.quest.master_nexus_lightning_rod_save.text0}"
-				"{everlit.quest.master_nexus_lightning_rod_save.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_lightning_rod_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:lightning_rod"
 			id: "3F434448521BB957"
@@ -146,10 +134,7 @@
 		}
 		{
 			dependencies: ["6B552901E847A1E9"]
-			description: [
-				"{everlit.quest.master_nexus_daylight_detector_open.text0}"
-				"{everlit.quest.master_nexus_daylight_detector_open.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_daylight_detector_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:daylight_detector"
 			id: "30DE0849902B5815"
@@ -180,10 +165,7 @@
 		}
 		{
 			dependencies: ["30DE0849902B5815"]
-			description: [
-				"{everlit.quest.master_nexus_daylight_detector_trim.text0}"
-				"{everlit.quest.master_nexus_daylight_detector_trim.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_daylight_detector_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:daylight_detector"
 			id: "2CB1F601427A6749"
@@ -214,10 +196,7 @@
 		}
 		{
 			dependencies: ["2CB1F601427A6749"]
-			description: [
-				"{everlit.quest.master_nexus_daylight_detector_batch.text0}"
-				"{everlit.quest.master_nexus_daylight_detector_batch.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_daylight_detector_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:daylight_detector"
 			id: "2BB1E4983A7FD128"
@@ -248,10 +227,7 @@
 		}
 		{
 			dependencies: ["2BB1E4983A7FD128"]
-			description: [
-				"{everlit.quest.master_nexus_daylight_detector_save.text0}"
-				"{everlit.quest.master_nexus_daylight_detector_save.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_daylight_detector_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:daylight_detector"
 			id: "517695F65D360359"
@@ -282,10 +258,7 @@
 		}
 		{
 			dependencies: ["6B552901E847A1E9"]
-			description: [
-				"{everlit.quest.master_nexus_minecart_open.text0}"
-				"{everlit.quest.master_nexus_minecart_open.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_minecart_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:minecart"
 			id: "57E26C64846E827F"
@@ -316,10 +289,7 @@
 		}
 		{
 			dependencies: ["57E26C64846E827F"]
-			description: [
-				"{everlit.quest.master_nexus_minecart_trim.text0}"
-				"{everlit.quest.master_nexus_minecart_trim.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_minecart_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:minecart"
 			id: "5732553C2E8B5E05"
@@ -350,10 +320,7 @@
 		}
 		{
 			dependencies: ["5732553C2E8B5E05"]
-			description: [
-				"{everlit.quest.master_nexus_minecart_batch.text0}"
-				"{everlit.quest.master_nexus_minecart_batch.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_minecart_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:minecart"
 			id: "1CBF84D38A1EA59E"
@@ -384,10 +351,7 @@
 		}
 		{
 			dependencies: ["1CBF84D38A1EA59E"]
-			description: [
-				"{everlit.quest.master_nexus_minecart_save.text0}"
-				"{everlit.quest.master_nexus_minecart_save.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_minecart_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:minecart"
 			id: "5E5FF0E09C3ECF64"
@@ -418,10 +382,7 @@
 		}
 		{
 			dependencies: ["6B552901E847A1E9"]
-			description: [
-				"{everlit.quest.master_nexus_repeater_open.text0}"
-				"{everlit.quest.master_nexus_repeater_open.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_repeater_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:repeater"
 			id: "7EBFD0D2543EACBB"
@@ -452,10 +413,7 @@
 		}
 		{
 			dependencies: ["7EBFD0D2543EACBB"]
-			description: [
-				"{everlit.quest.master_nexus_repeater_trim.text0}"
-				"{everlit.quest.master_nexus_repeater_trim.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_repeater_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:repeater"
 			id: "7DF666449C6ACDEF"
@@ -486,10 +444,7 @@
 		}
 		{
 			dependencies: ["7DF666449C6ACDEF"]
-			description: [
-				"{everlit.quest.master_nexus_repeater_batch.text0}"
-				"{everlit.quest.master_nexus_repeater_batch.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_repeater_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:repeater"
 			id: "6F601653F6577004"
@@ -520,10 +475,7 @@
 		}
 		{
 			dependencies: ["6F601653F6577004"]
-			description: [
-				"{everlit.quest.master_nexus_repeater_save.text0}"
-				"{everlit.quest.master_nexus_repeater_save.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_repeater_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:repeater"
 			id: "220EFF8475710D47"
@@ -554,10 +506,7 @@
 		}
 		{
 			dependencies: ["6B552901E847A1E9"]
-			description: [
-				"{everlit.quest.master_nexus_dropper_open.text0}"
-				"{everlit.quest.master_nexus_dropper_open.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_dropper_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:dropper"
 			id: "5F395DB565AD8AE5"
@@ -588,10 +537,7 @@
 		}
 		{
 			dependencies: ["5F395DB565AD8AE5"]
-			description: [
-				"{everlit.quest.master_nexus_dropper_trim.text0}"
-				"{everlit.quest.master_nexus_dropper_trim.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_dropper_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:dropper"
 			id: "3BF30A404C457302"
@@ -622,10 +568,7 @@
 		}
 		{
 			dependencies: ["3BF30A404C457302"]
-			description: [
-				"{everlit.quest.master_nexus_dropper_batch.text0}"
-				"{everlit.quest.master_nexus_dropper_batch.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_dropper_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:dropper"
 			id: "209DE99830574E3F"
@@ -656,10 +599,7 @@
 		}
 		{
 			dependencies: ["209DE99830574E3F"]
-			description: [
-				"{everlit.quest.master_nexus_dropper_save.text0}"
-				"{everlit.quest.master_nexus_dropper_save.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_dropper_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:dropper"
 			id: "654BD9D7F5E54812"
@@ -690,10 +630,7 @@
 		}
 		{
 			dependencies: ["6B552901E847A1E9"]
-			description: [
-				"{everlit.quest.master_nexus_piston_open.text0}"
-				"{everlit.quest.master_nexus_piston_open.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_piston_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:piston"
 			id: "5324B2C7532354C6"
@@ -724,10 +661,7 @@
 		}
 		{
 			dependencies: ["5324B2C7532354C6"]
-			description: [
-				"{everlit.quest.master_nexus_piston_trim.text0}"
-				"{everlit.quest.master_nexus_piston_trim.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_piston_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:piston"
 			id: "3C321A9C562F0691"
@@ -758,10 +692,7 @@
 		}
 		{
 			dependencies: ["3C321A9C562F0691"]
-			description: [
-				"{everlit.quest.master_nexus_piston_batch.text0}"
-				"{everlit.quest.master_nexus_piston_batch.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_piston_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:piston"
 			id: "1F34E8CA969DE0C3"
@@ -792,10 +723,7 @@
 		}
 		{
 			dependencies: ["1F34E8CA969DE0C3"]
-			description: [
-				"{everlit.quest.master_nexus_piston_save.text0}"
-				"{everlit.quest.master_nexus_piston_save.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_piston_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:piston"
 			id: "0CFFBAB4C3FB8944"
