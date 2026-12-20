@@ -270,6 +270,22 @@ class Expansion(unittest.TestCase):
         self.pages = {c["key"]: c for c in self.book["chapters"]}
         self.quests = {q["key"]: q for c in self.pages.values() for q in c["quests"]}
 
+    def test_distinguish_field_quest_titles(self):
+        # 同一对象可以有拍摄、制作、兑换等不同目标。按标题搜索时也要能分辨。
+        groups = {"album", "inspection", "bench", "tasting", "pasture", "survey"}
+        field = {q["key"] for c in self.pages.values() if c["group"] in groups for q in c["quests"]}
+        self.assertTrue(field)
+        for locale in ("zh_cn", "en_us"):
+            path = ci_inputs.ROOT / "pack/kubejs/assets/everlit/lang" / (locale + ".json")
+            lang = json.loads(path.read_text(encoding="utf-8"))
+            titles = {}
+            for key in self.quests:
+                title = " ".join(lang[f"everlit.quest.{key}.title"].split()).casefold()
+                self.assertTrue(title, key)
+                titles.setdefault(title, set()).add(key)
+            conflicts = {t: sorted(keys) for t, keys in titles.items() if len(keys) > 1 and keys & field}
+            self.assertFalse(conflicts, (locale, conflicts))
+
     def test_field_surveys(self):
         import subprocess
         root = ci_inputs.ROOT
