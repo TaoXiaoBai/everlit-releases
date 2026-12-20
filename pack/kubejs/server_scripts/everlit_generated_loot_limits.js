@@ -54,6 +54,7 @@ global.everlitLootLimits = {
   "bloodmagic:soulforge": 3,
   "bloodmagic:teleposer": 6,
   "botania:gaia_pylon": 5,
+  "botania:mana_fluxfield": 4,
   "botania:runic_altar": 2,
   "botania:terra_plate": 4,
   "computercraft:computer_advanced": 2,

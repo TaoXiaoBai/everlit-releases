@@ -124,7 +124,12 @@
 		}
 		{
 			dependencies: ["417E45DE072C572B"]
-			description: ["{everlit.quest.botanic_works_6.text0}"]
+			description: [
+				"{everlit.quest.botanic_works_6.text0}"
+				"{everlit.quest.botanic_works_6.text1}"
+				"{everlit.quest.botanic_works_6.text2}"
+				"{everlit.quest.botanic_works_6.text3}"
+			]
 			hide_until_deps_complete: true
 			id: "49DFE8E2630218D8"
 			optional: true

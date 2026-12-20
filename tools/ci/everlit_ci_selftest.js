@@ -2708,6 +2708,71 @@ function everlitTestMeals(server) {
   } finally { clean() }
 }
 
+// 在一次服务器回调内驱动真实方块的 tick，排除背景耗电和相邻设备的自耗。
+function everlitFluxfieldTest(server) {
+  var level = server.getLevel('minecraft:overworld')
+  var spawn = level.getSharedSpawnPos()
+  var x = spawn.getX(), y = 240, z = spawn.getZ()
+  var pos = everlitRigPos(x, y, z)
+  var stone = 'botania:livingrock'
+  var red = 'minecraft:redstone_block'
+  var pattern = [stone, red, stone, red, 'botania:manasteel_ingot', red, stone, red, stone]
+  var craft = function (label, hull, circuit, negative) {
+    pattern[0] = hull
+    pattern[1] = circuit
+    everlitSelftestCraftOne(server, level, [label, pattern, 'botania:mana_fluxfield', 1, [], negative])
+  }
+  var hv = 'gtceu:hv_machine_hull'
+  var chip = 'gtceu:advanced_integrated_circuit'
+  craft('魔力转换器原配方', stone, red, true)
+  craft('魔力转换器缺外壳', stone, chip, true)
+  craft('魔力转换器缺电路', hv, red, true)
+  craft('魔力转换器低压外壳', 'gtceu:mv_machine_hull', chip, true)
+  craft('魔力转换器低压电路', hv, 'gtceu:good_integrated_circuit', true)
+  craft('魔力转换器 HV 归位', hv, chip, false)
+  var Flux = Java.loadClass('vazkii.botania.common.block.block_entity.mana.PowerGeneratorBlockEntity')
+  var cap = everlitRigCaps().ENERGY
+  var tick = function (be) { Flux.serverTick(level, pos, level.getBlockState(pos), be) }
+  if (String(level.getBlock(x, y, z).id) != 'minecraft:air' ||
+      String(level.getBlock(x + 1, y, z).id) != 'minecraft:air') throw Error('转换器台位已被占用')
+  try {
+    everlitRigPlace(level, x, y, z, 'botania:mana_fluxfield')
+    var be = level.getBlockEntity(pos)
+    be.receiveMana(100)
+    tick(be)
+    everlitSelftestRecord('魔力转换：无负载不扣电', be.getCurrentMana() == 100 && be.getEnergy() == 1000, be.getEnergy())
+    var reverse = false
+    var sides = everlitRigSides()
+    for (var i = 0; i < sides.length; i++) {
+      var energy = be.getCapability(cap, sides[i]).orElse(null)
+      if (energy && energy.receiveEnergy(100, true) > 0) reverse = true
+    }
+    everlitSelftestRecord('魔力转换：没有反向 FE 输入', !reverse, reverse)
+    everlitRigPlace(level, x + 1, y, z, 'mekanism:ultimate_energy_cube')
+    var cube = level.getBlockEntity(everlitRigPos(x + 1, y, z))
+    var load = everlitRigCap(cube, cap)
+    var initial = load.getEnergyStored()
+    tick(be)
+    var received = load.getEnergyStored() - initial
+    everlitSelftestRecord('魔力转换：100 魔力存入相邻能量立方', received == 1000 && be.getEnergy() == 0, received + ' FE，余 ' + be.getEnergy())
+    be.receiveMana(1281)
+    everlitSelftestRecord('魔力转换：缓存超过上限时截断', be.isFull() && be.getEnergy() == 12800, be.getEnergy())
+    var good = true
+    var samples = []
+    for (var t = 0; t < 9; t++) {
+      var before = load.getEnergyStored()
+      tick(be)
+      var gain = load.getEnergyStored() - before
+      samples.push(gain)
+      if (gain != (t < 8 ? 1600 : 0)) good = false
+    }
+    everlitSelftestRecord('魔力转换：每刻总输出上限和空载', good && be.getEnergy() == 0, samples.join(','))
+  } finally {
+    everlitRigPlace(level, x, y, z, 'minecraft:air')
+    everlitRigPlace(level, x + 1, y, z, 'minecraft:air')
+  }
+}
+
 function everlitSelftestMachineRunsStart(server) {
   var level = server.getLevel('minecraft:overworld')
   var spawn = level.getSharedSpawnPos()
@@ -3093,6 +3158,7 @@ ServerEvents.loaded(function (event) {
   everlitSelftestGroup('挑战条件', function () { everlitSelftestTrials(server) })
   everlitSelftestGroup('首领掉落', function () { everlitSelftestLootStart(server) })
   everlitSelftestGroup('远征口粮', function () { everlitTestMeals(server) })
+  everlitSelftestGroup('魔力转换', function () { everlitFluxfieldTest(server) })
   everlitSelftestGroup('机器实跑', function () { everlitSelftestMachineRunsStart(server) })
   everlitSelftestGroup('修理材料', function () { everlitSelftestRepairScan(server) })
   everlitSelftestWrite('selftest.json', false)
