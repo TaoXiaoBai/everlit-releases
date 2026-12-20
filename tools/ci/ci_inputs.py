@@ -310,6 +310,11 @@ def configure_client_fixture(out_dir: Path):
     profile = ROOT / "tools/ci/client_profile.txt"
     if profile.is_file() and profile.read_text(encoding="ascii", errors="replace").strip() == "player":
         print("ci_inputs: 按玩家默认设置跑，不改视距，不补 ModernFix 设置")
+        config = run / "config/modernfix-mixins.properties"
+        print("ci_inputs: 玩家默认测试安装文件数", len(list((run / "mods").glob("*.jar"))))
+        print("ci_inputs: 选项仅含语言", options.read_bytes() == b"lang:zh_cn\n")
+        print("ci_inputs: 整合包选项未被改写", config.is_file() and
+              config.read_bytes() == (ROOT / "pack/config/modernfix-mixins.properties").read_bytes())
         return
     # The 4608 MiB integrated test also loads all railway models, recipes and quests.
     # Keep the tested area local. Leave the heap, watchdog, game files and assertions intact.
