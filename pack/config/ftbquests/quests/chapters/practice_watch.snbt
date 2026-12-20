@@ -1,0 +1,277 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_watch"
+	group: "58D58CF8C5B3B17C"
+	icon: "minecraft:crossbow"
+	id: "2C6275DA82EFEC8B"
+	order_index: 31
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_nova_structures_adventure_find_pillager_outpost.text0}"]
+			icon: "minecraft:crossbow"
+			id: "562102978C87697A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "nova_structures:adventure/find_pillager_outpost"
+					criterion: ""
+					id: "1FC8562D3FE62C98"
+					title: "{everlit.quest.practice_nova_structures_adventure_find_pillager_outpost.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_nova_structures_adventure_find_pillager_outpost.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_nova_structures_adventure_find_illager_mansion.text0}"]
+			icon: "minecraft:dark_oak_door"
+			id: "73FD88D970E499CF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "nova_structures:adventure/find_illager_mansion"
+					criterion: ""
+					id: "780D126F38020666"
+					title: "{everlit.quest.practice_nova_structures_adventure_find_illager_mansion.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_nova_structures_adventure_find_illager_mansion.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_cataclysm_find_ancient_factory.text0}"]
+			icon: "cataclysm:emp"
+			id: "400AA220976541A9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "cataclysm:find_ancient_factory"
+					criterion: ""
+					id: "118D22E0FAE52BB5"
+					title: "{everlit.quest.practice_cataclysm_find_ancient_factory.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_cataclysm_find_ancient_factory.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_cataclysm_find_sunken_city.text0}"]
+			icon: "cataclysm:stone_tiles"
+			id: "7DE87659320220EE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "cataclysm:find_sunken_city"
+					criterion: ""
+					id: "30EB01DA4706D862"
+					title: "{everlit.quest.practice_cataclysm_find_sunken_city.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_cataclysm_find_sunken_city.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_cataclysm_find_cursed_pyramid.text0}"]
+			icon: "cataclysm:sandstone_poison_dart_trap"
+			id: "3DA2620BBD81779B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "cataclysm:find_cursed_pyramid"
+					criterion: ""
+					id: "0436FB292483BC80"
+					title: "{everlit.quest.practice_cataclysm_find_cursed_pyramid.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_cataclysm_find_cursed_pyramid.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_cataclysm_find_frosted_prison.text0}"]
+			icon: "cataclysm:door_of_seal"
+			id: "57220C7A9D2B25F0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "cataclysm:find_frosted_prison"
+					criterion: ""
+					id: "2F1D508C46B96651"
+					title: "{everlit.quest.practice_cataclysm_find_frosted_prison.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_cataclysm_find_frosted_prison.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_cataclysm_find_acropolis.text0}"]
+			icon: "cataclysm:lacrima"
+			id: "1898BB7CADAF44B0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "cataclysm:find_acropolis"
+					criterion: ""
+					id: "461273FA7DB101AA"
+					title: "{everlit.quest.practice_cataclysm_find_acropolis.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_cataclysm_find_acropolis.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_nova_structures_nether_find_hamlet.text0}"]
+			icon: "minecraft:polished_blackstone"
+			id: "53EDB4F8299DA57B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "nova_structures:nether/find_hamlet"
+					criterion: ""
+					id: "34C25157B355426A"
+					title: "{everlit.quest.practice_nova_structures_nether_find_hamlet.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_nova_structures_nether_find_hamlet.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_nova_structures_nether_find_piglin_outpost.text0}"]
+			icon: "minecraft:gilded_blackstone"
+			id: "07D4278947E9285F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "nova_structures:nether/find_piglin_outpost"
+					criterion: ""
+					id: "0D08FFD8FD82B9D1"
+					title: "{everlit.quest.practice_nova_structures_nether_find_piglin_outpost.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_nova_structures_nether_find_piglin_outpost.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_nova_structures_nether_find_donjon.text0}"]
+			icon: "minecraft:chiseled_polished_blackstone"
+			id: "22C35D4C125EA60A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "nova_structures:nether/find_donjon"
+					criterion: ""
+					id: "3232BB083F480B61"
+					title: "{everlit.quest.practice_nova_structures_nether_find_donjon.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_nova_structures_nether_find_donjon.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_nova_structures_nether_find_keep.text0}"]
+			icon: "minecraft:chiseled_nether_bricks"
+			id: "3278CD478E3FE0E6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "nova_structures:nether/find_keep"
+					criterion: ""
+					id: "79FF5EDEABD4314B"
+					title: "{everlit.quest.practice_nova_structures_nether_find_keep.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_nova_structures_nether_find_keep.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_nova_structures_nether_find_port.text0}"]
+			icon: "minecraft:red_nether_bricks"
+			id: "21ADAB3C75D364BA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "nova_structures:nether/find_port"
+					criterion: ""
+					id: "07BC2D4DC8740C79"
+					title: "{everlit.quest.practice_nova_structures_nether_find_port.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_nova_structures_nether_find_port.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_nova_structures_nether_find_skeleton_tower.text0}"]
+			icon: "minecraft:bone_block"
+			id: "3244A4C7FFEFE5BD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "nova_structures:nether/find_skeleton_tower"
+					criterion: ""
+					id: "548FDC9828914417"
+					title: "{everlit.quest.practice_nova_structures_nether_find_skeleton_tower.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_nova_structures_nether_find_skeleton_tower.title}"
+			x: 10.0d
+			y: 4.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_watch.sub0}"
+		"{everlit.chapter.practice_watch.sub1}"
+	]
+	title: "{everlit.chapter.practice_watch.title}"
+}

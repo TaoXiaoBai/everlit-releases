@@ -1,0 +1,437 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_botany"
+	group: "58D58CF8C5B3B17C"
+	icon: "botania:runic_altar"
+	id: "1D9B50061440CFE3"
+	order_index: 21
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_botania_main_rune_pickup.text0}"]
+			icon: "botania:runic_altar"
+			id: "5B86055155F647BF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/rune_pickup"
+					criterion: ""
+					id: "1F2E8D11F76660A2"
+					title: "{everlit.quest.practice_botania_main_rune_pickup.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_botania_main_rune_pickup.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_botania_main_brew_pickup.text0}"]
+			icon: "botania:brewery"
+			id: "30E87DC774141EE0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/brew_pickup"
+					criterion: ""
+					id: "39DE48E915D57A75"
+					title: "{everlit.quest.practice_botania_main_brew_pickup.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_botania_main_brew_pickup.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_botania_main_mana_cookie_eat.text0}"]
+			icon: "botania:mana_cookie"
+			id: "6FF2B31375E781C1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/mana_cookie_eat"
+					criterion: ""
+					id: "2C43EB46B1D1C9E8"
+					title: "{everlit.quest.practice_botania_main_mana_cookie_eat.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_botania_main_mana_cookie_eat.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_botania_main_mana_cart_craft.text0}"]
+			icon: "botania:pool_minecart"
+			id: "6D3DD5ABF3F60AE1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/mana_cart_craft"
+					criterion: ""
+					id: "2D324FA4FFEA0585"
+					title: "{everlit.quest.practice_botania_main_mana_cart_craft.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_botania_main_mana_cart_craft.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_botania_main_crafting_halo_craft.text0}"]
+			icon: "botania:crafting_halo"
+			id: "7CBF83C864D7A401"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/crafting_halo_craft"
+					criterion: ""
+					id: "4790EAF1DA41B107"
+					title: "{everlit.quest.practice_botania_main_crafting_halo_craft.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_botania_main_crafting_halo_craft.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_botania_main_bubbell_pickup.text0}"]
+			icon: "botania:bubbell"
+			id: "07325565DA9F04E5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/bubbell_pickup"
+					criterion: ""
+					id: "4144335FE6721F13"
+					title: "{everlit.quest.practice_botania_main_bubbell_pickup.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_botania_main_bubbell_pickup.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_botania_main_heisei_dream_pickup.text0}"]
+			icon: "botania:heisei_dream"
+			id: "406B09D666BBEDEE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/heisei_dream_pickup"
+					criterion: ""
+					id: "7CD618BA6EC832A5"
+					title: "{everlit.quest.practice_botania_main_heisei_dream_pickup.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_botania_main_heisei_dream_pickup.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_botania_main_pollidisiac_pickup.text0}"]
+			icon: "botania:pollidisiac"
+			id: "04D62FF7A7282C23"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/pollidisiac_pickup"
+					criterion: ""
+					id: "08122B4F4F6D2F1C"
+					title: "{everlit.quest.practice_botania_main_pollidisiac_pickup.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_botania_main_pollidisiac_pickup.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_botania_main_kekimurus_pickup.text0}"]
+			icon: "botania:kekimurus"
+			id: "6D2C25747BC19A04"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/kekimurus_pickup"
+					criterion: ""
+					id: "518A78518FA8594D"
+					title: "{everlit.quest.practice_botania_main_kekimurus_pickup.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_botania_main_kekimurus_pickup.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_botania_main_dandelifeon_pickup.text0}"]
+			icon: "botania:dandelifeon"
+			id: "56F827CBC351444D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/dandelifeon_pickup"
+					criterion: ""
+					id: "044B7762D359BB25"
+					title: "{everlit.quest.practice_botania_main_dandelifeon_pickup.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_botania_main_dandelifeon_pickup.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_botania_main_dirt_rod_craft.text0}"]
+			icon: "botania:dirt_rod"
+			id: "1717E219DED4795C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/dirt_rod_craft"
+					criterion: ""
+					id: "4B44FD7C0611DAA2"
+					title: "{everlit.quest.practice_botania_main_dirt_rod_craft.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_botania_main_dirt_rod_craft.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_botania_main_mana_blaster_shoot.text0}"]
+			icon: "botania:mana_gun"
+			id: "3C5DB95E3E851115"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/mana_blaster_shoot"
+					criterion: ""
+					id: "5262EE1C0B3BEB70"
+					title: "{everlit.quest.practice_botania_main_mana_blaster_shoot.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_botania_main_mana_blaster_shoot.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_botania_main_manaweave_armor_craft.text0}"]
+			icon: "botania:manaweave_helmet"
+			id: "63B9DBDAD9FB4A3B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/manaweave_armor_craft"
+					criterion: ""
+					id: "4C1806B66FF4C71B"
+					title: "{everlit.quest.practice_botania_main_manaweave_armor_craft.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_botania_main_manaweave_armor_craft.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_botania_main_terrasteel_weapon_craft.text0}"]
+			icon: "botania:terra_sword"
+			id: "5255F74512989A38"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/terrasteel_weapon_craft"
+					criterion: ""
+					id: "5D13709C392F3E90"
+					title: "{everlit.quest.practice_botania_main_terrasteel_weapon_craft.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_botania_main_terrasteel_weapon_craft.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_botania_main_elf_portal_open.text0}"]
+			icon: "botania:alfheim_portal"
+			id: "7D36891224119CA1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/elf_portal_open"
+					criterion: ""
+					id: "0E4C64A39E57F2FF"
+					title: "{everlit.quest.practice_botania_main_elf_portal_open.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_botania_main_elf_portal_open.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7D36891224119CA1"]
+			description: ["{everlit.quest.practice_botania_challenge_alf_portal_bread.text0}"]
+			icon: "minecraft:bread"
+			id: "371A12C11B7001AF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:challenge/alf_portal_bread"
+					criterion: ""
+					id: "3FF92B8A3E46CF74"
+					title: "{everlit.quest.practice_botania_challenge_alf_portal_bread.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_botania_challenge_alf_portal_bread.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.practice_botania_main_ender_air_make.text0}"]
+			icon: "botania:ender_air_bottle"
+			id: "0467C713370C5CA1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/ender_air_make"
+					criterion: ""
+					id: "6C193C9CF1A1ED12"
+					title: "{everlit.quest.practice_botania_main_ender_air_make.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_botania_main_ender_air_make.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_botania_main_corporea_craft.text0}"]
+			icon: "botania:corporea_crystal_cube"
+			id: "73299B045C348F87"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/corporea_craft"
+					criterion: ""
+					id: "436792432538398C"
+					title: "{everlit.quest.practice_botania_main_corporea_craft.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_botania_main_corporea_craft.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.practice_botania_main_gaia_guardian_kill.text0}"]
+			icon: "botania:gaia_head"
+			id: "1398B1C604EAB0C6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:main/gaia_guardian_kill"
+					criterion: ""
+					id: "6A0CF8711C734BFC"
+					title: "{everlit.quest.practice_botania_main_gaia_guardian_kill.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_botania_main_gaia_guardian_kill.title}"
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["1398B1C604EAB0C6"]
+			description: ["{everlit.quest.practice_botania_challenge_gaia_guardian_hardmode.text0}"]
+			icon: "botania:life_essence"
+			id: "084C96C0239CD66F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:challenge/gaia_guardian_hardmode"
+					criterion: ""
+					id: "2F4B25D06BC522C3"
+					title: "{everlit.quest.practice_botania_challenge_gaia_guardian_hardmode.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_botania_challenge_gaia_guardian_hardmode.title}"
+			x: 2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: ["{everlit.quest.practice_botania_challenge_pinkinator.text0}"]
+			icon: "botania:pinkinator"
+			id: "0F764DAE3736A690"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "botania:challenge/pinkinator"
+					criterion: ""
+					id: "3DA869173365532B"
+					title: "{everlit.quest.practice_botania_challenge_pinkinator.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_botania_challenge_pinkinator.title}"
+			x: 4.0d
+			y: 8.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_botany.sub0}"
+		"{everlit.chapter.practice_botany.sub1}"
+	]
+	title: "{everlit.chapter.practice_botany.title}"
+}

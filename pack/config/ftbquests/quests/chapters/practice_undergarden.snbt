@@ -1,0 +1,277 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_undergarden"
+	group: "58D58CF8C5B3B17C"
+	icon: "undergarden:underbeans"
+	id: "79B9C98073F2500E"
+	order_index: 26
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_undergarden_undergarden_underbeans.text0}"]
+			icon: "undergarden:underbeans"
+			id: "49AD680CAB5A622D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "undergarden:undergarden/underbeans"
+					criterion: ""
+					id: "3FE6568D472150A7"
+					title: "{everlit.quest.practice_undergarden_undergarden_underbeans.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_undergarden_undergarden_underbeans.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_undergarden_undergarden_plant_gloomgourd.text0}"]
+			icon: "undergarden:gloomgourd_seeds"
+			id: "0C82E51A861D41D2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "undergarden:undergarden/plant_gloomgourd"
+					criterion: ""
+					id: "1BFC87EF8000B29A"
+					title: "{everlit.quest.practice_undergarden_undergarden_plant_gloomgourd.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_undergarden_undergarden_plant_gloomgourd.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_undergarden_undergarden_shard_torch.text0}"]
+			icon: "undergarden:shard_torch"
+			id: "5065AAFA9D958D34"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "undergarden:undergarden/shard_torch"
+					criterion: ""
+					id: "5D5FA2F58E793758"
+					title: "{everlit.quest.practice_undergarden_undergarden_shard_torch.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_undergarden_undergarden_shard_torch.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_undergarden_undergarden_kill_all_rotspawn.text0}"]
+			icon: "undergarden:utherium_sword"
+			id: "0A79D7CB643BCCCA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "undergarden:undergarden/kill_all_rotspawn"
+					criterion: ""
+					id: "08AF489794CC2DEA"
+					title: "{everlit.quest.practice_undergarden_undergarden_kill_all_rotspawn.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_undergarden_undergarden_kill_all_rotspawn.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_undergarden_undergarden_slingshot.text0}"]
+			icon: "undergarden:slingshot"
+			id: "0B50077B149469D2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "undergarden:undergarden/slingshot"
+					criterion: ""
+					id: "4BF907F78A77AF48"
+					title: "{everlit.quest.practice_undergarden_undergarden_slingshot.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_undergarden_undergarden_slingshot.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0B50077B149469D2"]
+			description: ["{everlit.quest.practice_undergarden_undergarden_shoot_slingshot.text0}"]
+			icon: "undergarden:depthrock_pebble"
+			id: "4023F0799AAF1970"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "undergarden:undergarden/shoot_slingshot"
+					criterion: ""
+					id: "7F586169208A3C04"
+					title: "{everlit.quest.practice_undergarden_undergarden_shoot_slingshot.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_undergarden_undergarden_shoot_slingshot.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_undergarden_undergarden_shoot_slingshot_goo.text0}"]
+			icon: "undergarden:goo_ball"
+			id: "5FC1CBEB560AD689"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "undergarden:undergarden/shoot_slingshot_goo"
+					criterion: ""
+					id: "4BA1EB57DA4C8F21"
+					title: "{everlit.quest.practice_undergarden_undergarden_shoot_slingshot_goo.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_undergarden_undergarden_shoot_slingshot_goo.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_undergarden_undergarden_shoot_slingshot_rotten_blisterberry.text0}"]
+			icon: "undergarden:rotten_blisterberry"
+			id: "0313F4EBACEBC0E5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "undergarden:undergarden/shoot_slingshot_rotten_blisterberry"
+					criterion: ""
+					id: "07E5E77CEE2BA35E"
+					title: "{everlit.quest.practice_undergarden_undergarden_shoot_slingshot_rotten_blisterberry.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_undergarden_undergarden_shoot_slingshot_rotten_blisterberry.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_undergarden_undergarden_all_ore_blocks.text0}"]
+			icon: "undergarden:regalium_block"
+			id: "3BA8C2D60D4AFAC9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "undergarden:undergarden/all_ore_blocks"
+					criterion: ""
+					id: "6EBDCE00828D78AD"
+					title: "{everlit.quest.practice_undergarden_undergarden_all_ore_blocks.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_undergarden_undergarden_all_ore_blocks.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_undergarden_undergarden_cloggrum_battleaxe.text0}"]
+			icon: "undergarden:cloggrum_battleaxe"
+			id: "7CE703836D13F45B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "undergarden:undergarden/cloggrum_battleaxe"
+					criterion: ""
+					id: "0BAB77EA363F5CA9"
+					title: "{everlit.quest.practice_undergarden_undergarden_cloggrum_battleaxe.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_undergarden_undergarden_cloggrum_battleaxe.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_undergarden_undergarden_forgotten_ingot.text0}"]
+			icon: "undergarden:forgotten_ingot"
+			id: "56743A49E0B1B0BF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "undergarden:undergarden/forgotten_ingot"
+					criterion: ""
+					id: "499C5455BF7F2822"
+					title: "{everlit.quest.practice_undergarden_undergarden_forgotten_ingot.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_undergarden_undergarden_forgotten_ingot.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["56743A49E0B1B0BF"]
+			description: ["{everlit.quest.practice_undergarden_undergarden_forgotten_battleaxe.text0}"]
+			icon: "undergarden:forgotten_battleaxe"
+			id: "49F533353F32FEF2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "undergarden:undergarden/forgotten_battleaxe"
+					criterion: ""
+					id: "4AF2AB6456940D67"
+					title: "{everlit.quest.practice_undergarden_undergarden_forgotten_battleaxe.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_undergarden_undergarden_forgotten_battleaxe.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: ["{everlit.quest.practice_undergarden_undergarden_summon_minion.text0}"]
+			icon: "undergarden:carved_gloomgourd"
+			id: "133EA6433067A6A0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "undergarden:undergarden/summon_minion"
+					criterion: ""
+					id: "371D438A72733E26"
+					title: "{everlit.quest.practice_undergarden_undergarden_summon_minion.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_undergarden_undergarden_summon_minion.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_undergarden.sub0}"
+		"{everlit.chapter.practice_undergarden.sub1}"
+	]
+	title: "{everlit.chapter.practice_undergarden.title}"
+}

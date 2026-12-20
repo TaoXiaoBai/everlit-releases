@@ -1,0 +1,337 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_townworks"
+	group: "58D58CF8C5B3B17C"
+	icon: "minecolonies:blockhutfarmer"
+	id: "0747430887CE19CA"
+	order_index: 12
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_production_build_farmer.text0}"]
+			icon: "minecolonies:blockhutfarmer"
+			id: "5253BCDFA5ABB8E9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/build_farmer"
+					criterion: ""
+					id: "30C9FE32D4577E1C"
+					title: "{everlit.quest.practice_minecolonies_production_build_farmer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_build_farmer.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5253BCDFA5ABB8E9"]
+			description: ["{everlit.quest.practice_minecolonies_production_max_fields.text0}"]
+			icon: "minecolonies:blockhutfield"
+			id: "2F16A812DCE1FD95"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/max_fields"
+					criterion: ""
+					id: "57DE9CFF3012EBC4"
+					title: "{everlit.quest.practice_minecolonies_production_max_fields.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_max_fields.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_production_build_composter.text0}"]
+			icon: "minecolonies:blockhutcomposter"
+			id: "740A3B389ED3A8B8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/build_composter"
+					criterion: ""
+					id: "2710903598DBE2B9"
+					title: "{everlit.quest.practice_minecolonies_production_build_composter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_build_composter.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_production_build_florist.text0}"]
+			icon: "minecolonies:blockhutflorist"
+			id: "118C6274C3436DBA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/build_florist"
+					criterion: ""
+					id: "50484A536C03F1A5"
+					title: "{everlit.quest.practice_minecolonies_production_build_florist.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_build_florist.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_production_build_fisherman.text0}"]
+			icon: "minecolonies:blockhutfisherman"
+			id: "539027F3FA6BDD35"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/build_fisherman"
+					criterion: ""
+					id: "758AB95B4D22FDF6"
+					title: "{everlit.quest.practice_minecolonies_production_build_fisherman.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_build_fisherman.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_production_build_all_herders.text0}"]
+			icon: "minecolonies:blockhutshepherd"
+			id: "730E1952BEE6E01D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/build_all_herders"
+					criterion: ""
+					id: "2CEE3DF33AD0C412"
+					title: "{everlit.quest.practice_minecolonies_production_build_all_herders.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_build_all_herders.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_production_build_baker.text0}"]
+			icon: "minecolonies:blockhutbaker"
+			id: "52F46FCEDFCBD817"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/build_baker"
+					criterion: ""
+					id: "3F21C9D97D7841E2"
+					title: "{everlit.quest.practice_minecolonies_production_build_baker.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_build_baker.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_production_build_cook.text0}"]
+			icon: "minecolonies:blockhutcook"
+			id: "3B76C6A5118770BD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/build_cook"
+					criterion: ""
+					id: "572F97A924B923E6"
+					title: "{everlit.quest.practice_minecolonies_production_build_cook.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_build_cook.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_production_build_miner.text0}"]
+			icon: "minecolonies:blockhutminer"
+			id: "1113E0764611C049"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/build_miner"
+					criterion: ""
+					id: "78E477A6D9CE1067"
+					title: "{everlit.quest.practice_minecolonies_production_build_miner.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_build_miner.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_production_build_crusher.text0}"]
+			icon: "minecolonies:blockhutcrusher"
+			id: "59B5C3D7C1FC6D73"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/build_crusher"
+					criterion: ""
+					id: "73B38BE42C3467B1"
+					title: "{everlit.quest.practice_minecolonies_production_build_crusher.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_build_crusher.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["59B5C3D7C1FC6D73"]
+			description: ["{everlit.quest.practice_minecolonies_production_build_sifter.text0}"]
+			icon: "minecolonies:blockhutsifter"
+			id: "3143E548F618CED7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/build_sifter"
+					criterion: ""
+					id: "532541975D7E333B"
+					title: "{everlit.quest.practice_minecolonies_production_build_sifter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_build_sifter.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_production_build_smeltery.text0}"]
+			icon: "minecolonies:blockhutsmeltery"
+			id: "15A8F53545AB03BC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/build_smeltery"
+					criterion: ""
+					id: "5C1E4A30C024EDDB"
+					title: "{everlit.quest.practice_minecolonies_production_build_smeltery.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_build_smeltery.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_production_build_blacksmith.text0}"]
+			icon: "minecolonies:blockhutblacksmith"
+			id: "6BA27AF4582E7AA1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/build_blacksmith"
+					criterion: ""
+					id: "26969B3B08ACFC8D"
+					title: "{everlit.quest.practice_minecolonies_production_build_blacksmith.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_build_blacksmith.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_production_build_stone_smeltery.text0}"]
+			icon: "minecolonies:blockhutstonesmeltery"
+			id: "5326BE70062868CC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/build_stone_smeltery"
+					criterion: ""
+					id: "29A32508A58285F1"
+					title: "{everlit.quest.practice_minecolonies_production_build_stone_smeltery.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_build_stone_smeltery.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_production_build_stonemason.text0}"]
+			icon: "minecolonies:blockhutstonemason"
+			id: "2BC37599332E079D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/build_stonemason"
+					criterion: ""
+					id: "4B2C701CAF8657C5"
+					title: "{everlit.quest.practice_minecolonies_production_build_stonemason.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_build_stonemason.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_minecolonies_production_deep_mine.text0}"]
+			icon: "minecraft:bedrock"
+			id: "75DD0B06DA33569E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecolonies:production/deep_mine"
+					criterion: ""
+					id: "02AE2D5FB1FF9AF5"
+					title: "{everlit.quest.practice_minecolonies_production_deep_mine.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecolonies_production_deep_mine.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_townworks.sub0}"
+		"{everlit.chapter.practice_townworks.sub1}"
+	]
+	title: "{everlit.chapter.practice_townworks.title}"
+}

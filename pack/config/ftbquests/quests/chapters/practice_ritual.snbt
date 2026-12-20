@@ -1,0 +1,397 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_ritual"
+	group: "58D58CF8C5B3B17C"
+	icon: "ars_nouveau:mob_jar"
+	id: "02DA0733425080A7"
+	order_index: 20
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_ars_nouveau_mob_jar.text0}"]
+			icon: "ars_nouveau:mob_jar"
+			id: "0FE245198D5ACA39"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:mob_jar"
+					criterion: ""
+					id: "025631DCFF705378"
+					title: "{everlit.quest.practice_ars_nouveau_mob_jar.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ars_nouveau_mob_jar.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0FE245198D5ACA39"]
+			description: ["{everlit.quest.practice_ars_nouveau_shrunk_starbuncle.text0}"]
+			icon: "ars_nouveau:starbuncle_charm"
+			id: "641C0077A86B2FF4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:shrunk_starbuncle"
+					criterion: ""
+					id: "0BC72B21CDB1B7E6"
+					title: "{everlit.quest.practice_ars_nouveau_shrunk_starbuncle.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ars_nouveau_shrunk_starbuncle.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_ars_nouveau_catch_lightning.text0}"]
+			icon: "minecraft:lightning_rod"
+			id: "1722218578ACC7B3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:catch_lightning"
+					criterion: ""
+					id: "56455D320733F95F"
+					title: "{everlit.quest.practice_ars_nouveau_catch_lightning.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ars_nouveau_catch_lightning.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_ars_nouveau_familiar.text0}"]
+			icon: "ars_nouveau:ritual_binding"
+			id: "1D8179968B3C4548"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:familiar"
+					criterion: ""
+					id: "2AD3639B0FB3D52E"
+					title: "{everlit.quest.practice_ars_nouveau_familiar.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ars_nouveau_familiar.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_ars_nouveau_drygmy_charm.text0}"]
+			icon: "ars_nouveau:drygmy_charm"
+			id: "78274E99A0142F65"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:drygmy_charm"
+					criterion: ""
+					id: "5960792A47DB0124"
+					title: "{everlit.quest.practice_ars_nouveau_drygmy_charm.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ars_nouveau_drygmy_charm.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_ars_nouveau_wixie_charm.text0}"]
+			icon: "ars_nouveau:wixie_charm"
+			id: "1A36D6C87907316B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:wixie_charm"
+					criterion: ""
+					id: "112AAF89F96B78CE"
+					title: "{everlit.quest.practice_ars_nouveau_wixie_charm.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ars_nouveau_wixie_charm.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_ars_nouveau_potion_melder.text0}"]
+			icon: "ars_nouveau:potion_melder"
+			id: "300FB99DD26B2DC6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:potion_melder"
+					criterion: ""
+					id: "135DA589F2F8B559"
+					title: "{everlit.quest.practice_ars_nouveau_potion_melder.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ars_nouveau_potion_melder.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_ars_nouveau_potion_jar.text0}"]
+			icon: "ars_nouveau:potion_jar"
+			id: "274F7B1102BECBAF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:potion_jar"
+					criterion: ""
+					id: "5689B109042713E1"
+					title: "{everlit.quest.practice_ars_nouveau_potion_jar.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ars_nouveau_potion_jar.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_ars_nouveau_potion_flask.text0}"]
+			icon: "ars_nouveau:potion_flask"
+			id: "3F49004DC94F7231"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:potion_flask"
+					criterion: ""
+					id: "482B483D072BDB84"
+					title: "{everlit.quest.practice_ars_nouveau_potion_flask.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ars_nouveau_potion_flask.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_ars_nouveau_potion_diffuser.text0}"]
+			icon: "ars_nouveau:potion_diffuser"
+			id: "7B85D7FC9D17B9CA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:potion_diffuser"
+					criterion: ""
+					id: "06593AEE42095AEC"
+					title: "{everlit.quest.practice_ars_nouveau_potion_diffuser.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ars_nouveau_potion_diffuser.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_ars_nouveau_basic_spell_turret.text0}"]
+			icon: "ars_nouveau:basic_spell_turret"
+			id: "35D73975052F61B2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:basic_spell_turret"
+					criterion: ""
+					id: "3F8EFCD62CD09A35"
+					title: "{everlit.quest.practice_ars_nouveau_basic_spell_turret.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ars_nouveau_basic_spell_turret.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_ars_nouveau_spell_prism.text0}"]
+			icon: "ars_nouveau:spell_prism"
+			id: "19E9ADB0EADD26B2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:spell_prism"
+					criterion: ""
+					id: "4A931E9CBAA286FF"
+					title: "{everlit.quest.practice_ars_nouveau_spell_prism.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ars_nouveau_spell_prism.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["19E9ADB0EADD26B2"]
+			description: ["{everlit.quest.practice_ars_nouveau_prismatic.text0}"]
+			icon: "minecraft:amethyst_cluster"
+			id: "40AB61F3F11D04BC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:prismatic"
+					criterion: ""
+					id: "29E1AEE3AFED1C90"
+					title: "{everlit.quest.practice_ars_nouveau_prismatic.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ars_nouveau_prismatic.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_ars_nouveau_scryers_oculus.text0}"]
+			icon: "ars_nouveau:scryers_oculus"
+			id: "1FC35BEDCB28E82F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:scryers_oculus"
+					criterion: ""
+					id: "232F6ADB82F5D276"
+					title: "{everlit.quest.practice_ars_nouveau_scryers_oculus.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ars_nouveau_scryers_oculus.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_ars_nouveau_shapers_focus.text0}"]
+			icon: "ars_nouveau:shapers_focus"
+			id: "64A974534CF9F930"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:shapers_focus"
+					criterion: ""
+					id: "6E6329DD9448900D"
+					title: "{everlit.quest.practice_ars_nouveau_shapers_focus.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ars_nouveau_shapers_focus.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_ars_nouveau_warp_scroll.text0}"]
+			icon: "ars_nouveau:warp_scroll"
+			id: "7E2BB3F3C99873CA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:warp_scroll"
+					criterion: ""
+					id: "4CAC062CCA0B2EFB"
+					title: "{everlit.quest.practice_ars_nouveau_warp_scroll.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ars_nouveau_warp_scroll.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7E2BB3F3C99873CA"]
+			description: ["{everlit.quest.practice_ars_nouveau_create_portal.text0}"]
+			icon: "ars_nouveau:creative_source_jar"
+			id: "6F8B2095D4D9EE04"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:create_portal"
+					criterion: ""
+					id: "25B9655612B378BB"
+					title: "{everlit.quest.practice_ars_nouveau_create_portal.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ars_nouveau_create_portal.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_ars_nouveau_wilden_tribute.text0}"]
+			icon: "ars_nouveau:wilden_tribute"
+			id: "5F4CE6D5FE93377F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:wilden_tribute"
+					criterion: ""
+					id: "79581CD250699687"
+					title: "{everlit.quest.practice_ars_nouveau_wilden_tribute.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ars_nouveau_wilden_tribute.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_ars_nouveau_archmage_spell_book.text0}"]
+			icon: "ars_nouveau:archmage_spell_book"
+			id: "4A6CE6EA56E6D507"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ars_nouveau:archmage_spell_book"
+					criterion: ""
+					id: "774886FE366780C1"
+					title: "{everlit.quest.practice_ars_nouveau_archmage_spell_book.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ars_nouveau_archmage_spell_book.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_ritual.sub0}"
+		"{everlit.chapter.practice_ritual.sub1}"
+	]
+	title: "{everlit.chapter.practice_ritual.title}"
+}

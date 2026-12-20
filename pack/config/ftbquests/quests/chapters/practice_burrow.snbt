@@ -1,0 +1,317 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_burrow"
+	group: "58D58CF8C5B3B17C"
+	icon: "minecraft:spider_eye"
+	id: "239CFCD5CCEE77C4"
+	order_index: 18
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_tame_tarantula_hawk.text0}"]
+			icon: "minecraft:spider_eye"
+			id: "19349444C9CCAEBA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/tame_tarantula_hawk"
+					criterion: ""
+					id: "1C3EED26FA48D7A1"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_tame_tarantula_hawk.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_tame_tarantula_hawk.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_maraca.text0}"]
+			icon: "alexsmobs:maraca"
+			id: "0BD03AC172408C7E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/maraca"
+					criterion: ""
+					id: "485B62F6C8ECF271"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_maraca.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_maraca.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0BD03AC172408C7E"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_la_cucaracha.text0}"]
+			icon: "alexsmobs:cockroach_wing"
+			id: "4586DA49932E7E61"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/la_cucaracha"
+					criterion: ""
+					id: "7C51C4CDBEE78BC7"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_la_cucaracha.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_la_cucaracha.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_gustmaker.text0}"]
+			icon: "alexsmobs:gustmaker"
+			id: "34AC1640A42A4B83"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/gustmaker"
+					criterion: ""
+					id: "353DBACF525B60AB"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_gustmaker.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_gustmaker.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_pocket_sand.text0}"]
+			icon: "alexsmobs:pocket_sand"
+			id: "37C2AA0E0A49143A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/pocket_sand"
+					criterion: ""
+					id: "145C30AD765328C2"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_pocket_sand.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_pocket_sand.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_underminer.text0}"]
+			icon: "minecraft:iron_pickaxe"
+			id: "0BC6B4D88D54C044"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/underminer"
+					criterion: ""
+					id: "2688EC8830050087"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_underminer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_underminer.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_ghostly_pickaxe.text0}"]
+			icon: "alexsmobs:ghostly_pickaxe"
+			id: "25963D367BE52592"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/ghostly_pickaxe"
+					criterion: ""
+					id: "340820D42C53D675"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_ghostly_pickaxe.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_ghostly_pickaxe.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_rocky_shell.text0}"]
+			icon: "alexsmobs:rocky_shell"
+			id: "4C8C037B55851F0D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/rocky_shell"
+					criterion: ""
+					id: "7DC1F9ED62230D92"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_rocky_shell.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_rocky_shell.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4C8C037B55851F0D"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_rocky_chestplate.text0}"]
+			icon: "alexsmobs:rocky_chestplate"
+			id: "054784805B96F0F4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/rocky_chestplate"
+					criterion: ""
+					id: "21A071765949ADDF"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_rocky_chestplate.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_rocky_chestplate.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_sculk_boomer.text0}"]
+			icon: "alexsmobs:sculk_boomer"
+			id: "0592ED30DEA3760F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/sculk_boomer"
+					criterion: ""
+					id: "21B40C604964579D"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_sculk_boomer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_sculk_boomer.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_froststalker_kill.text0}"]
+			icon: "alexsmobs:froststalker_horn"
+			id: "4326D296F240F517"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/froststalker_kill"
+					criterion: ""
+					id: "07C807ECC7A5275C"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_froststalker_kill.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_froststalker_kill.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4326D296F240F517"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_froststalker_helmet.text0}"]
+			icon: "alexsmobs:froststalker_helmet"
+			id: "751DFE1410EC1763"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/froststalker_helmet"
+					criterion: ""
+					id: "4FD51C8019509810"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_froststalker_helmet.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_froststalker_helmet.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_breed_froststalker.text0}"]
+			icon: "minecraft:porkchop"
+			id: "591EDAA32B53F0E7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/breed_froststalker"
+					criterion: ""
+					id: "54DF1DA8DD28F717"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_breed_froststalker.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_breed_froststalker.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_stink_bottle.text0}"]
+			icon: "alexsmobs:stink_bottle"
+			id: "6158504CAA4E8EB2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/stink_bottle"
+					criterion: ""
+					id: "0C85D33180AE9AEE"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_stink_bottle.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_stink_bottle.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_stink_ray.text0}"]
+			icon: "alexsmobs:stink_ray"
+			id: "0D6AEB925B745157"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/stink_ray"
+					criterion: ""
+					id: "4A38EFCE215AE9FA"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_stink_ray.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_stink_ray.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_burrow.sub0}"
+		"{everlit.chapter.practice_burrow.sub1}"
+	]
+	title: "{everlit.chapter.practice_burrow.title}"
+}

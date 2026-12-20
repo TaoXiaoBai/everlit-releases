@@ -1,0 +1,197 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_orbit"
+	group: "58D58CF8C5B3B17C"
+	icon: "ad_astra:coal_generator"
+	id: "76E8474395173599"
+	order_index: 28
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.practice_ad_astra_carbon_footprint.text0}"]
+			icon: "ad_astra:coal_generator"
+			id: "23A69960E0FB706E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ad_astra:carbon_footprint"
+					criterion: ""
+					id: "588AA53FCCFAD28C"
+					title: "{everlit.quest.practice_ad_astra_carbon_footprint.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ad_astra_carbon_footprint.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.practice_ad_astra_energizer.text0}"]
+			icon: "ad_astra:energizer"
+			id: "467D1EDF2211354F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ad_astra:energizer"
+					criterion: ""
+					id: "456A0E7757CD6579"
+					title: "{everlit.quest.practice_ad_astra_energizer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ad_astra_energizer.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.practice_ad_astra_smart_blasting.text0}"]
+			icon: "ad_astra:etrionic_blast_furnace"
+			id: "73E1BA0AF45C1E48"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ad_astra:smart_blasting"
+					criterion: ""
+					id: "5FCEB168E960D18A"
+					title: "{everlit.quest.practice_ad_astra_smart_blasting.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ad_astra_smart_blasting.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.practice_ad_astra_rocket_science.text0}"]
+			icon: "ad_astra:nasa_workbench"
+			id: "49866956F1000487"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ad_astra:rocket_science"
+					criterion: ""
+					id: "2AE9EF42C4B157C0"
+					title: "{everlit.quest.practice_ad_astra_rocket_science.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ad_astra_rocket_science.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.practice_ad_astra_ti_69.text0}"]
+			icon: "ad_astra:ti_69"
+			id: "20C8AB06AFA4AC7A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ad_astra:ti_69"
+					criterion: ""
+					id: "4AD4D3512C7F8A31"
+					title: "{everlit.quest.practice_ad_astra_ti_69.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ad_astra_ti_69.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.practice_ad_astra_zip_gun.text0}"]
+			icon: "ad_astra:zip_gun"
+			id: "3FD1A93877F27472"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ad_astra:zip_gun"
+					criterion: ""
+					id: "0B00457AE5599260"
+					title: "{everlit.quest.practice_ad_astra_zip_gun.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ad_astra_zip_gun.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.practice_ad_astra_rocket_man.text0}"]
+			icon: "ad_astra:jet_suit_helmet"
+			id: "44E65554281BF701"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ad_astra:rocket_man"
+					criterion: ""
+					id: "4E191B1C5E89D27A"
+					title: "{everlit.quest.practice_ad_astra_rocket_man.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ad_astra_rocket_man.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.practice_ad_astra_cryo_fuel.text0}"]
+			icon: "ad_astra:cryo_fuel_bucket"
+			id: "3A3390B2032D4B25"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ad_astra:cryo_fuel"
+					criterion: ""
+					id: "2D9B88B6D5BCB237"
+					title: "{everlit.quest.practice_ad_astra_cryo_fuel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ad_astra_cryo_fuel.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: ["{everlit.quest.practice_ad_astra_rover.text0}"]
+			icon: "ad_astra:tier_1_rover"
+			id: "336E7C0BDBF3B984"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "ad_astra:rover"
+					criterion: ""
+					id: "67106B1DF3DF8EBB"
+					title: "{everlit.quest.practice_ad_astra_rover.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_ad_astra_rover.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_orbit.sub0}"
+		"{everlit.chapter.practice_orbit.sub1}"
+	]
+	title: "{everlit.chapter.practice_orbit.title}"
+}

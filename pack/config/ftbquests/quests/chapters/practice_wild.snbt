@@ -1,0 +1,497 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_wild"
+	group: "58D58CF8C5B3B17C"
+	icon: "alexsmobs:acacia_blossom"
+	id: "22B7E88D097C8ED4"
+	order_index: 16
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_acacia_blossom.text0}"]
+			icon: "alexsmobs:acacia_blossom"
+			id: "3DAA470AE853A10B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/acacia_blossom"
+					criterion: ""
+					id: "27C3C8FA855B6CEB"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_acacia_blossom.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_acacia_blossom.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3DAA470AE853A10B"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_tame_elephant.text0}"]
+			icon: "alexsmobs:spawn_egg_elephant"
+			id: "33943255086AF749"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/tame_elephant"
+					criterion: ""
+					id: "4280E8D2C2FD598A"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_tame_elephant.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_tame_elephant.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["33943255086AF749"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_elephant_swag.text0}"]
+			icon: "minecraft:blue_carpet"
+			id: "6ED2E673300319A3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/elephant_swag"
+					criterion: ""
+					id: "6DC76D6BA88A038F"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_elephant_swag.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_elephant_swag.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_naturalist_husbandry_ride_giraffe_with_map.text0}"]
+			icon: "minecraft:filled_map"
+			id: "715AC986068446CC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "naturalist:husbandry/ride_giraffe_with_map"
+					criterion: ""
+					id: "41F8ECC6EC4847D3"
+					title: "{everlit.quest.practice_naturalist_husbandry_ride_giraffe_with_map.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_naturalist_husbandry_ride_giraffe_with_map.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_bison_spyglass.text0}"]
+			icon: "minecraft:spyglass"
+			id: "499B5700963F25CC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/bison_spyglass"
+					criterion: ""
+					id: "62D916739AEF68B4"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_bison_spyglass.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_bison_spyglass.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_banana.text0}"]
+			icon: "alexsmobs:banana"
+			id: "30172B5ECCF79183"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/banana"
+					criterion: ""
+					id: "76A43F64F8331775"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_banana.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_banana.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["30172B5ECCF79183"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_tame_capuchin.text0}"]
+			icon: "alexsmobs:spawn_egg_capuchin_monkey"
+			id: "1E419C811BC96320"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/tame_capuchin"
+					criterion: ""
+					id: "7FD14656131F6611"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_tame_capuchin.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_tame_capuchin.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_tame_gorilla.text0}"]
+			icon: "minecraft:jungle_sapling"
+			id: "7FA42CAA2E357796"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/tame_gorilla"
+					criterion: ""
+					id: "00792B5094BBAABB"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_tame_gorilla.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_tame_gorilla.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_sopa_de_macaco.text0}"]
+			icon: "alexsmobs:sopa_de_macaco"
+			id: "5BF37C2FCB2A85CA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/sopa_de_macaco"
+					criterion: ""
+					id: "4E00F5993E2250B0"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_sopa_de_macaco.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_sopa_de_macaco.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_hummingbird_feeder.text0}"]
+			icon: "alexsmobs:hummingbird_feeder"
+			id: "5787A1038EF8896B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/hummingbird_feeder"
+					criterion: ""
+					id: "52DE209444172EC2"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_hummingbird_feeder.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_hummingbird_feeder.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5787A1038EF8896B"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_breed_hummingbird.text0}"]
+			icon: "minecraft:cornflower"
+			id: "3702EC2C2AAC81C9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/breed_hummingbird"
+					criterion: ""
+					id: "64FE75B97CF05FC6"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_breed_hummingbird.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_breed_hummingbird.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_leafcutter_ant_pupa.text0}"]
+			icon: "alexsmobs:leafcutter_ant_pupa"
+			id: "6FE59A57BD50B036"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/leafcutter_ant_pupa"
+					criterion: ""
+					id: "5D8DA93BFA0B1C90"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_leafcutter_ant_pupa.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_leafcutter_ant_pupa.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_gongylidia.text0}"]
+			icon: "alexsmobs:gongylidia"
+			id: "0F7F3804E4BDD82A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/gongylidia"
+					criterion: ""
+					id: "35FFCFBF128DBA6F"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_gongylidia.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_gongylidia.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_breed_anteater.text0}"]
+			icon: "alexsmobs:spawn_egg_anteater"
+			id: "1E3F1C3F7B334496"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/breed_anteater"
+					criterion: ""
+					id: "125069452A991B92"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_breed_anteater.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_breed_anteater.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_tame_grizzly_bear.text0}"]
+			icon: "minecraft:salmon"
+			id: "4235A9414C2D251E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/tame_grizzly_bear"
+					criterion: ""
+					id: "60E979A42D5B6297"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_tame_grizzly_bear.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_tame_grizzly_bear.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_falconry_glove.text0}"]
+			icon: "minecraft:leather"
+			id: "3A560BBEEB303CE0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/falconry_glove"
+					criterion: ""
+					id: "433D4256C3B1659D"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_falconry_glove.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_falconry_glove.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3A560BBEEB303CE0"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_tame_bald_eagle.text0}"]
+			icon: "alexsmobs:falconry_glove"
+			id: "28A5316B8865F675"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/tame_bald_eagle"
+					criterion: ""
+					id: "671C02F679C61444"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_tame_bald_eagle.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_tame_bald_eagle.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_falconry_hood.text0}"]
+			icon: "alexsmobs:falconry_hood"
+			id: "62250908FF513B58"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/falconry_hood"
+					criterion: ""
+					id: "505138F646EF5B53"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_falconry_hood.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_falconry_hood.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["62250908FF513B58"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_bald_eagle_challenge.text0}"]
+			icon: "minecraft:feather"
+			id: "3DDD048CA63BB458"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/bald_eagle_challenge"
+					criterion: ""
+					id: "2CB670F3547F06DC"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_bald_eagle_challenge.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_bald_eagle_challenge.title}"
+			x: 8.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_maned_wolf_apple.text0}"]
+			icon: "minecraft:apple"
+			id: "3E1BE069B24C7FDE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/maned_wolf_apple"
+					criterion: ""
+					id: "0D6DDE02203BD579"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_maned_wolf_apple.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_maned_wolf_apple.title}"
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_tigers_blessing.text0}"]
+			icon: "minecraft:porkchop"
+			id: "7669448F655F1257"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/tigers_blessing"
+					criterion: ""
+					id: "67C3D0D59962B2F0"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_tigers_blessing.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_tigers_blessing.title}"
+			x: 2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_emu_dodge.text0}"]
+			icon: "minecraft:blue_banner"
+			id: "3768992839133E13"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/emu_dodge"
+					criterion: ""
+					id: "5B60DE01C933EED7"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_emu_dodge.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_emu_dodge.title}"
+			x: 4.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_sunbird_blessing.text0}"]
+			icon: "minecraft:sunflower"
+			id: "373DD7B1BD04448D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/sunbird_blessing"
+					criterion: ""
+					id: "76493BA174DCF2F4"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_sunbird_blessing.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_sunbird_blessing.title}"
+			x: 6.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_tame_flutter.text0}"]
+			icon: "minecraft:peony"
+			id: "37E712C526BAA4B6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "alexsmobs:alexsmobs/tame_flutter"
+					criterion: ""
+					id: "0A8D48BD0BFCA681"
+					title: "{everlit.quest.practice_alexsmobs_alexsmobs_tame_flutter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_alexsmobs_alexsmobs_tame_flutter.title}"
+			x: 8.0d
+			y: 8.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_wild.sub0}"
+		"{everlit.chapter.practice_wild.sub1}"
+	]
+	title: "{everlit.chapter.practice_wild.title}"
+}

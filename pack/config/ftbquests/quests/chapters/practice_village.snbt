@@ -1,0 +1,397 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_village"
+	group: "58D58CF8C5B3B17C"
+	icon: "minecraft:brush"
+	id: "7EF4CAF97C05AC38"
+	order_index: 32
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_adventure_salvage_sherd.text0}"]
+			icon: "minecraft:brush"
+			id: "07CE38B2CE31EA25"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:adventure/salvage_sherd"
+					criterion: ""
+					id: "3301CF9A40B57BD5"
+					title: "{everlit.quest.practice_minecraft_adventure_salvage_sherd.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_adventure_salvage_sherd.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["07CE38B2CE31EA25"]
+			description: ["{everlit.quest.practice_minecraft_adventure_craft_decorated_pot_using_only_sherds.text0}"]
+			icon: "minecraft:decorated_pot"
+			id: "403870CCBB43050C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:adventure/craft_decorated_pot_using_only_sherds"
+					criterion: ""
+					id: "65B10E254540A4F6"
+					title: "{everlit.quest.practice_minecraft_adventure_craft_decorated_pot_using_only_sherds.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_adventure_craft_decorated_pot_using_only_sherds.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_husbandry_obtain_sniffer_egg.text0}"]
+			icon: "minecraft:sniffer_egg"
+			id: "1A1DE24DCBB739CA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/obtain_sniffer_egg"
+					criterion: ""
+					id: "687F22BE0E237A23"
+					title: "{everlit.quest.practice_minecraft_husbandry_obtain_sniffer_egg.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_husbandry_obtain_sniffer_egg.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1A1DE24DCBB739CA"]
+			description: ["{everlit.quest.practice_minecraft_husbandry_feed_snifflet.text0}"]
+			icon: "minecraft:torchflower_seeds"
+			id: "6622040443F8ADB5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/feed_snifflet"
+					criterion: ""
+					id: "3DED8124249BFA61"
+					title: "{everlit.quest.practice_minecraft_husbandry_feed_snifflet.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_husbandry_feed_snifflet.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6622040443F8ADB5"]
+			description: ["{everlit.quest.practice_minecraft_husbandry_plant_any_sniffer_seed.text0}"]
+			icon: "minecraft:pitcher_pod"
+			id: "627B9DE66FD971AF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/plant_any_sniffer_seed"
+					criterion: ""
+					id: "0201436FC6DAC3A5"
+					title: "{everlit.quest.practice_minecraft_husbandry_plant_any_sniffer_seed.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_husbandry_plant_any_sniffer_seed.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_adventure_read_power_of_chiseled_bookshelf.text0}"]
+			icon: "minecraft:chiseled_bookshelf"
+			id: "22DB13932829225A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:adventure/read_power_of_chiseled_bookshelf"
+					criterion: ""
+					id: "772D22354B959919"
+					title: "{everlit.quest.practice_minecraft_adventure_read_power_of_chiseled_bookshelf.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_adventure_read_power_of_chiseled_bookshelf.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_husbandry_make_a_sign_glow.text0}"]
+			icon: "minecraft:glow_ink_sac"
+			id: "6CDAFFAFE3EFBECC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/make_a_sign_glow"
+					criterion: ""
+					id: "5C1F9F453ECA9BA5"
+					title: "{everlit.quest.practice_minecraft_husbandry_make_a_sign_glow.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_husbandry_make_a_sign_glow.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_husbandry_wax_on.text0}"]
+			icon: "minecraft:honeycomb"
+			id: "03E2A4F158F581C0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/wax_on"
+					criterion: ""
+					id: "016ED8F8A2ACF0ED"
+					title: "{everlit.quest.practice_minecraft_husbandry_wax_on.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_husbandry_wax_on.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["03E2A4F158F581C0"]
+			description: ["{everlit.quest.practice_minecraft_husbandry_wax_off.text0}"]
+			icon: "minecraft:stone_axe"
+			id: "5DBC76EDCEB3A5ED"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/wax_off"
+					criterion: ""
+					id: "7412EEF5F1F3BBC2"
+					title: "{everlit.quest.practice_minecraft_husbandry_wax_off.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_husbandry_wax_off.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_adventure_play_jukebox_in_meadows.text0}"]
+			icon: "minecraft:jukebox"
+			id: "697B08E2203B6371"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:adventure/play_jukebox_in_meadows"
+					criterion: ""
+					id: "4445264DA4FB5FA6"
+					title: "{everlit.quest.practice_minecraft_adventure_play_jukebox_in_meadows.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_adventure_play_jukebox_in_meadows.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_adventure_summon_iron_golem.text0}"]
+			icon: "minecraft:carved_pumpkin"
+			id: "49B63D33F77946B5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:adventure/summon_iron_golem"
+					criterion: ""
+					id: "2A47ACD4EA278D2B"
+					title: "{everlit.quest.practice_minecraft_adventure_summon_iron_golem.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_adventure_summon_iron_golem.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_adventure_lightning_rod_with_villager_no_fire.text0}"]
+			icon: "minecraft:lightning_rod"
+			id: "42CA3863EB57DC14"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:adventure/lightning_rod_with_villager_no_fire"
+					criterion: ""
+					id: "1A861253E2B19D02"
+					title: "{everlit.quest.practice_minecraft_adventure_lightning_rod_with_villager_no_fire.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_adventure_lightning_rod_with_villager_no_fire.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_story_cure_zombie_villager.text0}"]
+			icon: "minecraft:golden_apple"
+			id: "6DFF49C4B685A66A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:story/cure_zombie_villager"
+					criterion: ""
+					id: "6A9EADE182B5CE93"
+					title: "{everlit.quest.practice_minecraft_story_cure_zombie_villager.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_story_cure_zombie_villager.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_adventure_hero_of_the_village.text0}"]
+			icon: "minecraft:white_banner"
+			id: "7BCE26109044470E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:adventure/hero_of_the_village"
+					criterion: ""
+					id: "5C956DF2CD5FB2EB"
+					title: "{everlit.quest.practice_minecraft_adventure_hero_of_the_village.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_adventure_hero_of_the_village.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_husbandry_allay_deliver_item_to_player.text0}"]
+			icon: "minecraft:cookie"
+			id: "28D6335D4B7E8986"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/allay_deliver_item_to_player"
+					criterion: ""
+					id: "4AD633C52DA3AC12"
+					title: "{everlit.quest.practice_minecraft_husbandry_allay_deliver_item_to_player.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_husbandry_allay_deliver_item_to_player.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["28D6335D4B7E8986"]
+			description: ["{everlit.quest.practice_minecraft_husbandry_allay_deliver_cake_to_note_block.text0}"]
+			icon: "minecraft:note_block"
+			id: "1777F44A6A4860FB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/allay_deliver_cake_to_note_block"
+					criterion: ""
+					id: "7C4D3A63D4384204"
+					title: "{everlit.quest.practice_minecraft_husbandry_allay_deliver_cake_to_note_block.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_husbandry_allay_deliver_cake_to_note_block.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_husbandry_safely_harvest_honey.text0}"]
+			icon: "minecraft:honey_bottle"
+			id: "28E82778F15B4364"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/safely_harvest_honey"
+					criterion: ""
+					id: "1C7450426700ACF5"
+					title: "{everlit.quest.practice_minecraft_husbandry_safely_harvest_honey.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_husbandry_safely_harvest_honey.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_husbandry_silk_touch_nest.text0}"]
+			icon: "minecraft:bee_nest"
+			id: "0F96CA16A4BF2B2F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/silk_touch_nest"
+					criterion: ""
+					id: "35B1733B8990A1F3"
+					title: "{everlit.quest.practice_minecraft_husbandry_silk_touch_nest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_husbandry_silk_touch_nest.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: ["{everlit.quest.practice_minecraft_adventure_honey_block_slide.text0}"]
+			icon: "minecraft:honey_block"
+			id: "4BDB0F934C18AAA6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "minecraft:adventure/honey_block_slide"
+					criterion: ""
+					id: "10A49AD1E84061FD"
+					title: "{everlit.quest.practice_minecraft_adventure_honey_block_slide.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_minecraft_adventure_honey_block_slide.title}"
+			x: 8.0d
+			y: 6.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_village.sub0}"
+		"{everlit.chapter.practice_village.sub1}"
+	]
+	title: "{everlit.chapter.practice_village.title}"
+}

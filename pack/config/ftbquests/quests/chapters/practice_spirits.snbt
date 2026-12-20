@@ -1,0 +1,397 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_spirits"
+	group: "58D58CF8C5B3B17C"
+	icon: "occultism:infused_lenses"
+	id: "26FB8BAFFB834D64"
+	order_index: 29
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_craft_infused_lenses.text0}"]
+			icon: "occultism:infused_lenses"
+			id: "583BA022FB056A93"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/craft_infused_lenses"
+					criterion: ""
+					id: "23A609A8051203CF"
+					title: "{everlit.quest.practice_occultism_occultism_craft_infused_lenses.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_craft_infused_lenses.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["583BA022FB056A93"]
+			description: ["{everlit.quest.practice_occultism_occultism_craft_infused_pickaxe.text0}"]
+			icon: "occultism:infused_pickaxe"
+			id: "50AD75B707270179"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/craft_infused_pickaxe"
+					criterion: ""
+					id: "7FFEB4E9CFB39B04"
+					title: "{everlit.quest.practice_occultism_occultism_craft_infused_pickaxe.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_craft_infused_pickaxe.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_craft_satchel.text0}"]
+			icon: "occultism:satchel"
+			id: "093015B64DF3AE44"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/craft_satchel"
+					criterion: ""
+					id: "3D32A213AF9AB05A"
+					title: "{everlit.quest.practice_occultism_occultism_craft_satchel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_craft_satchel.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_craft_soul_gem.text0}"]
+			icon: "occultism:soul_gem"
+			id: "5685E89AD8F37F7D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/craft_soul_gem"
+					criterion: ""
+					id: "6987D738D0A48824"
+					title: "{everlit.quest.practice_occultism_occultism_craft_soul_gem.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_craft_soul_gem.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_craft_familiar_ring.text0}"]
+			icon: "occultism:familiar_ring"
+			id: "7E3B46968167023E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/craft_familiar_ring"
+					criterion: ""
+					id: "26A6F6DD2FE45CAA"
+					title: "{everlit.quest.practice_occultism_occultism_craft_familiar_ring.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_craft_familiar_ring.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_craft_dimensional_matrix.text0}"]
+			icon: "occultism:dimensional_matrix"
+			id: "4A0116FF25D2450E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/craft_dimensional_matrix"
+					criterion: ""
+					id: "5DF4672F544D9C78"
+					title: "{everlit.quest.practice_occultism_occultism_craft_dimensional_matrix.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_craft_dimensional_matrix.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4A0116FF25D2450E"]
+			description: ["{everlit.quest.practice_occultism_occultism_craft_storage_controller_base.text0}"]
+			icon: "occultism:storage_controller_base"
+			id: "135E54058ED8281C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/craft_storage_controller_base"
+					criterion: ""
+					id: "407ACB5558AAF5B0"
+					title: "{everlit.quest.practice_occultism_occultism_craft_storage_controller_base.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_craft_storage_controller_base.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["135E54058ED8281C"]
+			description: ["{everlit.quest.practice_occultism_occultism_craft_stabilizer_tier1.text0}"]
+			icon: "occultism:storage_stabilizer_tier1"
+			id: "72471D95637CB0EF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/craft_stabilizer_tier1"
+					criterion: ""
+					id: "6BC8B94B3D736CE3"
+					title: "{everlit.quest.practice_occultism_occultism_craft_stabilizer_tier1.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_craft_stabilizer_tier1.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_craft_storage_remote.text0}"]
+			icon: "occultism:storage_remote"
+			id: "1D914C076A8F549B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/craft_storage_remote"
+					criterion: ""
+					id: "142A8A8DB9FA25DE"
+					title: "{everlit.quest.practice_occultism_occultism_craft_storage_remote.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_craft_storage_remote.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_craft_stable_wormhole.text0}"]
+			icon: "occultism:stable_wormhole"
+			id: "208B801299DF9DA9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/craft_stable_wormhole"
+					criterion: ""
+					id: "7BA4547EE630F0F5"
+					title: "{everlit.quest.practice_occultism_occultism_craft_stable_wormhole.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_craft_stable_wormhole.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_craft_dimensional_mineshaft.text0}"]
+			icon: "occultism:dimensional_mineshaft"
+			id: "4FF3F588E05E3598"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/craft_dimensional_mineshaft"
+					criterion: ""
+					id: "0AB01A9B4BF1A93A"
+					title: "{everlit.quest.practice_occultism_occultism_craft_dimensional_mineshaft.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_craft_dimensional_mineshaft.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4FF3F588E05E3598"]
+			description: ["{everlit.quest.practice_occultism_occultism_craft_miner_foliot_unspecialized.text0}"]
+			icon: "occultism:miner_foliot_unspecialized"
+			id: "7C962FF23AF75291"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/craft_miner_foliot_unspecialized"
+					criterion: ""
+					id: "6C067170C656C449"
+					title: "{everlit.quest.practice_occultism_occultism_craft_miner_foliot_unspecialized.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_craft_miner_foliot_unspecialized.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_craft_miner_djinni_ores.text0}"]
+			icon: "occultism:miner_djinni_ores"
+			id: "46486F22B188C573"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/craft_miner_djinni_ores"
+					criterion: ""
+					id: "24965645F4E54DE7"
+					title: "{everlit.quest.practice_occultism_occultism_craft_miner_djinni_ores.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_craft_miner_djinni_ores.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_craft_miner_afrit_deeps.text0}"]
+			icon: "occultism:miner_afrit_deeps"
+			id: "7DB20265D31D01B5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/craft_miner_afrit_deeps"
+					criterion: ""
+					id: "4AE9D5DEA954037C"
+					title: "{everlit.quest.practice_occultism_occultism_craft_miner_afrit_deeps.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_craft_miner_afrit_deeps.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_summon_foliot_cleaner.text0}"]
+			icon: "occultism:book_of_calling_foliot_cleaner"
+			id: "7984834CF8ED73E7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/summon_foliot_cleaner"
+					criterion: ""
+					id: "408C324FE0599785"
+					title: "{everlit.quest.practice_occultism_occultism_summon_foliot_cleaner.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_summon_foliot_cleaner.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_summon_foliot_lumberjack.text0}"]
+			icon: "occultism:book_of_calling_foliot_lumberjack"
+			id: "436F90E6017CE988"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/summon_foliot_lumberjack"
+					criterion: ""
+					id: "09A8FCE84427997D"
+					title: "{everlit.quest.practice_occultism_occultism_summon_foliot_lumberjack.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_summon_foliot_lumberjack.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_summon_foliot_crusher.text0}"]
+			icon: "minecraft:raw_iron"
+			id: "03C41D1028A0E773"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/summon_foliot_crusher"
+					criterion: ""
+					id: "7672B49A04602709"
+					title: "{everlit.quest.practice_occultism_occultism_summon_foliot_crusher.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_summon_foliot_crusher.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_summon_foliot_transport_items.text0}"]
+			icon: "occultism:book_of_calling_foliot_transport_items"
+			id: "73FDF91DDB8D48D7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/summon_foliot_transport_items"
+					criterion: ""
+					id: "7DF51856B506A091"
+					title: "{everlit.quest.practice_occultism_occultism_summon_foliot_transport_items.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_summon_foliot_transport_items.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_summon_djinni_manage_machine.text0}"]
+			icon: "occultism:book_of_calling_djinni_manage_machine"
+			id: "087FAB9E29926021"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/summon_djinni_manage_machine"
+					criterion: ""
+					id: "0D98A4825A422833"
+					title: "{everlit.quest.practice_occultism_occultism_summon_djinni_manage_machine.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_summon_djinni_manage_machine.title}"
+			x: 8.0d
+			y: 6.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_spirits.sub0}"
+		"{everlit.chapter.practice_spirits.sub1}"
+	]
+	title: "{everlit.chapter.practice_spirits.title}"
+}

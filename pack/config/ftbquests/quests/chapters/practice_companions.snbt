@@ -1,0 +1,337 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_companions"
+	group: "58D58CF8C5B3B17C"
+	icon: "occultism:book_of_binding_empty"
+	id: "1A9AD72945BA3D46"
+	order_index: 22
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_familiar_root.text0}"]
+			icon: "occultism:book_of_binding_empty"
+			id: "579CE11BB127518C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/familiar/root"
+					criterion: ""
+					id: "507C131DA93F8D54"
+					title: "{everlit.quest.practice_occultism_occultism_familiar_root.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_familiar_root.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_familiar_capture.text0}"]
+			icon: "occultism:familiar_ring"
+			id: "3498B4EC41AEC0CF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/familiar/capture"
+					criterion: ""
+					id: "329DD6BA65971312"
+					title: "{everlit.quest.practice_occultism_occultism_familiar_capture.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_familiar_capture.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_familiar_blacksmith_upgrade.text0}"]
+			icon: "minecraft:anvil"
+			id: "1812322C2AD30BC4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/familiar/blacksmith_upgrade"
+					criterion: ""
+					id: "11BEF2911C27D02E"
+					title: "{everlit.quest.practice_occultism_occultism_familiar_blacksmith_upgrade.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_familiar_blacksmith_upgrade.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_familiar_party.text0}"]
+			icon: "minecraft:jukebox"
+			id: "0EE7C520D0CDD6FF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/familiar/party"
+					criterion: ""
+					id: "304387E2331C02FD"
+					title: "{everlit.quest.practice_occultism_occultism_familiar_party.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_familiar_party.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_familiar_beaver_woodchop.text0}"]
+			icon: "minecraft:oak_log"
+			id: "7085EE681901EE61"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/familiar/beaver_woodchop"
+					criterion: ""
+					id: "2EBA3E35362B9F7E"
+					title: "{everlit.quest.practice_occultism_occultism_familiar_beaver_woodchop.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_familiar_beaver_woodchop.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_familiar_deer.text0}"]
+			icon: "minecraft:wheat_seeds"
+			id: "6CC4142AC598CAFF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/familiar/deer"
+					criterion: ""
+					id: "06B23C341CDCFD3A"
+					title: "{everlit.quest.practice_occultism_occultism_familiar_deer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_familiar_deer.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_familiar_greedy.text0}"]
+			icon: "minecraft:hopper"
+			id: "73BDDEB84F774587"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/familiar/greedy"
+					criterion: ""
+					id: "3EC2C6C1BADFE270"
+					title: "{everlit.quest.practice_occultism_occultism_familiar_greedy.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_familiar_greedy.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_familiar_bat.text0}"]
+			icon: "minecraft:bat_spawn_egg"
+			id: "151ADB3E30A32821"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/familiar/bat"
+					criterion: ""
+					id: "1212E4C5E0EB674A"
+					title: "{everlit.quest.practice_occultism_occultism_familiar_bat.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_familiar_bat.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_familiar_dragon_nugget.text0}"]
+			icon: "minecraft:gold_nugget"
+			id: "72FE9B4FD1A531AB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/familiar/dragon_nugget"
+					criterion: ""
+					id: "510BA69B334DF5DD"
+					title: "{everlit.quest.practice_occultism_occultism_familiar_dragon_nugget.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_familiar_dragon_nugget.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_familiar_mans_best_friend.text0}"]
+			icon: "minecraft:stick"
+			id: "334ECCE5363FC871"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/familiar/mans_best_friend"
+					criterion: ""
+					id: "49798E3720DFD706"
+					title: "{everlit.quest.practice_occultism_occultism_familiar_mans_best_friend.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_familiar_mans_best_friend.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_familiar_goat_detach.text0}"]
+			icon: "minecraft:golden_apple"
+			id: "4BC93C50A33E2B71"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/familiar/goat_detach"
+					criterion: ""
+					id: "58AEFFC6AFAD4C9D"
+					title: "{everlit.quest.practice_occultism_occultism_familiar_goat_detach.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_familiar_goat_detach.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_familiar_chimera_ride.text0}"]
+			icon: "minecraft:saddle"
+			id: "399E325E7ED0ADC4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/familiar/chimera_ride"
+					criterion: ""
+					id: "2560DDA16E74428B"
+					title: "{everlit.quest.practice_occultism_occultism_familiar_chimera_ride.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_familiar_chimera_ride.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_familiar_beholder_ray.text0}"]
+			icon: "minecraft:ender_eye"
+			id: "0F6F17A345B50FB1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/familiar/beholder_ray"
+					criterion: ""
+					id: "23CFD00B7E69023F"
+					title: "{everlit.quest.practice_occultism_occultism_familiar_beholder_ray.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_familiar_beholder_ray.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_familiar_devil.text0}"]
+			icon: "minecraft:fire_charge"
+			id: "2299EFA3BD7235E6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/familiar/devil"
+					criterion: ""
+					id: "514D05DE4F7FD518"
+					title: "{everlit.quest.practice_occultism_occultism_familiar_devil.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_familiar_devil.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_familiar_mummy_dodge.text0}"]
+			icon: "minecraft:shield"
+			id: "60F95D2143DF186E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/familiar/mummy_dodge"
+					criterion: ""
+					id: "5A759680A33DFADC"
+					title: "{everlit.quest.practice_occultism_occultism_familiar_mummy_dodge.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_familiar_mummy_dodge.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: ["{everlit.quest.practice_occultism_occultism_familiar_fairy_save.text0}"]
+			icon: "minecraft:totem_of_undying"
+			id: "1FE1590D90BFBB08"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "occultism:occultism/familiar/fairy_save"
+					criterion: ""
+					id: "51CBADA9E1BF7FC9"
+					title: "{everlit.quest.practice_occultism_occultism_familiar_fairy_save.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_occultism_occultism_familiar_fairy_save.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_companions.sub0}"
+		"{everlit.chapter.practice_companions.sub1}"
+	]
+	title: "{everlit.chapter.practice_companions.title}"
+}

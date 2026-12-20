@@ -1,0 +1,397 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "practice_shipping"
+	group: "58D58CF8C5B3B17C"
+	icon: "create:mechanical_arm"
+	id: "29EBE8DA15C167C0"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_create_mechanical_arm.text0}"]
+			icon: "create:mechanical_arm"
+			id: "5455AD19B8C0B663"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:mechanical_arm"
+					criterion: ""
+					id: "6157708D7D96CB55"
+					title: "{everlit.quest.practice_create_mechanical_arm.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_mechanical_arm.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5455AD19B8C0B663"]
+			description: ["{everlit.quest.practice_create_arm_blaze_burner.text0}"]
+			icon: "create:blaze_burner"
+			id: "70FC56E6410CAE92"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:arm_blaze_burner"
+					criterion: ""
+					id: "4CD37D5A23A2F8DC"
+					title: "{everlit.quest.practice_create_arm_blaze_burner.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_arm_blaze_burner.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_create_arm_many_targets.text0}"]
+			icon: "create:brass_funnel"
+			id: "1C0F522D135E3BEE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:arm_many_targets"
+					criterion: ""
+					id: "65296B669BE0E9DF"
+					title: "{everlit.quest.practice_create_arm_many_targets.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_arm_many_targets.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_create_musical_arm.text0}"]
+			icon: "minecraft:jukebox"
+			id: "375A45849737C2D8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:musical_arm"
+					criterion: ""
+					id: "3CB4B66EB5FB51B4"
+					title: "{everlit.quest.practice_create_musical_arm.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_musical_arm.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_create_packager.text0}"]
+			icon: "create:packager"
+			id: "6C93EC56059825C3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:packager"
+					criterion: ""
+					id: "5ABC25F3C2F06F37"
+					title: "{everlit.quest.practice_create_packager.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_packager.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_create_frogport.text0}"]
+			icon: "create:package_frogport"
+			id: "6E0541FDB146B87C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:frogport"
+					criterion: ""
+					id: "2D140254B16BC67B"
+					title: "{everlit.quest.practice_create_frogport.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_frogport.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_create_stock_ticker.text0}"]
+			icon: "create:stock_ticker"
+			id: "6CAD63BAD987C768"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:stock_ticker"
+					criterion: ""
+					id: "6D7FC1BA52F6F619"
+					title: "{everlit.quest.practice_create_stock_ticker.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_stock_ticker.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_create_factory_gauge.text0}"]
+			icon: "create:factory_gauge"
+			id: "3237376F43C09876"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:factory_gauge"
+					criterion: ""
+					id: "29CCA26B9677815A"
+					title: "{everlit.quest.practice_create_factory_gauge.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_factory_gauge.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_create_table_cloth_shop.text0}"]
+			icon: "create:red_table_cloth"
+			id: "08576EC90CD635D7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:table_cloth_shop"
+					criterion: ""
+					id: "49689F47963A472A"
+					title: "{everlit.quest.practice_create_table_cloth_shop.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_table_cloth_shop.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_create_display_link.text0}"]
+			icon: "create:display_link"
+			id: "129FF693660BB18B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:display_link"
+					criterion: ""
+					id: "65BC1EF79FC705FA"
+					title: "{everlit.quest.practice_create_display_link.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_display_link.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["129FF693660BB18B"]
+			description: ["{everlit.quest.practice_create_display_board_0.text0}"]
+			icon: "create:display_board"
+			id: "72C3CE337DE96A8E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:display_board_0"
+					criterion: ""
+					id: "03CE90C3B39C29E6"
+					title: "{everlit.quest.practice_create_display_board_0.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_display_board_0.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_create_conductor.text0}"]
+			icon: "create:schedule"
+			id: "4710A00C47E5F603"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:conductor"
+					criterion: ""
+					id: "2046A52C2370286D"
+					title: "{everlit.quest.practice_create_conductor.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_conductor.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_create_train_whistle.text0}"]
+			icon: "create:steam_whistle"
+			id: "657CA57CCADC0907"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:train_whistle"
+					criterion: ""
+					id: "0931272CA17AC433"
+					title: "{everlit.quest.practice_create_train_whistle.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_train_whistle.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_create_train_portal.text0}"]
+			icon: "minecraft:amethyst_block"
+			id: "75F3FB079CA08374"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:train_portal"
+					criterion: ""
+					id: "5CEA504C30539EBF"
+					title: "{everlit.quest.practice_create_train_portal.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_train_portal.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_create_super_glue.text0}"]
+			icon: "create:super_glue"
+			id: "74BB27A8F814E5F7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:super_glue"
+					criterion: ""
+					id: "2F986A5293E276D0"
+					title: "{everlit.quest.practice_create_super_glue.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_super_glue.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_create_contraption_actors.text0}"]
+			icon: "create:mechanical_harvester"
+			id: "0FC1AFEBDDFAA5AF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:contraption_actors"
+					criterion: ""
+					id: "1D3AC78E3E2A7A57"
+					title: "{everlit.quest.practice_create_contraption_actors.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_contraption_actors.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["0FC1AFEBDDFAA5AF"]
+			description: ["{everlit.quest.practice_create_self_deploying.text0}"]
+			icon: "minecraft:rail"
+			id: "3E8E725E023FDE77"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:self_deploying"
+					criterion: ""
+					id: "51863D2BC40B90CF"
+					title: "{everlit.quest.practice_create_self_deploying.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_self_deploying.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_create_clockwork_bearing.text0}"]
+			icon: "create:clockwork_bearing"
+			id: "2B0EC1819B658C77"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:clockwork_bearing"
+					criterion: ""
+					id: "0999ECEB92E5C20C"
+					title: "{everlit.quest.practice_create_clockwork_bearing.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_clockwork_bearing.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: ["{everlit.quest.practice_create_cuckoo_clock.text0}"]
+			icon: "create:cuckoo_clock"
+			id: "0E0F6D6741D4121F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "create:cuckoo_clock"
+					criterion: ""
+					id: "032BD020FFD59A70"
+					title: "{everlit.quest.practice_create_cuckoo_clock.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.practice_create_cuckoo_clock.title}"
+			x: 8.0d
+			y: 6.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.practice_shipping.sub0}"
+		"{everlit.chapter.practice_shipping.sub1}"
+	]
+	title: "{everlit.chapter.practice_shipping.title}"
+}
