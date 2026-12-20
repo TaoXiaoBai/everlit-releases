@@ -319,6 +319,7 @@
 				"30C27578D6C72025"
 				"6CB868F89077849A"
 				"5F7BC704CF4096FF"
+				"57AC8A77324C6F14"
 			]
 			description: [
 				"{everlit.quest.expedition4_license.text0}"
@@ -327,6 +328,7 @@
 			]
 			icon: "everlit:hunt_license_ch4"
 			id: "6F41B7FFE33E1A82"
+			progression_mode: "linear"
 			rewards: [
 				{
 					id: "2E2964C1EEDCDD54"
@@ -472,6 +474,51 @@
 			title: "{everlit.quest.expedition4_alloy.title}"
 			x: 8.0d
 			y: -3.0d
+		}
+		{
+			dependencies: ["5BDA5FC444845E3E"]
+			description: [
+				"{everlit.quest.expedition4_volcano.text0}"
+				""
+				"{everlit.quest.expedition4_volcano.text2}"
+				""
+				"{everlit.quest.expedition4_volcano.text4}"
+			]
+			icon: "alexscaves:ominous_catalyst"
+			id: "69D74574ED5C9F0F"
+			tasks: [
+				{
+					advancement: "everlit:expedition/volcano"
+					criterion: ""
+					id: "6E140C5ACBF9A7FC"
+					title: "{everlit.quest.expedition4_volcano.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.expedition4_volcano.title}"
+			x: 11.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["69D74574ED5C9F0F"]
+			description: [
+				"{everlit.quest.expedition4_shard.text0}"
+				""
+				"{everlit.quest.expedition4_shard.text2}"
+			]
+			icon: "alexscaves:tectonic_shard"
+			id: "57AC8A77324C6F14"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "62A827339CD1D01F"
+					item: "alexscaves:tectonic_shard"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition4_shard.title}"
+			x: 11.0d
+			y: 5.0d
 		}
 	]
 	subtitle: ["{everlit.chapter.expedition_t4.sub0}"]

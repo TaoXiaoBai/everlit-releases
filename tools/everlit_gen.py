@@ -278,6 +278,8 @@ def build_recipes(recipes):
             continue
         else:
             raise ValueError(f"配方 {r['id']} 的 type 不认识：{r['type']}")
+        if r.get("stage"):
+            call += f".stage({js(r['stage'])})"
         for keep in r.get("keep", []):
             call += f".keepIngredient({js(keep)})"
         # 合成后在格子里留下的副产物：[原料, 换成的物品]

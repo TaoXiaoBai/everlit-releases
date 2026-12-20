@@ -309,6 +309,46 @@ function everlitPlayertestRun(server, player) {
     }, everlitPlayertestRecord)
   })
 
+  everlitPlayertestGroup('四阶火山猎证', function () {
+    // 用真实玩家的工作台菜单走锁定 KubeJS 的阶段检查。这里单独测制证，不冒充打过首领。
+    var Menu = Java.loadClass('net.minecraft.world.inventory.CraftingMenu')
+    var Container = Java.loadClass('net.minecraft.world.inventory.TransientCraftingContainer')
+    var List = Java.loadClass('net.minecraft.core.NonNullList')
+    var Stack = Java.loadClass('net.minecraft.world.item.ItemStack')
+    var Type = Java.loadClass('net.minecraft.world.item.crafting.RecipeType')
+    var materials = ['everlit:mark_warden', 'everlit:mark_forgotten_guardian', 'everlit:mark_stalker',
+      'everlit:mark_ignis', 'minecraft:paper', 'alexscaves:tectonic_shard']
+    var stage = 'everlit_volcano_hunt'
+    var had = player.stages.has(stage)
+    var menu = new Menu(0, player.getInventory())
+    var craft = function (skip) {
+      var stacks = List.withSize(9, Stack.EMPTY)
+      for (var i = 0; i < materials.length; i++) {
+        if (i != skip) stacks.set(i, Item.of(materials[i]))
+      }
+      var grid = new Container(menu, 3, 3, stacks)
+      var match = server.getRecipeManager().getRecipeFor(Type.CRAFTING, grid, player.level)
+      if (!match.isPresent()) return Stack.EMPTY
+      return match.get().assemble(grid, player.level.registryAccess())
+    }
+    try {
+      if (had) player.stages.remove(stage)
+      var denied = craft(-1)
+      everlitPlayertestRecord('四阶首证：只有材料不能制证', denied.isEmpty(), String(denied))
+      player.stages.add(stage)
+      var made = craft(-1)
+      everlitPlayertestRecord('四阶首证：本人有资格且材料齐全', String(made.id) == 'everlit:hunt_license_ch4' &&
+        made.getCount() == 1, String(made))
+      for (var j = 0; j < materials.length; j++) {
+        var missing = craft(j)
+        everlitPlayertestRecord('四阶首证：缺少 ' + materials[j], missing.isEmpty(), String(missing))
+      }
+    } finally {
+      if (!had) player.stages.remove(stage)
+      else if (!player.stages.has(stage)) player.stages.add(stage)
+    }
+  })
+
   everlitPlayertestGroup('精通属性', function () {
     var perks = global.everlitPerkTest
     var attrs = Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes')

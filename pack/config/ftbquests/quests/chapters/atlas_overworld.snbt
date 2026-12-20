@@ -1070,6 +1070,31 @@
 			x: 5.0d
 			y: 26.0d
 		}
+		{
+			dependencies: ["5BDA5FC444845E3E"]
+			description: ["{everlit.quest.expedition4_atlas.text0}"]
+			icon: "alexscaves:tectonic_shard"
+			id: "73CD78177D05A41D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:expedition/volcano"
+					criterion: ""
+					id: "25693B01F713A722"
+					title: "{everlit.quest.expedition4_atlas.task0}"
+					type: "advancement"
+				}
+				{
+					id: "7C3D843A9EE124B1"
+					item: "alexscaves:tectonic_shard"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.expedition4_atlas.title}"
+			x: 8.0d
+			y: 22.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.atlas1.sub0}"]
 	title: "{everlit.chapter.atlas1.title}"

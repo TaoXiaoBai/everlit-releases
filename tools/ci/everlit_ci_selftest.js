@@ -418,6 +418,10 @@ function everlitSelftestLocate(server) {
         var dx = pos.getX() - spawn.getX()
         var dz = pos.getZ() - spawn.getZ()
         var distance = Math.round(Math.sqrt(dx * dx + dz * dz))
+        if (id == 'alexscaves:volcano') {
+          everlitSelftestRecord('四阶讨伐：火山结构内可登记，出生点不可登记',
+            global.everlitInVolcano(level, pos) && !global.everlitInVolcano(level, spawn), String(pos))
+        }
         if (targets[i][2] == 'minecraft:overworld') {
           everlitSelftestRecord('首领住处在出生区之外 ' + id, dx * dx + dz * dz > 500 * 500, distance)
         }
@@ -1283,7 +1287,7 @@ function everlitSelftestCraftList() {
     for (var k = 0; k < kept.size(); k++) {
       remains.push(everlitSelftestStr(kept.get(k)))
     }
-    out.push([everlitSelftestStr(entry.get('name')), grid, everlitSelftestStr(entry.get('out')), everlitSelftestNum(entry.get('count')), remains, String(entry.get('negative')) == 'true'])
+    out.push([everlitSelftestStr(entry.get('name')), grid, everlitSelftestStr(entry.get('out')), everlitSelftestNum(entry.get('count')), remains, String(entry.get('negative')) == 'true', everlitSelftestStr(entry.get('stage'))])
   }
   return out
 }
@@ -1315,6 +1319,12 @@ function everlitSelftestCraftOne(server, level, test) {
   }
   var recipe = match.get()
   var result = recipe.assemble(container, level.registryAccess())
+  if (test[6]) {
+    // 空菜单不能取得任何个人阶段。声明产物和余料继续检查，玩家正反例在客户端工作台执行。
+    everlitSelftestRecord('合成：' + name + ' 无人工作台不能制证',
+      String(recipe.getId()) == 'everlit:' + name && result.isEmpty(), String(recipe.getId()) + ' / ' + result)
+    result = recipe.getResultItem(level.registryAccess())
+  }
   var remaining = recipe.getRemainingItems(container)
   var kept = []
   for (var j = 0; j < remaining.size(); j++) {

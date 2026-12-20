@@ -180,6 +180,9 @@ def _gated(quest: dict) -> bool:
         return True
     if key.startswith("ch") and ("_tribute_" in key or "_route_" in key or key.endswith("_keepsake")):
         return True
+    # 先登记火山讨伐，囤货不能单独点亮碎片任务。个人制证资格另由工作台校验。
+    if key == "expedition4_shard" or "expedition4_shard" in quest.get("deps", []):
+        return True
     gives = any("xp_levels" not in r for r in quest.get("rewards", []))
     if not gives:
         return False

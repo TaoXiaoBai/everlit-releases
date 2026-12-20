@@ -206,6 +206,12 @@ def main(out_dir: Path) -> int:
     natural = {t for t in universe - produced if not t.startswith("i:everlit:")} | cyclic
     for row in read_csv(ROOT / "design" / "sheets" / "loot.csv"):
         needs = []
+        if row["entity"] == "alexscaves:luxtructosaurus":
+            # 四阶按获准制证的最早章节计算。五阶印记维持原章，不能把碎片当作地面采集物。
+            needs = [[token("alexscaves:ominous_catalyst")]]
+            shard = token("alexscaves:tectonic_shard")
+            natural.discard(shard)
+            manual.append((row["entity"], "loot", [shard], needs, 4))
         if row["entity"] == "minecraft:wither":
             # 凋灵的下界之星是实体掉落，不能只看 GT 的星粉往返配方。
             # 和猎获印记共用章节、召唤物品条件。这里不估算击杀次数。

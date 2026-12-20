@@ -86,6 +86,7 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingExperienceDrop
 // Forge 扣除护甲和吸收量后的伤害。完全格挡或吸收不记失误。
 ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingDamageEvent', function (event) {
   if (global.everlitDuelDamage) everlitGuard('无伤首领', global.everlitDuelDamage, event)
+  if (global.everlitVolcanoDamage) everlitGuard('火山讨伐', global.everlitVolcanoDamage, event)
 })
 
 // 只接玩家列表，不改名字、队伍或聊天签名。
