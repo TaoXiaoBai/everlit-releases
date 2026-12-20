@@ -76,6 +76,11 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.EntityJoinLevelEvent', func
 
 ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingHurtEvent', function (event) {
   if (global.everlitDangerIndirect) everlitGuard('塔外威胁伤害', global.everlitDangerIndirect, event)
+  if (global.everlitPerkHurt) everlitGuard('精通减伤', global.everlitPerkHurt, event)
+})
+
+ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingExperienceDropEvent', function (event) {
+  if (global.everlitPerkXp) everlitGuard('击杀经验', global.everlitPerkXp, event)
 })
 
 // Forge 扣除护甲和吸收量后的伤害。完全格挡或吸收不记失误。
@@ -137,5 +142,14 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerInteractEvent$
 })
 
 ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingEntityUseItemEvent$Finish', function (event) {
+  if (global.everlitPerkMeal) everlitGuard('精通进食', global.everlitPerkMeal, event)
   if (global.everlitMeal) everlitGuard('远征口粮', global.everlitMeal, event)
+})
+
+ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerXpEvent$PickupXp', function (event) {
+  if (global.everlitPerkPickup) everlitGuard('拾取经验', global.everlitPerkPickup, event)
+})
+
+ForgeEvents.onEvent('net.minecraftforge.event.entity.living.BabyEntitySpawnEvent', function (event) {
+  if (global.everlitPerkTwins) everlitGuard('繁殖双生', global.everlitPerkTwins, event)
 })
