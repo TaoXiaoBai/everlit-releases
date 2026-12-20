@@ -19,6 +19,8 @@
             {claim, type 配方类型, output 产物, input_any 原料里要出现的物品或标签（任一）, max_eut, quests[]}。GT 单原料配方可用 input_count 和 output_count 核对数量。
             无序工作台配方可用 craft_inputs 逐格列出物品，按 output_count 实测首个匹配的产量。
             有序工作台配方可用 pattern_counts 记录产出一件时各物品和 #标签占用的格数。
+  yields    任务内的产量短句到 recipes.json 编号的映射，{} 代表数量，#2 表示第二项产出。
+            同一短句对应多个配方时填编号列表。模组做法用 facts 的 batch_count 和 batch_text 登记。
   trace_only 只要求持有、文字没写做法的物品：启动测试只确认游戏里有配方能做出它
   drops     任务文字里写到的“谁掉什么”，启动测试会拿游戏里那个生物的掉落表来核对：
             {claim, entity 生物编号 或 block 方块编号, item 掉落的物品, quests[]}
@@ -26,6 +28,7 @@
 """
 import hashlib
 import json
+import re
 from pathlib import Path
 
 QUEST_DIR = "pack/config/ftbquests/quests"
@@ -335,6 +338,83 @@ def all_quests(sheet: dict):
     for chapter in sheet.get("chapters", []):
         for quest in chapter["quests"]:
             yield chapter, quest
+
+
+def recipe_yield(recipe, index=0):
+    """原始配方的第 index 个确定物品产出。不能把副产物和主产物合计。"""
+    if recipe["type"] == "gtceu":
+        value = recipe["outputs"][index]
+        return int(value.partition("x ")[0]) if "x " in value else 1
+    if recipe["type"] in ("shaped", "shapeless"):
+        return recipe.get("count", 1) if index == 0 else None
+    data = recipe["json"]
+    result = data.get("results", data.get("result", data.get("output")))
+    part = (result if isinstance(result, list) else [result])[index]
+    if isinstance(part, str):
+        return data.get("count", 1)
+    if isinstance(part, dict) and part.get("item") and part.get("chance", 1) == 1:
+        return part.get("count", 1)
+    return None
+
+
+def yield_text_matches(quest, phrase, count):
+    """保留单位和步骤名，不能用同一段另一种材料的数量来顶替。"""
+    if not isinstance(phrase, str) or phrase.count("{}") != 1 or type(count) is not int or count < 1:
+        return False
+    forms = [str(count)]
+    if count < 100:
+        tens, ones = divmod(count, 10)
+        digits = "〇一二三四五六七八九"
+        prefix = (digits[tens] if tens > 1 else "") + ("十" if tens else "")
+        forms.append(prefix + (digits[ones] if ones else ""))
+    if count == 2:
+        forms.append("两")
+    lines = [re.sub(r"\s+", "", t) for t in quest["text"]]
+    return sum(line.count(phrase.replace("{}", value)) for value in forms for line in lines) == 1
+
+
+def validate_yields(sheet, recipes):
+    by_id = {r["id"]: r for r in recipes}
+    quests = {q["key"]: q for _, q in all_quests(sheet)}
+    errors = []
+    linked = {}
+    for fact in sheet.get("facts", []):
+        if isinstance(fact.get("batch_text"), dict):
+            for key, phrase in fact["batch_text"].items():
+                linked.setdefault(key, []).append(phrase)
+    # 新增的明确批量句也必须登记。只扫有数量和量词的句式，避开分出、留出和累计产量。
+    claim = re.compile(r"(?:一次只?|每批|每次|合成|一批|一炉|产)出([一二三四五六七八九十百两0-9]+)[个份块枚根台件张片颗条瓶桶锭]")
+    for key, quest in quests.items():
+        phrases = [*quest.get("yields", {}), *linked.get(key, [])]
+        for text in quest.get("text", []):
+            line = re.sub(r"\s+", "", text)
+            for match in claim.finditer(line):
+                masked = line[:match.start(1)] + "{}" + line[match.end(1):]
+                if not any(isinstance(p, str) and p in masked for p in phrases):
+                    errors.append(("FAIL", "Q-09", f"{key} 的「{match.group()}」未登记配方产量"))
+        for phrase, refs in quest.get("yields", {}).items():
+            for ref in (refs if isinstance(refs, list) and refs else [refs]):
+                try:
+                    name, sep, number = ref.partition("#")
+                    if sep and (not number.isdecimal() or int(number) < 1):
+                        raise ValueError
+                    count = recipe_yield(by_id[name], int(number) - 1 if sep else 0)
+                except (KeyError, ValueError, IndexError, AttributeError, TypeError):
+                    count = None
+                if not yield_text_matches(quest, phrase, count):
+                    errors.append(("FAIL", "Q-09", f"{key} 的「{phrase}」需唯一对应配方 {ref} 的产量 {count}"))
+    for fact in sheet.get("facts", []):
+        if "batch_count" not in fact and "batch_text" not in fact:
+            continue
+        links = fact.get("batch_text")
+        if not isinstance(links, dict) or not links:
+            errors.append(("FAIL", "Q-09", f"{fact.get('claim')} 缺少任务产量文字"))
+            continue
+        for key, phrase in links.items():
+            if (key not in quests or key not in fact.get("quests", [])
+                    or not yield_text_matches(quests[key], phrase, fact.get("batch_count"))):
+                errors.append(("FAIL", "Q-09", f"{key} 的「{phrase}」与模组配方登记的批量不符"))
+    return errors
 
 
 def counts(sheet: dict) -> dict:
