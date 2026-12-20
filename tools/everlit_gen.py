@@ -431,23 +431,6 @@ def outputs(root: Path):
             data = {"criteria": {"record": pasture_criterion(quest["pasture"])}}
             path = f"{kjs}/data/everlit/advancements/pasture/{key}.json"
             files[path] = (json.dumps(data, indent=2) + "\n").encode()
-        # 群系可跨维度复用。先按群系索引，再核对本项的维度和副手。
-        surveys = {}
-        for page, quest in everlit_quests.all_quests(quests):
-            if page["group"] != "survey":
-                continue
-            key = quest["key"].removeprefix("survey_")
-            biome = quest["survey"]["biome"]
-            if biome in surveys:
-                raise ValueError(f"重复勘察地点 {biome}")
-            surveys[biome] = {"key": key, "dimension": quest["survey"]["dimension"], "sample": quest["icon"]}
-            path = f"{kjs}/data/everlit/advancements/survey/{key}.json"
-            criteria = {"criteria": {"record": {"trigger": "minecraft:impossible"}}}
-            files[path] = (json.dumps(criteria, indent=2) + "\n").encode()
-        if surveys:
-            header = HEADER.format(source="design/sheets/quests.json (survey)")
-            source = header + "global.everlitSurveys = " + json.dumps(surveys, indent=2) + "\n"
-            files[f"{kjs}/server_scripts/everlit_generated_survey.js"] = source.encode("utf-8")
         # 食单以实际吃完为准，取得成品或学会配方都不算。
         for page, quest in everlit_quests.all_quests(quests):
             if page["group"] != "tasting":

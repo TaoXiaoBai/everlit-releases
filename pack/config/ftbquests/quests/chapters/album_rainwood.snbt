@@ -11,8 +11,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.album_minecraft_panda.text0}"
-				"{everlit.quest.album_minecraft_panda.text1}"
+				"{everlit.q.179f0c70ef30d601.d0}"
+				"{everlit.q.179f0c70ef30d601.d1}"
 			]
 			icon: "minecraft:bamboo"
 			id: "179F0C70EF30D601"
@@ -23,7 +23,7 @@
 					advancement: "everlit:album/minecraft_panda"
 					criterion: ""
 					id: "7E4F58AA08B73268"
-					title: "{everlit.quest.album_minecraft_panda.task0}"
+					title: "{everlit.q.179f0c70ef30d601.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["179F0C70EF30D601"]
 			description: [
-				"{everlit.quest.album_minecraft_ocelot.text0}"
-				"{everlit.quest.album_minecraft_ocelot.text1}"
+				"{everlit.q.28a8032a5fb8540c.d0}"
+				"{everlit.q.28a8032a5fb8540c.d1}"
 			]
 			icon: "minecraft:salmon"
 			id: "28A8032A5FB8540C"
@@ -46,7 +46,7 @@
 					advancement: "everlit:album/minecraft_ocelot"
 					criterion: ""
 					id: "662F7873B56FADD3"
-					title: "{everlit.quest.album_minecraft_ocelot.task0}"
+					title: "{everlit.q.28a8032a5fb8540c.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["28A8032A5FB8540C"]
 			description: [
-				"{everlit.quest.album_minecraft_parrot.text0}"
-				"{everlit.quest.album_minecraft_parrot.text1}"
+				"{everlit.q.3f24ff2dd20e321c.d0}"
+				"{everlit.q.3f24ff2dd20e321c.d1}"
 			]
 			icon: "minecraft:melon_slice"
 			id: "3F24FF2DD20E321C"
@@ -69,7 +69,7 @@
 					advancement: "everlit:album/minecraft_parrot"
 					criterion: ""
 					id: "3A0722208A503FCE"
-					title: "{everlit.quest.album_minecraft_parrot.task0}"
+					title: "{everlit.q.3f24ff2dd20e321c.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["3F24FF2DD20E321C"]
 			description: [
-				"{everlit.quest.album_alexsmobs_toucan.text0}"
-				"{everlit.quest.album_alexsmobs_toucan.text1}"
+				"{everlit.q.0b539baf73420d82.d0}"
+				"{everlit.q.0b539baf73420d82.d1}"
 			]
 			icon: "minecraft:cocoa_beans"
 			id: "0B539BAF73420D82"
@@ -92,7 +92,7 @@
 					advancement: "everlit:album/alexsmobs_toucan"
 					criterion: ""
 					id: "4A50AFA34EB0BFFC"
-					title: "{everlit.quest.album_alexsmobs_toucan.task0}"
+					title: "{everlit.q.0b539baf73420d82.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.album_alexsmobs_capuchin_monkey.text0}"
-				"{everlit.quest.album_alexsmobs_capuchin_monkey.text1}"
+				"{everlit.q.01e5f582eef9eb64.d0}"
+				"{everlit.q.01e5f582eef9eb64.d1}"
 			]
 			icon: "minecraft:melon_seeds"
 			id: "01E5F582EEF9EB64"
@@ -115,7 +115,7 @@
 					advancement: "everlit:album/alexsmobs_capuchin_monkey"
 					criterion: ""
 					id: "583544B0218AA28C"
-					title: "{everlit.quest.album_alexsmobs_capuchin_monkey.task0}"
+					title: "{everlit.q.01e5f582eef9eb64.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["01E5F582EEF9EB64"]
 			description: [
-				"{everlit.quest.album_alexsmobs_gorilla.text0}"
-				"{everlit.quest.album_alexsmobs_gorilla.text1}"
+				"{everlit.q.56fed85397051989.d0}"
+				"{everlit.q.56fed85397051989.d1}"
 			]
 			icon: "minecraft:jungle_log"
 			id: "56FED85397051989"
@@ -138,7 +138,7 @@
 					advancement: "everlit:album/alexsmobs_gorilla"
 					criterion: ""
 					id: "6CF38B7459131D6D"
-					title: "{everlit.quest.album_alexsmobs_gorilla.task0}"
+					title: "{everlit.q.56fed85397051989.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["56FED85397051989"]
 			description: [
-				"{everlit.quest.album_alexsmobs_tiger.text0}"
-				"{everlit.quest.album_alexsmobs_tiger.text1}"
+				"{everlit.q.4b4961dbd288090f.d0}"
+				"{everlit.q.4b4961dbd288090f.d1}"
 			]
 			icon: "minecraft:orange_dye"
 			id: "4B4961DBD288090F"
@@ -161,7 +161,7 @@
 					advancement: "everlit:album/alexsmobs_tiger"
 					criterion: ""
 					id: "1ECB65E6E669952F"
-					title: "{everlit.quest.album_alexsmobs_tiger.task0}"
+					title: "{everlit.q.4b4961dbd288090f.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["4B4961DBD288090F"]
 			description: [
-				"{everlit.quest.album_alexsmobs_potoo.text0}"
-				"{everlit.quest.album_alexsmobs_potoo.text1}"
+				"{everlit.q.2fc7b4b86f6be0f4.d0}"
+				"{everlit.q.2fc7b4b86f6be0f4.d1}"
 			]
 			icon: "minecraft:black_dye"
 			id: "2FC7B4B86F6BE0F4"
@@ -184,7 +184,7 @@
 					advancement: "everlit:album/alexsmobs_potoo"
 					criterion: ""
 					id: "0EEA59C30188B6F2"
-					title: "{everlit.quest.album_alexsmobs_potoo.task0}"
+					title: "{everlit.q.2fc7b4b86f6be0f4.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.album_naturalist_coral_snake.text0}"
-				"{everlit.quest.album_naturalist_coral_snake.text1}"
+				"{everlit.q.00a259e7b49205f6.d0}"
+				"{everlit.q.00a259e7b49205f6.d1}"
 			]
 			icon: "minecraft:redstone"
 			id: "00A259E7B49205F6"
@@ -207,7 +207,7 @@
 					advancement: "everlit:album/naturalist_coral_snake"
 					criterion: ""
 					id: "3DE70F110BD2F737"
-					title: "{everlit.quest.album_naturalist_coral_snake.task0}"
+					title: "{everlit.q.00a259e7b49205f6.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["00A259E7B49205F6"]
 			description: [
-				"{everlit.quest.album_alexsmobs_flutter.text0}"
-				"{everlit.quest.album_alexsmobs_flutter.text1}"
+				"{everlit.q.720565590d8f7a94.d0}"
+				"{everlit.q.720565590d8f7a94.d1}"
 			]
 			icon: "minecraft:spore_blossom"
 			id: "720565590D8F7A94"
@@ -230,7 +230,7 @@
 					advancement: "everlit:album/alexsmobs_flutter"
 					criterion: ""
 					id: "02BCA0D18293AE7A"
-					title: "{everlit.quest.album_alexsmobs_flutter.task0}"
+					title: "{everlit.q.720565590d8f7a94.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["720565590D8F7A94"]
 			description: [
-				"{everlit.quest.album_alexsmobs_sugar_glider.text0}"
-				"{everlit.quest.album_alexsmobs_sugar_glider.text1}"
+				"{everlit.q.28e9173d80cd0880.d0}"
+				"{everlit.q.28e9173d80cd0880.d1}"
 			]
 			icon: "minecraft:jungle_leaves"
 			id: "28E9173D80CD0880"
@@ -253,7 +253,7 @@
 					advancement: "everlit:album/alexsmobs_sugar_glider"
 					criterion: ""
 					id: "39D90CCC12F8344C"
-					title: "{everlit.quest.album_alexsmobs_sugar_glider.task0}"
+					title: "{everlit.q.28e9173d80cd0880.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["28E9173D80CD0880"]
 			description: [
-				"{everlit.quest.album_alexsmobs_komodo_dragon.text0}"
-				"{everlit.quest.album_alexsmobs_komodo_dragon.text1}"
+				"{everlit.q.6b97151409d6e552.d0}"
+				"{everlit.q.6b97151409d6e552.d1}"
 			]
 			icon: "minecraft:fermented_spider_eye"
 			id: "6B97151409D6E552"
@@ -276,7 +276,7 @@
 					advancement: "everlit:album/alexsmobs_komodo_dragon"
 					criterion: ""
 					id: "699F19BE5E0C5AD3"
-					title: "{everlit.quest.album_alexsmobs_komodo_dragon.task0}"
+					title: "{everlit.q.6b97151409d6e552.t0}"
 					type: "advancement"
 				}
 			]

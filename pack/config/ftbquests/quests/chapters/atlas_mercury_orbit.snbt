@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["56E8A87199AC149A"]
-			description: ["{everlit.quest.travel_mercury_orbit_enter.text0}"]
+			description: ["{everlit.q.4fcb9dd3d7fa5a0c.d0}"]
 			icon: "minecraft:spyglass"
 			id: "4FCB9DD3D7FA5A0C"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "everlit:atlas/mercury_orbit/enter"
 					criterion: ""
 					id: "2F57C580C0F5BE93"
-					title: "{everlit.quest.travel_mercury_orbit_enter.task0}"
+					title: "{everlit.q.4fcb9dd3d7fa5a0c.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["4FCB9DD3D7FA5A0C"]
-			description: ["{everlit.quest.travel_mercury_orbit_leave.text0}"]
+			description: ["{everlit.q.3a17170126481e0b.d0}"]
 			icon: "minecraft:compass"
 			id: "3A17170126481E0B"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "everlit:atlas/mercury_orbit/leave"
 					criterion: ""
 					id: "2DD2C2429F9F0B50"
-					title: "{everlit.quest.travel_mercury_orbit_leave.task0}"
+					title: "{everlit.q.3a17170126481e0b.t0}"
 					type: "advancement"
 				}
 			]

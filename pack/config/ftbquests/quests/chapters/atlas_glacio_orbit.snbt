@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["56E8A87199AC149A"]
-			description: ["{everlit.quest.travel_glacio_orbit_enter.text0}"]
+			description: ["{everlit.q.7bdebb9426db5360.d0}"]
 			icon: "minecraft:spyglass"
 			id: "7BDEBB9426DB5360"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "everlit:atlas/glacio_orbit/enter"
 					criterion: ""
 					id: "4DC68BDBADACB6A3"
-					title: "{everlit.quest.travel_glacio_orbit_enter.task0}"
+					title: "{everlit.q.7bdebb9426db5360.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["7BDEBB9426DB5360"]
-			description: ["{everlit.quest.travel_glacio_orbit_leave.text0}"]
+			description: ["{everlit.q.7609ad8f5e34e1ba.d0}"]
 			icon: "minecraft:compass"
 			id: "7609AD8F5E34E1BA"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "everlit:atlas/glacio_orbit/leave"
 					criterion: ""
 					id: "7369168272C44428"
-					title: "{everlit.quest.travel_glacio_orbit_leave.task0}"
+					title: "{everlit.q.7609ad8f5e34e1ba.t0}"
 					type: "advancement"
 				}
 			]

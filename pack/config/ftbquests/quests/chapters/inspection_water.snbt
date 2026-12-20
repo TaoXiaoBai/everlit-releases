@@ -11,8 +11,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.inspection_minecraft_water_cauldron.text0}"
-				"{everlit.quest.inspection_minecraft_water_cauldron.text1}"
+				"{everlit.q.27eb3e7cb7276111.d0}"
+				"{everlit.q.27eb3e7cb7276111.d1}"
 			]
 			icon: "minecraft:water_bucket"
 			id: "27EB3E7CB7276111"
@@ -23,7 +23,7 @@
 					advancement: "everlit:inspection/minecraft_water_cauldron"
 					criterion: ""
 					id: "4F32BE131CB1F444"
-					title: "{everlit.quest.inspection_minecraft_water_cauldron.task0}"
+					title: "{everlit.q.27eb3e7cb7276111.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["27EB3E7CB7276111"]
 			description: [
-				"{everlit.quest.inspection_minecraft_lava_cauldron.text0}"
-				"{everlit.quest.inspection_minecraft_lava_cauldron.text1}"
+				"{everlit.q.53b99186cef5ecd0.d0}"
+				"{everlit.q.53b99186cef5ecd0.d1}"
 			]
 			icon: "minecraft:lava_bucket"
 			id: "53B99186CEF5ECD0"
@@ -46,7 +46,7 @@
 					advancement: "everlit:inspection/minecraft_lava_cauldron"
 					criterion: ""
 					id: "5BEBC7BFAD59C312"
-					title: "{everlit.quest.inspection_minecraft_lava_cauldron.task0}"
+					title: "{everlit.q.53b99186cef5ecd0.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["53B99186CEF5ECD0"]
 			description: [
-				"{everlit.quest.inspection_minecraft_powder_snow_cauldron.text0}"
-				"{everlit.quest.inspection_minecraft_powder_snow_cauldron.text1}"
+				"{everlit.q.73eaa6fb366f8bee.d0}"
+				"{everlit.q.73eaa6fb366f8bee.d1}"
 			]
 			icon: "minecraft:powder_snow_bucket"
 			id: "73EAA6FB366F8BEE"
@@ -69,7 +69,7 @@
 					advancement: "everlit:inspection/minecraft_powder_snow_cauldron"
 					criterion: ""
 					id: "701FBB1C377AA28A"
-					title: "{everlit.quest.inspection_minecraft_powder_snow_cauldron.task0}"
+					title: "{everlit.q.73eaa6fb366f8bee.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["73EAA6FB366F8BEE"]
 			description: [
-				"{everlit.quest.inspection_minecraft_campfire.text0}"
-				"{everlit.quest.inspection_minecraft_campfire.text1}"
+				"{everlit.q.6cdd576285ae4fd5.d0}"
+				"{everlit.q.6cdd576285ae4fd5.d1}"
 			]
 			icon: "minecraft:campfire"
 			id: "6CDD576285AE4FD5"
@@ -92,7 +92,7 @@
 					advancement: "everlit:inspection/minecraft_campfire"
 					criterion: ""
 					id: "2290492E7FEF8E62"
-					title: "{everlit.quest.inspection_minecraft_campfire.task0}"
+					title: "{everlit.q.6cdd576285ae4fd5.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.inspection_minecraft_soul_campfire.text0}"
-				"{everlit.quest.inspection_minecraft_soul_campfire.text1}"
+				"{everlit.q.59acc8a357c27f4b.d0}"
+				"{everlit.q.59acc8a357c27f4b.d1}"
 			]
 			icon: "minecraft:soul_campfire"
 			id: "59ACC8A357C27F4B"
@@ -115,7 +115,7 @@
 					advancement: "everlit:inspection/minecraft_soul_campfire"
 					criterion: ""
 					id: "6B553728F336B24B"
-					title: "{everlit.quest.inspection_minecraft_soul_campfire.task0}"
+					title: "{everlit.q.59acc8a357c27f4b.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["59ACC8A357C27F4B"]
 			description: [
-				"{everlit.quest.inspection_minecraft_sponge.text0}"
-				"{everlit.quest.inspection_minecraft_sponge.text1}"
+				"{everlit.q.2a2618bf2836bb8f.d0}"
+				"{everlit.q.2a2618bf2836bb8f.d1}"
 			]
 			icon: "minecraft:sponge"
 			id: "2A2618BF2836BB8F"
@@ -138,7 +138,7 @@
 					advancement: "everlit:inspection/minecraft_sponge"
 					criterion: ""
 					id: "45F56E36C008A7E0"
-					title: "{everlit.quest.inspection_minecraft_sponge.task0}"
+					title: "{everlit.q.2a2618bf2836bb8f.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["2A2618BF2836BB8F"]
 			description: [
-				"{everlit.quest.inspection_minecraft_magma_block.text0}"
-				"{everlit.quest.inspection_minecraft_magma_block.text1}"
+				"{everlit.q.3c10bfc48e3dd524.d0}"
+				"{everlit.q.3c10bfc48e3dd524.d1}"
 			]
 			icon: "minecraft:magma_block"
 			id: "3C10BFC48E3DD524"
@@ -161,7 +161,7 @@
 					advancement: "everlit:inspection/minecraft_magma_block"
 					criterion: ""
 					id: "611A2CBF18138E41"
-					title: "{everlit.quest.inspection_minecraft_magma_block.task0}"
+					title: "{everlit.q.3c10bfc48e3dd524.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["3C10BFC48E3DD524"]
 			description: [
-				"{everlit.quest.inspection_minecraft_soul_sand.text0}"
-				"{everlit.quest.inspection_minecraft_soul_sand.text1}"
+				"{everlit.q.794460e0f2c19f3e.d0}"
+				"{everlit.q.794460e0f2c19f3e.d1}"
 			]
 			icon: "minecraft:soul_sand"
 			id: "794460E0F2C19F3E"
@@ -184,7 +184,7 @@
 					advancement: "everlit:inspection/minecraft_soul_sand"
 					criterion: ""
 					id: "6324E2AC2514852A"
-					title: "{everlit.quest.inspection_minecraft_soul_sand.task0}"
+					title: "{everlit.q.794460e0f2c19f3e.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.inspection_minecraft_conduit.text0}"
-				"{everlit.quest.inspection_minecraft_conduit.text1}"
+				"{everlit.q.33166c27873c3a9a.d0}"
+				"{everlit.q.33166c27873c3a9a.d1}"
 			]
 			icon: "minecraft:conduit"
 			id: "33166C27873C3A9A"
@@ -207,7 +207,7 @@
 					advancement: "everlit:inspection/minecraft_conduit"
 					criterion: ""
 					id: "68353649C955C776"
-					title: "{everlit.quest.inspection_minecraft_conduit.task0}"
+					title: "{everlit.q.33166c27873c3a9a.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["33166C27873C3A9A"]
 			description: [
-				"{everlit.quest.inspection_minecraft_furnace.text0}"
-				"{everlit.quest.inspection_minecraft_furnace.text1}"
+				"{everlit.q.7c30ece645c8ad34.d0}"
+				"{everlit.q.7c30ece645c8ad34.d1}"
 			]
 			icon: "minecraft:furnace"
 			id: "7C30ECE645C8AD34"
@@ -230,7 +230,7 @@
 					advancement: "everlit:inspection/minecraft_furnace"
 					criterion: ""
 					id: "63CE92FC9AE61210"
-					title: "{everlit.quest.inspection_minecraft_furnace.task0}"
+					title: "{everlit.q.7c30ece645c8ad34.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["7C30ECE645C8AD34"]
 			description: [
-				"{everlit.quest.inspection_minecraft_blast_furnace.text0}"
-				"{everlit.quest.inspection_minecraft_blast_furnace.text1}"
+				"{everlit.q.6b4b8d42fde2b76a.d0}"
+				"{everlit.q.6b4b8d42fde2b76a.d1}"
 			]
 			icon: "minecraft:blast_furnace"
 			id: "6B4B8D42FDE2B76A"
@@ -253,7 +253,7 @@
 					advancement: "everlit:inspection/minecraft_blast_furnace"
 					criterion: ""
 					id: "711FBA20B349E253"
-					title: "{everlit.quest.inspection_minecraft_blast_furnace.task0}"
+					title: "{everlit.q.6b4b8d42fde2b76a.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["6B4B8D42FDE2B76A"]
 			description: [
-				"{everlit.quest.inspection_minecraft_lightning_rod.text0}"
-				"{everlit.quest.inspection_minecraft_lightning_rod.text1}"
+				"{everlit.q.6d52b90a6de319ba.d0}"
+				"{everlit.q.6d52b90a6de319ba.d1}"
 			]
 			icon: "minecraft:lightning_rod"
 			id: "6D52B90A6DE319BA"
@@ -276,7 +276,7 @@
 					advancement: "everlit:inspection/minecraft_lightning_rod"
 					criterion: ""
 					id: "0BC8D6290205A85D"
-					title: "{everlit.quest.inspection_minecraft_lightning_rod.task0}"
+					title: "{everlit.q.6d52b90a6de319ba.t0}"
 					type: "advancement"
 				}
 			]

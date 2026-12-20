@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["0A0D4340DB01E173"]
-			description: ["{everlit.quest.master_builder_stone_bricks_open.text0}"]
+			description: ["{everlit.q.25cfe3a11dcaf782.d0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:stone_bricks"
 			id: "25CFE3A11DCAF782"
@@ -41,7 +41,7 @@
 		}
 		{
 			dependencies: ["25CFE3A11DCAF782"]
-			description: ["{everlit.quest.master_builder_stone_bricks_trim.text0}"]
+			description: ["{everlit.q.11b77bfaf0bf15d9.d0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:stone_bricks"
 			id: "11B77BFAF0BF15D9"
@@ -72,7 +72,7 @@
 		}
 		{
 			dependencies: ["11B77BFAF0BF15D9"]
-			description: ["{everlit.quest.master_builder_stone_bricks_batch.text0}"]
+			description: ["{everlit.q.46ff4ea5c28a2d0d.d0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:stone_bricks"
 			id: "46FF4EA5C28A2D0D"
@@ -103,7 +103,7 @@
 		}
 		{
 			dependencies: ["46FF4EA5C28A2D0D"]
-			description: ["{everlit.quest.master_builder_stone_bricks_save.text0}"]
+			description: ["{everlit.q.6401d2e7eeb73ca2.d0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:stone_bricks"
 			id: "6401D2E7EEB73CA2"
@@ -135,8 +135,8 @@
 		{
 			dependencies: ["0A0D4340DB01E173"]
 			description: [
-				"{everlit.quest.master_builder_smooth_sandstone_open.text0}"
-				"{everlit.quest.master_builder_smooth_sandstone_open.text1}"
+				"{everlit.q.45dc057707a3b249.d0}"
+				"{everlit.q.45dc057707a3b249.d1}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smooth_sandstone"
@@ -169,8 +169,8 @@
 		{
 			dependencies: ["45DC057707A3B249"]
 			description: [
-				"{everlit.quest.master_builder_smooth_sandstone_trim.text0}"
-				"{everlit.quest.master_builder_smooth_sandstone_trim.text1}"
+				"{everlit.q.2c7e8e5c96cb0395.d0}"
+				"{everlit.q.2c7e8e5c96cb0395.d1}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smooth_sandstone"
@@ -203,8 +203,8 @@
 		{
 			dependencies: ["2C7E8E5C96CB0395"]
 			description: [
-				"{everlit.quest.master_builder_smooth_sandstone_batch.text0}"
-				"{everlit.quest.master_builder_smooth_sandstone_batch.text1}"
+				"{everlit.q.411b1e4c36d8e3dd.d0}"
+				"{everlit.q.411b1e4c36d8e3dd.d1}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smooth_sandstone"
@@ -237,8 +237,8 @@
 		{
 			dependencies: ["411B1E4C36D8E3DD"]
 			description: [
-				"{everlit.quest.master_builder_smooth_sandstone_save.text0}"
-				"{everlit.quest.master_builder_smooth_sandstone_save.text1}"
+				"{everlit.q.27e74067058f3287.d0}"
+				"{everlit.q.27e74067058f3287.d1}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smooth_sandstone"
@@ -271,8 +271,8 @@
 		{
 			dependencies: ["0A0D4340DB01E173"]
 			description: [
-				"{everlit.quest.master_builder_polished_deepslate_open.text0}"
-				"{everlit.quest.master_builder_polished_deepslate_open.text1}"
+				"{everlit.q.4dd5720e383ce148.d0}"
+				"{everlit.q.4dd5720e383ce148.d1}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:polished_deepslate"
@@ -305,8 +305,8 @@
 		{
 			dependencies: ["4DD5720E383CE148"]
 			description: [
-				"{everlit.quest.master_builder_polished_deepslate_trim.text0}"
-				"{everlit.quest.master_builder_polished_deepslate_trim.text1}"
+				"{everlit.q.13bd908a083baf3f.d0}"
+				"{everlit.q.13bd908a083baf3f.d1}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:polished_deepslate"
@@ -339,8 +339,8 @@
 		{
 			dependencies: ["13BD908A083BAF3F"]
 			description: [
-				"{everlit.quest.master_builder_polished_deepslate_batch.text0}"
-				"{everlit.quest.master_builder_polished_deepslate_batch.text1}"
+				"{everlit.q.3351c03ef2da0eb9.d0}"
+				"{everlit.q.3351c03ef2da0eb9.d1}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:polished_deepslate"
@@ -373,8 +373,8 @@
 		{
 			dependencies: ["3351C03EF2DA0EB9"]
 			description: [
-				"{everlit.quest.master_builder_polished_deepslate_save.text0}"
-				"{everlit.quest.master_builder_polished_deepslate_save.text1}"
+				"{everlit.q.63555eb800f6429f.d0}"
+				"{everlit.q.63555eb800f6429f.d1}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:polished_deepslate"
@@ -406,7 +406,7 @@
 		}
 		{
 			dependencies: ["0A0D4340DB01E173"]
-			description: ["{everlit.quest.master_builder_polished_granite_open.text0}"]
+			description: ["{everlit.q.23696c463fd501ff.d0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:polished_granite"
 			id: "23696C463FD501FF"
@@ -437,7 +437,7 @@
 		}
 		{
 			dependencies: ["23696C463FD501FF"]
-			description: ["{everlit.quest.master_builder_polished_granite_trim.text0}"]
+			description: ["{everlit.q.0de0a6b83031ac51.d0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:polished_granite"
 			id: "0DE0A6B83031AC51"
@@ -468,7 +468,7 @@
 		}
 		{
 			dependencies: ["0DE0A6B83031AC51"]
-			description: ["{everlit.quest.master_builder_polished_granite_batch.text0}"]
+			description: ["{everlit.q.5288f1b90b9ca748.d0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:polished_granite"
 			id: "5288F1B90B9CA748"
@@ -499,7 +499,7 @@
 		}
 		{
 			dependencies: ["5288F1B90B9CA748"]
-			description: ["{everlit.quest.master_builder_polished_granite_save.text0}"]
+			description: ["{everlit.q.76f220396bfc2654.d0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:polished_granite"
 			id: "76F220396BFC2654"
@@ -531,8 +531,8 @@
 		{
 			dependencies: ["0A0D4340DB01E173"]
 			description: [
-				"{everlit.quest.master_builder_polished_andesite_open.text0}"
-				"{everlit.quest.master_builder_polished_andesite_open.text1}"
+				"{everlit.q.73dbe1fb03d13826.d0}"
+				"{everlit.q.73dbe1fb03d13826.d1}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:polished_andesite"
@@ -565,8 +565,8 @@
 		{
 			dependencies: ["73DBE1FB03D13826"]
 			description: [
-				"{everlit.quest.master_builder_polished_andesite_trim.text0}"
-				"{everlit.quest.master_builder_polished_andesite_trim.text1}"
+				"{everlit.q.0858019c18c6299b.d0}"
+				"{everlit.q.0858019c18c6299b.d1}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:polished_andesite"
@@ -599,8 +599,8 @@
 		{
 			dependencies: ["0858019C18C6299B"]
 			description: [
-				"{everlit.quest.master_builder_polished_andesite_batch.text0}"
-				"{everlit.quest.master_builder_polished_andesite_batch.text1}"
+				"{everlit.q.77aa7cccaf869999.d0}"
+				"{everlit.q.77aa7cccaf869999.d1}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:polished_andesite"
@@ -633,8 +633,8 @@
 		{
 			dependencies: ["77AA7CCCAF869999"]
 			description: [
-				"{everlit.quest.master_builder_polished_andesite_save.text0}"
-				"{everlit.quest.master_builder_polished_andesite_save.text1}"
+				"{everlit.q.74cd252a4b6a145a.d0}"
+				"{everlit.q.74cd252a4b6a145a.d1}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:polished_andesite"
@@ -667,8 +667,8 @@
 		{
 			dependencies: ["0A0D4340DB01E173"]
 			description: [
-				"{everlit.quest.master_builder_polished_diorite_open.text0}"
-				"{everlit.quest.master_builder_polished_diorite_open.text1}"
+				"{everlit.q.57430a0ab5dc2127.d0}"
+				"{everlit.q.57430a0ab5dc2127.d1}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:polished_diorite"
@@ -701,8 +701,8 @@
 		{
 			dependencies: ["57430A0AB5DC2127"]
 			description: [
-				"{everlit.quest.master_builder_polished_diorite_trim.text0}"
-				"{everlit.quest.master_builder_polished_diorite_trim.text1}"
+				"{everlit.q.7400716b8787308d.d0}"
+				"{everlit.q.7400716b8787308d.d1}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:polished_diorite"
@@ -735,8 +735,8 @@
 		{
 			dependencies: ["7400716B8787308D"]
 			description: [
-				"{everlit.quest.master_builder_polished_diorite_batch.text0}"
-				"{everlit.quest.master_builder_polished_diorite_batch.text1}"
+				"{everlit.q.464951ceed660dd6.d0}"
+				"{everlit.q.464951ceed660dd6.d1}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:polished_diorite"
@@ -769,8 +769,8 @@
 		{
 			dependencies: ["464951CEED660DD6"]
 			description: [
-				"{everlit.quest.master_builder_polished_diorite_save.text0}"
-				"{everlit.quest.master_builder_polished_diorite_save.text1}"
+				"{everlit.q.3ac1fa32983efd0d.d0}"
+				"{everlit.q.3ac1fa32983efd0d.d1}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:polished_diorite"

@@ -11,8 +11,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.inspection_minecraft_wheat.text0}"
-				"{everlit.quest.inspection_minecraft_wheat.text1}"
+				"{everlit.q.16cbf4e333b883af.d0}"
+				"{everlit.q.16cbf4e333b883af.d1}"
 			]
 			icon: "minecraft:wheat"
 			id: "16CBF4E333B883AF"
@@ -23,7 +23,7 @@
 					advancement: "everlit:inspection/minecraft_wheat"
 					criterion: ""
 					id: "55DCB6C758FE727B"
-					title: "{everlit.quest.inspection_minecraft_wheat.task0}"
+					title: "{everlit.q.16cbf4e333b883af.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["16CBF4E333B883AF"]
 			description: [
-				"{everlit.quest.inspection_minecraft_farmland.text0}"
-				"{everlit.quest.inspection_minecraft_farmland.text1}"
+				"{everlit.q.227acb60064a6145.d0}"
+				"{everlit.q.227acb60064a6145.d1}"
 			]
 			icon: "minecraft:wooden_hoe"
 			id: "227ACB60064A6145"
@@ -46,7 +46,7 @@
 					advancement: "everlit:inspection/minecraft_farmland"
 					criterion: ""
 					id: "6AA40E1FC3CDB847"
-					title: "{everlit.quest.inspection_minecraft_farmland.task0}"
+					title: "{everlit.q.227acb60064a6145.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["227ACB60064A6145"]
 			description: [
-				"{everlit.quest.inspection_minecraft_cocoa.text0}"
-				"{everlit.quest.inspection_minecraft_cocoa.text1}"
+				"{everlit.q.47d556a1753391c6.d0}"
+				"{everlit.q.47d556a1753391c6.d1}"
 			]
 			icon: "minecraft:cocoa_beans"
 			id: "47D556A1753391C6"
@@ -69,7 +69,7 @@
 					advancement: "everlit:inspection/minecraft_cocoa"
 					criterion: ""
 					id: "0A4B5C30D9F26578"
-					title: "{everlit.quest.inspection_minecraft_cocoa.task0}"
+					title: "{everlit.q.47d556a1753391c6.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["47D556A1753391C6"]
 			description: [
-				"{everlit.quest.inspection_minecraft_attached_pumpkin_stem.text0}"
-				"{everlit.quest.inspection_minecraft_attached_pumpkin_stem.text1}"
+				"{everlit.q.5cc2530b02204924.d0}"
+				"{everlit.q.5cc2530b02204924.d1}"
 			]
 			icon: "minecraft:pumpkin_seeds"
 			id: "5CC2530B02204924"
@@ -92,7 +92,7 @@
 					advancement: "everlit:inspection/minecraft_attached_pumpkin_stem"
 					criterion: ""
 					id: "0E99CB228396ECC8"
-					title: "{everlit.quest.inspection_minecraft_attached_pumpkin_stem.task0}"
+					title: "{everlit.q.5cc2530b02204924.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.inspection_minecraft_sweet_berry_bush.text0}"
-				"{everlit.quest.inspection_minecraft_sweet_berry_bush.text1}"
+				"{everlit.q.5485ae41f6257fa4.d0}"
+				"{everlit.q.5485ae41f6257fa4.d1}"
 			]
 			icon: "minecraft:sweet_berries"
 			id: "5485AE41F6257FA4"
@@ -115,7 +115,7 @@
 					advancement: "everlit:inspection/minecraft_sweet_berry_bush"
 					criterion: ""
 					id: "33E9E6E2F9573C5F"
-					title: "{everlit.quest.inspection_minecraft_sweet_berry_bush.task0}"
+					title: "{everlit.q.5485ae41f6257fa4.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["5485AE41F6257FA4"]
 			description: [
-				"{everlit.quest.inspection_minecraft_cave_vines.text0}"
-				"{everlit.quest.inspection_minecraft_cave_vines.text1}"
+				"{everlit.q.0b50a3230b52472e.d0}"
+				"{everlit.q.0b50a3230b52472e.d1}"
 			]
 			icon: "minecraft:glow_berries"
 			id: "0B50A3230B52472E"
@@ -138,7 +138,7 @@
 					advancement: "everlit:inspection/minecraft_cave_vines"
 					criterion: ""
 					id: "020F0677E218F4EB"
-					title: "{everlit.quest.inspection_minecraft_cave_vines.task0}"
+					title: "{everlit.q.0b50a3230b52472e.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["0B50A3230B52472E"]
 			description: [
-				"{everlit.quest.inspection_minecraft_nether_wart.text0}"
-				"{everlit.quest.inspection_minecraft_nether_wart.text1}"
+				"{everlit.q.529950344798665b.d0}"
+				"{everlit.q.529950344798665b.d1}"
 			]
 			icon: "minecraft:nether_wart"
 			id: "529950344798665B"
@@ -161,7 +161,7 @@
 					advancement: "everlit:inspection/minecraft_nether_wart"
 					criterion: ""
 					id: "387E70B75C89AC0B"
-					title: "{everlit.quest.inspection_minecraft_nether_wart.task0}"
+					title: "{everlit.q.529950344798665b.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["529950344798665B"]
 			description: [
-				"{everlit.quest.inspection_minecraft_chorus_flower.text0}"
-				"{everlit.quest.inspection_minecraft_chorus_flower.text1}"
+				"{everlit.q.5a32f9e7125a3630.d0}"
+				"{everlit.q.5a32f9e7125a3630.d1}"
 			]
 			icon: "minecraft:chorus_flower"
 			id: "5A32F9E7125A3630"
@@ -184,7 +184,7 @@
 					advancement: "everlit:inspection/minecraft_chorus_flower"
 					criterion: ""
 					id: "5C480240EBE732F9"
-					title: "{everlit.quest.inspection_minecraft_chorus_flower.task0}"
+					title: "{everlit.q.5a32f9e7125a3630.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.inspection_minecraft_composter.text0}"
-				"{everlit.quest.inspection_minecraft_composter.text1}"
+				"{everlit.q.312c4d7705baaca1.d0}"
+				"{everlit.q.312c4d7705baaca1.d1}"
 			]
 			icon: "minecraft:composter"
 			id: "312C4D7705BAACA1"
@@ -207,7 +207,7 @@
 					advancement: "everlit:inspection/minecraft_composter"
 					criterion: ""
 					id: "79E6EDCBA739D751"
-					title: "{everlit.quest.inspection_minecraft_composter.task0}"
+					title: "{everlit.q.312c4d7705baaca1.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["312C4D7705BAACA1"]
 			description: [
-				"{everlit.quest.inspection_minecraft_beehive.text0}"
-				"{everlit.quest.inspection_minecraft_beehive.text1}"
+				"{everlit.q.6c5260ec2f677014.d0}"
+				"{everlit.q.6c5260ec2f677014.d1}"
 			]
 			icon: "minecraft:beehive"
 			id: "6C5260EC2F677014"
@@ -230,7 +230,7 @@
 					advancement: "everlit:inspection/minecraft_beehive"
 					criterion: ""
 					id: "21FAAC0F380B84D3"
-					title: "{everlit.quest.inspection_minecraft_beehive.task0}"
+					title: "{everlit.q.6c5260ec2f677014.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["6C5260EC2F677014"]
 			description: [
-				"{everlit.quest.inspection_minecraft_bee_nest.text0}"
-				"{everlit.quest.inspection_minecraft_bee_nest.text1}"
+				"{everlit.q.3f0fe3e16649aa20.d0}"
+				"{everlit.q.3f0fe3e16649aa20.d1}"
 			]
 			icon: "minecraft:honeycomb"
 			id: "3F0FE3E16649AA20"
@@ -253,7 +253,7 @@
 					advancement: "everlit:inspection/minecraft_bee_nest"
 					criterion: ""
 					id: "57F9D1619A20F9E7"
-					title: "{everlit.quest.inspection_minecraft_bee_nest.task0}"
+					title: "{everlit.q.3f0fe3e16649aa20.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["3F0FE3E16649AA20"]
 			description: [
-				"{everlit.quest.inspection_minecraft_bamboo.text0}"
-				"{everlit.quest.inspection_minecraft_bamboo.text1}"
+				"{everlit.q.0bfc4c6d37b2e943.d0}"
+				"{everlit.q.0bfc4c6d37b2e943.d1}"
 			]
 			icon: "minecraft:bamboo"
 			id: "0BFC4C6D37B2E943"
@@ -276,7 +276,7 @@
 					advancement: "everlit:inspection/minecraft_bamboo"
 					criterion: ""
 					id: "24542EAB6D267F02"
-					title: "{everlit.quest.inspection_minecraft_bamboo.task0}"
+					title: "{everlit.q.0bfc4c6d37b2e943.t0}"
 					type: "advancement"
 				}
 			]

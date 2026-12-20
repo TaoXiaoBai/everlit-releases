@@ -34,8 +34,8 @@
 		{
 			dependencies: ["371D80CC8B43578B"]
 			description: [
-				"{everlit.quest.album_minecraft_axolotl.text0}"
-				"{everlit.quest.album_minecraft_axolotl.text1}"
+				"{everlit.q.7f3bd10443cf1258.d0}"
+				"{everlit.q.7f3bd10443cf1258.d1}"
 			]
 			icon: "minecraft:axolotl_bucket"
 			id: "7F3BD10443CF1258"
@@ -46,7 +46,7 @@
 					advancement: "everlit:album/minecraft_axolotl"
 					criterion: ""
 					id: "0D0990B29231498F"
-					title: "{everlit.quest.album_minecraft_axolotl.task0}"
+					title: "{everlit.q.7f3bd10443cf1258.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["7F3BD10443CF1258"]
 			description: [
-				"{everlit.quest.album_minecraft_cave_spider.text0}"
-				"{everlit.quest.album_minecraft_cave_spider.text1}"
+				"{everlit.q.2e811e09ace616fc.d0}"
+				"{everlit.q.2e811e09ace616fc.d1}"
 			]
 			icon: "minecraft:cobweb"
 			id: "2E811E09ACE616FC"
@@ -69,7 +69,7 @@
 					advancement: "everlit:album/minecraft_cave_spider"
 					criterion: ""
 					id: "3176DAE60A468705"
-					title: "{everlit.quest.album_minecraft_cave_spider.task0}"
+					title: "{everlit.q.2e811e09ace616fc.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["2E811E09ACE616FC"]
 			description: [
-				"{everlit.quest.album_minecraft_silverfish.text0}"
-				"{everlit.quest.album_minecraft_silverfish.text1}"
+				"{everlit.q.3baaa08f3f6dff70.d0}"
+				"{everlit.q.3baaa08f3f6dff70.d1}"
 			]
 			icon: "minecraft:stone_bricks"
 			id: "3BAAA08F3F6DFF70"
@@ -92,7 +92,7 @@
 					advancement: "everlit:album/minecraft_silverfish"
 					criterion: ""
 					id: "45D274B554F7E5A0"
-					title: "{everlit.quest.album_minecraft_silverfish.task0}"
+					title: "{everlit.q.3baaa08f3f6dff70.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["3C217AAC5A460B18"]
 			description: [
-				"{everlit.quest.album_minecraft_slime.text0}"
-				"{everlit.quest.album_minecraft_slime.text1}"
+				"{everlit.q.5014f506ca21f419.d0}"
+				"{everlit.q.5014f506ca21f419.d1}"
 			]
 			icon: "minecraft:slime_block"
 			id: "5014F506CA21F419"
@@ -115,7 +115,7 @@
 					advancement: "everlit:album/minecraft_slime"
 					criterion: ""
 					id: "2ABEFFB5E23F66AC"
-					title: "{everlit.quest.album_minecraft_slime.task0}"
+					title: "{everlit.q.5014f506ca21f419.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["5014F506CA21F419"]
 			description: [
-				"{everlit.quest.album_alexsmobs_rocky_roller.text0}"
-				"{everlit.quest.album_alexsmobs_rocky_roller.text1}"
+				"{everlit.q.1848261fbcb1c5cc.d0}"
+				"{everlit.q.1848261fbcb1c5cc.d1}"
 			]
 			icon: "minecraft:dripstone_block"
 			id: "1848261FBCB1C5CC"
@@ -138,7 +138,7 @@
 					advancement: "everlit:album/alexsmobs_rocky_roller"
 					criterion: ""
 					id: "71EE54991EDA99FF"
-					title: "{everlit.quest.album_alexsmobs_rocky_roller.task0}"
+					title: "{everlit.q.1848261fbcb1c5cc.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["1848261FBCB1C5CC"]
 			description: [
-				"{everlit.quest.album_alexsmobs_underminer.text0}"
-				"{everlit.quest.album_alexsmobs_underminer.text1}"
+				"{everlit.q.7e901d49a0149288.d0}"
+				"{everlit.q.7e901d49a0149288.d1}"
 			]
 			icon: "minecraft:iron_pickaxe"
 			id: "7E901D49A0149288"
@@ -161,7 +161,7 @@
 					advancement: "everlit:album/alexsmobs_underminer"
 					criterion: ""
 					id: "354DA28A80A53913"
-					title: "{everlit.quest.album_alexsmobs_underminer.task0}"
+					title: "{everlit.q.7e901d49a0149288.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["7E901D49A0149288"]
 			description: [
-				"{everlit.quest.album_alexsmobs_murmur.text0}"
-				"{everlit.quest.album_alexsmobs_murmur.text1}"
+				"{everlit.q.7c1dce594eed52ee.d0}"
+				"{everlit.q.7c1dce594eed52ee.d1}"
 			]
 			icon: "minecraft:soul_torch"
 			id: "7C1DCE594EED52EE"
@@ -184,7 +184,7 @@
 					advancement: "everlit:album/alexsmobs_murmur"
 					criterion: ""
 					id: "1FDEEE12A8C5491C"
-					title: "{everlit.quest.album_alexsmobs_murmur.task0}"
+					title: "{everlit.q.7c1dce594eed52ee.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["3C217AAC5A460B18"]
 			description: [
-				"{everlit.quest.album_mowziesmobs_grottol.text0}"
-				"{everlit.quest.album_mowziesmobs_grottol.text1}"
+				"{everlit.q.15f6e8e36d01adb9.d0}"
+				"{everlit.q.15f6e8e36d01adb9.d1}"
 			]
 			icon: "minecraft:raw_gold"
 			id: "15F6E8E36D01ADB9"
@@ -207,7 +207,7 @@
 					advancement: "everlit:album/mowziesmobs_grottol"
 					criterion: ""
 					id: "481AFB144F19923B"
-					title: "{everlit.quest.album_mowziesmobs_grottol.task0}"
+					title: "{everlit.q.15f6e8e36d01adb9.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["15F6E8E36D01ADB9"]
 			description: [
-				"{everlit.quest.album_alexsmobs_skreecher.text0}"
-				"{everlit.quest.album_alexsmobs_skreecher.text1}"
+				"{everlit.q.169ab39176e4d2de.d0}"
+				"{everlit.q.169ab39176e4d2de.d1}"
 			]
 			icon: "minecraft:sculk"
 			id: "169AB39176E4D2DE"
@@ -230,7 +230,7 @@
 					advancement: "everlit:album/alexsmobs_skreecher"
 					criterion: ""
 					id: "720C5F7CCC023358"
-					title: "{everlit.quest.album_alexsmobs_skreecher.task0}"
+					title: "{everlit.q.169ab39176e4d2de.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["169AB39176E4D2DE"]
 			description: [
-				"{everlit.quest.album_minecraft_warden.text0}"
-				"{everlit.quest.album_minecraft_warden.text1}"
+				"{everlit.q.29094657f70fd88d.d0}"
+				"{everlit.q.29094657f70fd88d.d1}"
 			]
 			icon: "minecraft:echo_shard"
 			id: "29094657F70FD88D"
@@ -253,7 +253,7 @@
 					advancement: "everlit:album/minecraft_warden"
 					criterion: ""
 					id: "6CC54EAF0DDBA501"
-					title: "{everlit.quest.album_minecraft_warden.task0}"
+					title: "{everlit.q.29094657f70fd88d.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["29094657F70FD88D"]
 			description: [
-				"{everlit.quest.album_mowziesmobs_lantern.text0}"
-				"{everlit.quest.album_mowziesmobs_lantern.text1}"
+				"{everlit.q.3d99509c9a44a35d.d0}"
+				"{everlit.q.3d99509c9a44a35d.d1}"
 			]
 			icon: "minecraft:glowstone_dust"
 			id: "3D99509C9A44A35D"
@@ -276,7 +276,7 @@
 					advancement: "everlit:album/mowziesmobs_lantern"
 					criterion: ""
 					id: "5E53EAE4FB5E6921"
-					title: "{everlit.quest.album_mowziesmobs_lantern.task0}"
+					title: "{everlit.q.3d99509c9a44a35d.t0}"
 					type: "advancement"
 				}
 			]

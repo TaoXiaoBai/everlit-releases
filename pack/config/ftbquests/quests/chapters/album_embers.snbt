@@ -11,8 +11,8 @@
 		{
 			dependencies: ["3C217AAC5A460B18"]
 			description: [
-				"{everlit.quest.album_minecraft_strider.text0}"
-				"{everlit.quest.album_minecraft_strider.text1}"
+				"{everlit.q.23671955ffa67b1c.d0}"
+				"{everlit.q.23671955ffa67b1c.d1}"
 			]
 			icon: "minecraft:warped_fungus_on_a_stick"
 			id: "23671955FFA67B1C"
@@ -23,7 +23,7 @@
 					advancement: "everlit:album/minecraft_strider"
 					criterion: ""
 					id: "24F5289260E1389F"
-					title: "{everlit.quest.album_minecraft_strider.task0}"
+					title: "{everlit.q.23671955ffa67b1c.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["23671955FFA67B1C"]
 			description: [
-				"{everlit.quest.album_minecraft_piglin.text0}"
-				"{everlit.quest.album_minecraft_piglin.text1}"
+				"{everlit.q.0dfe85ce56f4d809.d0}"
+				"{everlit.q.0dfe85ce56f4d809.d1}"
 			]
 			icon: "minecraft:golden_boots"
 			id: "0DFE85CE56F4D809"
@@ -46,7 +46,7 @@
 					advancement: "everlit:album/minecraft_piglin"
 					criterion: ""
 					id: "7321782FDBCD2B47"
-					title: "{everlit.quest.album_minecraft_piglin.task0}"
+					title: "{everlit.q.0dfe85ce56f4d809.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["0DFE85CE56F4D809"]
 			description: [
-				"{everlit.quest.album_minecraft_hoglin.text0}"
-				"{everlit.quest.album_minecraft_hoglin.text1}"
+				"{everlit.q.2586a2c303a90403.d0}"
+				"{everlit.q.2586a2c303a90403.d1}"
 			]
 			icon: "minecraft:crimson_fungus"
 			id: "2586A2C303A90403"
@@ -69,7 +69,7 @@
 					advancement: "everlit:album/minecraft_hoglin"
 					criterion: ""
 					id: "25A20E3C6F76B42A"
-					title: "{everlit.quest.album_minecraft_hoglin.task0}"
+					title: "{everlit.q.2586a2c303a90403.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["2586A2C303A90403"]
 			description: [
-				"{everlit.quest.album_minecraft_ghast.text0}"
-				"{everlit.quest.album_minecraft_ghast.text1}"
+				"{everlit.q.2ee5c5ab8bcc7611.d0}"
+				"{everlit.q.2ee5c5ab8bcc7611.d1}"
 			]
 			icon: "minecraft:ghast_tear"
 			id: "2EE5C5AB8BCC7611"
@@ -92,7 +92,7 @@
 					advancement: "everlit:album/minecraft_ghast"
 					criterion: ""
 					id: "42752AA1081203B2"
-					title: "{everlit.quest.album_minecraft_ghast.task0}"
+					title: "{everlit.q.2ee5c5ab8bcc7611.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["3C217AAC5A460B18"]
 			description: [
-				"{everlit.quest.album_minecraft_blaze.text0}"
-				"{everlit.quest.album_minecraft_blaze.text1}"
+				"{everlit.q.685c791064258a2a.d0}"
+				"{everlit.q.685c791064258a2a.d1}"
 			]
 			icon: "minecraft:blaze_rod"
 			id: "685C791064258A2A"
@@ -115,7 +115,7 @@
 					advancement: "everlit:album/minecraft_blaze"
 					criterion: ""
 					id: "74C47F5FA84696E1"
-					title: "{everlit.quest.album_minecraft_blaze.task0}"
+					title: "{everlit.q.685c791064258a2a.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["685C791064258A2A"]
 			description: [
-				"{everlit.quest.album_minecraft_wither_skeleton.text0}"
-				"{everlit.quest.album_minecraft_wither_skeleton.text1}"
+				"{everlit.q.73853dbf26db68f4.d0}"
+				"{everlit.q.73853dbf26db68f4.d1}"
 			]
 			icon: "minecraft:stone_sword"
 			id: "73853DBF26DB68F4"
@@ -138,7 +138,7 @@
 					advancement: "everlit:album/minecraft_wither_skeleton"
 					criterion: ""
 					id: "5170BAFADACDC408"
-					title: "{everlit.quest.album_minecraft_wither_skeleton.task0}"
+					title: "{everlit.q.73853dbf26db68f4.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["73853DBF26DB68F4"]
 			description: [
-				"{everlit.quest.album_alexsmobs_bone_serpent.text0}"
-				"{everlit.quest.album_alexsmobs_bone_serpent.text1}"
+				"{everlit.q.4b33a4d587b20f5b.d0}"
+				"{everlit.q.4b33a4d587b20f5b.d1}"
 			]
 			icon: "minecraft:bone_block"
 			id: "4B33A4D587B20F5B"
@@ -161,7 +161,7 @@
 					advancement: "everlit:album/alexsmobs_bone_serpent"
 					criterion: ""
 					id: "0D05C10460C26CDE"
-					title: "{everlit.quest.album_alexsmobs_bone_serpent.task0}"
+					title: "{everlit.q.4b33a4d587b20f5b.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["4B33A4D587B20F5B"]
 			description: [
-				"{everlit.quest.album_alexsmobs_warped_toad.text0}"
-				"{everlit.quest.album_alexsmobs_warped_toad.text1}"
+				"{everlit.q.7b96c5df223fed60.d0}"
+				"{everlit.q.7b96c5df223fed60.d1}"
 			]
 			icon: "minecraft:warped_roots"
 			id: "7B96C5DF223FED60"
@@ -184,7 +184,7 @@
 					advancement: "everlit:album/alexsmobs_warped_toad"
 					criterion: ""
 					id: "4A8B66C26AD456B4"
-					title: "{everlit.quest.album_alexsmobs_warped_toad.task0}"
+					title: "{everlit.q.7b96c5df223fed60.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["3C217AAC5A460B18"]
 			description: [
-				"{everlit.quest.album_the_bumblezone_beehemoth.text0}"
-				"{everlit.quest.album_the_bumblezone_beehemoth.text1}"
+				"{everlit.q.2cfe701fe01e64d2.d0}"
+				"{everlit.q.2cfe701fe01e64d2.d1}"
 			]
 			icon: "minecraft:honeycomb_block"
 			id: "2CFE701FE01E64D2"
@@ -207,7 +207,7 @@
 					advancement: "everlit:album/the_bumblezone_beehemoth"
 					criterion: ""
 					id: "4A4DD445370D382A"
-					title: "{everlit.quest.album_the_bumblezone_beehemoth.task0}"
+					title: "{everlit.q.2cfe701fe01e64d2.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["2CFE701FE01E64D2"]
 			description: [
-				"{everlit.quest.album_the_bumblezone_honey_slime.text0}"
-				"{everlit.quest.album_the_bumblezone_honey_slime.text1}"
+				"{everlit.q.71f0cfb5748c4e4a.d0}"
+				"{everlit.q.71f0cfb5748c4e4a.d1}"
 			]
 			icon: "minecraft:honey_block"
 			id: "71F0CFB5748C4E4A"
@@ -230,7 +230,7 @@
 					advancement: "everlit:album/the_bumblezone_honey_slime"
 					criterion: ""
 					id: "243E4D129B2A74DB"
-					title: "{everlit.quest.album_the_bumblezone_honey_slime.task0}"
+					title: "{everlit.q.71f0cfb5748c4e4a.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["71F0CFB5748C4E4A"]
 			description: [
-				"{everlit.quest.album_the_bumblezone_rootmin.text0}"
-				"{everlit.quest.album_the_bumblezone_rootmin.text1}"
+				"{everlit.q.32050a11c517dd3d.d0}"
+				"{everlit.q.32050a11c517dd3d.d1}"
 			]
 			icon: "minecraft:flower_pot"
 			id: "32050A11C517DD3D"
@@ -253,7 +253,7 @@
 					advancement: "everlit:album/the_bumblezone_rootmin"
 					criterion: ""
 					id: "552ACBACBCDE6445"
-					title: "{everlit.quest.album_the_bumblezone_rootmin.task0}"
+					title: "{everlit.q.32050a11c517dd3d.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["32050A11C517DD3D"]
 			description: [
-				"{everlit.quest.album_the_bumblezone_bee_queen.text0}"
-				"{everlit.quest.album_the_bumblezone_bee_queen.text1}"
+				"{everlit.q.6a1bc8183746bd14.d0}"
+				"{everlit.q.6a1bc8183746bd14.d1}"
 			]
 			icon: "minecraft:honey_bottle"
 			id: "6A1BC8183746BD14"
@@ -276,7 +276,7 @@
 					advancement: "everlit:album/the_bumblezone_bee_queen"
 					criterion: ""
 					id: "09CDCB35CE5FFFCA"
-					title: "{everlit.quest.album_the_bumblezone_bee_queen.task0}"
+					title: "{everlit.q.6a1bc8183746bd14.t0}"
 					type: "advancement"
 				}
 			]

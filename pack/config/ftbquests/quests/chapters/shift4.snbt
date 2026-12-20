@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["781DB55A0F7D388F"]
-			description: ["{everlit.quest.shift4_artisan_sample.text0}"]
+			description: ["{everlit.q.7591ec3d7a02f652.d0}"]
 			hide_until_deps_complete: true
 			id: "7591EC3D7A02F652"
 			optional: true
@@ -196,7 +196,7 @@
 		}
 		{
 			dependencies: ["781DB55A0F7D388F"]
-			description: ["{everlit.quest.shift4_expedition_sample.text0}"]
+			description: ["{everlit.q.74c57d122482f3a3.d0}"]
 			hide_until_deps_complete: true
 			id: "74C57D122482F3A3"
 			optional: true
@@ -215,7 +215,7 @@
 		}
 		{
 			dependencies: ["74C57D122482F3A3"]
-			description: ["{everlit.quest.shift4_expedition_trial.text0}"]
+			description: ["{everlit.q.698d86bf401afee7.d0}"]
 			hide_until_deps_complete: true
 			id: "698D86BF401AFEE7"
 			optional: true
@@ -236,8 +236,8 @@
 		{
 			dependencies: ["698D86BF401AFEE7"]
 			description: [
-				"{everlit.quest.shift4_expedition_stock.text0}"
-				"{everlit.quest.shift4_expedition_stock.text1}"
+				"{everlit.q.5ea9cee7934a7458.d0}"
+				"{everlit.q.5ea9cee7934a7458.d1}"
 			]
 			hide_until_deps_complete: true
 			id: "5EA9CEE7934A7458"
@@ -258,7 +258,7 @@
 		}
 		{
 			dependencies: ["781DB55A0F7D388F"]
-			description: ["{everlit.quest.shift4_harvest_sample.text0}"]
+			description: ["{everlit.q.0afc8038ae5b9db8.d0}"]
 			hide_until_deps_complete: true
 			id: "0AFC8038AE5B9DB8"
 			optional: true
@@ -320,7 +320,7 @@
 		}
 		{
 			dependencies: ["781DB55A0F7D388F"]
-			description: ["{everlit.quest.shift4_builder_sample.text0}"]
+			description: ["{everlit.q.10cb8d3e37e6e3c7.d0}"]
 			hide_until_deps_complete: true
 			id: "10CB8D3E37E6E3C7"
 			optional: true

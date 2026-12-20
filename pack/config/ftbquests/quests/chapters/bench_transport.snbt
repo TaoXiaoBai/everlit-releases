@@ -11,8 +11,8 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.bench_mekanism_basic_chemical_tank.text0}"
-				"{everlit.quest.bench_mekanism_basic_chemical_tank.text1}"
+				"{everlit.q.3aa2a952c2152e99.d0}"
+				"{everlit.q.3aa2a952c2152e99.d1}"
 			]
 			icon: "mekanism:basic_chemical_tank"
 			id: "3AA2A952C2152E99"
@@ -23,7 +23,7 @@
 					advancement: "everlit:bench/mekanism_basic_chemical_tank"
 					criterion: ""
 					id: "3C91574CF600ABB3"
-					title: "{everlit.quest.bench_mekanism_basic_chemical_tank.task0}"
+					title: "{everlit.q.3aa2a952c2152e99.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["3AA2A952C2152E99"]
 			description: [
-				"{everlit.quest.bench_mekanism_basic_fluid_tank.text0}"
-				"{everlit.quest.bench_mekanism_basic_fluid_tank.text1}"
+				"{everlit.q.511a8464a34eb59c.d0}"
+				"{everlit.q.511a8464a34eb59c.d1}"
 			]
 			icon: "mekanism:basic_fluid_tank"
 			id: "511A8464A34EB59C"
@@ -46,7 +46,7 @@
 					advancement: "everlit:bench/mekanism_basic_fluid_tank"
 					criterion: ""
 					id: "0033293E14E3BB94"
-					title: "{everlit.quest.bench_mekanism_basic_fluid_tank.task0}"
+					title: "{everlit.q.511a8464a34eb59c.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["511A8464A34EB59C"]
 			description: [
-				"{everlit.quest.bench_mekanism_dynamic_valve.text0}"
-				"{everlit.quest.bench_mekanism_dynamic_valve.text1}"
+				"{everlit.q.0f3bb9b769dce26e.d0}"
+				"{everlit.q.0f3bb9b769dce26e.d1}"
 			]
 			icon: "mekanism:dynamic_valve"
 			id: "0F3BB9B769DCE26E"
@@ -69,7 +69,7 @@
 					advancement: "everlit:bench/mekanism_dynamic_valve"
 					criterion: ""
 					id: "42A3060B0A41E6AF"
-					title: "{everlit.quest.bench_mekanism_dynamic_valve.task0}"
+					title: "{everlit.q.0f3bb9b769dce26e.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["0F3BB9B769DCE26E"]
 			description: [
-				"{everlit.quest.bench_immersiveengineering_fluid_sorter.text0}"
-				"{everlit.quest.bench_immersiveengineering_fluid_sorter.text1}"
+				"{everlit.q.58e351d6162c225f.d0}"
+				"{everlit.q.58e351d6162c225f.d1}"
 			]
 			icon: "immersiveengineering:fluid_sorter"
 			id: "58E351D6162C225F"
@@ -92,7 +92,7 @@
 					advancement: "everlit:bench/immersiveengineering_fluid_sorter"
 					criterion: ""
 					id: "3D02E27CFE02F9B0"
-					title: "{everlit.quest.bench_immersiveengineering_fluid_sorter.task0}"
+					title: "{everlit.q.58e351d6162c225f.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.bench_mekanism_induction_port.text0}"
-				"{everlit.quest.bench_mekanism_induction_port.text1}"
+				"{everlit.q.016c76872f1cb3dd.d0}"
+				"{everlit.q.016c76872f1cb3dd.d1}"
 			]
 			icon: "mekanism:induction_port"
 			id: "016C76872F1CB3DD"
@@ -115,7 +115,7 @@
 					advancement: "everlit:bench/mekanism_induction_port"
 					criterion: ""
 					id: "77A2D961E1267975"
-					title: "{everlit.quest.bench_mekanism_induction_port.task0}"
+					title: "{everlit.q.016c76872f1cb3dd.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["016C76872F1CB3DD"]
 			description: [
-				"{everlit.quest.bench_mekanism_gauge_dropper.text0}"
-				"{everlit.quest.bench_mekanism_gauge_dropper.text1}"
+				"{everlit.q.099a9ab8ecf3fe86.d0}"
+				"{everlit.q.099a9ab8ecf3fe86.d1}"
 			]
 			icon: "mekanism:gauge_dropper"
 			id: "099A9AB8ECF3FE86"
@@ -138,7 +138,7 @@
 					advancement: "everlit:bench/mekanism_gauge_dropper"
 					criterion: ""
 					id: "41F0D3144BE8A3A6"
-					title: "{everlit.quest.bench_mekanism_gauge_dropper.task0}"
+					title: "{everlit.q.099a9ab8ecf3fe86.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["099A9AB8ECF3FE86"]
 			description: [
-				"{everlit.quest.bench_mekanism_configuration_card.text0}"
-				"{everlit.quest.bench_mekanism_configuration_card.text1}"
+				"{everlit.q.42fa5b1cd1610ae6.d0}"
+				"{everlit.q.42fa5b1cd1610ae6.d1}"
 			]
 			icon: "mekanism:configuration_card"
 			id: "42FA5B1CD1610AE6"
@@ -161,7 +161,7 @@
 					advancement: "everlit:bench/mekanism_configuration_card"
 					criterion: ""
 					id: "1137CE208244E36D"
-					title: "{everlit.quest.bench_mekanism_configuration_card.task0}"
+					title: "{everlit.q.42fa5b1cd1610ae6.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["42FA5B1CD1610AE6"]
 			description: [
-				"{everlit.quest.bench_mekanism_dictionary.text0}"
-				"{everlit.quest.bench_mekanism_dictionary.text1}"
+				"{everlit.q.64be4bcf17a3f884.d0}"
+				"{everlit.q.64be4bcf17a3f884.d1}"
 			]
 			icon: "mekanism:dictionary"
 			id: "64BE4BCF17A3F884"
@@ -184,7 +184,7 @@
 					advancement: "everlit:bench/mekanism_dictionary"
 					criterion: ""
 					id: "562FCB7276590EDA"
-					title: "{everlit.quest.bench_mekanism_dictionary.task0}"
+					title: "{everlit.q.64be4bcf17a3f884.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.bench_enderio_conduit_probe.text0}"
-				"{everlit.quest.bench_enderio_conduit_probe.text1}"
+				"{everlit.q.1004cff7445b17ec.d0}"
+				"{everlit.q.1004cff7445b17ec.d1}"
 			]
 			icon: "enderio:conduit_probe"
 			id: "1004CFF7445B17EC"
@@ -207,7 +207,7 @@
 					advancement: "everlit:bench/enderio_conduit_probe"
 					criterion: ""
 					id: "7D6C3170A45EB1B9"
-					title: "{everlit.quest.bench_enderio_conduit_probe.task0}"
+					title: "{everlit.q.1004cff7445b17ec.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["1004CFF7445B17EC"]
 			description: [
-				"{everlit.quest.bench_enderio_basic_item_filter.text0}"
-				"{everlit.quest.bench_enderio_basic_item_filter.text1}"
+				"{everlit.q.5c14125eb12b8cb1.d0}"
+				"{everlit.q.5c14125eb12b8cb1.d1}"
 			]
 			icon: "enderio:basic_item_filter"
 			id: "5C14125EB12B8CB1"
@@ -230,7 +230,7 @@
 					advancement: "everlit:bench/enderio_basic_item_filter"
 					criterion: ""
 					id: "6FFF2CDBE23CD85B"
-					title: "{everlit.quest.bench_enderio_basic_item_filter.task0}"
+					title: "{everlit.q.5c14125eb12b8cb1.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["5C14125EB12B8CB1"]
 			description: [
-				"{everlit.quest.bench_enderio_basic_fluid_filter.text0}"
-				"{everlit.quest.bench_enderio_basic_fluid_filter.text1}"
+				"{everlit.q.65ab36f23ad931b0.d0}"
+				"{everlit.q.65ab36f23ad931b0.d1}"
 			]
 			icon: "enderio:basic_fluid_filter"
 			id: "65AB36F23AD931B0"
@@ -253,7 +253,7 @@
 					advancement: "everlit:bench/enderio_basic_fluid_filter"
 					criterion: ""
 					id: "2EBABF490E31F35B"
-					title: "{everlit.quest.bench_enderio_basic_fluid_filter.task0}"
+					title: "{everlit.q.65ab36f23ad931b0.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["65AB36F23AD931B0"]
 			description: [
-				"{everlit.quest.bench_enderio_redstone_timer_filter.text0}"
-				"{everlit.quest.bench_enderio_redstone_timer_filter.text1}"
+				"{everlit.q.62f65d3925cfef92.d0}"
+				"{everlit.q.62f65d3925cfef92.d1}"
 			]
 			icon: "enderio:redstone_timer_filter"
 			id: "62F65D3925CFEF92"
@@ -276,7 +276,7 @@
 					advancement: "everlit:bench/enderio_redstone_timer_filter"
 					criterion: ""
 					id: "23C0B8372C4143D5"
-					title: "{everlit.quest.bench_enderio_redstone_timer_filter.task0}"
+					title: "{everlit.q.62f65d3925cfef92.t0}"
 					type: "advancement"
 				}
 			]

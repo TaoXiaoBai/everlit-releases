@@ -270,62 +270,54 @@ class Expansion(unittest.TestCase):
         self.pages = {c["key"]: c for c in self.book["chapters"]}
         self.quests = {q["key"]: q for c in self.pages.values() for q in c["quests"]}
 
-    def test_field_surveys(self):
-        import subprocess
+    def test_quest_sync_text_keys(self):
+        # 对照未缩写的生成结果，不允许改变进度编号、空行和任何其他字段。
         root = ci_inputs.ROOT
-        pages = [c for c in self.pages.values() if c["group"] == "survey"]
-        self.assertEqual(len(pages), 12)
-        keys = {q["key"] for page in pages for q in page["quests"]}
-        self.assertEqual(keys, {k for k, q in self.quests.items() if "survey" in q})
-        self.assertEqual(len(keys), 144)
-        for k, quest in self.quests.items():
-            if k not in keys:
-                self.assertFalse(keys.intersection(quest.get("deps", [])), k)
-        scripts = root / "pack/kubejs/server_scripts"
-        adv = root / "pack/kubejs/data/everlit/advancements/survey"
-        sites = json.loads((scripts / "everlit_generated_survey.js").read_text().split(" = ", 1)[1])
-        self.assertEqual({k.removeprefix("survey_") for k in keys}, {p.stem for p in adv.glob("*.json")})
-        expected, samples, tips, english_tips, counts = {}, set(), set(), set(), {}
-        en = json.loads((root / "design/sheets/quests_en.json").read_text())
-        for page in pages:
-            self.assertEqual(len(page["quests"]), 12)
-            for n, q in enumerate(page["quests"]):
-                key = q["key"].removeprefix("survey_")
-                self.assertTrue(q["optional"])
-                self.assertFalse(q.get("rewards") or q.get("hide_until_deps_complete"))
-                self.assertEqual(len(q["deps"]), 1)
-                if q["survey"]["biome"] == "ad_astra:orbit":
-                    self.assertEqual(q["deps"], ["ch6_start"])
-                elif n % 4:
-                    self.assertEqual(q["deps"], [page["quests"][n - 1]["key"]])
-                else:
-                    self.assertRegex(q["deps"][0], r"^ch[1-6]_start$")
-                self.assertEqual(q["tasks"], [{"advancement": "everlit:survey/" + key, "name": "勘察 · " + q["title"]}])
-                spec = q["survey"]
-                dim, biome = spec["dimension"], spec["biome"]
-                self.assertEqual(set(spec), {"dimension", "biome"})
-                self.assertNotIn(biome, expected)
-                self.assertNotIn(q["icon"], samples)
-                self.assertNotIn(q["icon"], {"minecraft:air", "minecraft:spyglass"})
-                expected[biome] = {"key": key, "dimension": dim, "sample": q["icon"]}
-                samples.add(q["icon"])
-                counts[dim] = counts.get(dim, 0) + 1
-                self.assertIn(biome, q["text"][0])
-                self.assertIn("蹲下对空右击", q["text"][0])
-                name = "everlit.quest." + q["key"] + "."
-                self.assertIn(biome, en[name + "text0"])
-                self.assertIn("spyglass", en[name + "text0"])
-                tips.add(q["text"][1])
-                english_tips.add(en[name + "text1"])
-                data = json.loads((adv / (key + ".json")).read_text())
-                self.assertEqual(data, {"criteria": {"record": {"trigger": "minecraft:impossible"}}})
-        self.assertEqual(expected, sites)
-        self.assertEqual(len(tips), len(keys))
-        self.assertEqual(len(english_tips), len(keys))
-        self.assertEqual(len(counts), 14)
-        self.assertEqual(counts["minecraft:overworld"], 84)
-        self.assertEqual(sites["ad_astra:orbit"]["dimension"], "ad_astra:earth_orbit")
-        subprocess.run(["node", "tools/ci/test_survey.cjs"], cwd=root, check=True)
+        source = json.loads((root / "design/sheets/quests_en.json").read_text(encoding="utf-8"))
+        zh, en, missing = everlit_quests.lang_entries(self.book, source)
+        self.assertFalse(missing)
+        names = dict(everlit_quests.TEXTS)
+        self.assertEqual(set(names), set(source))
+        back = {everlit_quests.client_key(k): k for k in names}
+        self.assertEqual(len(back), len(names))
+        for locale, entries, raw in (("zh_cn", zh, names), ("en_us", en, source)):
+            actual = root / "pack/kubejs/assets/everlit/lang" / (locale + ".json")
+            data = json.loads(actual.read_text(encoding="utf-8"))
+            self.assertEqual(set(entries), set(back))
+            for short, key in back.items():
+                self.assertEqual(data[short], everlit_quests.lang_value(raw[key]), key)
+                self.assertEqual(data[short], entries[short], key)
+                if short != key:
+                    self.assertRegex(short, r"^everlit\.q\.[0-7][0-9a-f]{15}\.[dt]\d+$")
+                    self.assertLess(len(short), len(key))
+                    self.assertNotIn(key, data)
+        files = everlit_quests.build(self.book)
+        with patch.object(everlit_quests, "client_key", lambda key: key):
+            original = everlit_quests.build(self.book)
+        self.assertEqual(set(files), set(original))
+        self.assertLess(sum(map(len, files.values())), sum(map(len, original.values())))
+        for path, content in files.items():
+            restored = re.sub(r"\{(everlit\.q\.[^{}]+)\}", lambda m: "{" + back[m[1]] + "}", content)
+            self.assertEqual(restored, original[path], path)
+
+    def test_quest_sync_key_boundaries(self):
+        # 英文缺译仍须指回可编辑的源键。译键重名要报错，不能让后写入的文字覆盖前一条。
+        prefix = "everlit.quest." + "a" * 21
+        short = prefix[:-1] + ".text0"
+        self.assertEqual(len(short), 40)
+        self.assertEqual(everlit_quests.client_key(short), short)
+        self.assertNotEqual(everlit_quests.client_key(prefix + ".text0"), prefix + ".text0")
+        for suffix in (".title", ".reward0"):
+            self.assertEqual(everlit_quests.client_key(prefix + suffix), prefix + suffix)
+        everlit_quests.build(self.book)
+        key = next(k for k in everlit_quests.TEXTS if everlit_quests.client_key(k) != k)
+        reduced = {k: "test" for k in everlit_quests.TEXTS if k != key}
+        _, en, missing = everlit_quests.lang_entries(self.book, reduced)
+        self.assertEqual(missing, [key])
+        self.assertEqual(en[everlit_quests.client_key(key)], everlit_quests.lang_value(everlit_quests.TEXTS[key]))
+        with patch.object(everlit_quests, "client_key", return_value="everlit.q.collision"):
+            with self.assertRaisesRegex(ValueError, "翻译键重复"):
+                everlit_quests.lang_entries(self.book, reduced)
 
     def test_animal_records(self):
         pages = [c for c in self.pages.values() if c["group"] == "pasture"]

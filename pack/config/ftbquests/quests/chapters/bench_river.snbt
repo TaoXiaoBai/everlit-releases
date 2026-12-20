@@ -11,8 +11,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.bench_minecraft_fishing_rod.text0}"
-				"{everlit.quest.bench_minecraft_fishing_rod.text1}"
+				"{everlit.q.7048385f6752bf5e.d0}"
+				"{everlit.q.7048385f6752bf5e.d1}"
 			]
 			icon: "minecraft:fishing_rod"
 			id: "7048385F6752BF5E"
@@ -23,7 +23,7 @@
 					advancement: "everlit:bench/minecraft_fishing_rod"
 					criterion: ""
 					id: "54171AFE1D3BEE5D"
-					title: "{everlit.quest.bench_minecraft_fishing_rod.task0}"
+					title: "{everlit.q.7048385f6752bf5e.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["7048385F6752BF5E"]
 			description: [
-				"{everlit.quest.bench_aquaculture_tackle_box.text0}"
-				"{everlit.quest.bench_aquaculture_tackle_box.text1}"
+				"{everlit.q.0128386bf8b19b32.d0}"
+				"{everlit.q.0128386bf8b19b32.d1}"
 			]
 			icon: "aquaculture:tackle_box"
 			id: "0128386BF8B19B32"
@@ -46,7 +46,7 @@
 					advancement: "everlit:bench/aquaculture_tackle_box"
 					criterion: ""
 					id: "452B4F08CEC488F2"
-					title: "{everlit.quest.bench_aquaculture_tackle_box.task0}"
+					title: "{everlit.q.0128386bf8b19b32.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["0128386BF8B19B32"]
 			description: [
-				"{everlit.quest.bench_aquaculture_worm_farm.text0}"
-				"{everlit.quest.bench_aquaculture_worm_farm.text1}"
+				"{everlit.q.3de6491b21d3f8f2.d0}"
+				"{everlit.q.3de6491b21d3f8f2.d1}"
 			]
 			icon: "aquaculture:worm_farm"
 			id: "3DE6491B21D3F8F2"
@@ -69,7 +69,7 @@
 					advancement: "everlit:bench/aquaculture_worm_farm"
 					criterion: ""
 					id: "0CC277D819364474"
-					title: "{everlit.quest.bench_aquaculture_worm_farm.task0}"
+					title: "{everlit.q.3de6491b21d3f8f2.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["3DE6491B21D3F8F2"]
 			description: [
-				"{everlit.quest.bench_aquaculture_fishing_line.text0}"
-				"{everlit.quest.bench_aquaculture_fishing_line.text1}"
+				"{everlit.q.444d0459f63e7d30.d0}"
+				"{everlit.q.444d0459f63e7d30.d1}"
 			]
 			icon: "aquaculture:fishing_line"
 			id: "444D0459F63E7D30"
@@ -92,7 +92,7 @@
 					advancement: "everlit:bench/aquaculture_fishing_line"
 					criterion: ""
 					id: "4D2E2C0FE6053669"
-					title: "{everlit.quest.bench_aquaculture_fishing_line.task0}"
+					title: "{everlit.q.444d0459f63e7d30.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.bench_aquaculture_bobber.text0}"
-				"{everlit.quest.bench_aquaculture_bobber.text1}"
+				"{everlit.q.72455fac725b92da.d0}"
+				"{everlit.q.72455fac725b92da.d1}"
 			]
 			icon: "aquaculture:bobber"
 			id: "72455FAC725B92DA"
@@ -115,7 +115,7 @@
 					advancement: "everlit:bench/aquaculture_bobber"
 					criterion: ""
 					id: "2E94EDE72ABD22C4"
-					title: "{everlit.quest.bench_aquaculture_bobber.task0}"
+					title: "{everlit.q.72455fac725b92da.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["72455FAC725B92DA"]
 			description: [
-				"{everlit.quest.bench_aquaculture_double_hook.text0}"
-				"{everlit.quest.bench_aquaculture_double_hook.text1}"
+				"{everlit.q.03870c1b2e7d99e2.d0}"
+				"{everlit.q.03870c1b2e7d99e2.d1}"
 			]
 			icon: "aquaculture:double_hook"
 			id: "03870C1B2E7D99E2"
@@ -138,7 +138,7 @@
 					advancement: "everlit:bench/aquaculture_double_hook"
 					criterion: ""
 					id: "691CA1C30D0820DB"
-					title: "{everlit.quest.bench_aquaculture_double_hook.task0}"
+					title: "{everlit.q.03870c1b2e7d99e2.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["03870C1B2E7D99E2"]
 			description: [
-				"{everlit.quest.bench_aquaculture_note_hook.text0}"
-				"{everlit.quest.bench_aquaculture_note_hook.text1}"
+				"{everlit.q.311baedec8450254.d0}"
+				"{everlit.q.311baedec8450254.d1}"
 			]
 			icon: "aquaculture:note_hook"
 			id: "311BAEDEC8450254"
@@ -161,7 +161,7 @@
 					advancement: "everlit:bench/aquaculture_note_hook"
 					criterion: ""
 					id: "1827A1C4BC240208"
-					title: "{everlit.quest.bench_aquaculture_note_hook.task0}"
+					title: "{everlit.q.311baedec8450254.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["311BAEDEC8450254"]
 			description: [
-				"{everlit.quest.bench_aquaculture_redstone_hook.text0}"
-				"{everlit.quest.bench_aquaculture_redstone_hook.text1}"
+				"{everlit.q.66dc095c099f3a9c.d0}"
+				"{everlit.q.66dc095c099f3a9c.d1}"
 			]
 			icon: "aquaculture:redstone_hook"
 			id: "66DC095C099F3A9C"
@@ -184,7 +184,7 @@
 					advancement: "everlit:bench/aquaculture_redstone_hook"
 					criterion: ""
 					id: "1B82521FE6E7CBF5"
-					title: "{everlit.quest.bench_aquaculture_redstone_hook.task0}"
+					title: "{everlit.q.66dc095c099f3a9c.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.bench_aquaculture_oak_fish_mount.text0}"
-				"{everlit.quest.bench_aquaculture_oak_fish_mount.text1}"
+				"{everlit.q.548c5d01c606a05d.d0}"
+				"{everlit.q.548c5d01c606a05d.d1}"
 			]
 			icon: "aquaculture:oak_fish_mount"
 			id: "548C5D01C606A05D"
@@ -207,7 +207,7 @@
 					advancement: "everlit:bench/aquaculture_oak_fish_mount"
 					criterion: ""
 					id: "29A12883A9727A8B"
-					title: "{everlit.quest.bench_aquaculture_oak_fish_mount.task0}"
+					title: "{everlit.q.548c5d01c606a05d.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["548C5D01C606A05D"]
 			description: [
-				"{everlit.quest.bench_minecraft_bamboo_chest_raft.text0}"
-				"{everlit.quest.bench_minecraft_bamboo_chest_raft.text1}"
+				"{everlit.q.48a3d38d40aff69d.d0}"
+				"{everlit.q.48a3d38d40aff69d.d1}"
 			]
 			icon: "minecraft:bamboo_chest_raft"
 			id: "48A3D38D40AFF69D"
@@ -230,7 +230,7 @@
 					advancement: "everlit:bench/minecraft_bamboo_chest_raft"
 					criterion: ""
 					id: "53176E620BACE9F4"
-					title: "{everlit.quest.bench_minecraft_bamboo_chest_raft.task0}"
+					title: "{everlit.q.48a3d38d40aff69d.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["48A3D38D40AFF69D"]
 			description: [
-				"{everlit.quest.bench_create_copper_backtank.text0}"
-				"{everlit.quest.bench_create_copper_backtank.text1}"
+				"{everlit.q.036519f91e24ad2d.d0}"
+				"{everlit.q.036519f91e24ad2d.d1}"
 			]
 			icon: "create:copper_backtank"
 			id: "036519F91E24AD2D"
@@ -253,7 +253,7 @@
 					advancement: "everlit:bench/create_copper_backtank"
 					criterion: ""
 					id: "2855B4ED914CD9DB"
-					title: "{everlit.quest.bench_create_copper_backtank.task0}"
+					title: "{everlit.q.036519f91e24ad2d.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["036519F91E24AD2D"]
 			description: [
-				"{everlit.quest.bench_create_copper_diving_helmet.text0}"
-				"{everlit.quest.bench_create_copper_diving_helmet.text1}"
+				"{everlit.q.2d43be047b1fdd15.d0}"
+				"{everlit.q.2d43be047b1fdd15.d1}"
 			]
 			icon: "create:copper_diving_helmet"
 			id: "2D43BE047B1FDD15"
@@ -276,7 +276,7 @@
 					advancement: "everlit:bench/create_copper_diving_helmet"
 					criterion: ""
 					id: "3F3429A521BE4B3C"
-					title: "{everlit.quest.bench_create_copper_diving_helmet.task0}"
+					title: "{everlit.q.2d43be047b1fdd15.t0}"
 					type: "advancement"
 				}
 			]

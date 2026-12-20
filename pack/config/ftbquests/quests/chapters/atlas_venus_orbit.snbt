@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["56E8A87199AC149A"]
-			description: ["{everlit.quest.travel_venus_orbit_enter.text0}"]
+			description: ["{everlit.q.7d061d6a4d61d374.d0}"]
 			icon: "minecraft:spyglass"
 			id: "7D061D6A4D61D374"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "everlit:atlas/venus_orbit/enter"
 					criterion: ""
 					id: "413E8EDF2973B222"
-					title: "{everlit.quest.travel_venus_orbit_enter.task0}"
+					title: "{everlit.q.7d061d6a4d61d374.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["7D061D6A4D61D374"]
-			description: ["{everlit.quest.travel_venus_orbit_leave.text0}"]
+			description: ["{everlit.q.11f35bbd285ec020.d0}"]
 			icon: "minecraft:compass"
 			id: "11F35BBD285EC020"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "everlit:atlas/venus_orbit/leave"
 					criterion: ""
 					id: "27CB305497DD03D1"
-					title: "{everlit.quest.travel_venus_orbit_leave.task0}"
+					title: "{everlit.q.11f35bbd285ec020.t0}"
 					type: "advancement"
 				}
 			]

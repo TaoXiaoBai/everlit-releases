@@ -198,9 +198,9 @@
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
 			description: [
-				"{everlit.quest.challenge_stock_artisan.text0}"
+				"{everlit.q.27d7af2e4950190b.d0}"
 				""
-				"{everlit.quest.challenge_stock_artisan.text2}"
+				"{everlit.q.27d7af2e4950190b.d2}"
 			]
 			id: "27D7AF2E4950190B"
 			optional: true
@@ -229,9 +229,9 @@
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
 			description: [
-				"{everlit.quest.challenge_stock_nexus.text0}"
+				"{everlit.q.2a006d30260d96a9.d0}"
 				""
-				"{everlit.quest.challenge_stock_nexus.text2}"
+				"{everlit.q.2a006d30260d96a9.d2}"
 			]
 			id: "2A006D30260D96A9"
 			optional: true
@@ -260,9 +260,9 @@
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
 			description: [
-				"{everlit.quest.challenge_stock_arcane.text0}"
+				"{everlit.q.54bf2442f94e14d2.d0}"
 				""
-				"{everlit.quest.challenge_stock_arcane.text2}"
+				"{everlit.q.54bf2442f94e14d2.d2}"
 			]
 			id: "54BF2442F94E14D2"
 			optional: true
@@ -291,9 +291,9 @@
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
 			description: [
-				"{everlit.quest.challenge_stock_expedition.text0}"
+				"{everlit.q.5de87d20330d4ecc.d0}"
 				""
-				"{everlit.quest.challenge_stock_expedition.text2}"
+				"{everlit.q.5de87d20330d4ecc.d2}"
 			]
 			id: "5DE87D20330D4ECC"
 			optional: true
@@ -322,9 +322,9 @@
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
 			description: [
-				"{everlit.quest.challenge_stock_harvest.text0}"
+				"{everlit.q.184bb3a01390a53c.d0}"
 				""
-				"{everlit.quest.challenge_stock_harvest.text2}"
+				"{everlit.q.184bb3a01390a53c.d2}"
 			]
 			id: "184BB3A01390A53C"
 			optional: true
@@ -353,9 +353,9 @@
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
 			description: [
-				"{everlit.quest.challenge_stock_builder.text0}"
+				"{everlit.q.7b7fbce4513cb4b1.d0}"
 				""
-				"{everlit.quest.challenge_stock_builder.text2}"
+				"{everlit.q.7b7fbce4513cb4b1.d2}"
 			]
 			id: "7B7FBCE4513CB4B1"
 			optional: true
@@ -1057,7 +1057,7 @@
 		}
 		{
 			dependencies: ["791EBB5133AC1FCD"]
-			description: ["{everlit.quest.challenge_work_artisan.text0}"]
+			description: ["{everlit.q.0cc1a261095b37ac.d0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:gold_ingot"
 			id: "0CC1A261095B37AC"
@@ -1083,7 +1083,7 @@
 					advancement: "everlit:exhibit/artisan"
 					criterion: ""
 					id: "1392E31025BCD3D7"
-					title: "{everlit.quest.challenge_work_artisan.task0}"
+					title: "{everlit.q.0cc1a261095b37ac.t0}"
 					type: "advancement"
 				}
 			]
@@ -1129,7 +1129,7 @@
 		}
 		{
 			dependencies: ["24C9F3758A6C3F35"]
-			description: ["{everlit.quest.challenge_work_arcane.text0}"]
+			description: ["{everlit.q.06366a0a7b173a23.d0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:spectral_arrow"
 			id: "06366A0A7B173A23"
@@ -1155,7 +1155,7 @@
 					advancement: "everlit:exhibit/arcane"
 					criterion: ""
 					id: "7C630EE8C60C10C4"
-					title: "{everlit.quest.challenge_work_arcane.task0}"
+					title: "{everlit.q.06366a0a7b173a23.t0}"
 					type: "advancement"
 				}
 			]
@@ -1165,7 +1165,7 @@
 		}
 		{
 			dependencies: ["20A1C545ECB94104"]
-			description: ["{everlit.quest.challenge_work_expedition.text0}"]
+			description: ["{everlit.q.2686b4a7ee1c1dd8.d0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:fishing_rod"
 			id: "2686B4A7EE1C1DD8"
@@ -1191,7 +1191,7 @@
 					advancement: "everlit:exhibit/expedition"
 					criterion: ""
 					id: "4053F0851A116C8E"
-					title: "{everlit.quest.challenge_work_expedition.task0}"
+					title: "{everlit.q.2686b4a7ee1c1dd8.t0}"
 					type: "advancement"
 				}
 			]
@@ -1201,7 +1201,7 @@
 		}
 		{
 			dependencies: ["59A9687D114A4598"]
-			description: ["{everlit.quest.challenge_work_harvest.text0}"]
+			description: ["{everlit.q.67515e46bcb137b1.d0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:pumpkin_pie"
 			id: "67515E46BCB137B1"
@@ -1227,7 +1227,7 @@
 					advancement: "everlit:exhibit/harvest"
 					criterion: ""
 					id: "25D29ACD815A9828"
-					title: "{everlit.quest.challenge_work_harvest.task0}"
+					title: "{everlit.q.67515e46bcb137b1.t0}"
 					type: "advancement"
 				}
 			]
@@ -1237,7 +1237,7 @@
 		}
 		{
 			dependencies: ["3AC1FA32983EFD0D"]
-			description: ["{everlit.quest.challenge_work_builder.text0}"]
+			description: ["{everlit.q.3923cecc9682ddb0.d0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:polished_diorite"
 			id: "3923CECC9682DDB0"
@@ -1263,7 +1263,7 @@
 					advancement: "everlit:exhibit/builder"
 					criterion: ""
 					id: "12CDC914A2410F1D"
-					title: "{everlit.quest.challenge_work_builder.task0}"
+					title: "{everlit.q.3923cecc9682ddb0.t0}"
 					type: "advancement"
 				}
 			]
@@ -1273,7 +1273,7 @@
 		}
 		{
 			dependencies: ["68A7DFFB58489366"]
-			description: ["{everlit.quest.challenge_work_observatory.text0}"]
+			description: ["{everlit.q.3ed43a4a49109d73.d0}"]
 			hide_until_deps_complete: true
 			icon: "everlit:dock_star"
 			id: "3ED43A4A49109D73"
@@ -1299,7 +1299,7 @@
 					advancement: "everlit:exhibit/observatory"
 					criterion: ""
 					id: "2B9EA6F2724C33F5"
-					title: "{everlit.quest.challenge_work_observatory.task0}"
+					title: "{everlit.q.3ed43a4a49109d73.t0}"
 					type: "advancement"
 				}
 			]
@@ -1309,7 +1309,7 @@
 		}
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
-			description: ["{everlit.quest.challenge_rate_artisan.text0}"]
+			description: ["{everlit.q.01d8211abd34d386.d0}"]
 			hide_until_deps_complete: true
 			icon: "everlit:guild_coin_artisan"
 			id: "01D8211ABD34D386"
@@ -1330,7 +1330,7 @@
 					advancement: "everlit:trial/rate_artisan"
 					criterion: ""
 					id: "02B6C44F63B0EBA9"
-					title: "{everlit.quest.challenge_rate_artisan.task0}"
+					title: "{everlit.q.01d8211abd34d386.t0}"
 					type: "advancement"
 				}
 			]
@@ -1371,7 +1371,7 @@
 		}
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
-			description: ["{everlit.quest.challenge_rate_arcane.text0}"]
+			description: ["{everlit.q.22d69d751d0cda45.d0}"]
 			hide_until_deps_complete: true
 			icon: "everlit:guild_coin_arcane"
 			id: "22D69D751D0CDA45"
@@ -1392,7 +1392,7 @@
 					advancement: "everlit:trial/rate_arcane"
 					criterion: ""
 					id: "37F628DFB4C7AB9C"
-					title: "{everlit.quest.challenge_rate_arcane.task0}"
+					title: "{everlit.q.22d69d751d0cda45.t0}"
 					type: "advancement"
 				}
 			]
@@ -1402,7 +1402,7 @@
 		}
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
-			description: ["{everlit.quest.challenge_rate_expedition.text0}"]
+			description: ["{everlit.q.0ee6afbf87086f03.d0}"]
 			hide_until_deps_complete: true
 			icon: "everlit:guild_coin_expedition"
 			id: "0EE6AFBF87086F03"
@@ -1423,7 +1423,7 @@
 					advancement: "everlit:trial/rate_expedition"
 					criterion: ""
 					id: "623123DED04BC675"
-					title: "{everlit.quest.challenge_rate_expedition.task0}"
+					title: "{everlit.q.0ee6afbf87086f03.t0}"
 					type: "advancement"
 				}
 			]
@@ -1433,7 +1433,7 @@
 		}
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
-			description: ["{everlit.quest.challenge_rate_harvest.text0}"]
+			description: ["{everlit.q.090789b806caac91.d0}"]
 			hide_until_deps_complete: true
 			icon: "everlit:guild_coin_harvest"
 			id: "090789B806CAAC91"
@@ -1454,7 +1454,7 @@
 					advancement: "everlit:trial/rate_harvest"
 					criterion: ""
 					id: "5AB3AF3051B66608"
-					title: "{everlit.quest.challenge_rate_harvest.task0}"
+					title: "{everlit.q.090789b806caac91.t0}"
 					type: "advancement"
 				}
 			]
@@ -1464,7 +1464,7 @@
 		}
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
-			description: ["{everlit.quest.challenge_rate_builder.text0}"]
+			description: ["{everlit.q.7f4d4a13e9e94440.d0}"]
 			hide_until_deps_complete: true
 			icon: "everlit:guild_coin_builder"
 			id: "7F4D4A13E9E94440"
@@ -1485,7 +1485,7 @@
 					advancement: "everlit:trial/rate_builder"
 					criterion: ""
 					id: "2D9719FA1D8ED3E9"
-					title: "{everlit.quest.challenge_rate_builder.task0}"
+					title: "{everlit.q.7f4d4a13e9e94440.t0}"
 					type: "advancement"
 				}
 			]
@@ -1495,7 +1495,7 @@
 		}
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
-			description: ["{everlit.quest.challenge_strike_zombie.text0}"]
+			description: ["{everlit.q.4a8c990042460e1f.d0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:wooden_sword"
 			id: "4A8C990042460E1F"
@@ -1516,7 +1516,7 @@
 					advancement: "everlit:trial/strike_zombie"
 					criterion: ""
 					id: "11EDF865091CB93D"
-					title: "{everlit.quest.challenge_strike_zombie.task0}"
+					title: "{everlit.q.4a8c990042460e1f.t0}"
 					type: "advancement"
 				}
 			]
@@ -1526,7 +1526,7 @@
 		}
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
-			description: ["{everlit.quest.challenge_strike_skeleton.text0}"]
+			description: ["{everlit.q.00a41088639f5f34.d0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:stone_axe"
 			id: "00A41088639F5F34"
@@ -1547,7 +1547,7 @@
 					advancement: "everlit:trial/strike_skeleton"
 					criterion: ""
 					id: "0E484BFE2FDF5EA0"
-					title: "{everlit.quest.challenge_strike_skeleton.task0}"
+					title: "{everlit.q.00a41088639f5f34.t0}"
 					type: "advancement"
 				}
 			]
@@ -1557,7 +1557,7 @@
 		}
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
-			description: ["{everlit.quest.challenge_strike_creeper.text0}"]
+			description: ["{everlit.q.3523f8628b00f1ec.d0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:iron_pickaxe"
 			id: "3523F8628B00F1EC"
@@ -1578,7 +1578,7 @@
 					advancement: "everlit:trial/strike_creeper"
 					criterion: ""
 					id: "7769FD8683382E8F"
-					title: "{everlit.quest.challenge_strike_creeper.task0}"
+					title: "{everlit.q.3523f8628b00f1ec.t0}"
 					type: "advancement"
 				}
 			]
@@ -1588,7 +1588,7 @@
 		}
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
-			description: ["{everlit.quest.challenge_race_nether.text0}"]
+			description: ["{everlit.q.7cb3b214ac83327d.d0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:netherrack"
 			id: "7CB3B214AC83327D"
@@ -1609,7 +1609,7 @@
 					advancement: "everlit:trial/race_nether"
 					criterion: ""
 					id: "5623A93306BC8F42"
-					title: "{everlit.quest.challenge_race_nether.task0}"
+					title: "{everlit.q.7cb3b214ac83327d.t0}"
 					type: "advancement"
 				}
 			]

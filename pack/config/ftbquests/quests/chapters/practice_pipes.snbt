@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_create_mechanical_pump_0.text0}"]
+			description: ["{everlit.q.276ba704fec7bca1.d0}"]
 			icon: "create:mechanical_pump"
 			id: "276BA704FEC7BCA1"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "create:mechanical_pump_0"
 					criterion: ""
 					id: "41DAB334A0A333FD"
-					title: "{everlit.quest.practice_create_mechanical_pump_0.task0}"
+					title: "{everlit.q.276ba704fec7bca1.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["276BA704FEC7BCA1"]
-			description: ["{everlit.quest.practice_create_water_supply.text0}"]
+			description: ["{everlit.q.245b3a8e2b1ffc81.d0}"]
 			icon: "minecraft:water_bucket"
 			id: "245B3A8E2B1FFC81"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "create:water_supply"
 					criterion: ""
 					id: "52116D2768D6B543"
-					title: "{everlit.quest.practice_create_water_supply.task0}"
+					title: "{everlit.q.245b3a8e2b1ffc81.t0}"
 					type: "advancement"
 				}
 			]
@@ -50,7 +50,7 @@
 		}
 		{
 			dependencies: ["245B3A8E2B1FFC81"]
-			description: ["{everlit.quest.practice_create_glass_pipe.text0}"]
+			description: ["{everlit.q.21718dd4ad2e2da6.d0}"]
 			icon: "create:fluid_pipe"
 			id: "21718DD4AD2E2DA6"
 			optional: true
@@ -60,7 +60,7 @@
 					advancement: "create:glass_pipe"
 					criterion: ""
 					id: "6120FD3A44514A00"
-					title: "{everlit.quest.practice_create_glass_pipe.task0}"
+					title: "{everlit.q.21718dd4ad2e2da6.t0}"
 					type: "advancement"
 				}
 			]
@@ -70,7 +70,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_create_hose_pulley.text0}"]
+			description: ["{everlit.q.42a12fead8bb72c5.d0}"]
 			icon: "create:hose_pulley"
 			id: "42A12FEAD8BB72C5"
 			optional: true
@@ -80,7 +80,7 @@
 					advancement: "create:hose_pulley"
 					criterion: ""
 					id: "41E9B6AE8FA88300"
-					title: "{everlit.quest.practice_create_hose_pulley.task0}"
+					title: "{everlit.q.42a12fead8bb72c5.t0}"
 					type: "advancement"
 				}
 			]
@@ -90,7 +90,7 @@
 		}
 		{
 			dependencies: ["42A12FEAD8BB72C5"]
-			description: ["{everlit.quest.practice_create_hose_pulley_lava.text0}"]
+			description: ["{everlit.q.62d1015b6b30f559.d0}"]
 			icon: "minecraft:lava_bucket"
 			id: "62D1015B6B30F559"
 			optional: true
@@ -100,7 +100,7 @@
 					advancement: "create:hose_pulley_lava"
 					criterion: ""
 					id: "7FA8554B4E4D9076"
-					title: "{everlit.quest.practice_create_hose_pulley_lava.task0}"
+					title: "{everlit.q.62d1015b6b30f559.t0}"
 					type: "advancement"
 				}
 			]
@@ -110,7 +110,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_create_drain.text0}"]
+			description: ["{everlit.q.4950eba705333d21.d0}"]
 			icon: "create:item_drain"
 			id: "4950EBA705333D21"
 			optional: true
@@ -120,7 +120,7 @@
 					advancement: "create:drain"
 					criterion: ""
 					id: "40D0F92E348C43D6"
-					title: "{everlit.quest.practice_create_drain.task0}"
+					title: "{everlit.q.4950eba705333d21.t0}"
 					type: "advancement"
 				}
 			]
@@ -130,7 +130,7 @@
 		}
 		{
 			dependencies: ["4950EBA705333D21"]
-			description: ["{everlit.quest.practice_create_chained_drain.text0}"]
+			description: ["{everlit.q.781abe3acce75598.d0}"]
 			icon: "create:belt_connector"
 			id: "781ABE3ACCE75598"
 			optional: true
@@ -140,7 +140,7 @@
 					advancement: "create:chained_drain"
 					criterion: ""
 					id: "44554D14974F0DC6"
-					title: "{everlit.quest.practice_create_chained_drain.task0}"
+					title: "{everlit.q.781abe3acce75598.t0}"
 					type: "advancement"
 				}
 			]
@@ -150,7 +150,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_create_spout.text0}"]
+			description: ["{everlit.q.440edbb5f3b9750f.d0}"]
 			icon: "create:spout"
 			id: "440EDBB5F3B9750F"
 			optional: true
@@ -160,7 +160,7 @@
 					advancement: "create:spout"
 					criterion: ""
 					id: "57B71F4D3387A42C"
-					title: "{everlit.quest.practice_create_spout.task0}"
+					title: "{everlit.q.440edbb5f3b9750f.t0}"
 					type: "advancement"
 				}
 			]
@@ -170,7 +170,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_create_honey_drain.text0}"]
+			description: ["{everlit.q.626c69c0dbe4abff.d0}"]
 			icon: "minecraft:beehive"
 			id: "626C69C0DBE4ABFF"
 			optional: true
@@ -180,7 +180,7 @@
 					advancement: "create:honey_drain"
 					criterion: ""
 					id: "69BD7065C67B18E1"
-					title: "{everlit.quest.practice_create_honey_drain.task0}"
+					title: "{everlit.q.626c69c0dbe4abff.t0}"
 					type: "advancement"
 				}
 			]
@@ -190,7 +190,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_create_chocolate_bucket.text0}"]
+			description: ["{everlit.q.773ff11931b6d16e.d0}"]
 			icon: "create:chocolate_bucket"
 			id: "773FF11931B6D16E"
 			optional: true
@@ -200,7 +200,7 @@
 					advancement: "create:chocolate_bucket"
 					criterion: ""
 					id: "4E8281C28B5EE56B"
-					title: "{everlit.quest.practice_create_chocolate_bucket.task0}"
+					title: "{everlit.q.773ff11931b6d16e.t0}"
 					type: "advancement"
 				}
 			]
@@ -210,7 +210,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_create_backtank.text0}"]
+			description: ["{everlit.q.5e8d13aae528ac1c.d0}"]
 			icon: "create:copper_backtank"
 			id: "5E8D13AAE528AC1C"
 			optional: true
@@ -220,7 +220,7 @@
 					advancement: "create:backtank"
 					criterion: ""
 					id: "6C70A295DDA67A8B"
-					title: "{everlit.quest.practice_create_backtank.task0}"
+					title: "{everlit.q.5e8d13aae528ac1c.t0}"
 					type: "advancement"
 				}
 			]
@@ -230,7 +230,7 @@
 		}
 		{
 			dependencies: ["5E8D13AAE528AC1C"]
-			description: ["{everlit.quest.practice_create_diving_suit.text0}"]
+			description: ["{everlit.q.74c7eb3c194e5f97.d0}"]
 			icon: "create:copper_diving_helmet"
 			id: "74C7EB3C194E5F97"
 			optional: true
@@ -240,7 +240,7 @@
 					advancement: "create:diving_suit"
 					criterion: ""
 					id: "0E9474022A8177C7"
-					title: "{everlit.quest.practice_create_diving_suit.task0}"
+					title: "{everlit.q.74c7eb3c194e5f97.t0}"
 					type: "advancement"
 				}
 			]
@@ -250,7 +250,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_create_chute.text0}"]
+			description: ["{everlit.q.4f9370129bd977d9.d0}"]
 			icon: "create:chute"
 			id: "4F9370129BD977D9"
 			optional: true
@@ -260,7 +260,7 @@
 					advancement: "create:chute"
 					criterion: ""
 					id: "040227B4E84F4879"
-					title: "{everlit.quest.practice_create_chute.task0}"
+					title: "{everlit.q.4f9370129bd977d9.t0}"
 					type: "advancement"
 				}
 			]
@@ -270,7 +270,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_create_funnel.text0}"]
+			description: ["{everlit.q.42a62645c053301b.d0}"]
 			icon: "create:andesite_funnel"
 			id: "42A62645C053301B"
 			optional: true
@@ -280,7 +280,7 @@
 					advancement: "create:funnel"
 					criterion: ""
 					id: "59C38F7CE4871B0C"
-					title: "{everlit.quest.practice_create_funnel.task0}"
+					title: "{everlit.q.42a62645c053301b.t0}"
 					type: "advancement"
 				}
 			]
@@ -290,7 +290,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_create_portable_storage_interface.text0}"]
+			description: ["{everlit.q.27b999153e1d355d.d0}"]
 			icon: "create:portable_storage_interface"
 			id: "27B999153E1D355D"
 			optional: true
@@ -300,7 +300,7 @@
 					advancement: "create:portable_storage_interface"
 					criterion: ""
 					id: "7EFCED1EB3325F9B"
-					title: "{everlit.quest.practice_create_portable_storage_interface.task0}"
+					title: "{everlit.q.27b999153e1d355d.t0}"
 					type: "advancement"
 				}
 			]

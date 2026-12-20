@@ -11,8 +11,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.album_minecraft_turtle.text0}"
-				"{everlit.quest.album_minecraft_turtle.text1}"
+				"{everlit.q.16bd12a1a4274f93.d0}"
+				"{everlit.q.16bd12a1a4274f93.d1}"
 			]
 			icon: "minecraft:seagrass"
 			id: "16BD12A1A4274F93"
@@ -23,7 +23,7 @@
 					advancement: "everlit:album/minecraft_turtle"
 					criterion: ""
 					id: "1CF3CDC962C3CDA7"
-					title: "{everlit.quest.album_minecraft_turtle.task0}"
+					title: "{everlit.q.16bd12a1a4274f93.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["16BD12A1A4274F93"]
 			description: [
-				"{everlit.quest.album_alexsmobs_seagull.text0}"
-				"{everlit.quest.album_alexsmobs_seagull.text1}"
+				"{everlit.q.10ca69fde6dd9727.d0}"
+				"{everlit.q.10ca69fde6dd9727.d1}"
 			]
 			icon: "minecraft:bread"
 			id: "10CA69FDE6DD9727"
@@ -46,7 +46,7 @@
 					advancement: "everlit:album/alexsmobs_seagull"
 					criterion: ""
 					id: "57D6864B89342467"
-					title: "{everlit.quest.album_alexsmobs_seagull.task0}"
+					title: "{everlit.q.10ca69fde6dd9727.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["10CA69FDE6DD9727"]
 			description: [
-				"{everlit.quest.album_minecraft_dolphin.text0}"
-				"{everlit.quest.album_minecraft_dolphin.text1}"
+				"{everlit.q.15c34eb82515b0cc.d0}"
+				"{everlit.q.15c34eb82515b0cc.d1}"
 			]
 			icon: "minecraft:heart_of_the_sea"
 			id: "15C34EB82515B0CC"
@@ -69,7 +69,7 @@
 					advancement: "everlit:album/minecraft_dolphin"
 					criterion: ""
 					id: "718A2B65C9C5F60B"
-					title: "{everlit.quest.album_minecraft_dolphin.task0}"
+					title: "{everlit.q.15c34eb82515b0cc.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["15C34EB82515B0CC"]
 			description: [
-				"{everlit.quest.album_minecraft_tropical_fish.text0}"
-				"{everlit.quest.album_minecraft_tropical_fish.text1}"
+				"{everlit.q.208da0d4e1ad5fce.d0}"
+				"{everlit.q.208da0d4e1ad5fce.d1}"
 			]
 			icon: "minecraft:tube_coral_fan"
 			id: "208DA0D4E1AD5FCE"
@@ -92,7 +92,7 @@
 					advancement: "everlit:album/minecraft_tropical_fish"
 					criterion: ""
 					id: "600D4E55A20A5E21"
-					title: "{everlit.quest.album_minecraft_tropical_fish.task0}"
+					title: "{everlit.q.208da0d4e1ad5fce.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.album_minecraft_pufferfish.text0}"
-				"{everlit.quest.album_minecraft_pufferfish.text1}"
+				"{everlit.q.5cc38066d03d52f0.d0}"
+				"{everlit.q.5cc38066d03d52f0.d1}"
 			]
 			icon: "minecraft:pufferfish"
 			id: "5CC38066D03D52F0"
@@ -115,7 +115,7 @@
 					advancement: "everlit:album/minecraft_pufferfish"
 					criterion: ""
 					id: "4C47CD329209527A"
-					title: "{everlit.quest.album_minecraft_pufferfish.task0}"
+					title: "{everlit.q.5cc38066d03d52f0.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["5CC38066D03D52F0"]
 			description: [
-				"{everlit.quest.album_alexsmobs_flying_fish.text0}"
-				"{everlit.quest.album_alexsmobs_flying_fish.text1}"
+				"{everlit.q.350b32462cec7c8f.d0}"
+				"{everlit.q.350b32462cec7c8f.d1}"
 			]
 			icon: "minecraft:prismarine_crystals"
 			id: "350B32462CEC7C8F"
@@ -138,7 +138,7 @@
 					advancement: "everlit:album/alexsmobs_flying_fish"
 					criterion: ""
 					id: "7B7DFF5FDFFD7032"
-					title: "{everlit.quest.album_alexsmobs_flying_fish.task0}"
+					title: "{everlit.q.350b32462cec7c8f.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["350B32462CEC7C8F"]
 			description: [
-				"{everlit.quest.album_alexsmobs_lobster.text0}"
-				"{everlit.quest.album_alexsmobs_lobster.text1}"
+				"{everlit.q.1ed3533512cabfea.d0}"
+				"{everlit.q.1ed3533512cabfea.d1}"
 			]
 			icon: "minecraft:red_dye"
 			id: "1ED3533512CABFEA"
@@ -161,7 +161,7 @@
 					advancement: "everlit:album/alexsmobs_lobster"
 					criterion: ""
 					id: "5DC13BBD717BAC8C"
-					title: "{everlit.quest.album_alexsmobs_lobster.task0}"
+					title: "{everlit.q.1ed3533512cabfea.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["1ED3533512CABFEA"]
 			description: [
-				"{everlit.quest.album_alexsmobs_mantis_shrimp.text0}"
-				"{everlit.quest.album_alexsmobs_mantis_shrimp.text1}"
+				"{everlit.q.0894ae306d7fbbcd.d0}"
+				"{everlit.q.0894ae306d7fbbcd.d1}"
 			]
 			icon: "minecraft:horn_coral"
 			id: "0894AE306D7FBBCD"
@@ -184,7 +184,7 @@
 					advancement: "everlit:album/alexsmobs_mantis_shrimp"
 					criterion: ""
 					id: "23CFB08687C96B15"
-					title: "{everlit.quest.album_alexsmobs_mantis_shrimp.task0}"
+					title: "{everlit.q.0894ae306d7fbbcd.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.album_alexsmobs_mimic_octopus.text0}"
-				"{everlit.quest.album_alexsmobs_mimic_octopus.text1}"
+				"{everlit.q.22918c7598561f1a.d0}"
+				"{everlit.q.22918c7598561f1a.d1}"
 			]
 			icon: "minecraft:brain_coral"
 			id: "22918C7598561F1A"
@@ -207,7 +207,7 @@
 					advancement: "everlit:album/alexsmobs_mimic_octopus"
 					criterion: ""
 					id: "1AFC9255B8D8F2F5"
-					title: "{everlit.quest.album_alexsmobs_mimic_octopus.task0}"
+					title: "{everlit.q.22918c7598561f1a.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["22918C7598561F1A"]
 			description: [
-				"{everlit.quest.album_alexsmobs_hammerhead_shark.text0}"
-				"{everlit.quest.album_alexsmobs_hammerhead_shark.text1}"
+				"{everlit.q.3ea537e44bbce8b8.d0}"
+				"{everlit.q.3ea537e44bbce8b8.d1}"
 			]
 			icon: "minecraft:prismarine_shard"
 			id: "3EA537E44BBCE8B8"
@@ -230,7 +230,7 @@
 					advancement: "everlit:album/alexsmobs_hammerhead_shark"
 					criterion: ""
 					id: "47B8CF71AE8D41FC"
-					title: "{everlit.quest.album_alexsmobs_hammerhead_shark.task0}"
+					title: "{everlit.q.3ea537e44bbce8b8.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["3EA537E44BBCE8B8"]
 			description: [
-				"{everlit.quest.album_iceandfire_hippocampus.text0}"
-				"{everlit.quest.album_iceandfire_hippocampus.text1}"
+				"{everlit.q.6a3e1a11bad9f36b.d0}"
+				"{everlit.q.6a3e1a11bad9f36b.d1}"
 			]
 			icon: "minecraft:sea_pickle"
 			id: "6A3E1A11BAD9F36B"
@@ -253,7 +253,7 @@
 					advancement: "everlit:album/iceandfire_hippocampus"
 					criterion: ""
 					id: "6635BFC2F0E9E9E1"
-					title: "{everlit.quest.album_iceandfire_hippocampus.task0}"
+					title: "{everlit.q.6a3e1a11bad9f36b.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["6A3E1A11BAD9F36B"]
 			description: [
-				"{everlit.quest.album_iceandfire_sea_serpent.text0}"
-				"{everlit.quest.album_iceandfire_sea_serpent.text1}"
+				"{everlit.q.5e0a685e2506dcf0.d0}"
+				"{everlit.q.5e0a685e2506dcf0.d1}"
 			]
 			icon: "minecraft:trident"
 			id: "5E0A685E2506DCF0"
@@ -276,7 +276,7 @@
 					advancement: "everlit:album/iceandfire_sea_serpent"
 					criterion: ""
 					id: "6CE949B13C4A5A72"
-					title: "{everlit.quest.album_iceandfire_sea_serpent.task0}"
+					title: "{everlit.q.5e0a685e2506dcf0.t0}"
 					type: "advancement"
 				}
 			]

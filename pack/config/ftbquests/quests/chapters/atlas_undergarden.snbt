@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["781DB55A0F7D388F"]
-			description: ["{everlit.quest.travel_undergarden_enter.text0}"]
+			description: ["{everlit.q.3f902c6b1b94cf28.d0}"]
 			icon: "undergarden:cloggrum_ingot"
 			id: "3F902C6B1B94CF28"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "everlit:atlas/undergarden/enter"
 					criterion: ""
 					id: "667B2A8B775DC33D"
-					title: "{everlit.quest.travel_undergarden_enter.task0}"
+					title: "{everlit.q.3f902c6b1b94cf28.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["3F902C6B1B94CF28"]
-			description: ["{everlit.quest.travel_undergarden_leave.text0}"]
+			description: ["{everlit.q.49717f79fc35f957.d0}"]
 			icon: "minecraft:compass"
 			id: "49717F79FC35F957"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "everlit:atlas/undergarden/leave"
 					criterion: ""
 					id: "4749E1821481EA25"
-					title: "{everlit.quest.travel_undergarden_leave.task0}"
+					title: "{everlit.q.49717f79fc35f957.t0}"
 					type: "advancement"
 				}
 			]
@@ -50,7 +50,7 @@
 		}
 		{
 			dependencies: ["3F902C6B1B94CF28"]
-			description: ["{everlit.quest.travel_undergarden_site_catacombs.text0}"]
+			description: ["{everlit.q.4f506cf0b1192fd8.d0}"]
 			icon: "minecraft:map"
 			id: "4F506CF0B1192FD8"
 			optional: true
@@ -60,7 +60,7 @@
 					advancement: "everlit:atlas/undergarden/site_catacombs"
 					criterion: ""
 					id: "12B5E2A11451C6B0"
-					title: "{everlit.quest.travel_undergarden_site_catacombs.task0}"
+					title: "{everlit.q.4f506cf0b1192fd8.t0}"
 					type: "advancement"
 				}
 			]
@@ -70,7 +70,7 @@
 		}
 		{
 			dependencies: ["3F902C6B1B94CF28"]
-			description: ["{everlit.quest.travel_undergarden_site_forgotten_vestige.text0}"]
+			description: ["{everlit.q.0ca626be098372db.d0}"]
 			icon: "minecraft:map"
 			id: "0CA626BE098372DB"
 			optional: true
@@ -80,7 +80,7 @@
 					advancement: "everlit:atlas/undergarden/site_forgotten_vestige"
 					criterion: ""
 					id: "75A97A09C018F65A"
-					title: "{everlit.quest.travel_undergarden_site_forgotten_vestige.task0}"
+					title: "{everlit.q.0ca626be098372db.t0}"
 					type: "advancement"
 				}
 			]
@@ -90,7 +90,7 @@
 		}
 		{
 			dependencies: ["3F902C6B1B94CF28"]
-			description: ["{everlit.quest.travel_undergarden_hunt_forgotten_guardian.text0}"]
+			description: ["{everlit.q.6b8c9d33438c9edb.d0}"]
 			icon: "minecraft:iron_sword"
 			id: "6B8C9D33438C9EDB"
 			optional: true
@@ -100,7 +100,7 @@
 					advancement: "everlit:atlas/undergarden/hunt_forgotten_guardian"
 					criterion: ""
 					id: "733FDBDB60A761F6"
-					title: "{everlit.quest.travel_undergarden_hunt_forgotten_guardian.task0}"
+					title: "{everlit.q.6b8c9d33438c9edb.t0}"
 					type: "advancement"
 				}
 			]

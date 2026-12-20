@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_pneumaticcraft_pneumatic_wrench.text0}"]
+			description: ["{everlit.q.5f0db73fc770cfab.d0}"]
 			icon: "pneumaticcraft:pneumatic_wrench"
 			id: "5F0DB73FC770CFAB"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "pneumaticcraft:pneumatic_wrench"
 					criterion: ""
 					id: "1FCBD76710A089EE"
-					title: "{everlit.quest.practice_pneumaticcraft_pneumatic_wrench.task0}"
+					title: "{everlit.q.5f0db73fc770cfab.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["5F0DB73FC770CFAB"]
-			description: ["{everlit.quest.practice_pneumaticcraft_pneumatic_wrench_charged.text0}"]
+			description: ["{everlit.q.60b9f051936ab217.d0}"]
 			icon: "pneumaticcraft:charging_station"
 			id: "60B9F051936AB217"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "pneumaticcraft:pneumatic_wrench_charged"
 					criterion: ""
 					id: "5FD1FA37FE7BCE1D"
-					title: "{everlit.quest.practice_pneumaticcraft_pneumatic_wrench_charged.task0}"
+					title: "{everlit.q.60b9f051936ab217.t0}"
 					type: "advancement"
 				}
 			]
@@ -50,7 +50,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_pneumaticcraft_pressure_chamber.text0}"]
+			description: ["{everlit.q.737add6a8788e5d5.d0}"]
 			icon: "pneumaticcraft:pressure_chamber_wall"
 			id: "737ADD6A8788E5D5"
 			optional: true
@@ -60,7 +60,7 @@
 					advancement: "pneumaticcraft:pressure_chamber"
 					criterion: ""
 					id: "0A39CBBC5C014E78"
-					title: "{everlit.quest.practice_pneumaticcraft_pressure_chamber.task0}"
+					title: "{everlit.q.737add6a8788e5d5.t0}"
 					type: "advancement"
 				}
 			]
@@ -70,7 +70,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_pneumaticcraft_liquid_compressor.text0}"]
+			description: ["{everlit.q.5d1864af7c57913c.d0}"]
 			icon: "pneumaticcraft:liquid_compressor"
 			id: "5D1864AF7C57913C"
 			optional: true
@@ -80,7 +80,7 @@
 					advancement: "pneumaticcraft:liquid_compressor"
 					criterion: ""
 					id: "5BB4B79C5117EE9A"
-					title: "{everlit.quest.practice_pneumaticcraft_liquid_compressor.task0}"
+					title: "{everlit.q.5d1864af7c57913c.t0}"
 					type: "advancement"
 				}
 			]
@@ -90,7 +90,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_pneumaticcraft_flux_compressor.text0}"]
+			description: ["{everlit.q.19225d4d0eb6fea4.d0}"]
 			icon: "pneumaticcraft:flux_compressor"
 			id: "19225D4D0EB6FEA4"
 			optional: true
@@ -100,7 +100,7 @@
 					advancement: "pneumaticcraft:flux_compressor"
 					criterion: ""
 					id: "4D4ABDE2F0209936"
-					title: "{everlit.quest.practice_pneumaticcraft_flux_compressor.task0}"
+					title: "{everlit.q.19225d4d0eb6fea4.t0}"
 					type: "advancement"
 				}
 			]
@@ -110,7 +110,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_pneumaticcraft_vortex_tube.text0}"]
+			description: ["{everlit.q.25e3f90f26e6eb2c.d0}"]
 			icon: "pneumaticcraft:vortex_tube"
 			id: "25E3F90F26E6EB2C"
 			optional: true
@@ -120,7 +120,7 @@
 					advancement: "pneumaticcraft:vortex_tube"
 					criterion: ""
 					id: "4DDB2E77DC81D24E"
-					title: "{everlit.quest.practice_pneumaticcraft_vortex_tube.task0}"
+					title: "{everlit.q.25e3f90f26e6eb2c.t0}"
 					type: "advancement"
 				}
 			]
@@ -130,7 +130,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_pneumaticcraft_oil_bucket.text0}"]
+			description: ["{everlit.q.7008d2f077c95f86.d0}"]
 			icon: "pneumaticcraft:oil_bucket"
 			id: "7008D2F077C95F86"
 			optional: true
@@ -140,7 +140,7 @@
 					advancement: "pneumaticcraft:oil_bucket"
 					criterion: ""
 					id: "0FD3FDED6031EA4B"
-					title: "{everlit.quest.practice_pneumaticcraft_oil_bucket.task0}"
+					title: "{everlit.q.7008d2f077c95f86.t0}"
 					type: "advancement"
 				}
 			]
@@ -150,7 +150,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_pneumaticcraft_refinery.text0}"]
+			description: ["{everlit.q.14200f28ad43efac.d0}"]
 			icon: "pneumaticcraft:refinery"
 			id: "14200F28AD43EFAC"
 			optional: true
@@ -160,7 +160,7 @@
 					advancement: "pneumaticcraft:refinery"
 					criterion: ""
 					id: "6D5ABBF0798688DF"
-					title: "{everlit.quest.practice_pneumaticcraft_refinery.task0}"
+					title: "{everlit.q.14200f28ad43efac.t0}"
 					type: "advancement"
 				}
 			]
@@ -170,7 +170,7 @@
 		}
 		{
 			dependencies: ["14200F28AD43EFAC"]
-			description: ["{everlit.quest.practice_pneumaticcraft_lpg_bucket.text0}"]
+			description: ["{everlit.q.0f7f966928e3ebe0.d0}"]
 			icon: "pneumaticcraft:lpg_bucket"
 			id: "0F7F966928E3EBE0"
 			optional: true
@@ -180,7 +180,7 @@
 					advancement: "pneumaticcraft:lpg_bucket"
 					criterion: ""
 					id: "569A0B4BEB5926D6"
-					title: "{everlit.quest.practice_pneumaticcraft_lpg_bucket.task0}"
+					title: "{everlit.q.0f7f966928e3ebe0.t0}"
 					type: "advancement"
 				}
 			]
@@ -190,7 +190,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_pneumaticcraft_tp_plant.text0}"]
+			description: ["{everlit.q.2545d7c5504d8100.d0}"]
 			icon: "pneumaticcraft:thermopneumatic_processing_plant"
 			id: "2545D7C5504D8100"
 			optional: true
@@ -200,7 +200,7 @@
 					advancement: "pneumaticcraft:tp_plant"
 					criterion: ""
 					id: "316ED38EDEC2F787"
-					title: "{everlit.quest.practice_pneumaticcraft_tp_plant.task0}"
+					title: "{everlit.q.2545d7c5504d8100.t0}"
 					type: "advancement"
 				}
 			]
@@ -210,7 +210,7 @@
 		}
 		{
 			dependencies: ["2545D7C5504D8100"]
-			description: ["{everlit.quest.practice_pneumaticcraft_lubricant_bucket.text0}"]
+			description: ["{everlit.q.72513757ae6a6714.d0}"]
 			icon: "pneumaticcraft:lubricant_bucket"
 			id: "72513757AE6A6714"
 			optional: true
@@ -220,7 +220,7 @@
 					advancement: "pneumaticcraft:lubricant_bucket"
 					criterion: ""
 					id: "388AFC3B66E9FEAF"
-					title: "{everlit.quest.practice_pneumaticcraft_lubricant_bucket.task0}"
+					title: "{everlit.q.72513757ae6a6714.t0}"
 					type: "advancement"
 				}
 			]
@@ -230,7 +230,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_pneumaticcraft_yeast_culture.text0}"]
+			description: ["{everlit.q.0d6c47dfe4762da7.d0}"]
 			icon: "pneumaticcraft:yeast_culture_bucket"
 			id: "0D6C47DFE4762DA7"
 			optional: true
@@ -240,7 +240,7 @@
 					advancement: "pneumaticcraft:yeast_culture"
 					criterion: ""
 					id: "723FA5F1838DBBE8"
-					title: "{everlit.quest.practice_pneumaticcraft_yeast_culture.task0}"
+					title: "{everlit.q.0d6c47dfe4762da7.t0}"
 					type: "advancement"
 				}
 			]
@@ -250,7 +250,7 @@
 		}
 		{
 			dependencies: ["0D6C47DFE4762DA7"]
-			description: ["{everlit.quest.practice_pneumaticcraft_ethanol.text0}"]
+			description: ["{everlit.q.164daa4c7ea1a728.d0}"]
 			icon: "pneumaticcraft:ethanol_bucket"
 			id: "164DAA4C7EA1A728"
 			optional: true
@@ -260,7 +260,7 @@
 					advancement: "pneumaticcraft:ethanol"
 					criterion: ""
 					id: "0F324B85E62BBF89"
-					title: "{everlit.quest.practice_pneumaticcraft_ethanol.task0}"
+					title: "{everlit.q.164daa4c7ea1a728.t0}"
 					type: "advancement"
 				}
 			]
@@ -270,7 +270,7 @@
 		}
 		{
 			dependencies: ["164DAA4C7EA1A728"]
-			description: ["{everlit.quest.practice_pneumaticcraft_biodiesel.text0}"]
+			description: ["{everlit.q.2f93f9af25322088.d0}"]
 			icon: "pneumaticcraft:biodiesel_bucket"
 			id: "2F93F9AF25322088"
 			optional: true
@@ -280,7 +280,7 @@
 					advancement: "pneumaticcraft:biodiesel"
 					criterion: ""
 					id: "4C20A5B92A9BFF37"
-					title: "{everlit.quest.practice_pneumaticcraft_biodiesel.task0}"
+					title: "{everlit.q.2f93f9af25322088.t0}"
 					type: "advancement"
 				}
 			]
@@ -290,7 +290,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_pneumaticcraft_assembly_controller.text0}"]
+			description: ["{everlit.q.06e1d7fdb7bbd035.d0}"]
 			icon: "pneumaticcraft:assembly_controller"
 			id: "06E1D7FDB7BBD035"
 			optional: true
@@ -300,7 +300,7 @@
 					advancement: "pneumaticcraft:assembly_controller"
 					criterion: ""
 					id: "1208AD5B7635AF4A"
-					title: "{everlit.quest.practice_pneumaticcraft_assembly_controller.task0}"
+					title: "{everlit.q.06e1d7fdb7bbd035.t0}"
 					type: "advancement"
 				}
 			]
@@ -310,7 +310,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_pneumaticcraft_advanced_pressure_tube.text0}"]
+			description: ["{everlit.q.6efee05f4aa83422.d0}"]
 			icon: "pneumaticcraft:advanced_pressure_tube"
 			id: "6EFEE05F4AA83422"
 			optional: true
@@ -320,7 +320,7 @@
 					advancement: "pneumaticcraft:advanced_pressure_tube"
 					criterion: ""
 					id: "142090D75E9CE922"
-					title: "{everlit.quest.practice_pneumaticcraft_advanced_pressure_tube.task0}"
+					title: "{everlit.q.6efee05f4aa83422.t0}"
 					type: "advancement"
 				}
 			]
@@ -330,7 +330,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_pneumaticcraft_aphorism_tile.text0}"]
+			description: ["{everlit.q.48471154c755e7c6.d0}"]
 			icon: "pneumaticcraft:aphorism_tile"
 			id: "48471154C755E7C6"
 			optional: true
@@ -340,7 +340,7 @@
 					advancement: "pneumaticcraft:aphorism_tile"
 					criterion: ""
 					id: "14CB8EA1D32E0FE4"
-					title: "{everlit.quest.practice_pneumaticcraft_aphorism_tile.task0}"
+					title: "{everlit.q.48471154c755e7c6.t0}"
 					type: "advancement"
 				}
 			]
@@ -350,7 +350,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_pneumaticcraft_jackhammer.text0}"]
+			description: ["{everlit.q.18f868b371e10cf6.d0}"]
 			icon: "pneumaticcraft:jackhammer"
 			id: "18F868B371E10CF6"
 			optional: true
@@ -360,7 +360,7 @@
 					advancement: "pneumaticcraft:jackhammer"
 					criterion: ""
 					id: "4B3182B13399AD44"
-					title: "{everlit.quest.practice_pneumaticcraft_jackhammer.task0}"
+					title: "{everlit.q.18f868b371e10cf6.t0}"
 					type: "advancement"
 				}
 			]
@@ -370,7 +370,7 @@
 		}
 		{
 			dependencies: ["18F868B371E10CF6"]
-			description: ["{everlit.quest.practice_pneumaticcraft_drill_bit_netherite.text0}"]
+			description: ["{everlit.q.1819add1cc972502.d0}"]
 			icon: "pneumaticcraft:drill_bit_netherite"
 			id: "1819ADD1CC972502"
 			optional: true
@@ -380,7 +380,7 @@
 					advancement: "pneumaticcraft:drill_bit_netherite"
 					criterion: ""
 					id: "6E925A0A4D99AF5C"
-					title: "{everlit.quest.practice_pneumaticcraft_drill_bit_netherite.task0}"
+					title: "{everlit.q.1819add1cc972502.t0}"
 					type: "advancement"
 				}
 			]

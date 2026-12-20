@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_ae2_main_compass.text0}"]
+			description: ["{everlit.q.22f4a1faaadff783.d0}"]
 			icon: "ae2:meteorite_compass"
 			id: "22F4A1FAAADFF783"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "ae2:main/compass"
 					criterion: ""
 					id: "06A17DA17ED4AD50"
-					title: "{everlit.quest.practice_ae2_main_compass.task0}"
+					title: "{everlit.q.22f4a1faaadff783.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["22F4A1FAAADFF783"]
-			description: ["{everlit.quest.practice_ae2_main_charged_quartz.text0}"]
+			description: ["{everlit.q.5532d06bdb6cdc4f.d0}"]
 			icon: "ae2:charged_certus_quartz_crystal"
 			id: "5532D06BDB6CDC4F"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "ae2:main/charged_quartz"
 					criterion: ""
 					id: "569B2611E88C2AE0"
-					title: "{everlit.quest.practice_ae2_main_charged_quartz.task0}"
+					title: "{everlit.q.5532d06bdb6cdc4f.t0}"
 					type: "advancement"
 				}
 			]
@@ -50,7 +50,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_ae2_main_fluix.text0}"]
+			description: ["{everlit.q.6bcef803761a39ee.d0}"]
 			icon: "ae2:fluix_crystal"
 			id: "6BCEF803761A39EE"
 			optional: true
@@ -60,7 +60,7 @@
 					advancement: "ae2:main/fluix"
 					criterion: ""
 					id: "65558BC16923EF97"
-					title: "{everlit.quest.practice_ae2_main_fluix.task0}"
+					title: "{everlit.q.6bcef803761a39ee.t0}"
 					type: "advancement"
 				}
 			]
@@ -70,7 +70,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_ae2_main_growth_accelerator.text0}"]
+			description: ["{everlit.q.0f68c15abb8847c1.d0}"]
 			icon: "ae2:growth_accelerator"
 			id: "0F68C15ABB8847C1"
 			optional: true
@@ -80,7 +80,7 @@
 					advancement: "ae2:main/growth_accelerator"
 					criterion: ""
 					id: "605AFC148320BF89"
-					title: "{everlit.quest.practice_ae2_main_growth_accelerator.task0}"
+					title: "{everlit.q.0f68c15abb8847c1.t0}"
 					type: "advancement"
 				}
 			]
@@ -90,7 +90,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_ae2_main_glass_cable.text0}"]
+			description: ["{everlit.q.5b28ed905aeadaa6.d0}"]
 			icon: "ae2:fluix_glass_cable"
 			id: "5B28ED905AEADAA6"
 			optional: true
@@ -100,7 +100,7 @@
 					advancement: "ae2:main/glass_cable"
 					criterion: ""
 					id: "4B476502674BFFD7"
-					title: "{everlit.quest.practice_ae2_main_glass_cable.task0}"
+					title: "{everlit.q.5b28ed905aeadaa6.t0}"
 					type: "advancement"
 				}
 			]
@@ -110,7 +110,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_ae2_main_network_tool.text0}"]
+			description: ["{everlit.q.3267d702aa4d723b.d0}"]
 			icon: "ae2:network_tool"
 			id: "3267D702AA4D723B"
 			optional: true
@@ -120,7 +120,7 @@
 					advancement: "ae2:main/network_tool"
 					criterion: ""
 					id: "5E03DAADD0BB27F5"
-					title: "{everlit.quest.practice_ae2_main_network_tool.task0}"
+					title: "{everlit.q.3267d702aa4d723b.t0}"
 					type: "advancement"
 				}
 			]
@@ -130,7 +130,7 @@
 		}
 		{
 			dependencies: ["3267D702AA4D723B"]
-			description: ["{everlit.quest.practice_ae2_main_network1.text0}"]
+			description: ["{everlit.q.19df3b2c3686f301.d0}"]
 			icon: "ae2:fluix_covered_cable"
 			id: "19DF3B2C3686F301"
 			optional: true
@@ -140,7 +140,7 @@
 					advancement: "ae2:main/network1"
 					criterion: ""
 					id: "7C5023DD8C04A48B"
-					title: "{everlit.quest.practice_ae2_main_network1.task0}"
+					title: "{everlit.q.19df3b2c3686f301.t0}"
 					type: "advancement"
 				}
 			]
@@ -150,7 +150,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_ae2_main_controller.text0}"]
+			description: ["{everlit.q.67a7b591f35d1564.d0}"]
 			icon: "ae2:controller"
 			id: "67A7B591F35D1564"
 			optional: true
@@ -160,7 +160,7 @@
 					advancement: "ae2:main/controller"
 					criterion: ""
 					id: "3228D996F7FD7900"
-					title: "{everlit.quest.practice_ae2_main_controller.task0}"
+					title: "{everlit.q.67a7b591f35d1564.t0}"
 					type: "advancement"
 				}
 			]
@@ -170,7 +170,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_ae2_main_p2p.text0}"]
+			description: ["{everlit.q.5650694b749329cf.d0}"]
 			icon: "ae2:me_p2p_tunnel"
 			id: "5650694B749329CF"
 			optional: true
@@ -180,7 +180,7 @@
 					advancement: "ae2:main/p2p"
 					criterion: ""
 					id: "6E6657EAE5C80DF9"
-					title: "{everlit.quest.practice_ae2_main_p2p.task0}"
+					title: "{everlit.q.5650694b749329cf.t0}"
 					type: "advancement"
 				}
 			]
@@ -190,7 +190,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_ae2_main_storage_bus.text0}"]
+			description: ["{everlit.q.6d8ef4aaf478313a.d0}"]
 			icon: "ae2:storage_bus"
 			id: "6D8EF4AAF478313A"
 			optional: true
@@ -200,7 +200,7 @@
 					advancement: "ae2:main/storage_bus"
 					criterion: ""
 					id: "4F4D2D43A94FF250"
-					title: "{everlit.quest.practice_ae2_main_storage_bus.task0}"
+					title: "{everlit.q.6d8ef4aaf478313a.t0}"
 					type: "advancement"
 				}
 			]
@@ -210,7 +210,7 @@
 		}
 		{
 			dependencies: ["6D8EF4AAF478313A"]
-			description: ["{everlit.quest.practice_ae2_main_recursive.text0}"]
+			description: ["{everlit.q.348c808879e39613.d0}"]
 			icon: "ae2:interface"
 			id: "348C808879E39613"
 			optional: true
@@ -220,7 +220,7 @@
 					advancement: "ae2:main/recursive"
 					criterion: ""
 					id: "7410BBD4D43AF787"
-					title: "{everlit.quest.practice_ae2_main_recursive.task0}"
+					title: "{everlit.q.348c808879e39613.t0}"
 					type: "advancement"
 				}
 			]
@@ -230,7 +230,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_ae2_main_ioport.text0}"]
+			description: ["{everlit.q.400d543fb227061c.d0}"]
 			icon: "ae2:io_port"
 			id: "400D543FB227061C"
 			optional: true
@@ -240,7 +240,7 @@
 					advancement: "ae2:main/ioport"
 					criterion: ""
 					id: "4E09AF7B8177C0E4"
-					title: "{everlit.quest.practice_ae2_main_ioport.task0}"
+					title: "{everlit.q.400d543fb227061c.t0}"
 					type: "advancement"
 				}
 			]
@@ -250,7 +250,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_ae2_main_portable_cell.text0}"]
+			description: ["{everlit.q.4022193e69b03eb5.d0}"]
 			icon: "ae2:portable_item_cell_1k"
 			id: "4022193E69B03EB5"
 			optional: true
@@ -260,7 +260,7 @@
 					advancement: "ae2:main/portable_cell"
 					criterion: ""
 					id: "2A518AC4E2169ED1"
-					title: "{everlit.quest.practice_ae2_main_portable_cell.task0}"
+					title: "{everlit.q.4022193e69b03eb5.t0}"
 					type: "advancement"
 				}
 			]
@@ -270,7 +270,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_ae2_main_facade.text0}"]
+			description: ["{everlit.q.17887c18d3b04c78.d0}"]
 			icon: "ae2:facade"
 			id: "17887C18D3B04C78"
 			optional: true
@@ -280,7 +280,7 @@
 					advancement: "ae2:main/facade"
 					criterion: ""
 					id: "09434605A1099FB2"
-					title: "{everlit.quest.practice_ae2_main_facade.task0}"
+					title: "{everlit.q.17887c18d3b04c78.t0}"
 					type: "advancement"
 				}
 			]
@@ -290,7 +290,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_ae2_main_pattern_encoding_terminal.text0}"]
+			description: ["{everlit.q.1f3c2871ebd811ea.d0}"]
 			icon: "ae2:pattern_encoding_terminal"
 			id: "1F3C2871EBD811EA"
 			optional: true
@@ -300,7 +300,7 @@
 					advancement: "ae2:main/pattern_encoding_terminal"
 					criterion: ""
 					id: "5C2972F71DD1A152"
-					title: "{everlit.quest.practice_ae2_main_pattern_encoding_terminal.task0}"
+					title: "{everlit.q.1f3c2871ebd811ea.t0}"
 					type: "advancement"
 				}
 			]
@@ -310,7 +310,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_ae2_main_spatial_ioport.text0}"]
+			description: ["{everlit.q.47c91b26bed09213.d0}"]
 			icon: "ae2:spatial_io_port"
 			id: "47C91B26BED09213"
 			optional: true
@@ -320,7 +320,7 @@
 					advancement: "ae2:main/spatial_ioport"
 					criterion: ""
 					id: "3EA85A10753F9F8F"
-					title: "{everlit.quest.practice_ae2_main_spatial_ioport.task0}"
+					title: "{everlit.q.47c91b26bed09213.t0}"
 					type: "advancement"
 				}
 			]

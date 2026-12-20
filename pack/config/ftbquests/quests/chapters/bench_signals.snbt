@@ -11,8 +11,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.bench_minecraft_observer.text0}"
-				"{everlit.quest.bench_minecraft_observer.text1}"
+				"{everlit.q.295da4dd487584fa.d0}"
+				"{everlit.q.295da4dd487584fa.d1}"
 			]
 			icon: "minecraft:observer"
 			id: "295DA4DD487584FA"
@@ -23,7 +23,7 @@
 					advancement: "everlit:bench/minecraft_observer"
 					criterion: ""
 					id: "1A44175C74A7F877"
-					title: "{everlit.quest.bench_minecraft_observer.task0}"
+					title: "{everlit.q.295da4dd487584fa.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["295DA4DD487584FA"]
 			description: [
-				"{everlit.quest.bench_minecraft_calibrated_sculk_sensor.text0}"
-				"{everlit.quest.bench_minecraft_calibrated_sculk_sensor.text1}"
+				"{everlit.q.50e694deb73ccd04.d0}"
+				"{everlit.q.50e694deb73ccd04.d1}"
 			]
 			icon: "minecraft:calibrated_sculk_sensor"
 			id: "50E694DEB73CCD04"
@@ -46,7 +46,7 @@
 					advancement: "everlit:bench/minecraft_calibrated_sculk_sensor"
 					criterion: ""
 					id: "348514E2C018611F"
-					title: "{everlit.quest.bench_minecraft_calibrated_sculk_sensor.task0}"
+					title: "{everlit.q.50e694deb73ccd04.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["50E694DEB73CCD04"]
 			description: [
-				"{everlit.quest.bench_minecraft_target.text0}"
-				"{everlit.quest.bench_minecraft_target.text1}"
+				"{everlit.q.2c2707b973a719cc.d0}"
+				"{everlit.q.2c2707b973a719cc.d1}"
 			]
 			icon: "minecraft:target"
 			id: "2C2707B973A719CC"
@@ -69,7 +69,7 @@
 					advancement: "everlit:bench/minecraft_target"
 					criterion: ""
 					id: "76445C6C4FC6D023"
-					title: "{everlit.quest.bench_minecraft_target.task0}"
+					title: "{everlit.q.2c2707b973a719cc.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["2C2707B973A719CC"]
 			description: [
-				"{everlit.quest.bench_create_analog_lever.text0}"
-				"{everlit.quest.bench_create_analog_lever.text1}"
+				"{everlit.q.6406d19d359d74aa.d0}"
+				"{everlit.q.6406d19d359d74aa.d1}"
 			]
 			icon: "create:analog_lever"
 			id: "6406D19D359D74AA"
@@ -92,7 +92,7 @@
 					advancement: "everlit:bench/create_analog_lever"
 					criterion: ""
 					id: "6A2C18A9BE90F095"
-					title: "{everlit.quest.bench_create_analog_lever.task0}"
+					title: "{everlit.q.6406d19d359d74aa.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.bench_create_powered_latch.text0}"
-				"{everlit.quest.bench_create_powered_latch.text1}"
+				"{everlit.q.0cea281ab869d2d4.d0}"
+				"{everlit.q.0cea281ab869d2d4.d1}"
 			]
 			icon: "create:powered_latch"
 			id: "0CEA281AB869D2D4"
@@ -115,7 +115,7 @@
 					advancement: "everlit:bench/create_powered_latch"
 					criterion: ""
 					id: "15E0489DD9CDFDAF"
-					title: "{everlit.quest.bench_create_powered_latch.task0}"
+					title: "{everlit.q.0cea281ab869d2d4.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["0CEA281AB869D2D4"]
 			description: [
-				"{everlit.quest.bench_create_pulse_extender.text0}"
-				"{everlit.quest.bench_create_pulse_extender.text1}"
+				"{everlit.q.2cd9d5850c67f7c5.d0}"
+				"{everlit.q.2cd9d5850c67f7c5.d1}"
 			]
 			icon: "create:pulse_extender"
 			id: "2CD9D5850C67F7C5"
@@ -138,7 +138,7 @@
 					advancement: "everlit:bench/create_pulse_extender"
 					criterion: ""
 					id: "6E5012615312FD85"
-					title: "{everlit.quest.bench_create_pulse_extender.task0}"
+					title: "{everlit.q.2cd9d5850c67f7c5.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["2CD9D5850C67F7C5"]
 			description: [
-				"{everlit.quest.bench_create_pulse_timer.text0}"
-				"{everlit.quest.bench_create_pulse_timer.text1}"
+				"{everlit.q.121520eb15b26a1f.d0}"
+				"{everlit.q.121520eb15b26a1f.d1}"
 			]
 			icon: "create:pulse_timer"
 			id: "121520EB15B26A1F"
@@ -161,7 +161,7 @@
 					advancement: "everlit:bench/create_pulse_timer"
 					criterion: ""
 					id: "0DF3E5FE859CA097"
-					title: "{everlit.quest.bench_create_pulse_timer.task0}"
+					title: "{everlit.q.121520eb15b26a1f.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["121520EB15B26A1F"]
 			description: [
-				"{everlit.quest.bench_create_redstone_contact.text0}"
-				"{everlit.quest.bench_create_redstone_contact.text1}"
+				"{everlit.q.41a37780bcd2c602.d0}"
+				"{everlit.q.41a37780bcd2c602.d1}"
 			]
 			icon: "create:redstone_contact"
 			id: "41A37780BCD2C602"
@@ -184,7 +184,7 @@
 					advancement: "everlit:bench/create_redstone_contact"
 					criterion: ""
 					id: "6AEAE2E6E6F7939F"
-					title: "{everlit.quest.bench_create_redstone_contact.task0}"
+					title: "{everlit.q.41a37780bcd2c602.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.bench_create_redstone_link.text0}"
-				"{everlit.quest.bench_create_redstone_link.text1}"
+				"{everlit.q.55fe3a647e0588a2.d0}"
+				"{everlit.q.55fe3a647e0588a2.d1}"
 			]
 			icon: "create:redstone_link"
 			id: "55FE3A647E0588A2"
@@ -207,7 +207,7 @@
 					advancement: "everlit:bench/create_redstone_link"
 					criterion: ""
 					id: "0B744BDE286B2D52"
-					title: "{everlit.quest.bench_create_redstone_link.task0}"
+					title: "{everlit.q.55fe3a647e0588a2.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["55FE3A647E0588A2"]
 			description: [
-				"{everlit.quest.bench_create_nixie_tube.text0}"
-				"{everlit.quest.bench_create_nixie_tube.text1}"
+				"{everlit.q.57418f8ba178b253.d0}"
+				"{everlit.q.57418f8ba178b253.d1}"
 			]
 			icon: "create:nixie_tube"
 			id: "57418F8BA178B253"
@@ -230,7 +230,7 @@
 					advancement: "everlit:bench/create_nixie_tube"
 					criterion: ""
 					id: "3CB4CE1E28DCE35F"
-					title: "{everlit.quest.bench_create_nixie_tube.task0}"
+					title: "{everlit.q.57418f8ba178b253.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["57418F8BA178B253"]
 			description: [
-				"{everlit.quest.bench_supplementaries_hourglass.text0}"
-				"{everlit.quest.bench_supplementaries_hourglass.text1}"
+				"{everlit.q.4a586fc46e781d33.d0}"
+				"{everlit.q.4a586fc46e781d33.d1}"
 			]
 			icon: "supplementaries:hourglass"
 			id: "4A586FC46E781D33"
@@ -253,7 +253,7 @@
 					advancement: "everlit:bench/supplementaries_hourglass"
 					criterion: ""
 					id: "1B817A0313D74E70"
-					title: "{everlit.quest.bench_supplementaries_hourglass.task0}"
+					title: "{everlit.q.4a586fc46e781d33.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["4A586FC46E781D33"]
 			description: [
-				"{everlit.quest.bench_supplementaries_sconce_lever.text0}"
-				"{everlit.quest.bench_supplementaries_sconce_lever.text1}"
+				"{everlit.q.10f686dc08afc525.d0}"
+				"{everlit.q.10f686dc08afc525.d1}"
 			]
 			icon: "supplementaries:sconce_lever"
 			id: "10F686DC08AFC525"
@@ -276,7 +276,7 @@
 					advancement: "everlit:bench/supplementaries_sconce_lever"
 					criterion: ""
 					id: "60D99DF992ADC03E"
-					title: "{everlit.quest.bench_supplementaries_sconce_lever.task0}"
+					title: "{everlit.q.10f686dc08afc525.t0}"
 					type: "advancement"
 				}
 			]

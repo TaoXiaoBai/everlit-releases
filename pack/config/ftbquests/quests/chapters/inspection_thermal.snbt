@@ -11,8 +11,8 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.inspection_thermal_machine_pulverizer.text0}"
-				"{everlit.quest.inspection_thermal_machine_pulverizer.text1}"
+				"{everlit.q.23fad42571fbc132.d0}"
+				"{everlit.q.23fad42571fbc132.d1}"
 			]
 			icon: "thermal:machine_pulverizer"
 			id: "23FAD42571FBC132"
@@ -23,7 +23,7 @@
 					advancement: "everlit:inspection/thermal_machine_pulverizer"
 					criterion: ""
 					id: "78F14454C7ECC2BD"
-					title: "{everlit.quest.inspection_thermal_machine_pulverizer.task0}"
+					title: "{everlit.q.23fad42571fbc132.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["23FAD42571FBC132"]
 			description: [
-				"{everlit.quest.inspection_thermal_machine_sawmill.text0}"
-				"{everlit.quest.inspection_thermal_machine_sawmill.text1}"
+				"{everlit.q.459e0678a93ccf65.d0}"
+				"{everlit.q.459e0678a93ccf65.d1}"
 			]
 			icon: "thermal:machine_sawmill"
 			id: "459E0678A93CCF65"
@@ -46,7 +46,7 @@
 					advancement: "everlit:inspection/thermal_machine_sawmill"
 					criterion: ""
 					id: "4F59DECDCBFF4600"
-					title: "{everlit.quest.inspection_thermal_machine_sawmill.task0}"
+					title: "{everlit.q.459e0678a93ccf65.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["459E0678A93CCF65"]
 			description: [
-				"{everlit.quest.inspection_thermal_machine_smelter.text0}"
-				"{everlit.quest.inspection_thermal_machine_smelter.text1}"
+				"{everlit.q.176e124a8cfa2b50.d0}"
+				"{everlit.q.176e124a8cfa2b50.d1}"
 			]
 			icon: "thermal:machine_smelter"
 			id: "176E124A8CFA2B50"
@@ -69,7 +69,7 @@
 					advancement: "everlit:inspection/thermal_machine_smelter"
 					criterion: ""
 					id: "516FEB6B682E0B4A"
-					title: "{everlit.quest.inspection_thermal_machine_smelter.task0}"
+					title: "{everlit.q.176e124a8cfa2b50.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["176E124A8CFA2B50"]
 			description: [
-				"{everlit.quest.inspection_thermal_machine_press.text0}"
-				"{everlit.quest.inspection_thermal_machine_press.text1}"
+				"{everlit.q.66a521d5aec4c0b6.d0}"
+				"{everlit.q.66a521d5aec4c0b6.d1}"
 			]
 			icon: "thermal:machine_press"
 			id: "66A521D5AEC4C0B6"
@@ -92,7 +92,7 @@
 					advancement: "everlit:inspection/thermal_machine_press"
 					criterion: ""
 					id: "244EA321B52D647B"
-					title: "{everlit.quest.inspection_thermal_machine_press.task0}"
+					title: "{everlit.q.66a521d5aec4c0b6.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.inspection_thermal_machine_crucible.text0}"
-				"{everlit.quest.inspection_thermal_machine_crucible.text1}"
+				"{everlit.q.623edea2f26e9bfe.d0}"
+				"{everlit.q.623edea2f26e9bfe.d1}"
 			]
 			icon: "thermal:machine_crucible"
 			id: "623EDEA2F26E9BFE"
@@ -115,7 +115,7 @@
 					advancement: "everlit:inspection/thermal_machine_crucible"
 					criterion: ""
 					id: "7A112CC92C83F7B3"
-					title: "{everlit.quest.inspection_thermal_machine_crucible.task0}"
+					title: "{everlit.q.623edea2f26e9bfe.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["623EDEA2F26E9BFE"]
 			description: [
-				"{everlit.quest.inspection_thermal_machine_chiller.text0}"
-				"{everlit.quest.inspection_thermal_machine_chiller.text1}"
+				"{everlit.q.1ec40e97522282ab.d0}"
+				"{everlit.q.1ec40e97522282ab.d1}"
 			]
 			icon: "thermal:machine_chiller"
 			id: "1EC40E97522282AB"
@@ -138,7 +138,7 @@
 					advancement: "everlit:inspection/thermal_machine_chiller"
 					criterion: ""
 					id: "4AF98F5CF636CF56"
-					title: "{everlit.quest.inspection_thermal_machine_chiller.task0}"
+					title: "{everlit.q.1ec40e97522282ab.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["1EC40E97522282AB"]
 			description: [
-				"{everlit.quest.inspection_mekanism_metallurgic_infuser.text0}"
-				"{everlit.quest.inspection_mekanism_metallurgic_infuser.text1}"
+				"{everlit.q.029aa37fa8126fbd.d0}"
+				"{everlit.q.029aa37fa8126fbd.d1}"
 			]
 			icon: "mekanism:metallurgic_infuser"
 			id: "029AA37FA8126FBD"
@@ -161,7 +161,7 @@
 					advancement: "everlit:inspection/mekanism_metallurgic_infuser"
 					criterion: ""
 					id: "0CF76AC84E11E691"
-					title: "{everlit.quest.inspection_mekanism_metallurgic_infuser.task0}"
+					title: "{everlit.q.029aa37fa8126fbd.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["029AA37FA8126FBD"]
 			description: [
-				"{everlit.quest.inspection_mekanism_enrichment_chamber.text0}"
-				"{everlit.quest.inspection_mekanism_enrichment_chamber.text1}"
+				"{everlit.q.5acb64261d7e139f.d0}"
+				"{everlit.q.5acb64261d7e139f.d1}"
 			]
 			icon: "mekanism:enrichment_chamber"
 			id: "5ACB64261D7E139F"
@@ -184,7 +184,7 @@
 					advancement: "everlit:inspection/mekanism_enrichment_chamber"
 					criterion: ""
 					id: "7FAAD200D756E908"
-					title: "{everlit.quest.inspection_mekanism_enrichment_chamber.task0}"
+					title: "{everlit.q.5acb64261d7e139f.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.inspection_mekanism_electrolytic_separator.text0}"
-				"{everlit.quest.inspection_mekanism_electrolytic_separator.text1}"
+				"{everlit.q.4cb742e96e24913b.d0}"
+				"{everlit.q.4cb742e96e24913b.d1}"
 			]
 			icon: "mekanism:electrolytic_separator"
 			id: "4CB742E96E24913B"
@@ -207,7 +207,7 @@
 					advancement: "everlit:inspection/mekanism_electrolytic_separator"
 					criterion: ""
 					id: "296AA04318FC4EE7"
-					title: "{everlit.quest.inspection_mekanism_electrolytic_separator.task0}"
+					title: "{everlit.q.4cb742e96e24913b.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["4CB742E96E24913B"]
 			description: [
-				"{everlit.quest.inspection_mekanism_chemical_infuser.text0}"
-				"{everlit.quest.inspection_mekanism_chemical_infuser.text1}"
+				"{everlit.q.5bf095b0f285573e.d0}"
+				"{everlit.q.5bf095b0f285573e.d1}"
 			]
 			icon: "mekanism:chemical_infuser"
 			id: "5BF095B0F285573E"
@@ -230,7 +230,7 @@
 					advancement: "everlit:inspection/mekanism_chemical_infuser"
 					criterion: ""
 					id: "7C44DC9C8E31D1B6"
-					title: "{everlit.quest.inspection_mekanism_chemical_infuser.task0}"
+					title: "{everlit.q.5bf095b0f285573e.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["5BF095B0F285573E"]
 			description: [
-				"{everlit.quest.inspection_mekanism_rotary_condensentrator.text0}"
-				"{everlit.quest.inspection_mekanism_rotary_condensentrator.text1}"
+				"{everlit.q.44c5b4095e409504.d0}"
+				"{everlit.q.44c5b4095e409504.d1}"
 			]
 			icon: "mekanism:rotary_condensentrator"
 			id: "44C5B4095E409504"
@@ -253,7 +253,7 @@
 					advancement: "everlit:inspection/mekanism_rotary_condensentrator"
 					criterion: ""
 					id: "26FBA5A279DD95C9"
-					title: "{everlit.quest.inspection_mekanism_rotary_condensentrator.task0}"
+					title: "{everlit.q.44c5b4095e409504.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["44C5B4095E409504"]
 			description: [
-				"{everlit.quest.inspection_mekanism_pressurized_reaction_chamber.text0}"
-				"{everlit.quest.inspection_mekanism_pressurized_reaction_chamber.text1}"
+				"{everlit.q.5461ac3433deb1c1.d0}"
+				"{everlit.q.5461ac3433deb1c1.d1}"
 			]
 			icon: "mekanism:pressurized_reaction_chamber"
 			id: "5461AC3433DEB1C1"
@@ -276,7 +276,7 @@
 					advancement: "everlit:inspection/mekanism_pressurized_reaction_chamber"
 					criterion: ""
 					id: "7676DE49216615FA"
-					title: "{everlit.quest.inspection_mekanism_pressurized_reaction_chamber.task0}"
+					title: "{everlit.q.5461ac3433deb1c1.t0}"
 					type: "advancement"
 				}
 			]

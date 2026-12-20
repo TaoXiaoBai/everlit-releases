@@ -94,32 +94,6 @@ function everlitSelftestBench(server) {
     checked + '/' + list.size() + ' ' + bad.join(', '))
 }
 
-function everlitSelftestSurveys(server) {
-  var registries = Java.loadClass('net.minecraft.core.registries.Registries')
-  var registry = server.registryAccess().registryOrThrow(registries.BIOME)
-  var Resource = Java.loadClass('net.minecraft.resources.ResourceLocation')
-  var active = {}, bad = [], count = 0, dimensions = 0
-  for (var id in global.everlitSurveys) {
-    var rule = global.everlitSurveys[id]
-    var dim = rule.dimension
-    count++
-    if (!active[dim]) {
-      active[dim] = {}
-      dimensions++
-      var level = server.getLevel(dim)
-      if (level) {
-        var biomes = level.getChunkSource().getGenerator().getBiomeSource().possibleBiomes().iterator()
-        while (biomes.hasNext()) active[dim][String(registry.getKey(biomes.next().value()))] = true
-      } else bad.push(dim)
-    }
-    if (!active[dim][id]) bad.push(dim + ' / ' + id)
-    if (String(Item.of(rule.sample).id) != rule.sample) bad.push(rule.sample)
-    if (!server.getAdvancements().getAdvancement(new Resource('everlit', 'survey/' + rule.key))) bad.push(rule.key)
-  }
-  everlitSelftestRecord('实地勘察 · 维度群系源、随身用品与登记进度',
-    count == 144 && dimensions == 14 && !bad.length, dimensions + ' 个维度，' + count + ' 项。' + bad.join(', '))
-}
-
 function everlitSelftestInspections(server) {
   var blocks = Java.loadClass('net.minecraftforge.registries.ForgeRegistries').BLOCKS
   var Resource = Java.loadClass('net.minecraft.resources.ResourceLocation')
@@ -151,6 +125,24 @@ function everlitSelftestInspections(server) {
   }
   everlitSelftestRecord('现场巡检 · 目标、设施、属性取值与登记进度',
     count == 192 && properties > 0 && bad.length == 0, count + ' 项，' + properties + ' 个属性条件。' + bad.join(', '))
+}
+
+// 与 FTB Quests 登录时调用同一个封包入口。只在测试服构造，不向玩家发送。
+// 构造时超过原版上限也会抛错，由独立测试组记录，不影响后续任务条件检查。
+function everlitSelftestQuestSync() {
+  var ServerQuestFile = Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile')
+  var SyncQuestsMessage = Java.loadClass('dev.ftb.mods.ftbquests.net.SyncQuestsMessage')
+  var packet = new SyncQuestsMessage(ServerQuestFile.INSTANCE).toPacket()
+  // Forge 返回缓冲区副本，读取后立即释放。
+  var data = packet.getInternalData()
+  try {
+    var bytes = data.readableBytes()
+    var limit = 1048576
+    everlitSelftestRecord('任务书 · 登录同步大小', bytes > 0 && bytes <= limit,
+      bytes + ' 字节，上限 ' + limit + '，余量 ' + (limit - bytes))
+  } finally {
+    data.release()
+  }
 }
 
 function everlitSelftestQuests(server) {
@@ -3646,8 +3638,8 @@ ServerEvents.loaded(function (event) {
     everlitSelftestGroup('首领掉落', function () { everlitSelftestLootFinish(server) })
     // FTB Quests 读任务文件的时机比这个脚本的加载事件晚，所以放在延后的这一段里测
     everlitSelftestGroup('手工作品', function () { everlitSelftestBench(server) })
-    everlitSelftestGroup('实地勘察', function () { everlitSelftestSurveys(server) })
     everlitSelftestGroup('现场巡检', function () { everlitSelftestInspections(server) })
+    everlitSelftestGroup('任务书登录同步', everlitSelftestQuestSync)
     everlitSelftestGroup('任务书', function () { everlitSelftestQuests(server) })
     everlitSelftestGroup('探针', function () { everlitSelftestProbePlant(server) })
     // 搜首领的住处可能很慢。先把前面的结果存一份，万一搜索卡住，前面的结果还在。

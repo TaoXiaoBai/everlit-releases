@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_vinery_main_wild_harvest.text0}"]
+			description: ["{everlit.q.4363371b2ba61392.d0}"]
 			icon: "vinery:jungle_grape_seeds_red"
 			id: "4363371B2BA61392"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "vinery:main/wild_harvest"
 					criterion: ""
 					id: "2455D515DB4FA580"
-					title: "{everlit.quest.practice_vinery_main_wild_harvest.task0}"
+					title: "{everlit.q.4363371b2ba61392.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_vinery_main_sowing_the_future.text0}"]
+			description: ["{everlit.q.623fd918f8dd63b3.d0}"]
 			icon: "vinery:grapevine_stem"
 			id: "623FD918F8DD63B3"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "vinery:main/sowing_the_future"
 					criterion: ""
 					id: "46D91893161053EF"
-					title: "{everlit.quest.practice_vinery_main_sowing_the_future.task0}"
+					title: "{everlit.q.623fd918f8dd63b3.t0}"
 					type: "advancement"
 				}
 			]
@@ -50,7 +50,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_vinery_main_overgrown_lattices.text0}"]
+			description: ["{everlit.q.150c55cfc936c43d.d0}"]
 			icon: "vinery:oak_lattice"
 			id: "150C55CFC936C43D"
 			optional: true
@@ -60,7 +60,7 @@
 					advancement: "vinery:main/overgrown_lattices"
 					criterion: ""
 					id: "5972BA64322A6AF2"
-					title: "{everlit.quest.practice_vinery_main_overgrown_lattices.task0}"
+					title: "{everlit.q.150c55cfc936c43d.t0}"
 					type: "advancement"
 				}
 			]
@@ -70,7 +70,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_vinery_main_budding_grapes.text0}"]
+			description: ["{everlit.q.3f9549e1c423626d.d0}"]
 			icon: "vinery:jungle_grapes_red"
 			id: "3F9549E1C423626D"
 			optional: true
@@ -80,7 +80,7 @@
 					advancement: "vinery:main/budding_grapes"
 					criterion: ""
 					id: "4943391076F3A75A"
-					title: "{everlit.quest.practice_vinery_main_budding_grapes.task0}"
+					title: "{everlit.q.3f9549e1c423626d.t0}"
 					type: "advancement"
 				}
 			]
@@ -90,7 +90,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_vinery_main_juice_it_up.text0}"]
+			description: ["{everlit.q.06e61aefd30e62c2.d0}"]
 			icon: "vinery:grapevine_pot"
 			id: "06E61AEFD30E62C2"
 			optional: true
@@ -100,7 +100,7 @@
 					advancement: "vinery:main/juice_it_up"
 					criterion: ""
 					id: "4210F6E437507A4A"
-					title: "{everlit.quest.practice_vinery_main_juice_it_up.task0}"
+					title: "{everlit.q.06e61aefd30e62c2.t0}"
 					type: "advancement"
 				}
 			]
@@ -110,7 +110,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_vinery_main_juicy_success.text0}"]
+			description: ["{everlit.q.7100f43761baaaf9.d0}"]
 			icon: "vinery:red_taiga_grapejuice"
 			id: "7100F43761BAAAF9"
 			optional: true
@@ -120,7 +120,7 @@
 					advancement: "vinery:main/juicy_success"
 					criterion: ""
 					id: "53F4BD3A1F723DBA"
-					title: "{everlit.quest.practice_vinery_main_juicy_success.task0}"
+					title: "{everlit.q.7100f43761baaaf9.t0}"
 					type: "advancement"
 				}
 			]
@@ -130,7 +130,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_vinery_main_the_first_press.text0}"]
+			description: ["{everlit.q.1fcf87c2795ad75b.d0}"]
 			icon: "vinery:apple_press"
 			id: "1FCF87C2795AD75B"
 			optional: true
@@ -140,7 +140,7 @@
 					advancement: "vinery:main/the_first_press"
 					criterion: ""
 					id: "09066DB4748BEA46"
-					title: "{everlit.quest.practice_vinery_main_the_first_press.task0}"
+					title: "{everlit.q.1fcf87c2795ad75b.t0}"
 					type: "advancement"
 				}
 			]
@@ -150,7 +150,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_vinery_main_mashy_success.text0}"]
+			description: ["{everlit.q.055a4b20935c9ee6.d0}"]
 			icon: "vinery:apple_mash"
 			id: "055A4B20935C9EE6"
 			optional: true
@@ -160,7 +160,7 @@
 					advancement: "vinery:main/mashy_success"
 					criterion: ""
 					id: "1D2CF559BE57EFAD"
-					title: "{everlit.quest.practice_vinery_main_mashy_success.task0}"
+					title: "{everlit.q.055a4b20935c9ee6.t0}"
 					type: "advancement"
 				}
 			]
@@ -170,7 +170,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_vinery_main_purely_apple.text0}"]
+			description: ["{everlit.q.2bcbc56b79c9d081.d0}"]
 			icon: "vinery:apple_juice"
 			id: "2BCBC56B79C9D081"
 			optional: true
@@ -180,7 +180,7 @@
 					advancement: "vinery:main/purely_apple"
 					criterion: ""
 					id: "21F14E9C46F5139B"
-					title: "{everlit.quest.practice_vinery_main_purely_apple.task0}"
+					title: "{everlit.q.2bcbc56b79c9d081.t0}"
 					type: "advancement"
 				}
 			]
@@ -190,7 +190,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_vinery_main_the_magic_of_the_barrel.text0}"]
+			description: ["{everlit.q.6e92ce1797052ea6.d0}"]
 			icon: "vinery:fermentation_barrel"
 			id: "6E92CE1797052EA6"
 			optional: true
@@ -200,7 +200,7 @@
 					advancement: "vinery:main/the_magic_of_the_barrel"
 					criterion: ""
 					id: "1A0101C3F0D5F2EE"
-					title: "{everlit.quest.practice_vinery_main_the_magic_of_the_barrel.task0}"
+					title: "{everlit.q.6e92ce1797052ea6.t0}"
 					type: "advancement"
 				}
 			]
@@ -210,7 +210,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_herbalbrews_main_find_lavender.text0}"]
+			description: ["{everlit.q.2e6b494363215a06.d0}"]
 			icon: "herbalbrews:lavender"
 			id: "2E6B494363215A06"
 			optional: true
@@ -220,7 +220,7 @@
 					advancement: "herbalbrews:main/find_lavender"
 					criterion: ""
 					id: "7E9C77EBA5A40BD9"
-					title: "{everlit.quest.practice_herbalbrews_main_find_lavender.task0}"
+					title: "{everlit.q.2e6b494363215a06.t0}"
 					type: "advancement"
 				}
 			]
@@ -230,7 +230,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_herbalbrews_main_find_tea_blossom.text0}"]
+			description: ["{everlit.q.3c93c9147364a0ab.d0}"]
 			icon: "herbalbrews:tea_blossom"
 			id: "3C93C9147364A0AB"
 			optional: true
@@ -240,7 +240,7 @@
 					advancement: "herbalbrews:main/find_tea_blossom"
 					criterion: ""
 					id: "5E5DC05335823CCE"
-					title: "{everlit.quest.practice_herbalbrews_main_find_tea_blossom.task0}"
+					title: "{everlit.q.3c93c9147364a0ab.t0}"
 					type: "advancement"
 				}
 			]
@@ -250,7 +250,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_herbalbrews_main_let_it_dry_2.text0}"]
+			description: ["{everlit.q.6dd210283ed39def.d0}"]
 			icon: "herbalbrews:black_tea_leaf_block"
 			id: "6DD210283ED39DEF"
 			optional: true
@@ -260,7 +260,7 @@
 					advancement: "herbalbrews:main/let_it_dry_2"
 					criterion: ""
 					id: "485E96670A093C81"
-					title: "{everlit.quest.practice_herbalbrews_main_let_it_dry_2.task0}"
+					title: "{everlit.q.6dd210283ed39def.t0}"
 					type: "advancement"
 				}
 			]
@@ -270,7 +270,7 @@
 		}
 		{
 			dependencies: ["6DD210283ED39DEF"]
-			description: ["{everlit.quest.practice_herbalbrews_main_let_it_dry_3.text0}"]
+			description: ["{everlit.q.27a0c0b5a29f5957.d0}"]
 			icon: "herbalbrews:mixed_tea_leaf_block"
 			id: "27A0C0B5A29F5957"
 			optional: true
@@ -280,7 +280,7 @@
 					advancement: "herbalbrews:main/let_it_dry_3"
 					criterion: ""
 					id: "28B251D518BEE0FE"
-					title: "{everlit.quest.practice_herbalbrews_main_let_it_dry_3.task0}"
+					title: "{everlit.q.27a0c0b5a29f5957.t0}"
 					type: "advancement"
 				}
 			]
@@ -290,7 +290,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_herbalbrews_main_place_stove.text0}"]
+			description: ["{everlit.q.4f6fb07aac481c27.d0}"]
 			icon: "herbalbrews:stove"
 			id: "4F6FB07AAC481C27"
 			optional: true
@@ -300,7 +300,7 @@
 					advancement: "herbalbrews:main/place_stove"
 					criterion: ""
 					id: "6544E26F0D647642"
-					title: "{everlit.quest.practice_herbalbrews_main_place_stove.task0}"
+					title: "{everlit.q.4f6fb07aac481c27.t0}"
 					type: "advancement"
 				}
 			]
@@ -310,7 +310,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_herbalbrews_main_place_cauldron.text0}"]
+			description: ["{everlit.q.732951a7d24433e6.d0}"]
 			icon: "herbalbrews:cauldron"
 			id: "732951A7D24433E6"
 			optional: true
@@ -320,7 +320,7 @@
 					advancement: "herbalbrews:main/place_cauldron"
 					criterion: ""
 					id: "367B56CA98513D5B"
-					title: "{everlit.quest.practice_herbalbrews_main_place_cauldron.task0}"
+					title: "{everlit.q.732951a7d24433e6.t0}"
 					type: "advancement"
 				}
 			]
@@ -330,7 +330,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_herbalbrews_main_get_a_flask.text0}"]
+			description: ["{everlit.q.461c28462c11ac2a.d0}"]
 			icon: "herbalbrews:flask"
 			id: "461C28462C11AC2A"
 			optional: true
@@ -340,7 +340,7 @@
 					advancement: "herbalbrews:main/get_a_flask"
 					criterion: ""
 					id: "6FEE52DE00D0CF8D"
-					title: "{everlit.quest.practice_herbalbrews_main_get_a_flask.task0}"
+					title: "{everlit.q.461c28462c11ac2a.t0}"
 					type: "advancement"
 				}
 			]
@@ -350,7 +350,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_herbalbrews_main_all_effects.text0}"]
+			description: ["{everlit.q.78941023a55ade34.d0}"]
 			icon: "minecraft:glass_bottle"
 			id: "78941023A55ADE34"
 			optional: true
@@ -360,7 +360,7 @@
 					advancement: "herbalbrews:main/all_effects"
 					criterion: ""
 					id: "14561F284DB9E147"
-					title: "{everlit.quest.practice_herbalbrews_main_all_effects.task0}"
+					title: "{everlit.q.78941023a55ade34.t0}"
 					type: "advancement"
 				}
 			]

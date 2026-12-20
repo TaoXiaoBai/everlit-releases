@@ -72,7 +72,7 @@
 		}
 		{
 			dependencies: ["7352BE1DBFF8F130"]
-			description: ["{everlit.quest.atlas_dungeon_skeleton.text0}"]
+			description: ["{everlit.q.2d4c5ff8a92c322d.d0}"]
 			icon: "minecraft:bone"
 			id: "2D4C5FF8A92C322D"
 			optional: true
@@ -82,7 +82,7 @@
 					advancement: "betterdungeons:skeleton_dungeon"
 					criterion: ""
 					id: "65B2C7D9FE535570"
-					title: "{everlit.quest.atlas_dungeon_skeleton.task0}"
+					title: "{everlit.q.2d4c5ff8a92c322d.t0}"
 					type: "advancement"
 				}
 			]
@@ -232,7 +232,7 @@
 		}
 		{
 			dependencies: ["22DF5920F0CB42FE"]
-			description: ["{everlit.quest.atlas_illager_hideout.text0}"]
+			description: ["{everlit.q.2f1bf8db7628570e.d0}"]
 			icon: "minecraft:crossbow"
 			id: "2F1BF8DB7628570E"
 			optional: true
@@ -242,7 +242,7 @@
 					advancement: "nova_structures:adventure/loot_illager_hideout"
 					criterion: ""
 					id: "4727F5FAB68194C4"
-					title: "{everlit.quest.atlas_illager_hideout.task0}"
+					title: "{everlit.q.2f1bf8db7628570e.t0}"
 					type: "advancement"
 				}
 			]
@@ -412,7 +412,7 @@
 		}
 		{
 			dependencies: ["292F4D4AB93A17C7"]
-			description: ["{everlit.quest.atlas_wda_mushroom_village.text0}"]
+			description: ["{everlit.q.62beebb5a35dac1d.d0}"]
 			icon: "minecraft:brown_mushroom_block"
 			id: "62BEEBB5A35DAC1D"
 			optional: true
@@ -422,7 +422,7 @@
 					advancement: "dungeons_arise:find_mushroom_village"
 					criterion: ""
 					id: "547D5C44FF8BEF38"
-					title: "{everlit.quest.atlas_wda_mushroom_village.task0}"
+					title: "{everlit.q.62beebb5a35dac1d.t0}"
 					type: "advancement"
 				}
 			]
@@ -472,7 +472,7 @@
 		}
 		{
 			dependencies: ["40F46EBA5AD4B238"]
-			description: ["{everlit.quest.atlas_wda_bandit_village.text0}"]
+			description: ["{everlit.q.54a72d15169fb34b.d0}"]
 			icon: "minecraft:crossbow"
 			id: "54A72D15169FB34B"
 			optional: true
@@ -482,7 +482,7 @@
 					advancement: "dungeons_arise:find_bandit_village"
 					criterion: ""
 					id: "331EE74005F9D5F2"
-					title: "{everlit.quest.atlas_wda_bandit_village.task0}"
+					title: "{everlit.q.54a72d15169fb34b.t0}"
 					type: "advancement"
 				}
 			]
@@ -492,7 +492,7 @@
 		}
 		{
 			dependencies: ["54A72D15169FB34B"]
-			description: ["{everlit.quest.atlas_wda_bandit_towers.text0}"]
+			description: ["{everlit.q.017b3fab37972241.d0}"]
 			icon: "minecraft:arrow"
 			id: "017B3FAB37972241"
 			optional: true
@@ -502,7 +502,7 @@
 					advancement: "dungeons_arise:find_bandit_towers"
 					criterion: ""
 					id: "000194F3F11EE72F"
-					title: "{everlit.quest.atlas_wda_bandit_towers.task0}"
+					title: "{everlit.q.017b3fab37972241.t0}"
 					type: "advancement"
 				}
 			]
@@ -799,11 +799,11 @@
 		{
 			dependencies: ["66C51986165C4463"]
 			description: [
-				"{everlit.quest.expedition5_extra_marks.text0}"
+				"{everlit.q.1866e696b233ac75.d0}"
 				""
-				"{everlit.quest.expedition5_extra_marks.text2}"
+				"{everlit.q.1866e696b233ac75.d2}"
 				""
-				"{everlit.quest.expedition5_extra_marks.text4}"
+				"{everlit.q.1866e696b233ac75.d4}"
 			]
 			icon: "everlit:mark_ice_dragon"
 			id: "1866E696B233AC75"
@@ -857,7 +857,7 @@
 		}
 		{
 			dependencies: ["3CBF20E1EBEBCBC9"]
-			description: ["{everlit.quest.expedition3_field_gorgon.text0}"]
+			description: ["{everlit.q.5ac7f86c5499b1b7.d0}"]
 			icon: "everlit:mark_gorgon"
 			id: "5AC7F86C5499B1B7"
 			optional: true
@@ -875,7 +875,7 @@
 		}
 		{
 			dependencies: ["3CBF20E1EBEBCBC9"]
-			description: ["{everlit.quest.expedition3_field_cyclops.text0}"]
+			description: ["{everlit.q.778c90aa947c046a.d0}"]
 			icon: "everlit:mark_cyclops"
 			id: "778C90AA947C046A"
 			optional: true
@@ -893,7 +893,7 @@
 		}
 		{
 			dependencies: ["5BDA5FC444845E3E"]
-			description: ["{everlit.quest.expedition4_field_hydra.text0}"]
+			description: ["{everlit.q.3916d80985c499c0.d0}"]
 			icon: "everlit:mark_hydra"
 			id: "3916D80985C499C0"
 			optional: true
@@ -911,7 +911,7 @@
 		}
 		{
 			dependencies: ["5BDA5FC444845E3E"]
-			description: ["{everlit.quest.expedition4_field_fire_dragon.text0}"]
+			description: ["{everlit.q.251160f110fbc0a2.d0}"]
 			icon: "everlit:mark_fire_dragon"
 			id: "251160F110FBC0A2"
 			optional: true
@@ -929,7 +929,7 @@
 		}
 		{
 			dependencies: ["5BDA5FC444845E3E"]
-			description: ["{everlit.quest.expedition4_field_ice_dragon.text0}"]
+			description: ["{everlit.q.3b4df2ee521a836d.d0}"]
 			icon: "everlit:mark_ice_dragon"
 			id: "3B4DF2EE521A836D"
 			optional: true
@@ -947,7 +947,7 @@
 		}
 		{
 			dependencies: ["5BDA5FC444845E3E"]
-			description: ["{everlit.quest.expedition4_field_lightning_dragon.text0}"]
+			description: ["{everlit.q.6ffa4db4bbc515cb.d0}"]
 			icon: "everlit:mark_lightning_dragon"
 			id: "6FFA4DB4BBC515CB"
 			optional: true
@@ -965,7 +965,7 @@
 		}
 		{
 			dependencies: ["46B1A5CFCE1CB1FC"]
-			description: ["{everlit.quest.expedition5_field_luxtructosaurus.text0}"]
+			description: ["{everlit.q.7c8e201ba41e6a2f.d0}"]
 			icon: "everlit:mark_luxtructosaurus"
 			id: "7C8E201BA41E6A2F"
 			optional: true
@@ -983,7 +983,7 @@
 		}
 		{
 			dependencies: ["46B1A5CFCE1CB1FC"]
-			description: ["{everlit.quest.expedition5_field_captain_cornelia.text0}"]
+			description: ["{everlit.q.375c2d23a201d4bf.d0}"]
 			icon: "everlit:mark_captain_cornelia"
 			id: "375C2D23A201D4BF"
 			optional: true
@@ -1005,7 +1005,7 @@
 				"778C90AA947C046A"
 				"6D77FF566A4D13F2"
 			]
-			description: ["{everlit.quest.expedition3_field_copy.text0}"]
+			description: ["{everlit.q.5d377181d0031f17.d0}"]
 			icon: "everlit:hunt_license_ch3"
 			id: "5D377181D0031F17"
 			optional: true
@@ -1030,7 +1030,7 @@
 				"6FFA4DB4BBC515CB"
 				"6F41B7FFE33E1A82"
 			]
-			description: ["{everlit.quest.expedition4_field_copy.text0}"]
+			description: ["{everlit.q.19e7518e58717f6e.d0}"]
 			icon: "everlit:hunt_license_ch4"
 			id: "19E7518E58717F6E"
 			optional: true
@@ -1053,7 +1053,7 @@
 				"375C2D23A201D4BF"
 				"774A2631A209EBC3"
 			]
-			description: ["{everlit.quest.expedition5_field_copy.text0}"]
+			description: ["{everlit.q.767664ebb754432b.d0}"]
 			icon: "everlit:hunt_license_ch5"
 			id: "767664EBB754432B"
 			optional: true

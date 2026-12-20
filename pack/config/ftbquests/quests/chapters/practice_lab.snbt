@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_mekanism_energy_cube.text0}"]
+			description: ["{everlit.q.5c17a2752b5dc78e.d0}"]
 			icon: "mekanism:basic_energy_cube"
 			id: "5C17A2752B5DC78E"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "mekanism:energy_cube"
 					criterion: ""
 					id: "3241D7ED195ED896"
-					title: "{everlit.quest.practice_mekanism_energy_cube.task0}"
+					title: "{everlit.q.5c17a2752b5dc78e.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_mekanism_energy_transport.text0}"]
+			description: ["{everlit.q.0bb31b6d9b19a335.d0}"]
 			icon: "mekanism:basic_universal_cable"
 			id: "0BB31B6D9B19A335"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "mekanism:energy_transport"
 					criterion: ""
 					id: "1A8E3326461F39DE"
-					title: "{everlit.quest.practice_mekanism_energy_transport.task0}"
+					title: "{everlit.q.0bb31b6d9b19a335.t0}"
 					type: "advancement"
 				}
 			]
@@ -50,7 +50,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_mekanism_alarm.text0}"]
+			description: ["{everlit.q.3ba348047530d254.d0}"]
 			icon: "mekanism:industrial_alarm"
 			id: "3BA348047530D254"
 			optional: true
@@ -60,7 +60,7 @@
 					advancement: "mekanism:alarm"
 					criterion: ""
 					id: "118253798DBA0FF6"
-					title: "{everlit.quest.practice_mekanism_alarm.task0}"
+					title: "{everlit.q.3ba348047530d254.t0}"
 					type: "advancement"
 				}
 			]
@@ -70,7 +70,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_mekanism_machine_security.text0}"]
+			description: ["{everlit.q.77162c028f1b5401.d0}"]
 			icon: "mekanism:security_desk"
 			id: "77162C028F1B5401"
 			optional: true
@@ -80,7 +80,7 @@
 					advancement: "mekanism:machine_security"
 					criterion: ""
 					id: "584A519DFD00A98B"
-					title: "{everlit.quest.practice_mekanism_machine_security.task0}"
+					title: "{everlit.q.77162c028f1b5401.t0}"
 					type: "advancement"
 				}
 			]
@@ -90,7 +90,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_mekanism_infusing_efficiency.text0}"]
+			description: ["{everlit.q.2813dbb512c486da.d0}"]
 			icon: "mekanism:enriched_redstone"
 			id: "2813DBB512C486DA"
 			optional: true
@@ -100,7 +100,7 @@
 					advancement: "mekanism:infusing_efficiency"
 					criterion: ""
 					id: "689062B222B6AFB1"
-					title: "{everlit.quest.practice_mekanism_infusing_efficiency.task0}"
+					title: "{everlit.q.2813dbb512c486da.t0}"
 					type: "advancement"
 				}
 			]
@@ -110,7 +110,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_mekanism_automated_crafting.text0}"]
+			description: ["{everlit.q.0a446e45e5637927.d0}"]
 			icon: "mekanism:formulaic_assemblicator"
 			id: "0A446E45E5637927"
 			optional: true
@@ -120,7 +120,7 @@
 					advancement: "mekanism:automated_crafting"
 					criterion: ""
 					id: "4E5031225C0D3D9D"
-					title: "{everlit.quest.practice_mekanism_automated_crafting.task0}"
+					title: "{everlit.q.0a446e45e5637927.t0}"
 					type: "advancement"
 				}
 			]
@@ -130,7 +130,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_mekanism_installer.text0}"]
+			description: ["{everlit.q.4517cc73bf3bfb82.d0}"]
 			icon: "mekanism:basic_tier_installer"
 			id: "4517CC73BF3BFB82"
 			optional: true
@@ -140,7 +140,7 @@
 					advancement: "mekanism:installer"
 					criterion: ""
 					id: "7D5D82154748B0D6"
-					title: "{everlit.quest.practice_mekanism_installer.task0}"
+					title: "{everlit.q.4517cc73bf3bfb82.t0}"
 					type: "advancement"
 				}
 			]
@@ -150,7 +150,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_mekanism_chemical_crystallizer.text0}"]
+			description: ["{everlit.q.1d41aa2b5cf0c663.d0}"]
 			icon: "mekanism:chemical_crystallizer"
 			id: "1D41AA2B5CF0C663"
 			optional: true
@@ -160,7 +160,7 @@
 					advancement: "mekanism:chemical_crystallizer"
 					criterion: ""
 					id: "576465D449EC3CE3"
-					title: "{everlit.quest.practice_mekanism_chemical_crystallizer.task0}"
+					title: "{everlit.q.1d41aa2b5cf0c663.t0}"
 					type: "advancement"
 				}
 			]
@@ -170,7 +170,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_mekanism_radiation_prevention.text0}"]
+			description: ["{everlit.q.2414f60f8afd6ce1.d0}"]
 			icon: "mekanism:hazmat_gown"
 			id: "2414F60F8AFD6CE1"
 			optional: true
@@ -180,7 +180,7 @@
 					advancement: "mekanism:radiation_prevention"
 					criterion: ""
 					id: "1AA3B85937C0DE8B"
-					title: "{everlit.quest.practice_mekanism_radiation_prevention.task0}"
+					title: "{everlit.q.2414f60f8afd6ce1.t0}"
 					type: "advancement"
 				}
 			]
@@ -190,7 +190,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_mekanism_environmental_radiation.text0}"]
+			description: ["{everlit.q.5b44e1406a10d166.d0}"]
 			icon: "mekanism:geiger_counter"
 			id: "5B44E1406A10D166"
 			optional: true
@@ -200,7 +200,7 @@
 					advancement: "mekanism:environmental_radiation"
 					criterion: ""
 					id: "399E322DB370C28B"
-					title: "{everlit.quest.practice_mekanism_environmental_radiation.task0}"
+					title: "{everlit.q.5b44e1406a10d166.t0}"
 					type: "advancement"
 				}
 			]
@@ -210,7 +210,7 @@
 		}
 		{
 			dependencies: ["5B44E1406A10D166"]
-			description: ["{everlit.quest.practice_mekanism_personal_radiation.text0}"]
+			description: ["{everlit.q.2eeef567578579f8.d0}"]
 			icon: "mekanism:dosimeter"
 			id: "2EEEF567578579F8"
 			optional: true
@@ -220,7 +220,7 @@
 					advancement: "mekanism:personal_radiation"
 					criterion: ""
 					id: "1B14A1AAEC687427"
-					title: "{everlit.quest.practice_mekanism_personal_radiation.task0}"
+					title: "{everlit.q.2eeef567578579f8.t0}"
 					type: "advancement"
 				}
 			]
@@ -230,7 +230,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_mekanism_waste_removal.text0}"]
+			description: ["{everlit.q.389c033aed5478ec.d0}"]
 			icon: "mekanism:radioactive_waste_barrel"
 			id: "389C033AED5478EC"
 			optional: true
@@ -240,7 +240,7 @@
 					advancement: "mekanism:waste_removal"
 					criterion: ""
 					id: "54E15E40FA6E574E"
-					title: "{everlit.quest.practice_mekanism_waste_removal.task0}"
+					title: "{everlit.q.389c033aed5478ec.t0}"
 					type: "advancement"
 				}
 			]
@@ -250,7 +250,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_mekanism_yellow_cake.text0}"]
+			description: ["{everlit.q.6ff539d3d799623a.d0}"]
 			icon: "mekanism:yellow_cake_uranium"
 			id: "6FF539D3D799623A"
 			optional: true
@@ -260,7 +260,7 @@
 					advancement: "mekanism:yellow_cake"
 					criterion: ""
 					id: "2F11A8A10A22505D"
-					title: "{everlit.quest.practice_mekanism_yellow_cake.task0}"
+					title: "{everlit.q.6ff539d3d799623a.t0}"
 					type: "advancement"
 				}
 			]
@@ -270,7 +270,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_mekanism_sna.text0}"]
+			description: ["{everlit.q.05d659d20f1fce76.d0}"]
 			icon: "mekanism:solar_neutron_activator"
 			id: "05D659D20F1FCE76"
 			optional: true
@@ -280,7 +280,7 @@
 					advancement: "mekanism:sna"
 					criterion: ""
 					id: "426A9A1A09F9FE01"
-					title: "{everlit.quest.practice_mekanism_sna.task0}"
+					title: "{everlit.q.05d659d20f1fce76.t0}"
 					type: "advancement"
 				}
 			]
@@ -290,7 +290,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_mekanism_plutonium.text0}"]
+			description: ["{everlit.q.31975d6e38487fd4.d0}"]
 			icon: "mekanism:pellet_plutonium"
 			id: "31975D6E38487FD4"
 			optional: true
@@ -300,7 +300,7 @@
 					advancement: "mekanism:plutonium"
 					criterion: ""
 					id: "5EF9D5A509215BDC"
-					title: "{everlit.quest.practice_mekanism_plutonium.task0}"
+					title: "{everlit.q.31975d6e38487fd4.t0}"
 					type: "advancement"
 				}
 			]
@@ -310,7 +310,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_mekanism_polonium.text0}"]
+			description: ["{everlit.q.4b5072aa7d659612.d0}"]
 			icon: "mekanism:pellet_polonium"
 			id: "4B5072AA7D659612"
 			optional: true
@@ -320,7 +320,7 @@
 					advancement: "mekanism:polonium"
 					criterion: ""
 					id: "6F28D3EB9737BEA5"
-					title: "{everlit.quest.practice_mekanism_polonium.task0}"
+					title: "{everlit.q.4b5072aa7d659612.t0}"
 					type: "advancement"
 				}
 			]
@@ -330,7 +330,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_mekanism_antimatter.text0}"]
+			description: ["{everlit.q.757b9a254ee54ba4.d0}"]
 			icon: "mekanism:pellet_antimatter"
 			id: "757B9A254EE54BA4"
 			optional: true
@@ -340,7 +340,7 @@
 					advancement: "mekanism:antimatter"
 					criterion: ""
 					id: "53C73824E95049F5"
-					title: "{everlit.quest.practice_mekanism_antimatter.task0}"
+					title: "{everlit.q.757b9a254ee54ba4.t0}"
 					type: "advancement"
 				}
 			]
@@ -350,7 +350,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_mekanism_modification_station.text0}"]
+			description: ["{everlit.q.2e7491cb514c8b33.d0}"]
 			icon: "mekanism:modification_station"
 			id: "2E7491CB514C8B33"
 			optional: true
@@ -360,7 +360,7 @@
 					advancement: "mekanism:modification_station"
 					criterion: ""
 					id: "2BF9EAE25DB4413D"
-					title: "{everlit.quest.practice_mekanism_modification_station.task0}"
+					title: "{everlit.q.2e7491cb514c8b33.t0}"
 					type: "advancement"
 				}
 			]
@@ -370,7 +370,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_mekanism_running_free.text0}"]
+			description: ["{everlit.q.6d9775190b21b5e3.d0}"]
 			icon: "mekanism:free_runners"
 			id: "6D9775190B21B5E3"
 			optional: true
@@ -380,7 +380,7 @@
 					advancement: "mekanism:running_free"
 					criterion: ""
 					id: "0EB4A0AD58698ECF"
-					title: "{everlit.quest.practice_mekanism_running_free.task0}"
+					title: "{everlit.q.6d9775190b21b5e3.t0}"
 					type: "advancement"
 				}
 			]
@@ -390,7 +390,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_mekanism_breathing_assistance.text0}"]
+			description: ["{everlit.q.452fe767e090635b.d0}"]
 			icon: "mekanism:scuba_mask"
 			id: "452FE767E090635B"
 			optional: true
@@ -400,7 +400,7 @@
 					advancement: "mekanism:breathing_assistance"
 					criterion: ""
 					id: "2F5C33C822B0F0F5"
-					title: "{everlit.quest.practice_mekanism_breathing_assistance.task0}"
+					title: "{everlit.q.452fe767e090635b.t0}"
 					type: "advancement"
 				}
 			]
@@ -410,7 +410,7 @@
 		}
 		{
 			dependencies: ["56E8A87199AC149A"]
-			description: ["{everlit.quest.practice_mekanism_teleportation_core.text0}"]
+			description: ["{everlit.q.3fd4c63b42604b4b.d0}"]
 			icon: "mekanism:teleportation_core"
 			id: "3FD4C63B42604B4B"
 			optional: true
@@ -420,7 +420,7 @@
 					advancement: "mekanism:teleportation_core"
 					criterion: ""
 					id: "3EF8DE5E0AAB046B"
-					title: "{everlit.quest.practice_mekanism_teleportation_core.task0}"
+					title: "{everlit.q.3fd4c63b42604b4b.t0}"
 					type: "advancement"
 				}
 			]
@@ -430,7 +430,7 @@
 		}
 		{
 			dependencies: ["56E8A87199AC149A"]
-			description: ["{everlit.quest.practice_mekanism_teleporter.text0}"]
+			description: ["{everlit.q.164c5e30bb5c1726.d0}"]
 			icon: "mekanism:teleporter"
 			id: "164C5E30BB5C1726"
 			optional: true
@@ -440,7 +440,7 @@
 					advancement: "mekanism:teleporter"
 					criterion: ""
 					id: "6672FE1EA4455367"
-					title: "{everlit.quest.practice_mekanism_teleporter.task0}"
+					title: "{everlit.q.164c5e30bb5c1726.t0}"
 					type: "advancement"
 				}
 			]

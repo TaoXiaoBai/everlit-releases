@@ -11,8 +11,8 @@
 		{
 			dependencies: ["6B08441E2D9AB83D"]
 			description: [
-				"{everlit.quest.album_minecraft_shulker.text0}"
-				"{everlit.quest.album_minecraft_shulker.text1}"
+				"{everlit.q.11ff7076306c119b.d0}"
+				"{everlit.q.11ff7076306c119b.d1}"
 			]
 			icon: "minecraft:shulker_shell"
 			id: "11FF7076306C119B"
@@ -23,7 +23,7 @@
 					advancement: "everlit:album/minecraft_shulker"
 					criterion: ""
 					id: "7B46C8AA8F9F2299"
-					title: "{everlit.quest.album_minecraft_shulker.task0}"
+					title: "{everlit.q.11ff7076306c119b.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["11FF7076306C119B"]
 			description: [
-				"{everlit.quest.album_minecraft_endermite.text0}"
-				"{everlit.quest.album_minecraft_endermite.text1}"
+				"{everlit.q.2ba9f557e9e705b7.d0}"
+				"{everlit.q.2ba9f557e9e705b7.d1}"
 			]
 			icon: "minecraft:ender_pearl"
 			id: "2BA9F557E9E705B7"
@@ -46,7 +46,7 @@
 					advancement: "everlit:album/minecraft_endermite"
 					criterion: ""
 					id: "119053C1D7560820"
-					title: "{everlit.quest.album_minecraft_endermite.task0}"
+					title: "{everlit.q.2ba9f557e9e705b7.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["2BA9F557E9E705B7"]
 			description: [
-				"{everlit.quest.album_alexsmobs_endergrade.text0}"
-				"{everlit.quest.album_alexsmobs_endergrade.text1}"
+				"{everlit.q.53e22cc128e36b01.d0}"
+				"{everlit.q.53e22cc128e36b01.d1}"
 			]
 			icon: "minecraft:chorus_fruit"
 			id: "53E22CC128E36B01"
@@ -69,7 +69,7 @@
 					advancement: "everlit:album/alexsmobs_endergrade"
 					criterion: ""
 					id: "3FA8F60CB7490C85"
-					title: "{everlit.quest.album_alexsmobs_endergrade.task0}"
+					title: "{everlit.q.53e22cc128e36b01.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["6B08441E2D9AB83D"]
 			description: [
-				"{everlit.quest.album_alexsmobs_enderiophage.text0}"
-				"{everlit.quest.album_alexsmobs_enderiophage.text1}"
+				"{everlit.q.61f947bea34698d3.d0}"
+				"{everlit.q.61f947bea34698d3.d1}"
 			]
 			icon: "minecraft:popped_chorus_fruit"
 			id: "61F947BEA34698D3"
@@ -92,7 +92,7 @@
 					advancement: "everlit:album/alexsmobs_enderiophage"
 					criterion: ""
 					id: "2C2288756B62653F"
-					title: "{everlit.quest.album_alexsmobs_enderiophage.task0}"
+					title: "{everlit.q.61f947bea34698d3.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["61F947BEA34698D3"]
 			description: [
-				"{everlit.quest.album_alexsmobs_mimicube.text0}"
-				"{everlit.quest.album_alexsmobs_mimicube.text1}"
+				"{everlit.q.74d5ea0b7c449fc8.d0}"
+				"{everlit.q.74d5ea0b7c449fc8.d1}"
 			]
 			icon: "minecraft:purpur_block"
 			id: "74D5EA0B7C449FC8"
@@ -115,7 +115,7 @@
 					advancement: "everlit:album/alexsmobs_mimicube"
 					criterion: ""
 					id: "5DF183743C8DB839"
-					title: "{everlit.quest.album_alexsmobs_mimicube.task0}"
+					title: "{everlit.q.74d5ea0b7c449fc8.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["74D5EA0B7C449FC8"]
 			description: [
-				"{everlit.quest.album_alexsmobs_spectre.text0}"
-				"{everlit.quest.album_alexsmobs_spectre.text1}"
+				"{everlit.q.6bf070ba5dfb08d3.d0}"
+				"{everlit.q.6bf070ba5dfb08d3.d1}"
 			]
 			icon: "minecraft:phantom_membrane"
 			id: "6BF070BA5DFB08D3"
@@ -138,7 +138,7 @@
 					advancement: "everlit:album/alexsmobs_spectre"
 					criterion: ""
 					id: "2AA5F1C2BEA8419E"
-					title: "{everlit.quest.album_alexsmobs_spectre.task0}"
+					title: "{everlit.q.6bf070ba5dfb08d3.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["56E8A87199AC149A"]
 			description: [
-				"{everlit.quest.album_ad_astra_lunarian.text0}"
-				"{everlit.quest.album_ad_astra_lunarian.text1}"
+				"{everlit.q.23d03fb75d130e28.d0}"
+				"{everlit.q.23d03fb75d130e28.d1}"
 			]
 			icon: "minecraft:emerald"
 			id: "23D03FB75D130E28"
@@ -161,7 +161,7 @@
 					advancement: "everlit:album/ad_astra_lunarian"
 					criterion: ""
 					id: "4189DF9B73FA2682"
-					title: "{everlit.quest.album_ad_astra_lunarian.task0}"
+					title: "{everlit.q.23d03fb75d130e28.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["23D03FB75D130E28"]
 			description: [
-				"{everlit.quest.album_ad_astra_corrupted_lunarian.text0}"
-				"{everlit.quest.album_ad_astra_corrupted_lunarian.text1}"
+				"{everlit.q.06a91dee6a1cc0c3.d0}"
+				"{everlit.q.06a91dee6a1cc0c3.d1}"
 			]
 			icon: "minecraft:rotten_flesh"
 			id: "06A91DEE6A1CC0C3"
@@ -184,7 +184,7 @@
 					advancement: "everlit:album/ad_astra_corrupted_lunarian"
 					criterion: ""
 					id: "12608556F729F222"
-					title: "{everlit.quest.album_ad_astra_corrupted_lunarian.task0}"
+					title: "{everlit.q.06a91dee6a1cc0c3.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["06A91DEE6A1CC0C3"]
 			description: [
-				"{everlit.quest.album_ad_astra_martian_raptor.text0}"
-				"{everlit.quest.album_ad_astra_martian_raptor.text1}"
+				"{everlit.q.3855a1a24400994f.d0}"
+				"{everlit.q.3855a1a24400994f.d1}"
 			]
 			icon: "minecraft:red_sand"
 			id: "3855A1A24400994F"
@@ -207,7 +207,7 @@
 					advancement: "everlit:album/ad_astra_martian_raptor"
 					criterion: ""
 					id: "246F1AF9F293B352"
-					title: "{everlit.quest.album_ad_astra_martian_raptor.task0}"
+					title: "{everlit.q.3855a1a24400994f.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["56E8A87199AC149A"]
 			description: [
-				"{everlit.quest.album_ad_astra_sulfur_creeper.text0}"
-				"{everlit.quest.album_ad_astra_sulfur_creeper.text1}"
+				"{everlit.q.16b0f37acf647077.d0}"
+				"{everlit.q.16b0f37acf647077.d1}"
 			]
 			icon: "minecraft:gunpowder"
 			id: "16B0F37ACF647077"
@@ -230,7 +230,7 @@
 					advancement: "everlit:album/ad_astra_sulfur_creeper"
 					criterion: ""
 					id: "5B6E8631235F1ACF"
-					title: "{everlit.quest.album_ad_astra_sulfur_creeper.task0}"
+					title: "{everlit.q.16b0f37acf647077.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["16B0F37ACF647077"]
 			description: [
-				"{everlit.quest.album_ad_astra_glacian_ram.text0}"
-				"{everlit.quest.album_ad_astra_glacian_ram.text1}"
+				"{everlit.q.178bc72e4c58ea15.d0}"
+				"{everlit.q.178bc72e4c58ea15.d1}"
 			]
 			icon: "minecraft:blue_ice"
 			id: "178BC72E4C58EA15"
@@ -253,7 +253,7 @@
 					advancement: "everlit:album/ad_astra_glacian_ram"
 					criterion: ""
 					id: "766C7E6ADABA193B"
-					title: "{everlit.quest.album_ad_astra_glacian_ram.task0}"
+					title: "{everlit.q.178bc72e4c58ea15.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["178BC72E4C58EA15"]
 			description: [
-				"{everlit.quest.album_ad_astra_star_crawler.text0}"
-				"{everlit.quest.album_ad_astra_star_crawler.text1}"
+				"{everlit.q.7ed6b53a1f510eba.d0}"
+				"{everlit.q.7ed6b53a1f510eba.d1}"
 			]
 			icon: "minecraft:iron_boots"
 			id: "7ED6B53A1F510EBA"
@@ -276,7 +276,7 @@
 					advancement: "everlit:album/ad_astra_star_crawler"
 					criterion: ""
 					id: "0DFCE8DBCEAD38A2"
-					title: "{everlit.quest.album_ad_astra_star_crawler.task0}"
+					title: "{everlit.q.7ed6b53a1f510eba.t0}"
 					type: "advancement"
 				}
 			]

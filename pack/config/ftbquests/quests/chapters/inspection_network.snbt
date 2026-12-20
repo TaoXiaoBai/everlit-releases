@@ -11,8 +11,8 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.inspection_ae2_charger.text0}"
-				"{everlit.quest.inspection_ae2_charger.text1}"
+				"{everlit.q.58c4d83723f1f8f8.d0}"
+				"{everlit.q.58c4d83723f1f8f8.d1}"
 			]
 			icon: "ae2:charger"
 			id: "58C4D83723F1F8F8"
@@ -23,7 +23,7 @@
 					advancement: "everlit:inspection/ae2_charger"
 					criterion: ""
 					id: "1C359F7B318167DE"
-					title: "{everlit.quest.inspection_ae2_charger.task0}"
+					title: "{everlit.q.58c4d83723f1f8f8.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["58C4D83723F1F8F8"]
 			description: [
-				"{everlit.quest.inspection_ae2_inscriber.text0}"
-				"{everlit.quest.inspection_ae2_inscriber.text1}"
+				"{everlit.q.2b02e3cf77cb291f.d0}"
+				"{everlit.q.2b02e3cf77cb291f.d1}"
 			]
 			icon: "ae2:inscriber"
 			id: "2B02E3CF77CB291F"
@@ -46,7 +46,7 @@
 					advancement: "everlit:inspection/ae2_inscriber"
 					criterion: ""
 					id: "57F14960290B3C8E"
-					title: "{everlit.quest.inspection_ae2_inscriber.task0}"
+					title: "{everlit.q.2b02e3cf77cb291f.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["2B02E3CF77CB291F"]
 			description: [
-				"{everlit.quest.inspection_ae2_energy_acceptor.text0}"
-				"{everlit.quest.inspection_ae2_energy_acceptor.text1}"
+				"{everlit.q.62c9663b138c8040.d0}"
+				"{everlit.q.62c9663b138c8040.d1}"
 			]
 			icon: "ae2:energy_acceptor"
 			id: "62C9663B138C8040"
@@ -69,7 +69,7 @@
 					advancement: "everlit:inspection/ae2_energy_acceptor"
 					criterion: ""
 					id: "03BEB88EA77153B2"
-					title: "{everlit.quest.inspection_ae2_energy_acceptor.task0}"
+					title: "{everlit.q.62c9663b138c8040.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["62C9663B138C8040"]
 			description: [
-				"{everlit.quest.inspection_ae2_controller.text0}"
-				"{everlit.quest.inspection_ae2_controller.text1}"
+				"{everlit.q.2fe1dc49cffd3f0d.d0}"
+				"{everlit.q.2fe1dc49cffd3f0d.d1}"
 			]
 			icon: "ae2:controller"
 			id: "2FE1DC49CFFD3F0D"
@@ -92,7 +92,7 @@
 					advancement: "everlit:inspection/ae2_controller"
 					criterion: ""
 					id: "11245F37BBE50956"
-					title: "{everlit.quest.inspection_ae2_controller.task0}"
+					title: "{everlit.q.2fe1dc49cffd3f0d.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["34CF86E95019162F"]
 			description: [
-				"{everlit.quest.inspection_ae2_io_port.text0}"
-				"{everlit.quest.inspection_ae2_io_port.text1}"
+				"{everlit.q.1693f5198c3b63a5.d0}"
+				"{everlit.q.1693f5198c3b63a5.d1}"
 			]
 			icon: "ae2:io_port"
 			id: "1693F5198C3B63A5"
@@ -138,7 +138,7 @@
 					advancement: "everlit:inspection/ae2_io_port"
 					criterion: ""
 					id: "141F0DCFB09C1C0A"
-					title: "{everlit.quest.inspection_ae2_io_port.task0}"
+					title: "{everlit.q.1693f5198c3b63a5.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["1693F5198C3B63A5"]
 			description: [
-				"{everlit.quest.inspection_ae2_interface.text0}"
-				"{everlit.quest.inspection_ae2_interface.text1}"
+				"{everlit.q.25f5cc386859bfaa.d0}"
+				"{everlit.q.25f5cc386859bfaa.d1}"
 			]
 			icon: "ae2:interface"
 			id: "25F5CC386859BFAA"
@@ -161,7 +161,7 @@
 					advancement: "everlit:inspection/ae2_interface"
 					criterion: ""
 					id: "1C394163F5746573"
-					title: "{everlit.quest.inspection_ae2_interface.task0}"
+					title: "{everlit.q.25f5cc386859bfaa.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["25F5CC386859BFAA"]
 			description: [
-				"{everlit.quest.inspection_ae2_pattern_provider.text0}"
-				"{everlit.quest.inspection_ae2_pattern_provider.text1}"
+				"{everlit.q.149ab17f0546a6d0.d0}"
+				"{everlit.q.149ab17f0546a6d0.d1}"
 			]
 			icon: "ae2:pattern_provider"
 			id: "149AB17F0546A6D0"
@@ -184,7 +184,7 @@
 					advancement: "everlit:inspection/ae2_pattern_provider"
 					criterion: ""
 					id: "168C9F24FD48314B"
-					title: "{everlit.quest.inspection_ae2_pattern_provider.task0}"
+					title: "{everlit.q.149ab17f0546a6d0.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.inspection_ae2_crafting_accelerator.text0}"
-				"{everlit.quest.inspection_ae2_crafting_accelerator.text1}"
+				"{everlit.q.0b4d0436e75283b0.d0}"
+				"{everlit.q.0b4d0436e75283b0.d1}"
 			]
 			icon: "ae2:crafting_accelerator"
 			id: "0B4D0436E75283B0"
@@ -207,7 +207,7 @@
 					advancement: "everlit:inspection/ae2_crafting_accelerator"
 					criterion: ""
 					id: "0ACFD06E523BE2CB"
-					title: "{everlit.quest.inspection_ae2_crafting_accelerator.task0}"
+					title: "{everlit.q.0b4d0436e75283b0.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["0B4D0436E75283B0"]
 			description: [
-				"{everlit.quest.inspection_ae2_wireless_access_point.text0}"
-				"{everlit.quest.inspection_ae2_wireless_access_point.text1}"
+				"{everlit.q.5e13ccfd2e3a0a08.d0}"
+				"{everlit.q.5e13ccfd2e3a0a08.d1}"
 			]
 			icon: "ae2:wireless_access_point"
 			id: "5E13CCFD2E3A0A08"
@@ -230,7 +230,7 @@
 					advancement: "everlit:inspection/ae2_wireless_access_point"
 					criterion: ""
 					id: "373D298E862384BA"
-					title: "{everlit.quest.inspection_ae2_wireless_access_point.task0}"
+					title: "{everlit.q.5e13ccfd2e3a0a08.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["5E13CCFD2E3A0A08"]
 			description: [
-				"{everlit.quest.inspection_ae2_growth_accelerator.text0}"
-				"{everlit.quest.inspection_ae2_growth_accelerator.text1}"
+				"{everlit.q.0651ae85b4339d80.d0}"
+				"{everlit.q.0651ae85b4339d80.d1}"
 			]
 			icon: "ae2:growth_accelerator"
 			id: "0651AE85B4339D80"
@@ -253,7 +253,7 @@
 					advancement: "everlit:inspection/ae2_growth_accelerator"
 					criterion: ""
 					id: "5BF579C550B9F899"
-					title: "{everlit.quest.inspection_ae2_growth_accelerator.task0}"
+					title: "{everlit.q.0651ae85b4339d80.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["0651AE85B4339D80"]
 			description: [
-				"{everlit.quest.inspection_ae2_vibration_chamber.text0}"
-				"{everlit.quest.inspection_ae2_vibration_chamber.text1}"
+				"{everlit.q.09aa566c7ce1868b.d0}"
+				"{everlit.q.09aa566c7ce1868b.d1}"
 			]
 			icon: "ae2:vibration_chamber"
 			id: "09AA566C7CE1868B"
@@ -276,7 +276,7 @@
 					advancement: "everlit:inspection/ae2_vibration_chamber"
 					criterion: ""
 					id: "28A5515BD3EDBB08"
-					title: "{everlit.quest.inspection_ae2_vibration_chamber.task0}"
+					title: "{everlit.q.09aa566c7ce1868b.t0}"
 					type: "advancement"
 				}
 			]

@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_naturalist_husbandry_feed_hippo_melon.text0}"]
+			description: ["{everlit.q.7db9dc6e723b0840.d0}"]
 			icon: "minecraft:melon"
 			id: "7DB9DC6E723B0840"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "naturalist:husbandry/feed_hippo_melon"
 					criterion: ""
 					id: "70E04E0E38945E9E"
-					title: "{everlit.quest.practice_naturalist_husbandry_feed_hippo_melon.task0}"
+					title: "{everlit.q.7db9dc6e723b0840.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_breed_crocodile.text0}"]
+			description: ["{everlit.q.40fb562edce65275.d0}"]
 			icon: "alexsmobs:crocodile_egg"
 			id: "40FB562EDCE65275"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "alexsmobs:alexsmobs/breed_crocodile"
 					criterion: ""
 					id: "21D20C771C2FB9CE"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_breed_crocodile.task0}"
+					title: "{everlit.q.40fb562edce65275.t0}"
 					type: "advancement"
 				}
 			]
@@ -50,7 +50,7 @@
 		}
 		{
 			dependencies: ["40FB562EDCE65275"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_crocodile_chestplate.text0}"]
+			description: ["{everlit.q.16209c31cb119608.d0}"]
 			icon: "alexsmobs:crocodile_chestplate"
 			id: "16209C31CB119608"
 			optional: true
@@ -60,7 +60,7 @@
 					advancement: "alexsmobs:alexsmobs/crocodile_chestplate"
 					criterion: ""
 					id: "098D59B5412122E2"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_crocodile_chestplate.task0}"
+					title: "{everlit.q.16209c31cb119608.t0}"
 					type: "advancement"
 				}
 			]
@@ -70,7 +70,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_spiked_scute.text0}"]
+			description: ["{everlit.q.590b211edbe93e7c.d0}"]
 			icon: "alexsmobs:spiked_scute"
 			id: "590B211EDBE93E7C"
 			optional: true
@@ -80,7 +80,7 @@
 					advancement: "alexsmobs:alexsmobs/spiked_scute"
 					criterion: ""
 					id: "5818F1321AB75AC4"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_spiked_scute.task0}"
+					title: "{everlit.q.590b211edbe93e7c.t0}"
 					type: "advancement"
 				}
 			]
@@ -90,7 +90,7 @@
 		}
 		{
 			dependencies: ["590B211EDBE93E7C"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_spiked_turtle_shell.text0}"]
+			description: ["{everlit.q.7afb19ba1e18bf76.d0}"]
 			icon: "alexsmobs:spiked_turtle_shell"
 			id: "7AFB19BA1E18BF76"
 			optional: true
@@ -100,7 +100,7 @@
 					advancement: "alexsmobs:alexsmobs/spiked_turtle_shell"
 					criterion: ""
 					id: "50FF44A0EC1A2CA7"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_spiked_turtle_shell.task0}"
+					title: "{everlit.q.7afb19ba1e18bf76.t0}"
 					type: "advancement"
 				}
 			]
@@ -110,7 +110,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_tame_mantis_shrimp.text0}"]
+			description: ["{everlit.q.7bc21e8026d438e1.d0}"]
 			icon: "minecraft:tropical_fish"
 			id: "7BC21E8026D438E1"
 			optional: true
@@ -120,7 +120,7 @@
 					advancement: "alexsmobs:alexsmobs/tame_mantis_shrimp"
 					criterion: ""
 					id: "54295A9811BCAA74"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_tame_mantis_shrimp.task0}"
+					title: "{everlit.q.7bc21e8026d438e1.t0}"
 					type: "advancement"
 				}
 			]
@@ -130,7 +130,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_orcas_might.text0}"]
+			description: ["{everlit.q.5308bbc8692d9fc5.d0}"]
 			icon: "minecraft:heart_of_the_sea"
 			id: "5308BBC8692D9FC5"
 			optional: true
@@ -140,7 +140,7 @@
 					advancement: "alexsmobs:alexsmobs/orcas_might"
 					criterion: ""
 					id: "4486ECA21BDF7C2D"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_orcas_might.task0}"
+					title: "{everlit.q.5308bbc8692d9fc5.t0}"
 					type: "advancement"
 				}
 			]
@@ -150,7 +150,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_save_cachalot_whale.text0}"]
+			description: ["{everlit.q.1cfbc33a4ad76fc4.d0}"]
 			icon: "alexsmobs:ambergris"
 			id: "1CFBC33A4AD76FC4"
 			optional: true
@@ -160,7 +160,7 @@
 					advancement: "alexsmobs:alexsmobs/save_cachalot_whale"
 					criterion: ""
 					id: "4CFA6B276692BEB3"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_save_cachalot_whale.task0}"
+					title: "{everlit.q.1cfbc33a4ad76fc4.t0}"
 					type: "advancement"
 				}
 			]
@@ -170,7 +170,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_lost_tentacle.text0}"]
+			description: ["{everlit.q.24fa15cbecd539ca.d0}"]
 			icon: "alexsmobs:lost_tentacle"
 			id: "24FA15CBECD539CA"
 			optional: true
@@ -180,7 +180,7 @@
 					advancement: "alexsmobs:alexsmobs/lost_tentacle"
 					criterion: ""
 					id: "3B4EA5E05BB7A828"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_lost_tentacle.task0}"
+					title: "{everlit.q.24fa15cbecd539ca.t0}"
 					type: "advancement"
 				}
 			]
@@ -190,7 +190,7 @@
 		}
 		{
 			dependencies: ["24FA15CBECD539CA"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_squid_grapple.text0}"]
+			description: ["{everlit.q.149a535439ea5bc3.d0}"]
 			icon: "alexsmobs:squid_grapple"
 			id: "149A535439EA5BC3"
 			optional: true
@@ -200,7 +200,7 @@
 					advancement: "alexsmobs:alexsmobs/squid_grapple"
 					criterion: ""
 					id: "2060C31B9D6B54E1"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_squid_grapple.task0}"
+					title: "{everlit.q.149a535439ea5bc3.t0}"
 					type: "advancement"
 				}
 			]
@@ -210,7 +210,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_fish_bones.text0}"]
+			description: ["{everlit.q.50db53472d877299.d0}"]
 			icon: "alexsmobs:fish_bones"
 			id: "50DB53472D877299"
 			optional: true
@@ -220,7 +220,7 @@
 					advancement: "alexsmobs:alexsmobs/fish_bones"
 					criterion: ""
 					id: "694EA69C3AA79B6D"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_fish_bones.task0}"
+					title: "{everlit.q.50db53472d877299.t0}"
 					type: "advancement"
 				}
 			]
@@ -230,7 +230,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_echolocator.text0}"]
+			description: ["{everlit.q.1a6650dc96a1c3b2.d0}"]
 			icon: "alexsmobs:echolocator"
 			id: "1A6650DC96A1C3B2"
 			optional: true
@@ -240,7 +240,7 @@
 					advancement: "alexsmobs:alexsmobs/echolocator"
 					criterion: ""
 					id: "3A5454D9DD0DAA5B"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_echolocator.task0}"
+					title: "{everlit.q.1a6650dc96a1c3b2.t0}"
 					type: "advancement"
 				}
 			]
@@ -250,7 +250,7 @@
 		}
 		{
 			dependencies: ["1A6650DC96A1C3B2"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_strange_fish_finder.text0}"]
+			description: ["{everlit.q.0247cce6b42c2406.d0}"]
 			icon: "alexsmobs:pupfish_locator"
 			id: "0247CCE6B42C2406"
 			optional: true
@@ -260,7 +260,7 @@
 					advancement: "alexsmobs:alexsmobs/strange_fish_finder"
 					criterion: ""
 					id: "2FD09138A2B978C4"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_strange_fish_finder.task0}"
+					title: "{everlit.q.0247cce6b42c2406.t0}"
 					type: "advancement"
 				}
 			]
@@ -270,7 +270,7 @@
 		}
 		{
 			dependencies: ["0247CCE6B42C2406"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_devils_hole_pupfish_bucket.text0}"]
+			description: ["{everlit.q.59ce31bd828b57fe.d0}"]
 			icon: "alexsmobs:devils_hole_pupfish_bucket"
 			id: "59CE31BD828B57FE"
 			optional: true
@@ -280,7 +280,7 @@
 					advancement: "alexsmobs:alexsmobs/devils_hole_pupfish_bucket"
 					criterion: ""
 					id: "19BB53CFEFF05334"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_devils_hole_pupfish_bucket.task0}"
+					title: "{everlit.q.59ce31bd828b57fe.t0}"
 					type: "advancement"
 				}
 			]
@@ -290,7 +290,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_rainbow_jelly.text0}"]
+			description: ["{everlit.q.6548d9a938576400.d0}"]
 			icon: "alexsmobs:rainbow_jelly"
 			id: "6548D9A938576400"
 			optional: true
@@ -300,7 +300,7 @@
 					advancement: "alexsmobs:alexsmobs/rainbow_jelly"
 					criterion: ""
 					id: "6EBF4DF554D0D9E5"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_rainbow_jelly.task0}"
+					title: "{everlit.q.6548d9a938576400.t0}"
 					type: "advancement"
 				}
 			]
@@ -310,7 +310,7 @@
 		}
 		{
 			dependencies: ["6548D9A938576400"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_rainbow_glass.text0}"]
+			description: ["{everlit.q.3c9289eedcd20180.d0}"]
 			icon: "alexsmobs:rainbow_glass"
 			id: "3C9289EEDCD20180"
 			optional: true
@@ -320,7 +320,7 @@
 					advancement: "alexsmobs:alexsmobs/rainbow_glass"
 					criterion: ""
 					id: "0CBD0B68ED597FD0"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_rainbow_glass.task0}"
+					title: "{everlit.q.3c9289eedcd20180.t0}"
 					type: "advancement"
 				}
 			]
@@ -330,7 +330,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_seagull_steal.text0}"]
+			description: ["{everlit.q.69ab66753a5e6a13.d0}"]
 			icon: "minecraft:bread"
 			id: "69AB66753A5E6A13"
 			optional: true
@@ -340,7 +340,7 @@
 					advancement: "alexsmobs:alexsmobs/seagull_steal"
 					criterion: ""
 					id: "0A30CDFE766B778B"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_seagull_steal.task0}"
+					title: "{everlit.q.69ab66753a5e6a13.t0}"
 					type: "advancement"
 				}
 			]

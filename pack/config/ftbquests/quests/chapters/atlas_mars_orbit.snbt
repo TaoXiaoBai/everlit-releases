@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["56E8A87199AC149A"]
-			description: ["{everlit.quest.travel_mars_orbit_enter.text0}"]
+			description: ["{everlit.q.10e8eb20e137f69d.d0}"]
 			icon: "minecraft:spyglass"
 			id: "10E8EB20E137F69D"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "everlit:atlas/mars_orbit/enter"
 					criterion: ""
 					id: "59A9B9C86FA2FC5B"
-					title: "{everlit.quest.travel_mars_orbit_enter.task0}"
+					title: "{everlit.q.10e8eb20e137f69d.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["10E8EB20E137F69D"]
-			description: ["{everlit.quest.travel_mars_orbit_leave.text0}"]
+			description: ["{everlit.q.0c1f08f4f54ac8a9.d0}"]
 			icon: "minecraft:compass"
 			id: "0C1F08F4F54AC8A9"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "everlit:atlas/mars_orbit/leave"
 					criterion: ""
 					id: "3F0FB9067110C4E2"
-					title: "{everlit.quest.travel_mars_orbit_leave.task0}"
+					title: "{everlit.q.0c1f08f4f54ac8a9.t0}"
 					type: "advancement"
 				}
 			]

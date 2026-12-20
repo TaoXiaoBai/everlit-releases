@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_tame_tarantula_hawk.text0}"]
+			description: ["{everlit.q.19349444c9ccaeba.d0}"]
 			icon: "minecraft:spider_eye"
 			id: "19349444C9CCAEBA"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "alexsmobs:alexsmobs/tame_tarantula_hawk"
 					criterion: ""
 					id: "1C3EED26FA48D7A1"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_tame_tarantula_hawk.task0}"
+					title: "{everlit.q.19349444c9ccaeba.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_maraca.text0}"]
+			description: ["{everlit.q.0bd03ac172408c7e.d0}"]
 			icon: "alexsmobs:maraca"
 			id: "0BD03AC172408C7E"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "alexsmobs:alexsmobs/maraca"
 					criterion: ""
 					id: "485B62F6C8ECF271"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_maraca.task0}"
+					title: "{everlit.q.0bd03ac172408c7e.t0}"
 					type: "advancement"
 				}
 			]
@@ -50,7 +50,7 @@
 		}
 		{
 			dependencies: ["0BD03AC172408C7E"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_la_cucaracha.text0}"]
+			description: ["{everlit.q.4586da49932e7e61.d0}"]
 			icon: "alexsmobs:cockroach_wing"
 			id: "4586DA49932E7E61"
 			optional: true
@@ -60,7 +60,7 @@
 					advancement: "alexsmobs:alexsmobs/la_cucaracha"
 					criterion: ""
 					id: "7C51C4CDBEE78BC7"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_la_cucaracha.task0}"
+					title: "{everlit.q.4586da49932e7e61.t0}"
 					type: "advancement"
 				}
 			]
@@ -70,7 +70,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_gustmaker.text0}"]
+			description: ["{everlit.q.34ac1640a42a4b83.d0}"]
 			icon: "alexsmobs:gustmaker"
 			id: "34AC1640A42A4B83"
 			optional: true
@@ -80,7 +80,7 @@
 					advancement: "alexsmobs:alexsmobs/gustmaker"
 					criterion: ""
 					id: "353DBACF525B60AB"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_gustmaker.task0}"
+					title: "{everlit.q.34ac1640a42a4b83.t0}"
 					type: "advancement"
 				}
 			]
@@ -90,7 +90,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_pocket_sand.text0}"]
+			description: ["{everlit.q.37c2aa0e0a49143a.d0}"]
 			icon: "alexsmobs:pocket_sand"
 			id: "37C2AA0E0A49143A"
 			optional: true
@@ -100,7 +100,7 @@
 					advancement: "alexsmobs:alexsmobs/pocket_sand"
 					criterion: ""
 					id: "145C30AD765328C2"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_pocket_sand.task0}"
+					title: "{everlit.q.37c2aa0e0a49143a.t0}"
 					type: "advancement"
 				}
 			]
@@ -110,7 +110,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_underminer.text0}"]
+			description: ["{everlit.q.0bc6b4d88d54c044.d0}"]
 			icon: "minecraft:iron_pickaxe"
 			id: "0BC6B4D88D54C044"
 			optional: true
@@ -120,7 +120,7 @@
 					advancement: "alexsmobs:alexsmobs/underminer"
 					criterion: ""
 					id: "2688EC8830050087"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_underminer.task0}"
+					title: "{everlit.q.0bc6b4d88d54c044.t0}"
 					type: "advancement"
 				}
 			]
@@ -130,7 +130,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_ghostly_pickaxe.text0}"]
+			description: ["{everlit.q.25963d367be52592.d0}"]
 			icon: "alexsmobs:ghostly_pickaxe"
 			id: "25963D367BE52592"
 			optional: true
@@ -140,7 +140,7 @@
 					advancement: "alexsmobs:alexsmobs/ghostly_pickaxe"
 					criterion: ""
 					id: "340820D42C53D675"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_ghostly_pickaxe.task0}"
+					title: "{everlit.q.25963d367be52592.t0}"
 					type: "advancement"
 				}
 			]
@@ -150,7 +150,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_rocky_shell.text0}"]
+			description: ["{everlit.q.4c8c037b55851f0d.d0}"]
 			icon: "alexsmobs:rocky_shell"
 			id: "4C8C037B55851F0D"
 			optional: true
@@ -160,7 +160,7 @@
 					advancement: "alexsmobs:alexsmobs/rocky_shell"
 					criterion: ""
 					id: "7DC1F9ED62230D92"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_rocky_shell.task0}"
+					title: "{everlit.q.4c8c037b55851f0d.t0}"
 					type: "advancement"
 				}
 			]
@@ -170,7 +170,7 @@
 		}
 		{
 			dependencies: ["4C8C037B55851F0D"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_rocky_chestplate.text0}"]
+			description: ["{everlit.q.054784805b96f0f4.d0}"]
 			icon: "alexsmobs:rocky_chestplate"
 			id: "054784805B96F0F4"
 			optional: true
@@ -180,7 +180,7 @@
 					advancement: "alexsmobs:alexsmobs/rocky_chestplate"
 					criterion: ""
 					id: "21A071765949ADDF"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_rocky_chestplate.task0}"
+					title: "{everlit.q.054784805b96f0f4.t0}"
 					type: "advancement"
 				}
 			]
@@ -190,7 +190,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_sculk_boomer.text0}"]
+			description: ["{everlit.q.0592ed30dea3760f.d0}"]
 			icon: "alexsmobs:sculk_boomer"
 			id: "0592ED30DEA3760F"
 			optional: true
@@ -200,7 +200,7 @@
 					advancement: "alexsmobs:alexsmobs/sculk_boomer"
 					criterion: ""
 					id: "21B40C604964579D"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_sculk_boomer.task0}"
+					title: "{everlit.q.0592ed30dea3760f.t0}"
 					type: "advancement"
 				}
 			]
@@ -210,7 +210,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_froststalker_kill.text0}"]
+			description: ["{everlit.q.4326d296f240f517.d0}"]
 			icon: "alexsmobs:froststalker_horn"
 			id: "4326D296F240F517"
 			optional: true
@@ -220,7 +220,7 @@
 					advancement: "alexsmobs:alexsmobs/froststalker_kill"
 					criterion: ""
 					id: "07C807ECC7A5275C"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_froststalker_kill.task0}"
+					title: "{everlit.q.4326d296f240f517.t0}"
 					type: "advancement"
 				}
 			]
@@ -230,7 +230,7 @@
 		}
 		{
 			dependencies: ["4326D296F240F517"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_froststalker_helmet.text0}"]
+			description: ["{everlit.q.751dfe1410ec1763.d0}"]
 			icon: "alexsmobs:froststalker_helmet"
 			id: "751DFE1410EC1763"
 			optional: true
@@ -240,7 +240,7 @@
 					advancement: "alexsmobs:alexsmobs/froststalker_helmet"
 					criterion: ""
 					id: "4FD51C8019509810"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_froststalker_helmet.task0}"
+					title: "{everlit.q.751dfe1410ec1763.t0}"
 					type: "advancement"
 				}
 			]
@@ -250,7 +250,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_breed_froststalker.text0}"]
+			description: ["{everlit.q.591edaa32b53f0e7.d0}"]
 			icon: "minecraft:porkchop"
 			id: "591EDAA32B53F0E7"
 			optional: true
@@ -260,7 +260,7 @@
 					advancement: "alexsmobs:alexsmobs/breed_froststalker"
 					criterion: ""
 					id: "54DF1DA8DD28F717"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_breed_froststalker.task0}"
+					title: "{everlit.q.591edaa32b53f0e7.t0}"
 					type: "advancement"
 				}
 			]
@@ -270,7 +270,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_stink_bottle.text0}"]
+			description: ["{everlit.q.6158504caa4e8eb2.d0}"]
 			icon: "alexsmobs:stink_bottle"
 			id: "6158504CAA4E8EB2"
 			optional: true
@@ -280,7 +280,7 @@
 					advancement: "alexsmobs:alexsmobs/stink_bottle"
 					criterion: ""
 					id: "0C85D33180AE9AEE"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_stink_bottle.task0}"
+					title: "{everlit.q.6158504caa4e8eb2.t0}"
 					type: "advancement"
 				}
 			]
@@ -290,7 +290,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_alexsmobs_alexsmobs_stink_ray.text0}"]
+			description: ["{everlit.q.0d6aeb925b745157.d0}"]
 			icon: "alexsmobs:stink_ray"
 			id: "0D6AEB925B745157"
 			optional: true
@@ -300,7 +300,7 @@
 					advancement: "alexsmobs:alexsmobs/stink_ray"
 					criterion: ""
 					id: "4A38EFCE215AE9FA"
-					title: "{everlit.quest.practice_alexsmobs_alexsmobs_stink_ray.task0}"
+					title: "{everlit.q.0d6aeb925b745157.t0}"
 					type: "advancement"
 				}
 			]

@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["781DB55A0F7D388F"]
-			description: ["{everlit.quest.travel_otherside_enter.text0}"]
+			description: ["{everlit.q.68ab6b412745fbf3.d0}"]
 			icon: "deeperdarker:sculk_bone"
 			id: "68AB6B412745FBF3"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "everlit:atlas/otherside/enter"
 					criterion: ""
 					id: "7A708CAE96FB6129"
-					title: "{everlit.quest.travel_otherside_enter.task0}"
+					title: "{everlit.q.68ab6b412745fbf3.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["68AB6B412745FBF3"]
-			description: ["{everlit.quest.travel_otherside_leave.text0}"]
+			description: ["{everlit.q.28f950eefb7446d6.d0}"]
 			icon: "minecraft:compass"
 			id: "28F950EEFB7446D6"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "everlit:atlas/otherside/leave"
 					criterion: ""
 					id: "230C6701D17041EB"
-					title: "{everlit.quest.travel_otherside_leave.task0}"
+					title: "{everlit.q.28f950eefb7446d6.t0}"
 					type: "advancement"
 				}
 			]
@@ -50,7 +50,7 @@
 		}
 		{
 			dependencies: ["68AB6B412745FBF3"]
-			description: ["{everlit.quest.travel_otherside_site_ancient_temple.text0}"]
+			description: ["{everlit.q.440e65a472a11bfb.d0}"]
 			icon: "minecraft:map"
 			id: "440E65A472A11BFB"
 			optional: true
@@ -60,7 +60,7 @@
 					advancement: "everlit:atlas/otherside/site_ancient_temple"
 					criterion: ""
 					id: "453DBC50B72F33DC"
-					title: "{everlit.quest.travel_otherside_site_ancient_temple.task0}"
+					title: "{everlit.q.440e65a472a11bfb.t0}"
 					type: "advancement"
 				}
 			]
@@ -70,7 +70,7 @@
 		}
 		{
 			dependencies: ["68AB6B412745FBF3"]
-			description: ["{everlit.quest.travel_otherside_hunt_stalker.text0}"]
+			description: ["{everlit.q.609752a95a86f9d1.d0}"]
 			icon: "minecraft:iron_sword"
 			id: "609752A95A86F9D1"
 			optional: true
@@ -80,7 +80,7 @@
 					advancement: "everlit:atlas/otherside/hunt_stalker"
 					criterion: ""
 					id: "234203BEA9BB5F5D"
-					title: "{everlit.quest.travel_otherside_hunt_stalker.task0}"
+					title: "{everlit.q.609752a95a86f9d1.t0}"
 					type: "advancement"
 				}
 			]

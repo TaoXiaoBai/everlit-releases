@@ -11,8 +11,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.pasture_breed_minecraft_chicken.text0}"
-				"{everlit.quest.pasture_breed_minecraft_chicken.text1}"
+				"{everlit.q.3097754ca1b12db2.d0}"
+				"{everlit.q.3097754ca1b12db2.d1}"
 			]
 			icon: "minecraft:wheat_seeds"
 			id: "3097754CA1B12DB2"
@@ -23,7 +23,7 @@
 					advancement: "everlit:pasture/breed_minecraft_chicken"
 					criterion: ""
 					id: "75892CD931F1076A"
-					title: "{everlit.quest.pasture_breed_minecraft_chicken.task0}"
+					title: "{everlit.q.3097754ca1b12db2.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["3097754CA1B12DB2"]
 			description: [
-				"{everlit.quest.pasture_breed_minecraft_cow.text0}"
-				"{everlit.quest.pasture_breed_minecraft_cow.text1}"
+				"{everlit.q.246e31e62d30c72e.d0}"
+				"{everlit.q.246e31e62d30c72e.d1}"
 			]
 			icon: "minecraft:wheat"
 			id: "246E31E62D30C72E"
@@ -46,7 +46,7 @@
 					advancement: "everlit:pasture/breed_minecraft_cow"
 					criterion: ""
 					id: "739E545031218230"
-					title: "{everlit.quest.pasture_breed_minecraft_cow.task0}"
+					title: "{everlit.q.246e31e62d30c72e.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["246E31E62D30C72E"]
 			description: [
-				"{everlit.quest.pasture_breed_minecraft_pig.text0}"
-				"{everlit.quest.pasture_breed_minecraft_pig.text1}"
+				"{everlit.q.4eac9097b37a1df7.d0}"
+				"{everlit.q.4eac9097b37a1df7.d1}"
 			]
 			icon: "minecraft:carrot"
 			id: "4EAC9097B37A1DF7"
@@ -69,7 +69,7 @@
 					advancement: "everlit:pasture/breed_minecraft_pig"
 					criterion: ""
 					id: "2837C8BCB82AA61E"
-					title: "{everlit.quest.pasture_breed_minecraft_pig.task0}"
+					title: "{everlit.q.4eac9097b37a1df7.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["4EAC9097B37A1DF7"]
 			description: [
-				"{everlit.quest.pasture_breed_minecraft_sheep.text0}"
-				"{everlit.quest.pasture_breed_minecraft_sheep.text1}"
+				"{everlit.q.63fc1b8be21d5000.d0}"
+				"{everlit.q.63fc1b8be21d5000.d1}"
 			]
 			icon: "minecraft:white_wool"
 			id: "63FC1B8BE21D5000"
@@ -92,7 +92,7 @@
 					advancement: "everlit:pasture/breed_minecraft_sheep"
 					criterion: ""
 					id: "2E98B90B721D8676"
-					title: "{everlit.quest.pasture_breed_minecraft_sheep.task0}"
+					title: "{everlit.q.63fc1b8be21d5000.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.pasture_breed_minecraft_rabbit.text0}"
-				"{everlit.quest.pasture_breed_minecraft_rabbit.text1}"
+				"{everlit.q.2beb867aca0b1517.d0}"
+				"{everlit.q.2beb867aca0b1517.d1}"
 			]
 			icon: "minecraft:dandelion"
 			id: "2BEB867ACA0B1517"
@@ -115,7 +115,7 @@
 					advancement: "everlit:pasture/breed_minecraft_rabbit"
 					criterion: ""
 					id: "683A42B60736AD50"
-					title: "{everlit.quest.pasture_breed_minecraft_rabbit.task0}"
+					title: "{everlit.q.2beb867aca0b1517.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["2BEB867ACA0B1517"]
 			description: [
-				"{everlit.quest.pasture_breed_minecraft_goat.text0}"
-				"{everlit.quest.pasture_breed_minecraft_goat.text1}"
+				"{everlit.q.792b0df1c6928e06.d0}"
+				"{everlit.q.792b0df1c6928e06.d1}"
 			]
 			icon: "minecraft:goat_horn"
 			id: "792B0DF1C6928E06"
@@ -138,7 +138,7 @@
 					advancement: "everlit:pasture/breed_minecraft_goat"
 					criterion: ""
 					id: "58C1363690E2F9E1"
-					title: "{everlit.quest.pasture_breed_minecraft_goat.task0}"
+					title: "{everlit.q.792b0df1c6928e06.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["792B0DF1C6928E06"]
 			description: [
-				"{everlit.quest.pasture_breed_minecraft_horse.text0}"
-				"{everlit.quest.pasture_breed_minecraft_horse.text1}"
+				"{everlit.q.0be9bcf5a72879db.d0}"
+				"{everlit.q.0be9bcf5a72879db.d1}"
 			]
 			icon: "minecraft:golden_carrot"
 			id: "0BE9BCF5A72879DB"
@@ -161,7 +161,7 @@
 					advancement: "everlit:pasture/breed_minecraft_horse"
 					criterion: ""
 					id: "14D85242AC67ADB7"
-					title: "{everlit.quest.pasture_breed_minecraft_horse.task0}"
+					title: "{everlit.q.0be9bcf5a72879db.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["0BE9BCF5A72879DB"]
 			description: [
-				"{everlit.quest.pasture_breed_minecraft_donkey.text0}"
-				"{everlit.quest.pasture_breed_minecraft_donkey.text1}"
+				"{everlit.q.2e284c2a1c3d4d1b.d0}"
+				"{everlit.q.2e284c2a1c3d4d1b.d1}"
 			]
 			icon: "minecraft:chest"
 			id: "2E284C2A1C3D4D1B"
@@ -184,7 +184,7 @@
 					advancement: "everlit:pasture/breed_minecraft_donkey"
 					criterion: ""
 					id: "0E930F581C60D659"
-					title: "{everlit.quest.pasture_breed_minecraft_donkey.task0}"
+					title: "{everlit.q.2e284c2a1c3d4d1b.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.pasture_breed_minecraft_mule.text0}"
-				"{everlit.quest.pasture_breed_minecraft_mule.text1}"
+				"{everlit.q.1c7980543e9b7a8d.d0}"
+				"{everlit.q.1c7980543e9b7a8d.d1}"
 			]
 			icon: "minecraft:saddle"
 			id: "1C7980543E9B7A8D"
@@ -207,7 +207,7 @@
 					advancement: "everlit:pasture/breed_minecraft_mule"
 					criterion: ""
 					id: "2A41FF5B0C8D0B5E"
-					title: "{everlit.quest.pasture_breed_minecraft_mule.task0}"
+					title: "{everlit.q.1c7980543e9b7a8d.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["1C7980543E9B7A8D"]
 			description: [
-				"{everlit.quest.pasture_breed_minecraft_llama.text0}"
-				"{everlit.quest.pasture_breed_minecraft_llama.text1}"
+				"{everlit.q.096e52f7178dd7c3.d0}"
+				"{everlit.q.096e52f7178dd7c3.d1}"
 			]
 			icon: "minecraft:hay_block"
 			id: "096E52F7178DD7C3"
@@ -230,7 +230,7 @@
 					advancement: "everlit:pasture/breed_minecraft_llama"
 					criterion: ""
 					id: "6937F41A0D89043F"
-					title: "{everlit.quest.pasture_breed_minecraft_llama.task0}"
+					title: "{everlit.q.096e52f7178dd7c3.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["096E52F7178DD7C3"]
 			description: [
-				"{everlit.quest.pasture_breed_minecraft_cat.text0}"
-				"{everlit.quest.pasture_breed_minecraft_cat.text1}"
+				"{everlit.q.4d185766eadb06c6.d0}"
+				"{everlit.q.4d185766eadb06c6.d1}"
 			]
 			icon: "minecraft:cod"
 			id: "4D185766EADB06C6"
@@ -253,7 +253,7 @@
 					advancement: "everlit:pasture/breed_minecraft_cat"
 					criterion: ""
 					id: "4E1031E03E676A0B"
-					title: "{everlit.quest.pasture_breed_minecraft_cat.task0}"
+					title: "{everlit.q.4d185766eadb06c6.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["4D185766EADB06C6"]
 			description: [
-				"{everlit.quest.pasture_breed_minecraft_wolf.text0}"
-				"{everlit.quest.pasture_breed_minecraft_wolf.text1}"
+				"{everlit.q.187fb4fb511076d0.d0}"
+				"{everlit.q.187fb4fb511076d0.d1}"
 			]
 			icon: "minecraft:bone"
 			id: "187FB4FB511076D0"
@@ -276,7 +276,7 @@
 					advancement: "everlit:pasture/breed_minecraft_wolf"
 					criterion: ""
 					id: "000A4C9A7DDFE7EF"
-					title: "{everlit.quest.pasture_breed_minecraft_wolf.task0}"
+					title: "{everlit.q.187fb4fb511076d0.t0}"
 					type: "advancement"
 				}
 			]

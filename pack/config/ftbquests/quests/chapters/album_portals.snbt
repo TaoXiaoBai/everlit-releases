@@ -11,8 +11,8 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.album_site_incendium_piglin_village.text0}"
-				"{everlit.quest.album_site_incendium_piglin_village.text1}"
+				"{everlit.q.3b31960abd632b4d.d0}"
+				"{everlit.q.3b31960abd632b4d.d1}"
 			]
 			icon: "minecraft:gold_ingot"
 			id: "3B31960ABD632B4D"
@@ -23,7 +23,7 @@
 					advancement: "everlit:album/site_incendium_piglin_village"
 					criterion: ""
 					id: "33E9D15C2F7337B8"
-					title: "{everlit.quest.album_site_incendium_piglin_village.task0}"
+					title: "{everlit.q.3b31960abd632b4d.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["3B31960ABD632B4D"]
 			description: [
-				"{everlit.quest.album_site_incendium_pipeline.text0}"
-				"{everlit.quest.album_site_incendium_pipeline.text1}"
+				"{everlit.q.3f154f84609db0ab.d0}"
+				"{everlit.q.3f154f84609db0ab.d1}"
 			]
 			icon: "minecraft:copper_ingot"
 			id: "3F154F84609DB0AB"
@@ -46,7 +46,7 @@
 					advancement: "everlit:album/site_incendium_pipeline"
 					criterion: ""
 					id: "3FD4A0E8D7F07B99"
-					title: "{everlit.quest.album_site_incendium_pipeline.task0}"
+					title: "{everlit.q.3f154f84609db0ab.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["3F154F84609DB0AB"]
 			description: [
-				"{everlit.quest.album_site_incendium_quartz_kitchen.text0}"
-				"{everlit.quest.album_site_incendium_quartz_kitchen.text1}"
+				"{everlit.q.25ec2c7830bc13b8.d0}"
+				"{everlit.q.25ec2c7830bc13b8.d1}"
 			]
 			icon: "minecraft:quartz"
 			id: "25EC2C7830BC13B8"
@@ -69,7 +69,7 @@
 					advancement: "everlit:album/site_incendium_quartz_kitchen"
 					criterion: ""
 					id: "4946FA74E1B561EB"
-					title: "{everlit.quest.album_site_incendium_quartz_kitchen.task0}"
+					title: "{everlit.q.25ec2c7830bc13b8.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["25EC2C7830BC13B8"]
 			description: [
-				"{everlit.quest.album_site_incendium_ruined_lab.text0}"
-				"{everlit.quest.album_site_incendium_ruined_lab.text1}"
+				"{everlit.q.1f03601e93083b6c.d0}"
+				"{everlit.q.1f03601e93083b6c.d1}"
 			]
 			icon: "minecraft:brewing_stand"
 			id: "1F03601E93083B6C"
@@ -92,7 +92,7 @@
 					advancement: "everlit:album/site_incendium_ruined_lab"
 					criterion: ""
 					id: "1C4AE7BE0D3F397B"
-					title: "{everlit.quest.album_site_incendium_ruined_lab.task0}"
+					title: "{everlit.q.1f03601e93083b6c.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.album_site_twilightforest_hedge_maze.text0}"
-				"{everlit.quest.album_site_twilightforest_hedge_maze.text1}"
+				"{everlit.q.5e3c338aa45a5b23.d0}"
+				"{everlit.q.5e3c338aa45a5b23.d1}"
 			]
 			icon: "minecraft:oak_leaves"
 			id: "5E3C338AA45A5B23"
@@ -115,7 +115,7 @@
 					advancement: "everlit:album/site_twilightforest_hedge_maze"
 					criterion: ""
 					id: "20A0837FF0B8D240"
-					title: "{everlit.quest.album_site_twilightforest_hedge_maze.task0}"
+					title: "{everlit.q.5e3c338aa45a5b23.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["5E3C338AA45A5B23"]
 			description: [
-				"{everlit.quest.album_site_twilightforest_quest_grove.text0}"
-				"{everlit.quest.album_site_twilightforest_quest_grove.text1}"
+				"{everlit.q.15f0f845e553fe8e.d0}"
+				"{everlit.q.15f0f845e553fe8e.d1}"
 			]
 			icon: "minecraft:purple_wool"
 			id: "15F0F845E553FE8E"
@@ -138,7 +138,7 @@
 					advancement: "everlit:album/site_twilightforest_quest_grove"
 					criterion: ""
 					id: "6092B615D9C8089C"
-					title: "{everlit.quest.album_site_twilightforest_quest_grove.task0}"
+					title: "{everlit.q.15f0f845e553fe8e.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["15F0F845E553FE8E"]
 			description: [
-				"{everlit.quest.album_site_twilightforest_large_hollow_hill.text0}"
-				"{everlit.quest.album_site_twilightforest_large_hollow_hill.text1}"
+				"{everlit.q.16be7093f083a193.d0}"
+				"{everlit.q.16be7093f083a193.d1}"
 			]
 			icon: "minecraft:gold_ore"
 			id: "16BE7093F083A193"
@@ -161,7 +161,7 @@
 					advancement: "everlit:album/site_twilightforest_large_hollow_hill"
 					criterion: ""
 					id: "78AA3812030E8220"
-					title: "{everlit.quest.album_site_twilightforest_large_hollow_hill.task0}"
+					title: "{everlit.q.16be7093f083a193.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["16BE7093F083A193"]
 			description: [
-				"{everlit.quest.album_site_twilightforest_troll_cave.text0}"
-				"{everlit.quest.album_site_twilightforest_troll_cave.text1}"
+				"{everlit.q.1c66b6a4b0ef0cd4.d0}"
+				"{everlit.q.1c66b6a4b0ef0cd4.d1}"
 			]
 			icon: "minecraft:obsidian"
 			id: "1C66B6A4B0EF0CD4"
@@ -184,7 +184,7 @@
 					advancement: "everlit:album/site_twilightforest_troll_cave"
 					criterion: ""
 					id: "17949C7092D55A9C"
-					title: "{everlit.quest.album_site_twilightforest_troll_cave.task0}"
+					title: "{everlit.q.1c66b6a4b0ef0cd4.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.album_site_the_bumblezone_bee_house.text0}"
-				"{everlit.quest.album_site_the_bumblezone_bee_house.text1}"
+				"{everlit.q.0f0a0b511b8f2891.d0}"
+				"{everlit.q.0f0a0b511b8f2891.d1}"
 			]
 			icon: "minecraft:beehive"
 			id: "0F0A0B511B8F2891"
@@ -207,7 +207,7 @@
 					advancement: "everlit:album/site_the_bumblezone_bee_house"
 					criterion: ""
 					id: "7BA55150B6C50C64"
-					title: "{everlit.quest.album_site_the_bumblezone_bee_house.task0}"
+					title: "{everlit.q.0f0a0b511b8f2891.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["0F0A0B511B8F2891"]
 			description: [
-				"{everlit.quest.album_site_the_bumblezone_hanging_garden.text0}"
-				"{everlit.quest.album_site_the_bumblezone_hanging_garden.text1}"
+				"{everlit.q.30fc57c38416c3d8.d0}"
+				"{everlit.q.30fc57c38416c3d8.d1}"
 			]
 			icon: "minecraft:flowering_azalea"
 			id: "30FC57C38416C3D8"
@@ -230,7 +230,7 @@
 					advancement: "everlit:album/site_the_bumblezone_hanging_garden"
 					criterion: ""
 					id: "2393C1DD16C984B2"
-					title: "{everlit.quest.album_site_the_bumblezone_hanging_garden.task0}"
+					title: "{everlit.q.30fc57c38416c3d8.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["30FC57C38416C3D8"]
 			description: [
-				"{everlit.quest.album_site_the_bumblezone_subway.text0}"
-				"{everlit.quest.album_site_the_bumblezone_subway.text1}"
+				"{everlit.q.1af05a6509d49de3.d0}"
+				"{everlit.q.1af05a6509d49de3.d1}"
 			]
 			icon: "minecraft:powered_rail"
 			id: "1AF05A6509D49DE3"
@@ -253,7 +253,7 @@
 					advancement: "everlit:album/site_the_bumblezone_subway"
 					criterion: ""
 					id: "4C5CC55C23BCF232"
-					title: "{everlit.quest.album_site_the_bumblezone_subway.task0}"
+					title: "{everlit.q.1af05a6509d49de3.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["1AF05A6509D49DE3"]
 			description: [
-				"{everlit.quest.album_site_the_bumblezone_candle_parkour.text0}"
-				"{everlit.quest.album_site_the_bumblezone_candle_parkour.text1}"
+				"{everlit.q.69123818bea41a1a.d0}"
+				"{everlit.q.69123818bea41a1a.d1}"
 			]
 			icon: "minecraft:candle"
 			id: "69123818BEA41A1A"
@@ -276,7 +276,7 @@
 					advancement: "everlit:album/site_the_bumblezone_candle_parkour"
 					criterion: ""
 					id: "4C05C265ADAD3A84"
-					title: "{everlit.quest.album_site_the_bumblezone_candle_parkour.task0}"
+					title: "{everlit.q.69123818bea41a1a.t0}"
 					type: "advancement"
 				}
 			]
