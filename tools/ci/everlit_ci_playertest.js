@@ -1813,6 +1813,9 @@ function everlitPlayertestParty(server, player) {
   var old = player.getOffhandItem().copy()
   var team = null
   var personalKey = global.everlitPerks.reach[0]
+  // Rhino 在 finally 中看不到 try 块内声明的局部变量。
+  var hadNode = player.stages.has(personalKey)
+  var withPerk = null
   var personalStages = [personalKey, 'everlit_lit_ch1'].filter(function (key) { return !player.stages.has(key) })
   var ids = JsonIO.read('kubejs/exported/everlit/quests_expected.json').get('ids')
   var file = Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile').INSTANCE
@@ -1851,7 +1854,6 @@ function everlitPlayertestParty(server, player) {
     if (!player.stages.has('everlit_lit_ch1')) player.stages.add('everlit_lit_ch1')
     global.everlitPerkTest.refresh(player, false)
     var withoutPerk = reach.getValue()
-    var hadNode = player.stages.has(personalKey)
     var coins = everlitPlayertestCount(player, token)
     player.give(Item.of(token, 8))
     var task = everlitPlayertestTasks(artisan)[0]
@@ -1860,7 +1862,7 @@ function everlitPlayertestParty(server, player) {
     var reward = artisan.getRewards().get(0)
     personalData.claimReward(player, reward, false)
     global.everlitPerkTest.refresh(player, false)
-    var withPerk = reach.getValue()
+    withPerk = reach.getValue()
     report('上交八枚工匠币领取熟手后本人触及距离增加半格', !hadNode && personalData.isCompleted(artisan) &&
       !reward.isTeamReward() && player.stages.has(personalKey) && everlitPlayertestCount(player, token) == coins &&
       Math.abs(withPerk - withoutPerk - 0.5) < 0.00001, withoutPerk + ' -> ' + withPerk)
