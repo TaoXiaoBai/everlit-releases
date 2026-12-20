@@ -485,6 +485,14 @@ def outputs(root: Path):
             header = HEADER.format(source="design/sheets/quests.json (tower_work)")
             source = header + "global.everlitTowerWork = " + json.dumps(work, indent=2) + "\n"
             files[f"{kjs}/server_scripts/everlit_generated_work.js"] = source.encode("utf-8")
+            mastery = sorted(reward["stage"] for _, q in everlit_quests.all_quests(quests)
+                             for reward in q.get("rewards", [])
+                             if reward.get("stage", "").startswith("everlit_master_"))
+            if len(mastery) != 180 or len(set(mastery)) != len(mastery):
+                raise ValueError("Each of the 180 mastery rewards needs its own stage")
+            header = HEADER.format(source="design/sheets/quests.json (mastery)")
+            source = header + "global.everlitMasteryStages = " + json.dumps(mastery, indent=2) + "\n"
+            files[f"{kjs}/server_scripts/everlit_generated_mastery.js"] = source.encode("utf-8")
         if orders := quests.get("weekly_orders"):
             ids = {"board": everlit_quests.object_id("quest", "board_intro")}
             for guild in orders["pools"]:

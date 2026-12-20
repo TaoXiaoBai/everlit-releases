@@ -216,6 +216,36 @@ function everlitPlayertestRun(server, player) {
     everlitPlayertestRecord('去掉阶段标记后又被拦', again == false, '允许=' + again)
   })
 
+  // 本次单人测试只用真实玩家的阶段后端和临时账本，不读写房主的周目文件。
+  everlitPlayertestGroup('精通继承', function () {
+    var Tag = Java.loadClass('net.minecraft.nbt.CompoundTag')
+    var data = new Tag()
+    data.putInt('everlit_cycle_rule', 1)
+    var api = global.everlitCycle
+    var id = global.everlitAccountId(player)
+    var first = 'everlit_master_artisan_pay'
+    var second = 'everlit_master_artisan_stone_open'
+    var record = {version: 1, owner: id, nodes: [first, second]}
+    if (api.snapshot(player).nodes.length) throw Error('测试玩家之前已有精通')
+    try {
+      var bad = {version: 1, owner: id, nodes: [first, 'everlit_lit_final']}
+      var refused = api.apply(player, data, bad)
+      everlitPlayertestRecord('精通继承拒绝夹带终章', refused == 'bad' && !player.stages.has(first) &&
+        !player.stages.has('everlit_lit_final'), refused)
+      var reply = api.apply(player, data, record)
+      var out = api.snapshot(player)
+      everlitPlayertestRecord('继承夜班与塔内加工，不带点灯', reply == 'received' && out.nodes.length == 2 &&
+        player.stages.has(first) && player.stages.has(second) && !player.stages.has('everlit_lit_ch1'), reply)
+      player.stages.remove(first)
+      player.stages.remove(second)
+      everlitPlayertestRecord('同一世界的继承记录只结算一次', api.apply(player, data, record) == 'late' &&
+        api.snapshot(player).nodes.length == 0, String(data.getInt('everlit_cycle_inherited_' + id)))
+    } finally {
+      if (player.stages.has(first)) player.stages.remove(first)
+      if (player.stages.has(second)) player.stages.remove(second)
+    }
+  })
+
   everlitPlayertestGroup('每一道维度门槛', function () { everlitPlayertestGates(player) })
   for (var n = 1; n <= 7; n++) {
     if (EVERLIT_PLAYERTEST_PARTS[n]) {

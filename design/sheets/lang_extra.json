@@ -205,7 +205,16 @@
     "everlit.week.locked": "第五章点灯后，以生存或冒险模式参加。",
     "everlit.week.open": "本周尚未完成。每周一 00:00 UTC 换题。",
     "everlit.week.count": "周常挑战已完成 %s/%s 批。",
-    "everlit.week.done": "本周挑战已完成。下周一再来。"
+    "everlit.week.done": "本周挑战已完成。下周一再来。",
+    "everlit.cycle.harvest": "本周目灶台火种消耗翻倍，窑炉正常。",
+    "everlit.cycle.builder": "本周目窑炉火种消耗翻倍，灶台正常。",
+    "everlit.cycle.owner": "仅单人房主或服主可开启新周目。",
+    "everlit.cycle.late": "开局首日、登记任何灯塔前才能开启一次。启用后，每人可在首塔点亮和取得精通之前继承一次。",
+    "everlit.cycle.bad": "无法继承。请核对导出文件、本人身份和精通记录。",
+    "everlit.cycle.empty": "请先点亮长明并领取至少一项精通。",
+    "everlit.cycle.saved": "已导出本人的 %s 项精通。同一实例内，再次导出会覆盖旧文件。",
+    "everlit.cycle.received": "已继承 %s 项精通。原任务、物资和余额留在旧世界。",
+    "everlit.cycle.help": "本局已继承 %s 项。旧世界用 /everlit_cycle export。新世界由服主用 /everlit_cycle start 启动，各人用 /everlit_cycle inherit 继承。"
   },
   "en_us": {
     "everlit.travel.warp_locked": "Light a tier V beacon before warping between dimensions. You also need to unlock the destination.",
@@ -413,6 +422,15 @@
     "everlit.week.locked": "Light the chapter V beacon and play in Survival or Adventure.",
     "everlit.week.open": "Open this week. The next challenge starts Monday at 00:00 UTC.",
     "everlit.week.count": "Weekly challenge progress %s/%s batches.",
-    "everlit.week.done": "Weekly challenge complete. Return next Monday."
+    "everlit.week.done": "Weekly challenge complete. Return next Monday.",
+    "everlit.cycle.harvest": "Hearth fuel burns twice as fast in this world. Kiln fuel is unchanged.",
+    "everlit.cycle.builder": "Kiln fuel burns twice as fast in this world. Hearth fuel is unchanged.",
+    "everlit.cycle.owner": "Only the single-player owner or a server operator can start a new cycle.",
+    "everlit.cycle.late": "Start once on the first day before registering any beacon. Inherit once before your first light or mastery.",
+    "everlit.cycle.bad": "Check your exported file, account and mastery records.",
+    "everlit.cycle.empty": "Light Everlit and claim at least one mastery first.",
+    "everlit.cycle.saved": "Exported %s personal masteries. Exporting again in this instance replaces your previous file.",
+    "everlit.cycle.received": "Inherited %s masteries. Your quests, items and balances remain in the old world.",
+    "everlit.cycle.help": "Inherited %s in this world. Use /everlit_cycle export in the old world. In a new world the owner uses /everlit_cycle start, then each player uses /everlit_cycle inherit."
   }
 }
