@@ -589,6 +589,32 @@ function everlitSelftestBeaconGrid(server) {
     var expired = !api.covers(server, dim, x + 81, z) && api.covers(server, dim, x - 80, z)
     b.lit = false
     everlitSelftestRecord('索引不缓存点亮状态和到期半径', extended && expired && !api.covers(server, dim, x, z), '')
+    b.level = 10
+    b.lit = true
+    b.harvestUntil = now + 100
+    api.save(server, list)
+    var boost = api.covers(server, dim, x - 120, z) && !api.covers(server, dim, x - 120.01, z)
+    b.harvestUntil = now
+    everlitSelftestRecord('十级塔有油保护 120 格，缺油恢复 112 格', boost && api.covers(server, dim, x + 112, z) && !api.covers(server, dim, x + 112.01, z), '')
+    b.level = 109
+    b.builderUntil = now + 100
+    everlitSelftestRecord('高阶塔扩大范围不漏掉远端网格', api.covers(server, dim, x + 191, z) && !api.covers(server, dim, x + 192, z), '')
+    b.level = 18
+    b.grid = 'ci_high'
+    b.builderUntil = now
+    var balanceKey = 'everlit_oil_ci_high_builder'
+    var data = server.persistentData
+    var originalBalance = data.getInt(balanceKey)
+    try {
+      data.putInt(balanceKey, 2)
+      var low = api.gridDraw(server, b, now) && b.builderUntil == now && b.builderCredit == 480 && data.getInt(balanceKey) == 0
+      data.putInt(balanceKey, 2)
+      var fed = api.gridDraw(server, b, now + 100)
+      everlitSelftestRecord('十八级塔抵扣余油，只取实际所需的一份', low && fed && b.builderUntil == now + 200 && b.builderCredit == 208 && data.getInt(balanceKey) == 1, String(b.builderCredit))
+    } finally {
+      if (originalBalance) data.putInt(balanceKey, originalBalance)
+      else data.remove(balanceKey)
+    }
     list.pop()
     everlitSelftestRecord('减少一座塔后远端保护消失', !api.covers(server, dim, 63 * 512 - 0.5, z), '')
   } finally {
