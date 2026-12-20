@@ -1,0 +1,163 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guide_start_field"
+	group: "077C3C352C5F6793"
+	icon: "minecraft:wheat"
+	id: "6D2A948C6927BA10"
+	order_index: 62
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_field_farmers_delight.text0}"
+				"{everlit.quest.start_field_farmers_delight.text1}"
+				"{everlit.quest.start_field_farmers_delight.text2}"
+				"{everlit.quest.start_field_farmers_delight.text3}"
+			]
+			icon: "minecraft:wheat"
+			id: "6CC27E0FE969910D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0CE4DF9C5AE28D1B"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_field_farmers_delight.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_field_lets_do_vinery.text0}"
+				"{everlit.quest.start_field_lets_do_vinery.text1}"
+				"{everlit.quest.start_field_lets_do_vinery.text2}"
+			]
+			icon: "minecraft:wheat"
+			id: "155CB9F8592616C5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5E28CF23472C7487"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_field_lets_do_vinery.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_field_productivebees.text0}"
+				"{everlit.quest.start_field_productivebees.text1}"
+				"{everlit.quest.start_field_productivebees.text2}"
+			]
+			icon: "minecraft:wheat"
+			id: "61E0C430F25014B6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "34630D7F60334E7D"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_field_productivebees.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_field_slice_and_dice.text0}"
+				"{everlit.quest.start_field_slice_and_dice.text1}"
+				"{everlit.quest.start_field_slice_and_dice.text2}"
+				"{everlit.quest.start_field_slice_and_dice.text3}"
+			]
+			icon: "minecraft:wheat"
+			id: "38290587478BAB16"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "32F9B31E769F3811"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_field_slice_and_dice.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_field_thermal_cultivation.text0}"
+				"{everlit.quest.start_field_thermal_cultivation.text1}"
+				"{everlit.quest.start_field_thermal_cultivation.text2}"
+			]
+			icon: "minecraft:wheat"
+			id: "45975D46645D7E8A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6C456DA07D355D7D"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_field_thermal_cultivation.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_field_nethers_delight.text0}"
+				"{everlit.quest.start_field_nethers_delight.text1}"
+				"{everlit.quest.start_field_nethers_delight.text2}"
+			]
+			icon: "minecraft:wheat"
+			id: "7271A248752247C1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "73F3A9C5C612E0EB"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_field_nethers_delight.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_field_enders_delight.text0}"
+				"{everlit.quest.start_field_enders_delight.text1}"
+				"{everlit.quest.start_field_enders_delight.text2}"
+			]
+			icon: "minecraft:wheat"
+			id: "019BEFC6D324B0BB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "31829238B4158E0C"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_field_enders_delight.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.start_field.sub0}"]
+	title: "{everlit.chapter.start_field.title}"
+}

@@ -793,6 +793,30 @@ class Expansion(unittest.TestCase):
             for term in (*terms, "EMI", "−20", "94", "−32", "72"):
                 self.assertIn(term, guide)
 
+    def test_mod_guide_coverage(self):
+        book = everlit_quests.load(ci_inputs.ROOT)
+        cards = {q["key"]: q for c in book["chapters"] if c["key"].startswith("start_") for q in c["quests"]}
+        self.assertTrue(cards)
+        for card in cards.values():
+            self.assertTrue(card["optional"])
+            self.assertEqual(card["deps"], ["ch0_questbook"])
+            self.assertEqual(card["tasks"], [{"check": True}])
+            self.assertFalse(card.get("rewards"))
+            self.assertRegex(card["text"][0], r"^第[1-6]章 · (工匠|枢机|营造|秘法|丰饶|远征)会$")
+            self.assertGreaterEqual(len(card["text"]), 3)
+        cited = {k for f in book["facts"] for k in f.get("quests", [])}
+        self.assertGreaterEqual(len(cited.intersection(cards)), 11)
+        index = ci_inputs.ROOT / "docs/MOD-GUIDES.md"
+        if index.exists():
+            md = index.read_text(encoding="utf-8")
+            entries = re.findall(r"^[|] (.*?) [|] `([^`]+)` [|] .*? [|] `(start_[^`]+)` [|]$", md, re.M)
+            unused = re.findall(r"^- `([^`]+)`$", md, re.M)
+            self.assertCountEqual([slug for _, slug, _ in entries] + unused,
+                                  [p.name[:-8] for p in (ci_inputs.ROOT / "pack/mods").glob("*.pw.toml")])
+            self.assertEqual({key for _, _, key in entries}, set(cards))
+            for name, _, key in entries:
+                self.assertIn(name.replace(" & ", " and "), cards[key]["text"][1])
+
     def test_early_quest_handoffs_in_both_languages(self):
         hints = {
             "ch0_campfire.text0": (("背包里留一堆", "额外做一堆"), ("Keep one campfire", "make an extra")),

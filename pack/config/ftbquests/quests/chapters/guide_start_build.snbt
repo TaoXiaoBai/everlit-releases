@@ -1,0 +1,161 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guide_start_build"
+	group: "077C3C352C5F6793"
+	icon: "minecraft:bricks"
+	id: "6489F09F361FDE88"
+	order_index: 63
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_build_chipped.text0}"
+				"{everlit.quest.start_build_chipped.text1}"
+				"{everlit.quest.start_build_chipped.text2}"
+			]
+			icon: "minecraft:bricks"
+			id: "277B7F0AC448055F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1DF42E73CB6720F4"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_build_chipped.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_build_handcrafted.text0}"
+				"{everlit.quest.start_build_handcrafted.text1}"
+				"{everlit.quest.start_build_handcrafted.text2}"
+			]
+			icon: "minecraft:bricks"
+			id: "711429C19A8F5E34"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "415D440B843086B1"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_build_handcrafted.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_build_supplementaries.text0}"
+				"{everlit.quest.start_build_supplementaries.text1}"
+				"{everlit.quest.start_build_supplementaries.text2}"
+			]
+			icon: "minecraft:bricks"
+			id: "69E2DEBF0C2656E7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "79C29C63E66EABA2"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_build_supplementaries.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_build_framedblocks.text0}"
+				"{everlit.quest.start_build_framedblocks.text1}"
+				"{everlit.quest.start_build_framedblocks.text2}"
+			]
+			icon: "minecraft:bricks"
+			id: "3766D6D5B8061AF4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "619DCA8636CCE4F8"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_build_framedblocks.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_build_construction_wand.text0}"
+				"{everlit.quest.start_build_construction_wand.text1}"
+				"{everlit.quest.start_build_construction_wand.text2}"
+			]
+			icon: "minecraft:bricks"
+			id: "01D52937071E85C0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4E93B6A20C809D21"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_build_construction_wand.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_build_minecolonies.text0}"
+				"{everlit.quest.start_build_minecolonies.text1}"
+				"{everlit.quest.start_build_minecolonies.text2}"
+			]
+			icon: "minecraft:bricks"
+			id: "49FBF6200307CB8F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2B524FA21C58F77C"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_build_minecolonies.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.start_build_lightmans_currency.text0}"
+				"{everlit.quest.start_build_lightmans_currency.text1}"
+				"{everlit.quest.start_build_lightmans_currency.text2}"
+			]
+			icon: "minecraft:bricks"
+			id: "737DA83813345E4A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "767AC3082363BD7A"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.start_build_lightmans_currency.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.start_build.sub0}"]
+	title: "{everlit.chapter.start_build.title}"
+}
