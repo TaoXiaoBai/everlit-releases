@@ -2653,6 +2653,61 @@ function everlitRigLatex(level, rig) {
   }
 }
 
+// 五个档位、饮品退瓶和分餐。测试玩家只在隔离服触发完成事件。
+function everlitTestMeals(server) {
+  var Fake = Java.loadClass('net.minecraftforge.common.util.FakePlayerFactory')
+  var Finish = Java.loadClass('net.minecraftforge.event.entity.living.LivingEntityUseItemEvent$Finish')
+  var p = Fake.getMinecraft(server.overworld())
+  var Effects = Java.loadClass('net.minecraft.world.effect.MobEffects')
+  var Instance = Java.loadClass('net.minecraft.world.effect.MobEffectInstance')
+  var Bus = Java.loadClass('net.minecraftforge.common.MinecraftForge').EVENT_BUS
+  var speed = Effects.MOVEMENT_SPEED, vision = Effects.NIGHT_VISION, fire = Effects.FIRE_RESISTANCE
+  var eat = function (id) {
+    Bus.post(new Finish(p, Item.of(id), 0, Item.of('minecraft:bowl')))
+  }
+  var duration = function (effect) {
+    var value = p.getEffect(effect)
+    return value ? value.getDuration() : 0
+  }
+  var clean = function () {
+    p.removeEffect(speed)
+    p.removeEffect(vision)
+    p.removeEffect(fire)
+  }
+  try {
+    var grades = {
+      'farmersdelight:cooked_rice': 1, 'farmersdelight:cabbage_rolls': 2,
+      'farmersdelight:beef_stew': 3, 'farmersdelight:hot_cocoa': 4,
+      'farmersdelight:vegetable_noodles': 5, 'farmersdelight:roast_chicken': 5
+    }
+    Object.keys(grades).forEach(function (id) {
+      clean()
+      var grade = grades[id]
+      var item = Item.of(id)
+      var time = [0,600,1200,2400,6000,12000][grade]
+      eat(id)
+      var durations = [duration(speed),duration(vision),duration(fire)]
+      var expected = [time,grade >= 4 ? time : 0,grade >= 5 ? time : 0]
+      var usable = item.isEdible()
+      var detail = durations.join()
+      if (id == 'farmersdelight:hot_cocoa') {
+        var animation = String(item.getUseAnimation())
+        var result = item.finishUsingItem(server.overworld(), p)
+        usable = animation == 'DRINK' && String(result.id) == 'minecraft:glass_bottle'
+        detail += ' ' + animation + ' ' + result.id
+      }
+      everlitSelftestRecord('远征口粮：' + id, usable && durations.join() == expected.join(), detail)
+    })
+    clean()
+    eat('minecraft:bread')
+    everlitSelftestRecord('远征口粮：不在档内', !duration(speed), duration(speed))
+    p.addEffect(new Instance(speed, 300, 1))
+    eat('farmersdelight:roast_chicken')
+    eat('farmersdelight:cooked_rice')
+    everlitSelftestRecord('远征口粮：不覆盖更强或更久的效果', p.getEffect(speed).getAmplifier() == 1 && duration(speed) == 300 && duration(fire) == 12000 && duration(vision) == 12000, [duration(speed),duration(fire),duration(vision)].join())
+  } finally { clean() }
+}
+
 function everlitSelftestMachineRunsStart(server) {
   var level = server.getLevel('minecraft:overworld')
   var spawn = level.getSharedSpawnPos()
@@ -3037,6 +3092,7 @@ ServerEvents.loaded(function (event) {
   everlitSelftestGroup('机器配方', function () { everlitSelftestMachines(server) })
   everlitSelftestGroup('挑战条件', function () { everlitSelftestTrials(server) })
   everlitSelftestGroup('首领掉落', function () { everlitSelftestLootStart(server) })
+  everlitSelftestGroup('远征口粮', function () { everlitTestMeals(server) })
   everlitSelftestGroup('机器实跑', function () { everlitSelftestMachineRunsStart(server) })
   everlitSelftestGroup('修理材料', function () { everlitSelftestRepairScan(server) })
   everlitSelftestWrite('selftest.json', false)

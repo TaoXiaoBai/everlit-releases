@@ -181,6 +181,7 @@ global.everlitLootLimits = {
   "everlit:press_nexus_t5": 5,
   "everlit:press_nexus_t6": 6,
   "everlit:press_nexus_t7": 7,
+  "everlit:rancher_treat": 3,
   "everlit:relay_chip": 7,
   "everlit:relay_eight": 7,
   "everlit:relay_film": 7,

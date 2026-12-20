@@ -650,6 +650,19 @@ def draw(row):
         return draw_shard(row, tier)
     if item_id.startswith("tech_core_"):
         return draw_core(row, tier)
+    if item_id == "rancher_treat":
+        c = Canvas()
+        ink, dark, mid, light, high = tones(rgb(row["color"]))
+        for x, y in [(5, 5), (10, 6), (7, 10)]:
+            c.rect(x - 2, y - 1, x + 2, y + 2, dark)
+            c.rect(x - 1, y - 2, x + 1, y + 3, dark)
+            c.rect(x - 1, y - 2, x + 1, y + 1, high)
+            c.rect(x - 2, y - 1, x + 2, y, light)
+            c.rect(x - 1, y - 1, x + 1, y + 1, mid)
+            c.set(x - 1, y - 1, (255, 255, 242))
+            c.set(x + 1, y + 1, (194, 106, 43))
+        c.outline(ink)
+        return c
     if item_id == "mastery_seal":
         c = Canvas()
         ink, dark, mid, light, high = tones(rgb(row["color"]))

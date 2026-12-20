@@ -235,6 +235,7 @@ StartupEvents.registry('item', function (event) {
   event.create('everlit:leaf_78')
   event.create('everlit:leaf_79')
   event.create('everlit:leaf_80')
+  event.create('everlit:rancher_treat')
 })
 
 StartupEvents.registry('block', function (event) {

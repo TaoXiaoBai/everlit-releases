@@ -140,7 +140,7 @@ def machine_runs(recipes):
         elif rid.endswith("_t1") and kind == "farmersdelight:cutting":
             run["inputs"] = [_ing(x) for x in j["ingredients"]]
             run["outputs"] = [_ing(x) for x in j["result"]]
-        elif rid.endswith("_t1") and kind == "farmersdelight:cooking":
+        elif (rid.endswith("_t1") or rid == "kindling_harvest_t3") and kind == "farmersdelight:cooking":
             run["inputs"] = [_ing(x) for x in j["ingredients"]]
             run["outputs"] = [_ing(j["result"])]
         elif kind == "create:mixing" or kind == "create:compacting":
