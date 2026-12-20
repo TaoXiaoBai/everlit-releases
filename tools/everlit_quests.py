@@ -8,6 +8,7 @@
   groups    [{key, title}]
   chapters  [{key, file, title, icon, group, subtitle[], quests[]}]
   quest     {key, title, pos[x, y], deps[], min_deps, text[], tasks[], rewards[], icon, optional, repeatable, shape, size}
+            pasture：育幼、驯服、成功照料或活体装桶的物种、判定方式和用品。
             tasting：图标为吃完的成品，另记一条对应的配方编号和各物品格的样例。
             bench：手工作品的产物、工作台可登记的配方编号和每份产量。
             inspection：现场巡检的目标方块、属性、设施位置和副手样品。

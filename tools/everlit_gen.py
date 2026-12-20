@@ -317,6 +317,26 @@ def build_loot(rows):
 
 # ---------- 汇总 ----------
 
+def pasture_criterion(spec):
+    """用原版的繁殖、驯服、成功互动和装桶事件。产卵物种在交配时还没有子实体。"""
+    entity = spec["entity"]
+    kind = spec["kind"]
+    subject = [{"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"type": entity}}]
+    if kind == "breed":
+        targets = {"parents": ("parent", "partner"), "child": ("child",)}[spec["match"]]
+        trigger, conditions = "bred_animals", {key: subject for key in targets}
+    elif kind == "tame":
+        trigger, conditions = "tame_animal", {"entity": subject}
+    elif kind == "care":
+        trigger = "player_interacted_with_entity"
+        conditions = {"entity": subject, "item": {"items": [spec["item"]]}}
+    elif kind == "bucket":
+        trigger, conditions = "filled_bucket", {"item": {"items": [spec["item"]]}}
+    else:
+        raise ValueError(f"未知牧场任务 {kind}")
+    return {"trigger": "minecraft:" + trigger, "conditions": conditions}
+
+
 def outputs(root: Path):
     """返回 {相对路径: 字节内容}。贴图只在不存在时生成，所以不在这里。"""
     sheets = root / "design" / "sheets"
@@ -404,6 +424,13 @@ def outputs(root: Path):
     if quests:
         for rel, text in everlit_quests.build(quests).items():
             files[rel] = text.encode("utf-8")
+        for page, quest in everlit_quests.all_quests(quests):
+            if page["group"] != "pasture":
+                continue
+            key = quest["key"].removeprefix("pasture_")
+            data = {"criteria": {"record": pasture_criterion(quest["pasture"])}}
+            path = f"{kjs}/data/everlit/advancements/pasture/{key}.json"
+            files[path] = (json.dumps(data, indent=2) + "\n").encode()
         # 食单以实际吃完为准，取得成品或学会配方都不算。
         for page, quest in everlit_quests.all_quests(quests):
             if page["group"] != "tasting":

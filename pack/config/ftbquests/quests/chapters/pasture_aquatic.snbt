@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "pasture_aquatic"
+	group: "4E2CF6394DCD0A55"
+	icon: "minecraft:water_bucket"
+	id: "67A272CE0D24259D"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.pasture_bucket_naturalist_bass.text0}"
+				"{everlit.quest.pasture_bucket_naturalist_bass.text1}"
+			]
+			icon: "naturalist:bass_bucket"
+			id: "62FC4F3B1D984470"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/bucket_naturalist_bass"
+					criterion: ""
+					id: "1EB58891F81F66E7"
+					title: "{everlit.quest.pasture_bucket_naturalist_bass.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_bucket_naturalist_bass.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["62FC4F3B1D984470"]
+			description: [
+				"{everlit.quest.pasture_bucket_naturalist_catfish.text0}"
+				"{everlit.quest.pasture_bucket_naturalist_catfish.text1}"
+			]
+			icon: "naturalist:catfish_bucket"
+			id: "3E2FAFE4D9720FBA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/bucket_naturalist_catfish"
+					criterion: ""
+					id: "524DA53F9C59D3B5"
+					title: "{everlit.quest.pasture_bucket_naturalist_catfish.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_bucket_naturalist_catfish.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3E2FAFE4D9720FBA"]
+			description: [
+				"{everlit.quest.pasture_bucket_alexsmobs_triops.text0}"
+				"{everlit.quest.pasture_bucket_alexsmobs_triops.text1}"
+			]
+			icon: "alexsmobs:triops_bucket"
+			id: "6454F46803B0CDB1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/bucket_alexsmobs_triops"
+					criterion: ""
+					id: "2F35D40F70C5EFE1"
+					title: "{everlit.quest.pasture_bucket_alexsmobs_triops.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_bucket_alexsmobs_triops.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6454F46803B0CDB1"]
+			description: [
+				"{everlit.quest.pasture_bucket_alexsmobs_terrapin.text0}"
+				"{everlit.quest.pasture_bucket_alexsmobs_terrapin.text1}"
+			]
+			icon: "alexsmobs:terrapin_bucket"
+			id: "2667E18C2B8F932C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/bucket_alexsmobs_terrapin"
+					criterion: ""
+					id: "74F9613F9555CC88"
+					title: "{everlit.quest.pasture_bucket_alexsmobs_terrapin.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_bucket_alexsmobs_terrapin.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.pasture_bucket_alexsmobs_platypus.text0}"
+				"{everlit.quest.pasture_bucket_alexsmobs_platypus.text1}"
+			]
+			icon: "alexsmobs:platypus_bucket"
+			id: "1F50135595234DA6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/bucket_alexsmobs_platypus"
+					criterion: ""
+					id: "645BF332401B5C66"
+					title: "{everlit.quest.pasture_bucket_alexsmobs_platypus.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_bucket_alexsmobs_platypus.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1F50135595234DA6"]
+			description: [
+				"{everlit.quest.pasture_bucket_alexsmobs_lobster.text0}"
+				"{everlit.quest.pasture_bucket_alexsmobs_lobster.text1}"
+			]
+			icon: "alexsmobs:lobster_bucket"
+			id: "5FF79A2B17D851E1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/bucket_alexsmobs_lobster"
+					criterion: ""
+					id: "405243CC1795B6A5"
+					title: "{everlit.quest.pasture_bucket_alexsmobs_lobster.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_bucket_alexsmobs_lobster.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5FF79A2B17D851E1"]
+			description: [
+				"{everlit.quest.pasture_bucket_alexsmobs_comb_jelly.text0}"
+				"{everlit.quest.pasture_bucket_alexsmobs_comb_jelly.text1}"
+			]
+			icon: "alexsmobs:comb_jelly_bucket"
+			id: "6F58382FFD619CEE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/bucket_alexsmobs_comb_jelly"
+					criterion: ""
+					id: "14CF27458EAE4C56"
+					title: "{everlit.quest.pasture_bucket_alexsmobs_comb_jelly.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_bucket_alexsmobs_comb_jelly.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6F58382FFD619CEE"]
+			description: [
+				"{everlit.quest.pasture_bucket_alexsmobs_flying_fish.text0}"
+				"{everlit.quest.pasture_bucket_alexsmobs_flying_fish.text1}"
+			]
+			icon: "alexsmobs:flying_fish_bucket"
+			id: "68131C57E7423968"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/bucket_alexsmobs_flying_fish"
+					criterion: ""
+					id: "03FC46365883AD62"
+					title: "{everlit.quest.pasture_bucket_alexsmobs_flying_fish.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_bucket_alexsmobs_flying_fish.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: [
+				"{everlit.quest.pasture_bucket_undergarden_gwibling.text0}"
+				"{everlit.quest.pasture_bucket_undergarden_gwibling.text1}"
+			]
+			icon: "undergarden:gwibling_bucket"
+			id: "418EFA8C7DA7FA3F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/bucket_undergarden_gwibling"
+					criterion: ""
+					id: "725659D89082F047"
+					title: "{everlit.quest.pasture_bucket_undergarden_gwibling.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_bucket_undergarden_gwibling.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["418EFA8C7DA7FA3F"]
+			description: [
+				"{everlit.quest.pasture_bucket_alexsmobs_blobfish.text0}"
+				"{everlit.quest.pasture_bucket_alexsmobs_blobfish.text1}"
+			]
+			icon: "alexsmobs:blobfish_bucket"
+			id: "2E5F9CAD06AC5F3F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/bucket_alexsmobs_blobfish"
+					criterion: ""
+					id: "3FCA62851567471D"
+					title: "{everlit.quest.pasture_bucket_alexsmobs_blobfish.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_bucket_alexsmobs_blobfish.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["2E5F9CAD06AC5F3F"]
+			description: [
+				"{everlit.quest.pasture_bucket_alexsmobs_frilled_shark.text0}"
+				"{everlit.quest.pasture_bucket_alexsmobs_frilled_shark.text1}"
+			]
+			icon: "alexsmobs:frilled_shark_bucket"
+			id: "51B61A12785717F9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/bucket_alexsmobs_frilled_shark"
+					criterion: ""
+					id: "7FDB75A5E0DF4D08"
+					title: "{everlit.quest.pasture_bucket_alexsmobs_frilled_shark.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_bucket_alexsmobs_frilled_shark.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["51B61A12785717F9"]
+			description: [
+				"{everlit.quest.pasture_bucket_alexsmobs_mudskipper.text0}"
+				"{everlit.quest.pasture_bucket_alexsmobs_mudskipper.text1}"
+			]
+			icon: "alexsmobs:mudskipper_bucket"
+			id: "71ABFCE1D55DF800"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/bucket_alexsmobs_mudskipper"
+					criterion: ""
+					id: "7CD04510CFC2780C"
+					title: "{everlit.quest.pasture_bucket_alexsmobs_mudskipper.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_bucket_alexsmobs_mudskipper.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.pasture_aquatic.sub0}"]
+	title: "{everlit.chapter.pasture_aquatic.title}"
+}

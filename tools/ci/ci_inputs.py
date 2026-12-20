@@ -217,6 +217,10 @@ def main(out_dir: Path) -> int:
         expected["chapters"] = counts["chapters"]
         expected["quests"] = counts["quests"]
         for _, quest in everlit_quests.all_quests(sheet):
+            if "pasture" in quest:
+                expected.setdefault("pasture", []).append({
+                    **quest["pasture"], "adv": quest["tasks"][0]["advancement"],
+                })
             if "tasting" in quest:
                 expected.setdefault("tasting", []).append({
                     "adv": quest["tasks"][0]["advancement"], "food": quest["icon"],
