@@ -492,12 +492,6 @@ def outputs(root: Path):
                 raise ValueError("Each of the 180 mastery rewards needs its own stage")
             header = HEADER.format(source="design/sheets/quests.json (mastery)")
             source = header + "global.everlitMasteryStages = " + json.dumps(mastery, indent=2) + "\n"
-            perks = quests.get("mastery_perks", {})
-            nodes = [stage for row in perks.values() for stage in row]
-            if (any(len(row) != 5 for row in perks.values()) or set(nodes) - set(mastery)
-                    or len(nodes) != len(set(nodes))):
-                raise ValueError("Each player bonus requires five distinct existing mastery stages")
-            source += "global.everlitPerks = " + json.dumps(perks, indent=2) + "\n"
             files[f"{kjs}/server_scripts/everlit_generated_mastery.js"] = source.encode("utf-8")
         if orders := quests.get("weekly_orders"):
             ids = {"board": everlit_quests.object_id("quest", "board_intro")}

@@ -10,10 +10,7 @@
 	quests: [
 		{
 			dependencies: ["6B552901E847A1E9"]
-			description: [
-				"{everlit.quest.master_nexus_lightning_rod_open.text0}"
-				"{everlit.quest.master_nexus_lightning_rod_open.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_lightning_rod_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:lightning_rod"
 			id: "48238B611DFE969B"
@@ -44,10 +41,7 @@
 		}
 		{
 			dependencies: ["48238B611DFE969B"]
-			description: [
-				"{everlit.quest.master_nexus_lightning_rod_trim.text0}"
-				"{everlit.quest.master_nexus_lightning_rod_trim.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_lightning_rod_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:lightning_rod"
 			id: "71C82F7679258B1C"
@@ -78,10 +72,7 @@
 		}
 		{
 			dependencies: ["71C82F7679258B1C"]
-			description: [
-				"{everlit.quest.master_nexus_lightning_rod_batch.text0}"
-				"{everlit.quest.master_nexus_lightning_rod_batch.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_lightning_rod_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:lightning_rod"
 			id: "69227D0744D79308"
@@ -112,10 +103,7 @@
 		}
 		{
 			dependencies: ["69227D0744D79308"]
-			description: [
-				"{everlit.quest.master_nexus_lightning_rod_save.text0}"
-				"{everlit.quest.master_nexus_lightning_rod_save.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_lightning_rod_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:lightning_rod"
 			id: "3F434448521BB957"
@@ -146,10 +134,7 @@
 		}
 		{
 			dependencies: ["6B552901E847A1E9"]
-			description: [
-				"{everlit.quest.master_nexus_daylight_detector_open.text0}"
-				"{everlit.quest.master_nexus_daylight_detector_open.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_daylight_detector_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:daylight_detector"
 			id: "30DE0849902B5815"
@@ -180,10 +165,7 @@
 		}
 		{
 			dependencies: ["30DE0849902B5815"]
-			description: [
-				"{everlit.quest.master_nexus_daylight_detector_trim.text0}"
-				"{everlit.quest.master_nexus_daylight_detector_trim.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_daylight_detector_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:daylight_detector"
 			id: "2CB1F601427A6749"
@@ -214,10 +196,7 @@
 		}
 		{
 			dependencies: ["2CB1F601427A6749"]
-			description: [
-				"{everlit.quest.master_nexus_daylight_detector_batch.text0}"
-				"{everlit.quest.master_nexus_daylight_detector_batch.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_daylight_detector_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:daylight_detector"
 			id: "2BB1E4983A7FD128"
@@ -248,10 +227,7 @@
 		}
 		{
 			dependencies: ["2BB1E4983A7FD128"]
-			description: [
-				"{everlit.quest.master_nexus_daylight_detector_save.text0}"
-				"{everlit.quest.master_nexus_daylight_detector_save.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_daylight_detector_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:daylight_detector"
 			id: "517695F65D360359"
@@ -282,10 +258,7 @@
 		}
 		{
 			dependencies: ["6B552901E847A1E9"]
-			description: [
-				"{everlit.quest.master_nexus_minecart_open.text0}"
-				"{everlit.quest.master_nexus_minecart_open.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_minecart_open.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:minecart"
 			id: "57E26C64846E827F"
@@ -316,10 +289,7 @@
 		}
 		{
 			dependencies: ["57E26C64846E827F"]
-			description: [
-				"{everlit.quest.master_nexus_minecart_trim.text0}"
-				"{everlit.quest.master_nexus_minecart_trim.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_minecart_trim.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:minecart"
 			id: "5732553C2E8B5E05"
@@ -350,10 +320,7 @@
 		}
 		{
 			dependencies: ["5732553C2E8B5E05"]
-			description: [
-				"{everlit.quest.master_nexus_minecart_batch.text0}"
-				"{everlit.quest.master_nexus_minecart_batch.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_minecart_batch.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:minecart"
 			id: "1CBF84D38A1EA59E"
@@ -384,10 +351,7 @@
 		}
 		{
 			dependencies: ["1CBF84D38A1EA59E"]
-			description: [
-				"{everlit.quest.master_nexus_minecart_save.text0}"
-				"{everlit.quest.master_nexus_minecart_save.text1}"
-			]
+			description: ["{everlit.quest.master_nexus_minecart_save.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:minecart"
 			id: "5E5FF0E09C3ECF64"
