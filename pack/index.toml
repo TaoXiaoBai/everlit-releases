@@ -136,7 +136,7 @@ hash = "23d38433ae134ec173cc99eafdf5de030f6b214b7eedfc275d7865116de814e6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch0_wake.snbt"
-hash = "dcae92686fb73dc7447e6df795d2588d3d912b08459f1e8a2afc81a549a8fd8c"
+hash = "12281e67e026ea5626983a07d6107967c67d5877959d1a102d2452de3fa870dd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch1_frontier.snbt"
@@ -216,7 +216,7 @@ hash = "0a78688ca952cc609aac7774c5ec11e33ea48598da96402ee4100b085b40d899"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/final_everlit.snbt"
-hash = "4cd86996d2f8f1f2bc0d2280a9a8db604b6399acb38c85282333b00da60769c4"
+hash = "73919839804befdaf298e1df187b0a67527aceb889d269418a4c08dc79404230"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/frameyard.snbt"
@@ -684,11 +684,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "8c8e0818222727c18817c3308f081668bfd3f5bd0ba035fff59255909cdf20f2"
+hash = "abedb385990e1f37e2b5cd0a0d560ae64c6e1069db8f0be57b25fb7724feceeb"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "b4630b15c69c04c5079a5b0ee6a25d6786f930257c2eb5583b98a45b37b7662d"
+hash = "2cda5983be53eee4cad8943f34b463f305522db58e18da836120880b9e2f8789"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -3120,7 +3120,7 @@ hash = "d092a8961095c437e7dab87715e45801c365adcefd5501116e79eb3467f4fbd9"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_beacon.js"
-hash = "64dc50023d374496332b21a2920ba75875f15ba84e8f44046714124599613ae7"
+hash = "3aa62345541c030ae6d30ff4df60fe9458edcd21ad235801e8db7886bd2ce060"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_bee_book.js"
@@ -3133,6 +3133,10 @@ hash = "9834c5e7b95fe2c72ca2e64879bd4c18aa0bb7219639a86fd9e531acaa481ac5"
 [[files]]
 file = "kubejs/server_scripts/everlit_chest_loot.js"
 hash = "bda4c66ca3828a6e7e02ce19effa1839e10462870e052a3e01ebce1519450035"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_cycle.js"
+hash = "082aa2f0a907ba9431152c69deebaefcf1581603c29b5e31710539fbf1fac6ad"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_danger.js"
@@ -3181,6 +3185,10 @@ hash = "c5ce88014e27a319f8e41e36ab2d14d254375831836d2ff759607259eaafbe35"
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_machines.js"
 hash = "0edbf8f5ee1e4495aca8373ce6b5224204729dd83d3d7cd5e2c8f993124af411"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_generated_mastery.js"
+hash = "a7a42e385bee3fc0becc38791183378fafdd830fe8100baa4776fa5445581f74"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_ore.js"

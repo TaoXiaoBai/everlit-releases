@@ -403,8 +403,15 @@ function everlitBeaconReadFuel(inventory, tag, other, need) {
 
 // 九级以上按五秒为一份结算。余额用九级的五秒为单位，不足一次的余量随塔保存。
 // 单次最多结算一个本地堆叠和已有油路余额，不按等级循环。
-function everlitHighCredit(b, lane, now, units) {
-  var rate = Math.pow(2, b.level - 9)
+// 新周目的一路消耗翻倍。普通世界不改变油量或结算周期。
+function everlitCycleRate(server, lane) {
+  if (!global.everlitCycle) return 1
+  var rule = server.persistentData.getInt('everlit_cycle_rule')
+  return (rule == 1 && lane == 'harvest') || (rule == 2 && lane == 'builder') ? 2 : 1
+}
+
+function everlitHighCredit(server, b, lane, now, units) {
+  var rate = Math.pow(2, b.level - 9) * everlitCycleRate(server, lane)
   var key = lane + 'Credit'
   var total = (b[key] || 0) + units
   var periods = Math.floor(total / rate)
@@ -412,8 +419,8 @@ function everlitHighCredit(b, lane, now, units) {
   b[lane + 'Until'] = now + periods * EVERLIT_BUFF_PERIOD_TICKS
 }
 
-function everlitHighNeed(b, lane) {
-  return Math.pow(2, b.level - 9) - (b[lane + 'Credit'] || 0)
+function everlitHighNeed(server, b, lane) {
+  return Math.pow(2, b.level - 9) * everlitCycleRate(server, lane) - (b[lane + 'Credit'] || 0)
 }
 
 function everlitHighUpgrade(event) {
@@ -450,7 +457,7 @@ function everlitHighUpgrade(event) {
   for (var n = 0; n < lanes.length; n++) {
     var lane = lanes[n]
     var left = b[lane + 'Until'] - now
-    if (left > 0) everlitHighCredit(b, lane, now, Math.floor(left / EVERLIT_BUFF_PERIOD_TICKS) * rate)
+    if (left > 0) everlitHighCredit(event.server, b, lane, now, Math.floor(left / EVERLIT_BUFF_PERIOD_TICKS) * rate * everlitCycleRate(event.server, lane))
   }
   everlitBeaconSave(event.server, list)
   p.tell(Text.translate('everlit.grid.more', String(b.level), String(b.level - 9)))
@@ -469,19 +476,19 @@ function everlitBeaconFuelOnce(server, beacon, now) {
   var other = beacon.builderUntil <= now && beacon.harvestUntil <= now ? { checkBuilder: false } : null
   if (beacon.harvestUntil <= now) {
     var harvestTier = everlitBeaconReadFuel(inventory, 'everlit:fuel_harvest', other,
-      beacon.level > 9 ? everlitHighNeed(beacon, 'harvest') : 0)
+      beacon.level > 9 ? everlitHighNeed(server, beacon, 'harvest') : 0)
     if (harvestTier > 0) {
-      if (beacon.level > 9) everlitHighCredit(beacon, 'harvest', now, harvestTier * EVERLIT_FUEL_PERIOD_TICKS / EVERLIT_BUFF_PERIOD_TICKS)
-      else beacon.harvestUntil = now + EVERLIT_FUEL_PERIOD_TICKS * Math.pow(2, harvestTier - 1)
+      if (beacon.level > 9) everlitHighCredit(server, beacon, 'harvest', now, harvestTier * EVERLIT_FUEL_PERIOD_TICKS / EVERLIT_BUFF_PERIOD_TICKS)
+      else beacon.harvestUntil = now + EVERLIT_FUEL_PERIOD_TICKS * Math.pow(2, harvestTier - 1) / everlitCycleRate(server, 'harvest')
       taken = true
     }
   }
   if (beacon.builderUntil <= now && (other == null || other.checkBuilder)) {
     var builderTier = everlitBeaconReadFuel(inventory, 'everlit:fuel_builder', null,
-      beacon.level > 9 ? everlitHighNeed(beacon, 'builder') : 0)
+      beacon.level > 9 ? everlitHighNeed(server, beacon, 'builder') : 0)
     if (builderTier > 0) {
-      if (beacon.level > 9) everlitHighCredit(beacon, 'builder', now, builderTier * EVERLIT_FUEL_PERIOD_TICKS / EVERLIT_BUFF_PERIOD_TICKS)
-      else beacon.builderUntil = now + EVERLIT_FUEL_PERIOD_TICKS * Math.pow(2, builderTier - 1)
+      if (beacon.level > 9) everlitHighCredit(server, beacon, 'builder', now, builderTier * EVERLIT_FUEL_PERIOD_TICKS / EVERLIT_BUFF_PERIOD_TICKS)
+      else beacon.builderUntil = now + EVERLIT_FUEL_PERIOD_TICKS * Math.pow(2, builderTier - 1) / everlitCycleRate(server, 'builder')
       taken = true
     }
   }
@@ -509,12 +516,12 @@ function everlitGridDraw(server, beacon, now) {
     if (balance <= 0) continue
     if (beacon.level > 9) {
       var units = EVERLIT_FUEL_PERIOD_TICKS / EVERLIT_BUFF_PERIOD_TICKS
-      var draws = Math.min(balance, Math.ceil(everlitHighNeed(beacon, lanes[i]) / units))
+      var draws = Math.min(balance, Math.ceil(everlitHighNeed(server, beacon, lanes[i]) / units))
       data.putInt(key, balance - draws)
-      everlitHighCredit(beacon, lanes[i], now, draws * units)
+      everlitHighCredit(server, beacon, lanes[i], now, draws * units)
     } else {
       data.putInt(key, balance - 1)
-      beacon[until] = now + EVERLIT_FUEL_PERIOD_TICKS
+      beacon[until] = now + EVERLIT_FUEL_PERIOD_TICKS / everlitCycleRate(server, lanes[i])
     }
     changed = true
   }
