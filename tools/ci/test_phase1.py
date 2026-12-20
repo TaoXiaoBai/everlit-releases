@@ -1114,6 +1114,51 @@ class Expansion(unittest.TestCase):
         self.assertTrue({"#everlit:kindling_t1", "everlit:tech_core_ch1", "botanicalmachinery:mana_emerald"}
                         <= set(altar["key"].values()))
 
+    def test_material_routes(self):
+        runs = ci_inputs.machine_runs([])
+        self.assertEqual(30, len(runs))
+        by_id = {r["id"]: r for r in runs}
+        self.assertEqual(len(runs), len(by_id))
+        self.assertEqual(26, sum(r["kind"] == "gtceu" for r in runs))
+        self.assertEqual(3, sum(r["kind"] == "pneumaticcraft:pressure_chamber" for r in runs))
+        products = set()
+        consumed = set()
+        for run in runs:
+            ins = {i for i, n in run["inputs"]} | {"fluid/" + i for i, n in run.get("fluids", [])}
+            outs = {i for i, n in run["outputs"]}
+            self.assertTrue(outs)
+            self.assertTrue(all(n > 0 for i, n in run["outputs"]))
+            self.assertFalse((ins & outs) - {"minecraft:bucket"})
+            products.update(outs)
+            consumed.update(ins)
+        for item in "sulfuric_naphtha naphtha severely_steam_cracked_naphtha ethylene polyethylene".split():
+            self.assertIn("fluid/gtceu:" + item, products & consumed)
+        for item in ("polyethylene_plate plastic_circuit_board plastic_printed_circuit_board silicon_wafer "
+                     "ilc_wafer ilc_chip ram_wafer ram_chip cpu_wafer cpu_chip nano_cpu_wafer nano_cpu_chip "
+                     "epoxy_circuit_board epoxy_printed_circuit_board micro_processor micro_processor_assembly "
+                     "nano_processor nano_processor_assembly").split():
+            self.assertIn("gtceu:" + item, products & consumed)
+        for tier, part in enumerate(("advanced_integrated_circuit", "micro_processor_computer",
+                                     "nano_processor_computer"), 4):
+            self.assertIn("gtceu:" + part, products)
+            self.assertIn(part, str(self.quests[f"nexus{tier}_circuit" if tier == 4 else f"nexus{tier}_computer"]))
+        self.assertEqual({k.split("/")[-1] for k, v in by_id.items() if v.get("cleanroom") == "cleanroom"},
+                         {"workstation_ev", "nano_cpu_wafer", "cut_nano_cpu_water", "nano_processor_hv",
+                          "nano_processor_assembly_ev", "nano_computer_iv"})
+        for key in ["nexus5_computer", "nexus6_cpu", "nexus6_assembly", "nexus6_computer"]:
+            self.assertIn("超净间", self.quests[key]["text"][-1])
+        fuel = by_id["ad_astra:refining/fuel_from_refining_oil"]
+        self.assertEqual("ad_astra:fuel_refinery", fuel["block"])
+        self.assertEqual([["ad_astra:oil_bucket", 1], ["minecraft:bucket", 1]], fuel["inputs"])
+        self.assertEqual([["ad_astra:fuel_bucket", 1], ["minecraft:bucket", 1]], fuel["outputs"])
+        for key, dep, item in (("ch5_oil_reserve", "ch5_dock_8", "ad_astra:oil_bucket"),
+                               ("ch6_launch_fuel", "ch6_rocket", "ad_astra:fuel_bucket")):
+            row = self.quests[key]
+            self.assertTrue(row["optional"])
+            self.assertEqual([dep], row["deps"])
+            self.assertEqual([{"have": item, "count": 1}], row["tasks"])
+            self.assertFalse(any(key in q.get("deps", []) for q in self.quests.values()))
+
     def test_optional_collection(self):
         items = json.loads((ci_inputs.ROOT / "design/sheets/collections.json").read_text())
         keys = set()

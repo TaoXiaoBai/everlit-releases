@@ -182,6 +182,7 @@ def machine_runs(recipes):
         else:
             continue
         runs.append(run)
+    runs.extend(json.loads((ROOT / "tools/ci/material_runs.json").read_text(encoding="utf-8")))
     return runs
 
 

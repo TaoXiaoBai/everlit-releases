@@ -1631,6 +1631,23 @@
 			x: 16.5d
 			y: -6.0d
 		}
+		{
+			dependencies: ["7667FF424A700418"]
+			description: ["{everlit.quest.ch5_oil_reserve.text0}"]
+			id: "2B576A6398B60FDC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6FF9A4BD6A1353A7"
+					item: "ad_astra:oil_bucket"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch5_oil_reserve.title}"
+			x: 16.5d
+			y: -8.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.ch5.sub0}"]
 	title: "{everlit.chapter.ch5.title}"

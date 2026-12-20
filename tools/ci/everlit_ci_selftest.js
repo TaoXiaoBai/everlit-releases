@@ -1882,6 +1882,43 @@ function everlitRigDockTransfer(rig, elapsed) {
 }
 
 // GregTech：低压蒸汽机器灌蒸汽；电动机器直接往它的电量里加电
+// 单独读罐名与毫桶数，避免同名物品或残留原料顶替产物。
+function everlitRigTankContents(be) {
+  var fluids = everlitRigCap(be, everlitRigCaps().FLUID_HANDLER)
+  if (!fluids) throw Error('读不到流体接口')
+  var reg = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
+  var out = []
+  for (var i = 0; i < fluids.getTanks(); i++) {
+    var stack = fluids.getFluidInTank(i)
+    if (!stack.isEmpty()) out.push({ id: 'fluid/' + reg.FLUIDS.getKey(stack.getFluid()), count: stack.getAmount() })
+  }
+  return out
+}
+
+// 用机器自己的倒桶和装桶逻辑，只给电、油桶和空桶。退桶必须来自原油输入侧。
+function everlitRigRefinery(level, rig, run) {
+  everlitRigPlace(level, rig.x, rig.y, rig.z, everlitSelftestStr(run.get('block')))
+  var be = level.getBlockEntity(everlitRigPos(rig.x, rig.y, rig.z))
+  rig.be = be
+  rig.noDrops = true
+  rig.feed = function () {
+    var energy = everlitRigCap(be, everlitRigCaps().ENERGY)
+    energy.receiveEnergy(10000, false)
+  }
+  rig.feed()
+  var items = everlitRigInputs(run)
+  be.setItem(1, everlitRigStack(items[0].id, items[0].count))
+  be.setItem(3, everlitRigStack(items[1].id, items[1].count))
+  rig.readOutput = function () {
+    var out = []
+    for (var slot = 2; slot <= 4; slot += 2) {
+      var item = be.getItem(slot)
+      if (!item.isEmpty()) out.push({ id: String(item.id), count: item.getCount() })
+    }
+    return out
+  }
+}
+
 function everlitRigGtceu(level, rig, run) {
   var x = rig.x
   var y = rig.y
@@ -1923,6 +1960,30 @@ function everlitRigGtceu(level, rig, run) {
   rig.feed()
   var inputs = everlitRigInputs(run)
   var refused = []
+  // 只把普通洁净室环境作为夹具。先让原机在室外有电有料空转，再提供环境，核对实物出货。
+  if (everlitSelftestStr(run.get('cleanroom')) == 'cleanroom') {
+    rig.provideCleanroom = function () {
+      var machine = be.getMetaMachine()
+      if (String(machine.getRecipeLogic().getStatus()) != 'IDLE' || everlitRigFound(rig, everlitRigContents(be))) {
+        throw Error('未提供洁净室就启动了 ' + rig.id)
+      }
+      var Room = Java.loadClass('com.gregtechceu.gtceu.api.machine.multiblock.DummyCleanroom')
+      var Types = Java.loadClass('com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType')
+      var Collections = Java.loadClass('java.util.Collections')
+      machine.setCleanroom(Room.createForTypes(Collections.singleton(Types.CLEANROOM)))
+      rig.notes.push('室外 60 刻未启动，随后接普通洁净室测试夹具')
+    }
+  }
+  if (run.get('circuit') != null) {
+    var Circuit = Java.loadClass('com.gregtechceu.gtceu.common.item.IntCircuitBehaviour')
+    if (!everlitRigInsert(be, Circuit.stack(everlitSelftestNum(run.get('circuit'))))) throw Error('编程电路未装入')
+  }
+  if (rig.id.startsWith('gtceu:')) {
+    rig.noDrops = true
+    if (rig.outputs.some(function (o) { return o.id.startsWith('fluid/') })) {
+      rig.extraContents = function () { return everlitRigTankContents(be) }
+    }
+  }
   for (var i = 0; i < inputs.length; i++) {
     if (rig.id.startsWith('dock_') && inputs[i].id.startsWith('everlit:dock_')) {
       if (rig.waitForPart || inputs[i].count != 1) throw Error('外港每步只接一件上游产物')
@@ -2562,6 +2623,7 @@ var EVERLIT_RIG_BUILDERS = {
   'farmersdelight:cooking': everlitRigKitchen,
   'farmersdelight:cutting': everlitRigKitchen,
   'gtceu': everlitRigGtceu,
+  'ad_astra:refining': everlitRigRefinery,
   'create:mixing': everlitRigMixing,
   'create:mechanical_crafting': everlitRigCrafter,
   'botania:mana_infusion': everlitRigManaPool,
@@ -2628,6 +2690,7 @@ function everlitSelftestMachineRunsStart(server) {
     rig.id = everlitSelftestStr(run.get('id'))
     rig.kind = everlitSelftestStr(run.get('kind'))
     rig.outputs = everlitRigOutputs(run)
+    rig.material = rig.id.indexOf(':') !== -1
     // 原位连续生产。首批按原流程投料，其后增加目标总量，不能用首批产物冒充下一批。
     if (rig.id == 'kindling_blank_harvest_t1') {
       rig.outputs.push({ id: 'minecraft:bowl', count: 4 })
@@ -2730,6 +2793,10 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
       continue
     }
     try {
+      if (rig.provideCleanroom && elapsed >= 60) {
+        rig.provideCleanroom()
+        rig.provideCleanroom = null
+      }
       if (rig.waitForPart) everlitRigDockTransfer(rig, elapsed)
       if (rig.feed) {
         rig.feed()
@@ -2757,6 +2824,13 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
           continue
         }
       } else if (everlitRigFound(rig, contents)) {
+        if (rig.provideCleanroom) throw Error('无洁净室提前出货')
+        if (rig.material) {
+          for (var m = 0; m < rig.outputs.length; m++) {
+            var expected = rig.outputs[m]
+            if (everlitRigCountIn(contents, expected.id) != expected.count) throw Error('材料出货数量错误 ' + expected.id)
+          }
+        }
         if (rig.id.startsWith('dock_') &&
             (rig.waitForPart || everlitRigCountIn(contents, rig.outputs[0].id) != 1)) {
           throw Error('外港交接或出货量异常 ' + rig.id)
