@@ -949,6 +949,24 @@ class Expansion(unittest.TestCase):
             (root / "README.md").write_text(line + "\n" + line)
             self.assertEqual(len(status_counts.errors(root)), 1)
 
+    def test_field_tools_use_pinned_references(self):
+        root = ci_inputs.ROOT
+        rows = {r["slug"]: r for r in everlit_gen.read_csv(root / "design/sheets/mods.csv")}
+        locked = json.loads((root / "design/mods.lock.json").read_text(encoding="utf-8"))
+        for slug, project in (("exposure", 871755), ("redstone-pen", 461710)):
+            path = "mods/" + slug + ".pw.toml"
+            self.assertEqual([path], locked["cf:" + slug]["files"])
+            meta = tomllib.loads((root / "pack" / path).read_text(encoding="utf-8"))
+            self.assertEqual("both", meta["side"])
+            self.assertEqual("metadata:curseforge", meta["download"]["mode"])
+            self.assertEqual("cf", rows[slug]["source"])
+            self.assertEqual({"project-id": project, "file-id": int(rows[slug]["pin"])},
+                             meta["update"]["curseforge"])
+        names = json.loads((root / "pack/kubejs/assets/redstonepen/lang/zh_cn.json").read_text(encoding="utf-8"))
+        for control in ("basic_button", "basic_lever", "basic_pulse_button"):
+            for suffix in ("", ".help"):
+                self.assertRegex(names["block.redstonepen." + control + suffix], "[一-龥]")
+
     def test_emi_resolved_version_respects_pin(self):
         import csv
         with (ci_inputs.ROOT / "design/sheets/mods.csv").open(encoding="utf-8") as source:
