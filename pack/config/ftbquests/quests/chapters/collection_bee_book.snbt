@@ -1,0 +1,494 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "collection_bee_book"
+	group: "70F6B972421AA65C"
+	icon: "minecraft:spyglass"
+	id: "03569143B65608F8"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_iron.text0}"]
+			icon: "minecraft:iron_ingot"
+			id: "5DB918376040D7F1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/iron"
+					criterion: ""
+					id: "7DB33510FD5E10F0"
+					title: "{everlit.quest.bee_book_iron.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_iron.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_copper.text0}"]
+			icon: "minecraft:copper_ingot"
+			id: "7CFC98F7140CC750"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/copper"
+					criterion: ""
+					id: "16F7EEF6DBE28FF1"
+					title: "{everlit.quest.bee_book_copper.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_copper.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_tin.text0}"]
+			icon: "minecraft:honeycomb"
+			id: "7012B886F3CF3CA5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/tin"
+					criterion: ""
+					id: "0A1FD697E6F5FBB8"
+					title: "{everlit.quest.bee_book_tin.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_tin.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_gold.text0}"]
+			icon: "minecraft:gold_ingot"
+			id: "25205F87B6FBD9A1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/gold"
+					criterion: ""
+					id: "323EB7207D28D145"
+					title: "{everlit.quest.bee_book_gold.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_gold.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_coal.text0}"]
+			icon: "minecraft:coal"
+			id: "7FDE77D646694E3D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/coal"
+					criterion: ""
+					id: "470F7972A00BBC34"
+					title: "{everlit.quest.bee_book_coal.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_coal.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_redstone.text0}"]
+			icon: "minecraft:redstone"
+			id: "5D748AF42839FE05"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/redstone"
+					criterion: ""
+					id: "3AB581593679A6B6"
+					title: "{everlit.quest.bee_book_redstone.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_redstone.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_lapis.text0}"]
+			icon: "minecraft:lapis_lazuli"
+			id: "41273B7C77C26CD7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/lapis"
+					criterion: ""
+					id: "13143ED5B5992839"
+					title: "{everlit.quest.bee_book_lapis.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_lapis.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_nickel.text0}"]
+			icon: "minecraft:honeycomb"
+			id: "45F03E262283C747"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/nickel"
+					criterion: ""
+					id: "23139C7D43009BC1"
+					title: "{everlit.quest.bee_book_nickel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_nickel.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_silver.text0}"]
+			icon: "minecraft:honeycomb"
+			id: "3417493AE1C14FCA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/silver"
+					criterion: ""
+					id: "7F4383F4953D0B53"
+					title: "{everlit.quest.bee_book_silver.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_silver.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_lead.text0}"]
+			icon: "minecraft:honeycomb"
+			id: "372A1E57F30B6E34"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/lead"
+					criterion: ""
+					id: "064DFB20B821144E"
+					title: "{everlit.quest.bee_book_lead.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_lead.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_zinc.text0}"]
+			icon: "minecraft:honeycomb"
+			id: "731DBC8BE4F11F90"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/zinc"
+					criterion: ""
+					id: "174EE56AC1A7B54E"
+					title: "{everlit.quest.bee_book_zinc.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_zinc.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_aluminum.text0}"]
+			icon: "minecraft:honeycomb"
+			id: "645F2D5D5E19CDE0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/aluminum"
+					criterion: ""
+					id: "5E66DFB0A41BC165"
+					title: "{everlit.quest.bee_book_aluminum.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_aluminum.title}"
+			x: 10.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_brass.text0}"]
+			icon: "minecraft:honeycomb"
+			id: "12EB7BCC6E104561"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/brass"
+					criterion: ""
+					id: "3148F38F1E31067E"
+					title: "{everlit.quest.bee_book_brass.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_brass.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_bronze.text0}"]
+			icon: "minecraft:honeycomb"
+			id: "4A71A9C2B5F5B5A3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/bronze"
+					criterion: ""
+					id: "0BEDAD44D6CBCD35"
+					title: "{everlit.quest.bee_book_bronze.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_bronze.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_steel.text0}"]
+			icon: "minecraft:honeycomb"
+			id: "0BD8BEFBAE43DD1C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/steel"
+					criterion: ""
+					id: "384AA1498B818B75"
+					title: "{everlit.quest.bee_book_steel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_steel.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_electrum.text0}"]
+			icon: "minecraft:honeycomb"
+			id: "39088EEAD79F0A8C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/electrum"
+					criterion: ""
+					id: "6FC3D0639B6F4ECD"
+					title: "{everlit.quest.bee_book_electrum.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_electrum.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_invar.text0}"]
+			icon: "minecraft:honeycomb"
+			id: "6194E230E61E5D38"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/invar"
+					criterion: ""
+					id: "1D3074C996706D62"
+					title: "{everlit.quest.bee_book_invar.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_invar.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_constantan.text0}"]
+			icon: "minecraft:honeycomb"
+			id: "698DB3CB598962AD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/constantan"
+					criterion: ""
+					id: "1D2E31C1EF637473"
+					title: "{everlit.quest.bee_book_constantan.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_constantan.title}"
+			x: 10.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_diamond.text0}"]
+			icon: "minecraft:diamond"
+			id: "2C040B6BCE7D3359"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/diamond"
+					criterion: ""
+					id: "5771A776DD59F202"
+					title: "{everlit.quest.bee_book_diamond.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_diamond.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_emerald.text0}"]
+			icon: "minecraft:emerald"
+			id: "4E0415EFC792BAA2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/emerald"
+					criterion: ""
+					id: "451C63CA87C7982E"
+					title: "{everlit.quest.bee_book_emerald.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_emerald.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_obsidian.text0}"]
+			icon: "minecraft:obsidian"
+			id: "75901F0AA8656966"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/obsidian"
+					criterion: ""
+					id: "38385AFEE0BF2E01"
+					title: "{everlit.quest.bee_book_obsidian.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_obsidian.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_silicon.text0}"]
+			icon: "minecraft:honeycomb"
+			id: "77B68F1BB6A3455F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/silicon"
+					criterion: ""
+					id: "7055BAB73D00C14E"
+					title: "{everlit.quest.bee_book_silicon.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_silicon.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_sulfur.text0}"]
+			icon: "minecraft:honeycomb"
+			id: "1D062F2FBAE2256F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/sulfur"
+					criterion: ""
+					id: "06046E17CA6D5BF1"
+					title: "{everlit.quest.bee_book_sulfur.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_sulfur.title}"
+			x: 8.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.bee_book_experience.text0}"]
+			icon: "minecraft:experience_bottle"
+			id: "1B6451FAA5E722FF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bee_book/experience"
+					criterion: ""
+					id: "0A62E7BBE3DE7D56"
+					title: "{everlit.quest.bee_book_experience.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bee_book_experience.title}"
+			x: 10.0d
+			y: 6.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.bee_book.sub0}"]
+	title: "{everlit.chapter.bee_book.title}"
+}

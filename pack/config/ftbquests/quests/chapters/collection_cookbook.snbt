@@ -1,0 +1,446 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "collection_cookbook"
+	group: "70F6B972421AA65C"
+	icon: "farmersdelight:cooking_pot"
+	id: "5FFA82563338A098"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_apple_cider.text0}"]
+			icon: "farmersdelight:apple_cider"
+			id: "560D42F3625B4C34"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "78D5ECF10E29A36D"
+					item: "farmersdelight:apple_cider"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_apple_cider.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_baked_cod_stew.text0}"]
+			icon: "farmersdelight:baked_cod_stew"
+			id: "2D34E0249E4912EB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "220FE82842EA4899"
+					item: "farmersdelight:baked_cod_stew"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_baked_cod_stew.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_beef_stew.text0}"]
+			icon: "farmersdelight:beef_stew"
+			id: "14853BD30850F455"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0FCAF224A5524AA5"
+					item: "farmersdelight:beef_stew"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_beef_stew.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_beetroot_soup.text0}"]
+			icon: "minecraft:beetroot_soup"
+			id: "74982C0CCE10D00A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5CB1A27FCD8E831D"
+					item: "minecraft:beetroot_soup"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_beetroot_soup.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_bone_broth.text0}"]
+			icon: "farmersdelight:bone_broth"
+			id: "2E7390549EECC59D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "5F50CFBF18C823B5"
+					item: "farmersdelight:bone_broth"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_bone_broth.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_chicken_soup.text0}"]
+			icon: "farmersdelight:chicken_soup"
+			id: "7D6C89387D5952C8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6FBC09E9639143F8"
+					item: "farmersdelight:chicken_soup"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_chicken_soup.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_cooked_rice.text0}"]
+			icon: "farmersdelight:cooked_rice"
+			id: "436E31EFD26A90D9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "578A3EE679C0B920"
+					item: "farmersdelight:cooked_rice"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_cooked_rice.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_dumplings.text0}"]
+			icon: "farmersdelight:dumplings"
+			id: "64D4DAFC8636A588"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1C159FE0EC187ACD"
+					item: "farmersdelight:dumplings"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_dumplings.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_fish_stew.text0}"]
+			icon: "farmersdelight:fish_stew"
+			id: "78478565D12DEB3C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6DDDD77A618B116D"
+					item: "farmersdelight:fish_stew"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_fish_stew.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_fried_rice.text0}"]
+			icon: "farmersdelight:fried_rice"
+			id: "74925A4E89D287F8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "77961E95309747B4"
+					item: "farmersdelight:fried_rice"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_fried_rice.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_glow_berry_custard.text0}"]
+			icon: "farmersdelight:glow_berry_custard"
+			id: "32F9F031C57F9FB3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "73617631DEB26724"
+					item: "farmersdelight:glow_berry_custard"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_glow_berry_custard.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_hot_cocoa.text0}"]
+			icon: "farmersdelight:hot_cocoa"
+			id: "52A56461984A8746"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "23012BCA6E1E0729"
+					item: "farmersdelight:hot_cocoa"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_hot_cocoa.title}"
+			x: 10.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_mushroom_stew.text0}"]
+			icon: "minecraft:mushroom_stew"
+			id: "09AE6B9C7E032019"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2C50574100A36E37"
+					item: "minecraft:mushroom_stew"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_mushroom_stew.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_noodle_soup.text0}"]
+			icon: "farmersdelight:noodle_soup"
+			id: "417AF2F2DDCCC5F7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2F3D2E4EDBF34266"
+					item: "farmersdelight:noodle_soup"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_noodle_soup.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_onion_soup.text0}"]
+			icon: "farmersdelight:onion_soup"
+			id: "59F45BE42B529FFE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6F7A89660B1444C4"
+					item: "farmersdelight:onion_soup"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_onion_soup.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_pasta_with_meatballs.text0}"]
+			icon: "farmersdelight:pasta_with_meatballs"
+			id: "273CB20F04988F32"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7D2A36835D480C68"
+					item: "farmersdelight:pasta_with_meatballs"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_pasta_with_meatballs.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_pasta_with_mutton_chop.text0}"]
+			icon: "farmersdelight:pasta_with_mutton_chop"
+			id: "18146C96BB12004A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "301C2C5995C5E00A"
+					item: "farmersdelight:pasta_with_mutton_chop"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_pasta_with_mutton_chop.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_pumpkin_soup.text0}"]
+			icon: "farmersdelight:pumpkin_soup"
+			id: "68A2221F970F31A8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "500489B1166F3913"
+					item: "farmersdelight:pumpkin_soup"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_pumpkin_soup.title}"
+			x: 10.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_rabbit_stew.text0}"]
+			icon: "minecraft:rabbit_stew"
+			id: "5B12E3427C91C266"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "54F0549B529D2614"
+					item: "minecraft:rabbit_stew"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_rabbit_stew.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_ratatouille.text0}"]
+			icon: "farmersdelight:ratatouille"
+			id: "6A481CBFAD55B1F1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "573AB6EEA7E4687D"
+					item: "farmersdelight:ratatouille"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_ratatouille.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_squid_ink_pasta.text0}"]
+			icon: "farmersdelight:squid_ink_pasta"
+			id: "776510166D085425"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "13FF1A10F5CADFBC"
+					item: "farmersdelight:squid_ink_pasta"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_squid_ink_pasta.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_tomato_sauce.text0}"]
+			icon: "farmersdelight:tomato_sauce"
+			id: "41AE824D7F073FC0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "56A6763AC5482197"
+					item: "farmersdelight:tomato_sauce"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_tomato_sauce.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_vegetable_noodles.text0}"]
+			icon: "farmersdelight:vegetable_noodles"
+			id: "4C09EC728F14E8D9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "208FE8C4A15AD819"
+					item: "farmersdelight:vegetable_noodles"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_vegetable_noodles.title}"
+			x: 8.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.cookbook_vegetable_soup.text0}"]
+			icon: "farmersdelight:vegetable_soup"
+			id: "2D1F7C53852FC59F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0397A76EDB3AE14E"
+					item: "farmersdelight:vegetable_soup"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.cookbook_vegetable_soup.title}"
+			x: 10.0d
+			y: 6.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.cookbook.sub0}"]
+	title: "{everlit.chapter.cookbook.title}"
+}
