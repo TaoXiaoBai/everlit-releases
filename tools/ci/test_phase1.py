@@ -806,13 +806,27 @@ class Expansion(unittest.TestCase):
                 self.assertFalse(self.quests[key].get("rewards"))
                 self.assertEqual(self.quests[key]["tasks"][0]["count"], 24 if n == 1 else 16 << (n - 1))
 
+    def test_ore_sources(self):
+        import subprocess
+        subprocess.run(["node", "tools/ci/test_ore_sources.cjs"], cwd=ci_inputs.ROOT, check=True)
+
     def test_mineral_policy(self):
         root = ci_inputs.ROOT / "pack/kubejs/data"
         for mod, rules in (("thermal", ("ore_tin", "ore_lead", "ore_silver", "ore_nickel")),
-                           ("immersiveengineering", ("lead", "silver", "uranium"))):
+                           ("immersiveengineering", ("lead", "silver", "uranium")),
+                           ("bigreactors", ("yellorite", "yellorite_deepslate"))):
             for rule in rules:
                 path = root / mod / "forge/biome_modifier" / (rule + ".json")
                 self.assertEqual(json.loads(path.read_text(encoding="utf-8")), {"type": "forge:none"})
+
+        # 冰与火的同一修改器也负责龙洞、龙巢等，不能整体设为 forge:none。
+        silver = root / "everlit/forge/biome_modifier/remove_iceandfire_silver.json"
+        self.assertEqual(json.loads(silver.read_text(encoding="utf-8")), {
+            "type": "forge:remove_features", "biomes": "#minecraft:is_overworld",
+            "features": "iceandfire:silver_ore", "steps": "underground_ores",
+        })
+        self.assertFalse((root / "iceandfire/forge/biome_modifier/iaf_features.json").exists())
+        self.assertFalse((root / "iceandfire/tags/blocks/dragon_cave_uncommon_ores.json").exists())
 
         # D-68 还需要有可采的来源。锁定版中以下修改器都由模组提供，不应被包内数据覆盖。
         for mod, rules in (("mekanism", ("tin", "lead", "uranium", "osmium")),

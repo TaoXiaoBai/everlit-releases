@@ -216,6 +216,7 @@ function everlitSurveyOres(server) {
   var level = server.getLevel('minecraft:overworld')
   var spawn = level.getSharedSpawnPos()
   var blocks = {}
+  var metals = everlitOreMetals()
   var columns = 0
   var p = Java.loadClass('net.minecraft.core.BlockPos')
   for (var dx = -96; dx <= 96; dx += 6) {
@@ -226,17 +227,45 @@ function everlitSurveyOres(server) {
       columns++
       for (var y = -60; y <= 96; y += 2) {
         var id = String(level.getBlock(x, y, z).id)
-        if (id.indexOf('_ore') >= 0 || id.indexOf(':ore_') >= 0) blocks[id] = (blocks[id] || 0) + 1
+        if (metals[id] || id.indexOf('_ore') >= 0 || id.indexOf(':ore_') >= 0) blocks[id] = (blocks[id] || 0) + 1
       }
     }
   }
   JsonIO.write(EVERLIT_SELFTEST_OUT + 'ore_survey.json', {columns: columns, blocks: blocks, samples: columns * 79})
   var duplicates = Object.keys(blocks).filter(function (id) {
-    return /^thermal:(deepslate_)?(tin|silver|nickel|lead)_ore$/.test(id) ||
-      /^immersiveengineering:(deepslate_)?ore_(silver|uranium|lead)$/.test(id)
+    return everlitUnexpectedOre(id, metals)
   })
-  everlitSelftestRecord('出生区没有已关闭的重复散矿', duplicates.length == 0, duplicates.join(','))
+  everlitSelftestRecord('出生区没有额外的同类散矿', duplicates.length == 0, duplicates.join(','))
   everlitSelftestRecord('出生区矿物取样', columns > 0 && Object.keys(blocks).length > 0, columns + ' 列，矿物方块 ' + Object.keys(blocks).length + ' 种')
+}
+
+// 新模组的方块名未必含矿种。按实际标签识别，漏标的深层黄铀矿等另按注册名查。
+var EVERLIT_ORE_SOURCES = {
+  tin: 'mekanism', lead: 'mekanism', uranium: 'mekanism', osmium: 'mekanism',
+  nickel: 'immersiveengineering', zinc: 'create', silver: 'occultism'
+}
+
+function everlitOreMetals() {
+  var metals = {}
+  Object.keys(EVERLIT_ORE_SOURCES).forEach(function (metal) {
+    var ids = Ingredient.of('#forge:ores/' + metal).getItemIds().iterator()
+    while (ids.hasNext()) metals[String(ids.next())] = metal
+  })
+  return metals
+}
+
+function everlitUnexpectedOre(id, metals) {
+  var mod = id.split(':')[0]
+  // 龙洞仍可放普通银矿。散矿是否移除另从生物群系的生成列表判断。
+  if (mod == 'gtceu' || id == 'iceandfire:silver_ore') return false
+  var metal = metals[id]
+  if (!metal) {
+    var name = id.match(/^[^:]+:(?:deepslate_)?(?:ore_([a-z]+)|([a-z]+)_ore)(?:_deepslate)?$/)
+    if (!name) return false
+    metal = name[1] || name[2]
+    if (metal == 'yellorite') metal = 'uranium'
+  }
+  return !!EVERLIT_ORE_SOURCES[metal] && EVERLIT_ORE_SOURCES[metal] != mod
 }
 
 // 区块抽样可能恰好漏掉某种矿。另查本次服务器实际加载的修改器，避免同名数据包覆盖失效。
@@ -245,11 +274,65 @@ function everlitCheckOreModifiers(server) {
   var loc = Java.loadClass('net.minecraft.resources.ResourceLocation')
   var registry = server.registryAccess().registryOrThrow(key.createRegistryKey(new loc('forge', 'biome_modifier')))
   var ids = ['thermal:ore_tin', 'thermal:ore_lead', 'thermal:ore_nickel', 'thermal:ore_silver',
-             'immersiveengineering:silver', 'immersiveengineering:lead', 'immersiveengineering:uranium']
+             'immersiveengineering:silver', 'immersiveengineering:lead', 'immersiveengineering:uranium',
+             'bigreactors:yellorite', 'bigreactors:yellorite_deepslate']
   for (var i = 0; i < ids.length; i++) {
     var modifier = registry.get(new loc(ids[i]))
     var kind = modifier == null ? 'missing' : String(modifier.getClass().getSimpleName())
     everlitSelftestRecord('散矿覆盖 ' + ids[i], kind == 'NoneBiomeModifier', kind)
+  }
+}
+
+// 查主世界实际挂载的特征。矿石方块可能来自龙洞，注册表里存在特征也不代表它还会生成。
+function everlitCheckOreFeatures(server) {
+  var registries = Java.loadClass('net.minecraft.core.registries.Registries')
+  var features = server.registryAccess().registryOrThrow(registries.PLACED_FEATURE)
+  var level = server.getLevel('minecraft:overworld')
+  var biomes = level.getChunkSource().getGenerator().getBiomeSource().possibleBiomes().iterator()
+  var active = {}
+  while (biomes.hasNext()) {
+    var steps = biomes.next().value().getGenerationSettings().features()
+    for (var i = 0; i < steps.size(); i++) {
+      var list = steps.get(i).iterator()
+      while (list.hasNext()) {
+        var id = String(features.getKey(list.next().value()))
+        active[id] = (active[id] || 0) + 1
+      }
+    }
+  }
+  var removed = ['iceandfire:silver_ore', 'bigreactors:yellorite_ore', 'bigreactors:yellorite_deepslate_ore']
+  var kept = ['mekanism:ore_tin_small', 'mekanism:ore_tin_large', 'mekanism:ore_lead_normal',
+    'mekanism:ore_uranium_small', 'mekanism:ore_uranium_buried', 'mekanism:ore_osmium_upper',
+    'mekanism:ore_osmium_middle', 'mekanism:ore_osmium_small', 'create:zinc_ore',
+    'immersiveengineering:nickel', 'immersiveengineering:deep_nickel', 'immersiveengineering:bauxite',
+    'occultism:ore_silver', 'occultism:ore_silver_deepslate', 'iceandfire:sapphire_ore',
+    'iceandfire:fire_dragon_cave', 'iceandfire:ice_dragon_cave', 'iceandfire:lightning_dragon_cave',
+    'iceandfire:fire_dragon_roost', 'iceandfire:ice_dragon_roost', 'iceandfire:lightning_dragon_roost']
+  var extra = removed.filter(function (id) { return active[id] })
+  var missing = kept.filter(function (id) { return !active[id] })
+  everlitSelftestRecord('主世界停用的散矿特征', extra.length == 0, extra.join(','))
+  everlitSelftestRecord('主世界保留矿源、龙洞和龙巢', missing.length == 0, missing.join(','))
+}
+
+// 走本次加载的熔炉配方和反应堆固体入口判定，不靠物品名或材料标签猜测。
+function everlitCheckOreSupply(server, raw, ingot) {
+  var Container = Java.loadClass('net.minecraft.world.SimpleContainer')
+  var Type = Java.loadClass('net.minecraft.world.item.crafting.RecipeType')
+  var level = server.getLevel('minecraft:overworld')
+  var grid = new Container(1)
+  grid.setItem(0, Item.of(raw))
+  var match = server.getRecipeManager().getRecipeFor(Type.SMELTING, grid, level)
+  if (!match.isPresent()) {
+    everlitSelftestRecord('矿物熔炼 ' + raw, false, '无熔炉配方')
+    return
+  }
+  var made = match.get().assemble(grid, level.registryAccess())
+  var detail = String(match.get().getId()) + ' → ' + made.id + ' × ' + made.getCount()
+  everlitSelftestRecord('矿物熔炼 ' + raw, String(made.id) == ingot && made.getCount() == 1, detail)
+  if (ingot == 'gtceu:uranium_ingot') {
+    var Helper = Java.loadClass('it.zerono.mods.extremereactors.gamecontent.multiblock.reactor.ReactantHelper')
+    var Reactant = Java.loadClass('it.zerono.mods.extremereactors.api.reactor.ReactantType')
+    everlitSelftestRecord('反应堆接受 ' + raw + ' 的熔炼产物', Helper.isValidSource(Reactant.Fuel, made), detail)
   }
 }
 
@@ -376,6 +459,9 @@ function everlitCheckSpawnZone(server) {
 function everlitSelftestLocate(server) {
   everlitSelftestGroup('出生区安全', function () { everlitCheckSpawnZone(server) })
   everlitSelftestGroup('散矿覆盖', function () { everlitCheckOreModifiers(server) })
+  everlitSelftestGroup('散矿生成特征', function () { everlitCheckOreFeatures(server) })
+  everlitSelftestGroup('银矿供料', function () { everlitCheckOreSupply(server, 'occultism:raw_silver', 'gtceu:silver_ingot') })
+  everlitSelftestGroup('铀矿供料', function () { everlitCheckOreSupply(server, 'mekanism:raw_uranium', 'gtceu:uranium_ingot') })
   everlitSelftestGroup('出生区矿物', function () { everlitSurveyOres(server) })
   var Registries = Java.loadClass('net.minecraft.core.registries.Registries')
   var ResourceKey = Java.loadClass('net.minecraft.resources.ResourceKey')
