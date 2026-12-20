@@ -3,7 +3,7 @@
 	default_quest_shape: ""
 	filename: "bench_arcana"
 	group: "5A393BABC0BDD971"
-	icon: "irons_spellbooks:scroll_forge"
+	icon: "irons_spellbooks:copper_spell_book"
 	id: "03F0215EF4BA762D"
 	order_index: 18
 	quest_links: [ ]
@@ -11,51 +11,51 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.bench_irons_spellbooks_scroll_forge.text0}"
-				"{everlit.quest.bench_irons_spellbooks_scroll_forge.text1}"
+				"{everlit.quest.bench_irons_spellbooks_copper_spell_book.text0}"
+				"{everlit.quest.bench_irons_spellbooks_copper_spell_book.text1}"
 			]
-			icon: "irons_spellbooks:scroll_forge"
-			id: "382E4357A4D4ADD7"
+			icon: "irons_spellbooks:copper_spell_book"
+			id: "6F4E6189188DE9D8"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					advancement: "everlit:bench/irons_spellbooks_scroll_forge"
+					advancement: "everlit:bench/irons_spellbooks_copper_spell_book"
 					criterion: ""
-					id: "164AD7CA43F911C6"
-					title: "{everlit.quest.bench_irons_spellbooks_scroll_forge.task0}"
+					id: "16A7A49AA639128F"
+					title: "{everlit.quest.bench_irons_spellbooks_copper_spell_book.task0}"
 					type: "advancement"
 				}
 			]
-			title: "{everlit.quest.bench_irons_spellbooks_scroll_forge.title}"
+			title: "{everlit.quest.bench_irons_spellbooks_copper_spell_book.title}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["382E4357A4D4ADD7"]
+			dependencies: ["6F4E6189188DE9D8"]
 			description: [
-				"{everlit.quest.bench_irons_spellbooks_arcane_anvil.text0}"
-				"{everlit.quest.bench_irons_spellbooks_arcane_anvil.text1}"
+				"{everlit.quest.bench_irons_spellbooks_amethyst_rapier.text0}"
+				"{everlit.quest.bench_irons_spellbooks_amethyst_rapier.text1}"
 			]
-			icon: "irons_spellbooks:arcane_anvil"
-			id: "4986427FE7EE13BF"
+			icon: "irons_spellbooks:amethyst_rapier"
+			id: "7AA359781AECBB87"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					advancement: "everlit:bench/irons_spellbooks_arcane_anvil"
+					advancement: "everlit:bench/irons_spellbooks_amethyst_rapier"
 					criterion: ""
-					id: "156A2C5A03DE2922"
-					title: "{everlit.quest.bench_irons_spellbooks_arcane_anvil.task0}"
+					id: "2014073FCFB6F96D"
+					title: "{everlit.quest.bench_irons_spellbooks_amethyst_rapier.task0}"
 					type: "advancement"
 				}
 			]
-			title: "{everlit.quest.bench_irons_spellbooks_arcane_anvil.title}"
+			title: "{everlit.quest.bench_irons_spellbooks_amethyst_rapier.title}"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["4986427FE7EE13BF"]
+			dependencies: ["7AA359781AECBB87"]
 			description: [
 				"{everlit.quest.bench_irons_spellbooks_alchemist_cauldron.text0}"
 				"{everlit.quest.bench_irons_spellbooks_alchemist_cauldron.text1}"
@@ -80,23 +80,23 @@
 		{
 			dependencies: ["5D3FD61301EF5D43"]
 			description: [
-				"{everlit.quest.bench_irons_spellbooks_wayward_compass.text0}"
-				"{everlit.quest.bench_irons_spellbooks_wayward_compass.text1}"
+				"{everlit.quest.bench_irons_spellbooks_cooldown_ring.text0}"
+				"{everlit.quest.bench_irons_spellbooks_cooldown_ring.text1}"
 			]
-			icon: "irons_spellbooks:wayward_compass"
-			id: "7D29F46A0646B2D7"
+			icon: "irons_spellbooks:cooldown_ring"
+			id: "7723137A8483665A"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					advancement: "everlit:bench/irons_spellbooks_wayward_compass"
+					advancement: "everlit:bench/irons_spellbooks_cooldown_ring"
 					criterion: ""
-					id: "70B3ED9405D9CC33"
-					title: "{everlit.quest.bench_irons_spellbooks_wayward_compass.task0}"
+					id: "47B9F5B5BEDD09B6"
+					title: "{everlit.quest.bench_irons_spellbooks_cooldown_ring.task0}"
 					type: "advancement"
 				}
 			]
-			title: "{everlit.quest.bench_irons_spellbooks_wayward_compass.title}"
+			title: "{everlit.quest.bench_irons_spellbooks_cooldown_ring.title}"
 			x: 9.0d
 			y: 0.0d
 		}

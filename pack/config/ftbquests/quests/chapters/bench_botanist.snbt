@@ -103,28 +103,28 @@
 		{
 			dependencies: ["3C217AAC5A460B18"]
 			description: [
-				"{everlit.quest.bench_botania_crafting_halo.text0}"
-				"{everlit.quest.bench_botania_crafting_halo.text1}"
+				"{everlit.quest.bench_botania_bauble_box.text0}"
+				"{everlit.quest.bench_botania_bauble_box.text1}"
 			]
-			icon: "botania:crafting_halo"
-			id: "08E891122174EFAC"
+			icon: "botania:bauble_box"
+			id: "45BC54134EEA82B6"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					advancement: "everlit:bench/botania_crafting_halo"
+					advancement: "everlit:bench/botania_bauble_box"
 					criterion: ""
-					id: "51724D8AC388A560"
-					title: "{everlit.quest.bench_botania_crafting_halo.task0}"
+					id: "6286F9DD994A25A9"
+					title: "{everlit.quest.bench_botania_bauble_box.task0}"
 					type: "advancement"
 				}
 			]
-			title: "{everlit.quest.bench_botania_crafting_halo.title}"
+			title: "{everlit.quest.bench_botania_bauble_box.title}"
 			x: 0.0d
 			y: 2.0d
 		}
 		{
-			dependencies: ["08E891122174EFAC"]
+			dependencies: ["45BC54134EEA82B6"]
 			description: [
 				"{everlit.quest.bench_botania_mana_mirror.text0}"
 				"{everlit.quest.bench_botania_mana_mirror.text1}"

@@ -57,74 +57,74 @@
 		{
 			dependencies: ["511A8464A34EB59C"]
 			description: [
-				"{everlit.quest.bench_mekanism_basic_pressurized_tube.text0}"
-				"{everlit.quest.bench_mekanism_basic_pressurized_tube.text1}"
+				"{everlit.quest.bench_mekanism_dynamic_valve.text0}"
+				"{everlit.quest.bench_mekanism_dynamic_valve.text1}"
 			]
-			icon: "mekanism:basic_pressurized_tube"
-			id: "30FB1C52A00CC397"
+			icon: "mekanism:dynamic_valve"
+			id: "0F3BB9B769DCE26E"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					advancement: "everlit:bench/mekanism_basic_pressurized_tube"
+					advancement: "everlit:bench/mekanism_dynamic_valve"
 					criterion: ""
-					id: "7664EBFA305AB3BE"
-					title: "{everlit.quest.bench_mekanism_basic_pressurized_tube.task0}"
+					id: "42A3060B0A41E6AF"
+					title: "{everlit.quest.bench_mekanism_dynamic_valve.task0}"
 					type: "advancement"
 				}
 			]
-			title: "{everlit.quest.bench_mekanism_basic_pressurized_tube.title}"
+			title: "{everlit.quest.bench_mekanism_dynamic_valve.title}"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["30FB1C52A00CC397"]
+			dependencies: ["0F3BB9B769DCE26E"]
 			description: [
-				"{everlit.quest.bench_mekanism_basic_mechanical_pipe.text0}"
-				"{everlit.quest.bench_mekanism_basic_mechanical_pipe.text1}"
+				"{everlit.quest.bench_immersiveengineering_fluid_sorter.text0}"
+				"{everlit.quest.bench_immersiveengineering_fluid_sorter.text1}"
 			]
-			icon: "mekanism:basic_mechanical_pipe"
-			id: "24C5A2D237D0FE68"
+			icon: "immersiveengineering:fluid_sorter"
+			id: "58E351D6162C225F"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					advancement: "everlit:bench/mekanism_basic_mechanical_pipe"
+					advancement: "everlit:bench/immersiveengineering_fluid_sorter"
 					criterion: ""
-					id: "7444BD1CCA2F56C1"
-					title: "{everlit.quest.bench_mekanism_basic_mechanical_pipe.task0}"
+					id: "3D02E27CFE02F9B0"
+					title: "{everlit.quest.bench_immersiveengineering_fluid_sorter.task0}"
 					type: "advancement"
 				}
 			]
-			title: "{everlit.quest.bench_mekanism_basic_mechanical_pipe.title}"
+			title: "{everlit.quest.bench_immersiveengineering_fluid_sorter.title}"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.bench_mekanism_basic_universal_cable.text0}"
-				"{everlit.quest.bench_mekanism_basic_universal_cable.text1}"
+				"{everlit.quest.bench_mekanism_induction_port.text0}"
+				"{everlit.quest.bench_mekanism_induction_port.text1}"
 			]
-			icon: "mekanism:basic_universal_cable"
-			id: "4A7C1CCB63F193F5"
+			icon: "mekanism:induction_port"
+			id: "016C76872F1CB3DD"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					advancement: "everlit:bench/mekanism_basic_universal_cable"
+					advancement: "everlit:bench/mekanism_induction_port"
 					criterion: ""
-					id: "38608EE639F81390"
-					title: "{everlit.quest.bench_mekanism_basic_universal_cable.task0}"
+					id: "77A2D961E1267975"
+					title: "{everlit.quest.bench_mekanism_induction_port.task0}"
 					type: "advancement"
 				}
 			]
-			title: "{everlit.quest.bench_mekanism_basic_universal_cable.title}"
+			title: "{everlit.quest.bench_mekanism_induction_port.title}"
 			x: 0.0d
 			y: 2.0d
 		}
 		{
-			dependencies: ["4A7C1CCB63F193F5"]
+			dependencies: ["016C76872F1CB3DD"]
 			description: [
 				"{everlit.quest.bench_mekanism_gauge_dropper.text0}"
 				"{everlit.quest.bench_mekanism_gauge_dropper.text1}"
