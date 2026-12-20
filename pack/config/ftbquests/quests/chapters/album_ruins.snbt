@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "album_ruins"
+	group: "30FF1C4D65DD4870"
+	icon: "minecraft:cracked_stone_bricks"
+	id: "4D33378788AB3238"
+	order_index: 17
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.album_site_dungeons_arise_foundry.text0}"
+				"{everlit.quest.album_site_dungeons_arise_foundry.text1}"
+			]
+			icon: "minecraft:blast_furnace"
+			id: "4901470FD0D211F9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_dungeons_arise_foundry"
+					criterion: ""
+					id: "5C86A324CAB86132"
+					title: "{everlit.quest.album_site_dungeons_arise_foundry.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_dungeons_arise_foundry.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4901470FD0D211F9"]
+			description: [
+				"{everlit.quest.album_site_dungeons_arise_mining_system.text0}"
+				"{everlit.quest.album_site_dungeons_arise_mining_system.text1}"
+			]
+			icon: "minecraft:minecart"
+			id: "6126526F80D683D5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_dungeons_arise_mining_system"
+					criterion: ""
+					id: "5EB017165ECB2170"
+					title: "{everlit.quest.album_site_dungeons_arise_mining_system.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_dungeons_arise_mining_system.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6126526F80D683D5"]
+			description: [
+				"{everlit.quest.album_site_dungeons_arise_mechanical_nest.text0}"
+				"{everlit.quest.album_site_dungeons_arise_mechanical_nest.text1}"
+			]
+			icon: "minecraft:redstone"
+			id: "3624D93C68FB9304"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_dungeons_arise_mechanical_nest"
+					criterion: ""
+					id: "36B4012107018450"
+					title: "{everlit.quest.album_site_dungeons_arise_mechanical_nest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_dungeons_arise_mechanical_nest.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3624D93C68FB9304"]
+			description: [
+				"{everlit.quest.album_site_dungeons_arise_coliseum.text0}"
+				"{everlit.quest.album_site_dungeons_arise_coliseum.text1}"
+			]
+			icon: "minecraft:iron_sword"
+			id: "71DA778625AD5135"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_dungeons_arise_coliseum"
+					criterion: ""
+					id: "78344447449F3C3D"
+					title: "{everlit.quest.album_site_dungeons_arise_coliseum.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_dungeons_arise_coliseum.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.album_site_dungeons_arise_monastery.text0}"
+				"{everlit.quest.album_site_dungeons_arise_monastery.text1}"
+			]
+			icon: "minecraft:bookshelf"
+			id: "52D0605540726AB7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_dungeons_arise_monastery"
+					criterion: ""
+					id: "3AB9F15A407B3B77"
+					title: "{everlit.quest.album_site_dungeons_arise_monastery.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_dungeons_arise_monastery.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["52D0605540726AB7"]
+			description: [
+				"{everlit.quest.album_site_dungeons_arise_illager_windmill.text0}"
+				"{everlit.quest.album_site_dungeons_arise_illager_windmill.text1}"
+			]
+			icon: "minecraft:white_banner"
+			id: "0BEE5E0F0A7BF3E9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_dungeons_arise_illager_windmill"
+					criterion: ""
+					id: "047D46CFF614D76C"
+					title: "{everlit.quest.album_site_dungeons_arise_illager_windmill.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_dungeons_arise_illager_windmill.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0BEE5E0F0A7BF3E9"]
+			description: [
+				"{everlit.quest.album_site_dungeons_arise_undead_pirate_ship.text0}"
+				"{everlit.quest.album_site_dungeons_arise_undead_pirate_ship.text1}"
+			]
+			icon: "minecraft:oak_boat"
+			id: "7938CB8C1436845A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_dungeons_arise_undead_pirate_ship"
+					criterion: ""
+					id: "5012C99C19E9A569"
+					title: "{everlit.quest.album_site_dungeons_arise_undead_pirate_ship.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_dungeons_arise_undead_pirate_ship.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7938CB8C1436845A"]
+			description: [
+				"{everlit.quest.album_site_dungeons_arise_bandit_towers.text0}"
+				"{everlit.quest.album_site_dungeons_arise_bandit_towers.text1}"
+			]
+			icon: "minecraft:crossbow"
+			id: "262DE43BCB20D5A6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_dungeons_arise_bandit_towers"
+					criterion: ""
+					id: "0A0D5233CD1F1AC8"
+					title: "{everlit.quest.album_site_dungeons_arise_bandit_towers.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_dungeons_arise_bandit_towers.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.album_site_nova_structures_ruin_town.text0}"
+				"{everlit.quest.album_site_nova_structures_ruin_town.text1}"
+			]
+			icon: "minecraft:mossy_stone_bricks"
+			id: "167B2F642AAEA448"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_nova_structures_ruin_town"
+					criterion: ""
+					id: "46FBD2390C675D36"
+					title: "{everlit.quest.album_site_nova_structures_ruin_town.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_nova_structures_ruin_town.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["167B2F642AAEA448"]
+			description: [
+				"{everlit.quest.album_site_nova_structures_bunker.text0}"
+				"{everlit.quest.album_site_nova_structures_bunker.text1}"
+			]
+			icon: "minecraft:iron_door"
+			id: "375A20538740315B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_nova_structures_bunker"
+					criterion: ""
+					id: "058CBB369F0B333E"
+					title: "{everlit.quest.album_site_nova_structures_bunker.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_nova_structures_bunker.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["375A20538740315B"]
+			description: [
+				"{everlit.quest.album_site_betterdungeons_spider_dungeon.text0}"
+				"{everlit.quest.album_site_betterdungeons_spider_dungeon.text1}"
+			]
+			icon: "minecraft:cobweb"
+			id: "5BF5A8775F379F15"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_betterdungeons_spider_dungeon"
+					criterion: ""
+					id: "756BE147ABB1CE13"
+					title: "{everlit.quest.album_site_betterdungeons_spider_dungeon.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_betterdungeons_spider_dungeon.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5BF5A8775F379F15"]
+			description: [
+				"{everlit.quest.album_site_irons_spellbooks_catacombs.text0}"
+				"{everlit.quest.album_site_irons_spellbooks_catacombs.text1}"
+			]
+			icon: "minecraft:soul_torch"
+			id: "3B94008474A6E6E8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_irons_spellbooks_catacombs"
+					criterion: ""
+					id: "12BFAE7993B279F8"
+					title: "{everlit.quest.album_site_irons_spellbooks_catacombs.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_irons_spellbooks_catacombs.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.album_ruins.sub0}"]
+	title: "{everlit.chapter.album_ruins.title}"
+}

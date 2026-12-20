@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "album_veins"
+	group: "30FF1C4D65DD4870"
+	icon: "minecraft:deepslate"
+	id: "7A405C74B36F3860"
+	order_index: 11
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.album_alexscaves_gammaroach.text0}"
+				"{everlit.quest.album_alexscaves_gammaroach.text1}"
+			]
+			icon: "minecraft:lime_stained_glass"
+			id: "478EBFAA505B09F3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexscaves_gammaroach"
+					criterion: ""
+					id: "50F920A0D167DEDC"
+					title: "{everlit.quest.album_alexscaves_gammaroach.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexscaves_gammaroach.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["478EBFAA505B09F3"]
+			description: [
+				"{everlit.quest.album_alexscaves_raycat.text0}"
+				"{everlit.quest.album_alexscaves_raycat.text1}"
+			]
+			icon: "minecraft:lime_dye"
+			id: "63C0B7E6B7FD1696"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexscaves_raycat"
+					criterion: ""
+					id: "78195CE8B42C5FAF"
+					title: "{everlit.quest.album_alexscaves_raycat.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexscaves_raycat.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["63C0B7E6B7FD1696"]
+			description: [
+				"{everlit.quest.album_alexscaves_radgill.text0}"
+				"{everlit.quest.album_alexscaves_radgill.text1}"
+			]
+			icon: "minecraft:bucket"
+			id: "7B3D511860C22663"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexscaves_radgill"
+					criterion: ""
+					id: "47B8C4832FD1083B"
+					title: "{everlit.quest.album_alexscaves_radgill.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexscaves_radgill.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7B3D511860C22663"]
+			description: [
+				"{everlit.quest.album_alexscaves_nucleeper.text0}"
+				"{everlit.quest.album_alexscaves_nucleeper.text1}"
+			]
+			icon: "minecraft:gunpowder"
+			id: "6251A37D002F3F81"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexscaves_nucleeper"
+					criterion: ""
+					id: "5DAA1C2F2D5FAB7B"
+					title: "{everlit.quest.album_alexscaves_nucleeper.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexscaves_nucleeper.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.album_alexscaves_brainiac.text0}"
+				"{everlit.quest.album_alexscaves_brainiac.text1}"
+			]
+			icon: "minecraft:iron_bars"
+			id: "0E38CCA59C5201A4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexscaves_brainiac"
+					criterion: ""
+					id: "57E30EEF83FB6977"
+					title: "{everlit.quest.album_alexscaves_brainiac.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexscaves_brainiac.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0E38CCA59C5201A4"]
+			description: [
+				"{everlit.quest.album_alexscaves_tripodfish.text0}"
+				"{everlit.quest.album_alexscaves_tripodfish.text1}"
+			]
+			icon: "minecraft:kelp"
+			id: "77CA058114889134"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexscaves_tripodfish"
+					criterion: ""
+					id: "5B5CB407F8D462DC"
+					title: "{everlit.quest.album_alexscaves_tripodfish.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexscaves_tripodfish.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["77CA058114889134"]
+			description: [
+				"{everlit.quest.album_alexscaves_lanternfish.text0}"
+				"{everlit.quest.album_alexscaves_lanternfish.text1}"
+			]
+			icon: "minecraft:glow_ink_sac"
+			id: "75AD870F2CCFEB43"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexscaves_lanternfish"
+					criterion: ""
+					id: "1AD227A123926628"
+					title: "{everlit.quest.album_alexscaves_lanternfish.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexscaves_lanternfish.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["75AD870F2CCFEB43"]
+			description: [
+				"{everlit.quest.album_alexscaves_sea_pig.text0}"
+				"{everlit.quest.album_alexscaves_sea_pig.text1}"
+			]
+			icon: "minecraft:pink_dye"
+			id: "0D1CEB08753F54B8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexscaves_sea_pig"
+					criterion: ""
+					id: "46F8C3F92B18AB0F"
+					title: "{everlit.quest.album_alexscaves_sea_pig.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexscaves_sea_pig.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.album_alexscaves_gossamer_worm.text0}"
+				"{everlit.quest.album_alexscaves_gossamer_worm.text1}"
+			]
+			icon: "minecraft:white_dye"
+			id: "5D52B614392FB88B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexscaves_gossamer_worm"
+					criterion: ""
+					id: "6FFD1B09E558C1E8"
+					title: "{everlit.quest.album_alexscaves_gossamer_worm.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexscaves_gossamer_worm.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5D52B614392FB88B"]
+			description: [
+				"{everlit.quest.album_alexscaves_deep_one.text0}"
+				"{everlit.quest.album_alexscaves_deep_one.text1}"
+			]
+			icon: "minecraft:prismarine_shard"
+			id: "5961A2AD43109702"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexscaves_deep_one"
+					criterion: ""
+					id: "666777257E4E63A0"
+					title: "{everlit.quest.album_alexscaves_deep_one.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexscaves_deep_one.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5961A2AD43109702"]
+			description: [
+				"{everlit.quest.album_alexscaves_mine_guardian.text0}"
+				"{everlit.quest.album_alexscaves_mine_guardian.text1}"
+			]
+			icon: "minecraft:iron_block"
+			id: "38529B74E83EDE37"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexscaves_mine_guardian"
+					criterion: ""
+					id: "63C3BCF031D0C7EB"
+					title: "{everlit.quest.album_alexscaves_mine_guardian.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexscaves_mine_guardian.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["38529B74E83EDE37"]
+			description: [
+				"{everlit.quest.album_alexscaves_hullbreaker.text0}"
+				"{everlit.quest.album_alexscaves_hullbreaker.text1}"
+			]
+			icon: "minecraft:oak_boat"
+			id: "418C7E6EA855B2B9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexscaves_hullbreaker"
+					criterion: ""
+					id: "4C8547991926716D"
+					title: "{everlit.quest.album_alexscaves_hullbreaker.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexscaves_hullbreaker.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.album_veins.sub0}"]
+	title: "{everlit.chapter.album_veins.title}"
+}

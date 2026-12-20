@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "album_orbit"
+	group: "30FF1C4D65DD4870"
+	icon: "minecraft:end_stone"
+	id: "74BFC04568F83EB5"
+	order_index: 15
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: [
+				"{everlit.quest.album_minecraft_shulker.text0}"
+				"{everlit.quest.album_minecraft_shulker.text1}"
+			]
+			icon: "minecraft:shulker_shell"
+			id: "11FF7076306C119B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_shulker"
+					criterion: ""
+					id: "7B46C8AA8F9F2299"
+					title: "{everlit.quest.album_minecraft_shulker.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_shulker.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["11FF7076306C119B"]
+			description: [
+				"{everlit.quest.album_minecraft_endermite.text0}"
+				"{everlit.quest.album_minecraft_endermite.text1}"
+			]
+			icon: "minecraft:ender_pearl"
+			id: "2BA9F557E9E705B7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_endermite"
+					criterion: ""
+					id: "119053C1D7560820"
+					title: "{everlit.quest.album_minecraft_endermite.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_endermite.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2BA9F557E9E705B7"]
+			description: [
+				"{everlit.quest.album_alexsmobs_endergrade.text0}"
+				"{everlit.quest.album_alexsmobs_endergrade.text1}"
+			]
+			icon: "minecraft:chorus_fruit"
+			id: "53E22CC128E36B01"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_endergrade"
+					criterion: ""
+					id: "3FA8F60CB7490C85"
+					title: "{everlit.quest.album_alexsmobs_endergrade.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_endergrade.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: [
+				"{everlit.quest.album_alexsmobs_enderiophage.text0}"
+				"{everlit.quest.album_alexsmobs_enderiophage.text1}"
+			]
+			icon: "minecraft:popped_chorus_fruit"
+			id: "61F947BEA34698D3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_enderiophage"
+					criterion: ""
+					id: "2C2288756B62653F"
+					title: "{everlit.quest.album_alexsmobs_enderiophage.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_enderiophage.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["61F947BEA34698D3"]
+			description: [
+				"{everlit.quest.album_alexsmobs_mimicube.text0}"
+				"{everlit.quest.album_alexsmobs_mimicube.text1}"
+			]
+			icon: "minecraft:purpur_block"
+			id: "74D5EA0B7C449FC8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_mimicube"
+					criterion: ""
+					id: "5DF183743C8DB839"
+					title: "{everlit.quest.album_alexsmobs_mimicube.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_mimicube.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["74D5EA0B7C449FC8"]
+			description: [
+				"{everlit.quest.album_alexsmobs_spectre.text0}"
+				"{everlit.quest.album_alexsmobs_spectre.text1}"
+			]
+			icon: "minecraft:phantom_membrane"
+			id: "6BF070BA5DFB08D3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_spectre"
+					criterion: ""
+					id: "2AA5F1C2BEA8419E"
+					title: "{everlit.quest.album_alexsmobs_spectre.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_spectre.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: [
+				"{everlit.quest.album_ad_astra_lunarian.text0}"
+				"{everlit.quest.album_ad_astra_lunarian.text1}"
+			]
+			icon: "minecraft:emerald"
+			id: "23D03FB75D130E28"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/ad_astra_lunarian"
+					criterion: ""
+					id: "4189DF9B73FA2682"
+					title: "{everlit.quest.album_ad_astra_lunarian.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_ad_astra_lunarian.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["23D03FB75D130E28"]
+			description: [
+				"{everlit.quest.album_ad_astra_corrupted_lunarian.text0}"
+				"{everlit.quest.album_ad_astra_corrupted_lunarian.text1}"
+			]
+			icon: "minecraft:rotten_flesh"
+			id: "06A91DEE6A1CC0C3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/ad_astra_corrupted_lunarian"
+					criterion: ""
+					id: "12608556F729F222"
+					title: "{everlit.quest.album_ad_astra_corrupted_lunarian.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_ad_astra_corrupted_lunarian.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["06A91DEE6A1CC0C3"]
+			description: [
+				"{everlit.quest.album_ad_astra_martian_raptor.text0}"
+				"{everlit.quest.album_ad_astra_martian_raptor.text1}"
+			]
+			icon: "minecraft:red_sand"
+			id: "3855A1A24400994F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/ad_astra_martian_raptor"
+					criterion: ""
+					id: "246F1AF9F293B352"
+					title: "{everlit.quest.album_ad_astra_martian_raptor.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_ad_astra_martian_raptor.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: [
+				"{everlit.quest.album_ad_astra_sulfur_creeper.text0}"
+				"{everlit.quest.album_ad_astra_sulfur_creeper.text1}"
+			]
+			icon: "minecraft:gunpowder"
+			id: "16B0F37ACF647077"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/ad_astra_sulfur_creeper"
+					criterion: ""
+					id: "5B6E8631235F1ACF"
+					title: "{everlit.quest.album_ad_astra_sulfur_creeper.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_ad_astra_sulfur_creeper.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["16B0F37ACF647077"]
+			description: [
+				"{everlit.quest.album_ad_astra_glacian_ram.text0}"
+				"{everlit.quest.album_ad_astra_glacian_ram.text1}"
+			]
+			icon: "minecraft:blue_ice"
+			id: "178BC72E4C58EA15"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/ad_astra_glacian_ram"
+					criterion: ""
+					id: "766C7E6ADABA193B"
+					title: "{everlit.quest.album_ad_astra_glacian_ram.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_ad_astra_glacian_ram.title}"
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["178BC72E4C58EA15"]
+			description: [
+				"{everlit.quest.album_ad_astra_star_crawler.text0}"
+				"{everlit.quest.album_ad_astra_star_crawler.text1}"
+			]
+			icon: "minecraft:iron_boots"
+			id: "7ED6B53A1F510EBA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/ad_astra_star_crawler"
+					criterion: ""
+					id: "0DFCE8DBCEAD38A2"
+					title: "{everlit.quest.album_ad_astra_star_crawler.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_ad_astra_star_crawler.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.album_orbit.sub0}"]
+	title: "{everlit.chapter.album_orbit.title}"
+}

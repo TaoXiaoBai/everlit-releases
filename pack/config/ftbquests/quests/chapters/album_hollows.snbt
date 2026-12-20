@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "album_hollows"
+	group: "30FF1C4D65DD4870"
+	icon: "minecraft:sculk_sensor"
+	id: "666A18740461B944"
+	order_index: 14
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: [
+				"{everlit.quest.album_undergarden_gloomper.text0}"
+				"{everlit.quest.album_undergarden_gloomper.text1}"
+			]
+			icon: "minecraft:moss_carpet"
+			id: "7B259411849767B4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/undergarden_gloomper"
+					criterion: ""
+					id: "136D8E05D2AD802E"
+					title: "{everlit.quest.album_undergarden_gloomper.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_undergarden_gloomper.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7B259411849767B4"]
+			description: [
+				"{everlit.quest.album_undergarden_mog.text0}"
+				"{everlit.quest.album_undergarden_mog.text1}"
+			]
+			icon: "minecraft:beetroot"
+			id: "0A6CB754810E45A5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/undergarden_mog"
+					criterion: ""
+					id: "66531A5B962E0D59"
+					title: "{everlit.quest.album_undergarden_mog.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_undergarden_mog.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0A6CB754810E45A5"]
+			description: [
+				"{everlit.quest.album_undergarden_stoneborn.text0}"
+				"{everlit.quest.album_undergarden_stoneborn.text1}"
+			]
+			icon: "minecraft:flint"
+			id: "7F212D2ED36CC97D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/undergarden_stoneborn"
+					criterion: ""
+					id: "748FAB54086918A7"
+					title: "{everlit.quest.album_undergarden_stoneborn.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_undergarden_stoneborn.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7F212D2ED36CC97D"]
+			description: [
+				"{everlit.quest.album_undergarden_dweller.text0}"
+				"{everlit.quest.album_undergarden_dweller.text1}"
+			]
+			icon: "minecraft:leather_boots"
+			id: "09D92E79A9796396"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/undergarden_dweller"
+					criterion: ""
+					id: "0534FE2EBC6E020B"
+					title: "{everlit.quest.album_undergarden_dweller.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_undergarden_dweller.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: [
+				"{everlit.quest.album_undergarden_nargoyle.text0}"
+				"{everlit.quest.album_undergarden_nargoyle.text1}"
+			]
+			icon: "minecraft:cobbled_deepslate"
+			id: "6A12EA18190F8F41"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/undergarden_nargoyle"
+					criterion: ""
+					id: "69839F0C76D27AF6"
+					title: "{everlit.quest.album_undergarden_nargoyle.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_undergarden_nargoyle.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6A12EA18190F8F41"]
+			description: [
+				"{everlit.quest.album_undergarden_rotwalker.text0}"
+				"{everlit.quest.album_undergarden_rotwalker.text1}"
+			]
+			icon: "minecraft:brown_dye"
+			id: "497144F747B774E9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/undergarden_rotwalker"
+					criterion: ""
+					id: "2706506E17523B90"
+					title: "{everlit.quest.album_undergarden_rotwalker.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_undergarden_rotwalker.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["497144F747B774E9"]
+			description: [
+				"{everlit.quest.album_undergarden_rotbeast.text0}"
+				"{everlit.quest.album_undergarden_rotbeast.text1}"
+			]
+			icon: "minecraft:bone"
+			id: "082E580C137F7A52"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/undergarden_rotbeast"
+					criterion: ""
+					id: "40CF7E7FFDDC4F81"
+					title: "{everlit.quest.album_undergarden_rotbeast.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_undergarden_rotbeast.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["082E580C137F7A52"]
+			description: [
+				"{everlit.quest.album_deeperdarker_angler_fish.text0}"
+				"{everlit.quest.album_deeperdarker_angler_fish.text1}"
+			]
+			icon: "minecraft:glow_berries"
+			id: "356B1B7B6994F27C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/deeperdarker_angler_fish"
+					criterion: ""
+					id: "26A11EA73D7E0FBC"
+					title: "{everlit.quest.album_deeperdarker_angler_fish.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_deeperdarker_angler_fish.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: [
+				"{everlit.quest.album_deeperdarker_sculk_centipede.text0}"
+				"{everlit.quest.album_deeperdarker_sculk_centipede.text1}"
+			]
+			icon: "minecraft:string"
+			id: "2A9BF53CA4143A4D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/deeperdarker_sculk_centipede"
+					criterion: ""
+					id: "533FF8A11CE5307B"
+					title: "{everlit.quest.album_deeperdarker_sculk_centipede.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_deeperdarker_sculk_centipede.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["2A9BF53CA4143A4D"]
+			description: [
+				"{everlit.quest.album_deeperdarker_sculk_leech.text0}"
+				"{everlit.quest.album_deeperdarker_sculk_leech.text1}"
+			]
+			icon: "minecraft:sculk_vein"
+			id: "340B8EDEE9B7E060"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/deeperdarker_sculk_leech"
+					criterion: ""
+					id: "4E6A8C76B883DDE5"
+					title: "{everlit.quest.album_deeperdarker_sculk_leech.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_deeperdarker_sculk_leech.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["340B8EDEE9B7E060"]
+			description: [
+				"{everlit.quest.album_deeperdarker_sculk_snapper.text0}"
+				"{everlit.quest.album_deeperdarker_sculk_snapper.text1}"
+			]
+			icon: "minecraft:sculk_catalyst"
+			id: "1144958AB27AF5D5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/deeperdarker_sculk_snapper"
+					criterion: ""
+					id: "4CA0F1B0CC17F2C3"
+					title: "{everlit.quest.album_deeperdarker_sculk_snapper.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_deeperdarker_sculk_snapper.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1144958AB27AF5D5"]
+			description: [
+				"{everlit.quest.album_deeperdarker_stalker.text0}"
+				"{everlit.quest.album_deeperdarker_stalker.text1}"
+			]
+			icon: "minecraft:black_wool"
+			id: "16A420D550EE7380"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/deeperdarker_stalker"
+					criterion: ""
+					id: "24E806B051B0E554"
+					title: "{everlit.quest.album_deeperdarker_stalker.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_deeperdarker_stalker.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.album_hollows.sub0}"]
+	title: "{everlit.chapter.album_hollows.title}"
+}

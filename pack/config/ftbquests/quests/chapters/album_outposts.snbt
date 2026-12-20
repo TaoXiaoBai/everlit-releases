@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "album_outposts"
+	group: "30FF1C4D65DD4870"
+	icon: "minecraft:compass"
+	id: "3F2177C2F74D7799"
+	order_index: 16
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.album_site_dungeons_arise_fishing_hut.text0}"
+				"{everlit.quest.album_site_dungeons_arise_fishing_hut.text1}"
+			]
+			icon: "minecraft:fishing_rod"
+			id: "65AF94B8C8EC4148"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_dungeons_arise_fishing_hut"
+					criterion: ""
+					id: "2E131A26D8A9E7A1"
+					title: "{everlit.quest.album_site_dungeons_arise_fishing_hut.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_dungeons_arise_fishing_hut.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["65AF94B8C8EC4148"]
+			description: [
+				"{everlit.quest.album_site_dungeons_arise_greenwood_pub.text0}"
+				"{everlit.quest.album_site_dungeons_arise_greenwood_pub.text1}"
+			]
+			icon: "minecraft:barrel"
+			id: "2B6780D29B3EDD0D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_dungeons_arise_greenwood_pub"
+					criterion: ""
+					id: "33D4BA93B184C5F5"
+					title: "{everlit.quest.album_site_dungeons_arise_greenwood_pub.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_dungeons_arise_greenwood_pub.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2B6780D29B3EDD0D"]
+			description: [
+				"{everlit.quest.album_site_dungeons_arise_merchant_campsite.text0}"
+				"{everlit.quest.album_site_dungeons_arise_merchant_campsite.text1}"
+			]
+			icon: "minecraft:emerald"
+			id: "6C6D2CC8D0B38E31"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_dungeons_arise_merchant_campsite"
+					criterion: ""
+					id: "53E3445B0D4FA37E"
+					title: "{everlit.quest.album_site_dungeons_arise_merchant_campsite.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_dungeons_arise_merchant_campsite.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6C6D2CC8D0B38E31"]
+			description: [
+				"{everlit.quest.album_site_dungeons_arise_wishing_well.text0}"
+				"{everlit.quest.album_site_dungeons_arise_wishing_well.text1}"
+			]
+			icon: "minecraft:water_bucket"
+			id: "73964D30E2F54DE1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_dungeons_arise_wishing_well"
+					criterion: ""
+					id: "6FEFE0323E028A51"
+					title: "{everlit.quest.album_site_dungeons_arise_wishing_well.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_dungeons_arise_wishing_well.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.album_site_dungeons_arise_lighthouse.text0}"
+				"{everlit.quest.album_site_dungeons_arise_lighthouse.text1}"
+			]
+			icon: "minecraft:lantern"
+			id: "2F19F48B2467C077"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_dungeons_arise_lighthouse"
+					criterion: ""
+					id: "17C183ABA376BEC8"
+					title: "{everlit.quest.album_site_dungeons_arise_lighthouse.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_dungeons_arise_lighthouse.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2F19F48B2467C077"]
+			description: [
+				"{everlit.quest.album_site_dungeons_arise_bathhouse.text0}"
+				"{everlit.quest.album_site_dungeons_arise_bathhouse.text1}"
+			]
+			icon: "minecraft:glass_pane"
+			id: "7173F5BB9F9BF443"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_dungeons_arise_bathhouse"
+					criterion: ""
+					id: "2EA8DBB8EFA298B6"
+					title: "{everlit.quest.album_site_dungeons_arise_bathhouse.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_dungeons_arise_bathhouse.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7173F5BB9F9BF443"]
+			description: [
+				"{everlit.quest.album_site_dungeons_arise_jungle_tree_house.text0}"
+				"{everlit.quest.album_site_dungeons_arise_jungle_tree_house.text1}"
+			]
+			icon: "minecraft:jungle_trapdoor"
+			id: "6A09714D153E50AD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_dungeons_arise_jungle_tree_house"
+					criterion: ""
+					id: "15FFC67C76D200EF"
+					title: "{everlit.quest.album_site_dungeons_arise_jungle_tree_house.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_dungeons_arise_jungle_tree_house.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6A09714D153E50AD"]
+			description: [
+				"{everlit.quest.album_site_dungeons_arise_aviary.text0}"
+				"{everlit.quest.album_site_dungeons_arise_aviary.text1}"
+			]
+			icon: "minecraft:feather"
+			id: "7FFECC82DACD2E59"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_dungeons_arise_aviary"
+					criterion: ""
+					id: "70069467D21B8456"
+					title: "{everlit.quest.album_site_dungeons_arise_aviary.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_dungeons_arise_aviary.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.album_site_nova_structures_hamlet.text0}"
+				"{everlit.quest.album_site_nova_structures_hamlet.text1}"
+			]
+			icon: "minecraft:bell"
+			id: "33EB74E078C13F0B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_nova_structures_hamlet"
+					criterion: ""
+					id: "49C7956B591B62B1"
+					title: "{everlit.quest.album_site_nova_structures_hamlet.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_nova_structures_hamlet.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["33EB74E078C13F0B"]
+			description: [
+				"{everlit.quest.album_site_nova_structures_underground_house.text0}"
+				"{everlit.quest.album_site_nova_structures_underground_house.text1}"
+			]
+			icon: "minecraft:ladder"
+			id: "22046C56595A2D76"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_nova_structures_underground_house"
+					criterion: ""
+					id: "33A59DC018048AED"
+					title: "{everlit.quest.album_site_nova_structures_underground_house.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_nova_structures_underground_house.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["22046C56595A2D76"]
+			description: [
+				"{everlit.quest.album_site_nova_structures_badlands_miner_outpost.text0}"
+				"{everlit.quest.album_site_nova_structures_badlands_miner_outpost.text1}"
+			]
+			icon: "minecraft:rail"
+			id: "6644C9B519DB49E9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_nova_structures_badlands_miner_outpost"
+					criterion: ""
+					id: "198F5B132D20555D"
+					title: "{everlit.quest.album_site_nova_structures_badlands_miner_outpost.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_nova_structures_badlands_miner_outpost.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6644C9B519DB49E9"]
+			description: [
+				"{everlit.quest.album_site_nova_structures_firewatch_tower_forest.text0}"
+				"{everlit.quest.album_site_nova_structures_firewatch_tower_forest.text1}"
+			]
+			icon: "minecraft:campfire"
+			id: "6DDEAB20623A129A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_nova_structures_firewatch_tower_forest"
+					criterion: ""
+					id: "5DED5730F62A231C"
+					title: "{everlit.quest.album_site_nova_structures_firewatch_tower_forest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_nova_structures_firewatch_tower_forest.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.album_outposts.sub0}"]
+	title: "{everlit.chapter.album_outposts.title}"
+}

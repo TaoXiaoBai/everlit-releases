@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "shot": {
+      "trigger": "exposure:frame_exposed",
+      "conditions": {
+        "frame": {
+          "entities_in_frame": [
+            {
+              "type": "deeperdarker:sculk_snapper",
+              "distance": {
+                "min": 8
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

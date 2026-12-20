@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "shot": {
+      "trigger": "exposure:frame_exposed",
+      "conditions": {
+        "frame": {
+          "entities_in_frame": [
+            {
+              "type": "naturalist:deer",
+              "distance": {
+                "min": 6
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

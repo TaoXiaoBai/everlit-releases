@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "album_embers"
+	group: "30FF1C4D65DD4870"
+	icon: "minecraft:magma_cream"
+	id: "612B5C2F3184F930"
+	order_index: 12
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.album_minecraft_strider.text0}"
+				"{everlit.quest.album_minecraft_strider.text1}"
+			]
+			icon: "minecraft:warped_fungus_on_a_stick"
+			id: "23671955FFA67B1C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_strider"
+					criterion: ""
+					id: "24F5289260E1389F"
+					title: "{everlit.quest.album_minecraft_strider.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_strider.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["23671955FFA67B1C"]
+			description: [
+				"{everlit.quest.album_minecraft_piglin.text0}"
+				"{everlit.quest.album_minecraft_piglin.text1}"
+			]
+			icon: "minecraft:golden_boots"
+			id: "0DFE85CE56F4D809"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_piglin"
+					criterion: ""
+					id: "7321782FDBCD2B47"
+					title: "{everlit.quest.album_minecraft_piglin.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_piglin.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0DFE85CE56F4D809"]
+			description: [
+				"{everlit.quest.album_minecraft_hoglin.text0}"
+				"{everlit.quest.album_minecraft_hoglin.text1}"
+			]
+			icon: "minecraft:crimson_fungus"
+			id: "2586A2C303A90403"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_hoglin"
+					criterion: ""
+					id: "25A20E3C6F76B42A"
+					title: "{everlit.quest.album_minecraft_hoglin.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_hoglin.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2586A2C303A90403"]
+			description: [
+				"{everlit.quest.album_minecraft_ghast.text0}"
+				"{everlit.quest.album_minecraft_ghast.text1}"
+			]
+			icon: "minecraft:ghast_tear"
+			id: "2EE5C5AB8BCC7611"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_ghast"
+					criterion: ""
+					id: "42752AA1081203B2"
+					title: "{everlit.quest.album_minecraft_ghast.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_ghast.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.album_minecraft_blaze.text0}"
+				"{everlit.quest.album_minecraft_blaze.text1}"
+			]
+			icon: "minecraft:blaze_rod"
+			id: "685C791064258A2A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_blaze"
+					criterion: ""
+					id: "74C47F5FA84696E1"
+					title: "{everlit.quest.album_minecraft_blaze.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_blaze.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["685C791064258A2A"]
+			description: [
+				"{everlit.quest.album_minecraft_wither_skeleton.text0}"
+				"{everlit.quest.album_minecraft_wither_skeleton.text1}"
+			]
+			icon: "minecraft:stone_sword"
+			id: "73853DBF26DB68F4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_wither_skeleton"
+					criterion: ""
+					id: "5170BAFADACDC408"
+					title: "{everlit.quest.album_minecraft_wither_skeleton.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_wither_skeleton.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["73853DBF26DB68F4"]
+			description: [
+				"{everlit.quest.album_alexsmobs_bone_serpent.text0}"
+				"{everlit.quest.album_alexsmobs_bone_serpent.text1}"
+			]
+			icon: "minecraft:bone_block"
+			id: "4B33A4D587B20F5B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_bone_serpent"
+					criterion: ""
+					id: "0D05C10460C26CDE"
+					title: "{everlit.quest.album_alexsmobs_bone_serpent.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_bone_serpent.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4B33A4D587B20F5B"]
+			description: [
+				"{everlit.quest.album_alexsmobs_warped_toad.text0}"
+				"{everlit.quest.album_alexsmobs_warped_toad.text1}"
+			]
+			icon: "minecraft:warped_roots"
+			id: "7B96C5DF223FED60"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_warped_toad"
+					criterion: ""
+					id: "4A8B66C26AD456B4"
+					title: "{everlit.quest.album_alexsmobs_warped_toad.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_warped_toad.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.album_the_bumblezone_beehemoth.text0}"
+				"{everlit.quest.album_the_bumblezone_beehemoth.text1}"
+			]
+			icon: "minecraft:honeycomb_block"
+			id: "2CFE701FE01E64D2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/the_bumblezone_beehemoth"
+					criterion: ""
+					id: "4A4DD445370D382A"
+					title: "{everlit.quest.album_the_bumblezone_beehemoth.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_the_bumblezone_beehemoth.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["2CFE701FE01E64D2"]
+			description: [
+				"{everlit.quest.album_the_bumblezone_honey_slime.text0}"
+				"{everlit.quest.album_the_bumblezone_honey_slime.text1}"
+			]
+			icon: "minecraft:honey_block"
+			id: "71F0CFB5748C4E4A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/the_bumblezone_honey_slime"
+					criterion: ""
+					id: "243E4D129B2A74DB"
+					title: "{everlit.quest.album_the_bumblezone_honey_slime.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_the_bumblezone_honey_slime.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["71F0CFB5748C4E4A"]
+			description: [
+				"{everlit.quest.album_the_bumblezone_rootmin.text0}"
+				"{everlit.quest.album_the_bumblezone_rootmin.text1}"
+			]
+			icon: "minecraft:flower_pot"
+			id: "32050A11C517DD3D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/the_bumblezone_rootmin"
+					criterion: ""
+					id: "552ACBACBCDE6445"
+					title: "{everlit.quest.album_the_bumblezone_rootmin.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_the_bumblezone_rootmin.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["32050A11C517DD3D"]
+			description: [
+				"{everlit.quest.album_the_bumblezone_bee_queen.text0}"
+				"{everlit.quest.album_the_bumblezone_bee_queen.text1}"
+			]
+			icon: "minecraft:honey_bottle"
+			id: "6A1BC8183746BD14"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/the_bumblezone_bee_queen"
+					criterion: ""
+					id: "09CDCB35CE5FFFCA"
+					title: "{everlit.quest.album_the_bumblezone_bee_queen.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_the_bumblezone_bee_queen.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.album_embers.sub0}"]
+	title: "{everlit.chapter.album_embers.title}"
+}

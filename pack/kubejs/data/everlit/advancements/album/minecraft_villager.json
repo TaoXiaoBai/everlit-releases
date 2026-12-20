@@ -1,0 +1,20 @@
+{
+  "criteria": {
+    "shot": {
+      "trigger": "exposure:frame_exposed",
+      "conditions": {
+        "frame": {
+          "entities_in_frame": [
+            {
+              "type": "minecraft:villager"
+            }
+          ],
+          "day_time": {
+            "min": 0,
+            "max": 11999
+          }
+        }
+      }
+    }
+  }
+}

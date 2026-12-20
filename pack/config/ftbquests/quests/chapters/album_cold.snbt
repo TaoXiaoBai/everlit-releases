@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "album_cold"
+	group: "30FF1C4D65DD4870"
+	icon: "minecraft:powder_snow_bucket"
+	id: "07295EE026F0DD62"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.album_minecraft_goat.text0}"
+				"{everlit.quest.album_minecraft_goat.text1}"
+			]
+			icon: "minecraft:goat_horn"
+			id: "5C17DE671B739B02"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_goat"
+					criterion: ""
+					id: "3828C58FE7412549"
+					title: "{everlit.quest.album_minecraft_goat.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_goat.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5C17DE671B739B02"]
+			description: [
+				"{everlit.quest.album_alexsmobs_gelada_monkey.text0}"
+				"{everlit.quest.album_alexsmobs_gelada_monkey.text1}"
+			]
+			icon: "minecraft:stone"
+			id: "4E8BE6B77D93FD50"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_gelada_monkey"
+					criterion: ""
+					id: "1D683E95F5BFF629"
+					title: "{everlit.quest.album_alexsmobs_gelada_monkey.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_gelada_monkey.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4E8BE6B77D93FD50"]
+			description: [
+				"{everlit.quest.album_alexsmobs_snow_leopard.text0}"
+				"{everlit.quest.album_alexsmobs_snow_leopard.text1}"
+			]
+			icon: "minecraft:snow_block"
+			id: "786E65FC24922DBC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_snow_leopard"
+					criterion: ""
+					id: "28D8977D2AAA0B1C"
+					title: "{everlit.quest.album_alexsmobs_snow_leopard.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_snow_leopard.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["786E65FC24922DBC"]
+			description: [
+				"{everlit.quest.album_minecraft_polar_bear.text0}"
+				"{everlit.quest.album_minecraft_polar_bear.text1}"
+			]
+			icon: "minecraft:packed_ice"
+			id: "5FD220EFF88970B1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_polar_bear"
+					criterion: ""
+					id: "3B3BDAF49A553D98"
+					title: "{everlit.quest.album_minecraft_polar_bear.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_polar_bear.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.album_alexsmobs_seal.text0}"
+				"{everlit.quest.album_alexsmobs_seal.text1}"
+			]
+			icon: "minecraft:salmon"
+			id: "06A664C8675400EB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_seal"
+					criterion: ""
+					id: "324550981B0C981C"
+					title: "{everlit.quest.album_alexsmobs_seal.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_seal.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["06A664C8675400EB"]
+			description: [
+				"{everlit.quest.album_alexsmobs_orca.text0}"
+				"{everlit.quest.album_alexsmobs_orca.text1}"
+			]
+			icon: "minecraft:black_wool"
+			id: "3B48122C90BDB698"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_orca"
+					criterion: ""
+					id: "01EF2A2ADA50F3F7"
+					title: "{everlit.quest.album_alexsmobs_orca.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_orca.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3B48122C90BDB698"]
+			description: [
+				"{everlit.quest.album_minecraft_stray.text0}"
+				"{everlit.quest.album_minecraft_stray.text1}"
+			]
+			icon: "minecraft:arrow"
+			id: "5111E9FD573B5B9A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_stray"
+					criterion: ""
+					id: "4F8E68003C90D67A"
+					title: "{everlit.quest.album_minecraft_stray.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_stray.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5111E9FD573B5B9A"]
+			description: [
+				"{everlit.quest.album_alexsmobs_froststalker.text0}"
+				"{everlit.quest.album_alexsmobs_froststalker.text1}"
+			]
+			icon: "minecraft:blue_ice"
+			id: "3AF5B11B273C1793"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_froststalker"
+					criterion: ""
+					id: "107388ED6EF6C1AE"
+					title: "{everlit.quest.album_alexsmobs_froststalker.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_froststalker.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.album_iceandfire_ice_dragon.text0}"
+				"{everlit.quest.album_iceandfire_ice_dragon.text1}"
+			]
+			icon: "minecraft:ice"
+			id: "3AEBC2F403305205"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/iceandfire_ice_dragon"
+					criterion: ""
+					id: "5D8140B32259E59B"
+					title: "{everlit.quest.album_iceandfire_ice_dragon.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_iceandfire_ice_dragon.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3AEBC2F403305205"]
+			description: [
+				"{everlit.quest.album_mowziesmobs_frostmaw.text0}"
+				"{everlit.quest.album_mowziesmobs_frostmaw.text1}"
+			]
+			icon: "minecraft:snowball"
+			id: "207B4F76DC588710"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/mowziesmobs_frostmaw"
+					criterion: ""
+					id: "2F50A0235F5C08C5"
+					title: "{everlit.quest.album_mowziesmobs_frostmaw.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_mowziesmobs_frostmaw.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["207B4F76DC588710"]
+			description: [
+				"{everlit.quest.album_aquamirae_golden_moth.text0}"
+				"{everlit.quest.album_aquamirae_golden_moth.text1}"
+			]
+			icon: "minecraft:glowstone_dust"
+			id: "23D6127ACEDF3112"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/aquamirae_golden_moth"
+					criterion: ""
+					id: "341BD40202AF2661"
+					title: "{everlit.quest.album_aquamirae_golden_moth.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_aquamirae_golden_moth.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["23D6127ACEDF3112"]
+			description: [
+				"{everlit.quest.album_aquamirae_eel.text0}"
+				"{everlit.quest.album_aquamirae_eel.text1}"
+			]
+			icon: "minecraft:kelp"
+			id: "6E0DB85E1D359388"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/aquamirae_eel"
+					criterion: ""
+					id: "298FB071D1EAC73C"
+					title: "{everlit.quest.album_aquamirae_eel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_aquamirae_eel.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.album_cold.sub0}"]
+	title: "{everlit.chapter.album_cold.title}"
+}

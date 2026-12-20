@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "shot": {
+      "trigger": "exposure:frame_exposed",
+      "conditions": {
+        "frame": {
+          "entities_in_frame": [
+            {
+              "type": "undergarden:stoneborn"
+            }
+          ],
+          "type": "black_and_white"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "album_vents"
+	group: "30FF1C4D65DD4870"
+	icon: "minecraft:magma_block"
+	id: "75973603635CBE92"
+	order_index: 18
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.album_site_alexscaves_volcano.text0}"
+				"{everlit.quest.album_site_alexscaves_volcano.text1}"
+			]
+			icon: "minecraft:lava_bucket"
+			id: "0D5835295031295E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_alexscaves_volcano"
+					criterion: ""
+					id: "10192C988229DC61"
+					title: "{everlit.quest.album_site_alexscaves_volcano.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_alexscaves_volcano.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0D5835295031295E"]
+			description: [
+				"{everlit.quest.album_site_alexscaves_underground_cabin.text0}"
+				"{everlit.quest.album_site_alexscaves_underground_cabin.text1}"
+			]
+			icon: "minecraft:spruce_door"
+			id: "0954F7AEA4FB7A98"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_alexscaves_underground_cabin"
+					criterion: ""
+					id: "5A168A22BE5AE79F"
+					title: "{everlit.quest.album_site_alexscaves_underground_cabin.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_alexscaves_underground_cabin.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0954F7AEA4FB7A98"]
+			description: [
+				"{everlit.quest.album_site_alexscaves_ferrocave.text0}"
+				"{everlit.quest.album_site_alexscaves_ferrocave.text1}"
+			]
+			icon: "minecraft:iron_ingot"
+			id: "04C39E98167E3D8C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_alexscaves_ferrocave"
+					criterion: ""
+					id: "263ACE0B535BF2EC"
+					title: "{everlit.quest.album_site_alexscaves_ferrocave.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_alexscaves_ferrocave.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["04C39E98167E3D8C"]
+			description: [
+				"{everlit.quest.album_site_alexscaves_acid_pit.text0}"
+				"{everlit.quest.album_site_alexscaves_acid_pit.text1}"
+			]
+			icon: "minecraft:slime_ball"
+			id: "25093A11147547A4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_alexscaves_acid_pit"
+					criterion: ""
+					id: "6BB1E23B9A59D081"
+					title: "{everlit.quest.album_site_alexscaves_acid_pit.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_alexscaves_acid_pit.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.album_site_alexscaves_forlorn_bridge.text0}"
+				"{everlit.quest.album_site_alexscaves_forlorn_bridge.text1}"
+			]
+			icon: "minecraft:chain"
+			id: "70B448D04F844799"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_alexscaves_forlorn_bridge"
+					criterion: ""
+					id: "68C9744233F836B5"
+					title: "{everlit.quest.album_site_alexscaves_forlorn_bridge.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_alexscaves_forlorn_bridge.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["70B448D04F844799"]
+			description: [
+				"{everlit.quest.album_site_alexscaves_gingerbread_town.text0}"
+				"{everlit.quest.album_site_alexscaves_gingerbread_town.text1}"
+			]
+			icon: "minecraft:cookie"
+			id: "11C1F543A0BEFE52"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_alexscaves_gingerbread_town"
+					criterion: ""
+					id: "6736BF488842B145"
+					title: "{everlit.quest.album_site_alexscaves_gingerbread_town.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_alexscaves_gingerbread_town.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["11C1F543A0BEFE52"]
+			description: [
+				"{everlit.quest.album_site_alexscaves_licowitch_tower.text0}"
+				"{everlit.quest.album_site_alexscaves_licowitch_tower.text1}"
+			]
+			icon: "minecraft:sugar"
+			id: "2A8BF25281FE952B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_alexscaves_licowitch_tower"
+					criterion: ""
+					id: "074DB34C27D53674"
+					title: "{everlit.quest.album_site_alexscaves_licowitch_tower.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_alexscaves_licowitch_tower.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2A8BF25281FE952B"]
+			description: [
+				"{everlit.quest.album_site_alexscaves_abyssal_ruins.text0}"
+				"{everlit.quest.album_site_alexscaves_abyssal_ruins.text1}"
+			]
+			icon: "minecraft:prismarine_bricks"
+			id: "41E148548B83056D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_alexscaves_abyssal_ruins"
+					criterion: ""
+					id: "565D88121C8139B8"
+					title: "{everlit.quest.album_site_alexscaves_abyssal_ruins.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_alexscaves_abyssal_ruins.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.album_site_cataclysm_ancient_factory.text0}"
+				"{everlit.quest.album_site_cataclysm_ancient_factory.text1}"
+			]
+			icon: "minecraft:piston"
+			id: "56EBB6F112EBC8FE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_cataclysm_ancient_factory"
+					criterion: ""
+					id: "7BB475E4C3F3CE65"
+					title: "{everlit.quest.album_site_cataclysm_ancient_factory.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_cataclysm_ancient_factory.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["56EBB6F112EBC8FE"]
+			description: [
+				"{everlit.quest.album_site_cataclysm_frosted_prison.text0}"
+				"{everlit.quest.album_site_cataclysm_frosted_prison.text1}"
+			]
+			icon: "minecraft:iron_bars"
+			id: "44B5437FB451D37D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_cataclysm_frosted_prison"
+					criterion: ""
+					id: "223140A9DC507290"
+					title: "{everlit.quest.album_site_cataclysm_frosted_prison.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_cataclysm_frosted_prison.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["44B5437FB451D37D"]
+			description: [
+				"{everlit.quest.album_site_cataclysm_cursed_pyramid.text0}"
+				"{everlit.quest.album_site_cataclysm_cursed_pyramid.text1}"
+			]
+			icon: "minecraft:chiseled_sandstone"
+			id: "38B2FD909F2969A6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_cataclysm_cursed_pyramid"
+					criterion: ""
+					id: "744D30E06B3B0CFB"
+					title: "{everlit.quest.album_site_cataclysm_cursed_pyramid.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_cataclysm_cursed_pyramid.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["38B2FD909F2969A6"]
+			description: [
+				"{everlit.quest.album_site_cataclysm_sunken_city.text0}"
+				"{everlit.quest.album_site_cataclysm_sunken_city.text1}"
+			]
+			icon: "minecraft:dark_prismarine"
+			id: "5E735FA4BA34C594"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/site_cataclysm_sunken_city"
+					criterion: ""
+					id: "77E9F92A6DD153F1"
+					title: "{everlit.quest.album_site_cataclysm_sunken_city.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_site_cataclysm_sunken_city.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.album_vents.sub0}"]
+	title: "{everlit.chapter.album_vents.title}"
+}

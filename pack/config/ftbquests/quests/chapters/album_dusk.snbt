@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "album_dusk"
+	group: "30FF1C4D65DD4870"
+	icon: "minecraft:glowstone"
+	id: "3693F07A029C97AB"
+	order_index: 13
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.album_twilightforest_squirrel.text0}"
+				"{everlit.quest.album_twilightforest_squirrel.text1}"
+			]
+			icon: "minecraft:oak_sapling"
+			id: "7112BE5FB5AC8C2B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/twilightforest_squirrel"
+					criterion: ""
+					id: "6594C5013811FB04"
+					title: "{everlit.quest.album_twilightforest_squirrel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_twilightforest_squirrel.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7112BE5FB5AC8C2B"]
+			description: [
+				"{everlit.quest.album_twilightforest_bighorn_sheep.text0}"
+				"{everlit.quest.album_twilightforest_bighorn_sheep.text1}"
+			]
+			icon: "minecraft:white_wool"
+			id: "063500CE967B167D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/twilightforest_bighorn_sheep"
+					criterion: ""
+					id: "594A990E8FBEBC0E"
+					title: "{everlit.quest.album_twilightforest_bighorn_sheep.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_twilightforest_bighorn_sheep.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["063500CE967B167D"]
+			description: [
+				"{everlit.quest.album_twilightforest_deer.text0}"
+				"{everlit.quest.album_twilightforest_deer.text1}"
+			]
+			icon: "minecraft:birch_leaves"
+			id: "7D170394546B13A6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/twilightforest_deer"
+					criterion: ""
+					id: "371D2D8CCF58A3D0"
+					title: "{everlit.quest.album_twilightforest_deer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_twilightforest_deer.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7D170394546B13A6"]
+			description: [
+				"{everlit.quest.album_twilightforest_raven.text0}"
+				"{everlit.quest.album_twilightforest_raven.text1}"
+			]
+			icon: "minecraft:black_dye"
+			id: "77310E1185CF8101"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/twilightforest_raven"
+					criterion: ""
+					id: "5EE277A67BB09A9A"
+					title: "{everlit.quest.album_twilightforest_raven.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_twilightforest_raven.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.album_twilightforest_quest_ram.text0}"
+				"{everlit.quest.album_twilightforest_quest_ram.text1}"
+			]
+			icon: "minecraft:magenta_wool"
+			id: "39E6CC9D65E33196"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/twilightforest_quest_ram"
+					criterion: ""
+					id: "2879397058E6271A"
+					title: "{everlit.quest.album_twilightforest_quest_ram.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_twilightforest_quest_ram.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["39E6CC9D65E33196"]
+			description: [
+				"{everlit.quest.album_twilightforest_fire_beetle.text0}"
+				"{everlit.quest.album_twilightforest_fire_beetle.text1}"
+			]
+			icon: "minecraft:fire_charge"
+			id: "55D259FDC825CC55"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/twilightforest_fire_beetle"
+					criterion: ""
+					id: "1812DD074BE99A36"
+					title: "{everlit.quest.album_twilightforest_fire_beetle.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_twilightforest_fire_beetle.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["55D259FDC825CC55"]
+			description: [
+				"{everlit.quest.album_twilightforest_minotaur.text0}"
+				"{everlit.quest.album_twilightforest_minotaur.text1}"
+			]
+			icon: "minecraft:iron_axe"
+			id: "137075C459D398A5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/twilightforest_minotaur"
+					criterion: ""
+					id: "640491D0668EBF83"
+					title: "{everlit.quest.album_twilightforest_minotaur.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_twilightforest_minotaur.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["137075C459D398A5"]
+			description: [
+				"{everlit.quest.album_twilightforest_penguin.text0}"
+				"{everlit.quest.album_twilightforest_penguin.text1}"
+			]
+			icon: "minecraft:snow_block"
+			id: "787E15B2A417DF04"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/twilightforest_penguin"
+					criterion: ""
+					id: "46AE8DDC0D1B711B"
+					title: "{everlit.quest.album_twilightforest_penguin.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_twilightforest_penguin.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.album_aether_aerbunny.text0}"
+				"{everlit.quest.album_aether_aerbunny.text1}"
+			]
+			icon: "minecraft:feather"
+			id: "6A2868D8B2029504"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/aether_aerbunny"
+					criterion: ""
+					id: "1CF1F0C5C282D7B9"
+					title: "{everlit.quest.album_aether_aerbunny.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_aether_aerbunny.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6A2868D8B2029504"]
+			description: [
+				"{everlit.quest.album_aether_aerwhale.text0}"
+				"{everlit.quest.album_aether_aerwhale.text1}"
+			]
+			icon: "minecraft:white_stained_glass"
+			id: "55E70E2F8BA8E110"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/aether_aerwhale"
+					criterion: ""
+					id: "1D8F461A7581CBCF"
+					title: "{everlit.quest.album_aether_aerwhale.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_aether_aerwhale.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["55E70E2F8BA8E110"]
+			description: [
+				"{everlit.quest.album_aether_moa.text0}"
+				"{everlit.quest.album_aether_moa.text1}"
+			]
+			icon: "minecraft:egg"
+			id: "6F15CF482500EE4D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/aether_moa"
+					criterion: ""
+					id: "3B4CC5C861995BA0"
+					title: "{everlit.quest.album_aether_moa.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_aether_moa.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6F15CF482500EE4D"]
+			description: [
+				"{everlit.quest.album_aether_valkyrie.text0}"
+				"{everlit.quest.album_aether_valkyrie.text1}"
+			]
+			icon: "minecraft:golden_sword"
+			id: "73F4D1BDC3209008"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/aether_valkyrie"
+					criterion: ""
+					id: "1FE10E36A976EB9C"
+					title: "{everlit.quest.album_aether_valkyrie.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_aether_valkyrie.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.album_dusk.sub0}"]
+	title: "{everlit.chapter.album_dusk.title}"
+}

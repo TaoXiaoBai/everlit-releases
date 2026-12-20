@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "shot": {
+      "trigger": "exposure:frame_exposed",
+      "conditions": {
+        "frame": {
+          "entities_in_frame": [
+            {
+              "type": "the_bumblezone:honey_slime",
+              "distance": {
+                "max": 7
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

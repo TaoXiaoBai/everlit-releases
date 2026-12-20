@@ -8,6 +8,7 @@
   groups    [{key, title}]
   chapters  [{key, file, title, icon, group, subtitle[], quests[]}]
   quest     {key, title, pos[x, y], deps[], min_deps, text[], tasks[], rewards[], icon, optional, repeatable, shape, size}
+            album：远征影集的 Exposure 取景或机位条件，由生成器写成进度。
             hide_until_deps_complete：前置完成前隐藏并禁止勾选该任务，不改变其他任务的自由顺序。
             min_deps：前置里完成任意这么多个就能开始（不写就是全部）。带它的任务、所有“点灯”（*_light）任务、各章收尾、行会交差、渡口工程、只有打勾条件又发东西的任务、商店（shop_*）任务按 linear 模式生成，前置才拦得住；其余任务前置不拦
   task      {check: true}                         读完手动勾选

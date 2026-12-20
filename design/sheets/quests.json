@@ -40,6 +40,10 @@
   {
    "key": "practice",
    "title": "实习手册"
+  },
+  {
+   "key": "album",
+   "title": "远征影集"
   }
  ],
  "chapters": [
@@ -80175,6 +80179,8280 @@
      ]
     }
    ]
+  },
+  {
+   "key": "album_yards",
+   "file": "album_yards",
+   "group": "album",
+   "title": "第一卷 · 村外",
+   "icon": "exposure:camera",
+   "subtitle": [
+    "相机装好胶卷再出发。第一行写登记条件，第二行是取景建议。每行可独立完成。"
+   ],
+   "quests": [
+    {
+     "key": "album_minecraft_sheep",
+     "title": "羊",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:white_wool",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_sheep",
+       "name": "羊"
+      }
+     ],
+     "text": [
+      "用相机拍到羊，距离不超过 5 格。",
+      "找一只刚剪过毛的羊，把长出新毛前的样子留给牧场。近景对不准就先退半步。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:sheep",
+         "distance": {
+          "max": 5
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_chicken_minecraft_cow",
+     "title": "鸡与牛",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:wheat_seeds",
+     "optional": true,
+     "deps": [
+      "album_minecraft_sheep"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_chicken_minecraft_cow",
+       "name": "鸡与牛"
+      }
+     ],
+     "text": [
+      "在同一张底片里拍到鸡、牛。",
+      "拿种子引鸡靠近牛栏，再换相机。横着取景，别让牛身挡住鸡。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:chicken"
+        },
+        {
+         "type": "minecraft:cow"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_pig",
+     "title": "猪",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:carrot",
+     "optional": true,
+     "deps": [
+      "album_minecraft_chicken_minecraft_cow"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_pig",
+       "name": "猪"
+      }
+     ],
+     "text": [
+      "用相机拍到猪，彩色胶卷。",
+      "把胡萝卜田当背景。隔一道田埂再举起相机，别让猪只露出耳朵。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:pig"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_donkey",
+     "title": "驴",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:chest",
+     "optional": true,
+     "deps": [
+      "album_minecraft_pig"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_donkey",
+       "name": "驴"
+      }
+     ],
+     "text": [
+      "用相机拍到驴，黑白胶卷。",
+      "试拍驮箱的轮廓。侧面对着驴，留出鼻尖前的路。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:donkey"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_horse_minecraft_mule",
+     "title": "马与骡",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:saddle",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_horse_minecraft_mule",
+       "name": "马与骡"
+      }
+     ],
+     "text": [
+      "在同一张底片里拍到马、骡。",
+      "骡需要马和驴繁育。把马牵到骡旁，对比它们的耳朵。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:horse"
+        },
+        {
+         "type": "minecraft:mule"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_cat",
+     "title": "猫",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:cod",
+     "optional": true,
+     "deps": [
+      "album_minecraft_horse_minecraft_mule"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_cat",
+       "name": "猫"
+      }
+     ],
+     "text": [
+      "用相机拍到猫，距离不超过 5 格。",
+      "在村巷蹲下等猫自己靠近，拿鱼引诱后再切回相机。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:cat",
+         "distance": {
+          "max": 5
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_iron_golem",
+     "title": "铁傀儡",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:iron_ingot",
+     "optional": true,
+     "deps": [
+      "album_minecraft_cat"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_iron_golem",
+       "name": "铁傀儡"
+      }
+     ],
+     "text": [
+      "用相机拍到铁傀儡，黑白胶卷。",
+      "从路面仰拍，让铁傀儡的肩膀高过屋檐。别挡住它巡逻的路。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:iron_golem"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_villager",
+     "title": "村民",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:emerald",
+     "optional": true,
+     "deps": [
+      "album_minecraft_iron_golem"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_villager",
+       "name": "村民"
+      }
+     ],
+     "text": [
+      "用相机拍到村民，白天（0–11999 刻）。",
+      "听见开工声就到工作站侧面等。柜台后面的村民容易被遮住。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:villager"
+        }
+       ],
+       "day_time": {
+        "min": 0,
+        "max": 11999
+       }
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_bee",
+     "title": "蜜蜂",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:honeycomb",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_bee",
+       "name": "蜜蜂"
+      }
+     ],
+     "text": [
+      "用相机拍到蜜蜂，彩色胶卷。",
+      "对准花与蜂巢之间的路线。花粉会让飞回来的蜜蜂更容易辨认。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:bee"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_wandering_trader_minecraft_trader_llama",
+     "title": "流浪商人与行商羊驼",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:lead",
+     "optional": true,
+     "deps": [
+      "album_minecraft_bee"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_wandering_trader_minecraft_trader_llama",
+       "name": "流浪商人与行商羊驼"
+      }
+     ],
+     "text": [
+      "在同一张底片里拍到流浪商人、行商羊驼。",
+      "遇到流浪商人先别急着交易。退到能同时看见商人和一头行商羊驼的位置。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:wandering_trader"
+        },
+        {
+         "type": "minecraft:trader_llama"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_snow_golem",
+     "title": "雪傀儡",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:snowball",
+     "optional": true,
+     "deps": [
+      "album_minecraft_wandering_trader_minecraft_trader_llama"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_snow_golem",
+       "name": "雪傀儡"
+      }
+     ],
+     "text": [
+      "用相机拍到雪傀儡，距离不超过 6 格。",
+      "找个不会融雪的地方堆起雪傀儡。让雪痕从脚下延伸到画面边缘。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:snow_golem",
+         "distance": {
+          "max": 6
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_allay",
+     "title": "悦灵",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:amethyst_shard",
+     "optional": true,
+     "deps": [
+      "album_minecraft_snow_golem"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_allay",
+       "name": "悦灵"
+      }
+     ],
+     "text": [
+      "用相机拍到悦灵，彩色胶卷。",
+      "在林地府邸或前哨站找笼子。把悦灵带到深色背景前，蓝色轮廓会更清楚。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:allay"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "album_grove",
+   "file": "album_grove",
+   "group": "album",
+   "title": "林缘 · 低处和树梢",
+   "icon": "minecraft:oak_sapling",
+   "subtitle": [
+    "相机装好胶卷再出发。第一行写登记条件，第二行是取景建议。每行可独立完成。"
+   ],
+   "quests": [
+    {
+     "key": "album_minecraft_fox",
+     "title": "狐狸",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:spruce_sapling",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_fox",
+       "name": "狐狸"
+      }
+     ],
+     "text": [
+      "用相机拍到狐狸，距离至少 6 格。",
+      "狐狸听见脚步常会逃走。先在山坡蹲下，用树干遮住自己的靠近路线。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:fox",
+         "distance": {
+          "min": 6
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_wolf",
+     "title": "狼",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:bone",
+     "optional": true,
+     "deps": [
+      "album_minecraft_fox"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_wolf",
+       "name": "狼"
+      }
+     ],
+     "text": [
+      "用相机拍到狼，黑白胶卷。",
+      "把狼和浅色的树干错开，黑白片才分得清肩线和耳朵。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:wolf"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_rabbit",
+     "title": "兔子",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:rabbit_foot",
+     "optional": true,
+     "deps": [
+      "album_minecraft_wolf"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_rabbit",
+       "name": "兔子"
+      }
+     ],
+     "text": [
+      "用相机拍到兔子，距离不超过 5 格。",
+      "拿着胡萝卜走到空地再切相机，低机位更容易拍全兔耳。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:rabbit",
+         "distance": {
+          "max": 5
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_naturalist_deer",
+     "title": "鹿 · 自然主义",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:fern",
+     "optional": true,
+     "deps": [
+      "album_minecraft_rabbit"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/naturalist_deer",
+       "name": "鹿 · 自然主义"
+      }
+     ],
+     "text": [
+      "用相机拍到鹿，距离至少 6 格。（自然主义）",
+      "在林间空隙等鹿横穿，不要一路追着尾巴跑。看清模组，暮色森林的鹿另有记录。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "naturalist:deer",
+         "distance": {
+          "min": 6
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_moose",
+     "title": "驼鹿",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:spruce_log",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_moose",
+       "name": "驼鹿"
+      }
+     ],
+     "text": [
+      "用相机拍到驼鹿，距离至少 7 格。（Alex's Mobs）",
+      "从树隙里找高过灌木的鹿角。别靠近驼鹿正前方。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:moose",
+         "distance": {
+          "min": 7
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_grizzly_bear",
+     "title": "灰熊 · Alex's Mobs",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:honey_bottle",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_moose"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_grizzly_bear",
+       "name": "灰熊 · Alex's Mobs"
+      }
+     ],
+     "text": [
+      "用相机拍到灰熊，距离至少 9 格。（Alex's Mobs）",
+      "先把退路留在身后。隔水拍灰熊，别为了一张近景跑到幼崽旁边。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:grizzly_bear",
+         "distance": {
+          "min": 9
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_raccoon",
+     "title": "浣熊",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:sweet_berries",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_grizzly_bear"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_raccoon",
+       "name": "浣熊"
+      }
+     ],
+     "text": [
+      "用相机拍到浣熊，夜间（13000–22999 刻）。（Alex's Mobs）",
+      "在岸边等浣熊靠近水面，用倒影的位置判断该朝哪边留空。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:raccoon"
+        }
+       ],
+       "day_time": {
+        "min": 13000,
+        "max": 22999
+       }
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_skunk",
+     "title": "臭鼬",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:allium",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_raccoon"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_skunk",
+       "name": "臭鼬"
+      }
+     ],
+     "text": [
+      "用相机拍到臭鼬，距离至少 6 格。（Alex's Mobs）",
+      "从侧面看清臭鼬尾巴的走向。拍完绕路，别跟在后面。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:skunk",
+         "distance": {
+          "min": 6
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_crow",
+     "title": "乌鸦",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:feather",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_crow",
+       "name": "乌鸦"
+      }
+     ],
+     "text": [
+      "用相机拍到乌鸦，黑白胶卷。（Alex's Mobs）",
+      "选一段亮天空衬乌鸦的翅尖，先找停落点再追飞行轨迹。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:crow"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_blue_jay",
+     "title": "冠蓝鸦 · Alex's Mobs",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:blue_dye",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_crow"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_blue_jay",
+       "name": "冠蓝鸦 · Alex's Mobs"
+      }
+     ],
+     "text": [
+      "用相机拍到冠蓝鸦，彩色胶卷。（Alex's Mobs）",
+      "蓝色羽冠在黄叶旁最显眼。先确认是 Alex's Mobs 的冠蓝鸦。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:blue_jay"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_naturalist_cardinal",
+     "title": "主红雀",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:red_dye",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_blue_jay"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/naturalist_cardinal",
+       "name": "主红雀"
+      }
+     ],
+     "text": [
+      "用相机拍到主红雀，彩色胶卷。（自然主义）",
+      "别让红色羽毛藏进浆果丛。试着让主红雀停在浅色树皮前。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "naturalist:cardinal"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_naturalist_robin",
+     "title": "旅鸫",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:oak_leaves",
+     "optional": true,
+     "deps": [
+      "album_naturalist_cardinal"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/naturalist_robin",
+       "name": "旅鸫"
+      }
+     ],
+     "text": [
+      "用相机拍到旅鸫，距离不超过 6 格。（自然主义）",
+      "留意低树枝和草丛之间的小鸟，站在开阔的一侧等旅鸫落地。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "naturalist:robin",
+         "distance": {
+          "max": 6
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "album_meadow",
+   "file": "album_meadow",
+   "group": "album",
+   "title": "花圃和草甸",
+   "icon": "minecraft:sunflower",
+   "subtitle": [
+    "相机装好胶卷再出发。第一行写登记条件，第二行是取景建议。每行可独立完成。"
+   ],
+   "quests": [
+    {
+     "key": "album_naturalist_caterpillar",
+     "title": "毛毛虫",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:lime_dye",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/naturalist_caterpillar",
+       "name": "毛毛虫"
+      }
+     ],
+     "text": [
+      "用相机拍到毛毛虫，距离不超过 4 格。（自然主义）",
+      "检查低处的叶子。贴近叶缘拍毛毛虫，别先把那片叶子剪掉。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "naturalist:caterpillar",
+         "distance": {
+          "max": 4
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_naturalist_butterfly",
+     "title": "蝴蝶",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:azure_bluet",
+     "optional": true,
+     "deps": [
+      "album_naturalist_caterpillar"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/naturalist_butterfly",
+       "name": "蝴蝶"
+      }
+     ],
+     "text": [
+      "用相机拍到蝴蝶，彩色胶卷。（自然主义）",
+      "在花丛旁等它停一停。把彩色翅面和花冠都留在取景框里。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "naturalist:butterfly"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_naturalist_firefly",
+     "title": "萤火虫",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:lantern",
+     "optional": true,
+     "deps": [
+      "album_naturalist_butterfly"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/naturalist_firefly",
+       "name": "萤火虫"
+      }
+     ],
+     "text": [
+      "用相机拍到萤火虫，夜间（13000–22999 刻）。（自然主义）",
+      "日落后把火把留在小路上，从暗处找草尖上方的小光点。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "naturalist:firefly"
+        }
+       ],
+       "day_time": {
+        "min": 13000,
+        "max": 22999
+       }
+      }
+     }
+    },
+    {
+     "key": "album_naturalist_snail",
+     "title": "蜗牛",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:moss_block",
+     "optional": true,
+     "deps": [
+      "album_naturalist_firefly"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/naturalist_snail",
+       "name": "蜗牛"
+      }
+     ],
+     "text": [
+      "用相机拍到蜗牛，距离不超过 4 格。（自然主义）",
+      "用一块苔藓作软背景。绕到壳的侧面，避开挡住触角的草。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "naturalist:snail",
+         "distance": {
+          "max": 4
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_banana_slug",
+     "title": "香蕉蛞蝓",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:yellow_dye",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_banana_slug",
+       "name": "香蕉蛞蝓"
+      }
+     ],
+     "text": [
+      "用相机拍到香蕉蛞蝓，彩色胶卷。（Alex's Mobs）",
+      "在原始松木针叶林检查林地。放低相机，拍下它爬行的方向。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:banana_slug"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_hummingbird",
+     "title": "蜂鸟",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:lilac",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_banana_slug"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_hummingbird",
+       "name": "蜂鸟"
+      }
+     ],
+     "text": [
+      "用相机拍到蜂鸟，彩色胶卷。（Alex's Mobs）",
+      "蜂鸟悬停时再按快门。换长焦前先试一次，避免翅膀被裁掉。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:hummingbird"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_leafcutter_ant",
+     "title": "切叶蚁",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:oak_leaves",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_hummingbird"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_leafcutter_ant",
+       "name": "切叶蚁"
+      }
+     ],
+     "text": [
+      "用相机拍到切叶蚁，距离不超过 4 格。（Alex's Mobs）",
+      "在丛林沿着搬叶子的队伍找到蚁丘，从队列侧面取景，别拆巢。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:leafcutter_ant",
+         "distance": {
+          "max": 4
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_anteater",
+     "title": "食蚁兽",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:coarse_dirt",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_leafcutter_ant"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_anteater",
+       "name": "食蚁兽"
+      }
+     ],
+     "text": [
+      "用相机拍到食蚁兽，距离至少 5 格。（Alex's Mobs）",
+      "先找蚁丘旁活动的长鼻轮廓。把食蚁兽的吻部和地面一起拍进去。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:anteater",
+         "distance": {
+          "min": 5
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_bison",
+     "title": "野牛",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:hay_block",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_bison",
+       "name": "野牛"
+      }
+     ],
+     "text": [
+      "用相机拍到野牛，距离至少 8 格。（Alex's Mobs）",
+      "在开阔草地从侧前方拍整个肩峰。正冲过来的野牛留给下一卷。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:bison",
+         "distance": {
+          "min": 8
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_naturalist_boar",
+     "title": "野猪 · 自然主义",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:brown_mushroom",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_bison"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/naturalist_boar",
+       "name": "野猪 · 自然主义"
+      }
+     ],
+     "text": [
+      "用相机拍到野猪，距离至少 6 格。（自然主义）",
+      "看清獠牙后往后退，在灌丛外拍一张侧影。暮色的野猪不计入这张。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "naturalist:boar",
+         "distance": {
+          "min": 6
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_mooshroom",
+     "title": "哞菇",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:red_mushroom",
+     "optional": true,
+     "deps": [
+      "album_naturalist_boar"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_mooshroom",
+       "name": "哞菇"
+      }
+     ],
+     "text": [
+      "用相机拍到哞菇，彩色胶卷。",
+      "在蘑菇岛用菌丝衬出背上的蘑菇，剪毛前先拍。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:mooshroom"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_bunfungus",
+     "title": "蘑菇兔",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:mushroom_stew",
+     "optional": true,
+     "deps": [
+      "album_minecraft_mooshroom"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_bunfungus",
+       "name": "蘑菇兔"
+      }
+     ],
+     "text": [
+      "用相机拍到蘑菇兔，黑白胶卷。（Alex's Mobs）",
+      "在巨菇底下等蘑菇兔走过，把菌盖和长耳朵分出两层。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:bunfungus"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "album_wetland",
+   "file": "album_wetland",
+   "group": "album",
+   "title": "沼泽 · 岸边一线",
+   "icon": "minecraft:lily_pad",
+   "subtitle": [
+    "相机装好胶卷再出发。第一行写登记条件，第二行是取景建议。每行可独立完成。"
+   ],
+   "quests": [
+    {
+     "key": "album_minecraft_tadpole",
+     "title": "蝌蚪",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:tadpole_bucket",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_tadpole",
+       "name": "蝌蚪"
+      }
+     ],
+     "text": [
+      "用相机拍到蝌蚪，距离不超过 4 格。",
+      "从浅水侧俯拍，先把蝌蚪和水草分开。它长成青蛙就要另找目标了。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:tadpole",
+         "distance": {
+          "max": 4
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_frog",
+     "title": "青蛙",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:slime_ball",
+     "optional": true,
+     "deps": [
+      "album_minecraft_tadpole"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_frog",
+       "name": "青蛙"
+      }
+     ],
+     "text": [
+      "用相机拍到青蛙，彩色胶卷。",
+      "用泥巴和睡莲做色卡，比较旅途中见过的几种蛙色。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:frog"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_rain_frog",
+     "title": "雨蛙",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:clay_ball",
+     "optional": true,
+     "deps": [
+      "album_minecraft_frog"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_rain_frog",
+       "name": "雨蛙"
+      }
+     ],
+     "text": [
+      "用相机拍到雨蛙，距离不超过 5 格。（Alex's Mobs）",
+      "雨蛙反而要到沙漠一带找。把视线压低，等它的轮廓离开草丛。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:rain_frog",
+         "distance": {
+          "max": 5
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_mudskipper",
+     "title": "弹涂鱼",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:mud",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_rain_frog"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_mudskipper",
+       "name": "弹涂鱼"
+      }
+     ],
+     "text": [
+      "用相机拍到弹涂鱼，距离不超过 5 格。（Alex's Mobs）",
+      "找浅滩上会跳的鱼。站到泥地一边，画面里留一条水边线。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:mudskipper",
+         "distance": {
+          "max": 5
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_shoebill",
+     "title": "鲸头鹳",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:feather",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_shoebill",
+       "name": "鲸头鹳"
+      }
+     ],
+     "text": [
+      "用相机拍到鲸头鹳，黑白胶卷。（Alex's Mobs）",
+      "鲸头鹳静止时最好辨认喙形。对准侧面，别让芦苇和喙叠在一起。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:shoebill"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_catfish",
+     "title": "鲶鱼",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:fishing_rod",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_shoebill"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_catfish",
+       "name": "鲶鱼"
+      }
+     ],
+     "text": [
+      "用相机拍到鲶鱼，距离至少 4 格。（Alex's Mobs）",
+      "鲶鱼贴近河底时，从稍远的浅滩顺水看过去，找嘴边的须。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:catfish",
+         "distance": {
+          "min": 4
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_platypus",
+     "title": "鸭嘴兽",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:clay",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_catfish"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_platypus",
+       "name": "鸭嘴兽"
+      }
+     ],
+     "text": [
+      "用相机拍到鸭嘴兽，彩色胶卷。（Alex's Mobs）",
+      "鸭嘴兽潜水前先对焦，尽量让扁嘴和尾巴同时露出水面。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:platypus"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_terrapin",
+     "title": "水龟",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:scute",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_platypus"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_terrapin",
+       "name": "水龟"
+      }
+     ],
+     "text": [
+      "用相机拍到水龟，距离不超过 5 格。（Alex's Mobs）",
+      "看背甲的花纹，别拿海滩上的海龟交差。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:terrapin",
+         "distance": {
+          "max": 5
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_alligator_snapping_turtle",
+     "title": "大鳄龟",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:shield",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_alligator_snapping_turtle",
+       "name": "大鳄龟"
+      }
+     ],
+     "text": [
+      "用相机拍到大鳄龟，距离至少 7 格。（Alex's Mobs）",
+      "大鳄龟伏着不动也能成为目标。别为了让它抬头就把手伸过去。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:alligator_snapping_turtle",
+         "distance": {
+          "min": 7
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_caiman",
+     "title": "凯门鳄",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:mangrove_roots",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_alligator_snapping_turtle"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_caiman",
+       "name": "凯门鳄"
+      }
+     ],
+     "text": [
+      "用相机拍到凯门鳄，距离至少 7 格。（Alex's Mobs）",
+      "从树根缝里找露出水面的眼睛。先看清是凯门鳄再按快门。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:caiman",
+         "distance": {
+          "min": 7
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_crocodile",
+     "title": "鳄鱼",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:leather",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_caiman"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_crocodile",
+       "name": "鳄鱼"
+      }
+     ],
+     "text": [
+      "用相机拍到鳄鱼，距离至少 10 格。（Alex's Mobs）",
+      "先在高处找鳄鱼的晒背点，绕开水边直线，给撤退留出台阶。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:crocodile",
+         "distance": {
+          "min": 10
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_anaconda",
+     "title": "森蚺",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:vine",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_crocodile"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_anaconda",
+       "name": "森蚺"
+      }
+     ],
+     "text": [
+      "用相机拍到森蚺，距离至少 8 格。（Alex's Mobs）",
+      "森蚺的身躯很长。先把头放进框里，只有身段可能无法登记。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:anaconda",
+         "distance": {
+          "min": 8
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "album_rainwood",
+   "file": "album_rainwood",
+   "group": "album",
+   "title": "密林与树冠",
+   "icon": "minecraft:jungle_sapling",
+   "subtitle": [
+    "相机装好胶卷再出发。第一行写登记条件，第二行是取景建议。每行可独立完成。"
+   ],
+   "quests": [
+    {
+     "key": "album_minecraft_panda",
+     "title": "熊猫",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:bamboo",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_panda",
+       "name": "熊猫"
+      }
+     ],
+     "text": [
+      "用相机拍到熊猫，距离不超过 6 格。",
+      "竹林里等熊猫坐下吃东西，避开横在相机前面的竹竿。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:panda",
+         "distance": {
+          "max": 6
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_ocelot",
+     "title": "豹猫",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:salmon",
+     "optional": true,
+     "deps": [
+      "album_minecraft_panda"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_ocelot",
+       "name": "豹猫"
+      }
+     ],
+     "text": [
+      "用相机拍到豹猫，距离至少 7 格。",
+      "豹猫怕人，先把相机准备好再进入丛林空地。丛林外的家猫不算。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:ocelot",
+         "distance": {
+          "min": 7
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_parrot",
+     "title": "鹦鹉",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:melon_slice",
+     "optional": true,
+     "deps": [
+      "album_minecraft_ocelot"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_parrot",
+       "name": "鹦鹉"
+      }
+     ],
+     "text": [
+      "用相机拍到鹦鹉，彩色胶卷。",
+      "找有阳光的树冠缺口，彩色片能留下鹦鹉的羽色。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:parrot"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_toucan",
+     "title": "巨嘴鸟",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:cocoa_beans",
+     "optional": true,
+     "deps": [
+      "album_minecraft_parrot"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_toucan",
+       "name": "巨嘴鸟"
+      }
+     ],
+     "text": [
+      "用相机拍到巨嘴鸟，彩色胶卷。（Alex's Mobs）",
+      "巨嘴鸟的喙比树叶醒目。先看枝头，等它转侧面。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:toucan"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_capuchin_monkey",
+     "title": "卷尾猴",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:melon_seeds",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_capuchin_monkey",
+       "name": "卷尾猴"
+      }
+     ],
+     "text": [
+      "用相机拍到卷尾猴，距离不超过 7 格。（Alex's Mobs）",
+      "先在藤蔓间看准卷尾猴要落脚的枝条，等它跳进画面。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:capuchin_monkey",
+         "distance": {
+          "max": 7
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_gorilla",
+     "title": "大猩猩",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:jungle_log",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_capuchin_monkey"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_gorilla",
+       "name": "大猩猩"
+      }
+     ],
+     "text": [
+      "用相机拍到大猩猩，距离至少 8 格。（Alex's Mobs）",
+      "从林外拍大猩猩的肩背和双臂。不要走到一群猩猩中间。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:gorilla",
+         "distance": {
+          "min": 8
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_tiger",
+     "title": "老虎",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:orange_dye",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_gorilla"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_tiger",
+       "name": "老虎"
+      }
+     ],
+     "text": [
+      "用相机拍到老虎，距离至少 10 格。（Alex's Mobs）",
+      "老虎藏在草里时先找条纹。站稳再举相机，旁边要有能躲进去的掩体。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:tiger",
+         "distance": {
+          "min": 10
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_potoo",
+     "title": "林鸱",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:black_dye",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_tiger"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_potoo",
+       "name": "林鸱"
+      }
+     ],
+     "text": [
+      "用相机拍到林鸱，夜间（13000–22999 刻）。（Alex's Mobs）",
+      "黑森林里的林鸱很像断枝。沿着树冠外缘找两只眼睛，别只对着树皮拍。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:potoo"
+        }
+       ],
+       "day_time": {
+        "min": 13000,
+        "max": 22999
+       }
+      }
+     }
+    },
+    {
+     "key": "album_naturalist_coral_snake",
+     "title": "珊瑚蛇",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:redstone",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/naturalist_coral_snake",
+       "name": "珊瑚蛇"
+      }
+     ],
+     "text": [
+      "用相机拍到珊瑚蛇，彩色胶卷。（自然主义）",
+      "观察珊瑚蛇的色环。与其他蛇保持距离，图鉴判的是物种。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "naturalist:coral_snake"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_flutter",
+     "title": "花飘飘",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:spore_blossom",
+     "optional": true,
+     "deps": [
+      "album_naturalist_coral_snake"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_flutter",
+       "name": "花飘飘"
+      }
+     ],
+     "text": [
+      "用相机拍到花飘飘，彩色胶卷。（Alex's Mobs）",
+      "繁茂洞穴里先辨认会飞的花。让静止的孢子花退到背景里。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:flutter"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_sugar_glider",
+     "title": "蜜袋鼯",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:jungle_leaves",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_flutter"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_sugar_glider",
+       "name": "蜜袋鼯"
+      }
+     ],
+     "text": [
+      "用相机拍到蜜袋鼯，黑白胶卷。（Alex's Mobs）",
+      "在桦木森林等蜜袋鼯离开树干再拍，浅色天空能显出它展开的滑翔膜。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:sugar_glider"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_komodo_dragon",
+     "title": "科莫多巨蜥",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:fermented_spider_eye",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_sugar_glider"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_komodo_dragon",
+       "name": "科莫多巨蜥"
+      }
+     ],
+     "text": [
+      "用相机拍到科莫多巨蜥，距离至少 8 格。（Alex's Mobs）",
+      "科莫多巨蜥的尾巴会伸出很远。从体侧取景，保持撤离路线畅通。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:komodo_dragon",
+         "distance": {
+          "min": 8
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "album_grassland",
+   "file": "album_grassland",
+   "group": "album",
+   "title": "热带草原与旱地",
+   "icon": "minecraft:acacia_sapling",
+   "subtitle": [
+    "相机装好胶卷再出发。第一行写登记条件，第二行是取景建议。每行可独立完成。"
+   ],
+   "quests": [
+    {
+     "key": "album_alexsmobs_gazelle",
+     "title": "瞪羚",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:grass",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_gazelle",
+       "name": "瞪羚"
+      }
+     ],
+     "text": [
+      "用相机拍到瞪羚，距离至少 7 格。（Alex's Mobs）",
+      "瞪羚跑得快，先对准它前面的空地，等它进入画面。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:gazelle",
+         "distance": {
+          "min": 7
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_naturalist_giraffe",
+     "title": "长颈鹿",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:acacia_leaves",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_gazelle"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/naturalist_giraffe",
+       "name": "长颈鹿"
+      }
+     ],
+     "text": [
+      "用相机拍到长颈鹿，彩色胶卷。（自然主义）",
+      "拍长颈鹿时先缩小倍率，给长颈和树冠都留出位置。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "naturalist:giraffe"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_naturalist_zebra",
+     "title": "斑马",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:white_carpet",
+     "optional": true,
+     "deps": [
+      "album_naturalist_giraffe"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/naturalist_zebra",
+       "name": "斑马"
+      }
+     ],
+     "text": [
+      "用相机拍到斑马，黑白胶卷。（自然主义）",
+      "斑马的条纹很适合黑白片。换个角度，避开身后的栅栏线。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "naturalist:zebra"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_elephant",
+     "title": "大象",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:acacia_log",
+     "optional": true,
+     "deps": [
+      "album_naturalist_zebra"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_elephant",
+       "name": "大象"
+      }
+     ],
+     "text": [
+      "用相机拍到大象，距离至少 9 格。（Alex's Mobs）",
+      "找到大象出入水源的路，在路侧留出能拍下长鼻的空隙。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:elephant",
+         "distance": {
+          "min": 9
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_rhinoceros",
+     "title": "犀牛",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:anvil",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_rhinoceros",
+       "name": "犀牛"
+      }
+     ],
+     "text": [
+      "用相机拍到犀牛，距离至少 10 格。（Alex's Mobs）",
+      "远处观察犀牛的头和角。它朝相机转身时别站在开阔地。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:rhinoceros",
+         "distance": {
+          "min": 10
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_naturalist_lion",
+     "title": "狮子",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:yellow_wool",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_rhinoceros"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/naturalist_lion",
+       "name": "狮子"
+      }
+     ],
+     "text": [
+      "用相机拍到狮子，距离至少 10 格。（自然主义）",
+      "留意草丛里的耳尖。拍摄狮子时先找高台，别让视野完全被草挡住。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "naturalist:lion",
+         "distance": {
+          "min": 10
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_emu",
+     "title": "鸸鹋",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:egg",
+     "optional": true,
+     "deps": [
+      "album_naturalist_lion"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_emu",
+       "name": "鸸鹋"
+      }
+     ],
+     "text": [
+      "用相机拍到鸸鹋，黑白胶卷。（Alex's Mobs）",
+      "横向取景，留足鸸鹋跑动的空间。机位太低时地面的草会挡住腿。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:emu"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_kangaroo",
+     "title": "袋鼠",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:rabbit_hide",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_emu"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_kangaroo",
+       "name": "袋鼠"
+      }
+     ],
+     "text": [
+      "用相机拍到袋鼠，彩色胶卷。（Alex's Mobs）",
+      "观察袋鼠如何用尾巴保持平衡。拍跳起前的侧影更容易看清。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:kangaroo"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_camel",
+     "title": "骆驼",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:cactus",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_camel",
+       "name": "骆驼"
+      }
+     ],
+     "text": [
+      "用相机拍到骆驼，白天（0–11999 刻）。",
+      "先从沙漠村庄找骆驼。趁它坐下休息时把鞍位也拍进来。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:camel"
+        }
+       ],
+       "day_time": {
+        "min": 0,
+        "max": 11999
+       }
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_roadrunner",
+     "title": "走鹃",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:sand",
+     "optional": true,
+     "deps": [
+      "album_minecraft_camel"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_roadrunner",
+       "name": "走鹃"
+      }
+     ],
+     "text": [
+      "用相机拍到走鹃，距离不超过 7 格。（Alex's Mobs）",
+      "走鹃跑起来不容易追。对准仙人掌之间的通道守候。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:roadrunner",
+         "distance": {
+          "max": 7
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_jerboa",
+     "title": "跳鼠",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:dead_bush",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_roadrunner"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_jerboa",
+       "name": "跳鼠"
+      }
+     ],
+     "text": [
+      "用相机拍到跳鼠，距离不超过 5 格。（Alex's Mobs）",
+      "跳鼠很小，从沙丘侧面贴地找后腿和长尾。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:jerboa",
+         "distance": {
+          "max": 5
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_rattlesnake",
+     "title": "响尾蛇",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:terracotta",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_jerboa"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_rattlesnake",
+       "name": "响尾蛇"
+      }
+     ],
+     "text": [
+      "用相机拍到响尾蛇，距离至少 7 格。（Alex's Mobs）",
+      "听到响尾声就先停下，从退路一侧拍。不要踏进灌木里找尾巴。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:rattlesnake",
+         "distance": {
+          "min": 7
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "album_cold",
+   "file": "album_cold",
+   "group": "album",
+   "title": "冰线以上",
+   "icon": "minecraft:powder_snow_bucket",
+   "subtitle": [
+    "相机装好胶卷再出发。第一行写登记条件，第二行是取景建议。每行可独立完成。"
+   ],
+   "quests": [
+    {
+     "key": "album_minecraft_goat",
+     "title": "山羊",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:goat_horn",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_goat",
+       "name": "山羊"
+      }
+     ],
+     "text": [
+      "用相机拍到山羊，距离至少 6 格。",
+      "在山羊旁边留一块落脚地，自己背靠山壁，防止被顶下去。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:goat",
+         "distance": {
+          "min": 6
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_gelada_monkey",
+     "title": "狮尾狒狒",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:stone",
+     "optional": true,
+     "deps": [
+      "album_minecraft_goat"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_gelada_monkey",
+       "name": "狮尾狒狒"
+      }
+     ],
+     "text": [
+      "用相机拍到狮尾狒狒，黑白胶卷。（Alex's Mobs）",
+      "用山脊作参照，从侧面拍狮尾狒狒的长毛。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:gelada_monkey"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_snow_leopard",
+     "title": "雪豹",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:snow_block",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_gelada_monkey"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_snow_leopard",
+       "name": "雪豹"
+      }
+     ],
+     "text": [
+      "用相机拍到雪豹，距离至少 9 格。（Alex's Mobs）",
+      "沿着雪坡看斑点和尾巴。雪豹跃起前就要想好退路。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:snow_leopard",
+         "distance": {
+          "min": 9
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_polar_bear",
+     "title": "北极熊",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:packed_ice",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_snow_leopard"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_polar_bear",
+       "name": "北极熊"
+      }
+     ],
+     "text": [
+      "用相机拍到北极熊，距离至少 9 格。",
+      "远离幼崽，等成年北极熊走到浮冰边上。把水道留在自己这一边。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:polar_bear",
+         "distance": {
+          "min": 9
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_seal",
+     "title": "海豹",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:salmon",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_seal",
+       "name": "海豹"
+      }
+     ],
+     "text": [
+      "用相机拍到海豹，距离不超过 7 格。（Alex's Mobs）",
+      "趁海豹上岸时观察鳍状肢，别在它转向水面后才跟下去。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:seal",
+         "distance": {
+          "max": 7
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_orca",
+     "title": "虎鲸",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:black_wool",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_seal"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_orca",
+       "name": "虎鲸"
+      }
+     ],
+     "text": [
+      "用相机拍到虎鲸，距离至少 10 格。（Alex's Mobs）",
+      "从高岸循着背鳍跟拍虎鲸，不要乘小船挡它的路。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:orca",
+         "distance": {
+          "min": 10
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_stray",
+     "title": "流浪者",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:arrow",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_orca"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_stray",
+       "name": "流浪者"
+      }
+     ],
+     "text": [
+      "用相机拍到流浪者，夜间（13000–22999 刻）。",
+      "在积雪地带找流浪者。拿好盾牌，借掩体挡住减速箭再拍。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:stray"
+        }
+       ],
+       "day_time": {
+        "min": 13000,
+        "max": 22999
+       }
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_froststalker",
+     "title": "寒霜潜伏者",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:blue_ice",
+     "optional": true,
+     "deps": [
+      "album_minecraft_stray"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_froststalker",
+       "name": "寒霜潜伏者"
+      }
+     ],
+     "text": [
+      "用相机拍到寒霜潜伏者，距离至少 8 格。（Alex's Mobs）",
+      "先确认周围还有没有同伴，避免被寒霜潜伏者从两边包抄。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:froststalker",
+         "distance": {
+          "min": 8
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_iceandfire_ice_dragon",
+     "title": "冰龙",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:ice",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/iceandfire_ice_dragon",
+       "name": "冰龙"
+      }
+     ],
+     "text": [
+      "用相机拍到冰龙，距离至少 12 格。（冰火传说）",
+      "在冰霜龙巢外围找蓝白鳞片。先勘察地势，别沿着龙息留下的痕迹直冲。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "iceandfire:ice_dragon",
+         "distance": {
+          "min": 12
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_mowziesmobs_frostmaw",
+     "title": "霜冻巨兽",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:snowball",
+     "optional": true,
+     "deps": [
+      "album_iceandfire_ice_dragon"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/mowziesmobs_frostmaw",
+       "name": "霜冻巨兽"
+      }
+     ],
+     "text": [
+      "用相机拍到霜冻巨兽，距离至少 12 格。（Mowzie's Mobs）",
+      "霜冻巨兽休息时也能拍。避开正前方，别为了构图把它吵醒。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "mowziesmobs:frostmaw",
+         "distance": {
+          "min": 12
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_aquamirae_golden_moth",
+     "title": "金蛾",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:glowstone_dust",
+     "optional": true,
+     "deps": [
+      "album_mowziesmobs_frostmaw"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/aquamirae_golden_moth",
+       "name": "金蛾"
+      }
+     ],
+     "text": [
+      "用相机拍到金蛾，彩色胶卷。（Aquamirae）",
+      "冰原的暗背景能托出金蛾的微光。对准会移动的亮点。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "aquamirae:golden_moth"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_aquamirae_eel",
+     "title": "鳗",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:kelp",
+     "optional": true,
+     "deps": [
+      "album_aquamirae_golden_moth"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/aquamirae_eel",
+       "name": "鳗"
+      }
+     ],
+     "text": [
+      "用相机拍到鳗，黑白胶卷。（Aquamirae）",
+      "在冰下给鳗留出一条亮的背景线，先标好换气的冰洞。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "aquamirae:eel"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "album_coast",
+   "file": "album_coast",
+   "group": "album",
+   "title": "礁湖 · 从潮线下潜",
+   "icon": "minecraft:nautilus_shell",
+   "subtitle": [
+    "相机装好胶卷再出发。第一行写登记条件，第二行是取景建议。每行可独立完成。"
+   ],
+   "quests": [
+    {
+     "key": "album_minecraft_turtle",
+     "title": "海龟",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:seagrass",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_turtle",
+       "name": "海龟"
+      }
+     ],
+     "text": [
+      "用相机拍到海龟，白天（0–11999 刻）。",
+      "从沙滩外侧拍海龟上岸的痕迹，绕开产卵的沙地。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:turtle"
+        }
+       ],
+       "day_time": {
+        "min": 0,
+        "max": 11999
+       }
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_seagull",
+     "title": "海鸥",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:bread",
+     "optional": true,
+     "deps": [
+      "album_minecraft_turtle"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_seagull",
+       "name": "海鸥"
+      }
+     ],
+     "text": [
+      "用相机拍到海鸥，黑白胶卷。（Alex's Mobs）",
+      "海鸥掠过浅水时用天空衬出翅形。把食物先收好。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:seagull"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_dolphin",
+     "title": "海豚",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:heart_of_the_sea",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_seagull"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_dolphin",
+       "name": "海豚"
+      }
+     ],
+     "text": [
+      "用相机拍到海豚，距离至少 5 格。",
+      "海豚会到水面换气。先在岸上看它往返的方向，再选水下机位。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:dolphin",
+         "distance": {
+          "min": 5
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_tropical_fish",
+     "title": "热带鱼",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:tube_coral_fan",
+     "optional": true,
+     "deps": [
+      "album_minecraft_dolphin"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_tropical_fish",
+       "name": "热带鱼"
+      }
+     ],
+     "text": [
+      "用相机拍到热带鱼，彩色胶卷。",
+      "在暖海等鱼游过颜色不同的珊瑚，不用把它装桶带走。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:tropical_fish"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_pufferfish",
+     "title": "河豚",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:pufferfish",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_pufferfish",
+       "name": "河豚"
+      }
+     ],
+     "text": [
+      "用相机拍到河豚，距离至少 5 格。",
+      "远远看河豚的鱼鳍。拍摄不要求它鼓起来，别靠近试毒。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:pufferfish",
+         "distance": {
+          "min": 5
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_flying_fish",
+     "title": "飞鱼",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:prismarine_crystals",
+     "optional": true,
+     "deps": [
+      "album_minecraft_pufferfish"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_flying_fish",
+       "name": "飞鱼"
+      }
+     ],
+     "text": [
+      "用相机拍到飞鱼，白天（0–11999 刻）。（Alex's Mobs）",
+      "顺着水平线等飞鱼跃出水面，先把海平面放在取景框下半部。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:flying_fish"
+        }
+       ],
+       "day_time": {
+        "min": 0,
+        "max": 11999
+       }
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_lobster",
+     "title": "龙虾",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:red_dye",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_flying_fish"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_lobster",
+       "name": "龙虾"
+      }
+     ],
+     "text": [
+      "用相机拍到龙虾，距离不超过 5 格。（Alex's Mobs）",
+      "在海床上让龙虾的螯和沙面错开。先找好上浮的路线。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:lobster",
+         "distance": {
+          "max": 5
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_mantis_shrimp",
+     "title": "螳螂虾",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:horn_coral",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_lobster"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_mantis_shrimp",
+       "name": "螳螂虾"
+      }
+     ],
+     "text": [
+      "用相机拍到螳螂虾，彩色胶卷。（Alex's Mobs）",
+      "螳螂虾的颜色在暗处不容易认清，从珊瑚侧面拍前肢。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:mantis_shrimp"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_mimic_octopus",
+     "title": "拟态章鱼",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:brain_coral",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_mimic_octopus",
+       "name": "拟态章鱼"
+      }
+     ],
+     "text": [
+      "用相机拍到拟态章鱼，彩色胶卷。（Alex's Mobs）",
+      "拟态章鱼容易融进背景，观察它挪动时露出的触腕。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:mimic_octopus"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_hammerhead_shark",
+     "title": "锤头鲨",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:prismarine_shard",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_mimic_octopus"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_hammerhead_shark",
+       "name": "锤头鲨"
+      }
+     ],
+     "text": [
+      "用相机拍到锤头鲨，距离至少 9 格。（Alex's Mobs）",
+      "沿礁石退到较宽的水域，让锤头鲨的头部轮廓与岩壁分开。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:hammerhead_shark",
+         "distance": {
+          "min": 9
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_iceandfire_hippocampus",
+     "title": "海马",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:sea_pickle",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_hammerhead_shark"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/iceandfire_hippocampus",
+       "name": "海马"
+      }
+     ],
+     "text": [
+      "用相机拍到海马，彩色胶卷。（冰火传说）",
+      "先看清马首和鱼尾，再从侧面把两者拍在一张彩色底片上。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "iceandfire:hippocampus"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_iceandfire_sea_serpent",
+     "title": "海蟒",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:trident",
+     "optional": true,
+     "deps": [
+      "album_iceandfire_hippocampus"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/iceandfire_sea_serpent",
+       "name": "海蟒"
+      }
+     ],
+     "text": [
+      "用相机拍到海蟒，距离至少 12 格。（冰火传说）",
+      "海蟒能跃出海面。站在结实掩体边等头部出现，拍完立刻退回。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "iceandfire:sea_serpent",
+         "distance": {
+          "min": 12
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "album_deepsea",
+   "file": "album_deepsea",
+   "group": "album",
+   "title": "深海 · 光斑和暗影",
+   "icon": "minecraft:conduit",
+   "subtitle": [
+    "相机装好胶卷再出发。第一行写登记条件，第二行是取景建议。每行可独立完成。"
+   ],
+   "quests": [
+    {
+     "key": "album_minecraft_cod_minecraft_salmon",
+     "title": "鳕鱼与鲑鱼",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:fishing_rod",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_cod_minecraft_salmon",
+       "name": "鳕鱼与鲑鱼"
+      }
+     ],
+     "text": [
+      "在同一张底片里拍到鳕鱼、鲑鱼。",
+      "可用水桶把鳕鱼和鲑鱼暂放到同一片水中。拍完再送回原处。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:cod"
+        },
+        {
+         "type": "minecraft:salmon"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_squid",
+     "title": "鱿鱼",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:ink_sac",
+     "optional": true,
+     "deps": [
+      "album_minecraft_cod_minecraft_salmon"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_squid",
+       "name": "鱿鱼"
+      }
+     ],
+     "text": [
+      "用相机拍到鱿鱼，黑白胶卷。",
+      "从下方向水面取景，留出鱿鱼触手伸展的余地。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:squid"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_glow_squid",
+     "title": "发光鱿鱼",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:glow_ink_sac",
+     "optional": true,
+     "deps": [
+      "album_minecraft_squid"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_glow_squid",
+       "name": "发光鱿鱼"
+      }
+     ],
+     "text": [
+      "用相机拍到发光鱿鱼，彩色胶卷。",
+      "在地下水潭找发光鱿鱼，避免拿普通鱿鱼和灯光来代替。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:glow_squid"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_drowned",
+     "title": "溺尸",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:rotten_flesh",
+     "optional": true,
+     "deps": [
+      "album_minecraft_glow_squid"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_drowned",
+       "name": "溺尸"
+      }
+     ],
+     "text": [
+      "用相机拍到溺尸，距离至少 7 格。",
+      "先看清溺尸手上有没有三叉戟，从沉船边缘探出取景。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:drowned",
+         "distance": {
+          "min": 7
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_guardian",
+     "title": "守卫者",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:prismarine",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_guardian",
+       "name": "守卫者"
+      }
+     ],
+     "text": [
+      "用相机拍到守卫者，距离至少 9 格。",
+      "借海底神殿的拐角躲光束。守卫者的眼睛露出来就能尝试拍摄。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:guardian",
+         "distance": {
+          "min": 9
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_comb_jelly",
+     "title": "栉水母",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:sea_lantern",
+     "optional": true,
+     "deps": [
+      "album_minecraft_guardian"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_comb_jelly",
+       "name": "栉水母"
+      }
+     ],
+     "text": [
+      "用相机拍到栉水母，彩色胶卷。（Alex's Mobs）",
+      "在冻洋找透明带光的栉水母。尽量让背后没有强光。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:comb_jelly"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_cachalot_whale",
+     "title": "抹香鲸",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:spyglass",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_comb_jelly"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_cachalot_whale",
+       "name": "抹香鲸"
+      }
+     ],
+     "text": [
+      "用相机拍到抹香鲸，距离至少 10 格。（Alex's Mobs）",
+      "在海面先找抹香鲸的呼吸位置，换到侧面拍，别用船顶住它。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:cachalot_whale",
+         "distance": {
+          "min": 10
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_giant_squid",
+     "title": "大王乌贼",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:black_dye",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_cachalot_whale"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_giant_squid",
+       "name": "大王乌贼"
+      }
+     ],
+     "text": [
+      "用相机拍到大王乌贼，距离至少 10 格。（Alex's Mobs）",
+      "长时间潜水前备好水肺。沿大王乌贼的触腕往回找身体。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:giant_squid",
+         "distance": {
+          "min": 10
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_frilled_shark",
+     "title": "皱鳃鲨",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:prismarine_bricks",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_frilled_shark",
+       "name": "皱鳃鲨"
+      }
+     ],
+     "text": [
+      "用相机拍到皱鳃鲨，距离至少 8 格。（Alex's Mobs）",
+      "检查深海岩架下方的鳃裂，拍完沿来时的绳标上浮。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:frilled_shark",
+         "distance": {
+          "min": 8
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_blobfish",
+     "title": "水滴鱼",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:water_bucket",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_frilled_shark"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_blobfish",
+       "name": "水滴鱼"
+      }
+     ],
+     "text": [
+      "用相机拍到水滴鱼，距离不超过 6 格。（Alex's Mobs）",
+      "在深水里拍水滴鱼本来的轮廓，不要把它捞上浅滩。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:blobfish",
+         "distance": {
+          "max": 6
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_aquamirae_anglerfish",
+     "title": "鮟鱇鱼 · Aquamirae",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:soul_lantern",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_blobfish"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/aquamirae_anglerfish",
+       "name": "鮟鱇鱼 · Aquamirae"
+      }
+     ],
+     "text": [
+      "用相机拍到鮟鱇鱼，距离至少 6 格。（Aquamirae）",
+      "冰海底下会移动的光点可能带着牙。确认是 Aquamirae 的鮟鱇鱼再拍。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "aquamirae:anglerfish",
+         "distance": {
+          "min": 6
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_aquamirae_spinefish",
+     "title": "棘鱼",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:bone",
+     "optional": true,
+     "deps": [
+      "album_aquamirae_anglerfish"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/aquamirae_spinefish",
+       "name": "棘鱼"
+      }
+     ],
+     "text": [
+      "用相机拍到棘鱼，黑白胶卷。（Aquamirae）",
+      "用冰面透下的亮光勾出棘鱼背刺。从侧后方观察它的转向。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "aquamirae:spinefish"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "album_shaft",
+   "file": "album_shaft",
+   "group": "album",
+   "title": "洞穴 · 留好退路",
+   "icon": "minecraft:glow_berries",
+   "subtitle": [
+    "相机装好胶卷再出发。第一行写登记条件，第二行是取景建议。每行可独立完成。"
+   ],
+   "quests": [
+    {
+     "key": "album_minecraft_bat",
+     "title": "蝙蝠",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:pointed_dripstone",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_bat",
+       "name": "蝙蝠"
+      }
+     ],
+     "text": [
+      "用相机拍到蝙蝠，黑白胶卷。",
+      "先照亮落脚点，再抬头找倒挂的蝙蝠。飞起时别追进竖井。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:bat"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_axolotl",
+     "title": "美西螈",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:axolotl_bucket",
+     "optional": true,
+     "deps": [
+      "album_minecraft_bat"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_axolotl",
+       "name": "美西螈"
+      }
+     ],
+     "text": [
+      "用相机拍到美西螈，彩色胶卷。",
+      "在繁茂洞穴的黏土水池旁换上彩卷。别让垂下来的藤蔓挡住美西螈。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:axolotl"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_cave_spider",
+     "title": "洞穴蜘蛛",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:cobweb",
+     "optional": true,
+     "deps": [
+      "album_minecraft_axolotl"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_cave_spider",
+       "name": "洞穴蜘蛛"
+      }
+     ],
+     "text": [
+      "用相机拍到洞穴蜘蛛，距离至少 6 格。",
+      "从安全的坑道辨认蓝色小蜘蛛。先把身后的蛛网清掉，免得中毒后退不动。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:cave_spider",
+         "distance": {
+          "min": 6
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_silverfish",
+     "title": "蠹虫",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:stone_bricks",
+     "optional": true,
+     "deps": [
+      "album_minecraft_cave_spider"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_silverfish",
+       "name": "蠹虫"
+      }
+     ],
+     "text": [
+      "用相机拍到蠹虫，距离不超过 5 格。",
+      "在要塞留意地上的银色小虫。不要为了取景连续敲碎虫蚀方块。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:silverfish",
+         "distance": {
+          "max": 5
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_slime",
+     "title": "史莱姆",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:slime_block",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_slime",
+       "name": "史莱姆"
+      }
+     ],
+     "text": [
+      "用相机拍到史莱姆，彩色胶卷。",
+      "一只小史莱姆也能登记。用整块石墙作背景，能看清半透明的边角。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:slime"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_rocky_roller",
+     "title": "岩磙兽",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:dripstone_block",
+     "optional": true,
+     "deps": [
+      "album_minecraft_slime"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_rocky_roller",
+       "name": "岩磙兽"
+      }
+     ],
+     "text": [
+      "用相机拍到岩磙兽，距离至少 7 格。（Alex's Mobs）",
+      "岩磙兽收拢时像块石头。从侧道看它滚过，不要站在坡底。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:rocky_roller",
+         "distance": {
+          "min": 7
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_underminer",
+     "title": "地底矿工",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:iron_pickaxe",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_rocky_roller"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_underminer",
+       "name": "地底矿工"
+      }
+     ],
+     "text": [
+      "用相机拍到地底矿工，黑白胶卷。（Alex's Mobs）",
+      "矿道里发现挥镐的身影时先停下。幽暗的岩面能衬出地底矿工的虚影。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:underminer"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_murmur",
+     "title": "轻语灵",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:soul_torch",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_underminer"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_murmur",
+       "name": "轻语灵"
+      }
+     ],
+     "text": [
+      "用相机拍到轻语灵，距离至少 8 格。（Alex's Mobs）",
+      "沿着轻语声找源头。轻语灵的头和身体可能分得很远，镜头对准本体。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:murmur",
+         "distance": {
+          "min": 8
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_mowziesmobs_grottol",
+     "title": "岩壳居蟹",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:raw_gold",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/mowziesmobs_grottol",
+       "name": "岩壳居蟹"
+      }
+     ],
+     "text": [
+      "用相机拍到岩壳居蟹，距离至少 6 格。（Mowzie's Mobs）",
+      "岩壳居蟹收起来时像一团矿石。等它活动再拍，不要先挥镐。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "mowziesmobs:grottol",
+         "distance": {
+          "min": 6
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_skreecher",
+     "title": "贱叫怪",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:sculk",
+     "optional": true,
+     "deps": [
+      "album_mowziesmobs_grottol"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_skreecher",
+       "name": "贱叫怪"
+      }
+     ],
+     "text": [
+      "用相机拍到贱叫怪，距离至少 8 格。（Alex's Mobs）",
+      "在幽匿地带远观贱叫怪。给撤离路线铺好羊毛，避免慌乱中触发感测体。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:skreecher",
+         "distance": {
+          "min": 8
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_warden",
+     "title": "监守者",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:echo_shard",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_skreecher"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_warden",
+       "name": "监守者"
+      }
+     ],
+     "text": [
+      "用相机拍到监守者，距离至少 12 格。",
+      "先记下出口。监守者靠近时放下相机，别指望闪光灯能阻止它。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:warden",
+         "distance": {
+          "min": 12
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_mowziesmobs_lantern",
+     "title": "荧光浮灯",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:glowstone_dust",
+     "optional": true,
+     "deps": [
+      "album_minecraft_warden"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/mowziesmobs_lantern",
+       "name": "荧光浮灯"
+      }
+     ],
+     "text": [
+      "用相机拍到荧光浮灯，彩色胶卷。（Mowzie's Mobs）",
+      "荧光浮灯的光容易和火把混在一起。让暗色岩顶留在它身后。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "mowziesmobs:lantern"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "album_ancient",
+   "file": "album_ancient",
+   "group": "album",
+   "title": "原始洞穴与磁场",
+   "icon": "minecraft:fern",
+   "subtitle": [
+    "相机装好胶卷再出发。第一行写登记条件，第二行是取景建议。每行可独立完成。"
+   ],
+   "quests": [
+    {
+     "key": "album_alexscaves_trilocaris",
+     "title": "三叶虾",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:nautilus_shell",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_trilocaris",
+       "name": "三叶虾"
+      }
+     ],
+     "text": [
+      "用相机拍到三叶虾，距离不超过 5 格。（Alex's Caves）",
+      "沿浅水边找三叶虾，俯拍时避开遮住背甲的水生植物。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:trilocaris",
+         "distance": {
+          "max": 5
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_grottoceratops",
+     "title": "洞穴角龙",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:green_dye",
+     "optional": true,
+     "deps": [
+      "album_alexscaves_trilocaris"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_grottoceratops",
+       "name": "洞穴角龙"
+      }
+     ],
+     "text": [
+      "用相机拍到洞穴角龙，彩色胶卷。（Alex's Caves）",
+      "用彩色片记录洞穴角龙的头盾。站在蕨丛边，等它把头抬起来。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:grottoceratops"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_relicheirus",
+     "title": "遗迹恐手龙",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:mossy_cobblestone",
+     "optional": true,
+     "deps": [
+      "album_alexscaves_grottoceratops"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_relicheirus",
+       "name": "遗迹恐手龙"
+      }
+     ],
+     "text": [
+      "用相机拍到遗迹恐手龙，距离至少 7 格。（Alex's Caves）",
+      "遗迹恐手龙的前肢很长。横向构图，在爪尖前方留出空隙。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:relicheirus",
+         "distance": {
+          "min": 7
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_atlatitan",
+     "title": "擎天龙",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:jungle_sapling",
+     "optional": true,
+     "deps": [
+      "album_alexscaves_relicheirus"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_atlatitan",
+       "name": "擎天龙"
+      }
+     ],
+     "text": [
+      "用相机拍到擎天龙，距离至少 10 格。（Alex's Caves）",
+      "擎天龙身形庞大，先找坡面上的平台，镜头尽量靠近躯干。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:atlatitan",
+         "distance": {
+          "min": 10
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_subterranodon",
+     "title": "地底翼龙",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:feather",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_subterranodon",
+       "name": "地底翼龙"
+      }
+     ],
+     "text": [
+      "用相机拍到地底翼龙，黑白胶卷。（Alex's Caves）",
+      "用洞顶透下的光勾勒翼膜，等它横越亮处时拍。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:subterranodon"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_vallumraptor",
+     "title": "阔鼻迅猛龙",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:flint",
+     "optional": true,
+     "deps": [
+      "album_alexscaves_subterranodon"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_vallumraptor",
+       "name": "阔鼻迅猛龙"
+      }
+     ],
+     "text": [
+      "用相机拍到阔鼻迅猛龙，距离至少 8 格。（Alex's Caves）",
+      "阔鼻迅猛龙常常来得很快。在掩体边找好视角，留意侧翼。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:vallumraptor",
+         "distance": {
+          "min": 8
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_tremorsaurus",
+     "title": "撼地龙",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:bone_block",
+     "optional": true,
+     "deps": [
+      "album_alexscaves_vallumraptor"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_tremorsaurus",
+       "name": "撼地龙"
+      }
+     ],
+     "text": [
+      "用相机拍到撼地龙，距离至少 12 格。（Alex's Caves）",
+      "先看撼地龙走过的通道有多宽。隔着岩台举机，拍完退回洞口。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:tremorsaurus",
+         "distance": {
+          "min": 12
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_ferrouslime",
+     "title": "富铁史莱姆",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:iron_nugget",
+     "optional": true,
+     "deps": [
+      "album_alexscaves_tremorsaurus"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_ferrouslime",
+       "name": "富铁史莱姆"
+      }
+     ],
+     "text": [
+      "用相机拍到富铁史莱姆，距离不超过 6 格。（Alex's Caves）",
+      "富铁史莱姆在金属地面上不够显眼，换到能让它与岩壁重叠的角度。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:ferrouslime",
+         "distance": {
+          "max": 6
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_boundroid",
+     "title": "弹跳机兵",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:chain",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_boundroid",
+       "name": "弹跳机兵"
+      }
+     ],
+     "text": [
+      "用相机拍到弹跳机兵，黑白胶卷。（Alex's Caves）",
+      "弹跳机兵的悬挂部分和下方主体尽量同框。判定看主体。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:boundroid"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_notor",
+     "title": "扫描机兵",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:observer",
+     "optional": true,
+     "deps": [
+      "album_alexscaves_boundroid"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_notor",
+       "name": "扫描机兵"
+      }
+     ],
+     "text": [
+      "用相机拍到扫描机兵，距离至少 7 格。（Alex's Caves）",
+      "跟随扫描机兵移动的光线辨别方向，在它转向之前留一条撤退路线。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:notor",
+         "distance": {
+          "min": 7
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_magnetron",
+     "title": "磁控机兵",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:lodestone",
+     "optional": true,
+     "deps": [
+      "album_alexscaves_notor"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_magnetron",
+       "name": "磁控机兵"
+      }
+     ],
+     "text": [
+      "用相机拍到磁控机兵，距离至少 10 格。（Alex's Caves）",
+      "先找到磁控机兵的核心位置，别只拍到它身旁悬浮的方块。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:magnetron",
+         "distance": {
+          "min": 10
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_teletor",
+     "title": "磁流灵",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:compass",
+     "optional": true,
+     "deps": [
+      "album_alexscaves_magnetron"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_teletor",
+       "name": "磁流灵"
+      }
+     ],
+     "text": [
+      "用相机拍到磁流灵，彩色胶卷。（Alex's Caves）",
+      "用两极的色差衬出磁流灵，构图时避开挡住主体的漂浮岩块。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:teletor"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "album_veins",
+   "file": "album_veins",
+   "group": "album",
+   "title": "辐射区与地下海",
+   "icon": "minecraft:deepslate",
+   "subtitle": [
+    "相机装好胶卷再出发。第一行写登记条件，第二行是取景建议。每行可独立完成。"
+   ],
+   "quests": [
+    {
+     "key": "album_alexscaves_gammaroach",
+     "title": "伽马蟑螂",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:lime_stained_glass",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_gammaroach",
+       "name": "伽马蟑螂"
+      }
+     ],
+     "text": [
+      "用相机拍到伽马蟑螂，距离不超过 6 格。（Alex's Caves）",
+      "先穿好辐射防护再找伽马蟑螂。沿着坑沿看，别跳进液池。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:gammaroach",
+         "distance": {
+          "max": 6
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_raycat",
+     "title": "射线猫",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:lime_dye",
+     "optional": true,
+     "deps": [
+      "album_alexscaves_gammaroach"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_raycat",
+       "name": "射线猫"
+      }
+     ],
+     "text": [
+      "用相机拍到射线猫，彩色胶卷。（Alex's Caves）",
+      "将射线猫和绿色液面错开，让身上的亮纹在暗处显出来。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:raycat"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_radgill",
+     "title": "辐鳃鱼",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:bucket",
+     "optional": true,
+     "deps": [
+      "album_alexscaves_raycat"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_radgill",
+       "name": "辐鳃鱼"
+      }
+     ],
+     "text": [
+      "用相机拍到辐鳃鱼，黑白胶卷。（Alex's Caves）",
+      "观察辐鳃鱼游动的剪影。让相机留在岸上，避开污染液体。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:radgill"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_nucleeper",
+     "title": "核能苦力怕",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:gunpowder",
+     "optional": true,
+     "deps": [
+      "album_alexscaves_radgill"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_nucleeper",
+       "name": "核能苦力怕"
+      }
+     ],
+     "text": [
+      "用相机拍到核能苦力怕，距离至少 12 格。（Alex's Caves）",
+      "一旦核能苦力怕开始蓄爆就撤离。快门不会停止倒计时。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:nucleeper",
+         "distance": {
+          "min": 12
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_brainiac",
+     "title": "舐脑魔",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:iron_bars",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_brainiac",
+       "name": "舐脑魔"
+      }
+     ],
+     "text": [
+      "用相机拍到舐脑魔，距离至少 9 格。（Alex's Caves）",
+      "在废墟转角等舐脑魔穿过门洞。让坚墙留在自己伸手可及的地方。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:brainiac",
+         "distance": {
+          "min": 9
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_tripodfish",
+     "title": "三脚鱼",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:kelp",
+     "optional": true,
+     "deps": [
+      "album_alexscaves_brainiac"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_tripodfish",
+       "name": "三脚鱼"
+      }
+     ],
+     "text": [
+      "用相机拍到三脚鱼，距离不超过 6 格。（Alex's Caves）",
+      "找到海床上支起身体的三脚鱼。慢慢接近，避免让气泡挡住支鳍。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:tripodfish",
+         "distance": {
+          "max": 6
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_lanternfish",
+     "title": "灯笼鱼",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:glow_ink_sac",
+     "optional": true,
+     "deps": [
+      "album_alexscaves_tripodfish"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_lanternfish",
+       "name": "灯笼鱼"
+      }
+     ],
+     "text": [
+      "用相机拍到灯笼鱼，彩色胶卷。（Alex's Caves）",
+      "沿着海沟里的灯点辨认灯笼鱼。暗处试拍后再换长焦。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:lanternfish"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_sea_pig",
+     "title": "海猪",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:pink_dye",
+     "optional": true,
+     "deps": [
+      "album_alexscaves_lanternfish"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_sea_pig",
+       "name": "海猪"
+      }
+     ],
+     "text": [
+      "用相机拍到海猪，距离不超过 6 格。（Alex's Caves）",
+      "从海床略高处寻找海猪的短足，拍摄前确认氧气还有余量。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:sea_pig",
+         "distance": {
+          "max": 6
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_gossamer_worm",
+     "title": "浮蚕",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:white_dye",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_gossamer_worm",
+       "name": "浮蚕"
+      }
+     ],
+     "text": [
+      "用相机拍到浮蚕，黑白胶卷。（Alex's Caves）",
+      "让水里的浮蚕以深色沟壁为背景，不要让它和远处的光点重叠。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:gossamer_worm"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_deep_one",
+     "title": "深潜者",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:prismarine_shard",
+     "optional": true,
+     "deps": [
+      "album_alexscaves_gossamer_worm"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_deep_one",
+       "name": "深潜者"
+      }
+     ],
+     "text": [
+      "用相机拍到深潜者，距离至少 7 格。（Alex's Caves）",
+      "先观察深潜者的态度。保持退路，在水下遗迹边缘记录它的装备。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:deep_one",
+         "distance": {
+          "min": 7
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_mine_guardian",
+     "title": "水雷守卫者",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:iron_block",
+     "optional": true,
+     "deps": [
+      "album_alexscaves_deep_one"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_mine_guardian",
+       "name": "水雷守卫者"
+      }
+     ],
+     "text": [
+      "用相机拍到水雷守卫者，距离至少 10 格。（Alex's Caves）",
+      "把水雷守卫者和固定的遗迹装饰区分开，拍摄时不要靠近触碰。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:mine_guardian",
+         "distance": {
+          "min": 10
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexscaves_hullbreaker",
+     "title": "碎船兽",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:oak_boat",
+     "optional": true,
+     "deps": [
+      "album_alexscaves_mine_guardian"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexscaves_hullbreaker",
+       "name": "碎船兽"
+      }
+     ],
+     "text": [
+      "用相机拍到碎船兽，距离至少 12 格。（Alex's Caves）",
+      "从海沟边观察碎船兽的发光部位。别把小船当作掩体。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexscaves:hullbreaker",
+         "distance": {
+          "min": 12
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "album_embers",
+   "file": "album_embers",
+   "group": "album",
+   "title": "熔岩海与蜂巢",
+   "icon": "minecraft:magma_cream",
+   "subtitle": [
+    "相机装好胶卷再出发。第一行写登记条件，第二行是取景建议。每行可独立完成。"
+   ],
+   "quests": [
+    {
+     "key": "album_minecraft_strider",
+     "title": "炽足兽",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:warped_fungus_on_a_stick",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_strider",
+       "name": "炽足兽"
+      }
+     ],
+     "text": [
+      "用相机拍到炽足兽，彩色胶卷。",
+      "在岩浆岸边观察炽足兽的体色差异。别为了取景走出安全平台。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:strider"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_piglin",
+     "title": "猪灵",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:golden_boots",
+     "optional": true,
+     "deps": [
+      "album_minecraft_strider"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_piglin",
+       "name": "猪灵"
+      }
+     ],
+     "text": [
+      "用相机拍到猪灵，距离至少 7 格。",
+      "先穿上一件金甲。记录猪灵手里的装备，拍摄时不要开箱。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:piglin",
+         "distance": {
+          "min": 7
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_hoglin",
+     "title": "疣猪兽",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:crimson_fungus",
+     "optional": true,
+     "deps": [
+      "album_minecraft_piglin"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_hoglin",
+       "name": "疣猪兽"
+      }
+     ],
+     "text": [
+      "用相机拍到疣猪兽，距离至少 9 格。",
+      "从扭曲菌附近观察疣猪兽的獠牙，别把身后留给岩浆。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:hoglin",
+         "distance": {
+          "min": 9
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_ghast",
+     "title": "恶魂",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:ghast_tear",
+     "optional": true,
+     "deps": [
+      "album_minecraft_hoglin"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_ghast",
+       "name": "恶魂"
+      }
+     ],
+     "text": [
+      "用相机拍到恶魂，黑白胶卷。",
+      "用下界岩边沿做框，等恶魂飘过空隙。手边准备一把弓。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:ghast"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_blaze",
+     "title": "烈焰人",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:blaze_rod",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_blaze",
+       "name": "烈焰人"
+      }
+     ],
+     "text": [
+      "用相机拍到烈焰人，距离至少 8 格。",
+      "先备抗火药水，隔着要塞拐角等烈焰人散开，避免同时引来一群。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:blaze",
+         "distance": {
+          "min": 8
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_wither_skeleton",
+     "title": "凋灵骷髅",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:stone_sword",
+     "optional": true,
+     "deps": [
+      "album_minecraft_blaze"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_wither_skeleton",
+       "name": "凋灵骷髅"
+      }
+     ],
+     "text": [
+      "用相机拍到凋灵骷髅，距离至少 6 格。",
+      "在通道前留两格高的退路。从凋灵骷髅握剑的一侧拍出剪影。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:wither_skeleton",
+         "distance": {
+          "min": 6
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_bone_serpent",
+     "title": "骨蟒",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:bone_block",
+     "optional": true,
+     "deps": [
+      "album_minecraft_wither_skeleton"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_bone_serpent",
+       "name": "骨蟒"
+      }
+     ],
+     "text": [
+      "用相机拍到骨蟒，距离至少 8 格。（Alex's Mobs）",
+      "留意岩浆湖上方突然跃起的白骨。镜头跟住头部，尾段可能不会计入。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:bone_serpent",
+         "distance": {
+          "min": 8
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_warped_toad",
+     "title": "诡异蟾蜍",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:warped_roots",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_bone_serpent"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_warped_toad",
+       "name": "诡异蟾蜍"
+      }
+     ],
+     "text": [
+      "用相机拍到诡异蟾蜍，彩色胶卷。（Alex's Mobs）",
+      "在下界的诡异森林找和地面颜色相近的蟾蜍。退到菌柄旁等它伸舌。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:warped_toad"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_the_bumblezone_beehemoth",
+     "title": "巨蜂",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:honeycomb_block",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/the_bumblezone_beehemoth",
+       "name": "巨蜂"
+      }
+     ],
+     "text": [
+      "用相机拍到巨蜂，彩色胶卷。（蜂巢）",
+      "抬头找比普通蜜蜂大得多的巨蜂。让蜂房入口留在背景里作对照。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "the_bumblezone:beehemoth"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_the_bumblezone_honey_slime",
+     "title": "蜂蜜史莱姆",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:honey_block",
+     "optional": true,
+     "deps": [
+      "album_the_bumblezone_beehemoth"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/the_bumblezone_honey_slime",
+       "name": "蜂蜜史莱姆"
+      }
+     ],
+     "text": [
+      "用相机拍到蜂蜜史莱姆，距离不超过 7 格。（蜂巢）",
+      "从蜂蜜方块的边缘拍，区分会跳的蜂蜜史莱姆和固定的蜜块。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "the_bumblezone:honey_slime",
+         "distance": {
+          "max": 7
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_the_bumblezone_rootmin",
+     "title": "根蟲",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:flower_pot",
+     "optional": true,
+     "deps": [
+      "album_the_bumblezone_honey_slime"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/the_bumblezone_rootmin",
+       "name": "根蟲"
+      }
+     ],
+     "text": [
+      "用相机拍到根蟲，距离至少 6 格。（蜂巢）",
+      "留意带花的土块什么时候动起来。等根蟲露出本体，别急着挖。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "the_bumblezone:rootmin",
+         "distance": {
+          "min": 6
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_the_bumblezone_bee_queen",
+     "title": "蜜蜂女王",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:honey_bottle",
+     "optional": true,
+     "deps": [
+      "album_the_bumblezone_rootmin"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/the_bumblezone_bee_queen",
+       "name": "蜜蜂女王"
+      }
+     ],
+     "text": [
+      "用相机拍到蜜蜂女王，距离至少 7 格。（蜂巢）",
+      "蜂后所在的大厅很开阔，先让开飞行通道，再拍下体型对比。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "the_bumblezone:bee_queen",
+         "distance": {
+          "min": 7
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "album_dusk",
+   "file": "album_dusk",
+   "group": "album",
+   "title": "暮色林地与云岛",
+   "icon": "minecraft:glowstone",
+   "subtitle": [
+    "相机装好胶卷再出发。第一行写登记条件，第二行是取景建议。每行可独立完成。"
+   ],
+   "quests": [
+    {
+     "key": "album_twilightforest_squirrel",
+     "title": "松鼠",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:oak_sapling",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/twilightforest_squirrel",
+       "name": "松鼠"
+      }
+     ],
+     "text": [
+      "用相机拍到松鼠，距离不超过 5 格。（暮色森林）",
+      "贴着树根看松鼠停留的位置。手边有草时移到树干另一侧取景。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "twilightforest:squirrel",
+         "distance": {
+          "max": 5
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_twilightforest_bighorn_sheep",
+     "title": "大角羊",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:white_wool",
+     "optional": true,
+     "deps": [
+      "album_twilightforest_squirrel"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/twilightforest_bighorn_sheep",
+       "name": "大角羊"
+      }
+     ],
+     "text": [
+      "用相机拍到大角羊，黑白胶卷。（暮色森林）",
+      "在暮色林地找弯角的羊，用侧影把角的弧线留在黑白片里。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "twilightforest:bighorn_sheep"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_twilightforest_deer",
+     "title": "鹿 · 暮色森林",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:birch_leaves",
+     "optional": true,
+     "deps": [
+      "album_twilightforest_bighorn_sheep"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/twilightforest_deer",
+       "name": "鹿 · 暮色森林"
+      }
+     ],
+     "text": [
+      "用相机拍到鹿，距离至少 6 格。（暮色森林）",
+      "把暮色的鹿和林地里的小鸟放在同一个景深里。只有鹿是必要目标。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "twilightforest:deer",
+         "distance": {
+          "min": 6
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_twilightforest_raven",
+     "title": "渡鸦",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:black_dye",
+     "optional": true,
+     "deps": [
+      "album_twilightforest_deer"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/twilightforest_raven",
+       "name": "渡鸦"
+      }
+     ],
+     "text": [
+      "用相机拍到渡鸦，距离至少 5 格。（暮色森林）",
+      "听见叫声后先沿树梢找渡鸦。别把主世界的乌鸦当成它。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "twilightforest:raven",
+         "distance": {
+          "min": 5
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_twilightforest_quest_ram",
+     "title": "谜题羊",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:magenta_wool",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/twilightforest_quest_ram",
+       "name": "谜题羊"
+      }
+     ],
+     "text": [
+      "用相机拍到谜题羊，彩色胶卷。（暮色森林）",
+      "在谜题树丛中观察谜题羊的羊毛色带。无需交齐所有颜色。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "twilightforest:quest_ram"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_twilightforest_fire_beetle",
+     "title": "喷火甲虫",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:fire_charge",
+     "optional": true,
+     "deps": [
+      "album_twilightforest_quest_ram"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/twilightforest_fire_beetle",
+       "name": "喷火甲虫"
+      }
+     ],
+     "text": [
+      "用相机拍到喷火甲虫，距离至少 7 格。（暮色森林）",
+      "到空心山丘先留一条绕过火焰的路。拍喷火甲虫时让出口在背后。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "twilightforest:fire_beetle",
+         "distance": {
+          "min": 7
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_twilightforest_minotaur",
+     "title": "牛头人",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:iron_axe",
+     "optional": true,
+     "deps": [
+      "album_twilightforest_fire_beetle"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/twilightforest_minotaur",
+       "name": "牛头人"
+      }
+     ],
+     "text": [
+      "用相机拍到牛头人，距离至少 8 格。（暮色森林）",
+      "给地下迷宫的路口做标记，别在死胡同里等牛头人冲过来。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "twilightforest:minotaur",
+         "distance": {
+          "min": 8
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_twilightforest_penguin",
+     "title": "企鹅",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:snow_block",
+     "optional": true,
+     "deps": [
+      "album_twilightforest_minotaur"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/twilightforest_penguin",
+       "name": "企鹅"
+      }
+     ],
+     "text": [
+      "用相机拍到企鹅，彩色胶卷。（暮色森林）",
+      "在冰川边找成群的小企鹅。站到冰面上看清白肚皮。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "twilightforest:penguin"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_aether_aerbunny",
+     "title": "天跃兔",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:feather",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/aether_aerbunny",
+       "name": "天跃兔"
+      }
+     ],
+     "text": [
+      "用相机拍到天跃兔，距离不超过 5 格。（天境）",
+      "在天境找一块宽阔草地，低机位记录天跃兔的长耳和跳跃。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "aether:aerbunny",
+         "distance": {
+          "max": 5
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_aether_aerwhale",
+     "title": "云鲸",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:white_stained_glass",
+     "optional": true,
+     "deps": [
+      "album_aether_aerbunny"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/aether_aerwhale",
+       "name": "云鲸"
+      }
+     ],
+     "text": [
+      "用相机拍到云鲸，黑白胶卷。（天境）",
+      "把云鲸的轮廓放在云层间隙里。先搭护栏再看天。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "aether:aerwhale"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_aether_moa",
+     "title": "恐鸟",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:egg",
+     "optional": true,
+     "deps": [
+      "album_aether_aerwhale"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/aether_moa",
+       "name": "恐鸟"
+      }
+     ],
+     "text": [
+      "用相机拍到恐鸟，彩色胶卷。（天境）",
+      "找恐鸟的羽冠，先分辨它的羽色，再用彩卷拍完整的侧面。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "aether:moa"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_aether_valkyrie",
+     "title": "女武神",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:golden_sword",
+     "optional": true,
+     "deps": [
+      "album_aether_moa"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/aether_valkyrie",
+       "name": "女武神"
+      }
+     ],
+     "text": [
+      "用相机拍到女武神，距离至少 6 格。（天境）",
+      "在白银地牢找女武神。守卫和女王是不同目标，拍守卫即可离开。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "aether:valkyrie",
+         "distance": {
+          "min": 6
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "album_hollows",
+   "file": "album_hollows",
+   "group": "album",
+   "title": "深园与彼方",
+   "icon": "minecraft:sculk_sensor",
+   "subtitle": [
+    "相机装好胶卷再出发。第一行写登记条件，第二行是取景建议。每行可独立完成。"
+   ],
+   "quests": [
+    {
+     "key": "album_undergarden_gloomper",
+     "title": "困跳者",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:moss_carpet",
+     "optional": true,
+     "deps": [
+      "ch4_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/undergarden_gloomper",
+       "name": "困跳者"
+      }
+     ],
+     "text": [
+      "用相机拍到困跳者，距离不超过 6 格。（深园）",
+      "看准困跳者两次跳跃之间的落脚点。相机先对着地面等。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "undergarden:gloomper",
+         "distance": {
+          "max": 6
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_undergarden_mog",
+     "title": "青豕",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:beetroot",
+     "optional": true,
+     "deps": [
+      "album_undergarden_gloomper"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/undergarden_mog",
+       "name": "青豕"
+      }
+     ],
+     "text": [
+      "用相机拍到青豕，彩色胶卷。（深园）",
+      "从两块岩石之间观察青豕的背部，避开照在镜头上的强光。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "undergarden:mog"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_undergarden_stoneborn",
+     "title": "石生体",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:flint",
+     "optional": true,
+     "deps": [
+      "album_undergarden_mog"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/undergarden_stoneborn",
+       "name": "石生体"
+      }
+     ],
+     "text": [
+      "用相机拍到石生体，黑白胶卷。（深园）",
+      "沿石壁找会移动的轮廓。石生体停下时像背景的一部分。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "undergarden:stoneborn"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_undergarden_dweller",
+     "title": "居存者",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:leather_boots",
+     "optional": true,
+     "deps": [
+      "album_undergarden_stoneborn"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/undergarden_dweller",
+       "name": "居存者"
+      }
+     ],
+     "text": [
+      "用相机拍到居存者，距离至少 7 格。（深园）",
+      "先记清洞口方位。拍居存者时留出一条能回到主路的退路。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "undergarden:dweller",
+         "distance": {
+          "min": 7
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_undergarden_nargoyle",
+     "title": "石匐鬼",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:cobbled_deepslate",
+     "optional": true,
+     "deps": [
+      "ch4_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/undergarden_nargoyle",
+       "name": "石匐鬼"
+      }
+     ],
+     "text": [
+      "用相机拍到石匐鬼，距离至少 7 格。（深园）",
+      "抬头检查凸出的石沿，在石匐鬼离开岩壁时按快门。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "undergarden:nargoyle",
+         "distance": {
+          "min": 7
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_undergarden_rotwalker",
+     "title": "腐衰行者",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:brown_dye",
+     "optional": true,
+     "deps": [
+      "album_undergarden_nargoyle"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/undergarden_rotwalker",
+       "name": "腐衰行者"
+      }
+     ],
+     "text": [
+      "用相机拍到腐衰行者，距离至少 8 格。（深园）",
+      "在腐衰行者面前留出一段空地，镜头下沿也能看到脚边。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "undergarden:rotwalker",
+         "distance": {
+          "min": 8
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_undergarden_rotbeast",
+     "title": "腐衰凶兽",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:bone",
+     "optional": true,
+     "deps": [
+      "album_undergarden_rotwalker"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/undergarden_rotbeast",
+       "name": "腐衰凶兽"
+      }
+     ],
+     "text": [
+      "用相机拍到腐衰凶兽，距离至少 10 格。（深园）",
+      "先隔着高低差辨认腐衰凶兽，别让同一片区域的小型腐衰生物把退路堵住。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "undergarden:rotbeast",
+         "distance": {
+          "min": 10
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_deeperdarker_angler_fish",
+     "title": "鮟鱇鱼 · 彼方",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:glow_berries",
+     "optional": true,
+     "deps": [
+      "album_undergarden_rotbeast"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/deeperdarker_angler_fish",
+       "name": "鮟鱇鱼 · 彼方"
+      }
+     ],
+     "text": [
+      "用相机拍到鮟鱇鱼，彩色胶卷。（彼方）",
+      "在彼方的水里找鮟鱇鱼。冰洋那一条属于另一模组。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "deeperdarker:angler_fish"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_deeperdarker_sculk_centipede",
+     "title": "幽匿蜈蚣",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:string",
+     "optional": true,
+     "deps": [
+      "ch4_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/deeperdarker_sculk_centipede",
+       "name": "幽匿蜈蚣"
+      }
+     ],
+     "text": [
+      "用相机拍到幽匿蜈蚣，距离至少 6 格。（彼方）",
+      "幽匿蜈蚣很长。沿走向提前对焦，把头部留在框内。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "deeperdarker:sculk_centipede",
+         "distance": {
+          "min": 6
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_deeperdarker_sculk_leech",
+     "title": "幽匿水蛭",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:sculk_vein",
+     "optional": true,
+     "deps": [
+      "album_deeperdarker_sculk_centipede"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/deeperdarker_sculk_leech",
+       "name": "幽匿水蛭"
+      }
+     ],
+     "text": [
+      "用相机拍到幽匿水蛭，距离至少 5 格。（彼方）",
+      "离水边稍远些观察幽匿水蛭。退路不要经过另一个水坑。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "deeperdarker:sculk_leech",
+         "distance": {
+          "min": 5
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_deeperdarker_sculk_snapper",
+     "title": "幽匿啃啮兽",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:sculk_catalyst",
+     "optional": true,
+     "deps": [
+      "album_deeperdarker_sculk_leech"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/deeperdarker_sculk_snapper",
+       "name": "幽匿啃啮兽"
+      }
+     ],
+     "text": [
+      "用相机拍到幽匿啃啮兽，距离至少 8 格。（彼方）",
+      "在深色地面上找幽匿啃啮兽的口器。先确认附近没有第二只。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "deeperdarker:sculk_snapper",
+         "distance": {
+          "min": 8
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_deeperdarker_stalker",
+     "title": "潜行者",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:black_wool",
+     "optional": true,
+     "deps": [
+      "album_deeperdarker_sculk_snapper"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/deeperdarker_stalker",
+       "name": "潜行者"
+      }
+     ],
+     "text": [
+      "用相机拍到潜行者，距离至少 9 格。（彼方）",
+      "在彼方把退路铺成不同颜色，从路口观察潜行者，不要倒退进岔路。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "deeperdarker:stalker",
+         "distance": {
+          "min": 9
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "album_orbit",
+   "file": "album_orbit",
+   "group": "album",
+   "title": "外岛与星港",
+   "icon": "minecraft:end_stone",
+   "subtitle": [
+    "相机装好胶卷再出发。第一行写登记条件，第二行是取景建议。每行可独立完成。"
+   ],
+   "quests": [
+    {
+     "key": "album_minecraft_shulker",
+     "title": "潜影贝",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:shulker_shell",
+     "optional": true,
+     "deps": [
+      "ch5_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_shulker",
+       "name": "潜影贝"
+      }
+     ],
+     "text": [
+      "用相机拍到潜影贝，距离至少 7 格。",
+      "在末地城走廊找合拢的潜影贝。头上要有顶，避免被漂浮效果带走。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:shulker",
+         "distance": {
+          "min": 7
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_minecraft_endermite",
+     "title": "末影螨",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:ender_pearl",
+     "optional": true,
+     "deps": [
+      "album_minecraft_shulker"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/minecraft_endermite",
+       "name": "末影螨"
+      }
+     ],
+     "text": [
+      "用相机拍到末影螨，距离不超过 6 格。",
+      "使用末影珍珠时偶尔会出现末影螨。拍摄前封住边沿，当心被推下去。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "minecraft:endermite",
+         "distance": {
+          "max": 6
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_endergrade",
+     "title": "末影缓步兽",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:chorus_fruit",
+     "optional": true,
+     "deps": [
+      "album_minecraft_endermite"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_endergrade",
+       "name": "末影缓步兽"
+      }
+     ],
+     "text": [
+      "用相机拍到末影缓步兽，彩色胶卷。（Alex's Mobs）",
+      "沿紫颂植物下方找末影缓步兽。将它与紫色背景分开再拍。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:endergrade"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_enderiophage",
+     "title": "末影噬菌体",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:popped_chorus_fruit",
+     "optional": true,
+     "deps": [
+      "ch5_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_enderiophage",
+       "name": "末影噬菌体"
+      }
+     ],
+     "text": [
+      "用相机拍到末影噬菌体，距离至少 8 格。（Alex's Mobs）",
+      "从末影噬菌体的侧面辨认长足。保持足够距离，避免被它靠近。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:enderiophage",
+         "distance": {
+          "min": 8
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_mimicube",
+     "title": "复刻怪",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:purpur_block",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_enderiophage"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_mimicube",
+       "name": "复刻怪"
+      }
+     ],
+     "text": [
+      "用相机拍到复刻怪，黑白胶卷。（Alex's Mobs）",
+      "在末地城附近留意像装备一样反光的方形生物。先换好防具再拍。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:mimicube"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_alexsmobs_spectre",
+     "title": "灵翼",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:phantom_membrane",
+     "optional": true,
+     "deps": [
+      "album_alexsmobs_mimicube"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/alexsmobs_spectre",
+       "name": "灵翼"
+      }
+     ],
+     "text": [
+      "用相机拍到灵翼，距离至少 8 格。（Alex's Mobs）",
+      "沿外岛边缘观察空中缓慢移动的灵翼。站稳后再跟随它的方向。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "alexsmobs:spectre",
+         "distance": {
+          "min": 8
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_ad_astra_lunarian",
+     "title": "月球村民",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:emerald",
+     "optional": true,
+     "deps": [
+      "ch6_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/ad_astra_lunarian",
+       "name": "月球村民"
+      }
+     ],
+     "text": [
+      "用相机拍到月球村民，彩色胶卷。（Ad Astra）",
+      "第六章到月球村落时，先确认氧气，再记录村民在低重力环境中的装束。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "ad_astra:lunarian"
+        }
+       ],
+       "type": "color"
+      }
+     }
+    },
+    {
+     "key": "album_ad_astra_corrupted_lunarian",
+     "title": "腐化的月球村民",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:rotten_flesh",
+     "optional": true,
+     "deps": [
+      "album_ad_astra_lunarian"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/ad_astra_corrupted_lunarian",
+       "name": "腐化的月球村民"
+      }
+     ],
+     "text": [
+      "用相机拍到腐化的月球村民，距离至少 7 格。（Ad Astra）",
+      "不要把腐化的月球村民带进聚落。从建筑外围记录它与正常村民的差别。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "ad_astra:corrupted_lunarian",
+         "distance": {
+          "min": 7
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_ad_astra_martian_raptor",
+     "title": "火星迅猛龙",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:red_sand",
+     "optional": true,
+     "deps": [
+      "album_ad_astra_corrupted_lunarian"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/ad_astra_martian_raptor",
+       "name": "火星迅猛龙"
+      }
+     ],
+     "text": [
+      "用相机拍到火星迅猛龙，距离至少 9 格。（Ad Astra）",
+      "火星地表开阔。先让着陆点留在视野一侧，再对准迅猛龙。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "ad_astra:martian_raptor",
+         "distance": {
+          "min": 9
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_ad_astra_sulfur_creeper",
+     "title": "硫磺苦力怕",
+     "pos": [
+      0,
+      6
+     ],
+     "icon": "minecraft:gunpowder",
+     "optional": true,
+     "deps": [
+      "ch6_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/ad_astra_sulfur_creeper",
+       "name": "硫磺苦力怕"
+      }
+     ],
+     "text": [
+      "用相机拍到硫磺苦力怕，距离至少 10 格。（Ad Astra）",
+      "在金星给硫磺苦力怕留足距离，拍摄点要远离氧气设备和返回舱。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "ad_astra:sulfur_creeper",
+         "distance": {
+          "min": 10
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "album_ad_astra_glacian_ram",
+     "title": "霜原羊",
+     "pos": [
+      3,
+      6
+     ],
+     "icon": "minecraft:blue_ice",
+     "optional": true,
+     "deps": [
+      "album_ad_astra_sulfur_creeper"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/ad_astra_glacian_ram",
+       "name": "霜原羊"
+      }
+     ],
+     "text": [
+      "用相机拍到霜原羊，黑白胶卷。（Ad Astra）",
+      "在霜原星用暗岩衬出羊角，低温环境里不要为了拍照拆掉防护。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "ad_astra:glacian_ram"
+        }
+       ],
+       "type": "black_and_white"
+      }
+     }
+    },
+    {
+     "key": "album_ad_astra_star_crawler",
+     "title": "星际爬行者",
+     "pos": [
+      6,
+      6
+     ],
+     "icon": "minecraft:iron_boots",
+     "optional": true,
+     "deps": [
+      "album_ad_astra_glacian_ram"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/ad_astra_star_crawler",
+       "name": "星际爬行者"
+      }
+     ],
+     "text": [
+      "用相机拍到星际爬行者，距离至少 9 格。（Ad Astra）",
+      "在月球荒地沿着有氧区边缘找星际爬行者。换气计划要比取景优先。"
+     ],
+     "album": {
+      "frame": {
+       "entities_in_frame": [
+        {
+         "type": "ad_astra:star_crawler",
+         "distance": {
+          "min": 9
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "album_outposts",
+   "file": "album_outposts",
+   "group": "album",
+   "title": "营造测绘 · 乡野",
+   "icon": "minecraft:compass",
+   "subtitle": [
+    "结构罗盘按卡上的编号搜索。判定看相机所在的位置，远处只拍外观不会登记。"
+   ],
+   "quests": [
+    {
+     "key": "album_site_dungeons_arise_fishing_hut",
+     "title": "渔舍的出水口",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:fishing_rod",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_dungeons_arise_fishing_hut",
+       "name": "渔舍的出水口"
+      }
+     ],
+     "text": [
+      "在 dungeons_arise:fishing_hut 结构范围内按下相机快门。",
+      "进渔舍后向水面拍，看看鱼获从岸边送到屋里要转几次弯。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "dungeons_arise:fishing_hut"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_dungeons_arise_greenwood_pub",
+     "title": "林间酒馆",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:barrel",
+     "optional": true,
+     "deps": [
+      "album_site_dungeons_arise_fishing_hut"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_dungeons_arise_greenwood_pub",
+       "name": "林间酒馆"
+      }
+     ],
+     "text": [
+      "在 dungeons_arise:greenwood_pub 结构范围内按下相机快门。",
+      "站在柜台边拍向入口，观察客流和补货两条路能否分开。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "dungeons_arise:greenwood_pub"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_dungeons_arise_merchant_campsite",
+     "title": "商队落脚点",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:emerald",
+     "optional": true,
+     "deps": [
+      "album_site_dungeons_arise_greenwood_pub"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_dungeons_arise_merchant_campsite",
+       "name": "商队落脚点"
+      }
+     ],
+     "text": [
+      "在 dungeons_arise:merchant_campsite 结构范围内按下相机快门。",
+      "从营地正中看向来路。摊位之间有没有给驮兽留位置？"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "dungeons_arise:merchant_campsite"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_dungeons_arise_wishing_well",
+     "title": "许愿井的井台",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:water_bucket",
+     "optional": true,
+     "deps": [
+      "album_site_dungeons_arise_merchant_campsite"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_dungeons_arise_wishing_well",
+       "name": "许愿井的井台"
+      }
+     ],
+     "text": [
+      "在 dungeons_arise:wishing_well 结构范围内按下相机快门。",
+      "贴着井沿往外拍，记下井台与周边地面的高差。不要跳进去。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "dungeons_arise:wishing_well"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_dungeons_arise_lighthouse",
+     "title": "从塔内望海",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:lantern",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_dungeons_arise_lighthouse",
+       "name": "从塔内望海"
+      }
+     ],
+     "text": [
+      "在 dungeons_arise:lighthouse 结构范围内按下相机快门。",
+      "到塔身里面拍一道窗景。回基地时可照着窗宽规划瞭望台。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "dungeons_arise:lighthouse"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_dungeons_arise_bathhouse",
+     "title": "浴场的采光",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:glass_pane",
+     "optional": true,
+     "deps": [
+      "album_site_dungeons_arise_lighthouse"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_dungeons_arise_bathhouse",
+       "name": "浴场的采光"
+      }
+     ],
+     "text": [
+      "在 dungeons_arise:bathhouse 结构范围内按下相机快门。",
+      "让水面和外墙同时入镜，记下什么位置最适合开高窗。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "dungeons_arise:bathhouse"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_dungeons_arise_jungle_tree_house",
+     "title": "树屋的落脚处",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:jungle_trapdoor",
+     "optional": true,
+     "deps": [
+      "album_site_dungeons_arise_bathhouse"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_dungeons_arise_jungle_tree_house",
+       "name": "树屋的落脚处"
+      }
+     ],
+     "text": [
+      "在 dungeons_arise:jungle_tree_house 结构范围内按下相机快门。",
+      "从树屋平台拍向树干，记录怎样在狭小的地方留出上楼口。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "dungeons_arise:jungle_tree_house"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_dungeons_arise_aviary",
+     "title": "鸟舍的层高",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:feather",
+     "optional": true,
+     "deps": [
+      "album_site_dungeons_arise_jungle_tree_house"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_dungeons_arise_aviary",
+       "name": "鸟舍的层高"
+      }
+     ],
+     "text": [
+      "在 dungeons_arise:aviary 结构范围内按下相机快门。",
+      "在鸟舍内部仰拍，从横梁之间估一估飞行空间。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "dungeons_arise:aviary"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_nova_structures_hamlet",
+     "title": "小聚落的岔路",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:bell",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_nova_structures_hamlet",
+       "name": "小聚落的岔路"
+      }
+     ],
+     "text": [
+      "在 nova_structures:hamlet 结构范围内按下相机快门。",
+      "选择一处路口，把最近两扇门拍进同一幅画。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "nova_structures:hamlet"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_nova_structures_underground_house",
+     "title": "地下住宅",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:ladder",
+     "optional": true,
+     "deps": [
+      "album_site_nova_structures_hamlet"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_nova_structures_underground_house",
+       "name": "地下住宅"
+      }
+     ],
+     "text": [
+      "在 nova_structures:underground_house 结构范围内按下相机快门。",
+      "先给入口留记号，再拍地下房间里从楼梯通向起居区的路线。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "nova_structures:underground_house"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_nova_structures_badlands_miner_outpost",
+     "title": "恶地矿哨",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:rail",
+     "optional": true,
+     "deps": [
+      "album_site_nova_structures_underground_house"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_nova_structures_badlands_miner_outpost",
+       "name": "恶地矿哨"
+      }
+     ],
+     "text": [
+      "在 nova_structures:badlands_miner_outpost 结构范围内按下相机快门。",
+      "从岗哨里回望矿道的方向，沿坡地找最少转弯的运矿路线。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "nova_structures:badlands_miner_outpost"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_nova_structures_firewatch_tower_forest",
+     "title": "林地望火台",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:campfire",
+     "optional": true,
+     "deps": [
+      "album_site_nova_structures_badlands_miner_outpost"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_nova_structures_firewatch_tower_forest",
+       "name": "林地望火台"
+      }
+     ],
+     "text": [
+      "在 nova_structures:firewatch_tower_forest 结构范围内按下相机快门。",
+      "在塔内选择一面能看见林冠的窗口，记下树梢上方的视野。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "nova_structures:firewatch_tower_forest"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "album_ruins",
+   "file": "album_ruins",
+   "group": "album",
+   "title": "营造测绘 · 旧工地",
+   "icon": "minecraft:cracked_stone_bricks",
+   "subtitle": [
+    "结构罗盘按卡上的编号搜索。判定看相机所在的位置，远处只拍外观不会登记。"
+   ],
+   "quests": [
+    {
+     "key": "album_site_dungeons_arise_foundry",
+     "title": "铸造厅",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:blast_furnace",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_dungeons_arise_foundry",
+       "name": "铸造厅"
+      }
+     ],
+     "text": [
+      "在 dungeons_arise:foundry 结构范围内按下相机快门。",
+      "先照亮厂房再回头拍。从入口到炉台，留意大件原料拐弯的空间。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "dungeons_arise:foundry"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_dungeons_arise_mining_system",
+     "title": "矿运纵断面",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:minecart",
+     "optional": true,
+     "deps": [
+      "album_site_dungeons_arise_foundry"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_dungeons_arise_mining_system",
+       "name": "矿运纵断面"
+      }
+     ],
+     "text": [
+      "在 dungeons_arise:mining_system 结构范围内按下相机快门。",
+      "从矿井内部向深处拍，把一段高低差留在同一张底片上。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "dungeons_arise:mining_system"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_dungeons_arise_mechanical_nest",
+     "title": "机械巢穴",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:redstone",
+     "optional": true,
+     "deps": [
+      "album_site_dungeons_arise_mining_system"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_dungeons_arise_mechanical_nest",
+       "name": "机械巢穴"
+      }
+     ],
+     "text": [
+      "在 dungeons_arise:mechanical_nest 结构范围内按下相机快门。",
+      "在坚固的平台边拍下悬空的连接部位。下方危险时先搭护栏。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "dungeons_arise:mechanical_nest"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_dungeons_arise_coliseum",
+     "title": "角斗场的看台",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:iron_sword",
+     "optional": true,
+     "deps": [
+      "album_site_dungeons_arise_mechanical_nest"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_dungeons_arise_coliseum",
+       "name": "角斗场的看台"
+      }
+     ],
+     "text": [
+      "在 dungeons_arise:coliseum 结构范围内按下相机快门。",
+      "先清出一条安全通道。在看台里侧拍场地，试试每一排能看到多少。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "dungeons_arise:coliseum"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_dungeons_arise_monastery",
+     "title": "修院的回廊",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:bookshelf",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_dungeons_arise_monastery",
+       "name": "修院的回廊"
+      }
+     ],
+     "text": [
+      "在 dungeons_arise:monastery 结构范围内按下相机快门。",
+      "把相机架在通道转角，看重复的柱距怎样引向远处。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "dungeons_arise:monastery"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_dungeons_arise_illager_windmill",
+     "title": "风车底座",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:white_banner",
+     "optional": true,
+     "deps": [
+      "album_site_dungeons_arise_monastery"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_dungeons_arise_illager_windmill",
+       "name": "风车底座"
+      }
+     ],
+     "text": [
+      "在 dungeons_arise:illager_windmill 结构范围内按下相机快门。",
+      "绕开守卫，从塔基内侧向上看，把传动空间与楼梯都考虑进去。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "dungeons_arise:illager_windmill"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_dungeons_arise_undead_pirate_ship",
+     "title": "亡灵海盗船",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:oak_boat",
+     "optional": true,
+     "deps": [
+      "album_site_dungeons_arise_illager_windmill"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_dungeons_arise_undead_pirate_ship",
+       "name": "亡灵海盗船"
+      }
+     ],
+     "text": [
+      "在 dungeons_arise:undead_pirate_ship 结构范围内按下相机快门。",
+      "先确认能从甲板回到小船。朝船尾拍一张，记录通往下层的入口。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "dungeons_arise:undead_pirate_ship"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_dungeons_arise_bandit_towers",
+     "title": "盗匪哨塔",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:crossbow",
+     "optional": true,
+     "deps": [
+      "album_site_dungeons_arise_undead_pirate_ship"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_dungeons_arise_bandit_towers",
+       "name": "盗匪哨塔"
+      }
+     ],
+     "text": [
+      "在 dungeons_arise:bandit_towers 结构范围内按下相机快门。",
+      "在掩体后找塔间的视线交叉点。别在守卫火力下停下来调镜头。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "dungeons_arise:bandit_towers"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_nova_structures_ruin_town",
+     "title": "断墙间的街巷",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:mossy_stone_bricks",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_nova_structures_ruin_town",
+       "name": "断墙间的街巷"
+      }
+     ],
+     "text": [
+      "在 nova_structures:ruin_town 结构范围内按下相机快门。",
+      "用残墙两端对齐原来的街道，找出值得恢复的巷口。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "nova_structures:ruin_town"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_nova_structures_bunker",
+     "title": "掩体门廊",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:iron_door",
+     "optional": true,
+     "deps": [
+      "album_site_nova_structures_ruin_town"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_nova_structures_bunker",
+       "name": "掩体门廊"
+      }
+     ],
+     "text": [
+      "在 nova_structures:bunker 结构范围内按下相机快门。",
+      "从入口里面拍第一处转折。看看外面能不能直望进主室。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "nova_structures:bunker"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_betterdungeons_spider_dungeon",
+     "title": "蛛网地牢",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:cobweb",
+     "optional": true,
+     "deps": [
+      "album_site_nova_structures_bunker"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_betterdungeons_spider_dungeon",
+       "name": "蛛网地牢"
+      }
+     ],
+     "text": [
+      "在 betterdungeons:spider_dungeon 结构范围内按下相机快门。",
+      "留一条没有蛛网的回程通道。拍下最容易被挡住的岔路。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "betterdungeons:spider_dungeon"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_irons_spellbooks_catacombs",
+     "title": "地下墓室",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:soul_torch",
+     "optional": true,
+     "deps": [
+      "album_site_betterdungeons_spider_dungeon"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_irons_spellbooks_catacombs",
+       "name": "地下墓室"
+      }
+     ],
+     "text": [
+      "在 irons_spellbooks:catacombs 结构范围内按下相机快门。",
+      "把出口方向标在墙边，站进墓室拍拱门和侧室的相对位置。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "irons_spellbooks:catacombs"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "album_vents",
+   "file": "album_vents",
+   "group": "album",
+   "title": "远征测绘 · 地下奇景",
+   "icon": "minecraft:magma_block",
+   "subtitle": [
+    "结构罗盘按卡上的编号搜索。判定看相机所在的位置，远处只拍外观不会登记。"
+   ],
+   "quests": [
+    {
+     "key": "album_site_alexscaves_volcano",
+     "title": "火山口内侧",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:lava_bucket",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_alexscaves_volcano",
+       "name": "火山口内侧"
+      }
+     ],
+     "text": [
+      "在 alexscaves:volcano 结构范围内按下相机快门。",
+      "先找火山边沿稳定的岩台。这里仅记录照片，讨伐资格仍按远征会要求办理。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "alexscaves:volcano"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_alexscaves_underground_cabin",
+     "title": "地下木屋",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:spruce_door",
+     "optional": true,
+     "deps": [
+      "album_site_alexscaves_volcano"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_alexscaves_underground_cabin",
+       "name": "地下木屋"
+      }
+     ],
+     "text": [
+      "在 alexscaves:underground_cabin 结构范围内按下相机快门。",
+      "站进屋里拍通向洞穴的门框，比较屋内外的亮度。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "alexscaves:underground_cabin"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_alexscaves_ferrocave",
+     "title": "铁磁洞室",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:iron_ingot",
+     "optional": true,
+     "deps": [
+      "album_site_alexscaves_underground_cabin"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_alexscaves_ferrocave",
+       "name": "铁磁洞室"
+      }
+     ],
+     "text": [
+      "在 alexscaves:ferrocave 结构范围内按下相机快门。",
+      "在洞室内拍金属岩脉与普通岩石相接的边缘。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "alexscaves:ferrocave"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_alexscaves_acid_pit",
+     "title": "酸液坑沿",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:slime_ball",
+     "optional": true,
+     "deps": [
+      "album_site_alexscaves_ferrocave"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_alexscaves_acid_pit",
+       "name": "酸液坑沿"
+      }
+     ],
+     "text": [
+      "在 alexscaves:acid_pit 结构范围内按下相机快门。",
+      "带好防护，在结构范围内的干燥位置记录液面。不要站进酸液。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "alexscaves:acid_pit"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_alexscaves_forlorn_bridge",
+     "title": "荒寂之桥",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:chain",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_alexscaves_forlorn_bridge",
+       "name": "荒寂之桥"
+      }
+     ],
+     "text": [
+      "在 alexscaves:forlorn_bridge 结构范围内按下相机快门。",
+      "上桥后回身看桥头。记住离开深处时应该找哪一端。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "alexscaves:forlorn_bridge"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_alexscaves_gingerbread_town",
+     "title": "姜饼镇街景",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:cookie",
+     "optional": true,
+     "deps": [
+      "album_site_alexscaves_forlorn_bridge"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_alexscaves_gingerbread_town",
+       "name": "姜饼镇街景"
+      }
+     ],
+     "text": [
+      "在 alexscaves:gingerbread_town 结构范围内按下相机快门。",
+      "在道路交会处试一张彩色街景，观察屋顶和路面的颜色如何区分。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "alexscaves:gingerbread_town"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_alexscaves_licowitch_tower",
+     "title": "甘草高塔",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:sugar",
+     "optional": true,
+     "deps": [
+      "album_site_alexscaves_gingerbread_town"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_alexscaves_licowitch_tower",
+       "name": "甘草高塔"
+      }
+     ],
+     "text": [
+      "在 alexscaves:licowitch_tower 结构范围内按下相机快门。",
+      "先把退路照亮，在塔内拍下沿墙上行的路线。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "alexscaves:licowitch_tower"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_alexscaves_abyssal_ruins",
+     "title": "深海废墟",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:prismarine_bricks",
+     "optional": true,
+     "deps": [
+      "album_site_alexscaves_licowitch_tower"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_alexscaves_abyssal_ruins",
+       "name": "深海废墟"
+      }
+     ],
+     "text": [
+      "在 alexscaves:abyssal_ruins 结构范围内按下相机快门。",
+      "换气点安排好再潜入废墟。拍摄时让一面断墙露出水下沉积层。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "alexscaves:abyssal_ruins"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_cataclysm_ancient_factory",
+     "title": "远古工厂内景",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:piston",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_cataclysm_ancient_factory",
+       "name": "远古工厂内景"
+      }
+     ],
+     "text": [
+      "在 cataclysm:ancient_factory 结构范围内按下相机快门。",
+      "从入口附近观察主通道。保留能判断设备尺寸的门框，避免误触战斗机关。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "cataclysm:ancient_factory"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_cataclysm_frosted_prison",
+     "title": "冰封监狱",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:iron_bars",
+     "optional": true,
+     "deps": [
+      "album_site_cataclysm_ancient_factory"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_cataclysm_frosted_prison",
+       "name": "冰封监狱"
+      }
+     ],
+     "text": [
+      "在 cataclysm:frosted_prison 结构范围内按下相机快门。",
+      "选一处还能回头的通道，拍牢门和走廊交会的位置。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "cataclysm:frosted_prison"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_cataclysm_cursed_pyramid",
+     "title": "诅咒金字塔",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:chiseled_sandstone",
+     "optional": true,
+     "deps": [
+      "album_site_cataclysm_frosted_prison"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_cataclysm_cursed_pyramid",
+       "name": "诅咒金字塔"
+      }
+     ],
+     "text": [
+      "在 cataclysm:cursed_pyramid 结构范围内按下相机快门。",
+      "站进石室后看一眼头顶的空间。给来时的台阶留个清楚的记号。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "cataclysm:cursed_pyramid"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_cataclysm_sunken_city",
+     "title": "沉没之城",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:dark_prismarine",
+     "optional": true,
+     "deps": [
+      "album_site_cataclysm_cursed_pyramid"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_cataclysm_sunken_city",
+       "name": "沉没之城"
+      }
+     ],
+     "text": [
+      "在 cataclysm:sunken_city 结构范围内按下相机快门。",
+      "从城内拍拱门与海床的交界。潜水装备比镜头倍率更要紧。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "cataclysm:sunken_city"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "album_portals",
+   "file": "album_portals",
+   "group": "album",
+   "title": "远征测绘 · 异域营地",
+   "icon": "minecraft:obsidian",
+   "subtitle": [
+    "结构罗盘按卡上的编号搜索。判定看相机所在的位置，远处只拍外观不会登记。"
+   ],
+   "quests": [
+    {
+     "key": "album_site_incendium_piglin_village",
+     "title": "猪灵聚落",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:gold_ingot",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_incendium_piglin_village",
+       "name": "猪灵聚落"
+      }
+     ],
+     "text": [
+      "在 incendium:piglin_village 结构范围内按下相机快门。",
+      "进入下界的猪灵聚落，穿好金甲再找集散广场。别碰居民的箱子。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "incendium:piglin_village"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_incendium_pipeline",
+     "title": "熔岩管道",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:copper_ingot",
+     "optional": true,
+     "deps": [
+      "album_site_incendium_piglin_village"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_incendium_pipeline",
+       "name": "熔岩管道"
+      }
+     ],
+     "text": [
+      "在 incendium:pipeline 结构范围内按下相机快门。",
+      "从管道结构里面朝连接处拍。为检查口选一处不会被熔岩浇到的立足点。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "incendium:pipeline"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_incendium_quartz_kitchen",
+     "title": "石英厨房",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:quartz",
+     "optional": true,
+     "deps": [
+      "album_site_incendium_pipeline"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_incendium_quartz_kitchen",
+       "name": "石英厨房"
+      }
+     ],
+     "text": [
+      "在 incendium:quartz_kitchen 结构范围内按下相机快门。",
+      "在下界的厨房里找备料与出餐的分界，回去给基地的灶台借一条动线。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "incendium:quartz_kitchen"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_incendium_ruined_lab",
+     "title": "残破实验室",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:brewing_stand",
+     "optional": true,
+     "deps": [
+      "album_site_incendium_quartz_kitchen"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_incendium_ruined_lab",
+       "name": "残破实验室"
+      }
+     ],
+     "text": [
+      "在 incendium:ruined_lab 结构范围内按下相机快门。",
+      "沿下界实验室的断面辨认操作台，先确认不会从缺口跌落。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "incendium:ruined_lab"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_twilightforest_hedge_maze",
+     "title": "树篱迷宫",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:oak_leaves",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_twilightforest_hedge_maze",
+       "name": "树篱迷宫"
+      }
+     ],
+     "text": [
+      "在 twilightforest:hedge_maze 结构范围内按下相机快门。",
+      "到暮色森林后，站进迷宫岔口拍下回程方向。树篱外侧的照片不会登记。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "twilightforest:hedge_maze"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_twilightforest_quest_grove",
+     "title": "谜题树丛",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:purple_wool",
+     "optional": true,
+     "deps": [
+      "album_site_twilightforest_hedge_maze"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_twilightforest_quest_grove",
+       "name": "谜题树丛"
+      }
+     ],
+     "text": [
+      "在 twilightforest:quest_grove 结构范围内按下相机快门。",
+      "在石拱门内拍树丛中心。若要记录谜题羊，可另换彩色胶卷。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "twilightforest:quest_grove"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_twilightforest_large_hollow_hill",
+     "title": "大型空心山丘",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:gold_ore",
+     "optional": true,
+     "deps": [
+      "album_site_twilightforest_quest_grove"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_twilightforest_large_hollow_hill",
+       "name": "大型空心山丘"
+      }
+     ],
+     "text": [
+      "在 twilightforest:large_hollow_hill 结构范围内按下相机快门。",
+      "在暮色森林确认山丘大小，再从洞内往上拍悬垂的矿物。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "twilightforest:large_hollow_hill"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_twilightforest_troll_cave",
+     "title": "巨魔洞窟",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:obsidian",
+     "optional": true,
+     "deps": [
+      "album_site_twilightforest_large_hollow_hill"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_twilightforest_troll_cave",
+       "name": "巨魔洞窟"
+      }
+     ],
+     "text": [
+      "在 twilightforest:troll_cave 结构范围内按下相机快门。",
+      "先按暮色森林的进度解除区域限制。给黑暗中的高差留一条发光的参照线。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "twilightforest:troll_cave"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_the_bumblezone_bee_house",
+     "title": "蜂房里的小屋",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:beehive",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_the_bumblezone_bee_house",
+       "name": "蜂房里的小屋"
+      }
+     ],
+     "text": [
+      "在 the_bumblezone:bee_house 结构范围内按下相机快门。",
+      "在蜂巢维度进入小屋，对照门口与蜂房的大小设计自己的入口。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "the_bumblezone:bee_house"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_the_bumblezone_hanging_garden",
+     "title": "空中花园",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:flowering_azalea",
+     "optional": true,
+     "deps": [
+      "album_site_the_bumblezone_bee_house"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_the_bumblezone_hanging_garden",
+       "name": "空中花园"
+      }
+     ],
+     "text": [
+      "在 the_bumblezone:hanging_garden 结构范围内按下相机快门。",
+      "从花园内侧选一处有护栏的位置，把下垂植物和蜂房一起拍进来。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "the_bumblezone:hanging_garden"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_the_bumblezone_subway",
+     "title": "蜂巢地下通道",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:powered_rail",
+     "optional": true,
+     "deps": [
+      "album_site_the_bumblezone_hanging_garden"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_the_bumblezone_subway",
+       "name": "蜂巢地下通道"
+      }
+     ],
+     "text": [
+      "在 the_bumblezone:subway 结构范围内按下相机快门。",
+      "沿蜂巢里的通道记录站台宽度和转弯空间，为自己的换乘站留余量。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "the_bumblezone:subway"
+       }
+      }
+     }
+    },
+    {
+     "key": "album_site_the_bumblezone_candle_parkour",
+     "title": "烛台跳台",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:candle",
+     "optional": true,
+     "deps": [
+      "album_site_the_bumblezone_subway"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:album/site_the_bumblezone_candle_parkour",
+       "name": "烛台跳台"
+      }
+     ],
+     "text": [
+      "在 the_bumblezone:candle_parkour 结构范围内按下相机快门。",
+      "站稳再举起相机，从起跳点记录接下来的落脚点。无需同时完成跑酷。"
+     ],
+     "album": {
+      "camera": {
+       "location": {
+        "structure": "the_bumblezone:candle_parkour"
+       }
+      }
+     }
+    }
+   ]
   }
  ],
  "facts": [
@@ -86888,7 +95166,8 @@
   "copycats:copycat_beam",
   "copycats:copycat_slab",
   "interiors:red_chair",
-  "createdieselgenerators:engine_piston"
+  "createdieselgenerators:engine_piston",
+  "exposure:camera"
  ],
  "drops": [
   {

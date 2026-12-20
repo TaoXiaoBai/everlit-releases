@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "album_coast"
+	group: "30FF1C4D65DD4870"
+	icon: "minecraft:nautilus_shell"
+	id: "02EB1857439535C8"
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.album_minecraft_turtle.text0}"
+				"{everlit.quest.album_minecraft_turtle.text1}"
+			]
+			icon: "minecraft:seagrass"
+			id: "16BD12A1A4274F93"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_turtle"
+					criterion: ""
+					id: "1CF3CDC962C3CDA7"
+					title: "{everlit.quest.album_minecraft_turtle.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_turtle.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["16BD12A1A4274F93"]
+			description: [
+				"{everlit.quest.album_alexsmobs_seagull.text0}"
+				"{everlit.quest.album_alexsmobs_seagull.text1}"
+			]
+			icon: "minecraft:bread"
+			id: "10CA69FDE6DD9727"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_seagull"
+					criterion: ""
+					id: "57D6864B89342467"
+					title: "{everlit.quest.album_alexsmobs_seagull.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_seagull.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["10CA69FDE6DD9727"]
+			description: [
+				"{everlit.quest.album_minecraft_dolphin.text0}"
+				"{everlit.quest.album_minecraft_dolphin.text1}"
+			]
+			icon: "minecraft:heart_of_the_sea"
+			id: "15C34EB82515B0CC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_dolphin"
+					criterion: ""
+					id: "718A2B65C9C5F60B"
+					title: "{everlit.quest.album_minecraft_dolphin.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_dolphin.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["15C34EB82515B0CC"]
+			description: [
+				"{everlit.quest.album_minecraft_tropical_fish.text0}"
+				"{everlit.quest.album_minecraft_tropical_fish.text1}"
+			]
+			icon: "minecraft:tube_coral_fan"
+			id: "208DA0D4E1AD5FCE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_tropical_fish"
+					criterion: ""
+					id: "600D4E55A20A5E21"
+					title: "{everlit.quest.album_minecraft_tropical_fish.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_tropical_fish.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.album_minecraft_pufferfish.text0}"
+				"{everlit.quest.album_minecraft_pufferfish.text1}"
+			]
+			icon: "minecraft:pufferfish"
+			id: "5CC38066D03D52F0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/minecraft_pufferfish"
+					criterion: ""
+					id: "4C47CD329209527A"
+					title: "{everlit.quest.album_minecraft_pufferfish.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_minecraft_pufferfish.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5CC38066D03D52F0"]
+			description: [
+				"{everlit.quest.album_alexsmobs_flying_fish.text0}"
+				"{everlit.quest.album_alexsmobs_flying_fish.text1}"
+			]
+			icon: "minecraft:prismarine_crystals"
+			id: "350B32462CEC7C8F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_flying_fish"
+					criterion: ""
+					id: "7B7DFF5FDFFD7032"
+					title: "{everlit.quest.album_alexsmobs_flying_fish.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_flying_fish.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["350B32462CEC7C8F"]
+			description: [
+				"{everlit.quest.album_alexsmobs_lobster.text0}"
+				"{everlit.quest.album_alexsmobs_lobster.text1}"
+			]
+			icon: "minecraft:red_dye"
+			id: "1ED3533512CABFEA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_lobster"
+					criterion: ""
+					id: "5DC13BBD717BAC8C"
+					title: "{everlit.quest.album_alexsmobs_lobster.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_lobster.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1ED3533512CABFEA"]
+			description: [
+				"{everlit.quest.album_alexsmobs_mantis_shrimp.text0}"
+				"{everlit.quest.album_alexsmobs_mantis_shrimp.text1}"
+			]
+			icon: "minecraft:horn_coral"
+			id: "0894AE306D7FBBCD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_mantis_shrimp"
+					criterion: ""
+					id: "23CFB08687C96B15"
+					title: "{everlit.quest.album_alexsmobs_mantis_shrimp.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_mantis_shrimp.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.album_alexsmobs_mimic_octopus.text0}"
+				"{everlit.quest.album_alexsmobs_mimic_octopus.text1}"
+			]
+			icon: "minecraft:brain_coral"
+			id: "22918C7598561F1A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_mimic_octopus"
+					criterion: ""
+					id: "1AFC9255B8D8F2F5"
+					title: "{everlit.quest.album_alexsmobs_mimic_octopus.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_mimic_octopus.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["22918C7598561F1A"]
+			description: [
+				"{everlit.quest.album_alexsmobs_hammerhead_shark.text0}"
+				"{everlit.quest.album_alexsmobs_hammerhead_shark.text1}"
+			]
+			icon: "minecraft:prismarine_shard"
+			id: "3EA537E44BBCE8B8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/alexsmobs_hammerhead_shark"
+					criterion: ""
+					id: "47B8CF71AE8D41FC"
+					title: "{everlit.quest.album_alexsmobs_hammerhead_shark.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_alexsmobs_hammerhead_shark.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3EA537E44BBCE8B8"]
+			description: [
+				"{everlit.quest.album_iceandfire_hippocampus.text0}"
+				"{everlit.quest.album_iceandfire_hippocampus.text1}"
+			]
+			icon: "minecraft:sea_pickle"
+			id: "6A3E1A11BAD9F36B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/iceandfire_hippocampus"
+					criterion: ""
+					id: "6635BFC2F0E9E9E1"
+					title: "{everlit.quest.album_iceandfire_hippocampus.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_iceandfire_hippocampus.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6A3E1A11BAD9F36B"]
+			description: [
+				"{everlit.quest.album_iceandfire_sea_serpent.text0}"
+				"{everlit.quest.album_iceandfire_sea_serpent.text1}"
+			]
+			icon: "minecraft:trident"
+			id: "5E0A685E2506DCF0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:album/iceandfire_sea_serpent"
+					criterion: ""
+					id: "6CE949B13C4A5A72"
+					title: "{everlit.quest.album_iceandfire_sea_serpent.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.album_iceandfire_sea_serpent.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.album_coast.sub0}"]
+	title: "{everlit.chapter.album_coast.title}"
+}

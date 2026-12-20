@@ -1,0 +1,14 @@
+{
+  "criteria": {
+    "shot": {
+      "trigger": "exposure:frame_exposed",
+      "conditions": {
+        "camera": {
+          "location": {
+            "structure": "alexscaves:gingerbread_town"
+          }
+        }
+      }
+    }
+  }
+}
