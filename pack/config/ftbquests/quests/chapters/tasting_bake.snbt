@@ -287,28 +287,28 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.tasting_delightful_matcha_ice_cream.text0}"
-				"{everlit.quest.tasting_delightful_matcha_ice_cream.text1}"
+				"{everlit.quest.tasting_delightful_matcha_latte.text0}"
+				"{everlit.quest.tasting_delightful_matcha_latte.text1}"
 			]
-			icon: "delightful:matcha_ice_cream"
-			id: "29B1D9B857AA7B01"
+			icon: "delightful:matcha_latte"
+			id: "7F2CA338D180FBB2"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					advancement: "everlit:tasting/delightful_matcha_ice_cream"
+					advancement: "everlit:tasting/delightful_matcha_latte"
 					criterion: ""
-					id: "4DE3A91C7A86C84A"
-					title: "{everlit.quest.tasting_delightful_matcha_ice_cream.task0}"
+					id: "4DF5F3E10D7D4C0D"
+					title: "{everlit.quest.tasting_delightful_matcha_latte.task0}"
 					type: "advancement"
 				}
 			]
-			title: "{everlit.quest.tasting_delightful_matcha_ice_cream.title}"
+			title: "{everlit.quest.tasting_delightful_matcha_latte.title}"
 			x: 0.0d
 			y: 6.0d
 		}
 		{
-			dependencies: ["29B1D9B857AA7B01"]
+			dependencies: ["7F2CA338D180FBB2"]
 			description: [
 				"{everlit.quest.tasting_delightful_salmonberry_milkshake.text0}"
 				"{everlit.quest.tasting_delightful_salmonberry_milkshake.text1}"
