@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "make_0": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "thermal:device_soil_infuser"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "make_0"
+    ]
+  ]
+}

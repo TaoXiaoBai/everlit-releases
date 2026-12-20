@@ -270,6 +270,54 @@ class Expansion(unittest.TestCase):
         self.pages = {c["key"]: c for c in self.book["chapters"]}
         self.quests = {q["key"]: q for c in self.pages.values() for q in c["quests"]}
 
+    def test_bench_products(self):
+        root = ci_inputs.ROOT
+        pages = [c for c in self.pages.values() if c["group"] == "bench"]
+        self.assertEqual(len(pages), 20)
+        keys = {q["key"] for c in pages for q in c["quests"]}
+        self.assertEqual(keys, {key for key, q in self.quests.items() if "bench" in q})
+        other = set()
+        for key, quest in self.quests.items():
+            if key not in keys:
+                self.assertFalse(keys.intersection(quest.get("deps", [])), key)
+                other.add(quest.get("inspection", {}).get("block"))
+                other.update(t.get("have") or t.get("submit") for t in quest["tasks"])
+        adv = root / "pack/kubejs/data/everlit/advancements/bench"
+        self.assertEqual({k.removeprefix("bench_") for k in keys}, {p.stem for p in adv.glob("*.json")})
+        outputs, recipes = set(), set()
+        for c in pages:
+            rows = c["quests"]
+            self.assertEqual(len(rows), 12)
+            for n, quest in enumerate(rows):
+                key = quest["key"].removeprefix("bench_")
+                self.assertTrue(quest["optional"])
+                self.assertFalse(quest.get("rewards") or quest.get("hide_until_deps_complete"))
+                self.assertEqual(len(quest["deps"]), 1)
+                if n % 4:
+                    self.assertEqual([rows[n-1]["key"]], quest["deps"])
+                else:
+                    self.assertRegex(quest["deps"][0], r"^ch[1-6]_start$")
+                self.assertEqual(quest["tasks"], [{"advancement": "everlit:bench/" + key, "name": quest["title"]}])
+                item = quest["bench"]["output"]
+                rules = quest["bench"]["recipes"]
+                self.assertTrue(rules)
+                self.assertEqual(item, quest["icon"])
+                self.assertNotIn(item, other | outputs)
+                outputs.add(item)
+                data = json.loads((adv / (key + ".json")).read_text())
+                criteria = data["criteria"]
+                self.assertEqual(set(data), {"criteria", "requirements"})
+                self.assertEqual(data["requirements"], [list(criteria)], "配方之间必须是任选")
+                self.assertEqual(len(criteria), len(rules))
+                for entry, rid in zip(criteria.values(), sorted(rules)):
+                    self.assertNotIn(rid, recipes)
+                    self.assertEqual(entry, {"trigger": "minecraft:recipe_crafted", "conditions": {"recipe_id": rid}})
+                    self.assertGreater(rules[rid], 0)
+                    self.assertIn(str(rules[rid]), quest["text"][0])
+                    self.assertNotRegex(rid, r"reset|wipe_|from_conversion|from_safety_net|from_storage_|scry_to_blank")
+                    recipes.add(rid)
+        self.assertEqual((len(outputs), len(recipes)), (240, 261))
+
     def test_field_inspections(self):
         import subprocess
         root = ci_inputs.ROOT

@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "make_0": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:observer"
+      }
+    },
+    "make_1": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "terralith:observer_alt"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "make_0",
+      "make_1"
+    ]
+  ]
+}

@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "bench_transport"
+	group: "5A393BABC0BDD971"
+	icon: "mekanism:configuration_card"
+	id: "00B9F0F1235511F0"
+	order_index: 15
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.bench_mekanism_basic_chemical_tank.text0}"
+				"{everlit.quest.bench_mekanism_basic_chemical_tank.text1}"
+			]
+			icon: "mekanism:basic_chemical_tank"
+			id: "3AA2A952C2152E99"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/mekanism_basic_chemical_tank"
+					criterion: ""
+					id: "3C91574CF600ABB3"
+					title: "{everlit.quest.bench_mekanism_basic_chemical_tank.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_mekanism_basic_chemical_tank.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3AA2A952C2152E99"]
+			description: [
+				"{everlit.quest.bench_mekanism_basic_fluid_tank.text0}"
+				"{everlit.quest.bench_mekanism_basic_fluid_tank.text1}"
+			]
+			icon: "mekanism:basic_fluid_tank"
+			id: "511A8464A34EB59C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/mekanism_basic_fluid_tank"
+					criterion: ""
+					id: "0033293E14E3BB94"
+					title: "{everlit.quest.bench_mekanism_basic_fluid_tank.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_mekanism_basic_fluid_tank.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["511A8464A34EB59C"]
+			description: [
+				"{everlit.quest.bench_mekanism_basic_pressurized_tube.text0}"
+				"{everlit.quest.bench_mekanism_basic_pressurized_tube.text1}"
+			]
+			icon: "mekanism:basic_pressurized_tube"
+			id: "30FB1C52A00CC397"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/mekanism_basic_pressurized_tube"
+					criterion: ""
+					id: "7664EBFA305AB3BE"
+					title: "{everlit.quest.bench_mekanism_basic_pressurized_tube.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_mekanism_basic_pressurized_tube.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["30FB1C52A00CC397"]
+			description: [
+				"{everlit.quest.bench_mekanism_basic_mechanical_pipe.text0}"
+				"{everlit.quest.bench_mekanism_basic_mechanical_pipe.text1}"
+			]
+			icon: "mekanism:basic_mechanical_pipe"
+			id: "24C5A2D237D0FE68"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/mekanism_basic_mechanical_pipe"
+					criterion: ""
+					id: "7444BD1CCA2F56C1"
+					title: "{everlit.quest.bench_mekanism_basic_mechanical_pipe.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_mekanism_basic_mechanical_pipe.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.bench_mekanism_basic_universal_cable.text0}"
+				"{everlit.quest.bench_mekanism_basic_universal_cable.text1}"
+			]
+			icon: "mekanism:basic_universal_cable"
+			id: "4A7C1CCB63F193F5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/mekanism_basic_universal_cable"
+					criterion: ""
+					id: "38608EE639F81390"
+					title: "{everlit.quest.bench_mekanism_basic_universal_cable.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_mekanism_basic_universal_cable.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4A7C1CCB63F193F5"]
+			description: [
+				"{everlit.quest.bench_mekanism_gauge_dropper.text0}"
+				"{everlit.quest.bench_mekanism_gauge_dropper.text1}"
+			]
+			icon: "mekanism:gauge_dropper"
+			id: "099A9AB8ECF3FE86"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/mekanism_gauge_dropper"
+					criterion: ""
+					id: "41F0D3144BE8A3A6"
+					title: "{everlit.quest.bench_mekanism_gauge_dropper.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_mekanism_gauge_dropper.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["099A9AB8ECF3FE86"]
+			description: [
+				"{everlit.quest.bench_mekanism_configuration_card.text0}"
+				"{everlit.quest.bench_mekanism_configuration_card.text1}"
+			]
+			icon: "mekanism:configuration_card"
+			id: "42FA5B1CD1610AE6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/mekanism_configuration_card"
+					criterion: ""
+					id: "1137CE208244E36D"
+					title: "{everlit.quest.bench_mekanism_configuration_card.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_mekanism_configuration_card.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["42FA5B1CD1610AE6"]
+			description: [
+				"{everlit.quest.bench_mekanism_dictionary.text0}"
+				"{everlit.quest.bench_mekanism_dictionary.text1}"
+			]
+			icon: "mekanism:dictionary"
+			id: "64BE4BCF17A3F884"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/mekanism_dictionary"
+					criterion: ""
+					id: "562FCB7276590EDA"
+					title: "{everlit.quest.bench_mekanism_dictionary.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_mekanism_dictionary.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.bench_enderio_conduit_probe.text0}"
+				"{everlit.quest.bench_enderio_conduit_probe.text1}"
+			]
+			icon: "enderio:conduit_probe"
+			id: "1004CFF7445B17EC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/enderio_conduit_probe"
+					criterion: ""
+					id: "7D6C3170A45EB1B9"
+					title: "{everlit.quest.bench_enderio_conduit_probe.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_enderio_conduit_probe.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1004CFF7445B17EC"]
+			description: [
+				"{everlit.quest.bench_enderio_basic_item_filter.text0}"
+				"{everlit.quest.bench_enderio_basic_item_filter.text1}"
+			]
+			icon: "enderio:basic_item_filter"
+			id: "5C14125EB12B8CB1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/enderio_basic_item_filter"
+					criterion: ""
+					id: "6FFF2CDBE23CD85B"
+					title: "{everlit.quest.bench_enderio_basic_item_filter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_enderio_basic_item_filter.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5C14125EB12B8CB1"]
+			description: [
+				"{everlit.quest.bench_enderio_basic_fluid_filter.text0}"
+				"{everlit.quest.bench_enderio_basic_fluid_filter.text1}"
+			]
+			icon: "enderio:basic_fluid_filter"
+			id: "65AB36F23AD931B0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/enderio_basic_fluid_filter"
+					criterion: ""
+					id: "2EBABF490E31F35B"
+					title: "{everlit.quest.bench_enderio_basic_fluid_filter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_enderio_basic_fluid_filter.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["65AB36F23AD931B0"]
+			description: [
+				"{everlit.quest.bench_enderio_redstone_timer_filter.text0}"
+				"{everlit.quest.bench_enderio_redstone_timer_filter.text1}"
+			]
+			icon: "enderio:redstone_timer_filter"
+			id: "62F65D3925CFEF92"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/enderio_redstone_timer_filter"
+					criterion: ""
+					id: "23C0B8372C4143D5"
+					title: "{everlit.quest.bench_enderio_redstone_timer_filter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_enderio_redstone_timer_filter.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.bench_transport.sub0}"]
+	title: "{everlit.chapter.bench_transport.title}"
+}

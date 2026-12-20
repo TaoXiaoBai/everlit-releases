@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "make_0": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "gtceu:shapeless/bamboo_chest_raft"
+      }
+    },
+    "make_1": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:bamboo_chest_raft"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "make_0",
+      "make_1"
+    ]
+  ]
+}

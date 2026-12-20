@@ -8,6 +8,7 @@
   groups    [{key, title}]
   chapters  [{key, file, title, icon, group, subtitle[], quests[]}]
   quest     {key, title, pos[x, y], deps[], min_deps, text[], tasks[], rewards[], icon, optional, repeatable, shape, size}
+            bench：手工作品的产物、工作台可登记的配方编号和每份产量。
             inspection：现场巡检的目标方块、属性、设施位置和副手样品。
             album：远征影集的 Exposure 取景或机位条件，由生成器写成进度。
             hide_until_deps_complete：前置完成前隐藏并禁止勾选该任务，不改变其他任务的自由顺序。

@@ -39,6 +39,61 @@ function everlitSelftestStr(value) {
   return String(value).replace(/^"|"$/g, '')
 }
 
+// 按真实配方的形状组装样例。两条等价配方可能共用同一张网格，工作台选中的那条也必须能登记。
+function everlitSelftestBench(server) {
+  var list = JsonIO.read(EVERLIT_SELFTEST_OUT + 'quests_expected.json').get('bench')
+  var Resource = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var Shape = Java.loadClass('net.minecraft.world.item.crafting.ShapedRecipe')
+  var Grid = Java.loadClass('net.minecraft.world.inventory.TransientCraftingContainer')
+  var Type = Java.loadClass('net.minecraft.world.item.crafting.RecipeType')
+  var List = Java.loadClass('net.minecraft.core.NonNullList')
+  var Stack = Java.loadClass('net.minecraft.world.item.ItemStack')
+  var manager = server.getRecipeManager()
+  var level = server.getLevel('minecraft:overworld')
+  var entries = {}
+  for (var i = 0; i < list.size(); i++) {
+    var row = list.get(i)
+    entries[everlitSelftestStr(row.get('id'))] = {
+      adv: everlitSelftestStr(row.get('adv')),
+      out: everlitSelftestStr(row.get('out')),
+      count: everlitSelftestNum(row.get('count'))
+    }
+  }
+  var bad = [], checked = 0
+  function probe(id, entry) {
+    if (!server.getAdvancements().getAdvancement(new Resource(entry.adv))) return '缺少进度'
+    var recipe = manager.byKey(new Resource(id)).orElse(null)
+    if (!recipe) return '配方未载入'
+    var width = recipe instanceof Shape ? recipe.getWidth() : 3
+    var grid = List.withSize(9, Stack.EMPTY)
+    var ingredients = recipe.getIngredients()
+    for (var n = 0; n < ingredients.size(); n++) {
+      var choices = ingredients.get(n).getItemIds().toArray()
+      if (choices.length) grid.set(3 * Math.floor(n / width) + n % width, Item.of(String(choices[0])))
+    }
+    var table = new Grid(null, 3, 3, grid)
+    if (!recipe.matches(table, level)) return '样例不匹配'
+    var product = recipe.assemble(table, level.registryAccess())
+    if (String(product.id) != entry.out || product.getCount() != entry.count) return '产物不符 ' + product
+    var actual = manager.getRecipeFor(Type.CRAFTING, table, level).orElse(null)
+    if (!actual) return '工作台无结果'
+    var picked = entries[String(actual.getId())]
+    if (!picked || picked.adv != entry.adv) return '匹配到其他配方 ' + actual.getId()
+    return ''
+  }
+  for (var key in entries) {
+    try {
+      var issue = probe(key, entries[key])
+      if (issue) bad.push(key + ' ' + issue)
+      else checked++
+    } catch (error) {
+      bad.push(key + ' ' + error)
+    }
+  }
+  everlitSelftestRecord('手工作品 · 逐条合成与工作台匹配', list.size() >= 240 && checked == list.size(),
+    checked + '/' + list.size() + ' ' + bad.join(', '))
+}
+
 function everlitSelftestInspections(server) {
   var blocks = Java.loadClass('net.minecraftforge.registries.ForgeRegistries').BLOCKS
   var Resource = Java.loadClass('net.minecraft.resources.ResourceLocation')
@@ -3564,6 +3619,7 @@ ServerEvents.loaded(function (event) {
   server.scheduleInTicks(160, function () {
     everlitSelftestGroup('首领掉落', function () { everlitSelftestLootFinish(server) })
     // FTB Quests 读任务文件的时机比这个脚本的加载事件晚，所以放在延后的这一段里测
+    everlitSelftestGroup('手工作品', function () { everlitSelftestBench(server) })
     everlitSelftestGroup('现场巡检', function () { everlitSelftestInspections(server) })
     everlitSelftestGroup('任务书', function () { everlitSelftestQuests(server) })
     everlitSelftestGroup('探针', function () { everlitSelftestProbePlant(server) })

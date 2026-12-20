@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "bench_river"
+	group: "5A393BABC0BDD971"
+	icon: "aquaculture:tackle_box"
+	id: "6693C769FC3C5958"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.bench_minecraft_fishing_rod.text0}"
+				"{everlit.quest.bench_minecraft_fishing_rod.text1}"
+			]
+			icon: "minecraft:fishing_rod"
+			id: "7048385F6752BF5E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/minecraft_fishing_rod"
+					criterion: ""
+					id: "54171AFE1D3BEE5D"
+					title: "{everlit.quest.bench_minecraft_fishing_rod.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_minecraft_fishing_rod.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7048385F6752BF5E"]
+			description: [
+				"{everlit.quest.bench_aquaculture_tackle_box.text0}"
+				"{everlit.quest.bench_aquaculture_tackle_box.text1}"
+			]
+			icon: "aquaculture:tackle_box"
+			id: "0128386BF8B19B32"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/aquaculture_tackle_box"
+					criterion: ""
+					id: "452B4F08CEC488F2"
+					title: "{everlit.quest.bench_aquaculture_tackle_box.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_aquaculture_tackle_box.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0128386BF8B19B32"]
+			description: [
+				"{everlit.quest.bench_aquaculture_worm_farm.text0}"
+				"{everlit.quest.bench_aquaculture_worm_farm.text1}"
+			]
+			icon: "aquaculture:worm_farm"
+			id: "3DE6491B21D3F8F2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/aquaculture_worm_farm"
+					criterion: ""
+					id: "0CC277D819364474"
+					title: "{everlit.quest.bench_aquaculture_worm_farm.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_aquaculture_worm_farm.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3DE6491B21D3F8F2"]
+			description: [
+				"{everlit.quest.bench_aquaculture_fishing_line.text0}"
+				"{everlit.quest.bench_aquaculture_fishing_line.text1}"
+			]
+			icon: "aquaculture:fishing_line"
+			id: "444D0459F63E7D30"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/aquaculture_fishing_line"
+					criterion: ""
+					id: "4D2E2C0FE6053669"
+					title: "{everlit.quest.bench_aquaculture_fishing_line.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_aquaculture_fishing_line.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.bench_aquaculture_bobber.text0}"
+				"{everlit.quest.bench_aquaculture_bobber.text1}"
+			]
+			icon: "aquaculture:bobber"
+			id: "72455FAC725B92DA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/aquaculture_bobber"
+					criterion: ""
+					id: "2E94EDE72ABD22C4"
+					title: "{everlit.quest.bench_aquaculture_bobber.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_aquaculture_bobber.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["72455FAC725B92DA"]
+			description: [
+				"{everlit.quest.bench_aquaculture_double_hook.text0}"
+				"{everlit.quest.bench_aquaculture_double_hook.text1}"
+			]
+			icon: "aquaculture:double_hook"
+			id: "03870C1B2E7D99E2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/aquaculture_double_hook"
+					criterion: ""
+					id: "691CA1C30D0820DB"
+					title: "{everlit.quest.bench_aquaculture_double_hook.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_aquaculture_double_hook.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["03870C1B2E7D99E2"]
+			description: [
+				"{everlit.quest.bench_aquaculture_note_hook.text0}"
+				"{everlit.quest.bench_aquaculture_note_hook.text1}"
+			]
+			icon: "aquaculture:note_hook"
+			id: "311BAEDEC8450254"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/aquaculture_note_hook"
+					criterion: ""
+					id: "1827A1C4BC240208"
+					title: "{everlit.quest.bench_aquaculture_note_hook.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_aquaculture_note_hook.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["311BAEDEC8450254"]
+			description: [
+				"{everlit.quest.bench_aquaculture_redstone_hook.text0}"
+				"{everlit.quest.bench_aquaculture_redstone_hook.text1}"
+			]
+			icon: "aquaculture:redstone_hook"
+			id: "66DC095C099F3A9C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/aquaculture_redstone_hook"
+					criterion: ""
+					id: "1B82521FE6E7CBF5"
+					title: "{everlit.quest.bench_aquaculture_redstone_hook.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_aquaculture_redstone_hook.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.bench_aquaculture_oak_fish_mount.text0}"
+				"{everlit.quest.bench_aquaculture_oak_fish_mount.text1}"
+			]
+			icon: "aquaculture:oak_fish_mount"
+			id: "548C5D01C606A05D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/aquaculture_oak_fish_mount"
+					criterion: ""
+					id: "29A12883A9727A8B"
+					title: "{everlit.quest.bench_aquaculture_oak_fish_mount.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_aquaculture_oak_fish_mount.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["548C5D01C606A05D"]
+			description: [
+				"{everlit.quest.bench_minecraft_bamboo_chest_raft.text0}"
+				"{everlit.quest.bench_minecraft_bamboo_chest_raft.text1}"
+			]
+			icon: "minecraft:bamboo_chest_raft"
+			id: "48A3D38D40AFF69D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/minecraft_bamboo_chest_raft"
+					criterion: ""
+					id: "53176E620BACE9F4"
+					title: "{everlit.quest.bench_minecraft_bamboo_chest_raft.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_minecraft_bamboo_chest_raft.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["48A3D38D40AFF69D"]
+			description: [
+				"{everlit.quest.bench_create_copper_backtank.text0}"
+				"{everlit.quest.bench_create_copper_backtank.text1}"
+			]
+			icon: "create:copper_backtank"
+			id: "036519F91E24AD2D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_copper_backtank"
+					criterion: ""
+					id: "2855B4ED914CD9DB"
+					title: "{everlit.quest.bench_create_copper_backtank.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_copper_backtank.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["036519F91E24AD2D"]
+			description: [
+				"{everlit.quest.bench_create_copper_diving_helmet.text0}"
+				"{everlit.quest.bench_create_copper_diving_helmet.text1}"
+			]
+			icon: "create:copper_diving_helmet"
+			id: "2D43BE047B1FDD15"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_copper_diving_helmet"
+					criterion: ""
+					id: "3F3429A521BE4B3C"
+					title: "{everlit.quest.bench_create_copper_diving_helmet.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_copper_diving_helmet.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.bench_river.sub0}"]
+	title: "{everlit.chapter.bench_river.title}"
+}

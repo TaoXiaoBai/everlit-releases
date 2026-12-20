@@ -1,0 +1,120 @@
+{
+  "criteria": {
+    "make_0": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sophisticatedbackpacks:compat/comforts/sleeping_upgrade_black"
+      }
+    },
+    "make_1": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sophisticatedbackpacks:compat/comforts/sleeping_upgrade_blue"
+      }
+    },
+    "make_2": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sophisticatedbackpacks:compat/comforts/sleeping_upgrade_brown"
+      }
+    },
+    "make_3": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sophisticatedbackpacks:compat/comforts/sleeping_upgrade_cyan"
+      }
+    },
+    "make_4": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sophisticatedbackpacks:compat/comforts/sleeping_upgrade_gray"
+      }
+    },
+    "make_5": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sophisticatedbackpacks:compat/comforts/sleeping_upgrade_green"
+      }
+    },
+    "make_6": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sophisticatedbackpacks:compat/comforts/sleeping_upgrade_light_blue"
+      }
+    },
+    "make_7": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sophisticatedbackpacks:compat/comforts/sleeping_upgrade_light_gray"
+      }
+    },
+    "make_8": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sophisticatedbackpacks:compat/comforts/sleeping_upgrade_lime"
+      }
+    },
+    "make_9": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sophisticatedbackpacks:compat/comforts/sleeping_upgrade_magenta"
+      }
+    },
+    "make_10": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sophisticatedbackpacks:compat/comforts/sleeping_upgrade_orange"
+      }
+    },
+    "make_11": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sophisticatedbackpacks:compat/comforts/sleeping_upgrade_pink"
+      }
+    },
+    "make_12": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sophisticatedbackpacks:compat/comforts/sleeping_upgrade_purple"
+      }
+    },
+    "make_13": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sophisticatedbackpacks:compat/comforts/sleeping_upgrade_red"
+      }
+    },
+    "make_14": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sophisticatedbackpacks:compat/comforts/sleeping_upgrade_white"
+      }
+    },
+    "make_15": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sophisticatedbackpacks:compat/comforts/sleeping_upgrade_yellow"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "make_0",
+      "make_1",
+      "make_2",
+      "make_3",
+      "make_4",
+      "make_5",
+      "make_6",
+      "make_7",
+      "make_8",
+      "make_9",
+      "make_10",
+      "make_11",
+      "make_12",
+      "make_13",
+      "make_14",
+      "make_15"
+    ]
+  ]
+}

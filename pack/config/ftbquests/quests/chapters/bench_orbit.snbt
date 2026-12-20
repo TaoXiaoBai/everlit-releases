@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "bench_orbit"
+	group: "5A393BABC0BDD971"
+	icon: "ad_astra:rocket_fin"
+	id: "21B1C3E0FAABBDB6"
+	order_index: 19
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: [
+				"{everlit.quest.bench_ad_astra_nasa_workbench.text0}"
+				"{everlit.quest.bench_ad_astra_nasa_workbench.text1}"
+			]
+			icon: "ad_astra:nasa_workbench"
+			id: "648D4E0AD5060C53"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ad_astra_nasa_workbench"
+					criterion: ""
+					id: "2A3B12515EFC7326"
+					title: "{everlit.quest.bench_ad_astra_nasa_workbench.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ad_astra_nasa_workbench.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["648D4E0AD5060C53"]
+			description: [
+				"{everlit.quest.bench_ad_astra_rocket_nose_cone.text0}"
+				"{everlit.quest.bench_ad_astra_rocket_nose_cone.text1}"
+			]
+			icon: "ad_astra:rocket_nose_cone"
+			id: "18120F34A65E01D9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ad_astra_rocket_nose_cone"
+					criterion: ""
+					id: "247270C7BFE6BCEF"
+					title: "{everlit.quest.bench_ad_astra_rocket_nose_cone.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ad_astra_rocket_nose_cone.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["18120F34A65E01D9"]
+			description: [
+				"{everlit.quest.bench_ad_astra_rocket_fin.text0}"
+				"{everlit.quest.bench_ad_astra_rocket_fin.text1}"
+			]
+			icon: "ad_astra:rocket_fin"
+			id: "2D8412D2562ED0A1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ad_astra_rocket_fin"
+					criterion: ""
+					id: "5A67B86E18D5B2F2"
+					title: "{everlit.quest.bench_ad_astra_rocket_fin.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ad_astra_rocket_fin.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2D8412D2562ED0A1"]
+			description: [
+				"{everlit.quest.bench_ad_astra_steel_engine.text0}"
+				"{everlit.quest.bench_ad_astra_steel_engine.text1}"
+			]
+			icon: "ad_astra:steel_engine"
+			id: "3B17095D6038E6EC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ad_astra_steel_engine"
+					criterion: ""
+					id: "56FA69337D968DDD"
+					title: "{everlit.quest.bench_ad_astra_steel_engine.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ad_astra_steel_engine.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: [
+				"{everlit.quest.bench_ad_astra_oxygen_gear.text0}"
+				"{everlit.quest.bench_ad_astra_oxygen_gear.text1}"
+			]
+			icon: "ad_astra:oxygen_gear"
+			id: "34EA3FDB3CBD6DF8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ad_astra_oxygen_gear"
+					criterion: ""
+					id: "73EA4C034B840FC2"
+					title: "{everlit.quest.bench_ad_astra_oxygen_gear.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ad_astra_oxygen_gear.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["34EA3FDB3CBD6DF8"]
+			description: [
+				"{everlit.quest.bench_ad_astra_gas_tank.text0}"
+				"{everlit.quest.bench_ad_astra_gas_tank.text1}"
+			]
+			icon: "ad_astra:gas_tank"
+			id: "2CDA1824F61C3180"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ad_astra_gas_tank"
+					criterion: ""
+					id: "6C0DBAE310CD24E2"
+					title: "{everlit.quest.bench_ad_astra_gas_tank.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ad_astra_gas_tank.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2CDA1824F61C3180"]
+			description: [
+				"{everlit.quest.bench_ad_astra_airlock.text0}"
+				"{everlit.quest.bench_ad_astra_airlock.text1}"
+			]
+			icon: "ad_astra:airlock"
+			id: "44F24F95717BFB6D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ad_astra_airlock"
+					criterion: ""
+					id: "713061988039C181"
+					title: "{everlit.quest.bench_ad_astra_airlock.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ad_astra_airlock.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["44F24F95717BFB6D"]
+			description: [
+				"{everlit.quest.bench_ad_astra_cable_duct.text0}"
+				"{everlit.quest.bench_ad_astra_cable_duct.text1}"
+			]
+			icon: "ad_astra:cable_duct"
+			id: "31BFAB333377A52C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ad_astra_cable_duct"
+					criterion: ""
+					id: "72FBEF605344D111"
+					title: "{everlit.quest.bench_ad_astra_cable_duct.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ad_astra_cable_duct.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: [
+				"{everlit.quest.bench_ad_astra_fluid_pipe_duct.text0}"
+				"{everlit.quest.bench_ad_astra_fluid_pipe_duct.text1}"
+			]
+			icon: "ad_astra:fluid_pipe_duct"
+			id: "53597EEF7EA398CC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ad_astra_fluid_pipe_duct"
+					criterion: ""
+					id: "68C899E7369135E2"
+					title: "{everlit.quest.bench_ad_astra_fluid_pipe_duct.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ad_astra_fluid_pipe_duct.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["53597EEF7EA398CC"]
+			description: [
+				"{everlit.quest.bench_ad_astra_water_pump.text0}"
+				"{everlit.quest.bench_ad_astra_water_pump.text1}"
+			]
+			icon: "ad_astra:water_pump"
+			id: "3593B7C65AB6E25B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ad_astra_water_pump"
+					criterion: ""
+					id: "0FE525CC5014BA25"
+					title: "{everlit.quest.bench_ad_astra_water_pump.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ad_astra_water_pump.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3593B7C65AB6E25B"]
+			description: [
+				"{everlit.quest.bench_ad_astra_wheel.text0}"
+				"{everlit.quest.bench_ad_astra_wheel.text1}"
+			]
+			icon: "ad_astra:wheel"
+			id: "7D31A805E8FF9F09"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ad_astra_wheel"
+					criterion: ""
+					id: "490D590ED8C8C7CD"
+					title: "{everlit.quest.bench_ad_astra_wheel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ad_astra_wheel.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7D31A805E8FF9F09"]
+			description: [
+				"{everlit.quest.bench_ad_astra_tier_1_rover.text0}"
+				"{everlit.quest.bench_ad_astra_tier_1_rover.text1}"
+			]
+			icon: "ad_astra:tier_1_rover"
+			id: "1180198606499F98"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ad_astra_tier_1_rover"
+					criterion: ""
+					id: "7706E6FDC45368A4"
+					title: "{everlit.quest.bench_ad_astra_tier_1_rover.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ad_astra_tier_1_rover.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.bench_orbit.sub0}"]
+	title: "{everlit.chapter.bench_orbit.title}"
+}

@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "bench_arcana"
+	group: "5A393BABC0BDD971"
+	icon: "irons_spellbooks:scroll_forge"
+	id: "03F0215EF4BA762D"
+	order_index: 18
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.bench_irons_spellbooks_scroll_forge.text0}"
+				"{everlit.quest.bench_irons_spellbooks_scroll_forge.text1}"
+			]
+			icon: "irons_spellbooks:scroll_forge"
+			id: "382E4357A4D4ADD7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/irons_spellbooks_scroll_forge"
+					criterion: ""
+					id: "164AD7CA43F911C6"
+					title: "{everlit.quest.bench_irons_spellbooks_scroll_forge.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_irons_spellbooks_scroll_forge.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["382E4357A4D4ADD7"]
+			description: [
+				"{everlit.quest.bench_irons_spellbooks_arcane_anvil.text0}"
+				"{everlit.quest.bench_irons_spellbooks_arcane_anvil.text1}"
+			]
+			icon: "irons_spellbooks:arcane_anvil"
+			id: "4986427FE7EE13BF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/irons_spellbooks_arcane_anvil"
+					criterion: ""
+					id: "156A2C5A03DE2922"
+					title: "{everlit.quest.bench_irons_spellbooks_arcane_anvil.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_irons_spellbooks_arcane_anvil.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4986427FE7EE13BF"]
+			description: [
+				"{everlit.quest.bench_irons_spellbooks_alchemist_cauldron.text0}"
+				"{everlit.quest.bench_irons_spellbooks_alchemist_cauldron.text1}"
+			]
+			icon: "irons_spellbooks:alchemist_cauldron"
+			id: "5D3FD61301EF5D43"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/irons_spellbooks_alchemist_cauldron"
+					criterion: ""
+					id: "2EAE805A6F04EE16"
+					title: "{everlit.quest.bench_irons_spellbooks_alchemist_cauldron.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_irons_spellbooks_alchemist_cauldron.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5D3FD61301EF5D43"]
+			description: [
+				"{everlit.quest.bench_irons_spellbooks_wayward_compass.text0}"
+				"{everlit.quest.bench_irons_spellbooks_wayward_compass.text1}"
+			]
+			icon: "irons_spellbooks:wayward_compass"
+			id: "7D29F46A0646B2D7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/irons_spellbooks_wayward_compass"
+					criterion: ""
+					id: "70B3ED9405D9CC33"
+					title: "{everlit.quest.bench_irons_spellbooks_wayward_compass.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_irons_spellbooks_wayward_compass.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.bench_irons_spellbooks_firefly_jar.text0}"
+				"{everlit.quest.bench_irons_spellbooks_firefly_jar.text1}"
+			]
+			icon: "irons_spellbooks:firefly_jar"
+			id: "744AD1979DF3BF45"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/irons_spellbooks_firefly_jar"
+					criterion: ""
+					id: "1AA9B01E0C64DD79"
+					title: "{everlit.quest.bench_irons_spellbooks_firefly_jar.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_irons_spellbooks_firefly_jar.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["744AD1979DF3BF45"]
+			description: [
+				"{everlit.quest.bench_irons_spellbooks_concentration_amulet.text0}"
+				"{everlit.quest.bench_irons_spellbooks_concentration_amulet.text1}"
+			]
+			icon: "irons_spellbooks:concentration_amulet"
+			id: "4019A23ABDA85761"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/irons_spellbooks_concentration_amulet"
+					criterion: ""
+					id: "6AE6EE8BF4A1F9C0"
+					title: "{everlit.quest.bench_irons_spellbooks_concentration_amulet.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_irons_spellbooks_concentration_amulet.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4019A23ABDA85761"]
+			description: [
+				"{everlit.quest.bench_bloodmagic_alchemytable.text0}"
+				"{everlit.quest.bench_bloodmagic_alchemytable.text1}"
+			]
+			icon: "bloodmagic:alchemytable"
+			id: "6865AEC7787AF5E9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/bloodmagic_alchemytable"
+					criterion: ""
+					id: "48EDB9FF4E356064"
+					title: "{everlit.quest.bench_bloodmagic_alchemytable.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_bloodmagic_alchemytable.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6865AEC7787AF5E9"]
+			description: [
+				"{everlit.quest.bench_bloodmagic_altarcapacityrune.text0}"
+				"{everlit.quest.bench_bloodmagic_altarcapacityrune.text1}"
+			]
+			icon: "bloodmagic:altarcapacityrune"
+			id: "3697A3697BE7AB0F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/bloodmagic_altarcapacityrune"
+					criterion: ""
+					id: "774C7C534301BE60"
+					title: "{everlit.quest.bench_bloodmagic_altarcapacityrune.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_bloodmagic_altarcapacityrune.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.bench_bloodmagic_dislocationrune.text0}"
+				"{everlit.quest.bench_bloodmagic_dislocationrune.text1}"
+			]
+			icon: "bloodmagic:dislocationrune"
+			id: "5DBD109FB89A6DAE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/bloodmagic_dislocationrune"
+					criterion: ""
+					id: "0D405B2B031E6390"
+					title: "{everlit.quest.bench_bloodmagic_dislocationrune.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_bloodmagic_dislocationrune.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5DBD109FB89A6DAE"]
+			description: [
+				"{everlit.quest.bench_bloodmagic_accelerationrune.text0}"
+				"{everlit.quest.bench_bloodmagic_accelerationrune.text1}"
+			]
+			icon: "bloodmagic:accelerationrune"
+			id: "52A980C59A112F14"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/bloodmagic_accelerationrune"
+					criterion: ""
+					id: "47F2AB569D9F28F5"
+					title: "{everlit.quest.bench_bloodmagic_accelerationrune.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_bloodmagic_accelerationrune.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["52A980C59A112F14"]
+			description: [
+				"{everlit.quest.bench_bloodmagic_incensealtar.text0}"
+				"{everlit.quest.bench_bloodmagic_incensealtar.text1}"
+			]
+			icon: "bloodmagic:incensealtar"
+			id: "0D8CC24A7FFD86C2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/bloodmagic_incensealtar"
+					criterion: ""
+					id: "19F3BC56CCEB8EFC"
+					title: "{everlit.quest.bench_bloodmagic_incensealtar.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_bloodmagic_incensealtar.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0D8CC24A7FFD86C2"]
+			description: [
+				"{everlit.quest.bench_bloodmagic_experiencebook.text0}"
+				"{everlit.quest.bench_bloodmagic_experiencebook.text1}"
+			]
+			icon: "bloodmagic:experiencebook"
+			id: "40F0A282AD579294"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/bloodmagic_experiencebook"
+					criterion: ""
+					id: "1AE769D7BE8BE305"
+					title: "{everlit.quest.bench_bloodmagic_experiencebook.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_bloodmagic_experiencebook.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.bench_arcana.sub0}"]
+	title: "{everlit.chapter.bench_arcana.title}"
+}

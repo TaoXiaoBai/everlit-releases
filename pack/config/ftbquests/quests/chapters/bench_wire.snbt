@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "bench_wire"
+	group: "5A393BABC0BDD971"
+	icon: "immersiveengineering:current_transformer"
+	id: "68EEBB6077567C36"
+	order_index: 10
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.bench_immersiveengineering_manual.text0}"
+				"{everlit.quest.bench_immersiveengineering_manual.text1}"
+			]
+			icon: "immersiveengineering:manual"
+			id: "5DE4348C9C6DB087"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/immersiveengineering_manual"
+					criterion: ""
+					id: "06464C18909F6A1F"
+					title: "{everlit.quest.bench_immersiveengineering_manual.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_immersiveengineering_manual.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5DE4348C9C6DB087"]
+			description: [
+				"{everlit.quest.bench_immersiveengineering_current_transformer.text0}"
+				"{everlit.quest.bench_immersiveengineering_current_transformer.text1}"
+			]
+			icon: "immersiveengineering:current_transformer"
+			id: "56A958C3A83F23BA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/immersiveengineering_current_transformer"
+					criterion: ""
+					id: "738A7E990D41A4A2"
+					title: "{everlit.quest.bench_immersiveengineering_current_transformer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_immersiveengineering_current_transformer.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["56A958C3A83F23BA"]
+			description: [
+				"{everlit.quest.bench_immersiveengineering_connector_probe.text0}"
+				"{everlit.quest.bench_immersiveengineering_connector_probe.text1}"
+			]
+			icon: "immersiveengineering:connector_probe"
+			id: "68990B4D8350B62D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/immersiveengineering_connector_probe"
+					criterion: ""
+					id: "05CF60E8466CD601"
+					title: "{everlit.quest.bench_immersiveengineering_connector_probe.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_immersiveengineering_connector_probe.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["68990B4D8350B62D"]
+			description: [
+				"{everlit.quest.bench_immersiveengineering_connector_redstone.text0}"
+				"{everlit.quest.bench_immersiveengineering_connector_redstone.text1}"
+			]
+			icon: "immersiveengineering:connector_redstone"
+			id: "156A6FB5EB451B3A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/immersiveengineering_connector_redstone"
+					criterion: ""
+					id: "4C82051CE3568905"
+					title: "{everlit.quest.bench_immersiveengineering_connector_redstone.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_immersiveengineering_connector_redstone.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.bench_immersiveengineering_logic_unit.text0}"
+				"{everlit.quest.bench_immersiveengineering_logic_unit.text1}"
+			]
+			icon: "immersiveengineering:logic_unit"
+			id: "149B94DD556A624E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/immersiveengineering_logic_unit"
+					criterion: ""
+					id: "251CB83FCC77D18F"
+					title: "{everlit.quest.bench_immersiveengineering_logic_unit.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_immersiveengineering_logic_unit.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["149B94DD556A624E"]
+			description: [
+				"{everlit.quest.bench_immersiveengineering_circuit_table.text0}"
+				"{everlit.quest.bench_immersiveengineering_circuit_table.text1}"
+			]
+			icon: "immersiveengineering:circuit_table"
+			id: "5ABD8A7FCC5D7BDC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/immersiveengineering_circuit_table"
+					criterion: ""
+					id: "283BC31AC44BB748"
+					title: "{everlit.quest.bench_immersiveengineering_circuit_table.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_immersiveengineering_circuit_table.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5ABD8A7FCC5D7BDC"]
+			description: [
+				"{everlit.quest.bench_immersiveengineering_dynamo.text0}"
+				"{everlit.quest.bench_immersiveengineering_dynamo.text1}"
+			]
+			icon: "immersiveengineering:dynamo"
+			id: "036E952AC41AA45C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/immersiveengineering_dynamo"
+					criterion: ""
+					id: "547AA9B8BAD3274E"
+					title: "{everlit.quest.bench_immersiveengineering_dynamo.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_immersiveengineering_dynamo.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["036E952AC41AA45C"]
+			description: [
+				"{everlit.quest.bench_immersiveengineering_floodlight.text0}"
+				"{everlit.quest.bench_immersiveengineering_floodlight.text1}"
+			]
+			icon: "immersiveengineering:floodlight"
+			id: "7BF4E7F4D4D17D12"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/immersiveengineering_floodlight"
+					criterion: ""
+					id: "313D674A72ED1145"
+					title: "{everlit.quest.bench_immersiveengineering_floodlight.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_immersiveengineering_floodlight.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.bench_immersiveengineering_charging_station.text0}"
+				"{everlit.quest.bench_immersiveengineering_charging_station.text1}"
+			]
+			icon: "immersiveengineering:charging_station"
+			id: "783B46502F3DA09C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/immersiveengineering_charging_station"
+					criterion: ""
+					id: "3FBBC9D4282811AE"
+					title: "{everlit.quest.bench_immersiveengineering_charging_station.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_immersiveengineering_charging_station.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["783B46502F3DA09C"]
+			description: [
+				"{everlit.quest.bench_immersiveengineering_powerpack.text0}"
+				"{everlit.quest.bench_immersiveengineering_powerpack.text1}"
+			]
+			icon: "immersiveengineering:powerpack"
+			id: "5E99B6041BBAADC9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/immersiveengineering_powerpack"
+					criterion: ""
+					id: "4D7369172148BE97"
+					title: "{everlit.quest.bench_immersiveengineering_powerpack.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_immersiveengineering_powerpack.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5E99B6041BBAADC9"]
+			description: [
+				"{everlit.quest.bench_immersiveengineering_earmuffs.text0}"
+				"{everlit.quest.bench_immersiveengineering_earmuffs.text1}"
+			]
+			icon: "immersiveengineering:earmuffs"
+			id: "0FEC98C729A89466"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/immersiveengineering_earmuffs"
+					criterion: ""
+					id: "2208C462E2FF0BBE"
+					title: "{everlit.quest.bench_immersiveengineering_earmuffs.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_immersiveengineering_earmuffs.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0FEC98C729A89466"]
+			description: [
+				"{everlit.quest.bench_immersiveengineering_toolbox.text0}"
+				"{everlit.quest.bench_immersiveengineering_toolbox.text1}"
+			]
+			icon: "immersiveengineering:toolbox"
+			id: "74D939EB6322228D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/immersiveengineering_toolbox"
+					criterion: ""
+					id: "66D43714DDB87A8C"
+					title: "{everlit.quest.bench_immersiveengineering_toolbox.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_immersiveengineering_toolbox.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.bench_wire.sub0}"]
+	title: "{everlit.chapter.bench_wire.title}"
+}

@@ -217,6 +217,13 @@ def main(out_dir: Path) -> int:
         expected["chapters"] = counts["chapters"]
         expected["quests"] = counts["quests"]
         for _, quest in everlit_quests.all_quests(sheet):
+            if "bench" in quest:
+                product = quest["bench"]
+                for rid, amount in product["recipes"].items():
+                    expected.setdefault("bench", []).append({
+                        "id": rid, "adv": quest["tasks"][0]["advancement"],
+                        "out": product["output"], "count": amount,
+                    })
             expected["tasks"] += len(quest["tasks"])
             expected["rewards"] += len(quest.get("rewards", []))
             expected["ids"][quest["key"]] = everlit_quests.object_id("quest", quest["key"])

@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "bench_scribe"
+	group: "5A393BABC0BDD971"
+	icon: "ars_nouveau:blank_parchment"
+	id: "3CC800A3FB951D77"
+	order_index: 16
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.bench_ars_nouveau_blank_parchment.text0}"
+				"{everlit.quest.bench_ars_nouveau_blank_parchment.text1}"
+			]
+			icon: "ars_nouveau:blank_parchment"
+			id: "3394947A035CA4D0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ars_nouveau_blank_parchment"
+					criterion: ""
+					id: "7A1FF5C9FDC3EE66"
+					title: "{everlit.quest.bench_ars_nouveau_blank_parchment.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ars_nouveau_blank_parchment.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3394947A035CA4D0"]
+			description: [
+				"{everlit.quest.bench_ars_nouveau_allow_scroll.text0}"
+				"{everlit.quest.bench_ars_nouveau_allow_scroll.text1}"
+			]
+			icon: "ars_nouveau:allow_scroll"
+			id: "3BFA1865AC19F7CB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ars_nouveau_allow_scroll"
+					criterion: ""
+					id: "2776F80931F540A7"
+					title: "{everlit.quest.bench_ars_nouveau_allow_scroll.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ars_nouveau_allow_scroll.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3BFA1865AC19F7CB"]
+			description: [
+				"{everlit.quest.bench_ars_nouveau_deny_scroll.text0}"
+				"{everlit.quest.bench_ars_nouveau_deny_scroll.text1}"
+			]
+			icon: "ars_nouveau:deny_scroll"
+			id: "4C782710B6D8E3CA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ars_nouveau_deny_scroll"
+					criterion: ""
+					id: "32DBD66CCDB3C5CE"
+					title: "{everlit.quest.bench_ars_nouveau_deny_scroll.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ars_nouveau_deny_scroll.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C782710B6D8E3CA"]
+			description: [
+				"{everlit.quest.bench_ars_nouveau_dowsing_rod.text0}"
+				"{everlit.quest.bench_ars_nouveau_dowsing_rod.text1}"
+			]
+			icon: "ars_nouveau:dowsing_rod"
+			id: "024B06DFB1AE9B36"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ars_nouveau_dowsing_rod"
+					criterion: ""
+					id: "437355AD8C243C65"
+					title: "{everlit.quest.bench_ars_nouveau_dowsing_rod.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ars_nouveau_dowsing_rod.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.bench_ars_nouveau_item_detector.text0}"
+				"{everlit.quest.bench_ars_nouveau_item_detector.text1}"
+			]
+			icon: "ars_nouveau:item_detector"
+			id: "3C88A3478FBD4543"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ars_nouveau_item_detector"
+					criterion: ""
+					id: "577E083017869421"
+					title: "{everlit.quest.bench_ars_nouveau_item_detector.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ars_nouveau_item_detector.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C88A3478FBD4543"]
+			description: [
+				"{everlit.quest.bench_ars_nouveau_redstone_relay.text0}"
+				"{everlit.quest.bench_ars_nouveau_redstone_relay.text1}"
+			]
+			icon: "ars_nouveau:redstone_relay"
+			id: "559999018FA4D0D4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ars_nouveau_redstone_relay"
+					criterion: ""
+					id: "48DAE5C0C2E06B58"
+					title: "{everlit.quest.bench_ars_nouveau_redstone_relay.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ars_nouveau_redstone_relay.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["559999018FA4D0D4"]
+			description: [
+				"{everlit.quest.bench_ars_nouveau_alteration_table.text0}"
+				"{everlit.quest.bench_ars_nouveau_alteration_table.text1}"
+			]
+			icon: "ars_nouveau:alteration_table"
+			id: "7C769EE34AD78046"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ars_nouveau_alteration_table"
+					criterion: ""
+					id: "2A0E613F338B2336"
+					title: "{everlit.quest.bench_ars_nouveau_alteration_table.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ars_nouveau_alteration_table.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7C769EE34AD78046"]
+			description: [
+				"{everlit.quest.bench_ars_nouveau_ritual_flowering.text0}"
+				"{everlit.quest.bench_ars_nouveau_ritual_flowering.text1}"
+			]
+			icon: "ars_nouveau:ritual_flowering"
+			id: "0DF94537BF937B1E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ars_nouveau_ritual_flowering"
+					criterion: ""
+					id: "1024F8BA0E3A96F2"
+					title: "{everlit.quest.bench_ars_nouveau_ritual_flowering.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ars_nouveau_ritual_flowering.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.bench_ars_nouveau_ritual_forestation.text0}"
+				"{everlit.quest.bench_ars_nouveau_ritual_forestation.text1}"
+			]
+			icon: "ars_nouveau:ritual_forestation"
+			id: "1845E348A2194CBE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ars_nouveau_ritual_forestation"
+					criterion: ""
+					id: "28500D1F7398EC8A"
+					title: "{everlit.quest.bench_ars_nouveau_ritual_forestation.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ars_nouveau_ritual_forestation.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1845E348A2194CBE"]
+			description: [
+				"{everlit.quest.bench_ars_nouveau_ritual_harvest.text0}"
+				"{everlit.quest.bench_ars_nouveau_ritual_harvest.text1}"
+			]
+			icon: "ars_nouveau:ritual_harvest"
+			id: "64F39C01CA058DB1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ars_nouveau_ritual_harvest"
+					criterion: ""
+					id: "3F2BC39316DFD6C1"
+					title: "{everlit.quest.bench_ars_nouveau_ritual_harvest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ars_nouveau_ritual_harvest.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["64F39C01CA058DB1"]
+			description: [
+				"{everlit.quest.bench_ars_nouveau_ritual_scrying.text0}"
+				"{everlit.quest.bench_ars_nouveau_ritual_scrying.text1}"
+			]
+			icon: "ars_nouveau:ritual_scrying"
+			id: "3C938C6BBB7805EE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ars_nouveau_ritual_scrying"
+					criterion: ""
+					id: "4C3A9565048C2BFF"
+					title: "{everlit.quest.bench_ars_nouveau_ritual_scrying.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ars_nouveau_ritual_scrying.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C938C6BBB7805EE"]
+			description: [
+				"{everlit.quest.bench_ars_nouveau_ritual_sanctuary.text0}"
+				"{everlit.quest.bench_ars_nouveau_ritual_sanctuary.text1}"
+			]
+			icon: "ars_nouveau:ritual_sanctuary"
+			id: "7D60FBEB27891BCA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ars_nouveau_ritual_sanctuary"
+					criterion: ""
+					id: "18A79C893B50DF10"
+					title: "{everlit.quest.bench_ars_nouveau_ritual_sanctuary.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ars_nouveau_ritual_sanctuary.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.bench_scribe.sub0}"]
+	title: "{everlit.chapter.bench_scribe.title}"
+}
