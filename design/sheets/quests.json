@@ -64246,6 +64246,68 @@
      "hide_until_deps_complete": true
     }
    ]
+  },
+  {
+   "key": "naga_inlay",
+   "file": "guide_naga_inlay",
+   "title": "指南：娜迦鳞片镶嵌",
+   "icon": "twilightforest:naga_scale",
+   "group": "guide",
+   "subtitle": [
+    "远征会与工匠会的可选合作。第二章点灯后可进暮色森林。"
+   ],
+   "quests": [
+    {
+     "key": "inlay_scales",
+     "title": "留两片鳞",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch0_questbook"
+     ],
+     "text": [
+      "第二章点灯后，去暮色森林的娜迦庭院。击败娜迦，带回两片娜迦鳞片。留好猎获印记，镶嵌只用鳞片。",
+      "再备一枚紫水晶碎片。把这三件材料交给工匠，或自己动手。"
+     ],
+     "tasks": [
+      {
+       "have": "twilightforest:naga_scale",
+       "count": 2
+      },
+      {
+       "have": "minecraft:amethyst_shard",
+       "count": 1
+      }
+     ],
+     "optional": true,
+     "icon": "twilightforest:naga_scale"
+    },
+    {
+     "key": "inlay_station",
+     "title": "嵌入工具",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "inlay_scales"
+     ],
+     "text": [
+      "打开工匠站，把一把有耐久、至少剩一个升级槽的匠魂镐放进工具位。三个材料格各放一件，分别是娜迦鳞片、娜迦鳞片和紫水晶碎片。",
+      "先看右边的结果。工具上应当多出「绿宝石」，基础耐久提高 50%，占一个升级槽。取出工具才消耗材料。",
+      "已有「绿宝石」或没有升级槽就换一把。这条做法与直接镶绿宝石共用一级上限。操作完自行勾选。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "icon": "tconstruct:tinker_station"
+    }
+   ]
   }
  ],
  "facts": [
@@ -71222,6 +71284,14 @@
    "item": "cataclysm:music_disc_the_leviathan",
    "quests": [
     "challenge_discs"
+   ]
+  },
+  {
+   "claim": "娜迦掉落娜迦鳞片",
+   "entity": "twilightforest:naga",
+   "item": "twilightforest:naga_scale",
+   "quests": [
+    "inlay_scales"
    ]
   }
  ],

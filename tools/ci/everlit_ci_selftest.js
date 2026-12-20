@@ -491,6 +491,57 @@ function everlitSelftestDamageSource(level, attacker, target, record) {
   amount(sources.explosion(attacker, attacker), 10.5, '爆炸只乘一次')
 }
 
+// 原生工匠站。用同一把未强化的匠魂镐比较两条路线，并检查缺料、重复和无槽。
+function everlitSelftestInlay(server) {
+  var Builder = Java.loadClass('slimeknights.tconstruct.library.tools.helper.ToolBuildHandler')
+  var Tool = Java.loadClass('slimeknights.tconstruct.library.tools.nbt.ToolStack')
+  var Slot = Java.loadClass('slimeknights.tconstruct.library.tools.SlotType')
+  var Modifier = Java.loadClass('slimeknights.tconstruct.library.modifiers.ModifierId')
+  var emerald = new Modifier('tconstruct', 'emerald')
+  var level = server.getLevel('minecraft:overworld')
+  var spawn = level.getSharedSpawnPos()
+  var block = level.getBlock(spawn.getX() + 5, 250, spawn.getZ() + 5)
+  var Materials = Java.loadClass('slimeknights.tconstruct.library.tools.nbt.MaterialNBT')
+  var Parser = Java.loadClass('net.minecraft.nbt.TagParser')
+  var parts = Parser.parseTag('{parts:["tconstruct:wood","tconstruct:wood","tconstruct:wood"]}').getList('parts', 8)
+  var pick = Builder.buildItemFromMaterials(Item.of('tconstruct:pickaxe').getItem(), Materials.readFromNBT(parts))
+  var record = everlitSelftestRecord
+  var slots = function (stack) { return Tool.from(stack).getFreeSlots(Slot.UPGRADE) }
+  try {
+    block.set('tconstruct:tinker_station')
+    var Pos = Java.loadClass('net.minecraft.core.BlockPos')
+    var station = level.getBlockEntity(new Pos(spawn.getX() + 5, 250, spawn.getZ() + 5))
+    var scales = function (stack, short) {
+      station.setItem(0, stack.copy())
+      station.setItem(1, Item.of('twilightforest:naga_scale'))
+      station.setItem(2, Item.of(short ? 'minecraft:air' : 'twilightforest:naga_scale'))
+      station.setItem(3, Item.of('minecraft:amethyst_shard'))
+      return station.calcResult(null)
+    }
+    record('娜迦镶嵌少一片不成立', scales(pick, true).isEmpty(), '')
+    var output = scales(pick, false)
+    var recipe = station.getLastRecipe()
+    record('工匠站识别娜迦镶嵌', !output.isEmpty() && String(recipe.getId()) == 'everlit:tools/naga_inlay', station.getCurrentError())
+    var after = Tool.from(output)
+    record('娜迦镶嵌加一级绿宝石且占一个升级槽', after.getModifiers().getLevel(emerald) == 1 &&
+      slots(output) == slots(pick) - 1, slots(pick) + ' -> ' + slots(output))
+    station.setItem(0, pick.copy())
+    station.setItem(1, Item.of('minecraft:emerald'))
+    station.setItem(2, Item.of('minecraft:air'))
+    station.setItem(3, Item.of('minecraft:air'))
+    var standard = station.calcResult(null)
+    record('娜迦镶嵌耐久与原生绿宝石相同', !standard.isEmpty() && standard.getMaxDamage() == output.getMaxDamage() &&
+      output.getMaxDamage() > pick.getMaxDamage(), pick.getMaxDamage() + ' -> ' + output.getMaxDamage() + ' / ' + standard.getMaxDamage())
+    record('不能对绿宝石强化再镶嵌', scales(standard, false).isEmpty(), '')
+    record('不能对娜迦镶嵌再镶嵌', scales(output, false).isEmpty(), '')
+    var full = Tool.copyFrom(pick)
+    full.getPersistentData().addSlots(Slot.UPGRADE, -slots(pick))
+    record('没有升级槽不允许镶嵌', full.getFreeSlots(Slot.UPGRADE) == 0 && scales(full.createStack(), false).isEmpty(), '')
+  } finally {
+    block.set('minecraft:air')
+  }
+}
+
 function everlitSelftestDanger(server, level, x, y, z) {
   var mode = global.everlitDanger
   var Factory = Java.loadClass('net.minecraftforge.event.ForgeEventFactory')
@@ -3204,6 +3255,7 @@ ServerEvents.loaded(function (event) {
     return
   }
 
+  everlitSelftestGroup('工匠站镶嵌', function () { everlitSelftestInlay(server) })
   everlitSelftestGroup('结构放置', function () { everlitCheckStructureAnchors(server) })
   everlitSelftestGroup('列车货箱', function () { everlitSelftestRail(server) })
   everlitSelftestGroup('灯塔逻辑', function () { everlitSelftestBeacon(server) })

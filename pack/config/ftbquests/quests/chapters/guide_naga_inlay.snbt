@@ -1,0 +1,62 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guide_naga_inlay"
+	group: "077C3C352C5F6793"
+	icon: "twilightforest:naga_scale"
+	id: "3DF1852B40407887"
+	order_index: 56
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["61FD4CB7218E3494"]
+			description: [
+				"{everlit.quest.inlay_scales.text0}"
+				"{everlit.quest.inlay_scales.text1}"
+			]
+			icon: "twilightforest:naga_scale"
+			id: "6C0B195C37158D0F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					count: 2L
+					id: "185B3A2058FA6C76"
+					item: "twilightforest:naga_scale"
+					type: "item"
+				}
+				{
+					id: "7314C88DABF6E588"
+					item: "minecraft:amethyst_shard"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.inlay_scales.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6C0B195C37158D0F"]
+			description: [
+				"{everlit.quest.inlay_station.text0}"
+				"{everlit.quest.inlay_station.text1}"
+				"{everlit.quest.inlay_station.text2}"
+			]
+			icon: "tconstruct:tinker_station"
+			id: "7FD67BC3395E9FEF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "2A002339425B7FE9"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.inlay_station.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.naga_inlay.sub0}"]
+	title: "{everlit.chapter.naga_inlay.title}"
+}
