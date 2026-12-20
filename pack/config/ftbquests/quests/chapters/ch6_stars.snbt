@@ -1386,6 +1386,23 @@
 			x: 16.5d
 			y: -6.0d
 		}
+		{
+			dependencies: ["1BAE5A04B30250CD"]
+			description: ["{everlit.quest.ch6_launch_fuel.text0}"]
+			id: "78BC038AC8852211"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6C67928E0935681E"
+					item: "ad_astra:fuel_bucket"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch6_launch_fuel.title}"
+			x: 2.0d
+			y: -12.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.ch6.sub0}"]
 	title: "{everlit.chapter.ch6.title}"
