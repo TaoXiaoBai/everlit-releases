@@ -20,7 +20,7 @@ preserve = true
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
-hash = "c866491f27d254c24ef0b6f0c1a13afd1c76fd44abbee17fb36ea517e0472ae2"
+hash = "159c987ab13b4b887edf3d397160899312d554fcc1277688d3d2e0ad38cb64ad"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/affairs_auto_ch1.snbt"
@@ -967,6 +967,34 @@ file = "config/ftbquests/quests/chapters/shift7.snbt"
 hash = "72160b547a72fc7e522f5d9d75f4efdfc2e797437657f18cc1920d63b4523ec9"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/tasting_bake.snbt"
+hash = "764140f714d81fd874fd88ac1bcb716c8fec3e0aa52e314511759d6c9c466c63"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/tasting_camp.snbt"
+hash = "e959534e3074f95a85bb35e3b0bfaf1b44d7c9d85de4aed27830afb231075680"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/tasting_colony.snbt"
+hash = "13f548b02253810ee02c9d1031bd64c9871b2438da2af86c0f741a797eef8cb7"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/tasting_harbor.snbt"
+hash = "09b69f1dcfc73f0a62aa687f0143a3716f11bd8abb89a58962b89edb6ca965c5"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/tasting_outside.snbt"
+hash = "ead8d189b8af0317575d3bad2ace38490f462cd64d70cf9f034b39790c1bd9a3"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/tasting_pot.snbt"
+hash = "e63a8337b43f1d00caa1132d27344de77d48b3b37b5f760ad7e429b6c427d847"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/tasting_wild.snbt"
+hash = "e12c7e33856c1d8c4f5067aa3f0d3a9787149def2d9351877b282039f1c1f89a"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/teahouse.snbt"
 hash = "3a355bd44c883161450094b9db7bc84a17acefceab317f1522720236a45a0994"
 
@@ -1116,11 +1144,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "c249ed1ca581ac731bde77badedb55234653a9de59a3b1c6f081fa18ff50cb22"
+hash = "a10beb0cf37163f71c85c0e2243637cf100e14f950a615113e58944cb1ecd3dc"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "5b5d03b688d406b2b4d4f1f38765ce1597a677be85f88d3d5cba58075b9aaeea"
+hash = "8fa6789d138f7111867862a17822dc3778d22543cb4df5d7687f34f70bac1ec3"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -6057,6 +6085,454 @@ hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 [[files]]
 file = "kubejs/data/everlit/advancements/station/final_post.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/alexscaves_caramel_apple.json"
+hash = "a9365ef1363ccb703315d96fcf49413406f2850fb84ccfaff4ee22cbe7894e0c"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/alexscaves_cooked_dinosaur_chop.json"
+hash = "7b14d32ca6b7ca60143c92b30df1642f27aab5cf4c938d3871d40abb3dee85d7"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/alexscaves_cooked_lanternfish.json"
+hash = "c8996ec65e6ae8c36dd0b5f67ad2bd3553cabaa4a60b1ba2c534db5742868dfd"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/alexscaves_cooked_mussel.json"
+hash = "35956c47fbf6fb0540805042bcf68b369b7de62477ad0edcad671d5415caa625"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/alexscaves_cooked_trilocaris_tail.json"
+hash = "35970bcdd7e1b48522412278af5f13d03be3876a09ceb1974b268a79734cb5ab"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/alexscaves_deep_sea_sushi_roll.json"
+hash = "fca9b4c6f86c7b5d26db04a8bee50f5bf24e5a12224162c5a01e5a0e14c66870"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/alexscaves_dinosaur_nugget.json"
+hash = "6c665547d8ec31688ab099dcc94ce888bc1f271d3faf1d260e71bf850acbafa4"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/alexscaves_primordial_soup.json"
+hash = "bb9d14d9339016b89ad14d0e773b96bb83c99043cc16bbda55a9f97eba229ad2"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/alexscaves_serene_salad.json"
+hash = "9095fc1d2598d4e8c184cbdb5861290fe91319722cd2ccd1235c7211647b434b"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/alexscaves_vesper_stew.json"
+hash = "d83c09fa4aa3669c91744298a7eb6abf4e3661f0ffa06e9bc4f2e7efd95d7af8"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/alexsmobs_boiled_emu_egg.json"
+hash = "8c9031ad197e217a4fe7bbb423c0fb86928409a47266db06a1426654e270659e"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/alexsmobs_cooked_lobster_tail.json"
+hash = "9a6159e66a0b58ac9b858f8a32146bbbad84bce7e478be489a51aa029c33c74c"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/alexsmobs_cooked_moose_ribs.json"
+hash = "8042d4d17244084c3f3a1df87a0452df27eac19d190a6c3fe929ac66da19aed1"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/alexsmobs_kangaroo_burger.json"
+hash = "93a8cc59dc81bf9a05995f036fe6f969e29504ee2d36b7cd567165373932c5e0"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/alexsmobs_mosquito_repellent_stew.json"
+hash = "abe0a59bdfacf0781552ad6c87779e213198586366ef2bdc259e9829cf6139a4"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/aquaculture_sushi.json"
+hash = "7bed2223e2692b9bdb34cb78f1704d936e5b7968979d39324ba23c460a99ce1e"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/aquamirae_cooked_spinefish.json"
+hash = "d9b3180cfecc895dd7a3815f8d7825b52f559e3d575015e473bd52d85bcb1399"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/aquamirae_sea_stew.json"
+hash = "30ad0b822dd73a6cfedfaf3764844fb985bb28b55fb5db90e3f317351aa114c3"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/ars_nouveau_source_berry_roll.json"
+hash = "096f6cd1005ddc3917e486586ca78980d477be7f0ffc199e75a61c2477665e48"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/bakery_apple_cupcake.json"
+hash = "85e782c998079cded640d487c1c474d75b9f267e9b3572c71bb3a83a85ca4f15"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/bakery_chocolate_glazed_cookie.json"
+hash = "b060b38ad996091cd9c47ce3c31fe2aff90a4a142a02650ac24bbcb5fe3d8df9"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/bakery_chocolate_truffle.json"
+hash = "91426b0100a05cf4b7b4b3de8b4b1ed9262c3f71172135b0c9780d8aebf5c851"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/bakery_jam_roll.json"
+hash = "61e1c6cf8075f163cb7deffb016d78e42de01949f5d1ffbd2b4aaa1680c47ba8"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/create_honeyed_apple.json"
+hash = "4c6306408d84f8ac1d81486642c39068732ae353109bee72673bdd12e2c9b91f"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/create_sweet_roll.json"
+hash = "1df4fdf3f9874048639f6c4315ac004842ed76fc35713329af4d51f8ee1e2c99"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/delightful_baklava_slice.json"
+hash = "8be58101290d312b4d69b974eca62691f660c9258493cf47ed080737df7db475"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/delightful_cactus_chili.json"
+hash = "20415c6e4b3652dfb34b3f9d02534f5c8d907e2d5168c7d6a21d03657548995a"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/delightful_cactus_soup.json"
+hash = "9b19fe8c727ef1fc86f94c1637ed5a6cb4eb17c3a34b8fd9cb0c6184ed8df8f5"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/delightful_cactus_steak.json"
+hash = "e44546ca9120ad9f0725e1eea1324fe57e613db306908354aaead4024a35847e"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/delightful_cantaloupe_bread.json"
+hash = "2c58c55b69cd16bd85f682c64e2bac49d4a6797d5fab23336ad3b424fdf95ed9"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/delightful_field_salad.json"
+hash = "721a9adc58f1eaae370a8e26436e5c256d9a51090929333f5030000440f7e868"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/delightful_gloomgourd_pie_slice.json"
+hash = "7602ecbef278a7bb55bab4fcef7504cfe540bd7f7f6addeddf57058c267062aa"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/delightful_glow_jam_cookie.json"
+hash = "e47ff44920baef78039734031025580a5ea6e7c2d1357b3d3d69c5ce24dfb7a7"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/delightful_matcha_ice_cream.json"
+hash = "a1fb568930c102ebfa02c9f153ec54483450443d810eaba4119dcade8266d766"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/delightful_nut_butter_and_jam_sandwich.json"
+hash = "457a7cbf32c43f362eb4d5c699ebb1be56fcd516a47bf1dce5d060d7e4d449ad"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/delightful_roasted_acorn.json"
+hash = "9e6f51581f9d074b7ed023f1f02bed71dfa50452dc765b3f254d235085219503"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/delightful_rock_candy.json"
+hash = "4a742fa7b95a262cfd44d351b96784061cb7dbeede41fb647356385f657a7b9f"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/delightful_salmonberry_milkshake.json"
+hash = "997820cd800e46b33eace9c4ad3e30421c2280b278f7aefafd4482e9227e1a14"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/delightful_sinigang.json"
+hash = "29db77c0c7dba98e4bbbf252e9d9f2a8c336854271030ac1d99906041833897b"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/delightful_smore.json"
+hash = "db081f598ece2d4e4f2efd4440ed5a4adc8bc3e4475522141c221a52b87cb85e"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/delightful_source_berry_pie_slice.json"
+hash = "42c02659d62285545164b6e939cd372dc9c8122a496ada8d76e28a87decb6ba7"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/delightful_venison_stew.json"
+hash = "0526cbf093d088c37d05fb37964921446e104e92349e2b6590ff498da965e6e1"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/delightful_wrapped_cantaloupe.json"
+hash = "5aaca6e69626fc70117455fc1df93671aad75b0afcf2aa2087e0c8f4b38c916d"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/endersdelight_amberveil_stew.json"
+hash = "8c7b3fa3fdb697c9a4c2f7c93c6319677f845c486524291c00e343f419cb0ce2"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/endersdelight_amberveiled_curry.json"
+hash = "6a026cdc7f802155f353361b4b50e07935d39e321f0f2de3f34785ab3de5739d"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/endersdelight_chicken_curry.json"
+hash = "924aca010b5a7aec11f4cd9cf82d726965e580ed1d06e3b184b7401198d2f86c"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/endersdelight_crawling_sandwich.json"
+hash = "aea0c585d9a3bd888aa21d1a2485027e1bad1f77cbf30fa4f0cbb789105dfe61"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/endersdelight_crispy_skewer.json"
+hash = "d9db85fcb0c48822e1ba65590bf158afdc64d010e6296e5398be84f3b4d6d56f"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/endersdelight_ender_paella.json"
+hash = "1dc4b160c840a222981c5302c0f28b54ccab6447e3cf9ee31c868b9968cccd90"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/endersdelight_endermite_stew.json"
+hash = "85e518e803fd0996789a5824c0fba7eeca35ed5bba79fba81d472d9627ab6c49"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/endersdelight_pearl_pasta.json"
+hash = "6ce99370c94ff61c955daf86064a56b423264c9a7b02ae69e9f87f51bbb85b4c"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/endersdelight_steak_fries.json"
+hash = "104dd401732e78f59fcf4b35c799640b48a42e2651931574d42c37fc4b37ed2a"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/endersdelight_strange_eclair.json"
+hash = "7a3d93f3b217605e215ede15292b9ab69704bb44742e20176aac870e3ecd0a6a"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/endersdelight_twisted_cereal.json"
+hash = "b72d3322c05ad9a964099f70b3855bc1df028d3032617c0d8507e6e0f38fae2b"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/endersdelight_uncanny_cookies.json"
+hash = "afee1f14ad4e349a55138481820a3efe53e76944fbc91f128d3d1134a6792ff1"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/endersdelight_veil_of_flames_risotto.json"
+hash = "d1e0df5aeaa174d36b8b9821e1ad44c094952437213072d8ef4aa83dc73ccec5"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/farmersdelight_bacon_sandwich.json"
+hash = "65f26f3635efd97985c0c8bb6c144ffaa985d9d1511513cb883e370d23c495fd"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/farmersdelight_barbecue_stick.json"
+hash = "00375ee28bdd5f62456736028105ba524bf4faa0491653fe35edafa06c551a36"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/farmersdelight_chocolate_pie_slice.json"
+hash = "73eae3f95f6b7761e553534d04622e5b193e9fb09d262d96aaebc5ca5b2a9909"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/farmersdelight_cod_roll.json"
+hash = "1702aec6088aafa5e3cb2046c895c92d336307c2957ecfc15b5bcb296ef73598"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/farmersdelight_fruit_salad.json"
+hash = "f80f6671e6e2f00a0698a0618f5d056417dc366378984d479441eb9d5fef9618"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/farmersdelight_grilled_salmon.json"
+hash = "5011f5eae8fd102d0770a645cfac0175ee3b07f5f1d14fb964aead0c4e72c41f"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/farmersdelight_hamburger.json"
+hash = "93b5fe0677850ba8c748051c27fe6b44210538800f3b3b224f86a57677205990"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/farmersdelight_kelp_roll_slice.json"
+hash = "e3bcfaeed9980cc87b5b1f03f26c097ef7ce801805663d87ff3348c76c985310"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/farmersdelight_melon_popsicle.json"
+hash = "c112be1ea87c5c6c79d7e6becedbea77bf1b6801993c89f28f0a3f1c26528380"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/farmersdelight_mixed_salad.json"
+hash = "7e3e43e6c23e2af170cbada004137078d0cb64d848c5c8f13b8fb5347955e036"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/farmersdelight_mutton_wrap.json"
+hash = "e9050f3c90077ac1506841898e91f3adbc6aba4f5cacd2df7d5381f7cf169e45"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/farmersdelight_nether_salad.json"
+hash = "06d20b63615f840201c43bab50001528281e9078449564a842bd54b4672cc3da"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/farmersdelight_stuffed_potato.json"
+hash = "1a877009932d0f5a72e1bc883490c36e16b5a2c9ec399d9e174de0589944a887"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/farmersdelight_sweet_berry_cheesecake_slice.json"
+hash = "678fbdbc4b52da287e2d9431119b73e46a3ae7c7108e2e3511471de84b1e67ba"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/minecolonies_apple_pie.json"
+hash = "607f410722c23a80c81c4e032519774511b7e60958d04327335ad58b6e7d3838"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/minecolonies_baked_salmon.json"
+hash = "f4206bbf0a2d30dffdea9087a03870bb42f1d7c2d2f1985f63c19f906851c300"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/minecolonies_cheddar_cheese.json"
+hash = "33303ca6d8dd2f8562892893218eb85d6ea26cb6c8b67b005843e687a052bc51"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/minecolonies_cheese_ravioli.json"
+hash = "67209338a26f4afcf656844ae616947a044dcda04582fd47032c4b79e78abf52"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/minecolonies_corn_chowder.json"
+hash = "0091015d9b2af7b17fdb2d02e4099fb1cf7868ab0ed5d269b85a32935cf67253"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/minecolonies_eggdrop_soup.json"
+hash = "7dff4ba80f4dacd2037061b2b08becd2963b95ca6e6af24bf18e72d62c7e90b4"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/minecolonies_fish_n_chips.json"
+hash = "89d4970ef7c30c92c489fd76418f63fd051a29757661bc922692754a8890e6f9"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/minecolonies_kebab.json"
+hash = "f8a01faa777e320c7a6c537a1bf7e0e71d53b82d4f10bdbb95cfe61af32c262e"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/minecolonies_manchet_bread.json"
+hash = "c5e1cb66b06300d96e7a5a6b69cb83d615f118325da258f7c70633a518c454b7"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/minecolonies_mutton_dinner.json"
+hash = "06e170a72c5e75125f82b121e82bcee3c79c589be6afa8003d20c717edeb6e8f"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/minecolonies_pierogi.json"
+hash = "e42242c5f8143d6a4232e3562e74f5dc8ed23040aa12c1eaa21d7d3037769b4e"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/minecolonies_plain_cheesecake.json"
+hash = "c3df885c91dd61dbe6029ea9716deff0a4961966d6e6986606929e3df5b3eab4"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/minecolonies_pottage.json"
+hash = "c8c0a04d6dfe70888c882ad18502e7325f6bbf2f77d1269ea4616b16e7dd246d"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/minecolonies_spicy_grilled_chicken.json"
+hash = "0f21180a09ac1e4c1bc7300c707bbbc38450eb72d7f7b5092395937b0c7e7be3"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/minecolonies_squash_soup.json"
+hash = "01eb34348a013a8ff9fc5458d8d4443a74e21c3b6e3c1036fae4ab3ac2c9fb8c"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/minecolonies_yogurt_with_berries.json"
+hash = "9804b7ab902486366e4ab314f049c8e8ae3c7bea4a0c786f098ac87283f1b705"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/moredelight_carrot_soup.json"
+hash = "78f8fed0d5d0775d5a7bd195c20032fdd2e812477b708560e3c80697f4dbce7a"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/moredelight_chicken_salad.json"
+hash = "ad7b71e90d4b2a6b02287ecabc9cbc4f7796b4130718e6c75a26efad11965c1e"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/moredelight_cooked_rice_with_beef.json"
+hash = "cb681f83b1e075f08ab8b34814a8bf33e1bc30f29078cf12553b5e23be578a1c"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/moredelight_creamy_pasta_with_ham.json"
+hash = "6cd44d226b763eb9c339f85292913e73e1c03046db87d55ec833c57f959a81fb"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/moredelight_diced_potatoes_with_egg_and_tomato.json"
+hash = "d0ffcdb8cba0012e6831491e4f1beb1971385ccd09d3e5667481fbc0a3eecc0c"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/moredelight_mashed_potatoes.json"
+hash = "9f029895b65400b91dd2edaa93b7e0d7e6f617307b3e484852221cacd9df27f3"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/moredelight_omelette.json"
+hash = "05f557f2d3f850428163b9dc7c7a72b2f1a5668cfce9739561ec165ed20b60e6"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/moredelight_potato_salad.json"
+hash = "75ad8cce6bc689855597595378adcff0c2b3ef2523c05e3a69ecc3e2f0dec160"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/moredelight_toast_with_egg.json"
+hash = "35787d117fbd849b365727fdd180cdcb15f2f2fce9bd1bfc3a47413fc7822269"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/moredelight_tomato_sandwich.json"
+hash = "aa3c3bdda9da3cfe4def1bdc1a974b3885e16cf5eaffed7354b78bcbcd6ab303"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/naturalist_cooked_bass.json"
+hash = "7e40704f8c32b48708c0ef510f0b5d95a513f5e07447245abb13b25594660daf"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/nethersdelight_grilled_strider.json"
+hash = "84a3c2b1e3dc76e722a49a249d2017f2ef73d20d60cc792b2c61c23b4bfcd4fa"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/nethersdelight_nether_skewer.json"
+hash = "a8fce56fe31c1e46ff7ab4fd574ab6f71542b6c04972b44314d7f761edf64bc5"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/oceansdelight_cabbage_wrapped_elder_guardian.json"
+hash = "bd9d0ffb6018581b9873becc89c5899b5e61c995118e5ef3c6e2a07d06887d37"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/oceansdelight_cooked_stuffed_cod.json"
+hash = "77a45680558fe2cca994f1a78a6d4b4ceb5e6b4163608d160141a80d05dd1467"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/oceansdelight_honey_fried_kelp.json"
+hash = "3872ed17b9e684f0bc4856e95a336b68f9ee546c11dbda10091ad62ac1d82ff6"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/oceansdelight_seagrass_salad.json"
+hash = "852436d5ab2398c39231d8ab7f07bce883c288353993d09d10323afdb4b86c9b"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/the_bumblezone_bee_soup.json"
+hash = "5e502fe920de1ab3b007697111af5b1885631ff4d91bd8dc1bf41453fc1fe82c"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/thermal_hearty_stew.json"
+hash = "cc9fe73ff98ace3d240e308c0509e0941a72649fd916a754eaa9d3a53d144f05"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/thermal_spring_salad.json"
+hash = "df860de9956fce592db1038f295e309f7a60fe7f53cd19c66f16f4049880e677"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/thermal_stuffed_pepper.json"
+hash = "0b3f4739dbbf9c6e31df4a9d49c4d3be7653a9e1a260afeca4b32df132349cf8"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/thermal_xp_stew.json"
+hash = "6dabfee76d342c5d649432d385f5776e39f20b66d667a21cb4ef25ff081c9c97"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/twilightforest_cooked_meef.json"
+hash = "3d327c09e496101edb2f252e7c95e1c824767d5333056fb4a33983a13e631100"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/undergarden_cooked_gwibling.json"
+hash = "13cb21e036dfb05f2e607fff14ada2b185256c8b041dd53fcdc5efab8b30d8e0"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/undergarden_inky_stew.json"
+hash = "123511c8b364b7e42696992546f97eb4b2c0e16f296b5c384b104aacc9651709"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/tasting/undergarden_roasted_underbeans.json"
+hash = "3d363b63544df452252614a53b0907d40554fa9805c0ad34b9fedf046233d939"
 
 [[files]]
 file = "kubejs/data/everlit/advancements/trial/flawless_guardian.json"

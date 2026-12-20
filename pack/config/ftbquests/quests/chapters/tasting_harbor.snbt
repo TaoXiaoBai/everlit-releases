@@ -1,0 +1,382 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "tasting_harbor"
+	group: "2BB82EB340499747"
+	icon: "farmersdelight:grilled_salmon"
+	id: "625331EF2611F921"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.tasting_farmersdelight_grilled_salmon.text0}"
+				"{everlit.quest.tasting_farmersdelight_grilled_salmon.text1}"
+			]
+			icon: "farmersdelight:grilled_salmon"
+			id: "0C9D4D029F50E065"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/farmersdelight_grilled_salmon"
+					criterion: ""
+					id: "7BE5B54D85835E6A"
+					title: "{everlit.quest.tasting_farmersdelight_grilled_salmon.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_farmersdelight_grilled_salmon.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0C9D4D029F50E065"]
+			description: [
+				"{everlit.quest.tasting_farmersdelight_cod_roll.text0}"
+				"{everlit.quest.tasting_farmersdelight_cod_roll.text1}"
+			]
+			icon: "farmersdelight:cod_roll"
+			id: "411C12A9E13D8290"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/farmersdelight_cod_roll"
+					criterion: ""
+					id: "11D5477B1CF6DBE8"
+					title: "{everlit.quest.tasting_farmersdelight_cod_roll.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_farmersdelight_cod_roll.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["411C12A9E13D8290"]
+			description: [
+				"{everlit.quest.tasting_farmersdelight_kelp_roll_slice.text0}"
+				"{everlit.quest.tasting_farmersdelight_kelp_roll_slice.text1}"
+			]
+			icon: "farmersdelight:kelp_roll_slice"
+			id: "590650893187C1F1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/farmersdelight_kelp_roll_slice"
+					criterion: ""
+					id: "342458FE3090F71F"
+					title: "{everlit.quest.tasting_farmersdelight_kelp_roll_slice.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_farmersdelight_kelp_roll_slice.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["590650893187C1F1"]
+			description: [
+				"{everlit.quest.tasting_aquaculture_sushi.text0}"
+				"{everlit.quest.tasting_aquaculture_sushi.text1}"
+			]
+			icon: "aquaculture:sushi"
+			id: "006E1153F9AEB66F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/aquaculture_sushi"
+					criterion: ""
+					id: "02B1A8AC827D4B4A"
+					title: "{everlit.quest.tasting_aquaculture_sushi.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_aquaculture_sushi.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.tasting_oceansdelight_seagrass_salad.text0}"
+				"{everlit.quest.tasting_oceansdelight_seagrass_salad.text1}"
+			]
+			icon: "oceansdelight:seagrass_salad"
+			id: "2AB4DDB95FB96EAD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/oceansdelight_seagrass_salad"
+					criterion: ""
+					id: "20670FD2C38A9EBB"
+					title: "{everlit.quest.tasting_oceansdelight_seagrass_salad.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_oceansdelight_seagrass_salad.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2AB4DDB95FB96EAD"]
+			description: [
+				"{everlit.quest.tasting_oceansdelight_honey_fried_kelp.text0}"
+				"{everlit.quest.tasting_oceansdelight_honey_fried_kelp.text1}"
+			]
+			icon: "oceansdelight:honey_fried_kelp"
+			id: "6912FBB6AA392097"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/oceansdelight_honey_fried_kelp"
+					criterion: ""
+					id: "2D79B1DE3B0DB497"
+					title: "{everlit.quest.tasting_oceansdelight_honey_fried_kelp.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_oceansdelight_honey_fried_kelp.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6912FBB6AA392097"]
+			description: [
+				"{everlit.quest.tasting_oceansdelight_cooked_stuffed_cod.text0}"
+				"{everlit.quest.tasting_oceansdelight_cooked_stuffed_cod.text1}"
+			]
+			icon: "oceansdelight:cooked_stuffed_cod"
+			id: "63AE94D05FDF12E6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/oceansdelight_cooked_stuffed_cod"
+					criterion: ""
+					id: "349D635886F3BAF3"
+					title: "{everlit.quest.tasting_oceansdelight_cooked_stuffed_cod.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_oceansdelight_cooked_stuffed_cod.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["63AE94D05FDF12E6"]
+			description: [
+				"{everlit.quest.tasting_oceansdelight_cabbage_wrapped_elder_guardian.text0}"
+				"{everlit.quest.tasting_oceansdelight_cabbage_wrapped_elder_guardian.text1}"
+			]
+			icon: "oceansdelight:cabbage_wrapped_elder_guardian"
+			id: "5C2B0C1FB8E50078"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/oceansdelight_cabbage_wrapped_elder_guardian"
+					criterion: ""
+					id: "55E8914A8A866DE4"
+					title: "{everlit.quest.tasting_oceansdelight_cabbage_wrapped_elder_guardian.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_oceansdelight_cabbage_wrapped_elder_guardian.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.tasting_alexsmobs_cooked_lobster_tail.text0}"
+				"{everlit.quest.tasting_alexsmobs_cooked_lobster_tail.text1}"
+			]
+			icon: "alexsmobs:cooked_lobster_tail"
+			id: "6D4E597C1C6288BE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/alexsmobs_cooked_lobster_tail"
+					criterion: ""
+					id: "2B733EE2C3858DF5"
+					title: "{everlit.quest.tasting_alexsmobs_cooked_lobster_tail.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_alexsmobs_cooked_lobster_tail.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6D4E597C1C6288BE"]
+			description: [
+				"{everlit.quest.tasting_naturalist_cooked_bass.text0}"
+				"{everlit.quest.tasting_naturalist_cooked_bass.text1}"
+			]
+			icon: "naturalist:cooked_bass"
+			id: "34701691C8EEA43E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/naturalist_cooked_bass"
+					criterion: ""
+					id: "0FC83E0259E104DD"
+					title: "{everlit.quest.tasting_naturalist_cooked_bass.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_naturalist_cooked_bass.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["34701691C8EEA43E"]
+			description: [
+				"{everlit.quest.tasting_aquamirae_cooked_spinefish.text0}"
+				"{everlit.quest.tasting_aquamirae_cooked_spinefish.text1}"
+			]
+			icon: "aquamirae:cooked_spinefish"
+			id: "67DF24B6F14D2EC1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/aquamirae_cooked_spinefish"
+					criterion: ""
+					id: "2540E744BD5CB5D2"
+					title: "{everlit.quest.tasting_aquamirae_cooked_spinefish.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_aquamirae_cooked_spinefish.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["67DF24B6F14D2EC1"]
+			description: [
+				"{everlit.quest.tasting_aquamirae_sea_stew.text0}"
+				"{everlit.quest.tasting_aquamirae_sea_stew.text1}"
+			]
+			icon: "aquamirae:sea_stew"
+			id: "22B2B7FCC78A5BCC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/aquamirae_sea_stew"
+					criterion: ""
+					id: "699DE24BD8A28641"
+					title: "{everlit.quest.tasting_aquamirae_sea_stew.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_aquamirae_sea_stew.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.tasting_alexscaves_cooked_mussel.text0}"
+				"{everlit.quest.tasting_alexscaves_cooked_mussel.text1}"
+			]
+			icon: "alexscaves:cooked_mussel"
+			id: "7DD400569A1E9EE9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/alexscaves_cooked_mussel"
+					criterion: ""
+					id: "009CA5B35E738F1D"
+					title: "{everlit.quest.tasting_alexscaves_cooked_mussel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_alexscaves_cooked_mussel.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7DD400569A1E9EE9"]
+			description: [
+				"{everlit.quest.tasting_alexscaves_cooked_trilocaris_tail.text0}"
+				"{everlit.quest.tasting_alexscaves_cooked_trilocaris_tail.text1}"
+			]
+			icon: "alexscaves:cooked_trilocaris_tail"
+			id: "1240B419E9CCA02C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/alexscaves_cooked_trilocaris_tail"
+					criterion: ""
+					id: "086C98B72472CF33"
+					title: "{everlit.quest.tasting_alexscaves_cooked_trilocaris_tail.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_alexscaves_cooked_trilocaris_tail.title}"
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["1240B419E9CCA02C"]
+			description: [
+				"{everlit.quest.tasting_alexscaves_cooked_lanternfish.text0}"
+				"{everlit.quest.tasting_alexscaves_cooked_lanternfish.text1}"
+			]
+			icon: "alexscaves:cooked_lanternfish"
+			id: "61D60C6A41EB3C1A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/alexscaves_cooked_lanternfish"
+					criterion: ""
+					id: "6A1C498624CA79C6"
+					title: "{everlit.quest.tasting_alexscaves_cooked_lanternfish.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_alexscaves_cooked_lanternfish.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["61D60C6A41EB3C1A"]
+			description: [
+				"{everlit.quest.tasting_alexscaves_deep_sea_sushi_roll.text0}"
+				"{everlit.quest.tasting_alexscaves_deep_sea_sushi_roll.text1}"
+			]
+			icon: "alexscaves:deep_sea_sushi_roll"
+			id: "78F508B359F86574"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/alexscaves_deep_sea_sushi_roll"
+					criterion: ""
+					id: "4A6606C2CFB1AACE"
+					title: "{everlit.quest.tasting_alexscaves_deep_sea_sushi_roll.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_alexscaves_deep_sea_sushi_roll.title}"
+			x: 9.0d
+			y: 6.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.tasting_harbor.sub0}"]
+	title: "{everlit.chapter.tasting_harbor.title}"
+}

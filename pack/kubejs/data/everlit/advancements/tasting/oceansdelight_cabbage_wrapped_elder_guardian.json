@@ -1,0 +1,14 @@
+{
+  "criteria": {
+    "taste": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "oceansdelight:cabbage_wrapped_elder_guardian"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -2127,6 +2127,53 @@ function everlitPlayertestBooth(player, build) {
   return x + ',' + y + ',' + z
 }
 
+// 在一次性测试世界的最后执行。使用预置成品调用物品完成使用的逻辑，
+// 不走指令授予进度。不会检查长按时长、饥饿门槛或上游收集过程。
+function everlitPlayertestTasting(server, player) {
+  var list = JsonIO.read('kubejs/exported/everlit/quests_expected.json').get('tasting')
+  var Resource = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var Hand = Java.loadClass('net.minecraft.world.InteractionHand')
+  var progress = player.getAdvancements()
+  var held = player.getMainHandItem().copy()
+  var bad = []
+  function done(row) {
+    var id = new Resource(everlitPlayertestStr(row.get('adv')))
+    return progress.getOrStartProgress(server.getAdvancements().getAdvancement(id)).isDone()
+  }
+  function taste(id, row) {
+    var stack = Item.of(id)
+    var action = String(stack.getUseAnimation())
+    if (action != 'EAT' && action != 'DRINK') return '不可食用 ' + action
+    player.setItemInHand(Hand.MAIN_HAND, stack)
+    if (done(row)) return '进食前已登记'
+    stack.finishUsingItem(player.level, player)
+    return done(row) ? '' : '进食后未登记'
+  }
+  try {
+    var first = list.get(0)
+    player.setItemInHand(Hand.MAIN_HAND, Item.of(everlitPlayertestStr(first.get('food'))))
+    everlitPlayertestRecord('旅途食单 · 拿到成品不算吃完', !done(first), '')
+    var apple = Item.of('minecraft:apple')
+    player.setItemInHand(Hand.MAIN_HAND, apple)
+    apple.finishUsingItem(player.level, player)
+    everlitPlayertestRecord('旅途食单 · 吃普通苹果不记其他菜', !done(first), '')
+    for (var i = 0; i < list.size(); i++) {
+      var row = list.get(i)
+      var id = everlitPlayertestStr(row.get('food'))
+      try {
+        var problem = taste(id, row)
+        if (problem) bad.push(id + ' ' + problem)
+      } catch (error) {
+        bad.push(id + ' ' + error)
+      }
+    }
+    everlitPlayertestRecord('旅途食单 · 逐份吃完登记', list.size() == 112 && !bad.length,
+      (list.size() - bad.length) + '/' + list.size() + ' ' + bad.join(', '))
+  } finally {
+    player.setItemInHand(Hand.MAIN_HAND, held)
+  }
+}
+
 PlayerEvents.loggedIn(function (event) {
   global.everlitCiPlayertestDone = false
   global.everlitCiPlayerCount = 0
@@ -2164,6 +2211,7 @@ PlayerEvents.loggedIn(function (event) {
           everlitPlayertestRecord('交差结束仍在原位且玩家存活', end == booth && player.isAlive(), end)
         })
         everlitPlayertestGroup('多人协作', function () { everlitPlayertestParty(server, player) })
+        everlitPlayertestGroup('旅途食单', function () { everlitPlayertestTasting(server, player) })
         EVERLIT_PLAYERTEST_SUBMIT_DONE = true
         everlitPlayertestWrite()
       })

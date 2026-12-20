@@ -1,0 +1,382 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "tasting_wild"
+	group: "2BB82EB340499747"
+	icon: "alexscaves:serene_salad"
+	id: "2EEA0B4F36878F51"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.tasting_ars_nouveau_source_berry_roll.text0}"
+				"{everlit.quest.tasting_ars_nouveau_source_berry_roll.text1}"
+			]
+			icon: "ars_nouveau:source_berry_roll"
+			id: "09320F2722F9F9A8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/ars_nouveau_source_berry_roll"
+					criterion: ""
+					id: "5BC72C31C3B1B5A2"
+					title: "{everlit.quest.tasting_ars_nouveau_source_berry_roll.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_ars_nouveau_source_berry_roll.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["09320F2722F9F9A8"]
+			description: [
+				"{everlit.quest.tasting_delightful_source_berry_pie_slice.text0}"
+				"{everlit.quest.tasting_delightful_source_berry_pie_slice.text1}"
+			]
+			icon: "delightful:source_berry_pie_slice"
+			id: "3EB96DCD5F3D2D8E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/delightful_source_berry_pie_slice"
+					criterion: ""
+					id: "1BBC1ACAB8AFAEAC"
+					title: "{everlit.quest.tasting_delightful_source_berry_pie_slice.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_delightful_source_berry_pie_slice.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3EB96DCD5F3D2D8E"]
+			description: [
+				"{everlit.quest.tasting_alexsmobs_mosquito_repellent_stew.text0}"
+				"{everlit.quest.tasting_alexsmobs_mosquito_repellent_stew.text1}"
+			]
+			icon: "alexsmobs:mosquito_repellent_stew"
+			id: "50469BB0D9AE6456"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/alexsmobs_mosquito_repellent_stew"
+					criterion: ""
+					id: "6AE87265A02CE0A6"
+					title: "{everlit.quest.tasting_alexsmobs_mosquito_repellent_stew.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_alexsmobs_mosquito_repellent_stew.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["50469BB0D9AE6456"]
+			description: [
+				"{everlit.quest.tasting_alexsmobs_cooked_moose_ribs.text0}"
+				"{everlit.quest.tasting_alexsmobs_cooked_moose_ribs.text1}"
+			]
+			icon: "alexsmobs:cooked_moose_ribs"
+			id: "0F0C895E90DBF237"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/alexsmobs_cooked_moose_ribs"
+					criterion: ""
+					id: "5B223EF52FE610EF"
+					title: "{everlit.quest.tasting_alexsmobs_cooked_moose_ribs.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_alexsmobs_cooked_moose_ribs.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.tasting_twilightforest_cooked_meef.text0}"
+				"{everlit.quest.tasting_twilightforest_cooked_meef.text1}"
+			]
+			icon: "twilightforest:cooked_meef"
+			id: "25AA5C88B2049CCB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/twilightforest_cooked_meef"
+					criterion: ""
+					id: "0EAC265E2645BB05"
+					title: "{everlit.quest.tasting_twilightforest_cooked_meef.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_twilightforest_cooked_meef.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["25AA5C88B2049CCB"]
+			description: [
+				"{everlit.quest.tasting_the_bumblezone_bee_soup.text0}"
+				"{everlit.quest.tasting_the_bumblezone_bee_soup.text1}"
+			]
+			icon: "the_bumblezone:bee_soup"
+			id: "401DD153A9A641C8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/the_bumblezone_bee_soup"
+					criterion: ""
+					id: "1473B4202FDFDEFF"
+					title: "{everlit.quest.tasting_the_bumblezone_bee_soup.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_the_bumblezone_bee_soup.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["401DD153A9A641C8"]
+			description: [
+				"{everlit.quest.tasting_undergarden_roasted_underbeans.text0}"
+				"{everlit.quest.tasting_undergarden_roasted_underbeans.text1}"
+			]
+			icon: "undergarden:roasted_underbeans"
+			id: "464B0C368EAF84D9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/undergarden_roasted_underbeans"
+					criterion: ""
+					id: "017D73310726DDB9"
+					title: "{everlit.quest.tasting_undergarden_roasted_underbeans.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_undergarden_roasted_underbeans.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["464B0C368EAF84D9"]
+			description: [
+				"{everlit.quest.tasting_delightful_gloomgourd_pie_slice.text0}"
+				"{everlit.quest.tasting_delightful_gloomgourd_pie_slice.text1}"
+			]
+			icon: "delightful:gloomgourd_pie_slice"
+			id: "1F74392BE2C8D979"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/delightful_gloomgourd_pie_slice"
+					criterion: ""
+					id: "106A844CE0DA38A2"
+					title: "{everlit.quest.tasting_delightful_gloomgourd_pie_slice.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_delightful_gloomgourd_pie_slice.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.tasting_undergarden_inky_stew.text0}"
+				"{everlit.quest.tasting_undergarden_inky_stew.text1}"
+			]
+			icon: "undergarden:inky_stew"
+			id: "71D4A794C01138A5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/undergarden_inky_stew"
+					criterion: ""
+					id: "2129EFC29F2F6855"
+					title: "{everlit.quest.tasting_undergarden_inky_stew.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_undergarden_inky_stew.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["71D4A794C01138A5"]
+			description: [
+				"{everlit.quest.tasting_undergarden_cooked_gwibling.text0}"
+				"{everlit.quest.tasting_undergarden_cooked_gwibling.text1}"
+			]
+			icon: "undergarden:cooked_gwibling"
+			id: "71C9A26B1902E752"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/undergarden_cooked_gwibling"
+					criterion: ""
+					id: "203F5CC2B735FC22"
+					title: "{everlit.quest.tasting_undergarden_cooked_gwibling.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_undergarden_cooked_gwibling.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["71C9A26B1902E752"]
+			description: [
+				"{everlit.quest.tasting_alexscaves_serene_salad.text0}"
+				"{everlit.quest.tasting_alexscaves_serene_salad.text1}"
+			]
+			icon: "alexscaves:serene_salad"
+			id: "4BD704AF83A9CBCC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/alexscaves_serene_salad"
+					criterion: ""
+					id: "2FFFB3101400F9A4"
+					title: "{everlit.quest.tasting_alexscaves_serene_salad.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_alexscaves_serene_salad.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4BD704AF83A9CBCC"]
+			description: [
+				"{everlit.quest.tasting_alexscaves_primordial_soup.text0}"
+				"{everlit.quest.tasting_alexscaves_primordial_soup.text1}"
+			]
+			icon: "alexscaves:primordial_soup"
+			id: "4FA9CCB1BC3EB296"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/alexscaves_primordial_soup"
+					criterion: ""
+					id: "3EEA38F36DB55DD3"
+					title: "{everlit.quest.tasting_alexscaves_primordial_soup.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_alexscaves_primordial_soup.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.tasting_alexscaves_dinosaur_nugget.text0}"
+				"{everlit.quest.tasting_alexscaves_dinosaur_nugget.text1}"
+			]
+			icon: "alexscaves:dinosaur_nugget"
+			id: "1B07F6D6EE8392C1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/alexscaves_dinosaur_nugget"
+					criterion: ""
+					id: "25E4CA33698DA9A6"
+					title: "{everlit.quest.tasting_alexscaves_dinosaur_nugget.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_alexscaves_dinosaur_nugget.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["1B07F6D6EE8392C1"]
+			description: [
+				"{everlit.quest.tasting_alexscaves_vesper_stew.text0}"
+				"{everlit.quest.tasting_alexscaves_vesper_stew.text1}"
+			]
+			icon: "alexscaves:vesper_stew"
+			id: "05CE24C34E8C5C64"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/alexscaves_vesper_stew"
+					criterion: ""
+					id: "1A1BCD054339EC1D"
+					title: "{everlit.quest.tasting_alexscaves_vesper_stew.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_alexscaves_vesper_stew.title}"
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["05CE24C34E8C5C64"]
+			description: [
+				"{everlit.quest.tasting_alexscaves_caramel_apple.text0}"
+				"{everlit.quest.tasting_alexscaves_caramel_apple.text1}"
+			]
+			icon: "alexscaves:caramel_apple"
+			id: "0ACB6A3A86BBF7D0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/alexscaves_caramel_apple"
+					criterion: ""
+					id: "2D09C28838EA9105"
+					title: "{everlit.quest.tasting_alexscaves_caramel_apple.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_alexscaves_caramel_apple.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["0ACB6A3A86BBF7D0"]
+			description: [
+				"{everlit.quest.tasting_alexscaves_cooked_dinosaur_chop.text0}"
+				"{everlit.quest.tasting_alexscaves_cooked_dinosaur_chop.text1}"
+			]
+			icon: "alexscaves:cooked_dinosaur_chop"
+			id: "4E7D7E286B451277"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/alexscaves_cooked_dinosaur_chop"
+					criterion: ""
+					id: "1D306BC8F37B2879"
+					title: "{everlit.quest.tasting_alexscaves_cooked_dinosaur_chop.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_alexscaves_cooked_dinosaur_chop.title}"
+			x: 9.0d
+			y: 6.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.tasting_wild.sub0}"]
+	title: "{everlit.chapter.tasting_wild.title}"
+}

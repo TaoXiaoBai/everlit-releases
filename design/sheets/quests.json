@@ -52,6 +52,10 @@
   {
    "key": "bench",
    "title": "手工作品"
+  },
+  {
+   "key": "tasting",
+   "title": "旅途食单"
   }
  ],
  "chapters": [
@@ -102321,6 +102325,3615 @@
      }
     }
    ]
+  },
+  {
+   "key": "tasting_camp",
+   "file": "tasting_camp",
+   "group": "tasting",
+   "title": "野营早饭",
+   "icon": "moredelight:toast_with_egg",
+   "subtitle": [
+    "自己吃完才登记，带在身上或替别人做都不算。留点饥饿值，按物品编号在 EMI 查做法。"
+   ],
+   "quests": [
+    {
+     "key": "tasting_moredelight_toast_with_egg",
+     "title": "鸡蛋烤面包",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "moredelight:toast_with_egg",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/moredelight_toast_with_egg",
+       "name": "尝一份鸡蛋烤面包"
+      }
+     ],
+     "text": [
+      "吃完一份鸡蛋烤面包。物品编号 moredelight:toast_with_egg。",
+      "先把面包切片烤成吐司，再铺上熟蛋。"
+     ],
+     "tasting": {
+      "recipe": "moredelight:toast_with_egg",
+      "ingredients": [
+       "farmersdelight:fried_egg",
+       "moredelight:toast"
+      ]
+     }
+    },
+    {
+     "key": "tasting_farmersdelight_bacon_sandwich",
+     "title": "培根三明治",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "farmersdelight:bacon_sandwich",
+     "optional": true,
+     "deps": [
+      "tasting_moredelight_toast_with_egg"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/farmersdelight_bacon_sandwich",
+       "name": "尝一份培根三明治"
+      }
+     ],
+     "text": [
+      "吃完一份培根三明治。物品编号 farmersdelight:bacon_sandwich。",
+      "备两片面包夹熟培根、菜叶和番茄。想吃脆的，两片都能用吐司。"
+     ],
+     "tasting": {
+      "recipe": "farmersdelight:bacon_sandwich",
+      "ingredients": [
+       "moredelight:bread_slice",
+       "moredelight:bread_slice",
+       "farmersdelight:cooked_bacon",
+       "farmersdelight:cabbage",
+       "farmersdelight:tomato"
+      ]
+     }
+    },
+    {
+     "key": "tasting_moredelight_omelette",
+     "title": "煎蛋卷",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "moredelight:omelette",
+     "optional": true,
+     "deps": [
+      "tasting_farmersdelight_bacon_sandwich"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/moredelight_omelette",
+       "name": "尝一份煎蛋卷"
+      }
+     ],
+     "text": [
+      "吃完一份煎蛋卷。物品编号 moredelight:omelette。",
+      "把熟蛋再烤一次。营火上可以同时留个位置烤面包片。"
+     ],
+     "tasting": {
+      "recipe": "moredelight:omelette_campfire_cooking",
+      "ingredients": [
+       "farmersdelight:fried_egg"
+      ]
+     }
+    },
+    {
+     "key": "tasting_farmersdelight_mutton_wrap",
+     "title": "羊肉卷饼",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "farmersdelight:mutton_wrap",
+     "optional": true,
+     "deps": [
+      "tasting_moredelight_omelette"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/farmersdelight_mutton_wrap",
+       "name": "尝一份羊肉卷饼"
+      }
+     ],
+     "text": [
+      "吃完一份羊肉卷饼。物品编号 farmersdelight:mutton_wrap。",
+      "先烤羊肉，再用面包把羊肉、菜叶和洋葱卷在一起。"
+     ],
+     "tasting": {
+      "recipe": "farmersdelight:mutton_wrap",
+      "ingredients": [
+       "minecraft:bread",
+       "minecraft:cooked_mutton",
+       "farmersdelight:cabbage",
+       "farmersdelight:onion"
+      ]
+     }
+    },
+    {
+     "key": "tasting_delightful_wrapped_cantaloupe",
+     "title": "培根卷甜瓜",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "delightful:wrapped_cantaloupe",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/delightful_wrapped_cantaloupe",
+       "name": "尝一份培根卷甜瓜"
+      }
+     ],
+     "text": [
+      "吃完一份培根卷甜瓜。物品编号 delightful:wrapped_cantaloupe。",
+      "把甜瓜切成片，用熟培根裹起来。留几片甜瓜给面包房。"
+     ],
+     "tasting": {
+      "recipe": "delightful:food/wrapped_cantaloupe",
+      "ingredients": [
+       "delightful:cantaloupe_slice",
+       "farmersdelight:cooked_bacon"
+      ]
+     }
+    },
+    {
+     "key": "tasting_farmersdelight_barbecue_stick",
+     "title": "烧烤串",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "farmersdelight:barbecue_stick",
+     "optional": true,
+     "deps": [
+      "tasting_delightful_wrapped_cantaloupe"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/farmersdelight_barbecue_stick",
+       "name": "尝一份烧烤串"
+      }
+     ],
+     "text": [
+      "吃完一份烧烤串。物品编号 farmersdelight:barbecue_stick。",
+      "在木棍上串番茄、洋葱和熟肉。赶路时可以先把牛肉烤好。"
+     ],
+     "tasting": {
+      "recipe": "farmersdelight:barbecue_stick",
+      "ingredients": [
+       "farmersdelight:tomato",
+       "farmersdelight:onion",
+       "minecraft:cooked_beef",
+       "minecraft:stick"
+      ]
+     }
+    },
+    {
+     "key": "tasting_moredelight_tomato_sandwich",
+     "title": "番茄三明治",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "moredelight:tomato_sandwich",
+     "optional": true,
+     "deps": [
+      "tasting_farmersdelight_barbecue_stick"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/moredelight_tomato_sandwich",
+       "name": "尝一份番茄三明治"
+      }
+     ],
+     "text": [
+      "吃完一份番茄三明治。物品编号 moredelight:tomato_sandwich。",
+      "两片面包夹上农夫乐事的番茄。两种番茄分箱放，取用时好认。"
+     ],
+     "tasting": {
+      "recipe": "moredelight:tomato_sandwich",
+      "ingredients": [
+       "moredelight:bread_slice",
+       "moredelight:bread_slice",
+       "farmersdelight:tomato"
+      ]
+     }
+    },
+    {
+     "key": "tasting_farmersdelight_stuffed_potato",
+     "title": "填馅马铃薯",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "farmersdelight:stuffed_potato",
+     "optional": true,
+     "deps": [
+      "tasting_moredelight_tomato_sandwich"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/farmersdelight_stuffed_potato",
+       "name": "尝一份填馅马铃薯"
+      }
+     ],
+     "text": [
+      "吃完一份填馅马铃薯。物品编号 farmersdelight:stuffed_potato。",
+      "留一个烤马铃薯，用牛肉饼和奶做馅。先装盘再吃肉饼。"
+     ],
+     "tasting": {
+      "recipe": "farmersdelight:stuffed_potato",
+      "ingredients": [
+       "minecraft:baked_potato",
+       "farmersdelight:beef_patty",
+       "minecraft:milk_bucket"
+      ]
+     }
+    },
+    {
+     "key": "tasting_alexsmobs_boiled_emu_egg",
+     "title": "熟鸸鹋蛋",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "alexsmobs:boiled_emu_egg",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/alexsmobs_boiled_emu_egg",
+       "name": "尝一份熟鸸鹋蛋"
+      }
+     ],
+     "text": [
+      "吃完一份熟鸸鹋蛋。物品编号 alexsmobs:boiled_emu_egg。",
+      "从鸸鹋身边收来的蛋可以直接放在营火上煮。留一枚作别用。"
+     ],
+     "tasting": {
+      "recipe": "alexsmobs:boiled_emu_egg_campfire",
+      "ingredients": [
+       "alexsmobs:emu_egg"
+      ]
+     }
+    },
+    {
+     "key": "tasting_delightful_roasted_acorn",
+     "title": "烤橡子",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "delightful:roasted_acorn",
+     "optional": true,
+     "deps": [
+      "tasting_alexsmobs_boiled_emu_egg"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/delightful_roasted_acorn",
+       "name": "尝一份烤橡子"
+      }
+     ],
+     "text": [
+      "吃完一份烤橡子。物品编号 delightful:roasted_acorn。",
+      "拿深色橡树树苗到砧板上取橡子。烤好后给田园沙拉留一份。"
+     ],
+     "tasting": {
+      "recipe": "delightful:food/campfire/roasted_acorn",
+      "ingredients": [
+       "delightful:acorn"
+      ]
+     }
+    },
+    {
+     "key": "tasting_delightful_cactus_steak",
+     "title": "仙人掌肉排",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "delightful:cactus_steak",
+     "optional": true,
+     "deps": [
+      "tasting_delightful_roasted_acorn"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/delightful_cactus_steak",
+       "name": "尝一份仙人掌肉排"
+      }
+     ],
+     "text": [
+      "吃完一份仙人掌肉排。物品编号 delightful:cactus_steak。",
+      "在砧板上取仙人掌肉，再放上营火。打算煮汤就先留一块生的。"
+     ],
+     "tasting": {
+      "recipe": "delightful:campfire/cactus_steak",
+      "ingredients": [
+       "delightful:cactus_flesh"
+      ]
+     }
+    },
+    {
+     "key": "tasting_delightful_field_salad",
+     "title": "田园沙拉",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "delightful:field_salad",
+     "optional": true,
+     "deps": [
+      "tasting_delightful_cactus_steak"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/delightful_field_salad",
+       "name": "尝一份田园沙拉"
+      }
+     ],
+     "text": [
+      "吃完一份田园沙拉。物品编号 delightful:field_salad。",
+      "备两份菜叶。把烤橡子、仙人掌肉排、胡萝卜和大树莓一起拌入碗中。"
+     ],
+     "tasting": {
+      "recipe": "delightful:food/field_salad",
+      "ingredients": [
+       "minecraft:bowl",
+       "farmersdelight:cabbage",
+       "farmersdelight:cabbage",
+       "delightful:cactus_steak",
+       "minecraft:carrot",
+       "delightful:salmonberries",
+       "delightful:roasted_acorn"
+      ]
+     }
+    },
+    {
+     "key": "tasting_farmersdelight_fruit_salad",
+     "title": "水果沙拉",
+     "pos": [
+      0,
+      6
+     ],
+     "icon": "farmersdelight:fruit_salad",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/farmersdelight_fruit_salad",
+       "name": "尝一份水果沙拉"
+      }
+     ],
+     "text": [
+      "吃完一份水果沙拉。物品编号 farmersdelight:fruit_salad。",
+      "除了苹果，还要两片西瓜和两份浆果。动刀切南瓜时多留一片。"
+     ],
+     "tasting": {
+      "recipe": "farmersdelight:fruit_salad",
+      "ingredients": [
+       "minecraft:apple",
+       "minecraft:melon_slice",
+       "minecraft:melon_slice",
+       "minecraft:sweet_berries",
+       "minecraft:sweet_berries",
+       "farmersdelight:pumpkin_slice",
+       "minecraft:bowl"
+      ]
+     }
+    },
+    {
+     "key": "tasting_farmersdelight_mixed_salad",
+     "title": "混合沙拉",
+     "pos": [
+      3,
+      6
+     ],
+     "icon": "farmersdelight:mixed_salad",
+     "optional": true,
+     "deps": [
+      "tasting_farmersdelight_fruit_salad"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/farmersdelight_mixed_salad",
+       "name": "尝一份混合沙拉"
+      }
+     ],
+     "text": [
+      "吃完一份混合沙拉。物品编号 farmersdelight:mixed_salad。",
+      "先收一棵卷心菜、一颗番茄和一个甜菜根，带碗去田里就能拌。"
+     ],
+     "tasting": {
+      "recipe": "farmersdelight:mixed_salad",
+      "ingredients": [
+       "farmersdelight:cabbage",
+       "farmersdelight:tomato",
+       "minecraft:beetroot",
+       "minecraft:bowl"
+      ]
+     }
+    },
+    {
+     "key": "tasting_moredelight_chicken_salad",
+     "title": "鸡肉沙拉",
+     "pos": [
+      6,
+      6
+     ],
+     "icon": "moredelight:chicken_salad",
+     "optional": true,
+     "deps": [
+      "tasting_farmersdelight_mixed_salad"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/moredelight_chicken_salad",
+       "name": "尝一份鸡肉沙拉"
+      }
+     ],
+     "text": [
+      "吃完一份鸡肉沙拉。物品编号 moredelight:chicken_salad。",
+      "鸡肉先烤熟。用农夫乐事的卷心菜、番茄和洋葱拌一碗。"
+     ],
+     "tasting": {
+      "recipe": "moredelight:chicken_salad",
+      "ingredients": [
+       "minecraft:bowl",
+       "farmersdelight:cabbage",
+       "farmersdelight:tomato",
+       "minecraft:cooked_chicken",
+       "farmersdelight:onion"
+      ]
+     }
+    },
+    {
+     "key": "tasting_delightful_nut_butter_and_jam_sandwich",
+     "title": "坚果双酱三明治",
+     "pos": [
+      9,
+      6
+     ],
+     "icon": "delightful:nut_butter_and_jam_sandwich",
+     "optional": true,
+     "deps": [
+      "tasting_moredelight_chicken_salad"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/delightful_nut_butter_and_jam_sandwich",
+       "name": "尝一份坚果双酱三明治"
+      }
+     ],
+     "text": [
+      "吃完一份坚果双酱三明治。物品编号 delightful:nut_butter_and_jam_sandwich。",
+      "在果酱旁放一瓶坚果酱，两种酱和面包就能组成一顿路餐。"
+     ],
+     "tasting": {
+      "recipe": "delightful:food/nut_butter_and_jam_sandwich",
+      "ingredients": [
+       "minecraft:bread",
+       "thermal:peanut_butter",
+       "delightful:glow_jam_jar"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "tasting_pot",
+   "file": "tasting_pot",
+   "group": "tasting",
+   "title": "小灶与拼盘",
+   "icon": "moredelight:creamy_pasta_with_ham",
+   "subtitle": [
+    "自己吃完才登记，带在身上或替别人做都不算。留点饥饿值，按物品编号在 EMI 查做法。"
+   ],
+   "quests": [
+    {
+     "key": "tasting_moredelight_carrot_soup",
+     "title": "胡萝卜汤",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "moredelight:carrot_soup",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/moredelight_carrot_soup",
+       "name": "尝一份胡萝卜汤"
+      }
+     ],
+     "text": [
+      "吃完一份胡萝卜汤。物品编号 moredelight:carrot_soup。",
+      "把两根胡萝卜和奶倒进厨锅，另备一个碗接汤。"
+     ],
+     "tasting": {
+      "recipe": "moredelight:cooking/carrot_soup",
+      "ingredients": [
+       "minecraft:milk_bucket",
+       "minecraft:carrot",
+       "minecraft:carrot"
+      ]
+     }
+    },
+    {
+     "key": "tasting_moredelight_mashed_potatoes",
+     "title": "土豆泥",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "moredelight:mashed_potatoes",
+     "optional": true,
+     "deps": [
+      "tasting_moredelight_carrot_soup"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/moredelight_mashed_potatoes",
+       "name": "尝一份土豆泥"
+      }
+     ],
+     "text": [
+      "吃完一份土豆泥。物品编号 moredelight:mashed_potatoes。",
+      "马铃薯先切块，取两份和奶一起煮。剩下的薯块可以做沙拉。"
+     ],
+     "tasting": {
+      "recipe": "moredelight:cooking/mashed_potatoes",
+      "ingredients": [
+       "minecraft:milk_bucket",
+       "moredelight:diced_potatoes",
+       "moredelight:diced_potatoes"
+      ]
+     }
+    },
+    {
+     "key": "tasting_moredelight_potato_salad",
+     "title": "土豆沙拉",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "moredelight:potato_salad",
+     "optional": true,
+     "deps": [
+      "tasting_moredelight_mashed_potatoes"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/moredelight_potato_salad",
+       "name": "尝一份土豆沙拉"
+      }
+     ],
+     "text": [
+      "吃完一份土豆沙拉。物品编号 moredelight:potato_salad。",
+      "往厨锅放生鸡蛋、土豆丁和洋葱。要和下一道一起做，鸡蛋先分开。"
+     ],
+     "tasting": {
+      "recipe": "moredelight:cooking/potato_salad",
+      "ingredients": [
+       "minecraft:egg",
+       "moredelight:diced_potatoes",
+       "farmersdelight:onion"
+      ]
+     }
+    },
+    {
+     "key": "tasting_moredelight_diced_potatoes_with_egg_and_tomato",
+     "title": "番茄鸡蛋土豆丁",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "moredelight:diced_potatoes_with_egg_and_tomato",
+     "optional": true,
+     "deps": [
+      "tasting_moredelight_potato_salad"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/moredelight_diced_potatoes_with_egg_and_tomato",
+       "name": "尝一份番茄鸡蛋土豆丁"
+      }
+     ],
+     "text": [
+      "吃完一份番茄鸡蛋土豆丁。物品编号 moredelight:diced_potatoes_with_egg_and_tomato。",
+      "这锅用熟蛋。加一份土豆丁、番茄和洋葱，带碗收菜。"
+     ],
+     "tasting": {
+      "recipe": "moredelight:cooking/diced_potatoes_with_egg_and_tomato",
+      "ingredients": [
+       "moredelight:diced_potatoes",
+       "farmersdelight:fried_egg",
+       "farmersdelight:tomato",
+       "farmersdelight:onion"
+      ]
+     }
+    },
+    {
+     "key": "tasting_moredelight_cooked_rice_with_beef",
+     "title": "牛肉煮饭",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "moredelight:cooked_rice_with_beef",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/moredelight_cooked_rice_with_beef",
+       "name": "尝一份牛肉煮饭"
+      }
+     ],
+     "text": [
+      "吃完一份牛肉煮饭。物品编号 moredelight:cooked_rice_with_beef。",
+      "生牛肉和生米一起下锅，再加奶。别把已经煮好的米饭全倒进去。"
+     ],
+     "tasting": {
+      "recipe": "moredelight:cooking/cooked_rice_with_beef",
+      "ingredients": [
+       "minecraft:milk_bucket",
+       "farmersdelight:rice",
+       "minecraft:beef"
+      ]
+     }
+    },
+    {
+     "key": "tasting_moredelight_creamy_pasta_with_ham",
+     "title": "奶油火腿意面",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "moredelight:creamy_pasta_with_ham",
+     "optional": true,
+     "deps": [
+      "tasting_moredelight_cooked_rice_with_beef"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/moredelight_creamy_pasta_with_ham",
+       "name": "尝一份奶油火腿意面"
+      }
+     ],
+     "text": [
+      "吃完一份奶油火腿意面。物品编号 moredelight:creamy_pasta_with_ham。",
+      "用生面条、火腿、奶和洋葱煮。给厨锅留一块还没烟熏的火腿。"
+     ],
+     "tasting": {
+      "recipe": "moredelight:cooking/creamy_pasta_with_ham",
+      "ingredients": [
+       "minecraft:milk_bucket",
+       "farmersdelight:raw_pasta",
+       "farmersdelight:ham",
+       "farmersdelight:onion"
+      ]
+     }
+    },
+    {
+     "key": "tasting_delightful_venison_stew",
+     "title": "鹿肉炖",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "delightful:venison_stew",
+     "optional": true,
+     "deps": [
+      "tasting_moredelight_creamy_pasta_with_ham"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/delightful_venison_stew",
+       "name": "尝一份鹿肉炖"
+      }
+     ],
+     "text": [
+      "吃完一份鹿肉炖。物品编号 delightful:venison_stew。",
+      "把生鹿肉、胡萝卜、马铃薯和动物脂肪一起炖，备碗盛出。"
+     ],
+     "tasting": {
+      "recipe": "delightful:food/cooking/venison_stew",
+      "ingredients": [
+       "delightful:venison_chops",
+       "minecraft:carrot",
+       "minecraft:potato",
+       "delightful:animal_fat"
+      ]
+     }
+    },
+    {
+     "key": "tasting_delightful_sinigang",
+     "title": "菲律宾酸汤",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "delightful:sinigang",
+     "optional": true,
+     "deps": [
+      "tasting_delightful_venison_stew"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/delightful_sinigang",
+       "name": "尝一份菲律宾酸汤"
+      }
+     ],
+     "text": [
+      "吃完一份菲律宾酸汤。物品编号 delightful:sinigang。",
+      "番茄酱、洋葱和生猪肉下锅时放一颗苹果，果园也能给汤锅供料。"
+     ],
+     "tasting": {
+      "recipe": "delightful:food/cooking/sinigang_no_lime",
+      "ingredients": [
+       "minecraft:porkchop",
+       "farmersdelight:tomato_sauce",
+       "minecraft:apple",
+       "farmersdelight:onion"
+      ]
+     }
+    },
+    {
+     "key": "tasting_delightful_cactus_soup",
+     "title": "仙人掌汤",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "delightful:cactus_soup",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/delightful_cactus_soup",
+       "name": "尝一份仙人掌汤"
+      }
+     ],
+     "text": [
+      "吃完一份仙人掌汤。物品编号 delightful:cactus_soup。",
+      "取生仙人掌肉和米，用番茄、洋葱煮成汤。先把多余的仙人掌插回沙地。"
+     ],
+     "tasting": {
+      "recipe": "delightful:food/cooking/cactus_soup",
+      "ingredients": [
+       "delightful:cactus_flesh",
+       "farmersdelight:rice",
+       "farmersdelight:tomato",
+       "farmersdelight:onion"
+      ]
+     }
+    },
+    {
+     "key": "tasting_delightful_cactus_chili",
+     "title": "辣子仙人掌",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "delightful:cactus_chili",
+     "optional": true,
+     "deps": [
+      "tasting_delightful_cactus_soup"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/delightful_cactus_chili",
+       "name": "尝一份辣子仙人掌"
+      }
+     ],
+     "text": [
+      "吃完一份辣子仙人掌。物品编号 delightful:cactus_chili。",
+      "留出一点烈焰粉当辣料，和生猪肉、仙人掌肉、番茄酱、玉米一起入锅。"
+     ],
+     "tasting": {
+      "recipe": "delightful:food/cooking/cactus_chili_from_corn",
+      "ingredients": [
+       "minecraft:porkchop",
+       "delightful:cactus_flesh",
+       "farmersdelight:tomato_sauce",
+       "minecraft:blaze_powder",
+       "thermal:corn"
+      ]
+     }
+    },
+    {
+     "key": "tasting_thermal_hearty_stew",
+     "title": "丰盛炖菜",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "thermal:hearty_stew",
+     "optional": true,
+     "deps": [
+      "tasting_delightful_cactus_chili"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/thermal_hearty_stew",
+       "name": "尝一份丰盛炖菜"
+      }
+     ],
+     "text": [
+      "吃完一份丰盛炖菜。物品编号 thermal:hearty_stew。",
+      "用热力系列的番茄酱。胡萝卜、土豆、大麦、洋葱、萝卜各备一份。"
+     ],
+     "tasting": {
+      "recipe": "thermal:hearty_stew",
+      "ingredients": [
+       "minecraft:carrot",
+       "minecraft:potato",
+       "thermal:barley",
+       "farmersdelight:onion",
+       "thermal:radish",
+       "thermal:tomato_sauce",
+       "minecraft:bowl"
+      ]
+     }
+    },
+    {
+     "key": "tasting_thermal_spring_salad",
+     "title": "春日沙拉",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "thermal:spring_salad",
+     "optional": true,
+     "deps": [
+      "tasting_thermal_hearty_stew"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/thermal_spring_salad",
+       "name": "尝一份春日沙拉"
+      }
+     ],
+     "text": [
+      "吃完一份春日沙拉。物品编号 thermal:spring_salad。",
+      "从菜园取玉米、四季豆、萝卜、菠菜和草莓，用一瓶蜂蜜调味。"
+     ],
+     "tasting": {
+      "recipe": "thermal:spring_salad",
+      "ingredients": [
+       "thermal:corn",
+       "thermal:green_bean",
+       "thermal:radish",
+       "thermal:strawberry",
+       "thermal:spinach",
+       "minecraft:honey_bottle",
+       "minecraft:bowl"
+      ]
+     }
+    },
+    {
+     "key": "tasting_thermal_stuffed_pepper",
+     "title": "填馅甜椒",
+     "pos": [
+      0,
+      6
+     ],
+     "icon": "thermal:stuffed_pepper",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/thermal_stuffed_pepper",
+       "name": "尝一份填馅甜椒"
+      }
+     ],
+     "text": [
+      "吃完一份填馅甜椒。物品编号 thermal:stuffed_pepper。",
+      "切一角热力奶酪，配洋葱、熟肉和米填入甜椒，照 EMI 摆格。"
+     ],
+     "tasting": {
+      "recipe": "thermal:stuffed_pepper",
+      "ingredients": [
+       "thermal:cheese_wedge",
+       "farmersdelight:onion",
+       "minecraft:cooked_porkchop",
+       "farmersdelight:rice",
+       "thermal:bell_pepper"
+      ]
+     }
+    },
+    {
+     "key": "tasting_thermal_xp_stew",
+     "title": "经验炖菜",
+     "pos": [
+      3,
+      6
+     ],
+     "icon": "thermal:xp_stew",
+     "optional": true,
+     "deps": [
+      "tasting_thermal_stuffed_pepper"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/thermal_xp_stew",
+       "name": "尝一份经验炖菜"
+      }
+     ],
+     "text": [
+      "吃完一份经验炖菜。物品编号 thermal:xp_stew。",
+      "留一瓶附魔之瓶做汤底，另取两份大麦、两份菠菜和一只茄子。"
+     ],
+     "tasting": {
+      "recipe": "thermal:xp_stew",
+      "ingredients": [
+       "thermal:barley",
+       "thermal:barley",
+       "thermal:eggplant",
+       "thermal:spinach",
+       "thermal:spinach",
+       "minecraft:experience_bottle",
+       "minecraft:bowl"
+      ]
+     }
+    },
+    {
+     "key": "tasting_farmersdelight_hamburger",
+     "title": "汉堡包",
+     "pos": [
+      6,
+      6
+     ],
+     "icon": "farmersdelight:hamburger",
+     "optional": true,
+     "deps": [
+      "tasting_thermal_xp_stew"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/farmersdelight_hamburger",
+       "name": "尝一份汉堡包"
+      }
+     ],
+     "text": [
+      "吃完一份汉堡包。物品编号 farmersdelight:hamburger。",
+      "先把牛肉饼做好，再将面包、菜叶、番茄和洋葱一层层叠上去。"
+     ],
+     "tasting": {
+      "recipe": "farmersdelight:hamburger",
+      "ingredients": [
+       "minecraft:bread",
+       "farmersdelight:beef_patty",
+       "farmersdelight:cabbage",
+       "farmersdelight:tomato",
+       "farmersdelight:onion"
+      ]
+     }
+    },
+    {
+     "key": "tasting_alexsmobs_kangaroo_burger",
+     "title": "袋鼠肉汉堡",
+     "pos": [
+      9,
+      6
+     ],
+     "icon": "alexsmobs:kangaroo_burger",
+     "optional": true,
+     "deps": [
+      "tasting_farmersdelight_hamburger"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/alexsmobs_kangaroo_burger",
+       "name": "尝一份袋鼠肉汉堡"
+      }
+     ],
+     "text": [
+      "吃完一份袋鼠肉汉堡。物品编号 alexsmobs:kangaroo_burger。",
+      "把袋鼠肉烤熟，夹进原版面包里。这份适合在营地现做。"
+     ],
+     "tasting": {
+      "recipe": "alexsmobs:kangaroo_burger",
+      "ingredients": [
+       "minecraft:bread",
+       "alexsmobs:cooked_kangaroo_meat",
+       "minecraft:bread"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "tasting_harbor",
+   "file": "tasting_harbor",
+   "group": "tasting",
+   "title": "渔港夜市",
+   "icon": "farmersdelight:grilled_salmon",
+   "subtitle": [
+    "自己吃完才登记，带在身上或替别人做都不算。留点饥饿值，按物品编号在 EMI 查做法。"
+   ],
+   "quests": [
+    {
+     "key": "tasting_farmersdelight_grilled_salmon",
+     "title": "香烤鲑鱼",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "farmersdelight:grilled_salmon",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/farmersdelight_grilled_salmon",
+       "name": "尝一份香烤鲑鱼"
+      }
+     ],
+     "text": [
+      "吃完一份香烤鲑鱼。物品编号 farmersdelight:grilled_salmon。",
+      "把鲑鱼先烤熟，配甜浆果、卷心菜和洋葱装碗。整条熟鱼还要再加工。"
+     ],
+     "tasting": {
+      "recipe": "farmersdelight:grilled_salmon",
+      "ingredients": [
+       "minecraft:cooked_salmon",
+       "minecraft:sweet_berries",
+       "minecraft:bowl",
+       "farmersdelight:cabbage",
+       "farmersdelight:onion"
+      ]
+     }
+    },
+    {
+     "key": "tasting_farmersdelight_cod_roll",
+     "title": "鳕鱼寿司",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "farmersdelight:cod_roll",
+     "optional": true,
+     "deps": [
+      "tasting_farmersdelight_grilled_salmon"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/farmersdelight_cod_roll",
+       "name": "尝一份鳕鱼寿司"
+      }
+     ],
+     "text": [
+      "吃完一份鳕鱼寿司。物品编号 farmersdelight:cod_roll。",
+      "拿生鳕鱼上砧板，切两片配一份米饭。要用已经煮熟的米。"
+     ],
+     "tasting": {
+      "recipe": "farmersdelight:cod_roll",
+      "ingredients": [
+       "farmersdelight:cod_slice",
+       "farmersdelight:cod_slice",
+       "farmersdelight:cooked_rice"
+      ]
+     }
+    },
+    {
+     "key": "tasting_farmersdelight_kelp_roll_slice",
+     "title": "海带寿司",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "farmersdelight:kelp_roll_slice",
+     "optional": true,
+     "deps": [
+      "tasting_farmersdelight_cod_roll"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/farmersdelight_kelp_roll_slice",
+       "name": "尝一份海带寿司"
+      }
+     ],
+     "text": [
+      "吃完一份海带寿司。物品编号 farmersdelight:kelp_roll_slice。",
+      "用干海带、米饭和蔬菜卷好整卷，再在砧板上切成小段。"
+     ],
+     "tasting": {
+      "recipe": "farmersdelight:cutting/kelp_roll",
+      "ingredients": [
+       "farmersdelight:kelp_roll"
+      ]
+     }
+    },
+    {
+     "key": "tasting_aquaculture_sushi",
+     "title": "寿司",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "aquaculture:sushi",
+     "optional": true,
+     "deps": [
+      "tasting_farmersdelight_kelp_roll_slice"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/aquaculture_sushi",
+       "name": "尝一份寿司"
+      }
+     ],
+     "text": [
+      "吃完一份寿司。物品编号 aquaculture:sushi。",
+      "拿水产养殖的生鱼片配海草。装箱时把海草与海带分开。"
+     ],
+     "tasting": {
+      "recipe": "aquaculture:sushi",
+      "ingredients": [
+       "aquaculture:fish_fillet_raw",
+       "minecraft:seagrass"
+      ]
+     }
+    },
+    {
+     "key": "tasting_oceansdelight_seagrass_salad",
+     "title": "海草沙拉",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "oceansdelight:seagrass_salad",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/oceansdelight_seagrass_salad",
+       "name": "尝一份海草沙拉"
+      }
+     ],
+     "text": [
+      "吃完一份海草沙拉。物品编号 oceansdelight:seagrass_salad。",
+      "带剪刀下水收海草，在岸边用一只碗就能拌好。"
+     ],
+     "tasting": {
+      "recipe": "oceansdelight:seagrass_salad",
+      "ingredients": [
+       "minecraft:seagrass",
+       "minecraft:bowl"
+      ]
+     }
+    },
+    {
+     "key": "tasting_oceansdelight_honey_fried_kelp",
+     "title": "蜜煎海带",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "oceansdelight:honey_fried_kelp",
+     "optional": true,
+     "deps": [
+      "tasting_oceansdelight_seagrass_salad"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/oceansdelight_honey_fried_kelp",
+       "name": "尝一份蜜煎海带"
+      }
+     ],
+     "text": [
+      "吃完一份蜜煎海带。物品编号 oceansdelight:honey_fried_kelp。",
+      "海带先烘干，挤一瓶蜂蜜下厨锅。玻璃瓶和干海带分格放。"
+     ],
+     "tasting": {
+      "recipe": "oceansdelight:cooking/honey_fried_kelp",
+      "ingredients": [
+       "minecraft:dried_kelp",
+       "minecraft:honey_bottle"
+      ]
+     }
+    },
+    {
+     "key": "tasting_oceansdelight_cooked_stuffed_cod",
+     "title": "烤填馅鳕鱼",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "oceansdelight:cooked_stuffed_cod",
+     "optional": true,
+     "deps": [
+      "tasting_oceansdelight_honey_fried_kelp"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/oceansdelight_cooked_stuffed_cod",
+       "name": "尝一份烤填馅鳕鱼"
+      }
+     ],
+     "text": [
+      "吃完一份烤填馅鳕鱼。物品编号 oceansdelight:cooked_stuffed_cod。",
+      "用海带、洋葱、番茄和棕色蘑菇填生鳕鱼，拿绳子扎好再烤。"
+     ],
+     "tasting": {
+      "recipe": "oceansdelight:cooked_stuffed_cod_from_campfire_cooking",
+      "ingredients": [
+       "oceansdelight:stuffed_cod"
+      ]
+     }
+    },
+    {
+     "key": "tasting_oceansdelight_cabbage_wrapped_elder_guardian",
+     "title": "远古守卫者沙拉卷",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "oceansdelight:cabbage_wrapped_elder_guardian",
+     "optional": true,
+     "deps": [
+      "tasting_oceansdelight_cooked_stuffed_cod"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/oceansdelight_cabbage_wrapped_elder_guardian",
+       "name": "尝一份远古守卫者沙拉卷"
+      }
+     ],
+     "text": [
+      "吃完一份远古守卫者沙拉卷。物品编号 oceansdelight:cabbage_wrapped_elder_guardian。",
+      "从海底神殿带回的远古守卫者肉片先烤熟，再配洋葱、番茄和卷心菜。"
+     ],
+     "tasting": {
+      "recipe": "oceansdelight:cabbage_wrapped_elder_guardian",
+      "ingredients": [
+       "farmersdelight:cabbage",
+       "farmersdelight:onion",
+       "farmersdelight:tomato",
+       "oceansdelight:cooked_elder_guardian_slice"
+      ]
+     }
+    },
+    {
+     "key": "tasting_alexsmobs_cooked_lobster_tail",
+     "title": "烤龙虾尾",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "alexsmobs:cooked_lobster_tail",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/alexsmobs_cooked_lobster_tail",
+       "name": "尝一份烤龙虾尾"
+      }
+     ],
+     "text": [
+      "吃完一份烤龙虾尾。物品编号 alexsmobs:cooked_lobster_tail。",
+      "给海边营火留一格烤龙虾尾。先把桶里的活龙虾和食材分开放。"
+     ],
+     "tasting": {
+      "recipe": "alexsmobs:cooked_lobster_tail_campfire",
+      "ingredients": [
+       "alexsmobs:lobster_tail"
+      ]
+     }
+    },
+    {
+     "key": "tasting_naturalist_cooked_bass",
+     "title": "熟鲈鱼",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "naturalist:cooked_bass",
+     "optional": true,
+     "deps": [
+      "tasting_alexsmobs_cooked_lobster_tail"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/naturalist_cooked_bass",
+       "name": "尝一份熟鲈鱼"
+      }
+     ],
+     "text": [
+      "吃完一份熟鲈鱼。物品编号 naturalist:cooked_bass。",
+      "确认手里是自然主义的鲈鱼，整条放到营火上烤。"
+     ],
+     "tasting": {
+      "recipe": "naturalist:cooked_bass_from_campfire_cooking",
+      "ingredients": [
+       "naturalist:bass"
+      ]
+     }
+    },
+    {
+     "key": "tasting_aquamirae_cooked_spinefish",
+     "title": "熟棘鱼",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "aquamirae:cooked_spinefish",
+     "optional": true,
+     "deps": [
+      "tasting_naturalist_cooked_bass"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/aquamirae_cooked_spinefish",
+       "name": "尝一份熟棘鱼"
+      }
+     ],
+     "text": [
+      "吃完一份熟棘鱼。物品编号 aquamirae:cooked_spinefish。",
+      "把棘鱼放到营火上烤。要做海炖菜的话多烤一条。"
+     ],
+     "tasting": {
+      "recipe": "aquamirae:cooked_spinefish_from_campfire",
+      "ingredients": [
+       "aquamirae:spinefish"
+      ]
+     }
+    },
+    {
+     "key": "tasting_aquamirae_sea_stew",
+     "title": "海炖菜",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "aquamirae:sea_stew",
+     "optional": true,
+     "deps": [
+      "tasting_aquamirae_cooked_spinefish"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/aquamirae_sea_stew",
+       "name": "尝一份海炖菜"
+      }
+     ],
+     "text": [
+      "吃完一份海炖菜。物品编号 aquamirae:sea_stew。",
+      "用熟棘鱼和烤马铃薯打底。河豚留给配方，出海前在 EMI 对齐其余海产。"
+     ],
+     "tasting": {
+      "recipe": "aquamirae:sea_stew",
+      "ingredients": [
+       "minecraft:baked_potato",
+       "aquamirae:esca",
+       "aquamirae:cooked_spinefish",
+       "aquamirae:oxygelium",
+       "aquamirae:fin",
+       "minecraft:pufferfish",
+       "minecraft:bowl"
+      ]
+     }
+    },
+    {
+     "key": "tasting_alexscaves_cooked_mussel",
+     "title": "熟贻贝",
+     "pos": [
+      0,
+      6
+     ],
+     "icon": "alexscaves:cooked_mussel",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/alexscaves_cooked_mussel",
+       "name": "尝一份熟贻贝"
+      }
+     ],
+     "text": [
+      "吃完一份熟贻贝。物品编号 alexscaves:cooked_mussel。",
+      "在海岸备好能生火的干地，运回贻贝后单独烤熟。"
+     ],
+     "tasting": {
+      "recipe": "alexscaves:furnace/cooked_mussel_campfire",
+      "ingredients": [
+       "alexscaves:mussel"
+      ]
+     }
+    },
+    {
+     "key": "tasting_alexscaves_cooked_trilocaris_tail",
+     "title": "熟三叶虾尾",
+     "pos": [
+      3,
+      6
+     ],
+     "icon": "alexscaves:cooked_trilocaris_tail",
+     "optional": true,
+     "deps": [
+      "tasting_alexscaves_cooked_mussel"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/alexscaves_cooked_trilocaris_tail",
+       "name": "尝一份熟三叶虾尾"
+      }
+     ],
+     "text": [
+      "吃完一份熟三叶虾尾。物品编号 alexscaves:cooked_trilocaris_tail。",
+      "从原始洞穴带回三叶虾尾，想兼做原始汤就一次烤三份。"
+     ],
+     "tasting": {
+      "recipe": "alexscaves:furnace/cooked_trilocaris_tail_campfire",
+      "ingredients": [
+       "alexscaves:trilocaris_tail"
+      ]
+     }
+    },
+    {
+     "key": "tasting_alexscaves_cooked_lanternfish",
+     "title": "熟灯笼鱼",
+     "pos": [
+      6,
+      6
+     ],
+     "icon": "alexscaves:cooked_lanternfish",
+     "optional": true,
+     "deps": [
+      "tasting_alexscaves_cooked_trilocaris_tail"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/alexscaves_cooked_lanternfish",
+       "name": "尝一份熟灯笼鱼"
+      }
+     ],
+     "text": [
+      "吃完一份熟灯笼鱼。物品编号 alexscaves:cooked_lanternfish。",
+      "深海捕到的灯笼鱼分两堆。寿司卷要生鱼，只烤留给这道的部分。"
+     ],
+     "tasting": {
+      "recipe": "alexscaves:furnace/cooked_lanternfish_campfire",
+      "ingredients": [
+       "alexscaves:lanternfish"
+      ]
+     }
+    },
+    {
+     "key": "tasting_alexscaves_deep_sea_sushi_roll",
+     "title": "深海寿司卷",
+     "pos": [
+      9,
+      6
+     ],
+     "icon": "alexscaves:deep_sea_sushi_roll",
+     "optional": true,
+     "deps": [
+      "tasting_alexscaves_cooked_lanternfish"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/alexscaves_deep_sea_sushi_roll",
+       "name": "尝一份深海寿司卷"
+      }
+     ],
+     "text": [
+      "吃完一份深海寿司卷。物品编号 alexscaves:deep_sea_sushi_roll。",
+      "取三脚鱼、海猪、灯笼鱼各一份。上岸时用干海带把这份深海渔获卷起来。"
+     ],
+     "tasting": {
+      "recipe": "alexscaves:deep_sea_sushi_roll",
+      "ingredients": [
+       "alexscaves:tripodfish",
+       "alexscaves:sea_pig",
+       "alexscaves:lanternfish",
+       "minecraft:dried_kelp"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "tasting_colony",
+   "file": "tasting_colony",
+   "group": "tasting",
+   "title": "殖民地的长桌",
+   "icon": "minecolonies:pierogi",
+   "subtitle": [
+    "自己吃完才登记，带在身上或替别人做都不算。留点饥饿值，按物品编号在 EMI 查做法。"
+   ],
+   "quests": [
+    {
+     "key": "tasting_minecolonies_manchet_bread",
+     "title": "曼切特面包",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecolonies:manchet_bread",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/minecolonies_manchet_bread",
+       "name": "尝一份曼切特面包"
+      }
+     ],
+     "text": [
+      "吃完一份曼切特面包。物品编号 minecolonies:manchet_bread。",
+      "取殖民地的曼切特面团放在营火上烤。可以把面包留给长桌的第一盘。"
+     ],
+     "tasting": {
+      "recipe": "minecolonies:baked_manchet_bread_campfire_cooking",
+      "ingredients": [
+       "minecolonies:manchet_dough"
+      ]
+     }
+    },
+    {
+     "key": "tasting_minecolonies_cheddar_cheese",
+     "title": "切达奶酪",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecolonies:cheddar_cheese",
+     "optional": true,
+     "deps": [
+      "tasting_minecolonies_manchet_bread"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/minecolonies_cheddar_cheese",
+       "name": "尝一份切达奶酪"
+      }
+     ],
+     "text": [
+      "吃完一份切达奶酪。物品编号 minecolonies:cheddar_cheese。",
+      "取四瓶殖民地的大瓶牛奶，按 EMI 摆格。留出奶酪给两道饺子。"
+     ],
+     "tasting": {
+      "recipe": "minecolonies:cheddar_cheese",
+      "ingredients": [
+       "minecolonies:large_milk_bottle",
+       "minecolonies:large_milk_bottle",
+       "minecolonies:large_milk_bottle",
+       "minecolonies:large_milk_bottle"
+      ]
+     }
+    },
+    {
+     "key": "tasting_minecolonies_cheese_ravioli",
+     "title": "芝士意大利饺",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecolonies:cheese_ravioli",
+     "optional": true,
+     "deps": [
+      "tasting_minecolonies_cheddar_cheese"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/minecolonies_cheese_ravioli",
+       "name": "尝一份芝士意大利饺"
+      }
+     ],
+     "text": [
+      "吃完一份芝士意大利饺。物品编号 minecolonies:cheese_ravioli。",
+      "把两份硬质小麦配切达奶酪。先收够硬质小麦再动用奶酪储备。"
+     ],
+     "tasting": {
+      "recipe": "minecolonies:cheese_ravioli",
+      "ingredients": [
+       "minecolonies:durum",
+       "minecolonies:durum",
+       "minecolonies:cheddar_cheese"
+      ]
+     }
+    },
+    {
+     "key": "tasting_minecolonies_pierogi",
+     "title": "波兰水饺",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecolonies:pierogi",
+     "optional": true,
+     "deps": [
+      "tasting_minecolonies_cheese_ravioli"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/minecolonies_pierogi",
+       "name": "尝一份波兰水饺"
+      }
+     ],
+     "text": [
+      "吃完一份波兰水饺。物品编号 minecolonies:pierogi。",
+      "用硬质小麦裹土豆和切达奶酪，加上殖民地的大蒜和洋葱。"
+     ],
+     "tasting": {
+      "recipe": "minecolonies:pierogi",
+      "ingredients": [
+       "minecolonies:garlic",
+       "minecolonies:onion",
+       "minecolonies:durum",
+       "minecolonies:cheddar_cheese",
+       "minecraft:potato"
+      ]
+     }
+    },
+    {
+     "key": "tasting_minecolonies_corn_chowder",
+     "title": "玉米浓汤",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecolonies:corn_chowder",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/minecolonies_corn_chowder",
+       "name": "尝一份玉米浓汤"
+      }
+     ],
+     "text": [
+      "吃完一份玉米浓汤。物品编号 minecolonies:corn_chowder。",
+      "玉米收成入仓后，找一大瓶豆浆和两只碗，再取大蒜、洋葱调味。"
+     ],
+     "tasting": {
+      "recipe": "minecolonies:soy_corn_chowder",
+      "ingredients": [
+       "minecolonies:garlic",
+       "minecolonies:onion",
+       "minecolonies:corn",
+       "minecraft:bowl",
+       "minecraft:bowl",
+       "minecolonies:large_soy_milk_bottle"
+      ]
+     }
+    },
+    {
+     "key": "tasting_minecolonies_eggdrop_soup",
+     "title": "蛋花汤",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecolonies:eggdrop_soup",
+     "optional": true,
+     "deps": [
+      "tasting_minecolonies_corn_chowder"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/minecolonies_eggdrop_soup",
+       "name": "尝一份蛋花汤"
+      }
+     ],
+     "text": [
+      "吃完一份蛋花汤。物品编号 minecolonies:eggdrop_soup。",
+      "两颗蛋配两份殖民地洋葱，加生鸡肉和大蒜，提前留好汤碗。"
+     ],
+     "tasting": {
+      "recipe": "minecolonies:eggdrop_soup",
+      "ingredients": [
+       "minecolonies:onion",
+       "minecolonies:onion",
+       "minecolonies:garlic",
+       "minecraft:egg",
+       "minecraft:egg",
+       "minecraft:chicken",
+       "minecraft:bowl"
+      ]
+     }
+    },
+    {
+     "key": "tasting_minecolonies_pottage",
+     "title": "浓汤",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecolonies:pottage",
+     "optional": true,
+     "deps": [
+      "tasting_minecolonies_eggdrop_soup"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/minecolonies_pottage",
+       "name": "尝一份浓汤"
+      }
+     ],
+     "text": [
+      "吃完一份浓汤。物品编号 minecolonies:pottage。",
+      "硬质小麦能给浓汤打底。把洋葱、大蒜、土豆和胡萝卜一起备好。"
+     ],
+     "tasting": {
+      "recipe": "minecolonies:pottage",
+      "ingredients": [
+       "minecolonies:durum",
+       "minecolonies:onion",
+       "minecolonies:garlic",
+       "minecraft:bowl",
+       "minecraft:potato",
+       "minecraft:carrot"
+      ]
+     }
+    },
+    {
+     "key": "tasting_minecolonies_squash_soup",
+     "title": "冬南瓜汤",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecolonies:squash_soup",
+     "optional": true,
+     "deps": [
+      "tasting_minecolonies_pottage"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/minecolonies_squash_soup",
+       "name": "尝一份冬南瓜汤"
+      }
+     ],
+     "text": [
+      "吃完一份冬南瓜汤。物品编号 minecolonies:squash_soup。",
+      "认准殖民地的冬南瓜，配洋葱和两只碗。普通南瓜留给派。"
+     ],
+     "tasting": {
+      "recipe": "minecolonies:squash_soup",
+      "ingredients": [
+       "minecolonies:onion",
+       "minecolonies:butternut_squash",
+       "minecraft:bowl",
+       "minecraft:bowl"
+      ]
+     }
+    },
+    {
+     "key": "tasting_minecolonies_baked_salmon",
+     "title": "烤三文鱼",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecolonies:baked_salmon",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/minecolonies_baked_salmon",
+       "name": "尝一份烤三文鱼"
+      }
+     ],
+     "text": [
+      "吃完一份烤三文鱼。物品编号 minecolonies:baked_salmon。",
+      "两条生鲑鱼配三份大蒜和两份洋葱。这批鱼要在进熔炉前拿出来。"
+     ],
+     "tasting": {
+      "recipe": "minecolonies:baked_salmon",
+      "ingredients": [
+       "minecolonies:garlic",
+       "minecolonies:garlic",
+       "minecolonies:garlic",
+       "minecolonies:onion",
+       "minecolonies:onion",
+       "minecraft:salmon",
+       "minecraft:salmon"
+      ]
+     }
+    },
+    {
+     "key": "tasting_minecolonies_fish_n_chips",
+     "title": "炸鱼薯条",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecolonies:fish_n_chips",
+     "optional": true,
+     "deps": [
+      "tasting_minecolonies_baked_salmon"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/minecolonies_fish_n_chips",
+       "name": "尝一份炸鱼薯条"
+      }
+     ],
+     "text": [
+      "吃完一份炸鱼薯条。物品编号 minecolonies:fish_n_chips。",
+      "鱼和马铃薯旁放好硬质小麦。配殖民地的大蒜和洋葱，一条鳕鱼就够。"
+     ],
+     "tasting": {
+      "recipe": "minecolonies:fish_n_chips",
+      "ingredients": [
+       "minecolonies:garlic",
+       "minecolonies:onion",
+       "minecolonies:durum",
+       "minecraft:cod",
+       "minecraft:potato"
+      ]
+     }
+    },
+    {
+     "key": "tasting_minecolonies_kebab",
+     "title": "烤肉串",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecolonies:kebab",
+     "optional": true,
+     "deps": [
+      "tasting_minecolonies_fish_n_chips"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/minecolonies_kebab",
+       "name": "尝一份烤肉串"
+      }
+     ],
+     "text": [
+      "吃完一份烤肉串。物品编号 minecolonies:kebab。",
+      "带回下界椒配生羊肉，洋葱和木棍都能在村里备齐。"
+     ],
+     "tasting": {
+      "recipe": "minecolonies:mutton_kebab",
+      "ingredients": [
+       "minecolonies:onion",
+       "minecolonies:nether_pepper",
+       "minecraft:stick",
+       "minecraft:mutton"
+      ]
+     }
+    },
+    {
+     "key": "tasting_minecolonies_spicy_grilled_chicken",
+     "title": "香辣烤鸡",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecolonies:spicy_grilled_chicken",
+     "optional": true,
+     "deps": [
+      "tasting_minecolonies_kebab"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/minecolonies_spicy_grilled_chicken",
+       "name": "尝一份香辣烤鸡"
+      }
+     ],
+     "text": [
+      "吃完一份香辣烤鸡。物品编号 minecolonies:spicy_grilled_chicken。",
+      "先从鸡舍留两份生鸡肉，再拿下界椒和大蒜做香料。"
+     ],
+     "tasting": {
+      "recipe": "minecolonies:spicy_grilled_chicken",
+      "ingredients": [
+       "minecolonies:garlic",
+       "minecraft:chicken",
+       "minecraft:chicken",
+       "minecolonies:nether_pepper"
+      ]
+     }
+    },
+    {
+     "key": "tasting_minecolonies_mutton_dinner",
+     "title": "羊宴",
+     "pos": [
+      0,
+      6
+     ],
+     "icon": "minecolonies:mutton_dinner",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/minecolonies_mutton_dinner",
+       "name": "尝一份羊宴"
+      }
+     ],
+     "text": [
+      "吃完一份羊宴。物品编号 minecolonies:mutton_dinner。",
+      "羊肉和土豆旁边加大蒜与豌豆。春播时给豌豆留一小块田。"
+     ],
+     "tasting": {
+      "recipe": "minecolonies:mutton_dinner",
+      "ingredients": [
+       "minecolonies:peas",
+       "minecolonies:garlic",
+       "minecraft:mutton",
+       "minecraft:potato"
+      ]
+     }
+    },
+    {
+     "key": "tasting_minecolonies_yogurt_with_berries",
+     "title": "酸奶配浆果",
+     "pos": [
+      3,
+      6
+     ],
+     "icon": "minecolonies:yogurt_with_berries",
+     "optional": true,
+     "deps": [
+      "tasting_minecolonies_mutton_dinner"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/minecolonies_yogurt_with_berries",
+       "name": "尝一份酸奶配浆果"
+      }
+     ],
+     "text": [
+      "吃完一份酸奶配浆果。物品编号 minecolonies:yogurt_with_berries。",
+      "沿篱笆收四份甜浆果，配殖民地酸奶。提前备两只空碗分装。"
+     ],
+     "tasting": {
+      "recipe": "minecolonies:yogurt_with_berries",
+      "ingredients": [
+       "minecolonies:yogurt",
+       "minecraft:sweet_berries",
+       "minecraft:sweet_berries",
+       "minecraft:sweet_berries",
+       "minecraft:sweet_berries",
+       "minecraft:bowl",
+       "minecraft:bowl"
+      ]
+     }
+    },
+    {
+     "key": "tasting_minecolonies_plain_cheesecake",
+     "title": "原味芝士蛋糕",
+     "pos": [
+      6,
+      6
+     ],
+     "icon": "minecolonies:plain_cheesecake",
+     "optional": true,
+     "deps": [
+      "tasting_minecolonies_yogurt_with_berries"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/minecolonies_plain_cheesecake",
+       "name": "尝一份原味芝士蛋糕"
+      }
+     ],
+     "text": [
+      "吃完一份原味芝士蛋糕。物品编号 minecolonies:plain_cheesecake。",
+      "备两份奶油奶酪和两颗蛋，再找黄油、糖和硬质小麦。"
+     ],
+     "tasting": {
+      "recipe": "minecolonies:plain_cheesecake",
+      "ingredients": [
+       "minecolonies:creamcheese",
+       "minecolonies:creamcheese",
+       "minecolonies:durum",
+       "minecolonies:butter",
+       "minecraft:sugar",
+       "minecraft:egg",
+       "minecraft:egg"
+      ]
+     }
+    },
+    {
+     "key": "tasting_minecolonies_apple_pie",
+     "title": "殖民地苹果派",
+     "pos": [
+      9,
+      6
+     ],
+     "icon": "minecolonies:apple_pie",
+     "optional": true,
+     "deps": [
+      "tasting_minecolonies_plain_cheesecake"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/minecolonies_apple_pie",
+       "name": "尝一份殖民地苹果派"
+      }
+     ],
+     "text": [
+      "吃完一份殖民地苹果派。物品编号 minecolonies:apple_pie。",
+      "殖民地的做法用三份硬质小麦、两个苹果和糖。取成品直接吃。"
+     ],
+     "tasting": {
+      "recipe": "minecolonies:apple_pie",
+      "ingredients": [
+       "minecolonies:durum",
+       "minecolonies:durum",
+       "minecolonies:durum",
+       "minecraft:apple",
+       "minecraft:apple",
+       "minecraft:sugar"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "tasting_bake",
+   "file": "tasting_bake",
+   "group": "tasting",
+   "title": "甜点柜台",
+   "icon": "bakery:apple_cupcake",
+   "subtitle": [
+    "自己吃完才登记，带在身上或替别人做都不算。留点饥饿值，按物品编号在 EMI 查做法。"
+   ],
+   "quests": [
+    {
+     "key": "tasting_bakery_apple_cupcake",
+     "title": "苹果纸杯蛋糕",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "bakery:apple_cupcake",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/bakery_apple_cupcake",
+       "name": "尝一份苹果纸杯蛋糕"
+      }
+     ],
+     "text": [
+      "吃完一份苹果纸杯蛋糕。物品编号 bakery:apple_cupcake。",
+      "小锅里先熬苹果酱。带去烘焙台，配蛋糕面团做成单人份。"
+     ],
+     "tasting": {
+      "recipe": "bakery:baking_station/apple_cupcake",
+      "ingredients": [
+       "bakery:cake_dough",
+       "bakery:apple_jam"
+      ]
+     }
+    },
+    {
+     "key": "tasting_bakery_chocolate_glazed_cookie",
+     "title": "巧克力釉面饼干",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "bakery:chocolate_glazed_cookie",
+     "optional": true,
+     "deps": [
+      "tasting_bakery_apple_cupcake"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/bakery_chocolate_glazed_cookie",
+       "name": "尝一份巧克力釉面饼干"
+      }
+     ],
+     "text": [
+      "吃完一份巧克力釉面饼干。物品编号 bakery:chocolate_glazed_cookie。",
+      "先用牛奶和巧克力做酱，再拿蛋糕面团到烘焙台上挂釉。"
+     ],
+     "tasting": {
+      "recipe": "bakery:baking_station/chocolate_cookie",
+      "ingredients": [
+       "bakery:cake_dough",
+       "bakery:chocolate_jam"
+      ]
+     }
+    },
+    {
+     "key": "tasting_bakery_chocolate_truffle",
+     "title": "松露巧克力",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "bakery:chocolate_truffle",
+     "optional": true,
+     "deps": [
+      "tasting_bakery_chocolate_glazed_cookie"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/bakery_chocolate_truffle",
+       "name": "尝一份松露巧克力"
+      }
+     ],
+     "text": [
+      "吃完一份松露巧克力。物品编号 bakery:chocolate_truffle。",
+      "拿小麦、可可豆和牛奶到小锅边，备碗接巧克力。多做一份夹饼干。"
+     ],
+     "tasting": {
+      "recipe": "bakery:pot_cooking/chocolate",
+      "ingredients": [
+       "minecraft:wheat",
+       "minecraft:cocoa_beans",
+       "minecraft:milk_bucket"
+      ]
+     }
+    },
+    {
+     "key": "tasting_bakery_jam_roll",
+     "title": "果酱卷",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "bakery:jam_roll",
+     "optional": true,
+     "deps": [
+      "tasting_bakery_chocolate_truffle"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/bakery_jam_roll",
+       "name": "尝一份果酱卷"
+      }
+     ],
+     "text": [
+      "吃完一份果酱卷。物品编号 bakery:jam_roll。",
+      "挑烘焙模组认可的面包，跟果酱一起卷好。点开 EMI 看家里存的面包能不能用。"
+     ],
+     "tasting": {
+      "recipe": "bakery:jam_roll",
+      "ingredients": [
+       "minecraft:bread",
+       "bakery:chocolate_jam"
+      ]
+     }
+    },
+    {
+     "key": "tasting_create_sweet_roll",
+     "title": "甜甜卷",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "create:sweet_roll",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/create_sweet_roll",
+       "name": "尝一份甜甜卷"
+      }
+     ],
+     "text": [
+      "吃完一份甜甜卷。物品编号 create:sweet_roll。",
+      "让面包从注液器下经过，管路里接牛奶。先把上一批蜂蜜清空。"
+     ],
+     "tasting": {
+      "recipe": "create:filling/sweet_roll",
+      "ingredients": [
+       "minecraft:bread"
+      ]
+     }
+    },
+    {
+     "key": "tasting_create_honeyed_apple",
+     "title": "蜜渍苹果",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "create:honeyed_apple",
+     "optional": true,
+     "deps": [
+      "tasting_create_sweet_roll"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/create_honeyed_apple",
+       "name": "尝一份蜜渍苹果"
+      }
+     ],
+     "text": [
+      "吃完一份蜜渍苹果。物品编号 create:honeyed_apple。",
+      "往注液器里送蜂蜜，底下放普通苹果。两种甜点轮做时记得切换供液。"
+     ],
+     "tasting": {
+      "recipe": "create:filling/honeyed_apple",
+      "ingredients": [
+       "minecraft:apple"
+      ]
+     }
+    },
+    {
+     "key": "tasting_farmersdelight_chocolate_pie_slice",
+     "title": "巧克力派切片",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "farmersdelight:chocolate_pie_slice",
+     "optional": true,
+     "deps": [
+      "tasting_create_honeyed_apple"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/farmersdelight_chocolate_pie_slice",
+       "name": "尝一份巧克力派切片"
+      }
+     ],
+     "text": [
+      "吃完一份巧克力派切片。物品编号 farmersdelight:chocolate_pie_slice。",
+      "巧克力派整只留给砧板，用刀切好再带一片出门。"
+     ],
+     "tasting": {
+      "recipe": "farmersdelight:cutting/chocolate_pie",
+      "ingredients": [
+       "farmersdelight:chocolate_pie"
+      ]
+     }
+    },
+    {
+     "key": "tasting_farmersdelight_sweet_berry_cheesecake_slice",
+     "title": "甜浆果芝士派切片",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "farmersdelight:sweet_berry_cheesecake_slice",
+     "optional": true,
+     "deps": [
+      "tasting_farmersdelight_chocolate_pie_slice"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/farmersdelight_sweet_berry_cheesecake_slice",
+       "name": "尝一份甜浆果芝士派切片"
+      }
+     ],
+     "text": [
+      "吃完一份甜浆果芝士派切片。物品编号 farmersdelight:sweet_berry_cheesecake_slice。",
+      "给聚餐留整块芝士派，另取一块上砧板分切。要吃背包里的切片。"
+     ],
+     "tasting": {
+      "recipe": "farmersdelight:cutting/sweet_berry_cheesecake",
+      "ingredients": [
+       "farmersdelight:sweet_berry_cheesecake"
+      ]
+     }
+    },
+    {
+     "key": "tasting_delightful_baklava_slice",
+     "title": "巴克拉瓦切片",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "delightful:baklava_slice",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/delightful_baklava_slice",
+       "name": "尝一份巴克拉瓦切片"
+      }
+     ],
+     "text": [
+      "吃完一份巴克拉瓦切片。物品编号 delightful:baklava_slice。",
+      "面团和烤坚果可以做巴克拉瓦。把做好的整盘拿到砧板上切一块。"
+     ],
+     "tasting": {
+      "recipe": "delightful:cutting/baklava",
+      "ingredients": [
+       "delightful:baklava"
+      ]
+     }
+    },
+    {
+     "key": "tasting_delightful_cantaloupe_bread",
+     "title": "甜瓜面包",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "delightful:cantaloupe_bread",
+     "optional": true,
+     "deps": [
+      "tasting_delightful_baklava_slice"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/delightful_cantaloupe_bread",
+       "name": "尝一份甜瓜面包"
+      }
+     ],
+     "text": [
+      "吃完一份甜瓜面包。物品编号 delightful:cantaloupe_bread。",
+      "取甜瓜片、面团和糖。种子留给下一轮播种，切片送面包房。"
+     ],
+     "tasting": {
+      "recipe": "delightful:food/cantaloupe_bread",
+      "ingredients": [
+       "farmersdelight:wheat_dough",
+       "delightful:cantaloupe_slice",
+       "minecraft:sugar"
+      ]
+     }
+    },
+    {
+     "key": "tasting_delightful_glow_jam_cookie",
+     "title": "发光果酱曲奇",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "delightful:glow_jam_cookie",
+     "optional": true,
+     "deps": [
+      "tasting_delightful_cantaloupe_bread"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/delightful_glow_jam_cookie",
+       "name": "尝一份发光果酱曲奇"
+      }
+     ],
+     "text": [
+      "吃完一份发光果酱曲奇。物品编号 delightful:glow_jam_cookie。",
+      "用两份小麦和发光果酱做曲奇。认准配方里的酱罐，先别拿生浆果。"
+     ],
+     "tasting": {
+      "recipe": "delightful:food/glow_jam_cookie",
+      "ingredients": [
+       "delightful:glow_jam_jar",
+       "minecraft:wheat",
+       "minecraft:wheat"
+      ]
+     }
+    },
+    {
+     "key": "tasting_delightful_smore",
+     "title": "烤棉花糖饼干",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "delightful:smore",
+     "optional": true,
+     "deps": [
+      "tasting_delightful_glow_jam_cookie"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/delightful_smore",
+       "name": "尝一份烤棉花糖饼干"
+      }
+     ],
+     "text": [
+      "吃完一份烤棉花糖饼干。物品编号 delightful:smore。",
+      "先把棉花糖烤熟，和巧克力一起夹在两块蜂蜜曲奇之间。"
+     ],
+     "tasting": {
+      "recipe": "delightful:food/smore_from_chocolate",
+      "ingredients": [
+       "farmersdelight:honey_cookie",
+       "bakery:chocolate_truffle",
+       "delightful:cooked_marshmallow_stick",
+       "farmersdelight:honey_cookie"
+      ]
+     }
+    },
+    {
+     "key": "tasting_delightful_matcha_ice_cream",
+     "title": "抹茶冰淇淋",
+     "pos": [
+      0,
+      6
+     ],
+     "icon": "delightful:matcha_ice_cream",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/delightful_matcha_ice_cream",
+       "name": "尝一份抹茶冰淇淋"
+      }
+     ],
+     "text": [
+      "吃完一份抹茶冰淇淋。物品编号 delightful:matcha_ice_cream。",
+      "把抹茶、奶、冰和糖装进碗里。采冰时用精准采集保住冰块。"
+     ],
+     "tasting": {
+      "recipe": "delightful:food/matcha_ice_cream_no_neapolitan",
+      "ingredients": [
+       "minecraft:bowl",
+       "delightful:matcha",
+       "minecraft:milk_bucket",
+       "minecraft:ice",
+       "minecraft:sugar"
+      ]
+     }
+    },
+    {
+     "key": "tasting_delightful_salmonberry_milkshake",
+     "title": "大树莓奶昔",
+     "pos": [
+      3,
+      6
+     ],
+     "icon": "delightful:salmonberry_milkshake",
+     "optional": true,
+     "deps": [
+      "tasting_delightful_matcha_ice_cream"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/delightful_salmonberry_milkshake",
+       "name": "尝一份大树莓奶昔"
+      }
+     ],
+     "text": [
+      "喝完一瓶大树莓奶昔。物品编号 delightful:salmonberry_milkshake。",
+      "先做大树莓冰淇淋，再加入牛奶。把三只空玻璃瓶摆出来分装。"
+     ],
+     "tasting": {
+      "recipe": "delightful:food/salmonberry_milkshake",
+      "ingredients": [
+       "minecraft:glass_bottle",
+       "minecraft:glass_bottle",
+       "minecraft:glass_bottle",
+       "delightful:salmonberry_ice_cream",
+       "minecraft:milk_bucket"
+      ]
+     }
+    },
+    {
+     "key": "tasting_farmersdelight_melon_popsicle",
+     "title": "西瓜冰棍",
+     "pos": [
+      6,
+      6
+     ],
+     "icon": "farmersdelight:melon_popsicle",
+     "optional": true,
+     "deps": [
+      "tasting_delightful_salmonberry_milkshake"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/farmersdelight_melon_popsicle",
+       "name": "尝一份西瓜冰棍"
+      }
+     ],
+     "text": [
+      "吃完一份西瓜冰棍。物品编号 farmersdelight:melon_popsicle。",
+      "在 EMI 里找迷你西瓜的做法。备好两块冰和一根木棍，就能做随身冰棍。"
+     ],
+     "tasting": {
+      "recipe": "delightful:food/melon_popsicle_from_mini_melon",
+      "ingredients": [
+       "minecraft:ice",
+       "delightful:mini_melon",
+       "minecraft:stick",
+       "minecraft:ice"
+      ]
+     }
+    },
+    {
+     "key": "tasting_delightful_rock_candy",
+     "title": "硬糖棒",
+     "pos": [
+      9,
+      6
+     ],
+     "icon": "delightful:rock_candy",
+     "optional": true,
+     "deps": [
+      "tasting_farmersdelight_melon_popsicle"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/delightful_rock_candy",
+       "name": "尝一份硬糖棒"
+      }
+     ],
+     "text": [
+      "吃完一份硬糖棒。物品编号 delightful:rock_candy。",
+      "厨锅里放玫瑰石英、糖和浆果。留根木棍接糖，别只带碗。"
+     ],
+     "tasting": {
+      "recipe": "delightful:food/cooking/rock_candy",
+      "ingredients": [
+       "create:rose_quartz",
+       "minecraft:sugar",
+       "minecraft:sweet_berries"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "tasting_wild",
+   "file": "tasting_wild",
+   "group": "tasting",
+   "title": "暮林到深谷",
+   "icon": "alexscaves:serene_salad",
+   "subtitle": [
+    "自己吃完才登记，带在身上或替别人做都不算。留点饥饿值，按物品编号在 EMI 查做法。"
+   ],
+   "quests": [
+    {
+     "key": "tasting_ars_nouveau_source_berry_roll",
+     "title": "魔源浆果卷",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "ars_nouveau:source_berry_roll",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/ars_nouveau_source_berry_roll",
+       "name": "尝一份魔源浆果卷"
+      }
+     ],
+     "text": [
+      "吃完一份魔源浆果卷。物品编号 ars_nouveau:source_berry_roll。",
+      "魔源浆果和面团配奶做成卷。回程前给下一道派留些浆果。"
+     ],
+     "tasting": {
+      "recipe": "ars_nouveau:source_berry_roll",
+      "ingredients": [
+       "farmersdelight:wheat_dough",
+       "minecraft:milk_bucket",
+       "ars_nouveau:sourceberry_bush"
+      ]
+     }
+    },
+    {
+     "key": "tasting_delightful_source_berry_pie_slice",
+     "title": "魔源浆果派切片",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "delightful:source_berry_pie_slice",
+     "optional": true,
+     "deps": [
+      "tasting_ars_nouveau_source_berry_roll"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/delightful_source_berry_pie_slice",
+       "name": "尝一份魔源浆果派切片"
+      }
+     ],
+     "text": [
+      "吃完一份魔源浆果派切片。物品编号 delightful:source_berry_pie_slice。",
+      "先做新生魔艺的整只魔源浆果派。用刀在砧板上切成能随身吃的份量。"
+     ],
+     "tasting": {
+      "recipe": "delightful:integration/ars_nouveau/cutting/source_berry_pie",
+      "ingredients": [
+       "ars_nouveau:source_berry_pie"
+      ]
+     }
+    },
+    {
+     "key": "tasting_alexsmobs_mosquito_repellent_stew",
+     "title": "驱蚊炖菜",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "alexsmobs:mosquito_repellent_stew",
+     "optional": true,
+     "deps": [
+      "tasting_delightful_source_berry_pie_slice"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/alexsmobs_mosquito_repellent_stew",
+       "name": "尝一份驱蚊炖菜"
+      }
+     ],
+     "text": [
+      "吃完一份驱蚊炖菜。物品编号 alexsmobs:mosquito_repellent_stew。",
+      "带空玻璃瓶去找臭鼬。取一只臭屁瓶、两份鲎虫卵和一个碗合成。"
+     ],
+     "tasting": {
+      "recipe": "alexsmobs:mosquito_repellent_stew",
+      "ingredients": [
+       "minecraft:bowl",
+       "alexsmobs:triops_eggs",
+       "alexsmobs:stink_bottle",
+       "alexsmobs:triops_eggs"
+      ]
+     }
+    },
+    {
+     "key": "tasting_alexsmobs_cooked_moose_ribs",
+     "title": "熟驼鹿排",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "alexsmobs:cooked_moose_ribs",
+     "optional": true,
+     "deps": [
+      "tasting_alexsmobs_mosquito_repellent_stew"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/alexsmobs_cooked_moose_ribs",
+       "name": "尝一份熟驼鹿排"
+      }
+     ],
+     "text": [
+      "吃完一份熟驼鹿排。物品编号 alexsmobs:cooked_moose_ribs。",
+      "从寒林带回驼鹿排后，直接在营火上烤。生熟肉分格存放方便装包。"
+     ],
+     "tasting": {
+      "recipe": "alexsmobs:cooked_moose_ribs_campfire",
+      "ingredients": [
+       "alexsmobs:moose_ribs"
+      ]
+     }
+    },
+    {
+     "key": "tasting_twilightforest_cooked_meef",
+     "title": "牛头人肉排",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "twilightforest:cooked_meef",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/twilightforest_cooked_meef",
+       "name": "尝一份牛头人肉排"
+      }
+     ],
+     "text": [
+      "吃完一份牛头人肉排。物品编号 twilightforest:cooked_meef。",
+      "把暮色迷宫的生牛头人肉单独烤熟，和普通牛排分开收。"
+     ],
+     "tasting": {
+      "recipe": "twilightforest:food/campfired_meef",
+      "ingredients": [
+       "twilightforest:raw_meef"
+      ]
+     }
+    },
+    {
+     "key": "tasting_the_bumblezone_bee_soup",
+     "title": "蜜蜂汤",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "the_bumblezone:bee_soup",
+     "optional": true,
+     "deps": [
+      "tasting_twilightforest_cooked_meef"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/the_bumblezone_bee_soup",
+       "name": "尝一份蜜蜂汤"
+      }
+     ],
+     "text": [
+      "吃完一份蜜蜂汤。物品编号 the_bumblezone:bee_soup。",
+      "留一份蜜蜂面包和一根蜂刺，再拿两片蜜脾、甜菜根和土豆装碗。"
+     ],
+     "tasting": {
+      "recipe": "the_bumblezone:bee_soup",
+      "ingredients": [
+       "the_bumblezone:bee_bread",
+       "minecraft:bowl",
+       "minecraft:beetroot",
+       "minecraft:potato",
+       "minecraft:honeycomb",
+       "minecraft:honeycomb",
+       "the_bumblezone:bee_stinger"
+      ]
+     }
+    },
+    {
+     "key": "tasting_undergarden_roasted_underbeans",
+     "title": "烤深暗豆",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "undergarden:roasted_underbeans",
+     "optional": true,
+     "deps": [
+      "tasting_the_bumblezone_bee_soup"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/undergarden_roasted_underbeans",
+       "name": "尝一份烤深暗豆"
+      }
+     ],
+     "text": [
+      "吃完一份烤深暗豆。物品编号 undergarden:roasted_underbeans。",
+      "给地下花园的豆子留一个熔炉格。先留下要种的那批，再把余下的烤熟。"
+     ],
+     "tasting": {
+      "recipe": "undergarden:smelt_underbeans",
+      "ingredients": [
+       "undergarden:underbeans"
+      ]
+     }
+    },
+    {
+     "key": "tasting_delightful_gloomgourd_pie_slice",
+     "title": "黯瓜派切片",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "delightful:gloomgourd_pie_slice",
+     "optional": true,
+     "deps": [
+      "tasting_undergarden_roasted_underbeans"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/delightful_gloomgourd_pie_slice",
+       "name": "尝一份黯瓜派切片"
+      }
+     ],
+     "text": [
+      "吃完一份黯瓜派切片。物品编号 delightful:gloomgourd_pie_slice。",
+      "地下花园的黯瓜派可以带回地面再切。要用砧板和刀，整只留在物品栏不会登记。"
+     ],
+     "tasting": {
+      "recipe": "delightful:integration/undergarden/cutting/gloomgourd_pie",
+      "ingredients": [
+       "undergarden:gloomgourd_pie"
+      ]
+     }
+    },
+    {
+     "key": "tasting_undergarden_inky_stew",
+     "title": "墨黑煲",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "undergarden:inky_stew",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/undergarden_inky_stew",
+       "name": "尝一份墨黑煲"
+      }
+     ],
+     "text": [
+      "吃完一份墨黑煲。物品编号 undergarden:inky_stew。",
+      "找三朵墨黑蘑菇，放在厨锅里煮。带个空碗接汤，采集时按颜色分开。"
+     ],
+     "tasting": {
+      "recipe": "undergarden:inky_stew",
+      "ingredients": [
+       "undergarden:ink_mushroom",
+       "undergarden:ink_mushroom",
+       "undergarden:ink_mushroom"
+      ]
+     }
+    },
+    {
+     "key": "tasting_undergarden_cooked_gwibling",
+     "title": "熟微深鱼",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "undergarden:cooked_gwibling",
+     "optional": true,
+     "deps": [
+      "tasting_undergarden_inky_stew"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/undergarden_cooked_gwibling",
+       "name": "尝一份熟微深鱼"
+      }
+     ],
+     "text": [
+      "吃完一份熟微深鱼。物品编号 undergarden:cooked_gwibling。",
+      "取地下花园的生微深鱼，在熔炉里烤好。想留作鱼肉配料就另备一条。"
+     ],
+     "tasting": {
+      "recipe": "undergarden:smelt_gwibling",
+      "ingredients": [
+       "undergarden:raw_gwibling"
+      ]
+     }
+    },
+    {
+     "key": "tasting_alexscaves_serene_salad",
+     "title": "幽静沙拉",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "alexscaves:serene_salad",
+     "optional": true,
+     "deps": [
+      "tasting_undergarden_cooked_gwibling"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/alexscaves_serene_salad",
+       "name": "尝一份幽静沙拉"
+      }
+     ],
+     "text": [
+      "吃完一份幽静沙拉。物品编号 alexscaves:serene_salad。",
+      "带碗到原始洞穴，收集蕨菜、星树果和松子拌成沙拉。"
+     ],
+     "tasting": {
+      "recipe": "alexscaves:serene_salad",
+      "ingredients": [
+       "alexscaves:fiddlehead",
+       "alexscaves:tree_star",
+       "alexscaves:pine_nuts",
+       "minecraft:bowl"
+      ]
+     }
+    },
+    {
+     "key": "tasting_alexscaves_primordial_soup",
+     "title": "原始汤",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "alexscaves:primordial_soup",
+     "optional": true,
+     "deps": [
+      "tasting_alexscaves_serene_salad"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/alexscaves_primordial_soup",
+       "name": "尝一份原始汤"
+      }
+     ],
+     "text": [
+      "吃完一份原始汤。物品编号 alexscaves:primordial_soup。",
+      "两份熟三叶虾尾配星树果装碗。给这道汤留下的是熟虾尾。"
+     ],
+     "tasting": {
+      "recipe": "alexscaves:primordial_soup",
+      "ingredients": [
+       "alexscaves:cooked_trilocaris_tail",
+       "alexscaves:cooked_trilocaris_tail",
+       "alexscaves:tree_star",
+       "minecraft:bowl"
+      ]
+     }
+    },
+    {
+     "key": "tasting_alexscaves_dinosaur_nugget",
+     "title": "恐龙肉块",
+     "pos": [
+      0,
+      6
+     ],
+     "icon": "alexscaves:dinosaur_nugget",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/alexscaves_dinosaur_nugget",
+       "name": "尝一份恐龙肉块"
+      }
+     ],
+     "text": [
+      "吃完一份恐龙肉块。物品编号 alexscaves:dinosaur_nugget。",
+      "把已经烤熟的恐龙肉骨分成小块。要兼尝整份的话多烤一块。"
+     ],
+     "tasting": {
+      "recipe": "alexscaves:dinosaur_nugget",
+      "ingredients": [
+       "alexscaves:cooked_dinosaur_chop"
+      ]
+     }
+    },
+    {
+     "key": "tasting_alexscaves_vesper_stew",
+     "title": "夜行蝠煲",
+     "pos": [
+      3,
+      6
+     ],
+     "icon": "alexscaves:vesper_stew",
+     "optional": true,
+     "deps": [
+      "tasting_alexscaves_dinosaur_nugget"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/alexscaves_vesper_stew",
+       "name": "尝一份夜行蝠煲"
+      }
+     ],
+     "text": [
+      "吃完一份夜行蝠煲。物品编号 alexscaves:vesper_stew。",
+      "离开幽暗洞穴前收一段荆棘枝条。带回去和夜行蝠翼、棕色蘑菇装碗。"
+     ],
+     "tasting": {
+      "recipe": "alexscaves:vesper_stew",
+      "ingredients": [
+       "alexscaves:vesper_wing",
+       "alexscaves:thornwood_branch",
+       "minecraft:brown_mushroom",
+       "minecraft:bowl"
+      ]
+     }
+    },
+    {
+     "key": "tasting_alexscaves_caramel_apple",
+     "title": "焦糖苹果",
+     "pos": [
+      6,
+      6
+     ],
+     "icon": "alexscaves:caramel_apple",
+     "optional": true,
+     "deps": [
+      "tasting_alexscaves_vesper_stew"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/alexscaves_caramel_apple",
+       "name": "尝一份焦糖苹果"
+      }
+     ],
+     "text": [
+      "吃完一份焦糖苹果。物品编号 alexscaves:caramel_apple。",
+      "在工作台中央放苹果，周围八格铺焦糖。给回程的补给箱留一颗。"
+     ],
+     "tasting": {
+      "recipe": "alexscaves:caramel_apple",
+      "ingredients": [
+       "alexscaves:caramel",
+       "alexscaves:caramel",
+       "alexscaves:caramel",
+       "alexscaves:caramel",
+       "minecraft:apple",
+       "alexscaves:caramel",
+       "alexscaves:caramel",
+       "alexscaves:caramel",
+       "alexscaves:caramel"
+      ]
+     }
+    },
+    {
+     "key": "tasting_alexscaves_cooked_dinosaur_chop",
+     "title": "熟恐龙肉骨",
+     "pos": [
+      9,
+      6
+     ],
+     "icon": "alexscaves:cooked_dinosaur_chop",
+     "optional": true,
+     "deps": [
+      "tasting_alexscaves_caramel_apple"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/alexscaves_cooked_dinosaur_chop",
+       "name": "尝一份熟恐龙肉骨"
+      }
+     ],
+     "text": [
+      "吃完一份熟恐龙肉骨。物品编号 alexscaves:cooked_dinosaur_chop。",
+      "在营火边烤好整份恐龙肉骨。这份直接吃，先别拆成肉块。"
+     ],
+     "tasting": {
+      "recipe": "alexscaves:furnace/cooked_dinosaur_chop_campfire",
+      "ingredients": [
+       "alexscaves:dinosaur_chop"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "tasting_outside",
+   "file": "tasting_outside",
+   "group": "tasting",
+   "title": "穿门远行的行囊",
+   "icon": "endersdelight:ender_paella",
+   "subtitle": [
+    "自己吃完才登记，带在身上或替别人做都不算。留点饥饿值，按物品编号在 EMI 查做法。"
+   ],
+   "quests": [
+    {
+     "key": "tasting_farmersdelight_nether_salad",
+     "title": "下界沙拉",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "farmersdelight:nether_salad",
+     "optional": true,
+     "deps": [
+      "ch5_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/farmersdelight_nether_salad",
+       "name": "尝一份下界沙拉"
+      }
+     ],
+     "text": [
+      "吃完一份下界沙拉。物品编号 farmersdelight:nether_salad。",
+      "从两片菌林各带一朵菌，绯红菌和诡异菌配碗就能拌。"
+     ],
+     "tasting": {
+      "recipe": "farmersdelight:nether_salad",
+      "ingredients": [
+       "minecraft:crimson_fungus",
+       "minecraft:warped_fungus",
+       "minecraft:bowl"
+      ]
+     }
+    },
+    {
+     "key": "tasting_nethersdelight_grilled_strider",
+     "title": "烤炽足兽肉",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "nethersdelight:grilled_strider",
+     "optional": true,
+     "deps": [
+      "tasting_farmersdelight_nether_salad"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/nethersdelight_grilled_strider",
+       "name": "尝一份烤炽足兽肉"
+      }
+     ],
+     "text": [
+      "吃完一份烤炽足兽肉。物品编号 nethersdelight:grilled_strider。",
+      "除了炽足兽肉，两种菌和两种菌索也要各取一份，按 EMI 备料。"
+     ],
+     "tasting": {
+      "recipe": "nethersdelight:cooking/grilled_strider",
+      "ingredients": [
+       "nethersdelight:strider_slice",
+       "minecraft:warped_fungus",
+       "minecraft:crimson_fungus",
+       "minecraft:warped_roots",
+       "minecraft:crimson_roots"
+      ]
+     }
+    },
+    {
+     "key": "tasting_nethersdelight_nether_skewer",
+     "title": "下界烤串",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "nethersdelight:nether_skewer",
+     "optional": true,
+     "deps": [
+      "tasting_nethersdelight_grilled_strider"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/nethersdelight_nether_skewer",
+       "name": "尝一份下界烤串"
+      }
+     ],
+     "text": [
+      "吃完一份下界烤串。物品编号 nethersdelight:nether_skewer。",
+      "把烈焰棒留整根，配弹射珍珠和生炽足兽肉串好。"
+     ],
+     "tasting": {
+      "recipe": "nethersdelight:nether_skewer",
+      "ingredients": [
+       "nethersdelight:propelpearl",
+       "nethersdelight:strider_slice",
+       "minecraft:blaze_rod"
+      ]
+     }
+    },
+    {
+     "key": "tasting_endersdelight_crispy_skewer",
+     "title": "脆壳烤串",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "endersdelight:crispy_skewer",
+     "optional": true,
+     "deps": [
+      "tasting_nethersdelight_nether_skewer"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/endersdelight_crispy_skewer",
+       "name": "尝一份脆壳烤串"
+      }
+     ],
+     "text": [
+      "吃完一份脆壳烤串。物品编号 endersdelight:crispy_skewer。",
+      "用末影螨壳、木棍和两种紫颂果做串，一颗原样保留，一颗烧成爆裂紫颂果。"
+     ],
+     "tasting": {
+      "recipe": "endersdelight:crispy_skewer",
+      "ingredients": [
+       "endersdelight:mite_crust",
+       "minecraft:popped_chorus_fruit",
+       "minecraft:chorus_fruit",
+       "minecraft:stick"
+      ]
+     }
+    },
+    {
+     "key": "tasting_endersdelight_crawling_sandwich",
+     "title": "匍匐三明治",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "endersdelight:crawling_sandwich",
+     "optional": true,
+     "deps": [
+      "ch5_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/endersdelight_crawling_sandwich",
+       "name": "尝一份匍匐三明治"
+      }
+     ],
+     "text": [
+      "吃完一份匍匐三明治。物品编号 endersdelight:crawling_sandwich。",
+      "用面包夹潜影贝片和末影螨壳，最后配一颗生紫颂果。在安全处尝。"
+     ],
+     "tasting": {
+      "recipe": "endersdelight:crawling_sandwich",
+      "ingredients": [
+       "endersdelight:shulker_filet",
+       "endersdelight:mite_crust",
+       "minecraft:chorus_fruit",
+       "minecraft:bread"
+      ]
+     }
+    },
+    {
+     "key": "tasting_endersdelight_twisted_cereal",
+     "title": "扭曲麦片粥",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "endersdelight:twisted_cereal",
+     "optional": true,
+     "deps": [
+      "tasting_endersdelight_crawling_sandwich"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/endersdelight_twisted_cereal",
+       "name": "尝一份扭曲麦片粥"
+      }
+     ],
+     "text": [
+      "吃完一份扭曲麦片粥。物品编号 endersdelight:twisted_cereal。",
+      "把潜影碗和农夫乐事的奶瓶带上。爆裂紫颂果配末影人眼球、末影珍珠拌粥。"
+     ],
+     "tasting": {
+      "recipe": "endersdelight:twisted_cereal",
+      "ingredients": [
+       "endersdelight:enderman_sight",
+       "minecraft:ender_pearl",
+       "minecraft:popped_chorus_fruit",
+       "farmersdelight:milk_bottle",
+       "endersdelight:shulker_bowl"
+      ]
+     }
+    },
+    {
+     "key": "tasting_endersdelight_uncanny_cookies",
+     "title": "诡异曲奇",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "endersdelight:uncanny_cookies",
+     "optional": true,
+     "deps": [
+      "tasting_endersdelight_twisted_cereal"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/endersdelight_uncanny_cookies",
+       "name": "尝一份诡异曲奇"
+      }
+     ],
+     "text": [
+      "吃完一份诡异曲奇。物品编号 endersdelight:uncanny_cookies。",
+      "取两份小麦和一份糖。外岛带回的末影螨壳可以给曲奇添脆。"
+     ],
+     "tasting": {
+      "recipe": "endersdelight:uncanny_cookies",
+      "ingredients": [
+       "endersdelight:mite_crust",
+       "minecraft:sugar",
+       "minecraft:wheat",
+       "minecraft:wheat"
+      ]
+     }
+    },
+    {
+     "key": "tasting_endersdelight_strange_eclair",
+     "title": "奇异手指泡芙",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "endersdelight:strange_eclair",
+     "optional": true,
+     "deps": [
+      "tasting_endersdelight_uncanny_cookies"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/endersdelight_strange_eclair",
+       "name": "尝一份奇异手指泡芙"
+      }
+     ],
+     "text": [
+      "吃完一份奇异手指泡芙。物品编号 endersdelight:strange_eclair。",
+      "留一颗末影之眼做馅，外皮用两份小麦和糖。先备齐返程用品。"
+     ],
+     "tasting": {
+      "recipe": "endersdelight:strange_eclair",
+      "ingredients": [
+       "minecraft:ender_eye",
+       "minecraft:wheat",
+       "minecraft:wheat",
+       "minecraft:sugar"
+      ]
+     }
+    },
+    {
+     "key": "tasting_endersdelight_endermite_stew",
+     "title": "末影螨炖",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "endersdelight:endermite_stew",
+     "optional": true,
+     "deps": [
+      "ch5_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/endersdelight_endermite_stew",
+       "name": "尝一份末影螨炖"
+      }
+     ],
+     "text": [
+      "吃完一份末影螨炖。物品编号 endersdelight:endermite_stew。",
+      "拿一颗末影珍珠与末影螨壳煮汤，另取潜影碗盛出。"
+     ],
+     "tasting": {
+      "recipe": "endersdelight:cooking/endermite_stew",
+      "ingredients": [
+       "minecraft:ender_pearl",
+       "endersdelight:mite_crust"
+      ]
+     }
+    },
+    {
+     "key": "tasting_endersdelight_amberveil_stew",
+     "title": "琥珀伞菇炖汤",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "endersdelight:amberveil_stew",
+     "optional": true,
+     "deps": [
+      "tasting_endersdelight_endermite_stew"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/endersdelight_amberveil_stew",
+       "name": "尝一份琥珀伞菇炖汤"
+      }
+     ],
+     "text": [
+      "吃完一份琥珀伞菇炖汤。物品编号 endersdelight:amberveil_stew。",
+      "用琥珀伞菇煮汤，配虚空胡椒、以太藏红花和紫颂花。采花记得留下种苗。"
+     ],
+     "tasting": {
+      "recipe": "endersdelight:cooking/amberveil_stew",
+      "ingredients": [
+       "endersdelight:amberveil",
+       "endersdelight:crushed_voidpepper",
+       "endersdelight:ethereal_saffron",
+       "minecraft:chorus_flower"
+      ]
+     }
+    },
+    {
+     "key": "tasting_endersdelight_chicken_curry",
+     "title": "鸡肉咖喱",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "endersdelight:chicken_curry",
+     "optional": true,
+     "deps": [
+      "tasting_endersdelight_amberveil_stew"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/endersdelight_chicken_curry",
+       "name": "尝一份鸡肉咖喱"
+      }
+     ],
+     "text": [
+      "吃完一份鸡肉咖喱。物品编号 endersdelight:chicken_curry。",
+      "锅里要同时放一份生鸡肉和一份生鸡肉块。另备大米、琥珀伞菇和两种香料。"
+     ],
+     "tasting": {
+      "recipe": "endersdelight:cooking/chicken_curry",
+      "ingredients": [
+       "endersdelight:amberveil",
+       "endersdelight:ethereal_saffron",
+       "endersdelight:crushed_voidpepper",
+       "minecraft:chicken",
+       "farmersdelight:chicken_cuts",
+       "farmersdelight:rice"
+      ]
+     }
+    },
+    {
+     "key": "tasting_endersdelight_steak_fries",
+     "title": "牛排配薯条",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "endersdelight:steak_fries",
+     "optional": true,
+     "deps": [
+      "tasting_endersdelight_chicken_curry"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/endersdelight_steak_fries",
+       "name": "尝一份牛排配薯条"
+      }
+     ],
+     "text": [
+      "吃完一份牛排配薯条。物品编号 endersdelight:steak_fries。",
+      "生牛肉配马铃薯，加入虚空胡椒和农夫乐事的奶瓶，拿潜影碗接菜。"
+     ],
+     "tasting": {
+      "recipe": "endersdelight:cooking/steak_fries",
+      "ingredients": [
+       "endersdelight:crushed_voidpepper",
+       "minecraft:beef",
+       "farmersdelight:milk_bottle",
+       "minecraft:potato"
+      ]
+     }
+    },
+    {
+     "key": "tasting_endersdelight_pearl_pasta",
+     "title": "珍珠意面",
+     "pos": [
+      0,
+      6
+     ],
+     "icon": "endersdelight:pearl_pasta",
+     "optional": true,
+     "deps": [
+      "ch5_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/endersdelight_pearl_pasta",
+       "name": "尝一份珍珠意面"
+      }
+     ],
+     "text": [
+      "吃完一份珍珠意面。物品编号 endersdelight:pearl_pasta。",
+      "把紫颂果榨成汁，拿去和生面条、末影珍珠一起煮，带好潜影碗。"
+     ],
+     "tasting": {
+      "recipe": "endersdelight:cooking/pearl_pasta",
+      "ingredients": [
+       "minecraft:ender_pearl",
+       "farmersdelight:raw_pasta",
+       "endersdelight:chorus_juice"
+      ]
+     }
+    },
+    {
+     "key": "tasting_endersdelight_ender_paella",
+     "title": "末影海鲜饭",
+     "pos": [
+      3,
+      6
+     ],
+     "icon": "endersdelight:ender_paella",
+     "optional": true,
+     "deps": [
+      "tasting_endersdelight_pearl_pasta"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/endersdelight_ender_paella",
+       "name": "尝一份末影海鲜饭"
+      }
+     ],
+     "text": [
+      "吃完一份末影海鲜饭。物品编号 endersdelight:ender_paella。",
+      "取大米、紫颂花、末影人眼球和潜影贝片做一锅饭，别把花全拿去种。"
+     ],
+     "tasting": {
+      "recipe": "endersdelight:cooking/ender_paella",
+      "ingredients": [
+       "endersdelight:enderman_sight",
+       "endersdelight:shulker_filet",
+       "minecraft:chorus_flower",
+       "farmersdelight:rice"
+      ]
+     }
+    },
+    {
+     "key": "tasting_endersdelight_veil_of_flames_risotto",
+     "title": "焰幕烩饭",
+     "pos": [
+      6,
+      6
+     ],
+     "icon": "endersdelight:veil_of_flames_risotto",
+     "optional": true,
+     "deps": [
+      "tasting_endersdelight_ender_paella"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/endersdelight_veil_of_flames_risotto",
+       "name": "尝一份焰幕烩饭"
+      }
+     ],
+     "text": [
+      "吃完一份焰幕烩饭。物品编号 endersdelight:veil_of_flames_risotto。",
+      "这份烩饭用琥珀伞菇、以太藏红花和紫颂花。用潜影碗取餐。"
+     ],
+     "tasting": {
+      "recipe": "endersdelight:cooking/veil_of_flames_risotto",
+      "ingredients": [
+       "endersdelight:amberveil",
+       "endersdelight:ethereal_saffron",
+       "minecraft:chorus_flower"
+      ]
+     }
+    },
+    {
+     "key": "tasting_endersdelight_amberveiled_curry",
+     "title": "琥珀伞菇咖喱",
+     "pos": [
+      9,
+      6
+     ],
+     "icon": "endersdelight:amberveiled_curry",
+     "optional": true,
+     "deps": [
+      "tasting_endersdelight_veil_of_flames_risotto"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:tasting/endersdelight_amberveiled_curry",
+       "name": "尝一份琥珀伞菇咖喱"
+      }
+     ],
+     "text": [
+      "吃完一份琥珀伞菇咖喱。物品编号 endersdelight:amberveiled_curry。",
+      "要做简餐时只取琥珀伞菇、虚空胡椒和紫颂花，给鸡肉咖喱省下藏红花。"
+     ],
+     "tasting": {
+      "recipe": "endersdelight:cooking/amberveiled_curry",
+      "ingredients": [
+       "endersdelight:amberveil",
+       "endersdelight:crushed_voidpepper",
+       "minecraft:chorus_flower"
+      ]
+     }
+    }
+   ]
   }
  ],
  "facts": [
@@ -109077,7 +112690,29 @@
   "railways:handcar",
   "railways:portable_fuel_interface",
   "railways:track_switch_andesite",
-  "railways:track_switch_brass"
+  "railways:track_switch_brass",
+  "alexscaves:caramel_apple",
+  "alexscaves:cooked_dinosaur_chop",
+  "alexscaves:cooked_lanternfish",
+  "alexscaves:cooked_mussel",
+  "alexscaves:cooked_trilocaris_tail",
+  "alexscaves:deep_sea_sushi_roll",
+  "alexscaves:dinosaur_nugget",
+  "alexscaves:primordial_soup",
+  "alexscaves:serene_salad",
+  "alexscaves:vesper_stew",
+  "aquaculture:sushi",
+  "aquamirae:cooked_spinefish",
+  "aquamirae:sea_stew",
+  "oceansdelight:cabbage_wrapped_elder_guardian",
+  "oceansdelight:cooked_stuffed_cod",
+  "oceansdelight:honey_fried_kelp",
+  "oceansdelight:seagrass_salad",
+  "the_bumblezone:bee_soup",
+  "thermal:hearty_stew",
+  "thermal:spring_salad",
+  "thermal:stuffed_pepper",
+  "thermal:xp_stew"
  ],
  "drops": [
   {

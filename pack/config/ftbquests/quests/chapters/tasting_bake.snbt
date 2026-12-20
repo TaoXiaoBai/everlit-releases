@@ -1,0 +1,382 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "tasting_bake"
+	group: "2BB82EB340499747"
+	icon: "bakery:apple_cupcake"
+	id: "2A3D23FD34C3817A"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.tasting_bakery_apple_cupcake.text0}"
+				"{everlit.quest.tasting_bakery_apple_cupcake.text1}"
+			]
+			icon: "bakery:apple_cupcake"
+			id: "7CFBC761A22CE958"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/bakery_apple_cupcake"
+					criterion: ""
+					id: "4F3E4C98D161E6DB"
+					title: "{everlit.quest.tasting_bakery_apple_cupcake.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_bakery_apple_cupcake.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7CFBC761A22CE958"]
+			description: [
+				"{everlit.quest.tasting_bakery_chocolate_glazed_cookie.text0}"
+				"{everlit.quest.tasting_bakery_chocolate_glazed_cookie.text1}"
+			]
+			icon: "bakery:chocolate_glazed_cookie"
+			id: "27C038E42D272745"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/bakery_chocolate_glazed_cookie"
+					criterion: ""
+					id: "33F0D07007031A43"
+					title: "{everlit.quest.tasting_bakery_chocolate_glazed_cookie.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_bakery_chocolate_glazed_cookie.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["27C038E42D272745"]
+			description: [
+				"{everlit.quest.tasting_bakery_chocolate_truffle.text0}"
+				"{everlit.quest.tasting_bakery_chocolate_truffle.text1}"
+			]
+			icon: "bakery:chocolate_truffle"
+			id: "3B9BCFE21D428161"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/bakery_chocolate_truffle"
+					criterion: ""
+					id: "56DFD2189EF050A5"
+					title: "{everlit.quest.tasting_bakery_chocolate_truffle.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_bakery_chocolate_truffle.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3B9BCFE21D428161"]
+			description: [
+				"{everlit.quest.tasting_bakery_jam_roll.text0}"
+				"{everlit.quest.tasting_bakery_jam_roll.text1}"
+			]
+			icon: "bakery:jam_roll"
+			id: "7944BC7B04C5212A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/bakery_jam_roll"
+					criterion: ""
+					id: "05E796997659C584"
+					title: "{everlit.quest.tasting_bakery_jam_roll.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_bakery_jam_roll.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.tasting_create_sweet_roll.text0}"
+				"{everlit.quest.tasting_create_sweet_roll.text1}"
+			]
+			icon: "create:sweet_roll"
+			id: "56C7D124D30623E5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/create_sweet_roll"
+					criterion: ""
+					id: "27D7135E63F4B9DD"
+					title: "{everlit.quest.tasting_create_sweet_roll.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_create_sweet_roll.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["56C7D124D30623E5"]
+			description: [
+				"{everlit.quest.tasting_create_honeyed_apple.text0}"
+				"{everlit.quest.tasting_create_honeyed_apple.text1}"
+			]
+			icon: "create:honeyed_apple"
+			id: "603C406E536A9FB4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/create_honeyed_apple"
+					criterion: ""
+					id: "1774E27EE5E2CC6A"
+					title: "{everlit.quest.tasting_create_honeyed_apple.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_create_honeyed_apple.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["603C406E536A9FB4"]
+			description: [
+				"{everlit.quest.tasting_farmersdelight_chocolate_pie_slice.text0}"
+				"{everlit.quest.tasting_farmersdelight_chocolate_pie_slice.text1}"
+			]
+			icon: "farmersdelight:chocolate_pie_slice"
+			id: "765FBD6FC2A6A726"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/farmersdelight_chocolate_pie_slice"
+					criterion: ""
+					id: "4C6F83F4E791D13C"
+					title: "{everlit.quest.tasting_farmersdelight_chocolate_pie_slice.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_farmersdelight_chocolate_pie_slice.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["765FBD6FC2A6A726"]
+			description: [
+				"{everlit.quest.tasting_farmersdelight_sweet_berry_cheesecake_slice.text0}"
+				"{everlit.quest.tasting_farmersdelight_sweet_berry_cheesecake_slice.text1}"
+			]
+			icon: "farmersdelight:sweet_berry_cheesecake_slice"
+			id: "11E32B59F08983F8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/farmersdelight_sweet_berry_cheesecake_slice"
+					criterion: ""
+					id: "556B97F1D7F40C0A"
+					title: "{everlit.quest.tasting_farmersdelight_sweet_berry_cheesecake_slice.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_farmersdelight_sweet_berry_cheesecake_slice.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.tasting_delightful_baklava_slice.text0}"
+				"{everlit.quest.tasting_delightful_baklava_slice.text1}"
+			]
+			icon: "delightful:baklava_slice"
+			id: "299A2A26616DB584"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/delightful_baklava_slice"
+					criterion: ""
+					id: "230EC130C47097AC"
+					title: "{everlit.quest.tasting_delightful_baklava_slice.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_delightful_baklava_slice.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["299A2A26616DB584"]
+			description: [
+				"{everlit.quest.tasting_delightful_cantaloupe_bread.text0}"
+				"{everlit.quest.tasting_delightful_cantaloupe_bread.text1}"
+			]
+			icon: "delightful:cantaloupe_bread"
+			id: "34BA60489CEBA4FA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/delightful_cantaloupe_bread"
+					criterion: ""
+					id: "1660A1CD8A3D053F"
+					title: "{everlit.quest.tasting_delightful_cantaloupe_bread.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_delightful_cantaloupe_bread.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["34BA60489CEBA4FA"]
+			description: [
+				"{everlit.quest.tasting_delightful_glow_jam_cookie.text0}"
+				"{everlit.quest.tasting_delightful_glow_jam_cookie.text1}"
+			]
+			icon: "delightful:glow_jam_cookie"
+			id: "186EB55F652B6623"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/delightful_glow_jam_cookie"
+					criterion: ""
+					id: "7E56E9151C14A536"
+					title: "{everlit.quest.tasting_delightful_glow_jam_cookie.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_delightful_glow_jam_cookie.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["186EB55F652B6623"]
+			description: [
+				"{everlit.quest.tasting_delightful_smore.text0}"
+				"{everlit.quest.tasting_delightful_smore.text1}"
+			]
+			icon: "delightful:smore"
+			id: "3BEA2C0E598F39F9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/delightful_smore"
+					criterion: ""
+					id: "21E2CF9B60ED5502"
+					title: "{everlit.quest.tasting_delightful_smore.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_delightful_smore.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.tasting_delightful_matcha_ice_cream.text0}"
+				"{everlit.quest.tasting_delightful_matcha_ice_cream.text1}"
+			]
+			icon: "delightful:matcha_ice_cream"
+			id: "29B1D9B857AA7B01"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/delightful_matcha_ice_cream"
+					criterion: ""
+					id: "4DE3A91C7A86C84A"
+					title: "{everlit.quest.tasting_delightful_matcha_ice_cream.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_delightful_matcha_ice_cream.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["29B1D9B857AA7B01"]
+			description: [
+				"{everlit.quest.tasting_delightful_salmonberry_milkshake.text0}"
+				"{everlit.quest.tasting_delightful_salmonberry_milkshake.text1}"
+			]
+			icon: "delightful:salmonberry_milkshake"
+			id: "5F3B21EEE87F07C0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/delightful_salmonberry_milkshake"
+					criterion: ""
+					id: "45DBC3B7B4725DFD"
+					title: "{everlit.quest.tasting_delightful_salmonberry_milkshake.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_delightful_salmonberry_milkshake.title}"
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5F3B21EEE87F07C0"]
+			description: [
+				"{everlit.quest.tasting_farmersdelight_melon_popsicle.text0}"
+				"{everlit.quest.tasting_farmersdelight_melon_popsicle.text1}"
+			]
+			icon: "farmersdelight:melon_popsicle"
+			id: "733E7E028C1FE9E9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/farmersdelight_melon_popsicle"
+					criterion: ""
+					id: "3A1290C7452E51FD"
+					title: "{everlit.quest.tasting_farmersdelight_melon_popsicle.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_farmersdelight_melon_popsicle.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["733E7E028C1FE9E9"]
+			description: [
+				"{everlit.quest.tasting_delightful_rock_candy.text0}"
+				"{everlit.quest.tasting_delightful_rock_candy.text1}"
+			]
+			icon: "delightful:rock_candy"
+			id: "3C84E07CF4CAB3C0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/delightful_rock_candy"
+					criterion: ""
+					id: "08C44261F04F221B"
+					title: "{everlit.quest.tasting_delightful_rock_candy.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_delightful_rock_candy.title}"
+			x: 9.0d
+			y: 6.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.tasting_bake.sub0}"]
+	title: "{everlit.chapter.tasting_bake.title}"
+}

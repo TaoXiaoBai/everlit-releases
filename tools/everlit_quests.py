@@ -8,6 +8,7 @@
   groups    [{key, title}]
   chapters  [{key, file, title, icon, group, subtitle[], quests[]}]
   quest     {key, title, pos[x, y], deps[], min_deps, text[], tasks[], rewards[], icon, optional, repeatable, shape, size}
+            tasting：图标为吃完的成品，另记一条对应的配方编号和各物品格的样例。
             bench：手工作品的产物、工作台可登记的配方编号和每份产量。
             inspection：现场巡检的目标方块、属性、设施位置和副手样品。
             album：远征影集的 Exposure 取景或机位条件，由生成器写成进度。

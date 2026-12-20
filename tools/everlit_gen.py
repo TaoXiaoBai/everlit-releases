@@ -404,6 +404,15 @@ def outputs(root: Path):
     if quests:
         for rel, text in everlit_quests.build(quests).items():
             files[rel] = text.encode("utf-8")
+        # 食单以实际吃完为准，取得成品或学会配方都不算。
+        for page, quest in everlit_quests.all_quests(quests):
+            if page["group"] != "tasting":
+                continue
+            key = quest["key"].removeprefix("tasting_")
+            item = {"items": [quest["icon"]]}
+            criterion = {"trigger": "minecraft:consume_item", "conditions": {"item": item}}
+            path = f"{kjs}/data/everlit/advancements/tasting/{key}.json"
+            files[path] = (json.dumps({"criteria": {"taste": criterion}}, indent=2) + "\n").encode()
         # 同一作品可以有多种合成路径。只要取出其中一种配方的成品即可登记一次。
         for page, quest in everlit_quests.all_quests(quests):
             if page["group"] != "bench":

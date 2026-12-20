@@ -1,0 +1,14 @@
+{
+  "criteria": {
+    "taste": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "delightful:nut_butter_and_jam_sandwich"
+          ]
+        }
+      }
+    }
+  }
+}

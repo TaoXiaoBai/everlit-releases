@@ -195,6 +195,18 @@ def verify_capabilities(reg, sheets):
     return not bad, "、".join(sorted(bad)[:10]) if bad else f"{len(gates)} 条能力配方及传送机双核心"
 
 
+def tasting_recipe_ok(quest, objects):
+    """核对成品与每个物品格的样例。液体、工具和出锅容器不都在 getIngredients 里。"""
+    spec = quest["tasting"]
+    recipe = objects.get(spec["recipe"])
+    if not recipe:
+        return False
+    outputs, slots, _, count = recipe
+    sample = spec["ingredients"]
+    return (outputs == ["i:" + quest["icon"]] and count > 0 and len(slots) == len(sample) > 0
+            and all("i:" + item in slot for item, slot in zip(sample, slots)))
+
+
 def machine_slot_error(recipe, slots, inputs):
     """按输入格计数。标签里的多个候选只占一格，溶解室的流体另计。"""
     kind = recipe.get("type")
@@ -433,6 +445,13 @@ def main(out_dir: Path) -> int:
     missing = sorted(practice.difference(registered))
     report("实习手册进度已加载", bool(practice) and not missing,
            f"{len(practice) - len(missing)}/{len(practice)}，缺 {missing[:10]}")
+    dishes = [q for page, q in everlit_quests.all_quests(sheet) if page["group"] == "tasting"]
+    dishes_obj = load(reg / "recipes_all_obj.json") or {}
+    wrong = [q["icon"] for q in dishes if not tasting_recipe_ok(q, dishes_obj)
+             or q["tasks"][0]["advancement"] not in registered]
+    report("旅途食单 · 配方、物品格与进度", bool(dishes) and not wrong,
+           f"{len(dishes) - len(wrong)}/{len(dishes)}，不符 {wrong[:10]}")
+    del dishes_obj
     album = [q for page, q in everlit_quests.all_quests(sheet) if page["group"] == "album"]
     subjects = {t["type"] for q in album for t in q["album"].get("frame", {}).get("entities_in_frame", [])}
     sites = {q["album"]["camera"]["location"]["structure"] for q in album if "camera" in q["album"]}
