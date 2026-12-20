@@ -1025,6 +1025,17 @@ class Expansion(unittest.TestCase):
         profile = ci_inputs.ROOT / "tools/ci/client_profile.txt"
         self.assertFalse(profile.is_file() and profile.read_text().strip() == "player")
 
+    def test_menu_timing(self):
+        start = "[20Dec2026 23:59:12.999] [main/INFO] [Launcher/]: ModLauncher running: args"
+        log = "[00:02:12] [KubeJS/]: [everlit-ci] screen: 无 -> "
+        vanilla = log + "net.minecraft.client.gui.screens.TitleScreen"
+        ice = log.replace("02:12", "02:13") + "com.github.alexthe666.iceandfire.client.gui.IceAndFireMainMenu"
+        other = log + "net.minecraft.client.gui.screens.ConfirmScreen"
+        self.assertEqual(inspect_client.menu_timing([start, other, vanilla, ice]), ("记录", "180 秒，告警线 180 秒"))
+        self.assertEqual(inspect_client.menu_timing([start, ice]), ("**告警**", "181 秒，告警线 180 秒"))
+        for lines in ([], [vanilla, start], [start, other], [start, vanilla + " -> 无"]):
+            self.assertIn("无法计时", inspect_client.menu_timing(lines)[1])
+
     def test_river_kitchen(self):
         path = ci_inputs.ROOT / "pack/kubejs/data/everlit/advancements/harvest/river_catch.json"
         catch = json.loads(path.read_text())["criteria"]["catch"]

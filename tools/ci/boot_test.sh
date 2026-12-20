@@ -50,6 +50,14 @@ finish() {
     fi
     echo "| 启动到 Done 的秒数 | $BOOT_SECONDS |"
     echo "| 第二次启动到 Done 的秒数 | $BOOT_SECONDS_SECOND |"
+    # 原有秒数列供工作流取值，告警另列，不改变启动判定。
+    if [ "$STATUS" = done ] && [ "$STATUS_SECOND" = done ]; then
+      if (( BOOT_SECONDS > 300 || BOOT_SECONDS_SECOND > 300 )); then
+        echo "| 专服启动耗时 | **告警**，有一次超过 300 秒 |"
+      else
+        echo "| 专服启动耗时 | 未超过 300 秒 |"
+      fi
+    fi
     echo "| 堆内存上限 | $HEAP |"
     echo "| KubeJS 报错行数 | $kjs_errors |"
     echo "| 自测等待失败次数 | $WAIT_FAILED |"

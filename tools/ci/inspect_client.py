@@ -16,6 +16,24 @@ LINE = re.compile(r"^\[[^\]]*\] \[[^\]]*/(?P<level>[A-Z]+)\] \[(?P<logger>[^\]]*
 RESOURCE = re.compile(r"Missing textures in model|Unable to load model|Using missing texture|Missing sprite|Unable to resolve texture|Failed to load model|Couldn't load|Missing model", re.I)
 
 
+def menu_timing(lines, limit=180):
+    """Forge latest.log 用本地时间。只认本轮真正打开的原版或冰火标题界面。"""
+    start = None
+    for line in lines:
+        stamp = re.match(r"^\[(?:[^\]]* )?(\d\d):(\d\d):(\d\d)(?:[.,]\d+)?\]", line)
+        if not stamp:
+            continue
+        h, m, sec = map(int, stamp.groups())
+        now = h * 3600 + m * 60 + sec
+        if "ModLauncher running:" in line:
+            start = now
+        elif start is not None and re.search(
+                r"\[everlit-ci\] screen: .* -> (?:net\.minecraft\.client\.gui\.screens\.TitleScreen|"
+                r"com\.github\.alexthe666\.iceandfire\.client\.gui\.IceAndFireMainMenu)\s*$", line):
+            elapsed = (now - start) % 86400
+            return ("**告警**" if elapsed > limit else "记录", f"{elapsed} 秒，告警线 {limit} 秒")
+    return "**告警**", "未找到启动或主菜单事件，无法计时"
+
 
 def structure_errors(lines):
     # 锚点随模板而异。只识别这两类游戏报错，不依赖某份存档的坐标。
@@ -116,6 +134,8 @@ def main(argv):
         print("\nstate=failure\ndesc=没有客户端日志")
         return 1
     text = log.read_text(encoding="utf-8", errors="replace").splitlines()
+    level, timing = menu_timing(text)
+    print(f"| 启动到主菜单的秒数 | {level} | {timing} |")
     compat = compat_errors.failures(text)
     structures = structure_errors(text)
     print(f"| 结构放置 | {'**不符**' if structures else '通过'} | 悬挂位置异常 {structures['anchor']}，感测体监听异常 {structures['sensor']} |")
