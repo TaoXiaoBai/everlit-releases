@@ -272,7 +272,7 @@ function everlitSelftestTrials(server) {
   everlitSelftestRecord('限时出货与速通进度注册', recipes.length == 9, recipes.join(','))
   var previous = fake.getItemInHand(Hand.MAIN_HAND)
   try {
-    function target(pair) {
+    var target = function (pair) {
       var criterion = get('strike_' + pair[0]).getCriteria().get('record').getTrigger()
       function check(id, item, hit, expected) {
         fake.setItemInHand(Hand.MAIN_HAND, Item.of('minecraft:' + item))

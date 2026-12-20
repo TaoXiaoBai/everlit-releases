@@ -81,6 +81,30 @@ function everlitPlayertestRun(server, player) {
 
   everlitPlayertestRecord('记录：登录的是真玩家', true, String(player.username) + '；类 ' + String(player.getClass().getName()))
 
+  everlitPlayertestGroup('单人世界近战条件', function () {
+    var Predicate = Java.loadClass('net.minecraft.advancements.critereon.EntityPredicate')
+    var previous = player.getItemInHand(InteractionHand.MAIN_HAND).copy()
+    var damage = player.level.damageSources()
+    var cases = [['zombie', 'wooden_sword'], ['skeleton', 'stone_axe'], ['creeper', 'iron_pickaxe']]
+    try {
+      cases.forEach(function (pair) {
+        var key = new ResourceLocation('everlit', 'trial/strike_' + pair[0])
+        var entry = server.getAdvancements().getAdvancement(key)
+        var progress = player.getAdvancements().getOrStartProgress(entry)
+        var trigger = entry.getCriteria().get('record').getTrigger()
+        var mob = player.level.createEntity('minecraft:' + pair[0])
+        player.setItemInHand(InteractionHand.MAIN_HAND, Item.of('minecraft:' + pair[1]))
+        var context = Predicate.createContext(player, mob)
+        var melee = trigger.matches(player, context, damage.playerAttack(player))
+        var fire = trigger.matches(player, context, damage.onFire())
+        everlitPlayertestRecord('限定装备只匹配近战且不发进度 ' + pair[0],
+          melee && !fire && !progress.isDone(), String(key))
+      })
+    } finally {
+      player.setItemInHand(InteractionHand.MAIN_HAND, previous)
+    }
+  })
+
   everlitPlayertestGroup('限时出货按游戏账号记账', function () {
     var id = global.everlitAccountId(player)
     var rate = 'everlit_rate_' + id + '_artisan_'
