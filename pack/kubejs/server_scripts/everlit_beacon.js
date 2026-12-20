@@ -1,4 +1,4 @@
-// 灯塔。手写脚本，规格见 docs/DESIGN.md 第 6 节。九级灯塔共用这一份逻辑。
+// 灯塔。手写脚本，规格见 docs/DESIGN.md 第 6 节。九种实体结构共用这一份逻辑。
 // 写法约定：只用 var 和具名函数（Rhino 对回调里的 const 会报 redeclaration）。
 // 对外的函数都挂在 global.everlitBeacon 上，CI 自测脚本会直接调用它们。
 
@@ -133,10 +133,11 @@ function everlitBeaconCandidates(list, dim, x, z) {
     var cells = {}
     for (var i = 0; i < list.length; i++) {
       var b = list[i]
-      var left = Math.floor((b.x + 0.5 - EVERLIT_COVER_MAX) / EVERLIT_COVER_CELL)
-      var right = Math.floor((b.x + 0.5 + EVERLIT_COVER_MAX) / EVERLIT_COVER_CELL)
-      var front = Math.floor((b.z + 0.5 - EVERLIT_COVER_MAX) / EVERLIT_COVER_CELL)
-      var back = Math.floor((b.z + 0.5 + EVERLIT_COVER_MAX) / EVERLIT_COVER_CELL)
+      var maximum = b.level > 9 ? 192 : EVERLIT_COVER_MAX
+      var left = Math.floor((b.x + 0.5 - maximum) / EVERLIT_COVER_CELL)
+      var right = Math.floor((b.x + 0.5 + maximum) / EVERLIT_COVER_CELL)
+      var front = Math.floor((b.z + 0.5 - maximum) / EVERLIT_COVER_CELL)
+      var back = Math.floor((b.z + 0.5 + maximum) / EVERLIT_COVER_CELL)
       for (var cx = left; cx <= right; cx++) {
         for (var cz = front; cz <= back; cz++) {
           var key = b.dim + '/' + cx + '/' + cz
@@ -343,7 +344,11 @@ function everlitBeaconWithin(px, pz, x, z, radius) {
 }
 
 function everlitBeaconRadius(beacon, now) {
-  var base = EVERLIT_BEACON_LEVELS[beacon.level].radius
+  var base = EVERLIT_BEACON_LEVELS[beacon.level > 9 ? 9 : beacon.level].radius
+  if (beacon.level > 9 && (beacon.builderUntil > now || beacon.harvestUntil > now)) {
+    var extra = beacon.level - 9
+    base += 16 * extra / (extra + 1)
+  }
   return beacon.builderUntil > now ? base * 1.5 : base
 }
 
@@ -355,7 +360,7 @@ function everlitBeaconTakeFuel(level, beacon, tag) {
 
 // 双路同时缺料时顺便记录有没有窑炉火种。空箱、杂物箱只遍历一次。
 // 取过物品后容器可能移动堆叠，因此仍从头检查第二路。
-function everlitBeaconReadFuel(inventory, tag, other) {
+function everlitBeaconReadFuel(inventory, tag, other, need) {
   if (inventory == null) {
     return 0
   }
@@ -367,8 +372,19 @@ function everlitBeaconReadFuel(inventory, tag, other) {
     if (stack.hasTag(tag)) {
       // 模组容器可以展示物品却禁止提取。仅按实际取到的物品结算。
       if (other != null) other.checkBuilder = true // 即使提取失败也重新读取第二路
-      var taken = inventory.extractItem(slot, 1, false)
-      if (taken == null || taken.isEmpty() || taken.getCount() != 1 || !taken.hasTag(tag)) {
+      var request = 1
+      if (need > 0) {
+        var value = EVERLIT_FUEL_PERIOD_TICKS / EVERLIT_BUFF_PERIOD_TICKS
+        for (var rank = EVERLIT_FUEL_MAX_TIER; rank >= 2; rank--) {
+          if (stack.hasTag(tag + '_t' + rank)) {
+            value *= Math.pow(2, rank - 1)
+            break
+          }
+        }
+        request = Math.min(stack.getCount(), Math.ceil(need / value))
+      }
+      var taken = inventory.extractItem(slot, request, false)
+      if (taken == null || taken.isEmpty() || taken.getCount() < 1 || taken.getCount() > request || !taken.hasTag(tag)) {
         continue
       }
       var tier = 1
@@ -378,10 +394,66 @@ function everlitBeaconReadFuel(inventory, tag, other) {
           break
         }
       }
+      if (need > 0) return taken.getCount() * Math.pow(2, tier - 1)
       return tier
     }
   }
   return 0
+}
+
+// 九级以上按五秒为一份结算。余额用九级的五秒为单位，不足一次的余量随塔保存。
+// 单次最多结算一个本地堆叠和已有油路余额，不按等级循环。
+function everlitHighCredit(b, lane, now, units) {
+  var rate = Math.pow(2, b.level - 9)
+  var key = lane + 'Credit'
+  var total = (b[key] || 0) + units
+  var periods = Math.floor(total / rate)
+  b[key] = total % rate
+  b[lane + 'Until'] = now + periods * EVERLIT_BUFF_PERIOD_TICKS
+}
+
+function everlitHighNeed(b, lane) {
+  return Math.pow(2, b.level - 9) - (b[lane + 'Credit'] || 0)
+}
+
+function everlitHighUpgrade(event) {
+  var p = event.player
+  var list = everlitBeaconLoad(event.server)
+  var block = event.block
+  var i = everlitBeaconFind(list, String(event.level.dimension), block.x, block.y, block.z)
+  var b = list[i]
+  if (!b || !b.lit || b.level < 9 || !p.stages.has('everlit_lit_final') ||
+      event.item.nbt != null || event.item.isEmpty() || !p.getOffhandItem().isEmpty()) {
+    p.tell(Text.translate('everlit.grid.more_rules'))
+    return
+  }
+  var owns = b.grid == global.everlitAccountId(p)
+  if (b.grid && b.grid.indexOf('party_') == 0) {
+    var party = global.everlitParty(p)
+    owns = party && party.owner && b.grid == 'party_' + party.id
+  }
+  if (!owns) {
+    p.tell(Text.translate('everlit.grid.more_owner'))
+    return
+  }
+  var result = everlitBeaconCheck(event.level, block.x, block.y, block.z, 9)
+  if (!result.ok) {
+    p.tell(everlitBeaconWrongText(result.problems, 9))
+    return
+  }
+  var now = everlitBeaconNow(event.server)
+  var rate = Math.pow(2, b.level - 9)
+  if (!p.isCreative()) event.item.shrink(1)
+  b.level++
+  // 折回原油量再按新倍率分配，不能带着低阶剩余时间换高阶范围。
+  var lanes = ['harvest', 'builder']
+  for (var n = 0; n < lanes.length; n++) {
+    var lane = lanes[n]
+    var left = b[lane + 'Until'] - now
+    if (left > 0) everlitHighCredit(b, lane, now, Math.floor(left / EVERLIT_BUFF_PERIOD_TICKS) * rate)
+  }
+  everlitBeaconSave(event.server, list)
+  p.tell(Text.translate('everlit.grid.more', String(b.level), String(b.level - 9)))
 }
 
 // 给一座灯塔结算一次燃料：哪种增益已经到期，就试着取一个对应的火种。now 是 everlitBeaconNow 的值。
@@ -396,16 +468,20 @@ function everlitBeaconFuelOnce(server, beacon, now) {
   var taken = false
   var other = beacon.builderUntil <= now && beacon.harvestUntil <= now ? { checkBuilder: false } : null
   if (beacon.harvestUntil <= now) {
-    var harvestTier = everlitBeaconReadFuel(inventory, 'everlit:fuel_harvest', other)
+    var harvestTier = everlitBeaconReadFuel(inventory, 'everlit:fuel_harvest', other,
+      beacon.level > 9 ? everlitHighNeed(beacon, 'harvest') : 0)
     if (harvestTier > 0) {
-      beacon.harvestUntil = now + EVERLIT_FUEL_PERIOD_TICKS * Math.pow(2, harvestTier - 1)
+      if (beacon.level > 9) everlitHighCredit(beacon, 'harvest', now, harvestTier * EVERLIT_FUEL_PERIOD_TICKS / EVERLIT_BUFF_PERIOD_TICKS)
+      else beacon.harvestUntil = now + EVERLIT_FUEL_PERIOD_TICKS * Math.pow(2, harvestTier - 1)
       taken = true
     }
   }
   if (beacon.builderUntil <= now && (other == null || other.checkBuilder)) {
-    var builderTier = everlitBeaconReadFuel(inventory, 'everlit:fuel_builder', null)
+    var builderTier = everlitBeaconReadFuel(inventory, 'everlit:fuel_builder', null,
+      beacon.level > 9 ? everlitHighNeed(beacon, 'builder') : 0)
     if (builderTier > 0) {
-      beacon.builderUntil = now + EVERLIT_FUEL_PERIOD_TICKS * Math.pow(2, builderTier - 1)
+      if (beacon.level > 9) everlitHighCredit(beacon, 'builder', now, builderTier * EVERLIT_FUEL_PERIOD_TICKS / EVERLIT_BUFF_PERIOD_TICKS)
+      else beacon.builderUntil = now + EVERLIT_FUEL_PERIOD_TICKS * Math.pow(2, builderTier - 1)
       taken = true
     }
   }
@@ -431,8 +507,15 @@ function everlitGridDraw(server, beacon, now) {
     var key = 'everlit_oil_' + beacon.grid + '_' + lanes[i]
     var balance = data.getInt(key)
     if (balance <= 0) continue
-    data.putInt(key, balance - 1)
-    beacon[until] = now + EVERLIT_FUEL_PERIOD_TICKS
+    if (beacon.level > 9) {
+      var units = EVERLIT_FUEL_PERIOD_TICKS / EVERLIT_BUFF_PERIOD_TICKS
+      var draws = Math.min(balance, Math.ceil(everlitHighNeed(beacon, lanes[i]) / units))
+      data.putInt(key, balance - draws)
+      everlitHighCredit(beacon, lanes[i], now, draws * units)
+    } else {
+      data.putInt(key, balance - 1)
+      beacon[until] = now + EVERLIT_FUEL_PERIOD_TICKS
+    }
     changed = true
   }
   return changed
@@ -616,7 +699,9 @@ function everlitBeaconGrowCrops(server, beacon, now, samples) {
     return 0
   }
   var radius = everlitBeaconRadius(beacon, now)
-  var count = samples != null ? samples : Math.ceil(Math.PI * radius * radius / EVERLIT_CROP_COLUMN_PERIOD)
+  // 九级以上扩大取样范围，不增加单塔每五秒扫描列数。
+  var budget = beacon.level > 9 ? (beacon.builderUntil > now ? 168 : 112) : radius
+  var count = samples != null ? samples : Math.ceil(Math.PI * budget * budget / EVERLIT_CROP_COLUMN_PERIOD)
   var grown = 0
   for (var i = 0; i < count; i++) {
     var dx = Math.floor((Math.random() * 2 - 1) * radius)
@@ -689,10 +774,11 @@ function everlitFuelTimeText(until, now) {
 
 function everlitBeaconStatusLines(level, beacon, now) {
   var box = level.getBlock(beacon.x, beacon.y - 1, beacon.z).inventory
-  var lines = [Text.translate('everlit.beacon.status', String(beacon.level), String(everlitBeaconRadius(beacon, now)),
+  var lines = [Text.translate('everlit.beacon.status', String(beacon.level), String(Math.floor(100 * everlitBeaconRadius(beacon, now)) / 100),
     Text.translate(box == null ? 'everlit.beacon.box.off' : 'everlit.beacon.box.on'))]
   lines.push(beacon.harvestUntil > now ? Text.translate('everlit.beacon.hearth.on', everlitFuelTimeText(beacon.harvestUntil, now)) : Text.translate('everlit.beacon.hearth.off'))
   lines.push(beacon.builderUntil > now ? Text.translate('everlit.beacon.kiln.on', everlitFuelTimeText(beacon.builderUntil, now)) : Text.translate('everlit.beacon.kiln.off'))
+  if (beacon.level >= 9) lines.push(Text.translate('everlit.grid.more', String(beacon.level), String(beacon.level - 9)))
   return lines
 }
 
@@ -767,7 +853,7 @@ function everlitTowerWork(event) {
   var cap = learned('batch') ? Math.min(4, seal.getCount()) : 1
   var n = Math.min(cap, Math.floor(off.getCount() / cost))
   if (n < 1) return tell('short', cost)
-  if (!everlitBeaconCheck(event.level, b.x, b.y, b.z, list[i].level).ok) return tell('tower', plan.level)
+  if (!everlitBeaconCheck(event.level, b.x, b.y, b.z, Math.min(9, list[i].level)).ok) return tell('tower', plan.level)
   // Unstackable products must be handed out separately.
   var outputs = []
   for (var j = 0; j < n; j++) outputs.push(Item.of(plan.output, plan.amount))
@@ -789,6 +875,11 @@ BlockEvents.rightClicked('everlit:beacon_core', function (event) {
   if (player.isSpectator()) return
   if (player.isShiftKeyDown() && (String(event.item.id) == 'minecraft:ender_eye' || String(event.item.id) == 'minecraft:chain')) {
     everlitGridUse(event)
+    event.cancel()
+    return
+  }
+  if (player.isShiftKeyDown() && String(event.item.id) == 'everlit:relay_nine') {
+    everlitHighUpgrade(event)
     event.cancel()
     return
   }

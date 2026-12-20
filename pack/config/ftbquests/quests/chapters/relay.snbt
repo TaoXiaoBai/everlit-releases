@@ -455,7 +455,12 @@
 		}
 		{
 			dependencies: ["119281407FCE96F4"]
-			description: ["{everlit.quest.relay_23.text0}"]
+			description: [
+				"{everlit.quest.relay_23.text0}"
+				"{everlit.quest.relay_23.text1}"
+				"{everlit.quest.relay_23.text2}"
+				"{everlit.quest.relay_23.text3}"
+			]
 			hide_until_deps_complete: true
 			icon: "everlit:everlit_lamp"
 			id: "38397499FB09703B"
