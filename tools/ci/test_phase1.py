@@ -1072,6 +1072,42 @@ class Expansion(unittest.TestCase):
         self.assertEqual(len(entry), 1)
         self.assertIsNot(entry[0].get("preserve"), True)
 
+    def test_main_menu_assets(self):
+        """主菜单：冰与火自带的菜单关掉，原版菜单的贴图由本包顶替，尺寸和原版画的区域对得上。"""
+        import struct
+        import tomllib
+        root = ci_inputs.ROOT / "pack"
+        config = tomllib.loads((root / "config/iceandfire-client.toml").read_text(encoding="utf-8"))
+        self.assertIs(config["general"]["Custom main menu"], False)
+        title = root / "kubejs/assets/minecraft/textures/gui/title"
+
+        def size(path):
+            head = path.read_bytes()[:24]
+            self.assertEqual(head[:8], b"\x89PNG\r\n\x1a\n")
+            return struct.unpack(">II", head[16:24])
+
+        for index in range(6):
+            self.assertEqual(size(title / "background" / f"panorama_{index}.png"), (1024, 1024))
+        # 原版按 256×64 和 128×16 的比例取图，放大四倍
+        self.assertEqual(size(title / "minecraft.png"), (1024, 256))
+        self.assertEqual(size(title / "edition.png"), (512, 64))
+        splashes = (root / "kubejs/assets/minecraft/texts/splashes.txt").read_text(encoding="utf-8").splitlines()
+        self.assertGreaterEqual(len(splashes), 8)
+        self.assertTrue(all(line.strip() and len(line) <= 40 for line in splashes))
+
+    def test_main_menu_check_needs_evidence(self):
+        """主菜单判定：没有界面记录、记录到别的菜单，都不算通过；只有实际看到原版主菜单才算。"""
+        import inspect_client
+        vanilla = inspect_client.VANILLA_MENU
+        self.assertFalse(inspect_client.menu_check([])[0])
+        self.assertFalse(inspect_client.menu_check(["null -> some.mod.LoadingScreen"])[0])
+        self.assertFalse(inspect_client.menu_check(
+            ["null -> com.github.alexthe666.iceandfire.client.gui.IceAndFireMainMenu"])[0])
+        self.assertFalse(inspect_client.menu_check(
+            [f"null -> {vanilla}", f"{vanilla} -> com.github.alexthe666.iceandfire.client.gui.IceAndFireMainMenu"])[0])
+        self.assertTrue(inspect_client.menu_check(
+            [f"null -> {vanilla}", f"{vanilla} -> net.minecraft.client.gui.screens.worldselection.SelectWorldScreen"])[0])
+
     def test_client_profile_not_left_on_player(self):
         """量内存用的开关不能留在主干上：留着的话每一轮都不再测功能。"""
         profile = ci_inputs.ROOT / "tools/ci/client_profile.txt"

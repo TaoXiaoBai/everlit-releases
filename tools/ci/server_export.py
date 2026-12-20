@@ -23,7 +23,7 @@ def inputs(pack):
         path = PurePosixPath(key)
         if (not path.parts or path.parts[0] not in ('mods', 'config', 'defaultconfigs', 'kubejs')
                 or '..' in path.parts or str(path) != key or '\\' in key or ':' in key
-                or (key != 'config/modernfix-mixins.properties'
+                or (key not in ('config/modernfix-mixins.properties', 'kubejs/assets/minecraft/texts/splashes.txt')
                     and path.suffix not in {'.json', '.js', '.toml', '.yaml', '.png', '.snbt', '.mcmeta'})
                 or 'pack/' + key in files or (pack / key).resolve() != pack.resolve() / key):
             raise ValueError(f'不支持的专服文件 {key}')
