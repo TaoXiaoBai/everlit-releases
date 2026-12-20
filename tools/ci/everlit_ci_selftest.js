@@ -94,6 +94,32 @@ function everlitSelftestBench(server) {
     checked + '/' + list.size() + ' ' + bad.join(', '))
 }
 
+function everlitSelftestSurveys(server) {
+  var registries = Java.loadClass('net.minecraft.core.registries.Registries')
+  var registry = server.registryAccess().registryOrThrow(registries.BIOME)
+  var Resource = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var active = {}, bad = [], count = 0, dimensions = 0
+  for (var id in global.everlitSurveys) {
+    var rule = global.everlitSurveys[id]
+    var dim = rule.dimension
+    count++
+    if (!active[dim]) {
+      active[dim] = {}
+      dimensions++
+      var level = server.getLevel(dim)
+      if (level) {
+        var biomes = level.getChunkSource().getGenerator().getBiomeSource().possibleBiomes().iterator()
+        while (biomes.hasNext()) active[dim][String(registry.getKey(biomes.next().value()))] = true
+      } else bad.push(dim)
+    }
+    if (!active[dim][id]) bad.push(dim + ' / ' + id)
+    if (String(Item.of(rule.sample).id) != rule.sample) bad.push(rule.sample)
+    if (!server.getAdvancements().getAdvancement(new Resource('everlit', 'survey/' + rule.key))) bad.push(rule.key)
+  }
+  everlitSelftestRecord('实地勘察 · 维度群系源、随身用品与登记进度',
+    count == 144 && dimensions == 14 && !bad.length, dimensions + ' 个维度，' + count + ' 项。' + bad.join(', '))
+}
+
 function everlitSelftestInspections(server) {
   var blocks = Java.loadClass('net.minecraftforge.registries.ForgeRegistries').BLOCKS
   var Resource = Java.loadClass('net.minecraft.resources.ResourceLocation')
@@ -3620,6 +3646,7 @@ ServerEvents.loaded(function (event) {
     everlitSelftestGroup('首领掉落', function () { everlitSelftestLootFinish(server) })
     // FTB Quests 读任务文件的时机比这个脚本的加载事件晚，所以放在延后的这一段里测
     everlitSelftestGroup('手工作品', function () { everlitSelftestBench(server) })
+    everlitSelftestGroup('实地勘察', function () { everlitSelftestSurveys(server) })
     everlitSelftestGroup('现场巡检', function () { everlitSelftestInspections(server) })
     everlitSelftestGroup('任务书', function () { everlitSelftestQuests(server) })
     everlitSelftestGroup('探针', function () { everlitSelftestProbePlant(server) })

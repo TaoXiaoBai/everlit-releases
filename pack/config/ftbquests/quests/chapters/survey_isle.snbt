@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "survey_isle"
+	group: "4D837B0DA1C339C3"
+	icon: "minecraft:honeycomb"
+	id: "5C0A04DC2230BF97"
+	order_index: 10
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.survey_the_bumblezone_pollinated_fields.text0}"
+				"{everlit.quest.survey_the_bumblezone_pollinated_fields.text1}"
+			]
+			icon: "minecraft:honeycomb"
+			id: "250E610731189F96"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/the_bumblezone_pollinated_fields"
+					criterion: ""
+					id: "709D5F2016D4B0A7"
+					title: "{everlit.quest.survey_the_bumblezone_pollinated_fields.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_the_bumblezone_pollinated_fields.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["250E610731189F96"]
+			description: [
+				"{everlit.quest.survey_the_bumblezone_crystal_canyon.text0}"
+				"{everlit.quest.survey_the_bumblezone_crystal_canyon.text1}"
+			]
+			icon: "minecraft:glass"
+			id: "2418BE7836C09043"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/the_bumblezone_crystal_canyon"
+					criterion: ""
+					id: "6FB4500E972341B9"
+					title: "{everlit.quest.survey_the_bumblezone_crystal_canyon.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_the_bumblezone_crystal_canyon.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2418BE7836C09043"]
+			description: [
+				"{everlit.quest.survey_the_bumblezone_hive_pillar.text0}"
+				"{everlit.quest.survey_the_bumblezone_hive_pillar.text1}"
+			]
+			icon: "minecraft:honey_block"
+			id: "7856417C2EBD4D3A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/the_bumblezone_hive_pillar"
+					criterion: ""
+					id: "6D59C3E56795F764"
+					title: "{everlit.quest.survey_the_bumblezone_hive_pillar.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_the_bumblezone_hive_pillar.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7856417C2EBD4D3A"]
+			description: [
+				"{everlit.quest.survey_the_bumblezone_floral_meadow.text0}"
+				"{everlit.quest.survey_the_bumblezone_floral_meadow.text1}"
+			]
+			icon: "minecraft:dandelion"
+			id: "57572164CF784A89"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/the_bumblezone_floral_meadow"
+					criterion: ""
+					id: "27887EE355DE3414"
+					title: "{everlit.quest.survey_the_bumblezone_floral_meadow.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_the_bumblezone_floral_meadow.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.survey_aether_skyroot_forest.text0}"
+				"{everlit.quest.survey_aether_skyroot_forest.text1}"
+			]
+			icon: "aether:ambrosium_torch"
+			id: "2A7834E3A45449FC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/aether_skyroot_forest"
+					criterion: ""
+					id: "1C7018AE157E8312"
+					title: "{everlit.quest.survey_aether_skyroot_forest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_aether_skyroot_forest.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2A7834E3A45449FC"]
+			description: [
+				"{everlit.quest.survey_aether_skyroot_grove.text0}"
+				"{everlit.quest.survey_aether_skyroot_grove.text1}"
+			]
+			icon: "aether:skyroot_sapling"
+			id: "561B7B4B2AFF0DC4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/aether_skyroot_grove"
+					criterion: ""
+					id: "6A1283158ECFD397"
+					title: "{everlit.quest.survey_aether_skyroot_grove.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_aether_skyroot_grove.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["561B7B4B2AFF0DC4"]
+			description: [
+				"{everlit.quest.survey_aether_skyroot_meadow.text0}"
+				"{everlit.quest.survey_aether_skyroot_meadow.text1}"
+			]
+			icon: "aether:blue_berry"
+			id: "616287141F652B54"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/aether_skyroot_meadow"
+					criterion: ""
+					id: "704D17D336F48F4F"
+					title: "{everlit.quest.survey_aether_skyroot_meadow.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_aether_skyroot_meadow.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["616287141F652B54"]
+			description: [
+				"{everlit.quest.survey_aether_skyroot_woodland.text0}"
+				"{everlit.quest.survey_aether_skyroot_woodland.text1}"
+			]
+			icon: "aether:zanite_gemstone"
+			id: "1E7A9E2816DD93C3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/aether_skyroot_woodland"
+					criterion: ""
+					id: "423BD0E9A176245F"
+					title: "{everlit.quest.survey_aether_skyroot_woodland.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_aether_skyroot_woodland.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: [
+				"{everlit.quest.survey_minecraft_the_end.text0}"
+				"{everlit.quest.survey_minecraft_the_end.text1}"
+			]
+			icon: "minecraft:end_stone"
+			id: "3CA4EEF3E757F5C6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_the_end"
+					criterion: ""
+					id: "2DD5DE8E12B832D8"
+					title: "{everlit.quest.survey_minecraft_the_end.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_the_end.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3CA4EEF3E757F5C6"]
+			description: [
+				"{everlit.quest.survey_minecraft_end_highlands.text0}"
+				"{everlit.quest.survey_minecraft_end_highlands.text1}"
+			]
+			icon: "minecraft:chorus_flower"
+			id: "444C265C97AEB4CD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_end_highlands"
+					criterion: ""
+					id: "74B7BA86D19EF519"
+					title: "{everlit.quest.survey_minecraft_end_highlands.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_end_highlands.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["444C265C97AEB4CD"]
+			description: [
+				"{everlit.quest.survey_minecraft_small_end_islands.text0}"
+				"{everlit.quest.survey_minecraft_small_end_islands.text1}"
+			]
+			icon: "minecraft:ender_pearl"
+			id: "04B0A733B8E0CFBB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_small_end_islands"
+					criterion: ""
+					id: "511E0AAAB21E5E5C"
+					title: "{everlit.quest.survey_minecraft_small_end_islands.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_small_end_islands.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["04B0A733B8E0CFBB"]
+			description: [
+				"{everlit.quest.survey_nullscape_crystal_peaks.text0}"
+				"{everlit.quest.survey_nullscape_crystal_peaks.text1}"
+			]
+			icon: "minecraft:ender_chest"
+			id: "539A7E07D5B4352B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/nullscape_crystal_peaks"
+					criterion: ""
+					id: "7264892D4D7C8C45"
+					title: "{everlit.quest.survey_nullscape_crystal_peaks.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_nullscape_crystal_peaks.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.survey_isle.sub0}"]
+	title: "{everlit.chapter.survey_isle.title}"
+}

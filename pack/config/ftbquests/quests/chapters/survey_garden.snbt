@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "survey_garden"
+	group: "4D837B0DA1C339C3"
+	icon: "minecraft:bamboo"
+	id: "1CE5E281BB00FFA6"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.survey_minecraft_mushroom_fields.text0}"
+				"{everlit.quest.survey_minecraft_mushroom_fields.text1}"
+			]
+			icon: "minecraft:red_mushroom"
+			id: "293C1AD1E5F79439"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_mushroom_fields"
+					criterion: ""
+					id: "7A27888FC6159200"
+					title: "{everlit.quest.survey_minecraft_mushroom_fields.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_mushroom_fields.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["293C1AD1E5F79439"]
+			description: [
+				"{everlit.quest.survey_minecraft_jungle.text0}"
+				"{everlit.quest.survey_minecraft_jungle.text1}"
+			]
+			icon: "minecraft:cocoa_beans"
+			id: "4D6F079511114367"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_jungle"
+					criterion: ""
+					id: "3E4DC311A10F7E37"
+					title: "{everlit.quest.survey_minecraft_jungle.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_jungle.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4D6F079511114367"]
+			description: [
+				"{everlit.quest.survey_minecraft_sparse_jungle.text0}"
+				"{everlit.quest.survey_minecraft_sparse_jungle.text1}"
+			]
+			icon: "minecraft:jungle_sapling"
+			id: "1479AA6942042307"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_sparse_jungle"
+					criterion: ""
+					id: "0DCB4AD7BDF67E57"
+					title: "{everlit.quest.survey_minecraft_sparse_jungle.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_sparse_jungle.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1479AA6942042307"]
+			description: [
+				"{everlit.quest.survey_minecraft_bamboo_jungle.text0}"
+				"{everlit.quest.survey_minecraft_bamboo_jungle.text1}"
+			]
+			icon: "minecraft:bamboo"
+			id: "26D81279F70F525E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_bamboo_jungle"
+					criterion: ""
+					id: "19580D51205A970C"
+					title: "{everlit.quest.survey_minecraft_bamboo_jungle.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_bamboo_jungle.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.survey_terralith_amethyst_rainforest.text0}"
+				"{everlit.quest.survey_terralith_amethyst_rainforest.text1}"
+			]
+			icon: "minecraft:amethyst_shard"
+			id: "341CC27610A46386"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/terralith_amethyst_rainforest"
+					criterion: ""
+					id: "7EDB4B8F357CDFA6"
+					title: "{everlit.quest.survey_terralith_amethyst_rainforest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_terralith_amethyst_rainforest.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["341CC27610A46386"]
+			description: [
+				"{everlit.quest.survey_terralith_cloud_forest.text0}"
+				"{everlit.quest.survey_terralith_cloud_forest.text1}"
+			]
+			icon: "minecraft:moss_carpet"
+			id: "4A159B03E257556C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/terralith_cloud_forest"
+					criterion: ""
+					id: "1EF47B01BEBE8232"
+					title: "{everlit.quest.survey_terralith_cloud_forest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_terralith_cloud_forest.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4A159B03E257556C"]
+			description: [
+				"{everlit.quest.survey_terralith_lavender_valley.text0}"
+				"{everlit.quest.survey_terralith_lavender_valley.text1}"
+			]
+			icon: "minecraft:allium"
+			id: "07929B95E5AD0F77"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/terralith_lavender_valley"
+					criterion: ""
+					id: "1D762DF89380F554"
+					title: "{everlit.quest.survey_terralith_lavender_valley.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_terralith_lavender_valley.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["07929B95E5AD0F77"]
+			description: [
+				"{everlit.quest.survey_terralith_moonlight_grove.text0}"
+				"{everlit.quest.survey_terralith_moonlight_grove.text1}"
+			]
+			icon: "minecraft:clock"
+			id: "21E0ADB2A9D8324E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/terralith_moonlight_grove"
+					criterion: ""
+					id: "4DE291127962A07B"
+					title: "{everlit.quest.survey_terralith_moonlight_grove.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_terralith_moonlight_grove.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.survey_terralith_orchid_swamp.text0}"
+				"{everlit.quest.survey_terralith_orchid_swamp.text1}"
+			]
+			icon: "minecraft:blue_orchid"
+			id: "140C709079D6F14A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/terralith_orchid_swamp"
+					criterion: ""
+					id: "29605E6C7E9BFA74"
+					title: "{everlit.quest.survey_terralith_orchid_swamp.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_terralith_orchid_swamp.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["140C709079D6F14A"]
+			description: [
+				"{everlit.quest.survey_terralith_rocky_jungle.text0}"
+				"{everlit.quest.survey_terralith_rocky_jungle.text1}"
+			]
+			icon: "minecraft:vine"
+			id: "4D8A037B1767C7D2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/terralith_rocky_jungle"
+					criterion: ""
+					id: "39550DEB69270C0F"
+					title: "{everlit.quest.survey_terralith_rocky_jungle.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_terralith_rocky_jungle.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4D8A037B1767C7D2"]
+			description: [
+				"{everlit.quest.survey_terralith_scarlet_mountains.text0}"
+				"{everlit.quest.survey_terralith_scarlet_mountains.text1}"
+			]
+			icon: "minecraft:map"
+			id: "0C7B843C4662C1F6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/terralith_scarlet_mountains"
+					criterion: ""
+					id: "5EE22632A4EAAE94"
+					title: "{everlit.quest.survey_terralith_scarlet_mountains.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_terralith_scarlet_mountains.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0C7B843C4662C1F6"]
+			description: [
+				"{everlit.quest.survey_terralith_white_mesa.text0}"
+				"{everlit.quest.survey_terralith_white_mesa.text1}"
+			]
+			icon: "minecraft:white_terracotta"
+			id: "1548850F8590B0F5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/terralith_white_mesa"
+					criterion: ""
+					id: "469D8011D53D6322"
+					title: "{everlit.quest.survey_terralith_white_mesa.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_terralith_white_mesa.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.survey_garden.sub0}"]
+	title: "{everlit.chapter.survey_garden.title}"
+}

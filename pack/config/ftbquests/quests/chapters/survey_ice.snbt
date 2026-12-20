@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "survey_ice"
+	group: "4D837B0DA1C339C3"
+	icon: "minecraft:leather_boots"
+	id: "1C35B54E43736AD5"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.survey_minecraft_snowy_plains.text0}"
+				"{everlit.quest.survey_minecraft_snowy_plains.text1}"
+			]
+			icon: "minecraft:snowball"
+			id: "1D29BFC4317AE7C0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_snowy_plains"
+					criterion: ""
+					id: "768A21DA5D9C1C80"
+					title: "{everlit.quest.survey_minecraft_snowy_plains.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_snowy_plains.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1D29BFC4317AE7C0"]
+			description: [
+				"{everlit.quest.survey_minecraft_snowy_taiga.text0}"
+				"{everlit.quest.survey_minecraft_snowy_taiga.text1}"
+			]
+			icon: "minecraft:campfire"
+			id: "69C988F6474EFFFC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_snowy_taiga"
+					criterion: ""
+					id: "5F2775C1DD1FF77C"
+					title: "{everlit.quest.survey_minecraft_snowy_taiga.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_snowy_taiga.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["69C988F6474EFFFC"]
+			description: [
+				"{everlit.quest.survey_minecraft_snowy_beach.text0}"
+				"{everlit.quest.survey_minecraft_snowy_beach.text1}"
+			]
+			icon: "minecraft:spruce_boat"
+			id: "6F197D8722E4F973"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_snowy_beach"
+					criterion: ""
+					id: "279A214A76549093"
+					title: "{everlit.quest.survey_minecraft_snowy_beach.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_snowy_beach.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6F197D8722E4F973"]
+			description: [
+				"{everlit.quest.survey_minecraft_frozen_river.text0}"
+				"{everlit.quest.survey_minecraft_frozen_river.text1}"
+			]
+			icon: "minecraft:ice"
+			id: "4191D93017E57A59"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_frozen_river"
+					criterion: ""
+					id: "7D942A6A7B429295"
+					title: "{everlit.quest.survey_minecraft_frozen_river.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_frozen_river.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.survey_minecraft_frozen_ocean.text0}"
+				"{everlit.quest.survey_minecraft_frozen_ocean.text1}"
+			]
+			icon: "minecraft:packed_ice"
+			id: "16175695264CDEF9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_frozen_ocean"
+					criterion: ""
+					id: "6B23E17846CFB49F"
+					title: "{everlit.quest.survey_minecraft_frozen_ocean.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_frozen_ocean.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["16175695264CDEF9"]
+			description: [
+				"{everlit.quest.survey_minecraft_deep_frozen_ocean.text0}"
+				"{everlit.quest.survey_minecraft_deep_frozen_ocean.text1}"
+			]
+			icon: "minecraft:blue_ice"
+			id: "454B17C612CD4936"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_deep_frozen_ocean"
+					criterion: ""
+					id: "7740A59CCC14AE1E"
+					title: "{everlit.quest.survey_minecraft_deep_frozen_ocean.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_deep_frozen_ocean.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["454B17C612CD4936"]
+			description: [
+				"{everlit.quest.survey_minecraft_ice_spikes.text0}"
+				"{everlit.quest.survey_minecraft_ice_spikes.text1}"
+			]
+			icon: "minecraft:snow_block"
+			id: "5F663D38463B8F3A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_ice_spikes"
+					criterion: ""
+					id: "10275E1500DAF3A5"
+					title: "{everlit.quest.survey_minecraft_ice_spikes.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_ice_spikes.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5F663D38463B8F3A"]
+			description: [
+				"{everlit.quest.survey_minecraft_grove.text0}"
+				"{everlit.quest.survey_minecraft_grove.text1}"
+			]
+			icon: "minecraft:leather_boots"
+			id: "5FE12DA53451C8D3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_grove"
+					criterion: ""
+					id: "6FDA82DC1EF17F8D"
+					title: "{everlit.quest.survey_minecraft_grove.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_grove.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.survey_minecraft_snowy_slopes.text0}"
+				"{everlit.quest.survey_minecraft_snowy_slopes.text1}"
+			]
+			icon: "minecraft:powder_snow_bucket"
+			id: "1D203EAB7CB9C86E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_snowy_slopes"
+					criterion: ""
+					id: "009072283BC8E5CD"
+					title: "{everlit.quest.survey_minecraft_snowy_slopes.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_snowy_slopes.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1D203EAB7CB9C86E"]
+			description: [
+				"{everlit.quest.survey_minecraft_frozen_peaks.text0}"
+				"{everlit.quest.survey_minecraft_frozen_peaks.text1}"
+			]
+			icon: "minecraft:scaffolding"
+			id: "460CF86A1966124A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_frozen_peaks"
+					criterion: ""
+					id: "51C6C6B0E3F3C284"
+					title: "{everlit.quest.survey_minecraft_frozen_peaks.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_frozen_peaks.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["460CF86A1966124A"]
+			description: [
+				"{everlit.quest.survey_minecraft_jagged_peaks.text0}"
+				"{everlit.quest.survey_minecraft_jagged_peaks.text1}"
+			]
+			icon: "minecraft:water_bucket"
+			id: "6A8492BE9DA802A0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_jagged_peaks"
+					criterion: ""
+					id: "1ABA2CEE6443FCB5"
+					title: "{everlit.quest.survey_minecraft_jagged_peaks.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_jagged_peaks.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6A8492BE9DA802A0"]
+			description: [
+				"{everlit.quest.survey_terralith_glacial_chasm.text0}"
+				"{everlit.quest.survey_terralith_glacial_chasm.text1}"
+			]
+			icon: "minecraft:chain"
+			id: "299BF0D78C1F6E17"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/terralith_glacial_chasm"
+					criterion: ""
+					id: "4B5FDAF431C79A29"
+					title: "{everlit.quest.survey_terralith_glacial_chasm.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_terralith_glacial_chasm.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.survey_ice.sub0}"]
+	title: "{everlit.chapter.survey_ice.title}"
+}

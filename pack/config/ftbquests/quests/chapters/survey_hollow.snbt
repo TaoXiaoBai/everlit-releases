@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "survey_hollow"
+	group: "4D837B0DA1C339C3"
+	icon: "minecraft:soul_torch"
+	id: "17CA659AFC9A8A81"
+	order_index: 9
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: [
+				"{everlit.quest.survey_undergarden_ancient_sea.text0}"
+				"{everlit.quest.survey_undergarden_ancient_sea.text1}"
+			]
+			icon: "minecraft:oak_chest_boat"
+			id: "54341FD026F4A2D4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/undergarden_ancient_sea"
+					criterion: ""
+					id: "319B47B74ACAE319"
+					title: "{everlit.quest.survey_undergarden_ancient_sea.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_undergarden_ancient_sea.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["54341FD026F4A2D4"]
+			description: [
+				"{everlit.quest.survey_undergarden_blood_mushroom_bog.text0}"
+				"{everlit.quest.survey_undergarden_blood_mushroom_bog.text1}"
+			]
+			icon: "undergarden:blood_mushroom"
+			id: "2D75969E0DFDF3AF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/undergarden_blood_mushroom_bog"
+					criterion: ""
+					id: "28F93197B474D1AB"
+					title: "{everlit.quest.survey_undergarden_blood_mushroom_bog.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_undergarden_blood_mushroom_bog.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2D75969E0DFDF3AF"]
+			description: [
+				"{everlit.quest.survey_undergarden_dense_forest.text0}"
+				"{everlit.quest.survey_undergarden_dense_forest.text1}"
+			]
+			icon: "minecraft:diamond_axe"
+			id: "7ADA7D7527B21C76"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/undergarden_dense_forest"
+					criterion: ""
+					id: "6DB9647A9985872C"
+					title: "{everlit.quest.survey_undergarden_dense_forest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_undergarden_dense_forest.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7ADA7D7527B21C76"]
+			description: [
+				"{everlit.quest.survey_undergarden_forgotten_field.text0}"
+				"{everlit.quest.survey_undergarden_forgotten_field.text1}"
+			]
+			icon: "undergarden:gloomgourd"
+			id: "3CD65212D257880A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/undergarden_forgotten_field"
+					criterion: ""
+					id: "798DA0323E8E0776"
+					title: "{everlit.quest.survey_undergarden_forgotten_field.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_undergarden_forgotten_field.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: [
+				"{everlit.quest.survey_undergarden_frostfields.text0}"
+				"{everlit.quest.survey_undergarden_frostfields.text1}"
+			]
+			icon: "undergarden:froststeel_ingot"
+			id: "1A2D2BE08F38CF26"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/undergarden_frostfields"
+					criterion: ""
+					id: "7BC8CF88280E702F"
+					title: "{everlit.quest.survey_undergarden_frostfields.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_undergarden_frostfields.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1A2D2BE08F38CF26"]
+			description: [
+				"{everlit.quest.survey_undergarden_ink_mushroom_bog.text0}"
+				"{everlit.quest.survey_undergarden_ink_mushroom_bog.text1}"
+			]
+			icon: "undergarden:ink_mushroom"
+			id: "56C3FBCC9CD1F295"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/undergarden_ink_mushroom_bog"
+					criterion: ""
+					id: "2A7D432C1C6CE76F"
+					title: "{everlit.quest.survey_undergarden_ink_mushroom_bog.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_undergarden_ink_mushroom_bog.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["56C3FBCC9CD1F295"]
+			description: [
+				"{everlit.quest.survey_undergarden_smog_spires.text0}"
+				"{everlit.quest.survey_undergarden_smog_spires.text1}"
+			]
+			icon: "undergarden:smogstem_sapling"
+			id: "7F7FB7DF1CC77C86"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/undergarden_smog_spires"
+					criterion: ""
+					id: "0C09F4A8B85388B6"
+					title: "{everlit.quest.survey_undergarden_smog_spires.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_undergarden_smog_spires.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7F7FB7DF1CC77C86"]
+			description: [
+				"{everlit.quest.survey_undergarden_wigglewood_forest.text0}"
+				"{everlit.quest.survey_undergarden_wigglewood_forest.text1}"
+			]
+			icon: "undergarden:wigglewood_sapling"
+			id: "4310AB2D7DD48FCF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/undergarden_wigglewood_forest"
+					criterion: ""
+					id: "0E279050E538581B"
+					title: "{everlit.quest.survey_undergarden_wigglewood_forest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_undergarden_wigglewood_forest.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: [
+				"{everlit.quest.survey_deeperdarker_blooming_caverns.text0}"
+				"{everlit.quest.survey_deeperdarker_blooming_caverns.text1}"
+			]
+			icon: "minecraft:azalea"
+			id: "27C5828B48A98A4A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/deeperdarker_blooming_caverns"
+					criterion: ""
+					id: "7D172E0EB8854AE7"
+					title: "{everlit.quest.survey_deeperdarker_blooming_caverns.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_deeperdarker_blooming_caverns.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["27C5828B48A98A4A"]
+			description: [
+				"{everlit.quest.survey_deeperdarker_deeplands.text0}"
+				"{everlit.quest.survey_deeperdarker_deeplands.text1}"
+			]
+			icon: "minecraft:sculk"
+			id: "27E94D8DEC41E408"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/deeperdarker_deeplands"
+					criterion: ""
+					id: "79EFA7D217213435"
+					title: "{everlit.quest.survey_deeperdarker_deeplands.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_deeperdarker_deeplands.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["27E94D8DEC41E408"]
+			description: [
+				"{everlit.quest.survey_deeperdarker_echoing_forest.text0}"
+				"{everlit.quest.survey_deeperdarker_echoing_forest.text1}"
+			]
+			icon: "minecraft:echo_shard"
+			id: "4F6E75F200BE3D45"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/deeperdarker_echoing_forest"
+					criterion: ""
+					id: "53689E969052753B"
+					title: "{everlit.quest.survey_deeperdarker_echoing_forest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_deeperdarker_echoing_forest.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4F6E75F200BE3D45"]
+			description: [
+				"{everlit.quest.survey_deeperdarker_overcast_columns.text0}"
+				"{everlit.quest.survey_deeperdarker_overcast_columns.text1}"
+			]
+			icon: "minecraft:soul_torch"
+			id: "68C86D1DA6F2D490"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/deeperdarker_overcast_columns"
+					criterion: ""
+					id: "08009F27074866BE"
+					title: "{everlit.quest.survey_deeperdarker_overcast_columns.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_deeperdarker_overcast_columns.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.survey_hollow.sub0}"]
+	title: "{everlit.chapter.survey_hollow.title}"
+}
