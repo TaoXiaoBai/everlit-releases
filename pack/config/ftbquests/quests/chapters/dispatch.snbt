@@ -37,7 +37,10 @@
 		}
 		{
 			dependencies: ["426B6240CDF36812"]
-			description: ["{everlit.quest.master_artisan_pay.text0}"]
+			description: [
+				"{everlit.quest.master_artisan_pay.text0}"
+				"{everlit.quest.master_artisan_pay.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:stonecutter"
 			id: "06F5CBB137097A64"
@@ -68,7 +71,10 @@
 		}
 		{
 			dependencies: ["06F5CBB137097A64"]
-			description: ["{everlit.quest.master_artisan_aid.text0}"]
+			description: [
+				"{everlit.quest.master_artisan_aid.text0}"
+				"{everlit.quest.master_artisan_aid.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:stonecutter"
 			id: "7B929CF165742F5A"
@@ -99,7 +105,10 @@
 		}
 		{
 			dependencies: ["06F5CBB137097A64"]
-			description: ["{everlit.quest.master_artisan_choice.text0}"]
+			description: [
+				"{everlit.quest.master_artisan_choice.text0}"
+				"{everlit.quest.master_artisan_choice.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:stonecutter"
 			id: "70A99421046740DC"
@@ -136,6 +145,7 @@
 			description: [
 				"{everlit.quest.master_artisan_lead.text0}"
 				"{everlit.quest.master_artisan_lead.text1}"
+				"{everlit.quest.master_artisan_lead.text2}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:stonecutter"
@@ -200,7 +210,10 @@
 		}
 		{
 			dependencies: ["2D855563A7408893"]
-			description: ["{everlit.quest.master_nexus_pay.text0}"]
+			description: [
+				"{everlit.quest.master_nexus_pay.text0}"
+				"{everlit.quest.master_nexus_pay.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smithing_table"
 			id: "09B25EE563417596"
@@ -231,7 +244,10 @@
 		}
 		{
 			dependencies: ["09B25EE563417596"]
-			description: ["{everlit.quest.master_nexus_aid.text0}"]
+			description: [
+				"{everlit.quest.master_nexus_aid.text0}"
+				"{everlit.quest.master_nexus_aid.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smithing_table"
 			id: "39F836508EDD493C"
@@ -262,7 +278,10 @@
 		}
 		{
 			dependencies: ["09B25EE563417596"]
-			description: ["{everlit.quest.master_nexus_choice.text0}"]
+			description: [
+				"{everlit.quest.master_nexus_choice.text0}"
+				"{everlit.quest.master_nexus_choice.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smithing_table"
 			id: "0754E9B93FFA7393"

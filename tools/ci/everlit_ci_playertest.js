@@ -246,6 +246,52 @@ function everlitPlayertestRun(server, player) {
     }
   })
 
+  everlitPlayertestGroup('精通属性', function () {
+    var perks = global.everlitPerkTest
+    var attrs = Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes')
+    var reach = player.getAttribute(Java.loadClass('net.minecraftforge.common.ForgeMod').BLOCK_REACH.get())
+    var speed = player.getAttribute(attrs.MOVEMENT_SPEED)
+    var Hurt = Java.loadClass('net.minecraftforge.event.entity.living.LivingHurtEvent')
+    var Xp = Java.loadClass('net.minecraftforge.event.entity.living.LivingExperienceDropEvent')
+    var stages = ['everlit_lit_ch1', 'everlit_lit_ch2', 'everlit_lit_ch3', 'everlit_lit_ch4', 'everlit_lit_ch5']
+    var added = []
+    var base = reach.getValue()
+    var stride = speed.getValue()
+    function grant(key) {
+      if (!player.stages.has(key)) {
+        added.push(key)
+        player.stages.add(key)
+      }
+    }
+    try {
+      Object.keys(global.everlitPerks).forEach(function (key) { global.everlitPerks[key].forEach(grant) })
+      perks.refresh(player, false)
+      everlitPlayertestRecord('未点灯不提前得加成', reach.getValue() == base && speed.getValue() == stride, String(base))
+      for (var n = 1; n <= 5; n++) {
+        grant(stages[n - 1])
+        perks.refresh(player, false)
+        perks.refresh(player, false)
+        everlitPlayertestRecord('精通 ' + n + ' 级不叠加', Math.abs(reach.getValue() - base - n * 0.25) < 0.00001 &&
+          Math.abs(speed.getValue() - stride * (1 + 0.01 * n)) < 0.00001, reach.getValue() + ' ' + speed.getValue())
+      }
+      var fall = new Hurt(player, player.level.damageSources().fall(), 20)
+      var fire = new Hurt(player, player.level.damageSources().onFire(), 20)
+      global.everlitPerkFall(fall)
+      global.everlitPerkFall(fire)
+      everlitPlayertestRecord('满级只减跌落伤害', fall.getAmount() == 17 && fire.getAmount() == 20, String(fall.getAmount()))
+      var mob = new Xp(player.level.createEntity('minecraft:zombie'), player, 25)
+      var animal = new Xp(player.level.createEntity('minecraft:cow'), player, 25)
+      global.everlitPerkXp(mob)
+      global.everlitPerkXp(animal)
+      everlitPlayertestRecord('满级只加怪物经验', mob.getDroppedExperience() == 30 &&
+        animal.getDroppedExperience() == 25, String(mob.getDroppedExperience()))
+    } finally {
+      added.forEach(function (stage) { player.stages.remove(stage) })
+      perks.refresh(player, false)
+    }
+    everlitPlayertestRecord('清理后玩家属性复原', reach.getValue() == base && speed.getValue() == stride, String(reach.getValue()))
+  })
+
   everlitPlayertestGroup('每一道维度门槛', function () { everlitPlayertestGates(player) })
   for (var n = 1; n <= 7; n++) {
     if (EVERLIT_PLAYERTEST_PARTS[n]) {
