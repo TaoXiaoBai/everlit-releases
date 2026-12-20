@@ -2130,7 +2130,32 @@ function everlitPlayertestBooth(player, build) {
   return x + ',' + y + ',' + z
 }
 
-// 在一次性世界中走 Forge 右击事件。固定脚下的实际群系，不改地形或传送玩家。
+// 只在自测的一次性主世界使用。出生点可能不在勘察表内，不能因此跳过成功登记。
+// 请原版 BiomeManager 选出脚下实际采样的那一个群系格（不是简单地把坐标除以四）。
+// 临时把该格换成另一个勘察点，走完真实 Forge 事件立即还原，不移动玩家。
+function everlitPlayertestSurveySite(server, level, registry, pos, before, target, action) {
+  if (String(level.dimension) != 'minecraft:overworld' || before == target) throw Error('勘察测试地点异常')
+  function biome(holder) { return String(registry.getKey(holder.value())) }
+  var cell = ''
+  var picked = level.getBiomeManager().withDifferentSource(function (x, y, z) {
+    if (cell) throw Error('勘察测试选中了多个群系格')
+    cell = [x * 4, y * 4, z * 4].join(' ')
+    return level.getNoiseBiome(x, y, z)
+  }).getBiome(pos)
+  if (!cell || biome(picked) != before) throw Error('无法确定勘察测试的原群系')
+  function replace(from, to) {
+    return server.runCommandSilent('fillbiome ' + cell + ' ' + cell + ' ' + to + ' replace ' + from) == 1
+  }
+  try {
+    if (!replace(before, target) || biome(level.getBiome(pos)) != target) throw Error('勘察测试群系未就绪')
+    action()
+  } finally {
+    var restored = replace(target, before)
+    everlitPlayertestRecord('实地勘察 · 复原交差间群系', restored && biome(level.getBiome(pos)) == before,
+      before + ' → ' + target + ' → ' + before)
+  }
+}
+
 function everlitPlayertestSurveys(server, player) {
   var registries = Java.loadClass('net.minecraft.core.registries.Registries')
   var registry = server.registryAccess().registryOrThrow(registries.BIOME)
@@ -2155,7 +2180,28 @@ function everlitPlayertestSurveys(server, player) {
     checks++
     if (Hooks.onItemRightClick(player, Hand.MAIN_HAND) == null) allowed++
   }
-  var other = global.everlitSurveys[biome == 'minecraft:plains' ? 'minecraft:forest' : 'minecraft:plains']
+  function checkSite(site, caption) {
+    var label = caption == biome ? '实地勘察 · ' : '实地勘察 · 临时群系 · '
+    if (done(site)) throw Error('该勘察点在举镜前已经登记')
+    try {
+      player.setItemInHand(Hand.OFF_HAND, Item.of(site.sample))
+      player.setShiftKeyDown(false)
+      look()
+      everlitPlayertestRecord(label + '普通观察不登记', !done(site), caption)
+      player.setShiftKeyDown(true)
+      look()
+      var first = done(site)
+      look()
+      var retained = String(player.getOffhandItem().id) == site.sample && player.getOffhandItem().getCount() == 1
+      var scope = player.getMainHandItem()
+      everlitPlayertestRecord(label + '原地登记与复查，保留两手物品',
+        first && done(site) && retained && String(scope.id) == 'minecraft:spyglass' && scope.getCount() == 1, caption)
+    } finally {
+      if (done(site)) records.revoke(entry(site), 'record')
+    }
+  }
+  var target = biome == 'minecraft:plains' ? 'minecraft:forest' : 'minecraft:plains'
+  var other = global.everlitSurveys[target]
   try {
     player.setItemInHand(Hand.MAIN_HAND, Item.of('minecraft:spyglass'))
     player.setItemInHand(Hand.OFF_HAND, Item.of(other.sample))
@@ -2163,20 +2209,10 @@ function everlitPlayertestSurveys(server, player) {
     look()
     everlitPlayertestRecord('实地勘察 · 带着别处的用品不能登记任一处',
       !done(other) && (!here || !done(rule)), biome)
-    if (here) {
-      player.setItemInHand(Hand.OFF_HAND, Item.of(rule.sample))
-      player.setShiftKeyDown(false)
-      look()
-      everlitPlayertestRecord('实地勘察 · 普通观察不登记', !done(rule), biome)
-      player.setShiftKeyDown(true)
-      look()
-      var first = done(rule)
-      look()
-      var retained = String(player.getOffhandItem().id) == rule.sample && player.getOffhandItem().getCount() == 1
-      everlitPlayertestRecord('实地勘察 · 原地登记与复查，保留两手物品',
-        first && done(rule) && retained && String(player.getMainHandItem().id) == 'minecraft:spyglass', biome)
-      records.revoke(entry(rule), 'record')
-    }
+    if (here) checkSite(rule, biome)
+    everlitPlayertestSurveySite(server, level, registry, player.blockPosition(), biome, target, function () {
+      checkSite(other, '临时群系 ' + target)
+    })
     everlitPlayertestRecord('实地勘察 · 不取消望远镜使用且回调无异常',
       allowed == checks && (global.everlitHookErrors['实地勘察'] || 0) == errors, biome + ' ' + allowed + '/' + checks)
   } finally {
