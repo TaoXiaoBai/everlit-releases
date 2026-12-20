@@ -76,6 +76,11 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.EntityJoinLevelEvent', func
 
 ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingHurtEvent', function (event) {
   if (global.everlitDangerIndirect) everlitGuard('塔外威胁伤害', global.everlitDangerIndirect, event)
+  if (global.everlitPerkFall) everlitGuard('跌落减伤', global.everlitPerkFall, event)
+})
+
+ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingExperienceDropEvent', function (event) {
+  if (global.everlitPerkXp) everlitGuard('怪物经验', global.everlitPerkXp, event)
 })
 
 // 只接玩家列表，不改名字、队伍或聊天签名。

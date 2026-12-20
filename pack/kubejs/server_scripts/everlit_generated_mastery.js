@@ -181,3 +181,54 @@ global.everlitMasteryStages = [
   "everlit_master_nexus_repeater_trim",
   "everlit_master_nexus_rest"
 ]
+global.everlitPerks = {
+  "reach": [
+    "everlit_master_artisan_pay",
+    "everlit_master_artisan_stone_open",
+    "everlit_master_artisan_stone_trim",
+    "everlit_master_artisan_stone_batch",
+    "everlit_master_artisan_stone_save"
+  ],
+  "wear": [
+    "everlit_master_artisan_aid",
+    "everlit_master_artisan_brick_open",
+    "everlit_master_artisan_brick_trim",
+    "everlit_master_artisan_brick_batch",
+    "everlit_master_artisan_brick_save"
+  ],
+  "ore": [
+    "everlit_master_artisan_choice",
+    "everlit_master_artisan_glass_open",
+    "everlit_master_artisan_glass_trim",
+    "everlit_master_artisan_glass_batch",
+    "everlit_master_artisan_glass_save"
+  ],
+  "repair": [
+    "everlit_master_artisan_lead",
+    "everlit_master_artisan_iron_ingot_open",
+    "everlit_master_artisan_iron_ingot_trim",
+    "everlit_master_artisan_iron_ingot_batch",
+    "everlit_master_artisan_iron_ingot_save"
+  ],
+  "stride": [
+    "everlit_master_nexus_pay",
+    "everlit_master_nexus_lightning_rod_open",
+    "everlit_master_nexus_lightning_rod_trim",
+    "everlit_master_nexus_lightning_rod_batch",
+    "everlit_master_nexus_lightning_rod_save"
+  ],
+  "fall": [
+    "everlit_master_nexus_aid",
+    "everlit_master_nexus_daylight_detector_open",
+    "everlit_master_nexus_daylight_detector_trim",
+    "everlit_master_nexus_daylight_detector_batch",
+    "everlit_master_nexus_daylight_detector_save"
+  ],
+  "xp": [
+    "everlit_master_nexus_choice",
+    "everlit_master_nexus_minecart_open",
+    "everlit_master_nexus_minecart_trim",
+    "everlit_master_nexus_minecart_batch",
+    "everlit_master_nexus_minecart_save"
+  ]
+}
