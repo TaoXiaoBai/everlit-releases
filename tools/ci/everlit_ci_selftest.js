@@ -254,6 +254,38 @@ function everlitCheckOreModifiers(server) {
 }
 
 // 使用游戏实际解析的击杀条件。只判断谓词，不击杀实体、不写玩家进度。
+function everlitSelftestWeek(server) {
+  var api = global.everlitWeekTest
+  var monday = 1797206400000 // 2026-12-14 00:00 UTC
+  var week = api.number(monday)
+  everlitSelftestRecord('周一 UTC 零点准确换题', api.number(monday - 1) == week - 1 &&
+    api.number(monday + 604799999) == week && api.number(monday + 604800000) == week + 1, String(week))
+  var level = server.overworld()
+  var fake = Java.loadClass('net.minecraftforge.common.util.FakePlayerFactory').getMinecraft(level)
+  var hand = Java.loadClass('net.minecraft.world.InteractionHand').MAIN_HAND
+  var previous = fake.getItemInHand(hand)
+  var damage = level.damageSources()
+  try {
+    for (var n = 0; n < 6; n++) {
+      var row = api.topic(n)
+      if (row.goal) {
+        everlitSelftestRecord('单塔周常 ' + row.goal + ' 批', api.topic(n + 6).goal == 8 + 2 * n, String(n))
+        continue
+      }
+      var boss = level.createEntity(row.boss)
+      fake.setItemInHand(hand, Item.of(row.weapon))
+      var melee = damage.playerAttack(fake)
+      var arrow = damage.arrow(level.createEntity('minecraft:arrow'), fake)
+      var ok = boss && api.strike(row, row.boss, melee) == fake && !api.strike(row, row.boss, arrow) &&
+        !api.strike(row, 'minecraft:cow', melee) && !api.strike(row, row.boss, damage.onFire())
+      fake.setItemInHand(hand, Item.of('minecraft:stick'))
+      everlitSelftestRecord('周常限定最后一击 ' + row.boss, ok && !api.strike(row, row.boss, melee), String(melee.getType()))
+    }
+  } finally {
+    fake.setItemInHand(hand, previous)
+  }
+}
+
 function everlitSelftestTrials(server) {
   var level = server.overworld()
   var fake = Java.loadClass('net.minecraftforge.common.util.FakePlayerFactory').getMinecraft(level)
@@ -3181,6 +3213,7 @@ ServerEvents.loaded(function (event) {
   everlitSelftestGroup('合成', function () { everlitSelftestCrafting(server) })
   everlitSelftestGroup('货场归位', function () { everlitSelftestRailRecipes(server) })
   everlitSelftestGroup('机器配方', function () { everlitSelftestMachines(server) })
+  everlitSelftestGroup('周常挑战', function () { everlitSelftestWeek(server) })
   everlitSelftestGroup('挑战条件', function () { everlitSelftestTrials(server) })
   everlitSelftestGroup('首领掉落', function () { everlitSelftestLootStart(server) })
   everlitSelftestGroup('远征口粮', function () { everlitTestMeals(server) })

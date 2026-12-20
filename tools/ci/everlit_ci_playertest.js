@@ -172,6 +172,29 @@ function everlitPlayertestRun(server, player) {
       everlitPlayertestRecord('取消认领不留下保护', removed.isSuccess() && manager.getChunk(chunk) == null && !blocked(fake), '')
     }
   })
+  everlitPlayertestGroup('周常加工按本人记账', function () {
+    var key = 'everlit_contest_' + global.everlitAccountId(player)
+    var bank = server.persistentData
+    var had = player.stages.has('everlit_lit_ch5')
+    try {
+      player.stages.add('everlit_lit_ch5')
+      var plan = {stage: 'everlit_master_artisan_stone_'}
+      var time = 1797206400000 + 5 * 604800000 // 第 2976 周，单塔 8 批
+      var block = player.blockPosition()
+      global.everlitWeekProduction(player, plan, 4, block, time)
+      everlitPlayertestRecord('周常四批登记，不提前完成', bank.getInt(key + '_batches') == 4 &&
+        bank.getInt(key) == 0, String(bank.getInt(key + '_batches')))
+      global.everlitWeekProduction(player, plan, 4, block, time + 60000)
+      everlitPlayertestRecord('单塔 60 秒完成八批', bank.getInt(key) == 2977, String(bank.getInt(key)))
+    } finally {
+      if (!had) player.stages.remove('everlit_lit_ch5')
+      bank.remove(key)
+      bank.remove(key + '_line')
+      bank.remove(key + '_batches')
+      bank.remove(key + '_start')
+    }
+  })
+
   everlitPlayertestGroup('蜂巢开局可达', function () {
     var Key = Java.loadClass('net.minecraft.resources.ResourceKey')
     var Registries = Java.loadClass('net.minecraft.core.registries.Registries')
