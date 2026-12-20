@@ -3,7 +3,7 @@
 	default_quest_shape: ""
 	filename: "bench_me"
 	group: "5A393BABC0BDD971"
-	icon: "ae2:storage_bus"
+	icon: "ae2:cell_workbench"
 	id: "32FD3FB98FE5B14F"
 	order_index: 14
 	quest_links: [ ]
@@ -34,28 +34,28 @@
 		{
 			dependencies: ["5A9904C8F02733D4"]
 			description: [
-				"{everlit.quest.bench_ae2_storage_bus.text0}"
-				"{everlit.quest.bench_ae2_storage_bus.text1}"
+				"{everlit.quest.bench_ae2_cell_workbench.text0}"
+				"{everlit.quest.bench_ae2_cell_workbench.text1}"
 			]
-			icon: "ae2:storage_bus"
-			id: "37014BB9362B9F6E"
+			icon: "ae2:cell_workbench"
+			id: "158B1E079A254E8D"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					advancement: "everlit:bench/ae2_storage_bus"
+					advancement: "everlit:bench/ae2_cell_workbench"
 					criterion: ""
-					id: "68DFDD4A4BFCC364"
-					title: "{everlit.quest.bench_ae2_storage_bus.task0}"
+					id: "796CD1EFBF686A84"
+					title: "{everlit.quest.bench_ae2_cell_workbench.task0}"
 					type: "advancement"
 				}
 			]
-			title: "{everlit.quest.bench_ae2_storage_bus.title}"
+			title: "{everlit.quest.bench_ae2_cell_workbench.title}"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["37014BB9362B9F6E"]
+			dependencies: ["158B1E079A254E8D"]
 			description: [
 				"{everlit.quest.bench_ae2_import_bus.text0}"
 				"{everlit.quest.bench_ae2_import_bus.text1}"
@@ -241,28 +241,28 @@
 		{
 			dependencies: ["492BAF7409C47128"]
 			description: [
-				"{everlit.quest.bench_ae2_network_tool.text0}"
-				"{everlit.quest.bench_ae2_network_tool.text1}"
+				"{everlit.quest.bench_ae2_crank.text0}"
+				"{everlit.quest.bench_ae2_crank.text1}"
 			]
-			icon: "ae2:network_tool"
-			id: "2C0D3D49BFA845E9"
+			icon: "ae2:crank"
+			id: "5E2B2B291ADD1429"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					advancement: "everlit:bench/ae2_network_tool"
+					advancement: "everlit:bench/ae2_crank"
 					criterion: ""
-					id: "08A68E97D11D9687"
-					title: "{everlit.quest.bench_ae2_network_tool.task0}"
+					id: "329ADAA9EDCD4201"
+					title: "{everlit.quest.bench_ae2_crank.task0}"
 					type: "advancement"
 				}
 			]
-			title: "{everlit.quest.bench_ae2_network_tool.title}"
+			title: "{everlit.quest.bench_ae2_crank.title}"
 			x: 6.0d
 			y: 4.0d
 		}
 		{
-			dependencies: ["2C0D3D49BFA845E9"]
+			dependencies: ["5E2B2B291ADD1429"]
 			description: [
 				"{everlit.quest.bench_ae2_wireless_terminal.text0}"
 				"{everlit.quest.bench_ae2_wireless_terminal.text1}"

@@ -97652,66 +97652,66 @@
    "file": "bench_apiary",
    "group": "bench",
    "title": "蜂场配件",
-   "icon": "productivebees:feeder",
+   "icon": "productivebees:upgrade_range",
    "subtitle": [
     "在 EMI 查工作台配方，亲手取出成品时登记。拾取、代领和机器生产不算。以下用途可自行尝试。"
    ],
    "quests": [
     {
-     "key": "bench_productivebees_nest_locator",
-     "title": "蜂巢定位器",
+     "key": "bench_productivebees_bumble_bee_nest",
+     "title": "熊蜂巢",
      "pos": [
       0,
       0
      ],
-     "icon": "productivebees:nest_locator",
+     "icon": "productivebees:bumble_bee_nest",
      "optional": true,
      "deps": [
       "ch2_start"
      ],
      "tasks": [
       {
-       "advancement": "everlit:bench/productivebees_nest_locator",
-       "name": "蜂巢定位器"
+       "advancement": "everlit:bench/productivebees_bumble_bee_nest",
+       "name": "熊蜂巢"
       }
      ],
      "text": [
-      "在工作台合成蜂巢定位器，单次产出 1。",
-      "先查目标蜂种对应的巢，给定位器选好对象。路上发现的巢先记位置，别直接挖走。"
+      "在工作台合成熊蜂巢，单次产出 1。",
+      "把熊蜂巢放在便于观察出入口的位置。安放前先查熊蜂的引诱条件，给巢口留出飞行空间。"
      ],
      "bench": {
-      "output": "productivebees:nest_locator",
+      "output": "productivebees:bumble_bee_nest",
       "recipes": {
-       "productivebees:nest_locator": 1
+       "productivebees:nests/bumble_bee_nest": 1
       }
      }
     },
     {
-     "key": "bench_productivebees_treat_on_a_stick",
-     "title": "竿钓蜂蜜点心",
+     "key": "bench_productivebees_jar_oak",
+     "title": "蜜蜂罐",
      "pos": [
       3,
       0
      ],
-     "icon": "productivebees:treat_on_a_stick",
+     "icon": "productivebees:jar_oak",
      "optional": true,
      "deps": [
-      "bench_productivebees_nest_locator"
+      "bench_productivebees_bumble_bee_nest"
      ],
      "tasks": [
       {
-       "advancement": "everlit:bench/productivebees_treat_on_a_stick",
-       "name": "竿钓蜂蜜点心"
+       "advancement": "everlit:bench/productivebees_jar_oak",
+       "name": "蜜蜂罐"
       }
      ],
      "text": [
-      "在工作台合成竿钓蜂蜜点心，单次产出 1。",
-      "把零食留给需要引导的蜜蜂。回程先清出蜂箱前的入口，别让引路路线穿过火源。"
+      "在工作台合成蜜蜂罐，单次产出 1。",
+      "先给蜜蜂罐选个不会挡住蜂箱入口的展示位置。转移前确认手里的蜂种和容器相配。"
      ],
      "bench": {
-      "output": "productivebees:treat_on_a_stick",
+      "output": "productivebees:jar_oak",
       "recipes": {
-       "productivebees:treat_on_a_stick": 1
+       "productivebees:jar_oak": 1
       }
      }
     },
@@ -97725,7 +97725,7 @@
      "icon": "productivebees:catcher",
      "optional": true,
      "deps": [
-      "bench_productivebees_treat_on_a_stick"
+      "bench_productivebees_jar_oak"
      ],
      "tasks": [
       {
@@ -97745,31 +97745,31 @@
      }
     },
     {
-     "key": "bench_productivebees_feeder",
-     "title": "饲喂台",
+     "key": "bench_productivebees_upgrade_range",
+     "title": "升级·范围",
      "pos": [
       9,
       0
      ],
-     "icon": "productivebees:feeder",
+     "icon": "productivebees:upgrade_range",
      "optional": true,
      "deps": [
       "bench_productivebees_catcher"
      ],
      "tasks": [
       {
-       "advancement": "everlit:bench/productivebees_feeder",
-       "name": "饲喂台"
+       "advancement": "everlit:bench/productivebees_upgrade_range",
+       "name": "升级·范围"
       }
      ],
      "text": [
-      "在工作台合成饲喂台，单次产出 1。",
-      "先在 EMI 查目标蜂需要的开花物，再把对应样品放到喂食台。"
+      "在工作台合成升级·范围，单次产出 1。",
+      "拿一座留有升级槽的蜂箱做对照。先记下花源位置，装入范围升级后再检查覆盖情况。"
      ],
      "bench": {
-      "output": "productivebees:feeder",
+      "output": "productivebees:upgrade_range",
       "recipes": {
-       "productivebees:feeder": 1
+       "productivebees:upgrades/range": 1
       }
      }
     },
@@ -98378,31 +98378,31 @@
    ],
    "quests": [
     {
-     "key": "bench_tconstruct_crafting_station",
-     "title": "工作站",
+     "key": "bench_tconstruct_tinkers_gadgetry",
+     "title": "工匠装置宝典",
      "pos": [
       0,
       0
      ],
-     "icon": "tconstruct:crafting_station",
+     "icon": "tconstruct:tinkers_gadgetry",
      "optional": true,
      "deps": [
       "ch2_start"
      ],
      "tasks": [
       {
-       "advancement": "everlit:bench/tconstruct_crafting_station",
-       "name": "工作站"
+       "advancement": "everlit:bench/tconstruct_tinkers_gadgetry",
+       "name": "工匠装置宝典"
       }
      ],
      "text": [
-      "在工作台合成工作站，单次产出 1。",
-      "把工具装配用的工作站紧挨其他匠魂工作台摆放，试一次在界面间切换。"
+      "在工作台合成工匠装置宝典，单次产出 1。",
+      "翻到准备制作的小装置，先看装配条件。把书留在零件箱边，随时对照所需材料。"
      ],
      "bench": {
-      "output": "tconstruct:crafting_station",
+      "output": "tconstruct:tinkers_gadgetry",
       "recipes": {
-       "tconstruct:tables/crafting_station": 1
+       "tconstruct:common/tinkers_gadgetry": 1
       }
      }
     },
@@ -98416,7 +98416,7 @@
      "icon": "tconstruct:part_chest",
      "optional": true,
      "deps": [
-      "bench_tconstruct_crafting_station"
+      "bench_tconstruct_tinkers_gadgetry"
      ],
      "tasks": [
       {
@@ -98465,31 +98465,31 @@
      }
     },
     {
-     "key": "bench_tconstruct_blank_sand_cast",
-     "title": "空白沙子铸模",
+     "key": "bench_tconstruct_seared_casting_tank",
+     "title": "浇注储罐",
      "pos": [
       9,
       0
      ],
-     "icon": "tconstruct:blank_sand_cast",
+     "icon": "tconstruct:seared_casting_tank",
      "optional": true,
      "deps": [
       "bench_tconstruct_cast_chest"
      ],
      "tasks": [
       {
-       "advancement": "everlit:bench/tconstruct_blank_sand_cast",
-       "name": "空白沙子铸模"
+       "advancement": "everlit:bench/tconstruct_seared_casting_tank",
+       "name": "浇注储罐"
       }
      ],
      "text": [
-      "在工作台合成空白沙子铸模，单次产出 4。",
-      "在浇铸台上先用零件压出轮廓。砂模只够一次浇铸，按批次备好备用模。"
+      "在工作台合成浇注储罐，单次产出 1。",
+      "给浇注储罐预留进料空间。先在 EMI 看目标熔液和用量，用小批量核对流向。"
      ],
      "bench": {
-      "output": "tconstruct:blank_sand_cast",
+      "output": "tconstruct:seared_casting_tank",
       "recipes": {
-       "tconstruct:smeltery/sand_cast": 4
+       "tconstruct:smeltery/seared/seared_casting_tank": 1
       }
      }
     },
@@ -98999,31 +98999,31 @@
      }
     },
     {
-     "key": "bench_immersiveengineering_powerpack",
-     "title": "蓄电池背包",
+     "key": "bench_immersiveengineering_redstone_breaker",
+     "title": "红石控制断路刀闸",
      "pos": [
       3,
       4
      ],
-     "icon": "immersiveengineering:powerpack",
+     "icon": "immersiveengineering:redstone_breaker",
      "optional": true,
      "deps": [
       "bench_immersiveengineering_charging_station"
      ],
      "tasks": [
       {
-       "advancement": "everlit:bench/immersiveengineering_powerpack",
-       "name": "蓄电池背包"
+       "advancement": "everlit:bench/immersiveengineering_redstone_breaker",
+       "name": "红石控制断路刀闸"
       }
      ],
      "text": [
-      "在工作台合成蓄电池背包，单次产出 1。",
-      "带一件会耗电的工具和备用电源，出发前核对装备槽以及工具能否获得补给。"
+      "在工作台合成红石控制断路刀闸，单次产出 1。",
+      "在独立测试线路接一盏灯。改变红石输入，观察断路刀闸两端的通断，再接正式设备。"
      ],
      "bench": {
-      "output": "immersiveengineering:powerpack",
+      "output": "immersiveengineering:redstone_breaker",
       "recipes": {
-       "immersiveengineering:crafting/powerpack": 1
+       "immersiveengineering:crafting/redstone_breaker": 1
       }
      }
     },
@@ -99037,7 +99037,7 @@
      "icon": "immersiveengineering:earmuffs",
      "optional": true,
      "deps": [
-      "bench_immersiveengineering_powerpack"
+      "bench_immersiveengineering_redstone_breaker"
      ],
      "tasks": [
       {
@@ -100173,7 +100173,7 @@
    "file": "bench_me",
    "group": "bench",
    "title": "存储网络接口",
-   "icon": "ae2:storage_bus",
+   "icon": "ae2:cell_workbench",
    "subtitle": [
     "在 EMI 查工作台配方，亲手取出成品时登记。拾取、代领和机器生产不算。以下用途可自行尝试。"
    ],
@@ -100208,31 +100208,31 @@
      }
     },
     {
-     "key": "bench_ae2_storage_bus",
-     "title": "ME存储总线",
+     "key": "bench_ae2_cell_workbench",
+     "title": "元件工作台",
      "pos": [
       3,
       0
      ],
-     "icon": "ae2:storage_bus",
+     "icon": "ae2:cell_workbench",
      "optional": true,
      "deps": [
       "bench_ae2_terminal"
      ],
      "tasks": [
       {
-       "advancement": "everlit:bench/ae2_storage_bus",
-       "name": "ME存储总线"
+       "advancement": "everlit:bench/ae2_cell_workbench",
+       "name": "元件工作台"
       }
      ],
      "text": [
-      "在工作台合成ME存储总线，单次产出 1。",
-      "让网络看见旁边的外部箱子，先限制一种货物，避免把备用原料一起吸走。"
+      "在工作台合成元件工作台，单次产出 1。",
+      "取一枚空存储元件，在元件工作台上预设要收的物品。接回网络后用清单内外各一种货测试。"
      ],
      "bench": {
-      "output": "ae2:storage_bus",
+      "output": "ae2:cell_workbench",
       "recipes": {
-       "ae2:network/parts/storage_bus": 1
+       "ae2:network/blocks/cell_workbench": 1
       }
      }
     },
@@ -100246,7 +100246,7 @@
      "icon": "ae2:import_bus",
      "optional": true,
      "deps": [
-      "bench_ae2_storage_bus"
+      "bench_ae2_cell_workbench"
      ],
      "tasks": [
       {
@@ -100471,31 +100471,31 @@
      }
     },
     {
-     "key": "bench_ae2_network_tool",
-     "title": "网络工具",
+     "key": "bench_ae2_crank",
+     "title": "木质曲柄",
      "pos": [
       6,
       4
      ],
-     "icon": "ae2:network_tool",
+     "icon": "ae2:crank",
      "optional": true,
      "deps": [
       "bench_ae2_memory_card"
      ],
      "tasks": [
       {
-       "advancement": "everlit:bench/ae2_network_tool",
-       "name": "网络工具"
+       "advancement": "everlit:bench/ae2_crank",
+       "name": "木质曲柄"
       }
      ],
      "text": [
-      "在工作台合成网络工具，单次产出 1。",
-      "带着工具从控制器沿线排查。先记下正常网络的耗电与可用电量，再断开一条测试支线。"
+      "在工作台合成木质曲柄，单次产出 1。",
+      "把木质曲柄接在兼容的设备侧面，留出手动操作的位置。先用少量原料观察进度。"
      ],
      "bench": {
-      "output": "ae2:network_tool",
+      "output": "ae2:crank",
       "recipes": {
-       "ae2:tools/network_tool": 1
+       "ae2:network/blocks/crank": 1
       }
      }
     },
@@ -100509,7 +100509,7 @@
      "icon": "ae2:wireless_terminal",
      "optional": true,
      "deps": [
-      "bench_ae2_network_tool"
+      "bench_ae2_crank"
      ],
      "tasks": [
       {
@@ -100599,89 +100599,89 @@
      }
     },
     {
-     "key": "bench_mekanism_basic_pressurized_tube",
-     "title": "基础加压管道",
+     "key": "bench_mekanism_dynamic_valve",
+     "title": "动态储罐阀门",
      "pos": [
       6,
       0
      ],
-     "icon": "mekanism:basic_pressurized_tube",
+     "icon": "mekanism:dynamic_valve",
      "optional": true,
      "deps": [
       "bench_mekanism_basic_fluid_tank"
      ],
      "tasks": [
       {
-       "advancement": "everlit:bench/mekanism_basic_pressurized_tube",
-       "name": "基础加压管道"
+       "advancement": "everlit:bench/mekanism_dynamic_valve",
+       "name": "动态储罐阀门"
       }
      ],
      "text": [
-      "在工作台合成基础加压管道，单次产出 8。",
-      "从一条短气路开始，核对发送端和接收端的配置，避免把不同气体并进一条干线。"
+      "在工作台合成动态储罐阀门，单次产出 2。",
+      "组装动态储罐时把阀门留在便于接管的一面。先用少量水核对接口与储量显示。"
      ],
      "bench": {
-      "output": "mekanism:basic_pressurized_tube",
+      "output": "mekanism:dynamic_valve",
       "recipes": {
-       "mekanism:transmitter/pressurized_tube/basic": 8
+       "mekanism:dynamic_valve": 2
       }
      }
     },
     {
-     "key": "bench_mekanism_basic_mechanical_pipe",
-     "title": "基础机械管道",
+     "key": "bench_immersiveengineering_fluid_sorter",
+     "title": "流体分配器",
      "pos": [
       9,
       0
      ],
-     "icon": "mekanism:basic_mechanical_pipe",
+     "icon": "immersiveengineering:fluid_sorter",
      "optional": true,
      "deps": [
-      "bench_mekanism_basic_pressurized_tube"
+      "bench_mekanism_dynamic_valve"
      ],
      "tasks": [
       {
-       "advancement": "everlit:bench/mekanism_basic_mechanical_pipe",
-       "name": "基础机械管道"
+       "advancement": "everlit:bench/immersiveengineering_fluid_sorter",
+       "name": "流体分配器"
       }
      ],
      "text": [
-      "在工作台合成基础机械管道，单次产出 8。",
-      "在两个水罐之间试抽和送。只有一端需要主动抽取时，别给两头都设置抽取。"
+      "在工作台合成流体分配器，单次产出 1。",
+      "给两条出液支路各设一种过滤条件。先送少量水，检查分配器的端面方向与目标储罐。"
      ],
      "bench": {
-      "output": "mekanism:basic_mechanical_pipe",
+      "output": "immersiveengineering:fluid_sorter",
       "recipes": {
-       "mekanism:transmitter/mechanical_pipe/basic": 8
+       "immersiveengineering:crafting/fluid_sorter": 1
       }
      }
     },
     {
-     "key": "bench_mekanism_basic_universal_cable",
-     "title": "基础通用线缆",
+     "key": "bench_mekanism_induction_port",
+     "title": "感应端口",
      "pos": [
       0,
       2
      ],
-     "icon": "mekanism:basic_universal_cable",
+     "icon": "mekanism:induction_port",
      "optional": true,
      "deps": [
       "ch3_start"
      ],
      "tasks": [
       {
-       "advancement": "everlit:bench/mekanism_basic_universal_cable",
-       "name": "基础通用线缆"
+       "advancement": "everlit:bench/mekanism_induction_port",
+       "name": "感应端口"
       }
      ],
      "text": [
-      "在工作台合成基础通用线缆，单次产出 8。",
-      "从一台小负载起步。加机前对照线路传输能力与总耗电，给启动瞬间留余量。"
+      "在工作台合成感应端口，单次产出 2。",
+      "把感应矩阵的进出端口分开标记，用配置器核对输出端。先带一台小负载检查放电。"
      ],
      "bench": {
-      "output": "mekanism:basic_universal_cable",
+      "output": "mekanism:induction_port",
       "recipes": {
-       "mekanism:transmitter/universal_cable/basic": 8
+       "mekanism:induction/port": 2
       }
      }
     },
@@ -100695,7 +100695,7 @@
      "icon": "mekanism:gauge_dropper",
      "optional": true,
      "deps": [
-      "bench_mekanism_basic_universal_cable"
+      "bench_mekanism_induction_port"
      ],
      "tasks": [
       {
@@ -101377,31 +101377,31 @@
      }
     },
     {
-     "key": "bench_botania_crafting_halo",
-     "title": "合成环",
+     "key": "bench_botania_bauble_box",
+     "title": "饰品盒子",
      "pos": [
       0,
       2
      ],
-     "icon": "botania:crafting_halo",
+     "icon": "botania:bauble_box",
      "optional": true,
      "deps": [
       "ch2_start"
      ],
      "tasks": [
       {
-       "advancement": "everlit:bench/botania_crafting_halo",
-       "name": "合成环"
+       "advancement": "everlit:bench/botania_bauble_box",
+       "name": "饰品盒子"
       }
      ],
      "text": [
-      "在工作台合成合成环，单次产出 1。",
-      "选一种经常在路上要做的消耗品，试着记下配方。出发前把所需材料留在背包里。"
+      "在工作台合成饰品盒子，单次产出 1。",
+      "把常换的饰品收在一起。出发前核对哪些已经佩戴，哪些还在盒里备用。"
      ],
      "bench": {
-      "output": "botania:crafting_halo",
+      "output": "botania:bauble_box",
       "recipes": {
-       "botania:crafting_halo": 1
+       "botania:bauble_box": 1
       }
      }
     },
@@ -101415,7 +101415,7 @@
      "icon": "botania:mana_mirror",
      "optional": true,
      "deps": [
-      "bench_botania_crafting_halo"
+      "bench_botania_bauble_box"
      ],
      "tasks": [
       {
@@ -101615,66 +101615,66 @@
    "file": "bench_arcana",
    "group": "bench",
    "title": "法师和炼金师",
-   "icon": "irons_spellbooks:scroll_forge",
+   "icon": "irons_spellbooks:copper_spell_book",
    "subtitle": [
     "在 EMI 查工作台配方，亲手取出成品时登记。拾取、代领和机器生产不算。以下用途可自行尝试。"
    ],
    "quests": [
     {
-     "key": "bench_irons_spellbooks_scroll_forge",
-     "title": "卷轴撰写台",
+     "key": "bench_irons_spellbooks_copper_spell_book",
+     "title": "初学者日志",
      "pos": [
       0,
       0
      ],
-     "icon": "irons_spellbooks:scroll_forge",
+     "icon": "irons_spellbooks:copper_spell_book",
      "optional": true,
      "deps": [
       "ch3_start"
      ],
      "tasks": [
       {
-       "advancement": "everlit:bench/irons_spellbooks_scroll_forge",
-       "name": "卷轴撰写台"
+       "advancement": "everlit:bench/irons_spellbooks_copper_spell_book",
+       "name": "初学者日志"
       }
      ],
      "text": [
-      "在工作台合成卷轴撰写台，单次产出 1。",
-      "先备好纸张、墨水和对应学派的材料。查清墨水品级对本次制卷的影响。"
+      "在工作台合成初学者日志，单次产出 1。",
+      "先看日志能容纳的法术数量。到书写台挑一个常用法术，装好后再试切换。"
      ],
      "bench": {
-      "output": "irons_spellbooks:scroll_forge",
+      "output": "irons_spellbooks:copper_spell_book",
       "recipes": {
-       "everlit:home_scroll_forge": 1
+       "irons_spellbooks:copper_spell_book": 1
       }
      }
     },
     {
-     "key": "bench_irons_spellbooks_arcane_anvil",
-     "title": "奥术铁砧",
+     "key": "bench_irons_spellbooks_amethyst_rapier",
+     "title": "紫晶刺剑",
      "pos": [
       3,
       0
      ],
-     "icon": "irons_spellbooks:arcane_anvil",
+     "icon": "irons_spellbooks:amethyst_rapier",
      "optional": true,
      "deps": [
-      "bench_irons_spellbooks_scroll_forge"
+      "bench_irons_spellbooks_copper_spell_book"
      ],
      "tasks": [
       {
-       "advancement": "everlit:bench/irons_spellbooks_arcane_anvil",
-       "name": "奥术铁砧"
+       "advancement": "everlit:bench/irons_spellbooks_amethyst_rapier",
+       "name": "紫晶刺剑"
       }
      ],
      "text": [
-      "在工作台合成奥术铁砧，单次产出 1。",
-      "用备用装备在奥术铁砧上预览一次升级。看清可用位置和代价后再处理常用装备。"
+      "在工作台合成紫晶刺剑，单次产出 1。",
+      "找一片空地练习刺剑的攻击节奏。先看攻击指示器回满要多久，再决定何时接下一击。"
      ],
      "bench": {
-      "output": "irons_spellbooks:arcane_anvil",
+      "output": "irons_spellbooks:amethyst_rapier",
       "recipes": {
-       "everlit:home_arcane_anvil": 1
+       "irons_spellbooks:amethyst_rapier": 1
       }
      }
     },
@@ -101688,7 +101688,7 @@
      "icon": "irons_spellbooks:alchemist_cauldron",
      "optional": true,
      "deps": [
-      "bench_irons_spellbooks_arcane_anvil"
+      "bench_irons_spellbooks_amethyst_rapier"
      ],
      "tasks": [
       {
@@ -101708,31 +101708,31 @@
      }
     },
     {
-     "key": "bench_irons_spellbooks_wayward_compass",
-     "title": "归途指南针",
+     "key": "bench_irons_spellbooks_cooldown_ring",
+     "title": "复效之戒",
      "pos": [
       9,
       0
      ],
-     "icon": "irons_spellbooks:wayward_compass",
+     "icon": "irons_spellbooks:cooldown_ring",
      "optional": true,
      "deps": [
       "bench_irons_spellbooks_alchemist_cauldron"
      ],
      "tasks": [
       {
-       "advancement": "everlit:bench/irons_spellbooks_wayward_compass",
-       "name": "归途指南针"
+       "advancement": "everlit:bench/irons_spellbooks_cooldown_ring",
+       "name": "复效之戒"
       }
      ],
      "text": [
-      "在工作台合成归途指南针，单次产出 1。",
-      "拿着罗盘先查看它追踪什么位置。出门时另记回家坐标，别把两种指向混淆。"
+      "在工作台合成复效之戒，单次产出 1。",
+      "选一个有冷却时间的法术。在同样的装备和法术等级下，对比戴戒指前后的冷却。"
      ],
      "bench": {
-      "output": "irons_spellbooks:wayward_compass",
+      "output": "irons_spellbooks:cooldown_ring",
       "recipes": {
-       "irons_spellbooks:wayward_compass": 1
+       "irons_spellbooks:cooldown_ring": 1
       }
      }
     },
@@ -101981,31 +101981,31 @@
    ],
    "quests": [
     {
-     "key": "bench_ad_astra_nasa_workbench",
-     "title": "NASA工作台",
+     "key": "bench_ad_astra_photovoltaic_etrium_cell",
+     "title": "埃忒恩光伏电池",
      "pos": [
       0,
       0
      ],
-     "icon": "ad_astra:nasa_workbench",
+     "icon": "ad_astra:photovoltaic_etrium_cell",
      "optional": true,
      "deps": [
       "ch5_start"
      ],
      "tasks": [
       {
-       "advancement": "everlit:bench/ad_astra_nasa_workbench",
-       "name": "NASA工作台"
+       "advancement": "everlit:bench/ad_astra_photovoltaic_etrium_cell",
+       "name": "埃忒恩光伏电池"
       }
      ],
      "text": [
-      "在工作台合成NASA工作台，单次产出 1。",
-      "先打开装配界面，按火箭型号列好缺件。把不同型号的库存分开，避免装错部件。"
+      "在工作台合成埃忒恩光伏电池，单次产出 1。",
+      "先在 EMI 反查光伏电池的用途。把发电组件和储能组件分箱，离港前核对两种余量。"
      ],
      "bench": {
-      "output": "ad_astra:nasa_workbench",
+      "output": "ad_astra:photovoltaic_etrium_cell",
       "recipes": {
-       "everlit:home6_nasa_workbench": 1
+       "ad_astra:photovoltaic_etrium_cell": 1
       }
      }
     },
@@ -102019,7 +102019,7 @@
      "icon": "ad_astra:rocket_nose_cone",
      "optional": true,
      "deps": [
-      "bench_ad_astra_nasa_workbench"
+      "bench_ad_astra_photovoltaic_etrium_cell"
      ],
      "tasks": [
       {
@@ -102300,31 +102300,31 @@
      }
     },
     {
-     "key": "bench_ad_astra_tier_1_rover",
-     "title": "一阶漫游车",
+     "key": "bench_ad_astra_wrench",
+     "title": "航天扳手",
      "pos": [
       9,
       4
      ],
-     "icon": "ad_astra:tier_1_rover",
+     "icon": "ad_astra:wrench",
      "optional": true,
      "deps": [
       "bench_ad_astra_wheel"
      ],
      "tasks": [
       {
-       "advancement": "everlit:bench/ad_astra_tier_1_rover",
-       "name": "一阶漫游车"
+       "advancement": "everlit:bench/ad_astra_wrench",
+       "name": "航天扳手"
       }
      ],
      "text": [
-      "在工作台合成一阶漫游车，单次产出 1。",
-      "把第一辆车放在平坦的试车场。先查动力补给，再试转弯和停靠，不要直接开到坑边。"
+      "在工作台合成 Ad Astra 的扳手，单次产出 1。",
+      "把航天用扳手和其他模组的工具分开存放。在备用设备上先试操作，确认拆装方式再检修气路。"
      ],
      "bench": {
-      "output": "ad_astra:tier_1_rover",
+      "output": "ad_astra:wrench",
       "recipes": {
-       "ad_astra:tier_1_rover": 1
+       "ad_astra:wrench": 1
       }
      }
     }

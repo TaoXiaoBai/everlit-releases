@@ -11,28 +11,28 @@
 		{
 			dependencies: ["6B08441E2D9AB83D"]
 			description: [
-				"{everlit.quest.bench_ad_astra_nasa_workbench.text0}"
-				"{everlit.quest.bench_ad_astra_nasa_workbench.text1}"
+				"{everlit.quest.bench_ad_astra_photovoltaic_etrium_cell.text0}"
+				"{everlit.quest.bench_ad_astra_photovoltaic_etrium_cell.text1}"
 			]
-			icon: "ad_astra:nasa_workbench"
-			id: "648D4E0AD5060C53"
+			icon: "ad_astra:photovoltaic_etrium_cell"
+			id: "72AC84E876CF6072"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					advancement: "everlit:bench/ad_astra_nasa_workbench"
+					advancement: "everlit:bench/ad_astra_photovoltaic_etrium_cell"
 					criterion: ""
-					id: "2A3B12515EFC7326"
-					title: "{everlit.quest.bench_ad_astra_nasa_workbench.task0}"
+					id: "1DE2800019552C37"
+					title: "{everlit.quest.bench_ad_astra_photovoltaic_etrium_cell.task0}"
 					type: "advancement"
 				}
 			]
-			title: "{everlit.quest.bench_ad_astra_nasa_workbench.title}"
+			title: "{everlit.quest.bench_ad_astra_photovoltaic_etrium_cell.title}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["648D4E0AD5060C53"]
+			dependencies: ["72AC84E876CF6072"]
 			description: [
 				"{everlit.quest.bench_ad_astra_rocket_nose_cone.text0}"
 				"{everlit.quest.bench_ad_astra_rocket_nose_cone.text1}"
@@ -264,23 +264,23 @@
 		{
 			dependencies: ["7D31A805E8FF9F09"]
 			description: [
-				"{everlit.quest.bench_ad_astra_tier_1_rover.text0}"
-				"{everlit.quest.bench_ad_astra_tier_1_rover.text1}"
+				"{everlit.quest.bench_ad_astra_wrench.text0}"
+				"{everlit.quest.bench_ad_astra_wrench.text1}"
 			]
-			icon: "ad_astra:tier_1_rover"
-			id: "1180198606499F98"
+			icon: "ad_astra:wrench"
+			id: "1CD4E8EFE6905B2C"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					advancement: "everlit:bench/ad_astra_tier_1_rover"
+					advancement: "everlit:bench/ad_astra_wrench"
 					criterion: ""
-					id: "7706E6FDC45368A4"
-					title: "{everlit.quest.bench_ad_astra_tier_1_rover.task0}"
+					id: "5F4A77FAB37480A5"
+					title: "{everlit.quest.bench_ad_astra_wrench.task0}"
 					type: "advancement"
 				}
 			]
-			title: "{everlit.quest.bench_ad_astra_tier_1_rover.title}"
+			title: "{everlit.quest.bench_ad_astra_wrench.title}"
 			x: 9.0d
 			y: 4.0d
 		}

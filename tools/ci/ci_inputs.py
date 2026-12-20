@@ -216,6 +216,10 @@ def main(out_dir: Path) -> int:
         counts = everlit_quests.counts(sheet)
         expected["chapters"] = counts["chapters"]
         expected["quests"] = counts["quests"]
+        expected["other_advancements"] = sorted({
+            task["advancement"] for page, q in everlit_quests.all_quests(sheet)
+            if page["group"] != "bench" for task in q["tasks"] if "advancement" in task
+        })
         for _, quest in everlit_quests.all_quests(sheet):
             if "pasture" in quest:
                 expected.setdefault("pasture", []).append({

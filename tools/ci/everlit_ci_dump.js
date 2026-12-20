@@ -355,6 +355,28 @@ function everlitCiDumpAllTags() {
   JsonIO.write(EVERLIT_CI_OUT + 'tags_all.json', out)
 }
 
+// 只导出任务引用的非作品进度。读取服务端已加载的判定，能看到数据包覆盖和实际生效的物品标签。
+function everlitCiDumpInventoryGoals(server) {
+  var Resource = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var ids = JsonIO.read(EVERLIT_CI_OUT + 'quests_expected.json').get('other_advancements')
+  var out = {}
+  for (var i = 0; i < ids.size(); i++) {
+    var id = String(ids.get(i))
+    var entry = server.getAdvancements().getAdvancement(new Resource(id))
+    if (!entry) continue
+    var criteria = entry.getCriteria().values().iterator()
+    var inventory = []
+    while (criteria.hasNext()) {
+      var criterion = criteria.next()
+      if (String(criterion.getTrigger().getCriterion()) != 'minecraft:inventory_changed') continue
+      var data = JSON.parse(String(criterion.serializeToJson()))
+      inventory.push(data.conditions.items || [])
+    }
+    out[id] = inventory
+  }
+  JsonIO.write(EVERLIT_CI_OUT + 'quest_inventory_goals.json', out)
+}
+
 // 全部进度的编号。任务用进度做条件（例如殖民地建筑升级）之前先在这里查。
 function everlitCiDumpAdvancements(server) {
   var ids = []
@@ -386,6 +408,7 @@ ServerEvents.loaded(function (event) {
   everlitCiTry('structures', function () { everlitCiDumpStructures(event.server) })
   everlitCiTry('dimensions', function () { everlitCiDumpDimensions(event.server) })
   everlitCiTry('advancements', function () { everlitCiDumpAdvancements(event.server) })
+  everlitCiTry('quest inventory goals', function () { everlitCiDumpInventoryGoals(event.server) })
   everlitCiTry('loot tables', function () { everlitCiDumpLoot(event.server) })
   everlitCiTry('recipe objects', function () { everlitCiDumpRecipeObjects(event.server) })
   everlitCiTry('all tags', function () { everlitCiDumpAllTags() })

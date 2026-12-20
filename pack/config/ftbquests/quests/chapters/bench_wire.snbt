@@ -218,28 +218,28 @@
 		{
 			dependencies: ["783B46502F3DA09C"]
 			description: [
-				"{everlit.quest.bench_immersiveengineering_powerpack.text0}"
-				"{everlit.quest.bench_immersiveengineering_powerpack.text1}"
+				"{everlit.quest.bench_immersiveengineering_redstone_breaker.text0}"
+				"{everlit.quest.bench_immersiveengineering_redstone_breaker.text1}"
 			]
-			icon: "immersiveengineering:powerpack"
-			id: "5E99B6041BBAADC9"
+			icon: "immersiveengineering:redstone_breaker"
+			id: "5F14DE1FD894DF0E"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					advancement: "everlit:bench/immersiveengineering_powerpack"
+					advancement: "everlit:bench/immersiveengineering_redstone_breaker"
 					criterion: ""
-					id: "4D7369172148BE97"
-					title: "{everlit.quest.bench_immersiveengineering_powerpack.task0}"
+					id: "18C06674FB0CDEF6"
+					title: "{everlit.quest.bench_immersiveengineering_redstone_breaker.task0}"
 					type: "advancement"
 				}
 			]
-			title: "{everlit.quest.bench_immersiveengineering_powerpack.title}"
+			title: "{everlit.quest.bench_immersiveengineering_redstone_breaker.title}"
 			x: 3.0d
 			y: 4.0d
 		}
 		{
-			dependencies: ["5E99B6041BBAADC9"]
+			dependencies: ["5F14DE1FD894DF0E"]
 			description: [
 				"{everlit.quest.bench_immersiveengineering_earmuffs.text0}"
 				"{everlit.quest.bench_immersiveengineering_earmuffs.text1}"

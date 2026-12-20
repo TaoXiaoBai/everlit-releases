@@ -3,7 +3,7 @@
 	default_quest_shape: ""
 	filename: "bench_apiary"
 	group: "5A393BABC0BDD971"
-	icon: "productivebees:feeder"
+	icon: "productivebees:upgrade_range"
 	id: "26E2182048C4D8C2"
 	order_index: 7
 	quest_links: [ ]
@@ -11,51 +11,51 @@
 		{
 			dependencies: ["3C217AAC5A460B18"]
 			description: [
-				"{everlit.quest.bench_productivebees_nest_locator.text0}"
-				"{everlit.quest.bench_productivebees_nest_locator.text1}"
+				"{everlit.quest.bench_productivebees_bumble_bee_nest.text0}"
+				"{everlit.quest.bench_productivebees_bumble_bee_nest.text1}"
 			]
-			icon: "productivebees:nest_locator"
-			id: "7D59130C9074B8C8"
+			icon: "productivebees:bumble_bee_nest"
+			id: "4011D8217CA4E0E4"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					advancement: "everlit:bench/productivebees_nest_locator"
+					advancement: "everlit:bench/productivebees_bumble_bee_nest"
 					criterion: ""
-					id: "0AD50C608458629F"
-					title: "{everlit.quest.bench_productivebees_nest_locator.task0}"
+					id: "00AA2CA20BC9589E"
+					title: "{everlit.quest.bench_productivebees_bumble_bee_nest.task0}"
 					type: "advancement"
 				}
 			]
-			title: "{everlit.quest.bench_productivebees_nest_locator.title}"
+			title: "{everlit.quest.bench_productivebees_bumble_bee_nest.title}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["7D59130C9074B8C8"]
+			dependencies: ["4011D8217CA4E0E4"]
 			description: [
-				"{everlit.quest.bench_productivebees_treat_on_a_stick.text0}"
-				"{everlit.quest.bench_productivebees_treat_on_a_stick.text1}"
+				"{everlit.quest.bench_productivebees_jar_oak.text0}"
+				"{everlit.quest.bench_productivebees_jar_oak.text1}"
 			]
-			icon: "productivebees:treat_on_a_stick"
-			id: "193A253FADCAB228"
+			icon: "productivebees:jar_oak"
+			id: "18C16EAF5DA56225"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					advancement: "everlit:bench/productivebees_treat_on_a_stick"
+					advancement: "everlit:bench/productivebees_jar_oak"
 					criterion: ""
-					id: "25E088C2738FDFF2"
-					title: "{everlit.quest.bench_productivebees_treat_on_a_stick.task0}"
+					id: "292D088DC97DAAF7"
+					title: "{everlit.quest.bench_productivebees_jar_oak.task0}"
 					type: "advancement"
 				}
 			]
-			title: "{everlit.quest.bench_productivebees_treat_on_a_stick.title}"
+			title: "{everlit.quest.bench_productivebees_jar_oak.title}"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["193A253FADCAB228"]
+			dependencies: ["18C16EAF5DA56225"]
 			description: [
 				"{everlit.quest.bench_productivebees_catcher.text0}"
 				"{everlit.quest.bench_productivebees_catcher.text1}"
@@ -80,23 +80,23 @@
 		{
 			dependencies: ["11D21F77C06AFF55"]
 			description: [
-				"{everlit.quest.bench_productivebees_feeder.text0}"
-				"{everlit.quest.bench_productivebees_feeder.text1}"
+				"{everlit.quest.bench_productivebees_upgrade_range.text0}"
+				"{everlit.quest.bench_productivebees_upgrade_range.text1}"
 			]
-			icon: "productivebees:feeder"
-			id: "536C3C63CB05A190"
+			icon: "productivebees:upgrade_range"
+			id: "543C413EB813349B"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					advancement: "everlit:bench/productivebees_feeder"
+					advancement: "everlit:bench/productivebees_upgrade_range"
 					criterion: ""
-					id: "182FA83286B6C657"
-					title: "{everlit.quest.bench_productivebees_feeder.task0}"
+					id: "5594F147A0A911C5"
+					title: "{everlit.quest.bench_productivebees_upgrade_range.task0}"
 					type: "advancement"
 				}
 			]
-			title: "{everlit.quest.bench_productivebees_feeder.title}"
+			title: "{everlit.quest.bench_productivebees_upgrade_range.title}"
 			x: 9.0d
 			y: 0.0d
 		}

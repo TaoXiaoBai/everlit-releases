@@ -383,6 +383,44 @@ def tick_costs(data):
                                   "平均上限 50 ms。零玩家专服，仅供比较")
 
 
+def check_bench_overlap(sheet, inventory_goals, tags):
+    """保守排除所有能直接满足其他持有或交付条件的作品。物品列表是并列候选，标签按实装展开。"""
+    products, referenced, items, groups = set(), set(), set(), set()
+    for page, q in everlit_quests.all_quests(sheet):
+        if page["group"] == "bench":
+            products.add(q["bench"]["output"])
+            continue
+        for task in q["tasks"]:
+            if "advancement" in task:
+                referenced.add(task["advancement"])
+            item = task.get("have") or task.get("submit")
+            if item and item.startswith("#"):
+                groups.add(item[1:])
+            elif item:
+                items.add(item)
+    missing = sorted(referenced.difference(inventory_goals))
+    if missing:
+        return False, f"未核对进度 {missing[:8]}"
+    criteria = 0
+    for key in referenced:
+        for slots in inventory_goals[key]:
+            criteria += 1
+            for predicate in slots:
+                if not predicate:
+                    continue
+                items.update(predicate.get("items") or [])
+                if predicate.get("tag"):
+                    groups.add(predicate["tag"])
+    for tag in groups:
+        if not tags.get(tag):
+            return False, f"物品标签缺失或为空 {tag}"
+        items.update(tags[tag])
+    common = sorted(products & items)
+    return bool(products and criteria) and not common, (
+        f"{len(products)} 件作品，核对其他进度 {len(referenced)} 项，背包条件 {criteria} 条，"
+        f"物品标签 {len(groups)} 个，重叠 {len(common)} 件 {common[:8]}")
+
+
 def main(out_dir: Path) -> int:
     reg = out_dir / "registry"
     sheets = ROOT / "design" / "sheets"
@@ -445,6 +483,8 @@ def main(out_dir: Path) -> int:
     missing = sorted(practice.difference(registered))
     report("实习手册进度已加载", bool(practice) and not missing,
            f"{len(practice) - len(missing)}/{len(practice)}，缺 {missing[:10]}")
+    report("手工作品与其他任务持有或交付物品不重叠", *check_bench_overlap(
+        sheet, load(reg / "quest_inventory_goals.json") or {}, (load(reg / "tags_all.json") or {}).get("items", {})))
     pasture = [q for page, q in everlit_quests.all_quests(sheet) if page["group"] == "pasture"]
     pasture_entities = set((load(reg / "entity_types.json") or {}).get("ids", []))
     pasture_items = set((load(reg / "items.json") or {}).get("ids", []))

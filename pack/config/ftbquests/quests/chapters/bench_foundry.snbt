@@ -11,28 +11,28 @@
 		{
 			dependencies: ["3C217AAC5A460B18"]
 			description: [
-				"{everlit.quest.bench_tconstruct_crafting_station.text0}"
-				"{everlit.quest.bench_tconstruct_crafting_station.text1}"
+				"{everlit.quest.bench_tconstruct_tinkers_gadgetry.text0}"
+				"{everlit.quest.bench_tconstruct_tinkers_gadgetry.text1}"
 			]
-			icon: "tconstruct:crafting_station"
-			id: "2EA75628B4DD3836"
+			icon: "tconstruct:tinkers_gadgetry"
+			id: "7E6188DACEF6AD38"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					advancement: "everlit:bench/tconstruct_crafting_station"
+					advancement: "everlit:bench/tconstruct_tinkers_gadgetry"
 					criterion: ""
-					id: "4F1BFD67A7171DB9"
-					title: "{everlit.quest.bench_tconstruct_crafting_station.task0}"
+					id: "1C47B893E4302355"
+					title: "{everlit.quest.bench_tconstruct_tinkers_gadgetry.task0}"
 					type: "advancement"
 				}
 			]
-			title: "{everlit.quest.bench_tconstruct_crafting_station.title}"
+			title: "{everlit.quest.bench_tconstruct_tinkers_gadgetry.title}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["2EA75628B4DD3836"]
+			dependencies: ["7E6188DACEF6AD38"]
 			description: [
 				"{everlit.quest.bench_tconstruct_part_chest.text0}"
 				"{everlit.quest.bench_tconstruct_part_chest.text1}"
@@ -80,23 +80,23 @@
 		{
 			dependencies: ["1CCAFA00FCB8BD6D"]
 			description: [
-				"{everlit.quest.bench_tconstruct_blank_sand_cast.text0}"
-				"{everlit.quest.bench_tconstruct_blank_sand_cast.text1}"
+				"{everlit.quest.bench_tconstruct_seared_casting_tank.text0}"
+				"{everlit.quest.bench_tconstruct_seared_casting_tank.text1}"
 			]
-			icon: "tconstruct:blank_sand_cast"
-			id: "5B26A6A41318D131"
+			icon: "tconstruct:seared_casting_tank"
+			id: "5D9AAA756CCE2350"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					advancement: "everlit:bench/tconstruct_blank_sand_cast"
+					advancement: "everlit:bench/tconstruct_seared_casting_tank"
 					criterion: ""
-					id: "4373C0DB2FB435C7"
-					title: "{everlit.quest.bench_tconstruct_blank_sand_cast.task0}"
+					id: "4889FB86606D10F5"
+					title: "{everlit.quest.bench_tconstruct_seared_casting_tank.task0}"
 					type: "advancement"
 				}
 			]
-			title: "{everlit.quest.bench_tconstruct_blank_sand_cast.title}"
+			title: "{everlit.quest.bench_tconstruct_seared_casting_tank.title}"
 			x: 9.0d
 			y: 0.0d
 		}

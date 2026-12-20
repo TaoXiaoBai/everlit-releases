@@ -392,6 +392,29 @@ class Expansion(unittest.TestCase):
         self.assertFalse(matches(slots, "a:wrong"))
         self.assertFalse(matches(slots, count=0))
 
+    def test_bench_inventory_overlap(self):
+        product = "fixture:panel"
+        other = {"tasks": [{"advancement": "fixture:collect"}, {"have": "#fixture:samples"}]}
+        book = {"chapters": [
+            {"group": "bench", "quests": [{"bench": {"output": product}}]},
+            {"group": "guide", "quests": [other]},
+        ]}
+        tags = {"fixture:samples": ["fixture:bucket"], "fixture:plates": [product]}
+
+        def check(slots):
+            return verify_boot.check_bench_overlap(book, {"fixture:collect": slots}, tags)[0]
+
+        self.assertTrue(check([[None, {"items": ["fixture:gear", "fixture:nut"]}]]))
+        self.assertFalse(check([[{"items": ["fixture:gear"]}], [{"items": ["fixture:nut", product]}]]))
+        self.assertFalse(check([[{"items": ["fixture:nut"]}, {"tag": "fixture:plates"}]]))
+        self.assertFalse(check([[{"tag": "fixture:unknown"}]]))
+        self.assertFalse(verify_boot.check_bench_overlap(book, {}, tags)[0])
+        tags["fixture:samples"].append(product)
+        self.assertFalse(check([[{"items": ["fixture:gear"]}]]))
+        tags["fixture:samples"].remove(product)
+        other["tasks"].append({"submit": product})
+        self.assertFalse(check([[{"items": ["fixture:gear"]}]]))
+
     def test_bench_products(self):
         root = ci_inputs.ROOT
         pages = [c for c in self.pages.values() if c["group"] == "bench"]

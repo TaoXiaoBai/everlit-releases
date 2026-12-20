@@ -388,6 +388,9 @@ function everlitPlayertestRun(server, player) {
       take('exposure_camera', ['lever', 'iron_ingot', 'oak_button', 'iron_ingot', 'glass_pane', 'iron_ingot',
         'iron_ingot', 'iron_ingot', 'iron_ingot'], 'exposure:camera')
       take('minecraft_bamboo_chest_raft', ['bamboo_raft', 'chest'], 'minecraft:bamboo_chest_raft')
+      take('ae2_crank', ['stick', 'stick', 'stick', null, null, 'stick', null, null, 'copper_ingot'], 'ae2:crank')
+      take('irons_spellbooks_copper_spell_book', ['copper_ingot', 'paper', 'paper', 'string', 'paper', 'paper',
+        'copper_ingot', 'paper', 'paper'], 'irons_spellbooks:copper_spell_book')
     } finally {
       player.setItemInHand(InteractionHand.MAIN_HAND, held)
     }
