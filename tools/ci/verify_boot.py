@@ -10,6 +10,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import ci_inputs
 import compat_errors
 import ore_yields
 import power_limits
@@ -357,6 +358,19 @@ def verify_fuels(reg):
     return not missing and not bad, detail
 
 
+def tick_costs(data):
+    """三组原始样本都必须存在。平均值包含所有慢刻，不裁掉长尾。"""
+    for key, label in (("idle", "空载"), ("towers", "九塔双油"), ("danger", "九塔双油、危险及生成")):
+        samples = data.get(key) if isinstance(data, dict) else None
+        if (not isinstance(samples, list) or len(samples) != ci_inputs.TICK_SAMPLES or
+                any(type(ms) not in (int, float) or not 0 <= ms <= 86400000 or ms != int(ms) for ms in samples)):
+            yield label, False, f"需要 {ci_inputs.TICK_SAMPLES} 个非负整数毫秒样本"
+            continue
+        mean = sum(samples) / len(samples)
+        yield label, mean <= 50, (f"{len(samples)} 刻，平均 {mean:.3f} ms，最慢 {int(max(samples))} ms，"
+                                  "平均上限 50 ms。零玩家专服，仅供比较")
+
+
 def main(out_dir: Path) -> int:
     reg = out_dir / "registry"
     sheets = ROOT / "design" / "sheets"
@@ -467,6 +481,9 @@ def main(out_dir: Path) -> int:
                 lines.append(f"| {r['name']} | {'通过' if r.get('ok') else '**不符**'} | {detail[:1500]} |")
             selftest_notes.append("\n".join(lines))
         report("脚本自测", bool(results) and not bad, f"{len(results) - len([r for r in results if not r.get('ok')])}/{len(results)}" + (f"；未通过：{'；'.join(bad)}" if bad else ""))
+
+    for label, ok, detail in tick_costs(load(reg / "tick_cost.json")):
+        report("每刻耗时 · " + label, ok, detail)
 
     second = load(reg / "selftest_second.json")
     if second is None:

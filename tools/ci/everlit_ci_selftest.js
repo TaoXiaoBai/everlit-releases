@@ -1,7 +1,7 @@
 // 只在 CI 启动测试时由 boot_test.sh 拷进服务端，不随整合包发布。
 // 启动测试用同一个世界启动两次：
 //   第一次跑全部自测，最后留下一座点亮的灯塔（“探针”），结果写到 selftest.json；
-//   第二次只检查探针在重启后是否还在，结果写到 selftest_second.json。
+//   第二次检查探针在重启后是否还在，再量三种场景的每刻耗时，结果写到 selftest_second.json。
 // 每一项测试单独捕获异常：一项写错了不影响其他项，异常本身记为不通过。
 // 写法：只用 var 和具名函数（Rhino 对回调里的 const 会报 redeclaration）。
 
@@ -3236,6 +3236,102 @@ function everlitSelftestClaims() {
   check('不显示双小地图', cfg.FORCE_DISABLE_MINIMAP, true)
 }
 
+// 只在第二次启动、查完重启状态后跑。建塔和开关切换都在两个窗口之间完成。
+function everlitSelftestTicks(server, finish) {
+  var config = JsonIO.read(EVERLIT_SELFTEST_OUT + 'tick_cost_config.json')
+  var count = parseInt(config.get('samples'))
+  var warmup = parseInt(config.get('warmup'))
+  var level = server.getLevel('minecraft:overworld')
+  var spawn = level.getSharedSpawnPos()
+  var x = spawn.getX()
+  var z = spawn.getZ()
+  var api = global.everlitBeacon
+  var mode = global.everlitDanger
+  var Factory = Java.loadClass('net.minecraftforge.event.ForgeEventFactory')
+  var Spawn = Java.loadClass('net.minecraft.world.entity.MobSpawnType')
+  var rows = { idle: [], towers: [], danger: [] }
+  var phase = 'idle'
+  var index = -warmup
+  var start = null
+  var spawned = []
+  function requireState(ok, detail) {
+    if (!ok) throw new Error(detail)
+  }
+  function towers() {
+    for (var dx = -8; dx <= 8; dx += 8) {
+      for (var dz = -8; dz <= 8; dz += 8) {
+        everlitSelftestBuild(level, x + dx, 250, z + dz)
+        requireState(api.light(server, level, x + dx, 250, z + dz, 1, null).ok, '灯塔没点亮')
+        var chest = 'setblock ' + (x + dx) + ' 249 ' + (z + dz) +
+          ' minecraft:chest{Items:[{Slot:0b,id:"everlit:kindling_harvest_t1",Count:4b},{Slot:1b,id:"everlit:kindling_builder_t1",Count:4b}]}'
+        requireState(server.runCommandSilent(chest) == 1, '灯塔下没有放好燃料箱')
+      }
+    }
+  }
+  function create(dx) {
+    var mob = level.createEntity('minecraft:zombie')
+    mob.setPos(x + dx + 0.5, 250, z + 0.5)
+    Factory.onFinalizeSpawn(mob, level, level.getCurrentDifficultyAt(mob.blockPosition()), Spawn.NATURAL, null, null)
+    return mob
+  }
+  function verify() {
+    var lit = api.load(server)
+    requireState(server.players.size() == 0, '有玩家在线')
+    requireState((mode.epoch(server) > 0) == (phase == 'danger'), '危险开关不对')
+    requireState(lit.length == (phase == 'idle' ? 0 : 9), '灯塔数量不对 ' + lit.length)
+    var now = api.now(server)
+    for (var i = 0; i < lit.length; i++) {
+      requireState(lit[i].lit && lit[i].harvestUntil > now && lit[i].builderUntil > now, '灯塔没有两种有效增益')
+    }
+  }
+  function done() {
+    global.everlitMeasureTick = null
+    for (var i = 0; i < spawned.length; i++) spawned[i].discard()
+    finish()
+  }
+  mode.set(server, false)
+  verify()
+  global.everlitMeasureTick = function (edge, ms) {
+    try {
+      if (edge == 'START') {
+        requireState(start == null, '上一刻没有结束')
+        start = ms
+        if (phase == 'danger' && index >= 0 && index % 10 == 0) {
+          requireState(create(4).isSpawnCancelled(), '塔内生成未拦截')
+          var mob = create(48)
+          requireState(!mob.isSpawnCancelled() && level.addFreshEntity(mob), '塔外生成失败')
+          spawned.push(mob)
+          requireState(mob.persistentData.getLong('everlit_wild_epoch') > 0, '塔外没有增强')
+        }
+        return
+      }
+      if (start == null) return
+      if (index >= 0) rows[phase].push(ms - start)
+      start = null
+      index++
+      if (index == 0 || index == count) verify()
+      if (index < count) return
+      index = -warmup
+      if (phase == 'idle') {
+        towers()
+        phase = 'towers'
+      } else if (phase == 'towers') {
+        level.getBlock(x + 48, 249, z).set('minecraft:stone')
+        mode.set(server, true)
+        phase = 'danger'
+      } else {
+        requireState(spawned.length * 10 == count, '生成次数不对')
+        JsonIO.write(EVERLIT_SELFTEST_OUT + 'tick_cost.json', rows)
+        everlitSelftestRecord('空载、九塔双油、危险开关及塔内外生成', true, spawned.length)
+        done()
+      }
+    } catch (error) {
+      everlitSelftestRecord('每刻计时 ' + phase, false, error)
+      done()
+    }
+  }
+}
+
 // ---------- 入口 ----------
 
 ServerEvents.loaded(function (event) {
@@ -3250,8 +3346,13 @@ ServerEvents.loaded(function (event) {
   everlitSelftestGroup('领地配置', everlitSelftestClaims)
   if (probe != null) {
     everlitSelftestGroup('重启后状态', function () { everlitSelftestProbeCheck(server, probe) })
-    everlitSelftestWrite('selftest_second.json', true)
-    console.info('[everlit-ci] selftest finished: 第二次启动 ' + EVERLIT_SELFTEST_RESULTS.length + ' 项')
+    var finish = function () {
+      everlitSelftestWrite('selftest_second.json', true)
+      console.info('[everlit-ci] selftest finished: 第二次启动 ' + EVERLIT_SELFTEST_RESULTS.length + ' 项')
+    }
+    everlitSelftestWrite('selftest_second.json', false)
+    everlitSelftestGroup('每刻计时准备', function () { everlitSelftestTicks(server, finish) })
+    if (!global.everlitMeasureTick) finish()
     return
   }
 
