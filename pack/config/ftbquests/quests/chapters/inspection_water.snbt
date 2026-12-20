@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "inspection_water"
+	group: "46671711B08DDD70"
+	icon: "minecraft:water_bucket"
+	id: "31929FCEA2A1B7C4"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.inspection_minecraft_water_cauldron.text0}"
+				"{everlit.quest.inspection_minecraft_water_cauldron.text1}"
+			]
+			icon: "minecraft:water_bucket"
+			id: "27EB3E7CB7276111"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_water_cauldron"
+					criterion: ""
+					id: "4F32BE131CB1F444"
+					title: "{everlit.quest.inspection_minecraft_water_cauldron.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_water_cauldron.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["27EB3E7CB7276111"]
+			description: [
+				"{everlit.quest.inspection_minecraft_lava_cauldron.text0}"
+				"{everlit.quest.inspection_minecraft_lava_cauldron.text1}"
+			]
+			icon: "minecraft:lava_bucket"
+			id: "53B99186CEF5ECD0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_lava_cauldron"
+					criterion: ""
+					id: "5BEBC7BFAD59C312"
+					title: "{everlit.quest.inspection_minecraft_lava_cauldron.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_lava_cauldron.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["53B99186CEF5ECD0"]
+			description: [
+				"{everlit.quest.inspection_minecraft_powder_snow_cauldron.text0}"
+				"{everlit.quest.inspection_minecraft_powder_snow_cauldron.text1}"
+			]
+			icon: "minecraft:powder_snow_bucket"
+			id: "73EAA6FB366F8BEE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_powder_snow_cauldron"
+					criterion: ""
+					id: "701FBB1C377AA28A"
+					title: "{everlit.quest.inspection_minecraft_powder_snow_cauldron.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_powder_snow_cauldron.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["73EAA6FB366F8BEE"]
+			description: [
+				"{everlit.quest.inspection_minecraft_campfire.text0}"
+				"{everlit.quest.inspection_minecraft_campfire.text1}"
+			]
+			icon: "minecraft:campfire"
+			id: "6CDD576285AE4FD5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_campfire"
+					criterion: ""
+					id: "2290492E7FEF8E62"
+					title: "{everlit.quest.inspection_minecraft_campfire.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_campfire.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.inspection_minecraft_soul_campfire.text0}"
+				"{everlit.quest.inspection_minecraft_soul_campfire.text1}"
+			]
+			icon: "minecraft:soul_campfire"
+			id: "59ACC8A357C27F4B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_soul_campfire"
+					criterion: ""
+					id: "6B553728F336B24B"
+					title: "{everlit.quest.inspection_minecraft_soul_campfire.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_soul_campfire.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["59ACC8A357C27F4B"]
+			description: [
+				"{everlit.quest.inspection_minecraft_sponge.text0}"
+				"{everlit.quest.inspection_minecraft_sponge.text1}"
+			]
+			icon: "minecraft:sponge"
+			id: "2A2618BF2836BB8F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_sponge"
+					criterion: ""
+					id: "45F56E36C008A7E0"
+					title: "{everlit.quest.inspection_minecraft_sponge.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_sponge.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2A2618BF2836BB8F"]
+			description: [
+				"{everlit.quest.inspection_minecraft_magma_block.text0}"
+				"{everlit.quest.inspection_minecraft_magma_block.text1}"
+			]
+			icon: "minecraft:magma_block"
+			id: "3C10BFC48E3DD524"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_magma_block"
+					criterion: ""
+					id: "611A2CBF18138E41"
+					title: "{everlit.quest.inspection_minecraft_magma_block.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_magma_block.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C10BFC48E3DD524"]
+			description: [
+				"{everlit.quest.inspection_minecraft_soul_sand.text0}"
+				"{everlit.quest.inspection_minecraft_soul_sand.text1}"
+			]
+			icon: "minecraft:soul_sand"
+			id: "794460E0F2C19F3E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_soul_sand"
+					criterion: ""
+					id: "6324E2AC2514852A"
+					title: "{everlit.quest.inspection_minecraft_soul_sand.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_soul_sand.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.inspection_minecraft_conduit.text0}"
+				"{everlit.quest.inspection_minecraft_conduit.text1}"
+			]
+			icon: "minecraft:conduit"
+			id: "33166C27873C3A9A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_conduit"
+					criterion: ""
+					id: "68353649C955C776"
+					title: "{everlit.quest.inspection_minecraft_conduit.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_conduit.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["33166C27873C3A9A"]
+			description: [
+				"{everlit.quest.inspection_minecraft_furnace.text0}"
+				"{everlit.quest.inspection_minecraft_furnace.text1}"
+			]
+			icon: "minecraft:furnace"
+			id: "7C30ECE645C8AD34"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_furnace"
+					criterion: ""
+					id: "63CE92FC9AE61210"
+					title: "{everlit.quest.inspection_minecraft_furnace.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_furnace.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7C30ECE645C8AD34"]
+			description: [
+				"{everlit.quest.inspection_minecraft_blast_furnace.text0}"
+				"{everlit.quest.inspection_minecraft_blast_furnace.text1}"
+			]
+			icon: "minecraft:blast_furnace"
+			id: "6B4B8D42FDE2B76A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_blast_furnace"
+					criterion: ""
+					id: "711FBA20B349E253"
+					title: "{everlit.quest.inspection_minecraft_blast_furnace.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_blast_furnace.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6B4B8D42FDE2B76A"]
+			description: [
+				"{everlit.quest.inspection_minecraft_lightning_rod.text0}"
+				"{everlit.quest.inspection_minecraft_lightning_rod.text1}"
+			]
+			icon: "minecraft:lightning_rod"
+			id: "6D52B90A6DE319BA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_lightning_rod"
+					criterion: ""
+					id: "0BC8D6290205A85D"
+					title: "{everlit.quest.inspection_minecraft_lightning_rod.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_lightning_rod.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.inspection_water.sub0}"]
+	title: "{everlit.chapter.inspection_water.title}"
+}

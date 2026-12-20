@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "inspection_mana"
+	group: "46671711B08DDD70"
+	icon: "botania:twig_wand"
+	id: "3B93C45825B0D421"
+	order_index: 15
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.inspection_botania_apothecary_default.text0}"
+				"{everlit.quest.inspection_botania_apothecary_default.text1}"
+			]
+			icon: "botania:apothecary_default"
+			id: "4E93368697C1BF94"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/botania_apothecary_default"
+					criterion: ""
+					id: "55FD8914B5AD8CF6"
+					title: "{everlit.quest.inspection_botania_apothecary_default.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_botania_apothecary_default.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4E93368697C1BF94"]
+			description: [
+				"{everlit.quest.inspection_botania_pure_daisy.text0}"
+				"{everlit.quest.inspection_botania_pure_daisy.text1}"
+			]
+			icon: "botania:pure_daisy"
+			id: "37F175BF6427AF11"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/botania_pure_daisy"
+					criterion: ""
+					id: "235DC004B704DFBF"
+					title: "{everlit.quest.inspection_botania_pure_daisy.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_botania_pure_daisy.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["37F175BF6427AF11"]
+			description: [
+				"{everlit.quest.inspection_botania_mana_spreader.text0}"
+				"{everlit.quest.inspection_botania_mana_spreader.text1}"
+			]
+			icon: "botania:mana_spreader"
+			id: "33219C559A95F848"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/botania_mana_spreader"
+					criterion: ""
+					id: "34AA55FCA157A15B"
+					title: "{everlit.quest.inspection_botania_mana_spreader.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_botania_mana_spreader.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["33219C559A95F848"]
+			description: [
+				"{everlit.quest.inspection_botania_mana_pool.text0}"
+				"{everlit.quest.inspection_botania_mana_pool.text1}"
+			]
+			icon: "botania:mana_pool"
+			id: "3C4B01DBF2C33312"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/botania_mana_pool"
+					criterion: ""
+					id: "3101C9A19A9D0C04"
+					title: "{everlit.quest.inspection_botania_mana_pool.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_botania_mana_pool.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.inspection_botania_runic_altar.text0}"
+				"{everlit.quest.inspection_botania_runic_altar.text1}"
+			]
+			icon: "botania:runic_altar"
+			id: "4835A0A953DF7A50"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/botania_runic_altar"
+					criterion: ""
+					id: "66463A5352C90E09"
+					title: "{everlit.quest.inspection_botania_runic_altar.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_botania_runic_altar.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4835A0A953DF7A50"]
+			description: [
+				"{everlit.quest.inspection_botania_mana_distributor.text0}"
+				"{everlit.quest.inspection_botania_mana_distributor.text1}"
+			]
+			icon: "botania:mana_distributor"
+			id: "0A858A421117E9B4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/botania_mana_distributor"
+					criterion: ""
+					id: "1FD869B111E77464"
+					title: "{everlit.quest.inspection_botania_mana_distributor.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_botania_mana_distributor.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0A858A421117E9B4"]
+			description: [
+				"{everlit.quest.inspection_botania_mana_detector.text0}"
+				"{everlit.quest.inspection_botania_mana_detector.text1}"
+			]
+			icon: "botania:mana_detector"
+			id: "2FEA341E555AC2C3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/botania_mana_detector"
+					criterion: ""
+					id: "4229E90F7C870B35"
+					title: "{everlit.quest.inspection_botania_mana_detector.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_botania_mana_detector.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2FEA341E555AC2C3"]
+			description: [
+				"{everlit.quest.inspection_botania_open_crate.text0}"
+				"{everlit.quest.inspection_botania_open_crate.text1}"
+			]
+			icon: "botania:open_crate"
+			id: "60C8836959F2FCBA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/botania_open_crate"
+					criterion: ""
+					id: "2C1FD8FBFD40EB13"
+					title: "{everlit.quest.inspection_botania_open_crate.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_botania_open_crate.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.inspection_botania_terra_plate.text0}"
+				"{everlit.quest.inspection_botania_terra_plate.text1}"
+			]
+			icon: "botania:terra_plate"
+			id: "3DF540444F77026F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/botania_terra_plate"
+					criterion: ""
+					id: "44B65C738655EBA1"
+					title: "{everlit.quest.inspection_botania_terra_plate.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_botania_terra_plate.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3DF540444F77026F"]
+			description: [
+				"{everlit.quest.inspection_botania_brewery.text0}"
+				"{everlit.quest.inspection_botania_brewery.text1}"
+			]
+			icon: "botania:brewery"
+			id: "4996A160E58E81CD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/botania_brewery"
+					criterion: ""
+					id: "14241709FC5AAFA0"
+					title: "{everlit.quest.inspection_botania_brewery.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_botania_brewery.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4996A160E58E81CD"]
+			description: [
+				"{everlit.quest.inspection_botania_natura_pylon.text0}"
+				"{everlit.quest.inspection_botania_natura_pylon.text1}"
+			]
+			icon: "botania:natura_pylon"
+			id: "4A4F30CEFAC8032F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/botania_natura_pylon"
+					criterion: ""
+					id: "10EB079F3E5ED2E3"
+					title: "{everlit.quest.inspection_botania_natura_pylon.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_botania_natura_pylon.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4A4F30CEFAC8032F"]
+			description: [
+				"{everlit.quest.inspection_botania_alfheim_portal.text0}"
+				"{everlit.quest.inspection_botania_alfheim_portal.text1}"
+			]
+			icon: "botania:alfheim_portal"
+			id: "4F7AF6A5BDD3A015"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/botania_alfheim_portal"
+					criterion: ""
+					id: "66E8CE6649F50194"
+					title: "{everlit.quest.inspection_botania_alfheim_portal.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_botania_alfheim_portal.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.inspection_mana.sub0}"]
+	title: "{everlit.chapter.inspection_mana.title}"
+}

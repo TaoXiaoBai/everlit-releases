@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "inspection_parcels"
+	group: "46671711B08DDD70"
+	icon: "create:package_frogport"
+	id: "0664DC5A00BB60E3"
+	order_index: 9
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.inspection_create_item_vault.text0}"
+				"{everlit.quest.inspection_create_item_vault.text1}"
+			]
+			icon: "create:item_vault"
+			id: "3FFA0E408E7D4D06"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_item_vault"
+					criterion: ""
+					id: "37255C25042DBF40"
+					title: "{everlit.quest.inspection_create_item_vault.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_item_vault.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3FFA0E408E7D4D06"]
+			description: [
+				"{everlit.quest.inspection_create_smart_chute.text0}"
+				"{everlit.quest.inspection_create_smart_chute.text1}"
+			]
+			icon: "create:smart_chute"
+			id: "13C7A8E9BC4B0E18"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_smart_chute"
+					criterion: ""
+					id: "2E9F874949F1BE93"
+					title: "{everlit.quest.inspection_create_smart_chute.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_smart_chute.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["13C7A8E9BC4B0E18"]
+			description: [
+				"{everlit.quest.inspection_create_weighted_ejector.text0}"
+				"{everlit.quest.inspection_create_weighted_ejector.text1}"
+			]
+			icon: "create:weighted_ejector"
+			id: "4A7AC1B65BA6951A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_weighted_ejector"
+					criterion: ""
+					id: "0096D09E4CAE401C"
+					title: "{everlit.quest.inspection_create_weighted_ejector.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_weighted_ejector.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4A7AC1B65BA6951A"]
+			description: [
+				"{everlit.quest.inspection_create_mechanical_arm.text0}"
+				"{everlit.quest.inspection_create_mechanical_arm.text1}"
+			]
+			icon: "create:mechanical_arm"
+			id: "3BADC4D231A0DC64"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_mechanical_arm"
+					criterion: ""
+					id: "47E5DDCEA408FF88"
+					title: "{everlit.quest.inspection_create_mechanical_arm.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_mechanical_arm.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.inspection_create_stockpile_switch.text0}"
+				"{everlit.quest.inspection_create_stockpile_switch.text1}"
+			]
+			icon: "create:stockpile_switch"
+			id: "100FD12B9E8CD5B6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_stockpile_switch"
+					criterion: ""
+					id: "72C9B95E3A1D7853"
+					title: "{everlit.quest.inspection_create_stockpile_switch.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_stockpile_switch.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["100FD12B9E8CD5B6"]
+			description: [
+				"{everlit.quest.inspection_create_content_observer.text0}"
+				"{everlit.quest.inspection_create_content_observer.text1}"
+			]
+			icon: "create:content_observer"
+			id: "2A446AADB7E713C1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_content_observer"
+					criterion: ""
+					id: "4EADD15A0F072919"
+					title: "{everlit.quest.inspection_create_content_observer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_content_observer.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2A446AADB7E713C1"]
+			description: [
+				"{everlit.quest.inspection_create_packager.text0}"
+				"{everlit.quest.inspection_create_packager.text1}"
+			]
+			icon: "create:packager"
+			id: "072A2FF8BE3C0A94"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_packager"
+					criterion: ""
+					id: "50B664D2D235E056"
+					title: "{everlit.quest.inspection_create_packager.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_packager.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["072A2FF8BE3C0A94"]
+			description: [
+				"{everlit.quest.inspection_create_repackager.text0}"
+				"{everlit.quest.inspection_create_repackager.text1}"
+			]
+			icon: "create:repackager"
+			id: "2A5E975AE9344212"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_repackager"
+					criterion: ""
+					id: "2675D01BCF717234"
+					title: "{everlit.quest.inspection_create_repackager.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_repackager.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.inspection_create_chain_conveyor.text0}"
+				"{everlit.quest.inspection_create_chain_conveyor.text1}"
+			]
+			icon: "create:chain_conveyor"
+			id: "1E11AF05EB3438DD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_chain_conveyor"
+					criterion: ""
+					id: "0060FD3F0CDC7FE9"
+					title: "{everlit.quest.inspection_create_chain_conveyor.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_chain_conveyor.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1E11AF05EB3438DD"]
+			description: [
+				"{everlit.quest.inspection_create_stock_ticker.text0}"
+				"{everlit.quest.inspection_create_stock_ticker.text1}"
+			]
+			icon: "create:stock_ticker"
+			id: "670C66B297DDE383"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_stock_ticker"
+					criterion: ""
+					id: "54531BEDB8FCB420"
+					title: "{everlit.quest.inspection_create_stock_ticker.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_stock_ticker.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["670C66B297DDE383"]
+			description: [
+				"{everlit.quest.inspection_create_track_station.text0}"
+				"{everlit.quest.inspection_create_track_station.text1}"
+			]
+			icon: "create:track_station"
+			id: "6FDCD3294D4406B5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_track_station"
+					criterion: ""
+					id: "49D4A8695C8D8E31"
+					title: "{everlit.quest.inspection_create_track_station.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_track_station.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6FDCD3294D4406B5"]
+			description: [
+				"{everlit.quest.inspection_create_display_link.text0}"
+				"{everlit.quest.inspection_create_display_link.text1}"
+			]
+			icon: "create:display_link"
+			id: "0F413F7D255376AC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_display_link"
+					criterion: ""
+					id: "52AD7E682639055F"
+					title: "{everlit.quest.inspection_create_display_link.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_display_link.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.inspection_parcels.sub0}"]
+	title: "{everlit.chapter.inspection_parcels.title}"
+}

@@ -44,6 +44,10 @@
   {
    "key": "album",
    "title": "远征影集"
+  },
+  {
+   "key": "inspection",
+   "title": "现场巡检"
   }
  ],
  "chapters": [
@@ -88453,6 +88457,6645 @@
      }
     }
    ]
+  },
+  {
+   "key": "inspection_pen",
+   "file": "inspection_pen",
+   "group": "inspection",
+   "title": "红石笔的第一块接线板",
+   "icon": "redstonepen:pen",
+   "subtitle": [
+    "主手拿燧石，蹲下右击指定方块。附近指水平各两格、上下各一格。只查第一行写明的条件，不收物资。"
+   ],
+   "quests": [
+    {
+     "key": "inspection_redstonepen_track",
+     "title": "留一段灯线",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "redstonepen:pen",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/redstonepen_track",
+       "name": "留一段灯线"
+      }
+     ],
+     "text": [
+      "巡检红石线路，同高相邻处有红石灯，副手拿红石笔。",
+      "先在灯旁的支撑面画线。两面交界处换个角度，确认线条确实拐过街角。"
+     ],
+     "inspection": {
+      "block": "redstonepen:track",
+      "sample": "redstonepen:pen",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:redstone_lamp"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_redstonepen_basic_lever",
+     "title": "窄墙上的总闸",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "redstonepen:basic_lever",
+     "optional": true,
+     "deps": [
+      "inspection_redstonepen_track"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/redstonepen_basic_lever",
+       "name": "窄墙上的总闸"
+      }
+     ],
+     "text": [
+      "巡检简易拉杆，已打开，同高相邻处有红石线路。",
+      "给入户支路留一个随手可拨的开关。先用笔把线接到旁边，再试两次开关。"
+     ],
+     "inspection": {
+      "block": "redstonepen:basic_lever",
+      "state": {
+       "powered": "true"
+      },
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "redstonepen:track"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_redstonepen_basic_button",
+     "title": "门外的短铃",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "redstonepen:basic_button",
+     "optional": true,
+     "deps": [
+      "inspection_redstonepen_basic_lever"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/redstonepen_basic_button",
+       "name": "门外的短铃"
+      }
+     ],
+     "text": [
+      "巡检简易按钮，同高相邻处有音符盒。",
+      "把按钮装在音符盒侧面，音符盒上方要留空。进屋听一听隔墙的声音。"
+     ],
+     "inspection": {
+      "block": "redstonepen:basic_button",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:note_block"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_redstonepen_basic_pulse_button",
+     "title": "单刻到达",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "redstonepen:basic_pulse_button",
+     "optional": true,
+     "deps": [
+      "inspection_redstonepen_basic_button"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/redstonepen_basic_pulse_button",
+       "name": "单刻到达"
+      }
+     ],
+     "text": [
+      "巡检简易脉冲按钮，同高相邻处有双稳态红石中继。",
+      "普通按钮会维持信号。换成单刻脉冲，让双稳态中继替你记住刚才那一下。"
+     ],
+     "inspection": {
+      "block": "redstonepen:basic_pulse_button",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "redstonepen:bistable_relay"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_redstonepen_relay",
+     "title": "把信号送远",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "redstonepen:relay",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/redstonepen_relay",
+       "name": "把信号送远"
+      }
+     ],
+     "text": [
+      "巡检红石中继，输出亮起，同高相邻处有红石灯。",
+      "从背面送入一条衰减的线，前端接灯。先断开可能绕过中继的旁路。"
+     ],
+     "inspection": {
+      "block": "redstonepen:relay",
+      "state": {
+       "powered": "true"
+      },
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:redstone_lamp"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_redstonepen_inverted_relay",
+     "title": "断线报警",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "redstonepen:inverted_relay",
+     "optional": true,
+     "deps": [
+      "inspection_redstonepen_relay"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/redstonepen_inverted_relay",
+       "name": "断线报警"
+      }
+     ],
+     "text": [
+      "巡检反转红石中继，输出亮起，同高相邻处有红石灯。",
+      "给正常工作时有信号的设备加一盏故障灯。拔掉输入后再检查输出。"
+     ],
+     "inspection": {
+      "block": "redstonepen:inverted_relay",
+      "state": {
+       "powered": "false"
+      },
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:redstone_lamp"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_redstonepen_bistable_relay",
+     "title": "一键记忆",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "redstonepen:bistable_relay",
+     "optional": true,
+     "deps": [
+      "inspection_redstonepen_inverted_relay"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/redstonepen_bistable_relay",
+       "name": "一键记忆"
+      }
+     ],
+     "text": [
+      "巡检双稳态红石中继，保持开启，同高相邻处有简易按钮。",
+      "按一次，等按钮弹起再记录。第二次按下才应该关灯，持续输入不应反复翻转。"
+     ],
+     "inspection": {
+      "block": "redstonepen:bistable_relay",
+      "state": {
+       "state": "1"
+      },
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "redstonepen:basic_button"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_redstonepen_bridge_relay",
+     "title": "两路交叉",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "redstonepen:bridge_relay",
+     "optional": true,
+     "deps": [
+      "inspection_redstonepen_bistable_relay"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/redstonepen_bridge_relay",
+       "name": "两路交叉"
+      }
+     ],
+     "text": [
+      "巡检红石中继桥，同高相邻处有红石线路，同高相邻处有红石线。",
+      "把一路沿左右铺过桥，另一路从背面接到前面。轮流拉闸，检查两端有无串信号。"
+     ],
+     "inspection": {
+      "block": "redstonepen:bridge_relay",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "redstonepen:track"
+       },
+       {
+        "at": "side",
+        "block": "minecraft:redstone_wire"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_redstonepen_pulse_relay",
+     "title": "每次只出一件",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "redstonepen:pulse_relay",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/redstonepen_pulse_relay",
+       "name": "每次只出一件"
+      }
+     ],
+     "text": [
+      "巡检脉冲红石中继，同高相邻处有拉杆，同高相邻处有投掷器。",
+      "把拉杆接输入，输出朝向投掷器。用几颗种子试投，数一数长按和重新拨动的区别。"
+     ],
+     "inspection": {
+      "block": "redstonepen:pulse_relay",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:lever"
+       },
+       {
+        "at": "side",
+        "block": "minecraft:dropper"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_redstonepen_control_box",
+     "title": "两端口试车",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "redstonepen:control_box",
+     "optional": true,
+     "deps": [
+      "inspection_redstonepen_pulse_relay"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/redstonepen_control_box",
+       "name": "两端口试车"
+      }
+     ],
+     "text": [
+      "巡检红石逻辑控制器，同高相邻处有拉杆，同高相邻处有红石灯。",
+      "把拉杆接绿色口，灯接红色口。输入 R = G 后启动，用端口读数核对现场。"
+     ],
+     "inspection": {
+      "block": "redstonepen:control_box",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:lever"
+       },
+       {
+        "at": "side",
+        "block": "minecraft:redstone_lamp"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_redstone_lamp",
+     "title": "墙角照明",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "redstonepen:quill",
+     "optional": true,
+     "deps": [
+      "inspection_redstonepen_control_box"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_redstone_lamp",
+       "name": "墙角照明"
+      }
+     ],
+     "text": [
+      "巡检红石灯，灯已亮，同高相邻处有红石线路，副手拿红石刷。",
+      "红石刷放副手留作补线。试着沿顶面把信号绕到灯旁，留出墙下的通道。"
+     ],
+     "inspection": {
+      "block": "minecraft:redstone_lamp",
+      "sample": "redstonepen:quill",
+      "state": {
+       "lit": "true"
+      },
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "redstonepen:track"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_redstone_wire",
+     "title": "满格起点",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:redstone",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_redstone_lamp"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_redstone_wire",
+       "name": "满格起点"
+      }
+     ],
+     "text": [
+      "巡检红石线，强度为15，同高相邻处有红石中继。",
+      "把粉铺到中继输出端，再沿线看强度如何递减，标出下一次需要中继的位置。"
+     ],
+     "inspection": {
+      "block": "minecraft:redstone_wire",
+      "state": {
+       "power": "15"
+      },
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "redstonepen:relay"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "inspection_switch",
+   "file": "inspection_switch",
+   "group": "inspection",
+   "title": "开关和联锁",
+   "icon": "minecraft:comparator",
+   "subtitle": [
+    "主手拿燧石，蹲下右击指定方块。附近指水平各两格、上下各一格。只查第一行写明的条件，不收物资。"
+   ],
+   "quests": [
+    {
+     "key": "inspection_minecraft_lever",
+     "title": "墙边的开闸杆",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:lever",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_lever",
+       "name": "墙边的开闸杆"
+      }
+     ],
+     "text": [
+      "巡检拉杆，固定在墙面，处于开启状态，同高相邻处有铁门。",
+      "把拉杆装在铁门旁的墙上。站在门侧试开关，避免把自己关在外面。"
+     ],
+     "inspection": {
+      "block": "minecraft:lever",
+      "state": {
+       "face": "wall",
+       "powered": "true"
+      },
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:iron_door"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_redstone_torch",
+     "title": "常闭示范",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:redstone_torch",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_lever"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_redstone_torch",
+       "name": "常闭示范"
+      }
+     ],
+     "text": [
+      "巡检红石火把，火把已熄灭，正下方有红石块。",
+      "用红石块当支座，看火把在支座持续供电时熄灭。移开电源前先做好替换支座。"
+     ],
+     "inspection": {
+      "block": "minecraft:redstone_torch",
+      "state": {
+       "lit": "false"
+      },
+      "fixtures": [
+       {
+        "at": "down",
+        "block": "minecraft:redstone_block"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_repeater",
+     "title": "冻结时间",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:repeater",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_redstone_torch"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_repeater",
+       "name": "冻结时间"
+      }
+     ],
+     "text": [
+      "巡检红石中继器，四档延时，侧面已锁定。",
+      "先把正路调到最长延时。另一只通电的中继器从侧面指向它，再切换正路输入。"
+     ],
+     "inspection": {
+      "block": "minecraft:repeater",
+      "state": {
+       "delay": "4",
+       "locked": "true"
+      }
+     }
+    },
+    {
+     "key": "inspection_minecraft_comparator",
+     "title": "扣除基线",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:comparator",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_repeater"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_comparator",
+       "name": "扣除基线"
+      }
+     ],
+     "text": [
+      "巡检红石比较器，减法模式，仍有输出。",
+      "后方输入强信号，侧面输入弱信号。点亮前端小火把，试着把两侧差值调到一格。"
+     ],
+     "inspection": {
+      "block": "minecraft:comparator",
+      "state": {
+       "mode": "subtract",
+       "powered": "true"
+      }
+     }
+    },
+    {
+     "key": "inspection_minecraft_daylight_detector",
+     "title": "入夜自动亮灯",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:daylight_detector",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_daylight_detector",
+       "name": "入夜自动亮灯"
+      }
+     ],
+     "text": [
+      "巡检阳光探测器，反向检测，同高相邻处有红石灯。",
+      "把感光面留在露天。切到反向模式后等到傍晚，观察阴天与晴天的差别。"
+     ],
+     "inspection": {
+      "block": "minecraft:daylight_detector",
+      "state": {
+       "inverted": "true"
+      },
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:redstone_lamp"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_tripwire_hook",
+     "title": "穿廊警戒线",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:tripwire_hook",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_daylight_detector"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_tripwire_hook",
+       "name": "穿廊警戒线"
+      }
+     ],
+     "text": [
+      "巡检绊线钩，绊线已接通，副手拿线。",
+      "把两个钩子装在相对的墙面，沿同一高度铺线。沿路检查有没有少放一段线。"
+     ],
+     "inspection": {
+      "block": "minecraft:tripwire_hook",
+      "sample": "minecraft:string",
+      "state": {
+       "attached": "true"
+      }
+     }
+    },
+    {
+     "key": "inspection_minecraft_light_weighted_pressure_plate",
+     "title": "称出第一格",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:light_weighted_pressure_plate",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_tripwire_hook"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_light_weighted_pressure_plate",
+       "name": "称出第一格"
+      }
+     ],
+     "text": [
+      "巡检轻质测重压力板，读数为1，副手拿金锭。",
+      "投一件物品到金质测重板，人站在板外读数。试着再丢一件不同的物品。"
+     ],
+     "inspection": {
+      "block": "minecraft:light_weighted_pressure_plate",
+      "sample": "minecraft:gold_ingot",
+      "state": {
+       "power": "1"
+      }
+     }
+    },
+    {
+     "key": "inspection_minecraft_piston",
+     "title": "顶升一格",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:piston",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_light_weighted_pressure_plate"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_piston",
+       "name": "顶升一格"
+      }
+     ],
+     "text": [
+      "巡检活塞，已伸出，朝上。",
+      "头顶留足两格。推起一块石头，再断电试试普通活塞能否把石头带回。"
+     ],
+     "inspection": {
+      "block": "minecraft:piston",
+      "state": {
+       "extended": "true",
+       "facing": "up"
+      }
+     }
+    },
+    {
+     "key": "inspection_minecraft_sticky_piston",
+     "title": "回程带货",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:sticky_piston",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_sticky_piston",
+       "name": "回程带货"
+      }
+     ],
+     "text": [
+      "巡检黏性活塞，已收回，朝上，正上方有黏液块。",
+      "用黏液块做升降面。周围留出空隙，避免把墙和地板也黏在一起。"
+     ],
+     "inspection": {
+      "block": "minecraft:sticky_piston",
+      "state": {
+       "extended": "false",
+       "facing": "up"
+      },
+      "fixtures": [
+       {
+        "at": "up",
+        "block": "minecraft:slime_block"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_iron_trapdoor",
+     "title": "检修口",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:iron_trapdoor",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_sticky_piston"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_iron_trapdoor",
+       "name": "检修口"
+      }
+     ],
+     "text": [
+      "巡检铁活板门，活板门竖起，处于通电状态。",
+      "先另留楼梯再开孔。断电时让检修口盖住洞口，入井时才开闸。"
+     ],
+     "inspection": {
+      "block": "minecraft:iron_trapdoor",
+      "state": {
+       "open": "true",
+       "powered": "true"
+      }
+     }
+    },
+    {
+     "key": "inspection_minecraft_hopper",
+     "title": "停料后再拆线",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:hopper",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_iron_trapdoor"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_hopper",
+       "name": "停料后再拆线"
+      }
+     ],
+     "text": [
+      "巡检漏斗，红石锁定，出口向下，正下方有木桶。",
+      "把漏斗接进木桶，再从侧面供电。先用一件便宜物资核对停料与恢复两种状态。"
+     ],
+     "inspection": {
+      "block": "minecraft:hopper",
+      "state": {
+       "enabled": "false",
+       "facing": "down"
+      },
+      "fixtures": [
+       {
+        "at": "down",
+        "block": "minecraft:barrel"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_note_block",
+     "title": "金底报时",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:note_block",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_hopper"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_note_block",
+       "name": "金底报时"
+      }
+     ],
+     "text": [
+      "巡检音符盒，钟琴音色，已通电，正下方有金块。",
+      "金块放在音符盒下面，盒顶留空。用拉杆送入持续信号，听它是否只敲了一声。"
+     ],
+     "inspection": {
+      "block": "minecraft:note_block",
+      "state": {
+       "instrument": "bell",
+       "powered": "true"
+      },
+      "fixtures": [
+       {
+        "at": "down",
+        "block": "minecraft:gold_block"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "inspection_rail",
+   "file": "inspection_rail",
+   "group": "inspection",
+   "title": "货车出入场",
+   "icon": "minecraft:minecart",
+   "subtitle": [
+    "主手拿燧石，蹲下右击指定方块。附近指水平各两格、上下各一格。只查第一行写明的条件，不收物资。"
+   ],
+   "quests": [
+    {
+     "key": "inspection_minecraft_rail",
+     "title": "东南道岔",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:rail",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_rail",
+       "name": "东南道岔"
+      }
+     ],
+     "text": [
+      "巡检铁轨，弯向南和东，副手拿矿车。",
+      "用方块朝向认清东和南。铺好弯轨再空车滑过，留意相邻直轨有没有跟着拐向。"
+     ],
+     "inspection": {
+      "block": "minecraft:rail",
+      "sample": "minecraft:minecart",
+      "state": {
+       "shape": "south_east"
+      }
+     }
+    },
+    {
+     "key": "inspection_minecraft_powered_rail",
+     "title": "坡前助跑",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:powered_rail",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_rail"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_powered_rail",
+       "name": "坡前助跑"
+      }
+     ],
+     "text": [
+      "巡检动力铁轨，轨道通电，正下方有红石块。",
+      "把动力段铺在坡脚的平地，电源藏在下面。用载货车试试能不能一口气上坡。"
+     ],
+     "inspection": {
+      "block": "minecraft:powered_rail",
+      "state": {
+       "powered": "true"
+      },
+      "fixtures": [
+       {
+        "at": "down",
+        "block": "minecraft:redstone_block"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_detector_rail",
+     "title": "占线提醒",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:detector_rail",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_powered_rail"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_detector_rail",
+       "name": "占线提醒"
+      }
+     ],
+     "text": [
+      "巡检探测铁轨，检测到矿车，同高相邻处有红石灯。",
+      "用挡块让车停在探测铁轨上，灯放在侧边。瞄准车轮旁露出的轨面检查。"
+     ],
+     "inspection": {
+      "block": "minecraft:detector_rail",
+      "state": {
+       "powered": "true"
+      },
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:redstone_lamp"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_activator_rail",
+     "title": "进站停收",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:activator_rail",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_detector_rail"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_activator_rail",
+       "name": "进站停收"
+      }
+     ],
+     "text": [
+      "巡检激活铁轨，轨道已激活，副手拿漏斗矿车。",
+      "在收集区出口设置通电的激活铁轨。试跑漏斗矿车，再用一段未通电的激活铁轨恢复收集。"
+     ],
+     "inspection": {
+      "block": "minecraft:activator_rail",
+      "sample": "minecraft:hopper_minecart",
+      "state": {
+       "powered": "true"
+      }
+     }
+    },
+    {
+     "key": "inspection_minecraft_dropper",
+     "title": "向上交件",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:dropper",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_dropper",
+       "name": "向上交件"
+      }
+     ],
+     "text": [
+      "巡检投掷器，保持触发，朝上，正上方有箱子。",
+      "对准箱底放一只朝上的投掷器。持续供电时只投一次，下一件要先断开再接通。"
+     ],
+     "inspection": {
+      "block": "minecraft:dropper",
+      "state": {
+       "triggered": "true",
+       "facing": "up"
+      },
+      "fixtures": [
+       {
+        "at": "up",
+        "block": "minecraft:chest"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_dispenser",
+     "title": "东向发车器",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:dispenser",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_dropper"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_dispenser",
+       "name": "东向发车器"
+      }
+     ],
+     "text": [
+      "巡检发射器，出口向东，同高相邻处有铁轨，副手拿矿车。",
+      "用普通铁轨对准发射口。装入矿车试一次，确认放出的是车而非掉落物。"
+     ],
+     "inspection": {
+      "block": "minecraft:dispenser",
+      "sample": "minecraft:minecart",
+      "state": {
+       "facing": "east"
+      },
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:rail"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_trapped_chest",
+     "title": "开箱提示灯",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:trapped_chest",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_dispenser"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_trapped_chest",
+       "name": "开箱提示灯"
+      }
+     ],
+     "text": [
+      "巡检陷阱箱，同高相邻处有红石灯，副手拿绊线钩。",
+      "把灯放在箱旁，从外面开箱再关上。尽量别让灯的供电回路锁住补货漏斗。"
+     ],
+     "inspection": {
+      "block": "minecraft:trapped_chest",
+      "sample": "minecraft:tripwire_hook",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:redstone_lamp"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_barrel",
+     "title": "货站余量",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:barrel",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_trapped_chest"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_barrel",
+       "name": "货站余量"
+      }
+     ],
+     "text": [
+      "巡检木桶，正上方有漏斗，同高相邻处有红石比较器，副手拿运输矿车。",
+      "让比较器背面贴木桶，顶部漏斗负责补货。用半桶和满桶货物对照输出。"
+     ],
+     "inspection": {
+      "block": "minecraft:barrel",
+      "sample": "minecraft:chest_minecart",
+      "fixtures": [
+       {
+        "at": "up",
+        "block": "minecraft:hopper"
+       },
+       {
+        "at": "side",
+        "block": "minecraft:comparator"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_cart_assembler",
+     "title": "装配车皮",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "create:cart_assembler",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_cart_assembler",
+       "name": "装配车皮"
+      }
+     ],
+     "text": [
+      "巡检矿车装配站，附近有铁轨，副手拿矿车。",
+      "在一段直轨上布置装配器，留一段普通铁轨作进线。发车前先检查胶水边界。"
+     ],
+     "inspection": {
+      "block": "create:cart_assembler",
+      "sample": "minecraft:minecart",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "minecraft:rail"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_controller_rail",
+     "title": "调速接力",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "create:controller_rail",
+     "optional": true,
+     "deps": [
+      "inspection_create_cart_assembler"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_controller_rail",
+       "name": "调速接力"
+      }
+     ],
+     "text": [
+      "巡检控制铁轨，同高相邻处有动力铁轨，副手拿扳手。",
+      "先按箭头校正方向。比较可控轨和动力轨交界处进出站的车速。"
+     ],
+     "inspection": {
+      "block": "create:controller_rail",
+      "sample": "create:wrench",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:powered_rail"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_contraption_controls",
+     "title": "车组分区操作",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "create:contraption_controls",
+     "optional": true,
+     "deps": [
+      "inspection_create_controller_rail"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_contraption_controls",
+       "name": "车组分区操作"
+      }
+     ],
+     "text": [
+      "巡检动态结构控制器，附近有轴向底盘，副手拿扳手。",
+      "把控制器装在车架附近，选好要切换的部件。启动前先确认分组，避免全车一起停。"
+     ],
+     "inspection": {
+      "block": "create:contraption_controls",
+      "sample": "create:wrench",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "create:linear_chassis"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_portable_storage_interface",
+     "title": "停靠卸货",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "create:portable_storage_interface",
+     "optional": true,
+     "deps": [
+      "inspection_create_contraption_controls"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_portable_storage_interface",
+       "name": "停靠卸货"
+      }
+     ],
+     "text": [
+      "巡检移动式存储接口，同高相邻处有木桶，副手拿强力胶。",
+      "木桶在固定端旁，卸货另接漏斗或溜槽。让车上的接口与固定端正对，留出伸缩距离。"
+     ],
+     "inspection": {
+      "block": "create:portable_storage_interface",
+      "sample": "create:super_glue",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:barrel"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "inspection_water",
+   "file": "inspection_water",
+   "group": "inspection",
+   "title": "取水、通风和保温",
+   "icon": "minecraft:water_bucket",
+   "subtitle": [
+    "主手拿燧石，蹲下右击指定方块。附近指水平各两格、上下各一格。只查第一行写明的条件，不收物资。"
+   ],
+   "quests": [
+    {
+     "key": "inspection_minecraft_water_cauldron",
+     "title": "水位表",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:water_bucket",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_water_cauldron",
+       "name": "水位表"
+      }
+     ],
+     "text": [
+      "巡检装有水的炼药锅，水已装满，同高相邻处有红石比较器。",
+      "从满锅开始，用玻璃瓶分次取水。看比较器读数在哪几次取水后下降。"
+     ],
+     "inspection": {
+      "block": "minecraft:water_cauldron",
+      "state": {
+       "level": "3"
+      },
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:comparator"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_lava_cauldron",
+     "title": "滴落的燃料",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:lava_bucket",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_water_cauldron"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_lava_cauldron",
+       "name": "滴落的燃料"
+      }
+     ],
+     "text": [
+      "巡检装有熔岩的炼药锅，正上方第二格有滴水石锥，副手拿铁桶。",
+      "锅和滴水石锥之间留一格空气，上层石块上面留一格熔岩源。先把周围换成防火材料。"
+     ],
+     "inspection": {
+      "block": "minecraft:lava_cauldron",
+      "sample": "minecraft:bucket",
+      "fixtures": [
+       {
+        "at": "over",
+        "block": "minecraft:pointed_dripstone"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_powder_snow_cauldron",
+     "title": "雪线补给",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:powder_snow_bucket",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_lava_cauldron"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_powder_snow_cauldron",
+       "name": "雪线补给"
+      }
+     ],
+     "text": [
+      "巡检装有细雪的炼药锅，细雪已满，副手拿皮革靴子。",
+      "雪地露天的炼药锅能收集细雪。靴子用来踏过深雪，巡检时先拿在副手。"
+     ],
+     "inspection": {
+      "block": "minecraft:powder_snow_cauldron",
+      "sample": "minecraft:leather_boots",
+      "state": {
+       "level": "3"
+      }
+     }
+    },
+    {
+     "key": "inspection_minecraft_campfire",
+     "title": "看得见的营地",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:campfire",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_powder_snow_cauldron"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_campfire",
+       "name": "看得见的营地"
+      }
+     ],
+     "text": [
+      "巡检营火，升起高烟，保持点燃，正下方有干草捆。",
+      "把干草捆埋进地面，营火架在上面。清出树冠间的烟道，沿回程路找一次烟柱。"
+     ],
+     "inspection": {
+      "block": "minecraft:campfire",
+      "state": {
+       "signal_fire": "true",
+       "lit": "true"
+      },
+      "fixtures": [
+       {
+        "at": "down",
+        "block": "minecraft:hay_block"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_soul_campfire",
+     "title": "安全灭火",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:soul_campfire",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_soul_campfire",
+       "name": "安全灭火"
+      }
+     ],
+     "text": [
+      "巡检灵魂营火，火已熄灭，营火已含水，副手拿铁桶。",
+      "在蓝火旁保留一个取水点。用水桶灭火，确认余下的水能否回收再离开。"
+     ],
+     "inspection": {
+      "block": "minecraft:soul_campfire",
+      "sample": "minecraft:bucket",
+      "state": {
+       "lit": "false",
+       "waterlogged": "true"
+      }
+     }
+    },
+    {
+     "key": "inspection_minecraft_sponge",
+     "title": "排水交接班",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:sponge",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_soul_campfire"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_sponge",
+       "name": "排水交接班"
+      }
+     ],
+     "text": [
+      "巡检海绵，同高相邻处有湿海绵，副手拿水桶。",
+      "把干湿海绵分两边摆好。先把水域分成小格，再轮流吸水，别让水源立刻补回来。"
+     ],
+     "inspection": {
+      "block": "minecraft:sponge",
+      "sample": "minecraft:water_bucket",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:wet_sponge"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_magma_block",
+     "title": "下潜口",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:magma_block",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_sponge"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_magma_block",
+       "name": "下潜口"
+      }
+     ],
+     "text": [
+      "巡检岩浆块，正上方有气泡柱，副手拿橡木船。",
+      "从底向上补成连续水源，最后换上岩浆块。给船道留一条能绕开的支路。"
+     ],
+     "inspection": {
+      "block": "minecraft:magma_block",
+      "sample": "minecraft:oak_boat",
+      "fixtures": [
+       {
+        "at": "up",
+        "block": "minecraft:bubble_column"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_soul_sand",
+     "title": "气泡升降井",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:soul_sand",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_magma_block"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_soul_sand",
+       "name": "气泡升降井"
+      }
+     ],
+     "text": [
+      "巡检灵魂沙，正上方有气泡柱，副手拿海带。",
+      "先用海带把流水变成水源，清掉海带再换灵魂沙。上端做个能走出的平台。"
+     ],
+     "inspection": {
+      "block": "minecraft:soul_sand",
+      "sample": "minecraft:kelp",
+      "fixtures": [
+       {
+        "at": "up",
+        "block": "minecraft:bubble_column"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_conduit",
+     "title": "潮下的框架",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:conduit",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_conduit",
+       "name": "潮下的框架"
+      }
+     ],
+     "text": [
+      "巡检潮涌核心，浸在水中，附近有海晶石，副手拿鹦鹉螺壳。",
+      "在核心外两格布置海晶石环。这里查核心和附近材料，激活范围要下水另测。"
+     ],
+     "inspection": {
+      "block": "minecraft:conduit",
+      "sample": "minecraft:nautilus_shell",
+      "state": {
+       "waterlogged": "true"
+      },
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "minecraft:prismarine"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_furnace",
+     "title": "上下分流",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:furnace",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_conduit"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_furnace",
+       "name": "上下分流"
+      }
+     ],
+     "text": [
+      "巡检熔炉，正在燃烧，正上方有漏斗，正下方有漏斗。",
+      "上方漏斗送料，下方接成品。把燃料另从侧面补入，别让它挤在原料队列里。"
+     ],
+     "inspection": {
+      "block": "minecraft:furnace",
+      "state": {
+       "lit": "true"
+      },
+      "fixtures": [
+       {
+        "at": "up",
+        "block": "minecraft:hopper"
+       },
+       {
+        "at": "down",
+        "block": "minecraft:hopper"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_blast_furnace",
+     "title": "侧面补燃料",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:blast_furnace",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_furnace"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_blast_furnace",
+       "name": "侧面补燃料"
+      }
+     ],
+     "text": [
+      "巡检高炉，正在燃烧，同高相邻处有漏斗，副手拿铁锭。",
+      "让漏斗嘴朝着高炉侧面。先用可烧炼的小件试火，副手铁锭只作验收样品。"
+     ],
+     "inspection": {
+      "block": "minecraft:blast_furnace",
+      "sample": "minecraft:iron_ingot",
+      "state": {
+       "lit": "true"
+      },
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:hopper"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_lightning_rod",
+     "title": "引雷台座",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:lightning_rod",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_blast_furnace"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_lightning_rod",
+       "name": "引雷台座"
+      }
+     ],
+     "text": [
+      "巡检避雷针，尖端朝上，正下方有铜块。",
+      "在屋面外侧单独架高避雷针。确认附近没有比它更高的木屋檐，雷雨天别站在旁边。"
+     ],
+     "inspection": {
+      "block": "minecraft:lightning_rod",
+      "state": {
+       "facing": "up"
+      },
+      "fixtures": [
+       {
+        "at": "down",
+        "block": "minecraft:copper_block"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "inspection_farm",
+   "file": "inspection_farm",
+   "group": "inspection",
+   "title": "田头巡查",
+   "icon": "minecraft:wheat",
+   "subtitle": [
+    "主手拿燧石，蹲下右击指定方块。附近指水平各两格、上下各一格。只查第一行写明的条件，不收物资。"
+   ],
+   "quests": [
+    {
+     "key": "inspection_minecraft_wheat",
+     "title": "留种行",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "minecraft:wheat",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_wheat",
+       "name": "留种行"
+      }
+     ],
+     "text": [
+      "巡检小麦植株，小麦已成熟，正下方有耕地，副手拿小麦种子。",
+      "先认清完全变黄的麦穗，再收割。留下一格作对照，方便以后分辨相邻田里的生长期。"
+     ],
+     "inspection": {
+      "block": "minecraft:wheat",
+      "sample": "minecraft:wheat_seeds",
+      "state": {
+       "age": "7"
+      },
+      "fixtures": [
+       {
+        "at": "down",
+        "block": "minecraft:farmland"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_farmland",
+     "title": "田边界桩",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:wooden_hoe",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_wheat"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_farmland",
+       "name": "田边界桩"
+      }
+     ],
+     "text": [
+      "巡检耕地，湿润度为7，副手拿木锄。",
+      "在离水四格的位置翻土。等泥土颜色变深，记住这条灌溉边界，农田上别跳跃。"
+     ],
+     "inspection": {
+      "block": "minecraft:farmland",
+      "sample": "minecraft:wooden_hoe",
+      "state": {
+       "moisture": "7"
+      }
+     }
+    },
+    {
+     "key": "inspection_minecraft_cocoa",
+     "title": "树干侧边的果实",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:cocoa_beans",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_farmland"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_cocoa",
+       "name": "树干侧边的果实"
+      }
+     ],
+     "text": [
+      "巡检可可果，可可果已成熟，同高相邻处有丛林原木。",
+      "在丛林原木侧面种可可豆。等果荚长大变橙，采下后从下往上补种。"
+     ],
+     "inspection": {
+      "block": "minecraft:cocoa",
+      "state": {
+       "age": "2"
+      },
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:jungle_log"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_attached_pumpkin_stem",
+     "title": "给瓜留空位",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:pumpkin_seeds",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_cocoa"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_attached_pumpkin_stem",
+       "name": "给瓜留空位"
+      }
+     ],
+     "text": [
+      "巡检结果的南瓜茎，同高相邻处有南瓜，正下方有耕地。",
+      "沿成排瓜茎留一条可结果的泥土带。果实长出后点弯曲的茎，不要点南瓜。"
+     ],
+     "inspection": {
+      "block": "minecraft:attached_pumpkin_stem",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:pumpkin"
+       },
+       {
+        "at": "down",
+        "block": "minecraft:farmland"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_sweet_berry_bush",
+     "title": "不踩进篱笆",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:sweet_berries",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_sweet_berry_bush",
+       "name": "不踩进篱笆"
+      }
+     ],
+     "text": [
+      "巡检甜浆果丛，浆果已长满，副手拿甜浆果。",
+      "从小径一侧对准果丛检查。拿完巡检样品再收果，进出时别让灌木堵住门口。"
+     ],
+     "inspection": {
+      "block": "minecraft:sweet_berry_bush",
+      "sample": "minecraft:sweet_berries",
+      "state": {
+       "age": "3"
+      }
+     }
+    },
+    {
+     "key": "inspection_minecraft_cave_vines",
+     "title": "地窖照明",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:glow_berries",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_sweet_berry_bush"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_cave_vines",
+       "name": "地窖照明"
+      }
+     ],
+     "text": [
+      "巡检洞穴藤蔓的末端，藤尖挂果，副手拿骨粉。",
+      "用骨粉催出果实。选垂挂藤蔓最下面的尖端巡检，留一串照亮地窖入口。"
+     ],
+     "inspection": {
+      "block": "minecraft:cave_vines",
+      "sample": "minecraft:bone_meal",
+      "state": {
+       "berries": "true"
+      }
+     }
+    },
+    {
+     "key": "inspection_minecraft_nether_wart",
+     "title": "酿造原料床",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:nether_wart",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_cave_vines"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_nether_wart",
+       "name": "酿造原料床"
+      }
+     ],
+     "text": [
+      "巡检下界疣，疣已成熟，正下方有灵魂沙，副手拿玻璃瓶。",
+      "灵魂沙边留条实心路径。收获前看看最大一簇的高度，瓶子留给隔壁的酿造间。"
+     ],
+     "inspection": {
+      "block": "minecraft:nether_wart",
+      "sample": "minecraft:glass_bottle",
+      "state": {
+       "age": "3"
+      },
+      "fixtures": [
+       {
+        "at": "down",
+        "block": "minecraft:soul_sand"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_chorus_flower",
+     "title": "留住末端",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:chorus_flower",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_nether_wart"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_chorus_flower",
+       "name": "留住末端"
+      }
+     ],
+     "text": [
+      "巡检紫颂花，已停止生长，副手拿末地石。",
+      "从安全平台接近已经停止生长的花，先采花再拆下面的植株，留作下一茬。"
+     ],
+     "inspection": {
+      "block": "minecraft:chorus_flower",
+      "sample": "minecraft:end_stone",
+      "state": {
+       "age": "5"
+      }
+     }
+    },
+    {
+     "key": "inspection_minecraft_composter",
+     "title": "等堆肥熟透",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:composter",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_composter",
+       "name": "等堆肥熟透"
+      }
+     ],
+     "text": [
+      "巡检堆肥桶，堆肥已熟，副手拿骨粉。",
+      "刚装满时还要等一下。看到白色熟料再巡检，暂时移开自动抽取装置。"
+     ],
+     "inspection": {
+      "block": "minecraft:composter",
+      "sample": "minecraft:bone_meal",
+      "state": {
+       "level": "8"
+      }
+     }
+    },
+    {
+     "key": "inspection_minecraft_beehive",
+     "title": "采蜜前的烟道",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:beehive",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_composter"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_beehive",
+       "name": "采蜜前的烟道"
+      }
+     ],
+     "text": [
+      "巡检蜂箱，蜂蜜已满，正下方第二格有营火，副手拿剪刀。",
+      "点燃下方营火，留出烟道并保护蜜蜂不碰火。检查烟确实上升，再换剪刀采蜜脾。"
+     ],
+     "inspection": {
+      "block": "minecraft:beehive",
+      "sample": "minecraft:shears",
+      "state": {
+       "honey_level": "5"
+      },
+      "fixtures": [
+       {
+        "at": "under",
+        "block": "minecraft:campfire"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_bee_nest",
+     "title": "林缘的蜂巢",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:honeycomb",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_beehive"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_bee_nest",
+       "name": "林缘的蜂巢"
+      }
+     ],
+     "text": [
+      "巡检蜂巢，同高相邻处有橡木原木，副手拿蜜脾。",
+      "在橡树边找天然蜂巢，先看清出入口朝向。留好蜜脾准备做人工蜂箱，别急着搬走蜂巢。"
+     ],
+     "inspection": {
+      "block": "minecraft:bee_nest",
+      "sample": "minecraft:honeycomb",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:oak_log"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_bamboo",
+     "title": "竹林脚手架",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "minecraft:bamboo",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_bee_nest"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_bamboo",
+       "name": "竹林脚手架"
+      }
+     ],
+     "text": [
+      "巡检竹子，顶端有大叶，副手拿脚手架。",
+      "观察竹林顶端的大叶节。留一段底节，回收的竹子先给脚手架备料。"
+     ],
+     "inspection": {
+      "block": "minecraft:bamboo",
+      "sample": "minecraft:scaffolding",
+      "state": {
+       "leaves": "large"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "inspection_kitchen",
+   "file": "inspection_kitchen",
+   "group": "inspection",
+   "title": "从灶台到上菜",
+   "icon": "farmersdelight:cooking_pot",
+   "subtitle": [
+    "主手拿燧石，蹲下右击指定方块。附近指水平各两格、上下各一格。只查第一行写明的条件，不收物资。"
+   ],
+   "quests": [
+    {
+     "key": "inspection_farmersdelight_stove",
+     "title": "热锅开灶",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "farmersdelight:stove",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/farmersdelight_stove",
+       "name": "热锅开灶"
+      }
+     ],
+     "text": [
+      "巡检炉灶，炉火已点燃，正上方有煎锅。",
+      "把煎锅摆在灶上，试做一份早餐。离开前用铲子把暂时不用的火熄掉。"
+     ],
+     "inspection": {
+      "block": "farmersdelight:stove",
+      "state": {
+       "lit": "true"
+      },
+      "fixtures": [
+       {
+        "at": "up",
+        "block": "farmersdelight:skillet"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_farmersdelight_cooking_pot",
+     "title": "给汤留只碗",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "farmersdelight:cooking_pot",
+     "optional": true,
+     "deps": [
+      "inspection_farmersdelight_stove"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/farmersdelight_cooking_pot",
+       "name": "给汤留只碗"
+      }
+     ],
+     "text": [
+      "巡检厨锅，正下方有炉灶，副手拿碗。",
+      "留一叠碗给需要容器的菜。听得到炖煮声却没出餐时，先查看容器槽。"
+     ],
+     "inspection": {
+      "block": "farmersdelight:cooking_pot",
+      "sample": "minecraft:bowl",
+      "fixtures": [
+       {
+        "at": "down",
+        "block": "farmersdelight:stove"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_farmersdelight_cutting_board",
+     "title": "切配台",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "farmersdelight:cutting_board",
+     "optional": true,
+     "deps": [
+      "inspection_farmersdelight_cooking_pot"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/farmersdelight_cutting_board",
+       "name": "切配台"
+      }
+     ],
+     "text": [
+      "巡检砧板，同高相邻处有橡木橱柜，副手拿铁刀。",
+      "把常用刀具留在砧板旁的橱柜里。切之前先看 EMI 的砧板页，核对食材和刀具。"
+     ],
+     "inspection": {
+      "block": "farmersdelight:cutting_board",
+      "sample": "farmersdelight:iron_knife",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "farmersdelight:oak_cabinet"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_smoker",
+     "title": "河鱼出炉",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:smoker",
+     "optional": true,
+     "deps": [
+      "inspection_farmersdelight_cutting_board"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_smoker",
+       "name": "河鱼出炉"
+      }
+     ],
+     "text": [
+      "巡检烟熏炉，正在熏制，同高相邻处有木桶，副手拿熟鳕鱼。",
+      "在岸边留一桶周转货。生鱼和熟鱼分开放，先核对烟熏炉是否在烧。"
+     ],
+     "inspection": {
+      "block": "minecraft:smoker",
+      "sample": "minecraft:cooked_cod",
+      "state": {
+       "lit": "true"
+      },
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:barrel"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_cake",
+     "title": "第一块蛋糕",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:cake",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_cake",
+       "name": "第一块蛋糕"
+      }
+     ],
+     "text": [
+      "巡检蛋糕，刚切走一份，同高相邻处有红石比较器。",
+      "放下完整蛋糕，空手吃掉第一块。让比较器背靠蛋糕，观察下一块切走后的信号变化。"
+     ],
+     "inspection": {
+      "block": "minecraft:cake",
+      "state": {
+       "bites": "1"
+      },
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:comparator"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_bakery_brick_stove",
+     "title": "面包房出炉线",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "bakery:brick_stove",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_cake"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/bakery_brick_stove",
+       "name": "面包房出炉线"
+      }
+     ],
+     "text": [
+      "巡检红砖烤炉，附近有烘焙台，副手拿小麦植株。",
+      "烘焙台与烤炉之间留一格走道，调面和取货的人就不用挤在同一个位置。"
+     ],
+     "inspection": {
+      "block": "bakery:brick_stove",
+      "sample": "minecraft:wheat",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "bakery:baker_station"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_bakery_small_cooking_pot",
+     "title": "熬一小锅果酱",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "bakery:small_cooking_pot",
+     "optional": true,
+     "deps": [
+      "inspection_bakery_brick_stove"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/bakery_small_cooking_pot",
+       "name": "熬一小锅果酱"
+      }
+     ],
+     "text": [
+      "巡检小烹饪锅，附近有红砖烤炉，副手拿糖。",
+      "先查小锅的果酱配方，再放热源。准备一批甜馅时把糖单独留在手边。"
+     ],
+     "inspection": {
+      "block": "bakery:small_cooking_pot",
+      "sample": "minecraft:sugar",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "bakery:brick_stove"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_herbalbrews_tea_kettle",
+     "title": "茶水间",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "herbalbrews:tea_kettle",
+     "optional": true,
+     "deps": [
+      "inspection_bakery_small_cooking_pot"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/herbalbrews_tea_kettle",
+       "name": "茶水间"
+      }
+     ],
+     "text": [
+      "巡检茶壶，附近有水槽，副手拿玻璃瓶。",
+      "水槽靠近茶壶，玻璃瓶单放。看看不同茶饮要用什么容器，再开始烧水。"
+     ],
+     "inspection": {
+      "block": "herbalbrews:tea_kettle",
+      "sample": "minecraft:glass_bottle",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "cookingforblockheads:sink"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_cookingforblockheads_cooking_table",
+     "title": "冰箱里的菜单",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "cookingforblockheads:cooking_table",
+     "optional": true,
+     "deps": [
+      "ch1_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/cookingforblockheads_cooking_table",
+       "name": "冰箱里的菜单"
+      }
+     ],
+     "text": [
+      "巡检烹饪桌，同高相邻处有冰箱，同高相邻处有厨房橱柜。",
+      "从桌面查可做的菜。把一种原料在背包和冰箱之间移动，看看菜单能否跟着变化。"
+     ],
+     "inspection": {
+      "block": "cookingforblockheads:cooking_table",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "cookingforblockheads:fridge"
+       },
+       {
+        "at": "side",
+        "block": "cookingforblockheads:cabinet"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_cookingforblockheads_oven",
+     "title": "烤箱接入",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "cookingforblockheads:oven",
+     "optional": true,
+     "deps": [
+      "inspection_cookingforblockheads_cooking_table"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/cookingforblockheads_oven",
+       "name": "烤箱接入"
+      }
+     ],
+     "text": [
+      "巡检烤箱，同高相邻处有烹饪桌，副手拿煤炭。",
+      "把烤箱接到连续的厨房台面，补好燃料。试一道需要加热的菜，看进度走到哪一步。"
+     ],
+     "inspection": {
+      "block": "cookingforblockheads:oven",
+      "sample": "minecraft:coal",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "cookingforblockheads:cooking_table"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_cookingforblockheads_sink",
+     "title": "水槽补给",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "cookingforblockheads:sink",
+     "optional": true,
+     "deps": [
+      "inspection_cookingforblockheads_oven"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/cookingforblockheads_sink",
+       "name": "水槽补给"
+      }
+     ],
+     "text": [
+      "巡检水槽，同高相邻处有厨房橱柜，副手拿铁桶。",
+      "在水槽旁的柜子里分开存空桶和容器。先接一桶水，确认厨房取水正常。"
+     ],
+     "inspection": {
+      "block": "cookingforblockheads:sink",
+      "sample": "minecraft:bucket",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "cookingforblockheads:cabinet"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_vinery_grapevine_pot",
+     "title": "压汁与装瓶",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "vinery:grapevine_pot",
+     "optional": true,
+     "deps": [
+      "inspection_cookingforblockheads_sink"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/vinery_grapevine_pot",
+       "name": "压汁与装瓶"
+      }
+     ],
+     "text": [
+      "巡检葡萄藤盆，附近有木桶，副手拿玻璃瓶。",
+      "把装瓶用具摆到葡萄藤盆旁。先查哪一种葡萄汁适合下一桶，再开始踩压。"
+     ],
+     "inspection": {
+      "block": "vinery:grapevine_pot",
+      "sample": "minecraft:glass_bottle",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "minecraft:barrel"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "inspection_study",
+   "file": "inspection_study",
+   "group": "inspection",
+   "title": "工匠的书房",
+   "icon": "exposure:lightroom",
+   "subtitle": [
+    "主手拿燧石，蹲下右击指定方块。附近指水平各两格、上下各一格。只查第一行写明的条件，不收物资。"
+   ],
+   "quests": [
+    {
+     "key": "inspection_exposure_lightroom",
+     "title": "暗房归档",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "exposure:lightroom",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/exposure_lightroom",
+       "name": "暗房归档"
+      }
+     ],
+     "text": [
+      "巡检暗房，附近有书架，副手拿相机。",
+      "在书架旁摆好暗房，预留放相册的格子。底片冲洗和洗印照片分两步查配方。"
+     ],
+     "inspection": {
+      "block": "exposure:lightroom",
+      "sample": "exposure:camera",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "minecraft:bookshelf"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_lectern",
+     "title": "翻页开关",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "minecraft:lectern",
+     "optional": true,
+     "deps": [
+      "inspection_exposure_lightroom"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_lectern",
+       "name": "翻页开关"
+      }
+     ],
+     "text": [
+      "巡检讲台，已有书，同高相邻处有红石比较器。",
+      "把写好的多页书放在讲台上，比较器背面朝讲台。翻到末页再看信号能走多远。"
+     ],
+     "inspection": {
+      "block": "minecraft:lectern",
+      "state": {
+       "has_book": "true"
+      },
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:comparator"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_chiseled_bookshelf",
+     "title": "第六格的书签",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "minecraft:chiseled_bookshelf",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_lectern"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_chiseled_bookshelf",
+       "name": "第六格的书签"
+      }
+     ],
+     "text": [
+      "巡检雕纹书架，右下格有书，同高相邻处有红石比较器。",
+      "从正面对准右下格放书。取放另一格时，比较器会按上次操作的格子更新。"
+     ],
+     "inspection": {
+      "block": "minecraft:chiseled_bookshelf",
+      "state": {
+       "slot_5_occupied": "true"
+      },
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:comparator"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_jukebox",
+     "title": "唱片编号器",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "minecraft:jukebox",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_chiseled_bookshelf"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_jukebox",
+       "name": "唱片编号器"
+      }
+     ],
+     "text": [
+      "巡检唱片机，唱片在内，同高相邻处有红石比较器。",
+      "让比较器从唱片机读数，轮流放两张不同的唱片，按信号强弱给唱片架排个序。"
+     ],
+     "inspection": {
+      "block": "minecraft:jukebox",
+      "state": {
+       "has_record": "true"
+      },
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:comparator"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_enchanting_table",
+     "title": "书架间的空道",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "minecraft:enchanting_table",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_enchanting_table",
+       "name": "书架间的空道"
+      }
+     ],
+     "text": [
+      "巡检附魔台，附近有书架，副手拿青金石。",
+      "把书架放到隔一格的位置，清走中间挡路的火把。界面能给出的等级另行检查。"
+     ],
+     "inspection": {
+      "block": "minecraft:enchanting_table",
+      "sample": "minecraft:lapis_lazuli",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "minecraft:bookshelf"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_grindstone",
+     "title": "修理与退附魔",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "minecraft:grindstone",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_enchanting_table"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_grindstone",
+       "name": "修理与退附魔"
+      }
+     ],
+     "text": [
+      "巡检砂轮，挂在墙上，附近有铁砧，副手拿书。",
+      "让磨石和铁砧各占一侧。先读铁砧预览，不想保留的普通附魔再用磨石处理。"
+     ],
+     "inspection": {
+      "block": "minecraft:grindstone",
+      "sample": "minecraft:book",
+      "state": {
+       "face": "wall"
+      },
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "minecraft:anvil"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_brewing_stand",
+     "title": "酿造开工",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "minecraft:brewing_stand",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_grindstone"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_brewing_stand",
+       "name": "酿造开工"
+      }
+     ],
+     "text": [
+      "巡检酿造台，第一个瓶槽有药水瓶，附近有装有水的炼药锅，副手拿烈焰粉。",
+      "先装第一只水瓶，单独留好烈焰粉。用完药水后在旁边补水，别把燃料当作药材。"
+     ],
+     "inspection": {
+      "block": "minecraft:brewing_stand",
+      "sample": "minecraft:blaze_powder",
+      "state": {
+       "has_bottle_0": "true"
+      },
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "minecraft:water_cauldron"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_cartography_table",
+     "title": "地图和旗标",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "minecraft:cartography_table",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_brewing_stand"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_cartography_table",
+       "name": "地图和旗标"
+      }
+     ],
+     "text": [
+      "巡检制图台，附近有织布机，副手拿空地图。",
+      "在织布机旁制作地图，把沿途路标做成不同图样的旗帜。到现场再拿地图标记旗帜。"
+     ],
+     "inspection": {
+      "block": "minecraft:cartography_table",
+      "sample": "minecraft:map",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "minecraft:loom"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_lodestone",
+     "title": "夜里的归途",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "minecraft:lodestone",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_lodestone",
+       "name": "夜里的归途"
+      }
+     ],
+     "text": [
+      "巡检磁石，同高相邻处有灯笼，副手拿指南针。",
+      "给磁石旁的灯笼留出看得见的位置。巡检后换手把指南针绑定，走远一点试指向。"
+     ],
+     "inspection": {
+      "block": "minecraft:lodestone",
+      "sample": "minecraft:compass",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:lantern"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_smithing_table",
+     "title": "升级前的试衣台",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "minecraft:smithing_table",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_lodestone"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_smithing_table",
+       "name": "升级前的试衣台"
+      }
+     ],
+     "text": [
+      "巡检锻造台，附近有铁砧，副手拿钻石胸甲。",
+      "在锻造台先对照模板、装备和材料三个槽。铁砧留给后面的修理和改名。"
+     ],
+     "inspection": {
+      "block": "minecraft:smithing_table",
+      "sample": "minecraft:diamond_chestplate",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "minecraft:anvil"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_minecraft_stonecutter",
+     "title": "算一遍石料",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "minecraft:stonecutter",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_smithing_table"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/minecraft_stonecutter",
+       "name": "算一遍石料"
+      }
+     ],
+     "text": [
+      "巡检切石机，同高相邻处有工作台，副手拿石砖。",
+      "比较同一批石砖分别在工作台和切石机上做楼梯的产量。大工程先试一小组。"
+     ],
+     "inspection": {
+      "block": "minecraft:stonecutter",
+      "sample": "minecraft:stone_bricks",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:crafting_table"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_schematic_table",
+     "title": "蓝图原件柜",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "create:schematic_table",
+     "optional": true,
+     "deps": [
+      "inspection_minecraft_stonecutter"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_schematic_table",
+       "name": "蓝图原件柜"
+      }
+     ],
+     "text": [
+      "巡检蓝图桌，同高相邻处有箱子，副手拿空白蓝图。",
+      "空白蓝图和原件分开收藏。给原件标上版本，以免下一次施工沿用旧尺寸。"
+     ],
+     "inspection": {
+      "block": "create:schematic_table",
+      "sample": "create:empty_schematic",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:chest"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "inspection_drive",
+   "file": "inspection_drive",
+   "group": "inspection",
+   "title": "动力传递",
+   "icon": "create:water_wheel",
+   "subtitle": [
+    "主手拿燧石，蹲下右击指定方块。附近指水平各两格、上下各一格。只查第一行写明的条件，不收物资。"
+   ],
+   "quests": [
+    {
+     "key": "inspection_create_water_wheel",
+     "title": "试水的第一转",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "create:water_wheel",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_water_wheel",
+       "name": "试水的第一转"
+      }
+     ],
+     "text": [
+      "巡检水车，附近有水，副手拿传动杆。",
+      "检查轮缘旁的水流方向。只让一边顺势受力，再看传动杆上的转向。"
+     ],
+     "inspection": {
+      "block": "create:water_wheel",
+      "sample": "create:shaft",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "minecraft:water"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_windmill_bearing",
+     "title": "风帆起装",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "create:windmill_bearing",
+     "optional": true,
+     "deps": [
+      "inspection_create_water_wheel"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_windmill_bearing",
+       "name": "风帆起装"
+      }
+     ],
+     "text": [
+      "巡检风车轴承，附近有风帆，副手拿强力胶。",
+      "先停转再查帆面。给旋转半径留空，核对帆数与粘合范围后再启动。"
+     ],
+     "inspection": {
+      "block": "create:windmill_bearing",
+      "sample": "create:super_glue",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "create:white_sail"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_hand_crank",
+     "title": "手摇试转",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "create:hand_crank",
+     "optional": true,
+     "deps": [
+      "inspection_create_windmill_bearing"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_hand_crank",
+       "name": "手摇试转"
+      }
+     ],
+     "text": [
+      "巡检手摇曲柄，同高相邻处有传动杆，副手拿扳手。",
+      "先脱开主动力。用手摇曲柄短暂带动轴，确认不会把两个反向动力源接在一起。"
+     ],
+     "inspection": {
+      "block": "create:hand_crank",
+      "sample": "create:wrench",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "create:shaft"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_shaft",
+     "title": "直角拐弯",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "create:shaft",
+     "optional": true,
+     "deps": [
+      "inspection_create_hand_crank"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_shaft",
+       "name": "直角拐弯"
+      }
+     ],
+     "text": [
+      "巡检传动杆，同高相邻处有十字齿轮箱，副手拿安山合金。",
+      "把主轴接到齿轮箱一面，从相邻面引出支路。沿轴看两段各朝哪个方向转。"
+     ],
+     "inspection": {
+      "block": "create:shaft",
+      "sample": "create:andesite_alloy",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "create:gearbox"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_large_cogwheel",
+     "title": "大轮带小轮",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "create:large_cogwheel",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_large_cogwheel",
+       "name": "大轮带小轮"
+      }
+     ],
+     "text": [
+      "巡检大齿轮，附近有齿轮，副手拿扳手。",
+      "用相邻的平行轴试一组斜对角啮合。先慢速看齿轮有没有咬合，再接负载。"
+     ],
+     "inspection": {
+      "block": "create:large_cogwheel",
+      "sample": "create:wrench",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "create:cogwheel"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_encased_chain_drive",
+     "title": "平行轴分流",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "create:encased_chain_drive",
+     "optional": true,
+     "deps": [
+      "inspection_create_large_cogwheel"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_encased_chain_drive",
+       "name": "平行轴分流"
+      }
+     ],
+     "text": [
+      "巡检链式传动箱，同高相邻处有链式传动箱，副手拿传动杆。",
+      "并排放两个链式传动箱，让轴端朝同一方向。试接一条支线，看两端能否同时输出。"
+     ],
+     "inspection": {
+      "block": "create:encased_chain_drive",
+      "sample": "create:shaft",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "create:encased_chain_drive"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_gearshift",
+     "title": "不停机换向",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "create:gearshift",
+     "optional": true,
+     "deps": [
+      "inspection_create_encased_chain_drive"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_gearshift",
+       "name": "不停机换向"
+      }
+     ],
+     "text": [
+      "巡检反转齿轮箱，同高相邻处有拉杆，副手拿扳手。",
+      "把换向器接在支线上，拨杆前先看负载能否反转。只在安全的试验轴上练习。"
+     ],
+     "inspection": {
+      "block": "create:gearshift",
+      "sample": "create:wrench",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:lever"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_clutch",
+     "title": "检修时断开",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "create:clutch",
+     "optional": true,
+     "deps": [
+      "inspection_create_gearshift"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_clutch",
+       "name": "检修时断开"
+      }
+     ],
+     "text": [
+      "巡检离合器，已通电脱开，同高相邻处有拉杆。",
+      "拉杆通电使离合器脱开。拆件前再确认下游没有第二个动力源。"
+     ],
+     "inspection": {
+      "block": "create:clutch",
+      "state": {
+       "powered": "true"
+      },
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:lever"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_rotation_speed_controller",
+     "title": "指定转速",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "create:rotation_speed_controller",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_rotation_speed_controller",
+       "name": "指定转速"
+      }
+     ],
+     "text": [
+      "巡检转速控制器，正上方有大齿轮，副手拿扳手。",
+      "把大齿轮装在控制器正上方，注意轴向。先从低转速试起，再看应力余量。"
+     ],
+     "inspection": {
+      "block": "create:rotation_speed_controller",
+      "sample": "create:wrench",
+      "fixtures": [
+       {
+        "at": "up",
+        "block": "create:large_cogwheel"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_speedometer",
+     "title": "标出快轴",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "create:speedometer",
+     "optional": true,
+     "deps": [
+      "inspection_create_rotation_speed_controller"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_speedometer",
+       "name": "标出快轴"
+      }
+     ],
+     "text": [
+      "巡检转速表，同高相邻处有传动杆，副手拿工程师护目镜。",
+      "把转速表接到待测轴，换回护目镜读一次数。把快轴标在接往机床的这一端。"
+     ],
+     "inspection": {
+      "block": "create:speedometer",
+      "sample": "create:goggles",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "create:shaft"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_stressometer",
+     "title": "留出应力余量",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "create:stressometer",
+     "optional": true,
+     "deps": [
+      "inspection_create_speedometer"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_stressometer",
+       "name": "留出应力余量"
+      }
+     ],
+     "text": [
+      "巡检应力表，附近有离合器，副手拿工程师护目镜。",
+      "应力表接在离合器上游。分别读一次带载和空载，把差值留给下一台机器核算。"
+     ],
+     "inspection": {
+      "block": "create:stressometer",
+      "sample": "create:goggles",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "create:clutch"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_sequenced_gearshift",
+     "title": "分段转动",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "create:sequenced_gearshift",
+     "optional": true,
+     "deps": [
+      "inspection_create_stressometer"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_sequenced_gearshift",
+       "name": "分段转动"
+      }
+     ],
+     "text": [
+      "巡检可编程齿轮箱，同高相邻处有拉杆，副手拿传动杆。",
+      "先编排一次短转和一次停顿。用拉杆启动后观察输出轴，等动作结束再试下一轮。"
+     ],
+     "inspection": {
+      "block": "create:sequenced_gearshift",
+      "sample": "create:shaft",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:lever"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "inspection_process",
+   "file": "inspection_process",
+   "group": "inspection",
+   "title": "加工和灌装",
+   "icon": "create:mechanical_press",
+   "subtitle": [
+    "主手拿燧石，蹲下右击指定方块。附近指水平各两格、上下各一格。只查第一行写明的条件，不收物资。"
+   ],
+   "quests": [
+    {
+     "key": "inspection_create_mechanical_press",
+     "title": "压片行程",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "create:mechanical_press",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_mechanical_press",
+       "name": "压片行程"
+      }
+     ],
+     "text": [
+      "巡检动力冲压机，正下方第二格有置物台，副手拿铁锭。",
+      "把置物台摆在辊压机下两格，中间留给压头。先放一锭核对行程和配方。"
+     ],
+     "inspection": {
+      "block": "create:mechanical_press",
+      "sample": "minecraft:iron_ingot",
+      "fixtures": [
+       {
+        "at": "under",
+        "block": "create:depot"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_mechanical_mixer",
+     "title": "下探到盆底",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "create:mechanical_mixer",
+     "optional": true,
+     "deps": [
+      "inspection_create_mechanical_press"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_mechanical_mixer",
+       "name": "下探到盆底"
+      }
+     ],
+     "text": [
+      "巡检动力搅拌器，正下方第二格有工作盆，副手拿搅拌器。",
+      "搅拌头与工作盆之间留一格。若头不下探，先看转速，再查这一批是否要加热。"
+     ],
+     "inspection": {
+      "block": "create:mechanical_mixer",
+      "sample": "create:whisk",
+      "fixtures": [
+       {
+        "at": "under",
+        "block": "create:basin"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_basin",
+     "title": "工作盆下的火",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "create:basin",
+     "optional": true,
+     "deps": [
+      "inspection_create_mechanical_mixer"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_basin",
+       "name": "工作盆下的火"
+      }
+     ],
+     "text": [
+      "巡检工作盆，正下方有烈焰人燃烧室，副手拿煤炭。",
+      "用空燃烧室收容烈焰人，再接在工作盆正下方。侧面留出投料位置，按配方备燃料。"
+     ],
+     "inspection": {
+      "block": "create:basin",
+      "sample": "minecraft:coal",
+      "fixtures": [
+       {
+        "at": "down",
+        "block": "create:blaze_burner"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_millstone",
+     "title": "磨粉的料口",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "create:millstone",
+     "optional": true,
+     "deps": [
+      "inspection_create_basin"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_millstone",
+       "name": "磨粉的料口"
+      }
+     ],
+     "text": [
+      "巡检石磨，正上方有溜槽，副手拿小麦植株。",
+      "溜槽下方直通磨石。先试一小把小麦，确认成品有出口再把原料箱接上。"
+     ],
+     "inspection": {
+      "block": "create:millstone",
+      "sample": "minecraft:wheat",
+      "fixtures": [
+       {
+        "at": "up",
+        "block": "create:chute"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_crushing_wheel",
+     "title": "双轮咬合",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "create:crushing_wheel",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_crushing_wheel",
+       "name": "双轮咬合"
+      }
+     ],
+     "text": [
+      "巡检粉碎轮，附近有粉碎轮，副手拿扳手。",
+      "两轮之间留一个空格，顶部向内转。先从侧面确认旋向，再隔着护栏投料。"
+     ],
+     "inspection": {
+      "block": "create:crushing_wheel",
+      "sample": "create:wrench",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "create:crushing_wheel"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_mechanical_saw",
+     "title": "木料备台",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "create:mechanical_saw",
+     "optional": true,
+     "deps": [
+      "inspection_create_crushing_wheel"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_mechanical_saw",
+       "name": "木料备台"
+      }
+     ],
+     "text": [
+      "巡检动力锯，同高相邻处有置物台，副手拿橡木原木。",
+      "在锯旁留一处原木暂存台。需要指定产物时先设过滤，手动试投后再布传送带。"
+     ],
+     "inspection": {
+      "block": "create:mechanical_saw",
+      "sample": "minecraft:oak_log",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "create:depot"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_deployer",
+     "title": "机械手落点",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "create:deployer",
+     "optional": true,
+     "deps": [
+      "inspection_create_mechanical_saw"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_deployer",
+       "name": "机械手落点"
+      }
+     ],
+     "text": [
+      "巡检机械手，正下方第二格有置物台，副手拿黄铜手部零件。",
+      "让机械手朝下，置物台放在第二格。先看使用与攻击两种模式的图标，别选错。"
+     ],
+     "inspection": {
+      "block": "create:deployer",
+      "sample": "create:brass_hand",
+      "fixtures": [
+       {
+        "at": "under",
+        "block": "create:depot"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_spout",
+     "title": "灌装对位",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "create:spout",
+     "optional": true,
+     "deps": [
+      "inspection_create_deployer"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_spout",
+       "name": "灌装对位"
+      }
+     ],
+     "text": [
+      "巡检注液器，正下方第二格有置物台，同高相邻处有流体管道。",
+      "管道从侧面接入，置物台与注液器之间留一格。先按配方查每次消耗的流体量。"
+     ],
+     "inspection": {
+      "block": "create:spout",
+      "fixtures": [
+       {
+        "at": "under",
+        "block": "create:depot"
+       },
+       {
+        "at": "side",
+        "block": "create:fluid_pipe"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_item_drain",
+     "title": "把桶接入管网",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "create:item_drain",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_item_drain",
+       "name": "把桶接入管网"
+      }
+     ],
+     "text": [
+      "巡检分液池，同高相邻处有流体管道，副手拿水桶。",
+      "先找好空桶的回收位。把一桶水放到分液池上，确认管路有地方接收流体。"
+     ],
+     "inspection": {
+      "block": "create:item_drain",
+      "sample": "minecraft:water_bucket",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "create:fluid_pipe"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_mechanical_pump",
+     "title": "反向抽送",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "create:mechanical_pump",
+     "optional": true,
+     "deps": [
+      "inspection_create_item_drain"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_mechanical_pump",
+       "name": "反向抽送"
+      }
+     ],
+     "text": [
+      "巡检动力泵，同高相邻处有流体管道，副手拿扳手。",
+      "沿泵体箭头核对吸入和排出两端。接错时先停机，再用扳手调整流向。"
+     ],
+     "inspection": {
+      "block": "create:mechanical_pump",
+      "sample": "create:wrench",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "create:fluid_pipe"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_smart_fluid_pipe",
+     "title": "专线过滤",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "create:smart_fluid_pipe",
+     "optional": true,
+     "deps": [
+      "inspection_create_mechanical_pump"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_smart_fluid_pipe",
+       "name": "专线过滤"
+      }
+     ],
+     "text": [
+      "巡检智能流体管道，同高相邻处有流体储罐，副手拿水桶。",
+      "用水桶给支路设过滤，在接入其他液体之前先单独检查蓄水罐的进出口。"
+     ],
+     "inspection": {
+      "block": "create:smart_fluid_pipe",
+      "sample": "minecraft:water_bucket",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "create:fluid_tank"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_hose_pulley",
+     "title": "软管放到水底",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "create:hose_pulley",
+     "optional": true,
+     "deps": [
+      "inspection_create_smart_fluid_pipe"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_hose_pulley",
+       "name": "软管放到水底"
+      }
+     ],
+     "text": [
+      "巡检软管滑轮，附近有动力泵，副手拿流体管道。",
+      "让软管下方保持畅通。先放到浅水底试抽，核对泵向，别把旁边的池子一起抽干。"
+     ],
+     "inspection": {
+      "block": "create:hose_pulley",
+      "sample": "create:fluid_pipe",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "create:mechanical_pump"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "inspection_parcels",
+   "file": "inspection_parcels",
+   "group": "inspection",
+   "title": "仓储和发运",
+   "icon": "create:package_frogport",
+   "subtitle": [
+    "主手拿燧石，蹲下右击指定方块。附近指水平各两格、上下各一格。只查第一行写明的条件，不收物资。"
+   ],
+   "quests": [
+    {
+     "key": "inspection_create_item_vault",
+     "title": "仓库的出口面",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "create:item_vault",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_item_vault",
+       "name": "仓库的出口面"
+      }
+     ],
+     "text": [
+      "巡检物品保险库，同高相邻处有黄铜漏斗，副手拿扳手。",
+      "在仓库表面选一个朝外的黄铜漏斗。先限一种货物，再试着从另一面补货。"
+     ],
+     "inspection": {
+      "block": "create:item_vault",
+      "sample": "create:wrench",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "create:brass_funnel"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_smart_chute",
+     "title": "垂直分拣",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "create:smart_chute",
+     "optional": true,
+     "deps": [
+      "inspection_create_item_vault"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_smart_chute",
+       "name": "垂直分拣"
+      }
+     ],
+     "text": [
+      "巡检智能溜槽，正上方有木桶，副手拿列表过滤器。",
+      "在木桶下面接智能溜槽。用一件允许的货和一件不符的货检验过滤条件。"
+     ],
+     "inspection": {
+      "block": "create:smart_chute",
+      "sample": "create:filter",
+      "fixtures": [
+       {
+        "at": "up",
+        "block": "minecraft:barrel"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_weighted_ejector",
+     "title": "落点清场",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "create:weighted_ejector",
+     "optional": true,
+     "deps": [
+      "inspection_create_smart_chute"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_weighted_ejector",
+       "name": "落点清场"
+      }
+     ],
+     "text": [
+      "巡检弹射置物台，附近有置物台，副手拿扳手。",
+      "在置物台边做短程试投，先指定落点再摆弹射器。把飞行路径上的低梁移开。"
+     ],
+     "inspection": {
+      "block": "create:weighted_ejector",
+      "sample": "create:wrench",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "create:depot"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_mechanical_arm",
+     "title": "取件和放件",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "create:mechanical_arm",
+     "optional": true,
+     "deps": [
+      "inspection_create_weighted_ejector"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_mechanical_arm",
+       "name": "取件和放件"
+      }
+     ],
+     "text": [
+      "巡检动力臂，附近有置物台，附近有工作盆。",
+      "摆放前先点选置物台与工作盆，给两头分别设输入输出。看机械臂实际够不够远。"
+     ],
+     "inspection": {
+      "block": "create:mechanical_arm",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "create:depot"
+       },
+       {
+        "at": "near",
+        "block": "create:basin"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_stockpile_switch",
+     "title": "补货上下限",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "create:stockpile_switch",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_stockpile_switch",
+       "name": "补货上下限"
+      }
+     ],
+     "text": [
+      "巡检存量转信器，同高相邻处有木桶，副手拿扳手。",
+      "让阈值开关读木桶。给启动与停机留出间隔，观察库存小幅波动时是否反复启停。"
+     ],
+     "inspection": {
+      "block": "create:stockpile_switch",
+      "sample": "create:wrench",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:barrel"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_content_observer",
+     "title": "来料提示",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "create:content_observer",
+     "optional": true,
+     "deps": [
+      "inspection_create_stockpile_switch"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_content_observer",
+       "name": "来料提示"
+      }
+     ],
+     "text": [
+      "巡检智能侦测器，同高相邻处有箱子，副手拿列表过滤器。",
+      "让智能侦测器读取箱子，设置只响应一种到货的过滤。先拿错件试一次。"
+     ],
+     "inspection": {
+      "block": "create:content_observer",
+      "sample": "create:filter",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:chest"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_packager",
+     "title": "打包台接网",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "create:packager",
+     "optional": true,
+     "deps": [
+      "inspection_create_content_observer"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_packager",
+       "name": "打包台接网"
+      }
+     ],
+     "text": [
+      "巡检打包机，同高相邻处有木桶，附近有仓储链接站。",
+      "把打包机贴着木桶摆放，布好物流网络连接器。检查库存是否真的出现在订单终端。"
+     ],
+     "inspection": {
+      "block": "create:packager",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:barrel"
+       },
+       {
+        "at": "near",
+        "block": "create:stock_link"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_repackager",
+     "title": "合并分包",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "create:repackager",
+     "optional": true,
+     "deps": [
+      "inspection_create_packager"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_repackager",
+       "name": "合并分包"
+      }
+     ],
+     "text": [
+      "巡检理包机，同高相邻处有箱子，副手拿扳手。",
+      "给重打包机留一个缓冲箱。用同一张订单的分包验证先后到达时能否凑齐。"
+     ],
+     "inspection": {
+      "block": "create:repackager",
+      "sample": "create:wrench",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:chest"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_chain_conveyor",
+     "title": "检查链路",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "create:chain_conveyor",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_chain_conveyor",
+       "name": "检查链路"
+      }
+     ],
+     "text": [
+      "巡检锁链传动轮，附近有货物蛙港，副手拿锁链。",
+      "沿传动链接近蛙港的一端看包裹高度。先确认链条方向，再调整蛙港的取件点。"
+     ],
+     "inspection": {
+      "block": "create:chain_conveyor",
+      "sample": "minecraft:chain",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "create:package_frogport"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_stock_ticker",
+     "title": "下单前盘点",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "create:stock_ticker",
+     "optional": true,
+     "deps": [
+      "inspection_create_chain_conveyor"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_stock_ticker",
+       "name": "下单前盘点"
+      }
+     ],
+     "text": [
+      "巡检仓储发报机，附近有仓储链接站，副手拿剪贴板。",
+      "把订单终端和物流网络连接器绑定在同一网络。拿写字板查一次订单与现货的差额。"
+     ],
+     "inspection": {
+      "block": "create:stock_ticker",
+      "sample": "create:clipboard",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "create:stock_link"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_track_station",
+     "title": "按表停站",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "create:track_station",
+     "optional": true,
+     "deps": [
+      "inspection_create_stock_ticker"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_track_station",
+       "name": "按表停站"
+      }
+     ],
+     "text": [
+      "巡检列车站点，附近有列车轨道，副手拿列车时刻表。",
+      "把车站连向轨道，给站点起容易区分的名字。先用一站往返检查时刻表。"
+     ],
+     "inspection": {
+      "block": "create:track_station",
+      "sample": "create:schedule",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "create:track"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_create_display_link",
+     "title": "发车信息牌",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "create:display_link",
+     "optional": true,
+     "deps": [
+      "inspection_create_track_station"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/create_display_link",
+       "name": "发车信息牌"
+      }
+     ],
+     "text": [
+      "巡检显示链接器，附近有翻牌显示器，副手拿扳手。",
+      "显示链接先指定接收屏，再贴上数据源。先做近距离调试，确认能读到数据再移到站厅。"
+     ],
+     "inspection": {
+      "block": "create:display_link",
+      "sample": "create:wrench",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "create:display_board"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "inspection_ie",
+   "file": "inspection_ie",
+   "group": "inspection",
+   "title": "车间的电与物流",
+   "icon": "immersiveengineering:hammer",
+   "subtitle": [
+    "主手拿燧石，蹲下右击指定方块。附近指水平各两格、上下各一格。只查第一行写明的条件，不收物资。"
+   ],
+   "quests": [
+    {
+     "key": "inspection_immersiveengineering_cokebrick",
+     "title": "砌第一座焦炉",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "immersiveengineering:cokebrick",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/immersiveengineering_cokebrick",
+       "name": "砌第一座焦炉"
+      }
+     ],
+     "text": [
+      "巡检焦炉砖，同高相邻处有焦炉砖，副手拿工程师锤。",
+      "用焦炉砖砌满三阶立方体。先在成型前巡检砖缝，再用工程师锤敲正面中央。"
+     ],
+     "inspection": {
+      "block": "immersiveengineering:cokebrick",
+      "sample": "immersiveengineering:hammer",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "immersiveengineering:cokebrick"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_immersiveengineering_blastbrick_reinforced",
+     "title": "预热侧的留位",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "immersiveengineering:blastbrick_reinforced",
+     "optional": true,
+     "deps": [
+      "inspection_immersiveengineering_cokebrick"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/immersiveengineering_blastbrick_reinforced",
+       "name": "预热侧的留位"
+      }
+     ],
+     "text": [
+      "巡检强化高炉砖，附近有高炉预热器，副手拿工程师锤。",
+      "照工程师手册先试排强化砖与预热器的位置。巡检砌体后再成型，留出供电端上方。"
+     ],
+     "inspection": {
+      "block": "immersiveengineering:blastbrick_reinforced",
+      "sample": "immersiveengineering:hammer",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "immersiveengineering:blastfurnace_preheater"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_immersiveengineering_capacitor_lv",
+     "title": "低压缓存",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "immersiveengineering:capacitor_lv",
+     "optional": true,
+     "deps": [
+      "inspection_immersiveengineering_blastbrick_reinforced"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/immersiveengineering_capacitor_lv",
+       "name": "低压缓存"
+      }
+     ],
+     "text": [
+      "巡检低压蓄电池，同高相邻处有低压接线器，副手拿工程师锤。",
+      "在电容面上安装接线器。先用工程师锤区分输入与输出，断电后再改线。"
+     ],
+     "inspection": {
+      "block": "immersiveengineering:capacitor_lv",
+      "sample": "immersiveengineering:hammer",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "immersiveengineering:connector_lv"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_immersiveengineering_connector_lv_relay",
+     "title": "转角电杆",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "immersiveengineering:connector_lv_relay",
+     "optional": true,
+     "deps": [
+      "inspection_immersiveengineering_capacitor_lv"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/immersiveengineering_connector_lv_relay",
+       "name": "转角电杆"
+      }
+     ],
+     "text": [
+      "巡检低压继电器，附近有铝杆，副手拿低压线圈。",
+      "在线路转弯处装继电接线器。中途分线用它，机器接电另用普通接线器。"
+     ],
+     "inspection": {
+      "block": "immersiveengineering:connector_lv_relay",
+      "sample": "immersiveengineering:wirecoil_copper",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "immersiveengineering:alu_post"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_immersiveengineering_breaker_switch",
+     "title": "维修隔离点",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "immersiveengineering:breaker_switch",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/immersiveengineering_breaker_switch",
+       "name": "维修隔离点"
+      }
+     ],
+     "text": [
+      "巡检断路刀闸，同高相邻处有低压继电器，副手拿工程师锤。",
+      "给支路单独设断路开关。不要把进出线都接到同一侧，检修前检查负载是否断开。"
+     ],
+     "inspection": {
+      "block": "immersiveengineering:breaker_switch",
+      "sample": "immersiveengineering:hammer",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "immersiveengineering:connector_lv_relay"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_immersiveengineering_electric_lantern",
+     "title": "走廊低压照明",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "immersiveengineering:electric_lantern",
+     "optional": true,
+     "deps": [
+      "inspection_immersiveengineering_breaker_switch"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/immersiveengineering_electric_lantern",
+       "name": "走廊低压照明"
+      }
+     ],
+     "text": [
+      "巡检电灯，附近有低压继电器，副手拿低压线圈。",
+      "沿走廊规划灯位和继电点，让导线避开两格高的通道。接电后走一遍检查阴影。"
+     ],
+     "inspection": {
+      "block": "immersiveengineering:electric_lantern",
+      "sample": "immersiveengineering:wirecoil_copper",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "immersiveengineering:connector_lv_relay"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_immersiveengineering_conveyor_basic",
+     "title": "箱口对位",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "immersiveengineering:conveyor_basic",
+     "optional": true,
+     "deps": [
+      "inspection_immersiveengineering_electric_lantern"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/immersiveengineering_conveyor_basic",
+       "name": "箱口对位"
+      }
+     ],
+     "text": [
+      "巡检传送带，同高相邻处有木制储物箱，副手拿工程师锤。",
+      "调节传送带箭头朝向木箱。先丢一件样品，看它有没有落在箱外。"
+     ],
+     "inspection": {
+      "block": "immersiveengineering:conveyor_basic",
+      "sample": "immersiveengineering:hammer",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "immersiveengineering:crate"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_immersiveengineering_conveyor_splitter",
+     "title": "左右分货",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "immersiveengineering:conveyor_splitter",
+     "optional": true,
+     "deps": [
+      "inspection_immersiveengineering_conveyor_basic"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/immersiveengineering_conveyor_splitter",
+       "name": "左右分货"
+      }
+     ],
+     "text": [
+      "巡检分流传送带，同高相邻处有传送带，同高相邻处有木制储物箱。",
+      "给分流带两侧各留出路。用偶数件货物试跑，比较两路能否都接到货。"
+     ],
+     "inspection": {
+      "block": "immersiveengineering:conveyor_splitter",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "immersiveengineering:conveyor_basic"
+       },
+       {
+        "at": "side",
+        "block": "immersiveengineering:crate"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_immersiveengineering_conveyor_vertical",
+     "title": "爬坡进料",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "immersiveengineering:conveyor_vertical",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/immersiveengineering_conveyor_vertical",
+       "name": "爬坡进料"
+      }
+     ],
+     "text": [
+      "巡检垂直传送带，附近有传送带，副手拿工程师锤。",
+      "垂直段从下方的水平传送带接料，顶部也要有接驳段。站在侧面观察掉件。"
+     ],
+     "inspection": {
+      "block": "immersiveengineering:conveyor_vertical",
+      "sample": "immersiveengineering:hammer",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "immersiveengineering:conveyor_basic"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_immersiveengineering_conveyor_extract",
+     "title": "从箱中抽件",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "immersiveengineering:conveyor_extract",
+     "optional": true,
+     "deps": [
+      "inspection_immersiveengineering_conveyor_vertical"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/immersiveengineering_conveyor_extract",
+       "name": "从箱中抽件"
+      }
+     ],
+     "text": [
+      "巡检抽取传送带，同高相邻处有木制储物箱，副手拿工程师锤。",
+      "把提取端贴紧存货箱，确认传送方向朝外。先在空线上试一箱，停机后再接主线。"
+     ],
+     "inspection": {
+      "block": "immersiveengineering:conveyor_extract",
+      "sample": "immersiveengineering:hammer",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "immersiveengineering:crate"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_immersiveengineering_fluid_pump",
+     "title": "液泵的出口",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "immersiveengineering:fluid_pump",
+     "optional": true,
+     "deps": [
+      "inspection_immersiveengineering_conveyor_extract"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/immersiveengineering_fluid_pump",
+       "name": "液泵的出口"
+      }
+     ],
+     "text": [
+      "巡检流体泵，同高相邻处有流体管道，副手拿铁桶。",
+      "先按手册设好泵的端口，管道接输出侧。备一桶水作首轮抽送样品，别空转等料。"
+     ],
+     "inspection": {
+      "block": "immersiveengineering:fluid_pump",
+      "sample": "minecraft:bucket",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "immersiveengineering:fluid_pipe"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_immersiveengineering_metal_barrel",
+     "title": "液体周转桶",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "immersiveengineering:metal_barrel",
+     "optional": true,
+     "deps": [
+      "inspection_immersiveengineering_fluid_pump"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/immersiveengineering_metal_barrel",
+       "name": "液体周转桶"
+      }
+     ],
+     "text": [
+      "巡检金属桶，同高相邻处有流体管道，副手拿工程师锤。",
+      "先核对桶的进出口方向。把管线引到桶旁，再弯到实际能接入的面，留出检修位置。"
+     ],
+     "inspection": {
+      "block": "immersiveengineering:metal_barrel",
+      "sample": "immersiveengineering:hammer",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "immersiveengineering:fluid_pipe"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "inspection_thermal",
+   "file": "inspection_thermal",
+   "group": "inspection",
+   "title": "热力和化工",
+   "icon": "thermal:machine_frame",
+   "subtitle": [
+    "主手拿燧石，蹲下右击指定方块。附近指水平各两格、上下各一格。只查第一行写明的条件，不收物资。"
+   ],
+   "quests": [
+    {
+     "key": "inspection_thermal_machine_pulverizer",
+     "title": "副产物不堵机",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "thermal:machine_pulverizer",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/thermal_machine_pulverizer",
+       "name": "副产物不堵机"
+      }
+     ],
+     "text": [
+      "巡检磨粉机，同高相邻处有箱子，副手拿沙砾。",
+      "给磨粉机留一个独立副产物箱，按 EMI 核对有副产的配方。先调好侧面输出再开机。"
+     ],
+     "inspection": {
+      "block": "thermal:machine_pulverizer",
+      "sample": "minecraft:gravel",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:chest"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_thermal_machine_sawmill",
+     "title": "锯末回收",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "thermal:machine_sawmill",
+     "optional": true,
+     "deps": [
+      "inspection_thermal_machine_pulverizer"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/thermal_machine_sawmill",
+       "name": "锯末回收"
+      }
+     ],
+     "text": [
+      "巡检锯木机，同高相邻处有木桶，副手拿橡木原木。",
+      "把原木和边角料分开存放。先查一批木料有哪些产物，再安排木桶接收余料。"
+     ],
+     "inspection": {
+      "block": "thermal:machine_sawmill",
+      "sample": "minecraft:oak_log",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:barrel"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_thermal_machine_smelter",
+     "title": "两路炉料",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "thermal:machine_smelter",
+     "optional": true,
+     "deps": [
+      "inspection_thermal_machine_sawmill"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/thermal_machine_smelter",
+       "name": "两路炉料"
+      }
+     ],
+     "text": [
+      "巡检感应炉，同高相邻处有漏斗，副手拿沙子。",
+      "检查两个原料位置，给配料单设入口。用砂作辨识样品，实际投入按当前配方核对。"
+     ],
+     "inspection": {
+      "block": "thermal:machine_smelter",
+      "sample": "minecraft:sand",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:hopper"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_thermal_machine_press",
+     "title": "模具收纳",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "thermal:machine_press",
+     "optional": true,
+     "deps": [
+      "inspection_thermal_machine_smelter"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/thermal_machine_press",
+       "name": "模具收纳"
+      }
+     ],
+     "text": [
+      "巡检冲压机，同高相邻处有箱子，副手拿铁锭。",
+      "把暂时不用的模具单放，换配方时先确认是否需要模具，再拿铁锭试压。"
+     ],
+     "inspection": {
+      "block": "thermal:machine_press",
+      "sample": "minecraft:iron_ingot",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:chest"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_thermal_machine_crucible",
+     "title": "熔融出口",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "thermal:machine_crucible",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/thermal_machine_crucible",
+       "name": "熔融出口"
+      }
+     ],
+     "text": [
+      "巡检熔岩炉，同高相邻处有流体管道，副手拿圆石。",
+      "为熔岩单独接耐热的管路和储罐。查清每批耗电和流体产量后再备圆石。"
+     ],
+     "inspection": {
+      "block": "thermal:machine_crucible",
+      "sample": "minecraft:cobblestone",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "thermal:fluid_duct"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_thermal_machine_chiller",
+     "title": "冷却成型",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "thermal:machine_chiller",
+     "optional": true,
+     "deps": [
+      "inspection_thermal_machine_crucible"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/thermal_machine_chiller",
+       "name": "冷却成型"
+      }
+     ],
+     "text": [
+      "巡检急速冷冻机，同高相邻处有流体管道，副手拿水桶。",
+      "先测试水路有没有接到流体输入面。按配方选用模具，清空上一批的残液。"
+     ],
+     "inspection": {
+      "block": "thermal:machine_chiller",
+      "sample": "minecraft:water_bucket",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "thermal:fluid_duct"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_mekanism_metallurgic_infuser",
+     "title": "灌注材料分区",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "mekanism:metallurgic_infuser",
+     "optional": true,
+     "deps": [
+      "inspection_thermal_machine_chiller"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/mekanism_metallurgic_infuser",
+       "name": "灌注材料分区"
+      }
+     ],
+     "text": [
+      "巡检冶金灌注机，同高相邻处有基础通用线缆，副手拿红石粉。",
+      "每台先固定一种灌注原料。看清灌注槽余量，再决定能否直接切换下一批。"
+     ],
+     "inspection": {
+      "block": "mekanism:metallurgic_infuser",
+      "sample": "minecraft:redstone",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "mekanism:basic_universal_cable"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_mekanism_enrichment_chamber",
+     "title": "浓缩料缓冲",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "mekanism:enrichment_chamber",
+     "optional": true,
+     "deps": [
+      "inspection_mekanism_metallurgic_infuser"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/mekanism_enrichment_chamber",
+       "name": "浓缩料缓冲"
+      }
+     ],
+     "text": [
+      "巡检富集仓，同高相邻处有基础箱柜，副手拿红石粉。",
+      "用单品种箱缓存一种浓缩材料。对照灌注机的用量，把备料按可供批次记下来。"
+     ],
+     "inspection": {
+      "block": "mekanism:enrichment_chamber",
+      "sample": "minecraft:redstone",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "mekanism:basic_bin"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_mekanism_electrolytic_separator",
+     "title": "两种气体都要有去处",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "mekanism:electrolytic_separator",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/mekanism_electrolytic_separator",
+       "name": "两种气体都要有去处"
+      }
+     ],
+     "text": [
+      "巡检电解分离器，同高相邻处有基础机械管道，附近有基础化学品储罐。",
+      "检查供水后同时看两侧储量。只消耗一种气体时，另一端满了也会让产线停下。"
+     ],
+     "inspection": {
+      "block": "mekanism:electrolytic_separator",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "mekanism:basic_mechanical_pipe"
+       },
+       {
+        "at": "near",
+        "block": "mekanism:basic_chemical_tank"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_mekanism_chemical_infuser",
+     "title": "气路分色",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "mekanism:chemical_infuser",
+     "optional": true,
+     "deps": [
+      "inspection_mekanism_electrolytic_separator"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/mekanism_chemical_infuser",
+       "name": "气路分色"
+      }
+     ],
+     "text": [
+      "巡检化学灌注器，同高相邻处有基础加压管道，副手拿配置器。",
+      "两路输入不要接到同一根管线上。用配置器核对各面对应的气体，再通电进料。"
+     ],
+     "inspection": {
+      "block": "mekanism:chemical_infuser",
+      "sample": "mekanism:configurator",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "mekanism:basic_pressurized_tube"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_mekanism_rotary_condensentrator",
+     "title": "气液换向",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "mekanism:rotary_condensentrator",
+     "optional": true,
+     "deps": [
+      "inspection_mekanism_chemical_infuser"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/mekanism_rotary_condensentrator",
+       "name": "气液换向"
+      }
+     ],
+     "text": [
+      "巡检回旋式气液转换机，同高相邻处有基础机械管道，同高相邻处有基础加压管道。",
+      "先看界面箭头，再决定哪端接气管、哪端接流体管。换向前先停进料。"
+     ],
+     "inspection": {
+      "block": "mekanism:rotary_condensentrator",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "mekanism:basic_mechanical_pipe"
+       },
+       {
+        "at": "side",
+        "block": "mekanism:basic_pressurized_tube"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_mekanism_pressurized_reaction_chamber",
+     "title": "反应前的三路检查",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "mekanism:pressurized_reaction_chamber",
+     "optional": true,
+     "deps": [
+      "inspection_mekanism_rotary_condensentrator"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/mekanism_pressurized_reaction_chamber",
+       "name": "反应前的三路检查"
+      }
+     ],
+     "text": [
+      "巡检加压反应室，同高相邻处有基础加压管道，附近有基础液体储罐。",
+      "先查固体、液体和气体三个输入条件，给产物各留容量。管线到位后再试一个周期。"
+     ],
+     "inspection": {
+      "block": "mekanism:pressurized_reaction_chamber",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "mekanism:basic_pressurized_tube"
+       },
+       {
+        "at": "near",
+        "block": "mekanism:basic_fluid_tank"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "inspection_network",
+   "file": "inspection_network",
+   "group": "inspection",
+   "title": "网络装配架",
+   "icon": "ae2:controller",
+   "subtitle": [
+    "主手拿燧石，蹲下右击指定方块。附近指水平各两格、上下各一格。只查第一行写明的条件，不收物资。"
+   ],
+   "quests": [
+    {
+     "key": "inspection_ae2_charger",
+     "title": "手摇充能台",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "ae2:charger",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ae2_charger",
+       "name": "手摇充能台"
+      }
+     ],
+     "text": [
+      "巡检充能器，附近有木质曲柄，副手拿赛特斯石英水晶。",
+      "让曲柄接到充能器能接动力的面。先用一颗普通赛特斯石英确认充能步骤。"
+     ],
+     "inspection": {
+      "block": "ae2:charger",
+      "sample": "ae2:certus_quartz_crystal",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "ae2:crank"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ae2_inscriber",
+     "title": "压印模具架",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "ae2:inscriber",
+     "optional": true,
+     "deps": [
+      "inspection_ae2_charger"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ae2_inscriber",
+       "name": "压印模具架"
+      }
+     ],
+     "text": [
+      "巡检压印器，同高相邻处有箱子，副手拿逻辑压印模板。",
+      "把四种压印模板分格保存。先看压印器的三个槽，确认这一步需要的模板。"
+     ],
+     "inspection": {
+      "block": "ae2:inscriber",
+      "sample": "ae2:logic_processor_press",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:chest"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ae2_energy_acceptor",
+     "title": "外部电源入口",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "ae2:energy_acceptor",
+     "optional": true,
+     "deps": [
+      "inspection_ae2_inscriber"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ae2_energy_acceptor",
+       "name": "外部电源入口"
+      }
+     ],
+     "text": [
+      "巡检能源接收器，同高相邻处有能源元件，副手拿福鲁伊克斯水晶。",
+      "把储能单元放在接收器旁，先断开负载检查是否有电量积累，再接回网络。"
+     ],
+     "inspection": {
+      "block": "ae2:energy_acceptor",
+      "sample": "ae2:fluix_crystal",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "ae2:energy_cell"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ae2_controller",
+     "title": "控制器边界",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "ae2:controller",
+     "optional": true,
+     "deps": [
+      "inspection_ae2_energy_acceptor"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ae2_controller",
+       "name": "控制器边界"
+      }
+     ],
+     "text": [
+      "巡检ME控制器，同高相邻处有能源元件，副手拿网络工具。",
+      "让电源接入控制器。借网络工具查看设备是否在线，别把第二个独立控制器接到同一网络。"
+     ],
+     "inspection": {
+      "block": "ae2:controller",
+      "sample": "ae2:network_tool",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "ae2:energy_cell"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ae2_drive",
+     "title": "磁盘分区台",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "ae2:drive",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ae2_drive",
+       "name": "磁盘分区台"
+      }
+     ],
+     "text": [
+      "巡检ME驱动器，附近有元件工作台，副手拿1k ME物品存储元件。",
+      "先在元件工作台给手中的存储元件分区，再插进驱动器。试存一种允许和一种未列出的物品。"
+     ],
+     "inspection": {
+      "block": "ae2:drive",
+      "sample": "ae2:item_storage_cell_1k",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "ae2:cell_workbench"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ae2_io_port",
+     "title": "扩容前搬盘",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "ae2:io_port",
+     "optional": true,
+     "deps": [
+      "inspection_ae2_drive"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ae2_io_port",
+       "name": "扩容前搬盘"
+      }
+     ],
+     "text": [
+      "巡检ME IO端口，附近有ME驱动器，副手拿4k ME物品存储元件。",
+      "确认迁移方向和网络余量，再把旧盘内容移出。等空盘回到出口再拆解。"
+     ],
+     "inspection": {
+      "block": "ae2:io_port",
+      "sample": "ae2:item_storage_cell_4k",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "ae2:drive"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ae2_interface",
+     "title": "常备料接口",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "ae2:interface",
+     "optional": true,
+     "deps": [
+      "inspection_ae2_io_port"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ae2_interface",
+       "name": "常备料接口"
+      }
+     ],
+     "text": [
+      "巡检ME接口，同高相邻处有木桶，副手拿合成卡。",
+      "设一种消耗品的常备量，接口旁放木桶供转运。合成卡只会调用已经可用的配方。"
+     ],
+     "inspection": {
+      "block": "ae2:interface",
+      "sample": "ae2:crafting_card",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:barrel"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ae2_pattern_provider",
+     "title": "样板投料面",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "ae2:pattern_provider",
+     "optional": true,
+     "deps": [
+      "inspection_ae2_interface"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ae2_pattern_provider",
+       "name": "样板投料面"
+      }
+     ],
+     "text": [
+      "巡检ME样板供应器，同高相邻处有分子装配室，副手拿空白样板。",
+      "给样板供应器留一面紧贴分子装配室。先编码一张简单合成样板，再发小单。"
+     ],
+     "inspection": {
+      "block": "ae2:pattern_provider",
+      "sample": "ae2:blank_pattern",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "ae2:molecular_assembler"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ae2_crafting_accelerator",
+     "title": "最小合成单元",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "ae2:crafting_accelerator",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ae2_crafting_accelerator",
+       "name": "最小合成单元"
+      }
+     ],
+     "text": [
+      "巡检并行处理单元，同高相邻处有1k合成存储器，副手拿运算处理器。",
+      "把合成存储器和并行处理单元并排组成长方体。先在终端确认能看见可用 CPU。"
+     ],
+     "inspection": {
+      "block": "ae2:crafting_accelerator",
+      "sample": "ae2:calculation_processor",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "ae2:1k_crafting_storage"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ae2_wireless_access_point",
+     "title": "无线覆盖试点",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "ae2:wireless_access_point",
+     "optional": true,
+     "deps": [
+      "inspection_ae2_crafting_accelerator"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ae2_wireless_access_point",
+       "name": "无线覆盖试点"
+      }
+     ],
+     "text": [
+      "巡检ME无线访问点，附近有能源元件，副手拿无线信号增幅器。",
+      "加装增幅器前先量一次终端能用的距离。逐步加入无线增幅器，留意耗电变化。"
+     ],
+     "inspection": {
+      "block": "ae2:wireless_access_point",
+      "sample": "ae2:wireless_booster",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "ae2:energy_cell"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ae2_growth_accelerator",
+     "title": "晶簇生长面",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "ae2:growth_accelerator",
+     "optional": true,
+     "deps": [
+      "inspection_ae2_wireless_access_point"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ae2_growth_accelerator",
+       "name": "晶簇生长面"
+      }
+     ],
+     "text": [
+      "巡检催生器，同高相邻处有有瑕的赛特斯石英母岩，副手拿赛特斯石英水晶。",
+      "把加速器朝向出芽石英，给其余表面留出长晶空间。试着只采晶簇，不破坏母岩。"
+     ],
+     "inspection": {
+      "block": "ae2:growth_accelerator",
+      "sample": "ae2:certus_quartz_crystal",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "ae2:flawed_budding_quartz"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ae2_vibration_chamber",
+     "title": "备用电源演练",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "ae2:vibration_chamber",
+     "optional": true,
+     "deps": [
+      "inspection_ae2_growth_accelerator"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ae2_vibration_chamber",
+       "name": "备用电源演练"
+      }
+     ],
+     "text": [
+      "巡检谐振仓，附近有能源元件，副手拿木炭。",
+      "把小网络与主干暂时隔开。用少量木炭验证备用供电，恢复主电前确认两端连接。"
+     ],
+     "inspection": {
+      "block": "ae2:vibration_chamber",
+      "sample": "minecraft:charcoal",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "ae2:energy_cell"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "inspection_pneumatic",
+   "file": "inspection_pneumatic",
+   "group": "inspection",
+   "title": "压力与装配",
+   "icon": "pneumaticcraft:pressure_gauge",
+   "subtitle": [
+    "主手拿燧石，蹲下右击指定方块。附近指水平各两格、上下各一格。只查第一行写明的条件，不收物资。"
+   ],
+   "quests": [
+    {
+     "key": "inspection_pneumaticcraft_air_compressor",
+     "title": "起压前读表",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "pneumaticcraft:air_compressor",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/pneumaticcraft_air_compressor",
+       "name": "起压前读表"
+      }
+     ],
+     "text": [
+      "巡检空气压缩机，同高相邻处有气压管道，副手拿压力表。",
+      "先把压力表装到测试管线核对读数。确认安全阀和管路额定压力后再加燃料。"
+     ],
+     "inspection": {
+      "block": "pneumaticcraft:air_compressor",
+      "sample": "pneumaticcraft:pressure_gauge",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "pneumaticcraft:pressure_tube"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_pneumaticcraft_pressure_tube",
+     "title": "查找泄压点",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "pneumaticcraft:pressure_tube",
+     "optional": true,
+     "deps": [
+      "inspection_pneumaticcraft_air_compressor"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/pneumaticcraft_pressure_tube",
+       "name": "查找泄压点"
+      }
+     ],
+     "text": [
+      "巡检气压管道，同高相邻处有充气站，副手拿安全阀模块。",
+      "先备好安全管道模块。巡检只看手上的模块，供气前还要装到管道上并核对设置。"
+     ],
+     "inspection": {
+      "block": "pneumaticcraft:pressure_tube",
+      "sample": "pneumaticcraft:safety_tube_module",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "pneumaticcraft:charging_station"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_pneumaticcraft_charging_station",
+     "title": "便携气源",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "pneumaticcraft:charging_station",
+     "optional": true,
+     "deps": [
+      "inspection_pneumaticcraft_pressure_tube"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/pneumaticcraft_charging_station",
+       "name": "便携气源"
+      }
+     ],
+     "text": [
+      "巡检充气站，附近有气压管道，副手拿储气罐。",
+      "用一只气罐检查充气站，观察气罐与管网压力如何变化。需要时先隔离其他用气设备。"
+     ],
+     "inspection": {
+      "block": "pneumaticcraft:charging_station",
+      "sample": "pneumaticcraft:air_canister",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "pneumaticcraft:pressure_tube"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_pneumaticcraft_pressure_chamber_valve",
+     "title": "气密墙上的阀门",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "pneumaticcraft:pressure_chamber_valve",
+     "optional": true,
+     "deps": [
+      "inspection_pneumaticcraft_charging_station"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/pneumaticcraft_pressure_chamber_valve",
+       "name": "气密墙上的阀门"
+      }
+     ],
+     "text": [
+      "巡检压力室阀门，同高相邻处有压力室墙，附近有气压管道。",
+      "把阀门嵌入压力室外壁。按手册确认整个压力室已经成型，检查完接口再通气。"
+     ],
+     "inspection": {
+      "block": "pneumaticcraft:pressure_chamber_valve",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "pneumaticcraft:pressure_chamber_wall"
+       },
+       {
+        "at": "near",
+        "block": "pneumaticcraft:pressure_tube"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_pneumaticcraft_pressure_chamber_interface",
+     "title": "隔着气闸交货",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "pneumaticcraft:pressure_chamber_interface",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/pneumaticcraft_pressure_chamber_interface",
+       "name": "隔着气闸交货"
+      }
+     ],
+     "text": [
+      "巡检压力室接口，同高相邻处有压力室墙，附近有箱子。",
+      "核对接口箭头和过滤条件，在外侧留一个缓冲箱。先做一件物品的进出测试。"
+     ],
+     "inspection": {
+      "block": "pneumaticcraft:pressure_chamber_interface",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "pneumaticcraft:pressure_chamber_wall"
+       },
+       {
+        "at": "near",
+        "block": "minecraft:chest"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_pneumaticcraft_heat_pipe",
+     "title": "散热端留空",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "pneumaticcraft:heat_pipe",
+     "optional": true,
+     "deps": [
+      "inspection_pneumaticcraft_pressure_chamber_interface"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/pneumaticcraft_heat_pipe",
+       "name": "散热端留空"
+      }
+     ],
+     "text": [
+      "巡检热管，同高相邻处有散热片，副手拿压缩铁齿轮。",
+      "给散热片留出接触空气的面。先在短热管上比较不同布局，再接到正式设备。"
+     ],
+     "inspection": {
+      "block": "pneumaticcraft:heat_pipe",
+      "sample": "pneumaticcraft:compressed_iron_gear",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "pneumaticcraft:heat_sink"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_pneumaticcraft_refinery",
+     "title": "分馏塔底座",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "pneumaticcraft:refinery",
+     "optional": true,
+     "deps": [
+      "inspection_pneumaticcraft_heat_pipe"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/pneumaticcraft_refinery",
+       "name": "分馏塔底座"
+      }
+     ],
+     "text": [
+      "巡检精炼塔，正上方有精炼塔输出端，副手拿铁桶。",
+      "从底座向上核对每一层出口，给不同馏分分别留罐。先确认加热要求再送油。"
+     ],
+     "inspection": {
+      "block": "pneumaticcraft:refinery",
+      "sample": "minecraft:bucket",
+      "fixtures": [
+       {
+        "at": "up",
+        "block": "pneumaticcraft:refinery_output"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_pneumaticcraft_etching_tank",
+     "title": "待蚀刻板分拣",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "pneumaticcraft:etching_tank",
+     "optional": true,
+     "deps": [
+      "inspection_pneumaticcraft_refinery"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/pneumaticcraft_etching_tank",
+       "name": "待蚀刻板分拣"
+      }
+     ],
+     "text": [
+      "巡检蚀刻槽，附近有箱子，副手拿空白电路板。",
+      "把未处理的空板和曝光后的板分开放。检查曝光进度，按手册准备好蚀刻液再下板。"
+     ],
+     "inspection": {
+      "block": "pneumaticcraft:etching_tank",
+      "sample": "pneumaticcraft:empty_pcb",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "minecraft:chest"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_pneumaticcraft_assembly_controller",
+     "title": "钻孔程序就位",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "pneumaticcraft:assembly_controller",
+     "optional": true,
+     "deps": [
+      "ch3_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/pneumaticcraft_assembly_controller",
+       "name": "钻孔程序就位"
+      }
+     ],
+     "text": [
+      "巡检装配控制器，附近有装配平台，副手拿装配程序·钻孔。",
+      "先查 Amadron 的钻孔程序订单。让控制器能找到平台，再核对组件清单。"
+     ],
+     "inspection": {
+      "block": "pneumaticcraft:assembly_controller",
+      "sample": "pneumaticcraft:assembly_program_drill",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "pneumaticcraft:assembly_platform"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_pneumaticcraft_assembly_drill",
+     "title": "装配臂的行程",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "pneumaticcraft:assembly_drill",
+     "optional": true,
+     "deps": [
+      "inspection_pneumaticcraft_assembly_controller"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/pneumaticcraft_assembly_drill",
+       "name": "装配臂的行程"
+      }
+     ],
+     "text": [
+      "巡检装配钻机，附近有装配平台，附近有装配输入单元。",
+      "让输入臂能取到库存，再核对钻头能否够到平台。把输出臂也留在布局图上。"
+     ],
+     "inspection": {
+      "block": "pneumaticcraft:assembly_drill",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "pneumaticcraft:assembly_platform"
+       },
+       {
+        "at": "near",
+        "block": "pneumaticcraft:assembly_io_unit_import"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_pneumaticcraft_programmer",
+     "title": "无人机试验台",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "pneumaticcraft:programmer",
+     "optional": true,
+     "deps": [
+      "inspection_pneumaticcraft_assembly_drill"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/pneumaticcraft_programmer",
+       "name": "无人机试验台"
+      }
+     ],
+     "text": [
+      "巡检编程器，附近有箱子，副手拿无人机。",
+      "在空箱旁调试一次单点移动。先把工作范围圈在试验台内，避免操作到生产仓库。"
+     ],
+     "inspection": {
+      "block": "pneumaticcraft:programmer",
+      "sample": "pneumaticcraft:drone",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "minecraft:chest"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_pneumaticcraft_programmable_controller",
+     "title": "固定工位坐标",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "pneumaticcraft:programmable_controller",
+     "optional": true,
+     "deps": [
+      "inspection_pneumaticcraft_programmer"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/pneumaticcraft_programmable_controller",
+       "name": "固定工位坐标"
+      }
+     ],
+     "text": [
+      "巡检可编程控制器，附近有气压管道，副手拿GPS工具。",
+      "在同一车间取一组近距离坐标。先检查控制器工作范围，再把程序交给固定工位。"
+     ],
+     "inspection": {
+      "block": "pneumaticcraft:programmable_controller",
+      "sample": "pneumaticcraft:gps_tool",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "pneumaticcraft:pressure_tube"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "inspection_source",
+   "file": "inspection_source",
+   "group": "inspection",
+   "title": "魔源工坊",
+   "icon": "ars_nouveau:source_jar",
+   "subtitle": [
+    "主手拿燧石，蹲下右击指定方块。附近指水平各两格、上下各一格。只查第一行写明的条件，不收物资。"
+   ],
+   "quests": [
+    {
+     "key": "inspection_ars_nouveau_imbuement_chamber",
+     "title": "灌注起步",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "ars_nouveau:imbuement_chamber",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ars_nouveau_imbuement_chamber",
+       "name": "灌注起步"
+      }
+     ],
+     "text": [
+      "巡检灌注室，附近有魔源罐，副手拿紫水晶碎片。",
+      "用紫水晶碎片查第一颗魔源宝石的配方。观察旁边有无可用魔源时灌注的等待时间。"
+     ],
+     "inspection": {
+      "block": "ars_nouveau:imbuement_chamber",
+      "sample": "minecraft:amethyst_shard",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "ars_nouveau:source_jar"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ars_nouveau_enchanting_apparatus",
+     "title": "附魔装置底座",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "ars_nouveau:enchanting_apparatus",
+     "optional": true,
+     "deps": [
+      "inspection_ars_nouveau_imbuement_chamber"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ars_nouveau_enchanting_apparatus",
+       "name": "附魔装置底座"
+      }
+     ],
+     "text": [
+      "巡检附魔装置，正下方有奥术核心，附近有奥术基座。",
+      "先放奥术核心，再把装置叠在上面。沿周围摆台座，按配方数一遍需要的格子。"
+     ],
+     "inspection": {
+      "block": "ars_nouveau:enchanting_apparatus",
+      "fixtures": [
+       {
+        "at": "down",
+        "block": "ars_nouveau:arcane_core"
+       },
+       {
+        "at": "near",
+        "block": "ars_nouveau:arcane_pedestal"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ars_nouveau_arcane_pedestal",
+     "title": "灌注附材",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "ars_nouveau:arcane_pedestal",
+     "optional": true,
+     "deps": [
+      "inspection_ars_nouveau_enchanting_apparatus"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ars_nouveau_arcane_pedestal",
+       "name": "灌注附材"
+      }
+     ],
+     "text": [
+      "巡检奥术基座，同高相邻处有灌注室，副手拿魔源宝石。",
+      "台座靠近灌注室，逐件核对附加原料。主原料等所有辅料齐了再放。"
+     ],
+     "inspection": {
+      "block": "ars_nouveau:arcane_pedestal",
+      "sample": "ars_nouveau:source_gem",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "ars_nouveau:imbuement_chamber"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ars_nouveau_scribes_table",
+     "title": "抄写角",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "ars_nouveau:scribes_table",
+     "optional": true,
+     "deps": [
+      "inspection_ars_nouveau_arcane_pedestal"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ars_nouveau_scribes_table",
+       "name": "抄写角"
+      }
+     ],
+     "text": [
+      "巡检抄写台，附近有书架，副手拿空白羊皮纸。",
+      "在书架旁留出书写面，先拿空白羊皮纸。用魔法书打开抄写界面，核对要学的符文。"
+     ],
+     "inspection": {
+      "block": "ars_nouveau:scribes_table",
+      "sample": "ars_nouveau:blank_parchment",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "minecraft:bookshelf"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ars_nouveau_agronomic_sourcelink",
+     "title": "收集生长魔源",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "ars_nouveau:agronomic_sourcelink",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ars_nouveau_agronomic_sourcelink",
+       "name": "收集生长魔源"
+      }
+     ],
+     "text": [
+      "巡检农艺魔源通道，附近有小麦植株，附近有魔源罐。",
+      "让农艺通道覆盖正在生长的小麦，保持罐子有空位。等作物自然长一段再看魔源变化。"
+     ],
+     "inspection": {
+      "block": "ars_nouveau:agronomic_sourcelink",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "minecraft:wheat"
+       },
+       {
+        "at": "near",
+        "block": "ars_nouveau:source_jar"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ars_nouveau_volcanic_sourcelink",
+     "title": "按需供燃料",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "ars_nouveau:volcanic_sourcelink",
+     "optional": true,
+     "deps": [
+      "inspection_ars_nouveau_agronomic_sourcelink"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ars_nouveau_volcanic_sourcelink",
+       "name": "按需供燃料"
+      }
+     ],
+     "text": [
+      "巡检火山魔源通道，附近有魔源罐，副手拿木炭。",
+      "只在通道旁投少量燃料，观察罐子的变化。把长期储存的木炭放远，免得误投。"
+     ],
+     "inspection": {
+      "block": "ars_nouveau:volcanic_sourcelink",
+      "sample": "minecraft:charcoal",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "ars_nouveau:source_jar"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ars_nouveau_mycelial_sourcelink",
+     "title": "把余粮留给菌丝",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "ars_nouveau:mycelial_sourcelink",
+     "optional": true,
+     "deps": [
+      "inspection_ars_nouveau_volcanic_sourcelink"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ars_nouveau_mycelial_sourcelink",
+       "name": "把余粮留给菌丝"
+      }
+     ],
+     "text": [
+      "巡检菌丝魔源通道，附近有魔源罐，副手拿烤马铃薯。",
+      "先选一份普通熟食观察转化。高价值餐食另设干净的周转区，不与投料点混放。"
+     ],
+     "inspection": {
+      "block": "ars_nouveau:mycelial_sourcelink",
+      "sample": "minecraft:baked_potato",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "ars_nouveau:source_jar"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ars_nouveau_vitalic_sourcelink",
+     "title": "牧场的魔源罐",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "ars_nouveau:vitalic_sourcelink",
+     "optional": true,
+     "deps": [
+      "inspection_ars_nouveau_mycelial_sourcelink"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ars_nouveau_vitalic_sourcelink",
+       "name": "牧场的魔源罐"
+      }
+     ],
+     "text": [
+      "巡检生死魔源通道，附近有魔源罐，附近有橡木栅栏，副手拿小麦植株。",
+      "给繁育区留活动空间。通道和罐子放在围栏外，观察新成员出生时的魔源变化。"
+     ],
+     "inspection": {
+      "block": "ars_nouveau:vitalic_sourcelink",
+      "sample": "minecraft:wheat",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "ars_nouveau:source_jar"
+       },
+       {
+        "at": "near",
+        "block": "minecraft:oak_fence"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ars_nouveau_relay",
+     "title": "标出传输方向",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "ars_nouveau:relay",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ars_nouveau_relay",
+       "name": "标出传输方向"
+      }
+     ],
+     "text": [
+      "巡检魔源中继器，附近有魔源罐，副手拿支配之杖。",
+      "用支配之杖按顺序连接来源、中继与目标。先短距离试一段，别把输入输出接反。"
+     ],
+     "inspection": {
+      "block": "ars_nouveau:relay",
+      "sample": "ars_nouveau:dominion_wand",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "ars_nouveau:source_jar"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ars_nouveau_ritual_brazier",
+     "title": "观天仪式",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "ars_nouveau:ritual_brazier",
+     "optional": true,
+     "deps": [
+      "inspection_ars_nouveau_relay"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ars_nouveau_ritual_brazier",
+       "name": "观天仪式"
+      }
+     ],
+     "text": [
+      "巡检仪式火盆，附近有魔源罐，副手拿塑云。",
+      "选开阔处摆火盆。把仪式说明读完再启用，共享世界先和队友商量天气变化。"
+     ],
+     "inspection": {
+      "block": "ars_nouveau:ritual_brazier",
+      "sample": "ars_nouveau:ritual_cloudshaping",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "ars_nouveau:source_jar"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ars_nouveau_potion_jar",
+     "title": "药剂换桶",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "ars_nouveau:potion_jar",
+     "optional": true,
+     "deps": [
+      "inspection_ars_nouveau_ritual_brazier"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ars_nouveau_potion_jar",
+       "name": "药剂换桶"
+      }
+     ],
+     "text": [
+      "巡检药水罐，附近有酿造台，副手拿玻璃瓶。",
+      "给罐子固定一种药剂，先用一瓶核对种类和时长。往回装瓶时也对照一次。"
+     ],
+     "inspection": {
+      "block": "ars_nouveau:potion_jar",
+      "sample": "minecraft:glass_bottle",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "minecraft:brewing_stand"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_ars_nouveau_storage_lectern",
+     "title": "仓库索引台",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "ars_nouveau:storage_lectern",
+     "optional": true,
+     "deps": [
+      "inspection_ars_nouveau_potion_jar"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/ars_nouveau_storage_lectern",
+       "name": "仓库索引台"
+      }
+     ],
+     "text": [
+      "巡检存储讲台，附近有箱子，副手拿支配之杖。",
+      "绑定一只空测试箱，放入一件可辨认的物品。先验证讲台可以找到它，再接入正式仓库。"
+     ],
+     "inspection": {
+      "block": "ars_nouveau:storage_lectern",
+      "sample": "ars_nouveau:dominion_wand",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "minecraft:chest"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "inspection_mana",
+   "file": "inspection_mana",
+   "group": "inspection",
+   "title": "魔力花园",
+   "icon": "botania:twig_wand",
+   "subtitle": [
+    "主手拿燧石，蹲下右击指定方块。附近指水平各两格、上下各一格。只查第一行写明的条件，不收物资。"
+   ],
+   "quests": [
+    {
+     "key": "inspection_botania_apothecary_default",
+     "title": "花药台补水",
+     "pos": [
+      0,
+      0
+     ],
+     "icon": "botania:apothecary_default",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/botania_apothecary_default",
+       "name": "花药台补水"
+      }
+     ],
+     "text": [
+      "巡检花药台，附近有装有水的炼药锅，副手拿小麦种子。",
+      "在花药台旁备一锅水。先按手册核对花瓣颜色，确认配方后再投入种子。"
+     ],
+     "inspection": {
+      "block": "botania:apothecary_default",
+      "sample": "minecraft:wheat_seeds",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "minecraft:water_cauldron"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_botania_pure_daisy",
+     "title": "白雏菊的边界",
+     "pos": [
+      3,
+      0
+     ],
+     "icon": "botania:pure_daisy",
+     "optional": true,
+     "deps": [
+      "inspection_botania_apothecary_default"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/botania_pure_daisy",
+       "name": "白雏菊的边界"
+      }
+     ],
+     "text": [
+      "巡检白雏菊，同高相邻处有活木原木，副手拿橡木原木。",
+      "沿花朵同一高度摆原木。转化完成后留一块活木原木在花旁，对照手中尚未转化的原木。"
+     ],
+     "inspection": {
+      "block": "botania:pure_daisy",
+      "sample": "minecraft:oak_log",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "botania:livingwood_log"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_botania_mana_spreader",
+     "title": "发射器瞄准",
+     "pos": [
+      6,
+      0
+     ],
+     "icon": "botania:mana_spreader",
+     "optional": true,
+     "deps": [
+      "inspection_botania_pure_daisy"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/botania_mana_spreader",
+       "name": "发射器瞄准"
+      }
+     ],
+     "text": [
+      "巡检魔力发射器，附近有魔力池，副手拿森林法杖。",
+      "用森林法杖把发射器绑定到池子，沿光束路线清障。观察首束魔力是否落入池中。"
+     ],
+     "inspection": {
+      "block": "botania:mana_spreader",
+      "sample": "botania:twig_wand",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "botania:mana_pool"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_botania_mana_pool",
+     "title": "池底的炼金催化",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "botania:mana_pool",
+     "optional": true,
+     "deps": [
+      "inspection_botania_mana_spreader"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/botania_mana_pool",
+       "name": "池底的炼金催化"
+      }
+     ],
+     "text": [
+      "巡检魔力池，正下方有炼金催化器，副手拿魔力珍珠。",
+      "催化器必须在池底。选一条要求炼金催化的配方，在投料前先看池上显示的预览。"
+     ],
+     "inspection": {
+      "block": "botania:mana_pool",
+      "sample": "botania:mana_pearl",
+      "fixtures": [
+       {
+        "at": "down",
+        "block": "botania:alchemy_catalyst"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_botania_runic_altar",
+     "title": "符文收尾石",
+     "pos": [
+      0,
+      2
+     ],
+     "icon": "botania:runic_altar",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/botania_runic_altar",
+       "name": "符文收尾石"
+      }
+     ],
+     "text": [
+      "巡检符文祭坛，附近有魔力发射器，副手拿活石。",
+      "给祭坛单独瞄准一台发射器。等魔力满足，再按手册用活石和森林法杖完成收尾。"
+     ],
+     "inspection": {
+      "block": "botania:runic_altar",
+      "sample": "botania:livingrock",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "botania:mana_spreader"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_botania_mana_distributor",
+     "title": "分流到储备池",
+     "pos": [
+      3,
+      2
+     ],
+     "icon": "botania:mana_distributor",
+     "optional": true,
+     "deps": [
+      "inspection_botania_runic_altar"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/botania_mana_distributor",
+       "name": "分流到储备池"
+      }
+     ],
+     "text": [
+      "巡检魔力分配器，同高相邻处有魔力池，副手拿森林法杖。",
+      "把魔力池放在分配器同一高度的相邻面。向分配器发射一束魔力，检查各池变化。"
+     ],
+     "inspection": {
+      "block": "botania:mana_distributor",
+      "sample": "botania:twig_wand",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "botania:mana_pool"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_botania_mana_detector",
+     "title": "抓住一束魔力",
+     "pos": [
+      6,
+      2
+     ],
+     "icon": "botania:mana_detector",
+     "optional": true,
+     "deps": [
+      "inspection_botania_mana_distributor"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/botania_mana_detector",
+       "name": "抓住一束魔力"
+      }
+     ],
+     "text": [
+      "巡检魔力检测器，同高相邻处有红石灯，附近有魔力发射器。",
+      "让魔力束穿过检测器，灯放在检测器旁。要记录更长的亮灯时间，可以外接脉冲延长。"
+     ],
+     "inspection": {
+      "block": "botania:mana_detector",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "minecraft:redstone_lamp"
+       },
+       {
+        "at": "near",
+        "block": "botania:mana_spreader"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_botania_open_crate",
+     "title": "花园投料口",
+     "pos": [
+      9,
+      2
+     ],
+     "icon": "botania:open_crate",
+     "optional": true,
+     "deps": [
+      "inspection_botania_mana_detector"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/botania_open_crate",
+       "name": "花园投料口"
+      }
+     ],
+     "text": [
+      "巡检花格箱，正下方第二格有橡木压力板，正上方有漏斗，副手拿小麦种子。",
+      "箱下留一格空气，从漏斗送种子。木质压力板感知落点，把信号接回漏斗可以暂时停料。"
+     ],
+     "inspection": {
+      "block": "botania:open_crate",
+      "sample": "minecraft:wheat_seeds",
+      "fixtures": [
+       {
+        "at": "under",
+        "block": "minecraft:oak_pressure_plate"
+       },
+       {
+        "at": "up",
+        "block": "minecraft:hopper"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_botania_terra_plate",
+     "title": "泰拉凝聚板",
+     "pos": [
+      0,
+      4
+     ],
+     "icon": "botania:terra_plate",
+     "optional": true,
+     "deps": [
+      "ch2_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/botania_terra_plate",
+       "name": "泰拉凝聚板"
+      }
+     ],
+     "text": [
+      "巡检泰拉凝聚板，正下方有活石，附近有青金石块，副手拿火花。",
+      "按手册排好九格底座，中心用活石，四条边的中点用青金石块。先查火花覆盖的魔力池，再考虑投昂贵材料。"
+     ],
+     "inspection": {
+      "block": "botania:terra_plate",
+      "sample": "botania:spark",
+      "fixtures": [
+       {
+        "at": "down",
+        "block": "botania:livingrock"
+       },
+       {
+        "at": "near",
+        "block": "minecraft:lapis_block"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_botania_brewery",
+     "title": "花园酿造台",
+     "pos": [
+      3,
+      4
+     ],
+     "icon": "botania:brewery",
+     "optional": true,
+     "deps": [
+      "inspection_botania_terra_plate"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/botania_brewery",
+       "name": "花园酿造台"
+      }
+     ],
+     "text": [
+      "巡检植物酿造台，附近有魔力发射器，副手拿玻璃瓶。",
+      "先把发射器对准酿造台，查看酿造需要的容器。手里的玻璃瓶用于备水，成品容器另按配方。"
+     ],
+     "inspection": {
+      "block": "botania:brewery",
+      "sample": "minecraft:glass_bottle",
+      "fixtures": [
+       {
+        "at": "near",
+        "block": "botania:mana_spreader"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_botania_natura_pylon",
+     "title": "精灵门的供魔柱",
+     "pos": [
+      6,
+      4
+     ],
+     "icon": "botania:natura_pylon",
+     "optional": true,
+     "deps": [
+      "inspection_botania_brewery"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/botania_natura_pylon",
+       "name": "精灵门的供魔柱"
+      }
+     ],
+     "text": [
+      "巡检自然水晶，正下方有魔力池，副手拿森林法杖。",
+      "让自然水晶悬在魔力池正上面。数清门周两处供魔点和储量，再考虑开门。"
+     ],
+     "inspection": {
+      "block": "botania:natura_pylon",
+      "sample": "botania:twig_wand",
+      "fixtures": [
+       {
+        "at": "down",
+        "block": "botania:mana_pool"
+       }
+      ]
+     }
+    },
+    {
+     "key": "inspection_botania_alfheim_portal",
+     "title": "门框干装",
+     "pos": [
+      9,
+      4
+     ],
+     "icon": "botania:alfheim_portal",
+     "optional": true,
+     "deps": [
+      "inspection_botania_natura_pylon"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:inspection/botania_alfheim_portal",
+       "name": "门框干装"
+      }
+     ],
+     "text": [
+      "巡检精灵门核心，同高相邻处有活木，副手拿森林法杖。",
+      "把核心放在门框底边中央，左右接活木。巡检不要求启动，先按手册核对发光活木的位置。"
+     ],
+     "inspection": {
+      "block": "botania:alfheim_portal",
+      "sample": "botania:twig_wand",
+      "fixtures": [
+       {
+        "at": "side",
+        "block": "botania:livingwood"
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "facts": [
@@ -95167,7 +101810,19 @@
   "copycats:copycat_slab",
   "interiors:red_chair",
   "createdieselgenerators:engine_piston",
-  "exposure:camera"
+  "exposure:camera",
+  "exposure:lightroom",
+  "redstonepen:basic_button",
+  "redstonepen:basic_lever",
+  "redstonepen:basic_pulse_button",
+  "redstonepen:bistable_relay",
+  "redstonepen:bridge_relay",
+  "redstonepen:control_box",
+  "redstonepen:inverted_relay",
+  "redstonepen:pen",
+  "redstonepen:pulse_relay",
+  "redstonepen:quill",
+  "redstonepen:relay"
  ],
  "drops": [
   {
