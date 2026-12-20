@@ -836,6 +836,34 @@ class Expansion(unittest.TestCase):
                     for term in terms[i]:
                         self.assertIn(term, lines["everlit.quest." + key])
 
+    def test_current_status_counts(self):
+        import status_counts
+        source = ci_inputs.ROOT
+        actual = status_counts.counts(source)
+        sheet = everlit_quests.load(source)
+        self.assertEqual(actual["pages"], len(sheet["chapters"]))
+        self.assertEqual(actual["rendered"], len(list(everlit_quests.chapter_pages(sheet))))
+        self.assertEqual(actual["quests"], len(list(everlit_quests.all_quests(sheet))))
+        self.assertEqual(actual["files"], sum(s.startswith('file = "mods/') and s.endswith('.pw.toml"')
+                         for s in (source / 'pack/index.toml').read_text().splitlines()))
+        with tempfile.TemporaryDirectory() as temp, patch.object(status_counts, "counts", return_value=actual):
+            root = Path(temp)
+            (root / "docs").mkdir()
+            self.assertFalse(status_counts.errors(root))  # 发布仓没有内部状态记录
+            (root / "docs/PRODUCTION.md").touch()
+            self.assertEqual(len(status_counts.errors(root)), len(status_counts.PAGES))
+            line = status_counts.summary(actual) + status_counts.MARK
+            for name in status_counts.PAGES:
+                (root / name).write_text(line)
+            self.assertFalse(status_counts.errors(root))
+            for key in ("pages", "rendered", "quests", "files", "items", "projects", "main"):
+                wrong = dict(actual)
+                wrong[key] += 1
+                (root / "README.md").write_text(status_counts.summary(wrong) + status_counts.MARK)
+                self.assertEqual(len(everlit_check.rule_status_counts(root)), 1)
+            (root / "README.md").write_text(line + "\n" + line)
+            self.assertEqual(len(status_counts.errors(root)), 1)
+
     def test_emi_resolved_version_respects_pin(self):
         import csv
         with (ci_inputs.ROOT / "design/sheets/mods.csv").open(encoding="utf-8") as source:

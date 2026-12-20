@@ -10,6 +10,7 @@
   T-01 标签成员都存在
   L-01 掉落表里的实体和物品都存在
   H-01 配方归位：homing.csv 里的锚点件都有一条带上一章工艺核心的配方；魔法类另带任意行会的上一阶火种（D-55）
+  S-03 规模：总览文档的当前数字与源表及模组文件一致
   S-02 版本：pack.toml 里的版本有发布说明，README 写的是同一个版本
   Q-01 任务书：章节和任务的 key、文件名不重复
   Q-02 任务书：每个任务有标题、说明、完成条件，写法认得
@@ -27,6 +28,7 @@ from pathlib import Path
 
 import everlit_gen
 import everlit_quests
+import status_counts
 
 ID_RE = re.compile(r"^[a-z0-9_]+$")
 RL_RE = re.compile(r"^[a-z0-9_.-]+:[a-z0-9_./-]+$")
@@ -57,6 +59,10 @@ def rule_version(root: Path):
     if readme.exists() and f"`{version}`" not in readme.read_text(encoding="utf-8"):
         out.append(("FAIL", "S-02", f"pack.toml 的版本是 {version}，README 的状态表里写的不是它"))
     return out
+
+
+def rule_status_counts(root: Path):
+    return [("FAIL", "S-03", message) for message in status_counts.errors(root)]
 
 
 def rule_mods(root: Path):
@@ -352,7 +358,7 @@ def rule_generated(root: Path):
     return out
 
 
-RULES = [rule_structure, rule_version, rule_mods, rule_items, rule_textures, rule_recipes, rule_tags, rule_loot, rule_homing, rule_quests, rule_generated]
+RULES = [rule_structure, rule_version, rule_status_counts, rule_mods, rule_items, rule_textures, rule_recipes, rule_tags, rule_loot, rule_homing, rule_quests, rule_generated]
 
 
 def run(root: Path) -> int:
