@@ -2130,6 +2130,62 @@ function everlitPlayertestBooth(player, build) {
   return x + ',' + y + ',' + z
 }
 
+// 在一次性世界中走 Forge 右击事件。固定脚下的实际群系，不改地形或传送玩家。
+function everlitPlayertestSurveys(server, player) {
+  var registries = Java.loadClass('net.minecraft.core.registries.Registries')
+  var registry = server.registryAccess().registryOrThrow(registries.BIOME)
+  var Hand = Java.loadClass('net.minecraft.world.InteractionHand')
+  var Hooks = Java.loadClass('net.minecraftforge.common.ForgeHooks')
+  var Resource = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var level = player.level
+  var biome = String(registry.getKey(level.getBiome(player.blockPosition()).value()))
+  var rule = global.everlitSurveys[biome]
+  var here = rule && rule.dimension == String(level.dimension)
+  var main = player.getMainHandItem().copy()
+  var off = player.getOffhandItem().copy()
+  var shift = player.isShiftKeyDown()
+  var records = player.getAdvancements()
+  var checks = 0, allowed = 0
+  var errors = global.everlitHookErrors['实地勘察'] || 0
+  function entry(r) {
+    return server.getAdvancements().getAdvancement(new Resource('everlit', 'survey/' + r.key))
+  }
+  function done(r) { return records.getOrStartProgress(entry(r)).isDone() }
+  function look() {
+    checks++
+    if (Hooks.onItemRightClick(player, Hand.MAIN_HAND) == null) allowed++
+  }
+  var other = global.everlitSurveys[biome == 'minecraft:plains' ? 'minecraft:forest' : 'minecraft:plains']
+  try {
+    player.setItemInHand(Hand.MAIN_HAND, Item.of('minecraft:spyglass'))
+    player.setItemInHand(Hand.OFF_HAND, Item.of(other.sample))
+    player.setShiftKeyDown(true)
+    look()
+    everlitPlayertestRecord('实地勘察 · 带着别处的用品不能登记任一处',
+      !done(other) && (!here || !done(rule)), biome)
+    if (here) {
+      player.setItemInHand(Hand.OFF_HAND, Item.of(rule.sample))
+      player.setShiftKeyDown(false)
+      look()
+      everlitPlayertestRecord('实地勘察 · 普通观察不登记', !done(rule), biome)
+      player.setShiftKeyDown(true)
+      look()
+      var first = done(rule)
+      look()
+      var retained = String(player.getOffhandItem().id) == rule.sample && player.getOffhandItem().getCount() == 1
+      everlitPlayertestRecord('实地勘察 · 原地登记与复查，保留两手物品',
+        first && done(rule) && retained && String(player.getMainHandItem().id) == 'minecraft:spyglass', biome)
+      records.revoke(entry(rule), 'record')
+    }
+    everlitPlayertestRecord('实地勘察 · 不取消望远镜使用且回调无异常',
+      allowed == checks && (global.everlitHookErrors['实地勘察'] || 0) == errors, biome + ' ' + allowed + '/' + checks)
+  } finally {
+    player.setShiftKeyDown(shift)
+    player.setItemInHand(Hand.MAIN_HAND, main)
+    player.setItemInHand(Hand.OFF_HAND, off)
+  }
+}
+
 // 只给一次性测试世界构造实体。跳过寻找、喂养和等待，调用游戏的繁殖结算、驯服或互动入口。
 // 照料和装桶走 interactOn。照料还需按原版网络处理器的顺序，把交互前物品交给成功互动判定。
 function everlitPlayertestPasture(server, player) {
@@ -2317,6 +2373,7 @@ PlayerEvents.loggedIn(function (event) {
           everlitPlayertestRecord('交差结束仍在原位且玩家存活', end == booth && player.isAlive(), end)
         })
         everlitPlayertestGroup('多人协作', function () { everlitPlayertestParty(server, player) })
+        everlitPlayertestGroup('实地勘察', function () { everlitPlayertestSurveys(server, player) })
         everlitPlayertestGroup('牧场与水族箱', function () { everlitPlayertestPasture(server, player) })
         everlitPlayertestGroup('旅途食单', function () { everlitPlayertestTasting(server, player) })
         EVERLIT_PLAYERTEST_SUBMIT_DONE = true
