@@ -194,12 +194,13 @@ FREE_CHECK = ("board_artisan_t1", "challenge_remnant")
 
 TICK_SAMPLES = 200
 TICK_WARMUP = 100
+TICK_AFTER = 20
 
 
 def main(out_dir: Path) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "tick_cost_config.json").write_text(json.dumps(
-        {"samples": TICK_SAMPLES, "warmup": TICK_WARMUP}), encoding="utf-8")
+        {"samples": TICK_SAMPLES, "warmup": TICK_WARMUP, "after": TICK_AFTER}), encoding="utf-8")
     tags = [r["tag"] for r in everlit_gen.read_csv(ROOT / "design" / "sheets" / "tags.csv") if r["kind"] == "item"]
     sheet = everlit_quests.load(ROOT)
     items = []

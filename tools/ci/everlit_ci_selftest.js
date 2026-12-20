@@ -3285,9 +3285,14 @@ function everlitSelftestTicks(server, finish) {
     }
   }
   function done() {
-    global.everlitMeasureTick = null
+    // global 是 Rhino 的 Java Map，下一刻读回 null 会在 ValueUnwrapper 里抛异常。
+    global.everlitMeasureTick = false
     for (var i = 0; i < spawned.length; i++) spawned[i].discard()
-    finish()
+    var after = parseInt(config.get('after'))
+    server.scheduleInTicks(after, function () {
+      everlitSelftestRecord('停用计时后仍能处理后续服务端刻', global.everlitMeasureTick === false, after)
+      finish()
+    })
   }
   mode.set(server, false)
   verify()
