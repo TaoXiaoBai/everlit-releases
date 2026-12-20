@@ -97,6 +97,16 @@ class PowerLimits(unittest.TestCase):
         with self.assertRaises(ValueError):
             power_limits.full_gas_rates(g, conversion)
 
+    def test_mana_fluxfield(self):
+        sheets = ci_inputs.ROOT / "design/sheets"
+        _, item, tier, slots, layout = everlit_gen.machine_tiers(sheets)["botania:mana_fluxfield"]
+        self.assertEqual((item, tier, slots, layout), ("botania:mana_fluxfield", "hv", [0, 1], "SRS/RMR/SRS"))
+        self.assertEqual(everlit_gen.MACHINE_CHAPTER[tier], 4)
+        texts = everlit_gen.read_json(sheets / "quests_en.json", {})
+        hint = texts["everlit.quest.botanic_works_6.text2"]
+        for value in ("10 FE", "1,600 FE", "12,800 FE"):
+            self.assertIn(value, hint)
+
     def test_generator_chapters(self):
         rows = everlit_gen.machine_tiers(ci_inputs.ROOT / "design/sheets")
         tiers = {v[1]: v[2] for v in rows.values()}

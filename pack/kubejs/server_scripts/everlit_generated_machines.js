@@ -645,4 +645,6 @@ global.everlitMachineTiers = {
   "pneumaticcraft:pressurized_spawner": ["pneumaticcraft:pressurized_spawner", "iv", [0, 2], "ITI/TET/ITI"],
   // homing.csv 第 398 行
   "enderio:xp_obelisk": ["enderio:xp_obelisk", "hv", [0, 2], " R / I /ICI"],
+  // homing.csv 第 399 行
+  "botania:mana_fluxfield": ["botania:mana_fluxfield", "hv", [0, 1], "SRS/RMR/SRS"],
 }
