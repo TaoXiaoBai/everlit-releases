@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "bench_field"
+	group: "5A393BABC0BDD971"
+	icon: "exposure:camera"
+	id: "6D3A06C7424C5924"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.bench_exposure_camera.text0}"
+				"{everlit.quest.bench_exposure_camera.text1}"
+			]
+			icon: "exposure:camera"
+			id: "0060FB001818CF19"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/exposure_camera"
+					criterion: ""
+					id: "645E8EB723CE686C"
+					title: "{everlit.quest.bench_exposure_camera.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_exposure_camera.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0060FB001818CF19"]
+			description: [
+				"{everlit.quest.bench_exposure_camera_stand.text0}"
+				"{everlit.quest.bench_exposure_camera_stand.text1}"
+			]
+			icon: "exposure:camera_stand"
+			id: "1D2AA1608F0992CD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/exposure_camera_stand"
+					criterion: ""
+					id: "68C93DB83EA9B7FD"
+					title: "{everlit.quest.bench_exposure_camera_stand.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_exposure_camera_stand.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1D2AA1608F0992CD"]
+			description: [
+				"{everlit.quest.bench_exposure_color_film.text0}"
+				"{everlit.quest.bench_exposure_color_film.text1}"
+			]
+			icon: "exposure:color_film"
+			id: "325B6414D0FEA617"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/exposure_color_film"
+					criterion: ""
+					id: "22D69CA4C189E677"
+					title: "{everlit.quest.bench_exposure_color_film.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_exposure_color_film.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["325B6414D0FEA617"]
+			description: [
+				"{everlit.quest.bench_exposure_album.text0}"
+				"{everlit.quest.bench_exposure_album.text1}"
+			]
+			icon: "exposure:album"
+			id: "1EECCCC121202980"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/exposure_album"
+					criterion: ""
+					id: "78221FA78FFB9248"
+					title: "{everlit.quest.bench_exposure_album.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_exposure_album.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.bench_exposure_photograph_frame.text0}"
+				"{everlit.quest.bench_exposure_photograph_frame.text1}"
+			]
+			icon: "exposure:photograph_frame"
+			id: "267E7A7ADE78F4DC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/exposure_photograph_frame"
+					criterion: ""
+					id: "742DD0BB0797724A"
+					title: "{everlit.quest.bench_exposure_photograph_frame.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_exposure_photograph_frame.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["267E7A7ADE78F4DC"]
+			description: [
+				"{everlit.quest.bench_minecraft_glow_item_frame.text0}"
+				"{everlit.quest.bench_minecraft_glow_item_frame.text1}"
+			]
+			icon: "minecraft:glow_item_frame"
+			id: "689F60EAF6892C69"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/minecraft_glow_item_frame"
+					criterion: ""
+					id: "06ACA7ACC861BC77"
+					title: "{everlit.quest.bench_minecraft_glow_item_frame.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_minecraft_glow_item_frame.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["689F60EAF6892C69"]
+			description: [
+				"{everlit.quest.bench_minecraft_brush.text0}"
+				"{everlit.quest.bench_minecraft_brush.text1}"
+			]
+			icon: "minecraft:brush"
+			id: "3A229FDE5EA933CD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/minecraft_brush"
+					criterion: ""
+					id: "0D113166E7A8337E"
+					title: "{everlit.quest.bench_minecraft_brush.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_minecraft_brush.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3A229FDE5EA933CD"]
+			description: [
+				"{everlit.quest.bench_minecraft_writable_book.text0}"
+				"{everlit.quest.bench_minecraft_writable_book.text1}"
+			]
+			icon: "minecraft:writable_book"
+			id: "104BFD89C2691E58"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/minecraft_writable_book"
+					criterion: ""
+					id: "1544C16A1CBCD19C"
+					title: "{everlit.quest.bench_minecraft_writable_book.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_minecraft_writable_book.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.bench_supplementaries_altimeter.text0}"
+				"{everlit.quest.bench_supplementaries_altimeter.text1}"
+			]
+			icon: "supplementaries:altimeter"
+			id: "471F04DBB7A3ABA5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/supplementaries_altimeter"
+					criterion: ""
+					id: "6C96E1ADD56DCEB5"
+					title: "{everlit.quest.bench_supplementaries_altimeter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_supplementaries_altimeter.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["471F04DBB7A3ABA5"]
+			description: [
+				"{everlit.quest.bench_supplementaries_notice_board.text0}"
+				"{everlit.quest.bench_supplementaries_notice_board.text1}"
+			]
+			icon: "supplementaries:notice_board"
+			id: "70F29AE5FFD9ABCE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/supplementaries_notice_board"
+					criterion: ""
+					id: "3DB8CADB36298802"
+					title: "{everlit.quest.bench_supplementaries_notice_board.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_supplementaries_notice_board.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["70F29AE5FFD9ABCE"]
+			description: [
+				"{everlit.quest.bench_supplementaries_globe.text0}"
+				"{everlit.quest.bench_supplementaries_globe.text1}"
+			]
+			icon: "supplementaries:globe"
+			id: "71FC21FA84B80479"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/supplementaries_globe"
+					criterion: ""
+					id: "3C5E7360B793FD20"
+					title: "{everlit.quest.bench_supplementaries_globe.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_supplementaries_globe.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["71FC21FA84B80479"]
+			description: [
+				"{everlit.quest.bench_minecraft_recovery_compass.text0}"
+				"{everlit.quest.bench_minecraft_recovery_compass.text1}"
+			]
+			icon: "minecraft:recovery_compass"
+			id: "35248959529158E3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/minecraft_recovery_compass"
+					criterion: ""
+					id: "062AFBD438524B86"
+					title: "{everlit.quest.bench_minecraft_recovery_compass.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_minecraft_recovery_compass.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.bench_field.sub0}"]
+	title: "{everlit.chapter.bench_field.title}"
+}

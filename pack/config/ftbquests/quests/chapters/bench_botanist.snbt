@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "bench_botanist"
+	group: "5A393BABC0BDD971"
+	icon: "botania:monocle"
+	id: "46E767BC2D75CEEB"
+	order_index: 17
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.bench_botania_monocle.text0}"
+				"{everlit.quest.bench_botania_monocle.text1}"
+			]
+			icon: "botania:monocle"
+			id: "2C168CA9155E8519"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/botania_monocle"
+					criterion: ""
+					id: "736E6A26E33B9A5E"
+					title: "{everlit.quest.bench_botania_monocle.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_botania_monocle.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2C168CA9155E8519"]
+			description: [
+				"{everlit.quest.bench_botania_horn_grass.text0}"
+				"{everlit.quest.bench_botania_horn_grass.text1}"
+			]
+			icon: "botania:horn_grass"
+			id: "09E1DAA25F498D64"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/botania_horn_grass"
+					criterion: ""
+					id: "1FD505C81BD2F3DC"
+					title: "{everlit.quest.bench_botania_horn_grass.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_botania_horn_grass.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["09E1DAA25F498D64"]
+			description: [
+				"{everlit.quest.bench_botania_drum_gathering.text0}"
+				"{everlit.quest.bench_botania_drum_gathering.text1}"
+			]
+			icon: "botania:drum_gathering"
+			id: "06E08058E79EC7B9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/botania_drum_gathering"
+					criterion: ""
+					id: "3325B68A4ABD987E"
+					title: "{everlit.quest.bench_botania_drum_gathering.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_botania_drum_gathering.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["06E08058E79EC7B9"]
+			description: [
+				"{everlit.quest.bench_botania_crafty_crate.text0}"
+				"{everlit.quest.bench_botania_crafty_crate.text1}"
+			]
+			icon: "botania:crafty_crate"
+			id: "1481A951BA11BA12"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/botania_crafty_crate"
+					criterion: ""
+					id: "4F82B68389AD1B07"
+					title: "{everlit.quest.bench_botania_crafty_crate.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_botania_crafty_crate.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.bench_botania_crafting_halo.text0}"
+				"{everlit.quest.bench_botania_crafting_halo.text1}"
+			]
+			icon: "botania:crafting_halo"
+			id: "08E891122174EFAC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/botania_crafting_halo"
+					criterion: ""
+					id: "51724D8AC388A560"
+					title: "{everlit.quest.bench_botania_crafting_halo.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_botania_crafting_halo.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["08E891122174EFAC"]
+			description: [
+				"{everlit.quest.bench_botania_mana_mirror.text0}"
+				"{everlit.quest.bench_botania_mana_mirror.text1}"
+			]
+			icon: "botania:mana_mirror"
+			id: "2E4A61D272C840CF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/botania_mana_mirror"
+					criterion: ""
+					id: "40E192886ED4A7D6"
+					title: "{everlit.quest.bench_botania_mana_mirror.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_botania_mana_mirror.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2E4A61D272C840CF"]
+			description: [
+				"{everlit.quest.bench_botania_magnet_ring.text0}"
+				"{everlit.quest.bench_botania_magnet_ring.text1}"
+			]
+			icon: "botania:magnet_ring"
+			id: "6C45E5EC01DEF7AE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/botania_magnet_ring"
+					criterion: ""
+					id: "6579BBF68236CAC4"
+					title: "{everlit.quest.bench_botania_magnet_ring.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_botania_magnet_ring.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6C45E5EC01DEF7AE"]
+			description: [
+				"{everlit.quest.bench_botania_cloud_pendant.text0}"
+				"{everlit.quest.bench_botania_cloud_pendant.text1}"
+			]
+			icon: "botania:cloud_pendant"
+			id: "2C3E938772B7D00B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/botania_cloud_pendant"
+					criterion: ""
+					id: "0295B0DFEFFB3014"
+					title: "{everlit.quest.bench_botania_cloud_pendant.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_botania_cloud_pendant.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.bench_botania_exchange_rod.text0}"
+				"{everlit.quest.bench_botania_exchange_rod.text1}"
+			]
+			icon: "botania:exchange_rod"
+			id: "61AA1FB06A111906"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/botania_exchange_rod"
+					criterion: ""
+					id: "1CF1CC50FA88D4F5"
+					title: "{everlit.quest.bench_botania_exchange_rod.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_botania_exchange_rod.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["61AA1FB06A111906"]
+			description: [
+				"{everlit.quest.bench_botania_divining_rod.text0}"
+				"{everlit.quest.bench_botania_divining_rod.text1}"
+			]
+			icon: "botania:divining_rod"
+			id: "00A6FC9D849A0AF9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/botania_divining_rod"
+					criterion: ""
+					id: "507BAA78D894C0D3"
+					title: "{everlit.quest.bench_botania_divining_rod.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_botania_divining_rod.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["00A6FC9D849A0AF9"]
+			description: [
+				"{everlit.quest.bench_botania_astrolabe.text0}"
+				"{everlit.quest.bench_botania_astrolabe.text1}"
+			]
+			icon: "botania:astrolabe"
+			id: "7B4BD0CE613203B9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/botania_astrolabe"
+					criterion: ""
+					id: "47CB10EE6C5200CB"
+					title: "{everlit.quest.bench_botania_astrolabe.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_botania_astrolabe.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7B4BD0CE613203B9"]
+			description: [
+				"{everlit.quest.bench_botania_phantom_ink.text0}"
+				"{everlit.quest.bench_botania_phantom_ink.text1}"
+			]
+			icon: "botania:phantom_ink"
+			id: "1EAF5ABE92301A72"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/botania_phantom_ink"
+					criterion: ""
+					id: "1F129FF59F755F89"
+					title: "{everlit.quest.bench_botania_phantom_ink.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_botania_phantom_ink.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.bench_botanist.sub0}"]
+	title: "{everlit.chapter.bench_botanist.title}"
+}

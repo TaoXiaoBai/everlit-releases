@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "make_0": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "create_connected:crafting/kinetics/inventory_bridge"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "make_0"
+    ]
+  ]
+}

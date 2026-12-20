@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "bench_signals"
+	group: "5A393BABC0BDD971"
+	icon: "minecraft:observer"
+	id: "6932CABA812EDE34"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.bench_minecraft_observer.text0}"
+				"{everlit.quest.bench_minecraft_observer.text1}"
+			]
+			icon: "minecraft:observer"
+			id: "295DA4DD487584FA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/minecraft_observer"
+					criterion: ""
+					id: "1A44175C74A7F877"
+					title: "{everlit.quest.bench_minecraft_observer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_minecraft_observer.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["295DA4DD487584FA"]
+			description: [
+				"{everlit.quest.bench_minecraft_calibrated_sculk_sensor.text0}"
+				"{everlit.quest.bench_minecraft_calibrated_sculk_sensor.text1}"
+			]
+			icon: "minecraft:calibrated_sculk_sensor"
+			id: "50E694DEB73CCD04"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/minecraft_calibrated_sculk_sensor"
+					criterion: ""
+					id: "348514E2C018611F"
+					title: "{everlit.quest.bench_minecraft_calibrated_sculk_sensor.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_minecraft_calibrated_sculk_sensor.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["50E694DEB73CCD04"]
+			description: [
+				"{everlit.quest.bench_minecraft_target.text0}"
+				"{everlit.quest.bench_minecraft_target.text1}"
+			]
+			icon: "minecraft:target"
+			id: "2C2707B973A719CC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/minecraft_target"
+					criterion: ""
+					id: "76445C6C4FC6D023"
+					title: "{everlit.quest.bench_minecraft_target.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_minecraft_target.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2C2707B973A719CC"]
+			description: [
+				"{everlit.quest.bench_create_analog_lever.text0}"
+				"{everlit.quest.bench_create_analog_lever.text1}"
+			]
+			icon: "create:analog_lever"
+			id: "6406D19D359D74AA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_analog_lever"
+					criterion: ""
+					id: "6A2C18A9BE90F095"
+					title: "{everlit.quest.bench_create_analog_lever.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_analog_lever.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.bench_create_powered_latch.text0}"
+				"{everlit.quest.bench_create_powered_latch.text1}"
+			]
+			icon: "create:powered_latch"
+			id: "0CEA281AB869D2D4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_powered_latch"
+					criterion: ""
+					id: "15E0489DD9CDFDAF"
+					title: "{everlit.quest.bench_create_powered_latch.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_powered_latch.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0CEA281AB869D2D4"]
+			description: [
+				"{everlit.quest.bench_create_pulse_extender.text0}"
+				"{everlit.quest.bench_create_pulse_extender.text1}"
+			]
+			icon: "create:pulse_extender"
+			id: "2CD9D5850C67F7C5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_pulse_extender"
+					criterion: ""
+					id: "6E5012615312FD85"
+					title: "{everlit.quest.bench_create_pulse_extender.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_pulse_extender.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2CD9D5850C67F7C5"]
+			description: [
+				"{everlit.quest.bench_create_pulse_timer.text0}"
+				"{everlit.quest.bench_create_pulse_timer.text1}"
+			]
+			icon: "create:pulse_timer"
+			id: "121520EB15B26A1F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_pulse_timer"
+					criterion: ""
+					id: "0DF3E5FE859CA097"
+					title: "{everlit.quest.bench_create_pulse_timer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_pulse_timer.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["121520EB15B26A1F"]
+			description: [
+				"{everlit.quest.bench_create_redstone_contact.text0}"
+				"{everlit.quest.bench_create_redstone_contact.text1}"
+			]
+			icon: "create:redstone_contact"
+			id: "41A37780BCD2C602"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_redstone_contact"
+					criterion: ""
+					id: "6AEAE2E6E6F7939F"
+					title: "{everlit.quest.bench_create_redstone_contact.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_redstone_contact.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.bench_create_redstone_link.text0}"
+				"{everlit.quest.bench_create_redstone_link.text1}"
+			]
+			icon: "create:redstone_link"
+			id: "55FE3A647E0588A2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_redstone_link"
+					criterion: ""
+					id: "0B744BDE286B2D52"
+					title: "{everlit.quest.bench_create_redstone_link.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_redstone_link.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["55FE3A647E0588A2"]
+			description: [
+				"{everlit.quest.bench_create_nixie_tube.text0}"
+				"{everlit.quest.bench_create_nixie_tube.text1}"
+			]
+			icon: "create:nixie_tube"
+			id: "57418F8BA178B253"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_nixie_tube"
+					criterion: ""
+					id: "3CB4CE1E28DCE35F"
+					title: "{everlit.quest.bench_create_nixie_tube.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_nixie_tube.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["57418F8BA178B253"]
+			description: [
+				"{everlit.quest.bench_supplementaries_hourglass.text0}"
+				"{everlit.quest.bench_supplementaries_hourglass.text1}"
+			]
+			icon: "supplementaries:hourglass"
+			id: "4A586FC46E781D33"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/supplementaries_hourglass"
+					criterion: ""
+					id: "1B817A0313D74E70"
+					title: "{everlit.quest.bench_supplementaries_hourglass.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_supplementaries_hourglass.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4A586FC46E781D33"]
+			description: [
+				"{everlit.quest.bench_supplementaries_sconce_lever.text0}"
+				"{everlit.quest.bench_supplementaries_sconce_lever.text1}"
+			]
+			icon: "supplementaries:sconce_lever"
+			id: "10F686DC08AFC525"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/supplementaries_sconce_lever"
+					criterion: ""
+					id: "60D99DF992ADC03E"
+					title: "{everlit.quest.bench_supplementaries_sconce_lever.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_supplementaries_sconce_lever.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.bench_signals.sub0}"]
+	title: "{everlit.chapter.bench_signals.title}"
+}

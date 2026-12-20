@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "make_0": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "ad_astra:water_pump"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "make_0"
+    ]
+  ]
+}

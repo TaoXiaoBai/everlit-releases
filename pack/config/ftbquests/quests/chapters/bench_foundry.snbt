@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "bench_foundry"
+	group: "5A393BABC0BDD971"
+	icon: "tconstruct:cast_chest"
+	id: "41C383BC7C627294"
+	order_index: 9
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.bench_tconstruct_crafting_station.text0}"
+				"{everlit.quest.bench_tconstruct_crafting_station.text1}"
+			]
+			icon: "tconstruct:crafting_station"
+			id: "2EA75628B4DD3836"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/tconstruct_crafting_station"
+					criterion: ""
+					id: "4F1BFD67A7171DB9"
+					title: "{everlit.quest.bench_tconstruct_crafting_station.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_tconstruct_crafting_station.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2EA75628B4DD3836"]
+			description: [
+				"{everlit.quest.bench_tconstruct_part_chest.text0}"
+				"{everlit.quest.bench_tconstruct_part_chest.text1}"
+			]
+			icon: "tconstruct:part_chest"
+			id: "2136E4CCC8937414"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/tconstruct_part_chest"
+					criterion: ""
+					id: "4B60CCB7ED1D2EF1"
+					title: "{everlit.quest.bench_tconstruct_part_chest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_tconstruct_part_chest.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2136E4CCC8937414"]
+			description: [
+				"{everlit.quest.bench_tconstruct_cast_chest.text0}"
+				"{everlit.quest.bench_tconstruct_cast_chest.text1}"
+			]
+			icon: "tconstruct:cast_chest"
+			id: "1CCAFA00FCB8BD6D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/tconstruct_cast_chest"
+					criterion: ""
+					id: "619F4421A10EA917"
+					title: "{everlit.quest.bench_tconstruct_cast_chest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_tconstruct_cast_chest.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1CCAFA00FCB8BD6D"]
+			description: [
+				"{everlit.quest.bench_tconstruct_blank_sand_cast.text0}"
+				"{everlit.quest.bench_tconstruct_blank_sand_cast.text1}"
+			]
+			icon: "tconstruct:blank_sand_cast"
+			id: "5B26A6A41318D131"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/tconstruct_blank_sand_cast"
+					criterion: ""
+					id: "4373C0DB2FB435C7"
+					title: "{everlit.quest.bench_tconstruct_blank_sand_cast.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_tconstruct_blank_sand_cast.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.bench_tconstruct_seared_heater.text0}"
+				"{everlit.quest.bench_tconstruct_seared_heater.text1}"
+			]
+			icon: "tconstruct:seared_heater"
+			id: "4C547D0DC69B05B1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/tconstruct_seared_heater"
+					criterion: ""
+					id: "14F274797F6D3B5C"
+					title: "{everlit.quest.bench_tconstruct_seared_heater.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_tconstruct_seared_heater.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4C547D0DC69B05B1"]
+			description: [
+				"{everlit.quest.bench_tconstruct_seared_melter.text0}"
+				"{everlit.quest.bench_tconstruct_seared_melter.text1}"
+			]
+			icon: "tconstruct:seared_melter"
+			id: "62F207290606E95B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/tconstruct_seared_melter"
+					criterion: ""
+					id: "675125BDBA21B0F9"
+					title: "{everlit.quest.bench_tconstruct_seared_melter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_tconstruct_seared_melter.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["62F207290606E95B"]
+			description: [
+				"{everlit.quest.bench_tconstruct_seared_drain.text0}"
+				"{everlit.quest.bench_tconstruct_seared_drain.text1}"
+			]
+			icon: "tconstruct:seared_drain"
+			id: "3BAF11356769E57B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/tconstruct_seared_drain"
+					criterion: ""
+					id: "24A8CCB89F3CAC68"
+					title: "{everlit.quest.bench_tconstruct_seared_drain.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_tconstruct_seared_drain.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3BAF11356769E57B"]
+			description: [
+				"{everlit.quest.bench_tconstruct_seared_channel.text0}"
+				"{everlit.quest.bench_tconstruct_seared_channel.text1}"
+			]
+			icon: "tconstruct:seared_channel"
+			id: "7DA4ACD9CA219607"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/tconstruct_seared_channel"
+					criterion: ""
+					id: "408FB873ADE86E36"
+					title: "{everlit.quest.bench_tconstruct_seared_channel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_tconstruct_seared_channel.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.bench_tconstruct_seared_duct.text0}"
+				"{everlit.quest.bench_tconstruct_seared_duct.text1}"
+			]
+			icon: "tconstruct:seared_duct"
+			id: "3E21F1282AFC6D50"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/tconstruct_seared_duct"
+					criterion: ""
+					id: "45627D1724C779F6"
+					title: "{everlit.quest.bench_tconstruct_seared_duct.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_tconstruct_seared_duct.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3E21F1282AFC6D50"]
+			description: [
+				"{everlit.quest.bench_tconstruct_seared_chute.text0}"
+				"{everlit.quest.bench_tconstruct_seared_chute.text1}"
+			]
+			icon: "tconstruct:seared_chute"
+			id: "1F52FA3249A604EC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/tconstruct_seared_chute"
+					criterion: ""
+					id: "693601ED3E1EFF32"
+					title: "{everlit.quest.bench_tconstruct_seared_chute.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_tconstruct_seared_chute.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1F52FA3249A604EC"]
+			description: [
+				"{everlit.quest.bench_tconstruct_copper_can.text0}"
+				"{everlit.quest.bench_tconstruct_copper_can.text1}"
+			]
+			icon: "tconstruct:copper_can"
+			id: "6472F47B99F15EE2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/tconstruct_copper_can"
+					criterion: ""
+					id: "68EEB62CC5F7F266"
+					title: "{everlit.quest.bench_tconstruct_copper_can.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_tconstruct_copper_can.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6472F47B99F15EE2"]
+			description: [
+				"{everlit.quest.bench_tconstruct_scorched_alloyer.text0}"
+				"{everlit.quest.bench_tconstruct_scorched_alloyer.text1}"
+			]
+			icon: "tconstruct:scorched_alloyer"
+			id: "7D17CEEFF7925EAC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/tconstruct_scorched_alloyer"
+					criterion: ""
+					id: "0D077BE202C7DE02"
+					title: "{everlit.quest.bench_tconstruct_scorched_alloyer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_tconstruct_scorched_alloyer.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.bench_foundry.sub0}"]
+	title: "{everlit.chapter.bench_foundry.title}"
+}

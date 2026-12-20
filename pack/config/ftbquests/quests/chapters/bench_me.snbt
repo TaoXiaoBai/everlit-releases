@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "bench_me"
+	group: "5A393BABC0BDD971"
+	icon: "ae2:storage_bus"
+	id: "32FD3FB98FE5B14F"
+	order_index: 14
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.bench_ae2_terminal.text0}"
+				"{everlit.quest.bench_ae2_terminal.text1}"
+			]
+			icon: "ae2:terminal"
+			id: "5A9904C8F02733D4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ae2_terminal"
+					criterion: ""
+					id: "4527A4FBD943E657"
+					title: "{everlit.quest.bench_ae2_terminal.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ae2_terminal.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5A9904C8F02733D4"]
+			description: [
+				"{everlit.quest.bench_ae2_storage_bus.text0}"
+				"{everlit.quest.bench_ae2_storage_bus.text1}"
+			]
+			icon: "ae2:storage_bus"
+			id: "37014BB9362B9F6E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ae2_storage_bus"
+					criterion: ""
+					id: "68DFDD4A4BFCC364"
+					title: "{everlit.quest.bench_ae2_storage_bus.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ae2_storage_bus.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["37014BB9362B9F6E"]
+			description: [
+				"{everlit.quest.bench_ae2_import_bus.text0}"
+				"{everlit.quest.bench_ae2_import_bus.text1}"
+			]
+			icon: "ae2:import_bus"
+			id: "551F452539B0516B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ae2_import_bus"
+					criterion: ""
+					id: "5DB8094377029807"
+					title: "{everlit.quest.bench_ae2_import_bus.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ae2_import_bus.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["551F452539B0516B"]
+			description: [
+				"{everlit.quest.bench_ae2_export_bus.text0}"
+				"{everlit.quest.bench_ae2_export_bus.text1}"
+			]
+			icon: "ae2:export_bus"
+			id: "37BA8CBC9CE86514"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ae2_export_bus"
+					criterion: ""
+					id: "464B3C6C81D7BA9E"
+					title: "{everlit.quest.bench_ae2_export_bus.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ae2_export_bus.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.bench_ae2_level_emitter.text0}"
+				"{everlit.quest.bench_ae2_level_emitter.text1}"
+			]
+			icon: "ae2:level_emitter"
+			id: "422F068893FB9B3A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ae2_level_emitter"
+					criterion: ""
+					id: "4A4E1B90348DD097"
+					title: "{everlit.quest.bench_ae2_level_emitter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ae2_level_emitter.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["422F068893FB9B3A"]
+			description: [
+				"{everlit.quest.bench_ae2_toggle_bus.text0}"
+				"{everlit.quest.bench_ae2_toggle_bus.text1}"
+			]
+			icon: "ae2:toggle_bus"
+			id: "183B0144D6AF6434"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ae2_toggle_bus"
+					criterion: ""
+					id: "53F7D7E1C6DEB7C5"
+					title: "{everlit.quest.bench_ae2_toggle_bus.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ae2_toggle_bus.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["183B0144D6AF6434"]
+			description: [
+				"{everlit.quest.bench_ae2_formation_plane.text0}"
+				"{everlit.quest.bench_ae2_formation_plane.text1}"
+			]
+			icon: "ae2:formation_plane"
+			id: "28DC2ED473B89247"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ae2_formation_plane"
+					criterion: ""
+					id: "383D5229D149FFB5"
+					title: "{everlit.quest.bench_ae2_formation_plane.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ae2_formation_plane.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["28DC2ED473B89247"]
+			description: [
+				"{everlit.quest.bench_ae2_annihilation_plane.text0}"
+				"{everlit.quest.bench_ae2_annihilation_plane.text1}"
+			]
+			icon: "ae2:annihilation_plane"
+			id: "35BC8F48AE3522C3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ae2_annihilation_plane"
+					criterion: ""
+					id: "48FCAAA7D250D852"
+					title: "{everlit.quest.bench_ae2_annihilation_plane.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ae2_annihilation_plane.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.bench_ae2_storage_monitor.text0}"
+				"{everlit.quest.bench_ae2_storage_monitor.text1}"
+			]
+			icon: "ae2:storage_monitor"
+			id: "54C76BE71EF8A893"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ae2_storage_monitor"
+					criterion: ""
+					id: "237EC88E02621D61"
+					title: "{everlit.quest.bench_ae2_storage_monitor.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ae2_storage_monitor.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["54C76BE71EF8A893"]
+			description: [
+				"{everlit.quest.bench_ae2_memory_card.text0}"
+				"{everlit.quest.bench_ae2_memory_card.text1}"
+			]
+			icon: "ae2:memory_card"
+			id: "492BAF7409C47128"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ae2_memory_card"
+					criterion: ""
+					id: "1300C9C3086506FC"
+					title: "{everlit.quest.bench_ae2_memory_card.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ae2_memory_card.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["492BAF7409C47128"]
+			description: [
+				"{everlit.quest.bench_ae2_network_tool.text0}"
+				"{everlit.quest.bench_ae2_network_tool.text1}"
+			]
+			icon: "ae2:network_tool"
+			id: "2C0D3D49BFA845E9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ae2_network_tool"
+					criterion: ""
+					id: "08A68E97D11D9687"
+					title: "{everlit.quest.bench_ae2_network_tool.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ae2_network_tool.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["2C0D3D49BFA845E9"]
+			description: [
+				"{everlit.quest.bench_ae2_wireless_terminal.text0}"
+				"{everlit.quest.bench_ae2_wireless_terminal.text1}"
+			]
+			icon: "ae2:wireless_terminal"
+			id: "2D0EC7057366A3AA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/ae2_wireless_terminal"
+					criterion: ""
+					id: "732ADF8A86963DFB"
+					title: "{everlit.quest.bench_ae2_wireless_terminal.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_ae2_wireless_terminal.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.bench_me.sub0}"]
+	title: "{everlit.chapter.bench_me.title}"
+}

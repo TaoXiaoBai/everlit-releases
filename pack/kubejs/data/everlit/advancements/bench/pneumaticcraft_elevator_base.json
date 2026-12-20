@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "make_0": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "pneumaticcraft:elevator_base_1"
+      }
+    },
+    "make_1": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "pneumaticcraft:elevator_base_2"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "make_0",
+      "make_1"
+    ]
+  ]
+}

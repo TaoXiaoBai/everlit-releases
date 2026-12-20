@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "bench_mill"
+	group: "5A393BABC0BDD971"
+	icon: "create:mechanical_bearing"
+	id: "1C311A2AE29E75EF"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.bench_create_mechanical_bearing.text0}"
+				"{everlit.quest.bench_create_mechanical_bearing.text1}"
+			]
+			icon: "create:mechanical_bearing"
+			id: "4A9B38FA9F6F2477"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_mechanical_bearing"
+					criterion: ""
+					id: "07374B3F505DDFF3"
+					title: "{everlit.quest.bench_create_mechanical_bearing.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_mechanical_bearing.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4A9B38FA9F6F2477"]
+			description: [
+				"{everlit.quest.bench_create_linear_chassis.text0}"
+				"{everlit.quest.bench_create_linear_chassis.text1}"
+			]
+			icon: "create:linear_chassis"
+			id: "5AD8C4101787A010"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_linear_chassis"
+					criterion: ""
+					id: "57DE21B2AE9A25B3"
+					title: "{everlit.quest.bench_create_linear_chassis.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_linear_chassis.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5AD8C4101787A010"]
+			description: [
+				"{everlit.quest.bench_create_radial_chassis.text0}"
+				"{everlit.quest.bench_create_radial_chassis.text1}"
+			]
+			icon: "create:radial_chassis"
+			id: "4CC0F6F6EE332FAA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_radial_chassis"
+					criterion: ""
+					id: "0D1E9A2E4CA3F371"
+					title: "{everlit.quest.bench_create_radial_chassis.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_radial_chassis.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4CC0F6F6EE332FAA"]
+			description: [
+				"{everlit.quest.bench_create_sticker.text0}"
+				"{everlit.quest.bench_create_sticker.text1}"
+			]
+			icon: "create:sticker"
+			id: "48B84C685A99A64C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_sticker"
+					criterion: ""
+					id: "7317750E7BA649BB"
+					title: "{everlit.quest.bench_create_sticker.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_sticker.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.bench_create_mechanical_piston.text0}"
+				"{everlit.quest.bench_create_mechanical_piston.text1}"
+			]
+			icon: "create:mechanical_piston"
+			id: "761AF2C2C0D44C9F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_mechanical_piston"
+					criterion: ""
+					id: "7297D700794F1777"
+					title: "{everlit.quest.bench_create_mechanical_piston.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_mechanical_piston.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["761AF2C2C0D44C9F"]
+			description: [
+				"{everlit.quest.bench_create_gantry_shaft.text0}"
+				"{everlit.quest.bench_create_gantry_shaft.text1}"
+			]
+			icon: "create:gantry_shaft"
+			id: "4DFD6988E9A320BB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_gantry_shaft"
+					criterion: ""
+					id: "6EA8586E3C0E32C9"
+					title: "{everlit.quest.bench_create_gantry_shaft.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_gantry_shaft.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4DFD6988E9A320BB"]
+			description: [
+				"{everlit.quest.bench_create_rope_pulley.text0}"
+				"{everlit.quest.bench_create_rope_pulley.text1}"
+			]
+			icon: "create:rope_pulley"
+			id: "77BC1E438F42E9BB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_rope_pulley"
+					criterion: ""
+					id: "6AEC65D871D920DE"
+					title: "{everlit.quest.bench_create_rope_pulley.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_rope_pulley.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["77BC1E438F42E9BB"]
+			description: [
+				"{everlit.quest.bench_create_elevator_pulley.text0}"
+				"{everlit.quest.bench_create_elevator_pulley.text1}"
+			]
+			icon: "create:elevator_pulley"
+			id: "73352A3ABC31946E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_elevator_pulley"
+					criterion: ""
+					id: "341674F4D3D4A5C0"
+					title: "{everlit.quest.bench_create_elevator_pulley.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_elevator_pulley.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.bench_create_mechanical_harvester.text0}"
+				"{everlit.quest.bench_create_mechanical_harvester.text1}"
+			]
+			icon: "create:mechanical_harvester"
+			id: "1B75896304798D56"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_mechanical_harvester"
+					criterion: ""
+					id: "079735AF55EFC847"
+					title: "{everlit.quest.bench_create_mechanical_harvester.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_mechanical_harvester.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1B75896304798D56"]
+			description: [
+				"{everlit.quest.bench_create_mechanical_plough.text0}"
+				"{everlit.quest.bench_create_mechanical_plough.text1}"
+			]
+			icon: "create:mechanical_plough"
+			id: "200E1AC34D0FDE1E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_mechanical_plough"
+					criterion: ""
+					id: "62EC0B5136A11EA3"
+					title: "{everlit.quest.bench_create_mechanical_plough.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_mechanical_plough.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["200E1AC34D0FDE1E"]
+			description: [
+				"{everlit.quest.bench_create_mechanical_roller.text0}"
+				"{everlit.quest.bench_create_mechanical_roller.text1}"
+			]
+			icon: "create:mechanical_roller"
+			id: "2B68BB406DE6DFFF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_mechanical_roller"
+					criterion: ""
+					id: "22766C4679AFE30F"
+					title: "{everlit.quest.bench_create_mechanical_roller.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_mechanical_roller.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["2B68BB406DE6DFFF"]
+			description: [
+				"{everlit.quest.bench_create_connected_centrifugal_clutch.text0}"
+				"{everlit.quest.bench_create_connected_centrifugal_clutch.text1}"
+			]
+			icon: "create_connected:centrifugal_clutch"
+			id: "572E97D47D24C32A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_connected_centrifugal_clutch"
+					criterion: ""
+					id: "5AD89EE299137F2B"
+					title: "{everlit.quest.bench_create_connected_centrifugal_clutch.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_connected_centrifugal_clutch.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.bench_mill.sub0}"]
+	title: "{everlit.chapter.bench_mill.title}"
+}

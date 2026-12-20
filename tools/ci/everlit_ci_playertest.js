@@ -346,6 +346,53 @@ function everlitPlayertestRun(server, player) {
     }, everlitPlayertestRecord)
   })
 
+  // 测试专用工作台，按正式配方匹配并从 ResultSlot 取件。只拿现成物品不得完成制作。
+  everlitPlayertestGroup('手工作品的取件事件', function () {
+    var Menu = Java.loadClass('net.minecraft.world.inventory.CraftingMenu')
+    var Grid = Java.loadClass('net.minecraft.world.inventory.TransientCraftingContainer')
+    var List = Java.loadClass('net.minecraft.core.NonNullList')
+    var Stack = Java.loadClass('net.minecraft.world.item.ItemStack')
+    var Type = Java.loadClass('net.minecraft.world.item.crafting.RecipeType')
+    var Result = Java.loadClass('net.minecraft.world.inventory.ResultContainer')
+    var ResultSlot = Java.loadClass('net.minecraft.world.inventory.ResultSlot')
+    var progress = player.getAdvancements()
+    var menu = new Menu(0, player.getInventory())
+    function entry(id) {
+      return server.getAdvancements().getAdvancement(new ResourceLocation('everlit', 'bench/' + id))
+    }
+    function done(id) { return progress.getOrStartProgress(entry(id)).isDone() }
+    function take(name, cells, output) {
+      var stacks = List.withSize(9, Stack.EMPTY)
+      for (var i = 0; i < cells.length; i++) {
+        if (cells[i]) stacks.set(i, Item.of('minecraft:' + cells[i]))
+      }
+      var table = new Grid(menu, 3, 3, stacks)
+      var recipe = server.getRecipeManager().getRecipeFor(Type.CRAFTING, table, player.level).get()
+      var product = recipe.assemble(table, player.level.registryAccess())
+      var result = new Result()
+      result.setRecipeUsed(recipe)
+      result.setItem(0, product)
+      var slot = new ResultSlot(player, table, result, 0, 0, 0)
+      var before = done(name)
+      var taken = slot.remove(product.getCount())
+      slot.onTake(player, taken)
+      everlitPlayertestRecord('手工作品 · 取出才登记 ' + output, !before && done(name) &&
+        String(taken.id) == output && table.isEmpty(), String(recipe.getId()))
+    }
+    var held = player.getMainHandItem().copy()
+    try {
+      player.setItemInHand(InteractionHand.MAIN_HAND, Item.of('exposure:camera'))
+      everlitPlayertestRecord('手工作品 · 持有相机不算制作', !done('exposure_camera'), '')
+      take('minecraft_writable_book', ['feather', 'book', 'ink_sac'], 'minecraft:writable_book')
+      everlitPlayertestRecord('手工作品 · 其他配方不计相机', !done('exposure_camera'), '')
+      take('exposure_camera', ['lever', 'iron_ingot', 'oak_button', 'iron_ingot', 'glass_pane', 'iron_ingot',
+        'iron_ingot', 'iron_ingot', 'iron_ingot'], 'exposure:camera')
+      take('minecraft_bamboo_chest_raft', ['bamboo_raft', 'chest'], 'minecraft:bamboo_chest_raft')
+    } finally {
+      player.setItemInHand(InteractionHand.MAIN_HAND, held)
+    }
+  })
+
   everlitPlayertestGroup('四阶火山猎证', function () {
     // 用真实玩家的工作台菜单走锁定 KubeJS 的阶段检查。这里单独测制证，不冒充打过首领。
     var Menu = Java.loadClass('net.minecraft.world.inventory.CraftingMenu')

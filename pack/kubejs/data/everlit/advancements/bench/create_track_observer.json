@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "make_0": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "create:crafting/kinetics/track_observer"
+      }
+    },
+    "make_1": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "create:crafting/kinetics/track_observer_from_other_plates"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "make_0",
+      "make_1"
+    ]
+  ]
+}

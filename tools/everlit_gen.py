@@ -404,6 +404,18 @@ def outputs(root: Path):
     if quests:
         for rel, text in everlit_quests.build(quests).items():
             files[rel] = text.encode("utf-8")
+        # 同一作品可以有多种合成路径。只要取出其中一种配方的成品即可登记一次。
+        for page, quest in everlit_quests.all_quests(quests):
+            if page["group"] != "bench":
+                continue
+            key = quest["key"].removeprefix("bench_")
+            criteria = {
+                f"make_{n}": {"trigger": "minecraft:recipe_crafted", "conditions": {"recipe_id": rid}}
+                for n, rid in enumerate(sorted(quest["bench"]["recipes"]))
+            }
+            data = {"criteria": criteria, "requirements": [list(criteria)]}
+            path = f"{kjs}/data/everlit/advancements/bench/{key}.json"
+            files[path] = (json.dumps(data, indent=2) + "\n").encode()
         # 按中心方块索引。交互时只需读取命中的一条巡检规则。
         panels = {}
         for page, quest in everlit_quests.all_quests(quests):

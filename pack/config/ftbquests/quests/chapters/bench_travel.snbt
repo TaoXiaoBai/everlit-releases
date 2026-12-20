@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "bench_travel"
+	group: "5A393BABC0BDD971"
+	icon: "sophisticatedbackpacks:refill_upgrade"
+	id: "02777FBBA4453D67"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.bench_sophisticatedbackpacks_crafting_upgrade.text0}"
+				"{everlit.quest.bench_sophisticatedbackpacks_crafting_upgrade.text1}"
+			]
+			icon: "sophisticatedbackpacks:crafting_upgrade"
+			id: "334DA534A11A363F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/sophisticatedbackpacks_crafting_upgrade"
+					criterion: ""
+					id: "7F1CB06EAB79E197"
+					title: "{everlit.quest.bench_sophisticatedbackpacks_crafting_upgrade.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_sophisticatedbackpacks_crafting_upgrade.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["334DA534A11A363F"]
+			description: [
+				"{everlit.quest.bench_sophisticatedbackpacks_deposit_upgrade.text0}"
+				"{everlit.quest.bench_sophisticatedbackpacks_deposit_upgrade.text1}"
+			]
+			icon: "sophisticatedbackpacks:deposit_upgrade"
+			id: "52EA52601717057C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/sophisticatedbackpacks_deposit_upgrade"
+					criterion: ""
+					id: "49FDA7857B43C22F"
+					title: "{everlit.quest.bench_sophisticatedbackpacks_deposit_upgrade.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_sophisticatedbackpacks_deposit_upgrade.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["52EA52601717057C"]
+			description: [
+				"{everlit.quest.bench_sophisticatedbackpacks_restock_upgrade.text0}"
+				"{everlit.quest.bench_sophisticatedbackpacks_restock_upgrade.text1}"
+			]
+			icon: "sophisticatedbackpacks:restock_upgrade"
+			id: "25B0CD2A8EDB871F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/sophisticatedbackpacks_restock_upgrade"
+					criterion: ""
+					id: "5587943766C91F45"
+					title: "{everlit.quest.bench_sophisticatedbackpacks_restock_upgrade.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_sophisticatedbackpacks_restock_upgrade.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["25B0CD2A8EDB871F"]
+			description: [
+				"{everlit.quest.bench_sophisticatedbackpacks_refill_upgrade.text0}"
+				"{everlit.quest.bench_sophisticatedbackpacks_refill_upgrade.text1}"
+			]
+			icon: "sophisticatedbackpacks:refill_upgrade"
+			id: "0FD9D93348CD3047"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/sophisticatedbackpacks_refill_upgrade"
+					criterion: ""
+					id: "2B9C8E3739C50DCD"
+					title: "{everlit.quest.bench_sophisticatedbackpacks_refill_upgrade.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_sophisticatedbackpacks_refill_upgrade.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.bench_sophisticatedbackpacks_filter_upgrade.text0}"
+				"{everlit.quest.bench_sophisticatedbackpacks_filter_upgrade.text1}"
+			]
+			icon: "sophisticatedbackpacks:filter_upgrade"
+			id: "02F3569B427EC038"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/sophisticatedbackpacks_filter_upgrade"
+					criterion: ""
+					id: "65BF1CA7E3AAC14E"
+					title: "{everlit.quest.bench_sophisticatedbackpacks_filter_upgrade.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_sophisticatedbackpacks_filter_upgrade.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["02F3569B427EC038"]
+			description: [
+				"{everlit.quest.bench_sophisticatedbackpacks_smelting_upgrade.text0}"
+				"{everlit.quest.bench_sophisticatedbackpacks_smelting_upgrade.text1}"
+			]
+			icon: "sophisticatedbackpacks:smelting_upgrade"
+			id: "63E7E4E0557416C1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/sophisticatedbackpacks_smelting_upgrade"
+					criterion: ""
+					id: "2116BDF9BAF8F069"
+					title: "{everlit.quest.bench_sophisticatedbackpacks_smelting_upgrade.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_sophisticatedbackpacks_smelting_upgrade.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["63E7E4E0557416C1"]
+			description: [
+				"{everlit.quest.bench_sophisticatedbackpacks_compacting_upgrade.text0}"
+				"{everlit.quest.bench_sophisticatedbackpacks_compacting_upgrade.text1}"
+			]
+			icon: "sophisticatedbackpacks:compacting_upgrade"
+			id: "60865EC87179FAE5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/sophisticatedbackpacks_compacting_upgrade"
+					criterion: ""
+					id: "06D1FCF7C753C6EC"
+					title: "{everlit.quest.bench_sophisticatedbackpacks_compacting_upgrade.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_sophisticatedbackpacks_compacting_upgrade.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["60865EC87179FAE5"]
+			description: [
+				"{everlit.quest.bench_sophisticatedbackpacks_xp_pump_upgrade.text0}"
+				"{everlit.quest.bench_sophisticatedbackpacks_xp_pump_upgrade.text1}"
+			]
+			icon: "sophisticatedbackpacks:xp_pump_upgrade"
+			id: "2772C5F19F3FA534"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/sophisticatedbackpacks_xp_pump_upgrade"
+					criterion: ""
+					id: "5DC192A635A33812"
+					title: "{everlit.quest.bench_sophisticatedbackpacks_xp_pump_upgrade.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_sophisticatedbackpacks_xp_pump_upgrade.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.bench_sophisticatedbackpacks_tool_swapper_upgrade.text0}"
+				"{everlit.quest.bench_sophisticatedbackpacks_tool_swapper_upgrade.text1}"
+			]
+			icon: "sophisticatedbackpacks:tool_swapper_upgrade"
+			id: "760CAD0E7AFD9A79"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/sophisticatedbackpacks_tool_swapper_upgrade"
+					criterion: ""
+					id: "091B8DD8B479F67C"
+					title: "{everlit.quest.bench_sophisticatedbackpacks_tool_swapper_upgrade.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_sophisticatedbackpacks_tool_swapper_upgrade.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["760CAD0E7AFD9A79"]
+			description: [
+				"{everlit.quest.bench_sophisticatedbackpacks_anvil_upgrade.text0}"
+				"{everlit.quest.bench_sophisticatedbackpacks_anvil_upgrade.text1}"
+			]
+			icon: "sophisticatedbackpacks:anvil_upgrade"
+			id: "44A91C528ADEF341"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/sophisticatedbackpacks_anvil_upgrade"
+					criterion: ""
+					id: "1D5E77431A566D70"
+					title: "{everlit.quest.bench_sophisticatedbackpacks_anvil_upgrade.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_sophisticatedbackpacks_anvil_upgrade.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["44A91C528ADEF341"]
+			description: [
+				"{everlit.quest.bench_sophisticatedbackpacks_sleeping_upgrade.text0}"
+				"{everlit.quest.bench_sophisticatedbackpacks_sleeping_upgrade.text1}"
+			]
+			icon: "sophisticatedbackpacks:sleeping_upgrade"
+			id: "09736A16AC39DFF5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/sophisticatedbackpacks_sleeping_upgrade"
+					criterion: ""
+					id: "1EF8FCFD8C00CF0D"
+					title: "{everlit.quest.bench_sophisticatedbackpacks_sleeping_upgrade.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_sophisticatedbackpacks_sleeping_upgrade.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["09736A16AC39DFF5"]
+			description: [
+				"{everlit.quest.bench_sophisticatedbackpacks_jukebox_upgrade.text0}"
+				"{everlit.quest.bench_sophisticatedbackpacks_jukebox_upgrade.text1}"
+			]
+			icon: "sophisticatedbackpacks:jukebox_upgrade"
+			id: "5EBB09545FECB500"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/sophisticatedbackpacks_jukebox_upgrade"
+					criterion: ""
+					id: "25716DFC9BBB5403"
+					title: "{everlit.quest.bench_sophisticatedbackpacks_jukebox_upgrade.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_sophisticatedbackpacks_jukebox_upgrade.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.bench_travel.sub0}"]
+	title: "{everlit.chapter.bench_travel.title}"
+}

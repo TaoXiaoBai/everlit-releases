@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "bench_factory"
+	group: "5A393BABC0BDD971"
+	icon: "industrialforegoing:conveyor"
+	id: "08B2875F0B615B1B"
+	order_index: 13
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.bench_industrialforegoing_animal_feeder.text0}"
+				"{everlit.quest.bench_industrialforegoing_animal_feeder.text1}"
+			]
+			icon: "industrialforegoing:animal_feeder"
+			id: "37326DD326FF7BCC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/industrialforegoing_animal_feeder"
+					criterion: ""
+					id: "7DE02D17025FC97B"
+					title: "{everlit.quest.bench_industrialforegoing_animal_feeder.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_industrialforegoing_animal_feeder.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["37326DD326FF7BCC"]
+			description: [
+				"{everlit.quest.bench_industrialforegoing_animal_baby_separator.text0}"
+				"{everlit.quest.bench_industrialforegoing_animal_baby_separator.text1}"
+			]
+			icon: "industrialforegoing:animal_baby_separator"
+			id: "0D5F1CBCF4C2A3FB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/industrialforegoing_animal_baby_separator"
+					criterion: ""
+					id: "0F212ED7CD6B4EE0"
+					title: "{everlit.quest.bench_industrialforegoing_animal_baby_separator.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_industrialforegoing_animal_baby_separator.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0D5F1CBCF4C2A3FB"]
+			description: [
+				"{everlit.quest.bench_industrialforegoing_animal_rancher.text0}"
+				"{everlit.quest.bench_industrialforegoing_animal_rancher.text1}"
+			]
+			icon: "industrialforegoing:animal_rancher"
+			id: "44A0DFED2BEA3660"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/industrialforegoing_animal_rancher"
+					criterion: ""
+					id: "42C038D9EFB9DE67"
+					title: "{everlit.quest.bench_industrialforegoing_animal_rancher.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_industrialforegoing_animal_rancher.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["44A0DFED2BEA3660"]
+			description: [
+				"{everlit.quest.bench_industrialforegoing_hydroponic_bed.text0}"
+				"{everlit.quest.bench_industrialforegoing_hydroponic_bed.text1}"
+			]
+			icon: "industrialforegoing:hydroponic_bed"
+			id: "725EAF1879ED6A12"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/industrialforegoing_hydroponic_bed"
+					criterion: ""
+					id: "43A7302C653591D0"
+					title: "{everlit.quest.bench_industrialforegoing_hydroponic_bed.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_industrialforegoing_hydroponic_bed.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.bench_industrialforegoing_plant_fertilizer.text0}"
+				"{everlit.quest.bench_industrialforegoing_plant_fertilizer.text1}"
+			]
+			icon: "industrialforegoing:plant_fertilizer"
+			id: "7410FCED16139F48"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/industrialforegoing_plant_fertilizer"
+					criterion: ""
+					id: "2085517B259F0D60"
+					title: "{everlit.quest.bench_industrialforegoing_plant_fertilizer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_industrialforegoing_plant_fertilizer.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7410FCED16139F48"]
+			description: [
+				"{everlit.quest.bench_industrialforegoing_marine_fisher.text0}"
+				"{everlit.quest.bench_industrialforegoing_marine_fisher.text1}"
+			]
+			icon: "industrialforegoing:marine_fisher"
+			id: "172487BE9E39854F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/industrialforegoing_marine_fisher"
+					criterion: ""
+					id: "623D9FD75D429F05"
+					title: "{everlit.quest.bench_industrialforegoing_marine_fisher.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_industrialforegoing_marine_fisher.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["172487BE9E39854F"]
+			description: [
+				"{everlit.quest.bench_industrialforegoing_material_stonework_factory.text0}"
+				"{everlit.quest.bench_industrialforegoing_material_stonework_factory.text1}"
+			]
+			icon: "industrialforegoing:material_stonework_factory"
+			id: "48DE4FDF689CCD6D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/industrialforegoing_material_stonework_factory"
+					criterion: ""
+					id: "05DB76DC44068AC7"
+					title: "{everlit.quest.bench_industrialforegoing_material_stonework_factory.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_industrialforegoing_material_stonework_factory.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["48DE4FDF689CCD6D"]
+			description: [
+				"{everlit.quest.bench_industrialforegoing_machine_settings_copier.text0}"
+				"{everlit.quest.bench_industrialforegoing_machine_settings_copier.text1}"
+			]
+			icon: "industrialforegoing:machine_settings_copier"
+			id: "5A81AFFA30A12383"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/industrialforegoing_machine_settings_copier"
+					criterion: ""
+					id: "78F32AD1029A5904"
+					title: "{everlit.quest.bench_industrialforegoing_machine_settings_copier.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_industrialforegoing_machine_settings_copier.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.bench_industrialforegoing_fluid_collector.text0}"
+				"{everlit.quest.bench_industrialforegoing_fluid_collector.text1}"
+			]
+			icon: "industrialforegoing:fluid_collector"
+			id: "55AEDC6E86B910C0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/industrialforegoing_fluid_collector"
+					criterion: ""
+					id: "380106CEE316E0F1"
+					title: "{everlit.quest.bench_industrialforegoing_fluid_collector.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_industrialforegoing_fluid_collector.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["55AEDC6E86B910C0"]
+			description: [
+				"{everlit.quest.bench_industrialforegoing_fluid_placer.text0}"
+				"{everlit.quest.bench_industrialforegoing_fluid_placer.text1}"
+			]
+			icon: "industrialforegoing:fluid_placer"
+			id: "591DE3ECB25D8C44"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/industrialforegoing_fluid_placer"
+					criterion: ""
+					id: "60CA9BEE21E89034"
+					title: "{everlit.quest.bench_industrialforegoing_fluid_placer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_industrialforegoing_fluid_placer.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["591DE3ECB25D8C44"]
+			description: [
+				"{everlit.quest.bench_industrialforegoing_bioreactor.text0}"
+				"{everlit.quest.bench_industrialforegoing_bioreactor.text1}"
+			]
+			icon: "industrialforegoing:bioreactor"
+			id: "7B8EDBEF2D77B2E8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/industrialforegoing_bioreactor"
+					criterion: ""
+					id: "72C1D2786B6FE2B7"
+					title: "{everlit.quest.bench_industrialforegoing_bioreactor.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_industrialforegoing_bioreactor.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7B8EDBEF2D77B2E8"]
+			description: [
+				"{everlit.quest.bench_industrialforegoing_biofuel_generator.text0}"
+				"{everlit.quest.bench_industrialforegoing_biofuel_generator.text1}"
+			]
+			icon: "industrialforegoing:biofuel_generator"
+			id: "3961E8A4F470FC67"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/industrialforegoing_biofuel_generator"
+					criterion: ""
+					id: "34274DDF42D5250F"
+					title: "{everlit.quest.bench_industrialforegoing_biofuel_generator.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_industrialforegoing_biofuel_generator.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.bench_factory.sub0}"]
+	title: "{everlit.chapter.bench_factory.title}"
+}

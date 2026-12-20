@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "make_0": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "ae2:network/parts/formation_plane"
+      }
+    },
+    "make_1": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "ae2:network/parts/formation_plane_alt"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "make_0",
+      "make_1"
+    ]
+  ]
+}

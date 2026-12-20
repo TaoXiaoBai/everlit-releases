@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "bench_sorting"
+	group: "5A393BABC0BDD971"
+	icon: "create:filter"
+	id: "76C257523F36991E"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.bench_create_filter.text0}"
+				"{everlit.quest.bench_create_filter.text1}"
+			]
+			icon: "create:filter"
+			id: "26CDE7647ACB6C8F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_filter"
+					criterion: ""
+					id: "26DB3B5C06B6D557"
+					title: "{everlit.quest.bench_create_filter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_filter.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["26CDE7647ACB6C8F"]
+			description: [
+				"{everlit.quest.bench_create_attribute_filter.text0}"
+				"{everlit.quest.bench_create_attribute_filter.text1}"
+			]
+			icon: "create:attribute_filter"
+			id: "08B6E5D38308D8DB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_attribute_filter"
+					criterion: ""
+					id: "7056E54B78C6E2ED"
+					title: "{everlit.quest.bench_create_attribute_filter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_attribute_filter.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["08B6E5D38308D8DB"]
+			description: [
+				"{everlit.quest.bench_create_brass_tunnel.text0}"
+				"{everlit.quest.bench_create_brass_tunnel.text1}"
+			]
+			icon: "create:brass_tunnel"
+			id: "36F26C1528180550"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_brass_tunnel"
+					criterion: ""
+					id: "61CB7955186ED764"
+					title: "{everlit.quest.bench_create_brass_tunnel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_brass_tunnel.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["36F26C1528180550"]
+			description: [
+				"{everlit.quest.bench_create_item_hatch.text0}"
+				"{everlit.quest.bench_create_item_hatch.text1}"
+			]
+			icon: "create:item_hatch"
+			id: "26C6825D4151972D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_item_hatch"
+					criterion: ""
+					id: "18E7F07E6AEC0AD7"
+					title: "{everlit.quest.bench_create_item_hatch.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_item_hatch.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.bench_create_fluid_valve.text0}"
+				"{everlit.quest.bench_create_fluid_valve.text1}"
+			]
+			icon: "create:fluid_valve"
+			id: "4C6F34BC26B40D64"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_fluid_valve"
+					criterion: ""
+					id: "75E8F1459572AE4C"
+					title: "{everlit.quest.bench_create_fluid_valve.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_fluid_valve.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4C6F34BC26B40D64"]
+			description: [
+				"{everlit.quest.bench_create_portable_fluid_interface.text0}"
+				"{everlit.quest.bench_create_portable_fluid_interface.text1}"
+			]
+			icon: "create:portable_fluid_interface"
+			id: "48890F4EA4266250"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_portable_fluid_interface"
+					criterion: ""
+					id: "79B4B983131DF731"
+					title: "{everlit.quest.bench_create_portable_fluid_interface.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_portable_fluid_interface.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["48890F4EA4266250"]
+			description: [
+				"{everlit.quest.bench_create_package_filter.text0}"
+				"{everlit.quest.bench_create_package_filter.text1}"
+			]
+			icon: "create:package_filter"
+			id: "7D98527322C516A7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_package_filter"
+					criterion: ""
+					id: "225C08E2D1082C4C"
+					title: "{everlit.quest.bench_create_package_filter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_package_filter.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7D98527322C516A7"]
+			description: [
+				"{everlit.quest.bench_create_package_frogport.text0}"
+				"{everlit.quest.bench_create_package_frogport.text1}"
+			]
+			icon: "create:package_frogport"
+			id: "4DB7EFA6EAC87570"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_package_frogport"
+					criterion: ""
+					id: "6D704E281DCB88A0"
+					title: "{everlit.quest.bench_create_package_frogport.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_package_frogport.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.bench_create_stock_link.text0}"
+				"{everlit.quest.bench_create_stock_link.text1}"
+			]
+			icon: "create:stock_link"
+			id: "5AAA0A951A119D6D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_stock_link"
+					criterion: ""
+					id: "0B4EA90D170E29AF"
+					title: "{everlit.quest.bench_create_stock_link.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_stock_link.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5AAA0A951A119D6D"]
+			description: [
+				"{everlit.quest.bench_create_redstone_requester.text0}"
+				"{everlit.quest.bench_create_redstone_requester.text1}"
+			]
+			icon: "create:redstone_requester"
+			id: "4D72AE1CF3B6BEE9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_redstone_requester"
+					criterion: ""
+					id: "4D9484FD8D1165BD"
+					title: "{everlit.quest.bench_create_redstone_requester.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_redstone_requester.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4D72AE1CF3B6BEE9"]
+			description: [
+				"{everlit.quest.bench_create_connected_inventory_bridge.text0}"
+				"{everlit.quest.bench_create_connected_inventory_bridge.text1}"
+			]
+			icon: "create_connected:inventory_bridge"
+			id: "5FA8FA9DF0569DF7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_connected_inventory_bridge"
+					criterion: ""
+					id: "030F4BE57FC68CE3"
+					title: "{everlit.quest.bench_create_connected_inventory_bridge.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_connected_inventory_bridge.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5FA8FA9DF0569DF7"]
+			description: [
+				"{everlit.quest.bench_create_connected_fluid_vessel.text0}"
+				"{everlit.quest.bench_create_connected_fluid_vessel.text1}"
+			]
+			icon: "create_connected:fluid_vessel"
+			id: "4FD922DF705A245B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:bench/create_connected_fluid_vessel"
+					criterion: ""
+					id: "5E3EAF99D4C02465"
+					title: "{everlit.quest.bench_create_connected_fluid_vessel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.bench_create_connected_fluid_vessel.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.bench_sorting.sub0}"]
+	title: "{everlit.chapter.bench_sorting.title}"
+}
