@@ -17,6 +17,14 @@ for (const name of ['playertest', 'screens']) {
   vm.runInContext(src, ctx)
   // Outside the login diagnostic, player names must never enter selector arguments.
   if (name === 'playertest') {
+    // Rhino scopes declarations in the try block separately from its finally block.
+    const party = src.slice(src.indexOf('function everlitPlayertestParty('), src.indexOf('function everlitPlayertestBooth('))
+    const [setupAndWork, cleanup] = party.split('} finally {')
+    const setup = setupAndWork.slice(0, setupAndWork.indexOf('try {'))
+    for (const key of ['hadNode', 'withPerk']) {
+      assert.match(setup, new RegExp('\\bvar ' + key + '\\b'), key + ' must be in scope before try')
+      assert.match(cleanup, new RegExp('\\b' + key + '\\b'))
+    }
     for (const line of src.split('\n')) {
       if (!line.includes('记录：登录的是真玩家')) assert.doesNotMatch(line, /player\.username/)
     }
