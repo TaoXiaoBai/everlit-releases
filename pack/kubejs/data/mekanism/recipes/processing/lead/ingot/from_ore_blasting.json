@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "type": "forge:difference",
+    "base": {
+      "tag": "forge:ores/lead"
+    },
+    "subtracted": [
+      {
+        "item": "gtceu:basalt_lead_ore"
+      },
+      {
+        "item": "gtceu:blackstone_lead_ore"
+      },
+      {
+        "item": "gtceu:netherrack_lead_ore"
+      },
+      {
+        "item": "gtceu:endstone_lead_ore"
+      }
+    ]
+  },
+  "result": "gtceu:lead_ingot",
+  "experience": 0.6,
+  "cookingtime": 100
+}
