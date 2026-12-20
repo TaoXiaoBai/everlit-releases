@@ -246,6 +246,77 @@ function everlitPlayertestRun(server, player) {
     }
   })
 
+  everlitPlayertestGroup('精通属性', function () {
+    var perks = global.everlitPerkTest
+    var attrs = Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes')
+    var reach = player.getAttribute(Java.loadClass('net.minecraftforge.common.ForgeMod').BLOCK_REACH.get())
+    var speed = player.getAttribute(attrs.MOVEMENT_SPEED)
+    var Hurt = Java.loadClass('net.minecraftforge.event.entity.living.LivingHurtEvent')
+    var Xp = Java.loadClass('net.minecraftforge.event.entity.living.LivingExperienceDropEvent')
+    var stages = ['everlit_lit_ch1', 'everlit_lit_ch2', 'everlit_lit_ch4', 'everlit_lit_ch5', 'everlit_lit_final']
+    var mod = Java.loadClass('net.minecraftforge.common.ForgeMod')
+    var stats = [mod.ENTITY_REACH.get(), attrs.MAX_HEALTH, attrs.LUCK, attrs.ATTACK_DAMAGE,
+      attrs.ARMOR, attrs.KNOCKBACK_RESISTANCE, mod.STEP_HEIGHT_ADDITION.get(), mod.SWIM_SPEED.get()]
+    var before = stats.map(function (attr) { return player.getAttribute(attr).getValue() })
+    var deltas = [1.5, 10, 1.5, player.getAttribute(attrs.ATTACK_DAMAGE).getBaseValue() * 0.15,
+      5, 0.25, 1, player.getAttribute(mod.SWIM_SPEED.get()).getBaseValue() * 0.25]
+    var added = []
+    var base = reach.getValue()
+    var stride = speed.getValue()
+    function grant(key) {
+      if (!player.stages.has(key)) {
+        added.push(key)
+        player.stages.add(key)
+      }
+    }
+    try {
+      Object.keys(global.everlitPerks).forEach(function (key) { global.everlitPerks[key].forEach(grant) })
+      perks.refresh(player, false)
+      everlitPlayertestRecord('未点灯不提前得加成', reach.getValue() == base && speed.getValue() == stride, String(base))
+      for (var n = 1; n <= 5; n++) {
+        grant(stages[n - 1])
+        perks.refresh(player, false)
+        perks.refresh(player, false)
+        everlitPlayertestRecord('精通 ' + n + ' 级不叠加', Math.abs(reach.getValue() - base - n * 0.5) < 0.00001 &&
+          Math.abs(speed.getValue() - stride * (1 + 0.02 * n)) < 0.00001, reach.getValue() + ' ' + speed.getValue())
+      }
+      stats.forEach(function (attr, i) {
+        var v = player.getAttribute(attr).getValue()
+        everlitPlayertestRecord('精通满级属性 ' + attr.getDescriptionId(),
+          Math.abs(v - before[i] - deltas[i]) < 0.0001, before[i] + ' -> ' + v)
+      })
+      var magic = new Hurt(player, player.level.damageSources().magic(), 20)
+      global.everlitPerkHurt(magic)
+      everlitPlayertestRecord('魔法减伤', magic.getAmount() == 14, magic.getAmount())
+      var fall = new Hurt(player, player.level.damageSources().fall(), 20)
+      var fire = new Hurt(player, player.level.damageSources().onFire(), 20)
+      global.everlitPerkHurt(fall)
+      global.everlitPerkHurt(fire)
+      everlitPlayertestRecord('跌落减伤不影响火焰', fall.getAmount() == 5 && fire.getAmount() == 20, String(fall.getAmount()))
+      var mob = new Xp(player.level.createEntity('minecraft:zombie'), player, 20)
+      var animal = new Xp(player.level.createEntity('minecraft:cow'), player, 20)
+      global.everlitPerkXp(mob)
+      global.everlitPerkXp(animal)
+      var victim = new Xp(player, player, 20)
+      global.everlitPerkXp(victim)
+      everlitPlayertestRecord('秘法击杀经验排除玩家', mob.getDroppedExperience() == 30 &&
+        animal.getDroppedExperience() == 30 && victim.getDroppedExperience() == 20, String(mob.getDroppedExperience()))
+      var Orb = Java.loadClass('net.minecraft.world.entity.ExperienceOrb')
+      var Pickup = Java.loadClass('net.minecraftforge.event.entity.player.PlayerXpEvent$PickupXp')
+      var orb = new Orb(player.level, player.getX(), player.getY(), player.getZ(), 10)
+      var oldXp = player.totalExperience
+      global.everlitPerkPickup(new Pickup(player, orb))
+      var diff = player.totalExperience - oldXp
+      everlitPlayertestRecord('枢机拾取经验单算', diff == 3, diff)
+      if (diff > 0) player.giveExperiencePoints(-diff)
+    } finally {
+      added.forEach(function (stage) { player.stages.remove(stage) })
+      perks.refresh(player, false)
+    }
+    var restored = stats.every(function (attr, i) { return player.getAttribute(attr).getValue() == before[i] })
+    everlitPlayertestRecord('清理后玩家属性复原', restored && reach.getValue() == base && speed.getValue() == stride, String(reach.getValue()))
+  })
+
   everlitPlayertestGroup('每一道维度门槛', function () { everlitPlayertestGates(player) })
   for (var n = 1; n <= 7; n++) {
     if (EVERLIT_PLAYERTEST_PARTS[n]) {
@@ -909,6 +980,44 @@ function everlitPlayertestQuestbook(server, player) {
     server.runCommandSilent('ftbquests change_progress ' + everlitPlayertestTarget(player) + ' reset ' + tradeId)
     server.runCommandSilent('clear ' + everlitPlayertestTarget(player) + ' ' + trades[ti][1])
   }
+  // Supply fixtures only to the CI world. Submit via the same player context as SubmitTaskMessage.
+  var perkLedger = function (key, kind, guild, input, count, bonus, prereqs) {
+    var id = everlitPlayertestStr(expected.get('ids').get(key))
+    var quest = byCode[id]
+    var added = []
+    var target = everlitPlayertestTarget(player)
+    var coin = 'everlit:guild_coin_' + guild
+    function gate(k, action) {
+      server.runCommandSilent('ftbquests change_progress ' + target + ' ' + action + ' ' + everlitPlayertestStr(expected.get('ids').get(k)))
+    }
+    try {
+      prereqs.forEach(function (k) { gate(k, 'complete') })
+      global.everlitPerks[kind + '_' + guild].concat(['everlit_lit_ch1','everlit_lit_ch2',
+        'everlit_lit_ch4','everlit_lit_ch5','everlit_lit_final']).forEach(function (stage) {
+        if (!player.stages.has(stage)) {
+          added.push(stage)
+          player.stages.add(stage)
+        }
+      })
+      server.runCommandSilent('clear ' + target + ' ' + coin)
+      player.give(Item.of(input, count))
+      var task = everlitPlayertestTasks(quest)[0]
+      var empty = Java.loadClass('net.minecraft.world.item.ItemStack').EMPTY
+      file.withPlayerContext(player, function () { task.submitTask(data, player, empty) })
+      var got = everlitPlayertestCount(player, coin)
+      note('个人结算 ' + key, data.isCompleted(quest) && got == bonus, '应得 ' + bonus + ' 实得 ' + got)
+      file.withPlayerContext(player, function () { task.submitTask(data, player, empty) })
+      note('已完成订单不重付 ' + key, everlitPlayertestCount(player, coin) == got, got)
+    } finally {
+      gate(key, 'reset')
+      prereqs.forEach(function (k) { gate(k, 'reset') })
+      server.runCommandSilent('clear ' + target + ' ' + input)
+      server.runCommandSilent('clear ' + target + ' ' + coin)
+      added.forEach(function (stage) { player.stages.remove(stage) })
+    }
+  }
+  perkLedger('board_artisan_t1', 'commission', 'artisan', 'everlit:kindling_artisan_t1', 8, 1, ['board_intro','artisan_kindling'])
+  perkLedger('shop_ender_pearl', 'refund', 'builder', 'everlit:guild_coin_builder', 4, 1, ['shop_intro','ch1_light'])
   // 故意不拦的任务（委托板、单项挑战）：前置没完成也能开始
   var ungated = expected.get('ungated')
   if (ungated != null) {
