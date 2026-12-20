@@ -270,6 +270,67 @@ class Expansion(unittest.TestCase):
         self.pages = {c["key"]: c for c in self.book["chapters"]}
         self.quests = {q["key"]: q for c in self.pages.values() for q in c["quests"]}
 
+    def test_animal_records(self):
+        pages = [c for c in self.pages.values() if c["group"] == "pasture"]
+        self.assertEqual(len(pages), 4)
+        keys = {q["key"] for c in pages for q in c["quests"]}
+        self.assertEqual(keys, {k for k, q in self.quests.items() if "pasture" in q})
+        adv = ci_inputs.ROOT / "pack/kubejs/data/everlit/advancements/pasture"
+        self.assertEqual({k.removeprefix("pasture_") for k in keys}, {p.stem for p in adv.glob("*.json")})
+        for k, quest in self.quests.items():
+            if k not in keys:
+                self.assertFalse(keys.intersection(quest.get("deps", [])), k)
+        # 原版 1.20.1 的 bred_all_animals 判定。骡子只认后代，产卵的三种只认双亲。
+        eggs = {"minecraft:frog", "minecraft:sniffer", "minecraft:turtle"}
+        targets = {
+            "breed": "axolotl bee camel cat chicken cow donkey fox frog goat hoglin horse llama mooshroom "
+                     "mule ocelot panda pig rabbit sheep sniffer strider turtle wolf",
+            "tame": "wolf cat parrot horse donkey llama",
+            "care": "cow mooshroom sheep pig donkey iron_golem",
+        }
+        tools = dict(zip(targets["care"].split(), "bucket bowl shears saddle chest iron_ingot".split()))
+        observed = {k: set() for k in (*targets, "bucket")}
+        for page in pages:
+            self.assertEqual(len(page["quests"]), 12)
+            for n, q in enumerate(page["quests"]):
+                k = q["key"].removeprefix("pasture_")
+                self.assertTrue(q["optional"])
+                self.assertFalse(q.get("rewards") or q.get("hide_until_deps_complete"))
+                self.assertEqual(len(q["deps"]), 1)
+                if n % 4:
+                    self.assertEqual([page["quests"][n - 1]["key"]], q["deps"])
+                else:
+                    self.assertRegex(q["deps"][0], r"^ch[1-6]_start$")
+                task, = q["tasks"]
+                self.assertEqual(set(task), {"advancement", "name"})
+                self.assertEqual(task["advancement"], "everlit:pasture/" + k)
+                spec = q["pasture"]
+                kind, entity = spec["kind"], spec["entity"]
+                self.assertNotIn(entity, observed[kind])
+                observed[kind].add(entity)
+                predicate = [{"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"type": entity}}]
+                if kind == "breed":
+                    trigger = "bred_animals"
+                    terms = {"parent": predicate, "partner": predicate} if entity in eggs else {"child": predicate}
+                elif kind == "tame":
+                    trigger, terms = "tame_animal", {"entity": predicate}
+                elif kind == "care":
+                    trigger = "player_interacted_with_entity"
+                    item = "minecraft:" + tools[entity.split(":")[1]]
+                    terms = {"entity": predicate, "item": {"items": [item]}}
+                    self.assertEqual(q["icon"], item)
+                else:
+                    trigger = "filled_bucket"
+                    self.assertFalse(entity.startswith("minecraft:"))
+                    self.assertEqual(q["icon"], entity + "_bucket")
+                    terms = {"item": {"items": [q["icon"]]}}
+                data = json.loads((adv / (k + ".json")).read_text())
+                criterion = {"trigger": "minecraft:" + trigger, "conditions": terms}
+                self.assertEqual(data, {"criteria": {"record": criterion}})
+        for kind, animals in targets.items():
+            self.assertEqual(observed[kind], {"minecraft:" + s for s in animals.split()})
+        self.assertEqual(len(observed["bucket"]), 12)
+
     def test_travel_menu(self):
         pages = [p for p in self.pages.values() if p["group"] == "tasting"]
         self.assertEqual(len(pages), 7)

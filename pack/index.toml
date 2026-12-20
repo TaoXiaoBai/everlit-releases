@@ -20,7 +20,7 @@ preserve = true
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
-hash = "159c987ab13b4b887edf3d397160899312d554fcc1277688d3d2e0ad38cb64ad"
+hash = "1ffb3d089089905beef4d704487de89506fec35581d46c788ff84c3f437d36e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/affairs_auto_ch1.snbt"
@@ -771,6 +771,22 @@ file = "config/ftbquests/quests/chapters/parcel.snbt"
 hash = "4db08d014a8d26045659e62a7898d7a7c9012d2b0762f8965d764077b3a2624f"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/pasture_aquatic.snbt"
+hash = "ba251f3386ee8f7693221f9bf34c6ec41c11e42637330503f32c5927f8ba2571"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/pasture_companion.snbt"
+hash = "a7f819ee1b5cab8736a98450ce5d2f6acf21dd3101654e13323cb4688b91e104"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/pasture_habitat.snbt"
+hash = "08c03e9441ffe6ed2a06d58a635bf5838187ab27c459f0394e162d74f01cd359"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/pasture_yard.snbt"
+hash = "c2871de10f6e5fe16485cc70800a7c90c5b9538af1dd9a52d1c45893793cfdd7"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/portatlas.snbt"
 hash = "2fd92adf02bf9f04a0ac34fa91a08ae365d7348e0859a1258f20c64b405ebaa0"
 
@@ -1144,11 +1160,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "db0e5c84eb070ccbeead0d3a19b0e64e10549795d4d6073e442e1698a0031e4d"
+hash = "c0a50319f34aae4b6ea9ab819c6d649d65ae9c4b3aefaa4ee3d164f16009236e"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "2cf9db05427fd5d5347b28d0c4f3e0a1a62494aecb40f73a4d3acbf4290b78ab"
+hash = "008e5d6c1e906186e3e52d97c7cf23e5ca4eba9e192a3990f5237ef3afaecc15"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -5981,6 +5997,198 @@ hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 [[files]]
 file = "kubejs/data/everlit/advancements/inspection/vinery_grapevine_pot.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_axolotl.json"
+hash = "e15876087fc3c333d9f52790bbe161d9f0d60b8ed9cef9cbb7888baf1201e2e8"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_bee.json"
+hash = "7a571e52c025828dc0dba968eda4292f553b53b8ff1c02792fa1bdbbcc4f8c19"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_camel.json"
+hash = "09475dc07f1649ff0cf18d5706a94eff2e80eb155a90f0573411d2c3ff755a3a"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_cat.json"
+hash = "b57835c1d522f8e653c4910d3917d769a0178b9bda0c1f56f7add4e00e74c635"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_chicken.json"
+hash = "d5708d4f148c7b92b14649b65f3d9c982d8fc474d95f52759bb29ff643b06500"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_cow.json"
+hash = "863914ab53897d339bf180cd7f4b4655d9efa7e530ea2b1a429d22f20b29b148"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_donkey.json"
+hash = "2160f2ed443b0540fd4859e085e8ba145388a97046de3351e8d9e25cc56e7eb3"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_fox.json"
+hash = "bb300bc3d4ee84fa6b7aa140ab24733b1ed35c789701a02e75e43af1419ee8a9"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_frog.json"
+hash = "daa36e229e2f11c45aefa603a5f2e71c86e9c22e772422c0379e74426eb34234"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_goat.json"
+hash = "226a6f4bfaf22a7e4ccc0a7ece1841fe2ec686eb7df13a5b2ee3e26b0a5c4e19"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_hoglin.json"
+hash = "1ee87381675c95f8a42cffd0bc9741fa9941967311456bd047561b13b1516046"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_horse.json"
+hash = "1e067db3aaf64e43f6f4c7fd039aff0087e28642d87897006848ec38ac1b27c3"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_llama.json"
+hash = "d4aea8945f2106c305e5d596f1333f08931b9077af4b880c9b1c8ab183050cab"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_mooshroom.json"
+hash = "af1f2963415405ec277681574c23b947f1477591e171889043606017f61cf61e"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_mule.json"
+hash = "1089d5dbe29967f71481993884c5f97cfcbd16c88a76a9df0e10127a8a63f9c1"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_ocelot.json"
+hash = "f1ff1178e0a730f924274937d8dc988a1d0a4bfec562b1eb9fd9ab9cd72f50e7"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_panda.json"
+hash = "9742ec654bfcfbb4e4cb2ea9862f91e3fbf0e267f51a882a098166bd657092bd"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_pig.json"
+hash = "2385d41c816435dec1c514abeb0b3bad17089d5cb1a05966e8891734d2adf13d"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_rabbit.json"
+hash = "64ca6e2e08e42a71e573a8fd34dd0c4235bf79de824919539d06cfd846ee3c8d"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_sheep.json"
+hash = "a62fa35f4bb1cb0043b26e78893cf508a30cb72027426aff66bdca89ae018a56"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_sniffer.json"
+hash = "f18a5c63970419efa0fee140049f06f25ab562aa5b47e80159671a43a7f537e2"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_strider.json"
+hash = "7f87a146e0b1db2d988556a69fb0242880077ae4842af6537d9e261b8cce780d"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_turtle.json"
+hash = "30bda14febdb0ece42ef7daa4fb086d5eafcec16d2fde226d97a4fcbbf4ff888"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_wolf.json"
+hash = "0f5c81af35386115be40d6bbe699391087fc0a60906392291d4e9a1482b1688b"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/bucket_alexsmobs_blobfish.json"
+hash = "27cb543d2abcbe9fe98dfa9191882e06e476731a2007ba2208465dd57cd82da7"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/bucket_alexsmobs_comb_jelly.json"
+hash = "993eb2809961edba58e0027b6bdddce24a78dbee6faceb9a76e7bd8ec848c945"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/bucket_alexsmobs_flying_fish.json"
+hash = "849e747bb9fe614c95193ea6209e6cf422b9c2e0deb709430b40b6bb8180d563"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/bucket_alexsmobs_frilled_shark.json"
+hash = "9a5cfbed8ea1a60e0902a6e87c4b668ca01e6eaa04800c8960236b3c2a3d8601"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/bucket_alexsmobs_lobster.json"
+hash = "c95dee2258bc05870515bbc22bbaf1d317c3f7bed5582847ebc3029547864e2e"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/bucket_alexsmobs_mudskipper.json"
+hash = "67108956c8239685e2cc0151f26064bc5cce40cc2b04d5019125327741f51618"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/bucket_alexsmobs_platypus.json"
+hash = "bdaf1f31b7219fbaa6bcd9df7595948a66dfb9ed66563c04ab5e210f0ce900fc"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/bucket_alexsmobs_terrapin.json"
+hash = "2a1750697c7fd515883ad029ccce87c4cbb8c3dbf9f9a1c658be5ebd4375741f"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/bucket_alexsmobs_triops.json"
+hash = "24077cefe3976eedc9266fb9b0a04b2193ba49237abfaec65f9c1eb134ed6412"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/bucket_naturalist_bass.json"
+hash = "fa4a5dbde9c0e664d1c26823f49624e5155da0bc83f909fd9106c29f192cfda4"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/bucket_naturalist_catfish.json"
+hash = "66f53cbd7b568a3fcfc01c4e462c28a8029dd8689b7ae421879e720c33df6262"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/bucket_undergarden_gwibling.json"
+hash = "3e0b0abbc8ed42eed02d10c5596f8404a50bdc50fdb6d6121f37031fd41ba3ff"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/care_minecraft_cow.json"
+hash = "91c956baa75e08e777205cf812e58fa6e3590421ba379e3abfb82618278e9d91"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/care_minecraft_donkey.json"
+hash = "2200655119da0cdba1ccfe940f9834b138877a2c4c281417bbc42c5ab809306b"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/care_minecraft_iron_golem.json"
+hash = "32a3cf338624cc1fa5292950241fc30599a146474278c05293c4fccaab436e04"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/care_minecraft_mooshroom.json"
+hash = "79bf817d6f5a898d64ef5033baa4d9846c81135f198578ef962fed897dc52224"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/care_minecraft_pig.json"
+hash = "2679655bc658d7620599a194660a8e5f1653e4622647517986f40599d355174e"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/care_minecraft_sheep.json"
+hash = "472b12d67aaf1c85ea203e9a67019216c4d1ae56071f3b1bdfb9d81fc6556368"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/tame_minecraft_cat.json"
+hash = "a09385b746a4e3264ecb5a85e376af0f32beaa5d8b90db894f53a4d88a07b45d"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/tame_minecraft_donkey.json"
+hash = "aa1328b03c83b30bb1c6eec43ab2c20311668dca7bc3b03c9926a1d482a77d8e"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/tame_minecraft_horse.json"
+hash = "89c5234c48db2b590464f711a30ac756cc5ff358604eac299b34c8598aabe165"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/tame_minecraft_llama.json"
+hash = "eaace1c1bbd5b7932cc9d3b71e61d043096c9c5a81d3d64aadb05543c37cfce0"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/tame_minecraft_parrot.json"
+hash = "e6ec0f971325704feb2dd85e7a09f6938231aa9afdd42814c08457f33fd78eb0"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pasture/tame_minecraft_wolf.json"
+hash = "7826801cdb01431e46cb7be856133acf80e0fa7fb89d20f069f31d4fba37a638"
 
 [[files]]
 file = "kubejs/data/everlit/advancements/quay/2a.json"

@@ -2127,6 +2127,109 @@ function everlitPlayertestBooth(player, build) {
   return x + ',' + y + ',' + z
 }
 
+// 只给一次性测试世界构造实体。跳过寻找、喂养和等待，调用游戏的繁殖结算、驯服或互动入口。
+// 照料和装桶走 interactOn。照料还需按原版网络处理器的顺序，把交互前物品交给成功互动判定。
+function everlitPlayertestPasture(server, player) {
+  var rows = JsonIO.read('kubejs/exported/everlit/quests_expected.json').get('pasture')
+  var Resource = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var Hand = Java.loadClass('net.minecraft.world.InteractionHand')
+  var Triggers = Java.loadClass('net.minecraft.advancements.CriteriaTriggers')
+  var progress = player.getAdvancements()
+  var level = player.level
+  var held = player.getMainHandItem().copy()
+  var groups = {breed: [], tame: [], care: [], bucket: []}
+  function value(row, key) { return everlitPlayertestStr(row.get(key)) }
+  function done(row) {
+    var entry = server.getAdvancements().getAdvancement(new Resource(value(row, 'adv')))
+    return progress.getOrStartProgress(entry).isDone()
+  }
+  function create(id) {
+    var mob = level.createEntity(id)
+    mob.setPos(player.x, player.y, player.z)
+    return mob
+  }
+  function breed(id, row) {
+    var hybrid = id == 'minecraft:mule'
+    var parent = create(hybrid ? 'minecraft:horse' : id)
+    var mate = create(hybrid ? 'minecraft:donkey' : id)
+    var child = value(row, 'match') == 'parents' ? null : create(id)
+    if (child) child.setBaby(true)
+    if (!child) {
+      Triggers.BRED_ANIMALS.trigger(player, parent, create('minecraft:cow'), null)
+      if (done(row)) return '双亲物种不一致却登记'
+    }
+    parent.setInLove(player)
+    parent.finalizeSpawnChildFromBreeding(level, mate, child)
+    return ''
+  }
+  function tame(id) {
+    var mob = create(id)
+    if (id == 'minecraft:horse' || id == 'minecraft:donkey' || id == 'minecraft:llama') mob.tameWithName(player)
+    else mob.tame(player)
+    return ''
+  }
+  function interact(id, row, capture) {
+    var mob = create(id)
+    var item = value(row, 'item')
+    if (capture) {
+      player.setItemInHand(Hand.MAIN_HAND, Item.of(item))
+      if (done(row)) return '持有装好的桶却登记'
+    } else {
+      Triggers.PLAYER_INTERACTED_WITH_ENTITY.trigger(player, Item.of('minecraft:stick'), mob)
+      if (done(row)) return '拿错工具却登记'
+      if (id == 'minecraft:donkey') mob.setTamed(true)
+      if (id == 'minecraft:iron_golem') mob.setHealth(10)
+    }
+    var before = Item.of(capture ? 'minecraft:water_bucket' : item)
+    player.setItemInHand(Hand.MAIN_HAND, before.copy())
+    var result = player.interactOn(mob, Hand.MAIN_HAND)
+    if (!result.consumesAction()) return '互动未成功 ' + result
+    var after = String(player.getMainHandItem().id)
+    if (capture) {
+      if (after != item || !mob.isRemoved()) return '活体未正确装桶 ' + after
+    } else {
+      if (id == 'minecraft:cow' && after != 'minecraft:milk_bucket') return '未挤到奶 ' + after
+      if (id == 'minecraft:mooshroom' && after != 'minecraft:mushroom_stew') return '未盛出汤 ' + after
+      if (id == 'minecraft:donkey' && !mob.hasChest()) return '未挂箱'
+      if (id == 'minecraft:pig' && !mob.isSaddled()) return '未上鞍'
+      if (id == 'minecraft:sheep' && !mob.isSheared()) return '未剪毛'
+      if (id == 'minecraft:iron_golem' && mob.getHealth() <= 10) return '未修复'
+      Triggers.PLAYER_INTERACTED_WITH_ENTITY.trigger(player, before, mob)
+    }
+    return ''
+  }
+  function check(row, kind, id) {
+    if (done(row)) return '开始前已登记'
+    var error = kind == 'breed' ? breed(id, row) : kind == 'tame' ? tame(id) : interact(id, row, kind == 'bucket')
+    return error || (done(row) ? '' : '完成后没有登记')
+  }
+  function report(kind, title, count) {
+    var entries = groups[kind]
+    var bad = entries.filter(function (line) { return line != '' })
+    everlitPlayertestRecord('牧场与水族箱 · ' + title, entries.length == count && !bad.length,
+      (entries.length - bad.length) + '/' + count + ' ' + bad.join(', '))
+  }
+  try {
+    for (var i = 0; i < rows.size(); i++) {
+      var row = rows.get(i)
+      var kind = value(row, 'kind')
+      var id = value(row, 'entity')
+      try {
+        var reason = check(row, kind, id)
+        groups[kind].push(reason ? id + ' ' + reason : '')
+      } catch (problem) {
+        groups[kind].push(id + ' ' + problem)
+      }
+    }
+    report('breed', '繁殖结算及双亲检查', 24)
+    report('tame', '驯服登记', 6)
+    report('care', '照料交互与错误工具', 6)
+    report('bucket', '活体装桶和持有反例', 12)
+  } finally {
+    player.setItemInHand(Hand.MAIN_HAND, held)
+  }
+}
+
 // 在一次性测试世界的最后执行。使用预置成品调用物品完成使用的逻辑，
 // 不走指令授予进度。不会检查长按时长、饥饿门槛或上游收集过程。
 function everlitPlayertestTasting(server, player) {
@@ -2211,6 +2314,7 @@ PlayerEvents.loggedIn(function (event) {
           everlitPlayertestRecord('交差结束仍在原位且玩家存活', end == booth && player.isAlive(), end)
         })
         everlitPlayertestGroup('多人协作', function () { everlitPlayertestParty(server, player) })
+        everlitPlayertestGroup('牧场与水族箱', function () { everlitPlayertestPasture(server, player) })
         everlitPlayertestGroup('旅途食单', function () { everlitPlayertestTasting(server, player) })
         EVERLIT_PLAYERTEST_SUBMIT_DONE = true
         everlitPlayertestWrite()

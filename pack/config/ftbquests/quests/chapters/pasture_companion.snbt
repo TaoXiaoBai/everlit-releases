@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "pasture_companion"
+	group: "4E2CF6394DCD0A55"
+	icon: "minecraft:lead"
+	id: "10C5E546319C7B5A"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.pasture_tame_minecraft_wolf.text0}"
+				"{everlit.quest.pasture_tame_minecraft_wolf.text1}"
+			]
+			icon: "minecraft:bone"
+			id: "5F15FE9C403D4E46"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/tame_minecraft_wolf"
+					criterion: ""
+					id: "1681A9DB58E6B345"
+					title: "{everlit.quest.pasture_tame_minecraft_wolf.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_tame_minecraft_wolf.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F15FE9C403D4E46"]
+			description: [
+				"{everlit.quest.pasture_tame_minecraft_cat.text0}"
+				"{everlit.quest.pasture_tame_minecraft_cat.text1}"
+			]
+			icon: "minecraft:cod"
+			id: "031DC9478220DDD7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/tame_minecraft_cat"
+					criterion: ""
+					id: "5AF5F273DB3368E1"
+					title: "{everlit.quest.pasture_tame_minecraft_cat.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_tame_minecraft_cat.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["031DC9478220DDD7"]
+			description: [
+				"{everlit.quest.pasture_tame_minecraft_parrot.text0}"
+				"{everlit.quest.pasture_tame_minecraft_parrot.text1}"
+			]
+			icon: "minecraft:melon_seeds"
+			id: "3806CF8B2F54BFB5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/tame_minecraft_parrot"
+					criterion: ""
+					id: "0550E0E168C0FACF"
+					title: "{everlit.quest.pasture_tame_minecraft_parrot.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_tame_minecraft_parrot.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3806CF8B2F54BFB5"]
+			description: [
+				"{everlit.quest.pasture_tame_minecraft_horse.text0}"
+				"{everlit.quest.pasture_tame_minecraft_horse.text1}"
+			]
+			icon: "minecraft:leather_horse_armor"
+			id: "702EE112820B6C6F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/tame_minecraft_horse"
+					criterion: ""
+					id: "7CFAE2BF9438AF35"
+					title: "{everlit.quest.pasture_tame_minecraft_horse.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_tame_minecraft_horse.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.pasture_tame_minecraft_donkey.text0}"
+				"{everlit.quest.pasture_tame_minecraft_donkey.text1}"
+			]
+			icon: "minecraft:lead"
+			id: "6F7B1D11749DB788"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/tame_minecraft_donkey"
+					criterion: ""
+					id: "47F3406B980F616E"
+					title: "{everlit.quest.pasture_tame_minecraft_donkey.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_tame_minecraft_donkey.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6F7B1D11749DB788"]
+			description: [
+				"{everlit.quest.pasture_tame_minecraft_llama.text0}"
+				"{everlit.quest.pasture_tame_minecraft_llama.text1}"
+			]
+			icon: "minecraft:hay_block"
+			id: "664355256A9D764F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/tame_minecraft_llama"
+					criterion: ""
+					id: "4A127BF35F1FA9CE"
+					title: "{everlit.quest.pasture_tame_minecraft_llama.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_tame_minecraft_llama.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["664355256A9D764F"]
+			description: [
+				"{everlit.quest.pasture_care_minecraft_cow.text0}"
+				"{everlit.quest.pasture_care_minecraft_cow.text1}"
+			]
+			icon: "minecraft:bucket"
+			id: "63B06886521C7586"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/care_minecraft_cow"
+					criterion: ""
+					id: "1CBF62834B2B5FFE"
+					title: "{everlit.quest.pasture_care_minecraft_cow.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_care_minecraft_cow.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["63B06886521C7586"]
+			description: [
+				"{everlit.quest.pasture_care_minecraft_mooshroom.text0}"
+				"{everlit.quest.pasture_care_minecraft_mooshroom.text1}"
+			]
+			icon: "minecraft:bowl"
+			id: "6BAC203491058552"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/care_minecraft_mooshroom"
+					criterion: ""
+					id: "215A3E40F8F4C709"
+					title: "{everlit.quest.pasture_care_minecraft_mooshroom.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_care_minecraft_mooshroom.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.pasture_care_minecraft_sheep.text0}"
+				"{everlit.quest.pasture_care_minecraft_sheep.text1}"
+			]
+			icon: "minecraft:shears"
+			id: "20DEEC21C48D8B9E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/care_minecraft_sheep"
+					criterion: ""
+					id: "78CC89D4A343F490"
+					title: "{everlit.quest.pasture_care_minecraft_sheep.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_care_minecraft_sheep.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["20DEEC21C48D8B9E"]
+			description: [
+				"{everlit.quest.pasture_care_minecraft_pig.text0}"
+				"{everlit.quest.pasture_care_minecraft_pig.text1}"
+			]
+			icon: "minecraft:saddle"
+			id: "36D4C48826348CC8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/care_minecraft_pig"
+					criterion: ""
+					id: "0F4AB1AB68FE3528"
+					title: "{everlit.quest.pasture_care_minecraft_pig.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_care_minecraft_pig.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["36D4C48826348CC8"]
+			description: [
+				"{everlit.quest.pasture_care_minecraft_donkey.text0}"
+				"{everlit.quest.pasture_care_minecraft_donkey.text1}"
+			]
+			icon: "minecraft:chest"
+			id: "5AA3678C21A45315"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/care_minecraft_donkey"
+					criterion: ""
+					id: "5510D7E345D7DF29"
+					title: "{everlit.quest.pasture_care_minecraft_donkey.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_care_minecraft_donkey.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5AA3678C21A45315"]
+			description: [
+				"{everlit.quest.pasture_care_minecraft_iron_golem.text0}"
+				"{everlit.quest.pasture_care_minecraft_iron_golem.text1}"
+			]
+			icon: "minecraft:iron_ingot"
+			id: "0D330CAFCF8EC468"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pasture/care_minecraft_iron_golem"
+					criterion: ""
+					id: "6616F09810B31E09"
+					title: "{everlit.quest.pasture_care_minecraft_iron_golem.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.pasture_care_minecraft_iron_golem.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.pasture_companion.sub0}"]
+	title: "{everlit.chapter.pasture_companion.title}"
+}

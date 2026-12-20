@@ -445,6 +445,14 @@ def main(out_dir: Path) -> int:
     missing = sorted(practice.difference(registered))
     report("实习手册进度已加载", bool(practice) and not missing,
            f"{len(practice) - len(missing)}/{len(practice)}，缺 {missing[:10]}")
+    pasture = [q for page, q in everlit_quests.all_quests(sheet) if page["group"] == "pasture"]
+    pasture_entities = set((load(reg / "entity_types.json") or {}).get("ids", []))
+    pasture_items = set((load(reg / "items.json") or {}).get("ids", []))
+    wrong = [q["key"] for q in pasture if q["pasture"]["entity"] not in pasture_entities
+             or q["pasture"].get("item", q["icon"]) not in pasture_items
+             or q["tasks"][0]["advancement"] not in registered]
+    report("牧场与水族箱 · 动物、用品和进度", bool(pasture) and not wrong,
+           f"{len(pasture) - len(wrong)}/{len(pasture)}，不符 {wrong[:10]}")
     dishes = [q for page, q in everlit_quests.all_quests(sheet) if page["group"] == "tasting"]
     dishes_obj = load(reg / "recipes_all_obj.json") or {}
     wrong = [q["icon"] for q in dishes if not tasting_recipe_ok(q, dishes_obj)
