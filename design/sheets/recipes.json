@@ -1397,7 +1397,7 @@
      "item": "vinery:mead"
     },
     {
-     "item": "productivebees:honey_treat"
+     "item": "everlit:rancher_treat"
     },
     {
      "tag": "forge:wax"
@@ -1421,7 +1421,7 @@
   },
   "refs": [
    "vinery:mead",
-   "productivebees:honey_treat",
+   "everlit:rancher_treat",
    "farmersdelight:roasted_mutton_chops",
    "farmersdelight:mushroom_rice",
    "#everlit:export_builder_t3"
@@ -1971,6 +1971,9 @@
     },
     {
      "tag": "everlit:export_builder_t4"
+    },
+    {
+     "item": "productivebees:honeycomb_milky"
     }
    ],
    "results": [
@@ -1992,7 +1995,8 @@
    "vinery:cristel_wine",
    "bakery:chocolate_gateau",
    "#everlit:export_builder_t4",
-   "farmersdelight:organic_compost"
+   "farmersdelight:organic_compost",
+   "productivebees:honeycomb_milky"
   ],
   "source": "docs/ch4.md（2.0 产线加深），丰饶会：机械动力搅拌盆加热。四道汤、水晶葡萄酒、巧克力蛋糕，加一个营造构件。副产物：一块有机堆肥，去向：切片模组的搅拌配方做肥料，或直接铺地"
  },
@@ -5261,5 +5265,16 @@
    "occultism:ritual/summon_marid_crusher"
   ],
   "source": "第6章矿物增产上限5倍。粉碎灵仪式另需上一阶工艺核心与任意火种"
+ },
+ {
+  "id": "rancher_treat",
+  "type": "shapeless",
+  "output": "everlit:rancher_treat",
+  "count": 1,
+  "ingredients": [
+   "productivebees:honeycomb_milky",
+   "productivebees:honey_treat"
+  ],
+  "source": "丰饶会三阶。牧场蜂的牛奶蜜脾包住蜂蜜点心。"
  }
 ]

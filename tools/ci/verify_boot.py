@@ -215,6 +215,24 @@ def verify_machine_tiers(reg, sheets):
     return not bad, detail
 
 
+def verify_rancher(reg):
+    rows = (load(reg / "recipes_ns_productivebees.json") or {}).get("recipes", [])
+    recipes = {r["id"]: r["json"] for r in rows}
+    breed = recipes.get("productivebees:bee_breeding/rancher_bee", {})
+    parents = {breed.get("parent1"), breed.get("parent2")}
+    if (breed.get("type") != "productivebees:bee_breeding"
+            or parents != {"productivebees:lumber_bee", "productivebees:sweat_bee"}
+            or breed.get("offspring") != ["productivebees:rancher_bee"]):
+        return False, "没有核实伐木蜂和汗蜂杂交出牧场蜂"
+    hive = recipes.get("productivebees:bee_produce/rancher_bee", {})
+    if (hive.get("type") != "productivebees:advanced_beehive"
+            or hive.get("ingredient") != "productivebees:rancher_bee"
+            or not any(r.get("item", {}).get("item") == "productivebees:honeycomb_milky"
+                       and r.get("chance", 100) > 0 for r in hive.get("results", []))):
+        return False, "没有核实牧场蜂的高级蜂箱产物"
+    return True, "伐木蜂和汗蜂杂交、牧场蜂高级蜂箱牛奶蜜脾"
+
+
 def verify_collection(reg, sheets, mods):
     spec = load(sheets / "collections.json")
     items = set((load(reg / "items.json") or {}).get("ids", []))
@@ -319,6 +337,7 @@ def main(out_dir: Path) -> int:
         load(reg / "ore_yields.json") or {}, set((load(reg / "ore_ids.json") or {}).get("ids", [])),
         ROOT / "build" / "server"))
     report("进世界后的气动工艺燃料表", *verify_fuels(reg))
+    report("丰饶会牧场蜂育种与蜂箱", *verify_rancher(reg))
     report("收藏章食谱、蜂种与水域", *verify_collection(reg, sheets, out_dir.parent / "server/mods"))
     for log_name in ("latest.log", "latest-second.log"):
         log_path = out_dir / log_name

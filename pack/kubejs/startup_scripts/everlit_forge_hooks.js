@@ -130,3 +130,7 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerEvent$PlayerCh
 ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerInteractEvent$EntityInteract', function (event) {
   if (global.everlitObserveBee) everlitGuard('蜂种图鉴', global.everlitObserveBee, event)
 })
+
+ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingEntityUseItemEvent$Finish', function (event) {
+  if (global.everlitMeal) everlitGuard('远征口粮', global.everlitMeal, event)
+})

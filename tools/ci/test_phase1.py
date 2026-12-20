@@ -1883,6 +1883,18 @@ class PhaseOne(unittest.TestCase):
             m = re.fullmatch("kindling_(?:blank_)?([a-z]+)_t([3-7])", recipe["id"])
             if not m:
                 continue
+            # 拆开牧场点心，扣除逐项断言的两份新增蜜脾。保留原版供料指纹。
+            if recipe["id"] == "kindling_harvest_t3":
+                treat = next(r for r in recipes if r["id"] == "rancher_treat")
+                self.assertEqual((treat["type"], treat["output"], treat["count"]),
+                                 ("shapeless", "everlit:rancher_treat", 1))
+                self.assertCountEqual(treat["ingredients"], ["productivebees:honeycomb_milky", "productivebees:honey_treat"])
+                self.assertEqual(recipe["json"]["ingredients"][1], {"item": "everlit:rancher_treat"})
+                self.assertEqual(recipe["refs"][1], "everlit:rancher_treat")
+                recipe["json"]["ingredients"][1]["item"] = recipe["refs"][1] = "productivebees:honey_treat"
+            if recipe["id"] == "kindling_harvest_t4":
+                self.assertEqual(recipe["json"]["ingredients"].pop(), {"item": "productivebees:honeycomb_milky"})
+                self.assertEqual(recipe["refs"].pop(), "productivebees:honeycomb_milky")
             # 先把冲压件展开为原来的原料。新增辅料和废料另有逐项断言。
             # 下方沿用 2.0.1 供料指纹，任何旧材料、数量、工时或电压改变都仍会失败。
             key = f"press_{m[1]}_t{m[2]}"
