@@ -82,6 +82,9 @@ def write_recipe_tests(out_dir: Path):
     for row in everlit_gen.read_csv(ROOT / "design" / "sheets" / "loot.csv"):
         bosses.append({"entity": row["entity"], "item": row["item"], "count": int(row["count"]),
                        "structure": row.get("structure", ""), "dimension": row.get("dimension", "")})
+    # 来自事实表的入门配方和缺料反例也要给出空字符串。缺字段经 JS 转字会变成非空的 "null"。
+    for craft in crafts:
+        craft.setdefault("stage", "")
     (out_dir / "crafts_expected.json").write_text(json.dumps({"crafts": crafts}, ensure_ascii=False), encoding="utf-8")
     (out_dir / "recipes_expected.json").write_text(json.dumps({"present": present, "absent": absent}, ensure_ascii=False), encoding="utf-8")
     (out_dir / "machines_expected.json").write_text(json.dumps({"runs": machine_runs(recipes)}, ensure_ascii=False), encoding="utf-8")

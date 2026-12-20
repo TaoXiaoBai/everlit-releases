@@ -1907,6 +1907,9 @@ class PhaseOne(unittest.TestCase):
             crafts = json.loads((out / "crafts_expected.json").read_text(encoding="utf-8"))["crafts"]
         bronze = [c for c in crafts if c["out"] == "gtceu:bronze_dust" and not c["negative"]]
         self.assertEqual(1, len(bronze))
+        self.assertEqual(bronze[0]["stage"], "")
+        self.assertEqual([(c["name"], c["stage"]) for c in crafts if c["stage"]],
+                         [("hunt_license_ch4", "everlit_volcano_hunt")])
         self.assertCountEqual(["gtceu:copper_dust"] * 3 + ["gtceu:tin_dust"] + [""] * 5, bronze[0]["grid"])
         self.assertEqual((3, []), (bronze[0]["count"], bronze[0]["remains"]))
         cases = expected["light"]["ch1_light"]

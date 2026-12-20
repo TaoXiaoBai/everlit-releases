@@ -1287,7 +1287,10 @@ function everlitSelftestCraftList() {
     for (var k = 0; k < kept.size(); k++) {
       remains.push(everlitSelftestStr(kept.get(k)))
     }
-    out.push([everlitSelftestStr(entry.get('name')), grid, everlitSelftestStr(entry.get('out')), everlitSelftestNum(entry.get('count')), remains, String(entry.get('negative')) == 'true', everlitSelftestStr(entry.get('stage'))])
+    var stage = entry.get('stage')
+    out.push([everlitSelftestStr(entry.get('name')), grid, everlitSelftestStr(entry.get('out')),
+      everlitSelftestNum(entry.get('count')), remains, String(entry.get('negative')) == 'true',
+      stage == null ? '' : everlitSelftestStr(stage)])
   }
   return out
 }
