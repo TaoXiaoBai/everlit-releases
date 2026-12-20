@@ -78,6 +78,11 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingHurtEvent', fu
   if (global.everlitDangerIndirect) everlitGuard('塔外威胁伤害', global.everlitDangerIndirect, event)
 })
 
+// Forge 扣除护甲和吸收量后的伤害。完全格挡或吸收不记失误。
+ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingDamageEvent', function (event) {
+  if (global.everlitDuelDamage) everlitGuard('无伤首领', global.everlitDuelDamage, event)
+})
+
 // 只接玩家列表，不改名字、队伍或聊天签名。
 ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerEvent$TabListNameFormat', function (event) {
   if (global.everlitTitleFormat) global.everlitTitleFormat(event)

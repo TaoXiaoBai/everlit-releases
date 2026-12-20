@@ -1025,6 +1025,24 @@ class Expansion(unittest.TestCase):
         profile = ci_inputs.ROOT / "tools/ci/client_profile.txt"
         self.assertFalse(profile.is_file() and profile.read_text().strip() == "player")
 
+    def test_flawless_encounters(self):
+        import subprocess
+        path = ci_inputs.ROOT / "tools/ci/test_flawless.cjs"
+        events = json.loads(subprocess.check_output(["node", str(path)], cwd=ci_inputs.ROOT))
+        for mob, goal in (("wither", "wither"), ("elder_guardian", "guardian"), ("warden", "warden")):
+            cases = events["minecraft:" + mob]
+            award = "/flawless_" + goal
+            self.assertEqual(cases["clean"], ["a" + award])
+            self.assertEqual(cases["hurt"], [])
+            self.assertEqual(cases["first"], [])
+            self.assertEqual(cases["team"], ["b" + award])
+            self.assertEqual(cases["blocked"], ["a" + award])
+            self.assertEqual(cases["rejoin"], [])
+            quest = self.quests["flawless_" + goal]
+            self.assertEqual(quest["tasks"][0]["advancement"], "everlit:trial" + award)
+            self.assertTrue(quest["optional"])
+            self.assertFalse(quest.get("rewards"))
+
     def test_menu_timing(self):
         start = "[20Dec2026 23:59:12.999] [main/INFO] [Launcher/]: ModLauncher running: args"
         log = "[00:02:12] [KubeJS/]: [everlit-ci] screen: 无 -> "

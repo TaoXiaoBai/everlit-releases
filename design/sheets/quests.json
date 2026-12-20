@@ -64159,6 +64159,93 @@
      ]
     }
    ]
+  },
+  {
+   "key": "flawless",
+   "file": "flawless",
+   "title": "无伤远征",
+   "group": "affairs",
+   "icon": "minecraft:shield",
+   "quests": [
+    {
+     "key": "flawless_wither",
+     "title": "无伤 · 凋灵",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "五级灯亮后挑战凋灵。玩家与这只首领之间第一次有一方扣血时开战，直到它死亡。若首领先打伤你，这一场已经失败。",
+      "开战时和首领死时都要在它身边 64 格内，并在这个范围内亲手打掉过它的血。生存或冒险模式参加，不必抢最后一击。",
+      "每人单独算。开战后任何来源扣血都算受伤，摔伤也算。盾牌或吸收完全抵消的不算。回血、离开和重登不能重来，要换一只首领。",
+      "个人进度只发给达标者。任务书会共享队伍完成记录。这个挑战不发币，不计入领令目标。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:trial/flawless_wither",
+       "name": "无伤 · 凋灵"
+      }
+     ],
+     "icon": "minecraft:nether_star",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "flawless_guardian",
+     "title": "无伤 · 远古守卫者",
+     "pos": [
+      3,
+      0
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "五级灯亮后挑战远古守卫者。玩家与这只首领之间第一次有一方扣血时开战，直到它死亡。若首领先打伤你，这一场已经失败。",
+      "开战时和首领死时都要在它身边 64 格内，并在这个范围内亲手打掉过它的血。生存或冒险模式参加，不必抢最后一击。",
+      "每人单独算。开战后任何来源扣血都算受伤，摔伤也算。盾牌或吸收完全抵消的不算。回血、离开和重登不能重来，要换一只首领。",
+      "个人进度只发给达标者。任务书会共享队伍完成记录。这个挑战不发币，不计入领令目标。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:trial/flawless_guardian",
+       "name": "无伤 · 远古守卫者"
+      }
+     ],
+     "icon": "minecraft:wet_sponge",
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "flawless_warden",
+     "title": "无伤 · 监守者",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "challenge_intro"
+     ],
+     "text": [
+      "五级灯亮后挑战监守者。玩家与这只首领之间第一次有一方扣血时开战，直到它死亡。若首领先打伤你，这一场已经失败。",
+      "开战时和首领死时都要在它身边 64 格内，并在这个范围内亲手打掉过它的血。生存或冒险模式参加，不必抢最后一击。",
+      "每人单独算。开战后任何来源扣血都算受伤，摔伤也算。盾牌或吸收完全抵消的不算。回血、离开和重登不能重来，要换一只首领。",
+      "个人进度只发给达标者。任务书会共享队伍完成记录。这个挑战不发币，不计入领令目标。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:trial/flawless_warden",
+       "name": "无伤 · 监守者"
+      }
+     ],
+     "icon": "minecraft:sculk_catalyst",
+     "optional": true,
+     "hide_until_deps_complete": true
+    }
+   ]
   }
  ],
  "facts": [
