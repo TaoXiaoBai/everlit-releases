@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "survey_dry"
+	group: "4D837B0DA1C339C3"
+	icon: "minecraft:cactus"
+	id: "31FFCC4981700219"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.q.3c13619548ca06a4.d0}"
+				"{everlit.q.3c13619548ca06a4.d1}"
+			]
+			icon: "minecraft:cactus"
+			id: "3C13619548CA06A4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_desert"
+					criterion: ""
+					id: "4E05D828A3D46942"
+					title: "{everlit.q.3c13619548ca06a4.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_desert.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C13619548CA06A4"]
+			description: [
+				"{everlit.q.728e794a16148584.d0}"
+				"{everlit.q.728e794a16148584.d1}"
+			]
+			icon: "minecraft:acacia_sapling"
+			id: "728E794A16148584"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_savanna"
+					criterion: ""
+					id: "51D9E8C2DE97683D"
+					title: "{everlit.q.728e794a16148584.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_savanna.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["728E794A16148584"]
+			description: [
+				"{everlit.q.08ae10c5d12cef5d.d0}"
+				"{everlit.q.08ae10c5d12cef5d.d1}"
+			]
+			icon: "minecraft:hay_block"
+			id: "08AE10C5D12CEF5D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_savanna_plateau"
+					criterion: ""
+					id: "3488AB27EA234550"
+					title: "{everlit.q.08ae10c5d12cef5d.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_savanna_plateau.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["08AE10C5D12CEF5D"]
+			description: [
+				"{everlit.q.791fcd28b42d913a.d0}"
+				"{everlit.q.791fcd28b42d913a.d1}"
+			]
+			icon: "minecraft:feather"
+			id: "791FCD28B42D913A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_windswept_savanna"
+					criterion: ""
+					id: "4D4A5BB51F0E1F5E"
+					title: "{everlit.q.791fcd28b42d913a.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_windswept_savanna.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.q.7f4f15123025cfe1.d0}"
+				"{everlit.q.7f4f15123025cfe1.d1}"
+			]
+			icon: "minecraft:red_sand"
+			id: "7F4F15123025CFE1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_badlands"
+					criterion: ""
+					id: "14808CC4D80B5F30"
+					title: "{everlit.q.7f4f15123025cfe1.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_badlands.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7F4F15123025CFE1"]
+			description: [
+				"{everlit.q.5146014118f2ad7d.d0}"
+				"{everlit.q.5146014118f2ad7d.d1}"
+			]
+			icon: "minecraft:terracotta"
+			id: "5146014118F2AD7D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_eroded_badlands"
+					criterion: ""
+					id: "71E9BFB08A8E1351"
+					title: "{everlit.q.5146014118f2ad7d.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_eroded_badlands.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5146014118F2AD7D"]
+			description: [
+				"{everlit.q.559cdd8bc3db2eac.d0}"
+				"{everlit.q.559cdd8bc3db2eac.d1}"
+			]
+			icon: "minecraft:dead_bush"
+			id: "559CDD8BC3DB2EAC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_wooded_badlands"
+					criterion: ""
+					id: "6E1C262265059436"
+					title: "{everlit.q.559cdd8bc3db2eac.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_wooded_badlands.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["559CDD8BC3DB2EAC"]
+			description: [
+				"{everlit.q.75e3eefe34c3051f.d0}"
+				"{everlit.q.75e3eefe34c3051f.d1}"
+			]
+			icon: "minecraft:glass_bottle"
+			id: "75E3EEFE34C3051F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/terralith_desert_oasis"
+					criterion: ""
+					id: "2741E32A96DDC875"
+					title: "{everlit.q.75e3eefe34c3051f.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_terralith_desert_oasis.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.q.1f1689dcbbcb2581.d0}"
+				"{everlit.q.1f1689dcbbcb2581.d1}"
+			]
+			icon: "minecraft:red_sandstone"
+			id: "1F1689DCBBCB2581"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/terralith_bryce_canyon"
+					criterion: ""
+					id: "4360D03D40EFBDE7"
+					title: "{everlit.q.1f1689dcbbcb2581.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_terralith_bryce_canyon.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1F1689DCBBCB2581"]
+			description: [
+				"{everlit.q.26cf7c632621f87d.d0}"
+				"{everlit.q.26cf7c632621f87d.d1}"
+			]
+			icon: "minecraft:brush"
+			id: "26CF7C632621F87D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/terralith_ancient_sands"
+					criterion: ""
+					id: "374A700C52BCACB8"
+					title: "{everlit.q.26cf7c632621f87d.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_terralith_ancient_sands.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["26CF7C632621F87D"]
+			description: [
+				"{everlit.q.388519383befad9f.d0}"
+				"{everlit.q.388519383befad9f.d1}"
+			]
+			icon: "minecraft:sandstone"
+			id: "388519383BEFAD9F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/terralith_desert_spires"
+					criterion: ""
+					id: "69F57BD9B75D69A6"
+					title: "{everlit.q.388519383befad9f.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_terralith_desert_spires.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["388519383BEFAD9F"]
+			description: [
+				"{everlit.q.3bc4e06ccfa50e03.d0}"
+				"{everlit.q.3bc4e06ccfa50e03.d1}"
+			]
+			icon: "minecraft:melon_slice"
+			id: "3BC4E06CCFA50E03"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/terralith_red_oasis"
+					criterion: ""
+					id: "3A7249E3D1B999B0"
+					title: "{everlit.q.3bc4e06ccfa50e03.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_terralith_red_oasis.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.survey_dry.sub0}"]
+	title: "{everlit.chapter.survey_dry.title}"
+}

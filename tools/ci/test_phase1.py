@@ -270,6 +270,63 @@ class Expansion(unittest.TestCase):
         self.pages = {c["key"]: c for c in self.book["chapters"]}
         self.quests = {q["key"]: q for c in self.pages.values() for q in c["quests"]}
 
+    def test_field_surveys(self):
+        import subprocess
+        root = ci_inputs.ROOT
+        pages = [c for c in self.pages.values() if c["group"] == "survey"]
+        self.assertEqual(len(pages), 12)
+        keys = {q["key"] for page in pages for q in page["quests"]}
+        self.assertEqual(keys, {k for k, q in self.quests.items() if "survey" in q})
+        self.assertEqual(len(keys), 144)
+        for k, quest in self.quests.items():
+            if k not in keys:
+                self.assertFalse(keys.intersection(quest.get("deps", [])), k)
+        scripts = root / "pack/kubejs/server_scripts"
+        adv = root / "pack/kubejs/data/everlit/advancements/survey"
+        sites = json.loads((scripts / "everlit_generated_survey.js").read_text().split(" = ", 1)[1])
+        self.assertEqual({k.removeprefix("survey_") for k in keys}, {p.stem for p in adv.glob("*.json")})
+        expected, samples, tips, english_tips, counts = {}, set(), set(), set(), {}
+        en = json.loads((root / "design/sheets/quests_en.json").read_text())
+        for page in pages:
+            self.assertEqual(len(page["quests"]), 12)
+            for n, q in enumerate(page["quests"]):
+                key = q["key"].removeprefix("survey_")
+                self.assertTrue(q["optional"])
+                self.assertFalse(q.get("rewards") or q.get("hide_until_deps_complete"))
+                self.assertEqual(len(q["deps"]), 1)
+                if q["survey"]["biome"] == "ad_astra:orbit":
+                    self.assertEqual(q["deps"], ["ch6_start"])
+                elif n % 4:
+                    self.assertEqual(q["deps"], [page["quests"][n - 1]["key"]])
+                else:
+                    self.assertRegex(q["deps"][0], r"^ch[1-6]_start$")
+                self.assertEqual(q["tasks"], [{"advancement": "everlit:survey/" + key, "name": "勘察 · " + q["title"]}])
+                spec = q["survey"]
+                dim, biome = spec["dimension"], spec["biome"]
+                self.assertEqual(set(spec), {"dimension", "biome"})
+                self.assertNotIn(biome, expected)
+                self.assertNotIn(q["icon"], samples)
+                self.assertNotIn(q["icon"], {"minecraft:air", "minecraft:spyglass"})
+                expected[biome] = {"key": key, "dimension": dim, "sample": q["icon"]}
+                samples.add(q["icon"])
+                counts[dim] = counts.get(dim, 0) + 1
+                self.assertIn(biome, q["text"][0])
+                self.assertIn("蹲下对空右击", q["text"][0])
+                name = "everlit.quest." + q["key"] + "."
+                self.assertIn(biome, en[name + "text0"])
+                self.assertIn("spyglass", en[name + "text0"])
+                tips.add(q["text"][1])
+                english_tips.add(en[name + "text1"])
+                data = json.loads((adv / (key + ".json")).read_text())
+                self.assertEqual(data, {"criteria": {"record": {"trigger": "minecraft:impossible"}}})
+        self.assertEqual(expected, sites)
+        self.assertEqual(len(tips), len(keys))
+        self.assertEqual(len(english_tips), len(keys))
+        self.assertEqual(len(counts), 14)
+        self.assertEqual(counts["minecraft:overworld"], 84)
+        self.assertEqual(sites["ad_astra:orbit"]["dimension"], "ad_astra:earth_orbit")
+        subprocess.run(["node", "tools/ci/test_survey.cjs"], cwd=root, check=True)
+
     def test_quest_sync_text_keys(self):
         # 对照未缩写的生成结果，不允许改变进度编号、空行和任何其他字段。
         root = ci_inputs.ROOT

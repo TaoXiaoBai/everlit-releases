@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "survey_nether"
+	group: "4D837B0DA1C339C3"
+	icon: "minecraft:golden_boots"
+	id: "54C0EE39F835506F"
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.q.32db058786744406.d0}"
+				"{everlit.q.32db058786744406.d1}"
+			]
+			icon: "minecraft:golden_boots"
+			id: "32DB058786744406"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_nether_wastes"
+					criterion: ""
+					id: "77010E08B0D429F7"
+					title: "{everlit.q.32db058786744406.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_nether_wastes.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["32DB058786744406"]
+			description: [
+				"{everlit.q.566ea1273c78dac8.d0}"
+				"{everlit.q.566ea1273c78dac8.d1}"
+			]
+			icon: "minecraft:crimson_fungus"
+			id: "566EA1273C78DAC8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_crimson_forest"
+					criterion: ""
+					id: "67816BBB590F6A52"
+					title: "{everlit.q.566ea1273c78dac8.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_crimson_forest.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["566EA1273C78DAC8"]
+			description: [
+				"{everlit.q.7d27ae1ab8065956.d0}"
+				"{everlit.q.7d27ae1ab8065956.d1}"
+			]
+			icon: "minecraft:warped_fungus"
+			id: "7D27AE1AB8065956"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_warped_forest"
+					criterion: ""
+					id: "5FB0E6ECE54AB9EE"
+					title: "{everlit.q.7d27ae1ab8065956.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_warped_forest.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7D27AE1AB8065956"]
+			description: [
+				"{everlit.q.032b27aff7fc44be.d0}"
+				"{everlit.q.032b27aff7fc44be.d1}"
+			]
+			icon: "minecraft:soul_lantern"
+			id: "032B27AFF7FC44BE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_soul_sand_valley"
+					criterion: ""
+					id: "54E97686223C5827"
+					title: "{everlit.q.032b27aff7fc44be.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_soul_sand_valley.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.q.4ecf244451a7bf42.d0}"
+				"{everlit.q.4ecf244451a7bf42.d1}"
+			]
+			icon: "minecraft:blackstone"
+			id: "4ECF244451A7BF42"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_basalt_deltas"
+					criterion: ""
+					id: "482BDACAF54D882D"
+					title: "{everlit.q.4ecf244451a7bf42.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_basalt_deltas.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4ECF244451A7BF42"]
+			description: [
+				"{everlit.q.147f072568cab32a.d0}"
+				"{everlit.q.147f072568cab32a.d1}"
+			]
+			icon: "minecraft:cobblestone"
+			id: "147F072568CAB32A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/incendium_ash_barrens"
+					criterion: ""
+					id: "5299536D8CD687CA"
+					title: "{everlit.q.147f072568cab32a.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_incendium_ash_barrens.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["147F072568CAB32A"]
+			description: [
+				"{everlit.q.2ad565c0d33f557f.d0}"
+				"{everlit.q.2ad565c0d33f557f.d1}"
+			]
+			icon: "minecraft:gold_ingot"
+			id: "2AD565C0D33F557F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/incendium_infernal_dunes"
+					criterion: ""
+					id: "1C28F435752A950A"
+					title: "{everlit.q.2ad565c0d33f557f.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_incendium_infernal_dunes.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2AD565C0D33F557F"]
+			description: [
+				"{everlit.q.21d02b7f4b803061.d0}"
+				"{everlit.q.21d02b7f4b803061.d1}"
+			]
+			icon: "minecraft:warped_nylium"
+			id: "21D02B7F4B803061"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/incendium_inverted_forest"
+					criterion: ""
+					id: "0F45DBA1D0582762"
+					title: "{everlit.q.21d02b7f4b803061.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_incendium_inverted_forest.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.q.135ae0f4c51b47e5.d0}"
+				"{everlit.q.135ae0f4c51b47e5.d1}"
+			]
+			icon: "minecraft:quartz"
+			id: "135AE0F4C51B47E5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/incendium_quartz_flats"
+					criterion: ""
+					id: "493D8227EE65EAED"
+					title: "{everlit.q.135ae0f4c51b47e5.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_incendium_quartz_flats.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["135AE0F4C51B47E5"]
+			description: [
+				"{everlit.q.668a6b26ae4fc598.d0}"
+				"{everlit.q.668a6b26ae4fc598.d1}"
+			]
+			icon: "minecraft:magma_cream"
+			id: "668A6B26AE4FC598"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/incendium_volcanic_deltas"
+					criterion: ""
+					id: "63623F839BA22122"
+					title: "{everlit.q.668a6b26ae4fc598.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_incendium_volcanic_deltas.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["668A6B26AE4FC598"]
+			description: [
+				"{everlit.q.3ea438e852e4b91f.d0}"
+				"{everlit.q.3ea438e852e4b91f.d1}"
+			]
+			icon: "minecraft:weeping_vines"
+			id: "3EA438E852E4B91F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/incendium_weeping_valley"
+					criterion: ""
+					id: "46B7DDBB78DB5621"
+					title: "{everlit.q.3ea438e852e4b91f.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_incendium_weeping_valley.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3EA438E852E4B91F"]
+			description: [
+				"{everlit.q.445053f35b0e1b0e.d0}"
+				"{everlit.q.445053f35b0e1b0e.d1}"
+			]
+			icon: "minecraft:milk_bucket"
+			id: "445053F35B0E1B0E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/incendium_withered_forest"
+					criterion: ""
+					id: "1E599AE2A6E9F517"
+					title: "{everlit.q.445053f35b0e1b0e.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_incendium_withered_forest.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.survey_nether.sub0}"]
+	title: "{everlit.chapter.survey_nether.title}"
+}
