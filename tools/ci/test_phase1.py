@@ -165,7 +165,7 @@ class MachineTiers(unittest.TestCase):
         item = "test:machine"
         hull = "gtceu:mv_machine_hull"
         slots = [{"item": hull}, {"tag": "gtceu:circuits/mv"}]
-        row = {"result": {"item": item}, "ingredients": slots}
+        row = {"type": "minecraft:crafting_shapeless", "result": {"item": item}, "ingredients": slots}
         graph = {"test:make": ["craft", ["i:" + item], []]}
         objects = {"test:make": [["i:" + item], [["i:" + hull], ["i:test:circuit"]]]}
         files = {
@@ -180,6 +180,25 @@ class MachineTiers(unittest.TestCase):
         with patch.object(verify_boot, "load", lambda p: files[p.name]), \
              patch.object(everlit_gen, "machine_tiers", return_value=table):
             self.assertTrue(valid())
+            inputs = objects["test:make"][1]
+            for kind, limit, field in [("minecraft:crafting_shapeless", 9, "ingredients"),
+                                       ("industrialforegoing:dissolution_chamber", 8, "input")]:
+                row["type"] = kind
+                row[field] = slots
+                slots[2:] = [{"item": "test:a"}] * (limit - 2)
+                inputs[2:] = [["i:test:a", "i:test:b"]] * (limit - 2)
+                self.assertTrue(valid())
+                slots.append({"item": "test:b"})
+                self.assertFalse(valid())
+                inputs.append(["i:test:b"])
+                self.assertFalse(valid())
+                slots.pop()
+                self.assertFalse(valid())
+                inputs.pop()
+                self.assertTrue(valid())
+                del row[field]
+            del slots[2:], inputs[2:]
+            row.update(type="minecraft:crafting_shapeless", ingredients=slots)
             original = objects.pop("test:make")
             objects["test:other"] = [["i:test:other"], [["i:test:wire"]]]
             self.assertFalse(valid())
@@ -199,6 +218,17 @@ class MachineTiers(unittest.TestCase):
             self.assertTrue(valid())
             graph["test:free"][2][0].append("i:test:wire")
             self.assertFalse(valid())
+
+
+    def test_machine_grid_is_specific_to_its_station(self):
+        check = verify_boot.machine_slot_error
+        self.assertIsNotNone(check({"pattern": ["ABCD"]}, [1]*4, [1]*4))
+        self.assertIsNotNone(check({"pattern": ["A", "BB"]}, [1]*3, [1]*3))
+        self.assertIsNone(check({"type": "create:mechanical_crafting", "pattern": ["AAAAA"]*5},
+                                [1]*25, [1]*25))
+        self.assertIsNone(check({"type": "draconicevolution:fusion_crafting"}, [1]*9, [1]*9))
+        self.assertIsNotNone(check({"type": "draconicevolution:fusion_crafting"}, [1]*9, [1]*8))
+        self.assertIsNotNone(check({"type": "test:unknown"}, [1], [1]))
 
 
 class OreYields(unittest.TestCase):

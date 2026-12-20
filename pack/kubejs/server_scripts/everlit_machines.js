@@ -41,6 +41,9 @@ ServerEvents.recipes(function (event) {
       var field = data.input ? 'input' : 'ingredients'
       var items = data[field]
       if (slots === 'add') {
+        var limit = data.type === 'minecraft:crafting_shapeless' ? 9 :
+          data.type === 'industrialforegoing:dissolution_chamber' ? 8 : 0
+        if (items.length + 2 > limit) throw new Error('归位追加超过输入槽上限 ' + id + ' ' + limit)
         items.push(hull, circuit)
       } else {
         var old = items.slice()

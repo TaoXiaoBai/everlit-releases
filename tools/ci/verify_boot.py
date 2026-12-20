@@ -160,6 +160,33 @@ def verify_capabilities(reg, sheets):
     return not bad, "、".join(sorted(bad)[:10]) if bad else f"{len(gates)} 条能力配方及传送机双核心"
 
 
+def machine_slot_error(recipe, slots, inputs):
+    """按输入格计数。标签里的多个候选只占一格，溶解室的流体另计。"""
+    kind = recipe.get("type")
+    pattern = recipe.get("pattern")
+    if pattern is not None:
+        if not pattern or not pattern[0] or any(len(row) != len(pattern[0]) for row in pattern):
+            return "归位图案行宽不一致或为空"
+        # 动力合成器按拼接的实际图案摆放，没有普通工作台的三格边长限制。
+        if kind != "create:mechanical_crafting" and (len(pattern) > 3 or len(pattern[0]) > 3):
+            return "有序配方超过 3×3"
+        capacity = len(pattern) * len(pattern[0])
+    elif kind == "industrialforegoing:dissolution_chamber":
+        capacity = 8
+    elif kind == "minecraft:crafting_shapeless":
+        capacity = 9
+    elif kind == "draconicevolution:fusion_crafting":
+        # 聚合每种输入对应一个注入器。保留原槽位，不按普通工作台限格。
+        capacity = len(slots)
+    else:
+        return f"缺少输入格规则 {kind}"
+    if max(len(slots), len(inputs)) > capacity:
+        return f"超过输入槽上限 {capacity}，配方 {len(slots)} 格，对象 {len(inputs)} 格"
+    if len(slots) != len(inputs):
+        return f"原料数不一致，配方 {len(slots)} 格，对象 {len(inputs)} 格"
+    return None
+
+
 def verify_machine_tiers(reg, sheets):
     """配方对象与序列化输入交叉核对。只有用原机重新绑定灵魂才是允许的同物品产出。"""
     tiers = everlit_gen.machine_tiers(sheets)
@@ -196,6 +223,9 @@ def verify_machine_tiers(reg, sheets):
             continue
         inspected += 1
         inputs = objects[rid][1]
+        error = machine_slot_error(recipe, slots, inputs)
+        if error:
+            bad.append(f"{rid} {error}")
         choices = {"i:" + member for member in tags[circuit]}
         if ["i:" + hull] not in inputs or not any(group and set(group) <= choices for group in inputs):
             bad.append(rid + " 配方对象未要求外壳或电路")
