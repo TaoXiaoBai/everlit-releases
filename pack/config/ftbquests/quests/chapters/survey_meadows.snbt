@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "survey_meadows"
+	group: "4D837B0DA1C339C3"
+	icon: "minecraft:spyglass"
+	id: "3FC9BD058B47E867"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.survey_minecraft_plains.text0}"
+				"{everlit.quest.survey_minecraft_plains.text1}"
+			]
+			icon: "minecraft:wheat_seeds"
+			id: "2A53BA788AABC430"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_plains"
+					criterion: ""
+					id: "6BD87DCF6668F07A"
+					title: "{everlit.quest.survey_minecraft_plains.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_plains.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2A53BA788AABC430"]
+			description: [
+				"{everlit.quest.survey_minecraft_sunflower_plains.text0}"
+				"{everlit.quest.survey_minecraft_sunflower_plains.text1}"
+			]
+			icon: "minecraft:sunflower"
+			id: "23751DA8318F8E0D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_sunflower_plains"
+					criterion: ""
+					id: "350FFCF62FBCFF1A"
+					title: "{everlit.quest.survey_minecraft_sunflower_plains.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_sunflower_plains.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["23751DA8318F8E0D"]
+			description: [
+				"{everlit.quest.survey_minecraft_forest.text0}"
+				"{everlit.quest.survey_minecraft_forest.text1}"
+			]
+			icon: "minecraft:oak_sapling"
+			id: "5FEC817F892E3A24"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_forest"
+					criterion: ""
+					id: "36D31ACD4E010E75"
+					title: "{everlit.quest.survey_minecraft_forest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_forest.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5FEC817F892E3A24"]
+			description: [
+				"{everlit.quest.survey_minecraft_birch_forest.text0}"
+				"{everlit.quest.survey_minecraft_birch_forest.text1}"
+			]
+			icon: "minecraft:birch_log"
+			id: "032D808685A90981"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_birch_forest"
+					criterion: ""
+					id: "111447BD1099EC3F"
+					title: "{everlit.quest.survey_minecraft_birch_forest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_birch_forest.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.survey_minecraft_flower_forest.text0}"
+				"{everlit.quest.survey_minecraft_flower_forest.text1}"
+			]
+			icon: "minecraft:flower_pot"
+			id: "003E827E77A3D97A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_flower_forest"
+					criterion: ""
+					id: "2834DC704FDBDC1C"
+					title: "{everlit.quest.survey_minecraft_flower_forest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_flower_forest.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["003E827E77A3D97A"]
+			description: [
+				"{everlit.quest.survey_minecraft_old_growth_birch_forest.text0}"
+				"{everlit.quest.survey_minecraft_old_growth_birch_forest.text1}"
+			]
+			icon: "minecraft:ladder"
+			id: "6BD0161E11601AE5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_old_growth_birch_forest"
+					criterion: ""
+					id: "48EA7B1E8734AC86"
+					title: "{everlit.quest.survey_minecraft_old_growth_birch_forest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_old_growth_birch_forest.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6BD0161E11601AE5"]
+			description: [
+				"{everlit.quest.survey_minecraft_cherry_grove.text0}"
+				"{everlit.quest.survey_minecraft_cherry_grove.text1}"
+			]
+			icon: "minecraft:pink_petals"
+			id: "3E565C274F7685C6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_cherry_grove"
+					criterion: ""
+					id: "4F7A969B84C5AB9F"
+					title: "{everlit.quest.survey_minecraft_cherry_grove.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_cherry_grove.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3E565C274F7685C6"]
+			description: [
+				"{everlit.quest.survey_minecraft_dark_forest.text0}"
+				"{everlit.quest.survey_minecraft_dark_forest.text1}"
+			]
+			icon: "minecraft:lantern"
+			id: "4B003CED58D2BF96"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_dark_forest"
+					criterion: ""
+					id: "73A5309815A6ED52"
+					title: "{everlit.quest.survey_minecraft_dark_forest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_dark_forest.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.survey_minecraft_meadow.text0}"
+				"{everlit.quest.survey_minecraft_meadow.text1}"
+			]
+			icon: "minecraft:goat_horn"
+			id: "54FCB2C06DA33E73"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_meadow"
+					criterion: ""
+					id: "166C115979669397"
+					title: "{everlit.quest.survey_minecraft_meadow.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_meadow.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["54FCB2C06DA33E73"]
+			description: [
+				"{everlit.quest.survey_minecraft_taiga.text0}"
+				"{everlit.quest.survey_minecraft_taiga.text1}"
+			]
+			icon: "minecraft:sweet_berries"
+			id: "5339C51C4DF55BF9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_taiga"
+					criterion: ""
+					id: "694170D6C3835A75"
+					title: "{everlit.quest.survey_minecraft_taiga.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_taiga.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5339C51C4DF55BF9"]
+			description: [
+				"{everlit.quest.survey_minecraft_old_growth_pine_taiga.text0}"
+				"{everlit.quest.survey_minecraft_old_growth_pine_taiga.text1}"
+			]
+			icon: "minecraft:podzol"
+			id: "417CEDE7C19376CD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_old_growth_pine_taiga"
+					criterion: ""
+					id: "3B0E81EEA299170B"
+					title: "{everlit.quest.survey_minecraft_old_growth_pine_taiga.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_old_growth_pine_taiga.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["417CEDE7C19376CD"]
+			description: [
+				"{everlit.quest.survey_minecraft_old_growth_spruce_taiga.text0}"
+				"{everlit.quest.survey_minecraft_old_growth_spruce_taiga.text1}"
+			]
+			icon: "minecraft:spruce_sapling"
+			id: "43B5ED29160D9A79"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:survey/minecraft_old_growth_spruce_taiga"
+					criterion: ""
+					id: "4B87270AB6E288AC"
+					title: "{everlit.quest.survey_minecraft_old_growth_spruce_taiga.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.survey_minecraft_old_growth_spruce_taiga.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.survey_meadows.sub0}"]
+	title: "{everlit.chapter.survey_meadows.title}"
+}
