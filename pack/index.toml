@@ -204,7 +204,7 @@ hash = "ef620ecd564fb66f0b49091bdf114f482e5ed56136976e1b5730beff4e1826f4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/dispatch.snbt"
-hash = "7fb51017a2eab709b63d4e51ffe6f9458d6c4923bcc22dc21ce682216e8b89b0"
+hash = "2e62cc9dc9c84b8756adb4b87cd048be7606cf79ecba7d93f7a84f76d7fa63b2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/drydock.snbt"
@@ -600,27 +600,27 @@ hash = "f4a10776dbadf7d108cf8ad4a9c821d78417b8b32c412ed8548aa94b35f6ad54"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tower_arcane.snbt"
-hash = "a6f0730145bb6af017703173a2853539cb6d01bc672659da532c8899bfb07403"
+hash = "a6233166898b1ea95c56f5f94e20a3a76f73b0faca21f482bc7505a83f9672db"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tower_artisan.snbt"
-hash = "10d7ceade837d94ffa6c25591a8a0cfd9ddc926860354f41d2368f8cd4a99868"
+hash = "6f795b9a86153a1d692f0a85fbf2625d94e92ea6fa3a7532129bdc48ba0cf940"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tower_builder.snbt"
-hash = "1c4f8f019aae3b7fd94d2d6097253713bd08b02cf5def38a20f0115ee6ee7bff"
+hash = "9bdd993cb34ac376f76dcb925a3a78600850f5c05a0e28c02d84bba82e26cf59"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tower_expedition.snbt"
-hash = "17f67dab03ee8e32d58e761ebbc1d628c7d1e87cb1da9eafdb01ac239cc3ee6c"
+hash = "dcd1efb0b6a4ed7ef0c7a03c9ab1474635c55872a05a45971a70c6765f6a3286"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tower_harvest.snbt"
-hash = "0bcb5c1b8336fbc8c121e5aaa17e922bc0ee9d008b711067614937b63fbdbfec"
+hash = "19a83e7ed00ac517ccdcc8c5cefbec751ab0f1cb3dd8e815198459e11949a58d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tower_nexus.snbt"
-hash = "b4801777e893f9e4a5429bc151d6b16891f91ea15f1e19915e5b40c12bfbb94f"
+hash = "c107c282126f7dc5af395f37f00d4234e58f9b17bf572f8d1a740c84cbb18a13"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/wharfpower.snbt"
@@ -740,11 +740,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "d832793484fbb28c04ae9aec4f2f058cb0203bfb9110aa317216038661f7b2aa"
+hash = "65d9ef32b7d6613f9127fefc515c21c10568e71e252889ad4751742d4b2df8e7"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "9db93879b24b892562e8a60e04bf6efcdbcb2168143d2cc87b38ed6286804efd"
+hash = "208132697554948d2674219e61f6a3ed66874a4b1a1d38b51bf9ba5907e7b901"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -3296,7 +3296,7 @@ hash = "e6592cca0d3a2338de4fdedeff6008c5d98e15c6180e843846d550aa582e3e0e"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_loot.js"
-hash = "5851fbd5d5221d816d13db9489f692bc3044c58825e545d6b15c29714b5ddc03"
+hash = "509fb3ea3c6404c421a0e47fd0b855730afa8efb88ac0d313acb3a3c93ad8bd9"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_loot_limits.js"
@@ -3308,7 +3308,7 @@ hash = "0edbf8f5ee1e4495aca8373ce6b5224204729dd83d3d7cd5e2c8f993124af411"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_mastery.js"
-hash = "a7a42e385bee3fc0becc38791183378fafdd830fe8100baa4776fa5445581f74"
+hash = "0779fafc251f536a40397f978b4dadf64e3458c8a2627fad64566bb93e2d568d"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_ore.js"
@@ -3375,6 +3375,10 @@ file = "kubejs/server_scripts/everlit_party.js"
 hash = "02aeb12b42e170eaa879dd6350b40885ad0d8cc376f90531a71d0f725e54e6b0"
 
 [[files]]
+file = "kubejs/server_scripts/everlit_perks.js"
+hash = "7b08a9b65d4db6d7794ec55537c850393f2163c782f9e9b6ada438fce88f9ac4"
+
+[[files]]
 file = "kubejs/server_scripts/everlit_quay.js"
 hash = "9f69b9033ef47bb9ebc9f3ee5501d1222d58dfd2d94795da744adf64c3ac1278"
 
@@ -3408,7 +3412,7 @@ hash = "6c7d7b0f614267a666e6c662424e4aa3553849405b31ad101068b525231b2e0e"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_weekly.js"
-hash = "0ab9be48a5de194b0ebca362b8daa38705d3c3b8f7b8d8a93e1320e7d6c28416"
+hash = "d8264046ea0f48c7126eabf6a4b3b785b661de6fbee3697d03e62d3717c73bff"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_welcome.js"
@@ -3416,7 +3420,7 @@ hash = "2ab7d363e839ee79fde36293de35cc31b289ed1eb0ac0672a22fbf11d28c127c"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_forge_hooks.js"
-hash = "6c5ce47cbfceeed70d72401714ca5215c73c7ce6d94c44272418a39b363640e0"
+hash = "41e2a440afbefa23ccef9410d7adb14c78b7646559d7dc03835204f3a0fbcb1b"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_generated_registry.js"

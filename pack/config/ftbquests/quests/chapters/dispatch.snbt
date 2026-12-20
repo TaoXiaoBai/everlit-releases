@@ -37,7 +37,10 @@
 		}
 		{
 			dependencies: ["426B6240CDF36812"]
-			description: ["{everlit.quest.master_artisan_pay.text0}"]
+			description: [
+				"{everlit.quest.master_artisan_pay.text0}"
+				"{everlit.quest.master_artisan_pay.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:stonecutter"
 			id: "06F5CBB137097A64"
@@ -68,7 +71,10 @@
 		}
 		{
 			dependencies: ["06F5CBB137097A64"]
-			description: ["{everlit.quest.master_artisan_aid.text0}"]
+			description: [
+				"{everlit.quest.master_artisan_aid.text0}"
+				"{everlit.quest.master_artisan_aid.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:stonecutter"
 			id: "7B929CF165742F5A"
@@ -99,7 +105,10 @@
 		}
 		{
 			dependencies: ["06F5CBB137097A64"]
-			description: ["{everlit.quest.master_artisan_choice.text0}"]
+			description: [
+				"{everlit.quest.master_artisan_choice.text0}"
+				"{everlit.quest.master_artisan_choice.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:stonecutter"
 			id: "70A99421046740DC"
@@ -136,6 +145,7 @@
 			description: [
 				"{everlit.quest.master_artisan_lead.text0}"
 				"{everlit.quest.master_artisan_lead.text1}"
+				"{everlit.quest.master_artisan_lead.text2}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:stonecutter"
@@ -200,7 +210,10 @@
 		}
 		{
 			dependencies: ["2D855563A7408893"]
-			description: ["{everlit.quest.master_nexus_pay.text0}"]
+			description: [
+				"{everlit.quest.master_nexus_pay.text0}"
+				"{everlit.quest.master_nexus_pay.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smithing_table"
 			id: "09B25EE563417596"
@@ -231,7 +244,10 @@
 		}
 		{
 			dependencies: ["09B25EE563417596"]
-			description: ["{everlit.quest.master_nexus_aid.text0}"]
+			description: [
+				"{everlit.quest.master_nexus_aid.text0}"
+				"{everlit.quest.master_nexus_aid.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smithing_table"
 			id: "39F836508EDD493C"
@@ -262,7 +278,10 @@
 		}
 		{
 			dependencies: ["09B25EE563417596"]
-			description: ["{everlit.quest.master_nexus_choice.text0}"]
+			description: [
+				"{everlit.quest.master_nexus_choice.text0}"
+				"{everlit.quest.master_nexus_choice.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smithing_table"
 			id: "0754E9B93FFA7393"
@@ -299,6 +318,7 @@
 			description: [
 				"{everlit.quest.master_nexus_lead.text0}"
 				"{everlit.quest.master_nexus_lead.text1}"
+				"{everlit.quest.master_nexus_lead.text2}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smithing_table"
@@ -363,7 +383,10 @@
 		}
 		{
 			dependencies: ["16293E968C6861E2"]
-			description: ["{everlit.quest.master_arcane_pay.text0}"]
+			description: [
+				"{everlit.quest.master_arcane_pay.text0}"
+				"{everlit.quest.master_arcane_pay.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:lectern"
 			id: "2D357172E8ED736F"
@@ -394,7 +417,10 @@
 		}
 		{
 			dependencies: ["2D357172E8ED736F"]
-			description: ["{everlit.quest.master_arcane_aid.text0}"]
+			description: [
+				"{everlit.quest.master_arcane_aid.text0}"
+				"{everlit.quest.master_arcane_aid.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:lectern"
 			id: "62558755AA8C103B"
@@ -425,7 +451,10 @@
 		}
 		{
 			dependencies: ["2D357172E8ED736F"]
-			description: ["{everlit.quest.master_arcane_choice.text0}"]
+			description: [
+				"{everlit.quest.master_arcane_choice.text0}"
+				"{everlit.quest.master_arcane_choice.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:lectern"
 			id: "2911C595B2F45BCD"
@@ -462,6 +491,7 @@
 			description: [
 				"{everlit.quest.master_arcane_lead.text0}"
 				"{everlit.quest.master_arcane_lead.text1}"
+				"{everlit.quest.master_arcane_lead.text2}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:lectern"
@@ -526,7 +556,10 @@
 		}
 		{
 			dependencies: ["3D679E7DB403191A"]
-			description: ["{everlit.quest.master_expedition_pay.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_pay.text0}"
+				"{everlit.quest.master_expedition_pay.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:cartography_table"
 			id: "3D407962D81F29A8"
@@ -557,7 +590,10 @@
 		}
 		{
 			dependencies: ["3D407962D81F29A8"]
-			description: ["{everlit.quest.master_expedition_aid.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_aid.text0}"
+				"{everlit.quest.master_expedition_aid.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:cartography_table"
 			id: "38DE0687168F1D4A"
@@ -588,7 +624,10 @@
 		}
 		{
 			dependencies: ["3D407962D81F29A8"]
-			description: ["{everlit.quest.master_expedition_choice.text0}"]
+			description: [
+				"{everlit.quest.master_expedition_choice.text0}"
+				"{everlit.quest.master_expedition_choice.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:cartography_table"
 			id: "4E4723EB1E49D486"
@@ -625,6 +664,7 @@
 			description: [
 				"{everlit.quest.master_expedition_lead.text0}"
 				"{everlit.quest.master_expedition_lead.text1}"
+				"{everlit.quest.master_expedition_lead.text2}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:cartography_table"
@@ -689,7 +729,10 @@
 		}
 		{
 			dependencies: ["1CB703A395242158"]
-			description: ["{everlit.quest.master_harvest_pay.text0}"]
+			description: [
+				"{everlit.quest.master_harvest_pay.text0}"
+				"{everlit.quest.master_harvest_pay.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smoker"
 			id: "6BDA06E50D694571"
@@ -720,7 +763,10 @@
 		}
 		{
 			dependencies: ["6BDA06E50D694571"]
-			description: ["{everlit.quest.master_harvest_aid.text0}"]
+			description: [
+				"{everlit.quest.master_harvest_aid.text0}"
+				"{everlit.quest.master_harvest_aid.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smoker"
 			id: "32A6EC777F00757F"
@@ -751,7 +797,10 @@
 		}
 		{
 			dependencies: ["6BDA06E50D694571"]
-			description: ["{everlit.quest.master_harvest_choice.text0}"]
+			description: [
+				"{everlit.quest.master_harvest_choice.text0}"
+				"{everlit.quest.master_harvest_choice.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smoker"
 			id: "367E41D2BA4958E5"
@@ -788,6 +837,7 @@
 			description: [
 				"{everlit.quest.master_harvest_lead.text0}"
 				"{everlit.quest.master_harvest_lead.text1}"
+				"{everlit.quest.master_harvest_lead.text2}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smoker"
@@ -883,7 +933,10 @@
 		}
 		{
 			dependencies: ["0CA944766CC689F0"]
-			description: ["{everlit.quest.master_builder_aid.text0}"]
+			description: [
+				"{everlit.quest.master_builder_aid.text0}"
+				"{everlit.quest.master_builder_aid.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:crafting_table"
 			id: "6253833D0A25C2C0"
@@ -914,7 +967,10 @@
 		}
 		{
 			dependencies: ["0CA944766CC689F0"]
-			description: ["{everlit.quest.master_builder_choice.text0}"]
+			description: [
+				"{everlit.quest.master_builder_choice.text0}"
+				"{everlit.quest.master_builder_choice.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:crafting_table"
 			id: "1CBC6885C525E1CC"
@@ -991,6 +1047,7 @@
 			description: [
 				"{everlit.quest.master_artisan_pack.text0}"
 				"{everlit.quest.master_artisan_pack.text1}"
+				"{everlit.quest.master_artisan_pack.text2}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:stonecutter"
@@ -1031,6 +1088,7 @@
 			description: [
 				"{everlit.quest.master_artisan_rest.text0}"
 				"{everlit.quest.master_artisan_rest.text1}"
+				"{everlit.quest.master_artisan_rest.text2}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:stonecutter"
@@ -1071,6 +1129,7 @@
 			description: [
 				"{everlit.quest.master_nexus_pack.text0}"
 				"{everlit.quest.master_nexus_pack.text1}"
+				"{everlit.quest.master_nexus_pack.text2}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smithing_table"
@@ -1111,6 +1170,7 @@
 			description: [
 				"{everlit.quest.master_nexus_rest.text0}"
 				"{everlit.quest.master_nexus_rest.text1}"
+				"{everlit.quest.master_nexus_rest.text2}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smithing_table"
@@ -1151,6 +1211,7 @@
 			description: [
 				"{everlit.quest.master_arcane_pack.text0}"
 				"{everlit.quest.master_arcane_pack.text1}"
+				"{everlit.quest.master_arcane_pack.text2}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:lectern"
@@ -1191,6 +1252,7 @@
 			description: [
 				"{everlit.quest.master_arcane_rest.text0}"
 				"{everlit.quest.master_arcane_rest.text1}"
+				"{everlit.quest.master_arcane_rest.text2}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:lectern"
@@ -1231,6 +1293,7 @@
 			description: [
 				"{everlit.quest.master_expedition_pack.text0}"
 				"{everlit.quest.master_expedition_pack.text1}"
+				"{everlit.quest.master_expedition_pack.text2}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:cartography_table"
@@ -1271,6 +1334,7 @@
 			description: [
 				"{everlit.quest.master_expedition_rest.text0}"
 				"{everlit.quest.master_expedition_rest.text1}"
+				"{everlit.quest.master_expedition_rest.text2}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:cartography_table"
@@ -1311,6 +1375,7 @@
 			description: [
 				"{everlit.quest.master_harvest_pack.text0}"
 				"{everlit.quest.master_harvest_pack.text1}"
+				"{everlit.quest.master_harvest_pack.text2}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smoker"
@@ -1351,6 +1416,7 @@
 			description: [
 				"{everlit.quest.master_harvest_rest.text0}"
 				"{everlit.quest.master_harvest_rest.text1}"
+				"{everlit.quest.master_harvest_rest.text2}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:smoker"
@@ -1391,6 +1457,7 @@
 			description: [
 				"{everlit.quest.master_builder_pack.text0}"
 				"{everlit.quest.master_builder_pack.text1}"
+				"{everlit.quest.master_builder_pack.text2}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:crafting_table"
@@ -1431,6 +1498,7 @@
 			description: [
 				"{everlit.quest.master_builder_rest.text0}"
 				"{everlit.quest.master_builder_rest.text1}"
+				"{everlit.quest.master_builder_rest.text2}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:crafting_table"
