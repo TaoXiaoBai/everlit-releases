@@ -199,7 +199,13 @@
     "everlit.trial.rate": "本轮已完成 %s/16 批。",
     "everlit.grid.more_rules": "先完成长明，点亮九级塔。主手拿普通九级分油器，副手留空，蹲下右键。",
     "everlit.grid.more_owner": "请先接入自己的油路，队伍油路由队长升级。",
-    "everlit.grid.more": "%s 级灯塔 · 两路各耗油 2^%s 倍。再装一个九级分油器可升级。"
+    "everlit.grid.more": "%s 级灯塔 · 两路各耗油 2^%s 倍。再装一个九级分油器可升级。",
+    "everlit.week.produce": "只用一座塔，60 秒内用同一种工序加工 %s 批。换塔或换工序重新计数。",
+    "everlit.week.strike": "主手用%s近战击杀%s。只看最后一击。",
+    "everlit.week.locked": "第五章点灯后，以生存或冒险模式参加。",
+    "everlit.week.open": "本周尚未完成。每周一 00:00 UTC 换题。",
+    "everlit.week.count": "周常挑战已完成 %s/%s 批。",
+    "everlit.week.done": "本周挑战已完成。下周一再来。"
   },
   "en_us": {
     "everlit.travel.warp_locked": "Light a tier V beacon before warping between dimensions. You also need to unlock the destination.",
@@ -401,6 +407,12 @@
     "everlit.trial.rate": "Production window · %s/16 batches.",
     "everlit.grid.more_rules": "Finish Everlit and light a level IX beacon. Sneak-use an unmodified IX relay with an empty offhand.",
     "everlit.grid.more_owner": "Connect your own oil line first. Only the team owner can upgrade a team line.",
-    "everlit.grid.more": "Level %s · Each lane uses 2^%s times the oil. Install another IX relay to upgrade."
+    "everlit.grid.more": "Level %s · Each lane uses 2^%s times the oil. Install another IX relay to upgrade.",
+    "everlit.week.produce": "Run %s batches of one process at one beacon in 60 seconds. Changing beacons or processes restarts the count.",
+    "everlit.week.strike": "Use %s in your main hand to deal the final melee blow to %s.",
+    "everlit.week.locked": "Light the chapter V beacon and play in Survival or Adventure.",
+    "everlit.week.open": "Open this week. The next challenge starts Monday at 00:00 UTC.",
+    "everlit.week.count": "Weekly challenge progress %s/%s batches.",
+    "everlit.week.done": "Weekly challenge complete. Return next Monday."
   }
 }
