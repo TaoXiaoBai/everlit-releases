@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["56E8A87199AC149A"]
-			description: ["{everlit.quest.travel_moon_orbit_enter.text0}"]
+			description: ["{everlit.q.724dcd48f92d8443.d0}"]
 			icon: "minecraft:spyglass"
 			id: "724DCD48F92D8443"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "everlit:atlas/moon_orbit/enter"
 					criterion: ""
 					id: "44176EE48336D74A"
-					title: "{everlit.quest.travel_moon_orbit_enter.task0}"
+					title: "{everlit.q.724dcd48f92d8443.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["724DCD48F92D8443"]
-			description: ["{everlit.quest.travel_moon_orbit_leave.text0}"]
+			description: ["{everlit.q.2c45481322d5e2cd.d0}"]
 			icon: "minecraft:compass"
 			id: "2C45481322D5E2CD"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "everlit:atlas/moon_orbit/leave"
 					criterion: ""
 					id: "0734E3D4F94D1AF6"
-					title: "{everlit.quest.travel_moon_orbit_leave.task0}"
+					title: "{everlit.q.2c45481322d5e2cd.t0}"
 					type: "advancement"
 				}
 			]

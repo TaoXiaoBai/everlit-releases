@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_mechanical_arm.text0}"]
+			description: ["{everlit.q.5455ad19b8c0b663.d0}"]
 			icon: "create:mechanical_arm"
 			id: "5455AD19B8C0B663"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "create:mechanical_arm"
 					criterion: ""
 					id: "6157708D7D96CB55"
-					title: "{everlit.quest.practice_create_mechanical_arm.task0}"
+					title: "{everlit.q.5455ad19b8c0b663.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["5455AD19B8C0B663"]
-			description: ["{everlit.quest.practice_create_arm_blaze_burner.text0}"]
+			description: ["{everlit.q.70fc56e6410cae92.d0}"]
 			icon: "create:blaze_burner"
 			id: "70FC56E6410CAE92"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "create:arm_blaze_burner"
 					criterion: ""
 					id: "4CD37D5A23A2F8DC"
-					title: "{everlit.quest.practice_create_arm_blaze_burner.task0}"
+					title: "{everlit.q.70fc56e6410cae92.t0}"
 					type: "advancement"
 				}
 			]
@@ -50,7 +50,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_arm_many_targets.text0}"]
+			description: ["{everlit.q.1c0f522d135e3bee.d0}"]
 			icon: "create:brass_funnel"
 			id: "1C0F522D135E3BEE"
 			optional: true
@@ -60,7 +60,7 @@
 					advancement: "create:arm_many_targets"
 					criterion: ""
 					id: "65296B669BE0E9DF"
-					title: "{everlit.quest.practice_create_arm_many_targets.task0}"
+					title: "{everlit.q.1c0f522d135e3bee.t0}"
 					type: "advancement"
 				}
 			]
@@ -70,7 +70,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_musical_arm.text0}"]
+			description: ["{everlit.q.375a45849737c2d8.d0}"]
 			icon: "minecraft:jukebox"
 			id: "375A45849737C2D8"
 			optional: true
@@ -80,7 +80,7 @@
 					advancement: "create:musical_arm"
 					criterion: ""
 					id: "3CB4B66EB5FB51B4"
-					title: "{everlit.quest.practice_create_musical_arm.task0}"
+					title: "{everlit.q.375a45849737c2d8.t0}"
 					type: "advancement"
 				}
 			]
@@ -90,7 +90,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_packager.text0}"]
+			description: ["{everlit.q.6c93ec56059825c3.d0}"]
 			icon: "create:packager"
 			id: "6C93EC56059825C3"
 			optional: true
@@ -100,7 +100,7 @@
 					advancement: "create:packager"
 					criterion: ""
 					id: "5ABC25F3C2F06F37"
-					title: "{everlit.quest.practice_create_packager.task0}"
+					title: "{everlit.q.6c93ec56059825c3.t0}"
 					type: "advancement"
 				}
 			]
@@ -110,7 +110,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_frogport.text0}"]
+			description: ["{everlit.q.6e0541fdb146b87c.d0}"]
 			icon: "create:package_frogport"
 			id: "6E0541FDB146B87C"
 			optional: true
@@ -120,7 +120,7 @@
 					advancement: "create:frogport"
 					criterion: ""
 					id: "2D140254B16BC67B"
-					title: "{everlit.quest.practice_create_frogport.task0}"
+					title: "{everlit.q.6e0541fdb146b87c.t0}"
 					type: "advancement"
 				}
 			]
@@ -130,7 +130,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_stock_ticker.text0}"]
+			description: ["{everlit.q.6cad63bad987c768.d0}"]
 			icon: "create:stock_ticker"
 			id: "6CAD63BAD987C768"
 			optional: true
@@ -140,7 +140,7 @@
 					advancement: "create:stock_ticker"
 					criterion: ""
 					id: "6D7FC1BA52F6F619"
-					title: "{everlit.quest.practice_create_stock_ticker.task0}"
+					title: "{everlit.q.6cad63bad987c768.t0}"
 					type: "advancement"
 				}
 			]
@@ -150,7 +150,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_factory_gauge.text0}"]
+			description: ["{everlit.q.3237376f43c09876.d0}"]
 			icon: "create:factory_gauge"
 			id: "3237376F43C09876"
 			optional: true
@@ -160,7 +160,7 @@
 					advancement: "create:factory_gauge"
 					criterion: ""
 					id: "29CCA26B9677815A"
-					title: "{everlit.quest.practice_create_factory_gauge.task0}"
+					title: "{everlit.q.3237376f43c09876.t0}"
 					type: "advancement"
 				}
 			]
@@ -170,7 +170,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_table_cloth_shop.text0}"]
+			description: ["{everlit.q.08576ec90cd635d7.d0}"]
 			icon: "create:red_table_cloth"
 			id: "08576EC90CD635D7"
 			optional: true
@@ -180,7 +180,7 @@
 					advancement: "create:table_cloth_shop"
 					criterion: ""
 					id: "49689F47963A472A"
-					title: "{everlit.quest.practice_create_table_cloth_shop.task0}"
+					title: "{everlit.q.08576ec90cd635d7.t0}"
 					type: "advancement"
 				}
 			]
@@ -190,7 +190,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_display_link.text0}"]
+			description: ["{everlit.q.129ff693660bb18b.d0}"]
 			icon: "create:display_link"
 			id: "129FF693660BB18B"
 			optional: true
@@ -200,7 +200,7 @@
 					advancement: "create:display_link"
 					criterion: ""
 					id: "65BC1EF79FC705FA"
-					title: "{everlit.quest.practice_create_display_link.task0}"
+					title: "{everlit.q.129ff693660bb18b.t0}"
 					type: "advancement"
 				}
 			]
@@ -210,7 +210,7 @@
 		}
 		{
 			dependencies: ["129FF693660BB18B"]
-			description: ["{everlit.quest.practice_create_display_board_0.text0}"]
+			description: ["{everlit.q.72c3ce337de96a8e.d0}"]
 			icon: "create:display_board"
 			id: "72C3CE337DE96A8E"
 			optional: true
@@ -220,7 +220,7 @@
 					advancement: "create:display_board_0"
 					criterion: ""
 					id: "03CE90C3B39C29E6"
-					title: "{everlit.quest.practice_create_display_board_0.task0}"
+					title: "{everlit.q.72c3ce337de96a8e.t0}"
 					type: "advancement"
 				}
 			]
@@ -230,7 +230,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_conductor.text0}"]
+			description: ["{everlit.q.4710a00c47e5f603.d0}"]
 			icon: "create:schedule"
 			id: "4710A00C47E5F603"
 			optional: true
@@ -240,7 +240,7 @@
 					advancement: "create:conductor"
 					criterion: ""
 					id: "2046A52C2370286D"
-					title: "{everlit.quest.practice_create_conductor.task0}"
+					title: "{everlit.q.4710a00c47e5f603.t0}"
 					type: "advancement"
 				}
 			]
@@ -250,7 +250,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_train_whistle.text0}"]
+			description: ["{everlit.q.657ca57ccadc0907.d0}"]
 			icon: "create:steam_whistle"
 			id: "657CA57CCADC0907"
 			optional: true
@@ -260,7 +260,7 @@
 					advancement: "create:train_whistle"
 					criterion: ""
 					id: "0931272CA17AC433"
-					title: "{everlit.quest.practice_create_train_whistle.task0}"
+					title: "{everlit.q.657ca57ccadc0907.t0}"
 					type: "advancement"
 				}
 			]
@@ -270,7 +270,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_train_portal.text0}"]
+			description: ["{everlit.q.75f3fb079ca08374.d0}"]
 			icon: "minecraft:amethyst_block"
 			id: "75F3FB079CA08374"
 			optional: true
@@ -280,7 +280,7 @@
 					advancement: "create:train_portal"
 					criterion: ""
 					id: "5CEA504C30539EBF"
-					title: "{everlit.quest.practice_create_train_portal.task0}"
+					title: "{everlit.q.75f3fb079ca08374.t0}"
 					type: "advancement"
 				}
 			]
@@ -290,7 +290,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_super_glue.text0}"]
+			description: ["{everlit.q.74bb27a8f814e5f7.d0}"]
 			icon: "create:super_glue"
 			id: "74BB27A8F814E5F7"
 			optional: true
@@ -300,7 +300,7 @@
 					advancement: "create:super_glue"
 					criterion: ""
 					id: "2F986A5293E276D0"
-					title: "{everlit.quest.practice_create_super_glue.task0}"
+					title: "{everlit.q.74bb27a8f814e5f7.t0}"
 					type: "advancement"
 				}
 			]
@@ -310,7 +310,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_contraption_actors.text0}"]
+			description: ["{everlit.q.0fc1afebddfaa5af.d0}"]
 			icon: "create:mechanical_harvester"
 			id: "0FC1AFEBDDFAA5AF"
 			optional: true
@@ -320,7 +320,7 @@
 					advancement: "create:contraption_actors"
 					criterion: ""
 					id: "1D3AC78E3E2A7A57"
-					title: "{everlit.quest.practice_create_contraption_actors.task0}"
+					title: "{everlit.q.0fc1afebddfaa5af.t0}"
 					type: "advancement"
 				}
 			]
@@ -330,7 +330,7 @@
 		}
 		{
 			dependencies: ["0FC1AFEBDDFAA5AF"]
-			description: ["{everlit.quest.practice_create_self_deploying.text0}"]
+			description: ["{everlit.q.3e8e725e023fde77.d0}"]
 			icon: "minecraft:rail"
 			id: "3E8E725E023FDE77"
 			optional: true
@@ -340,7 +340,7 @@
 					advancement: "create:self_deploying"
 					criterion: ""
 					id: "51863D2BC40B90CF"
-					title: "{everlit.quest.practice_create_self_deploying.task0}"
+					title: "{everlit.q.3e8e725e023fde77.t0}"
 					type: "advancement"
 				}
 			]
@@ -350,7 +350,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_clockwork_bearing.text0}"]
+			description: ["{everlit.q.2b0ec1819b658c77.d0}"]
 			icon: "create:clockwork_bearing"
 			id: "2B0EC1819B658C77"
 			optional: true
@@ -360,7 +360,7 @@
 					advancement: "create:clockwork_bearing"
 					criterion: ""
 					id: "0999ECEB92E5C20C"
-					title: "{everlit.quest.practice_create_clockwork_bearing.task0}"
+					title: "{everlit.q.2b0ec1819b658c77.t0}"
 					type: "advancement"
 				}
 			]
@@ -370,7 +370,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_cuckoo_clock.text0}"]
+			description: ["{everlit.q.0e0f6d6741d4121f.d0}"]
 			icon: "create:cuckoo_clock"
 			id: "0E0F6D6741D4121F"
 			optional: true
@@ -380,7 +380,7 @@
 					advancement: "create:cuckoo_clock"
 					criterion: ""
 					id: "032BD020FFD59A70"
-					title: "{everlit.quest.practice_create_cuckoo_clock.task0}"
+					title: "{everlit.q.0e0f6d6741d4121f.t0}"
 					type: "advancement"
 				}
 			]

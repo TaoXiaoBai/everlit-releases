@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_enchantment_industry_gone_with_the_foil.text0}"]
+			description: ["{everlit.q.4f9589c060fa01ee.d0}"]
 			icon: "create_enchantment_industry:mechanical_grindstone"
 			id: "4F9589C060FA01EE"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "create_enchantment_industry:gone_with_the_foil"
 					criterion: ""
 					id: "5741A280386DE949"
-					title: "{everlit.quest.practice_create_enchantment_industry_gone_with_the_foil.task0}"
+					title: "{everlit.q.4f9589c060fa01ee.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_enchantment_industry_spirit_taking.text0}"]
+			description: ["{everlit.q.043f87d8b22b55d3.d0}"]
 			icon: "create:experience_nugget"
 			id: "043F87D8B22B55D3"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "create_enchantment_industry:spirit_taking"
 					criterion: ""
 					id: "599DD89F8AB79D2A"
-					title: "{everlit.quest.practice_create_enchantment_industry_spirit_taking.task0}"
+					title: "{everlit.q.043f87d8b22b55d3.t0}"
 					type: "advancement"
 				}
 			]
@@ -50,7 +50,7 @@
 		}
 		{
 			dependencies: ["043F87D8B22B55D3"]
-			description: ["{everlit.quest.practice_create_enchantment_industry_spiritual_return.text0}"]
+			description: ["{everlit.q.19953a84856403a5.d0}"]
 			icon: "minecraft:experience_bottle"
 			id: "19953A84856403A5"
 			optional: true
@@ -60,7 +60,7 @@
 					advancement: "create_enchantment_industry:spiritual_return"
 					criterion: ""
 					id: "4D24114419D02D99"
-					title: "{everlit.quest.practice_create_enchantment_industry_spiritual_return.task0}"
+					title: "{everlit.q.19953a84856403a5.t0}"
 					type: "advancement"
 				}
 			]
@@ -70,7 +70,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_enchantment_industry_lightning_catalysis.text0}"]
+			description: ["{everlit.q.4ce5dbcd016e242c.d0}"]
 			icon: "create_enchantment_industry:super_experience_block"
 			id: "4CE5DBCD016E242C"
 			optional: true
@@ -80,7 +80,7 @@
 					advancement: "create_enchantment_industry:lightning_catalysis"
 					criterion: ""
 					id: "785F514CEDB97585"
-					title: "{everlit.quest.practice_create_enchantment_industry_lightning_catalysis.task0}"
+					title: "{everlit.q.4ce5dbcd016e242c.t0}"
 					type: "advancement"
 				}
 			]
@@ -90,7 +90,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_enchantment_industry_blazing_enchantment.text0}"]
+			description: ["{everlit.q.6413e0ce054ad566.d0}"]
 			icon: "minecraft:golden_helmet"
 			id: "6413E0CE054AD566"
 			optional: true
@@ -100,7 +100,7 @@
 					advancement: "create_enchantment_industry:blazing_enchantment"
 					criterion: ""
 					id: "2B4A3DDCD7B34ACF"
-					title: "{everlit.quest.practice_create_enchantment_industry_blazing_enchantment.task0}"
+					title: "{everlit.q.6413e0ce054ad566.t0}"
 					type: "advancement"
 				}
 			]
@@ -110,7 +110,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_enchantment_industry_blazing_fusion.text0}"]
+			description: ["{everlit.q.46368e8c31117f80.d0}"]
 			icon: "minecraft:golden_sword"
 			id: "46368E8C31117F80"
 			optional: true
@@ -120,7 +120,7 @@
 					advancement: "create_enchantment_industry:blazing_fusion"
 					criterion: ""
 					id: "55CAA0FC40525D72"
-					title: "{everlit.quest.practice_create_enchantment_industry_blazing_fusion.task0}"
+					title: "{everlit.q.46368e8c31117f80.t0}"
 					type: "advancement"
 				}
 			]
@@ -130,7 +130,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_enchantment_industry_magic_unbinding.text0}"]
+			description: ["{everlit.q.63e1d6b240573f0f.d0}"]
 			icon: "create_enchantment_industry:blaze_forger"
 			id: "63E1D6B240573F0F"
 			optional: true
@@ -140,7 +140,7 @@
 					advancement: "create_enchantment_industry:magic_unbinding"
 					criterion: ""
 					id: "1E33A0A6CF62EADE"
-					title: "{everlit.quest.practice_create_enchantment_industry_magic_unbinding.task0}"
+					title: "{everlit.q.63e1d6b240573f0f.t0}"
 					type: "advancement"
 				}
 			]
@@ -150,7 +150,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_enchantment_industry_sigil_forging.text0}"]
+			description: ["{everlit.q.190a2cdbf5015e84.d0}"]
 			icon: "create_enchantment_industry:blaze_enchanter"
 			id: "190A2CDBF5015E84"
 			optional: true
@@ -160,7 +160,7 @@
 					advancement: "create_enchantment_industry:sigil_forging"
 					criterion: ""
 					id: "7EBF24089EC47005"
-					title: "{everlit.quest.practice_create_enchantment_industry_sigil_forging.task0}"
+					title: "{everlit.q.190a2cdbf5015e84.t0}"
 					type: "advancement"
 				}
 			]
@@ -170,7 +170,7 @@
 		}
 		{
 			dependencies: ["190A2CDBF5015E84"]
-			description: ["{everlit.quest.practice_create_enchantment_industry_sigil_casting.text0}"]
+			description: ["{everlit.q.3591f911bfc0425a.d0}"]
 			icon: "create_enchantment_industry:enchanting_template"
 			id: "3591F911BFC0425A"
 			optional: true
@@ -180,7 +180,7 @@
 					advancement: "create_enchantment_industry:sigil_casting"
 					criterion: ""
 					id: "1CFC19E5050DC465"
-					title: "{everlit.quest.practice_create_enchantment_industry_sigil_casting.task0}"
+					title: "{everlit.q.3591f911bfc0425a.t0}"
 					type: "advancement"
 				}
 			]
@@ -190,7 +190,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_enchantment_industry_brand_registry.text0}"]
+			description: ["{everlit.q.070498ca093af383.d0}"]
 			icon: "minecraft:name_tag"
 			id: "070498CA093AF383"
 			optional: true
@@ -200,7 +200,7 @@
 					advancement: "create_enchantment_industry:brand_registry"
 					criterion: ""
 					id: "31E25FAC214D35B7"
-					title: "{everlit.quest.practice_create_enchantment_industry_brand_registry.task0}"
+					title: "{everlit.q.070498ca093af383.t0}"
 					type: "advancement"
 				}
 			]
@@ -210,7 +210,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_enchantment_industry_copiable_masterpiece.text0}"]
+			description: ["{everlit.q.3d288877b23dd7e8.d0}"]
 			icon: "minecraft:written_book"
 			id: "3D288877B23DD7E8"
 			optional: true
@@ -220,7 +220,7 @@
 					advancement: "create_enchantment_industry:copiable_masterpiece"
 					criterion: ""
 					id: "33EB05BD7B85E70D"
-					title: "{everlit.quest.practice_create_enchantment_industry_copiable_masterpiece.task0}"
+					title: "{everlit.q.3d288877b23dd7e8.t0}"
 					type: "advancement"
 				}
 			]
@@ -230,7 +230,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_enchantment_industry_copiable_mystery.text0}"]
+			description: ["{everlit.q.3e4e71d24cb8e321.d0}"]
 			icon: "minecraft:enchanted_book"
 			id: "3E4E71D24CB8E321"
 			optional: true
@@ -240,7 +240,7 @@
 					advancement: "create_enchantment_industry:copiable_mystery"
 					criterion: ""
 					id: "726D8A81DF4A6994"
-					title: "{everlit.quest.practice_create_enchantment_industry_copiable_mystery.task0}"
+					title: "{everlit.q.3e4e71d24cb8e321.t0}"
 					type: "advancement"
 				}
 			]
@@ -250,7 +250,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_enchantment_industry_supply_chain_refactor.text0}"]
+			description: ["{everlit.q.513c855059a580c6.d0}"]
 			icon: "create:cardboard_package_12x12"
 			id: "513C855059A580C6"
 			optional: true
@@ -260,7 +260,7 @@
 					advancement: "create_enchantment_industry:supply_chain_refactor"
 					criterion: ""
 					id: "080BFCC2BF2C90EF"
-					title: "{everlit.quest.practice_create_enchantment_industry_supply_chain_refactor.task0}"
+					title: "{everlit.q.513c855059a580c6.t0}"
 					type: "advancement"
 				}
 			]
@@ -270,7 +270,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_create_enchantment_industry_assembly_aesthetics.text0}"]
+			description: ["{everlit.q.0994e6a67fecd898.d0}"]
 			icon: "create_dragons_plus:rare_marble_gate_package"
 			id: "0994E6A67FECD898"
 			optional: true
@@ -280,7 +280,7 @@
 					advancement: "create_enchantment_industry:assembly_aesthetics"
 					criterion: ""
 					id: "7ED8D01B514D7E3C"
-					title: "{everlit.quest.practice_create_enchantment_industry_assembly_aesthetics.task0}"
+					title: "{everlit.q.0994e6a67fecd898.t0}"
 					type: "advancement"
 				}
 			]

@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.travel_twilight_enter.text0}"]
+			description: ["{everlit.q.4a7e9958fb4a68ec.d0}"]
 			icon: "twilightforest:ironwood_ingot"
 			id: "4A7E9958FB4A68EC"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "everlit:atlas/twilight/enter"
 					criterion: ""
 					id: "18C94B98B3527257"
-					title: "{everlit.quest.travel_twilight_enter.task0}"
+					title: "{everlit.q.4a7e9958fb4a68ec.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["4A7E9958FB4A68EC"]
-			description: ["{everlit.quest.travel_twilight_leave.text0}"]
+			description: ["{everlit.q.48d920a004c5e919.d0}"]
 			icon: "minecraft:compass"
 			id: "48D920A004C5E919"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "everlit:atlas/twilight/leave"
 					criterion: ""
 					id: "38448CD20FD36B51"
-					title: "{everlit.quest.travel_twilight_leave.task0}"
+					title: "{everlit.q.48d920a004c5e919.t0}"
 					type: "advancement"
 				}
 			]
@@ -50,7 +50,7 @@
 		}
 		{
 			dependencies: ["4A7E9958FB4A68EC"]
-			description: ["{everlit.quest.travel_twilight_site_naga_courtyard.text0}"]
+			description: ["{everlit.q.03d21cfa96fbfca8.d0}"]
 			icon: "minecraft:map"
 			id: "03D21CFA96FBFCA8"
 			optional: true
@@ -60,7 +60,7 @@
 					advancement: "everlit:atlas/twilight/site_naga_courtyard"
 					criterion: ""
 					id: "3DA6204935C3048E"
-					title: "{everlit.quest.travel_twilight_site_naga_courtyard.task0}"
+					title: "{everlit.q.03d21cfa96fbfca8.t0}"
 					type: "advancement"
 				}
 			]
@@ -70,7 +70,7 @@
 		}
 		{
 			dependencies: ["4A7E9958FB4A68EC"]
-			description: ["{everlit.quest.travel_twilight_site_lich_tower.text0}"]
+			description: ["{everlit.q.776bd17d9ecbc976.d0}"]
 			icon: "minecraft:map"
 			id: "776BD17D9ECBC976"
 			optional: true
@@ -80,7 +80,7 @@
 					advancement: "everlit:atlas/twilight/site_lich_tower"
 					criterion: ""
 					id: "7C35AE69EFEF2764"
-					title: "{everlit.quest.travel_twilight_site_lich_tower.task0}"
+					title: "{everlit.q.776bd17d9ecbc976.t0}"
 					type: "advancement"
 				}
 			]
@@ -90,7 +90,7 @@
 		}
 		{
 			dependencies: ["4A7E9958FB4A68EC"]
-			description: ["{everlit.quest.travel_twilight_site_labyrinth.text0}"]
+			description: ["{everlit.q.0c0db3dbf7215aad.d0}"]
 			icon: "minecraft:map"
 			id: "0C0DB3DBF7215AAD"
 			optional: true
@@ -100,7 +100,7 @@
 					advancement: "everlit:atlas/twilight/site_labyrinth"
 					criterion: ""
 					id: "317C8F68D4DB46AA"
-					title: "{everlit.quest.travel_twilight_site_labyrinth.task0}"
+					title: "{everlit.q.0c0db3dbf7215aad.t0}"
 					type: "advancement"
 				}
 			]
@@ -110,7 +110,7 @@
 		}
 		{
 			dependencies: ["4A7E9958FB4A68EC"]
-			description: ["{everlit.quest.travel_twilight_site_hydra_lair.text0}"]
+			description: ["{everlit.q.3abce64ee2b71a9c.d0}"]
 			icon: "minecraft:map"
 			id: "3ABCE64EE2B71A9C"
 			optional: true
@@ -120,7 +120,7 @@
 					advancement: "everlit:atlas/twilight/site_hydra_lair"
 					criterion: ""
 					id: "55E18D4AB44D66BD"
-					title: "{everlit.quest.travel_twilight_site_hydra_lair.task0}"
+					title: "{everlit.q.3abce64ee2b71a9c.t0}"
 					type: "advancement"
 				}
 			]
@@ -130,7 +130,7 @@
 		}
 		{
 			dependencies: ["4A7E9958FB4A68EC"]
-			description: ["{everlit.quest.travel_twilight_site_knight_stronghold.text0}"]
+			description: ["{everlit.q.3c6db74b8dce5ad3.d0}"]
 			icon: "minecraft:map"
 			id: "3C6DB74B8DCE5AD3"
 			optional: true
@@ -140,7 +140,7 @@
 					advancement: "everlit:atlas/twilight/site_knight_stronghold"
 					criterion: ""
 					id: "73A853B74F2BF338"
-					title: "{everlit.quest.travel_twilight_site_knight_stronghold.task0}"
+					title: "{everlit.q.3c6db74b8dce5ad3.t0}"
 					type: "advancement"
 				}
 			]
@@ -150,7 +150,7 @@
 		}
 		{
 			dependencies: ["4A7E9958FB4A68EC"]
-			description: ["{everlit.quest.travel_twilight_site_dark_tower.text0}"]
+			description: ["{everlit.q.180bce920cc2e568.d0}"]
 			icon: "minecraft:map"
 			id: "180BCE920CC2E568"
 			optional: true
@@ -160,7 +160,7 @@
 					advancement: "everlit:atlas/twilight/site_dark_tower"
 					criterion: ""
 					id: "690AF32989C5149B"
-					title: "{everlit.quest.travel_twilight_site_dark_tower.task0}"
+					title: "{everlit.q.180bce920cc2e568.t0}"
 					type: "advancement"
 				}
 			]
@@ -170,7 +170,7 @@
 		}
 		{
 			dependencies: ["4A7E9958FB4A68EC"]
-			description: ["{everlit.quest.travel_twilight_site_yeti_cave.text0}"]
+			description: ["{everlit.q.4d655deb8833b37c.d0}"]
 			icon: "minecraft:map"
 			id: "4D655DEB8833B37C"
 			optional: true
@@ -180,7 +180,7 @@
 					advancement: "everlit:atlas/twilight/site_yeti_cave"
 					criterion: ""
 					id: "79B7D347F9B0F082"
-					title: "{everlit.quest.travel_twilight_site_yeti_cave.task0}"
+					title: "{everlit.q.4d655deb8833b37c.t0}"
 					type: "advancement"
 				}
 			]
@@ -190,7 +190,7 @@
 		}
 		{
 			dependencies: ["4A7E9958FB4A68EC"]
-			description: ["{everlit.quest.travel_twilight_site_aurora_palace.text0}"]
+			description: ["{everlit.q.56c27bab30d05cb1.d0}"]
 			icon: "minecraft:map"
 			id: "56C27BAB30D05CB1"
 			optional: true
@@ -200,7 +200,7 @@
 					advancement: "everlit:atlas/twilight/site_aurora_palace"
 					criterion: ""
 					id: "2E88706C238CA0BD"
-					title: "{everlit.quest.travel_twilight_site_aurora_palace.task0}"
+					title: "{everlit.q.56c27bab30d05cb1.t0}"
 					type: "advancement"
 				}
 			]
@@ -210,7 +210,7 @@
 		}
 		{
 			dependencies: ["4A7E9958FB4A68EC"]
-			description: ["{everlit.quest.travel_twilight_hunt_naga.text0}"]
+			description: ["{everlit.q.6bcea6b28a21824c.d0}"]
 			icon: "minecraft:iron_sword"
 			id: "6BCEA6B28A21824C"
 			optional: true
@@ -220,7 +220,7 @@
 					advancement: "everlit:atlas/twilight/hunt_naga"
 					criterion: ""
 					id: "5C893F55619E050E"
-					title: "{everlit.quest.travel_twilight_hunt_naga.task0}"
+					title: "{everlit.q.6bcea6b28a21824c.t0}"
 					type: "advancement"
 				}
 			]
@@ -230,7 +230,7 @@
 		}
 		{
 			dependencies: ["4A7E9958FB4A68EC"]
-			description: ["{everlit.quest.travel_twilight_hunt_lich.text0}"]
+			description: ["{everlit.q.19b984c492b8aed0.d0}"]
 			icon: "minecraft:iron_sword"
 			id: "19B984C492B8AED0"
 			optional: true
@@ -240,7 +240,7 @@
 					advancement: "everlit:atlas/twilight/hunt_lich"
 					criterion: ""
 					id: "392F9A5016A68A73"
-					title: "{everlit.quest.travel_twilight_hunt_lich.task0}"
+					title: "{everlit.q.19b984c492b8aed0.t0}"
 					type: "advancement"
 				}
 			]
@@ -250,7 +250,7 @@
 		}
 		{
 			dependencies: ["4A7E9958FB4A68EC"]
-			description: ["{everlit.quest.travel_twilight_hunt_minoshroom.text0}"]
+			description: ["{everlit.q.6b61957b2252aa38.d0}"]
 			icon: "minecraft:iron_sword"
 			id: "6B61957B2252AA38"
 			optional: true
@@ -260,7 +260,7 @@
 					advancement: "everlit:atlas/twilight/hunt_minoshroom"
 					criterion: ""
 					id: "12854A77BE83CD1F"
-					title: "{everlit.quest.travel_twilight_hunt_minoshroom.task0}"
+					title: "{everlit.q.6b61957b2252aa38.t0}"
 					type: "advancement"
 				}
 			]
@@ -270,7 +270,7 @@
 		}
 		{
 			dependencies: ["4A7E9958FB4A68EC"]
-			description: ["{everlit.quest.travel_twilight_hunt_hydra.text0}"]
+			description: ["{everlit.q.64aace5755cfddec.d0}"]
 			icon: "minecraft:iron_sword"
 			id: "64AACE5755CFDDEC"
 			optional: true
@@ -280,7 +280,7 @@
 					advancement: "everlit:atlas/twilight/hunt_hydra"
 					criterion: ""
 					id: "70452E7C506C816D"
-					title: "{everlit.quest.travel_twilight_hunt_hydra.task0}"
+					title: "{everlit.q.64aace5755cfddec.t0}"
 					type: "advancement"
 				}
 			]
@@ -290,7 +290,7 @@
 		}
 		{
 			dependencies: ["4A7E9958FB4A68EC"]
-			description: ["{everlit.quest.travel_twilight_hunt_knight_phantom.text0}"]
+			description: ["{everlit.q.416185d661ac9605.d0}"]
 			icon: "minecraft:iron_sword"
 			id: "416185D661AC9605"
 			optional: true
@@ -300,7 +300,7 @@
 					advancement: "everlit:atlas/twilight/hunt_knight_phantom"
 					criterion: ""
 					id: "40E66A575AB2E5D0"
-					title: "{everlit.quest.travel_twilight_hunt_knight_phantom.task0}"
+					title: "{everlit.q.416185d661ac9605.t0}"
 					type: "advancement"
 				}
 			]
@@ -310,7 +310,7 @@
 		}
 		{
 			dependencies: ["4A7E9958FB4A68EC"]
-			description: ["{everlit.quest.travel_twilight_hunt_ur_ghast.text0}"]
+			description: ["{everlit.q.28d4eb59632b68f5.d0}"]
 			icon: "minecraft:iron_sword"
 			id: "28D4EB59632B68F5"
 			optional: true
@@ -320,7 +320,7 @@
 					advancement: "everlit:atlas/twilight/hunt_ur_ghast"
 					criterion: ""
 					id: "16D5001096A6A93A"
-					title: "{everlit.quest.travel_twilight_hunt_ur_ghast.task0}"
+					title: "{everlit.q.28d4eb59632b68f5.t0}"
 					type: "advancement"
 				}
 			]
@@ -330,7 +330,7 @@
 		}
 		{
 			dependencies: ["4A7E9958FB4A68EC"]
-			description: ["{everlit.quest.travel_twilight_hunt_alpha_yeti.text0}"]
+			description: ["{everlit.q.2058b1eab51ece5d.d0}"]
 			icon: "minecraft:iron_sword"
 			id: "2058B1EAB51ECE5D"
 			optional: true
@@ -340,7 +340,7 @@
 					advancement: "everlit:atlas/twilight/hunt_alpha_yeti"
 					criterion: ""
 					id: "49870782678F518C"
-					title: "{everlit.quest.travel_twilight_hunt_alpha_yeti.task0}"
+					title: "{everlit.q.2058b1eab51ece5d.t0}"
 					type: "advancement"
 				}
 			]
@@ -350,7 +350,7 @@
 		}
 		{
 			dependencies: ["4A7E9958FB4A68EC"]
-			description: ["{everlit.quest.travel_twilight_hunt_snow_queen.text0}"]
+			description: ["{everlit.q.61d012590e57cf79.d0}"]
 			icon: "minecraft:iron_sword"
 			id: "61D012590E57CF79"
 			optional: true
@@ -360,7 +360,7 @@
 					advancement: "everlit:atlas/twilight/hunt_snow_queen"
 					criterion: ""
 					id: "231E4B4C5FE66A40"
-					title: "{everlit.quest.travel_twilight_hunt_snow_queen.task0}"
+					title: "{everlit.q.61d012590e57cf79.t0}"
 					type: "advancement"
 				}
 			]

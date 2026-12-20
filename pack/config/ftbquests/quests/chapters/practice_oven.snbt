@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_bakery_main_spyglass_at_baker.text0}"]
+			description: ["{everlit.q.2518fe3ae58c95ab.d0}"]
 			icon: "minecraft:spyglass"
 			id: "2518FE3AE58C95AB"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "bakery:main/spyglass_at_baker"
 					criterion: ""
 					id: "2103C4FC10779838"
-					title: "{everlit.quest.practice_bakery_main_spyglass_at_baker.task0}"
+					title: "{everlit.q.2518fe3ae58c95ab.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_bakery_main_ride_a_boat_with_a_baker.text0}"]
+			description: ["{everlit.q.06461c99cb9685a1.d0}"]
 			icon: "bakery:wandering_baker_spawn_egg"
 			id: "06461C99CB9685A1"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "bakery:main/ride_a_boat_with_a_baker"
 					criterion: ""
 					id: "5EEB97FEE94630B7"
-					title: "{everlit.quest.practice_bakery_main_ride_a_boat_with_a_baker.task0}"
+					title: "{everlit.q.06461c99cb9685a1.t0}"
 					type: "advancement"
 				}
 			]
@@ -50,7 +50,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_bakery_main_place_sign.text0}"]
+			description: ["{everlit.q.21d9cc6f092226d3.d0}"]
 			icon: "bakery:street_sign"
 			id: "21D9CC6F092226D3"
 			optional: true
@@ -60,7 +60,7 @@
 					advancement: "bakery:main/place_sign"
 					criterion: ""
 					id: "7D994ADECA28A709"
-					title: "{everlit.quest.practice_bakery_main_place_sign.task0}"
+					title: "{everlit.q.21d9cc6f092226d3.t0}"
 					type: "advancement"
 				}
 			]
@@ -70,7 +70,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_bakery_main_place_bread_crate.text0}"]
+			description: ["{everlit.q.7c06227b8718da88.d0}"]
 			icon: "bakery:bread_crate"
 			id: "7C06227B8718DA88"
 			optional: true
@@ -80,7 +80,7 @@
 					advancement: "bakery:main/place_bread_crate"
 					criterion: ""
 					id: "251EE3025ACEFD1E"
-					title: "{everlit.quest.practice_bakery_main_place_bread_crate.task0}"
+					title: "{everlit.q.7c06227b8718da88.t0}"
 					type: "advancement"
 				}
 			]
@@ -90,7 +90,7 @@
 		}
 		{
 			dependencies: ["7C06227B8718DA88"]
-			description: ["{everlit.quest.practice_bakery_main_use_bread_on_wall_display.text0}"]
+			description: ["{everlit.q.3e80c9739835e935.d0}"]
 			icon: "bakery:wall_display"
 			id: "3E80C9739835E935"
 			optional: true
@@ -100,7 +100,7 @@
 					advancement: "bakery:main/use_bread_on_wall_display"
 					criterion: ""
 					id: "2AEBED205879B052"
-					title: "{everlit.quest.practice_bakery_main_use_bread_on_wall_display.task0}"
+					title: "{everlit.q.3e80c9739835e935.t0}"
 					type: "advancement"
 				}
 			]
@@ -110,7 +110,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_bakery_main_get_yeast.text0}"]
+			description: ["{everlit.q.6ab457379c06c14c.d0}"]
 			icon: "bakery:yeast"
 			id: "6AB457379C06C14C"
 			optional: true
@@ -120,7 +120,7 @@
 					advancement: "bakery:main/get_yeast"
 					criterion: ""
 					id: "1788FF49D099E457"
-					title: "{everlit.quest.practice_bakery_main_get_yeast.task0}"
+					title: "{everlit.q.6ab457379c06c14c.t0}"
 					type: "advancement"
 				}
 			]
@@ -130,7 +130,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_bakery_main_place_cooking_pot.text0}"]
+			description: ["{everlit.q.4c0fda8f00af45a0.d0}"]
 			icon: "bakery:small_cooking_pot"
 			id: "4C0FDA8F00AF45A0"
 			optional: true
@@ -140,7 +140,7 @@
 					advancement: "bakery:main/place_cooking_pot"
 					criterion: ""
 					id: "689AC8DC823D5904"
-					title: "{everlit.quest.practice_bakery_main_place_cooking_pot.task0}"
+					title: "{everlit.q.4c0fda8f00af45a0.t0}"
 					type: "advancement"
 				}
 			]
@@ -150,7 +150,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_bakery_main_get_all_jams.text0}"]
+			description: ["{everlit.q.6be6d82c2871f08f.d0}"]
 			icon: "bakery:jar"
 			id: "6BE6D82C2871F08F"
 			optional: true
@@ -160,7 +160,7 @@
 					advancement: "bakery:main/get_all_jams"
 					criterion: ""
 					id: "52CD56A2F3CF599C"
-					title: "{everlit.quest.practice_bakery_main_get_all_jams.task0}"
+					title: "{everlit.q.6be6d82c2871f08f.t0}"
 					type: "advancement"
 				}
 			]
@@ -170,7 +170,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_bakery_main_cut_strawberry_cake.text0}"]
+			description: ["{everlit.q.151a696ddcc8b71c.d0}"]
 			icon: "bakery:strawberry_cake"
 			id: "151A696DDCC8B71C"
 			optional: true
@@ -180,7 +180,7 @@
 					advancement: "bakery:main/cut_strawberry_cake"
 					criterion: ""
 					id: "1F631B1DDD3175FE"
-					title: "{everlit.quest.practice_bakery_main_cut_strawberry_cake.task0}"
+					title: "{everlit.q.151a696ddcc8b71c.t0}"
 					type: "advancement"
 				}
 			]
@@ -190,7 +190,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_bakery_main_eat_pudding.text0}"]
+			description: ["{everlit.q.22490b3e5438cc84.d0}"]
 			icon: "bakery:pudding_slice"
 			id: "22490B3E5438CC84"
 			optional: true
@@ -200,7 +200,7 @@
 					advancement: "bakery:main/eat_pudding"
 					criterion: ""
 					id: "6770C0AAD20A24A3"
-					title: "{everlit.quest.practice_bakery_main_eat_pudding.task0}"
+					title: "{everlit.q.22490b3e5438cc84.t0}"
 					type: "advancement"
 				}
 			]
@@ -210,7 +210,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_farmersdelight_main_use_cutting_board.text0}"]
+			description: ["{everlit.q.341b0a9ed8b6de7c.d0}"]
 			icon: "farmersdelight:cutting_board"
 			id: "341B0A9ED8B6DE7C"
 			optional: true
@@ -220,7 +220,7 @@
 					advancement: "farmersdelight:main/use_cutting_board"
 					criterion: ""
 					id: "4C9492B7EBC3058F"
-					title: "{everlit.quest.practice_farmersdelight_main_use_cutting_board.task0}"
+					title: "{everlit.q.341b0a9ed8b6de7c.t0}"
 					type: "advancement"
 				}
 			]
@@ -230,7 +230,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_farmersdelight_main_get_ham.text0}"]
+			description: ["{everlit.q.1072b503b7184efd.d0}"]
 			icon: "farmersdelight:ham"
 			id: "1072B503B7184EFD"
 			optional: true
@@ -240,7 +240,7 @@
 					advancement: "farmersdelight:main/get_ham"
 					criterion: ""
 					id: "727851F8BA0B5224"
-					title: "{everlit.quest.practice_farmersdelight_main_get_ham.task0}"
+					title: "{everlit.q.1072b503b7184efd.t0}"
 					type: "advancement"
 				}
 			]
@@ -250,7 +250,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_farmersdelight_main_get_mushroom_colony.text0}"]
+			description: ["{everlit.q.16058d4015d9d255.d0}"]
 			icon: "farmersdelight:red_mushroom_colony"
 			id: "16058D4015D9D255"
 			optional: true
@@ -260,7 +260,7 @@
 					advancement: "farmersdelight:main/get_mushroom_colony"
 					criterion: ""
 					id: "4CD4FF88952565F4"
-					title: "{everlit.quest.practice_farmersdelight_main_get_mushroom_colony.task0}"
+					title: "{everlit.q.16058d4015d9d255.t0}"
 					type: "advancement"
 				}
 			]
@@ -270,7 +270,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_farmersdelight_main_place_skillet.text0}"]
+			description: ["{everlit.q.73d640ea55aebb9b.d0}"]
 			icon: "farmersdelight:skillet"
 			id: "73D640EA55AEBB9B"
 			optional: true
@@ -280,7 +280,7 @@
 					advancement: "farmersdelight:main/place_skillet"
 					criterion: ""
 					id: "51A12E6E5BB90626"
-					title: "{everlit.quest.practice_farmersdelight_main_place_skillet.task0}"
+					title: "{everlit.q.73d640ea55aebb9b.t0}"
 					type: "advancement"
 				}
 			]
@@ -290,7 +290,7 @@
 		}
 		{
 			dependencies: ["5004798E69F99D7A"]
-			description: ["{everlit.quest.practice_farmersdelight_main_hit_raider_with_rotten_tomato.text0}"]
+			description: ["{everlit.q.533d4c768eda2486.d0}"]
 			icon: "farmersdelight:rotten_tomato"
 			id: "533D4C768EDA2486"
 			optional: true
@@ -300,7 +300,7 @@
 					advancement: "farmersdelight:main/hit_raider_with_rotten_tomato"
 					criterion: ""
 					id: "05F4B2170BBBAF72"
-					title: "{everlit.quest.practice_farmersdelight_main_hit_raider_with_rotten_tomato.task0}"
+					title: "{everlit.q.533d4c768eda2486.t0}"
 					type: "advancement"
 				}
 			]

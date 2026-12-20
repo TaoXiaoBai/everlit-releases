@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["56E8A87199AC149A"]
-			description: ["{everlit.quest.travel_earth_orbit_enter.text0}"]
+			description: ["{everlit.q.2da32a3988bf0dd1.d0}"]
 			icon: "minecraft:spyglass"
 			id: "2DA32A3988BF0DD1"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "everlit:atlas/earth_orbit/enter"
 					criterion: ""
 					id: "3528834BE3DBEBEA"
-					title: "{everlit.quest.travel_earth_orbit_enter.task0}"
+					title: "{everlit.q.2da32a3988bf0dd1.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["2DA32A3988BF0DD1"]
-			description: ["{everlit.quest.travel_earth_orbit_leave.text0}"]
+			description: ["{everlit.q.2838f6b1b9f9788e.d0}"]
 			icon: "minecraft:compass"
 			id: "2838F6B1B9F9788E"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "everlit:atlas/earth_orbit/leave"
 					criterion: ""
 					id: "19021A15F9916016"
-					title: "{everlit.quest.travel_earth_orbit_leave.task0}"
+					title: "{everlit.q.2838f6b1b9f9788e.t0}"
 					type: "advancement"
 				}
 			]

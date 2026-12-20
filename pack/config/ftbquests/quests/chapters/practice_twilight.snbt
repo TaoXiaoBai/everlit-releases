@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_twilightforest_magic_map_focus.text0}"]
+			description: ["{everlit.q.7528dcceee72079c.d0}"]
 			icon: "twilightforest:magic_map_focus"
 			id: "7528DCCEEE72079C"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "twilightforest:magic_map_focus"
 					criterion: ""
 					id: "23460449BC332F11"
-					title: "{everlit.quest.practice_twilightforest_magic_map_focus.task0}"
+					title: "{everlit.q.7528dcceee72079c.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_twilightforest_hedge.text0}"]
+			description: ["{everlit.q.072f30429b37558b.d0}"]
 			icon: "twilightforest:hedge"
 			id: "072F30429B37558B"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "twilightforest:hedge"
 					criterion: ""
 					id: "68C4ABFA73B90A74"
-					title: "{everlit.quest.practice_twilightforest_hedge.task0}"
+					title: "{everlit.q.072f30429b37558b.t0}"
 					type: "advancement"
 				}
 			]
@@ -50,7 +50,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_twilightforest_hill1.text0}"]
+			description: ["{everlit.q.24e7ff0967034605.d0}"]
 			icon: "minecraft:iron_boots"
 			id: "24E7FF0967034605"
 			optional: true
@@ -60,7 +60,7 @@
 					advancement: "twilightforest:hill1"
 					criterion: ""
 					id: "1E7036A034149853"
-					title: "{everlit.quest.practice_twilightforest_hill1.task0}"
+					title: "{everlit.q.24e7ff0967034605.t0}"
 					type: "advancement"
 				}
 			]
@@ -70,7 +70,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_twilightforest_hill2.text0}"]
+			description: ["{everlit.q.0d2ee36ea1143219.d0}"]
 			icon: "twilightforest:ironwood_pickaxe"
 			id: "0D2EE36EA1143219"
 			optional: true
@@ -80,7 +80,7 @@
 					advancement: "twilightforest:hill2"
 					criterion: ""
 					id: "397A336A1103173F"
-					title: "{everlit.quest.practice_twilightforest_hill2.task0}"
+					title: "{everlit.q.0d2ee36ea1143219.t0}"
 					type: "advancement"
 				}
 			]
@@ -90,7 +90,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_twilightforest_hill3.text0}"]
+			description: ["{everlit.q.39936ab74eaf382e.d0}"]
 			icon: "minecraft:glowstone_dust"
 			id: "39936AB74EAF382E"
 			optional: true
@@ -100,7 +100,7 @@
 					advancement: "twilightforest:hill3"
 					criterion: ""
 					id: "75E0AB6841899C8A"
-					title: "{everlit.quest.practice_twilightforest_hill3.task0}"
+					title: "{everlit.q.39936ab74eaf382e.t0}"
 					type: "advancement"
 				}
 			]
@@ -110,7 +110,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_twilightforest_naga_armors.text0}"]
+			description: ["{everlit.q.552147aa02189244.d0}"]
 			icon: "twilightforest:naga_chestplate"
 			id: "552147AA02189244"
 			optional: true
@@ -120,7 +120,7 @@
 					advancement: "twilightforest:naga_armors"
 					criterion: ""
 					id: "6F66E6B6D5FF49AB"
-					title: "{everlit.quest.practice_twilightforest_naga_armors.task0}"
+					title: "{everlit.q.552147aa02189244.t0}"
 					type: "advancement"
 				}
 			]
@@ -130,7 +130,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_twilightforest_lich_scepters.text0}"]
+			description: ["{everlit.q.1f70782e8c980fad.d0}"]
 			icon: "twilightforest:zombie_scepter"
 			id: "1F70782E8C980FAD"
 			optional: true
@@ -140,7 +140,7 @@
 					advancement: "twilightforest:lich_scepters"
 					criterion: ""
 					id: "77BC453054A6F610"
-					title: "{everlit.quest.practice_twilightforest_lich_scepters.task0}"
+					title: "{everlit.q.1f70782e8c980fad.t0}"
 					type: "advancement"
 				}
 			]
@@ -150,7 +150,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_twilightforest_maze_map.text0}"]
+			description: ["{everlit.q.1d0cd3633be439fd.d0}"]
 			icon: "twilightforest:filled_maze_map"
 			id: "1D0CD3633BE439FD"
 			optional: true
@@ -160,7 +160,7 @@
 					advancement: "twilightforest:maze_map"
 					criterion: ""
 					id: "03669A758BD56F0F"
-					title: "{everlit.quest.practice_twilightforest_maze_map.task0}"
+					title: "{everlit.q.1d0cd3633be439fd.t0}"
 					type: "advancement"
 				}
 			]
@@ -170,7 +170,7 @@
 		}
 		{
 			dependencies: ["1D0CD3633BE439FD"]
-			description: ["{everlit.quest.practice_twilightforest_mazebreaker.text0}"]
+			description: ["{everlit.q.402363b9166cb249.d0}"]
 			icon: "twilightforest:mazebreaker_pickaxe"
 			id: "402363B9166CB249"
 			optional: true
@@ -180,7 +180,7 @@
 					advancement: "twilightforest:mazebreaker"
 					criterion: ""
 					id: "1B6B26188D8A49F3"
-					title: "{everlit.quest.practice_twilightforest_mazebreaker.task0}"
+					title: "{everlit.q.402363b9166cb249.t0}"
 					type: "advancement"
 				}
 			]
@@ -190,7 +190,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_twilightforest_hydra_chop.text0}"]
+			description: ["{everlit.q.6a3bbbc2f1dad4f6.d0}"]
 			icon: "twilightforest:hydra_chop"
 			id: "6A3BBBC2F1DAD4F6"
 			optional: true
@@ -200,7 +200,7 @@
 					advancement: "twilightforest:hydra_chop"
 					criterion: ""
 					id: "12EE42847CB85527"
-					title: "{everlit.quest.practice_twilightforest_hydra_chop.task0}"
+					title: "{everlit.q.6a3bbbc2f1dad4f6.t0}"
 					type: "advancement"
 				}
 			]
@@ -210,7 +210,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_twilightforest_ghast_trap.text0}"]
+			description: ["{everlit.q.213f6dbafd41a522.d0}"]
 			icon: "twilightforest:ghast_trap"
 			id: "213F6DBAFD41A522"
 			optional: true
@@ -220,7 +220,7 @@
 					advancement: "twilightforest:ghast_trap"
 					criterion: ""
 					id: "76DEF075C3076141"
-					title: "{everlit.quest.practice_twilightforest_ghast_trap.task0}"
+					title: "{everlit.q.213f6dbafd41a522.t0}"
 					type: "advancement"
 				}
 			]
@@ -230,7 +230,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_twilightforest_experiment_115.text0}"]
+			description: ["{everlit.q.6807f877b895b794.d0}"]
 			icon: "twilightforest:experiment_115"
 			id: "6807F877B895B794"
 			optional: true
@@ -240,7 +240,7 @@
 					advancement: "twilightforest:experiment_115"
 					criterion: ""
 					id: "437CC97089A139E4"
-					title: "{everlit.quest.practice_twilightforest_experiment_115.task0}"
+					title: "{everlit.q.6807f877b895b794.t0}"
 					type: "advancement"
 				}
 			]
@@ -250,7 +250,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_twilightforest_troll.text0}"]
+			description: ["{everlit.q.07f308b7263cdf9b.d0}"]
 			icon: "twilightforest:magic_beans"
 			id: "07F308B7263CDF9B"
 			optional: true
@@ -260,7 +260,7 @@
 					advancement: "twilightforest:troll"
 					criterion: ""
 					id: "731B98518B7EC935"
-					title: "{everlit.quest.practice_twilightforest_troll.task0}"
+					title: "{everlit.q.07f308b7263cdf9b.t0}"
 					type: "advancement"
 				}
 			]
@@ -270,7 +270,7 @@
 		}
 		{
 			dependencies: ["07F308B7263CDF9B"]
-			description: ["{everlit.quest.practice_twilightforest_beanstalk.text0}"]
+			description: ["{everlit.q.09a3a3cb5f54cffd.d0}"]
 			icon: "twilightforest:uberous_soil"
 			id: "09A3A3CB5F54CFFD"
 			optional: true
@@ -280,7 +280,7 @@
 					advancement: "twilightforest:beanstalk"
 					criterion: ""
 					id: "229C8E2C2AD870F0"
-					title: "{everlit.quest.practice_twilightforest_beanstalk.task0}"
+					title: "{everlit.q.09a3a3cb5f54cffd.t0}"
 					type: "advancement"
 				}
 			]
@@ -290,7 +290,7 @@
 		}
 		{
 			dependencies: ["09A3A3CB5F54CFFD"]
-			description: ["{everlit.quest.practice_twilightforest_giants.text0}"]
+			description: ["{everlit.q.51ee0685367686f1.d0}"]
 			icon: "twilightforest:giant_pickaxe"
 			id: "51EE0685367686F1"
 			optional: true
@@ -300,7 +300,7 @@
 					advancement: "twilightforest:giants"
 					criterion: ""
 					id: "54E97BFAD093CD5E"
-					title: "{everlit.quest.practice_twilightforest_giants.task0}"
+					title: "{everlit.q.51ee0685367686f1.t0}"
 					type: "advancement"
 				}
 			]
@@ -310,7 +310,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_twilightforest_quest_ram.text0}"]
+			description: ["{everlit.q.7e1c6765a2d3e10d.d0}"]
 			icon: "twilightforest:quest_ram_trophy"
 			id: "7E1C6765A2D3E10D"
 			optional: true
@@ -320,7 +320,7 @@
 					advancement: "twilightforest:quest_ram"
 					criterion: ""
 					id: "7E0D6BAE7BCDC211"
-					title: "{everlit.quest.practice_twilightforest_quest_ram.task0}"
+					title: "{everlit.q.7e1c6765a2d3e10d.t0}"
 					type: "advancement"
 				}
 			]

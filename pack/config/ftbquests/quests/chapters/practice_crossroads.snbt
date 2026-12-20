@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_minecraft_nether_use_lodestone.text0}"]
+			description: ["{everlit.q.6a82dee63d2535bd.d0}"]
 			icon: "minecraft:lodestone"
 			id: "6A82DEE63D2535BD"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "minecraft:nether/use_lodestone"
 					criterion: ""
 					id: "4084662FAAB1C94C"
-					title: "{everlit.quest.practice_minecraft_nether_use_lodestone.task0}"
+					title: "{everlit.q.6a82dee63d2535bd.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_minecraft_nether_charge_respawn_anchor.text0}"]
+			description: ["{everlit.q.7a822eb37778bdd0.d0}"]
 			icon: "minecraft:respawn_anchor"
 			id: "7A822EB37778BDD0"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "minecraft:nether/charge_respawn_anchor"
 					criterion: ""
 					id: "1DF606E5F1623A0C"
-					title: "{everlit.quest.practice_minecraft_nether_charge_respawn_anchor.task0}"
+					title: "{everlit.q.7a822eb37778bdd0.t0}"
 					type: "advancement"
 				}
 			]
@@ -50,7 +50,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_minecraft_nether_explore_nether.text0}"]
+			description: ["{everlit.q.7402492cc295a8b3.d0}"]
 			icon: "minecraft:netherite_boots"
 			id: "7402492CC295A8B3"
 			optional: true
@@ -60,7 +60,7 @@
 					advancement: "minecraft:nether/explore_nether"
 					criterion: ""
 					id: "0E06B3E70FC60585"
-					title: "{everlit.quest.practice_minecraft_nether_explore_nether.task0}"
+					title: "{everlit.q.7402492cc295a8b3.t0}"
 					type: "advancement"
 				}
 			]
@@ -70,7 +70,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_minecraft_nether_fast_travel.text0}"]
+			description: ["{everlit.q.61a46c6eb8a65edb.d0}"]
 			icon: "minecraft:map"
 			id: "61A46C6EB8A65EDB"
 			optional: true
@@ -80,7 +80,7 @@
 					advancement: "minecraft:nether/fast_travel"
 					criterion: ""
 					id: "47E645EA843200FE"
-					title: "{everlit.quest.practice_minecraft_nether_fast_travel.task0}"
+					title: "{everlit.q.61a46c6eb8a65edb.t0}"
 					type: "advancement"
 				}
 			]
@@ -90,7 +90,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_minecraft_nether_distract_piglin.text0}"]
+			description: ["{everlit.q.118f8429912b5f24.d0}"]
 			icon: "minecraft:gold_ingot"
 			id: "118F8429912B5F24"
 			optional: true
@@ -100,7 +100,7 @@
 					advancement: "minecraft:nether/distract_piglin"
 					criterion: ""
 					id: "0C54891FB097E0E6"
-					title: "{everlit.quest.practice_minecraft_nether_distract_piglin.task0}"
+					title: "{everlit.q.118f8429912b5f24.t0}"
 					type: "advancement"
 				}
 			]
@@ -110,7 +110,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_minecraft_nether_loot_bastion.text0}"]
+			description: ["{everlit.q.73c085efd9ebcf9b.d0}"]
 			icon: "minecraft:chest"
 			id: "73C085EFD9EBCF9B"
 			optional: true
@@ -120,7 +120,7 @@
 					advancement: "minecraft:nether/loot_bastion"
 					criterion: ""
 					id: "71A89AD171798163"
-					title: "{everlit.quest.practice_minecraft_nether_loot_bastion.task0}"
+					title: "{everlit.q.73c085efd9ebcf9b.t0}"
 					type: "advancement"
 				}
 			]
@@ -130,7 +130,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_minecraft_adventure_spyglass_at_ghast.text0}"]
+			description: ["{everlit.q.3604271fa6eb2aff.d0}"]
 			icon: "minecraft:spyglass"
 			id: "3604271FA6EB2AFF"
 			optional: true
@@ -140,7 +140,7 @@
 					advancement: "minecraft:adventure/spyglass_at_ghast"
 					criterion: ""
 					id: "4DC6D25CEC6A3D15"
-					title: "{everlit.quest.practice_minecraft_adventure_spyglass_at_ghast.task0}"
+					title: "{everlit.q.3604271fa6eb2aff.t0}"
 					type: "advancement"
 				}
 			]
@@ -150,7 +150,7 @@
 		}
 		{
 			dependencies: ["3604271FA6EB2AFF"]
-			description: ["{everlit.quest.practice_minecraft_nether_return_to_sender.text0}"]
+			description: ["{everlit.q.4111f06c0831f0a9.d0}"]
 			icon: "minecraft:fire_charge"
 			id: "4111F06C0831F0A9"
 			optional: true
@@ -160,7 +160,7 @@
 					advancement: "minecraft:nether/return_to_sender"
 					criterion: ""
 					id: "6C5B5DE53F682EDF"
-					title: "{everlit.quest.practice_minecraft_nether_return_to_sender.task0}"
+					title: "{everlit.q.4111f06c0831f0a9.t0}"
 					type: "advancement"
 				}
 			]
@@ -170,7 +170,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_minecraft_nether_get_wither_skull.text0}"]
+			description: ["{everlit.q.4ef302e4d437394c.d0}"]
 			icon: "minecraft:wither_skeleton_skull"
 			id: "4EF302E4D437394C"
 			optional: true
@@ -180,7 +180,7 @@
 					advancement: "minecraft:nether/get_wither_skull"
 					criterion: ""
 					id: "430662E19C22603C"
-					title: "{everlit.quest.practice_minecraft_nether_get_wither_skull.task0}"
+					title: "{everlit.q.4ef302e4d437394c.t0}"
 					type: "advancement"
 				}
 			]
@@ -190,7 +190,7 @@
 		}
 		{
 			dependencies: ["4EF302E4D437394C"]
-			description: ["{everlit.quest.practice_minecraft_nether_summon_wither.text0}"]
+			description: ["{everlit.q.4bd94e416eda84ce.d0}"]
 			icon: "minecraft:nether_star"
 			id: "4BD94E416EDA84CE"
 			optional: true
@@ -200,7 +200,7 @@
 					advancement: "minecraft:nether/summon_wither"
 					criterion: ""
 					id: "2E870EFFEABA1DC1"
-					title: "{everlit.quest.practice_minecraft_nether_summon_wither.task0}"
+					title: "{everlit.q.4bd94e416eda84ce.t0}"
 					type: "advancement"
 				}
 			]
@@ -210,7 +210,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_minecraft_nether_create_beacon.text0}"]
+			description: ["{everlit.q.755da0d52e3c2440.d0}"]
 			icon: "minecraft:beacon"
 			id: "755DA0D52E3C2440"
 			optional: true
@@ -220,7 +220,7 @@
 					advancement: "minecraft:nether/create_beacon"
 					criterion: ""
 					id: "78DF035DFA99105B"
-					title: "{everlit.quest.practice_minecraft_nether_create_beacon.task0}"
+					title: "{everlit.q.755da0d52e3c2440.t0}"
 					type: "advancement"
 				}
 			]
@@ -230,7 +230,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_minecraft_adventure_spyglass_at_dragon.text0}"]
+			description: ["{everlit.q.0a5215fbe8a71018.d0}"]
 			icon: "minecraft:dragon_head"
 			id: "0A5215FBE8A71018"
 			optional: true
@@ -240,7 +240,7 @@
 					advancement: "minecraft:adventure/spyglass_at_dragon"
 					criterion: ""
 					id: "0B933C382D3ED928"
-					title: "{everlit.quest.practice_minecraft_adventure_spyglass_at_dragon.task0}"
+					title: "{everlit.q.0a5215fbe8a71018.t0}"
 					type: "advancement"
 				}
 			]
@@ -250,7 +250,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_minecraft_end_dragon_egg.text0}"]
+			description: ["{everlit.q.25715c035523ba36.d0}"]
 			icon: "minecraft:dragon_egg"
 			id: "25715C035523BA36"
 			optional: true
@@ -260,7 +260,7 @@
 					advancement: "minecraft:end/dragon_egg"
 					criterion: ""
 					id: "641B1DE9978794BC"
-					title: "{everlit.quest.practice_minecraft_end_dragon_egg.task0}"
+					title: "{everlit.q.25715c035523ba36.t0}"
 					type: "advancement"
 				}
 			]
@@ -270,7 +270,7 @@
 		}
 		{
 			dependencies: ["25715C035523BA36"]
-			description: ["{everlit.quest.practice_minecraft_end_respawn_dragon.text0}"]
+			description: ["{everlit.q.58ca7a3ea0ad6e9c.d0}"]
 			icon: "minecraft:end_crystal"
 			id: "58CA7A3EA0AD6E9C"
 			optional: true
@@ -280,7 +280,7 @@
 					advancement: "minecraft:end/respawn_dragon"
 					criterion: ""
 					id: "226924DA434A12C9"
-					title: "{everlit.quest.practice_minecraft_end_respawn_dragon.task0}"
+					title: "{everlit.q.58ca7a3ea0ad6e9c.t0}"
 					type: "advancement"
 				}
 			]
@@ -290,7 +290,7 @@
 		}
 		{
 			dependencies: ["6B08441E2D9AB83D"]
-			description: ["{everlit.quest.practice_minecraft_end_levitate.text0}"]
+			description: ["{everlit.q.6faeb35b8711998e.d0}"]
 			icon: "minecraft:shulker_shell"
 			id: "6FAEB35B8711998E"
 			optional: true
@@ -300,7 +300,7 @@
 					advancement: "minecraft:end/levitate"
 					criterion: ""
 					id: "29E208F24A0F87D9"
-					title: "{everlit.quest.practice_minecraft_end_levitate.task0}"
+					title: "{everlit.q.6faeb35b8711998e.t0}"
 					type: "advancement"
 				}
 			]

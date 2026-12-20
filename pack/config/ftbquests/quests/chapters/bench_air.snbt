@@ -11,8 +11,8 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.bench_pneumaticcraft_manual_compressor.text0}"
-				"{everlit.quest.bench_pneumaticcraft_manual_compressor.text1}"
+				"{everlit.q.51ebaadeb358cdb2.d0}"
+				"{everlit.q.51ebaadeb358cdb2.d1}"
 			]
 			icon: "pneumaticcraft:manual_compressor"
 			id: "51EBAADEB358CDB2"
@@ -23,7 +23,7 @@
 					advancement: "everlit:bench/pneumaticcraft_manual_compressor"
 					criterion: ""
 					id: "6A66D8C5D92C2FEE"
-					title: "{everlit.quest.bench_pneumaticcraft_manual_compressor.task0}"
+					title: "{everlit.q.51ebaadeb358cdb2.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["51EBAADEB358CDB2"]
 			description: [
-				"{everlit.quest.bench_pneumaticcraft_pressure_gauge_module.text0}"
-				"{everlit.quest.bench_pneumaticcraft_pressure_gauge_module.text1}"
+				"{everlit.q.5cc0d3997759a72f.d0}"
+				"{everlit.q.5cc0d3997759a72f.d1}"
 			]
 			icon: "pneumaticcraft:pressure_gauge_module"
 			id: "5CC0D3997759A72F"
@@ -46,7 +46,7 @@
 					advancement: "everlit:bench/pneumaticcraft_pressure_gauge_module"
 					criterion: ""
 					id: "58A6089280BC0C72"
-					title: "{everlit.quest.bench_pneumaticcraft_pressure_gauge_module.task0}"
+					title: "{everlit.q.5cc0d3997759a72f.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["5CC0D3997759A72F"]
 			description: [
-				"{everlit.quest.bench_pneumaticcraft_regulator_tube_module.text0}"
-				"{everlit.quest.bench_pneumaticcraft_regulator_tube_module.text1}"
+				"{everlit.q.75a5785a47274935.d0}"
+				"{everlit.q.75a5785a47274935.d1}"
 			]
 			icon: "pneumaticcraft:regulator_tube_module"
 			id: "75A5785A47274935"
@@ -69,7 +69,7 @@
 					advancement: "everlit:bench/pneumaticcraft_regulator_tube_module"
 					criterion: ""
 					id: "5488C108B98F470A"
-					title: "{everlit.quest.bench_pneumaticcraft_regulator_tube_module.task0}"
+					title: "{everlit.q.75a5785a47274935.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["75A5785A47274935"]
 			description: [
-				"{everlit.quest.bench_pneumaticcraft_flow_detector_module.text0}"
-				"{everlit.quest.bench_pneumaticcraft_flow_detector_module.text1}"
+				"{everlit.q.60b5b5964fb22d72.d0}"
+				"{everlit.q.60b5b5964fb22d72.d1}"
 			]
 			icon: "pneumaticcraft:flow_detector_module"
 			id: "60B5B5964FB22D72"
@@ -92,7 +92,7 @@
 					advancement: "everlit:bench/pneumaticcraft_flow_detector_module"
 					criterion: ""
 					id: "7763F0FBB5C17F1F"
-					title: "{everlit.quest.bench_pneumaticcraft_flow_detector_module.task0}"
+					title: "{everlit.q.60b5b5964fb22d72.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.bench_pneumaticcraft_thermostat_module.text0}"
-				"{everlit.quest.bench_pneumaticcraft_thermostat_module.text1}"
+				"{everlit.q.34d9e0f61ed7e070.d0}"
+				"{everlit.q.34d9e0f61ed7e070.d1}"
 			]
 			icon: "pneumaticcraft:thermostat_module"
 			id: "34D9E0F61ED7E070"
@@ -115,7 +115,7 @@
 					advancement: "everlit:bench/pneumaticcraft_thermostat_module"
 					criterion: ""
 					id: "526ABECD5B391A29"
-					title: "{everlit.quest.bench_pneumaticcraft_thermostat_module.task0}"
+					title: "{everlit.q.34d9e0f61ed7e070.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["34D9E0F61ED7E070"]
 			description: [
-				"{everlit.quest.bench_pneumaticcraft_vacuum_module.text0}"
-				"{everlit.quest.bench_pneumaticcraft_vacuum_module.text1}"
+				"{everlit.q.4117a9603221986a.d0}"
+				"{everlit.q.4117a9603221986a.d1}"
 			]
 			icon: "pneumaticcraft:vacuum_module"
 			id: "4117A9603221986A"
@@ -138,7 +138,7 @@
 					advancement: "everlit:bench/pneumaticcraft_vacuum_module"
 					criterion: ""
 					id: "406BF5F3A52C56DB"
-					title: "{everlit.quest.bench_pneumaticcraft_vacuum_module.task0}"
+					title: "{everlit.q.4117a9603221986a.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["4117A9603221986A"]
 			description: [
-				"{everlit.quest.bench_pneumaticcraft_charging_module.text0}"
-				"{everlit.quest.bench_pneumaticcraft_charging_module.text1}"
+				"{everlit.q.2bca8957d638c3f6.d0}"
+				"{everlit.q.2bca8957d638c3f6.d1}"
 			]
 			icon: "pneumaticcraft:charging_module"
 			id: "2BCA8957D638C3F6"
@@ -161,7 +161,7 @@
 					advancement: "everlit:bench/pneumaticcraft_charging_module"
 					criterion: ""
 					id: "7E337412E840205A"
-					title: "{everlit.quest.bench_pneumaticcraft_charging_module.task0}"
+					title: "{everlit.q.2bca8957d638c3f6.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["2BCA8957D638C3F6"]
 			description: [
-				"{everlit.quest.bench_pneumaticcraft_tube_junction.text0}"
-				"{everlit.quest.bench_pneumaticcraft_tube_junction.text1}"
+				"{everlit.q.6e8730c1cf8c99d9.d0}"
+				"{everlit.q.6e8730c1cf8c99d9.d1}"
 			]
 			icon: "pneumaticcraft:tube_junction"
 			id: "6E8730C1CF8C99D9"
@@ -184,7 +184,7 @@
 					advancement: "everlit:bench/pneumaticcraft_tube_junction"
 					criterion: ""
 					id: "37EB8990F7181139"
-					title: "{everlit.quest.bench_pneumaticcraft_tube_junction.task0}"
+					title: "{everlit.q.6e8730c1cf8c99d9.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.bench_pneumaticcraft_elevator_base.text0}"
-				"{everlit.quest.bench_pneumaticcraft_elevator_base.text1}"
+				"{everlit.q.2704d04645cbe91d.d0}"
+				"{everlit.q.2704d04645cbe91d.d1}"
 			]
 			icon: "pneumaticcraft:elevator_base"
 			id: "2704D04645CBE91D"
@@ -207,7 +207,7 @@
 					advancement: "everlit:bench/pneumaticcraft_elevator_base"
 					criterion: ""
 					id: "74547CE1E958AFB6"
-					title: "{everlit.quest.bench_pneumaticcraft_elevator_base.task0}"
+					title: "{everlit.q.2704d04645cbe91d.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["2704D04645CBE91D"]
 			description: [
-				"{everlit.quest.bench_pneumaticcraft_elevator_caller.text0}"
-				"{everlit.quest.bench_pneumaticcraft_elevator_caller.text1}"
+				"{everlit.q.7c1aa8b285a0653f.d0}"
+				"{everlit.q.7c1aa8b285a0653f.d1}"
 			]
 			icon: "pneumaticcraft:elevator_caller"
 			id: "7C1AA8B285A0653F"
@@ -230,7 +230,7 @@
 					advancement: "everlit:bench/pneumaticcraft_elevator_caller"
 					criterion: ""
 					id: "10C7701C66C47956"
-					title: "{everlit.quest.bench_pneumaticcraft_elevator_caller.task0}"
+					title: "{everlit.q.7c1aa8b285a0653f.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["7C1AA8B285A0653F"]
 			description: [
-				"{everlit.quest.bench_pneumaticcraft_gps_area_tool.text0}"
-				"{everlit.quest.bench_pneumaticcraft_gps_area_tool.text1}"
+				"{everlit.q.63570e33558c85d6.d0}"
+				"{everlit.q.63570e33558c85d6.d1}"
 			]
 			icon: "pneumaticcraft:gps_area_tool"
 			id: "63570E33558C85D6"
@@ -253,7 +253,7 @@
 					advancement: "everlit:bench/pneumaticcraft_gps_area_tool"
 					criterion: ""
 					id: "30D2A6DF55371CA4"
-					title: "{everlit.quest.bench_pneumaticcraft_gps_area_tool.task0}"
+					title: "{everlit.q.63570e33558c85d6.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["63570E33558C85D6"]
 			description: [
-				"{everlit.quest.bench_pneumaticcraft_drone_interface.text0}"
-				"{everlit.quest.bench_pneumaticcraft_drone_interface.text1}"
+				"{everlit.q.70622adb7c30efde.d0}"
+				"{everlit.q.70622adb7c30efde.d1}"
 			]
 			icon: "pneumaticcraft:drone_interface"
 			id: "70622ADB7C30EFDE"
@@ -276,7 +276,7 @@
 					advancement: "everlit:bench/pneumaticcraft_drone_interface"
 					criterion: ""
 					id: "567E9D8A75430535"
-					title: "{everlit.quest.bench_pneumaticcraft_drone_interface.task0}"
+					title: "{everlit.q.70622adb7c30efde.t0}"
 					type: "advancement"
 				}
 			]

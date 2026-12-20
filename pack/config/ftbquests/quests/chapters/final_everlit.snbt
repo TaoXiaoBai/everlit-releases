@@ -238,9 +238,9 @@
 				"6D9D82A1599503D8"
 			]
 			description: [
-				"{everlit.quest.final_tribute_artisan.text0}"
+				"{everlit.q.0e07b739a53a5ce8.d0}"
 				""
-				"{everlit.quest.final_tribute_artisan.text2}"
+				"{everlit.q.0e07b739a53a5ce8.d2}"
 			]
 			hide_until_deps_complete: true
 			id: "0E07B739A53A5CE8"
@@ -316,9 +316,9 @@
 				"6D9D82A1599503D8"
 			]
 			description: [
-				"{everlit.quest.final_tribute_expedition.text0}"
+				"{everlit.q.3a142862a984108d.d0}"
 				""
-				"{everlit.quest.final_tribute_expedition.text2}"
+				"{everlit.q.3a142862a984108d.d2}"
 			]
 			hide_until_deps_complete: true
 			id: "3A142862A984108D"
@@ -342,9 +342,9 @@
 				"6D9D82A1599503D8"
 			]
 			description: [
-				"{everlit.quest.final_tribute_harvest.text0}"
+				"{everlit.q.4698d19433f09ca9.d0}"
 				""
-				"{everlit.quest.final_tribute_harvest.text2}"
+				"{everlit.q.4698d19433f09ca9.d2}"
 			]
 			hide_until_deps_complete: true
 			id: "4698D19433F09CA9"
@@ -368,9 +368,9 @@
 				"6D9D82A1599503D8"
 			]
 			description: [
-				"{everlit.quest.final_tribute_builder.text0}"
+				"{everlit.q.7f11b40482ac1ec3.d0}"
 				""
-				"{everlit.quest.final_tribute_builder.text2}"
+				"{everlit.q.7f11b40482ac1ec3.d2}"
 			]
 			hide_until_deps_complete: true
 			id: "7F11B40482AC1EC3"
@@ -550,7 +550,7 @@
 		}
 		{
 			dependencies: ["0DDD2178F20523B1"]
-			description: ["{everlit.quest.final_freight_1_gather.text0}"]
+			description: ["{everlit.q.4467ae5480a23a2e.d0}"]
 			hide_until_deps_complete: true
 			id: "4467AE5480A23A2E"
 			optional: true
@@ -623,7 +623,7 @@
 		}
 		{
 			dependencies: ["0DDD2178F20523B1"]
-			description: ["{everlit.quest.final_freight_2_gather.text0}"]
+			description: ["{everlit.q.5dcc41cbd99fd7fc.d0}"]
 			hide_until_deps_complete: true
 			id: "5DCC41CBD99FD7FC"
 			optional: true

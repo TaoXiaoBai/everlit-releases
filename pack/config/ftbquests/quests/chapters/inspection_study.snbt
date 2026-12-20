@@ -11,8 +11,8 @@
 		{
 			dependencies: ["3C217AAC5A460B18"]
 			description: [
-				"{everlit.quest.inspection_exposure_lightroom.text0}"
-				"{everlit.quest.inspection_exposure_lightroom.text1}"
+				"{everlit.q.0ac2d31f3a2de8eb.d0}"
+				"{everlit.q.0ac2d31f3a2de8eb.d1}"
 			]
 			icon: "exposure:lightroom"
 			id: "0AC2D31F3A2DE8EB"
@@ -23,7 +23,7 @@
 					advancement: "everlit:inspection/exposure_lightroom"
 					criterion: ""
 					id: "1846D43A11FCF60C"
-					title: "{everlit.quest.inspection_exposure_lightroom.task0}"
+					title: "{everlit.q.0ac2d31f3a2de8eb.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["0AC2D31F3A2DE8EB"]
 			description: [
-				"{everlit.quest.inspection_minecraft_lectern.text0}"
-				"{everlit.quest.inspection_minecraft_lectern.text1}"
+				"{everlit.q.53f8ce044215eada.d0}"
+				"{everlit.q.53f8ce044215eada.d1}"
 			]
 			icon: "minecraft:lectern"
 			id: "53F8CE044215EADA"
@@ -46,7 +46,7 @@
 					advancement: "everlit:inspection/minecraft_lectern"
 					criterion: ""
 					id: "71B636F6D5B700DA"
-					title: "{everlit.quest.inspection_minecraft_lectern.task0}"
+					title: "{everlit.q.53f8ce044215eada.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["53F8CE044215EADA"]
 			description: [
-				"{everlit.quest.inspection_minecraft_chiseled_bookshelf.text0}"
-				"{everlit.quest.inspection_minecraft_chiseled_bookshelf.text1}"
+				"{everlit.q.216ac2a6c73e270a.d0}"
+				"{everlit.q.216ac2a6c73e270a.d1}"
 			]
 			icon: "minecraft:chiseled_bookshelf"
 			id: "216AC2A6C73E270A"
@@ -69,7 +69,7 @@
 					advancement: "everlit:inspection/minecraft_chiseled_bookshelf"
 					criterion: ""
 					id: "12DD9B5E58846733"
-					title: "{everlit.quest.inspection_minecraft_chiseled_bookshelf.task0}"
+					title: "{everlit.q.216ac2a6c73e270a.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["216AC2A6C73E270A"]
 			description: [
-				"{everlit.quest.inspection_minecraft_jukebox.text0}"
-				"{everlit.quest.inspection_minecraft_jukebox.text1}"
+				"{everlit.q.6380427e18eb91fc.d0}"
+				"{everlit.q.6380427e18eb91fc.d1}"
 			]
 			icon: "minecraft:jukebox"
 			id: "6380427E18EB91FC"
@@ -92,7 +92,7 @@
 					advancement: "everlit:inspection/minecraft_jukebox"
 					criterion: ""
 					id: "3985C820A4651705"
-					title: "{everlit.quest.inspection_minecraft_jukebox.task0}"
+					title: "{everlit.q.6380427e18eb91fc.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["3C217AAC5A460B18"]
 			description: [
-				"{everlit.quest.inspection_minecraft_enchanting_table.text0}"
-				"{everlit.quest.inspection_minecraft_enchanting_table.text1}"
+				"{everlit.q.18acab12d054387e.d0}"
+				"{everlit.q.18acab12d054387e.d1}"
 			]
 			icon: "minecraft:enchanting_table"
 			id: "18ACAB12D054387E"
@@ -115,7 +115,7 @@
 					advancement: "everlit:inspection/minecraft_enchanting_table"
 					criterion: ""
 					id: "5100BBBD5BCA0FFF"
-					title: "{everlit.quest.inspection_minecraft_enchanting_table.task0}"
+					title: "{everlit.q.18acab12d054387e.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["18ACAB12D054387E"]
 			description: [
-				"{everlit.quest.inspection_minecraft_grindstone.text0}"
-				"{everlit.quest.inspection_minecraft_grindstone.text1}"
+				"{everlit.q.3db2d09195a00de3.d0}"
+				"{everlit.q.3db2d09195a00de3.d1}"
 			]
 			icon: "minecraft:grindstone"
 			id: "3DB2D09195A00DE3"
@@ -138,7 +138,7 @@
 					advancement: "everlit:inspection/minecraft_grindstone"
 					criterion: ""
 					id: "4A993A85B8B31CF0"
-					title: "{everlit.quest.inspection_minecraft_grindstone.task0}"
+					title: "{everlit.q.3db2d09195a00de3.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["3DB2D09195A00DE3"]
 			description: [
-				"{everlit.quest.inspection_minecraft_brewing_stand.text0}"
-				"{everlit.quest.inspection_minecraft_brewing_stand.text1}"
+				"{everlit.q.76e3557acfadb8c0.d0}"
+				"{everlit.q.76e3557acfadb8c0.d1}"
 			]
 			icon: "minecraft:brewing_stand"
 			id: "76E3557ACFADB8C0"
@@ -161,7 +161,7 @@
 					advancement: "everlit:inspection/minecraft_brewing_stand"
 					criterion: ""
 					id: "3180E1E130DBBD43"
-					title: "{everlit.quest.inspection_minecraft_brewing_stand.task0}"
+					title: "{everlit.q.76e3557acfadb8c0.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["76E3557ACFADB8C0"]
 			description: [
-				"{everlit.quest.inspection_minecraft_cartography_table.text0}"
-				"{everlit.quest.inspection_minecraft_cartography_table.text1}"
+				"{everlit.q.01942e10554ea339.d0}"
+				"{everlit.q.01942e10554ea339.d1}"
 			]
 			icon: "minecraft:cartography_table"
 			id: "01942E10554EA339"
@@ -184,7 +184,7 @@
 					advancement: "everlit:inspection/minecraft_cartography_table"
 					criterion: ""
 					id: "6D75475F8A625890"
-					title: "{everlit.quest.inspection_minecraft_cartography_table.task0}"
+					title: "{everlit.q.01942e10554ea339.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["3C217AAC5A460B18"]
 			description: [
-				"{everlit.quest.inspection_minecraft_lodestone.text0}"
-				"{everlit.quest.inspection_minecraft_lodestone.text1}"
+				"{everlit.q.2bac0b26fe1bbd7a.d0}"
+				"{everlit.q.2bac0b26fe1bbd7a.d1}"
 			]
 			icon: "minecraft:lodestone"
 			id: "2BAC0B26FE1BBD7A"
@@ -207,7 +207,7 @@
 					advancement: "everlit:inspection/minecraft_lodestone"
 					criterion: ""
 					id: "7C160F3D44387002"
-					title: "{everlit.quest.inspection_minecraft_lodestone.task0}"
+					title: "{everlit.q.2bac0b26fe1bbd7a.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["2BAC0B26FE1BBD7A"]
 			description: [
-				"{everlit.quest.inspection_minecraft_smithing_table.text0}"
-				"{everlit.quest.inspection_minecraft_smithing_table.text1}"
+				"{everlit.q.682377e54d056f42.d0}"
+				"{everlit.q.682377e54d056f42.d1}"
 			]
 			icon: "minecraft:smithing_table"
 			id: "682377E54D056F42"
@@ -230,7 +230,7 @@
 					advancement: "everlit:inspection/minecraft_smithing_table"
 					criterion: ""
 					id: "1041D6E64AB3BD0A"
-					title: "{everlit.quest.inspection_minecraft_smithing_table.task0}"
+					title: "{everlit.q.682377e54d056f42.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["682377E54D056F42"]
 			description: [
-				"{everlit.quest.inspection_minecraft_stonecutter.text0}"
-				"{everlit.quest.inspection_minecraft_stonecutter.text1}"
+				"{everlit.q.3cf73927efd75464.d0}"
+				"{everlit.q.3cf73927efd75464.d1}"
 			]
 			icon: "minecraft:stonecutter"
 			id: "3CF73927EFD75464"
@@ -253,7 +253,7 @@
 					advancement: "everlit:inspection/minecraft_stonecutter"
 					criterion: ""
 					id: "7548104B0709CC34"
-					title: "{everlit.quest.inspection_minecraft_stonecutter.task0}"
+					title: "{everlit.q.3cf73927efd75464.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["3CF73927EFD75464"]
 			description: [
-				"{everlit.quest.inspection_create_schematic_table.text0}"
-				"{everlit.quest.inspection_create_schematic_table.text1}"
+				"{everlit.q.50a4222cf7f570fe.d0}"
+				"{everlit.q.50a4222cf7f570fe.d1}"
 			]
 			icon: "create:schematic_table"
 			id: "50A4222CF7F570FE"
@@ -276,7 +276,7 @@
 					advancement: "everlit:inspection/create_schematic_table"
 					criterion: ""
 					id: "5E3F4E53252AEB5E"
-					title: "{everlit.quest.inspection_create_schematic_table.task0}"
+					title: "{everlit.q.50a4222cf7f570fe.t0}"
 					type: "advancement"
 				}
 			]

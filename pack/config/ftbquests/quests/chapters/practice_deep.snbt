@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["781DB55A0F7D388F"]
-			description: ["{everlit.quest.practice_minecraft_adventure_avoid_vibration.text0}"]
+			description: ["{everlit.q.2ce73b2502ef3c15.d0}"]
 			icon: "minecraft:sculk_sensor"
 			id: "2CE73B2502EF3C15"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "minecraft:adventure/avoid_vibration"
 					criterion: ""
 					id: "6D08A3A82CA47884"
-					title: "{everlit.quest.practice_minecraft_adventure_avoid_vibration.task0}"
+					title: "{everlit.q.2ce73b2502ef3c15.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["781DB55A0F7D388F"]
-			description: ["{everlit.quest.practice_minecraft_adventure_kill_mob_near_sculk_catalyst.text0}"]
+			description: ["{everlit.q.7246b74b0da5d273.d0}"]
 			icon: "minecraft:sculk_catalyst"
 			id: "7246B74B0DA5D273"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "minecraft:adventure/kill_mob_near_sculk_catalyst"
 					criterion: ""
 					id: "59B3E65EE7DACB87"
-					title: "{everlit.quest.practice_minecraft_adventure_kill_mob_near_sculk_catalyst.task0}"
+					title: "{everlit.q.7246b74b0da5d273.t0}"
 					type: "advancement"
 				}
 			]
@@ -50,7 +50,7 @@
 		}
 		{
 			dependencies: ["781DB55A0F7D388F"]
-			description: ["{everlit.quest.practice_deeperdarker_main_obtain_reinforced_echo_shard.text0}"]
+			description: ["{everlit.q.56a51810bdc863fb.d0}"]
 			icon: "deeperdarker:reinforced_echo_shard"
 			id: "56A51810BDC863FB"
 			optional: true
@@ -60,7 +60,7 @@
 					advancement: "deeperdarker:main/obtain_reinforced_echo_shard"
 					criterion: ""
 					id: "58854F28B4D8E6C1"
-					title: "{everlit.quest.practice_deeperdarker_main_obtain_reinforced_echo_shard.task0}"
+					title: "{everlit.q.56a51810bdc863fb.t0}"
 					type: "advancement"
 				}
 			]
@@ -70,7 +70,7 @@
 		}
 		{
 			dependencies: ["781DB55A0F7D388F"]
-			description: ["{everlit.quest.practice_deeperdarker_main_obtain_sculk_transmitter.text0}"]
+			description: ["{everlit.q.783872a324f6a1e4.d0}"]
 			icon: "deeperdarker:sculk_transmitter"
 			id: "783872A324F6A1E4"
 			optional: true
@@ -80,7 +80,7 @@
 					advancement: "deeperdarker:main/obtain_sculk_transmitter"
 					criterion: ""
 					id: "201EEF0E0DDBA057"
-					title: "{everlit.quest.practice_deeperdarker_main_obtain_sculk_transmitter.task0}"
+					title: "{everlit.q.783872a324f6a1e4.t0}"
 					type: "advancement"
 				}
 			]
@@ -90,7 +90,7 @@
 		}
 		{
 			dependencies: ["781DB55A0F7D388F"]
-			description: ["{everlit.quest.practice_deeperdarker_main_obtain_sonorous_staff.text0}"]
+			description: ["{everlit.q.7ac2dd805420c996.d0}"]
 			icon: "deeperdarker:sonorous_staff"
 			id: "7AC2DD805420C996"
 			optional: true
@@ -100,7 +100,7 @@
 					advancement: "deeperdarker:main/obtain_sonorous_staff"
 					criterion: ""
 					id: "5371E5728BCD69D1"
-					title: "{everlit.quest.practice_deeperdarker_main_obtain_sonorous_staff.task0}"
+					title: "{everlit.q.7ac2dd805420c996.t0}"
 					type: "advancement"
 				}
 			]
@@ -110,7 +110,7 @@
 		}
 		{
 			dependencies: ["781DB55A0F7D388F"]
-			description: ["{everlit.quest.practice_deeperdarker_main_warden_armor.text0}"]
+			description: ["{everlit.q.753f41f21b112301.d0}"]
 			icon: "deeperdarker:warden_chestplate"
 			id: "753F41F21B112301"
 			optional: true
@@ -120,7 +120,7 @@
 					advancement: "deeperdarker:main/warden_armor"
 					criterion: ""
 					id: "7BEA9DC147A75E88"
-					title: "{everlit.quest.practice_deeperdarker_main_warden_armor.task0}"
+					title: "{everlit.q.753f41f21b112301.t0}"
 					type: "advancement"
 				}
 			]
@@ -130,7 +130,7 @@
 		}
 		{
 			dependencies: ["781DB55A0F7D388F"]
-			description: ["{everlit.quest.practice_deeperdarker_main_kill_all_sculk_mobs.text0}"]
+			description: ["{everlit.q.12333ba45ed0c6a6.d0}"]
 			icon: "deeperdarker:warden_sword"
 			id: "12333BA45ED0C6A6"
 			optional: true
@@ -140,7 +140,7 @@
 					advancement: "deeperdarker:main/kill_all_sculk_mobs"
 					criterion: ""
 					id: "28AF400E33024408"
-					title: "{everlit.quest.practice_deeperdarker_main_kill_all_sculk_mobs.task0}"
+					title: "{everlit.q.12333ba45ed0c6a6.t0}"
 					type: "advancement"
 				}
 			]

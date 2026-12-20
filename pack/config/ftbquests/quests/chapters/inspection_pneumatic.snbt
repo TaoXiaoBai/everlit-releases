@@ -11,8 +11,8 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.inspection_pneumaticcraft_air_compressor.text0}"
-				"{everlit.quest.inspection_pneumaticcraft_air_compressor.text1}"
+				"{everlit.q.588542370681fd27.d0}"
+				"{everlit.q.588542370681fd27.d1}"
 			]
 			icon: "pneumaticcraft:air_compressor"
 			id: "588542370681FD27"
@@ -23,7 +23,7 @@
 					advancement: "everlit:inspection/pneumaticcraft_air_compressor"
 					criterion: ""
 					id: "095EDDC30555EA15"
-					title: "{everlit.quest.inspection_pneumaticcraft_air_compressor.task0}"
+					title: "{everlit.q.588542370681fd27.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["588542370681FD27"]
 			description: [
-				"{everlit.quest.inspection_pneumaticcraft_pressure_tube.text0}"
-				"{everlit.quest.inspection_pneumaticcraft_pressure_tube.text1}"
+				"{everlit.q.0d96b7b429d87dc3.d0}"
+				"{everlit.q.0d96b7b429d87dc3.d1}"
 			]
 			icon: "pneumaticcraft:pressure_tube"
 			id: "0D96B7B429D87DC3"
@@ -46,7 +46,7 @@
 					advancement: "everlit:inspection/pneumaticcraft_pressure_tube"
 					criterion: ""
 					id: "2A81078A736852F6"
-					title: "{everlit.quest.inspection_pneumaticcraft_pressure_tube.task0}"
+					title: "{everlit.q.0d96b7b429d87dc3.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["0D96B7B429D87DC3"]
 			description: [
-				"{everlit.quest.inspection_pneumaticcraft_charging_station.text0}"
-				"{everlit.quest.inspection_pneumaticcraft_charging_station.text1}"
+				"{everlit.q.089c233c60af5b54.d0}"
+				"{everlit.q.089c233c60af5b54.d1}"
 			]
 			icon: "pneumaticcraft:charging_station"
 			id: "089C233C60AF5B54"
@@ -69,7 +69,7 @@
 					advancement: "everlit:inspection/pneumaticcraft_charging_station"
 					criterion: ""
 					id: "45C2FAB67FC9C8FA"
-					title: "{everlit.quest.inspection_pneumaticcraft_charging_station.task0}"
+					title: "{everlit.q.089c233c60af5b54.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["089C233C60AF5B54"]
 			description: [
-				"{everlit.quest.inspection_pneumaticcraft_pressure_chamber_valve.text0}"
-				"{everlit.quest.inspection_pneumaticcraft_pressure_chamber_valve.text1}"
+				"{everlit.q.004620b108dd32e4.d0}"
+				"{everlit.q.004620b108dd32e4.d1}"
 			]
 			icon: "pneumaticcraft:pressure_chamber_valve"
 			id: "004620B108DD32E4"
@@ -92,7 +92,7 @@
 					advancement: "everlit:inspection/pneumaticcraft_pressure_chamber_valve"
 					criterion: ""
 					id: "01921FEFAB49ED87"
-					title: "{everlit.quest.inspection_pneumaticcraft_pressure_chamber_valve.task0}"
+					title: "{everlit.q.004620b108dd32e4.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.inspection_pneumaticcraft_pressure_chamber_interface.text0}"
-				"{everlit.quest.inspection_pneumaticcraft_pressure_chamber_interface.text1}"
+				"{everlit.q.44968b43d1f44af0.d0}"
+				"{everlit.q.44968b43d1f44af0.d1}"
 			]
 			icon: "pneumaticcraft:pressure_chamber_interface"
 			id: "44968B43D1F44AF0"
@@ -115,7 +115,7 @@
 					advancement: "everlit:inspection/pneumaticcraft_pressure_chamber_interface"
 					criterion: ""
 					id: "5C83FC7E125A8D8A"
-					title: "{everlit.quest.inspection_pneumaticcraft_pressure_chamber_interface.task0}"
+					title: "{everlit.q.44968b43d1f44af0.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["44968B43D1F44AF0"]
 			description: [
-				"{everlit.quest.inspection_pneumaticcraft_heat_pipe.text0}"
-				"{everlit.quest.inspection_pneumaticcraft_heat_pipe.text1}"
+				"{everlit.q.75fe1c2531540e25.d0}"
+				"{everlit.q.75fe1c2531540e25.d1}"
 			]
 			icon: "pneumaticcraft:heat_pipe"
 			id: "75FE1C2531540E25"
@@ -138,7 +138,7 @@
 					advancement: "everlit:inspection/pneumaticcraft_heat_pipe"
 					criterion: ""
 					id: "30583C002D812264"
-					title: "{everlit.quest.inspection_pneumaticcraft_heat_pipe.task0}"
+					title: "{everlit.q.75fe1c2531540e25.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["75FE1C2531540E25"]
 			description: [
-				"{everlit.quest.inspection_pneumaticcraft_refinery.text0}"
-				"{everlit.quest.inspection_pneumaticcraft_refinery.text1}"
+				"{everlit.q.25653c3c7ead93e9.d0}"
+				"{everlit.q.25653c3c7ead93e9.d1}"
 			]
 			icon: "pneumaticcraft:refinery"
 			id: "25653C3C7EAD93E9"
@@ -161,7 +161,7 @@
 					advancement: "everlit:inspection/pneumaticcraft_refinery"
 					criterion: ""
 					id: "6227A3B7A66021EF"
-					title: "{everlit.quest.inspection_pneumaticcraft_refinery.task0}"
+					title: "{everlit.q.25653c3c7ead93e9.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["25653C3C7EAD93E9"]
 			description: [
-				"{everlit.quest.inspection_pneumaticcraft_etching_tank.text0}"
-				"{everlit.quest.inspection_pneumaticcraft_etching_tank.text1}"
+				"{everlit.q.4ca4de3793486c6f.d0}"
+				"{everlit.q.4ca4de3793486c6f.d1}"
 			]
 			icon: "pneumaticcraft:etching_tank"
 			id: "4CA4DE3793486C6F"
@@ -184,7 +184,7 @@
 					advancement: "everlit:inspection/pneumaticcraft_etching_tank"
 					criterion: ""
 					id: "0ED7395A0D2ADE47"
-					title: "{everlit.quest.inspection_pneumaticcraft_etching_tank.task0}"
+					title: "{everlit.q.4ca4de3793486c6f.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.inspection_pneumaticcraft_assembly_controller.text0}"
-				"{everlit.quest.inspection_pneumaticcraft_assembly_controller.text1}"
+				"{everlit.q.209d4e385c527e8c.d0}"
+				"{everlit.q.209d4e385c527e8c.d1}"
 			]
 			icon: "pneumaticcraft:assembly_controller"
 			id: "209D4E385C527E8C"
@@ -207,7 +207,7 @@
 					advancement: "everlit:inspection/pneumaticcraft_assembly_controller"
 					criterion: ""
 					id: "253FC7F20CAC243E"
-					title: "{everlit.quest.inspection_pneumaticcraft_assembly_controller.task0}"
+					title: "{everlit.q.209d4e385c527e8c.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["209D4E385C527E8C"]
 			description: [
-				"{everlit.quest.inspection_pneumaticcraft_assembly_drill.text0}"
-				"{everlit.quest.inspection_pneumaticcraft_assembly_drill.text1}"
+				"{everlit.q.5f55974e333e7101.d0}"
+				"{everlit.q.5f55974e333e7101.d1}"
 			]
 			icon: "pneumaticcraft:assembly_drill"
 			id: "5F55974E333E7101"
@@ -230,7 +230,7 @@
 					advancement: "everlit:inspection/pneumaticcraft_assembly_drill"
 					criterion: ""
 					id: "4B4F73EC37712D48"
-					title: "{everlit.quest.inspection_pneumaticcraft_assembly_drill.task0}"
+					title: "{everlit.q.5f55974e333e7101.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["5F55974E333E7101"]
 			description: [
-				"{everlit.quest.inspection_pneumaticcraft_programmer.text0}"
-				"{everlit.quest.inspection_pneumaticcraft_programmer.text1}"
+				"{everlit.q.5c41532a5df2e4c7.d0}"
+				"{everlit.q.5c41532a5df2e4c7.d1}"
 			]
 			icon: "pneumaticcraft:programmer"
 			id: "5C41532A5DF2E4C7"
@@ -253,7 +253,7 @@
 					advancement: "everlit:inspection/pneumaticcraft_programmer"
 					criterion: ""
 					id: "7FBFADEE413662A4"
-					title: "{everlit.quest.inspection_pneumaticcraft_programmer.task0}"
+					title: "{everlit.q.5c41532a5df2e4c7.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["5C41532A5DF2E4C7"]
 			description: [
-				"{everlit.quest.inspection_pneumaticcraft_programmable_controller.text0}"
-				"{everlit.quest.inspection_pneumaticcraft_programmable_controller.text1}"
+				"{everlit.q.428aabf09311cc9b.d0}"
+				"{everlit.q.428aabf09311cc9b.d1}"
 			]
 			icon: "pneumaticcraft:programmable_controller"
 			id: "428AABF09311CC9B"
@@ -276,7 +276,7 @@
 					advancement: "everlit:inspection/pneumaticcraft_programmable_controller"
 					criterion: ""
 					id: "581B2FFC518FF58E"
-					title: "{everlit.quest.inspection_pneumaticcraft_programmable_controller.task0}"
+					title: "{everlit.q.428aabf09311cc9b.t0}"
 					type: "advancement"
 				}
 			]

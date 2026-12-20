@@ -11,8 +11,8 @@
 		{
 			dependencies: ["3C217AAC5A460B18"]
 			description: [
-				"{everlit.quest.pasture_bucket_naturalist_bass.text0}"
-				"{everlit.quest.pasture_bucket_naturalist_bass.text1}"
+				"{everlit.q.62fc4f3b1d984470.d0}"
+				"{everlit.q.62fc4f3b1d984470.d1}"
 			]
 			icon: "naturalist:bass_bucket"
 			id: "62FC4F3B1D984470"
@@ -23,7 +23,7 @@
 					advancement: "everlit:pasture/bucket_naturalist_bass"
 					criterion: ""
 					id: "1EB58891F81F66E7"
-					title: "{everlit.quest.pasture_bucket_naturalist_bass.task0}"
+					title: "{everlit.q.62fc4f3b1d984470.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["62FC4F3B1D984470"]
 			description: [
-				"{everlit.quest.pasture_bucket_naturalist_catfish.text0}"
-				"{everlit.quest.pasture_bucket_naturalist_catfish.text1}"
+				"{everlit.q.3e2fafe4d9720fba.d0}"
+				"{everlit.q.3e2fafe4d9720fba.d1}"
 			]
 			icon: "naturalist:catfish_bucket"
 			id: "3E2FAFE4D9720FBA"
@@ -46,7 +46,7 @@
 					advancement: "everlit:pasture/bucket_naturalist_catfish"
 					criterion: ""
 					id: "524DA53F9C59D3B5"
-					title: "{everlit.quest.pasture_bucket_naturalist_catfish.task0}"
+					title: "{everlit.q.3e2fafe4d9720fba.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["3E2FAFE4D9720FBA"]
 			description: [
-				"{everlit.quest.pasture_bucket_alexsmobs_triops.text0}"
-				"{everlit.quest.pasture_bucket_alexsmobs_triops.text1}"
+				"{everlit.q.6454f46803b0cdb1.d0}"
+				"{everlit.q.6454f46803b0cdb1.d1}"
 			]
 			icon: "alexsmobs:triops_bucket"
 			id: "6454F46803B0CDB1"
@@ -69,7 +69,7 @@
 					advancement: "everlit:pasture/bucket_alexsmobs_triops"
 					criterion: ""
 					id: "2F35D40F70C5EFE1"
-					title: "{everlit.quest.pasture_bucket_alexsmobs_triops.task0}"
+					title: "{everlit.q.6454f46803b0cdb1.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["6454F46803B0CDB1"]
 			description: [
-				"{everlit.quest.pasture_bucket_alexsmobs_terrapin.text0}"
-				"{everlit.quest.pasture_bucket_alexsmobs_terrapin.text1}"
+				"{everlit.q.2667e18c2b8f932c.d0}"
+				"{everlit.q.2667e18c2b8f932c.d1}"
 			]
 			icon: "alexsmobs:terrapin_bucket"
 			id: "2667E18C2B8F932C"
@@ -92,7 +92,7 @@
 					advancement: "everlit:pasture/bucket_alexsmobs_terrapin"
 					criterion: ""
 					id: "74F9613F9555CC88"
-					title: "{everlit.quest.pasture_bucket_alexsmobs_terrapin.task0}"
+					title: "{everlit.q.2667e18c2b8f932c.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["3C217AAC5A460B18"]
 			description: [
-				"{everlit.quest.pasture_bucket_alexsmobs_platypus.text0}"
-				"{everlit.quest.pasture_bucket_alexsmobs_platypus.text1}"
+				"{everlit.q.1f50135595234da6.d0}"
+				"{everlit.q.1f50135595234da6.d1}"
 			]
 			icon: "alexsmobs:platypus_bucket"
 			id: "1F50135595234DA6"
@@ -115,7 +115,7 @@
 					advancement: "everlit:pasture/bucket_alexsmobs_platypus"
 					criterion: ""
 					id: "645BF332401B5C66"
-					title: "{everlit.quest.pasture_bucket_alexsmobs_platypus.task0}"
+					title: "{everlit.q.1f50135595234da6.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["1F50135595234DA6"]
 			description: [
-				"{everlit.quest.pasture_bucket_alexsmobs_lobster.text0}"
-				"{everlit.quest.pasture_bucket_alexsmobs_lobster.text1}"
+				"{everlit.q.5ff79a2b17d851e1.d0}"
+				"{everlit.q.5ff79a2b17d851e1.d1}"
 			]
 			icon: "alexsmobs:lobster_bucket"
 			id: "5FF79A2B17D851E1"
@@ -138,7 +138,7 @@
 					advancement: "everlit:pasture/bucket_alexsmobs_lobster"
 					criterion: ""
 					id: "405243CC1795B6A5"
-					title: "{everlit.quest.pasture_bucket_alexsmobs_lobster.task0}"
+					title: "{everlit.q.5ff79a2b17d851e1.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["5FF79A2B17D851E1"]
 			description: [
-				"{everlit.quest.pasture_bucket_alexsmobs_comb_jelly.text0}"
-				"{everlit.quest.pasture_bucket_alexsmobs_comb_jelly.text1}"
+				"{everlit.q.6f58382ffd619cee.d0}"
+				"{everlit.q.6f58382ffd619cee.d1}"
 			]
 			icon: "alexsmobs:comb_jelly_bucket"
 			id: "6F58382FFD619CEE"
@@ -161,7 +161,7 @@
 					advancement: "everlit:pasture/bucket_alexsmobs_comb_jelly"
 					criterion: ""
 					id: "14CF27458EAE4C56"
-					title: "{everlit.quest.pasture_bucket_alexsmobs_comb_jelly.task0}"
+					title: "{everlit.q.6f58382ffd619cee.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["6F58382FFD619CEE"]
 			description: [
-				"{everlit.quest.pasture_bucket_alexsmobs_flying_fish.text0}"
-				"{everlit.quest.pasture_bucket_alexsmobs_flying_fish.text1}"
+				"{everlit.q.68131c57e7423968.d0}"
+				"{everlit.q.68131c57e7423968.d1}"
 			]
 			icon: "alexsmobs:flying_fish_bucket"
 			id: "68131C57E7423968"
@@ -184,7 +184,7 @@
 					advancement: "everlit:pasture/bucket_alexsmobs_flying_fish"
 					criterion: ""
 					id: "03FC46365883AD62"
-					title: "{everlit.quest.pasture_bucket_alexsmobs_flying_fish.task0}"
+					title: "{everlit.q.68131c57e7423968.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["781DB55A0F7D388F"]
 			description: [
-				"{everlit.quest.pasture_bucket_undergarden_gwibling.text0}"
-				"{everlit.quest.pasture_bucket_undergarden_gwibling.text1}"
+				"{everlit.q.418efa8c7da7fa3f.d0}"
+				"{everlit.q.418efa8c7da7fa3f.d1}"
 			]
 			icon: "undergarden:gwibling_bucket"
 			id: "418EFA8C7DA7FA3F"
@@ -207,7 +207,7 @@
 					advancement: "everlit:pasture/bucket_undergarden_gwibling"
 					criterion: ""
 					id: "725659D89082F047"
-					title: "{everlit.quest.pasture_bucket_undergarden_gwibling.task0}"
+					title: "{everlit.q.418efa8c7da7fa3f.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["418EFA8C7DA7FA3F"]
 			description: [
-				"{everlit.quest.pasture_bucket_alexsmobs_blobfish.text0}"
-				"{everlit.quest.pasture_bucket_alexsmobs_blobfish.text1}"
+				"{everlit.q.2e5f9cad06ac5f3f.d0}"
+				"{everlit.q.2e5f9cad06ac5f3f.d1}"
 			]
 			icon: "alexsmobs:blobfish_bucket"
 			id: "2E5F9CAD06AC5F3F"
@@ -230,7 +230,7 @@
 					advancement: "everlit:pasture/bucket_alexsmobs_blobfish"
 					criterion: ""
 					id: "3FCA62851567471D"
-					title: "{everlit.quest.pasture_bucket_alexsmobs_blobfish.task0}"
+					title: "{everlit.q.2e5f9cad06ac5f3f.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["2E5F9CAD06AC5F3F"]
 			description: [
-				"{everlit.quest.pasture_bucket_alexsmobs_frilled_shark.text0}"
-				"{everlit.quest.pasture_bucket_alexsmobs_frilled_shark.text1}"
+				"{everlit.q.51b61a12785717f9.d0}"
+				"{everlit.q.51b61a12785717f9.d1}"
 			]
 			icon: "alexsmobs:frilled_shark_bucket"
 			id: "51B61A12785717F9"
@@ -253,7 +253,7 @@
 					advancement: "everlit:pasture/bucket_alexsmobs_frilled_shark"
 					criterion: ""
 					id: "7FDB75A5E0DF4D08"
-					title: "{everlit.quest.pasture_bucket_alexsmobs_frilled_shark.task0}"
+					title: "{everlit.q.51b61a12785717f9.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["51B61A12785717F9"]
 			description: [
-				"{everlit.quest.pasture_bucket_alexsmobs_mudskipper.text0}"
-				"{everlit.quest.pasture_bucket_alexsmobs_mudskipper.text1}"
+				"{everlit.q.71abfce1d55df800.d0}"
+				"{everlit.q.71abfce1d55df800.d1}"
 			]
 			icon: "alexsmobs:mudskipper_bucket"
 			id: "71ABFCE1D55DF800"
@@ -276,7 +276,7 @@
 					advancement: "everlit:pasture/bucket_alexsmobs_mudskipper"
 					criterion: ""
 					id: "7CD04510CFC2780C"
-					title: "{everlit.quest.pasture_bucket_alexsmobs_mudskipper.task0}"
+					title: "{everlit.q.71abfce1d55df800.t0}"
 					type: "advancement"
 				}
 			]

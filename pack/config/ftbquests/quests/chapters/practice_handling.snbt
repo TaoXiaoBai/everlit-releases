@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_immersiveengineering_main_place_conveyor.text0}"]
+			description: ["{everlit.q.5a3f2ac46897a42f.d0}"]
 			icon: "immersiveengineering:conveyor_basic"
 			id: "5A3F2AC46897A42F"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "immersiveengineering:main/place_conveyor"
 					criterion: ""
 					id: "01FC91BBAE05222C"
-					title: "{everlit.quest.practice_immersiveengineering_main_place_conveyor.task0}"
+					title: "{everlit.q.5a3f2ac46897a42f.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_immersiveengineering_main_craft_extract_conveyor.text0}"]
+			description: ["{everlit.q.3f168724f8ef5fb1.d0}"]
 			icon: "immersiveengineering:conveyor_extract"
 			id: "3F168724F8EF5FB1"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "immersiveengineering:main/craft_extract_conveyor"
 					criterion: ""
 					id: "69439C1474475E26"
-					title: "{everlit.quest.practice_immersiveengineering_main_craft_extract_conveyor.task0}"
+					title: "{everlit.q.3f168724f8ef5fb1.t0}"
 					type: "advancement"
 				}
 			]
@@ -50,7 +50,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_immersiveengineering_main_craft_drop_conveyor.text0}"]
+			description: ["{everlit.q.1fdc28c8711e68f6.d0}"]
 			icon: "immersiveengineering:conveyor_dropper"
 			id: "1FDC28C8711E68F6"
 			optional: true
@@ -60,7 +60,7 @@
 					advancement: "immersiveengineering:main/craft_drop_conveyor"
 					criterion: ""
 					id: "6645FDA3EDF6BB4D"
-					title: "{everlit.quest.practice_immersiveengineering_main_craft_drop_conveyor.task0}"
+					title: "{everlit.q.1fdc28c8711e68f6.t0}"
 					type: "advancement"
 				}
 			]
@@ -70,7 +70,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_immersiveengineering_main_craft_router.text0}"]
+			description: ["{everlit.q.209c6ef8b110e132.d0}"]
 			icon: "immersiveengineering:sorter"
 			id: "209C6EF8B110E132"
 			optional: true
@@ -80,7 +80,7 @@
 					advancement: "immersiveengineering:main/craft_router"
 					criterion: ""
 					id: "737752F6706E9524"
-					title: "{everlit.quest.practice_immersiveengineering_main_craft_router.task0}"
+					title: "{everlit.q.209c6ef8b110e132.t0}"
 					type: "advancement"
 				}
 			]
@@ -90,7 +90,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_immersiveengineering_main_craft_batcher.text0}"]
+			description: ["{everlit.q.60a4b12d114c2dd6.d0}"]
 			icon: "immersiveengineering:item_batcher"
 			id: "60A4B12D114C2DD6"
 			optional: true
@@ -100,7 +100,7 @@
 					advancement: "immersiveengineering:main/craft_batcher"
 					criterion: ""
 					id: "7C31855E0B62554F"
-					title: "{everlit.quest.practice_immersiveengineering_main_craft_batcher.task0}"
+					title: "{everlit.q.60a4b12d114c2dd6.t0}"
 					type: "advancement"
 				}
 			]
@@ -110,7 +110,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_immersiveengineering_main_craft_pump.text0}"]
+			description: ["{everlit.q.4ac0bd5416c26f2c.d0}"]
 			icon: "immersiveengineering:fluid_pump"
 			id: "4AC0BD5416C26F2C"
 			optional: true
@@ -120,7 +120,7 @@
 					advancement: "immersiveengineering:main/craft_pump"
 					criterion: ""
 					id: "1C385E108A8E8472"
-					title: "{everlit.quest.practice_immersiveengineering_main_craft_pump.task0}"
+					title: "{everlit.q.4ac0bd5416c26f2c.t0}"
 					type: "advancement"
 				}
 			]
@@ -130,7 +130,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_immersiveengineering_multiblocks_craft_sheetmetal.text0}"]
+			description: ["{everlit.q.4e1786087a6b1ae5.d0}"]
 			icon: "immersiveengineering:sheetmetal_iron"
 			id: "4E1786087A6B1AE5"
 			optional: true
@@ -140,7 +140,7 @@
 					advancement: "immersiveengineering:multiblocks/craft_sheetmetal"
 					criterion: ""
 					id: "509B9D27A3BC105A"
-					title: "{everlit.quest.practice_immersiveengineering_multiblocks_craft_sheetmetal.task0}"
+					title: "{everlit.q.4e1786087a6b1ae5.t0}"
 					type: "advancement"
 				}
 			]
@@ -150,7 +150,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_immersiveengineering_multiblocks_craft_duroplast.text0}"]
+			description: ["{everlit.q.6490c42152d45407.d0}"]
 			icon: "immersiveengineering:plate_duroplast"
 			id: "6490C42152D45407"
 			optional: true
@@ -160,7 +160,7 @@
 					advancement: "immersiveengineering:multiblocks/craft_duroplast"
 					criterion: ""
 					id: "7A6DE3F421C53441"
-					title: "{everlit.quest.practice_immersiveengineering_multiblocks_craft_duroplast.task0}"
+					title: "{everlit.q.6490c42152d45407.t0}"
 					type: "advancement"
 				}
 			]
@@ -170,7 +170,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_immersiveengineering_tools_craft_buzzsaw.text0}"]
+			description: ["{everlit.q.4fb158d198d2abf7.d0}"]
 			icon: "immersiveengineering:buzzsaw"
 			id: "4FB158D198D2ABF7"
 			optional: true
@@ -180,7 +180,7 @@
 					advancement: "immersiveengineering:tools/craft_buzzsaw"
 					criterion: ""
 					id: "5D2E19E31294DD23"
-					title: "{everlit.quest.practice_immersiveengineering_tools_craft_buzzsaw.task0}"
+					title: "{everlit.q.4fb158d198d2abf7.t0}"
 					type: "advancement"
 				}
 			]
@@ -190,7 +190,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_immersiveengineering_tools_craft_drill.text0}"]
+			description: ["{everlit.q.30adfaee68e1f725.d0}"]
 			icon: "immersiveengineering:drill"
 			id: "30ADFAEE68E1F725"
 			optional: true
@@ -200,7 +200,7 @@
 					advancement: "immersiveengineering:tools/craft_drill"
 					criterion: ""
 					id: "668C5C26FE2144DA"
-					title: "{everlit.quest.practice_immersiveengineering_tools_craft_drill.task0}"
+					title: "{everlit.q.30adfaee68e1f725.t0}"
 					type: "advancement"
 				}
 			]
@@ -210,7 +210,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_immersiveengineering_tools_craft_revolver.text0}"]
+			description: ["{everlit.q.1362643a52cc7c3e.d0}"]
 			icon: "immersiveengineering:revolver"
 			id: "1362643A52CC7C3E"
 			optional: true
@@ -220,7 +220,7 @@
 					advancement: "immersiveengineering:tools/craft_revolver"
 					criterion: ""
 					id: "7E290075D08D2C4C"
-					title: "{everlit.quest.practice_immersiveengineering_tools_craft_revolver.task0}"
+					title: "{everlit.q.1362643a52cc7c3e.t0}"
 					type: "advancement"
 				}
 			]
@@ -230,7 +230,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_immersiveengineering_tools_craft_railgun.text0}"]
+			description: ["{everlit.q.59644ca65cb0e102.d0}"]
 			icon: "immersiveengineering:railgun"
 			id: "59644CA65CB0E102"
 			optional: true
@@ -240,7 +240,7 @@
 					advancement: "immersiveengineering:tools/craft_railgun"
 					criterion: ""
 					id: "720ED46160FAC428"
-					title: "{everlit.quest.practice_immersiveengineering_tools_craft_railgun.task0}"
+					title: "{everlit.q.59644ca65cb0e102.t0}"
 					type: "advancement"
 				}
 			]
@@ -250,7 +250,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_immersiveengineering_tools_craft_chemthrower.text0}"]
+			description: ["{everlit.q.2b9c9824098b727c.d0}"]
 			icon: "immersiveengineering:chemthrower"
 			id: "2B9C9824098B727C"
 			optional: true
@@ -260,7 +260,7 @@
 					advancement: "immersiveengineering:tools/craft_chemthrower"
 					criterion: ""
 					id: "4C819AAE4310C162"
-					title: "{everlit.quest.practice_immersiveengineering_tools_craft_chemthrower.task0}"
+					title: "{everlit.q.2b9c9824098b727c.t0}"
 					type: "advancement"
 				}
 			]
@@ -270,7 +270,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_immersiveengineering_main_kill_illager.text0}"]
+			description: ["{everlit.q.20f6e80a54ac5701.d0}"]
 			icon: "minecraft:white_banner"
 			id: "20F6E80A54AC5701"
 			optional: true
@@ -280,7 +280,7 @@
 					advancement: "immersiveengineering:main/kill_illager"
 					criterion: ""
 					id: "4C962F5C321A5DF4"
-					title: "{everlit.quest.practice_immersiveengineering_main_kill_illager.task0}"
+					title: "{everlit.q.20f6e80a54ac5701.t0}"
 					type: "advancement"
 				}
 			]

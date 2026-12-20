@@ -11,8 +11,8 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.inspection_create_item_vault.text0}"
-				"{everlit.quest.inspection_create_item_vault.text1}"
+				"{everlit.q.3ffa0e408e7d4d06.d0}"
+				"{everlit.q.3ffa0e408e7d4d06.d1}"
 			]
 			icon: "create:item_vault"
 			id: "3FFA0E408E7D4D06"
@@ -23,7 +23,7 @@
 					advancement: "everlit:inspection/create_item_vault"
 					criterion: ""
 					id: "37255C25042DBF40"
-					title: "{everlit.quest.inspection_create_item_vault.task0}"
+					title: "{everlit.q.3ffa0e408e7d4d06.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["3FFA0E408E7D4D06"]
 			description: [
-				"{everlit.quest.inspection_create_smart_chute.text0}"
-				"{everlit.quest.inspection_create_smart_chute.text1}"
+				"{everlit.q.13c7a8e9bc4b0e18.d0}"
+				"{everlit.q.13c7a8e9bc4b0e18.d1}"
 			]
 			icon: "create:smart_chute"
 			id: "13C7A8E9BC4B0E18"
@@ -46,7 +46,7 @@
 					advancement: "everlit:inspection/create_smart_chute"
 					criterion: ""
 					id: "2E9F874949F1BE93"
-					title: "{everlit.quest.inspection_create_smart_chute.task0}"
+					title: "{everlit.q.13c7a8e9bc4b0e18.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["13C7A8E9BC4B0E18"]
 			description: [
-				"{everlit.quest.inspection_create_weighted_ejector.text0}"
-				"{everlit.quest.inspection_create_weighted_ejector.text1}"
+				"{everlit.q.4a7ac1b65ba6951a.d0}"
+				"{everlit.q.4a7ac1b65ba6951a.d1}"
 			]
 			icon: "create:weighted_ejector"
 			id: "4A7AC1B65BA6951A"
@@ -69,7 +69,7 @@
 					advancement: "everlit:inspection/create_weighted_ejector"
 					criterion: ""
 					id: "0096D09E4CAE401C"
-					title: "{everlit.quest.inspection_create_weighted_ejector.task0}"
+					title: "{everlit.q.4a7ac1b65ba6951a.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["4A7AC1B65BA6951A"]
 			description: [
-				"{everlit.quest.inspection_create_mechanical_arm.text0}"
-				"{everlit.quest.inspection_create_mechanical_arm.text1}"
+				"{everlit.q.3badc4d231a0dc64.d0}"
+				"{everlit.q.3badc4d231a0dc64.d1}"
 			]
 			icon: "create:mechanical_arm"
 			id: "3BADC4D231A0DC64"
@@ -92,7 +92,7 @@
 					advancement: "everlit:inspection/create_mechanical_arm"
 					criterion: ""
 					id: "47E5DDCEA408FF88"
-					title: "{everlit.quest.inspection_create_mechanical_arm.task0}"
+					title: "{everlit.q.3badc4d231a0dc64.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.inspection_create_stockpile_switch.text0}"
-				"{everlit.quest.inspection_create_stockpile_switch.text1}"
+				"{everlit.q.100fd12b9e8cd5b6.d0}"
+				"{everlit.q.100fd12b9e8cd5b6.d1}"
 			]
 			icon: "create:stockpile_switch"
 			id: "100FD12B9E8CD5B6"
@@ -115,7 +115,7 @@
 					advancement: "everlit:inspection/create_stockpile_switch"
 					criterion: ""
 					id: "72C9B95E3A1D7853"
-					title: "{everlit.quest.inspection_create_stockpile_switch.task0}"
+					title: "{everlit.q.100fd12b9e8cd5b6.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["100FD12B9E8CD5B6"]
 			description: [
-				"{everlit.quest.inspection_create_content_observer.text0}"
-				"{everlit.quest.inspection_create_content_observer.text1}"
+				"{everlit.q.2a446aadb7e713c1.d0}"
+				"{everlit.q.2a446aadb7e713c1.d1}"
 			]
 			icon: "create:content_observer"
 			id: "2A446AADB7E713C1"
@@ -138,7 +138,7 @@
 					advancement: "everlit:inspection/create_content_observer"
 					criterion: ""
 					id: "4EADD15A0F072919"
-					title: "{everlit.quest.inspection_create_content_observer.task0}"
+					title: "{everlit.q.2a446aadb7e713c1.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["2A446AADB7E713C1"]
 			description: [
-				"{everlit.quest.inspection_create_packager.text0}"
-				"{everlit.quest.inspection_create_packager.text1}"
+				"{everlit.q.072a2ff8be3c0a94.d0}"
+				"{everlit.q.072a2ff8be3c0a94.d1}"
 			]
 			icon: "create:packager"
 			id: "072A2FF8BE3C0A94"
@@ -161,7 +161,7 @@
 					advancement: "everlit:inspection/create_packager"
 					criterion: ""
 					id: "50B664D2D235E056"
-					title: "{everlit.quest.inspection_create_packager.task0}"
+					title: "{everlit.q.072a2ff8be3c0a94.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["072A2FF8BE3C0A94"]
 			description: [
-				"{everlit.quest.inspection_create_repackager.text0}"
-				"{everlit.quest.inspection_create_repackager.text1}"
+				"{everlit.q.2a5e975ae9344212.d0}"
+				"{everlit.q.2a5e975ae9344212.d1}"
 			]
 			icon: "create:repackager"
 			id: "2A5E975AE9344212"
@@ -184,7 +184,7 @@
 					advancement: "everlit:inspection/create_repackager"
 					criterion: ""
 					id: "2675D01BCF717234"
-					title: "{everlit.quest.inspection_create_repackager.task0}"
+					title: "{everlit.q.2a5e975ae9344212.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
-				"{everlit.quest.inspection_create_chain_conveyor.text0}"
-				"{everlit.quest.inspection_create_chain_conveyor.text1}"
+				"{everlit.q.1e11af05eb3438dd.d0}"
+				"{everlit.q.1e11af05eb3438dd.d1}"
 			]
 			icon: "create:chain_conveyor"
 			id: "1E11AF05EB3438DD"
@@ -207,7 +207,7 @@
 					advancement: "everlit:inspection/create_chain_conveyor"
 					criterion: ""
 					id: "0060FD3F0CDC7FE9"
-					title: "{everlit.quest.inspection_create_chain_conveyor.task0}"
+					title: "{everlit.q.1e11af05eb3438dd.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["1E11AF05EB3438DD"]
 			description: [
-				"{everlit.quest.inspection_create_stock_ticker.text0}"
-				"{everlit.quest.inspection_create_stock_ticker.text1}"
+				"{everlit.q.670c66b297dde383.d0}"
+				"{everlit.q.670c66b297dde383.d1}"
 			]
 			icon: "create:stock_ticker"
 			id: "670C66B297DDE383"
@@ -230,7 +230,7 @@
 					advancement: "everlit:inspection/create_stock_ticker"
 					criterion: ""
 					id: "54531BEDB8FCB420"
-					title: "{everlit.quest.inspection_create_stock_ticker.task0}"
+					title: "{everlit.q.670c66b297dde383.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["670C66B297DDE383"]
 			description: [
-				"{everlit.quest.inspection_create_track_station.text0}"
-				"{everlit.quest.inspection_create_track_station.text1}"
+				"{everlit.q.6fdcd3294d4406b5.d0}"
+				"{everlit.q.6fdcd3294d4406b5.d1}"
 			]
 			icon: "create:track_station"
 			id: "6FDCD3294D4406B5"
@@ -253,7 +253,7 @@
 					advancement: "everlit:inspection/create_track_station"
 					criterion: ""
 					id: "49D4A8695C8D8E31"
-					title: "{everlit.quest.inspection_create_track_station.task0}"
+					title: "{everlit.q.6fdcd3294d4406b5.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["6FDCD3294D4406B5"]
 			description: [
-				"{everlit.quest.inspection_create_display_link.text0}"
-				"{everlit.quest.inspection_create_display_link.text1}"
+				"{everlit.q.0f413f7d255376ac.d0}"
+				"{everlit.q.0f413f7d255376ac.d1}"
 			]
 			icon: "create:display_link"
 			id: "0F413F7D255376AC"
@@ -276,7 +276,7 @@
 					advancement: "everlit:inspection/create_display_link"
 					criterion: ""
 					id: "52AD7E682639055F"
-					title: "{everlit.quest.inspection_create_display_link.task0}"
+					title: "{everlit.q.0f413f7d255376ac.t0}"
 					type: "advancement"
 				}
 			]

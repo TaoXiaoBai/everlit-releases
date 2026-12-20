@@ -11,8 +11,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.inspection_minecraft_lever.text0}"
-				"{everlit.quest.inspection_minecraft_lever.text1}"
+				"{everlit.q.308996868e056631.d0}"
+				"{everlit.q.308996868e056631.d1}"
 			]
 			icon: "minecraft:lever"
 			id: "308996868E056631"
@@ -23,7 +23,7 @@
 					advancement: "everlit:inspection/minecraft_lever"
 					criterion: ""
 					id: "0E0231E99F138910"
-					title: "{everlit.quest.inspection_minecraft_lever.task0}"
+					title: "{everlit.q.308996868e056631.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["308996868E056631"]
 			description: [
-				"{everlit.quest.inspection_minecraft_redstone_torch.text0}"
-				"{everlit.quest.inspection_minecraft_redstone_torch.text1}"
+				"{everlit.q.54be0bfbcb23a813.d0}"
+				"{everlit.q.54be0bfbcb23a813.d1}"
 			]
 			icon: "minecraft:redstone_torch"
 			id: "54BE0BFBCB23A813"
@@ -46,7 +46,7 @@
 					advancement: "everlit:inspection/minecraft_redstone_torch"
 					criterion: ""
 					id: "26689AA9116FF608"
-					title: "{everlit.quest.inspection_minecraft_redstone_torch.task0}"
+					title: "{everlit.q.54be0bfbcb23a813.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["54BE0BFBCB23A813"]
 			description: [
-				"{everlit.quest.inspection_minecraft_repeater.text0}"
-				"{everlit.quest.inspection_minecraft_repeater.text1}"
+				"{everlit.q.421af780d7db2f52.d0}"
+				"{everlit.q.421af780d7db2f52.d1}"
 			]
 			icon: "minecraft:repeater"
 			id: "421AF780D7DB2F52"
@@ -69,7 +69,7 @@
 					advancement: "everlit:inspection/minecraft_repeater"
 					criterion: ""
 					id: "340C07C650B40B25"
-					title: "{everlit.quest.inspection_minecraft_repeater.task0}"
+					title: "{everlit.q.421af780d7db2f52.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["421AF780D7DB2F52"]
 			description: [
-				"{everlit.quest.inspection_minecraft_comparator.text0}"
-				"{everlit.quest.inspection_minecraft_comparator.text1}"
+				"{everlit.q.47854bbf6bb43eaa.d0}"
+				"{everlit.q.47854bbf6bb43eaa.d1}"
 			]
 			icon: "minecraft:comparator"
 			id: "47854BBF6BB43EAA"
@@ -92,7 +92,7 @@
 					advancement: "everlit:inspection/minecraft_comparator"
 					criterion: ""
 					id: "47D110DAA3E48BF3"
-					title: "{everlit.quest.inspection_minecraft_comparator.task0}"
+					title: "{everlit.q.47854bbf6bb43eaa.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.inspection_minecraft_daylight_detector.text0}"
-				"{everlit.quest.inspection_minecraft_daylight_detector.text1}"
+				"{everlit.q.5b701c360aee7e8f.d0}"
+				"{everlit.q.5b701c360aee7e8f.d1}"
 			]
 			icon: "minecraft:daylight_detector"
 			id: "5B701C360AEE7E8F"
@@ -115,7 +115,7 @@
 					advancement: "everlit:inspection/minecraft_daylight_detector"
 					criterion: ""
 					id: "7B9CB66A9F80A9AA"
-					title: "{everlit.quest.inspection_minecraft_daylight_detector.task0}"
+					title: "{everlit.q.5b701c360aee7e8f.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["5B701C360AEE7E8F"]
 			description: [
-				"{everlit.quest.inspection_minecraft_tripwire_hook.text0}"
-				"{everlit.quest.inspection_minecraft_tripwire_hook.text1}"
+				"{everlit.q.4eea676d20639be0.d0}"
+				"{everlit.q.4eea676d20639be0.d1}"
 			]
 			icon: "minecraft:tripwire_hook"
 			id: "4EEA676D20639BE0"
@@ -138,7 +138,7 @@
 					advancement: "everlit:inspection/minecraft_tripwire_hook"
 					criterion: ""
 					id: "19FAC0A9D0AFBC53"
-					title: "{everlit.quest.inspection_minecraft_tripwire_hook.task0}"
+					title: "{everlit.q.4eea676d20639be0.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["4EEA676D20639BE0"]
 			description: [
-				"{everlit.quest.inspection_minecraft_light_weighted_pressure_plate.text0}"
-				"{everlit.quest.inspection_minecraft_light_weighted_pressure_plate.text1}"
+				"{everlit.q.77934f8f997578c1.d0}"
+				"{everlit.q.77934f8f997578c1.d1}"
 			]
 			icon: "minecraft:light_weighted_pressure_plate"
 			id: "77934F8F997578C1"
@@ -161,7 +161,7 @@
 					advancement: "everlit:inspection/minecraft_light_weighted_pressure_plate"
 					criterion: ""
 					id: "6FED4E824824E681"
-					title: "{everlit.quest.inspection_minecraft_light_weighted_pressure_plate.task0}"
+					title: "{everlit.q.77934f8f997578c1.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["77934F8F997578C1"]
 			description: [
-				"{everlit.quest.inspection_minecraft_piston.text0}"
-				"{everlit.quest.inspection_minecraft_piston.text1}"
+				"{everlit.q.625db2bd46704211.d0}"
+				"{everlit.q.625db2bd46704211.d1}"
 			]
 			icon: "minecraft:piston"
 			id: "625DB2BD46704211"
@@ -184,7 +184,7 @@
 					advancement: "everlit:inspection/minecraft_piston"
 					criterion: ""
 					id: "230892D390628DFE"
-					title: "{everlit.quest.inspection_minecraft_piston.task0}"
+					title: "{everlit.q.625db2bd46704211.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.inspection_minecraft_sticky_piston.text0}"
-				"{everlit.quest.inspection_minecraft_sticky_piston.text1}"
+				"{everlit.q.0e0ed262a3e10eda.d0}"
+				"{everlit.q.0e0ed262a3e10eda.d1}"
 			]
 			icon: "minecraft:sticky_piston"
 			id: "0E0ED262A3E10EDA"
@@ -207,7 +207,7 @@
 					advancement: "everlit:inspection/minecraft_sticky_piston"
 					criterion: ""
 					id: "65957C2A9890D2DC"
-					title: "{everlit.quest.inspection_minecraft_sticky_piston.task0}"
+					title: "{everlit.q.0e0ed262a3e10eda.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["0E0ED262A3E10EDA"]
 			description: [
-				"{everlit.quest.inspection_minecraft_iron_trapdoor.text0}"
-				"{everlit.quest.inspection_minecraft_iron_trapdoor.text1}"
+				"{everlit.q.0d163a7765bb294e.d0}"
+				"{everlit.q.0d163a7765bb294e.d1}"
 			]
 			icon: "minecraft:iron_trapdoor"
 			id: "0D163A7765BB294E"
@@ -230,7 +230,7 @@
 					advancement: "everlit:inspection/minecraft_iron_trapdoor"
 					criterion: ""
 					id: "57446DE6D29D8C1F"
-					title: "{everlit.quest.inspection_minecraft_iron_trapdoor.task0}"
+					title: "{everlit.q.0d163a7765bb294e.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["0D163A7765BB294E"]
 			description: [
-				"{everlit.quest.inspection_minecraft_hopper.text0}"
-				"{everlit.quest.inspection_minecraft_hopper.text1}"
+				"{everlit.q.5c53465d6c0c86b0.d0}"
+				"{everlit.q.5c53465d6c0c86b0.d1}"
 			]
 			icon: "minecraft:hopper"
 			id: "5C53465D6C0C86B0"
@@ -253,7 +253,7 @@
 					advancement: "everlit:inspection/minecraft_hopper"
 					criterion: ""
 					id: "1A95C8AFCFD73EE4"
-					title: "{everlit.quest.inspection_minecraft_hopper.task0}"
+					title: "{everlit.q.5c53465d6c0c86b0.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["5C53465D6C0C86B0"]
 			description: [
-				"{everlit.quest.inspection_minecraft_note_block.text0}"
-				"{everlit.quest.inspection_minecraft_note_block.text1}"
+				"{everlit.q.18c61954e94f3468.d0}"
+				"{everlit.q.18c61954e94f3468.d1}"
 			]
 			icon: "minecraft:note_block"
 			id: "18C61954E94F3468"
@@ -276,7 +276,7 @@
 					advancement: "everlit:inspection/minecraft_note_block"
 					criterion: ""
 					id: "2B322DF428A239EF"
-					title: "{everlit.quest.inspection_minecraft_note_block.task0}"
+					title: "{everlit.q.18c61954e94f3468.t0}"
 					type: "advancement"
 				}
 			]

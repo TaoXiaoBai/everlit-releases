@@ -8,7 +8,6 @@
   groups    [{key, title}]
   chapters  [{key, file, title, icon, group, subtitle[], quests[]}]
   quest     {key, title, pos[x, y], deps[], min_deps, text[], tasks[], rewards[], icon, optional, repeatable, shape, size}
-            survey：实地勘察的维度和脚下群系，图标为副手用品。
             pasture：育幼、驯服、成功照料或活体装桶的物种、判定方式和用品。
             tasting：图标为吃完的成品，另记一条对应的配方编号和各物品格的样例。
             bench：手工作品的产物、工作台可登记的配方编号和每份产量。
@@ -75,12 +74,26 @@ def _string(value: str) -> str:
 TEXTS = {}
 
 
+def client_key(key: str) -> str:
+    """只缩短任务文件里较长的说明、条件名。翻译源表和脚本用的标题仍用原键。"""
+    # FTB Quests 在玩家登录时一次发送全书。避免把长任务名在每行再传一遍。
+    # 只处理超过 40 字符的引用，每次节省约 12 字节以上，短键仍方便直接查找。
+    if len(key) <= 40:
+        return key
+    match = re.fullmatch(r"everlit\.quest\.([a-z0-9_]+)\.(text|task)([0-9]+)", key)
+    if not match:
+        return key
+    quest, field, index = match.groups()
+    suffix = "d" if field == "text" else "t"
+    return f"everlit.q.{object_id('quest', quest).lower()}.{suffix}{index}"
+
+
 def _t(key: str, text: str) -> str:
     """登记一条文字，返回写进任务书文件的翻译键。空行（说明里用来分段的）原样返回，不占键。"""
     if not text.strip():
         return text
     TEXTS[key] = text
-    return "{" + key + "}"
+    return "{" + client_key(key) + "}"
 
 
 def lang_value(text: str) -> str:
@@ -330,13 +343,16 @@ def build(sheet: dict) -> dict:
 def lang_entries(sheet: dict, english: dict):
     """返回 (中文条目, 英文条目, 还没有英文的键)。英文缺的先用中文顶上，不让玩家看到光秃秃的键。"""
     build(sheet)
-    zh = {key: lang_value(text) for key, text in TEXTS.items()}
-    en, missing = {}, []
+    zh, en, missing = {}, {}, []
     for key, text in TEXTS.items():
+        dest = client_key(key)
+        if dest in zh:
+            raise ValueError(f"任务书翻译键重复：{dest}（{key}）")
+        zh[dest] = lang_value(text)
         if english.get(key):
-            en[key] = lang_value(english[key])
+            en[dest] = lang_value(english[key])
         else:
-            en[key] = lang_value(text)
+            en[dest] = zh[dest]
             missing.append(key)
     return zh, en, missing
 

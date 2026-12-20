@@ -11,8 +11,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.album_minecraft_sheep.text0}"
-				"{everlit.quest.album_minecraft_sheep.text1}"
+				"{everlit.q.39d429024a2c86eb.d0}"
+				"{everlit.q.39d429024a2c86eb.d1}"
 			]
 			icon: "minecraft:white_wool"
 			id: "39D429024A2C86EB"
@@ -23,7 +23,7 @@
 					advancement: "everlit:album/minecraft_sheep"
 					criterion: ""
 					id: "4BFD7C6CE9836426"
-					title: "{everlit.quest.album_minecraft_sheep.task0}"
+					title: "{everlit.q.39d429024a2c86eb.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["39D429024A2C86EB"]
 			description: [
-				"{everlit.quest.album_minecraft_chicken_minecraft_cow.text0}"
-				"{everlit.quest.album_minecraft_chicken_minecraft_cow.text1}"
+				"{everlit.q.4d2aaa423d09f143.d0}"
+				"{everlit.q.4d2aaa423d09f143.d1}"
 			]
 			icon: "minecraft:wheat_seeds"
 			id: "4D2AAA423D09F143"
@@ -46,7 +46,7 @@
 					advancement: "everlit:album/minecraft_chicken_minecraft_cow"
 					criterion: ""
 					id: "2045A7B59AF586C7"
-					title: "{everlit.quest.album_minecraft_chicken_minecraft_cow.task0}"
+					title: "{everlit.q.4d2aaa423d09f143.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["7320647B97DC55DF"]
 			description: [
-				"{everlit.quest.album_minecraft_donkey.text0}"
-				"{everlit.quest.album_minecraft_donkey.text1}"
+				"{everlit.q.3b2021a2df89ea07.d0}"
+				"{everlit.q.3b2021a2df89ea07.d1}"
 			]
 			icon: "minecraft:chest"
 			id: "3B2021A2DF89EA07"
@@ -92,7 +92,7 @@
 					advancement: "everlit:album/minecraft_donkey"
 					criterion: ""
 					id: "47D711CBCF88456F"
-					title: "{everlit.quest.album_minecraft_donkey.task0}"
+					title: "{everlit.q.3b2021a2df89ea07.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.album_minecraft_horse_minecraft_mule.text0}"
-				"{everlit.quest.album_minecraft_horse_minecraft_mule.text1}"
+				"{everlit.q.2715f69394f9ca53.d0}"
+				"{everlit.q.2715f69394f9ca53.d1}"
 			]
 			icon: "minecraft:saddle"
 			id: "2715F69394F9CA53"
@@ -115,7 +115,7 @@
 					advancement: "everlit:album/minecraft_horse_minecraft_mule"
 					criterion: ""
 					id: "78AAA6659E74AF0B"
-					title: "{everlit.quest.album_minecraft_horse_minecraft_mule.task0}"
+					title: "{everlit.q.2715f69394f9ca53.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["20D48F3ADF31FA0A"]
 			description: [
-				"{everlit.quest.album_minecraft_iron_golem.text0}"
-				"{everlit.quest.album_minecraft_iron_golem.text1}"
+				"{everlit.q.658208b35e6eeef7.d0}"
+				"{everlit.q.658208b35e6eeef7.d1}"
 			]
 			icon: "minecraft:iron_ingot"
 			id: "658208B35E6EEEF7"
@@ -161,7 +161,7 @@
 					advancement: "everlit:album/minecraft_iron_golem"
 					criterion: ""
 					id: "6A52C79931A9512C"
-					title: "{everlit.quest.album_minecraft_iron_golem.task0}"
+					title: "{everlit.q.658208b35e6eeef7.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["658208B35E6EEEF7"]
 			description: [
-				"{everlit.quest.album_minecraft_villager.text0}"
-				"{everlit.quest.album_minecraft_villager.text1}"
+				"{everlit.q.78f834ee53c525f0.d0}"
+				"{everlit.q.78f834ee53c525f0.d1}"
 			]
 			icon: "minecraft:emerald"
 			id: "78F834EE53C525F0"
@@ -184,7 +184,7 @@
 					advancement: "everlit:album/minecraft_villager"
 					criterion: ""
 					id: "626A16315F3E56F3"
-					title: "{everlit.quest.album_minecraft_villager.task0}"
+					title: "{everlit.q.78f834ee53c525f0.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["1140906FE8315853"]
 			description: [
-				"{everlit.quest.album_minecraft_wandering_trader_minecraft_trader_llama.text0}"
-				"{everlit.quest.album_minecraft_wandering_trader_minecraft_trader_llama.text1}"
+				"{everlit.q.29494ba787fffaa6.d0}"
+				"{everlit.q.29494ba787fffaa6.d1}"
 			]
 			icon: "minecraft:lead"
 			id: "29494BA787FFFAA6"
@@ -230,7 +230,7 @@
 					advancement: "everlit:album/minecraft_wandering_trader_minecraft_trader_llama"
 					criterion: ""
 					id: "2FE4E4BC2DAF4012"
-					title: "{everlit.quest.album_minecraft_wandering_trader_minecraft_trader_llama.task0}"
+					title: "{everlit.q.29494ba787fffaa6.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["29494BA787FFFAA6"]
 			description: [
-				"{everlit.quest.album_minecraft_snow_golem.text0}"
-				"{everlit.quest.album_minecraft_snow_golem.text1}"
+				"{everlit.q.4df4aee1365209f0.d0}"
+				"{everlit.q.4df4aee1365209f0.d1}"
 			]
 			icon: "minecraft:snowball"
 			id: "4DF4AEE1365209F0"
@@ -253,7 +253,7 @@
 					advancement: "everlit:album/minecraft_snow_golem"
 					criterion: ""
 					id: "17DE830135B7EEE2"
-					title: "{everlit.quest.album_minecraft_snow_golem.task0}"
+					title: "{everlit.q.4df4aee1365209f0.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["4DF4AEE1365209F0"]
 			description: [
-				"{everlit.quest.album_minecraft_allay.text0}"
-				"{everlit.quest.album_minecraft_allay.text1}"
+				"{everlit.q.14d728aa89210ba1.d0}"
+				"{everlit.q.14d728aa89210ba1.d1}"
 			]
 			icon: "minecraft:amethyst_shard"
 			id: "14D728AA89210BA1"
@@ -276,7 +276,7 @@
 					advancement: "everlit:album/minecraft_allay"
 					criterion: ""
 					id: "0BF39D47CD3F4923"
-					title: "{everlit.quest.album_minecraft_allay.task0}"
+					title: "{everlit.q.14d728aa89210ba1.t0}"
 					type: "advancement"
 				}
 			]

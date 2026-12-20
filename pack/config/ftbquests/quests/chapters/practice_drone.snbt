@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_pneumaticcraft_programmer.text0}"]
+			description: ["{everlit.q.40a2db270621b67c.d0}"]
 			icon: "pneumaticcraft:programmer"
 			id: "40A2DB270621B67C"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "pneumaticcraft:programmer"
 					criterion: ""
 					id: "4E28100ABC4E67B9"
-					title: "{everlit.quest.practice_pneumaticcraft_programmer.task0}"
+					title: "{everlit.q.40a2db270621b67c.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["40A2DB270621B67C"]
-			description: ["{everlit.quest.practice_pneumaticcraft_programming_puzzle.text0}"]
+			description: ["{everlit.q.0d5a78278b9e729a.d0}"]
 			icon: "pneumaticcraft:programming_puzzle"
 			id: "0D5A78278B9E729A"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "pneumaticcraft:programming_puzzle"
 					criterion: ""
 					id: "58EB05FE9F40B817"
-					title: "{everlit.quest.practice_pneumaticcraft_programming_puzzle.task0}"
+					title: "{everlit.q.0d5a78278b9e729a.t0}"
 					type: "advancement"
 				}
 			]
@@ -50,7 +50,7 @@
 		}
 		{
 			dependencies: ["0D5A78278B9E729A"]
-			description: ["{everlit.quest.practice_pneumaticcraft_program_drone.text0}"]
+			description: ["{everlit.q.0f51c2184bd07e6e.d0}"]
 			icon: "pneumaticcraft:drone"
 			id: "0F51C2184BD07E6E"
 			optional: true
@@ -60,7 +60,7 @@
 					advancement: "pneumaticcraft:program_drone"
 					criterion: ""
 					id: "2CDDA34FFCEE4FEF"
-					title: "{everlit.quest.practice_pneumaticcraft_program_drone.task0}"
+					title: "{everlit.q.0f51c2184bd07e6e.t0}"
 					type: "advancement"
 				}
 			]
@@ -70,7 +70,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_pneumaticcraft_programmable_controller.text0}"]
+			description: ["{everlit.q.4167eb95bff25af4.d0}"]
 			icon: "pneumaticcraft:programmable_controller"
 			id: "4167EB95BFF25AF4"
 			optional: true
@@ -80,7 +80,7 @@
 					advancement: "pneumaticcraft:programmable_controller"
 					criterion: ""
 					id: "05660733649CB4C8"
-					title: "{everlit.quest.practice_pneumaticcraft_programmable_controller.task0}"
+					title: "{everlit.q.4167eb95bff25af4.t0}"
 					type: "advancement"
 				}
 			]
@@ -90,7 +90,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_pneumaticcraft_logistics_frame.text0}"]
+			description: ["{everlit.q.11b309d1b286f140.d0}"]
 			icon: "pneumaticcraft:logistics_frame_passive_provider"
 			id: "11B309D1B286F140"
 			optional: true
@@ -100,7 +100,7 @@
 					advancement: "pneumaticcraft:logistics_frame"
 					criterion: ""
 					id: "403FD40C6729E321"
-					title: "{everlit.quest.practice_pneumaticcraft_logistics_frame.task0}"
+					title: "{everlit.q.11b309d1b286f140.t0}"
 					type: "advancement"
 				}
 			]
@@ -110,7 +110,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_pneumaticcraft_logistics_configurator.text0}"]
+			description: ["{everlit.q.08daab9762fd4dd1.d0}"]
 			icon: "pneumaticcraft:logistics_configurator"
 			id: "08DAAB9762FD4DD1"
 			optional: true
@@ -120,7 +120,7 @@
 					advancement: "pneumaticcraft:logistics_configurator"
 					criterion: ""
 					id: "295A6D5C6674EA95"
-					title: "{everlit.quest.practice_pneumaticcraft_logistics_configurator.task0}"
+					title: "{everlit.q.08daab9762fd4dd1.t0}"
 					type: "advancement"
 				}
 			]
@@ -130,7 +130,7 @@
 		}
 		{
 			dependencies: ["08DAAB9762FD4DD1"]
-			description: ["{everlit.quest.practice_pneumaticcraft_logistics_drone.text0}"]
+			description: ["{everlit.q.0868e93ebec9615b.d0}"]
 			icon: "pneumaticcraft:logistics_drone"
 			id: "0868E93EBEC9615B"
 			optional: true
@@ -140,7 +140,7 @@
 					advancement: "pneumaticcraft:logistics_drone"
 					criterion: ""
 					id: "6AFBC32E435CAE2F"
-					title: "{everlit.quest.practice_pneumaticcraft_logistics_drone.task0}"
+					title: "{everlit.q.0868e93ebec9615b.t0}"
 					type: "advancement"
 				}
 			]
@@ -150,7 +150,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_pneumaticcraft_aerial_interface.text0}"]
+			description: ["{everlit.q.1c2e28ba394d4276.d0}"]
 			icon: "pneumaticcraft:aerial_interface"
 			id: "1C2E28BA394D4276"
 			optional: true
@@ -160,7 +160,7 @@
 					advancement: "pneumaticcraft:aerial_interface"
 					criterion: ""
 					id: "1E59977E58B52C88"
-					title: "{everlit.quest.practice_pneumaticcraft_aerial_interface.task0}"
+					title: "{everlit.q.1c2e28ba394d4276.t0}"
 					type: "advancement"
 				}
 			]
@@ -170,7 +170,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_pneumaticcraft_pneumatic_armor.text0}"]
+			description: ["{everlit.q.275094577b740cc2.d0}"]
 			icon: "pneumaticcraft:pneumatic_helmet"
 			id: "275094577B740CC2"
 			optional: true
@@ -180,7 +180,7 @@
 					advancement: "pneumaticcraft:pneumatic_armor"
 					criterion: ""
 					id: "36C9EF30D7D54566"
-					title: "{everlit.quest.practice_pneumaticcraft_pneumatic_armor.task0}"
+					title: "{everlit.q.275094577b740cc2.t0}"
 					type: "advancement"
 				}
 			]
@@ -190,7 +190,7 @@
 		}
 		{
 			dependencies: ["275094577B740CC2"]
-			description: ["{everlit.quest.practice_pneumaticcraft_flight.text0}"]
+			description: ["{everlit.q.549f8593d183f622.d0}"]
 			icon: "pneumaticcraft:jet_boots_upgrade_1"
 			id: "549F8593D183F622"
 			optional: true
@@ -200,7 +200,7 @@
 					advancement: "pneumaticcraft:flight"
 					criterion: ""
 					id: "44ADEB59C9F569EE"
-					title: "{everlit.quest.practice_pneumaticcraft_flight.task0}"
+					title: "{everlit.q.549f8593d183f622.t0}"
 					type: "advancement"
 				}
 			]
@@ -210,7 +210,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_pneumaticcraft_amadron_tablet.text0}"]
+			description: ["{everlit.q.78099503533428d2.d0}"]
 			icon: "pneumaticcraft:amadron_tablet"
 			id: "78099503533428D2"
 			optional: true
@@ -220,7 +220,7 @@
 					advancement: "pneumaticcraft:amadron_tablet"
 					criterion: ""
 					id: "5D86976B7CF6A63B"
-					title: "{everlit.quest.practice_pneumaticcraft_amadron_tablet.task0}"
+					title: "{everlit.q.78099503533428d2.t0}"
 					type: "advancement"
 				}
 			]

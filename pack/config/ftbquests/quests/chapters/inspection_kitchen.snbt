@@ -11,8 +11,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.inspection_farmersdelight_stove.text0}"
-				"{everlit.quest.inspection_farmersdelight_stove.text1}"
+				"{everlit.q.2bcaafcb8c2ef7c1.d0}"
+				"{everlit.q.2bcaafcb8c2ef7c1.d1}"
 			]
 			icon: "farmersdelight:stove"
 			id: "2BCAAFCB8C2EF7C1"
@@ -23,7 +23,7 @@
 					advancement: "everlit:inspection/farmersdelight_stove"
 					criterion: ""
 					id: "61A05236BE71C364"
-					title: "{everlit.quest.inspection_farmersdelight_stove.task0}"
+					title: "{everlit.q.2bcaafcb8c2ef7c1.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["2BCAAFCB8C2EF7C1"]
 			description: [
-				"{everlit.quest.inspection_farmersdelight_cooking_pot.text0}"
-				"{everlit.quest.inspection_farmersdelight_cooking_pot.text1}"
+				"{everlit.q.3345ad35367bf039.d0}"
+				"{everlit.q.3345ad35367bf039.d1}"
 			]
 			icon: "farmersdelight:cooking_pot"
 			id: "3345AD35367BF039"
@@ -46,7 +46,7 @@
 					advancement: "everlit:inspection/farmersdelight_cooking_pot"
 					criterion: ""
 					id: "1E373D32547BC476"
-					title: "{everlit.quest.inspection_farmersdelight_cooking_pot.task0}"
+					title: "{everlit.q.3345ad35367bf039.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["3345AD35367BF039"]
 			description: [
-				"{everlit.quest.inspection_farmersdelight_cutting_board.text0}"
-				"{everlit.quest.inspection_farmersdelight_cutting_board.text1}"
+				"{everlit.q.4fc8a9f0b6b87c7a.d0}"
+				"{everlit.q.4fc8a9f0b6b87c7a.d1}"
 			]
 			icon: "farmersdelight:cutting_board"
 			id: "4FC8A9F0B6B87C7A"
@@ -69,7 +69,7 @@
 					advancement: "everlit:inspection/farmersdelight_cutting_board"
 					criterion: ""
 					id: "3AF63CE6557E969F"
-					title: "{everlit.quest.inspection_farmersdelight_cutting_board.task0}"
+					title: "{everlit.q.4fc8a9f0b6b87c7a.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["4FC8A9F0B6B87C7A"]
 			description: [
-				"{everlit.quest.inspection_minecraft_smoker.text0}"
-				"{everlit.quest.inspection_minecraft_smoker.text1}"
+				"{everlit.q.1d9038c6cab782bb.d0}"
+				"{everlit.q.1d9038c6cab782bb.d1}"
 			]
 			icon: "minecraft:smoker"
 			id: "1D9038C6CAB782BB"
@@ -92,7 +92,7 @@
 					advancement: "everlit:inspection/minecraft_smoker"
 					criterion: ""
 					id: "3CA7DCD9503C959A"
-					title: "{everlit.quest.inspection_minecraft_smoker.task0}"
+					title: "{everlit.q.1d9038c6cab782bb.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.inspection_minecraft_cake.text0}"
-				"{everlit.quest.inspection_minecraft_cake.text1}"
+				"{everlit.q.03f776480c9664a6.d0}"
+				"{everlit.q.03f776480c9664a6.d1}"
 			]
 			icon: "minecraft:cake"
 			id: "03F776480C9664A6"
@@ -115,7 +115,7 @@
 					advancement: "everlit:inspection/minecraft_cake"
 					criterion: ""
 					id: "43CDC92C4692A08C"
-					title: "{everlit.quest.inspection_minecraft_cake.task0}"
+					title: "{everlit.q.03f776480c9664a6.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["03F776480C9664A6"]
 			description: [
-				"{everlit.quest.inspection_bakery_brick_stove.text0}"
-				"{everlit.quest.inspection_bakery_brick_stove.text1}"
+				"{everlit.q.46575403bf5b74ab.d0}"
+				"{everlit.q.46575403bf5b74ab.d1}"
 			]
 			icon: "bakery:brick_stove"
 			id: "46575403BF5B74AB"
@@ -138,7 +138,7 @@
 					advancement: "everlit:inspection/bakery_brick_stove"
 					criterion: ""
 					id: "32C988F6B771794C"
-					title: "{everlit.quest.inspection_bakery_brick_stove.task0}"
+					title: "{everlit.q.46575403bf5b74ab.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["46575403BF5B74AB"]
 			description: [
-				"{everlit.quest.inspection_bakery_small_cooking_pot.text0}"
-				"{everlit.quest.inspection_bakery_small_cooking_pot.text1}"
+				"{everlit.q.745b0047dd4fc3bd.d0}"
+				"{everlit.q.745b0047dd4fc3bd.d1}"
 			]
 			icon: "bakery:small_cooking_pot"
 			id: "745B0047DD4FC3BD"
@@ -161,7 +161,7 @@
 					advancement: "everlit:inspection/bakery_small_cooking_pot"
 					criterion: ""
 					id: "17709E7714471FCB"
-					title: "{everlit.quest.inspection_bakery_small_cooking_pot.task0}"
+					title: "{everlit.q.745b0047dd4fc3bd.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["745B0047DD4FC3BD"]
 			description: [
-				"{everlit.quest.inspection_herbalbrews_tea_kettle.text0}"
-				"{everlit.quest.inspection_herbalbrews_tea_kettle.text1}"
+				"{everlit.q.70461ed1f93dbe17.d0}"
+				"{everlit.q.70461ed1f93dbe17.d1}"
 			]
 			icon: "herbalbrews:tea_kettle"
 			id: "70461ED1F93DBE17"
@@ -184,7 +184,7 @@
 					advancement: "everlit:inspection/herbalbrews_tea_kettle"
 					criterion: ""
 					id: "3EC6ED8C8CC8EA90"
-					title: "{everlit.quest.inspection_herbalbrews_tea_kettle.task0}"
+					title: "{everlit.q.70461ed1f93dbe17.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
-				"{everlit.quest.inspection_cookingforblockheads_cooking_table.text0}"
-				"{everlit.quest.inspection_cookingforblockheads_cooking_table.text1}"
+				"{everlit.q.2623507be447bb11.d0}"
+				"{everlit.q.2623507be447bb11.d1}"
 			]
 			icon: "cookingforblockheads:cooking_table"
 			id: "2623507BE447BB11"
@@ -207,7 +207,7 @@
 					advancement: "everlit:inspection/cookingforblockheads_cooking_table"
 					criterion: ""
 					id: "76AD4B33B9DCE239"
-					title: "{everlit.quest.inspection_cookingforblockheads_cooking_table.task0}"
+					title: "{everlit.q.2623507be447bb11.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["2623507BE447BB11"]
 			description: [
-				"{everlit.quest.inspection_cookingforblockheads_oven.text0}"
-				"{everlit.quest.inspection_cookingforblockheads_oven.text1}"
+				"{everlit.q.0cfe3798079b2162.d0}"
+				"{everlit.q.0cfe3798079b2162.d1}"
 			]
 			icon: "cookingforblockheads:oven"
 			id: "0CFE3798079B2162"
@@ -230,7 +230,7 @@
 					advancement: "everlit:inspection/cookingforblockheads_oven"
 					criterion: ""
 					id: "093615286E8E3496"
-					title: "{everlit.quest.inspection_cookingforblockheads_oven.task0}"
+					title: "{everlit.q.0cfe3798079b2162.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["0CFE3798079B2162"]
 			description: [
-				"{everlit.quest.inspection_cookingforblockheads_sink.text0}"
-				"{everlit.quest.inspection_cookingforblockheads_sink.text1}"
+				"{everlit.q.4657bc78d2457861.d0}"
+				"{everlit.q.4657bc78d2457861.d1}"
 			]
 			icon: "cookingforblockheads:sink"
 			id: "4657BC78D2457861"
@@ -253,7 +253,7 @@
 					advancement: "everlit:inspection/cookingforblockheads_sink"
 					criterion: ""
 					id: "3C8DFA1C3C8D8B50"
-					title: "{everlit.quest.inspection_cookingforblockheads_sink.task0}"
+					title: "{everlit.q.4657bc78d2457861.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["4657BC78D2457861"]
 			description: [
-				"{everlit.quest.inspection_vinery_grapevine_pot.text0}"
-				"{everlit.quest.inspection_vinery_grapevine_pot.text1}"
+				"{everlit.q.17c03f3503d9239a.d0}"
+				"{everlit.q.17c03f3503d9239a.d1}"
 			]
 			icon: "vinery:grapevine_pot"
 			id: "17C03F3503D9239A"
@@ -276,7 +276,7 @@
 					advancement: "everlit:inspection/vinery_grapevine_pot"
 					criterion: ""
 					id: "084AAAD6F9C465EA"
-					title: "{everlit.quest.inspection_vinery_grapevine_pot.task0}"
+					title: "{everlit.q.17c03f3503d9239a.t0}"
 					type: "advancement"
 				}
 			]

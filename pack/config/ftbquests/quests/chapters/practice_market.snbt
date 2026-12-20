@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_lightmanscurrency_currency_wallet_crafting.text0}"]
+			description: ["{everlit.q.7aaee4282206ecba.d0}"]
 			icon: "lightmanscurrency:wallet_copper"
 			id: "7AAEE4282206ECBA"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "lightmanscurrency:currency/wallet_crafting"
 					criterion: ""
 					id: "7DDFC9DAD03EF432"
-					title: "{everlit.quest.practice_lightmanscurrency_currency_wallet_crafting.task0}"
+					title: "{everlit.q.7aaee4282206ecba.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_lightmanscurrency_currency_atm.text0}"]
+			description: ["{everlit.q.77c45688795823e7.d0}"]
 			icon: "lightmanscurrency:atm"
 			id: "77C45688795823E7"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "lightmanscurrency:currency/atm"
 					criterion: ""
 					id: "686F584774EDD7E9"
-					title: "{everlit.quest.practice_lightmanscurrency_currency_atm.task0}"
+					title: "{everlit.q.77c45688795823e7.t0}"
 					type: "advancement"
 				}
 			]
@@ -50,7 +50,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_lightmanscurrency_currency_enchanted_wallet.text0}"]
+			description: ["{everlit.q.27c961e68d1d074e.d0}"]
 			icon: "lightmanscurrency:wallet_netherite"
 			id: "27C961E68D1D074E"
 			optional: true
@@ -60,7 +60,7 @@
 					advancement: "lightmanscurrency:currency/enchanted_wallet"
 					criterion: ""
 					id: "10E485E8DA7F0B8E"
-					title: "{everlit.quest.practice_lightmanscurrency_currency_enchanted_wallet.task0}"
+					title: "{everlit.q.27c961e68d1d074e.t0}"
 					type: "advancement"
 				}
 			]
@@ -70,7 +70,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_lightmanscurrency_currency_trading_core.text0}"]
+			description: ["{everlit.q.7c13c755de7cc603.d0}"]
 			icon: "lightmanscurrency:trading_core"
 			id: "7C13C755DE7CC603"
 			optional: true
@@ -80,7 +80,7 @@
 					advancement: "lightmanscurrency:currency/trading_core"
 					criterion: ""
 					id: "30D0C4F7556C6516"
-					title: "{everlit.quest.practice_lightmanscurrency_currency_trading_core.task0}"
+					title: "{everlit.q.7c13c755de7cc603.t0}"
 					type: "advancement"
 				}
 			]
@@ -90,7 +90,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_lightmanscurrency_currency_specialty_trader.text0}"]
+			description: ["{everlit.q.757e4b15086f2abd.d0}"]
 			icon: "lightmanscurrency:armor_display"
 			id: "757E4B15086F2ABD"
 			optional: true
@@ -100,7 +100,7 @@
 					advancement: "lightmanscurrency:currency/specialty_trader"
 					criterion: ""
 					id: "1155C5D527A41C19"
-					title: "{everlit.quest.practice_lightmanscurrency_currency_specialty_trader.task0}"
+					title: "{everlit.q.757e4b15086f2abd.t0}"
 					type: "advancement"
 				}
 			]
@@ -110,7 +110,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_lightmanscurrency_currency_cash_register.text0}"]
+			description: ["{everlit.q.5d3b20517b63f6e3.d0}"]
 			icon: "minecraft:chest"
 			id: "5D3B20517B63F6E3"
 			optional: true
@@ -120,7 +120,7 @@
 					advancement: "lightmanscurrency:currency/cash_register"
 					criterion: ""
 					id: "6E18CBB0FD4D913B"
-					title: "{everlit.quest.practice_lightmanscurrency_currency_cash_register.task0}"
+					title: "{everlit.q.5d3b20517b63f6e3.t0}"
 					type: "advancement"
 				}
 			]
@@ -130,7 +130,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_lightmanscurrency_currency_network_trader.text0}"]
+			description: ["{everlit.q.0f5c86f7e22686aa.d0}"]
 			icon: "lightmanscurrency:item_trader_server_xlrg"
 			id: "0F5C86F7E22686AA"
 			optional: true
@@ -140,7 +140,7 @@
 					advancement: "lightmanscurrency:currency/network_trader"
 					criterion: ""
 					id: "57B7FB2A05E30B24"
-					title: "{everlit.quest.practice_lightmanscurrency_currency_network_trader.task0}"
+					title: "{everlit.q.0f5c86f7e22686aa.t0}"
 					type: "advancement"
 				}
 			]
@@ -150,7 +150,7 @@
 		}
 		{
 			dependencies: ["0F5C86F7E22686AA"]
-			description: ["{everlit.quest.practice_lightmanscurrency_currency_terminal.text0}"]
+			description: ["{everlit.q.522aad32c5132044.d0}"]
 			icon: "lightmanscurrency:terminal"
 			id: "522AAD32C5132044"
 			optional: true
@@ -160,7 +160,7 @@
 					advancement: "lightmanscurrency:currency/terminal"
 					criterion: ""
 					id: "147C2D515AA4CA1B"
-					title: "{everlit.quest.practice_lightmanscurrency_currency_terminal.task0}"
+					title: "{everlit.q.522aad32c5132044.t0}"
 					type: "advancement"
 				}
 			]
@@ -170,7 +170,7 @@
 		}
 		{
 			dependencies: ["3C217AAC5A460B18"]
-			description: ["{everlit.quest.practice_lightmanscurrency_currency_trader_interface.text0}"]
+			description: ["{everlit.q.4faa3aa6fae7a991.d0}"]
 			icon: "lightmanscurrency:item_trader_interface"
 			id: "4FAA3AA6FAE7A991"
 			optional: true
@@ -180,7 +180,7 @@
 					advancement: "lightmanscurrency:currency/trader_interface"
 					criterion: ""
 					id: "65D42A5A4E7AFCBD"
-					title: "{everlit.quest.practice_lightmanscurrency_currency_trader_interface.task0}"
+					title: "{everlit.q.4faa3aa6fae7a991.t0}"
 					type: "advancement"
 				}
 			]

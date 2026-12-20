@@ -11,8 +11,8 @@
 		{
 			dependencies: ["3C217AAC5A460B18"]
 			description: [
-				"{everlit.quest.inspection_minecraft_rail.text0}"
-				"{everlit.quest.inspection_minecraft_rail.text1}"
+				"{everlit.q.1819dcbdb2e84139.d0}"
+				"{everlit.q.1819dcbdb2e84139.d1}"
 			]
 			icon: "minecraft:rail"
 			id: "1819DCBDB2E84139"
@@ -23,7 +23,7 @@
 					advancement: "everlit:inspection/minecraft_rail"
 					criterion: ""
 					id: "7AC66D5D526A2E26"
-					title: "{everlit.quest.inspection_minecraft_rail.task0}"
+					title: "{everlit.q.1819dcbdb2e84139.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["1819DCBDB2E84139"]
 			description: [
-				"{everlit.quest.inspection_minecraft_powered_rail.text0}"
-				"{everlit.quest.inspection_minecraft_powered_rail.text1}"
+				"{everlit.q.383e539beaeaad81.d0}"
+				"{everlit.q.383e539beaeaad81.d1}"
 			]
 			icon: "minecraft:powered_rail"
 			id: "383E539BEAEAAD81"
@@ -46,7 +46,7 @@
 					advancement: "everlit:inspection/minecraft_powered_rail"
 					criterion: ""
 					id: "4027B13B56634116"
-					title: "{everlit.quest.inspection_minecraft_powered_rail.task0}"
+					title: "{everlit.q.383e539beaeaad81.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["383E539BEAEAAD81"]
 			description: [
-				"{everlit.quest.inspection_minecraft_detector_rail.text0}"
-				"{everlit.quest.inspection_minecraft_detector_rail.text1}"
+				"{everlit.q.5bca22c69e5a6532.d0}"
+				"{everlit.q.5bca22c69e5a6532.d1}"
 			]
 			icon: "minecraft:detector_rail"
 			id: "5BCA22C69E5A6532"
@@ -69,7 +69,7 @@
 					advancement: "everlit:inspection/minecraft_detector_rail"
 					criterion: ""
 					id: "2E0791E1C5943898"
-					title: "{everlit.quest.inspection_minecraft_detector_rail.task0}"
+					title: "{everlit.q.5bca22c69e5a6532.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["5BCA22C69E5A6532"]
 			description: [
-				"{everlit.quest.inspection_minecraft_activator_rail.text0}"
-				"{everlit.quest.inspection_minecraft_activator_rail.text1}"
+				"{everlit.q.35c07ba0144f21c6.d0}"
+				"{everlit.q.35c07ba0144f21c6.d1}"
 			]
 			icon: "minecraft:activator_rail"
 			id: "35C07BA0144F21C6"
@@ -92,7 +92,7 @@
 					advancement: "everlit:inspection/minecraft_activator_rail"
 					criterion: ""
 					id: "4A5983A32AF57AC1"
-					title: "{everlit.quest.inspection_minecraft_activator_rail.task0}"
+					title: "{everlit.q.35c07ba0144f21c6.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["3C217AAC5A460B18"]
 			description: [
-				"{everlit.quest.inspection_minecraft_dropper.text0}"
-				"{everlit.quest.inspection_minecraft_dropper.text1}"
+				"{everlit.q.2d020ddbbde0bf28.d0}"
+				"{everlit.q.2d020ddbbde0bf28.d1}"
 			]
 			icon: "minecraft:dropper"
 			id: "2D020DDBBDE0BF28"
@@ -115,7 +115,7 @@
 					advancement: "everlit:inspection/minecraft_dropper"
 					criterion: ""
 					id: "6C951168E5653A7C"
-					title: "{everlit.quest.inspection_minecraft_dropper.task0}"
+					title: "{everlit.q.2d020ddbbde0bf28.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["2D020DDBBDE0BF28"]
 			description: [
-				"{everlit.quest.inspection_minecraft_dispenser.text0}"
-				"{everlit.quest.inspection_minecraft_dispenser.text1}"
+				"{everlit.q.1e6826109d1637b6.d0}"
+				"{everlit.q.1e6826109d1637b6.d1}"
 			]
 			icon: "minecraft:dispenser"
 			id: "1E6826109D1637B6"
@@ -138,7 +138,7 @@
 					advancement: "everlit:inspection/minecraft_dispenser"
 					criterion: ""
 					id: "7293EF03FC8F8555"
-					title: "{everlit.quest.inspection_minecraft_dispenser.task0}"
+					title: "{everlit.q.1e6826109d1637b6.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["1E6826109D1637B6"]
 			description: [
-				"{everlit.quest.inspection_minecraft_trapped_chest.text0}"
-				"{everlit.quest.inspection_minecraft_trapped_chest.text1}"
+				"{everlit.q.6b7e37c45a3eb9cb.d0}"
+				"{everlit.q.6b7e37c45a3eb9cb.d1}"
 			]
 			icon: "minecraft:trapped_chest"
 			id: "6B7E37C45A3EB9CB"
@@ -161,7 +161,7 @@
 					advancement: "everlit:inspection/minecraft_trapped_chest"
 					criterion: ""
 					id: "697FC03DDFADB99B"
-					title: "{everlit.quest.inspection_minecraft_trapped_chest.task0}"
+					title: "{everlit.q.6b7e37c45a3eb9cb.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["6B7E37C45A3EB9CB"]
 			description: [
-				"{everlit.quest.inspection_minecraft_barrel.text0}"
-				"{everlit.quest.inspection_minecraft_barrel.text1}"
+				"{everlit.q.0c68b65b5be08eb8.d0}"
+				"{everlit.q.0c68b65b5be08eb8.d1}"
 			]
 			icon: "minecraft:barrel"
 			id: "0C68B65B5BE08EB8"
@@ -184,7 +184,7 @@
 					advancement: "everlit:inspection/minecraft_barrel"
 					criterion: ""
 					id: "3F2CB82B137A9CEF"
-					title: "{everlit.quest.inspection_minecraft_barrel.task0}"
+					title: "{everlit.q.0c68b65b5be08eb8.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["3C217AAC5A460B18"]
 			description: [
-				"{everlit.quest.inspection_create_cart_assembler.text0}"
-				"{everlit.quest.inspection_create_cart_assembler.text1}"
+				"{everlit.q.30443d12c2f781b8.d0}"
+				"{everlit.q.30443d12c2f781b8.d1}"
 			]
 			icon: "create:cart_assembler"
 			id: "30443D12C2F781B8"
@@ -207,7 +207,7 @@
 					advancement: "everlit:inspection/create_cart_assembler"
 					criterion: ""
 					id: "3745271030BF2401"
-					title: "{everlit.quest.inspection_create_cart_assembler.task0}"
+					title: "{everlit.q.30443d12c2f781b8.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["30443D12C2F781B8"]
 			description: [
-				"{everlit.quest.inspection_create_controller_rail.text0}"
-				"{everlit.quest.inspection_create_controller_rail.text1}"
+				"{everlit.q.677aaf77a74a0e7a.d0}"
+				"{everlit.q.677aaf77a74a0e7a.d1}"
 			]
 			icon: "create:controller_rail"
 			id: "677AAF77A74A0E7A"
@@ -230,7 +230,7 @@
 					advancement: "everlit:inspection/create_controller_rail"
 					criterion: ""
 					id: "4D81BE9310EB65B8"
-					title: "{everlit.quest.inspection_create_controller_rail.task0}"
+					title: "{everlit.q.677aaf77a74a0e7a.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["677AAF77A74A0E7A"]
 			description: [
-				"{everlit.quest.inspection_create_contraption_controls.text0}"
-				"{everlit.quest.inspection_create_contraption_controls.text1}"
+				"{everlit.q.74f32fdc1afe767d.d0}"
+				"{everlit.q.74f32fdc1afe767d.d1}"
 			]
 			icon: "create:contraption_controls"
 			id: "74F32FDC1AFE767D"
@@ -253,7 +253,7 @@
 					advancement: "everlit:inspection/create_contraption_controls"
 					criterion: ""
 					id: "69B98C010EBFB27B"
-					title: "{everlit.quest.inspection_create_contraption_controls.task0}"
+					title: "{everlit.q.74f32fdc1afe767d.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["74F32FDC1AFE767D"]
 			description: [
-				"{everlit.quest.inspection_create_portable_storage_interface.text0}"
-				"{everlit.quest.inspection_create_portable_storage_interface.text1}"
+				"{everlit.q.53c082aded335da4.d0}"
+				"{everlit.q.53c082aded335da4.d1}"
 			]
 			icon: "create:portable_storage_interface"
 			id: "53C082ADED335DA4"
@@ -276,7 +276,7 @@
 					advancement: "everlit:inspection/create_portable_storage_interface"
 					criterion: ""
 					id: "748B68DF6DE2A8C2"
-					title: "{everlit.quest.inspection_create_portable_storage_interface.task0}"
+					title: "{everlit.q.53c082aded335da4.t0}"
 					type: "advancement"
 				}
 			]

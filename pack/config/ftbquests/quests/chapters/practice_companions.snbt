@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_occultism_occultism_familiar_root.text0}"]
+			description: ["{everlit.q.579ce11bb127518c.d0}"]
 			icon: "occultism:book_of_binding_empty"
 			id: "579CE11BB127518C"
 			optional: true
@@ -20,7 +20,7 @@
 					advancement: "occultism:occultism/familiar/root"
 					criterion: ""
 					id: "507C131DA93F8D54"
-					title: "{everlit.quest.practice_occultism_occultism_familiar_root.task0}"
+					title: "{everlit.q.579ce11bb127518c.t0}"
 					type: "advancement"
 				}
 			]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_occultism_occultism_familiar_capture.text0}"]
+			description: ["{everlit.q.3498b4ec41aec0cf.d0}"]
 			icon: "occultism:familiar_ring"
 			id: "3498B4EC41AEC0CF"
 			optional: true
@@ -40,7 +40,7 @@
 					advancement: "occultism:occultism/familiar/capture"
 					criterion: ""
 					id: "329DD6BA65971312"
-					title: "{everlit.quest.practice_occultism_occultism_familiar_capture.task0}"
+					title: "{everlit.q.3498b4ec41aec0cf.t0}"
 					type: "advancement"
 				}
 			]
@@ -50,7 +50,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_occultism_occultism_familiar_blacksmith_upgrade.text0}"]
+			description: ["{everlit.q.1812322c2ad30bc4.d0}"]
 			icon: "minecraft:anvil"
 			id: "1812322C2AD30BC4"
 			optional: true
@@ -60,7 +60,7 @@
 					advancement: "occultism:occultism/familiar/blacksmith_upgrade"
 					criterion: ""
 					id: "11BEF2911C27D02E"
-					title: "{everlit.quest.practice_occultism_occultism_familiar_blacksmith_upgrade.task0}"
+					title: "{everlit.q.1812322c2ad30bc4.t0}"
 					type: "advancement"
 				}
 			]
@@ -70,7 +70,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_occultism_occultism_familiar_party.text0}"]
+			description: ["{everlit.q.0ee7c520d0cdd6ff.d0}"]
 			icon: "minecraft:jukebox"
 			id: "0EE7C520D0CDD6FF"
 			optional: true
@@ -80,7 +80,7 @@
 					advancement: "occultism:occultism/familiar/party"
 					criterion: ""
 					id: "304387E2331C02FD"
-					title: "{everlit.quest.practice_occultism_occultism_familiar_party.task0}"
+					title: "{everlit.q.0ee7c520d0cdd6ff.t0}"
 					type: "advancement"
 				}
 			]
@@ -90,7 +90,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_occultism_occultism_familiar_beaver_woodchop.text0}"]
+			description: ["{everlit.q.7085ee681901ee61.d0}"]
 			icon: "minecraft:oak_log"
 			id: "7085EE681901EE61"
 			optional: true
@@ -100,7 +100,7 @@
 					advancement: "occultism:occultism/familiar/beaver_woodchop"
 					criterion: ""
 					id: "2EBA3E35362B9F7E"
-					title: "{everlit.quest.practice_occultism_occultism_familiar_beaver_woodchop.task0}"
+					title: "{everlit.q.7085ee681901ee61.t0}"
 					type: "advancement"
 				}
 			]
@@ -110,7 +110,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_occultism_occultism_familiar_deer.text0}"]
+			description: ["{everlit.q.6cc4142ac598caff.d0}"]
 			icon: "minecraft:wheat_seeds"
 			id: "6CC4142AC598CAFF"
 			optional: true
@@ -120,7 +120,7 @@
 					advancement: "occultism:occultism/familiar/deer"
 					criterion: ""
 					id: "06B23C341CDCFD3A"
-					title: "{everlit.quest.practice_occultism_occultism_familiar_deer.task0}"
+					title: "{everlit.q.6cc4142ac598caff.t0}"
 					type: "advancement"
 				}
 			]
@@ -130,7 +130,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_occultism_occultism_familiar_greedy.text0}"]
+			description: ["{everlit.q.73bddeb84f774587.d0}"]
 			icon: "minecraft:hopper"
 			id: "73BDDEB84F774587"
 			optional: true
@@ -140,7 +140,7 @@
 					advancement: "occultism:occultism/familiar/greedy"
 					criterion: ""
 					id: "3EC2C6C1BADFE270"
-					title: "{everlit.quest.practice_occultism_occultism_familiar_greedy.task0}"
+					title: "{everlit.q.73bddeb84f774587.t0}"
 					type: "advancement"
 				}
 			]
@@ -150,7 +150,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_occultism_occultism_familiar_bat.text0}"]
+			description: ["{everlit.q.151adb3e30a32821.d0}"]
 			icon: "minecraft:bat_spawn_egg"
 			id: "151ADB3E30A32821"
 			optional: true
@@ -160,7 +160,7 @@
 					advancement: "occultism:occultism/familiar/bat"
 					criterion: ""
 					id: "1212E4C5E0EB674A"
-					title: "{everlit.quest.practice_occultism_occultism_familiar_bat.task0}"
+					title: "{everlit.q.151adb3e30a32821.t0}"
 					type: "advancement"
 				}
 			]
@@ -170,7 +170,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_occultism_occultism_familiar_dragon_nugget.text0}"]
+			description: ["{everlit.q.72fe9b4fd1a531ab.d0}"]
 			icon: "minecraft:gold_nugget"
 			id: "72FE9B4FD1A531AB"
 			optional: true
@@ -180,7 +180,7 @@
 					advancement: "occultism:occultism/familiar/dragon_nugget"
 					criterion: ""
 					id: "510BA69B334DF5DD"
-					title: "{everlit.quest.practice_occultism_occultism_familiar_dragon_nugget.task0}"
+					title: "{everlit.q.72fe9b4fd1a531ab.t0}"
 					type: "advancement"
 				}
 			]
@@ -190,7 +190,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_occultism_occultism_familiar_mans_best_friend.text0}"]
+			description: ["{everlit.q.334ecce5363fc871.d0}"]
 			icon: "minecraft:stick"
 			id: "334ECCE5363FC871"
 			optional: true
@@ -200,7 +200,7 @@
 					advancement: "occultism:occultism/familiar/mans_best_friend"
 					criterion: ""
 					id: "49798E3720DFD706"
-					title: "{everlit.quest.practice_occultism_occultism_familiar_mans_best_friend.task0}"
+					title: "{everlit.q.334ecce5363fc871.t0}"
 					type: "advancement"
 				}
 			]
@@ -210,7 +210,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_occultism_occultism_familiar_goat_detach.text0}"]
+			description: ["{everlit.q.4bc93c50a33e2b71.d0}"]
 			icon: "minecraft:golden_apple"
 			id: "4BC93C50A33E2B71"
 			optional: true
@@ -220,7 +220,7 @@
 					advancement: "occultism:occultism/familiar/goat_detach"
 					criterion: ""
 					id: "58AEFFC6AFAD4C9D"
-					title: "{everlit.quest.practice_occultism_occultism_familiar_goat_detach.task0}"
+					title: "{everlit.q.4bc93c50a33e2b71.t0}"
 					type: "advancement"
 				}
 			]
@@ -230,7 +230,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_occultism_occultism_familiar_chimera_ride.text0}"]
+			description: ["{everlit.q.399e325e7ed0adc4.d0}"]
 			icon: "minecraft:saddle"
 			id: "399E325E7ED0ADC4"
 			optional: true
@@ -240,7 +240,7 @@
 					advancement: "occultism:occultism/familiar/chimera_ride"
 					criterion: ""
 					id: "2560DDA16E74428B"
-					title: "{everlit.quest.practice_occultism_occultism_familiar_chimera_ride.task0}"
+					title: "{everlit.q.399e325e7ed0adc4.t0}"
 					type: "advancement"
 				}
 			]
@@ -250,7 +250,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_occultism_occultism_familiar_beholder_ray.text0}"]
+			description: ["{everlit.q.0f6f17a345b50fb1.d0}"]
 			icon: "minecraft:ender_eye"
 			id: "0F6F17A345B50FB1"
 			optional: true
@@ -260,7 +260,7 @@
 					advancement: "occultism:occultism/familiar/beholder_ray"
 					criterion: ""
 					id: "23CFD00B7E69023F"
-					title: "{everlit.quest.practice_occultism_occultism_familiar_beholder_ray.task0}"
+					title: "{everlit.q.0f6f17a345b50fb1.t0}"
 					type: "advancement"
 				}
 			]
@@ -270,7 +270,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_occultism_occultism_familiar_devil.text0}"]
+			description: ["{everlit.q.2299efa3bd7235e6.d0}"]
 			icon: "minecraft:fire_charge"
 			id: "2299EFA3BD7235E6"
 			optional: true
@@ -280,7 +280,7 @@
 					advancement: "occultism:occultism/familiar/devil"
 					criterion: ""
 					id: "514D05DE4F7FD518"
-					title: "{everlit.quest.practice_occultism_occultism_familiar_devil.task0}"
+					title: "{everlit.q.2299efa3bd7235e6.t0}"
 					type: "advancement"
 				}
 			]
@@ -290,7 +290,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_occultism_occultism_familiar_mummy_dodge.text0}"]
+			description: ["{everlit.q.60f95d2143df186e.d0}"]
 			icon: "minecraft:shield"
 			id: "60F95D2143DF186E"
 			optional: true
@@ -300,7 +300,7 @@
 					advancement: "occultism:occultism/familiar/mummy_dodge"
 					criterion: ""
 					id: "5A759680A33DFADC"
-					title: "{everlit.quest.practice_occultism_occultism_familiar_mummy_dodge.task0}"
+					title: "{everlit.q.60f95d2143df186e.t0}"
 					type: "advancement"
 				}
 			]
@@ -310,7 +310,7 @@
 		}
 		{
 			dependencies: ["0F568A09C16B5C46"]
-			description: ["{everlit.quest.practice_occultism_occultism_familiar_fairy_save.text0}"]
+			description: ["{everlit.q.1fe1590d90bfbb08.d0}"]
 			icon: "minecraft:totem_of_undying"
 			id: "1FE1590D90BFBB08"
 			optional: true
@@ -320,7 +320,7 @@
 					advancement: "occultism:occultism/familiar/fairy_save"
 					criterion: ""
 					id: "51CBADA9E1BF7FC9"
-					title: "{everlit.quest.practice_occultism_occultism_familiar_fairy_save.task0}"
+					title: "{everlit.q.1fe1590d90bfbb08.t0}"
 					type: "advancement"
 				}
 			]

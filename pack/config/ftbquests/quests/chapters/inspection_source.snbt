@@ -11,8 +11,8 @@
 		{
 			dependencies: ["3C217AAC5A460B18"]
 			description: [
-				"{everlit.quest.inspection_ars_nouveau_imbuement_chamber.text0}"
-				"{everlit.quest.inspection_ars_nouveau_imbuement_chamber.text1}"
+				"{everlit.q.47af3c77a3a284d8.d0}"
+				"{everlit.q.47af3c77a3a284d8.d1}"
 			]
 			icon: "ars_nouveau:imbuement_chamber"
 			id: "47AF3C77A3A284D8"
@@ -23,7 +23,7 @@
 					advancement: "everlit:inspection/ars_nouveau_imbuement_chamber"
 					criterion: ""
 					id: "1BB438E2CA081B00"
-					title: "{everlit.quest.inspection_ars_nouveau_imbuement_chamber.task0}"
+					title: "{everlit.q.47af3c77a3a284d8.t0}"
 					type: "advancement"
 				}
 			]
@@ -34,8 +34,8 @@
 		{
 			dependencies: ["47AF3C77A3A284D8"]
 			description: [
-				"{everlit.quest.inspection_ars_nouveau_enchanting_apparatus.text0}"
-				"{everlit.quest.inspection_ars_nouveau_enchanting_apparatus.text1}"
+				"{everlit.q.74bcb6dbae08677d.d0}"
+				"{everlit.q.74bcb6dbae08677d.d1}"
 			]
 			icon: "ars_nouveau:enchanting_apparatus"
 			id: "74BCB6DBAE08677D"
@@ -46,7 +46,7 @@
 					advancement: "everlit:inspection/ars_nouveau_enchanting_apparatus"
 					criterion: ""
 					id: "5F059023C05A2CC2"
-					title: "{everlit.quest.inspection_ars_nouveau_enchanting_apparatus.task0}"
+					title: "{everlit.q.74bcb6dbae08677d.t0}"
 					type: "advancement"
 				}
 			]
@@ -57,8 +57,8 @@
 		{
 			dependencies: ["74BCB6DBAE08677D"]
 			description: [
-				"{everlit.quest.inspection_ars_nouveau_arcane_pedestal.text0}"
-				"{everlit.quest.inspection_ars_nouveau_arcane_pedestal.text1}"
+				"{everlit.q.27106d9c53431d44.d0}"
+				"{everlit.q.27106d9c53431d44.d1}"
 			]
 			icon: "ars_nouveau:arcane_pedestal"
 			id: "27106D9C53431D44"
@@ -69,7 +69,7 @@
 					advancement: "everlit:inspection/ars_nouveau_arcane_pedestal"
 					criterion: ""
 					id: "6FA399A32CA03EDE"
-					title: "{everlit.quest.inspection_ars_nouveau_arcane_pedestal.task0}"
+					title: "{everlit.q.27106d9c53431d44.t0}"
 					type: "advancement"
 				}
 			]
@@ -80,8 +80,8 @@
 		{
 			dependencies: ["27106D9C53431D44"]
 			description: [
-				"{everlit.quest.inspection_ars_nouveau_scribes_table.text0}"
-				"{everlit.quest.inspection_ars_nouveau_scribes_table.text1}"
+				"{everlit.q.4081279dbe3b3137.d0}"
+				"{everlit.q.4081279dbe3b3137.d1}"
 			]
 			icon: "ars_nouveau:scribes_table"
 			id: "4081279DBE3B3137"
@@ -92,7 +92,7 @@
 					advancement: "everlit:inspection/ars_nouveau_scribes_table"
 					criterion: ""
 					id: "41FCAB23C8FFC9B9"
-					title: "{everlit.quest.inspection_ars_nouveau_scribes_table.task0}"
+					title: "{everlit.q.4081279dbe3b3137.t0}"
 					type: "advancement"
 				}
 			]
@@ -103,8 +103,8 @@
 		{
 			dependencies: ["3C217AAC5A460B18"]
 			description: [
-				"{everlit.quest.inspection_ars_nouveau_agronomic_sourcelink.text0}"
-				"{everlit.quest.inspection_ars_nouveau_agronomic_sourcelink.text1}"
+				"{everlit.q.7d35ae6ebcb0d3e9.d0}"
+				"{everlit.q.7d35ae6ebcb0d3e9.d1}"
 			]
 			icon: "ars_nouveau:agronomic_sourcelink"
 			id: "7D35AE6EBCB0D3E9"
@@ -115,7 +115,7 @@
 					advancement: "everlit:inspection/ars_nouveau_agronomic_sourcelink"
 					criterion: ""
 					id: "7DABAB5F464D741E"
-					title: "{everlit.quest.inspection_ars_nouveau_agronomic_sourcelink.task0}"
+					title: "{everlit.q.7d35ae6ebcb0d3e9.t0}"
 					type: "advancement"
 				}
 			]
@@ -126,8 +126,8 @@
 		{
 			dependencies: ["7D35AE6EBCB0D3E9"]
 			description: [
-				"{everlit.quest.inspection_ars_nouveau_volcanic_sourcelink.text0}"
-				"{everlit.quest.inspection_ars_nouveau_volcanic_sourcelink.text1}"
+				"{everlit.q.7cd905f066cb56aa.d0}"
+				"{everlit.q.7cd905f066cb56aa.d1}"
 			]
 			icon: "ars_nouveau:volcanic_sourcelink"
 			id: "7CD905F066CB56AA"
@@ -138,7 +138,7 @@
 					advancement: "everlit:inspection/ars_nouveau_volcanic_sourcelink"
 					criterion: ""
 					id: "1A06DF72FC7458C7"
-					title: "{everlit.quest.inspection_ars_nouveau_volcanic_sourcelink.task0}"
+					title: "{everlit.q.7cd905f066cb56aa.t0}"
 					type: "advancement"
 				}
 			]
@@ -149,8 +149,8 @@
 		{
 			dependencies: ["7CD905F066CB56AA"]
 			description: [
-				"{everlit.quest.inspection_ars_nouveau_mycelial_sourcelink.text0}"
-				"{everlit.quest.inspection_ars_nouveau_mycelial_sourcelink.text1}"
+				"{everlit.q.2cba036802272be9.d0}"
+				"{everlit.q.2cba036802272be9.d1}"
 			]
 			icon: "ars_nouveau:mycelial_sourcelink"
 			id: "2CBA036802272BE9"
@@ -161,7 +161,7 @@
 					advancement: "everlit:inspection/ars_nouveau_mycelial_sourcelink"
 					criterion: ""
 					id: "3D15E3AA3F3FD80C"
-					title: "{everlit.quest.inspection_ars_nouveau_mycelial_sourcelink.task0}"
+					title: "{everlit.q.2cba036802272be9.t0}"
 					type: "advancement"
 				}
 			]
@@ -172,8 +172,8 @@
 		{
 			dependencies: ["2CBA036802272BE9"]
 			description: [
-				"{everlit.quest.inspection_ars_nouveau_vitalic_sourcelink.text0}"
-				"{everlit.quest.inspection_ars_nouveau_vitalic_sourcelink.text1}"
+				"{everlit.q.3b44814d76ffa8dd.d0}"
+				"{everlit.q.3b44814d76ffa8dd.d1}"
 			]
 			icon: "ars_nouveau:vitalic_sourcelink"
 			id: "3B44814D76FFA8DD"
@@ -184,7 +184,7 @@
 					advancement: "everlit:inspection/ars_nouveau_vitalic_sourcelink"
 					criterion: ""
 					id: "3ED09E2AA02E73BE"
-					title: "{everlit.quest.inspection_ars_nouveau_vitalic_sourcelink.task0}"
+					title: "{everlit.q.3b44814d76ffa8dd.t0}"
 					type: "advancement"
 				}
 			]
@@ -195,8 +195,8 @@
 		{
 			dependencies: ["3C217AAC5A460B18"]
 			description: [
-				"{everlit.quest.inspection_ars_nouveau_relay.text0}"
-				"{everlit.quest.inspection_ars_nouveau_relay.text1}"
+				"{everlit.q.2bbdbb2b7183f432.d0}"
+				"{everlit.q.2bbdbb2b7183f432.d1}"
 			]
 			icon: "ars_nouveau:relay"
 			id: "2BBDBB2B7183F432"
@@ -207,7 +207,7 @@
 					advancement: "everlit:inspection/ars_nouveau_relay"
 					criterion: ""
 					id: "232FC30E6FB6F3A3"
-					title: "{everlit.quest.inspection_ars_nouveau_relay.task0}"
+					title: "{everlit.q.2bbdbb2b7183f432.t0}"
 					type: "advancement"
 				}
 			]
@@ -218,8 +218,8 @@
 		{
 			dependencies: ["2BBDBB2B7183F432"]
 			description: [
-				"{everlit.quest.inspection_ars_nouveau_ritual_brazier.text0}"
-				"{everlit.quest.inspection_ars_nouveau_ritual_brazier.text1}"
+				"{everlit.q.1ad11f94d0d3cc07.d0}"
+				"{everlit.q.1ad11f94d0d3cc07.d1}"
 			]
 			icon: "ars_nouveau:ritual_brazier"
 			id: "1AD11F94D0D3CC07"
@@ -230,7 +230,7 @@
 					advancement: "everlit:inspection/ars_nouveau_ritual_brazier"
 					criterion: ""
 					id: "67820F44329188D4"
-					title: "{everlit.quest.inspection_ars_nouveau_ritual_brazier.task0}"
+					title: "{everlit.q.1ad11f94d0d3cc07.t0}"
 					type: "advancement"
 				}
 			]
@@ -241,8 +241,8 @@
 		{
 			dependencies: ["1AD11F94D0D3CC07"]
 			description: [
-				"{everlit.quest.inspection_ars_nouveau_potion_jar.text0}"
-				"{everlit.quest.inspection_ars_nouveau_potion_jar.text1}"
+				"{everlit.q.50fa1e4394974276.d0}"
+				"{everlit.q.50fa1e4394974276.d1}"
 			]
 			icon: "ars_nouveau:potion_jar"
 			id: "50FA1E4394974276"
@@ -253,7 +253,7 @@
 					advancement: "everlit:inspection/ars_nouveau_potion_jar"
 					criterion: ""
 					id: "294059B84F1C4172"
-					title: "{everlit.quest.inspection_ars_nouveau_potion_jar.task0}"
+					title: "{everlit.q.50fa1e4394974276.t0}"
 					type: "advancement"
 				}
 			]
@@ -264,8 +264,8 @@
 		{
 			dependencies: ["50FA1E4394974276"]
 			description: [
-				"{everlit.quest.inspection_ars_nouveau_storage_lectern.text0}"
-				"{everlit.quest.inspection_ars_nouveau_storage_lectern.text1}"
+				"{everlit.q.316d43485bb9b909.d0}"
+				"{everlit.q.316d43485bb9b909.d1}"
 			]
 			icon: "ars_nouveau:storage_lectern"
 			id: "316D43485BB9B909"
@@ -276,7 +276,7 @@
 					advancement: "everlit:inspection/ars_nouveau_storage_lectern"
 					criterion: ""
 					id: "7F8C7C44B195D18C"
-					title: "{everlit.quest.inspection_ars_nouveau_storage_lectern.task0}"
+					title: "{everlit.q.316d43485bb9b909.t0}"
 					type: "advancement"
 				}
 			]
