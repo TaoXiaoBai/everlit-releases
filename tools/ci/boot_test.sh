@@ -199,6 +199,8 @@ enable-rcon=false
 motd=Everlit CI
 PROPS
 echo "-Xmx${HEAP}" > user_jvm_args.txt
+# 随专服包发的回收器参数也在测试里用上，只换掉内存大小：这样发出去的参数至少真的启动过。
+grep -v '^-Xm[sx]' "$ROOT/tools/server/user_jvm_args.txt" >> user_jvm_args.txt
 # Almost Unified：只在测试里打开它的几份清单（统一了哪些材料、删了哪些重复配方），随结果一起收走。
 # 整合包自己不带这个文件，玩家那边按默认是关的。
 if [ -d config/almostunified ]; then

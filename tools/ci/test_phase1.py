@@ -2656,8 +2656,15 @@ class ServerPackageTests(unittest.TestCase):
                 self.assertEqual({n for n in archive.namelist() if not n.startswith("pack/")}, set(server_export.EXTRAS))
                 props = archive.read("server.properties").decode().splitlines()
                 for setting in ("online-mode=true", "enforce-secure-profile=true", "view-distance=8",
-                                "simulation-distance=6", "enable-rcon=false"):
+                                "simulation-distance=6", "enable-rcon=false",
+                                # 喷气背包、鞘翅类装备不被当成作弊踢出；长卡顿三分钟内不自杀；存区块不卡主线程
+                                "allow-flight=true", "max-tick-time=180000", "sync-chunk-writes=false"):
                     self.assertIn(setting, props)
+                flags = archive.read("user_jvm_args.txt").decode().split()
+                self.assertEqual(flags[:2], ["-Xms2G", "-Xmx8G"])
+                self.assertIn("-XX:+UseG1GC", flags)
+                self.assertEqual(len(flags), len(set(flags)))
+                self.assertTrue(all(flag.startswith("-X") for flag in flags))
                 self.assertEqual(archive.read("pack/pack.toml"), (ci_inputs.ROOT / "pack/pack.toml").read_bytes())
 
     def test_server_only_includes_indexed_modernfix_properties(self):
