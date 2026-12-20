@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "type": "forge:difference",
+    "base": {
+      "tag": "forge:ores/tin"
+    },
+    "subtracted": [
+      {
+        "item": "gtceu:basalt_tin_ore"
+      },
+      {
+        "item": "gtceu:blackstone_tin_ore"
+      },
+      {
+        "item": "gtceu:netherrack_tin_ore"
+      },
+      {
+        "item": "gtceu:endstone_tin_ore"
+      }
+    ]
+  },
+  "result": "gtceu:tin_ingot",
+  "experience": 0.6,
+  "cookingtime": 200
+}

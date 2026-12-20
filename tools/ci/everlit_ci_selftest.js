@@ -314,6 +314,51 @@ function everlitCheckOreFeatures(server) {
   everlitSelftestRecord('主世界保留矿源、龙洞和龙巢', missing.length == 0, missing.join(','))
 }
 
+// 检查每个匹配项。只取首个配方会让结果随加载顺序改变。
+function everlitCheckOresInFurnaces(server) {
+  var Container = Java.loadClass('net.minecraft.world.SimpleContainer')
+  var Type = Java.loadClass('net.minecraft.world.item.crafting.RecipeType')
+  var manager = server.getRecipeManager()
+  var level = server.getLevel('minecraft:overworld')
+  var grid = new Container(1)
+  function check(metal, raw, expected, kind, type) {
+    grid.setItem(0, Item.of(raw))
+    var matches = manager.getRecipesFor(type, grid, level)
+    var result = []
+    var ok = matches.size() > 0
+    for (var i = 0; i < matches.size(); i++) {
+      var recipe = matches.get(i)
+      var made = recipe.assemble(grid, level.registryAccess())
+      result.push(recipe.getId() + ' → ' + made.id + ' × ' + made.getCount())
+      if (made.id != 'gtceu:' + metal + '_ingot' || made.getCount() != expected) ok = false
+    }
+    everlitSelftestRecord(kind + ' ' + raw + ' 应得 ' + expected + ' 锭', ok, result.join('，') || '无匹配')
+  }
+  function checkMetal(metal) {
+    var ores = {}
+    var rich = {}
+    var rocks = ['basalt', 'blackstone', 'netherrack', 'endstone']
+    for (var i = 0; i < rocks.length; i++) rich['gtceu:' + rocks[i] + '_' + metal + '_ore'] = true
+    var tags = ['#forge:ores/', '#forge:raw_materials/']
+    for (var t = 0; t < tags.length; t++) {
+      var tag = tags[t] + metal
+      var it = Ingredient.of(tag).getItemIds().iterator()
+      if (!it.hasNext()) throw Error(tag + ' 为空')
+      while (it.hasNext()) ores[String(it.next())] = true
+    }
+    Object.keys(rich).forEach(function (id) {
+      if (!ores[id]) throw Error('整矿没有加入标签 ' + id)
+    })
+    Object.keys(ores).sort().forEach(function (id) {
+      check(metal, id, rich[id] ? 2 : 1, '熔炉', Type.SMELTING)
+      check(metal, id, rich[id] ? 2 : 1, '高炉', Type.BLASTING)
+    })
+  }
+  checkMetal('tin')
+  checkMetal('lead')
+  checkMetal('silver')
+}
+
 // 走本次加载的熔炉配方和反应堆固体入口判定，不靠物品名或材料标签猜测。
 function everlitCheckOreSupply(server, raw, ingot) {
   var Container = Java.loadClass('net.minecraft.world.SimpleContainer')
@@ -463,6 +508,7 @@ function everlitSelftestLocate(server) {
   everlitSelftestGroup('出生区安全', function () { everlitCheckSpawnZone(server) })
   everlitSelftestGroup('散矿覆盖', function () { everlitCheckOreModifiers(server) })
   everlitSelftestGroup('散矿生成特征', function () { everlitCheckOreFeatures(server) })
+  everlitSelftestGroup('整矿和粗矿的熔炉与高炉产量', function () { everlitCheckOresInFurnaces(server) })
   everlitSelftestGroup('银矿供料', function () { everlitCheckOreSupply(server, 'occultism:raw_silver', 'gtceu:silver_ingot') })
   everlitSelftestGroup('铀矿供料', function () { everlitCheckOreSupply(server, 'mekanism:raw_uranium', 'gtceu:uranium_ingot') })
   everlitSelftestGroup('出生区矿物', function () { everlitSurveyOres(server) })

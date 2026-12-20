@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "type": "forge:difference",
+    "base": {
+      "tag": "forge:ores/silver"
+    },
+    "subtracted": [
+      {
+        "item": "gtceu:basalt_silver_ore"
+      },
+      {
+        "item": "gtceu:blackstone_silver_ore"
+      },
+      {
+        "item": "gtceu:netherrack_silver_ore"
+      },
+      {
+        "item": "gtceu:endstone_silver_ore"
+      }
+    ]
+  },
+  "result": "gtceu:silver_ingot",
+  "experience": 0.7,
+  "cookingtime": 100
+}
