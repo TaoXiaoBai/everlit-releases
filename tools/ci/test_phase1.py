@@ -2593,6 +2593,23 @@ class ServerPackageTests(unittest.TestCase):
                 self.assertEqual(archive.read("world/data/team.dat"), b"team")
             self.assertEqual((world / "level.dat").read_bytes(), b"level")
 
+    def test_tick_costs_require_complete_windows_and_count_outliers(self):
+        samples = [50] * ci_inputs.TICK_SAMPLES
+        def check(values):
+            return list(verify_boot.tick_costs(dict(idle=values, towers=samples, danger=samples)))
+        self.assertEqual(len(list(verify_boot.tick_costs(None))), 3)
+        self.assertFalse(any(row[1] for row in verify_boot.tick_costs(None)))
+        self.assertTrue(all(row[1] for row in check(samples)))
+        for bad in ([], samples[:-1], samples + [0], None):
+            self.assertFalse(check(bad)[0][1])
+        self.assertTrue(check([50.0] * len(samples))[0][1])  # JsonIO 导出为双精度
+        for ms in (51, -1, 0.2, float("inf"), float("nan"), True, "0"):
+            self.assertFalse(check(samples[1:] + [ms])[0][1])
+        worst = check([0] * (len(samples) - 1) + [40002])
+        self.assertFalse(worst[0][1])
+        self.assertIn("最慢 40002 ms", worst[0][2])
+        self.assertTrue(worst[1][1] and worst[2][1])
+
     def test_server_verifies_side_and_hash(self):
         import runpy
         verify = runpy.run_path(str(ci_inputs.ROOT / "tools/server/everlit_server.py"))["verify_mods"]

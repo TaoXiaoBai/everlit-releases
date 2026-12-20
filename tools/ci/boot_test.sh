@@ -206,7 +206,8 @@ if [ -d config/almostunified ]; then
 {"dumpTagMap": false, "dumpDuplicates": true, "dumpUnification": true, "dumpOverview": true, "dumpRecipes": false, "dumpUncoveredRecipes": false}
 AU
 fi
-mkdir -p kubejs/server_scripts kubejs/exported/everlit
+mkdir -p kubejs/server_scripts kubejs/startup_scripts kubejs/exported/everlit
+cp "$ROOT/tools/ci/everlit_ci_meter.js" kubejs/startup_scripts/zz_everlit_ci_meter.js
 cp "$ROOT/tools/ci/everlit_ci_dump.js" kubejs/server_scripts/zz_everlit_ci_dump.js
 cp "$ROOT/tools/ci/everlit_ci_selftest.js" kubejs/server_scripts/zz_everlit_ci_selftest.js
 # 告诉导出脚本和自测脚本要查什么：自定义标签加任务书用到的标签、任务书文字依赖的物品、任务书应有的数量。
