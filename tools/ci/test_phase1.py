@@ -314,6 +314,9 @@ class Expansion(unittest.TestCase):
                 criterion = {"trigger": "minecraft:consume_item", "conditions": {"item": {"items": [item]}}}
                 self.assertEqual(data, {"criteria": {"taste": criterion}})
         self.assertEqual((len(foods), len(recipes)), (112, 112))
+        # 锁定版本的冰淇淋在生存下直接返碗，整份熟恐龙肉骨是摆件。两者都不触发持物进食。
+        self.assertTrue(foods.isdisjoint({"delightful:matcha_ice_cream", "alexscaves:cooked_dinosaur_chop"}))
+        self.assertTrue({"delightful:matcha_latte", "alexscaves:seething_stew"}.issubset(foods))
 
     def test_tasting_recipe_slots(self):
         quest = {"icon": "a:meal", "tasting": {"recipe": "a:dish", "ingredients": ["a:milk", "a:potato", "a:potato"]}}

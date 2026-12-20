@@ -356,23 +356,23 @@
 		{
 			dependencies: ["0ACB6A3A86BBF7D0"]
 			description: [
-				"{everlit.quest.tasting_alexscaves_cooked_dinosaur_chop.text0}"
-				"{everlit.quest.tasting_alexscaves_cooked_dinosaur_chop.text1}"
+				"{everlit.quest.tasting_alexscaves_seething_stew.text0}"
+				"{everlit.quest.tasting_alexscaves_seething_stew.text1}"
 			]
-			icon: "alexscaves:cooked_dinosaur_chop"
-			id: "4E7D7E286B451277"
+			icon: "alexscaves:seething_stew"
+			id: "6FDEC651AC162148"
 			optional: true
 			shape: "rsquare"
 			tasks: [
 				{
-					advancement: "everlit:tasting/alexscaves_cooked_dinosaur_chop"
+					advancement: "everlit:tasting/alexscaves_seething_stew"
 					criterion: ""
-					id: "1D306BC8F37B2879"
-					title: "{everlit.quest.tasting_alexscaves_cooked_dinosaur_chop.task0}"
+					id: "29594B2D9144F128"
+					title: "{everlit.quest.tasting_alexscaves_seething_stew.task0}"
 					type: "advancement"
 				}
 			]
-			title: "{everlit.quest.tasting_alexscaves_cooked_dinosaur_chop.title}"
+			title: "{everlit.quest.tasting_alexscaves_seething_stew.title}"
 			x: 9.0d
 			y: 6.0d
 		}

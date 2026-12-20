@@ -104778,35 +104778,33 @@
      }
     },
     {
-     "key": "tasting_delightful_matcha_ice_cream",
-     "title": "抹茶冰淇淋",
+     "key": "tasting_delightful_matcha_latte",
+     "title": "抹茶拿铁",
      "pos": [
       0,
       6
      ],
-     "icon": "delightful:matcha_ice_cream",
+     "icon": "delightful:matcha_latte",
      "optional": true,
      "deps": [
       "ch1_start"
      ],
      "tasks": [
       {
-       "advancement": "everlit:tasting/delightful_matcha_ice_cream",
-       "name": "尝一份抹茶冰淇淋"
+       "advancement": "everlit:tasting/delightful_matcha_latte",
+       "name": "尝一份抹茶拿铁"
       }
      ],
      "text": [
-      "吃完一份抹茶冰淇淋。物品编号 delightful:matcha_ice_cream。",
-      "把抹茶、奶、冰和糖装进碗里。采冰时用精准采集保住冰块。"
+      "喝完一瓶抹茶拿铁。物品编号 delightful:matcha_latte。",
+      "把抹茶、牛奶和一瓶蜂蜜放入厨锅。另备一只玻璃瓶接拿铁。"
      ],
      "tasting": {
-      "recipe": "delightful:food/matcha_ice_cream_no_neapolitan",
+      "recipe": "delightful:food/cooking/matcha_latte",
       "ingredients": [
-       "minecraft:bowl",
-       "delightful:matcha",
        "minecraft:milk_bucket",
-       "minecraft:ice",
-       "minecraft:sugar"
+       "minecraft:honey_bottle",
+       "delightful:matcha"
       ]
      }
     },
@@ -104820,7 +104818,7 @@
      "icon": "delightful:salmonberry_milkshake",
      "optional": true,
      "deps": [
-      "tasting_delightful_matcha_ice_cream"
+      "tasting_delightful_matcha_latte"
      ],
      "tasks": [
       {
@@ -105305,7 +105303,7 @@
      ],
      "text": [
       "吃完一份恐龙肉块。物品编号 alexscaves:dinosaur_nugget。",
-      "把已经烤熟的恐龙肉骨分成小块。要兼尝整份的话多烤一块。"
+      "把熟恐龙肉骨拆成能随身吃的肉块。若还要做沸腾煲，就多烤一份。"
      ],
      "tasting": {
       "recipe": "alexscaves:dinosaur_nugget",
@@ -105384,31 +105382,34 @@
      }
     },
     {
-     "key": "tasting_alexscaves_cooked_dinosaur_chop",
-     "title": "熟恐龙肉骨",
+     "key": "tasting_alexscaves_seething_stew",
+     "title": "沸腾煲",
      "pos": [
       9,
       6
      ],
-     "icon": "alexscaves:cooked_dinosaur_chop",
+     "icon": "alexscaves:seething_stew",
      "optional": true,
      "deps": [
       "tasting_alexscaves_caramel_apple"
      ],
      "tasks": [
       {
-       "advancement": "everlit:tasting/alexscaves_cooked_dinosaur_chop",
-       "name": "尝一份熟恐龙肉骨"
+       "advancement": "everlit:tasting/alexscaves_seething_stew",
+       "name": "尝一份沸腾煲"
       }
      ],
      "text": [
-      "吃完一份熟恐龙肉骨。物品编号 alexscaves:cooked_dinosaur_chop。",
-      "在营火边烤好整份恐龙肉骨。这份直接吃，先别拆成肉块。"
+      "吃完一份沸腾煲。物品编号 alexscaves:seething_stew。",
+      "把一整份熟恐龙肉骨留给这道煲，配捕蝇草和沉重骨头装碗。"
      ],
      "tasting": {
-      "recipe": "alexscaves:furnace/cooked_dinosaur_chop_campfire",
+      "recipe": "alexscaves:seething_stew",
       "ingredients": [
-       "alexscaves:dinosaur_chop"
+       "alexscaves:cooked_dinosaur_chop",
+       "alexscaves:flytrap",
+       "alexscaves:heavy_bone",
+       "minecraft:bowl"
       ]
      }
     }
@@ -112692,13 +112693,13 @@
   "railways:track_switch_andesite",
   "railways:track_switch_brass",
   "alexscaves:caramel_apple",
-  "alexscaves:cooked_dinosaur_chop",
   "alexscaves:cooked_lanternfish",
   "alexscaves:cooked_mussel",
   "alexscaves:cooked_trilocaris_tail",
   "alexscaves:deep_sea_sushi_roll",
   "alexscaves:dinosaur_nugget",
   "alexscaves:primordial_soup",
+  "alexscaves:seething_stew",
   "alexscaves:serene_salad",
   "alexscaves:vesper_stew",
   "aquaculture:sushi",
