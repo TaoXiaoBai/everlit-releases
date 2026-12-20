@@ -1,0 +1,536 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "collection_fishes"
+	group: "70F6B972421AA65C"
+	icon: "aquaculture:bluegill"
+	id: "14BE0206546A6DBA"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_atlantic_cod.text0}"]
+			icon: "aquaculture:atlantic_cod"
+			id: "622ECDB742FB9AA4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "20FF034E879B8B2C"
+					item: "aquaculture:atlantic_cod"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_atlantic_cod.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_blackfish.text0}"]
+			icon: "aquaculture:blackfish"
+			id: "6CFD1520EC7A7EF3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6B0343DC025EB33F"
+					item: "aquaculture:blackfish"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_blackfish.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_pacific_halibut.text0}"]
+			icon: "aquaculture:pacific_halibut"
+			id: "4CF276E0A88D590B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "7DC51D86C13B927E"
+					item: "aquaculture:pacific_halibut"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_pacific_halibut.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_atlantic_halibut.text0}"]
+			icon: "aquaculture:atlantic_halibut"
+			id: "464AD3BA076C982C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3A9D3AAB23AC1EE5"
+					item: "aquaculture:atlantic_halibut"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_atlantic_halibut.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_atlantic_herring.text0}"]
+			icon: "aquaculture:atlantic_herring"
+			id: "28D0DCDA99063963"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "40B521B95005FA19"
+					item: "aquaculture:atlantic_herring"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_atlantic_herring.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_pink_salmon.text0}"]
+			icon: "aquaculture:pink_salmon"
+			id: "3DB415798709ACB9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "54C373E550CA29B0"
+					item: "aquaculture:pink_salmon"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_pink_salmon.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_pollock.text0}"]
+			icon: "aquaculture:pollock"
+			id: "0E230CB5A317A09A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "482F5FF494753E1B"
+					item: "aquaculture:pollock"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_pollock.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_rainbow_trout.text0}"]
+			icon: "aquaculture:rainbow_trout"
+			id: "6E81D524204A65AE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "48A769B17B37A9E8"
+					item: "aquaculture:rainbow_trout"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_rainbow_trout.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_bayad.text0}"]
+			icon: "aquaculture:bayad"
+			id: "60819AA3DDBC2926"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6437067E816D696E"
+					item: "aquaculture:bayad"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_bayad.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_boulti.text0}"]
+			icon: "aquaculture:boulti"
+			id: "16F736B4C1768A23"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "199884F92B06D010"
+					item: "aquaculture:boulti"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_boulti.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_capitaine.text0}"]
+			icon: "aquaculture:capitaine"
+			id: "23A6DDEE06F18B69"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "578B4173A5ACDCE3"
+					item: "aquaculture:capitaine"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_capitaine.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_synodontis.text0}"]
+			icon: "aquaculture:synodontis"
+			id: "028F6596DB31304F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4E5E826BA55697B2"
+					item: "aquaculture:synodontis"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_synodontis.title}"
+			x: 10.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_smallmouth_bass.text0}"]
+			icon: "aquaculture:smallmouth_bass"
+			id: "42C837FC002B9AF4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "135DE525D60AB801"
+					item: "aquaculture:smallmouth_bass"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_smallmouth_bass.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_bluegill.text0}"]
+			icon: "aquaculture:bluegill"
+			id: "11F195E18E9EEDB4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4C89AF76FD115AF3"
+					item: "aquaculture:bluegill"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_bluegill.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_brown_trout.text0}"]
+			icon: "aquaculture:brown_trout"
+			id: "38648E0F5127925B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "782E0D88F0E08A84"
+					item: "aquaculture:brown_trout"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_brown_trout.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_carp.text0}"]
+			icon: "aquaculture:carp"
+			id: "78D2D450C3826177"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6728AEAD96DC08E8"
+					item: "aquaculture:carp"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_carp.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_catfish.text0}"]
+			icon: "aquaculture:catfish"
+			id: "0B9A67355F87A35A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "01F7E2CB3E00920F"
+					item: "aquaculture:catfish"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_catfish.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_gar.text0}"]
+			icon: "aquaculture:gar"
+			id: "587BF9FBDF323A1B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4B967F421BAFC738"
+					item: "aquaculture:gar"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_gar.title}"
+			x: 10.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_minnow.text0}"]
+			icon: "aquaculture:minnow"
+			id: "6016735D21C3CC09"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "72CC011619A3299C"
+					item: "aquaculture:minnow"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_minnow.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_muskellunge.text0}"]
+			icon: "aquaculture:muskellunge"
+			id: "50470BB8963CDCA9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1EB53534E6476047"
+					item: "aquaculture:muskellunge"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_muskellunge.title}"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_perch.text0}"]
+			icon: "aquaculture:perch"
+			id: "79FD6A499BB517FD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "076C11E8AF170A9D"
+					item: "aquaculture:perch"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_perch.title}"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_arapaima.text0}"]
+			icon: "aquaculture:arapaima"
+			id: "4455EA15A29ABB72"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "51BE725685CDFD1A"
+					item: "aquaculture:arapaima"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_arapaima.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_piranha.text0}"]
+			icon: "aquaculture:piranha"
+			id: "5FFACDA975C8C3AD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0F10EBA5C14232CF"
+					item: "aquaculture:piranha"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_piranha.title}"
+			x: 8.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_tambaqui.text0}"]
+			icon: "aquaculture:tambaqui"
+			id: "588772ED52CFD023"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "4D2D653750063F41"
+					item: "aquaculture:tambaqui"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_tambaqui.title}"
+			x: 10.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_brown_shrooma.text0}"]
+			icon: "aquaculture:brown_shrooma"
+			id: "65FF4A33CC6C9BB5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "51FEDD4FF9D82F9D"
+					item: "aquaculture:brown_shrooma"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_brown_shrooma.title}"
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_red_shrooma.text0}"]
+			icon: "aquaculture:red_shrooma"
+			id: "3689BF1DFEE57CFC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "06484ACD5D33F5D6"
+					item: "aquaculture:red_shrooma"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_red_shrooma.title}"
+			x: 2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_jellyfish.text0}"]
+			icon: "aquaculture:jellyfish"
+			id: "16E3EC79D545CE3C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6044ED553CF8524C"
+					item: "aquaculture:jellyfish"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_jellyfish.title}"
+			x: 4.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_red_grouper.text0}"]
+			icon: "aquaculture:red_grouper"
+			id: "4925A69A0B623E78"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "41E4174EA2ECF748"
+					item: "aquaculture:red_grouper"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_red_grouper.title}"
+			x: 6.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: ["{everlit.quest.fishes_tuna.text0}"]
+			icon: "aquaculture:tuna"
+			id: "2F3531D1FC164BC6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "72155D5B1E4EB005"
+					item: "aquaculture:tuna"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.fishes_tuna.title}"
+			x: 8.0d
+			y: 8.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.fishes.sub0}"]
+	title: "{everlit.chapter.fishes.title}"
+}

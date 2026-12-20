@@ -20,7 +20,7 @@ preserve = true
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
-hash = "7c0b6b07e82edb6b2dde393c2503385e08920c75228618f1485e83d2edb699e4"
+hash = "1598b28847d80c952713884911791e472315f1361ee8855660ffed245e762e7f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/affairs_auto_ch1.snbt"
@@ -161,6 +161,18 @@ hash = "39db3a8cf4070591306a28a56aa111aad6813eb63c54dcdc5560a1e618405188"
 [[files]]
 file = "config/ftbquests/quests/chapters/ch6_stars.snbt"
 hash = "eb0571c2568dae9576432a487c89114a375a01da02fecd1100c0c0e3fe6bfc83"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/collection_bee_book.snbt"
+hash = "60610d949d2ee7c1192f9db0dd5bbab155be8d8e35b481cd95fb58ee4679158f"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/collection_cookbook.snbt"
+hash = "74743da91034eb885fe07655a096b71a41f2e2031f3db7dba7b1da2e1d77d3eb"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/collection_fishes.snbt"
+hash = "9de6fb45319971582dca66b1799e12062b97e1e9cfffddbc96738832d4291fed"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/crew.snbt"
@@ -672,11 +684,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "b416da5cc61e29e38976fc2d006efaa001649e6c551f7e34ed9abd63a47a233d"
+hash = "8e9e3ff088fb7c3027ad09dc69c182670ffd17994fb89f9243841dfc6dcd3d59"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "a18c842b01318ce2177ad274d025e64d1556c3ec7026db42284a65fbcde1ebee"
+hash = "3453b352a68a4f488509262f3a59a85df8ed0bbfcfaa61132b15970723c58661"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -2455,6 +2467,102 @@ file = "kubejs/data/everlit/advancements/beacon/lit_l9.json"
 hash = "a79e4d9407e53918d3e6908f77ddc91803848a26cb9804696bf1f12a3757eafb"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/bee_book/aluminum.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/brass.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/bronze.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/coal.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/constantan.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/copper.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/diamond.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/electrum.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/emerald.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/experience.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/gold.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/invar.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/iron.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/lapis.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/lead.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/nickel.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/obsidian.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/redstone.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/silicon.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/silver.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/steel.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/sulfur.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/tin.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/bee_book/zinc.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/advancements/crew/handoff.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
@@ -3011,6 +3119,10 @@ file = "kubejs/server_scripts/everlit_beacon.js"
 hash = "71de05e5091a8aa2eb8fb9d2a0125b888f835862323874de128af96b9dce16b4"
 
 [[files]]
+file = "kubejs/server_scripts/everlit_bee_book.js"
+hash = "75116ca3cb47b37bebc1376a4ae214d9b7f0f1583719637a34b81e686ae40db3"
+
+[[files]]
 file = "kubejs/server_scripts/everlit_capabilities.js"
 hash = "9834c5e7b95fe2c72ca2e64879bd4c18aa0bb7219639a86fd9e531acaa481ac5"
 
@@ -3164,7 +3276,7 @@ hash = "2ab7d363e839ee79fde36293de35cc31b289ed1eb0ac0672a22fbf11d28c127c"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_forge_hooks.js"
-hash = "166967eb7adeebdbc1fc73fdc893fe2541d6e0ca0380de0fe242b675fac2e22b"
+hash = "d1e457c90780d1050faebdb2876894da554296989761ce71160767d5290b6bd9"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_generated_registry.js"

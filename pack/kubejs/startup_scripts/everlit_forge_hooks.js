@@ -126,3 +126,7 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerInteractEvent$
 ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerEvent$PlayerChangedDimensionEvent', function (event) {
   if (global.everlitTrialTravel) everlitGuard('速通到站', global.everlitTrialTravel, event)
 })
+
+ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerInteractEvent$EntityInteract', function (event) {
+  if (global.everlitObserveBee) everlitGuard('蜂种图鉴', global.everlitObserveBee, event)
+})

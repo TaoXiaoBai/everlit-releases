@@ -1095,11 +1095,16 @@ class Expansion(unittest.TestCase):
                 wanted.add(row["output"])
                 wanted.update(v for v in everlit_check._recipe_refs(row) if not v.startswith(("#", "everlit:")))
         self.assertEqual(added, sorted(wanted - base))
-        # Rechiseled patterns are selected in the chisel UI. Everything else in
-        # these new references must also be checked by the live recipe dump.
+        # 工匠花纹在凿子界面选择。整鱼另按实装钓鱼表逐条验证。
         patterns = {"rechiseled:" + k for k in ("iron_block_sheets", "oak_planks_mosaic", "stone_tiles")}
         traced = set(self.book["trace_only"]) | {f["output"] for f in self.book["facts"]}
-        self.assertEqual(set(added) - traced, patterns)
+        collection = json.loads((root / "design/sheets/collections.json").read_text())
+        fish = {r["tasks"][0]["have"] for r in self.pages["fishes"]["quests"]}
+        self.assertEqual(fish, set(collection["fish"]))
+        self.assertEqual(len(fish), 29)
+        self.assertTrue(all(x.startswith("aquaculture:") for x in fish))
+        self.assertEqual(set(added) - traced - fish, patterns)
+        self.assertEqual(set(added) & fish, fish)
         self.assertIn("rechiseled:chisel", traced)
         files = [tomllib.loads(p.read_text())["filename"].casefold() for p in (root / "pack/mods").glob("*.pw.toml")]
         self.assertEqual(len(files), len(set(files)), "同一 JAR 不能由两个平台重复引入")
@@ -1108,6 +1113,26 @@ class Expansion(unittest.TestCase):
         self.assertEqual(altar["output"], "botania:runic_altar")
         self.assertTrue({"#everlit:kindling_t1", "everlit:tech_core_ch1", "botanicalmachinery:mana_emerald"}
                         <= set(altar["key"].values()))
+
+    def test_optional_collection(self):
+        items = json.loads((ci_inputs.ROOT / "design/sheets/collections.json").read_text())
+        keys = set()
+        for name, number in [("bee_book", 24), ("cookbook", 24), ("fishes", 29)]:
+            page = self.pages[name]
+            self.assertEqual(page["group"], "collection")
+            self.assertEqual(len(page["quests"]), number)
+            for row in page["quests"]:
+                self.assertTrue(row["optional"])
+                self.assertEqual(row["deps"], ["ch0_wake"])
+                self.assertNotIn("rewards", row)
+                self.assertNotIn("submit", row["tasks"][0])
+                keys.add(row["key"])
+        for quest in self.quests.values():
+            self.assertTrue(keys.isdisjoint(quest.get("deps", [])), quest["key"])
+        self.assertEqual({r["output"] for r in items["cooking"].values()},
+                         {r["tasks"][0]["have"] for r in self.pages["cookbook"]["quests"]})
+        self.assertEqual({"everlit:bee_book/" + r["offspring"][0].split(":")[1] for r in items["bees"].values()},
+                         {r["tasks"][0]["advancement"] for r in self.pages["bee_book"]["quests"]})
 
     def test_nexus_grid_anchors(self):
         import csv

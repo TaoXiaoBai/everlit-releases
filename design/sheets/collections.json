@@ -1,0 +1,839 @@
+{
+  "cooking": {
+    "farmersdelight:cooking/apple_cider": {
+      "output": "farmersdelight:apple_cider",
+      "ingredients": [
+        "minecraft:apple",
+        "minecraft:apple",
+        "minecraft:sugar"
+      ]
+    },
+    "farmersdelight:cooking/baked_cod_stew": {
+      "output": "farmersdelight:baked_cod_stew",
+      "ingredients": [
+        "forge:raw_fishes/cod",
+        "forge:crops/potato",
+        "forge:eggs",
+        "forge:crops/tomato"
+      ]
+    },
+    "farmersdelight:cooking/beef_stew": {
+      "output": "farmersdelight:beef_stew",
+      "ingredients": [
+        "forge:raw_beef",
+        "forge:crops/carrot",
+        "forge:crops/potato"
+      ]
+    },
+    "farmersdelight:cooking/beetroot_soup": {
+      "output": "minecraft:beetroot_soup",
+      "ingredients": [
+        "forge:crops/beetroot",
+        "forge:crops/beetroot",
+        "forge:crops/beetroot"
+      ]
+    },
+    "farmersdelight:cooking/bone_broth": {
+      "output": "farmersdelight:bone_broth",
+      "ingredients": [
+        "forge:bones",
+        "minecraft:glow_berries"
+      ]
+    },
+    "farmersdelight:cooking/chicken_soup": {
+      "output": "farmersdelight:chicken_soup",
+      "ingredients": [
+        "forge:raw_chicken",
+        "forge:crops/carrot",
+        "forge:salad_ingredients",
+        "forge:vegetables"
+      ]
+    },
+    "farmersdelight:cooking/cooked_rice": {
+      "output": "farmersdelight:cooked_rice",
+      "ingredients": [
+        "forge:crops/rice"
+      ]
+    },
+    "farmersdelight:cooking/dumplings": {
+      "output": "farmersdelight:dumplings",
+      "ingredients": [
+        "forge:dough",
+        "forge:crops/cabbage",
+        "forge:crops/onion",
+        "forge:raw_chicken"
+      ]
+    },
+    "farmersdelight:cooking/fish_stew": {
+      "output": "farmersdelight:fish_stew",
+      "ingredients": [
+        "forge:raw_fishes",
+        "farmersdelight:tomato_sauce",
+        "forge:crops/onion"
+      ]
+    },
+    "farmersdelight:cooking/fried_rice": {
+      "output": "farmersdelight:fried_rice",
+      "ingredients": [
+        "forge:crops/rice",
+        "forge:eggs",
+        "forge:crops/carrot",
+        "forge:crops/onion"
+      ]
+    },
+    "farmersdelight:cooking/glow_berry_custard": {
+      "output": "farmersdelight:glow_berry_custard",
+      "ingredients": [
+        "minecraft:glow_berries",
+        "forge:milk",
+        "forge:eggs",
+        "minecraft:sugar"
+      ]
+    },
+    "farmersdelight:cooking/hot_cocoa": {
+      "output": "farmersdelight:hot_cocoa",
+      "ingredients": [
+        "forge:milk",
+        "minecraft:sugar",
+        "minecraft:cocoa_beans",
+        "minecraft:cocoa_beans"
+      ]
+    },
+    "farmersdelight:cooking/mushroom_stew": {
+      "output": "minecraft:mushroom_stew",
+      "ingredients": [
+        "minecraft:brown_mushroom",
+        "minecraft:red_mushroom"
+      ]
+    },
+    "farmersdelight:cooking/noodle_soup": {
+      "output": "farmersdelight:noodle_soup",
+      "ingredients": [
+        "forge:pasta",
+        "forge:eggs",
+        "minecraft:dried_kelp",
+        "forge:raw_pork"
+      ]
+    },
+    "farmersdelight:cooking/onion_soup": {
+      "output": "farmersdelight:onion_soup",
+      "ingredients": [
+        "forge:crops/onion",
+        "forge:crops/onion",
+        "forge:bread",
+        "forge:milk"
+      ]
+    },
+    "farmersdelight:cooking/pasta_with_meatballs": {
+      "output": "farmersdelight:pasta_with_meatballs",
+      "ingredients": [
+        "farmersdelight:minced_beef",
+        "forge:pasta",
+        "farmersdelight:tomato_sauce"
+      ]
+    },
+    "farmersdelight:cooking/pasta_with_mutton_chop": {
+      "output": "farmersdelight:pasta_with_mutton_chop",
+      "ingredients": [
+        "forge:raw_mutton",
+        "forge:pasta",
+        "farmersdelight:tomato_sauce"
+      ]
+    },
+    "farmersdelight:cooking/pumpkin_soup": {
+      "output": "farmersdelight:pumpkin_soup",
+      "ingredients": [
+        "farmersdelight:pumpkin_slice",
+        "forge:salad_ingredients",
+        "forge:raw_pork",
+        "forge:milk"
+      ]
+    },
+    "farmersdelight:cooking/rabbit_stew": {
+      "output": "minecraft:rabbit_stew",
+      "ingredients": [
+        "forge:crops/potato",
+        "minecraft:rabbit",
+        "forge:crops/carrot",
+        "minecraft:brown_mushroom"
+      ]
+    },
+    "farmersdelight:cooking/ratatouille": {
+      "output": "farmersdelight:ratatouille",
+      "ingredients": [
+        "forge:crops/tomato",
+        "forge:crops/onion",
+        "forge:crops/beetroot",
+        "forge:vegetables"
+      ]
+    },
+    "farmersdelight:cooking/squid_ink_pasta": {
+      "output": "farmersdelight:squid_ink_pasta",
+      "ingredients": [
+        "forge:raw_fishes",
+        "forge:pasta",
+        "forge:crops/tomato",
+        "minecraft:ink_sac"
+      ]
+    },
+    "farmersdelight:cooking/tomato_sauce": {
+      "output": "farmersdelight:tomato_sauce",
+      "ingredients": [
+        "forge:crops/tomato",
+        "forge:crops/tomato"
+      ]
+    },
+    "farmersdelight:cooking/vegetable_noodles": {
+      "output": "farmersdelight:vegetable_noodles",
+      "ingredients": [
+        "forge:crops/carrot",
+        "forge:mushrooms",
+        "forge:pasta",
+        "forge:salad_ingredients",
+        "forge:vegetables"
+      ]
+    },
+    "farmersdelight:cooking/vegetable_soup": {
+      "output": "farmersdelight:vegetable_soup",
+      "ingredients": [
+        "forge:crops/carrot",
+        "forge:crops/potato",
+        "forge:crops/beetroot",
+        "forge:salad_ingredients"
+      ]
+    }
+  },
+  "bees": {
+    "productivebees:bee_breeding/raw_materials/iron_bee": {
+      "offspring": [
+        "productivebees:iron"
+      ],
+      "parent1": "productivebees:crystalline",
+      "parent2": "productivebees:ashy_mining_bee"
+    },
+    "productivebees:bee_breeding/raw_materials/copper_bee": {
+      "offspring": [
+        "productivebees:copper"
+      ],
+      "parent1": "productivebees:crystalline",
+      "parent2": "productivebees:ashy_mining_bee"
+    },
+    "productivebees:bee_breeding/raw_materials/tin_bee": {
+      "offspring": [
+        "productivebees:tin"
+      ],
+      "parent1": "productivebees:crystalline",
+      "parent2": "productivebees:ashy_mining_bee"
+    },
+    "productivebees:bee_breeding/raw_materials/gold_bee": {
+      "offspring": [
+        "productivebees:gold"
+      ],
+      "parent1": "productivebees:crystalline",
+      "parent2": "productivebees:mason_bee"
+    },
+    "productivebees:bee_breeding/coal_bee": {
+      "offspring": [
+        "productivebees:coal"
+      ],
+      "parent1": "productivebees:magmatic",
+      "parent2": "productivebees:leafcutter_bee"
+    },
+    "productivebees:bee_breeding/dusts/redstone_bee": {
+      "offspring": [
+        "productivebees:redstone"
+      ],
+      "parent1": "productivebees:glowing",
+      "parent2": "productivebees:chocolate_mining_bee"
+    },
+    "productivebees:bee_breeding/gems/lapis_bee": {
+      "offspring": [
+        "productivebees:lapis"
+      ],
+      "parent1": "productivebees:redstone",
+      "parent2": "productivebees:blue_banded_bee"
+    },
+    "productivebees:bee_breeding/raw_materials/nickel_bee": {
+      "offspring": [
+        "productivebees:nickel"
+      ],
+      "parent1": "productivebees:iron",
+      "parent2": "productivebees:sweat_bee"
+    },
+    "productivebees:bee_breeding/raw_materials/silver_bee": {
+      "offspring": [
+        "productivebees:silver"
+      ],
+      "parent1": "productivebees:iron",
+      "parent2": "productivebees:mason_bee"
+    },
+    "productivebees:bee_breeding/raw_materials/lead_bee": {
+      "offspring": [
+        "productivebees:lead"
+      ],
+      "parent1": "productivebees:iron",
+      "parent2": "productivebees:blue_banded_bee"
+    },
+    "productivebees:bee_breeding/raw_materials/zinc_bee": {
+      "offspring": [
+        "productivebees:zinc"
+      ],
+      "parent1": "productivebees:iron",
+      "parent2": "productivebees:sweat_bee"
+    },
+    "productivebees:bee_breeding/raw_materials/aluminium_bee": {
+      "offspring": [
+        "productivebees:aluminum"
+      ],
+      "parent1": "productivebees:crystalline",
+      "parent2": "productivebees:ashy_mining_bee"
+    },
+    "productivebees:bee_breeding/alloys/brass_bee": {
+      "offspring": [
+        "productivebees:brass"
+      ],
+      "parent1": "productivebees:copper",
+      "parent2": "productivebees:zinc"
+    },
+    "productivebees:bee_breeding/alloys/bronze_bee": {
+      "offspring": [
+        "productivebees:bronze"
+      ],
+      "parent1": "productivebees:copper",
+      "parent2": "productivebees:tin"
+    },
+    "productivebees:bee_breeding/alloys/steel_bee": {
+      "offspring": [
+        "productivebees:steel"
+      ],
+      "parent1": "productivebees:iron",
+      "parent2": "productivebees:coal"
+    },
+    "productivebees:bee_breeding/alloys/electrum_bee": {
+      "offspring": [
+        "productivebees:electrum"
+      ],
+      "parent1": "productivebees:gold",
+      "parent2": "productivebees:silver"
+    },
+    "productivebees:bee_breeding/alloys/invar_bee": {
+      "offspring": [
+        "productivebees:invar"
+      ],
+      "parent1": "productivebees:iron",
+      "parent2": "productivebees:nickel"
+    },
+    "productivebees:bee_breeding/alloys/constantan_bee": {
+      "offspring": [
+        "productivebees:constantan"
+      ],
+      "parent1": "productivebees:copper",
+      "parent2": "productivebees:nickel"
+    },
+    "productivebees:bee_breeding/gems/diamond_bee": {
+      "offspring": [
+        "productivebees:diamond"
+      ],
+      "parent1": "productivebees:ender",
+      "parent2": "productivebees:lapis"
+    },
+    "productivebees:bee_breeding/gems/emerald_bee": {
+      "offspring": [
+        "productivebees:emerald"
+      ],
+      "parent1": "productivebees:diamond",
+      "parent2": "productivebees:slimy"
+    },
+    "productivebees:bee_breeding/obsidian_bee": {
+      "offspring": [
+        "productivebees:obsidian"
+      ],
+      "parent1": "productivebees:magmatic",
+      "parent2": "productivebees:sweat_bee"
+    },
+    "productivebees:bee_breeding/appliedenergistics2/silicon_bee": {
+      "offspring": [
+        "productivebees:silicon"
+      ],
+      "parent1": "productivebees:nomad_bee",
+      "parent2": "productivebees:reed_bee"
+    },
+    "productivebees:bee_breeding/dusts/sulfur_bee": {
+      "offspring": [
+        "productivebees:sulfur"
+      ],
+      "parent1": "productivebees:magmatic",
+      "parent2": "productivebees:coal"
+    },
+    "productivebees:bee_breeding/experience_bee": {
+      "offspring": [
+        "productivebees:experience"
+      ],
+      "parent1": "productivebees:emerald",
+      "parent2": "productivebees:lapis"
+    }
+  },
+  "fish": {
+    "aquaculture:atlantic_cod": [
+      {
+        "condition": "minecraft:any_of",
+        "terms": [
+          {
+            "condition": "aquaculture:biome_tag_check",
+            "predicate": {
+              "include": [
+                "forge:is_cold",
+                "minecraft:is_ocean"
+              ],
+              "and": true
+            }
+          },
+          {
+            "condition": "aquaculture:biome_tag_check",
+            "predicate": {
+              "include": [
+                "forge:is_cold",
+                "minecraft:is_beach"
+              ],
+              "and": true
+            }
+          }
+        ]
+      }
+    ],
+    "aquaculture:blackfish": [
+      {
+        "condition": "minecraft:any_of",
+        "terms": [
+          {
+            "condition": "aquaculture:biome_tag_check",
+            "predicate": {
+              "include": [
+                "forge:is_cold",
+                "minecraft:is_ocean"
+              ],
+              "and": true
+            }
+          },
+          {
+            "condition": "aquaculture:biome_tag_check",
+            "predicate": {
+              "include": [
+                "forge:is_cold",
+                "minecraft:is_beach"
+              ],
+              "and": true
+            }
+          }
+        ]
+      }
+    ],
+    "aquaculture:pacific_halibut": [
+      {
+        "condition": "minecraft:any_of",
+        "terms": [
+          {
+            "condition": "aquaculture:biome_tag_check",
+            "predicate": {
+              "include": [
+                "forge:is_cold",
+                "minecraft:is_ocean"
+              ],
+              "and": true
+            }
+          },
+          {
+            "condition": "aquaculture:biome_tag_check",
+            "predicate": {
+              "include": [
+                "forge:is_cold",
+                "minecraft:is_beach"
+              ],
+              "and": true
+            }
+          }
+        ]
+      }
+    ],
+    "aquaculture:atlantic_halibut": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "include": [
+            "minecraft:is_ocean",
+            "minecraft:is_beach"
+          ],
+          "exclude": [
+            "forge:is_hot"
+          ]
+        }
+      }
+    ],
+    "aquaculture:atlantic_herring": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "include": [
+            "minecraft:is_ocean",
+            "minecraft:is_beach"
+          ],
+          "exclude": [
+            "forge:is_hot"
+          ]
+        }
+      }
+    ],
+    "aquaculture:pink_salmon": [
+      {
+        "condition": "minecraft:any_of",
+        "terms": [
+          {
+            "condition": "aquaculture:biome_tag_check",
+            "predicate": {
+              "include": [
+                "forge:is_cold",
+                "minecraft:is_beach"
+              ],
+              "and": true
+            }
+          },
+          {
+            "condition": "aquaculture:biome_tag_check",
+            "predicate": {
+              "include": [
+                "forge:is_cold",
+                "forge:is_water"
+              ],
+              "and": true
+            }
+          }
+        ]
+      }
+    ],
+    "aquaculture:pollock": [
+      {
+        "condition": "minecraft:any_of",
+        "terms": [
+          {
+            "condition": "aquaculture:biome_tag_check",
+            "predicate": {
+              "include": [
+                "forge:is_cold",
+                "minecraft:is_ocean"
+              ],
+              "and": true
+            }
+          },
+          {
+            "condition": "aquaculture:biome_tag_check",
+            "predicate": {
+              "include": [
+                "forge:is_cold",
+                "minecraft:is_beach"
+              ],
+              "and": true
+            }
+          }
+        ]
+      }
+    ],
+    "aquaculture:rainbow_trout": [
+      {
+        "condition": "minecraft:any_of",
+        "terms": [
+          {
+            "condition": "aquaculture:biome_tag_check",
+            "predicate": {
+              "include": [
+                "forge:is_cold",
+                "minecraft:is_ocean"
+              ],
+              "and": true
+            }
+          },
+          {
+            "condition": "aquaculture:biome_tag_check",
+            "predicate": {
+              "include": [
+                "forge:is_cold",
+                "minecraft:is_beach"
+              ],
+              "and": true
+            }
+          },
+          {
+            "condition": "aquaculture:biome_tag_check",
+            "predicate": {
+              "include": [
+                "minecraft:is_river"
+              ],
+              "exclude": [
+                "forge:is_hot"
+              ],
+              "and": false
+            }
+          }
+        ]
+      }
+    ],
+    "aquaculture:bayad": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "include": [
+            "forge:is_dry"
+          ],
+          "exclude": [
+            "forge:is_cold"
+          ]
+        }
+      }
+    ],
+    "aquaculture:boulti": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "include": [
+            "forge:is_dry"
+          ],
+          "exclude": [
+            "forge:is_cold"
+          ]
+        }
+      }
+    ],
+    "aquaculture:capitaine": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "include": [
+            "forge:is_dry"
+          ],
+          "exclude": [
+            "forge:is_cold"
+          ]
+        }
+      }
+    ],
+    "aquaculture:synodontis": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "include": [
+            "forge:is_dry"
+          ],
+          "exclude": [
+            "forge:is_cold"
+          ]
+        }
+      }
+    ],
+    "aquaculture:smallmouth_bass": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "exclude": [
+            "minecraft:is_ocean",
+            "minecraft:is_beach",
+            "forge:is_hot",
+            "forge:is_desert",
+            "forge:is_snowy",
+            "minecraft:is_jungle"
+          ]
+        }
+      }
+    ],
+    "aquaculture:bluegill": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "exclude": [
+            "minecraft:is_ocean",
+            "minecraft:is_beach",
+            "forge:is_desert",
+            "minecraft:is_jungle"
+          ]
+        }
+      }
+    ],
+    "aquaculture:brown_trout": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "exclude": [
+            "minecraft:is_ocean",
+            "minecraft:is_beach",
+            "forge:is_hot",
+            "forge:is_desert",
+            "minecraft:is_jungle"
+          ]
+        }
+      }
+    ],
+    "aquaculture:carp": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "exclude": [
+            "minecraft:is_ocean",
+            "minecraft:is_beach",
+            "forge:is_desert",
+            "minecraft:is_jungle"
+          ]
+        }
+      }
+    ],
+    "aquaculture:catfish": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "exclude": [
+            "minecraft:is_ocean",
+            "minecraft:is_beach",
+            "forge:is_desert",
+            "forge:is_snowy",
+            "minecraft:is_jungle"
+          ]
+        }
+      }
+    ],
+    "aquaculture:gar": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "exclude": [
+            "minecraft:is_ocean",
+            "minecraft:is_beach",
+            "forge:is_desert",
+            "forge:is_snowy",
+            "minecraft:is_jungle"
+          ]
+        }
+      }
+    ],
+    "aquaculture:minnow": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "exclude": [
+            "minecraft:is_ocean",
+            "minecraft:is_beach",
+            "forge:is_desert",
+            "minecraft:is_jungle"
+          ]
+        }
+      }
+    ],
+    "aquaculture:muskellunge": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "exclude": [
+            "minecraft:is_ocean",
+            "minecraft:is_beach",
+            "forge:is_hot",
+            "forge:is_desert",
+            "minecraft:is_jungle"
+          ]
+        }
+      }
+    ],
+    "aquaculture:perch": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "exclude": [
+            "minecraft:is_ocean",
+            "minecraft:is_beach",
+            "forge:is_hot",
+            "forge:is_desert",
+            "minecraft:is_jungle"
+          ]
+        }
+      }
+    ],
+    "aquaculture:arapaima": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "include": [
+            "minecraft:is_jungle"
+          ]
+        }
+      }
+    ],
+    "aquaculture:piranha": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "include": [
+            "minecraft:is_jungle"
+          ]
+        }
+      }
+    ],
+    "aquaculture:tambaqui": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "include": [
+            "minecraft:is_jungle"
+          ]
+        }
+      }
+    ],
+    "aquaculture:brown_shrooma": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "include": [
+            "forge:is_mushroom"
+          ]
+        }
+      }
+    ],
+    "aquaculture:red_shrooma": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "include": [
+            "forge:is_mushroom"
+          ]
+        }
+      }
+    ],
+    "aquaculture:jellyfish": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "include": [
+            "minecraft:is_ocean",
+            "minecraft:is_beach"
+          ]
+        }
+      }
+    ],
+    "aquaculture:red_grouper": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "include": [
+            "minecraft:is_ocean",
+            "minecraft:is_beach"
+          ]
+        }
+      }
+    ],
+    "aquaculture:tuna": [
+      {
+        "condition": "aquaculture:biome_tag_check",
+        "predicate": {
+          "include": [
+            "minecraft:is_ocean",
+            "minecraft:is_beach"
+          ]
+        }
+      }
+    ]
+  }
+}

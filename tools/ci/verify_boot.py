@@ -5,6 +5,7 @@
 输出 Markdown 到标准输出；有任何一项不符时退出码为 1。
 """
 import json
+import zipfile
 import sys
 from collections import Counter
 from pathlib import Path
@@ -214,6 +215,40 @@ def verify_machine_tiers(reg, sheets):
     return not bad, detail
 
 
+def verify_collection(reg, sheets, mods):
+    spec = load(sheets / "collections.json")
+    items = set((load(reg / "items.json") or {}).get("ids", []))
+    missing = []
+    # 只查实装的钓鱼模组。逐条核对原池和条件，不能用鱼片加工配方倒推整鱼来源。
+    jars = list(mods.glob("Aquaculture-*.jar"))
+    if len(jars) != 1:
+        return False, f"Aquaculture 文件数 {len(jars)}"
+    with zipfile.ZipFile(jars[0]) as jar:
+        table = json.loads(jar.read("data/aquaculture/loot_tables/gameplay/fishing/fish.json"))
+    catches = {r["name"]: r["conditions"] for pool in table["pools"] for r in pool["entries"]
+               if r["type"] == "minecraft:item" and r.get("weight", 1) > 0}
+    for item, conditions in spec["fish"].items():
+        if item not in items or catches.get(item) != conditions:
+            missing.append(item)
+    for group, namespace, kind in (("bees", "productivebees", "bee_breeding"),
+                                   ("cooking", "farmersdelight", "cooking")):
+        rows = (load(reg / f"recipes_ns_{namespace}.json") or {}).get("recipes", [])
+        recipes = {r["id"]: r["json"] for r in rows if r["type"] == f"{namespace}:{kind}"}
+        for key, expected in spec[group].items():
+            actual = recipes.get(key, {})
+            if group == "bees":
+                ok = all(actual.get(k) == v for k, v in expected.items())
+            else:
+                ingredients = [v[0] if isinstance(v, list) else v for v in actual.get("ingredients", [])]
+                seen = [v.get("item") or v.get("tag") for v in ingredients]
+                ok = (Counter(seen) == Counter(expected["ingredients"]) and expected["output"] in items
+                      and actual.get("result", {}).get("item") == expected["output"])
+            if not ok:
+                missing.append(key)
+    n = sum(map(len, spec.values()))
+    return n == 77 and not missing, f"{n - len(missing)}/{n}" + (" " + ", ".join(missing) if missing else "")
+
+
 def verify_fuels(reg):
     """加载早期有模组在没有世界时请求燃料，另在进世界后核实每条燃料配方。"""
     recipes = (load(reg / "recipes_ns_pneumaticcraft.json") or {}).get("recipes", [])
@@ -284,6 +319,7 @@ def main(out_dir: Path) -> int:
         load(reg / "ore_yields.json") or {}, set((load(reg / "ore_ids.json") or {}).get("ids", [])),
         ROOT / "build" / "server"))
     report("进世界后的气动工艺燃料表", *verify_fuels(reg))
+    report("收藏章食谱、蜂种与水域", *verify_collection(reg, sheets, out_dir.parent / "server/mods"))
     for log_name in ("latest.log", "latest-second.log"):
         log_path = out_dir / log_name
         if not log_path.exists():
