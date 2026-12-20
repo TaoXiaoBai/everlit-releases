@@ -47,7 +47,7 @@ def write_recipe_tests(out_dir: Path):
         if r["type"] in ("shaped", "shapeless"):
             grid = _grid(r)
             remains = r.get("test_remains", r.get("keep", []))
-            crafts.append({"name": r["id"], "grid": grid, "out": r["output"], "count": int(r.get("count", 1)), "remains": remains, "negative": False})
+            crafts.append({"name": r["id"], "grid": grid, "out": r["output"], "count": int(r.get("count", 1)), "remains": remains, "negative": False, "stage": r.get("stage", "")})
             # 反例：拿掉最后一样原料，就不该再做出这个东西
             last = max(i for i, cell in enumerate(grid) if cell)
             short = list(grid)

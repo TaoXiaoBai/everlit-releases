@@ -60,6 +60,9 @@ def restore_legacy_prices(page, q):
         assert q["tasks"].pop() == {"submit": SEAL, "count": 1}
 
 
+VOLCANO_RECORDS = {"expedition4_volcano", "expedition4_shard"}
+
+
 def legacy_page(chapter, count):
     """Fingerprint the saved identifiers, gates and payouts. Wording and layout can change."""
     fields = ("id", "tasks", "rewards", "dependencies", "min_required_dependencies",
@@ -387,6 +390,9 @@ class Expansion(unittest.TestCase):
                     self.assertIn(obj["id"], text)
         self.assertCountEqual(found, [q["key"] for q in source])
         for q in source[old:]:
+            if q["key"] in VOLCANO_RECORDS:
+                self.assertFalse(q.get("rewards"))
+                continue
             self.assertTrue(q["optional"])
             self.assertTrue(all("have" in t for t in q["tasks"]))
             self.assertEqual(q["rewards"], [{"item": COIN + guild, "count": 1}])
@@ -423,7 +429,7 @@ class Expansion(unittest.TestCase):
                 self.assertEqual(self.quests[f"arcane{n}_blanks"]["tasks"][0]["count"], 16)
 
     def test_expedition_tier_pages(self):
-        outputs = self.assert_guild_pages("expedition", 59, [18, 15, 20, 16, 13, 12, 8])
+        outputs = self.assert_guild_pages("expedition", 59, [18, 15, 20, 18, 13, 12, 8])
         self.assertTrue({"farmersdelight:cutting_board", "farmersdelight:flint_knife",
                          "minecraft:leather", "minecraft:bone_meal", "minecraft:bone_block",
                          "create:mechanical_press", "create:basin", "botania:runic_altar"} <= outputs)
@@ -525,7 +531,10 @@ class Expansion(unittest.TestCase):
         for n in range(1, 7):
             licence = f"everlit:hunt_license_ch{n}"
             originals = [r["item"] for r in marks[:20] if r["chapter"] == str(n)]
-            self.assertCountEqual(rows[f"hunt_license_ch{n}"]["ingredients"], originals + ["minecraft:paper"])
+            first = rows[f"hunt_license_ch{n}"]
+            self.assertCountEqual(first["ingredients"], originals + ["minecraft:paper"] +
+                                  (["alexscaves:tectonic_shard"] if n == 4 else []))
+            self.assertEqual(first.get("stage"), "everlit_volcano_hunt" if n == 4 else None)
             if n not in (3, 4, 5):
                 self.assertNotIn(f"hunt_copy_ch{n}", rows)
                 continue
@@ -543,6 +552,32 @@ class Expansion(unittest.TestCase):
                 self.assertFalse(q.get("rewards"))
                 self.assertFalse(any(q["key"] in x.get("deps", []) and not x.get("optional")
                                      for x in allquests.values()))
+
+    def test_volcano_hunt(self):
+        quests = self.quests
+        hunt = quests["expedition4_volcano"]
+        shard = quests["expedition4_shard"]
+        atlas = quests["expedition4_atlas"]
+        self.assertEqual(hunt["deps"], ["expedition4_intro"])
+        self.assertEqual(hunt["tasks"][0]["advancement"], "everlit:expedition/volcano")
+        self.assertEqual(shard["tasks"], [{"have": "alexscaves:tectonic_shard", "count": 1}])
+        self.assertEqual(atlas["tasks"], hunt["tasks"] + shard["tasks"])
+        self.assertTrue(atlas["optional"])
+        self.assertFalse(atlas.get("rewards"))
+        self.assertIn(atlas, self.pages["atlas1"]["quests"])
+        for q in [hunt, shard, atlas]:
+            self.assertEqual(reach.quest_chapter(q["key"]), 4)
+        for q, dep in [(shard, hunt["key"]), (quests["expedition4_license"], shard["key"])]:
+            self.assertIn(dep, q["deps"])
+            self.assertEqual(everlit_quests._quest(q)["progression_mode"], "linear")
+        self.assertFalse(any(r.get("stage") == "everlit_volcano_hunt"
+                             for q in quests.values() for r in q.get("rewards", [])))
+        for row in everlit_gen.read_json(ci_inputs.ROOT / "design/sheets/recipes.json", []):
+            if row["id"] == "hunt_license_ch4":
+                self.assertIn('.stage("everlit_volcano_hunt")', everlit_gen.build_recipes([row]))
+            else:
+                self.assertNotIn("alexscaves:tectonic_shard", row.get("ingredients", []))
+                self.assertNotEqual(row.get("stage"), "everlit_volcano_hunt")
 
     def test_dimension_atlas_criteria(self):
         import re
@@ -603,6 +638,9 @@ class Expansion(unittest.TestCase):
                 # Only the two chapter entries and six final deliveries gain linear gates.
                 for q in original["quests"]:
                     restore_legacy_prices(page, q)
+                    if q["key"] == "expedition4_license":
+                        # 只投影掉新增的火山分支，原证任务的四个前置、ID 和奖励仍须吻合。
+                        self.assertEqual(q["deps"].pop(), "expedition4_shard")
                     if q["key"] in ("ch6_start", "final_start") or q["key"].startswith("final_tribute_"):
                         self.assertTrue(q.pop("hide_until_deps_complete"))
                     if q["key"].startswith("final_tribute_"):
@@ -640,6 +678,9 @@ class Expansion(unittest.TestCase):
             finishes = {f"{guild}{n if n > 1 else ''}_kindling" for n in range(1, 8)}
             self.assertTrue(finishes <= self.quests.keys())
             for q in self.pages[guild]["quests"]:
+                if q["key"] in VOLCANO_RECORDS:
+                    self.assertFalse(q.get("rewards"))
+                    continue
                 finish = q["key"] in finishes
                 payout = [dict(item=COIN + guild, count=10 if finish else 1)]
                 if finish:
@@ -739,7 +780,9 @@ class Expansion(unittest.TestCase):
                         name = page["key"]
                         totals[name] = totals.get(name, 0) + reward["count"]
         for g in reach.GUILDS:
-            normal = sum(not q.get("repeatable") for q in self.pages[g]["quests"])
+            normal = sum(not q.get("repeatable") and q["key"] not in VOLCANO_RECORDS for q in self.pages[g]["quests"])
+            if g == "expedition":
+                self.assertEqual(totals[g], 165)
             self.assertEqual(totals.pop(g), normal + 7 * 9)
         trial = {name: sum(reward["count"] for key, q in self.quests.items()
                            if key.startswith("challenge_" + name + "_")
@@ -1299,7 +1342,9 @@ class Expansion(unittest.TestCase):
         self.assertEqual(fish, set(collection["fish"]))
         self.assertEqual(len(fish), 29)
         self.assertTrue(all(x.startswith("aquaculture:") for x in fish))
-        self.assertEqual(set(added) - traced - fish, patterns)
+        drops = {d["item"] for d in self.book["drops"] if d.get("entity") == "alexscaves:luxtructosaurus"}
+        self.assertEqual(drops, {"alexscaves:tectonic_shard"})
+        self.assertEqual(set(added) - traced - fish - drops, patterns)
         self.assertEqual(set(added) & fish, fish)
         self.assertIn("rechiseled:chisel", traced)
         files = [tomllib.loads(p.read_text())["filename"].casefold() for p in (root / "pack/mods").glob("*.pw.toml")]

@@ -290,8 +290,8 @@ ServerEvents.recipes(function (event) {
   event.shapeless(Item.of("everlit:hunt_license_ch2", 1), ["everlit:mark_wither", "everlit:mark_elder_guardian", "everlit:mark_frostmaw", "everlit:mark_monstrosity", "minecraft:paper"]).id("everlit:hunt_license_ch2")
   // hunt_license_ch3：docs/DESIGN.md 第 4.1 节（2.0）：本章每个首领的印记各一个加一张纸
   event.shapeless(Item.of("everlit:hunt_license_ch3", 1), ["everlit:mark_naga", "everlit:mark_lich", "everlit:mark_slider", "everlit:mark_valkyrie_queen", "minecraft:paper"]).id("everlit:hunt_license_ch3")
-  // hunt_license_ch4：docs/DESIGN.md 第 4.1 节（2.0）：本章每个首领的印记各一个加一张纸
-  event.shapeless(Item.of("everlit:hunt_license_ch4", 1), ["everlit:mark_warden", "everlit:mark_forgotten_guardian", "everlit:mark_stalker", "everlit:mark_ignis", "minecraft:paper"]).id("everlit:hunt_license_ch4")
+  // hunt_license_ch4：四阶猎证首次制证需要火山讨伐资格，消耗原四种印记、纸和板块碎片各一
+  event.shapeless(Item.of("everlit:hunt_license_ch4", 1), ["everlit:mark_warden", "everlit:mark_forgotten_guardian", "everlit:mark_stalker", "everlit:mark_ignis", "minecraft:paper", "alexscaves:tectonic_shard"]).stage("everlit_volcano_hunt").id("everlit:hunt_license_ch4")
   // hunt_license_ch5：docs/DESIGN.md 第 4.1 节（2.0）：本章每个首领的印记各一个加一张纸
   event.shapeless(Item.of("everlit:hunt_license_ch5", 1), ["everlit:mark_ender_guardian", "everlit:mark_harbinger", "everlit:mark_leviathan", "minecraft:paper"]).id("everlit:hunt_license_ch5")
   // kindling_harvest_t5：docs/ch5.md（2.0 产线加深），丰饶会：机械动力搅拌盆超级加热。四种宴席、爆裂紫颂果、神秘农业至尊精华，加一个营造构件。副产物：四个下级精华，去向：灌注升阶成上一级精华
