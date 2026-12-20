@@ -1,0 +1,382 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "tasting_colony"
+	group: "2BB82EB340499747"
+	icon: "minecolonies:pierogi"
+	id: "5C99423D009A83CE"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.tasting_minecolonies_manchet_bread.text0}"
+				"{everlit.quest.tasting_minecolonies_manchet_bread.text1}"
+			]
+			icon: "minecolonies:manchet_bread"
+			id: "348F216F2AA747F2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/minecolonies_manchet_bread"
+					criterion: ""
+					id: "221207B236573486"
+					title: "{everlit.quest.tasting_minecolonies_manchet_bread.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_minecolonies_manchet_bread.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["348F216F2AA747F2"]
+			description: [
+				"{everlit.quest.tasting_minecolonies_cheddar_cheese.text0}"
+				"{everlit.quest.tasting_minecolonies_cheddar_cheese.text1}"
+			]
+			icon: "minecolonies:cheddar_cheese"
+			id: "7C47EBEBC6A4437A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/minecolonies_cheddar_cheese"
+					criterion: ""
+					id: "082A5D87E64A850F"
+					title: "{everlit.quest.tasting_minecolonies_cheddar_cheese.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_minecolonies_cheddar_cheese.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7C47EBEBC6A4437A"]
+			description: [
+				"{everlit.quest.tasting_minecolonies_cheese_ravioli.text0}"
+				"{everlit.quest.tasting_minecolonies_cheese_ravioli.text1}"
+			]
+			icon: "minecolonies:cheese_ravioli"
+			id: "66AB63999ED40857"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/minecolonies_cheese_ravioli"
+					criterion: ""
+					id: "4E223F7B4077E434"
+					title: "{everlit.quest.tasting_minecolonies_cheese_ravioli.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_minecolonies_cheese_ravioli.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["66AB63999ED40857"]
+			description: [
+				"{everlit.quest.tasting_minecolonies_pierogi.text0}"
+				"{everlit.quest.tasting_minecolonies_pierogi.text1}"
+			]
+			icon: "minecolonies:pierogi"
+			id: "59F711EB4F153B64"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/minecolonies_pierogi"
+					criterion: ""
+					id: "33FADF257B98BAE7"
+					title: "{everlit.quest.tasting_minecolonies_pierogi.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_minecolonies_pierogi.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.tasting_minecolonies_corn_chowder.text0}"
+				"{everlit.quest.tasting_minecolonies_corn_chowder.text1}"
+			]
+			icon: "minecolonies:corn_chowder"
+			id: "4BA24A21CBC89D9B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/minecolonies_corn_chowder"
+					criterion: ""
+					id: "4D7588FBACC3EE4D"
+					title: "{everlit.quest.tasting_minecolonies_corn_chowder.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_minecolonies_corn_chowder.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4BA24A21CBC89D9B"]
+			description: [
+				"{everlit.quest.tasting_minecolonies_eggdrop_soup.text0}"
+				"{everlit.quest.tasting_minecolonies_eggdrop_soup.text1}"
+			]
+			icon: "minecolonies:eggdrop_soup"
+			id: "564F5D649FE14FC9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/minecolonies_eggdrop_soup"
+					criterion: ""
+					id: "0DB18C9B37F33EA3"
+					title: "{everlit.quest.tasting_minecolonies_eggdrop_soup.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_minecolonies_eggdrop_soup.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["564F5D649FE14FC9"]
+			description: [
+				"{everlit.quest.tasting_minecolonies_pottage.text0}"
+				"{everlit.quest.tasting_minecolonies_pottage.text1}"
+			]
+			icon: "minecolonies:pottage"
+			id: "5C524D07A676BE36"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/minecolonies_pottage"
+					criterion: ""
+					id: "3F19A2CA184D5095"
+					title: "{everlit.quest.tasting_minecolonies_pottage.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_minecolonies_pottage.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5C524D07A676BE36"]
+			description: [
+				"{everlit.quest.tasting_minecolonies_squash_soup.text0}"
+				"{everlit.quest.tasting_minecolonies_squash_soup.text1}"
+			]
+			icon: "minecolonies:squash_soup"
+			id: "65F3A55E606EED75"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/minecolonies_squash_soup"
+					criterion: ""
+					id: "7481F78294572C70"
+					title: "{everlit.quest.tasting_minecolonies_squash_soup.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_minecolonies_squash_soup.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.tasting_minecolonies_baked_salmon.text0}"
+				"{everlit.quest.tasting_minecolonies_baked_salmon.text1}"
+			]
+			icon: "minecolonies:baked_salmon"
+			id: "3F22BF2072B69CB5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/minecolonies_baked_salmon"
+					criterion: ""
+					id: "2443E5322FA3B52E"
+					title: "{everlit.quest.tasting_minecolonies_baked_salmon.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_minecolonies_baked_salmon.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3F22BF2072B69CB5"]
+			description: [
+				"{everlit.quest.tasting_minecolonies_fish_n_chips.text0}"
+				"{everlit.quest.tasting_minecolonies_fish_n_chips.text1}"
+			]
+			icon: "minecolonies:fish_n_chips"
+			id: "1A2648189420E0EA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/minecolonies_fish_n_chips"
+					criterion: ""
+					id: "0082EFFB3DAD4C0B"
+					title: "{everlit.quest.tasting_minecolonies_fish_n_chips.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_minecolonies_fish_n_chips.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1A2648189420E0EA"]
+			description: [
+				"{everlit.quest.tasting_minecolonies_kebab.text0}"
+				"{everlit.quest.tasting_minecolonies_kebab.text1}"
+			]
+			icon: "minecolonies:kebab"
+			id: "383163B142DF2A16"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/minecolonies_kebab"
+					criterion: ""
+					id: "2340B11D7768688B"
+					title: "{everlit.quest.tasting_minecolonies_kebab.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_minecolonies_kebab.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["383163B142DF2A16"]
+			description: [
+				"{everlit.quest.tasting_minecolonies_spicy_grilled_chicken.text0}"
+				"{everlit.quest.tasting_minecolonies_spicy_grilled_chicken.text1}"
+			]
+			icon: "minecolonies:spicy_grilled_chicken"
+			id: "2B7B44E0491A6084"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/minecolonies_spicy_grilled_chicken"
+					criterion: ""
+					id: "552458222440FFF5"
+					title: "{everlit.quest.tasting_minecolonies_spicy_grilled_chicken.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_minecolonies_spicy_grilled_chicken.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.tasting_minecolonies_mutton_dinner.text0}"
+				"{everlit.quest.tasting_minecolonies_mutton_dinner.text1}"
+			]
+			icon: "minecolonies:mutton_dinner"
+			id: "1EB3DAD23DC768AE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/minecolonies_mutton_dinner"
+					criterion: ""
+					id: "73195CBC6986D846"
+					title: "{everlit.quest.tasting_minecolonies_mutton_dinner.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_minecolonies_mutton_dinner.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["1EB3DAD23DC768AE"]
+			description: [
+				"{everlit.quest.tasting_minecolonies_yogurt_with_berries.text0}"
+				"{everlit.quest.tasting_minecolonies_yogurt_with_berries.text1}"
+			]
+			icon: "minecolonies:yogurt_with_berries"
+			id: "5940125D6F3A0177"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/minecolonies_yogurt_with_berries"
+					criterion: ""
+					id: "148C63EFFCF944A5"
+					title: "{everlit.quest.tasting_minecolonies_yogurt_with_berries.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_minecolonies_yogurt_with_berries.title}"
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5940125D6F3A0177"]
+			description: [
+				"{everlit.quest.tasting_minecolonies_plain_cheesecake.text0}"
+				"{everlit.quest.tasting_minecolonies_plain_cheesecake.text1}"
+			]
+			icon: "minecolonies:plain_cheesecake"
+			id: "2021BD37678FD591"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/minecolonies_plain_cheesecake"
+					criterion: ""
+					id: "185A228802E54242"
+					title: "{everlit.quest.tasting_minecolonies_plain_cheesecake.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_minecolonies_plain_cheesecake.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["2021BD37678FD591"]
+			description: [
+				"{everlit.quest.tasting_minecolonies_apple_pie.text0}"
+				"{everlit.quest.tasting_minecolonies_apple_pie.text1}"
+			]
+			icon: "minecolonies:apple_pie"
+			id: "081827CAAB094FF7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/minecolonies_apple_pie"
+					criterion: ""
+					id: "0A6CEB1CD3FF0BA2"
+					title: "{everlit.quest.tasting_minecolonies_apple_pie.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_minecolonies_apple_pie.title}"
+			x: 9.0d
+			y: 6.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.tasting_colony.sub0}"]
+	title: "{everlit.chapter.tasting_colony.title}"
+}

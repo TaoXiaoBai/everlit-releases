@@ -1,0 +1,382 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "tasting_camp"
+	group: "2BB82EB340499747"
+	icon: "moredelight:toast_with_egg"
+	id: "5288790F981F97D7"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.tasting_moredelight_toast_with_egg.text0}"
+				"{everlit.quest.tasting_moredelight_toast_with_egg.text1}"
+			]
+			icon: "moredelight:toast_with_egg"
+			id: "1E326FAB64DD0556"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/moredelight_toast_with_egg"
+					criterion: ""
+					id: "5A16791A5EFB6389"
+					title: "{everlit.quest.tasting_moredelight_toast_with_egg.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_moredelight_toast_with_egg.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1E326FAB64DD0556"]
+			description: [
+				"{everlit.quest.tasting_farmersdelight_bacon_sandwich.text0}"
+				"{everlit.quest.tasting_farmersdelight_bacon_sandwich.text1}"
+			]
+			icon: "farmersdelight:bacon_sandwich"
+			id: "5F3C9F5B6C096A6D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/farmersdelight_bacon_sandwich"
+					criterion: ""
+					id: "6D8684BDE37FDC3E"
+					title: "{everlit.quest.tasting_farmersdelight_bacon_sandwich.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_farmersdelight_bacon_sandwich.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F3C9F5B6C096A6D"]
+			description: [
+				"{everlit.quest.tasting_moredelight_omelette.text0}"
+				"{everlit.quest.tasting_moredelight_omelette.text1}"
+			]
+			icon: "moredelight:omelette"
+			id: "0E2305A183EFDBF3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/moredelight_omelette"
+					criterion: ""
+					id: "4DAA6BD766333D80"
+					title: "{everlit.quest.tasting_moredelight_omelette.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_moredelight_omelette.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0E2305A183EFDBF3"]
+			description: [
+				"{everlit.quest.tasting_farmersdelight_mutton_wrap.text0}"
+				"{everlit.quest.tasting_farmersdelight_mutton_wrap.text1}"
+			]
+			icon: "farmersdelight:mutton_wrap"
+			id: "1439ECC694EE5D87"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/farmersdelight_mutton_wrap"
+					criterion: ""
+					id: "40C8BCE9D5653806"
+					title: "{everlit.quest.tasting_farmersdelight_mutton_wrap.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_farmersdelight_mutton_wrap.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.tasting_delightful_wrapped_cantaloupe.text0}"
+				"{everlit.quest.tasting_delightful_wrapped_cantaloupe.text1}"
+			]
+			icon: "delightful:wrapped_cantaloupe"
+			id: "789CA2DAA6C3835D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/delightful_wrapped_cantaloupe"
+					criterion: ""
+					id: "79FD81A23AF1010B"
+					title: "{everlit.quest.tasting_delightful_wrapped_cantaloupe.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_delightful_wrapped_cantaloupe.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["789CA2DAA6C3835D"]
+			description: [
+				"{everlit.quest.tasting_farmersdelight_barbecue_stick.text0}"
+				"{everlit.quest.tasting_farmersdelight_barbecue_stick.text1}"
+			]
+			icon: "farmersdelight:barbecue_stick"
+			id: "2AB5403F32E489BF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/farmersdelight_barbecue_stick"
+					criterion: ""
+					id: "08444828B9B999AE"
+					title: "{everlit.quest.tasting_farmersdelight_barbecue_stick.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_farmersdelight_barbecue_stick.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2AB5403F32E489BF"]
+			description: [
+				"{everlit.quest.tasting_moredelight_tomato_sandwich.text0}"
+				"{everlit.quest.tasting_moredelight_tomato_sandwich.text1}"
+			]
+			icon: "moredelight:tomato_sandwich"
+			id: "429B376FB9EBBC2D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/moredelight_tomato_sandwich"
+					criterion: ""
+					id: "3FB18694D79C5746"
+					title: "{everlit.quest.tasting_moredelight_tomato_sandwich.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_moredelight_tomato_sandwich.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["429B376FB9EBBC2D"]
+			description: [
+				"{everlit.quest.tasting_farmersdelight_stuffed_potato.text0}"
+				"{everlit.quest.tasting_farmersdelight_stuffed_potato.text1}"
+			]
+			icon: "farmersdelight:stuffed_potato"
+			id: "6A305D49BAAE48EC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/farmersdelight_stuffed_potato"
+					criterion: ""
+					id: "2550C026F16747AE"
+					title: "{everlit.quest.tasting_farmersdelight_stuffed_potato.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_farmersdelight_stuffed_potato.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.tasting_alexsmobs_boiled_emu_egg.text0}"
+				"{everlit.quest.tasting_alexsmobs_boiled_emu_egg.text1}"
+			]
+			icon: "alexsmobs:boiled_emu_egg"
+			id: "05211D78C6EAE9ED"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/alexsmobs_boiled_emu_egg"
+					criterion: ""
+					id: "3E339C56405848E8"
+					title: "{everlit.quest.tasting_alexsmobs_boiled_emu_egg.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_alexsmobs_boiled_emu_egg.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["05211D78C6EAE9ED"]
+			description: [
+				"{everlit.quest.tasting_delightful_roasted_acorn.text0}"
+				"{everlit.quest.tasting_delightful_roasted_acorn.text1}"
+			]
+			icon: "delightful:roasted_acorn"
+			id: "27FF73A73406388B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/delightful_roasted_acorn"
+					criterion: ""
+					id: "3D11E7F01D91D403"
+					title: "{everlit.quest.tasting_delightful_roasted_acorn.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_delightful_roasted_acorn.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["27FF73A73406388B"]
+			description: [
+				"{everlit.quest.tasting_delightful_cactus_steak.text0}"
+				"{everlit.quest.tasting_delightful_cactus_steak.text1}"
+			]
+			icon: "delightful:cactus_steak"
+			id: "3C4EBB7F373CF407"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/delightful_cactus_steak"
+					criterion: ""
+					id: "309448728741DD72"
+					title: "{everlit.quest.tasting_delightful_cactus_steak.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_delightful_cactus_steak.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3C4EBB7F373CF407"]
+			description: [
+				"{everlit.quest.tasting_delightful_field_salad.text0}"
+				"{everlit.quest.tasting_delightful_field_salad.text1}"
+			]
+			icon: "delightful:field_salad"
+			id: "11404C25755AACF5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/delightful_field_salad"
+					criterion: ""
+					id: "7469B8F4ECB5D1AB"
+					title: "{everlit.quest.tasting_delightful_field_salad.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_delightful_field_salad.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.tasting_farmersdelight_fruit_salad.text0}"
+				"{everlit.quest.tasting_farmersdelight_fruit_salad.text1}"
+			]
+			icon: "farmersdelight:fruit_salad"
+			id: "49583F5C3F63A656"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/farmersdelight_fruit_salad"
+					criterion: ""
+					id: "0F40F751717C041F"
+					title: "{everlit.quest.tasting_farmersdelight_fruit_salad.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_farmersdelight_fruit_salad.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["49583F5C3F63A656"]
+			description: [
+				"{everlit.quest.tasting_farmersdelight_mixed_salad.text0}"
+				"{everlit.quest.tasting_farmersdelight_mixed_salad.text1}"
+			]
+			icon: "farmersdelight:mixed_salad"
+			id: "48FB6E2332411910"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/farmersdelight_mixed_salad"
+					criterion: ""
+					id: "3A3EF78BA31F257D"
+					title: "{everlit.quest.tasting_farmersdelight_mixed_salad.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_farmersdelight_mixed_salad.title}"
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["48FB6E2332411910"]
+			description: [
+				"{everlit.quest.tasting_moredelight_chicken_salad.text0}"
+				"{everlit.quest.tasting_moredelight_chicken_salad.text1}"
+			]
+			icon: "moredelight:chicken_salad"
+			id: "5467864A48278CFC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/moredelight_chicken_salad"
+					criterion: ""
+					id: "133C92FA2C8C53CF"
+					title: "{everlit.quest.tasting_moredelight_chicken_salad.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_moredelight_chicken_salad.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5467864A48278CFC"]
+			description: [
+				"{everlit.quest.tasting_delightful_nut_butter_and_jam_sandwich.text0}"
+				"{everlit.quest.tasting_delightful_nut_butter_and_jam_sandwich.text1}"
+			]
+			icon: "delightful:nut_butter_and_jam_sandwich"
+			id: "4391C1C70CB201C4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/delightful_nut_butter_and_jam_sandwich"
+					criterion: ""
+					id: "4433AA732289A1D0"
+					title: "{everlit.quest.tasting_delightful_nut_butter_and_jam_sandwich.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_delightful_nut_butter_and_jam_sandwich.title}"
+			x: 9.0d
+			y: 6.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.tasting_camp.sub0}"]
+	title: "{everlit.chapter.tasting_camp.title}"
+}

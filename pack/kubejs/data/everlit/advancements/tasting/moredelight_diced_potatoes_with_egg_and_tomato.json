@@ -1,0 +1,14 @@
+{
+  "criteria": {
+    "taste": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "moredelight:diced_potatoes_with_egg_and_tomato"
+          ]
+        }
+      }
+    }
+  }
+}

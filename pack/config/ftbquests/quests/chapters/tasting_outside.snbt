@@ -1,0 +1,382 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "tasting_outside"
+	group: "2BB82EB340499747"
+	icon: "endersdelight:ender_paella"
+	id: "34371F890B80D769"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: [
+				"{everlit.quest.tasting_farmersdelight_nether_salad.text0}"
+				"{everlit.quest.tasting_farmersdelight_nether_salad.text1}"
+			]
+			icon: "farmersdelight:nether_salad"
+			id: "462649F2D1EDEE67"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/farmersdelight_nether_salad"
+					criterion: ""
+					id: "0A956D924642D5E5"
+					title: "{everlit.quest.tasting_farmersdelight_nether_salad.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_farmersdelight_nether_salad.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["462649F2D1EDEE67"]
+			description: [
+				"{everlit.quest.tasting_nethersdelight_grilled_strider.text0}"
+				"{everlit.quest.tasting_nethersdelight_grilled_strider.text1}"
+			]
+			icon: "nethersdelight:grilled_strider"
+			id: "71DF20DAE9E131AD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/nethersdelight_grilled_strider"
+					criterion: ""
+					id: "4D0D0F39599CFECD"
+					title: "{everlit.quest.tasting_nethersdelight_grilled_strider.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_nethersdelight_grilled_strider.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["71DF20DAE9E131AD"]
+			description: [
+				"{everlit.quest.tasting_nethersdelight_nether_skewer.text0}"
+				"{everlit.quest.tasting_nethersdelight_nether_skewer.text1}"
+			]
+			icon: "nethersdelight:nether_skewer"
+			id: "1CCCC44FAC40473B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/nethersdelight_nether_skewer"
+					criterion: ""
+					id: "1C5CE9269ED3D369"
+					title: "{everlit.quest.tasting_nethersdelight_nether_skewer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_nethersdelight_nether_skewer.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1CCCC44FAC40473B"]
+			description: [
+				"{everlit.quest.tasting_endersdelight_crispy_skewer.text0}"
+				"{everlit.quest.tasting_endersdelight_crispy_skewer.text1}"
+			]
+			icon: "endersdelight:crispy_skewer"
+			id: "4C91128EF5A8A342"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/endersdelight_crispy_skewer"
+					criterion: ""
+					id: "5963CE67EB3078F1"
+					title: "{everlit.quest.tasting_endersdelight_crispy_skewer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_endersdelight_crispy_skewer.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: [
+				"{everlit.quest.tasting_endersdelight_crawling_sandwich.text0}"
+				"{everlit.quest.tasting_endersdelight_crawling_sandwich.text1}"
+			]
+			icon: "endersdelight:crawling_sandwich"
+			id: "7F8CE82E30FD9ECF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/endersdelight_crawling_sandwich"
+					criterion: ""
+					id: "677790DA43A15BD9"
+					title: "{everlit.quest.tasting_endersdelight_crawling_sandwich.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_endersdelight_crawling_sandwich.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7F8CE82E30FD9ECF"]
+			description: [
+				"{everlit.quest.tasting_endersdelight_twisted_cereal.text0}"
+				"{everlit.quest.tasting_endersdelight_twisted_cereal.text1}"
+			]
+			icon: "endersdelight:twisted_cereal"
+			id: "3449D6EA2D9DEA4D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/endersdelight_twisted_cereal"
+					criterion: ""
+					id: "4BED4F6625B8C94B"
+					title: "{everlit.quest.tasting_endersdelight_twisted_cereal.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_endersdelight_twisted_cereal.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3449D6EA2D9DEA4D"]
+			description: [
+				"{everlit.quest.tasting_endersdelight_uncanny_cookies.text0}"
+				"{everlit.quest.tasting_endersdelight_uncanny_cookies.text1}"
+			]
+			icon: "endersdelight:uncanny_cookies"
+			id: "126E5F69EA16D5C7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/endersdelight_uncanny_cookies"
+					criterion: ""
+					id: "0C0A142B512064F4"
+					title: "{everlit.quest.tasting_endersdelight_uncanny_cookies.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_endersdelight_uncanny_cookies.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["126E5F69EA16D5C7"]
+			description: [
+				"{everlit.quest.tasting_endersdelight_strange_eclair.text0}"
+				"{everlit.quest.tasting_endersdelight_strange_eclair.text1}"
+			]
+			icon: "endersdelight:strange_eclair"
+			id: "42C76C0C19F41E1B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/endersdelight_strange_eclair"
+					criterion: ""
+					id: "31AB40F1BDE3DD2B"
+					title: "{everlit.quest.tasting_endersdelight_strange_eclair.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_endersdelight_strange_eclair.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: [
+				"{everlit.quest.tasting_endersdelight_endermite_stew.text0}"
+				"{everlit.quest.tasting_endersdelight_endermite_stew.text1}"
+			]
+			icon: "endersdelight:endermite_stew"
+			id: "69101A9E4B1199F5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/endersdelight_endermite_stew"
+					criterion: ""
+					id: "6EB833AEF1AEE51A"
+					title: "{everlit.quest.tasting_endersdelight_endermite_stew.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_endersdelight_endermite_stew.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["69101A9E4B1199F5"]
+			description: [
+				"{everlit.quest.tasting_endersdelight_amberveil_stew.text0}"
+				"{everlit.quest.tasting_endersdelight_amberveil_stew.text1}"
+			]
+			icon: "endersdelight:amberveil_stew"
+			id: "6031D436A263683D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/endersdelight_amberveil_stew"
+					criterion: ""
+					id: "5FD91463130050DB"
+					title: "{everlit.quest.tasting_endersdelight_amberveil_stew.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_endersdelight_amberveil_stew.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6031D436A263683D"]
+			description: [
+				"{everlit.quest.tasting_endersdelight_chicken_curry.text0}"
+				"{everlit.quest.tasting_endersdelight_chicken_curry.text1}"
+			]
+			icon: "endersdelight:chicken_curry"
+			id: "38FD53D697C9EB24"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/endersdelight_chicken_curry"
+					criterion: ""
+					id: "7396DF84EE200BF4"
+					title: "{everlit.quest.tasting_endersdelight_chicken_curry.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_endersdelight_chicken_curry.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["38FD53D697C9EB24"]
+			description: [
+				"{everlit.quest.tasting_endersdelight_steak_fries.text0}"
+				"{everlit.quest.tasting_endersdelight_steak_fries.text1}"
+			]
+			icon: "endersdelight:steak_fries"
+			id: "248CB43ABFAAA16A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/endersdelight_steak_fries"
+					criterion: ""
+					id: "46FD00C1BDDBD9A3"
+					title: "{everlit.quest.tasting_endersdelight_steak_fries.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_endersdelight_steak_fries.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: [
+				"{everlit.quest.tasting_endersdelight_pearl_pasta.text0}"
+				"{everlit.quest.tasting_endersdelight_pearl_pasta.text1}"
+			]
+			icon: "endersdelight:pearl_pasta"
+			id: "3A6722725442C503"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/endersdelight_pearl_pasta"
+					criterion: ""
+					id: "58671D936E852D62"
+					title: "{everlit.quest.tasting_endersdelight_pearl_pasta.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_endersdelight_pearl_pasta.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3A6722725442C503"]
+			description: [
+				"{everlit.quest.tasting_endersdelight_ender_paella.text0}"
+				"{everlit.quest.tasting_endersdelight_ender_paella.text1}"
+			]
+			icon: "endersdelight:ender_paella"
+			id: "2996E5646B98B362"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/endersdelight_ender_paella"
+					criterion: ""
+					id: "3232CA65BAA6E10B"
+					title: "{everlit.quest.tasting_endersdelight_ender_paella.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_endersdelight_ender_paella.title}"
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["2996E5646B98B362"]
+			description: [
+				"{everlit.quest.tasting_endersdelight_veil_of_flames_risotto.text0}"
+				"{everlit.quest.tasting_endersdelight_veil_of_flames_risotto.text1}"
+			]
+			icon: "endersdelight:veil_of_flames_risotto"
+			id: "4BCDCAB1AB2B8D5D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/endersdelight_veil_of_flames_risotto"
+					criterion: ""
+					id: "7D2218D18C0029F1"
+					title: "{everlit.quest.tasting_endersdelight_veil_of_flames_risotto.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_endersdelight_veil_of_flames_risotto.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4BCDCAB1AB2B8D5D"]
+			description: [
+				"{everlit.quest.tasting_endersdelight_amberveiled_curry.text0}"
+				"{everlit.quest.tasting_endersdelight_amberveiled_curry.text1}"
+			]
+			icon: "endersdelight:amberveiled_curry"
+			id: "4CBF101F29F41EA3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:tasting/endersdelight_amberveiled_curry"
+					criterion: ""
+					id: "60AA255649EB96AC"
+					title: "{everlit.quest.tasting_endersdelight_amberveiled_curry.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.tasting_endersdelight_amberveiled_curry.title}"
+			x: 9.0d
+			y: 6.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.tasting_outside.sub0}"]
+	title: "{everlit.chapter.tasting_outside.title}"
+}

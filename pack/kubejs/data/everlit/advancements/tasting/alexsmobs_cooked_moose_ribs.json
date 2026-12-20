@@ -1,0 +1,14 @@
+{
+  "criteria": {
+    "taste": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "alexsmobs:cooked_moose_ribs"
+          ]
+        }
+      }
+    }
+  }
+}

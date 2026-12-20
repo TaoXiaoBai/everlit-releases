@@ -270,6 +270,64 @@ class Expansion(unittest.TestCase):
         self.pages = {c["key"]: c for c in self.book["chapters"]}
         self.quests = {q["key"]: q for c in self.pages.values() for q in c["quests"]}
 
+    def test_travel_menu(self):
+        pages = [p for p in self.pages.values() if p["group"] == "tasting"]
+        self.assertEqual(len(pages), 7)
+        keys = {q["key"] for p in pages for q in p["quests"]}
+        self.assertEqual(keys, {k for k, q in self.quests.items() if "tasting" in q})
+        root = ci_inputs.ROOT / "pack/kubejs"
+        other = set()
+        grade = (root / "server_scripts/everlit_meals.js").read_text()
+        for k, quest in self.quests.items():
+            if k not in keys:
+                self.assertFalse(keys.intersection(quest.get("deps", [])), k)
+                other.add(quest.get("bench", {}).get("output"))
+                other.update(t.get("have") or t.get("submit") for t in quest["tasks"])
+        adv = root / "data/everlit/advancements/tasting"
+        self.assertEqual({k.removeprefix("tasting_") for k in keys}, {p.stem for p in adv.glob("*.json")})
+        foods, recipes = set(), set()
+        for page in pages:
+            self.assertEqual(len(page["quests"]), 16)
+            for n, q in enumerate(page["quests"]):
+                k = q["key"].removeprefix("tasting_")
+                self.assertTrue(q["optional"])
+                self.assertFalse(q.get("rewards") or q.get("hide_until_deps_complete"))
+                self.assertEqual(len(q["deps"]), 1)
+                if n % 4:
+                    self.assertEqual([page["quests"][n - 1]["key"]], q["deps"])
+                else:
+                    self.assertRegex(q["deps"][0], r"^ch[1-6]_start$")
+                task, = q["tasks"]
+                self.assertEqual(set(task), {"advancement", "name"})
+                self.assertEqual(task["advancement"], "everlit:tasting/" + k)
+                item = q["icon"]
+                self.assertNotIn(item, foods | other)
+                self.assertNotIn('"' + item + '"', grade)
+                self.assertIn(item, q["text"][0])
+                foods.add(item)
+                spec = q["tasting"]
+                self.assertNotIn(spec["recipe"], recipes)
+                self.assertTrue(spec["ingredients"])
+                self.assertNotIn(item, spec["ingredients"])
+                recipes.add(spec["recipe"])
+                data = json.loads((adv / (k + ".json")).read_text())
+                criterion = {"trigger": "minecraft:consume_item", "conditions": {"item": {"items": [item]}}}
+                self.assertEqual(data, {"criteria": {"taste": criterion}})
+        self.assertEqual((len(foods), len(recipes)), (112, 112))
+
+    def test_tasting_recipe_slots(self):
+        quest = {"icon": "a:meal", "tasting": {"recipe": "a:dish", "ingredients": ["a:milk", "a:potato", "a:potato"]}}
+        slots = [["i:a:bottle", "i:a:milk"], ["i:a:potato"], ["i:a:potato"]]
+        def matches(choices, result="a:meal", count=1):
+            return verify_boot.tasting_recipe_ok(quest, {"a:dish": [["i:" + result], choices, "a:cooking", count]})
+        self.assertTrue(matches(slots))
+        self.assertFalse(verify_boot.tasting_recipe_ok(quest, {}))
+        self.assertFalse(matches(slots[:2]))
+        self.assertFalse(matches(slots[:2] + [[]]))
+        self.assertFalse(matches(slots[:2] + [["i:a:egg"]]))
+        self.assertFalse(matches(slots, "a:wrong"))
+        self.assertFalse(matches(slots, count=0))
+
     def test_bench_products(self):
         root = ci_inputs.ROOT
         pages = [c for c in self.pages.values() if c["group"] == "bench"]
