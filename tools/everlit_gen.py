@@ -404,6 +404,24 @@ def outputs(root: Path):
     if quests:
         for rel, text in everlit_quests.build(quests).items():
             files[rel] = text.encode("utf-8")
+        # 按中心方块索引。交互时只需读取命中的一条巡检规则。
+        panels = {}
+        for page, quest in everlit_quests.all_quests(quests):
+            if page["group"] != "inspection":
+                continue
+            key = quest["key"].removeprefix("inspection_")
+            rule = dict(quest["inspection"])
+            block = rule.pop("block")
+            if block in panels:
+                raise ValueError(f"重复巡检目标 {block}")
+            panels[block] = {"key": key, **rule}
+            path = f"{kjs}/data/everlit/advancements/inspection/{key}.json"
+            criteria = {"criteria": {"record": {"trigger": "minecraft:impossible"}}}
+            files[path] = (json.dumps(criteria, indent=2) + "\n").encode()
+        if panels:
+            header = HEADER.format(source="design/sheets/quests.json (inspection)")
+            source = header + "global.everlitInspections = " + json.dumps(panels, indent=2) + "\n"
+            files[f"{kjs}/server_scripts/everlit_generated_inspection.js"] = source.encode("utf-8")
         # 拍摄条件用 Exposure 的取景记录。机位和画面内实体是两种不同的判定。
         for page, quest in everlit_quests.all_quests(quests):
             if page["group"] != "album":

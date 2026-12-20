@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "inspection_pen"
+	group: "46671711B08DDD70"
+	icon: "redstonepen:pen"
+	id: "28B3F6BFE7675E90"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.inspection_redstonepen_track.text0}"
+				"{everlit.quest.inspection_redstonepen_track.text1}"
+			]
+			icon: "redstonepen:pen"
+			id: "00E9ABAFFFD28BEF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/redstonepen_track"
+					criterion: ""
+					id: "4393C89033C9E752"
+					title: "{everlit.quest.inspection_redstonepen_track.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_redstonepen_track.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["00E9ABAFFFD28BEF"]
+			description: [
+				"{everlit.quest.inspection_redstonepen_basic_lever.text0}"
+				"{everlit.quest.inspection_redstonepen_basic_lever.text1}"
+			]
+			icon: "redstonepen:basic_lever"
+			id: "7254DE508EA30E62"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/redstonepen_basic_lever"
+					criterion: ""
+					id: "4B5F1CB7EA00075F"
+					title: "{everlit.quest.inspection_redstonepen_basic_lever.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_redstonepen_basic_lever.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7254DE508EA30E62"]
+			description: [
+				"{everlit.quest.inspection_redstonepen_basic_button.text0}"
+				"{everlit.quest.inspection_redstonepen_basic_button.text1}"
+			]
+			icon: "redstonepen:basic_button"
+			id: "27FD8F88F3FFF258"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/redstonepen_basic_button"
+					criterion: ""
+					id: "63451FE8567661B1"
+					title: "{everlit.quest.inspection_redstonepen_basic_button.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_redstonepen_basic_button.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["27FD8F88F3FFF258"]
+			description: [
+				"{everlit.quest.inspection_redstonepen_basic_pulse_button.text0}"
+				"{everlit.quest.inspection_redstonepen_basic_pulse_button.text1}"
+			]
+			icon: "redstonepen:basic_pulse_button"
+			id: "2AB9892A9E871AB7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/redstonepen_basic_pulse_button"
+					criterion: ""
+					id: "70E83DAFF0F6F683"
+					title: "{everlit.quest.inspection_redstonepen_basic_pulse_button.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_redstonepen_basic_pulse_button.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.inspection_redstonepen_relay.text0}"
+				"{everlit.quest.inspection_redstonepen_relay.text1}"
+			]
+			icon: "redstonepen:relay"
+			id: "49F62EEEDB4C5BC8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/redstonepen_relay"
+					criterion: ""
+					id: "3D77F53F3A5C5965"
+					title: "{everlit.quest.inspection_redstonepen_relay.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_redstonepen_relay.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["49F62EEEDB4C5BC8"]
+			description: [
+				"{everlit.quest.inspection_redstonepen_inverted_relay.text0}"
+				"{everlit.quest.inspection_redstonepen_inverted_relay.text1}"
+			]
+			icon: "redstonepen:inverted_relay"
+			id: "70D6079C5F7F1E38"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/redstonepen_inverted_relay"
+					criterion: ""
+					id: "5755F88C5016D8C3"
+					title: "{everlit.quest.inspection_redstonepen_inverted_relay.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_redstonepen_inverted_relay.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["70D6079C5F7F1E38"]
+			description: [
+				"{everlit.quest.inspection_redstonepen_bistable_relay.text0}"
+				"{everlit.quest.inspection_redstonepen_bistable_relay.text1}"
+			]
+			icon: "redstonepen:bistable_relay"
+			id: "7A335D301C293BCF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/redstonepen_bistable_relay"
+					criterion: ""
+					id: "588CEC4E67BC559C"
+					title: "{everlit.quest.inspection_redstonepen_bistable_relay.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_redstonepen_bistable_relay.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7A335D301C293BCF"]
+			description: [
+				"{everlit.quest.inspection_redstonepen_bridge_relay.text0}"
+				"{everlit.quest.inspection_redstonepen_bridge_relay.text1}"
+			]
+			icon: "redstonepen:bridge_relay"
+			id: "531E107F02D9AD39"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/redstonepen_bridge_relay"
+					criterion: ""
+					id: "3400157BB33D4847"
+					title: "{everlit.quest.inspection_redstonepen_bridge_relay.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_redstonepen_bridge_relay.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.inspection_redstonepen_pulse_relay.text0}"
+				"{everlit.quest.inspection_redstonepen_pulse_relay.text1}"
+			]
+			icon: "redstonepen:pulse_relay"
+			id: "5E1AFEF3350C0EDD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/redstonepen_pulse_relay"
+					criterion: ""
+					id: "5B4FF31EDF01132C"
+					title: "{everlit.quest.inspection_redstonepen_pulse_relay.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_redstonepen_pulse_relay.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5E1AFEF3350C0EDD"]
+			description: [
+				"{everlit.quest.inspection_redstonepen_control_box.text0}"
+				"{everlit.quest.inspection_redstonepen_control_box.text1}"
+			]
+			icon: "redstonepen:control_box"
+			id: "5735411244345C4E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/redstonepen_control_box"
+					criterion: ""
+					id: "6ADCF6AD45FE3068"
+					title: "{everlit.quest.inspection_redstonepen_control_box.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_redstonepen_control_box.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5735411244345C4E"]
+			description: [
+				"{everlit.quest.inspection_minecraft_redstone_lamp.text0}"
+				"{everlit.quest.inspection_minecraft_redstone_lamp.text1}"
+			]
+			icon: "redstonepen:quill"
+			id: "5AF75B710C16BDA3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_redstone_lamp"
+					criterion: ""
+					id: "7CC706F9B4E11FEE"
+					title: "{everlit.quest.inspection_minecraft_redstone_lamp.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_redstone_lamp.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5AF75B710C16BDA3"]
+			description: [
+				"{everlit.quest.inspection_minecraft_redstone_wire.text0}"
+				"{everlit.quest.inspection_minecraft_redstone_wire.text1}"
+			]
+			icon: "minecraft:redstone"
+			id: "5D0EFA03E3410C4A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_redstone_wire"
+					criterion: ""
+					id: "5A79DA3A108EA71B"
+					title: "{everlit.quest.inspection_minecraft_redstone_wire.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_redstone_wire.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.inspection_pen.sub0}"]
+	title: "{everlit.chapter.inspection_pen.title}"
+}

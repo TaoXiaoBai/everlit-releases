@@ -214,7 +214,14 @@
     "everlit.cycle.empty": "请先点亮长明并领取至少一项精通。",
     "everlit.cycle.saved": "已导出本人的 %s 项精通。同一实例内，再次导出会覆盖旧文件。",
     "everlit.cycle.received": "已继承 %s 项精通。原任务、物资和余额留在旧世界。",
-    "everlit.cycle.help": "本局已继承 %s 项。旧世界用 /everlit_cycle export。新世界由服主用 /everlit_cycle start 启动，各人用 /everlit_cycle inherit 继承。"
+    "everlit.cycle.help": "本局已继承 %s 项。旧世界用 /everlit_cycle export。新世界由服主用 /everlit_cycle start 启动，各人用 /everlit_cycle inherit 继承。",
+    "everlit.inspection.sample": "「%s」请核对副手样品。",
+    "everlit.inspection.state": "「%s」方块状态不符，请看任务第一行。",
+    "everlit.inspection.fixture": "「%s」请检查相邻设施和摆放位置。",
+    "everlit.inspection.unloaded": "「%s」附近有未载入的位置，靠近后再检查。",
+    "everlit.inspection.recorded": "巡检通过，已登记「%s」。",
+    "everlit.inspection.again": "「%s」复查通过，已登记过。",
+    "everlit.inspection.unavailable": "「%s」暂时无法登记。"
   },
   "en_us": {
     "everlit.travel.warp_locked": "Light a tier V beacon before warping between dimensions. You also need to unlock the destination.",
@@ -431,6 +438,13 @@
     "everlit.cycle.empty": "Light Everlit and claim at least one mastery first.",
     "everlit.cycle.saved": "Exported %s personal masteries. Exporting again in this instance replaces your previous file.",
     "everlit.cycle.received": "Inherited %s masteries. Your quests, items and balances remain in the old world.",
-    "everlit.cycle.help": "Inherited %s in this world. Use /everlit_cycle export in the old world. In a new world the owner uses /everlit_cycle start, then each player uses /everlit_cycle inherit."
+    "everlit.cycle.help": "Inherited %s in this world. Use /everlit_cycle export in the old world. In a new world the owner uses /everlit_cycle start, then each player uses /everlit_cycle inherit.",
+    "everlit.inspection.sample": "%s · Check the sample in your off hand.",
+    "everlit.inspection.state": "%s · Check the block state against the first line.",
+    "everlit.inspection.fixture": "%s · Check the fixtures and their positions.",
+    "everlit.inspection.unloaded": "%s · Part of the area is unloaded. Move closer and try again.",
+    "everlit.inspection.recorded": "Inspection recorded · %s",
+    "everlit.inspection.again": "%s · Passed again. Already recorded.",
+    "everlit.inspection.unavailable": "%s · Unable to record this inspection."
   }
 }

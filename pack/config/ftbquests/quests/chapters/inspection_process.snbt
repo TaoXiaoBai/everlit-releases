@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "inspection_process"
+	group: "46671711B08DDD70"
+	icon: "create:mechanical_press"
+	id: "01AE9A694B215FA2"
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.inspection_create_mechanical_press.text0}"
+				"{everlit.quest.inspection_create_mechanical_press.text1}"
+			]
+			icon: "create:mechanical_press"
+			id: "540D35FF88A9BFCF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_mechanical_press"
+					criterion: ""
+					id: "0765F14D64CF25B7"
+					title: "{everlit.quest.inspection_create_mechanical_press.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_mechanical_press.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["540D35FF88A9BFCF"]
+			description: [
+				"{everlit.quest.inspection_create_mechanical_mixer.text0}"
+				"{everlit.quest.inspection_create_mechanical_mixer.text1}"
+			]
+			icon: "create:mechanical_mixer"
+			id: "59FE9AEF1F522706"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_mechanical_mixer"
+					criterion: ""
+					id: "283BF034947E866C"
+					title: "{everlit.quest.inspection_create_mechanical_mixer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_mechanical_mixer.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["59FE9AEF1F522706"]
+			description: [
+				"{everlit.quest.inspection_create_basin.text0}"
+				"{everlit.quest.inspection_create_basin.text1}"
+			]
+			icon: "create:basin"
+			id: "07179D6CF700F5AF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_basin"
+					criterion: ""
+					id: "61DA33EDEE61D734"
+					title: "{everlit.quest.inspection_create_basin.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_basin.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["07179D6CF700F5AF"]
+			description: [
+				"{everlit.quest.inspection_create_millstone.text0}"
+				"{everlit.quest.inspection_create_millstone.text1}"
+			]
+			icon: "create:millstone"
+			id: "53D63EBD9E85BBAC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_millstone"
+					criterion: ""
+					id: "2875EB522BC2AD22"
+					title: "{everlit.quest.inspection_create_millstone.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_millstone.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.inspection_create_crushing_wheel.text0}"
+				"{everlit.quest.inspection_create_crushing_wheel.text1}"
+			]
+			icon: "create:crushing_wheel"
+			id: "76C2ADB13F1EFDE3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_crushing_wheel"
+					criterion: ""
+					id: "4EC6711FB31367E4"
+					title: "{everlit.quest.inspection_create_crushing_wheel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_crushing_wheel.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["76C2ADB13F1EFDE3"]
+			description: [
+				"{everlit.quest.inspection_create_mechanical_saw.text0}"
+				"{everlit.quest.inspection_create_mechanical_saw.text1}"
+			]
+			icon: "create:mechanical_saw"
+			id: "26C15CD1B30DFF17"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_mechanical_saw"
+					criterion: ""
+					id: "2139C0C1681E9BEC"
+					title: "{everlit.quest.inspection_create_mechanical_saw.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_mechanical_saw.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["26C15CD1B30DFF17"]
+			description: [
+				"{everlit.quest.inspection_create_deployer.text0}"
+				"{everlit.quest.inspection_create_deployer.text1}"
+			]
+			icon: "create:deployer"
+			id: "1533AE93F4418CAA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_deployer"
+					criterion: ""
+					id: "7EF50CD5F3A3A3DD"
+					title: "{everlit.quest.inspection_create_deployer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_deployer.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1533AE93F4418CAA"]
+			description: [
+				"{everlit.quest.inspection_create_spout.text0}"
+				"{everlit.quest.inspection_create_spout.text1}"
+			]
+			icon: "create:spout"
+			id: "596864384EA4A4F6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_spout"
+					criterion: ""
+					id: "4E254DBEA626FFD4"
+					title: "{everlit.quest.inspection_create_spout.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_spout.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.inspection_create_item_drain.text0}"
+				"{everlit.quest.inspection_create_item_drain.text1}"
+			]
+			icon: "create:item_drain"
+			id: "6FEA7BF644E02E9D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_item_drain"
+					criterion: ""
+					id: "569AE946148AE14C"
+					title: "{everlit.quest.inspection_create_item_drain.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_item_drain.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6FEA7BF644E02E9D"]
+			description: [
+				"{everlit.quest.inspection_create_mechanical_pump.text0}"
+				"{everlit.quest.inspection_create_mechanical_pump.text1}"
+			]
+			icon: "create:mechanical_pump"
+			id: "7FA3F23A787DB604"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_mechanical_pump"
+					criterion: ""
+					id: "1036A0E885C31CBF"
+					title: "{everlit.quest.inspection_create_mechanical_pump.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_mechanical_pump.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7FA3F23A787DB604"]
+			description: [
+				"{everlit.quest.inspection_create_smart_fluid_pipe.text0}"
+				"{everlit.quest.inspection_create_smart_fluid_pipe.text1}"
+			]
+			icon: "create:smart_fluid_pipe"
+			id: "194AA3A9372CB8D7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_smart_fluid_pipe"
+					criterion: ""
+					id: "08B1099D7B27C2EE"
+					title: "{everlit.quest.inspection_create_smart_fluid_pipe.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_smart_fluid_pipe.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["194AA3A9372CB8D7"]
+			description: [
+				"{everlit.quest.inspection_create_hose_pulley.text0}"
+				"{everlit.quest.inspection_create_hose_pulley.text1}"
+			]
+			icon: "create:hose_pulley"
+			id: "23EA8909BAE4ED3D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_hose_pulley"
+					criterion: ""
+					id: "6F89C62007CC3322"
+					title: "{everlit.quest.inspection_create_hose_pulley.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_hose_pulley.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.inspection_process.sub0}"]
+	title: "{everlit.chapter.inspection_process.title}"
+}

@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "inspection_kitchen"
+	group: "46671711B08DDD70"
+	icon: "farmersdelight:cooking_pot"
+	id: "7D84192A4316DBAD"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.inspection_farmersdelight_stove.text0}"
+				"{everlit.quest.inspection_farmersdelight_stove.text1}"
+			]
+			icon: "farmersdelight:stove"
+			id: "2BCAAFCB8C2EF7C1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/farmersdelight_stove"
+					criterion: ""
+					id: "61A05236BE71C364"
+					title: "{everlit.quest.inspection_farmersdelight_stove.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_farmersdelight_stove.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2BCAAFCB8C2EF7C1"]
+			description: [
+				"{everlit.quest.inspection_farmersdelight_cooking_pot.text0}"
+				"{everlit.quest.inspection_farmersdelight_cooking_pot.text1}"
+			]
+			icon: "farmersdelight:cooking_pot"
+			id: "3345AD35367BF039"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/farmersdelight_cooking_pot"
+					criterion: ""
+					id: "1E373D32547BC476"
+					title: "{everlit.quest.inspection_farmersdelight_cooking_pot.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_farmersdelight_cooking_pot.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3345AD35367BF039"]
+			description: [
+				"{everlit.quest.inspection_farmersdelight_cutting_board.text0}"
+				"{everlit.quest.inspection_farmersdelight_cutting_board.text1}"
+			]
+			icon: "farmersdelight:cutting_board"
+			id: "4FC8A9F0B6B87C7A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/farmersdelight_cutting_board"
+					criterion: ""
+					id: "3AF63CE6557E969F"
+					title: "{everlit.quest.inspection_farmersdelight_cutting_board.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_farmersdelight_cutting_board.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4FC8A9F0B6B87C7A"]
+			description: [
+				"{everlit.quest.inspection_minecraft_smoker.text0}"
+				"{everlit.quest.inspection_minecraft_smoker.text1}"
+			]
+			icon: "minecraft:smoker"
+			id: "1D9038C6CAB782BB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_smoker"
+					criterion: ""
+					id: "3CA7DCD9503C959A"
+					title: "{everlit.quest.inspection_minecraft_smoker.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_smoker.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.inspection_minecraft_cake.text0}"
+				"{everlit.quest.inspection_minecraft_cake.text1}"
+			]
+			icon: "minecraft:cake"
+			id: "03F776480C9664A6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_cake"
+					criterion: ""
+					id: "43CDC92C4692A08C"
+					title: "{everlit.quest.inspection_minecraft_cake.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_cake.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["03F776480C9664A6"]
+			description: [
+				"{everlit.quest.inspection_bakery_brick_stove.text0}"
+				"{everlit.quest.inspection_bakery_brick_stove.text1}"
+			]
+			icon: "bakery:brick_stove"
+			id: "46575403BF5B74AB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/bakery_brick_stove"
+					criterion: ""
+					id: "32C988F6B771794C"
+					title: "{everlit.quest.inspection_bakery_brick_stove.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_bakery_brick_stove.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["46575403BF5B74AB"]
+			description: [
+				"{everlit.quest.inspection_bakery_small_cooking_pot.text0}"
+				"{everlit.quest.inspection_bakery_small_cooking_pot.text1}"
+			]
+			icon: "bakery:small_cooking_pot"
+			id: "745B0047DD4FC3BD"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/bakery_small_cooking_pot"
+					criterion: ""
+					id: "17709E7714471FCB"
+					title: "{everlit.quest.inspection_bakery_small_cooking_pot.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_bakery_small_cooking_pot.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["745B0047DD4FC3BD"]
+			description: [
+				"{everlit.quest.inspection_herbalbrews_tea_kettle.text0}"
+				"{everlit.quest.inspection_herbalbrews_tea_kettle.text1}"
+			]
+			icon: "herbalbrews:tea_kettle"
+			id: "70461ED1F93DBE17"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/herbalbrews_tea_kettle"
+					criterion: ""
+					id: "3EC6ED8C8CC8EA90"
+					title: "{everlit.quest.inspection_herbalbrews_tea_kettle.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_herbalbrews_tea_kettle.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.inspection_cookingforblockheads_cooking_table.text0}"
+				"{everlit.quest.inspection_cookingforblockheads_cooking_table.text1}"
+			]
+			icon: "cookingforblockheads:cooking_table"
+			id: "2623507BE447BB11"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/cookingforblockheads_cooking_table"
+					criterion: ""
+					id: "76AD4B33B9DCE239"
+					title: "{everlit.quest.inspection_cookingforblockheads_cooking_table.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_cookingforblockheads_cooking_table.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["2623507BE447BB11"]
+			description: [
+				"{everlit.quest.inspection_cookingforblockheads_oven.text0}"
+				"{everlit.quest.inspection_cookingforblockheads_oven.text1}"
+			]
+			icon: "cookingforblockheads:oven"
+			id: "0CFE3798079B2162"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/cookingforblockheads_oven"
+					criterion: ""
+					id: "093615286E8E3496"
+					title: "{everlit.quest.inspection_cookingforblockheads_oven.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_cookingforblockheads_oven.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0CFE3798079B2162"]
+			description: [
+				"{everlit.quest.inspection_cookingforblockheads_sink.text0}"
+				"{everlit.quest.inspection_cookingforblockheads_sink.text1}"
+			]
+			icon: "cookingforblockheads:sink"
+			id: "4657BC78D2457861"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/cookingforblockheads_sink"
+					criterion: ""
+					id: "3C8DFA1C3C8D8B50"
+					title: "{everlit.quest.inspection_cookingforblockheads_sink.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_cookingforblockheads_sink.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4657BC78D2457861"]
+			description: [
+				"{everlit.quest.inspection_vinery_grapevine_pot.text0}"
+				"{everlit.quest.inspection_vinery_grapevine_pot.text1}"
+			]
+			icon: "vinery:grapevine_pot"
+			id: "17C03F3503D9239A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/vinery_grapevine_pot"
+					criterion: ""
+					id: "084AAAD6F9C465EA"
+					title: "{everlit.quest.inspection_vinery_grapevine_pot.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_vinery_grapevine_pot.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.inspection_kitchen.sub0}"]
+	title: "{everlit.chapter.inspection_kitchen.title}"
+}

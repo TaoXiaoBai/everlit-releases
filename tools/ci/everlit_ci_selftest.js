@@ -39,6 +39,39 @@ function everlitSelftestStr(value) {
   return String(value).replace(/^"|"$/g, '')
 }
 
+function everlitSelftestInspections(server) {
+  var blocks = Java.loadClass('net.minecraftforge.registries.ForgeRegistries').BLOCKS
+  var Resource = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var panels = global.everlitInspections
+  var bad = [], count = 0, properties = 0
+  for (var id in panels) {
+    var rule = panels[id]
+    count++
+    var target = blocks.getValue(new Resource(id))
+    if (!target || !blocks.containsKey(new Resource(id))) {
+      bad.push(id)
+      continue
+    }
+    if (!server.getAdvancements().getAdvancement(new Resource('everlit', 'inspection/' + rule.key))) {
+      bad.push(rule.key)
+    }
+    var fixtures = rule.fixtures || []
+    for (var i = 0; i < fixtures.length; i++) {
+      if (!blocks.containsKey(new Resource(fixtures[i].block))) bad.push(fixtures[i].block)
+    }
+    if (!rule.state) continue
+    // 验证登记使用的键名及序列化值确实属于这个方块。
+    var definition = target.getStateDefinition()
+    for (var name in rule.state) {
+      var prop = definition.getProperty(name)
+      properties++
+      if (!prop || !prop.getValue(rule.state[name]).isPresent()) bad.push(id + '.' + name + '=' + rule.state[name])
+    }
+  }
+  everlitSelftestRecord('现场巡检 · 目标、设施、属性取值与登记进度',
+    count == 192 && properties > 0 && bad.length == 0, count + ' 项，' + properties + ' 个属性条件。' + bad.join(', '))
+}
+
 function everlitSelftestQuests(server) {
   var expected = JsonIO.read(EVERLIT_SELFTEST_OUT + 'quests_expected.json')
   if (expected == null) {
@@ -3531,6 +3564,7 @@ ServerEvents.loaded(function (event) {
   server.scheduleInTicks(160, function () {
     everlitSelftestGroup('首领掉落', function () { everlitSelftestLootFinish(server) })
     // FTB Quests 读任务文件的时机比这个脚本的加载事件晚，所以放在延后的这一段里测
+    everlitSelftestGroup('现场巡检', function () { everlitSelftestInspections(server) })
     everlitSelftestGroup('任务书', function () { everlitSelftestQuests(server) })
     everlitSelftestGroup('探针', function () { everlitSelftestProbePlant(server) })
     // 搜首领的住处可能很慢。先把前面的结果存一份，万一搜索卡住，前面的结果还在。

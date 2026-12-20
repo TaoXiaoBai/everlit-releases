@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "inspection_switch"
+	group: "46671711B08DDD70"
+	icon: "minecraft:comparator"
+	id: "5A4A24AC2C39C691"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.inspection_minecraft_lever.text0}"
+				"{everlit.quest.inspection_minecraft_lever.text1}"
+			]
+			icon: "minecraft:lever"
+			id: "308996868E056631"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_lever"
+					criterion: ""
+					id: "0E0231E99F138910"
+					title: "{everlit.quest.inspection_minecraft_lever.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_lever.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["308996868E056631"]
+			description: [
+				"{everlit.quest.inspection_minecraft_redstone_torch.text0}"
+				"{everlit.quest.inspection_minecraft_redstone_torch.text1}"
+			]
+			icon: "minecraft:redstone_torch"
+			id: "54BE0BFBCB23A813"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_redstone_torch"
+					criterion: ""
+					id: "26689AA9116FF608"
+					title: "{everlit.quest.inspection_minecraft_redstone_torch.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_redstone_torch.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["54BE0BFBCB23A813"]
+			description: [
+				"{everlit.quest.inspection_minecraft_repeater.text0}"
+				"{everlit.quest.inspection_minecraft_repeater.text1}"
+			]
+			icon: "minecraft:repeater"
+			id: "421AF780D7DB2F52"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_repeater"
+					criterion: ""
+					id: "340C07C650B40B25"
+					title: "{everlit.quest.inspection_minecraft_repeater.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_repeater.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["421AF780D7DB2F52"]
+			description: [
+				"{everlit.quest.inspection_minecraft_comparator.text0}"
+				"{everlit.quest.inspection_minecraft_comparator.text1}"
+			]
+			icon: "minecraft:comparator"
+			id: "47854BBF6BB43EAA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_comparator"
+					criterion: ""
+					id: "47D110DAA3E48BF3"
+					title: "{everlit.quest.inspection_minecraft_comparator.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_comparator.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.inspection_minecraft_daylight_detector.text0}"
+				"{everlit.quest.inspection_minecraft_daylight_detector.text1}"
+			]
+			icon: "minecraft:daylight_detector"
+			id: "5B701C360AEE7E8F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_daylight_detector"
+					criterion: ""
+					id: "7B9CB66A9F80A9AA"
+					title: "{everlit.quest.inspection_minecraft_daylight_detector.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_daylight_detector.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5B701C360AEE7E8F"]
+			description: [
+				"{everlit.quest.inspection_minecraft_tripwire_hook.text0}"
+				"{everlit.quest.inspection_minecraft_tripwire_hook.text1}"
+			]
+			icon: "minecraft:tripwire_hook"
+			id: "4EEA676D20639BE0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_tripwire_hook"
+					criterion: ""
+					id: "19FAC0A9D0AFBC53"
+					title: "{everlit.quest.inspection_minecraft_tripwire_hook.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_tripwire_hook.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4EEA676D20639BE0"]
+			description: [
+				"{everlit.quest.inspection_minecraft_light_weighted_pressure_plate.text0}"
+				"{everlit.quest.inspection_minecraft_light_weighted_pressure_plate.text1}"
+			]
+			icon: "minecraft:light_weighted_pressure_plate"
+			id: "77934F8F997578C1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_light_weighted_pressure_plate"
+					criterion: ""
+					id: "6FED4E824824E681"
+					title: "{everlit.quest.inspection_minecraft_light_weighted_pressure_plate.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_light_weighted_pressure_plate.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["77934F8F997578C1"]
+			description: [
+				"{everlit.quest.inspection_minecraft_piston.text0}"
+				"{everlit.quest.inspection_minecraft_piston.text1}"
+			]
+			icon: "minecraft:piston"
+			id: "625DB2BD46704211"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_piston"
+					criterion: ""
+					id: "230892D390628DFE"
+					title: "{everlit.quest.inspection_minecraft_piston.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_piston.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.inspection_minecraft_sticky_piston.text0}"
+				"{everlit.quest.inspection_minecraft_sticky_piston.text1}"
+			]
+			icon: "minecraft:sticky_piston"
+			id: "0E0ED262A3E10EDA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_sticky_piston"
+					criterion: ""
+					id: "65957C2A9890D2DC"
+					title: "{everlit.quest.inspection_minecraft_sticky_piston.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_sticky_piston.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0E0ED262A3E10EDA"]
+			description: [
+				"{everlit.quest.inspection_minecraft_iron_trapdoor.text0}"
+				"{everlit.quest.inspection_minecraft_iron_trapdoor.text1}"
+			]
+			icon: "minecraft:iron_trapdoor"
+			id: "0D163A7765BB294E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_iron_trapdoor"
+					criterion: ""
+					id: "57446DE6D29D8C1F"
+					title: "{everlit.quest.inspection_minecraft_iron_trapdoor.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_iron_trapdoor.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0D163A7765BB294E"]
+			description: [
+				"{everlit.quest.inspection_minecraft_hopper.text0}"
+				"{everlit.quest.inspection_minecraft_hopper.text1}"
+			]
+			icon: "minecraft:hopper"
+			id: "5C53465D6C0C86B0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_hopper"
+					criterion: ""
+					id: "1A95C8AFCFD73EE4"
+					title: "{everlit.quest.inspection_minecraft_hopper.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_hopper.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5C53465D6C0C86B0"]
+			description: [
+				"{everlit.quest.inspection_minecraft_note_block.text0}"
+				"{everlit.quest.inspection_minecraft_note_block.text1}"
+			]
+			icon: "minecraft:note_block"
+			id: "18C61954E94F3468"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_note_block"
+					criterion: ""
+					id: "2B322DF428A239EF"
+					title: "{everlit.quest.inspection_minecraft_note_block.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_note_block.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.inspection_switch.sub0}"]
+	title: "{everlit.chapter.inspection_switch.title}"
+}

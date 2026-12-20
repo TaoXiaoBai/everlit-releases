@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "inspection_rail"
+	group: "46671711B08DDD70"
+	icon: "minecraft:minecart"
+	id: "3F44CE06AD7CE5FA"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.inspection_minecraft_rail.text0}"
+				"{everlit.quest.inspection_minecraft_rail.text1}"
+			]
+			icon: "minecraft:rail"
+			id: "1819DCBDB2E84139"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_rail"
+					criterion: ""
+					id: "7AC66D5D526A2E26"
+					title: "{everlit.quest.inspection_minecraft_rail.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_rail.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1819DCBDB2E84139"]
+			description: [
+				"{everlit.quest.inspection_minecraft_powered_rail.text0}"
+				"{everlit.quest.inspection_minecraft_powered_rail.text1}"
+			]
+			icon: "minecraft:powered_rail"
+			id: "383E539BEAEAAD81"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_powered_rail"
+					criterion: ""
+					id: "4027B13B56634116"
+					title: "{everlit.quest.inspection_minecraft_powered_rail.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_powered_rail.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["383E539BEAEAAD81"]
+			description: [
+				"{everlit.quest.inspection_minecraft_detector_rail.text0}"
+				"{everlit.quest.inspection_minecraft_detector_rail.text1}"
+			]
+			icon: "minecraft:detector_rail"
+			id: "5BCA22C69E5A6532"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_detector_rail"
+					criterion: ""
+					id: "2E0791E1C5943898"
+					title: "{everlit.quest.inspection_minecraft_detector_rail.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_detector_rail.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5BCA22C69E5A6532"]
+			description: [
+				"{everlit.quest.inspection_minecraft_activator_rail.text0}"
+				"{everlit.quest.inspection_minecraft_activator_rail.text1}"
+			]
+			icon: "minecraft:activator_rail"
+			id: "35C07BA0144F21C6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_activator_rail"
+					criterion: ""
+					id: "4A5983A32AF57AC1"
+					title: "{everlit.quest.inspection_minecraft_activator_rail.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_activator_rail.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.inspection_minecraft_dropper.text0}"
+				"{everlit.quest.inspection_minecraft_dropper.text1}"
+			]
+			icon: "minecraft:dropper"
+			id: "2D020DDBBDE0BF28"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_dropper"
+					criterion: ""
+					id: "6C951168E5653A7C"
+					title: "{everlit.quest.inspection_minecraft_dropper.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_dropper.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2D020DDBBDE0BF28"]
+			description: [
+				"{everlit.quest.inspection_minecraft_dispenser.text0}"
+				"{everlit.quest.inspection_minecraft_dispenser.text1}"
+			]
+			icon: "minecraft:dispenser"
+			id: "1E6826109D1637B6"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_dispenser"
+					criterion: ""
+					id: "7293EF03FC8F8555"
+					title: "{everlit.quest.inspection_minecraft_dispenser.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_dispenser.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1E6826109D1637B6"]
+			description: [
+				"{everlit.quest.inspection_minecraft_trapped_chest.text0}"
+				"{everlit.quest.inspection_minecraft_trapped_chest.text1}"
+			]
+			icon: "minecraft:trapped_chest"
+			id: "6B7E37C45A3EB9CB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_trapped_chest"
+					criterion: ""
+					id: "697FC03DDFADB99B"
+					title: "{everlit.quest.inspection_minecraft_trapped_chest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_trapped_chest.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6B7E37C45A3EB9CB"]
+			description: [
+				"{everlit.quest.inspection_minecraft_barrel.text0}"
+				"{everlit.quest.inspection_minecraft_barrel.text1}"
+			]
+			icon: "minecraft:barrel"
+			id: "0C68B65B5BE08EB8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_barrel"
+					criterion: ""
+					id: "3F2CB82B137A9CEF"
+					title: "{everlit.quest.inspection_minecraft_barrel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_barrel.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.inspection_create_cart_assembler.text0}"
+				"{everlit.quest.inspection_create_cart_assembler.text1}"
+			]
+			icon: "create:cart_assembler"
+			id: "30443D12C2F781B8"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_cart_assembler"
+					criterion: ""
+					id: "3745271030BF2401"
+					title: "{everlit.quest.inspection_create_cart_assembler.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_cart_assembler.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["30443D12C2F781B8"]
+			description: [
+				"{everlit.quest.inspection_create_controller_rail.text0}"
+				"{everlit.quest.inspection_create_controller_rail.text1}"
+			]
+			icon: "create:controller_rail"
+			id: "677AAF77A74A0E7A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_controller_rail"
+					criterion: ""
+					id: "4D81BE9310EB65B8"
+					title: "{everlit.quest.inspection_create_controller_rail.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_controller_rail.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["677AAF77A74A0E7A"]
+			description: [
+				"{everlit.quest.inspection_create_contraption_controls.text0}"
+				"{everlit.quest.inspection_create_contraption_controls.text1}"
+			]
+			icon: "create:contraption_controls"
+			id: "74F32FDC1AFE767D"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_contraption_controls"
+					criterion: ""
+					id: "69B98C010EBFB27B"
+					title: "{everlit.quest.inspection_create_contraption_controls.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_contraption_controls.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["74F32FDC1AFE767D"]
+			description: [
+				"{everlit.quest.inspection_create_portable_storage_interface.text0}"
+				"{everlit.quest.inspection_create_portable_storage_interface.text1}"
+			]
+			icon: "create:portable_storage_interface"
+			id: "53C082ADED335DA4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_portable_storage_interface"
+					criterion: ""
+					id: "748B68DF6DE2A8C2"
+					title: "{everlit.quest.inspection_create_portable_storage_interface.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_portable_storage_interface.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.inspection_rail.sub0}"]
+	title: "{everlit.chapter.inspection_rail.title}"
+}

@@ -270,6 +270,51 @@ class Expansion(unittest.TestCase):
         self.pages = {c["key"]: c for c in self.book["chapters"]}
         self.quests = {q["key"]: q for c in self.pages.values() for q in c["quests"]}
 
+    def test_field_inspections(self):
+        import subprocess
+        root = ci_inputs.ROOT
+        pages = [c for c in self.pages.values() if c["group"] == "inspection"]
+        self.assertEqual(16, len(pages))
+        keys = {q["key"] for c in pages for q in c["quests"]}
+        self.assertEqual(keys, {k for k, q in self.quests.items() if "inspection" in q})
+        for k, q in self.quests.items():
+            if k not in keys:
+                self.assertFalse(keys.intersection(q.get("deps", [])), k)
+        scripts = root / "pack/kubejs/server_scripts"
+        adv = root / "pack/kubejs/data/everlit/advancements/inspection"
+        panels = json.loads((scripts / "everlit_generated_inspection.js").read_text().split(" = ", 1)[1])
+        self.assertEqual(len(panels), 192)
+        self.assertEqual({k.removeprefix("inspection_") for k in keys}, {p.stem for p in adv.glob("*.json")})
+        for c in pages:
+            rows = c["quests"]
+            self.assertEqual(len(rows), 12)
+            self.assertEqual(len({q["icon"] for q in rows}), len(rows))
+            for i, q in enumerate(rows):
+                key = q["key"].removeprefix("inspection_")
+                self.assertTrue(q["optional"])
+                self.assertFalse(q.get("rewards") or q.get("hide_until_deps_complete"))
+                if i % 4:
+                    self.assertEqual([rows[i-1]["key"]], q["deps"])
+                else:
+                    self.assertRegex(q["deps"][0], r"^ch[1-6]_start$")
+                self.assertEqual(len(q["deps"]), 1)
+                self.assertEqual(q["tasks"], [{"advancement": "everlit:inspection/" + key, "name": q["title"]}])
+                self.assertEqual({"criteria": {"record": {"trigger": "minecraft:impossible"}}},
+                                 json.loads((adv / (key + ".json")).read_text()))
+                rule = dict(q["inspection"])
+                target = rule.pop("block")
+                self.assertEqual({"key": key, **rule}, panels[target])
+                self.assertLessEqual(set(rule), {"fixtures", "state", "sample"})
+                self.assertTrue(rule.get("fixtures") or rule.get("state"))
+                self.assertTrue(all(isinstance(v, str) for v in rule.get("state", {}).values()))
+                for f in rule.get("fixtures", []):
+                    self.assertEqual(set(f), {"block", "at"})
+                    self.assertIn(f["at"], ["up", "down", "over", "under", "side", "near"])
+        # 反转中继的 powered 是输入，双稳态中继另用 state 记录锁存后的输出。
+        self.assertEqual(panels["redstonepen:inverted_relay"]["state"], {"powered": "false"})
+        self.assertEqual(panels["redstonepen:bistable_relay"]["state"], {"state": "1"})
+        subprocess.run(["node", "tools/ci/test_inspection.cjs"], cwd=root, check=True)
+
     def test_photo_album_conditions(self):
         root = ci_inputs.ROOT
         pages = [p for p in self.pages.values() if p["group"] == "album"]

@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "inspection_pneumatic"
+	group: "46671711B08DDD70"
+	icon: "pneumaticcraft:pressure_gauge"
+	id: "55B7BD0A202F874B"
+	order_index: 13
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.inspection_pneumaticcraft_air_compressor.text0}"
+				"{everlit.quest.inspection_pneumaticcraft_air_compressor.text1}"
+			]
+			icon: "pneumaticcraft:air_compressor"
+			id: "588542370681FD27"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/pneumaticcraft_air_compressor"
+					criterion: ""
+					id: "095EDDC30555EA15"
+					title: "{everlit.quest.inspection_pneumaticcraft_air_compressor.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_pneumaticcraft_air_compressor.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["588542370681FD27"]
+			description: [
+				"{everlit.quest.inspection_pneumaticcraft_pressure_tube.text0}"
+				"{everlit.quest.inspection_pneumaticcraft_pressure_tube.text1}"
+			]
+			icon: "pneumaticcraft:pressure_tube"
+			id: "0D96B7B429D87DC3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/pneumaticcraft_pressure_tube"
+					criterion: ""
+					id: "2A81078A736852F6"
+					title: "{everlit.quest.inspection_pneumaticcraft_pressure_tube.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_pneumaticcraft_pressure_tube.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0D96B7B429D87DC3"]
+			description: [
+				"{everlit.quest.inspection_pneumaticcraft_charging_station.text0}"
+				"{everlit.quest.inspection_pneumaticcraft_charging_station.text1}"
+			]
+			icon: "pneumaticcraft:charging_station"
+			id: "089C233C60AF5B54"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/pneumaticcraft_charging_station"
+					criterion: ""
+					id: "45C2FAB67FC9C8FA"
+					title: "{everlit.quest.inspection_pneumaticcraft_charging_station.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_pneumaticcraft_charging_station.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["089C233C60AF5B54"]
+			description: [
+				"{everlit.quest.inspection_pneumaticcraft_pressure_chamber_valve.text0}"
+				"{everlit.quest.inspection_pneumaticcraft_pressure_chamber_valve.text1}"
+			]
+			icon: "pneumaticcraft:pressure_chamber_valve"
+			id: "004620B108DD32E4"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/pneumaticcraft_pressure_chamber_valve"
+					criterion: ""
+					id: "01921FEFAB49ED87"
+					title: "{everlit.quest.inspection_pneumaticcraft_pressure_chamber_valve.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_pneumaticcraft_pressure_chamber_valve.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.inspection_pneumaticcraft_pressure_chamber_interface.text0}"
+				"{everlit.quest.inspection_pneumaticcraft_pressure_chamber_interface.text1}"
+			]
+			icon: "pneumaticcraft:pressure_chamber_interface"
+			id: "44968B43D1F44AF0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/pneumaticcraft_pressure_chamber_interface"
+					criterion: ""
+					id: "5C83FC7E125A8D8A"
+					title: "{everlit.quest.inspection_pneumaticcraft_pressure_chamber_interface.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_pneumaticcraft_pressure_chamber_interface.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["44968B43D1F44AF0"]
+			description: [
+				"{everlit.quest.inspection_pneumaticcraft_heat_pipe.text0}"
+				"{everlit.quest.inspection_pneumaticcraft_heat_pipe.text1}"
+			]
+			icon: "pneumaticcraft:heat_pipe"
+			id: "75FE1C2531540E25"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/pneumaticcraft_heat_pipe"
+					criterion: ""
+					id: "30583C002D812264"
+					title: "{everlit.quest.inspection_pneumaticcraft_heat_pipe.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_pneumaticcraft_heat_pipe.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["75FE1C2531540E25"]
+			description: [
+				"{everlit.quest.inspection_pneumaticcraft_refinery.text0}"
+				"{everlit.quest.inspection_pneumaticcraft_refinery.text1}"
+			]
+			icon: "pneumaticcraft:refinery"
+			id: "25653C3C7EAD93E9"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/pneumaticcraft_refinery"
+					criterion: ""
+					id: "6227A3B7A66021EF"
+					title: "{everlit.quest.inspection_pneumaticcraft_refinery.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_pneumaticcraft_refinery.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["25653C3C7EAD93E9"]
+			description: [
+				"{everlit.quest.inspection_pneumaticcraft_etching_tank.text0}"
+				"{everlit.quest.inspection_pneumaticcraft_etching_tank.text1}"
+			]
+			icon: "pneumaticcraft:etching_tank"
+			id: "4CA4DE3793486C6F"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/pneumaticcraft_etching_tank"
+					criterion: ""
+					id: "0ED7395A0D2ADE47"
+					title: "{everlit.quest.inspection_pneumaticcraft_etching_tank.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_pneumaticcraft_etching_tank.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.inspection_pneumaticcraft_assembly_controller.text0}"
+				"{everlit.quest.inspection_pneumaticcraft_assembly_controller.text1}"
+			]
+			icon: "pneumaticcraft:assembly_controller"
+			id: "209D4E385C527E8C"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/pneumaticcraft_assembly_controller"
+					criterion: ""
+					id: "253FC7F20CAC243E"
+					title: "{everlit.quest.inspection_pneumaticcraft_assembly_controller.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_pneumaticcraft_assembly_controller.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["209D4E385C527E8C"]
+			description: [
+				"{everlit.quest.inspection_pneumaticcraft_assembly_drill.text0}"
+				"{everlit.quest.inspection_pneumaticcraft_assembly_drill.text1}"
+			]
+			icon: "pneumaticcraft:assembly_drill"
+			id: "5F55974E333E7101"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/pneumaticcraft_assembly_drill"
+					criterion: ""
+					id: "4B4F73EC37712D48"
+					title: "{everlit.quest.inspection_pneumaticcraft_assembly_drill.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_pneumaticcraft_assembly_drill.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5F55974E333E7101"]
+			description: [
+				"{everlit.quest.inspection_pneumaticcraft_programmer.text0}"
+				"{everlit.quest.inspection_pneumaticcraft_programmer.text1}"
+			]
+			icon: "pneumaticcraft:programmer"
+			id: "5C41532A5DF2E4C7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/pneumaticcraft_programmer"
+					criterion: ""
+					id: "7FBFADEE413662A4"
+					title: "{everlit.quest.inspection_pneumaticcraft_programmer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_pneumaticcraft_programmer.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5C41532A5DF2E4C7"]
+			description: [
+				"{everlit.quest.inspection_pneumaticcraft_programmable_controller.text0}"
+				"{everlit.quest.inspection_pneumaticcraft_programmable_controller.text1}"
+			]
+			icon: "pneumaticcraft:programmable_controller"
+			id: "428AABF09311CC9B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/pneumaticcraft_programmable_controller"
+					criterion: ""
+					id: "581B2FFC518FF58E"
+					title: "{everlit.quest.inspection_pneumaticcraft_programmable_controller.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_pneumaticcraft_programmable_controller.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.inspection_pneumatic.sub0}"]
+	title: "{everlit.chapter.inspection_pneumatic.title}"
+}

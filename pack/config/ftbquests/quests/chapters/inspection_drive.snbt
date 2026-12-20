@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "inspection_drive"
+	group: "46671711B08DDD70"
+	icon: "create:water_wheel"
+	id: "511C7C952352BDAE"
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.inspection_create_water_wheel.text0}"
+				"{everlit.quest.inspection_create_water_wheel.text1}"
+			]
+			icon: "create:water_wheel"
+			id: "2F2A62B7E3BB07C5"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_water_wheel"
+					criterion: ""
+					id: "6FC62523B6145C82"
+					title: "{everlit.quest.inspection_create_water_wheel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_water_wheel.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2F2A62B7E3BB07C5"]
+			description: [
+				"{everlit.quest.inspection_create_windmill_bearing.text0}"
+				"{everlit.quest.inspection_create_windmill_bearing.text1}"
+			]
+			icon: "create:windmill_bearing"
+			id: "68104BC8A433A443"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_windmill_bearing"
+					criterion: ""
+					id: "211CCE6FF64A0BFD"
+					title: "{everlit.quest.inspection_create_windmill_bearing.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_windmill_bearing.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["68104BC8A433A443"]
+			description: [
+				"{everlit.quest.inspection_create_hand_crank.text0}"
+				"{everlit.quest.inspection_create_hand_crank.text1}"
+			]
+			icon: "create:hand_crank"
+			id: "56893325CDE84864"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_hand_crank"
+					criterion: ""
+					id: "134DED4E3514327F"
+					title: "{everlit.quest.inspection_create_hand_crank.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_hand_crank.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["56893325CDE84864"]
+			description: [
+				"{everlit.quest.inspection_create_shaft.text0}"
+				"{everlit.quest.inspection_create_shaft.text1}"
+			]
+			icon: "create:shaft"
+			id: "00789F6ECC6935D3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_shaft"
+					criterion: ""
+					id: "4695DBB60EB66D73"
+					title: "{everlit.quest.inspection_create_shaft.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_shaft.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.inspection_create_large_cogwheel.text0}"
+				"{everlit.quest.inspection_create_large_cogwheel.text1}"
+			]
+			icon: "create:large_cogwheel"
+			id: "0C581B33F508B8EF"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_large_cogwheel"
+					criterion: ""
+					id: "1BDB535FCC0BBC65"
+					title: "{everlit.quest.inspection_create_large_cogwheel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_large_cogwheel.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0C581B33F508B8EF"]
+			description: [
+				"{everlit.quest.inspection_create_encased_chain_drive.text0}"
+				"{everlit.quest.inspection_create_encased_chain_drive.text1}"
+			]
+			icon: "create:encased_chain_drive"
+			id: "430C8343CF3F6B81"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_encased_chain_drive"
+					criterion: ""
+					id: "5318485B6F1490A8"
+					title: "{everlit.quest.inspection_create_encased_chain_drive.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_encased_chain_drive.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["430C8343CF3F6B81"]
+			description: [
+				"{everlit.quest.inspection_create_gearshift.text0}"
+				"{everlit.quest.inspection_create_gearshift.text1}"
+			]
+			icon: "create:gearshift"
+			id: "7D813118831F709B"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_gearshift"
+					criterion: ""
+					id: "20747DC04C2C5380"
+					title: "{everlit.quest.inspection_create_gearshift.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_gearshift.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7D813118831F709B"]
+			description: [
+				"{everlit.quest.inspection_create_clutch.text0}"
+				"{everlit.quest.inspection_create_clutch.text1}"
+			]
+			icon: "create:clutch"
+			id: "4A7DC696483174A3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_clutch"
+					criterion: ""
+					id: "306214E0409ECF5F"
+					title: "{everlit.quest.inspection_create_clutch.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_clutch.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.inspection_create_rotation_speed_controller.text0}"
+				"{everlit.quest.inspection_create_rotation_speed_controller.text1}"
+			]
+			icon: "create:rotation_speed_controller"
+			id: "15D1CA441E2B3C26"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_rotation_speed_controller"
+					criterion: ""
+					id: "5C145A98A05A3DB7"
+					title: "{everlit.quest.inspection_create_rotation_speed_controller.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_rotation_speed_controller.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["15D1CA441E2B3C26"]
+			description: [
+				"{everlit.quest.inspection_create_speedometer.text0}"
+				"{everlit.quest.inspection_create_speedometer.text1}"
+			]
+			icon: "create:speedometer"
+			id: "46380C6AFCD33D88"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_speedometer"
+					criterion: ""
+					id: "785EAF33FDE74365"
+					title: "{everlit.quest.inspection_create_speedometer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_speedometer.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["46380C6AFCD33D88"]
+			description: [
+				"{everlit.quest.inspection_create_stressometer.text0}"
+				"{everlit.quest.inspection_create_stressometer.text1}"
+			]
+			icon: "create:stressometer"
+			id: "364D51D6781490C7"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_stressometer"
+					criterion: ""
+					id: "72C288152CE82560"
+					title: "{everlit.quest.inspection_create_stressometer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_stressometer.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["364D51D6781490C7"]
+			description: [
+				"{everlit.quest.inspection_create_sequenced_gearshift.text0}"
+				"{everlit.quest.inspection_create_sequenced_gearshift.text1}"
+			]
+			icon: "create:sequenced_gearshift"
+			id: "05357FDCD8C9C107"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_sequenced_gearshift"
+					criterion: ""
+					id: "405C181AB54420C6"
+					title: "{everlit.quest.inspection_create_sequenced_gearshift.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_sequenced_gearshift.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.inspection_drive.sub0}"]
+	title: "{everlit.chapter.inspection_drive.title}"
+}

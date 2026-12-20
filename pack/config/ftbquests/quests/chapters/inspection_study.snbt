@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "inspection_study"
+	group: "46671711B08DDD70"
+	icon: "exposure:lightroom"
+	id: "33776F6D19C61BAD"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.inspection_exposure_lightroom.text0}"
+				"{everlit.quest.inspection_exposure_lightroom.text1}"
+			]
+			icon: "exposure:lightroom"
+			id: "0AC2D31F3A2DE8EB"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/exposure_lightroom"
+					criterion: ""
+					id: "1846D43A11FCF60C"
+					title: "{everlit.quest.inspection_exposure_lightroom.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_exposure_lightroom.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0AC2D31F3A2DE8EB"]
+			description: [
+				"{everlit.quest.inspection_minecraft_lectern.text0}"
+				"{everlit.quest.inspection_minecraft_lectern.text1}"
+			]
+			icon: "minecraft:lectern"
+			id: "53F8CE044215EADA"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_lectern"
+					criterion: ""
+					id: "71B636F6D5B700DA"
+					title: "{everlit.quest.inspection_minecraft_lectern.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_lectern.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["53F8CE044215EADA"]
+			description: [
+				"{everlit.quest.inspection_minecraft_chiseled_bookshelf.text0}"
+				"{everlit.quest.inspection_minecraft_chiseled_bookshelf.text1}"
+			]
+			icon: "minecraft:chiseled_bookshelf"
+			id: "216AC2A6C73E270A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_chiseled_bookshelf"
+					criterion: ""
+					id: "12DD9B5E58846733"
+					title: "{everlit.quest.inspection_minecraft_chiseled_bookshelf.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_chiseled_bookshelf.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["216AC2A6C73E270A"]
+			description: [
+				"{everlit.quest.inspection_minecraft_jukebox.text0}"
+				"{everlit.quest.inspection_minecraft_jukebox.text1}"
+			]
+			icon: "minecraft:jukebox"
+			id: "6380427E18EB91FC"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_jukebox"
+					criterion: ""
+					id: "3985C820A4651705"
+					title: "{everlit.quest.inspection_minecraft_jukebox.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_jukebox.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.inspection_minecraft_enchanting_table.text0}"
+				"{everlit.quest.inspection_minecraft_enchanting_table.text1}"
+			]
+			icon: "minecraft:enchanting_table"
+			id: "18ACAB12D054387E"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_enchanting_table"
+					criterion: ""
+					id: "5100BBBD5BCA0FFF"
+					title: "{everlit.quest.inspection_minecraft_enchanting_table.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_enchanting_table.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["18ACAB12D054387E"]
+			description: [
+				"{everlit.quest.inspection_minecraft_grindstone.text0}"
+				"{everlit.quest.inspection_minecraft_grindstone.text1}"
+			]
+			icon: "minecraft:grindstone"
+			id: "3DB2D09195A00DE3"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_grindstone"
+					criterion: ""
+					id: "4A993A85B8B31CF0"
+					title: "{everlit.quest.inspection_minecraft_grindstone.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_grindstone.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3DB2D09195A00DE3"]
+			description: [
+				"{everlit.quest.inspection_minecraft_brewing_stand.text0}"
+				"{everlit.quest.inspection_minecraft_brewing_stand.text1}"
+			]
+			icon: "minecraft:brewing_stand"
+			id: "76E3557ACFADB8C0"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_brewing_stand"
+					criterion: ""
+					id: "3180E1E130DBBD43"
+					title: "{everlit.quest.inspection_minecraft_brewing_stand.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_brewing_stand.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["76E3557ACFADB8C0"]
+			description: [
+				"{everlit.quest.inspection_minecraft_cartography_table.text0}"
+				"{everlit.quest.inspection_minecraft_cartography_table.text1}"
+			]
+			icon: "minecraft:cartography_table"
+			id: "01942E10554EA339"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_cartography_table"
+					criterion: ""
+					id: "6D75475F8A625890"
+					title: "{everlit.quest.inspection_minecraft_cartography_table.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_cartography_table.title}"
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.inspection_minecraft_lodestone.text0}"
+				"{everlit.quest.inspection_minecraft_lodestone.text1}"
+			]
+			icon: "minecraft:lodestone"
+			id: "2BAC0B26FE1BBD7A"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_lodestone"
+					criterion: ""
+					id: "7C160F3D44387002"
+					title: "{everlit.quest.inspection_minecraft_lodestone.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_lodestone.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["2BAC0B26FE1BBD7A"]
+			description: [
+				"{everlit.quest.inspection_minecraft_smithing_table.text0}"
+				"{everlit.quest.inspection_minecraft_smithing_table.text1}"
+			]
+			icon: "minecraft:smithing_table"
+			id: "682377E54D056F42"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_smithing_table"
+					criterion: ""
+					id: "1041D6E64AB3BD0A"
+					title: "{everlit.quest.inspection_minecraft_smithing_table.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_smithing_table.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["682377E54D056F42"]
+			description: [
+				"{everlit.quest.inspection_minecraft_stonecutter.text0}"
+				"{everlit.quest.inspection_minecraft_stonecutter.text1}"
+			]
+			icon: "minecraft:stonecutter"
+			id: "3CF73927EFD75464"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/minecraft_stonecutter"
+					criterion: ""
+					id: "7548104B0709CC34"
+					title: "{everlit.quest.inspection_minecraft_stonecutter.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_minecraft_stonecutter.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["3CF73927EFD75464"]
+			description: [
+				"{everlit.quest.inspection_create_schematic_table.text0}"
+				"{everlit.quest.inspection_create_schematic_table.text1}"
+			]
+			icon: "create:schematic_table"
+			id: "50A4222CF7F570FE"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:inspection/create_schematic_table"
+					criterion: ""
+					id: "5E3F4E53252AEB5E"
+					title: "{everlit.quest.inspection_create_schematic_table.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.inspection_create_schematic_table.title}"
+			x: 9.0d
+			y: 4.0d
+		}
+	]
+	subtitle: ["{everlit.chapter.inspection_study.sub0}"]
+	title: "{everlit.chapter.inspection_study.title}"
+}
