@@ -418,10 +418,12 @@ class Expansion(unittest.TestCase):
                 k = q["key"].removeprefix("pasture_")
                 self.assertTrue(q["optional"])
                 self.assertFalse(q.get("rewards") or q.get("hide_until_deps_complete"))
-                self.assertEqual(len(q["deps"]), 1)
                 if n % 4:
-                    self.assertEqual([page["quests"][n - 1]["key"]], q["deps"])
+                    # 行内靠前一项解锁；成品或原料要到更后面的章节才有时，再加一条章节门槛。
+                    self.assertEqual(page["quests"][n - 1]["key"], q["deps"][0])
+                    self.assertRegex(" ".join(q["deps"][1:]), r"^(ch[2-6]_start)?$")
                 else:
+                    self.assertEqual(len(q["deps"]), 1)
                     self.assertRegex(q["deps"][0], r"^ch[1-6]_start$")
                 task, = q["tasks"]
                 self.assertEqual(set(task), {"advancement", "name"})
@@ -475,10 +477,12 @@ class Expansion(unittest.TestCase):
                 k = q["key"].removeprefix("tasting_")
                 self.assertTrue(q["optional"])
                 self.assertFalse(q.get("rewards") or q.get("hide_until_deps_complete"))
-                self.assertEqual(len(q["deps"]), 1)
                 if n % 4:
-                    self.assertEqual([page["quests"][n - 1]["key"]], q["deps"])
+                    # 行内靠前一项解锁；成品或原料要到更后面的章节才有时，再加一条章节门槛。
+                    self.assertEqual(page["quests"][n - 1]["key"], q["deps"][0])
+                    self.assertRegex(" ".join(q["deps"][1:]), r"^(ch[2-6]_start)?$")
                 else:
+                    self.assertEqual(len(q["deps"]), 1)
                     self.assertRegex(q["deps"][0], r"^ch[1-6]_start$")
                 task, = q["tasks"]
                 self.assertEqual(set(task), {"advancement", "name"})
@@ -559,10 +563,11 @@ class Expansion(unittest.TestCase):
                 key = quest["key"].removeprefix("bench_")
                 self.assertTrue(quest["optional"])
                 self.assertFalse(quest.get("rewards") or quest.get("hide_until_deps_complete"))
-                self.assertEqual(len(quest["deps"]), 1)
                 if n % 4:
-                    self.assertEqual([rows[n-1]["key"]], quest["deps"])
+                    self.assertEqual(rows[n-1]["key"], quest["deps"][0])
+                    self.assertRegex(" ".join(quest["deps"][1:]), r"^(ch[2-6]_start)?$")
                 else:
+                    self.assertEqual(len(quest["deps"]), 1)
                     self.assertRegex(quest["deps"][0], r"^ch[1-6]_start$")
                 self.assertEqual(quest["tasks"], [{"advancement": "everlit:bench/" + key, "name": quest["title"]}])
                 item = quest["bench"]["output"]
@@ -609,10 +614,11 @@ class Expansion(unittest.TestCase):
                 self.assertTrue(q["optional"])
                 self.assertFalse(q.get("rewards") or q.get("hide_until_deps_complete"))
                 if i % 4:
-                    self.assertEqual([rows[i-1]["key"]], q["deps"])
+                    self.assertEqual(rows[i-1]["key"], q["deps"][0])
+                    self.assertRegex(" ".join(q["deps"][1:]), r"^(ch[2-6]_start)?$")
                 else:
                     self.assertRegex(q["deps"][0], r"^ch[1-6]_start$")
-                self.assertEqual(len(q["deps"]), 1)
+                    self.assertEqual(len(q["deps"]), 1)
                 self.assertEqual(q["tasks"], [{"advancement": "everlit:inspection/" + key, "name": q["title"]}])
                 self.assertEqual({"criteria": {"record": {"trigger": "minecraft:impossible"}}},
                                  json.loads((adv / (key + ".json")).read_text()))
