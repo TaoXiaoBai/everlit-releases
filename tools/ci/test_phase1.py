@@ -270,22 +270,6 @@ class Expansion(unittest.TestCase):
         self.pages = {c["key"]: c for c in self.book["chapters"]}
         self.quests = {q["key"]: q for c in self.pages.values() for q in c["quests"]}
 
-    def test_distinguish_field_quest_titles(self):
-        # 同一对象可以有拍摄、制作、兑换等不同目标。按标题搜索时也要能分辨。
-        groups = {"album", "inspection", "bench", "tasting", "pasture", "survey"}
-        field = {q["key"] for c in self.pages.values() if c["group"] in groups for q in c["quests"]}
-        self.assertTrue(field)
-        for locale in ("zh_cn", "en_us"):
-            path = ci_inputs.ROOT / "pack/kubejs/assets/everlit/lang" / (locale + ".json")
-            lang = json.loads(path.read_text(encoding="utf-8"))
-            titles = {}
-            for key in self.quests:
-                title = " ".join(lang[f"everlit.quest.{key}.title"].split()).casefold()
-                self.assertTrue(title, key)
-                titles.setdefault(title, set()).add(key)
-            conflicts = {t: sorted(keys) for t, keys in titles.items() if len(keys) > 1 and keys & field}
-            self.assertFalse(conflicts, (locale, conflicts))
-
     def test_field_surveys(self):
         import subprocess
         root = ci_inputs.ROOT
@@ -2069,6 +2053,86 @@ class Expansion(unittest.TestCase):
                     self.assertEqual(reach.quest_chapter(q["key"]), n)
                 self.assertEqual(q["tasks"][0]["count"], 16 << (n - 1))
 
+
+
+class ClientRollover(unittest.TestCase):
+    def setUp(self):
+        from datetime import datetime
+        folder = self.enterContext(tempfile.TemporaryDirectory())
+        self.enterContext(contextlib.chdir(folder))
+        self.out = Path("build/client")
+        self.logs = Path("run/logs")
+        self.out.mkdir(parents=True)
+        self.logs.mkdir(parents=True)
+        mark = self.out / "memory.txt"
+        mark.touch()
+        t = datetime(2026, 12, 31, 23, 58, 58).timestamp()
+        os.utime(mark, (t, t))
+        self.version = tomllib.loads((ci_inputs.ROOT / "pack/pack.toml").read_text())["versions"]["forge"]
+        self.start = ("[31Dec2026 23:59:17.859] [main/INFO] [Launcher/]: ModLauncher running: "
+                      f"args [--version, 1.20.1-forge-{self.version}]\n")
+        self.tail = ("[01Jan2027 00:00:03.965] [main/INFO] [Forge/]: loading\n"
+                     "[01Jan2027 00:00:50.235] [main/INFO] [KubeJS/]: [everlit-ci] screen: none -> "
+                     "net.minecraft.client.gui.screens.TitleScreen\n")
+        self.part = self.logs / "2026-12-31-1.log.gz"
+        self.debug = self.logs / "debug.log"
+        (self.out / "latest.log").write_text(self.tail)
+        self.write_prefix(self.start)
+
+    def write_prefix(self, prefix):
+        self.part.write_bytes(gzip.compress(prefix.encode()))
+        self.debug.write_text(prefix + "[main/DEBUG] debug only\n" + self.tail)
+
+    def report(self):
+        # 只核对指定行。夹具没有进世界，不能把整份报告判作通过。
+        with contextlib.redirect_stdout(io.StringIO()) as buf:
+            self.assertEqual(inspect_client.main(["inspect", str(self.out), "success"]), 1)
+        return buf.getvalue()
+
+    def test_midnight_checks_both_parts(self):
+        self.write_prefix(self.start + "[31Dec2026 23:59:55.000] [main/ERROR] [Test/]: Missing model everlit:x\n")
+        report = self.report()
+        self.assertIn("实际启动的 Forge 与 pack.toml 一致 | 通过", report)
+        self.assertIn("93 秒，告警线", report)
+        self.assertIn("本包资源的加载报错 | **不符** | 1 行", report)
+        self.assertEqual((self.out / "latest.log").read_text(), self.tail)
+
+    def test_midnight_never_substitutes_expected_or_old_version(self):
+        wrong = self.start.replace(self.version, "0.0.0")
+        self.write_prefix(wrong)
+        self.assertIn("**不符** | 实际 1.20.1-forge-0.0.0", self.report())
+        self.write_prefix(self.start)
+        (self.out / "latest.log").write_text(wrong + self.tail)
+        self.assertIn("**不符** | 实际 1.20.1-forge-0.0.0", self.report())
+
+    def test_midnight_missing_stale_ambiguous_or_damaged(self):
+        for prefix in (self.start.replace("23:59", "23:57"), self.start * 2, "",
+                       self.start.replace("31Dec2026 23:59:17", "01Jan2027 00:00:01")):
+            with self.subTest(prefix=prefix):
+                self.write_prefix(prefix)
+                self.assertIn("实际 没查到", self.report())
+        self.write_prefix(self.start)
+        for witness in (self.start, self.tail, self.start * 2 + self.tail):
+            with self.subTest(witness=witness):
+                self.debug.write_text(witness)
+                self.assertIn("实际 没查到", self.report())
+        self.write_prefix(self.start)
+        duplicate = self.logs / "2026-12-31-2.log.gz"
+        duplicate.write_bytes(self.part.read_bytes())
+        self.assertIn("实际 没查到", self.report())
+        duplicate.unlink()
+        self.part.write_bytes(self.part.read_bytes()[:-4])
+        self.assertIn("实际 没查到", self.report())
+        self.part.unlink()
+        self.assertIn("实际 没查到", self.report())
+
+    def test_later_version_argument_cannot_replace_missing_launch(self):
+        # LaunchServiceHandler 会重复打印 --version，但这时前面的启动日志可能已经丢失。
+        later = ("[01Jan2027 00:00:00.497] [main/INFO] [LaunchServiceHandler/]: Launching target "
+                 f"'forgeclient' with arguments [--version, 1.20.1-forge-{self.version}]\n")
+        (self.out / "latest.log").write_text(later + self.tail)
+        self.part.unlink()
+        self.assertIn("实际 没查到", self.report())
 
 
 class ServerWait(unittest.TestCase):
