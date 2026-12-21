@@ -9,7 +9,7 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["0F568A09C16B5C46"]
+			dependencies: ["781DB55A0F7D388F"]
 			description: [
 				"{everlit.q.37326dd326ff7bcc.d0}"
 				"{everlit.q.37326dd326ff7bcc.d1}"
@@ -32,7 +32,10 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["37326DD326FF7BCC"]
+			dependencies: [
+				"37326DD326FF7BCC"
+				"781DB55A0F7D388F"
+			]
 			description: [
 				"{everlit.q.0d5f1cbcf4c2a3fb.d0}"
 				"{everlit.q.0d5f1cbcf4c2a3fb.d1}"
@@ -101,7 +104,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["0F568A09C16B5C46"]
+			dependencies: ["781DB55A0F7D388F"]
 			description: [
 				"{everlit.q.7410fced16139f48.d0}"
 				"{everlit.q.7410fced16139f48.d1}"
@@ -124,7 +127,10 @@
 			y: 2.0d
 		}
 		{
-			dependencies: ["7410FCED16139F48"]
+			dependencies: [
+				"7410FCED16139F48"
+				"781DB55A0F7D388F"
+			]
 			description: [
 				"{everlit.q.172487be9e39854f.d0}"
 				"{everlit.q.172487be9e39854f.d1}"
@@ -193,7 +199,7 @@
 			y: 2.0d
 		}
 		{
-			dependencies: ["0F568A09C16B5C46"]
+			dependencies: ["781DB55A0F7D388F"]
 			description: [
 				"{everlit.q.55aedc6e86b910c0.d0}"
 				"{everlit.q.55aedc6e86b910c0.d1}"
@@ -239,7 +245,10 @@
 			y: 4.0d
 		}
 		{
-			dependencies: ["591DE3ECB25D8C44"]
+			dependencies: [
+				"591DE3ECB25D8C44"
+				"781DB55A0F7D388F"
+			]
 			description: [
 				"{everlit.q.7b8edbef2d77b2e8.d0}"
 				"{everlit.q.7b8edbef2d77b2e8.d1}"
@@ -262,7 +271,10 @@
 			y: 4.0d
 		}
 		{
-			dependencies: ["7B8EDBEF2D77B2E8"]
+			dependencies: [
+				"7B8EDBEF2D77B2E8"
+				"781DB55A0F7D388F"
+			]
 			description: [
 				"{everlit.q.3961e8a4f470fc67.d0}"
 				"{everlit.q.3961e8a4f470fc67.d1}"

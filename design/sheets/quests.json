@@ -66184,7 +66184,7 @@
    "icon": "create:water_wheel",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -66197,7 +66197,7 @@
      "icon": "create:water_wheel",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66206,7 +66206,7 @@
       }
      ],
      "text": [
-      "让水流推动机械动力水车，接轴确认转向。"
+      "让水流推动机械动力水车，接轴确认转向。（进度页：Create）"
      ]
     },
     {
@@ -66219,7 +66219,7 @@
      "icon": "create:cogwheel",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66228,7 +66228,7 @@
       }
      ],
      "text": [
-      "咬合大小齿轮，在从动端核对转速。"
+      "咬合大小齿轮，在从动端核对转速。（进度页：Create）"
      ]
     },
     {
@@ -66241,7 +66241,7 @@
      "icon": "create:stressometer",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66250,7 +66250,7 @@
       }
      ],
      "text": [
-      "戴护目镜读应力表，留出下一台机器的余量。"
+      "戴护目镜读应力表，留出下一台机器的余量。（进度页：Create）"
      ]
     },
     {
@@ -66263,7 +66263,7 @@
      "icon": "create:rotation_speed_controller",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66272,7 +66272,7 @@
       }
      ],
      "text": [
-      "接上转速控制器，调到加工需要的速度。"
+      "接上转速控制器，调到加工需要的速度。（进度页：Create）"
      ]
     },
     {
@@ -66285,7 +66285,7 @@
      "icon": "create:white_sail",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66294,7 +66294,7 @@
       }
      ],
      "text": [
-      "将风车扩到最大出力，安装前检查扫过的空间。"
+      "将风车扩到最大出力，安装前检查扫过的空间。（进度页：Create）"
      ]
     },
     {
@@ -66307,7 +66307,7 @@
      "icon": "create_connected:kinetic_battery",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66316,7 +66316,7 @@
       }
      ],
      "text": [
-      "给动力电池充满能，先断开耗能端。"
+      "给动力电池充满能，先断开耗能端。（进度页：Create: Connected）"
      ]
     },
     {
@@ -66329,7 +66329,7 @@
      "icon": "create_connected:overstress_clutch",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66338,7 +66338,7 @@
       }
      ],
      "text": [
-      "单独搭个试验轴，让过载离合器跳脱。"
+      "单独搭个试验轴，让过载离合器跳脱。（进度页：Create: Connected）"
      ]
     },
     {
@@ -66351,7 +66351,7 @@
      "icon": "create_connected:shear_pin",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66360,7 +66360,7 @@
       }
      ],
      "text": [
-      "把剪切销接在试验负载前，让它断开保护主轴。"
+      "把剪切销接在试验负载前，让它断开保护主轴。（进度页：Create: Connected）"
      ]
     },
     {
@@ -66373,7 +66373,7 @@
      "icon": "create_connected:sequenced_pulse_generator",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66382,7 +66382,7 @@
       }
      ],
      "text": [
-      "放下序列脉冲发生器，用短脉冲试车。"
+      "放下序列脉冲发生器，用短脉冲试车。（进度页：Create: Connected）"
      ]
     },
     {
@@ -66395,7 +66395,7 @@
      "icon": "create:linked_controller",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66404,7 +66404,7 @@
       }
      ],
      "text": [
-      "将遥控器和红石传输器配对，按键触发信号。"
+      "将遥控器和红石传输器配对，按键触发信号。（进度页：Create）"
      ]
     },
     {
@@ -66417,7 +66417,7 @@
      "icon": "create:crushing_wheel",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66426,7 +66426,7 @@
       }
      ],
      "text": [
-      "让两只粉碎轮相向转，入口应朝中间卷。"
+      "让两只粉碎轮相向转，入口应朝中间卷。（进度页：Create）"
      ]
     },
     {
@@ -66448,7 +66448,7 @@
       }
      ],
      "text": [
-      "把粉碎轮推到最高转速，先查应力余量。"
+      "把粉碎轮推到最高转速，先查应力余量。（进度页：Create）"
      ]
     },
     {
@@ -66461,7 +66461,7 @@
      "icon": "create:mechanical_saw",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66470,7 +66470,7 @@
       }
      ],
      "text": [
-      "让动力锯朝上，送一件原料看出口。"
+      "让动力锯朝上，送一件原料看出口。（进度页：Create）"
      ]
     },
     {
@@ -66483,7 +66483,7 @@
      "icon": "create:deployer",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66492,7 +66492,7 @@
       }
      ],
      "text": [
-      "给机械手供动力，预留伸出距离。"
+      "给机械手供动力，预留伸出距离。（进度页：Create）"
      ]
     },
     {
@@ -66505,7 +66505,7 @@
      "icon": "create:mechanical_crafter",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66514,7 +66514,7 @@
       }
      ],
      "text": [
-      "带动相邻的动力合成器，核对面板箭头。"
+      "带动相邻的动力合成器，核对面板箭头。（进度页：Create）"
      ]
     },
     {
@@ -66527,7 +66527,7 @@
      "icon": "create:steam_engine",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66536,7 +66536,7 @@
       }
      ],
      "text": [
-      "接通蒸汽引擎，让输出轴转动。"
+      "接通蒸汽引擎，让输出轴转动。（进度页：Create）"
      ]
     },
     {
@@ -66549,7 +66549,7 @@
      "icon": "create:steam_whistle",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66558,7 +66558,7 @@
       }
      ],
      "text": [
-      "装好蒸汽笛，给信号听一次试鸣。"
+      "装好蒸汽笛，给信号听一次试鸣。（进度页：Create）"
      ]
     },
     {
@@ -66571,7 +66571,7 @@
      "icon": "create:fluid_tank",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66580,7 +66580,7 @@
       }
      ],
      "text": [
-      "让锅炉达到最高等级，逐项看水量、热量和体积。"
+      "让锅炉达到最高等级，逐项看水量、热量和体积。（进度页：Create）"
      ]
     },
     {
@@ -66593,7 +66593,7 @@
      "icon": "minecraft:note_block",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66602,7 +66602,7 @@
       }
      ],
      "text": [
-      "同一储罐装十二支不同音高的蒸汽笛，逐支调音。"
+      "同一储罐装十二支不同音高的蒸汽笛，逐支调音。（进度页：Create）"
      ]
     }
    ]
@@ -66615,7 +66615,7 @@
    "icon": "create:mechanical_pump",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -66628,7 +66628,7 @@
      "icon": "create:mechanical_pump",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66637,7 +66637,7 @@
       }
      ],
      "text": [
-      "给动力泵接轴，检查外壳上的流向。"
+      "给动力泵接轴，检查外壳上的流向。（进度页：Create）"
      ]
     },
     {
@@ -66659,7 +66659,7 @@
       }
      ],
      "text": [
-      "把泵的吸入端接到水源，确认管中进水。"
+      "把泵的吸入端接到水源，确认管中进水。（进度页：Create）"
      ]
     },
     {
@@ -66681,7 +66681,7 @@
       }
      ],
      "text": [
-      "趁管里有液体时使用扳手，留出观察段。"
+      "趁管里有液体时使用扳手，留出观察段。（进度页：Create）"
      ]
     },
     {
@@ -66694,7 +66694,7 @@
      "icon": "create:hose_pulley",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66703,7 +66703,7 @@
       }
      ],
      "text": [
-      "降下软管滑轮，实际抽入或排出液体。"
+      "降下软管滑轮，实际抽入或排出液体。（进度页：Create）"
      ]
     },
     {
@@ -66725,7 +66725,7 @@
       }
      ],
      "text": [
-      "从判为无限的熔岩池抽液，观察滑轮状态。"
+      "从判为无限的熔岩池抽液，观察滑轮状态。（进度页：Create）"
      ]
     },
     {
@@ -66738,7 +66738,7 @@
      "icon": "create:item_drain",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66747,7 +66747,7 @@
       }
      ],
      "text": [
-      "把装有液体的容器送过分液池，给底部留空间。"
+      "把装有液体的容器送过分液池，给底部留空间。（进度页：Create）"
      ]
     },
     {
@@ -66769,7 +66769,7 @@
       }
      ],
      "text": [
-      "让同一件物品依次经过一排分液池。"
+      "让同一件物品依次经过一排分液池。（进度页：Create）"
      ]
     },
     {
@@ -66782,7 +66782,7 @@
      "icon": "create:spout",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66791,7 +66791,7 @@
       }
      ],
      "text": [
-      "把空容器送到注液器下，等它灌满。"
+      "把空容器送到注液器下，等它灌满。（进度页：Create）"
      ]
     },
     {
@@ -66804,7 +66804,7 @@
      "icon": "minecraft:beehive",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66813,7 +66813,7 @@
       }
      ],
      "text": [
-      "将抽液端接到有蜜的蜂巢或蜂箱，把蜂蜜抽入管道。"
+      "将抽液端接到有蜜的蜂巢或蜂箱，把蜂蜜抽入管道。（进度页：Create）"
      ]
     },
     {
@@ -66826,7 +66826,7 @@
      "icon": "create:chocolate_bucket",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66835,7 +66835,7 @@
       }
      ],
      "text": [
-      "接满一桶熔融巧克力，给甜点线留样。"
+      "接满一桶熔融巧克力，给甜点线留样。（进度页：Create）"
      ]
     },
     {
@@ -66848,7 +66848,7 @@
      "icon": "create:copper_backtank",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66857,7 +66857,7 @@
       }
      ],
      "text": [
-      "把铜背罐接上动力轴，等压力开始上升。"
+      "把铜背罐接上动力轴，等压力开始上升。（进度页：Create）"
      ]
     },
     {
@@ -66879,7 +66879,7 @@
       }
      ],
      "text": [
-      "戴潜水头盔、背好铜背罐后下水，盯住气量。"
+      "戴潜水头盔、背好铜背罐后下水，盯住气量。（进度页：Create）"
      ]
     },
     {
@@ -66892,7 +66892,7 @@
      "icon": "create:chute",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66901,7 +66901,7 @@
       }
      ],
      "text": [
-      "从溜槽上方投入一件物品，看它落到下层。"
+      "从溜槽上方投入一件物品，看它落到下层。（进度页：Create）"
      ]
     },
     {
@@ -66914,7 +66914,7 @@
      "icon": "create:andesite_funnel",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66923,7 +66923,7 @@
       }
      ],
      "text": [
-      "用漏斗向容器送件或从中取件，先看箭头。"
+      "用漏斗向容器送件或从中取件，先看箭头。（进度页：Create）"
      ]
     },
     {
@@ -66936,7 +66936,7 @@
      "icon": "create:portable_storage_interface",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "artisan_intro"
      ],
      "tasks": [
       {
@@ -66945,7 +66945,7 @@
       }
      ],
      "text": [
-      "让移动结构的接口与固定端对准，实际传一件货。"
+      "让移动结构的接口与固定端对准，实际传一件货。（进度页：Create）"
      ]
     }
    ]
@@ -66958,7 +66958,7 @@
    "icon": "create:mechanical_arm",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -66971,7 +66971,7 @@
      "icon": "create:mechanical_arm",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -66980,7 +66980,7 @@
       }
      ],
      "text": [
-      "选定输入和输出，让机械臂转运一件货。"
+      "选定输入和输出，让机械臂转运一件货。（进度页：Create）"
      ]
     },
     {
@@ -67002,7 +67002,7 @@
       }
      ],
      "text": [
-      "把烈焰人燃烧室设成输出，让机械臂喂一次燃料。"
+      "把烈焰人燃烧室设成输出，让机械臂喂一次燃料。（进度页：Create）"
      ]
     },
     {
@@ -67015,7 +67015,7 @@
      "icon": "create:brass_funnel",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67024,7 +67024,7 @@
       }
      ],
      "text": [
-      "给同一只机械臂指定至少十个输出点，检查覆盖范围。"
+      "给同一只机械臂指定至少十个输出点，检查覆盖范围。（进度页：Create）"
      ]
     },
     {
@@ -67037,7 +67037,7 @@
      "icon": "minecraft:jukebox",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67046,7 +67046,7 @@
       }
      ],
      "text": [
-      "让机械臂操作唱片机，给旧唱片留出口。"
+      "让机械臂操作唱片机，给旧唱片留出口。（进度页：Create）"
      ]
     },
     {
@@ -67059,7 +67059,7 @@
      "icon": "create:packager",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67068,7 +67068,7 @@
       }
      ],
      "text": [
-      "把打包机靠在库存旁，送出一个实包。"
+      "把打包机靠在库存旁，送出一个实包。（进度页：Create）"
      ]
     },
     {
@@ -67081,7 +67081,7 @@
      "icon": "create:package_frogport",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67090,7 +67090,7 @@
       }
      ],
      "text": [
-      "让蛙港从链式输送机接下包裹，核对地址。"
+      "让蛙港从链式输送机接下包裹，核对地址。（进度页：Create）"
      ]
     },
     {
@@ -67103,7 +67103,7 @@
      "icon": "create:stock_ticker",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67112,7 +67112,7 @@
       }
      ],
      "text": [
-      "安排生物值守库存终端，发出第一笔请求。"
+      "安排生物值守库存终端，发出第一笔请求。（进度页：Create）"
      ]
     },
     {
@@ -67125,7 +67125,7 @@
      "icon": "create:factory_gauge",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67134,7 +67134,7 @@
       }
      ],
      "text": [
-      "调工厂仪表的目标库存，触发一次自动要货。"
+      "调工厂仪表的目标库存，触发一次自动要货。（进度页：Create）"
      ]
     },
     {
@@ -67147,7 +67147,7 @@
      "icon": "create:red_table_cloth",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67156,7 +67156,7 @@
       }
      ],
      "text": [
-      "在桌布上摆出商品并设置交易条件。"
+      "在桌布上摆出商品并设置交易条件。（进度页：Create）"
      ]
     },
     {
@@ -67169,7 +67169,7 @@
      "icon": "create:display_link",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67178,7 +67178,7 @@
       }
      ],
      "text": [
-      "让显示链接把一条实际数据送到看板。"
+      "让显示链接把一条实际数据送到看板。（进度页：Create）"
      ]
     },
     {
@@ -67200,7 +67200,7 @@
       }
      ],
      "text": [
-      "从车站取到站预测，送上显示板。"
+      "从车站取到站预测，送上显示板。（进度页：Create）"
      ]
     },
     {
@@ -67213,7 +67213,7 @@
      "icon": "create:schedule",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67222,7 +67222,7 @@
       }
      ],
      "text": [
-      "把写好的列车时刻表交给司机，先查站名。"
+      "把写好的列车时刻表交给司机，先查站名。（进度页：Create）"
      ]
     },
     {
@@ -67235,7 +67235,7 @@
      "icon": "create:steam_whistle",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67244,7 +67244,7 @@
       }
      ],
      "text": [
-      "把蒸汽笛编入列车，驾驶时试鸣。"
+      "把蒸汽笛编入列车，驾驶时试鸣。（进度页：Create）"
      ]
     },
     {
@@ -67257,7 +67257,7 @@
      "icon": "minecraft:amethyst_block",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67266,7 +67266,7 @@
       }
      ],
      "text": [
-      "检查出口轨道，乘列车穿过传送门。"
+      "检查出口轨道，乘列车穿过传送门。（进度页：Create）"
      ]
     },
     {
@@ -67279,7 +67279,7 @@
      "icon": "create:super_glue",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67288,7 +67288,7 @@
       }
      ],
      "text": [
-      "用强力胶框选方块，别粘住地基。"
+      "用强力胶框选方块，别粘住地基。（进度页：Create）"
      ]
     },
     {
@@ -67301,7 +67301,7 @@
      "icon": "create:mechanical_harvester",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67310,7 +67310,7 @@
       }
      ],
      "text": [
-      "组装带钻头、锯或收割机的移动结构，工具朝外。"
+      "组装带钻头、锯或收割机的移动结构，工具朝外。（进度页：Create）"
      ]
     },
     {
@@ -67332,7 +67332,7 @@
       }
      ],
      "text": [
-      "让矿车结构在车头前方铺轨，检查供轨箱。"
+      "让矿车结构在车头前方铺轨，检查供轨箱。（进度页：Create）"
      ]
     },
     {
@@ -67345,7 +67345,7 @@
      "icon": "create:clockwork_bearing",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67354,7 +67354,7 @@
       }
      ],
      "text": [
-      "在时钟轴承上组装指针，为转动留空。"
+      "在时钟轴承上组装指针，为转动留空。（进度页：Create）"
      ]
     },
     {
@@ -67367,7 +67367,7 @@
      "icon": "create:cuckoo_clock",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67376,7 +67376,7 @@
       }
      ],
      "text": [
-      "把咕咕钟接入动力，在旁等到入睡报时。"
+      "把咕咕钟接入动力，在旁等到入睡报时。（进度页：Create）"
      ]
     }
    ]
@@ -67389,7 +67389,7 @@
    "icon": "create_enchantment_industry:mechanical_grindstone",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -67402,7 +67402,7 @@
      "icon": "create_enchantment_industry:mechanical_grindstone",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67411,7 +67411,7 @@
       }
      ],
      "text": [
-      "让动力砂轮处理一件附魔物品，预留经验出口。"
+      "让动力砂轮处理一件附魔物品，预留经验出口。（进度页：Create: Enchantment Industry）"
      ]
     },
     {
@@ -67424,7 +67424,7 @@
      "icon": "create:experience_nugget",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67433,7 +67433,7 @@
       }
      ],
      "text": [
-      "用经验接口把自己的经验送进储罐。"
+      "用经验接口把自己的经验送进储罐。（进度页：Create: Enchantment Industry）"
      ]
     },
     {
@@ -67455,7 +67455,7 @@
       }
      ],
      "text": [
-      "从有存量的经验接口取回经验，核对液位。"
+      "从有存量的经验接口取回经验，核对液位。（进度页：Create: Enchantment Industry）"
      ]
     },
     {
@@ -67468,7 +67468,7 @@
      "icon": "create_enchantment_industry:super_experience_block",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67477,7 +67477,7 @@
       }
      ],
      "text": [
-      "取得超级经验块，与普通经验块分开存放。"
+      "取得超级经验块，与普通经验块分开存放。（进度页：Create: Enchantment Industry）"
      ]
     },
     {
@@ -67490,7 +67490,7 @@
      "icon": "minecraft:golden_helmet",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67499,7 +67499,7 @@
       }
      ],
      "text": [
-      "把未附魔的物品送入烈焰人附魔机，确认供液。"
+      "把未附魔的物品送入烈焰人附魔机，确认供液。（进度页：Create: Enchantment Industry）"
      ]
     },
     {
@@ -67512,7 +67512,7 @@
      "icon": "minecraft:golden_sword",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67521,7 +67521,7 @@
       }
      ],
      "text": [
-      "用烈焰人锻造机合并两件同种物品。"
+      "用烈焰人锻造机合并两件同种物品。（进度页：Create: Enchantment Industry）"
      ]
     },
     {
@@ -67534,7 +67534,7 @@
      "icon": "create_enchantment_industry:blaze_forger",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67543,7 +67543,7 @@
       }
      ],
      "text": [
-      "用烈焰人锻造机剥离一条附魔，先拿备用件试。"
+      "用烈焰人锻造机剥离一条附魔，先拿备用件试。（进度页：Create: Enchantment Industry）"
      ]
     },
     {
@@ -67556,7 +67556,7 @@
      "icon": "create_enchantment_industry:blaze_enchanter",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67565,7 +67565,7 @@
       }
      ],
      "text": [
-      "用烈焰人附魔机在附魔模板上增加附魔。"
+      "用烈焰人附魔机在附魔模板上增加附魔。（进度页：Create: Enchantment Industry）"
      ]
     },
     {
@@ -67587,7 +67587,7 @@
       }
      ],
      "text": [
-      "把写好的模板交给烈焰人锻造机，匹配适用的装备。"
+      "把写好的模板交给烈焰人锻造机，匹配适用的装备。（进度页：Create: Enchantment Industry）"
      ]
     },
     {
@@ -67600,7 +67600,7 @@
      "icon": "minecraft:name_tag",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67609,7 +67609,7 @@
       }
      ],
      "text": [
-      "用打印机改一件物品的名字，检查输出名称。"
+      "用打印机改一件物品的名字，检查输出名称。（进度页：Create: Enchantment Industry）"
      ]
     },
     {
@@ -67622,7 +67622,7 @@
      "icon": "minecraft:written_book",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67631,7 +67631,7 @@
       }
      ],
      "text": [
-      "用打印机复制一本已签名的书，另备空白本。"
+      "用打印机复制一本已签名的书，另备空白本。（进度页：Create: Enchantment Industry）"
      ]
     },
     {
@@ -67644,7 +67644,7 @@
      "icon": "minecraft:enchanted_book",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67653,7 +67653,7 @@
       }
      ],
      "text": [
-      "给打印机备好经验，复制附魔书。"
+      "给打印机备好经验，复制附魔书。（进度页：Create: Enchantment Industry）"
      ]
     },
     {
@@ -67666,7 +67666,7 @@
      "icon": "create:cardboard_package_12x12",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67675,7 +67675,7 @@
       }
      ],
      "text": [
-      "用打印机改包裹地址，发车前核对收件端。"
+      "用打印机改包裹地址，发车前核对收件端。（进度页：Create: Enchantment Industry）"
      ]
     },
     {
@@ -67688,7 +67688,7 @@
      "icon": "create_dragons_plus:rare_marble_gate_package",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -67697,7 +67697,7 @@
       }
      ],
      "text": [
-      "用打印机更换包裹图案，和地址改印区分开。"
+      "用打印机更换包裹图案，和地址改印区分开。（进度页：Create: Enchantment Industry）"
      ]
     }
    ]
@@ -67710,7 +67710,7 @@
    "icon": "minecraft:emerald",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -67723,7 +67723,7 @@
      "icon": "minecraft:emerald",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -67732,7 +67732,7 @@
       }
      ],
      "text": [
-      "与村中的沉浸工程职业村民交谈，看看各自出售什么。"
+      "与村中的沉浸工程职业村民交谈，看看各自出售什么。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -67754,7 +67754,7 @@
       }
      ],
      "text": [
-      "向结构工程师买矿床地图，动工前先标出矿区。"
+      "向结构工程师买矿床地图，动工前先标出矿区。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -67767,7 +67767,7 @@
      "icon": "immersiveengineering:shader_bag_common",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -67776,7 +67776,7 @@
       }
      ],
      "text": [
-      "向服装商购买着色器包，留给工具外观试样。"
+      "向服装商购买着色器包，留给工具外观试样。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -67789,7 +67789,7 @@
      "icon": "immersiveengineering:coke_oven",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -67798,7 +67798,7 @@
       }
      ],
      "text": [
-      "用工程师锤组装焦炉，检查中间是否留空。"
+      "用工程师锤组装焦炉，检查中间是否留空。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -67820,7 +67820,7 @@
       }
      ],
      "text": [
-      "从焦炉取一桶杂酚油，防止油满停工。"
+      "从焦炉取一桶杂酚油，防止油满停工。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -67842,7 +67842,7 @@
       }
      ],
      "text": [
-      "做一批防腐木，留出搭水车或工作台的用量。"
+      "做一批防腐木，留出搭水车或工作台的用量。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -67855,7 +67855,7 @@
      "icon": "immersiveengineering:blast_furnace",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -67864,7 +67864,7 @@
       }
      ],
      "text": [
-      "照手册搭建并敲成粗制高炉，先备好焦煤。"
+      "照手册搭建并敲成粗制高炉，先备好焦煤。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -67886,7 +67886,7 @@
       }
      ],
      "text": [
-      "组装改良高炉，给两侧预热器留出位置。"
+      "组装改良高炉，给两侧预热器留出位置。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -67899,7 +67899,7 @@
      "icon": "immersiveengineering:dynamo",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -67908,7 +67908,7 @@
       }
      ],
      "text": [
-      "放下动能发电机，让输入面朝向动力轴。"
+      "放下动能发电机，让输入面朝向动力轴。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -67930,7 +67930,7 @@
       }
      ],
      "text": [
-      "安装沉浸工程风车，检查叶片周围的净空。"
+      "安装沉浸工程风车，检查叶片周围的净空。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -67943,7 +67943,7 @@
      "icon": "immersiveengineering:furnace_heater",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -67952,7 +67952,7 @@
       }
      ],
      "text": [
-      "做外置加热器，留出贴靠熔炉的一面。"
+      "做外置加热器，留出贴靠熔炉的一面。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -67965,7 +67965,7 @@
      "icon": "immersiveengineering:powerpack",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -67974,7 +67974,7 @@
       }
      ],
      "text": [
-      "做蓄电背包，出门前确认工具能从背包取电。"
+      "做蓄电背包，出门前确认工具能从背包取电。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -67987,7 +67987,7 @@
      "icon": "immersiveengineering:excavator",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -67996,7 +67996,7 @@
       }
      ],
      "text": [
-      "按手册组装挖掘机，别把出料侧埋进山体。"
+      "按手册组装挖掘机，别把出料侧埋进山体。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68009,7 +68009,7 @@
      "icon": "immersiveengineering:crusher",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68018,7 +68018,7 @@
       }
      ],
      "text": [
-      "组装破碎机，给进料口加护栏。"
+      "组装破碎机，给进料口加护栏。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68031,7 +68031,7 @@
      "icon": "immersiveengineering:metal_press",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68040,7 +68040,7 @@
       }
      ],
      "text": [
-      "按输送方向搭出金属冲压机，预留更换模具的位置。"
+      "按输送方向搭出金属冲压机，预留更换模具的位置。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68053,7 +68053,7 @@
      "icon": "immersiveengineering:arc_furnace",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68062,7 +68062,7 @@
       }
      ],
      "text": [
-      "组装电弧炉，炉顶留出电极检修通道。"
+      "组装电弧炉，炉顶留出电极检修通道。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68075,7 +68075,7 @@
      "icon": "immersiveengineering:silo",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68084,7 +68084,7 @@
       }
      ],
      "text": [
-      "组装筒仓，底部留好定量取料口。"
+      "组装筒仓，底部留好定量取料口。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68097,7 +68097,7 @@
      "icon": "immersiveengineering:squeezer",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68106,7 +68106,7 @@
       }
      ],
      "text": [
-      "组装工业挤压机，为液体和残渣各留一个出口。"
+      "组装工业挤压机，为液体和残渣各留一个出口。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68119,7 +68119,7 @@
      "icon": "immersiveengineering:fermenter",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68128,7 +68128,7 @@
       }
      ],
      "text": [
-      "搭好工业发酵机，原料线接在乙醇出口的另一侧。"
+      "搭好工业发酵机，原料线接在乙醇出口的另一侧。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68141,7 +68141,7 @@
      "icon": "immersiveengineering:refinery",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68150,7 +68150,7 @@
       }
      ],
      "text": [
-      "组装炼油厂，两路进液管分开走。"
+      "组装炼油厂，两路进液管分开走。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68163,7 +68163,7 @@
      "icon": "immersiveengineering:tank",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68172,7 +68172,7 @@
       }
      ],
      "text": [
-      "搭成工业储罐，让罐底管路能单独关断。"
+      "搭成工业储罐，让罐底管路能单独关断。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68185,7 +68185,7 @@
      "icon": "immersiveengineering:diesel_generator",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68194,7 +68194,7 @@
       }
      ],
      "text": [
-      "组装柴油发电机，留出燃料管和电线的检修口。"
+      "组装柴油发电机，留出燃料管和电线的检修口。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68207,7 +68207,7 @@
      "icon": "immersiveengineering:mixer",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68216,7 +68216,7 @@
       }
      ],
      "text": [
-      "组装工业搅拌机，核对进出液面的颜色标记。"
+      "组装工业搅拌机，核对进出液面的颜色标记。（进度页：Immersive Engineering）"
      ]
     }
    ]
@@ -68229,7 +68229,7 @@
    "icon": "immersiveengineering:conveyor_basic",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -68242,7 +68242,7 @@
      "icon": "immersiveengineering:conveyor_basic",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68251,7 +68251,7 @@
       }
      ],
      "text": [
-      "铺一段沉浸工程传送带，箭头对着目标箱。"
+      "铺一段沉浸工程传送带，箭头对着目标箱。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68264,7 +68264,7 @@
      "icon": "immersiveengineering:conveyor_extract",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68273,7 +68273,7 @@
       }
      ],
      "text": [
-      "做抽取传送带，用来主动从库存取货。"
+      "做抽取传送带，用来主动从库存取货。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68286,7 +68286,7 @@
      "icon": "immersiveengineering:conveyor_dropper",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68295,7 +68295,7 @@
       }
      ],
      "text": [
-      "做下投传送带，在接货箱上方预留下料口。"
+      "做下投传送带，在接货箱上方预留下料口。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68308,7 +68308,7 @@
      "icon": "immersiveengineering:sorter",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68317,7 +68317,7 @@
       }
      ],
      "text": [
-      "做物品路由器，分配出口时留一面收杂物。"
+      "做物品路由器，分配出口时留一面收杂物。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68330,7 +68330,7 @@
      "icon": "immersiveengineering:item_batcher",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68339,7 +68339,7 @@
       }
      ],
      "text": [
-      "做物品分批器，按一次加工需要的比例备货。"
+      "做物品分批器，按一次加工需要的比例备货。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68352,7 +68352,7 @@
      "icon": "immersiveengineering:fluid_pump",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68361,7 +68361,7 @@
       }
      ],
      "text": [
-      "做沉浸工程流体泵，勘察坑底能接管的位置。"
+      "做沉浸工程流体泵，勘察坑底能接管的位置。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68374,7 +68374,7 @@
      "icon": "immersiveengineering:sheetmetal_iron",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68383,7 +68383,7 @@
       }
      ],
      "text": [
-      "做金属薄板方块，按多方块手册核算外壳。"
+      "做金属薄板方块，按多方块手册核算外壳。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68396,7 +68396,7 @@
      "icon": "immersiveengineering:plate_duroplast",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68405,7 +68405,7 @@
       }
      ],
      "text": [
-      "取得热固塑料板，装箱前核对压制成品。"
+      "取得热固塑料板，装箱前核对压制成品。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68418,7 +68418,7 @@
      "icon": "immersiveengineering:buzzsaw",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68427,7 +68427,7 @@
       }
      ],
      "text": [
-      "做圆锯，出发前核对锯片和燃料。"
+      "做圆锯，出发前核对锯片和燃料。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68440,7 +68440,7 @@
      "icon": "immersiveengineering:drill",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68449,7 +68449,7 @@
       }
      ],
      "text": [
-      "做采矿钻机，按目标岩层选钻头。"
+      "做采矿钻机，按目标岩层选钻头。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68462,7 +68462,7 @@
      "icon": "immersiveengineering:revolver",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68471,7 +68471,7 @@
       }
      ],
      "text": [
-      "做左轮手枪，单独备一盒适配弹药。"
+      "做左轮手枪，单独备一盒适配弹药。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68484,7 +68484,7 @@
      "icon": "immersiveengineering:railgun",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68493,7 +68493,7 @@
       }
      ],
      "text": [
-      "做电磁炮，分别核对蓄电和弹体。"
+      "做电磁炮，分别核对蓄电和弹体。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68506,7 +68506,7 @@
      "icon": "immersiveengineering:chemthrower",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68515,7 +68515,7 @@
       }
      ],
      "text": [
-      "做化学喷射器，试装液体前查清作用。"
+      "做化学喷射器，试装液体前查清作用。（进度页：Immersive Engineering）"
      ]
     },
     {
@@ -68528,7 +68528,7 @@
      "icon": "minecraft:white_banner",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "nexus2_intro"
      ],
      "tasks": [
       {
@@ -68537,7 +68537,7 @@
       }
      ],
      "text": [
-      "用左轮、电磁炮或化学喷射器击败一名灾厄村民。"
+      "用左轮、电磁炮或化学喷射器击败一名灾厄村民。（进度页：Immersive Engineering）"
      ]
     }
    ]
@@ -68550,7 +68550,7 @@
    "icon": "ae2:meteorite_compass",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -68563,7 +68563,7 @@
      "icon": "ae2:meteorite_compass",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "nexus3_intro"
      ],
      "tasks": [
       {
@@ -68572,7 +68572,7 @@
       }
      ],
      "text": [
-      "制作陨石罗盘，先记下出发点再沿针走。"
+      "制作陨石罗盘，先记下出发点再沿针走。（进度页：Applied Energistics 2）"
      ]
     },
     {
@@ -68594,7 +68594,7 @@
       }
      ],
      "text": [
-      "取到充能赛特斯石英水晶，和普通水晶分盒。"
+      "取到充能赛特斯石英水晶，和普通水晶分盒。（进度页：Applied Energistics 2）"
      ]
     },
     {
@@ -68607,7 +68607,7 @@
      "icon": "ae2:fluix_crystal",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "nexus3_intro"
      ],
      "tasks": [
       {
@@ -68616,7 +68616,7 @@
       }
      ],
      "text": [
-      "制得福鲁伊克斯水晶，为线缆和元件留样。"
+      "制得福鲁伊克斯水晶，为线缆和元件留样。（进度页：Applied Energistics 2）"
      ]
     },
     {
@@ -68629,7 +68629,7 @@
      "icon": "ae2:growth_accelerator",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "nexus3_intro"
      ],
      "tasks": [
       {
@@ -68638,7 +68638,7 @@
       }
      ],
      "text": [
-      "做晶体催生器，为晶芽预留生长面。"
+      "做晶体催生器，为晶芽预留生长面。（进度页：Applied Energistics 2）"
      ]
     },
     {
@@ -68651,7 +68651,7 @@
      "icon": "ae2:fluix_glass_cable",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "nexus3_intro"
      ],
      "tasks": [
       {
@@ -68660,7 +68660,7 @@
       }
      ],
      "text": [
-      "制得一段 ME 玻璃线缆，先规划第一条支路。"
+      "制得一段 ME 玻璃线缆，先规划第一条支路。（进度页：Applied Energistics 2）"
      ]
     },
     {
@@ -68673,7 +68673,7 @@
      "icon": "ae2:network_tool",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "nexus3_intro"
      ],
      "tasks": [
       {
@@ -68682,7 +68682,7 @@
       }
      ],
      "text": [
-      "制作网络工具，排查设备离线时先检查供电。"
+      "制作网络工具，排查设备离线时先检查供电。（进度页：Applied Energistics 2）"
      ]
     },
     {
@@ -68704,7 +68704,7 @@
       }
      ],
      "text": [
-      "让同一张网用上八个频道，数正在工作的设备。"
+      "让同一张网用上八个频道，数正在工作的设备。（进度页：Applied Energistics 2）"
      ]
     },
     {
@@ -68717,7 +68717,7 @@
      "icon": "ae2:controller",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "nexus3_intro"
      ],
      "tasks": [
       {
@@ -68726,7 +68726,7 @@
       }
      ],
      "text": [
-      "做 ME 控制器，为不同线束分配出线面。"
+      "做 ME 控制器，为不同线束分配出线面。（进度页：Applied Energistics 2）"
      ]
     },
     {
@@ -68739,7 +68739,7 @@
      "icon": "ae2:me_p2p_tunnel",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "nexus3_intro"
      ],
      "tasks": [
       {
@@ -68748,7 +68748,7 @@
       }
      ],
      "text": [
-      "做点对点通道，把输入端和各出口标清。"
+      "做点对点通道，把输入端和各出口标清。（进度页：Applied Energistics 2）"
      ]
     },
     {
@@ -68761,7 +68761,7 @@
      "icon": "ae2:storage_bus",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "nexus3_intro"
      ],
      "tasks": [
       {
@@ -68770,7 +68770,7 @@
       }
      ],
      "text": [
-      "做存储总线，把外部仓库接入的那一面留空。"
+      "做存储总线，把外部仓库接入的那一面留空。（进度页：Applied Energistics 2）"
      ]
     },
     {
@@ -68792,7 +68792,7 @@
       }
      ],
      "text": [
-      "把存储总线对准接口放置，避免两侧线缆短接。"
+      "把存储总线对准接口放置，避免两侧线缆短接。（进度页：Applied Energistics 2）"
      ]
     },
     {
@@ -68805,7 +68805,7 @@
      "icon": "ae2:io_port",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "nexus3_intro"
      ],
      "tasks": [
       {
@@ -68814,7 +68814,7 @@
       }
      ],
      "text": [
-      "制作 ME IO 端口，迁移前检查传输方向。"
+      "制作 ME IO 端口，迁移前检查传输方向。（进度页：Applied Energistics 2）"
      ]
     },
     {
@@ -68827,7 +68827,7 @@
      "icon": "ae2:portable_item_cell_1k",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "nexus3_intro"
      ],
      "tasks": [
       {
@@ -68836,7 +68836,7 @@
       }
      ],
      "text": [
-      "制作便携物品存储元件，出门前充电。"
+      "制作便携物品存储元件，出门前充电。（进度页：Applied Energistics 2）"
      ]
     },
     {
@@ -68849,7 +68849,7 @@
      "icon": "ae2:facade",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "nexus3_intro"
      ],
      "tasks": [
       {
@@ -68858,7 +68858,7 @@
       }
      ],
      "text": [
-      "制作线缆伪装板，给检修口留个标记。"
+      "制作线缆伪装板，给检修口留个标记。（进度页：Applied Energistics 2）"
      ]
     },
     {
@@ -68871,7 +68871,7 @@
      "icon": "ae2:pattern_encoding_terminal",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "nexus3_intro"
      ],
      "tasks": [
       {
@@ -68880,7 +68880,7 @@
       }
      ],
      "text": [
-      "做样板编码终端，区分合成与加工两种样板。"
+      "做样板编码终端，区分合成与加工两种样板。（进度页：Applied Energistics 2）"
      ]
     },
     {
@@ -68893,7 +68893,7 @@
      "icon": "ae2:spatial_io_port",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "nexus5_intro"
      ],
      "tasks": [
       {
@@ -68902,7 +68902,7 @@
       }
      ],
      "text": [
-      "做空间 IO 端口，先规划一个空置试验区。"
+      "做空间 IO 端口，先规划一个空置试验区。（进度页：Applied Energistics 2）"
      ]
     }
    ]
@@ -68915,7 +68915,7 @@
    "icon": "mekanism:configurator",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -68928,7 +68928,7 @@
      "icon": "mekanism:configurator",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -68937,7 +68937,7 @@
       }
      ],
      "text": [
-      "做配置器，核对机器输入与输出面的颜色。"
+      "做配置器，核对机器输入与输出面的颜色。（进度页：Mekanism）"
      ]
     },
     {
@@ -68950,7 +68950,7 @@
      "icon": "mekanism:network_reader",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -68959,7 +68959,7 @@
       }
      ],
      "text": [
-      "取得网络读取器，断流时对准传输线检查。"
+      "取得网络读取器，断流时对准传输线检查。（进度页：Mekanism）"
      ]
     },
     {
@@ -68981,7 +68981,7 @@
       }
      ],
      "text": [
-      "用高一阶的合金升级已铺设的传输线。"
+      "用高一阶的合金升级已铺设的传输线。（进度页：Mekanism）"
      ]
     },
     {
@@ -68994,7 +68994,7 @@
      "icon": "mekanism:configuration_card",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -69003,7 +69003,7 @@
       }
      ],
      "text": [
-      "用配置卡从一台机器复制设置，再写到同类机器。"
+      "用配置卡从一台机器复制设置，再写到同类机器。（进度页：Mekanism）"
      ]
     },
     {
@@ -69016,7 +69016,7 @@
      "icon": "mekanism:gauge_dropper",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -69025,7 +69025,7 @@
       }
      ],
      "text": [
-      "在机器界面的槽位上用滴管，别混入另一种化学品。"
+      "在机器界面的槽位上用滴管，别混入另一种化学品。（进度页：Mekanism）"
      ]
     },
     {
@@ -69038,7 +69038,7 @@
      "icon": "mekanism:electric_pump",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -69047,7 +69047,7 @@
       }
      ],
      "text": [
-      "制作电动泵，给底部吸入口预留水源。"
+      "制作电动泵，给底部吸入口预留水源。（进度页：Mekanism）"
      ]
     },
     {
@@ -69060,7 +69060,7 @@
      "icon": "mekanism:basic_mechanical_pipe",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -69069,7 +69069,7 @@
       }
      ],
      "text": [
-      "制作机械管道，用它输液而非输气。"
+      "制作机械管道，用它输液而非输气。（进度页：Mekanism）"
      ]
     },
     {
@@ -69091,7 +69091,7 @@
       }
      ],
      "text": [
-      "制作流体灌注机，先圈定要填的区域。"
+      "制作流体灌注机，先圈定要填的区域。（进度页：Mekanism）"
      ]
     },
     {
@@ -69104,7 +69104,7 @@
      "icon": "mekanism:basic_pressurized_tube",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -69113,7 +69113,7 @@
       }
      ],
      "text": [
-      "制作加压管道，接到化学品出口。"
+      "制作加压管道，接到化学品出口。（进度页：Mekanism）"
      ]
     },
     {
@@ -69126,7 +69126,7 @@
      "icon": "mekanism:basic_thermodynamic_conductor",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -69135,7 +69135,7 @@
       }
      ],
      "text": [
-      "制作热力导线，单独规划热源和用热端。"
+      "制作热力导线，单独规划热源和用热端。（进度页：Mekanism）"
      ]
     },
     {
@@ -69148,7 +69148,7 @@
      "icon": "mekanism:restrictive_transporter",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -69157,7 +69157,7 @@
       }
      ],
      "text": [
-      "做限制性物流管道，把溢出仓放在低优先级支路。"
+      "做限制性物流管道，把溢出仓放在低优先级支路。（进度页：Mekanism）"
      ]
     },
     {
@@ -69170,7 +69170,7 @@
      "icon": "mekanism:diversion_transporter",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -69179,7 +69179,7 @@
       }
      ],
      "text": [
-      "做分流物流管道，按红石信号控制支路。"
+      "做分流物流管道，按红石信号控制支路。（进度页：Mekanism）"
      ]
     },
     {
@@ -69192,7 +69192,7 @@
      "icon": "mekanism:basic_bin",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -69201,7 +69201,7 @@
       }
      ],
      "text": [
-      "做箱柜，挑一种大宗原料单独存放。"
+      "做箱柜，挑一种大宗原料单独存放。（进度页：Mekanism）"
      ]
     },
     {
@@ -69214,7 +69214,7 @@
      "icon": "mekanism:cardboard_box",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -69223,7 +69223,7 @@
       }
      ],
      "text": [
-      "用纸箱包住方块，搬到新址后拆箱。"
+      "用纸箱包住方块，搬到新址后拆箱。（进度页：Mekanism）"
      ]
     },
     {
@@ -69236,7 +69236,7 @@
      "icon": "mekanism:robit",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -69245,7 +69245,7 @@
       }
      ],
      "text": [
-      "把机器人放上充电板，检查它是否出现。"
+      "把机器人放上充电板，检查它是否出现。（进度页：Mekanism）"
      ]
     },
     {
@@ -69258,7 +69258,7 @@
      "icon": "mekanism:seismic_vibrator",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -69267,7 +69267,7 @@
       }
      ],
      "text": [
-      "备齐震动仪和读取器，启动后查看地层读数。"
+      "备齐震动仪和读取器，启动后查看地层读数。（进度页：Mekanism）"
      ]
     },
     {
@@ -69280,7 +69280,7 @@
      "icon": "mekanism:upgrade_stone_generator",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -69289,7 +69289,7 @@
       }
      ],
      "text": [
-      "做造石升级，给采掘后的空洞准备填料。"
+      "做造石升级，给采掘后的空洞准备填料。（进度页：Mekanism）"
      ]
     },
     {
@@ -69302,7 +69302,7 @@
      "icon": "mekanism:precision_sawmill",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -69311,7 +69311,7 @@
       }
      ],
      "text": [
-      "做精密锯木机，给木屑留独立出口。"
+      "做精密锯木机，给木屑留独立出口。（进度页：Mekanism）"
      ]
     },
     {
@@ -69324,7 +69324,7 @@
      "icon": "mekanism:nutritional_liquifier",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -69333,7 +69333,7 @@
       }
      ],
      "text": [
-      "做营养液化机，准备容器接营养糊。"
+      "做营养液化机，准备容器接营养糊。（进度页：Mekanism）"
      ]
     },
     {
@@ -69355,7 +69355,7 @@
       }
      ],
      "text": [
-      "把营养糊灌满一只水壶，检查余量条。"
+      "把营养糊灌满一只水壶，检查余量条。（进度页：Mekanism）"
      ]
     },
     {
@@ -69368,7 +69368,7 @@
      "icon": "mekanism:qio_drive_base",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -69377,7 +69377,7 @@
       }
      ],
      "text": [
-      "制作 QIO 驱动器，先看物品种类上限。"
+      "制作 QIO 驱动器，先看物品种类上限。（进度页：Mekanism）"
      ]
     },
     {
@@ -69399,7 +69399,7 @@
       }
      ],
      "text": [
-      "制作 QIO 驱动器阵列，给各频率留好标识。"
+      "制作 QIO 驱动器阵列，给各频率留好标识。（进度页：Mekanism）"
      ]
     },
     {
@@ -69412,7 +69412,7 @@
      "icon": "mekanism:qio_importer",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -69421,7 +69421,7 @@
       }
      ],
      "text": [
-      "做 QIO 输入器，从外部容器往网络送货。"
+      "做 QIO 输入器，从外部容器往网络送货。（进度页：Mekanism）"
      ]
     },
     {
@@ -69434,7 +69434,7 @@
      "icon": "mekanism:qio_exporter",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -69443,7 +69443,7 @@
       }
      ],
      "text": [
-      "做 QIO 输出器，为目标箱设置取货种类。"
+      "做 QIO 输出器，为目标箱设置取货种类。（进度页：Mekanism）"
      ]
     },
     {
@@ -69456,7 +69456,7 @@
      "icon": "mekanism:qio_redstone_adapter",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -69465,7 +69465,7 @@
       }
      ],
      "text": [
-      "做 QIO 红石适配器，选定监测物和阈值。"
+      "做 QIO 红石适配器，选定监测物和阈值。（进度页：Mekanism）"
      ]
     },
     {
@@ -69478,7 +69478,7 @@
      "icon": "mekanism:portable_qio_dashboard",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "nexus4_intro"
      ],
      "tasks": [
       {
@@ -69487,7 +69487,7 @@
       }
      ],
      "text": [
-      "做便携 QIO 面板，外出前绑定正确频率。"
+      "做便携 QIO 面板，外出前绑定正确频率。（进度页：Mekanism）"
      ]
     }
    ]
@@ -69500,7 +69500,7 @@
    "icon": "mekanism:basic_energy_cube",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -69513,7 +69513,7 @@
      "icon": "mekanism:basic_energy_cube",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "nexus5_intro"
      ],
      "tasks": [
       {
@@ -69522,7 +69522,7 @@
       }
      ],
      "text": [
-      "制作能量立方，给启动电流留余量。"
+      "制作能量立方，给启动电流留余量。（进度页：Mekanism）"
      ]
     },
     {
@@ -69535,7 +69535,7 @@
      "icon": "mekanism:basic_universal_cable",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "nexus5_intro"
      ],
      "tasks": [
       {
@@ -69544,7 +69544,7 @@
       }
      ],
      "text": [
-      "制作通用线缆，核对额定输送量。"
+      "制作通用线缆，核对额定输送量。（进度页：Mekanism）"
      ]
     },
     {
@@ -69557,7 +69557,7 @@
      "icon": "mekanism:industrial_alarm",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "nexus5_intro"
      ],
      "tasks": [
       {
@@ -69566,7 +69566,7 @@
       }
      ],
      "text": [
-      "制作工业警报器，给停机信号留接线面。"
+      "制作工业警报器，给停机信号留接线面。（进度页：Mekanism）"
      ]
     },
     {
@@ -69579,7 +69579,7 @@
      "icon": "mekanism:security_desk",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "nexus5_intro"
      ],
      "tasks": [
       {
@@ -69588,7 +69588,7 @@
       }
      ],
      "text": [
-      "制作安全台，联机前先核对设备权限。"
+      "制作安全台，联机前先核对设备权限。（进度页：Mekanism）"
      ]
     },
     {
@@ -69601,7 +69601,7 @@
      "icon": "mekanism:enriched_redstone",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "nexus5_intro"
      ],
      "tasks": [
       {
@@ -69610,7 +69610,7 @@
       }
      ],
      "text": [
-      "取到一种富集注入料，比较普通原料与富集件的注入值。"
+      "取到一种富集注入料，比较普通原料与富集件的注入值。（进度页：Mekanism）"
      ]
     },
     {
@@ -69623,7 +69623,7 @@
      "icon": "mekanism:formulaic_assemblicator",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "nexus5_intro"
      ],
      "tasks": [
       {
@@ -69632,7 +69632,7 @@
       }
      ],
      "text": [
-      "制作配方装配机，为录制配方准备一个样件。"
+      "制作配方装配机，为录制配方准备一个样件。（进度页：Mekanism）"
      ]
     },
     {
@@ -69645,7 +69645,7 @@
      "icon": "mekanism:basic_tier_installer",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "nexus5_intro"
      ],
      "tasks": [
       {
@@ -69654,7 +69654,7 @@
       }
      ],
      "text": [
-      "做工厂安装器，先核对机器当前等级。"
+      "做工厂安装器，先核对机器当前等级。（进度页：Mekanism）"
      ]
     },
     {
@@ -69667,7 +69667,7 @@
      "icon": "mekanism:chemical_crystallizer",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "nexus5_intro"
      ],
      "tasks": [
       {
@@ -69676,7 +69676,7 @@
       }
      ],
      "text": [
-      "备齐化学溶解室、清洗机和结晶器，脏浆与净浆分管。"
+      "备齐化学溶解室、清洗机和结晶器，脏浆与净浆分管。（进度页：Mekanism）"
      ]
     },
     {
@@ -69689,7 +69689,7 @@
      "icon": "mekanism:hazmat_gown",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "nexus5_intro"
      ],
      "tasks": [
       {
@@ -69698,7 +69698,7 @@
       }
      ],
      "text": [
-      "备齐整套防辐射服，进场前逐件检查。"
+      "备齐整套防辐射服，进场前逐件检查。（进度页：Mekanism）"
      ]
     },
     {
@@ -69711,7 +69711,7 @@
      "icon": "mekanism:geiger_counter",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "nexus5_intro"
      ],
      "tasks": [
       {
@@ -69720,7 +69720,7 @@
       }
      ],
      "text": [
-      "在安全区使用盖革计数器，留作环境基线。"
+      "在安全区使用盖革计数器，留作环境基线。（进度页：Mekanism）"
      ]
     },
     {
@@ -69742,7 +69742,7 @@
       }
      ],
      "text": [
-      "使用剂量计查看自身读数，与环境读数区分。"
+      "使用剂量计查看自身读数，与环境读数区分。（进度页：Mekanism）"
      ]
     },
     {
@@ -69755,7 +69755,7 @@
      "icon": "mekanism:radioactive_waste_barrel",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "nexus5_intro"
      ],
      "tasks": [
       {
@@ -69764,7 +69764,7 @@
       }
      ],
      "text": [
-      "制作放射性废料桶，接入前预留冗余容量。"
+      "制作放射性废料桶，接入前预留冗余容量。（进度页：Mekanism）"
      ]
     },
     {
@@ -69777,7 +69777,7 @@
      "icon": "mekanism:yellow_cake_uranium",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "nexus5_intro"
      ],
      "tasks": [
       {
@@ -69786,7 +69786,7 @@
       }
      ],
      "text": [
-      "取得铀黄饼，避免和燃料成品混仓。"
+      "取得铀黄饼，避免和燃料成品混仓。（进度页：Mekanism）"
      ]
     },
     {
@@ -69799,7 +69799,7 @@
      "icon": "mekanism:solar_neutron_activator",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "nexus5_intro"
      ],
      "tasks": [
       {
@@ -69808,7 +69808,7 @@
       }
      ],
      "text": [
-      "制作太阳能中子活化器，给它留一片开阔天空。"
+      "制作太阳能中子活化器，给它留一片开阔天空。（进度页：Mekanism）"
      ]
     },
     {
@@ -69821,7 +69821,7 @@
      "icon": "mekanism:pellet_plutonium",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "nexus5_intro"
      ],
      "tasks": [
       {
@@ -69830,7 +69830,7 @@
       }
      ],
      "text": [
-      "制得钚丸，核对废料进入离心路线。"
+      "制得钚丸，核对废料进入离心路线。（进度页：Mekanism）"
      ]
     },
     {
@@ -69843,7 +69843,7 @@
      "icon": "mekanism:pellet_polonium",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "nexus5_intro"
      ],
      "tasks": [
       {
@@ -69852,7 +69852,7 @@
       }
      ],
      "text": [
-      "制得钋丸，给活化生产线留出昼夜缓冲。"
+      "制得钋丸，给活化生产线留出昼夜缓冲。（进度页：Mekanism）"
      ]
     },
     {
@@ -69865,7 +69865,7 @@
      "icon": "mekanism:pellet_antimatter",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "nexus5_intro"
      ],
      "tasks": [
       {
@@ -69874,7 +69874,7 @@
       }
      ],
      "text": [
-      "制得反物质球，先查超临界移相器供电。"
+      "制得反物质球，先查超临界移相器供电。（进度页：Mekanism）"
      ]
     },
     {
@@ -69887,7 +69887,7 @@
      "icon": "mekanism:modification_station",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "nexus5_intro"
      ],
      "tasks": [
       {
@@ -69896,7 +69896,7 @@
       }
      ],
      "text": [
-      "做改造站，为模块装卸预留电量。"
+      "做改造站，为模块装卸预留电量。（进度页：Mekanism）"
      ]
     },
     {
@@ -69909,7 +69909,7 @@
      "icon": "mekanism:free_runners",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "nexus5_intro"
      ],
      "tasks": [
       {
@@ -69918,7 +69918,7 @@
       }
      ],
      "text": [
-      "做自由跑鞋，先在地面检查电量。"
+      "做自由跑鞋，先在地面检查电量。（进度页：Mekanism）"
      ]
     },
     {
@@ -69931,7 +69931,7 @@
      "icon": "mekanism:scuba_mask",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "nexus5_intro"
      ],
      "tasks": [
       {
@@ -69940,7 +69940,7 @@
       }
      ],
      "text": [
-      "备齐潜水面罩和气罐，入水前查供气。"
+      "备齐潜水面罩和气罐，入水前查供气。（进度页：Mekanism）"
      ]
     },
     {
@@ -69962,7 +69962,7 @@
       }
      ],
      "text": [
-      "制作传送核心，按两端装置准备材料。"
+      "制作传送核心，按两端装置准备材料。（进度页：Mekanism）"
      ]
     },
     {
@@ -69984,7 +69984,7 @@
       }
      ],
      "text": [
-      "取得传送机，配好频率并完成一次传送。"
+      "取得传送机，配好频率并完成一次传送。（进度页：Mekanism）"
      ]
     }
    ]
@@ -69997,7 +69997,7 @@
    "icon": "pneumaticcraft:pneumatic_wrench",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -70010,7 +70010,7 @@
      "icon": "pneumaticcraft:pneumatic_wrench",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "artisan3_intro"
      ],
      "tasks": [
       {
@@ -70019,7 +70019,7 @@
       }
      ],
      "text": [
-      "取得气动扳手，拆气动设备前先看压力表。"
+      "取得气动扳手，拆气动设备前先看压力表。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70041,7 +70041,7 @@
       }
      ],
      "text": [
-      "在充气站给扳手充气，观察工具压力条。"
+      "在充气站给扳手充气，观察工具压力条。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70054,7 +70054,7 @@
      "icon": "pneumaticcraft:pressure_chamber_wall",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "artisan3_intro"
      ],
      "tasks": [
       {
@@ -70063,7 +70063,7 @@
       }
      ],
      "text": [
-      "拼成压力室，检查边角与阀门是否封闭。"
+      "拼成压力室，检查边角与阀门是否封闭。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70076,7 +70076,7 @@
      "icon": "pneumaticcraft:liquid_compressor",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "artisan3_intro"
      ],
      "tasks": [
       {
@@ -70085,7 +70085,7 @@
       }
      ],
      "text": [
-      "做液体压缩机，先查燃料能否使用。"
+      "做液体压缩机，先查燃料能否使用。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70098,7 +70098,7 @@
      "icon": "pneumaticcraft:flux_compressor",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "artisan3_intro"
      ],
      "tasks": [
       {
@@ -70107,7 +70107,7 @@
       }
      ],
      "text": [
-      "做电力压缩机，把电源和气路分开接。"
+      "做电力压缩机，把电源和气路分开接。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70120,7 +70120,7 @@
      "icon": "pneumaticcraft:vortex_tube",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "artisan3_intro"
      ],
      "tasks": [
       {
@@ -70129,7 +70129,7 @@
       }
      ],
      "text": [
-      "做涡流管，辨认热端和冷端后再接负载。"
+      "做涡流管，辨认热端和冷端后再接负载。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70142,7 +70142,7 @@
      "icon": "pneumaticcraft:oil_bucket",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "artisan3_intro"
      ],
      "tasks": [
       {
@@ -70151,7 +70151,7 @@
       }
      ],
      "text": [
-      "收集一桶气动工艺原油，核对流体来源。"
+      "收集一桶气动工艺原油，核对流体来源。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70164,7 +70164,7 @@
      "icon": "pneumaticcraft:refinery",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "artisan3_intro"
      ],
      "tasks": [
       {
@@ -70173,7 +70173,7 @@
       }
      ],
      "text": [
-      "备齐炼油控制器与至少两个输出口，按馏分安排层数。"
+      "备齐炼油控制器与至少两个输出口，按馏分安排层数。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70195,7 +70195,7 @@
       }
      ],
      "text": [
-      "从分馏线接一桶液化石油气，标清罐口。"
+      "从分馏线接一桶液化石油气，标清罐口。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70208,7 +70208,7 @@
      "icon": "pneumaticcraft:thermopneumatic_processing_plant",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "artisan3_intro"
      ],
      "tasks": [
       {
@@ -70217,7 +70217,7 @@
       }
      ],
      "text": [
-      "制作热气动加工厂，给加热面和供气端留位置。"
+      "制作热气动加工厂，给加热面和供气端留位置。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70239,7 +70239,7 @@
       }
      ],
      "text": [
-      "取得一桶润滑油，维护用油单独留存。"
+      "取得一桶润滑油，维护用油单独留存。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70252,7 +70252,7 @@
      "icon": "pneumaticcraft:yeast_culture_bucket",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "artisan3_intro"
      ],
      "tasks": [
       {
@@ -70261,7 +70261,7 @@
       }
      ],
      "text": [
-      "备好一桶酵母培养液，留样再扩大生产。"
+      "备好一桶酵母培养液，留样再扩大生产。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70283,7 +70283,7 @@
       }
      ],
      "text": [
-      "装一桶气动工艺乙醇，核对与植物油的配比。"
+      "装一桶气动工艺乙醇，核对与植物油的配比。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70305,7 +70305,7 @@
       }
      ],
      "text": [
-      "装满一桶气动工艺生物柴油，接机前核对燃料表。"
+      "装满一桶气动工艺生物柴油，接机前核对燃料表。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70318,7 +70318,7 @@
      "icon": "pneumaticcraft:assembly_controller",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "artisan3_intro"
      ],
      "tasks": [
       {
@@ -70327,7 +70327,7 @@
       }
      ],
      "text": [
-      "制作装配控制器，为机械臂和平台安排位置。"
+      "制作装配控制器，为机械臂和平台安排位置。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70340,7 +70340,7 @@
      "icon": "pneumaticcraft:advanced_pressure_tube",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "artisan3_intro"
      ],
      "tasks": [
       {
@@ -70349,7 +70349,7 @@
       }
      ],
      "text": [
-      "制得高级压力管，升压前查全线耐压。"
+      "制得高级压力管，升压前查全线耐压。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70362,7 +70362,7 @@
      "icon": "pneumaticcraft:aphorism_tile",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "artisan3_intro"
      ],
      "tasks": [
       {
@@ -70371,7 +70371,7 @@
       }
      ],
      "text": [
-      "做出格言板，为气路标注用途。"
+      "做出格言板，为气路标注用途。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70384,7 +70384,7 @@
      "icon": "pneumaticcraft:jackhammer",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "artisan3_intro"
      ],
      "tasks": [
       {
@@ -70393,7 +70393,7 @@
       }
      ],
      "text": [
-      "制作风镐，动工前核对钻头和压力。"
+      "制作风镐，动工前核对钻头和压力。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70415,7 +70415,7 @@
       }
      ],
      "text": [
-      "做下界合金钻头，给风镐换上耐用钻具。"
+      "做下界合金钻头，给风镐换上耐用钻具。（进度页：PneumaticCraft）"
      ]
     }
    ]
@@ -70428,7 +70428,7 @@
    "icon": "pneumaticcraft:programmer",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -70441,7 +70441,7 @@
      "icon": "pneumaticcraft:programmer",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "nexus3_intro"
      ],
      "tasks": [
       {
@@ -70450,7 +70450,7 @@
       }
      ],
      "text": [
-      "取得编程器，给无人机留一个起降点。"
+      "取得编程器，给无人机留一个起降点。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70472,7 +70472,7 @@
       }
      ],
      "text": [
-      "备好编程拼图，先在纸上排出起点和动作。"
+      "备好编程拼图，先在纸上排出起点和动作。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70494,7 +70494,7 @@
       }
      ],
      "text": [
-      "把一段短程序实际写入无人机，先划定小范围。"
+      "把一段短程序实际写入无人机，先划定小范围。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70507,7 +70507,7 @@
      "icon": "pneumaticcraft:programmable_controller",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "nexus3_intro"
      ],
      "tasks": [
       {
@@ -70516,7 +70516,7 @@
       }
      ],
      "text": [
-      "做可编程控制器，给固定工位保留相同流程。"
+      "做可编程控制器，给固定工位保留相同流程。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70529,7 +70529,7 @@
      "icon": "pneumaticcraft:logistics_frame_passive_provider",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "nexus3_intro"
      ],
      "tasks": [
       {
@@ -70538,7 +70538,7 @@
       }
      ],
      "text": [
-      "取得被动供应和请求两种物流框架，先分清两端。"
+      "取得被动供应和请求两种物流框架，先分清两端。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70551,7 +70551,7 @@
      "icon": "pneumaticcraft:logistics_configurator",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "nexus3_intro"
      ],
      "tasks": [
       {
@@ -70560,7 +70560,7 @@
       }
      ],
      "text": [
-      "做物流配置器，为试货设置一个明确目标箱。"
+      "做物流配置器，为试货设置一个明确目标箱。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70582,7 +70582,7 @@
       }
      ],
      "text": [
-      "在供需框架附近部署物流无人机，检查工作范围。"
+      "在供需框架附近部署物流无人机，检查工作范围。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70595,7 +70595,7 @@
      "icon": "pneumaticcraft:aerial_interface",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "nexus3_intro"
      ],
      "tasks": [
       {
@@ -70604,7 +70604,7 @@
       }
      ],
      "text": [
-      "制作空中接口，接入前先留出背包空间。"
+      "制作空中接口，接入前先留出背包空间。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70617,7 +70617,7 @@
      "icon": "pneumaticcraft:pneumatic_helmet",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "nexus3_intro"
      ],
      "tasks": [
       {
@@ -70626,7 +70626,7 @@
       }
      ],
      "text": [
-      "穿齐四件气动盔甲，逐件检查压力。"
+      "穿齐四件气动盔甲，逐件检查压力。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70648,7 +70648,7 @@
       }
      ],
      "text": [
-      "在开阔地用气动靴的喷气升级离地，留足降落压力。"
+      "在开阔地用气动靴的喷气升级离地，留足降落压力。（进度页：PneumaticCraft）"
      ]
     },
     {
@@ -70661,7 +70661,7 @@
      "icon": "pneumaticcraft:amadron_tablet",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "nexus3_intro"
      ],
      "tasks": [
       {
@@ -70670,7 +70670,7 @@
       }
      ],
      "text": [
-      "制作交易平板，选定用于收货的容器。"
+      "制作交易平板，选定用于收货的容器。（进度页：PneumaticCraft）"
      ]
     }
    ]
@@ -70683,7 +70683,7 @@
    "icon": "minecolonies:resourcescroll",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -70705,7 +70705,7 @@
       }
      ],
      "text": [
-      "备好材料，在居民请求页按交付按钮。"
+      "备好材料，在居民请求页按交付按钮。（进度页：MineColonies）"
      ]
     },
     {
@@ -70727,7 +70727,7 @@
       }
      ],
      "text": [
-      "让建筑工完成自己的小屋，检查缺料清单。"
+      "让建筑工完成自己的小屋，检查缺料清单。（进度页：MineColonies）"
      ]
     },
     {
@@ -70749,7 +70749,7 @@
       }
      ],
      "text": [
-      "让建筑工建成住宅，核对能收住多少人。"
+      "让建筑工建成住宅，核对能收住多少人。（进度页：MineColonies）"
      ]
     },
     {
@@ -70771,7 +70771,7 @@
       }
      ],
      "text": [
-      "建成酒馆，给来访者留出通往镇中心的路。"
+      "建成酒馆，给来访者留出通往镇中心的路。（进度页：MineColonies）"
      ]
     },
     {
@@ -70793,7 +70793,7 @@
       }
      ],
      "text": [
-      "给居民备好可食用的食物，等有人实际吃下。"
+      "给居民备好可食用的食物，等有人实际吃下。（进度页：MineColonies）"
      ]
     },
     {
@@ -70815,7 +70815,7 @@
       }
      ],
      "text": [
-      "建成交付员小屋，把道路接到仓库。"
+      "建成交付员小屋，把道路接到仓库。（进度页：MineColonies）"
      ]
     },
     {
@@ -70837,7 +70837,7 @@
       }
      ],
      "text": [
-      "放置信箱和暂存箱，分别试收发方向。"
+      "放置信箱和暂存箱，分别试收发方向。（进度页：MineColonies）"
      ]
     },
     {
@@ -70859,7 +70859,7 @@
       }
      ],
      "text": [
-      "建成林务员小屋，划出补种的林地。"
+      "建成林务员小屋，划出补种的林地。（进度页：MineColonies）"
      ]
     },
     {
@@ -70881,7 +70881,7 @@
       }
      ],
      "text": [
-      "建成锯木厂，检查快递员能否到达。"
+      "建成锯木厂，检查快递员能否到达。（进度页：MineColonies）"
      ]
     },
     {
@@ -70903,7 +70903,7 @@
       }
      ],
      "text": [
-      "在木工的九格合成界面教一张木门配方。"
+      "在木工的九格合成界面教一张木门配方。（进度页：MineColonies）"
      ]
     },
     {
@@ -70925,7 +70925,7 @@
       }
      ],
      "text": [
-      "建成警卫塔，安排守卫看住聚落入口。"
+      "建成警卫塔，安排守卫看住聚落入口。（进度页：MineColonies）"
      ]
     },
     {
@@ -70947,7 +70947,7 @@
       }
      ],
      "text": [
-      "建成兵营主体，先看清塔楼预留位置。"
+      "建成兵营主体，先看清塔楼预留位置。（进度页：MineColonies）"
      ]
     },
     {
@@ -70969,7 +70969,7 @@
       }
      ],
      "text": [
-      "在兵营范围内建成兵营塔，检查守卫席位。"
+      "在兵营范围内建成兵营塔，检查守卫席位。（进度页：MineColonies）"
      ]
     },
     {
@@ -70991,7 +70991,7 @@
       }
      ],
      "text": [
-      "建成射箭场，靶场避开居民通道。"
+      "建成射箭场，靶场避开居民通道。（进度页：MineColonies）"
      ]
     },
     {
@@ -71013,7 +71013,7 @@
       }
      ],
      "text": [
-      "建成战斗学院，为近战守卫安排训练位。"
+      "建成战斗学院，为近战守卫安排训练位。（进度页：MineColonies）"
      ]
     },
     {
@@ -71035,7 +71035,7 @@
       }
      ],
      "text": [
-      "让聚落拥有八名守军，检查夜间巡逻空缺。"
+      "让聚落拥有八名守军，检查夜间巡逻空缺。（进度页：MineColonies）"
      ]
     },
     {
@@ -71057,7 +71057,7 @@
       }
      ],
      "text": [
-      "建成图书馆，为学员规划安静的学习区。"
+      "建成图书馆，为学员规划安静的学习区。（进度页：MineColonies）"
      ]
     },
     {
@@ -71079,7 +71079,7 @@
       }
      ],
      "text": [
-      "建成附魔师塔，给古籍准备存放处。"
+      "建成附魔师塔，给古籍准备存放处。（进度页：MineColonies）"
      ]
     },
     {
@@ -71101,7 +71101,7 @@
       }
      ],
      "text": [
-      "建成神秘遗迹，观察居民幸福度面板。"
+      "建成神秘遗迹，观察居民幸福度面板。（进度页：MineColonies）"
      ]
     },
     {
@@ -71123,7 +71123,7 @@
       }
      ],
      "text": [
-      "把不死图腾交给殡葬师备用，无需制造伤亡。"
+      "把不死图腾交给殡葬师备用，无需制造伤亡。（进度页：MineColonies）"
      ]
     }
    ]
@@ -71136,7 +71136,7 @@
    "icon": "minecolonies:blockhutfarmer",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -71158,7 +71158,7 @@
       }
      ],
      "text": [
-      "建成农场，为田地留出连续空间。"
+      "建成农场，为田地留出连续空间。（进度页：MineColonies）"
      ]
     },
     {
@@ -71180,7 +71180,7 @@
       }
      ],
      "text": [
-      "将同一位农夫能照看的田地全部分配好。"
+      "将同一位农夫能照看的田地全部分配好。（进度页：MineColonies）"
      ]
     },
     {
@@ -71202,7 +71202,7 @@
       }
      ],
      "text": [
-      "建成堆肥场，整理林场运来的多余树苗。"
+      "建成堆肥场，整理林场运来的多余树苗。（进度页：MineColonies）"
      ]
     },
     {
@@ -71224,7 +71224,7 @@
       }
      ],
      "text": [
-      "建成花店，预留堆肥输入。"
+      "建成花店，预留堆肥输入。（进度页：MineColonies）"
      ]
     },
     {
@@ -71246,7 +71246,7 @@
       }
      ],
      "text": [
-      "在水边建成渔夫小屋，别堵住通往水面的路。"
+      "在水边建成渔夫小屋，别堵住通往水面的路。（进度页：MineColonies）"
      ]
     },
     {
@@ -71268,7 +71268,7 @@
       }
      ],
      "text": [
-      "建齐各类牧人小屋，为不同牲畜分栏。"
+      "建齐各类牧人小屋，为不同牲畜分栏。（进度页：MineColonies）"
      ]
     },
     {
@@ -71290,7 +71290,7 @@
       }
      ],
      "text": [
-      "建成面包房，检查谷物和燃料运输距离。"
+      "建成面包房，检查谷物和燃料运输距离。（进度页：MineColonies）"
      ]
     },
     {
@@ -71312,7 +71312,7 @@
       }
      ],
      "text": [
-      "建成餐厅，把入口连到住宅区。"
+      "建成餐厅，把入口连到住宅区。（进度页：MineColonies）"
      ]
     },
     {
@@ -71334,7 +71334,7 @@
       }
      ],
      "text": [
-      "建好矿场，给矿井留出下挖空间。"
+      "建好矿场，给矿井留出下挖空间。（进度页：MineColonies）"
      ]
     },
     {
@@ -71356,7 +71356,7 @@
       }
      ],
      "text": [
-      "建成破碎工小屋，为碎石留仓位。"
+      "建成破碎工小屋，为碎石留仓位。（进度页：MineColonies）"
      ]
     },
     {
@@ -71378,7 +71378,7 @@
       }
      ],
      "text": [
-      "建成筛工小屋，接收破碎场的来料。"
+      "建成筛工小屋，接收破碎场的来料。（进度页：MineColonies）"
      ]
     },
     {
@@ -71400,7 +71400,7 @@
       }
      ],
      "text": [
-      "建成冶炼厂，给原矿和燃料分配不同库位。"
+      "建成冶炼厂，给原矿和燃料分配不同库位。（进度页：MineColonies）"
      ]
     },
     {
@@ -71422,7 +71422,7 @@
       }
      ],
      "text": [
-      "建成铁匠铺，检查矿工最常缺哪件工具。"
+      "建成铁匠铺，检查矿工最常缺哪件工具。（进度页：MineColonies）"
      ]
     },
     {
@@ -71444,7 +71444,7 @@
       }
      ],
      "text": [
-      "建成砖厂，给工地储备烧制建材。"
+      "建成砖厂，给工地储备烧制建材。（进度页：MineColonies）"
      ]
     },
     {
@@ -71466,7 +71466,7 @@
       }
      ],
      "text": [
-      "完成石匠小屋，准备教九格石材配方。"
+      "完成石匠小屋，准备教九格石材配方。（进度页：MineColonies）"
      ]
     },
     {
@@ -71488,7 +71488,7 @@
       }
      ],
      "text": [
-      "让矿工实际挖到基岩，分段检查梯子与补给。"
+      "让矿工实际挖到基岩，分段检查梯子与补给。（进度页：MineColonies）"
      ]
     }
    ]
@@ -71501,7 +71501,7 @@
    "icon": "minecraft:spyglass",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -71514,7 +71514,7 @@
      "icon": "minecraft:spyglass",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -71523,7 +71523,7 @@
       }
      ],
      "text": [
-      "隔一段距离用望远镜观察流浪面包师。"
+      "隔一段距离用望远镜观察流浪面包师。（进度页：Bakery）"
      ]
     },
     {
@@ -71536,7 +71536,7 @@
      "icon": "bakery:wandering_baker_spawn_egg",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -71545,7 +71545,7 @@
       }
      ],
      "text": [
-      "让流浪面包师与自己坐进同一条船。"
+      "让流浪面包师与自己坐进同一条船。（进度页：Bakery）"
      ]
     },
     {
@@ -71558,7 +71558,7 @@
      "icon": "bakery:street_sign",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -71567,7 +71567,7 @@
       }
      ],
      "text": [
-      "在店门旁摆下烘焙坊的路牌。"
+      "在店门旁摆下烘焙坊的路牌。（进度页：Bakery）"
      ]
     },
     {
@@ -71580,7 +71580,7 @@
      "icon": "bakery:bread_crate",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -71589,7 +71589,7 @@
       }
      ],
      "text": [
-      "放下烘焙坊的面包箱，留出取货通道。"
+      "放下烘焙坊的面包箱，留出取货通道。（进度页：Bakery）"
      ]
     },
     {
@@ -71611,7 +71611,7 @@
       }
      ],
      "text": [
-      "拿烘焙坊的面包对墙面展示架使用，检查展品。"
+      "拿烘焙坊的面包对墙面展示架使用，检查展品。（进度页：Bakery）"
      ]
     },
     {
@@ -71624,7 +71624,7 @@
      "icon": "bakery:yeast",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -71633,7 +71633,7 @@
       }
      ],
      "text": [
-      "取得烘焙坊的酵母，留出下一批面团的用量。"
+      "取得烘焙坊的酵母，留出下一批面团的用量。（进度页：Bakery）"
      ]
     },
     {
@@ -71646,7 +71646,7 @@
      "icon": "bakery:small_cooking_pot",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -71655,7 +71655,7 @@
       }
      ],
      "text": [
-      "摆下烘焙坊的小烹饪锅，核对热源位置。"
+      "摆下烘焙坊的小烹饪锅，核对热源位置。（进度页：Bakery）"
      ]
     },
     {
@@ -71668,7 +71668,7 @@
      "icon": "bakery:jar",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -71677,7 +71677,7 @@
       }
      ],
      "text": [
-      "集齐草莓、巧克力、苹果、发光浆果和甜浆果五种酱。"
+      "集齐草莓、巧克力、苹果、发光浆果和甜浆果五种酱。（进度页：Bakery）"
      ]
     },
     {
@@ -71690,7 +71690,7 @@
      "icon": "bakery:strawberry_cake",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -71699,7 +71699,7 @@
       }
      ],
      "text": [
-      "把草莓蛋糕摆好再用烘焙坊的面包刀切分。"
+      "把草莓蛋糕摆好再用烘焙坊的面包刀切分。（进度页：Bakery）"
      ]
     },
     {
@@ -71712,7 +71712,7 @@
      "icon": "bakery:pudding_slice",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -71721,7 +71721,7 @@
       }
      ],
      "text": [
-      "留出饥饿值，吃一份切好的布丁。"
+      "留出饥饿值，吃一份切好的布丁。（进度页：Bakery）"
      ]
     },
     {
@@ -71734,7 +71734,7 @@
      "icon": "farmersdelight:cutting_board",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -71743,7 +71743,7 @@
       }
      ],
      "text": [
-      "用合适的工具在砧板上处理一份食材。"
+      "用合适的工具在砧板上处理一份食材。（进度页：Farmer's Delight）"
      ]
     },
     {
@@ -71756,7 +71756,7 @@
      "icon": "farmersdelight:ham",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -71765,7 +71765,7 @@
       }
      ],
      "text": [
-      "用小刀处理猪或疣猪兽，取得火腿。"
+      "用小刀处理猪或疣猪兽，取得火腿。（进度页：Farmer's Delight）"
      ]
     },
     {
@@ -71778,7 +71778,7 @@
      "icon": "farmersdelight:red_mushroom_colony",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -71787,7 +71787,7 @@
       }
      ],
      "text": [
-      "等菌落完全长成，用剪刀取下整株。"
+      "等菌落完全长成，用剪刀取下整株。（进度页：Farmer's Delight）"
      ]
     },
     {
@@ -71800,7 +71800,7 @@
      "icon": "farmersdelight:skillet",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -71809,7 +71809,7 @@
       }
      ],
      "text": [
-      "潜行把煎锅放到热源上，确认它成为方块。"
+      "潜行把煎锅放到热源上，确认它成为方块。（进度页：Farmer's Delight）"
      ]
     },
     {
@@ -71822,7 +71822,7 @@
      "icon": "farmersdelight:rotten_tomato",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -71831,7 +71831,7 @@
       }
      ],
      "text": [
-      "把腐烂番茄扔中一名袭击者，保持距离。"
+      "把腐烂番茄扔中一名袭击者，保持距离。（进度页：Farmer's Delight）"
      ]
     }
    ]
@@ -71844,7 +71844,7 @@
    "icon": "vinery:jungle_grape_seeds_red",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -71857,7 +71857,7 @@
      "icon": "vinery:jungle_grape_seeds_red",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -71866,7 +71866,7 @@
       }
      ],
      "text": [
-      "取得酿酒坊的葡萄种子，先按种植环境分袋。"
+      "取得酿酒坊的葡萄种子，先按种植环境分袋。（进度页：Vinery）"
      ]
     },
     {
@@ -71879,7 +71879,7 @@
      "icon": "vinery:grapevine_stem",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -71888,7 +71888,7 @@
       }
      ],
      "text": [
-      "把葡萄种子种在专用葡萄架上，预留采收面。"
+      "把葡萄种子种在专用葡萄架上，预留采收面。（进度页：Vinery）"
      ]
     },
     {
@@ -71901,7 +71901,7 @@
      "icon": "vinery:oak_lattice",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -71910,7 +71910,7 @@
       }
      ],
      "text": [
-      "在橡木格架上栽种丛林葡萄种子。"
+      "在橡木格架上栽种丛林葡萄种子。（进度页：Vinery）"
      ]
     },
     {
@@ -71923,7 +71923,7 @@
      "icon": "vinery:jungle_grapes_red",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -71932,7 +71932,7 @@
       }
      ],
      "text": [
-      "各收一份红色和白色丛林葡萄。"
+      "各收一份红色和白色丛林葡萄。（进度页：Vinery）"
      ]
     },
     {
@@ -71945,7 +71945,7 @@
      "icon": "vinery:grapevine_pot",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -71954,7 +71954,7 @@
       }
      ],
      "text": [
-      "摆好葡萄盆，为取汁预留容器。"
+      "摆好葡萄盆，为取汁预留容器。（进度页：Vinery）"
      ]
     },
     {
@@ -71967,7 +71967,7 @@
      "icon": "vinery:red_taiga_grapejuice",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -71976,7 +71976,7 @@
       }
      ],
      "text": [
-      "取得一种葡萄汁，在标签上记下品种。"
+      "取得一种葡萄汁，在标签上记下品种。（进度页：Vinery）"
      ]
     },
     {
@@ -71989,7 +71989,7 @@
      "icon": "vinery:apple_press",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -71998,7 +71998,7 @@
       }
      ],
      "text": [
-      "摆放苹果压榨机，留出操作空间。"
+      "摆放苹果压榨机，留出操作空间。（进度页：Vinery）"
      ]
     },
     {
@@ -72011,7 +72011,7 @@
      "icon": "vinery:apple_mash",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -72020,7 +72020,7 @@
       }
      ],
      "text": [
-      "用苹果压榨机取得果泥，先别把整批用掉。"
+      "用苹果压榨机取得果泥，先别把整批用掉。（进度页：Vinery）"
      ]
     },
     {
@@ -72033,7 +72033,7 @@
      "icon": "vinery:apple_juice",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -72042,7 +72042,7 @@
       }
      ],
      "text": [
-      "取得苹果汁，和葡萄汁分开放。"
+      "取得苹果汁，和葡萄汁分开放。（进度页：Vinery）"
      ]
     },
     {
@@ -72055,7 +72055,7 @@
      "icon": "vinery:fermentation_barrel",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -72064,7 +72064,7 @@
       }
      ],
      "text": [
-      "放好发酵桶，给配料和瓶子留位置。"
+      "放好发酵桶，给配料和瓶子留位置。（进度页：Vinery）"
      ]
     },
     {
@@ -72077,7 +72077,7 @@
      "icon": "herbalbrews:lavender",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -72086,7 +72086,7 @@
       }
      ],
      "text": [
-      "在偏凉的地方找一株草本茶饮的薰衣草。"
+      "在偏凉的地方找一株草本茶饮的薰衣草。（进度页：HerbalBrews）"
      ]
     },
     {
@@ -72099,7 +72099,7 @@
      "icon": "herbalbrews:tea_blossom",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -72108,7 +72108,7 @@
       }
      ],
      "text": [
-      "用剪刀采集花朵，取得茶花。"
+      "用剪刀采集花朵，取得茶花。（进度页：HerbalBrews）"
      ]
     },
     {
@@ -72121,7 +72121,7 @@
      "icon": "herbalbrews:black_tea_leaf_block",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -72130,7 +72130,7 @@
       }
      ],
      "text": [
-      "取得干红茶叶，和绿茶分开备料。"
+      "取得干红茶叶，和绿茶分开备料。（进度页：HerbalBrews）"
      ]
     },
     {
@@ -72152,7 +72152,7 @@
       }
      ],
      "text": [
-      "调出干乌龙茶叶，检查两种茶底的余量。"
+      "调出干乌龙茶叶，检查两种茶底的余量。（进度页：HerbalBrews）"
      ]
     },
     {
@@ -72165,7 +72165,7 @@
      "icon": "herbalbrews:stove",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -72174,7 +72174,7 @@
       }
      ],
      "text": [
-      "放置草本茶饮的炉子，检查上方净空。"
+      "放置草本茶饮的炉子，检查上方净空。（进度页：HerbalBrews）"
      ]
     },
     {
@@ -72187,7 +72187,7 @@
      "icon": "herbalbrews:cauldron",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -72196,7 +72196,7 @@
       }
      ],
      "text": [
-      "摆下草药锅，给取液面留一格。"
+      "摆下草药锅，给取液面留一格。（进度页：HerbalBrews）"
      ]
     },
     {
@@ -72209,7 +72209,7 @@
      "icon": "herbalbrews:flask",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -72218,7 +72218,7 @@
       }
      ],
      "text": [
-      "取得一瓶草药制剂，按效果做好标识。"
+      "取得一瓶草药制剂，按效果做好标识。（进度页：HerbalBrews）"
      ]
     },
     {
@@ -72231,7 +72231,7 @@
      "icon": "minecraft:glass_bottle",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -72240,7 +72240,7 @@
       }
      ],
      "text": [
-      "让草药饮品的各项指定效果同时生效，先喝持续时间长的。"
+      "让草药饮品的各项指定效果同时生效，先喝持续时间长的。（进度页：HerbalBrews）"
      ]
     }
    ]
@@ -72253,7 +72253,7 @@
    "icon": "productivebees:nest_locator",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -72266,7 +72266,7 @@
      "icon": "productivebees:nest_locator",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -72275,7 +72275,7 @@
       }
      ],
      "text": [
-      "制作蜂巢定位器，按目标蜂种规划路线。"
+      "制作蜂巢定位器，按目标蜂种规划路线。（进度页：Productive Bees）"
      ]
     },
     {
@@ -72288,7 +72288,7 @@
      "icon": "productivebees:oak_wood_nest",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -72297,7 +72297,7 @@
       }
      ],
      "text": [
-      "取得独居蜂巢，搬回前先记下原生环境。"
+      "取得独居蜂巢，搬回前先记下原生环境。（进度页：Productive Bees）"
      ]
     },
     {
@@ -72310,7 +72310,7 @@
      "icon": "productivebees:honey_treat",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -72319,7 +72319,7 @@
       }
      ],
      "text": [
-      "对愤怒的蜜蜂使用蜂蜜零食，避免继续攻击。"
+      "对愤怒的蜜蜂使用蜂蜜零食，避免继续攻击。（进度页：Productive Bees）"
      ]
     },
     {
@@ -72332,7 +72332,7 @@
      "icon": "productivebees:treat_on_a_stick",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -72341,7 +72341,7 @@
       }
      ],
      "text": [
-      "制作蜂蜜零食钓竿，留作骑乘引导。"
+      "制作蜂蜜零食钓竿，留作骑乘引导。（进度页：Productive Bees）"
      ]
     },
     {
@@ -72354,7 +72354,7 @@
      "icon": "minecraft:saddle",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -72363,7 +72363,7 @@
       }
      ],
      "text": [
-      "给熊蜂备好鞍，按资源蜜蜂的骑乘进度上鞍。"
+      "给熊蜂备好鞍，按资源蜜蜂的骑乘进度上鞍。（进度页：Productive Bees）"
      ]
     },
     {
@@ -72376,7 +72376,7 @@
      "icon": "productivebees:advanced_oak_beehive",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -72385,7 +72385,7 @@
       }
      ],
      "text": [
-      "取得高级蜂箱，入口朝向空地。"
+      "取得高级蜂箱，入口朝向空地。（进度页：Productive Bees）"
      ]
     },
     {
@@ -72407,7 +72407,7 @@
       }
      ],
      "text": [
-      "制作扩展箱，留出与高级蜂箱连接的空间。"
+      "制作扩展箱，留出与高级蜂箱连接的空间。（进度页：Productive Bees）"
      ]
     },
     {
@@ -72420,7 +72420,7 @@
      "icon": "productivebees:upgrade_base",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -72429,7 +72429,7 @@
       }
      ],
      "text": [
-      "做一块蜂箱升级底座，按蜂种挑后续模块。"
+      "做一块蜂箱升级底座，按蜂种挑后续模块。（进度页：Productive Bees）"
      ]
     },
     {
@@ -72442,7 +72442,7 @@
      "icon": "productivebees:feeder",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -72451,7 +72451,7 @@
       }
      ],
      "text": [
-      "制作喂食台，先查蜂种需要的花源。"
+      "制作喂食台，先查蜂种需要的花源。（进度页：Productive Bees）"
      ]
     },
     {
@@ -72464,7 +72464,7 @@
      "icon": "productivebees:honey_bucket",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest_intro"
      ],
      "tasks": [
       {
@@ -72473,7 +72473,7 @@
       }
      ],
      "text": [
-      "让喂食台处于含蜜液状态，检查方块是否存入蜂蜜。"
+      "让喂食台处于含蜜液状态，检查方块是否存入蜂蜜。（进度页：Productive Bees）"
      ]
     },
     {
@@ -72486,7 +72486,7 @@
      "icon": "productivebees:nether_quartz_nest",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "harvest2_intro"
      ],
      "tasks": [
       {
@@ -72495,7 +72495,7 @@
       }
      ],
      "text": [
-      "取得下界石英蜂巢，标记返程位置。"
+      "取得下界石英蜂巢，标记返程位置。（进度页：Productive Bees）"
      ]
     },
     {
@@ -72517,7 +72517,7 @@
       }
      ],
      "text": [
-      "在下界捕捉结晶蜂，确认蜂笼内容。"
+      "在下界捕捉结晶蜂，确认蜂笼内容。（进度页：Productive Bees）"
      ]
     },
     {
@@ -72530,7 +72530,7 @@
      "icon": "productivebees:inactive_dragon_egg",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "ch5_start"
      ],
      "tasks": [
       {
@@ -72539,7 +72539,7 @@
       }
      ],
      "text": [
-      "对未激活的龙蛋使用龙息，先确认物品来源。"
+      "对未激活的龙蛋使用龙息，先确认物品来源。（进度页：Productive Bees）"
      ]
     },
     {
@@ -72552,7 +72552,7 @@
      "icon": "productivebees:dragon_egg_hive",
      "optional": true,
      "deps": [
-      "practice_productivebees_husbandry_advanced_beehive_dragon_egg_hive_convert_egg"
+      "ch5_start"
      ],
      "tasks": [
       {
@@ -72561,7 +72561,7 @@
       }
      ],
      "text": [
-      "取得龙蛋蜂箱，单独安排它的工作区。"
+      "取得龙蛋蜂箱，单独安排它的工作区。（进度页：Productive Bees）"
      ]
     }
    ]
@@ -72574,7 +72574,7 @@
    "icon": "alexsmobs:acacia_blossom",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -72587,7 +72587,7 @@
      "icon": "alexsmobs:acacia_blossom",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -72596,7 +72596,7 @@
       }
      ],
      "text": [
-      "从金合欢树叶取得花朵，为接近象群备食。"
+      "从金合欢树叶取得花朵，为接近象群备食。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -72618,7 +72618,7 @@
       }
      ],
      "text": [
-      "用金合欢花驯服大象，从象群边缘接近。"
+      "用金合欢花驯服大象，从象群边缘接近。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -72640,7 +72640,7 @@
       }
      ],
      "text": [
-      "给大象铺上染色地毯，方便辨认自己的坐骑。"
+      "给大象铺上染色地毯，方便辨认自己的坐骑。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -72653,7 +72653,7 @@
      "icon": "minecraft:filled_map",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -72662,7 +72662,7 @@
       }
      ],
      "text": [
-      "骑在长颈鹿背上手持已绘制的地图，辨认路线。"
+      "骑在长颈鹿背上手持已绘制的地图，辨认路线。（进度页：Naturalist）"
      ]
     },
     {
@@ -72675,7 +72675,7 @@
      "icon": "minecraft:spyglass",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -72684,7 +72684,7 @@
       }
      ],
      "text": [
-      "用望远镜对准野牛，保持距离直到记录。"
+      "用望远镜对准野牛，保持距离直到记录。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -72697,7 +72697,7 @@
      "icon": "alexsmobs:banana",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -72706,7 +72706,7 @@
       }
      ],
      "text": [
-      "取得香蕉，给林中灵长类留几根。"
+      "取得香蕉，给林中灵长类留几根。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -72728,7 +72728,7 @@
       }
      ],
      "text": [
-      "用香蕉驯服卷尾猴，留意它的投掷物。"
+      "用香蕉驯服卷尾猴，留意它的投掷物。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -72741,7 +72741,7 @@
      "icon": "minecraft:jungle_sapling",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -72750,7 +72750,7 @@
       }
      ],
      "text": [
-      "用香蕉驯服大猩猩，注意观察猩猩群的反应。"
+      "用香蕉驯服大猩猩，注意观察猩猩群的反应。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -72763,7 +72763,7 @@
      "icon": "alexsmobs:sopa_de_macaco",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -72772,7 +72772,7 @@
       }
      ],
      "text": [
-      "拿香蕉皮做猴儿汤，把剩料带回营地。"
+      "拿香蕉皮做猴儿汤，把剩料带回营地。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -72785,7 +72785,7 @@
      "icon": "alexsmobs:hummingbird_feeder",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -72794,7 +72794,7 @@
       }
      ],
      "text": [
-      "制作蜂鸟喂食器，挑一块开阔花地。"
+      "制作蜂鸟喂食器，挑一块开阔花地。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -72816,7 +72816,7 @@
       }
      ],
      "text": [
-      "备好花，给两只蜂鸟喂食让它们繁殖。"
+      "备好花，给两只蜂鸟喂食让它们繁殖。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -72829,7 +72829,7 @@
      "icon": "alexsmobs:leafcutter_ant_pupa",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -72838,7 +72838,7 @@
       }
      ],
      "text": [
-      "取得切叶蚁蛹，为新蚁群准备泥土地。"
+      "取得切叶蚁蛹，为新蚁群准备泥土地。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -72851,7 +72851,7 @@
      "icon": "alexsmobs:gongylidia",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -72860,7 +72860,7 @@
       }
      ],
      "text": [
-      "从切叶蚁室收集菌丝球，先在旁边放菌光体。"
+      "从切叶蚁室收集菌丝球，先在旁边放菌光体。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -72873,7 +72873,7 @@
      "icon": "alexsmobs:spawn_egg_anteater",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -72882,7 +72882,7 @@
       }
      ],
      "text": [
-      "给一对食蚁兽喂虫蛹，让它们繁殖。"
+      "给一对食蚁兽喂虫蛹，让它们繁殖。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -72895,7 +72895,7 @@
      "icon": "minecraft:salmon",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -72904,7 +72904,7 @@
       }
      ],
      "text": [
-      "备蜂蜜和鲑鱼，驯服灰熊后再靠近营地。"
+      "备蜂蜜和鲑鱼，驯服灰熊后再靠近营地。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -72917,7 +72917,7 @@
      "icon": "minecraft:leather",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -72926,7 +72926,7 @@
       }
      ],
      "text": [
-      "用熊皮和皮革制作猎鹰手套，准备落鹰位置。"
+      "用熊皮和皮革制作猎鹰手套，准备落鹰位置。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -72948,7 +72948,7 @@
       }
      ],
      "text": [
-      "驯服白头海雕，先在空旷处练习召回。"
+      "驯服白头海雕，先在空旷处练习召回。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -72961,7 +72961,7 @@
      "icon": "alexsmobs:falconry_hood",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -72970,7 +72970,7 @@
       }
      ],
      "text": [
-      "用走鹃羽毛和皮革做鹰兜帽，备好手套。"
+      "用走鹃羽毛和皮革做鹰兜帽，备好手套。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -72992,7 +72992,7 @@
       }
      ],
      "text": [
-      "让戴兜帽的鹰在百格以外完成一次猎杀，提前记下方位。"
+      "让戴兜帽的鹰在百格以外完成一次猎杀，提前记下方位。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73005,7 +73005,7 @@
      "icon": "minecraft:apple",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73014,7 +73014,7 @@
       }
      ],
      "text": [
-      "拿苹果喂鬃狼，观察附近动物的反应。"
+      "拿苹果喂鬃狼，观察附近动物的反应。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73027,7 +73027,7 @@
      "icon": "minecraft:porkchop",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73036,7 +73036,7 @@
       }
      ],
      "text": [
-      "给老虎送肉并获得祝福，先留好退路。"
+      "给老虎送肉并获得祝福，先留好退路。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73049,7 +73049,7 @@
      "icon": "minecraft:blue_banner",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73058,7 +73058,7 @@
       }
      ],
      "text": [
-      "在开阔地观察鸸鹋躲开一次飞来的弹射物。"
+      "在开阔地观察鸸鹋躲开一次飞来的弹射物。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73071,7 +73071,7 @@
      "icon": "minecraft:sunflower",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73080,7 +73080,7 @@
       }
      ],
      "text": [
-      "接近曦鹤，留意身上出现的祝福效果。"
+      "接近曦鹤，留意身上出现的祝福效果。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73093,7 +73093,7 @@
      "icon": "minecraft:peony",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73102,7 +73102,7 @@
       }
      ],
      "text": [
-      "用不同种类的花驯服花飘飘，多带几种。"
+      "用不同种类的花驯服花飘飘，多带几种。（进度页：Alex's Mobs）"
      ]
     }
    ]
@@ -73115,7 +73115,7 @@
    "icon": "minecraft:melon",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -73128,7 +73128,7 @@
      "icon": "minecraft:melon",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73137,7 +73137,7 @@
       }
      ],
      "text": [
-      "给河马喂一整个西瓜，准备好上岸路线。"
+      "给河马喂一整个西瓜，准备好上岸路线。（进度页：Naturalist）"
      ]
     },
     {
@@ -73150,7 +73150,7 @@
      "icon": "alexsmobs:crocodile_egg",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73159,7 +73159,7 @@
       }
      ],
      "text": [
-      "用腐肉让一对鳄鱼繁殖，避开产卵区。"
+      "用腐肉让一对鳄鱼繁殖，避开产卵区。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73181,7 +73181,7 @@
       }
      ],
      "text": [
-      "收集鳄鱼鳞甲做胸甲，留意生长时的掉落。"
+      "收集鳄鱼鳞甲做胸甲，留意生长时的掉落。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73194,7 +73194,7 @@
      "icon": "alexsmobs:spiked_scute",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73203,7 +73203,7 @@
       }
      ],
      "text": [
-      "修剪长满苔藓的大鳄龟，收起锥形鳞甲。"
+      "修剪长满苔藓的大鳄龟，收起锥形鳞甲。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73225,7 +73225,7 @@
       }
      ],
      "text": [
-      "用锥形鳞甲合成大鳄龟壳，留作潜水装备。"
+      "用锥形鳞甲合成大鳄龟壳，留作潜水装备。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73238,7 +73238,7 @@
      "icon": "minecraft:tropical_fish",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73247,7 +73247,7 @@
       }
      ],
      "text": [
-      "带足热带鱼，驯服一只螳螂虾。"
+      "带足热带鱼，驯服一只螳螂虾。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73260,7 +73260,7 @@
      "icon": "minecraft:heart_of_the_sea",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73269,7 +73269,7 @@
       }
      ],
      "text": [
-      "靠近野生虎鲸并获得祝福，出水前核对效果。"
+      "靠近野生虎鲸并获得祝福，出水前核对效果。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73282,7 +73282,7 @@
      "icon": "alexsmobs:ambergris",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73291,7 +73291,7 @@
       }
      ],
      "text": [
-      "将搁浅的抹香鲸推回水中，收起龙涎香。"
+      "将搁浅的抹香鲸推回水中，收起龙涎香。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73304,7 +73304,7 @@
      "icon": "alexsmobs:lost_tentacle",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73313,7 +73313,7 @@
       }
      ],
      "text": [
-      "在大型海兽交锋后取得遗落的触手，别卷入战斗。"
+      "在大型海兽交锋后取得遗落的触手，别卷入战斗。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73335,7 +73335,7 @@
       }
      ],
      "text": [
-      "用遗落的触手、铜和弩做抓钩发射器。"
+      "用遗落的触手、铜和弩做抓钩发射器。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73348,7 +73348,7 @@
      "icon": "alexsmobs:fish_bones",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73357,7 +73357,7 @@
       }
      ],
      "text": [
-      "在沉船附近从骷髅剑鱼取得鱼骨。"
+      "在沉船附近从骷髅剑鱼取得鱼骨。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73370,7 +73370,7 @@
      "icon": "alexsmobs:echolocator",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73379,7 +73379,7 @@
       }
      ],
      "text": [
-      "制作回声定位器，先在已知洞口试方向。"
+      "制作回声定位器，先在已知洞口试方向。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73401,7 +73401,7 @@
       }
      ],
      "text": [
-      "用鱼骨和黏液球改装回声定位器，寻找怪鱼。"
+      "用鱼骨和黏液球改装回声定位器，寻找怪鱼。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73423,7 +73423,7 @@
       }
      ],
      "text": [
-      "带水桶寻找魔鳉，捕获后核对桶内生物。"
+      "带水桶寻找魔鳉，捕获后核对桶内生物。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73436,7 +73436,7 @@
      "icon": "alexsmobs:rainbow_jelly",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73445,7 +73445,7 @@
       }
      ],
      "text": [
-      "从栉水母取得彩虹果冻，备好海绵。"
+      "从栉水母取得彩虹果冻，备好海绵。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73467,7 +73467,7 @@
       }
      ],
      "text": [
-      "把彩虹果冻和玻璃做成彩虹玻璃，试一扇采光窗。"
+      "把彩虹果冻和玻璃做成彩虹玻璃，试一扇采光窗。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73480,7 +73480,7 @@
      "icon": "minecraft:bread",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73489,7 +73489,7 @@
       }
      ],
      "text": [
-      "让海鸥从背包偷走食物，先收好贵重口粮。"
+      "让海鸥从背包偷走食物，先收好贵重口粮。（进度页：Alex's Mobs）"
      ]
     }
    ]
@@ -73502,7 +73502,7 @@
    "icon": "minecraft:spider_eye",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -73515,7 +73515,7 @@
      "icon": "minecraft:spider_eye",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73524,7 +73524,7 @@
       }
      ],
      "text": [
-      "用蜘蛛眼驯服沙漠蛛蜂，先与其他敌对生物拉开距离。"
+      "用蜘蛛眼驯服沙漠蛛蜂，先与其他敌对生物拉开距离。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73537,7 +73537,7 @@
      "icon": "alexsmobs:maraca",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73546,7 +73546,7 @@
       }
      ],
      "text": [
-      "用响尾蛇的响尾做沙槌，给营地添件乐器。"
+      "用响尾蛇的响尾做沙槌，给营地添件乐器。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73568,7 +73568,7 @@
       }
      ],
      "text": [
-      "拿沙槌对蟑螂交互，给表演留块空地。"
+      "拿沙槌对蟑螂交互，给表演留块空地。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73581,7 +73581,7 @@
      "icon": "alexsmobs:gustmaker",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73590,7 +73590,7 @@
       }
      ],
      "text": [
-      "取得造风器，把试验方向对着空场。"
+      "取得造风器，把试验方向对着空场。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73603,7 +73603,7 @@
      "icon": "alexsmobs:pocket_sand",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73612,7 +73612,7 @@
       }
      ],
      "text": [
-      "制作含沙射之袋，装填前先留些沙子。"
+      "制作含沙射之袋，装填前先留些沙子。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73625,7 +73625,7 @@
      "icon": "minecraft:iron_pickaxe",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73634,7 +73634,7 @@
       }
      ],
      "text": [
-      "找到地底矿工正在敲的那一块，自己把它挖开。"
+      "找到地底矿工正在敲的那一块，自己把它挖开。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73647,7 +73647,7 @@
      "icon": "alexsmobs:ghostly_pickaxe",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73656,7 +73656,7 @@
       }
      ],
      "text": [
-      "从地底矿工处取得幽灵矿镐，先留好背包位置。"
+      "从地底矿工处取得幽灵矿镐，先留好背包位置。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73669,7 +73669,7 @@
      "icon": "alexsmobs:rocky_shell",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73678,7 +73678,7 @@
       }
      ],
      "text": [
-      "在溶洞中击败岩磙兽，收起岩壳。"
+      "在溶洞中击败岩磙兽，收起岩壳。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73700,7 +73700,7 @@
       }
      ],
      "text": [
-      "拿岩壳制作胸甲，试滚前先找一块平地。"
+      "拿岩壳制作胸甲，试滚前先找一块平地。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73713,7 +73713,7 @@
      "icon": "alexsmobs:sculk_boomer",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73722,7 +73722,7 @@
       }
      ],
      "text": [
-      "用贱叫怪的灵魂制作幽匿轰鸣体，远离营地试响。"
+      "用贱叫怪的灵魂制作幽匿轰鸣体，远离营地试响。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73735,7 +73735,7 @@
      "icon": "alexsmobs:froststalker_horn",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73744,7 +73744,7 @@
       }
      ],
      "text": [
-      "击败寒霜潜伏者，避开脚下薄冰。"
+      "击败寒霜潜伏者，避开脚下薄冰。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73766,7 +73766,7 @@
       }
      ],
      "text": [
-      "做寒霜潜伏头盔，接近兽群前戴好。"
+      "做寒霜潜伏头盔，接近兽群前戴好。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73779,7 +73779,7 @@
      "icon": "minecraft:porkchop",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73788,7 +73788,7 @@
       }
      ],
      "text": [
-      "用猪排繁殖两只寒霜潜伏者，圈出安全区域。"
+      "用猪排繁殖两只寒霜潜伏者，圈出安全区域。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73801,7 +73801,7 @@
      "icon": "alexsmobs:stink_bottle",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73810,7 +73810,7 @@
       }
      ],
      "text": [
-      "用玻璃瓶收集臭鼬释放的气体，别站在正前方。"
+      "用玻璃瓶收集臭鼬释放的气体，别站在正前方。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73823,7 +73823,7 @@
      "icon": "alexsmobs:stink_ray",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -73832,7 +73832,7 @@
       }
      ],
      "text": [
-      "利用收集的气体制作臭屁手枪，在空地试用。"
+      "利用收集的气体制作臭屁手枪，在空地试用。（进度页：Alex's Mobs）"
      ]
     }
    ]
@@ -73845,7 +73845,7 @@
    "icon": "alexsmobs:blood_sprayer",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -73858,7 +73858,7 @@
      "icon": "alexsmobs:blood_sprayer",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -73867,7 +73867,7 @@
       }
      ],
      "text": [
-      "利用绯红蚊子的掉落物制作血液喷射器。"
+      "利用绯红蚊子的掉落物制作血液喷射器。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73880,7 +73880,7 @@
      "icon": "minecraft:warped_fungus",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -73889,7 +73889,7 @@
       }
      ],
      "text": [
-      "让绯红蚊子吸食带诡异菌的目标，守在安全距离看它变化。"
+      "让绯红蚊子吸食带诡异菌的目标，守在安全距离看它变化。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73911,7 +73911,7 @@
       }
      ],
      "text": [
-      "击败诡异蚊鬼，留出侧移的空间。"
+      "击败诡异蚊鬼，留出侧移的空间。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73933,7 +73933,7 @@
       }
      ],
      "text": [
-      "制作血淋巴喷射器，升级前保留旧喷射器。"
+      "制作血淋巴喷射器，升级前保留旧喷射器。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73946,7 +73946,7 @@
      "icon": "alexsmobs:maggot",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -73955,7 +73955,7 @@
       }
      ],
      "text": [
-      "用蛆驯服诡异蟾蜍，避免在熔岩边喂食。"
+      "用蛆驯服诡异蟾蜍，避免在熔岩边喂食。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73968,7 +73968,7 @@
      "icon": "alexsmobs:straddleboard",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -73977,7 +73977,7 @@
       }
      ],
      "text": [
-      "制作跨板，先在安全岸边熟悉上板位置。"
+      "制作跨板，先在安全岸边熟悉上板位置。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -73990,7 +73990,7 @@
      "icon": "minecraft:spyglass",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -73999,7 +73999,7 @@
       }
      ],
      "text": [
-      "从岸上用望远镜观察炽岩。"
+      "从岸上用望远镜观察炽岩。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -74012,7 +74012,7 @@
      "icon": "alexsmobs:soul_heart",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -74021,7 +74021,7 @@
       }
      ],
      "text": [
-      "击败灵魂鹫，收好灵魂之心供末地使用。"
+      "击败灵魂鹫，收好灵魂之心供末地使用。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -74034,7 +74034,7 @@
      "icon": "alexsmobs:capsid",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "expedition5_intro"
      ],
      "tasks": [
       {
@@ -74043,7 +74043,7 @@
       }
      ],
      "text": [
-      "从末影噬菌体取得衣壳体，在营地单独安放。"
+      "从末影噬菌体取得衣壳体，在营地单独安放。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -74065,7 +74065,7 @@
       }
      ],
      "text": [
-      "把鳕鱼放入衣壳体，等它转化为宇宙鳕鱼。"
+      "把鳕鱼放入衣壳体，等它转化为宇宙鳕鱼。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -74087,7 +74087,7 @@
       }
      ],
      "text": [
-      "用宇宙鳕鱼驯服宙游鲟，注意脚下的虚空。"
+      "用宇宙鳕鱼驯服宙游鲟，注意脚下的虚空。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -74100,7 +74100,7 @@
      "icon": "alexsmobs:enderiophage_rocket",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "expedition5_intro"
      ],
      "tasks": [
       {
@@ -74109,7 +74109,7 @@
       }
      ],
      "text": [
-      "做末影噬菌体火箭，为末地飞行备份推进手段。"
+      "做末影噬菌体火箭，为末地飞行备份推进手段。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -74122,7 +74122,7 @@
      "icon": "alexsmobs:endolocator",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "expedition5_intro"
      ],
      "tasks": [
       {
@@ -74131,7 +74131,7 @@
       }
      ],
      "text": [
-      "做末影定位器，记录传送门方向。"
+      "做末影定位器，记录传送门方向。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -74144,7 +74144,7 @@
      "icon": "alexsmobs:mosquito_larva",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "expedition5_intro"
      ],
      "tasks": [
       {
@@ -74153,7 +74153,7 @@
       }
      ],
      "text": [
-      "用蛆和特殊口器制作绯红孑孓，留给衣壳体。"
+      "用蛆和特殊口器制作绯红孑孓，留给衣壳体。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -74175,7 +74175,7 @@
       }
      ],
      "text": [
-      "把绯红孑孓放入衣壳体，取走转化的蠕虫。"
+      "把绯红孑孓放入衣壳体，取走转化的蠕虫。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -74197,7 +74197,7 @@
       }
      ],
      "text": [
-      "在远离基地的末地空域向虚空投下神秘蠕虫。"
+      "在远离基地的末地空域向虚空投下神秘蠕虫。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -74219,7 +74219,7 @@
       }
      ],
      "text": [
-      "攻击虚空蠕虫的身体使其分裂，先准备撤离路线。"
+      "攻击虚空蠕虫的身体使其分裂，先准备撤离路线。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -74241,7 +74241,7 @@
       }
      ],
      "text": [
-      "击败虚空蠕虫，留意分裂后的目标。"
+      "击败虚空蠕虫，留意分裂后的目标。（进度页：Alex's Mobs）"
      ]
     },
     {
@@ -74263,7 +74263,7 @@
       }
      ],
      "text": [
-      "用虚空蠕虫的掉落物制作维度撕裂者，核对返回点。"
+      "用虚空蠕虫的掉落物制作维度撕裂者，核对返回点。（进度页：Alex's Mobs）"
      ]
     }
    ]
@@ -74276,7 +74276,7 @@
    "icon": "ars_nouveau:mob_jar",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -74289,7 +74289,7 @@
      "icon": "ars_nouveau:mob_jar",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74298,7 +74298,7 @@
       }
      ],
      "text": [
-      "制作收容罐，给魔法生物留一个安全位置。"
+      "制作收容罐，给魔法生物留一个安全位置。（进度页：Ars Nouveau）"
      ]
     },
     {
@@ -74320,7 +74320,7 @@
       }
      ],
      "text": [
-      "把星宝石兽收入罐中，先确认手里的罐为空。"
+      "把星宝石兽收入罐中，先确认手里的罐为空。（进度页：Ars Nouveau）"
      ]
     },
     {
@@ -74333,7 +74333,7 @@
      "icon": "minecraft:lightning_rod",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74342,7 +74342,7 @@
       }
      ],
      "text": [
-      "雷暴中用罐收取一道闪电，先做好避雷隔离。"
+      "雷暴中用罐收取一道闪电，先做好避雷隔离。（进度页：Ars Nouveau）"
      ]
     },
     {
@@ -74355,7 +74355,7 @@
      "icon": "ars_nouveau:ritual_binding",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74364,7 +74364,7 @@
       }
      ],
      "text": [
-      "用绑定仪式把魔法生物结为使魔，确认它在仪式范围里。"
+      "用绑定仪式把魔法生物结为使魔，确认它在仪式范围里。（进度页：Ars Nouveau）"
      ]
     },
     {
@@ -74377,7 +74377,7 @@
      "icon": "ars_nouveau:drygmy_charm",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74386,7 +74386,7 @@
       }
      ],
      "text": [
-      "取得德格米护符，给它的工作区留出空间。"
+      "取得德格米护符，给它的工作区留出空间。（进度页：Ars Nouveau）"
      ]
     },
     {
@@ -74399,7 +74399,7 @@
      "icon": "ars_nouveau:wixie_charm",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74408,7 +74408,7 @@
       }
      ],
      "text": [
-      "取得薇克精护符，准备坩埚旁的材料箱。"
+      "取得薇克精护符，准备坩埚旁的材料箱。（进度页：Ars Nouveau）"
      ]
     },
     {
@@ -74421,7 +74421,7 @@
      "icon": "ars_nouveau:potion_melder",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74430,7 +74430,7 @@
       }
      ],
      "text": [
-      "制作药水搅拌器，为原液和药材分区。"
+      "制作药水搅拌器，为原液和药材分区。（进度页：Ars Nouveau）"
      ]
     },
     {
@@ -74443,7 +74443,7 @@
      "icon": "ars_nouveau:potion_jar",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74452,7 +74452,7 @@
       }
      ],
      "text": [
-      "做药水罐，给不同药效分配容器。"
+      "做药水罐，给不同药效分配容器。（进度页：Ars Nouveau）"
      ]
     },
     {
@@ -74465,7 +74465,7 @@
      "icon": "ars_nouveau:potion_flask",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74474,7 +74474,7 @@
       }
      ],
      "text": [
-      "制作药水烧瓶，出门前核对瓶中效果。"
+      "制作药水烧瓶，出门前核对瓶中效果。（进度页：Ars Nouveau）"
      ]
     },
     {
@@ -74487,7 +74487,7 @@
      "icon": "ars_nouveau:potion_diffuser",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74496,7 +74496,7 @@
       }
      ],
      "text": [
-      "做药水散布器，规划覆盖区域和补液路线。"
+      "做药水散布器，规划覆盖区域和补液路线。（进度页：Ars Nouveau）"
      ]
     },
     {
@@ -74509,7 +74509,7 @@
      "icon": "ars_nouveau:basic_spell_turret",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74518,7 +74518,7 @@
       }
      ],
      "text": [
-      "做基础法术炮塔，先对准空置试验区。"
+      "做基础法术炮塔，先对准空置试验区。（进度页：Ars Nouveau）"
      ]
     },
     {
@@ -74531,7 +74531,7 @@
      "icon": "ars_nouveau:spell_prism",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74540,7 +74540,7 @@
       }
      ],
      "text": [
-      "制作法术棱镜，给折线路径留空间。"
+      "制作法术棱镜，给折线路径留空间。（进度页：Ars Nouveau）"
      ]
     },
     {
@@ -74562,7 +74562,7 @@
       }
      ],
      "text": [
-      "让同一个法术连续经过至少四次棱镜折射。"
+      "让同一个法术连续经过至少四次棱镜折射。（进度页：Ars Nouveau）"
      ]
     },
     {
@@ -74575,7 +74575,7 @@
      "icon": "ars_nouveau:scryers_oculus",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74584,7 +74584,7 @@
       }
      ],
      "text": [
-      "取得预言师之眼，为观察点预留视野。"
+      "取得预言师之眼，为观察点预留视野。（进度页：Ars Nouveau）"
      ]
     },
     {
@@ -74597,7 +74597,7 @@
      "icon": "ars_nouveau:shapers_focus",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74606,7 +74606,7 @@
       }
      ],
      "text": [
-      "取得方块塑形之核心，先用普通建材试形。"
+      "取得方块塑形之核心，先用普通建材试形。（进度页：Ars Nouveau）"
      ]
     },
     {
@@ -74619,7 +74619,7 @@
      "icon": "ars_nouveau:warp_scroll",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74628,7 +74628,7 @@
       }
      ],
      "text": [
-      "制作折越卷轴，计划一个安全的返回点。"
+      "制作折越卷轴，计划一个安全的返回点。（进度页：Ars Nouveau）"
      ]
     },
     {
@@ -74650,7 +74650,7 @@
       }
      ],
      "text": [
-      "搭好并激活折越传送门，检查另一端落脚位置。"
+      "搭好并激活折越传送门，检查另一端落脚位置。（进度页：Ars Nouveau）"
      ]
     },
     {
@@ -74663,7 +74663,7 @@
      "icon": "ars_nouveau:wilden_tribute",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74672,7 +74672,7 @@
       }
      ],
      "text": [
-      "取得荒野供物，核对后续升级所需的材料。"
+      "取得荒野供物，核对后续升级所需的材料。（进度页：Ars Nouveau）"
      ]
     },
     {
@@ -74685,7 +74685,7 @@
      "icon": "ars_nouveau:archmage_spell_book",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74694,7 +74694,7 @@
       }
      ],
      "text": [
-      "制得大法师法术书，记录常用法术组合。"
+      "制得大法师法术书，记录常用法术组合。（进度页：Ars Nouveau）"
      ]
     }
    ]
@@ -74707,7 +74707,7 @@
    "icon": "botania:runic_altar",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -74720,7 +74720,7 @@
      "icon": "botania:runic_altar",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74729,7 +74729,7 @@
       }
      ],
      "text": [
-      "从符文祭坛取到一枚符文，留给功能花。"
+      "从符文祭坛取到一枚符文，留给功能花。（进度页：Botania）"
      ]
     },
     {
@@ -74742,7 +74742,7 @@
      "icon": "botania:brewery",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74751,7 +74751,7 @@
       }
      ],
      "text": [
-      "用植物酿造台完成一种药酿，取走装好的瓶子。"
+      "用植物酿造台完成一种药酿，取走装好的瓶子。（进度页：Botania）"
      ]
     },
     {
@@ -74764,7 +74764,7 @@
      "icon": "botania:mana_cookie",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74773,7 +74773,7 @@
       }
      ],
      "text": [
-      "食用注过魔的曲奇，先留出饥饿值。"
+      "食用注过魔的曲奇，先留出饥饿值。（进度页：Botania）"
      ]
     },
     {
@@ -74786,7 +74786,7 @@
      "icon": "botania:pool_minecart",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74795,7 +74795,7 @@
       }
      ],
      "text": [
-      "制作魔力池矿车，规划两端装卸点。"
+      "制作魔力池矿车，规划两端装卸点。（进度页：Botania）"
      ]
     },
     {
@@ -74808,7 +74808,7 @@
      "icon": "botania:crafting_halo",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74817,7 +74817,7 @@
       }
      ],
      "text": [
-      "制作合成环，为常用配方留位置。"
+      "制作合成环，为常用配方留位置。（进度页：Botania）"
      ]
     },
     {
@@ -74830,7 +74830,7 @@
      "icon": "botania:bubbell",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74839,7 +74839,7 @@
       }
      ],
      "text": [
-      "培育气泡铃，给计划中的水下工作区留足魔力。"
+      "培育气泡铃，给计划中的水下工作区留足魔力。（进度页：Botania）"
      ]
     },
     {
@@ -74852,7 +74852,7 @@
      "icon": "botania:heisei_dream",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74861,7 +74861,7 @@
       }
      ],
      "text": [
-      "制得平成之梦，布点时与养殖区隔开。"
+      "制得平成之梦，布点时与养殖区隔开。（进度页：Botania）"
      ]
     },
     {
@@ -74874,7 +74874,7 @@
      "icon": "botania:pollidisiac",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74883,7 +74883,7 @@
       }
      ],
      "text": [
-      "培育畜牧花，给幼崽留出活动空间。"
+      "培育畜牧花，给幼崽留出活动空间。（进度页：Botania）"
      ]
     },
     {
@@ -74896,7 +74896,7 @@
      "icon": "botania:kekimurus",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74905,7 +74905,7 @@
       }
      ],
      "text": [
-      "制作贪食花，给蛋糕供应留位置。"
+      "制作贪食花，给蛋糕供应留位置。（进度页：Botania）"
      ]
     },
     {
@@ -74918,7 +74918,7 @@
      "icon": "botania:dandelifeon",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74927,7 +74927,7 @@
       }
      ],
      "text": [
-      "制得启命英，先规划细胞区域再布线。"
+      "制得启命英，先规划细胞区域再布线。（进度页：Botania）"
      ]
     },
     {
@@ -74940,7 +74940,7 @@
      "icon": "botania:dirt_rod",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74949,7 +74949,7 @@
       }
      ],
      "text": [
-      "制作大地法杖，先在空地规划填土面。"
+      "制作大地法杖，先在空地规划填土面。（进度页：Botania）"
      ]
     },
     {
@@ -74962,7 +74962,7 @@
      "icon": "botania:mana_gun",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74971,7 +74971,7 @@
       }
      ],
      "text": [
-      "用魔力脉冲枪发射一次，检查随身魔力。"
+      "用魔力脉冲枪发射一次，检查随身魔力。（进度页：Botania）"
      ]
     },
     {
@@ -74984,7 +74984,7 @@
      "icon": "botania:manaweave_helmet",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -74993,7 +74993,7 @@
       }
      ],
      "text": [
-      "取得一件魔力布护甲，试用法杖时比较消耗。"
+      "取得一件魔力布护甲，试用法杖时比较消耗。（进度页：Botania）"
      ]
     },
     {
@@ -75006,7 +75006,7 @@
      "icon": "botania:terra_sword",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -75015,7 +75015,7 @@
       }
      ],
      "text": [
-      "取得泰拉之刃或荆棘旋刃，按近战或投掷需求选一件。"
+      "取得泰拉之刃或荆棘旋刃，按近战或投掷需求选一件。（进度页：Botania）"
      ]
     },
     {
@@ -75028,7 +75028,7 @@
      "icon": "botania:alfheim_portal",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -75037,7 +75037,7 @@
       }
      ],
      "text": [
-      "给两侧魔力池备足魔力，实际开启精灵门。"
+      "给两侧魔力池备足魔力，实际开启精灵门。（进度页：Botania）"
      ]
     },
     {
@@ -75059,7 +75059,7 @@
       }
      ],
      "text": [
-      "向已开启的精灵门投入面包，观察回应。"
+      "向已开启的精灵门投入面包，观察回应。（进度页：Botania）"
      ]
     },
     {
@@ -75072,7 +75072,7 @@
      "icon": "botania:ender_air_bottle",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "arcane5_intro"
      ],
      "tasks": [
       {
@@ -75081,7 +75081,7 @@
       }
      ],
      "text": [
-      "把空玻璃瓶带到末地，收集一瓶末地空气。"
+      "把空玻璃瓶带到末地，收集一瓶末地空气。（进度页：Botania）"
      ]
     },
     {
@@ -75094,7 +75094,7 @@
      "icon": "botania:corporea_crystal_cube",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -75103,7 +75103,7 @@
       }
      ],
      "text": [
-      "制作一件多媒体网络设备，给火花留一个附着点。"
+      "制作一件多媒体网络设备，给火花留一个附着点。（进度页：Botania）"
      ]
     },
     {
@@ -75116,7 +75116,7 @@
      "icon": "botania:gaia_head",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "arcane5_intro"
      ],
      "tasks": [
       {
@@ -75125,7 +75125,7 @@
       }
      ],
      "text": [
-      "清理仪式区，召唤并击败盖亚守护者。"
+      "清理仪式区，召唤并击败盖亚守护者。（进度页：Botania）"
      ]
     },
     {
@@ -75147,7 +75147,7 @@
       }
      ],
      "text": [
-      "完成第二级盖亚仪式，击败强化守护者。"
+      "完成第二级盖亚仪式，击败强化守护者。（进度页：Botania）"
      ]
     },
     {
@@ -75160,7 +75160,7 @@
      "icon": "botania:pinkinator",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "arcane5_intro"
      ],
      "tasks": [
       {
@@ -75169,7 +75169,7 @@
       }
      ],
      "text": [
-      "用粉色手炮成功转化目标，在远离基地的场地操作。"
+      "用粉色手炮成功转化目标，在远离基地的场地操作。（进度页：Botania）"
      ]
     }
    ]
@@ -75182,7 +75182,7 @@
    "icon": "occultism:book_of_binding_empty",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -75195,7 +75195,7 @@
      "icon": "occultism:book_of_binding_empty",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -75204,7 +75204,7 @@
       }
      ],
      "text": [
-      "完成神秘学的使魔召唤仪式，给召唤物留落脚点。"
+      "完成神秘学的使魔召唤仪式，给召唤物留落脚点。（进度页：Occultism）"
      ]
     },
     {
@@ -75217,7 +75217,7 @@
      "icon": "occultism:familiar_ring",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -75226,7 +75226,7 @@
       }
      ],
      "text": [
-      "用使魔之戒收起自己的使魔，核对收容状态。"
+      "用使魔之戒收起自己的使魔，核对收容状态。（进度页：Occultism）"
      ]
     },
     {
@@ -75239,7 +75239,7 @@
      "icon": "minecraft:anvil",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -75248,7 +75248,7 @@
       }
      ],
      "text": [
-      "让铁匠使魔给另一只使魔完成升级。"
+      "让铁匠使魔给另一只使魔完成升级。（进度页：Occultism）"
      ]
     },
     {
@@ -75261,7 +75261,7 @@
      "icon": "minecraft:jukebox",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -75270,7 +75270,7 @@
       }
      ],
      "text": [
-      "在使魔旁播放唱片，等它起舞。"
+      "在使魔旁播放唱片，等它起舞。（进度页：Occultism）"
      ]
     },
     {
@@ -75283,7 +75283,7 @@
      "icon": "minecraft:oak_log",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -75292,7 +75292,7 @@
       }
      ],
      "text": [
-      "让河狸使魔砍倒一棵树，先清空树下空间。"
+      "让河狸使魔砍倒一棵树，先清空树下空间。（进度页：Occultism）"
      ]
     },
     {
@@ -75305,7 +75305,7 @@
      "icon": "minecraft:wheat_seeds",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -75314,7 +75314,7 @@
       }
      ],
      "text": [
-      "观察小鹿使魔产出魔鬼之梦种子，及时拾取。"
+      "观察小鹿使魔产出魔鬼之梦种子，及时拾取。（进度页：Occultism）"
      ]
     },
     {
@@ -75327,7 +75327,7 @@
      "icon": "minecraft:hopper",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -75336,7 +75336,7 @@
       }
      ],
      "text": [
-      "让贪婪使魔替你拾取地上的物品。"
+      "让贪婪使魔替你拾取地上的物品。（进度页：Occultism）"
      ]
     },
     {
@@ -75349,7 +75349,7 @@
      "icon": "minecraft:bat_spawn_egg",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -75358,7 +75358,7 @@
       }
      ],
      "text": [
-      "把普通蝙蝠引到蝙蝠使魔附近，别让它飞远。"
+      "把普通蝙蝠引到蝙蝠使魔附近，别让它飞远。（进度页：Occultism）"
      ]
     },
     {
@@ -75371,7 +75371,7 @@
      "icon": "minecraft:gold_nugget",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane5_intro"
      ],
      "tasks": [
       {
@@ -75380,7 +75380,7 @@
       }
      ],
      "text": [
-      "给龙使魔一颗金粒，核对手中数量。"
+      "给龙使魔一颗金粒，核对手中数量。（进度页：Occultism）"
      ]
     },
     {
@@ -75393,7 +75393,7 @@
      "icon": "minecraft:stick",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -75402,7 +75402,7 @@
       }
      ],
      "text": [
-      "摸摸龙使魔并与它玩叼棍游戏，找开阔地。"
+      "摸摸龙使魔并与它玩叼棍游戏，找开阔地。（进度页：Occultism）"
      ]
     },
     {
@@ -75415,7 +75415,7 @@
      "icon": "minecraft:golden_apple",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -75424,7 +75424,7 @@
       }
      ],
      "text": [
-      "喂奇美拉使魔一颗金苹果，先备好后续食物。"
+      "喂奇美拉使魔一颗金苹果，先备好后续食物。（进度页：Occultism）"
      ]
     },
     {
@@ -75437,7 +75437,7 @@
      "icon": "minecraft:saddle",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -75446,7 +75446,7 @@
       }
      ],
      "text": [
-      "把奇美拉使魔喂饱后骑上它。"
+      "把奇美拉使魔喂饱后骑上它。（进度页：Occultism）"
      ]
     },
     {
@@ -75459,7 +75459,7 @@
      "icon": "minecraft:ender_eye",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -75468,7 +75468,7 @@
       }
      ],
      "text": [
-      "让眼魔使魔对敌人发动攻击，观察射线方向。"
+      "让眼魔使魔对敌人发动攻击，观察射线方向。（进度页：Occultism）"
      ]
     },
     {
@@ -75481,7 +75481,7 @@
      "icon": "minecraft:fire_charge",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -75490,7 +75490,7 @@
       }
      ],
      "text": [
-      "指挥恶魔使魔喷火，远离木制建筑。"
+      "指挥恶魔使魔喷火，远离木制建筑。（进度页：Occultism）"
      ]
     },
     {
@@ -75503,7 +75503,7 @@
      "icon": "minecraft:shield",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -75512,7 +75512,7 @@
       }
      ],
      "text": [
-      "在木乃伊使魔的回避效果下闪过一次攻击。"
+      "在木乃伊使魔的回避效果下闪过一次攻击。（进度页：Occultism）"
      ]
     },
     {
@@ -75525,7 +75525,7 @@
      "icon": "minecraft:totem_of_undying",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -75534,7 +75534,7 @@
       }
      ],
      "text": [
-      "在遭遇战中让妖精使魔救下另一只使魔。"
+      "在遭遇战中让妖精使魔救下另一只使魔。（进度页：Occultism）"
      ]
     }
    ]
@@ -75547,7 +75547,7 @@
    "icon": "irons_spellbooks:common_ink",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -75560,7 +75560,7 @@
      "icon": "irons_spellbooks:common_ink",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -75569,7 +75569,7 @@
       }
      ],
      "text": [
-      "取得铁魔法的一种墨水，核对稀有度。"
+      "取得铁魔法的一种墨水，核对稀有度。（进度页：Iron's Spells 'n Spellbooks）"
      ]
     },
     {
@@ -75582,7 +75582,7 @@
      "icon": "irons_spellbooks:scroll_forge",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -75591,7 +75591,7 @@
       }
      ],
      "text": [
-      "制作卷轴熔炉，给纸张和墨水分盒。"
+      "制作卷轴熔炉，给纸张和墨水分盒。（进度页：Iron's Spells 'n Spellbooks）"
      ]
     },
     {
@@ -75604,7 +75604,7 @@
      "icon": "irons_spellbooks:arcane_anvil",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -75613,7 +75613,7 @@
       }
      ],
      "text": [
-      "制作奥术铁砧，给装备强化留出工位。"
+      "制作奥术铁砧，给装备强化留出工位。（进度页：Iron's Spells 'n Spellbooks）"
      ]
     },
     {
@@ -75626,7 +75626,7 @@
      "icon": "irons_spellbooks:copper_spell_book",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -75635,7 +75635,7 @@
       }
      ],
      "text": [
-      "把法术书装到专用饰品槽里，打开法术轮盘。"
+      "把法术书装到专用饰品槽里，打开法术轮盘。（进度页：Iron's Spells 'n Spellbooks）"
      ]
     },
     {
@@ -75648,7 +75648,7 @@
      "icon": "irons_spellbooks:legendary_ink",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -75657,7 +75657,7 @@
       }
      ],
      "text": [
-      "取得传奇墨水，留给选定的高阶法术。"
+      "取得传奇墨水，留给选定的高阶法术。（进度页：Iron's Spells 'n Spellbooks）"
      ]
     },
     {
@@ -75670,7 +75670,7 @@
      "icon": "irons_spellbooks:wayward_compass",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -75679,12 +75679,12 @@
       }
      ],
      "text": [
-      "制作迷途罗盘，先标出营地再追踪指针。"
+      "制作迷途罗盘，先标出营地再追踪指针。（进度页：Iron's Spells 'n Spellbooks）"
      ]
     },
     {
      "key": "practice_irons_spellbooks_irons_spellbooks_enter_catacombs",
-     "title": "地下墓穴",
+     "title": "法师的地下墓穴",
      "pos": [
       2,
       2
@@ -75692,16 +75692,16 @@
      "icon": "minecraft:soul_lantern",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
        "advancement": "irons_spellbooks:irons_spellbooks/enter_catacombs",
-       "name": "地下墓穴"
+       "name": "法师的地下墓穴"
       }
      ],
      "text": [
-      "亲自踏入铁魔法地下墓穴，在入口标好回路。"
+      "亲自踏入铁魔法地下墓穴，在入口标好回路。（进度页：Iron's Spells 'n Spellbooks）"
      ]
     },
     {
@@ -75714,7 +75714,7 @@
      "icon": "irons_spellbooks:necronomicon_spell_book",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -75723,7 +75723,7 @@
       }
      ],
      "text": [
-      "取得亡王的专属法术书，检查战利品。"
+      "取得亡王的专属法术书，检查战利品。（进度页：Iron's Spells 'n Spellbooks）"
      ]
     },
     {
@@ -75736,7 +75736,7 @@
      "icon": "irons_spellbooks:blood_staff",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -75745,7 +75745,7 @@
       }
      ],
      "text": [
-      "取得亡王的权杖，比较手持时的法术属性。"
+      "取得亡王的权杖，比较手持时的法术属性。（进度页：Iron's Spells 'n Spellbooks）"
      ]
     },
     {
@@ -75758,7 +75758,7 @@
      "icon": "irons_spellbooks:netherite_spell_book",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane2_intro"
      ],
      "tasks": [
       {
@@ -75767,7 +75767,7 @@
       }
      ],
      "text": [
-      "复原古代典籍，取得下界合金法术书。"
+      "复原古代典籍，取得下界合金法术书。（进度页：Iron's Spells 'n Spellbooks）"
      ]
     },
     {
@@ -75780,7 +75780,7 @@
      "icon": "irons_spellbooks:ice_staff",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -75789,7 +75789,7 @@
       }
      ],
      "text": [
-      "制作冰霜法杖，为冰系施法备一套装备。"
+      "制作冰霜法杖，为冰系施法备一套装备。（进度页：Iron's Spells 'n Spellbooks）"
      ]
     },
     {
@@ -75802,7 +75802,7 @@
      "icon": "irons_spellbooks:lightning_rod",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -75811,7 +75811,7 @@
       }
      ],
      "text": [
-      "将避雷针转化为铁魔法的雷电法杖，远离木屋操作。"
+      "将避雷针转化为铁魔法的雷电法杖，远离木屋操作。（进度页：Iron's Spells 'n Spellbooks）"
      ]
     },
     {
@@ -75824,7 +75824,7 @@
      "icon": "irons_spellbooks:pyrium_staff",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -75833,7 +75833,7 @@
       }
      ],
      "text": [
-      "用炽热金属制作火焰法杖，核对装备词条。"
+      "用炽热金属制作火焰法杖，核对装备词条。（进度页：Iron's Spells 'n Spellbooks）"
      ]
     },
     {
@@ -75846,7 +75846,7 @@
      "icon": "irons_spellbooks:artificer_cane",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "arcane_intro"
      ],
      "tasks": [
       {
@@ -75855,7 +75855,7 @@
       }
      ],
      "text": [
-      "取得巧匠手杖，搭配召唤法术比较效果。"
+      "取得巧匠手杖，搭配召唤法术比较效果。（进度页：Iron's Spells 'n Spellbooks）"
      ]
     }
    ]
@@ -75868,7 +75868,7 @@
    "icon": "aether:blue_aercloud",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -75881,7 +75881,7 @@
      "icon": "aether:blue_aercloud",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -75890,7 +75890,7 @@
       }
      ],
      "text": [
-      "在天蓝境云上弹起，先看好下一处落点。"
+      "在天蓝境云上弹起，先看好下一处落点。（进度页：天境）"
      ]
     },
     {
@@ -75903,7 +75903,7 @@
      "icon": "minecraft:saddle",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -75912,7 +75912,7 @@
       }
      ],
      "text": [
-      "骑上飞天猪，从低处开始练习滑翔。"
+      "骑上飞天猪，从低处开始练习滑翔。（进度页：天境）"
      ]
     },
     {
@@ -75925,7 +75925,7 @@
      "icon": "aether:blue_moa_egg",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -75934,7 +75934,7 @@
       }
      ],
      "text": [
-      "取得一颗恐鸟蛋，核对孵育需要的材料。"
+      "取得一颗恐鸟蛋，核对孵育需要的材料。（进度页：天境）"
      ]
     },
     {
@@ -75947,7 +75947,7 @@
      "icon": "minecraft:feather",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -75956,7 +75956,7 @@
       }
      ],
      "text": [
-      "骑乘黑色恐鸟，在宽阔的浮岛起步。"
+      "骑乘黑色恐鸟，在宽阔的浮岛起步。（进度页：天境）"
      ]
     },
     {
@@ -75969,7 +75969,7 @@
      "icon": "aether:book_of_lore",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -75978,7 +75978,7 @@
       }
      ],
      "text": [
-      "用天境传说书实际查看一条物品记载。"
+      "用天境传说书实际查看一条物品记载。（进度页：天境）"
      ]
     },
     {
@@ -75991,7 +75991,7 @@
      "icon": "aether:zanite_gemstone",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -76000,7 +76000,7 @@
       }
      ],
      "text": [
-      "在天境岩层中取得紫晶石，标记离岛边缘的位置。"
+      "在天境岩层中取得紫晶石，标记离岛边缘的位置。（进度页：天境）"
      ]
     },
     {
@@ -76013,7 +76013,7 @@
      "icon": "aether:altar",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -76022,7 +76022,7 @@
       }
      ],
      "text": [
-      "制得天境的祭坛，安排供能材料。"
+      "制得天境的祭坛，安排供能材料。（进度页：天境）"
      ]
     },
     {
@@ -76044,7 +76044,7 @@
       }
      ],
      "text": [
-      "用祭坛提炼出一块重力晶，开采时留意上方。"
+      "用祭坛提炼出一块重力晶，开采时留意上方。（进度页：天境）"
      ]
     },
     {
@@ -76057,7 +76057,7 @@
      "icon": "aether:icestone",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -76066,7 +76066,7 @@
       }
      ],
      "text": [
-      "取得冰石，远离不想冻结的水路存放。"
+      "取得冰石，远离不想冻结的水路存放。（进度页：天境）"
      ]
     },
     {
@@ -76088,7 +76088,7 @@
       }
      ],
      "text": [
-      "用冰冻器做出寒冰戒指或吊坠。"
+      "用冰冻器做出寒冰戒指或吊坠。（进度页：天境）"
      ]
     },
     {
@@ -76101,7 +76101,7 @@
      "icon": "aether:hammer_of_kingbdogz",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -76110,7 +76110,7 @@
       }
      ],
      "text": [
-      "从地牢战利品中取得创世者飞锤，留作远程试验。"
+      "从地牢战利品中取得创世者飞锤，留作远程试验。（进度页：天境）"
      ]
     },
     {
@@ -76132,7 +76132,7 @@
       }
      ],
      "text": [
-      "用创世者飞锤击败西风啸云，注意身后落差。"
+      "用创世者飞锤击败西风啸云，注意身后落差。（进度页：天境）"
      ]
     },
     {
@@ -76145,7 +76145,7 @@
      "icon": "aether:valkyrie_helmet",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -76154,7 +76154,7 @@
       }
      ],
      "text": [
-      "带回一件武神装备，查看装备属性。"
+      "带回一件武神装备，查看装备属性。（进度页：天境）"
      ]
     },
     {
@@ -76167,7 +76167,7 @@
      "icon": "aether:regeneration_stone",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -76176,7 +76176,7 @@
       }
      ],
      "text": [
-      "从天空神庙带走再生石，单独存放珍贵配饰。"
+      "从天空神庙带走再生石，单独存放珍贵配饰。（进度页：天境）"
      ]
     },
     {
@@ -76189,7 +76189,7 @@
      "icon": "aether:phoenix_helmet",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -76198,7 +76198,7 @@
       }
      ],
      "text": [
-      "从太阳神灵的地牢带回一件凤凰护甲。"
+      "从太阳神灵的地牢带回一件凤凰护甲。（进度页：天境）"
      ]
     }
    ]
@@ -76211,7 +76211,7 @@
    "icon": "twilightforest:magic_map_focus",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -76224,7 +76224,7 @@
      "icon": "twilightforest:magic_map_focus",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -76233,7 +76233,7 @@
       }
      ],
      "text": [
-      "制得魔法地图核心，备纸绘出周边地形。"
+      "制得魔法地图核心，备纸绘出周边地形。（进度页：暮色森林）"
      ]
     },
     {
@@ -76246,7 +76246,7 @@
      "icon": "twilightforest:hedge",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -76255,7 +76255,7 @@
       }
      ],
      "text": [
-      "在树篱迷宫内部击败蜘蛛，留好出口标记。"
+      "在树篱迷宫内部击败蜘蛛，留好出口标记。（进度页：暮色森林）"
      ]
     },
     {
@@ -76268,7 +76268,7 @@
      "icon": "minecraft:iron_boots",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -76277,7 +76277,7 @@
       }
      ],
      "text": [
-      "在小型空心矿丘内击败红帽地精。"
+      "在小型空心矿丘内击败红帽地精。（进度页：暮色森林）"
      ]
     },
     {
@@ -76290,7 +76290,7 @@
      "icon": "twilightforest:ironwood_pickaxe",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -76299,7 +76299,7 @@
       }
      ],
      "text": [
-      "在中型空心矿丘内击败红帽工兵，提防炸药。"
+      "在中型空心矿丘内击败红帽工兵，提防炸药。（进度页：暮色森林）"
      ]
     },
     {
@@ -76312,7 +76312,7 @@
      "icon": "minecraft:glowstone_dust",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -76321,7 +76321,7 @@
       }
      ],
      "text": [
-      "在大型空心矿丘中击败幽灵，照亮头顶。"
+      "在大型空心矿丘中击败幽灵，照亮头顶。（进度页：暮色森林）"
      ]
     },
     {
@@ -76334,7 +76334,7 @@
      "icon": "twilightforest:naga_chestplate",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -76343,7 +76343,7 @@
       }
      ],
      "text": [
-      "同时带上娜迦胸甲和护腿，核对套装。"
+      "同时带上娜迦胸甲和护腿，核对套装。（进度页：暮色森林）"
      ]
     },
     {
@@ -76356,7 +76356,7 @@
      "icon": "twilightforest:zombie_scepter",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -76365,7 +76365,7 @@
       }
      ],
      "text": [
-      "把四种权杖同时放进背包，查漏时区分外观。"
+      "把四种权杖同时放进背包，查漏时区分外观。（进度页：暮色森林）"
      ]
     },
     {
@@ -76378,7 +76378,7 @@
      "icon": "twilightforest:filled_maze_map",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -76387,7 +76387,7 @@
       }
      ],
      "text": [
-      "取得并打开迷宫地图，记录入口所在层。"
+      "取得并打开迷宫地图，记录入口所在层。（进度页：暮色森林）"
      ]
     },
     {
@@ -76409,7 +76409,7 @@
       }
      ],
      "text": [
-      "在迷宫隐蔽宝库找到迷宫破坏者，先排查陷阱。"
+      "在迷宫隐蔽宝库找到迷宫破坏者，先排查陷阱。（进度页：暮色森林）"
      ]
     },
     {
@@ -76422,7 +76422,7 @@
      "icon": "twilightforest:hydra_chop",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -76431,7 +76431,7 @@
       }
      ],
      "text": [
-      "等饥饿值见底再吃九头蛇肉排，先在安全区休息。"
+      "等饥饿值见底再吃九头蛇肉排，先在安全区休息。（进度页：暮色森林）"
      ]
     },
     {
@@ -76444,7 +76444,7 @@
      "icon": "twilightforest:ghast_trap",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -76453,7 +76453,7 @@
       }
      ],
      "text": [
-      "在黑暗高塔给恶魂陷阱蓄能并实际启动。"
+      "在黑暗高塔给恶魂陷阱蓄能并实际启动。（进度页：暮色森林）"
      ]
     },
     {
@@ -76466,7 +76466,7 @@
      "icon": "twilightforest:experiment_115",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -76475,7 +76475,7 @@
       }
      ],
      "text": [
-      "尝一份高塔里的实验品，先确认能进食。"
+      "尝一份高塔里的实验品，先确认能进食。（进度页：暮色森林）"
      ]
     },
     {
@@ -76488,7 +76488,7 @@
      "icon": "twilightforest:magic_beans",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -76497,7 +76497,7 @@
       }
      ],
      "text": [
-      "在巨魔洞内击败巨魔，给深入岩层留一条绳路。"
+      "在巨魔洞内击败巨魔，给深入岩层留一条绳路。（进度页：暮色森林）"
      ]
     },
     {
@@ -76519,7 +76519,7 @@
       }
      ],
      "text": [
-      "在洞内找魔豆，到肥沃土上种出通天豆茎。"
+      "在洞内找魔豆，到肥沃土上种出通天豆茎。（进度页：暮色森林）"
      ]
     },
     {
@@ -76541,7 +76541,7 @@
       }
      ],
      "text": [
-      "取得魔豆，登云后击败巨人矿工，留意脚下空隙。"
+      "取得魔豆，登云后击败巨人矿工，留意脚下空隙。（进度页：暮色森林）"
      ]
     },
     {
@@ -76554,7 +76554,7 @@
      "icon": "twilightforest:quest_ram_trophy",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "expedition3_intro"
      ],
      "tasks": [
       {
@@ -76563,7 +76563,7 @@
       }
      ],
      "text": [
-      "把它还缺的各色羊毛交齐，观察身上的色带。"
+      "把它还缺的各色羊毛交齐，观察身上的色带。（进度页：暮色森林）"
      ]
     }
    ]
@@ -76576,7 +76576,7 @@
    "icon": "undergarden:underbeans",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -76589,7 +76589,7 @@
      "icon": "undergarden:underbeans",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "expedition4_intro"
      ],
      "tasks": [
       {
@@ -76598,7 +76598,7 @@
       }
      ],
      "text": [
-      "找到深暗豆灌木并采下果实，标记营地附近的植株。"
+      "找到深暗豆灌木并采下果实，标记营地附近的植株。（进度页：深园）"
      ]
     },
     {
@@ -76611,7 +76611,7 @@
      "icon": "undergarden:gloomgourd_seeds",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "expedition4_intro"
      ],
      "tasks": [
       {
@@ -76620,7 +76620,7 @@
       }
      ],
      "text": [
-      "在适合的土壤上种下黯瓜种子。"
+      "在适合的土壤上种下黯瓜种子。（进度页：深园）"
      ]
     },
     {
@@ -76633,7 +76633,7 @@
      "icon": "undergarden:shard_torch",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "expedition4_intro"
      ],
      "tasks": [
       {
@@ -76642,7 +76642,7 @@
       }
      ],
      "text": [
-      "制得破片火把，规划防范腐衰生物的营地边界。"
+      "制得破片火把，规划防范腐衰生物的营地边界。（进度页：深园）"
      ]
     },
     {
@@ -76655,7 +76655,7 @@
      "icon": "undergarden:utherium_sword",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "expedition4_intro"
      ],
      "tasks": [
       {
@@ -76664,7 +76664,7 @@
       }
      ],
      "text": [
-      "分别击败进度里列出的三类腐衰生物，按种类核对。"
+      "分别击败进度里列出的三类腐衰生物，按种类核对。（进度页：深园）"
      ]
     },
     {
@@ -76677,7 +76677,7 @@
      "icon": "undergarden:slingshot",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "expedition4_intro"
      ],
      "tasks": [
       {
@@ -76686,7 +76686,7 @@
       }
      ],
      "text": [
-      "制作深园弹弓，把几种弹药分开放。"
+      "制作深园弹弓，把几种弹药分开放。（进度页：深园）"
      ]
     },
     {
@@ -76708,7 +76708,7 @@
       }
      ],
      "text": [
-      "用弹弓让卵石击中目标，先从近距离校准。"
+      "用弹弓让卵石击中目标，先从近距离校准。（进度页：深园）"
      ]
     },
     {
@@ -76721,7 +76721,7 @@
      "icon": "undergarden:goo_ball",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "expedition4_intro"
      ],
      "tasks": [
       {
@@ -76730,7 +76730,7 @@
       }
      ],
      "text": [
-      "用黏浆球击中目标，观察与卵石的差别。"
+      "用黏浆球击中目标，观察与卵石的差别。（进度页：深园）"
      ]
     },
     {
@@ -76743,7 +76743,7 @@
      "icon": "undergarden:rotten_blisterberry",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "expedition4_intro"
      ],
      "tasks": [
       {
@@ -76752,7 +76752,7 @@
       }
      ],
      "text": [
-      "用腐坏的疱莓击中目标，留出爆炸距离。"
+      "用腐坏的疱莓击中目标，留出爆炸距离。（进度页：深园）"
      ]
     },
     {
@@ -76765,7 +76765,7 @@
      "icon": "undergarden:regalium_block",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "expedition4_intro"
      ],
      "tasks": [
       {
@@ -76774,7 +76774,7 @@
       }
      ],
      "text": [
-      "同时携带扼塞、霜钢、御腐和贵豪四种金属的储存块。"
+      "同时携带扼塞、霜钢、御腐和贵豪四种金属的储存块。（进度页：深园）"
      ]
     },
     {
@@ -76787,7 +76787,7 @@
      "icon": "undergarden:cloggrum_battleaxe",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "expedition4_intro"
      ],
      "tasks": [
       {
@@ -76796,7 +76796,7 @@
       }
      ],
      "text": [
-      "寻找持斧的遗忘者并带回扼塞战斧。"
+      "寻找持斧的遗忘者并带回扼塞战斧。（进度页：深园）"
      ]
     },
     {
@@ -76809,7 +76809,7 @@
      "icon": "undergarden:forgotten_ingot",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "expedition4_intro"
      ],
      "tasks": [
       {
@@ -76818,7 +76818,7 @@
       }
      ],
      "text": [
-      "用遗忆守卫的掉落物凑成遗忆锭。"
+      "用遗忆守卫的掉落物凑成遗忆锭。（进度页：深园）"
      ]
     },
     {
@@ -76840,7 +76840,7 @@
       }
      ],
      "text": [
-      "用遗忆锭把扼塞战斧升级成遗忆战斧。"
+      "用遗忆锭把扼塞战斧升级成遗忆战斧。（进度页：深园）"
      ]
     },
     {
@@ -76853,7 +76853,7 @@
      "icon": "undergarden:carved_gloomgourd",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "expedition4_intro"
      ],
      "tasks": [
       {
@@ -76862,7 +76862,7 @@
       }
      ],
      "text": [
-      "用遗忆块和雕刻的黯瓜召出遗忆仆从。"
+      "用遗忆块和雕刻的黯瓜召出遗忆仆从。（进度页：深园）"
      ]
     }
    ]
@@ -76875,7 +76875,7 @@
    "icon": "tconstruct:encyclopedia",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -76888,7 +76888,7 @@
      "icon": "tconstruct:encyclopedia",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -76897,7 +76897,7 @@
       }
      ],
      "text": [
-      "取得匠魂的材料百科，按部件查属性。"
+      "取得匠魂的材料百科，按部件查属性。（进度页：Tinkers' Construct）"
      ]
     },
     {
@@ -76910,7 +76910,7 @@
      "icon": "tconstruct:mighty_smelting",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -76919,7 +76919,7 @@
       }
      ],
      "text": [
-      "做出冶炼手册，查阅浇注结构。"
+      "做出冶炼手册，查阅浇注结构。（进度页：Tinkers' Construct）"
      ]
     },
     {
@@ -76932,7 +76932,7 @@
      "icon": "tconstruct:fantastic_foundry",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -76941,7 +76941,7 @@
       }
      ],
      "text": [
-      "制得下界铸造手册，查清焦褐组件。"
+      "制得下界铸造手册，查清焦褐组件。（进度页：Tinkers' Construct）"
      ]
     },
     {
@@ -76954,7 +76954,7 @@
      "icon": "tconstruct:scorched_alloyer",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -76963,7 +76963,7 @@
       }
      ],
      "text": [
-      "摆齐焦褐合金炉、浇注口、浇注台、铸造盆，以及燃料和金属各一种储罐。"
+      "摆齐焦褐合金炉、浇注口、浇注台、铸造盆，以及燃料和金属各一种储罐。（进度页：Tinkers' Construct）"
      ]
     },
     {
@@ -76985,7 +76985,7 @@
       }
      ],
      "text": [
-      "把铸造炉搭成后打开控制器，检查结构是否被识别。"
+      "把铸造炉搭成后打开控制器，检查结构是否被识别。（进度页：Tinkers' Construct）"
      ]
     },
     {
@@ -76998,7 +76998,7 @@
      "icon": "tconstruct:tinkers_anvil",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -77007,7 +77007,7 @@
       }
      ],
      "text": [
-      "制作匠魂砧，预留大型部件装配位。"
+      "制作匠魂砧，预留大型部件装配位。（进度页：Tinkers' Construct）"
      ]
     },
     {
@@ -77020,7 +77020,7 @@
      "icon": "minecraft:netherite_ingot",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -77029,7 +77029,7 @@
       }
      ],
      "text": [
-      "让一件工具具备下界合金级采掘能力，查看工具属性。"
+      "让一件工具具备下界合金级采掘能力，查看工具属性。（进度页：Tinkers' Construct）"
      ]
     },
     {
@@ -77042,7 +77042,7 @@
      "icon": "minecraft:target",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -77051,7 +77051,7 @@
       }
      ],
      "text": [
-      "把一张匠魂弓的精准度调到恰好 1.0。"
+      "把一张匠魂弓的精准度调到恰好 1.0。（进度页：Tinkers' Construct）"
      ]
     },
     {
@@ -77064,7 +77064,7 @@
      "icon": "tconstruct:plate_chestplate",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -77073,7 +77073,7 @@
       }
      ],
      "text": [
-      "制齐四件匠魂板甲，按槽位核对材料。"
+      "制齐四件匠魂板甲，按槽位核对材料。（进度页：Tinkers' Construct）"
      ]
     },
     {
@@ -77086,7 +77086,7 @@
      "icon": "tconstruct:piggy_backpack",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -77095,7 +77095,7 @@
       }
      ],
      "text": [
-      "用背负背包驮起一只猪，先放下其他乘客。"
+      "用背负背包驮起一只猪，先放下其他乘客。（进度页：Tinkers' Construct）"
      ]
     },
     {
@@ -77108,7 +77108,7 @@
      "icon": "tconstruct:blood_slime_sapling",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -77117,7 +77117,7 @@
       }
      ],
      "text": [
-      "在下界熔岩海找到并进入血岛，先标记安全落点。"
+      "在下界熔岩海找到并进入血岛，先标记安全落点。（进度页：Tinkers' Construct）"
      ]
     },
     {
@@ -77130,7 +77130,7 @@
      "icon": "tconstruct:ender_slime_sapling",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "artisan5_intro"
      ],
      "tasks": [
       {
@@ -77139,7 +77139,7 @@
       }
      ],
      "text": [
-      "在末地外岛进入末影史莱姆岛，确认返程方法。"
+      "在末地外岛进入末影史莱姆岛，确认返程方法。（进度页：Tinkers' Construct）"
      ]
     },
     {
@@ -77152,7 +77152,7 @@
      "icon": "tconstruct:slimy_chestplate",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "artisan2_intro"
      ],
      "tasks": [
       {
@@ -77161,7 +77161,7 @@
       }
      ],
      "text": [
-      "制齐史莱姆套装的四个部位，检查不同部件的用途。"
+      "制齐史莱姆套装的四个部位，检查不同部件的用途。（进度页：Tinkers' Construct）"
      ]
     }
    ]
@@ -77174,7 +77174,7 @@
    "icon": "ad_astra:coal_generator",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -77196,7 +77196,7 @@
       }
      ],
      "text": [
-      "做航天模组的燃煤发电机，预估夜间备煤量。"
+      "做航天模组的燃煤发电机，预估夜间备煤量。（进度页：Ad Astra）"
      ]
     },
     {
@@ -77218,7 +77218,7 @@
       }
      ],
      "text": [
-      "取得航天充能器，给基地保留应急电量。"
+      "取得航天充能器，给基地保留应急电量。（进度页：Ad Astra）"
      ]
     },
     {
@@ -77240,7 +77240,7 @@
       }
      ],
      "text": [
-      "做航天电力高炉，查清供电和原料入口。"
+      "做航天电力高炉，查清供电和原料入口。（进度页：Ad Astra）"
      ]
     },
     {
@@ -77262,7 +77262,7 @@
       }
      ],
      "text": [
-      "做 NASA 工作台，为大型载具零件预留储位。"
+      "做 NASA 工作台，为大型载具零件预留储位。（进度页：Ad Astra）"
      ]
     },
     {
@@ -77284,7 +77284,7 @@
       }
      ],
      "text": [
-      "做 TI-69，登船前查看氧气、温度和重力。"
+      "做 TI-69，登船前查看氧气、温度和重力。（进度页：Ad Astra）"
      ]
     },
     {
@@ -77306,7 +77306,7 @@
       }
      ],
      "text": [
-      "在安全区域实际使用压缩枪，预留刹停距离。"
+      "在安全区域实际使用压缩枪，预留刹停距离。（进度页：Ad Astra）"
      ]
     },
     {
@@ -77328,7 +77328,7 @@
       }
      ],
      "text": [
-      "备齐喷气航天服，逐件核对供氧与推进。"
+      "备齐喷气航天服，逐件核对供氧与推进。（进度页：Ad Astra）"
      ]
     },
     {
@@ -77350,7 +77350,7 @@
       }
      ],
      "text": [
-      "装满一桶凛冰燃料，核对火箭可用的燃料类型。"
+      "装满一桶凛冰燃料，核对火箭可用的燃料类型。（进度页：Ad Astra）"
      ]
     },
     {
@@ -77372,7 +77372,7 @@
       }
      ],
      "text": [
-      "取得一阶漫游车，先选一块平坦的卸车地。"
+      "取得一阶漫游车，先选一块平坦的卸车地。（进度页：Ad Astra）"
      ]
     }
    ]
@@ -77385,7 +77385,7 @@
    "icon": "occultism:infused_lenses",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -77398,7 +77398,7 @@
      "icon": "occultism:infused_lenses",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -77407,7 +77407,7 @@
       }
      ],
      "text": [
-      "在神秘学仪式中给镜片注魔，先核对粉笔图案。"
+      "在神秘学仪式中给镜片注魔，先核对粉笔图案。（进度页：Occultism）"
      ]
     },
     {
@@ -77429,7 +77429,7 @@
       }
      ],
      "text": [
-      "完成注魔镐仪式，准备开采异界材料。"
+      "完成注魔镐仪式，准备开采异界材料。（进度页：Occultism）"
      ]
     },
     {
@@ -77442,7 +77442,7 @@
      "icon": "occultism:satchel",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -77451,7 +77451,7 @@
       }
      ],
      "text": [
-      "完成挎包仪式，整理外出携带的仪式用品。"
+      "完成挎包仪式，整理外出携带的仪式用品。（进度页：Occultism）"
      ]
     },
     {
@@ -77464,7 +77464,7 @@
      "icon": "occultism:soul_gem",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -77473,7 +77473,7 @@
       }
      ],
      "text": [
-      "通过仪式制作灵魂宝石，留出收容空间。"
+      "通过仪式制作灵魂宝石，留出收容空间。（进度页：Occultism）"
      ]
     },
     {
@@ -77486,7 +77486,7 @@
      "icon": "occultism:familiar_ring",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -77495,7 +77495,7 @@
       }
      ],
      "text": [
-      "亲自完成使魔之戒的制作仪式，检查召唤碗。"
+      "亲自完成使魔之戒的制作仪式，检查召唤碗。（进度页：Occultism）"
      ]
     },
     {
@@ -77508,7 +77508,7 @@
      "icon": "occultism:dimensional_matrix",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -77517,7 +77517,7 @@
       }
      ],
      "text": [
-      "完成维度矩阵仪式，记录消耗的绑定书。"
+      "完成维度矩阵仪式，记录消耗的绑定书。（进度页：Occultism）"
      ]
     },
     {
@@ -77539,7 +77539,7 @@
       }
      ],
      "text": [
-      "做完存储控制器底座仪式，先规划仓库中心。"
+      "做完存储控制器底座仪式，先规划仓库中心。（进度页：Occultism）"
      ]
     },
     {
@@ -77561,7 +77561,7 @@
       }
      ],
      "text": [
-      "完成首级稳定器仪式，检查控制器周围净空。"
+      "完成首级稳定器仪式，检查控制器周围净空。（进度页：Occultism）"
      ]
     },
     {
@@ -77574,7 +77574,7 @@
      "icon": "occultism:storage_remote",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -77583,7 +77583,7 @@
       }
      ],
      "text": [
-      "完成存储遥控器仪式，靠近仓库确认绑定点。"
+      "完成存储遥控器仪式，靠近仓库确认绑定点。（进度页：Occultism）"
      ]
     },
     {
@@ -77596,7 +77596,7 @@
      "icon": "occultism:stable_wormhole",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -77605,7 +77605,7 @@
       }
      ],
      "text": [
-      "在仪式圈内完成稳定虫洞仪式，标记两端用途。"
+      "在仪式圈内完成稳定虫洞仪式，标记两端用途。（进度页：Occultism）"
      ]
     },
     {
@@ -77618,7 +77618,7 @@
      "icon": "occultism:dimensional_mineshaft",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -77627,7 +77627,7 @@
       }
      ],
      "text": [
-      "完成维度矿井仪式，先给产物留缓存箱。"
+      "完成维度矿井仪式，先给产物留缓存箱。（进度页：Occultism）"
      ]
     },
     {
@@ -77649,7 +77649,7 @@
       }
      ],
      "text": [
-      "完成通用矿工仪式，在矿井旁安排杂矿分流。"
+      "完成通用矿工仪式，在矿井旁安排杂矿分流。（进度页：Occultism）"
      ]
     },
     {
@@ -77662,7 +77662,7 @@
      "icon": "occultism:miner_djinni_ores",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -77671,7 +77671,7 @@
       }
      ],
      "text": [
-      "完成矿石矿工仪式，给矿物安排专用出口。"
+      "完成矿石矿工仪式，给矿物安排专用出口。（进度页：Occultism）"
      ]
     },
     {
@@ -77684,7 +77684,7 @@
      "icon": "occultism:miner_afrit_deeps",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -77693,7 +77693,7 @@
       }
      ],
      "text": [
-      "做完深层矿工仪式，核对深层材料清单。"
+      "做完深层矿工仪式，核对深层材料清单。（进度页：Occultism）"
      ]
     },
     {
@@ -77706,7 +77706,7 @@
      "icon": "occultism:book_of_calling_foliot_cleaner",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -77715,7 +77715,7 @@
       }
      ],
      "text": [
-      "召唤清洁工精灵，给它设置物品收集区。"
+      "召唤清洁工精灵，给它设置物品收集区。（进度页：Occultism）"
      ]
     },
     {
@@ -77728,7 +77728,7 @@
      "icon": "occultism:book_of_calling_foliot_lumberjack",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -77737,7 +77737,7 @@
       }
      ],
      "text": [
-      "用仪式召唤伐木精灵，标明林场边界。"
+      "用仪式召唤伐木精灵，标明林场边界。（进度页：Occultism）"
      ]
     },
     {
@@ -77750,7 +77750,7 @@
      "icon": "minecraft:raw_iron",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -77759,7 +77759,7 @@
       }
      ],
      "text": [
-      "完成初级粉碎精灵召唤，用一块矿样核对产物。"
+      "完成初级粉碎精灵召唤，用一块矿样核对产物。（进度页：Occultism）"
      ]
     },
     {
@@ -77772,7 +77772,7 @@
      "icon": "occultism:book_of_calling_foliot_transport_items",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -77781,7 +77781,7 @@
       }
      ],
      "text": [
-      "召唤物品运输精灵，把源箱和目标箱分开标记。"
+      "召唤物品运输精灵，把源箱和目标箱分开标记。（进度页：Occultism）"
      ]
     },
     {
@@ -77794,7 +77794,7 @@
      "icon": "occultism:book_of_calling_djinni_manage_machine",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "arcane3_intro"
      ],
      "tasks": [
       {
@@ -77803,7 +77803,7 @@
       }
      ],
      "text": [
-      "召唤机器管理精灵，为一台机器标出进出料面。"
+      "召唤机器管理精灵，为一台机器标出进出料面。（进度页：Occultism）"
      ]
     }
    ]
@@ -77816,7 +77816,7 @@
    "icon": "minecraft:netherite_ingot",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -77829,7 +77829,7 @@
      "icon": "minecraft:netherite_ingot",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -77838,7 +77838,7 @@
       }
      ],
      "text": [
-      "进入 Foundry，回程前在分岔口标清出口。"
+      "进入 Foundry，回程前在分岔口标清出口。（进度页：When Dungeons Arise）"
      ]
     },
     {
@@ -77851,7 +77851,7 @@
      "icon": "minecraft:observer",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -77860,7 +77860,7 @@
       }
      ],
      "text": [
-      "走进 Mechanical Nest，先观察活动部件与高差。"
+      "走进 Mechanical Nest，先观察活动部件与高差。（进度页：When Dungeons Arise）"
      ]
     },
     {
@@ -77873,7 +77873,7 @@
      "icon": "minecraft:blaze_powder",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -77882,7 +77882,7 @@
       }
      ],
      "text": [
-      "进入 Scorched Mines，准备防火手段并标好矿道。"
+      "进入 Scorched Mines，准备防火手段并标好矿道。（进度页：When Dungeons Arise）"
      ]
     },
     {
@@ -77895,7 +77895,7 @@
      "icon": "minecraft:iron_pickaxe",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -77904,7 +77904,7 @@
       }
      ],
      "text": [
-      "进入 Mushroom Mines，沿一侧布置返程照明。"
+      "进入 Mushroom Mines，沿一侧布置返程照明。（进度页：When Dungeons Arise）"
      ]
     },
     {
@@ -77917,7 +77917,7 @@
      "icon": "minecraft:red_mushroom_block",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -77926,7 +77926,7 @@
       }
      ],
      "text": [
-      "进入 Giant Mushroom，先为上下层找条安全通路。"
+      "进入 Giant Mushroom，先为上下层找条安全通路。（进度页：When Dungeons Arise）"
      ]
     },
     {
@@ -77939,7 +77939,7 @@
      "icon": "minecraft:lily_pad",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -77948,7 +77948,7 @@
       }
      ],
      "text": [
-      "进入 Keep Kayra，先在外墙找回撤方向。"
+      "进入 Keep Kayra，先在外墙找回撤方向。（进度页：When Dungeons Arise）"
      ]
     },
     {
@@ -77961,7 +77961,7 @@
      "icon": "minecraft:splash_potion",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -77970,7 +77970,7 @@
       }
      ],
      "text": [
-      "进入 Plague Asylum，随身带解毒用品。"
+      "进入 Plague Asylum，随身带解毒用品。（进度页：When Dungeons Arise）"
      ]
     },
     {
@@ -77983,7 +77983,7 @@
      "icon": "minecraft:totem_of_undying",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -77992,7 +77992,7 @@
       }
      ],
      "text": [
-      "进入 Shiraz Palace，以正门为参照逐翼搜索。"
+      "进入 Shiraz Palace，以正门为参照逐翼搜索。（进度页：When Dungeons Arise）"
      ]
     },
     {
@@ -78005,7 +78005,7 @@
      "icon": "minecraft:rose_bush",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -78014,7 +78014,7 @@
       }
      ],
      "text": [
-      "进入 Thornborn Towers，逐层标记安全落脚点。"
+      "进入 Thornborn Towers，逐层标记安全落脚点。（进度页：When Dungeons Arise）"
      ]
     },
     {
@@ -78027,7 +78027,7 @@
      "icon": "minecraft:netherite_chestplate",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -78036,7 +78036,7 @@
       }
      ],
      "text": [
-      "登上 Heavenly Challenger，先确认降落方式。"
+      "登上 Heavenly Challenger，先确认降落方式。（进度页：When Dungeons Arise）"
      ]
     },
     {
@@ -78049,7 +78049,7 @@
      "icon": "minecraft:golden_chestplate",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -78058,7 +78058,7 @@
       }
      ],
      "text": [
-      "进入 Heavenly Conqueror，在高处先找掩体。"
+      "进入 Heavenly Conqueror，在高处先找掩体。（进度页：When Dungeons Arise）"
      ]
     },
     {
@@ -78071,7 +78071,7 @@
      "icon": "minecraft:saddle",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -78080,7 +78080,7 @@
       }
      ],
      "text": [
-      "抵达 Heavenly Rider，留一条回到地面的路线。"
+      "抵达 Heavenly Rider，留一条回到地面的路线。（进度页：When Dungeons Arise）"
      ]
     },
     {
@@ -78093,7 +78093,7 @@
      "icon": "minecraft:fire_coral",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -78102,7 +78102,7 @@
       }
      ],
      "text": [
-      "进入 Typhon，出发前准备好水上撤离工具。"
+      "进入 Typhon，出发前准备好水上撤离工具。（进度页：When Dungeons Arise）"
      ]
     },
     {
@@ -78115,7 +78115,7 @@
      "icon": "minecraft:bone",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -78124,7 +78124,7 @@
       }
      ],
      "text": [
-      "抵达 Ceryneian Hind，记录来路以便再次找到它。"
+      "抵达 Ceryneian Hind，记录来路以便再次找到它。（进度页：When Dungeons Arise）"
      ]
     }
    ]
@@ -78137,7 +78137,7 @@
    "icon": "minecraft:crossbow",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -78150,7 +78150,7 @@
      "icon": "minecraft:crossbow",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -78159,7 +78159,7 @@
       }
      ],
      "text": [
-      "进入原版掠夺者前哨站，留意巡逻队与村庄距离。"
+      "进入原版掠夺者前哨站，留意巡逻队与村庄距离。（进度页：Dungeons and Taverns）"
      ]
     },
     {
@@ -78172,7 +78172,7 @@
      "icon": "minecraft:dark_oak_door",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -78181,7 +78181,7 @@
       }
      ],
      "text": [
-      "进入林地府邸，先清理并标记一楼出口。"
+      "进入林地府邸，先清理并标记一楼出口。（进度页：Dungeons and Taverns）"
      ]
     },
     {
@@ -78194,7 +78194,7 @@
      "icon": "cataclysm:emp",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -78203,7 +78203,7 @@
       }
      ],
      "text": [
-      "踏入远古工厂，勘察时先别唤醒先驱者。"
+      "踏入远古工厂，勘察时先别唤醒先驱者。（进度页：Cataclysm）"
      ]
     },
     {
@@ -78216,7 +78216,7 @@
      "icon": "cataclysm:stone_tiles",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -78225,7 +78225,7 @@
       }
      ],
      "text": [
-      "进入沉没之城，先准备水下呼吸与上浮路线。"
+      "进入沉没之城，先准备水下呼吸与上浮路线。（进度页：Cataclysm）"
      ]
     },
     {
@@ -78238,7 +78238,7 @@
      "icon": "cataclysm:sandstone_poison_dart_trap",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -78247,7 +78247,7 @@
       }
      ],
      "text": [
-      "进入诅咒金字塔，标好可疑沙子的位置。"
+      "进入诅咒金字塔，标好可疑沙子的位置。（进度页：Cataclysm）"
      ]
     },
     {
@@ -78260,7 +78260,7 @@
      "icon": "cataclysm:door_of_seal",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -78269,7 +78269,7 @@
       }
      ],
      "text": [
-      "进入冰封监狱，提前安排防滑与撤离路线。"
+      "进入冰封监狱，提前安排防滑与撤离路线。（进度页：Cataclysm）"
      ]
     },
     {
@@ -78282,7 +78282,7 @@
      "icon": "cataclysm:lacrima",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -78291,7 +78291,7 @@
       }
      ],
      "text": [
-      "进入卫城，标出能躲避远程攻击的位置。"
+      "进入卫城，标出能躲避远程攻击的位置。（进度页：Cataclysm）"
      ]
     },
     {
@@ -78304,7 +78304,7 @@
      "icon": "minecraft:polished_blackstone",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -78313,7 +78313,7 @@
       }
      ],
      "text": [
-      "走进下界的 Hamlet，先换上金甲部件。"
+      "走进下界的 Hamlet，先换上金甲部件。（进度页：Dungeons and Taverns）"
      ]
     },
     {
@@ -78326,7 +78326,7 @@
      "icon": "minecraft:gilded_blackstone",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -78335,7 +78335,7 @@
       }
      ],
      "text": [
-      "进入 Piglin Outstation，观察守卫分布再开箱。"
+      "进入 Piglin Outstation，观察守卫分布再开箱。（进度页：Dungeons and Taverns）"
      ]
     },
     {
@@ -78348,7 +78348,7 @@
      "icon": "minecraft:chiseled_polished_blackstone",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -78357,7 +78357,7 @@
       }
      ],
      "text": [
-      "深入 Donjon，在狭窄通道预留折返点。"
+      "深入 Donjon，在狭窄通道预留折返点。（进度页：Dungeons and Taverns）"
      ]
     },
     {
@@ -78370,7 +78370,7 @@
      "icon": "minecraft:chiseled_nether_bricks",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -78379,7 +78379,7 @@
       }
      ],
      "text": [
-      "进入 Nether Keep，随手封住危险的落差。"
+      "进入 Nether Keep，随手封住危险的落差。（进度页：Dungeons and Taverns）"
      ]
     },
     {
@@ -78392,7 +78392,7 @@
      "icon": "minecraft:red_nether_bricks",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -78401,7 +78401,7 @@
       }
      ],
      "text": [
-      "进入 Nether Port，勘察熔岩岸边能接桥的位置。"
+      "进入 Nether Port，勘察熔岩岸边能接桥的位置。（进度页：Dungeons and Taverns）"
      ]
     },
     {
@@ -78414,7 +78414,7 @@
      "icon": "minecraft:bone_block",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -78423,7 +78423,7 @@
       }
      ],
      "text": [
-      "查齐下界各类骷髅塔，按地形核对缺项。"
+      "查齐下界各类骷髅塔，按地形核对缺项。（进度页：Dungeons and Taverns）"
      ]
     }
    ]
@@ -78436,7 +78436,7 @@
    "icon": "minecraft:brush",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -78449,7 +78449,7 @@
      "icon": "minecraft:brush",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "builder_intro"
      ],
      "tasks": [
       {
@@ -78458,7 +78458,7 @@
       }
      ],
      "text": [
-      "用刷子清理可疑的沙子或沙砾，刷出陶片。"
+      "用刷子清理可疑的沙子或沙砾，刷出陶片。（进度页：原版）"
      ]
     },
     {
@@ -78480,7 +78480,7 @@
       }
      ],
      "text": [
-      "用四块纹样陶片合成饰纹陶罐，四面都用陶片。"
+      "用四块纹样陶片合成饰纹陶罐，四面都用陶片。（进度页：原版）"
      ]
     },
     {
@@ -78493,7 +78493,7 @@
      "icon": "minecraft:sniffer_egg",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "builder_intro"
      ],
      "tasks": [
       {
@@ -78502,7 +78502,7 @@
       }
      ],
      "text": [
-      "在暖水海底废墟刷找嗅探兽蛋，别挖碎可疑沙子。"
+      "在暖水海底废墟刷找嗅探兽蛋，别挖碎可疑沙子。（进度页：原版）"
      ]
     },
     {
@@ -78524,7 +78524,7 @@
       }
      ],
      "text": [
-      "给幼年嗅探兽喂火把花种子，注意它的年龄。"
+      "给幼年嗅探兽喂火把花种子，注意它的年龄。（进度页：原版）"
      ]
     },
     {
@@ -78546,7 +78546,7 @@
       }
      ],
      "text": [
-      "把嗅探兽掘出的种子种进耕地，留出植株高度。"
+      "把嗅探兽掘出的种子种进耕地，留出植株高度。（进度页：原版）"
      ]
     },
     {
@@ -78559,7 +78559,7 @@
      "icon": "minecraft:chiseled_bookshelf",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "builder_intro"
      ],
      "tasks": [
       {
@@ -78568,7 +78568,7 @@
       }
      ],
      "text": [
-      "给雕纹书架接比较器，放入或取出一本书让信号变化。"
+      "给雕纹书架接比较器，放入或取出一本书让信号变化。（进度页：原版）"
      ]
     },
     {
@@ -78581,7 +78581,7 @@
      "icon": "minecraft:glow_ink_sac",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "builder_intro"
      ],
      "tasks": [
       {
@@ -78590,7 +78590,7 @@
       }
      ],
      "text": [
-      "用荧光墨囊点亮告示牌文字，在远处检查可读性。"
+      "用荧光墨囊点亮告示牌文字，在远处检查可读性。（进度页：原版）"
      ]
     },
     {
@@ -78603,7 +78603,7 @@
      "icon": "minecraft:honeycomb",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "builder_intro"
      ],
      "tasks": [
       {
@@ -78612,7 +78612,7 @@
       }
      ],
      "text": [
-      "趁铜块处在想要的氧化阶段，用蜜脾涂蜡。"
+      "趁铜块处在想要的氧化阶段，用蜜脾涂蜡。（进度页：原版）"
      ]
     },
     {
@@ -78634,7 +78634,7 @@
       }
      ],
      "text": [
-      "拿斧给涂蜡铜块除蜡，让氧化重新开始。"
+      "拿斧给涂蜡铜块除蜡，让氧化重新开始。（进度页：原版）"
      ]
     },
     {
@@ -78647,7 +78647,7 @@
      "icon": "minecraft:jukebox",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "builder_intro"
      ],
      "tasks": [
       {
@@ -78656,7 +78656,7 @@
       }
      ],
      "text": [
-      "在草甸群系用唱片机播放一张唱片，核对脚下群系。"
+      "在草甸群系用唱片机播放一张唱片，核对脚下群系。（进度页：原版）"
      ]
     },
     {
@@ -78669,7 +78669,7 @@
      "icon": "minecraft:carved_pumpkin",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "builder_intro"
      ],
      "tasks": [
       {
@@ -78678,7 +78678,7 @@
       }
      ],
      "text": [
-      "用铁块和雕刻南瓜搭出铁傀儡，双臂下留空。"
+      "用铁块和雕刻南瓜搭出铁傀儡，双臂下留空。（进度页：原版）"
      ]
     },
     {
@@ -78691,7 +78691,7 @@
      "icon": "minecraft:lightning_rod",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "builder_intro"
      ],
      "tasks": [
       {
@@ -78700,7 +78700,7 @@
       }
      ],
      "text": [
-      "用避雷针引走村民附近的雷击，确保没有起火。"
+      "用避雷针引走村民附近的雷击，确保没有起火。（进度页：原版）"
      ]
     },
     {
@@ -78713,7 +78713,7 @@
      "icon": "minecraft:golden_apple",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "builder_intro"
      ],
      "tasks": [
       {
@@ -78722,7 +78722,7 @@
       }
      ],
      "text": [
-      "隔离僵尸村民，施加虚弱后喂金苹果，等它恢复。"
+      "隔离僵尸村民，施加虚弱后喂金苹果，等它恢复。（进度页：原版）"
      ]
     },
     {
@@ -78735,7 +78735,7 @@
      "icon": "minecraft:white_banner",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "builder_intro"
      ],
      "tasks": [
       {
@@ -78744,7 +78744,7 @@
       }
      ],
      "text": [
-      "在袭击中保护村民并取得村庄英雄效果。"
+      "在袭击中保护村民并取得村庄英雄效果。（进度页：原版）"
      ]
     },
     {
@@ -78757,7 +78757,7 @@
      "icon": "minecraft:cookie",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "builder_intro"
      ],
      "tasks": [
       {
@@ -78766,7 +78766,7 @@
       }
      ],
      "text": [
-      "交给悦灵一个样件，让它把同类掉落物送回手中。"
+      "交给悦灵一个样件，让它把同类掉落物送回手中。（进度页：原版）"
      ]
     },
     {
@@ -78788,7 +78788,7 @@
       }
      ],
      "text": [
-      "让悦灵听到音符盒后把蛋糕送到音符盒旁。"
+      "让悦灵听到音符盒后把蛋糕送到音符盒旁。（进度页：原版）"
      ]
     },
     {
@@ -78801,7 +78801,7 @@
      "icon": "minecraft:honey_bottle",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "builder_intro"
      ],
      "tasks": [
       {
@@ -78810,7 +78810,7 @@
       }
      ],
      "text": [
-      "用营火烟熏满蜜蜂巢，再用玻璃瓶采蜜。"
+      "用营火烟熏满蜜蜂巢，再用玻璃瓶采蜜。（进度页：原版）"
      ]
     },
     {
@@ -78823,7 +78823,7 @@
      "icon": "minecraft:bee_nest",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "builder_intro"
      ],
      "tasks": [
       {
@@ -78832,7 +78832,7 @@
       }
      ],
      "text": [
-      "等三只蜜蜂都回到天然蜂巢，用精准采集工具取下。"
+      "等三只蜜蜂都回到天然蜂巢，用精准采集工具取下。（进度页：原版）"
      ]
     },
     {
@@ -78845,7 +78845,7 @@
      "icon": "minecraft:honey_block",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "builder_intro"
      ],
      "tasks": [
       {
@@ -78854,7 +78854,7 @@
       }
      ],
      "text": [
-      "从低处贴着蜂蜜块侧面滑下，别落到顶面。"
+      "从低处贴着蜂蜜块侧面滑下，别落到顶面。（进度页：原版）"
      ]
     }
    ]
@@ -78867,7 +78867,7 @@
    "icon": "minecraft:shield",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -78880,7 +78880,7 @@
      "icon": "minecraft:shield",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -78889,7 +78889,7 @@
       }
      ],
      "text": [
-      "面向来箭提前举盾，实际挡下一次弹射物。"
+      "面向来箭提前举盾，实际挡下一次弹射物。（进度页：原版）"
      ]
     },
     {
@@ -78902,7 +78902,7 @@
      "icon": "minecraft:target",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -78911,7 +78911,7 @@
       }
      ],
      "text": [
-      "隔至少三十格水平距离命中标靶正中，观察信号强度。"
+      "隔至少三十格水平距离命中标靶正中，观察信号强度。（进度页：原版）"
      ]
     },
     {
@@ -78924,7 +78924,7 @@
      "icon": "minecraft:arrow",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -78933,7 +78933,7 @@
       }
      ],
      "text": [
-      "隔至少五十格水平距离用弹射物击败骷髅。"
+      "隔至少五十格水平距离用弹射物击败骷髅。（进度页：原版）"
      ]
     },
     {
@@ -78946,7 +78946,7 @@
      "icon": "minecraft:crossbow",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -78955,7 +78955,7 @@
       }
      ],
      "text": [
-      "用弩击败一名掠夺者，先在掩体里装填。"
+      "用弩击败一名掠夺者，先在掩体里装填。（进度页：原版）"
      ]
     },
     {
@@ -78968,7 +78968,7 @@
      "icon": "minecraft:phantom_membrane",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -78977,7 +78977,7 @@
       }
      ],
      "text": [
-      "让两只幻翼排成一线，用同一发弩箭击败它们。"
+      "让两只幻翼排成一线，用同一发弩箭击败它们。（进度页：原版）"
      ]
     },
     {
@@ -78990,7 +78990,7 @@
      "icon": "minecraft:trident",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -78999,7 +78999,7 @@
       }
      ],
      "text": [
-      "找回收方便的位置，蓄力把三叉戟掷出。"
+      "找回收方便的位置，蓄力把三叉戟掷出。（进度页：原版）"
      ]
     },
     {
@@ -79012,7 +79012,7 @@
      "icon": "minecraft:leather_boots",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -79021,7 +79021,7 @@
       }
      ],
      "text": [
-      "穿皮革靴走过细雪表面，先标记积雪范围。"
+      "穿皮革靴走过细雪表面，先标记积雪范围。（进度页：原版）"
      ]
     },
     {
@@ -79034,7 +79034,7 @@
      "icon": "minecraft:oak_boat",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -79043,7 +79043,7 @@
       }
      ],
      "text": [
-      "和山羊共乘一条船，先把船停到岸边。"
+      "和山羊共乘一条船，先把船停到岸边。（进度页：原版）"
      ]
     },
     {
@@ -79056,7 +79056,7 @@
      "icon": "minecraft:spyglass",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -79065,7 +79065,7 @@
       }
      ],
      "text": [
-      "从林下用望远镜对准鹦鹉，练习在树叶间定位。"
+      "从林下用望远镜对准鹦鹉，练习在树叶间定位。（进度页：原版）"
      ]
     },
     {
@@ -79078,7 +79078,7 @@
      "icon": "minecraft:dune_armor_trim_smithing_template",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -79087,7 +79087,7 @@
       }
      ],
      "text": [
-      "在锻造台用纹饰模板和材料给一件护甲加纹饰。"
+      "在锻造台用纹饰模板和材料给一件护甲加纹饰。（进度页：原版）"
      ]
     },
     {
@@ -79100,7 +79100,7 @@
      "icon": "minecraft:pufferfish_bucket",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -79109,7 +79109,7 @@
       }
      ],
      "text": [
-      "用水桶直接捕获原版鱼类，把活鱼带回池塘。"
+      "用水桶直接捕获原版鱼类，把活鱼带回池塘。（进度页：原版）"
      ]
     },
     {
@@ -79122,7 +79122,7 @@
      "icon": "minecraft:axolotl_bucket",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -79131,7 +79131,7 @@
       }
      ],
      "text": [
-      "带水桶下繁茂洞穴，把美西螈装进桶中。"
+      "带水桶下繁茂洞穴，把美西螈装进桶中。（进度页：原版）"
      ]
     },
     {
@@ -79153,7 +79153,7 @@
       }
      ],
      "text": [
-      "协助美西螈击败它正在攻击的水下目标。"
+      "协助美西螈击败它正在攻击的水下目标。（进度页：原版）"
      ]
     },
     {
@@ -79166,7 +79166,7 @@
      "icon": "minecraft:tadpole_bucket",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -79175,7 +79175,7 @@
       }
      ],
      "text": [
-      "用水桶捕获蝌蚪，按培育地气候分池。"
+      "用水桶捕获蝌蚪，按培育地气候分池。（进度页：原版）"
      ]
     },
     {
@@ -79197,7 +79197,7 @@
       }
      ],
      "text": [
-      "在不同温度的地方育蛙，分别用拴绳拴过三种蛙。"
+      "在不同温度的地方育蛙，分别用拴绳拴过三种蛙。（进度页：原版）"
      ]
     },
     {
@@ -79210,7 +79210,7 @@
      "icon": "minecraft:verdant_froglight",
      "optional": true,
      "deps": [
-      "practice_minecraft_husbandry_leash_all_frog_variants"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -79219,7 +79219,7 @@
       }
      ],
      "text": [
-      "让不同品种的蛙吞小岩浆怪，带齐三种蛙明灯。"
+      "让不同品种的蛙吞小岩浆怪，带齐三种蛙明灯。（进度页：原版）"
      ]
     }
    ]
@@ -79232,7 +79232,7 @@
    "icon": "minecraft:lodestone",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -79245,7 +79245,7 @@
      "icon": "minecraft:lodestone",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -79254,7 +79254,7 @@
       }
      ],
      "text": [
-      "拿指南针对磁石使用，离开前测试指向。"
+      "拿指南针对磁石使用，离开前测试指向。（进度页：原版）"
      ]
     },
     {
@@ -79267,7 +79267,7 @@
      "icon": "minecraft:respawn_anchor",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -79276,7 +79276,7 @@
       }
      ],
      "text": [
-      "在下界用萤石给重生锚充满四格，别在主世界使用。"
+      "在下界用萤石给重生锚充满四格，别在主世界使用。（进度页：原版）"
      ]
     },
     {
@@ -79289,7 +79289,7 @@
      "icon": "minecraft:netherite_boots",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -79298,7 +79298,7 @@
       }
      ],
      "text": [
-      "核对原版五种下界群系的到访记录，给每处留坐标。"
+      "核对原版五种下界群系的到访记录，给每处留坐标。（进度页：原版）"
      ]
     },
     {
@@ -79311,7 +79311,7 @@
      "icon": "minecraft:map",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -79320,7 +79320,7 @@
       }
      ],
      "text": [
-      "借下界赶路，两座主世界传送门水平相隔至少七千格。"
+      "借下界赶路，两座主世界传送门水平相隔至少七千格。（进度页：原版）"
      ]
     },
     {
@@ -79333,7 +79333,7 @@
      "icon": "minecraft:gold_ingot",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -79342,7 +79342,7 @@
       }
      ],
      "text": [
-      "用金质物品转移敌对猪灵的注意，预留撤退通道。"
+      "用金质物品转移敌对猪灵的注意，预留撤退通道。（进度页：原版）"
      ]
     },
     {
@@ -79355,7 +79355,7 @@
      "icon": "minecraft:chest",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -79364,7 +79364,7 @@
       }
      ],
      "text": [
-      "在堡垒遗迹打开未搜过的战利品箱，注意猪灵。"
+      "在堡垒遗迹打开未搜过的战利品箱，注意猪灵。（进度页：原版）"
      ]
     },
     {
@@ -79377,7 +79377,7 @@
      "icon": "minecraft:spyglass",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -79386,7 +79386,7 @@
       }
      ],
      "text": [
-      "用望远镜观察恶魂，身边留一处防火掩体。"
+      "用望远镜观察恶魂，身边留一处防火掩体。（进度页：原版）"
      ]
     },
     {
@@ -79408,7 +79408,7 @@
       }
      ],
      "text": [
-      "把恶魂的火球打回去并击败它，注意弹道。"
+      "把恶魂的火球打回去并击败它，注意弹道。（进度页：原版）"
      ]
     },
     {
@@ -79421,7 +79421,7 @@
      "icon": "minecraft:wither_skeleton_skull",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -79430,7 +79430,7 @@
       }
      ],
      "text": [
-      "获得凋灵骷髅头颅，留给召唤仪式。"
+      "获得凋灵骷髅头颅，留给召唤仪式。（进度页：原版）"
      ]
     },
     {
@@ -79452,7 +79452,7 @@
       }
      ],
      "text": [
-      "远离建筑布置灵魂沙，放好三颗头颅召出凋灵。"
+      "远离建筑布置灵魂沙，放好三颗头颅召出凋灵。（进度页：原版）"
      ]
     },
     {
@@ -79465,7 +79465,7 @@
      "icon": "minecraft:beacon",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -79474,7 +79474,7 @@
       }
      ],
      "text": [
-      "搭好底座并激活原版信标，检查上方光路。"
+      "搭好底座并激活原版信标，检查上方光路。（进度页：原版）"
      ]
     },
     {
@@ -79487,7 +79487,7 @@
      "icon": "minecraft:dragon_head",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "expedition5_intro"
      ],
      "tasks": [
       {
@@ -79496,7 +79496,7 @@
       }
      ],
      "text": [
-      "在末地用望远镜看向末影龙，留意脚下平台。"
+      "在末地用望远镜看向末影龙，留意脚下平台。（进度页：原版）"
      ]
     },
     {
@@ -79509,7 +79509,7 @@
      "icon": "minecraft:dragon_egg",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "expedition5_intro"
      ],
      "tasks": [
       {
@@ -79518,7 +79518,7 @@
       }
      ],
      "text": [
-      "让龙蛋作为物品进入背包，避免它掉入传送门。"
+      "让龙蛋作为物品进入背包，避免它掉入传送门。（进度页：原版）"
      ]
     },
     {
@@ -79540,7 +79540,7 @@
       }
      ],
      "text": [
-      "在返回传送门四边布好末地水晶，完成复活仪式。"
+      "在返回传送门四边布好末地水晶，完成复活仪式。（进度页：原版）"
      ]
     },
     {
@@ -79553,7 +79553,7 @@
      "icon": "minecraft:shulker_shell",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "expedition5_intro"
      ],
      "tasks": [
       {
@@ -79562,7 +79562,7 @@
       }
      ],
      "text": [
-      "借潜影贝的飘浮效果上升五十格，先备好缓降。"
+      "借潜影贝的飘浮效果上升五十格，先备好缓降。（进度页：原版）"
      ]
     }
    ]
@@ -79575,7 +79575,7 @@
    "icon": "lightmanscurrency:wallet_copper",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -79597,7 +79597,7 @@
       }
      ],
      "text": [
-      "做一个货币模组的钱包，行会声望币另存。"
+      "做一个货币模组的钱包，行会声望币另存。（进度页：Lightman's Currency）"
      ]
     },
     {
@@ -79619,7 +79619,7 @@
       }
      ],
      "text": [
-      "取得自动柜员机，区分找零与铸币功能。"
+      "取得自动柜员机，区分找零与铸币功能。（进度页：Lightman's Currency）"
      ]
     },
     {
@@ -79641,7 +79641,7 @@
       }
      ],
      "text": [
-      "给钱包附上钱币磁吸，确认附魔已写入。"
+      "给钱包附上钱币磁吸，确认附魔已写入。（进度页：Lightman's Currency）"
      ]
     },
     {
@@ -79663,7 +79663,7 @@
       }
      ],
      "text": [
-      "制得交易核心，用 EMI 核对各摊位的用量。"
+      "制得交易核心，用 EMI 核对各摊位的用量。（进度页：Lightman's Currency）"
      ]
     },
     {
@@ -79685,7 +79685,7 @@
       }
      ],
      "text": [
-      "制作专业交易机，先查它能展示哪类商品。"
+      "制作专业交易机，先查它能展示哪类商品。（进度页：Lightman's Currency）"
      ]
     },
     {
@@ -79707,7 +79707,7 @@
       }
      ],
      "text": [
-      "制作收银机，规划附近摊位的集中操作点。"
+      "制作收银机，规划附近摊位的集中操作点。（进度页：Lightman's Currency）"
      ]
     },
     {
@@ -79729,7 +79729,7 @@
       }
      ],
      "text": [
-      "取得网络交易机，给远程货物留专用库存。"
+      "取得网络交易机，给远程货物留专用库存。（进度页：Lightman's Currency）"
      ]
     },
     {
@@ -79751,7 +79751,7 @@
       }
      ],
      "text": [
-      "取得交易终端，用它查看联网摊位。"
+      "取得交易终端，用它查看联网摊位。（进度页：Lightman's Currency）"
      ]
     },
     {
@@ -79773,7 +79773,7 @@
       }
      ],
      "text": [
-      "制作交易机接口，留一面接补货线路。"
+      "制作交易机接口，留一面接补货线路。（进度页：Lightman's Currency）"
      ]
     }
    ]
@@ -79786,7 +79786,7 @@
    "icon": "minecraft:diamond_pickaxe",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -79799,7 +79799,7 @@
      "icon": "minecraft:diamond_pickaxe",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -79808,7 +79808,7 @@
       }
      ],
      "text": [
-      "用带时运的镐击败钻石怪，注意最后一击所持工具。"
+      "用带时运的镐击败钻石怪，注意最后一击所持工具。（进度页：Mowzie's Mobs）"
      ]
     },
     {
@@ -79821,7 +79821,7 @@
      "icon": "mowziesmobs:captured_grottol",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -79830,7 +79830,7 @@
       }
      ],
      "text": [
-      "用精准采集镐对付另一只钻石怪，检查捕获结果。"
+      "用精准采集镐对付另一只钻石怪，检查捕获结果。（进度页：Mowzie's Mobs）"
      ]
     },
     {
@@ -79843,7 +79843,7 @@
      "icon": "mowziesmobs:bluff_rod",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -79852,7 +79852,7 @@
       }
      ],
      "text": [
-      "击败泥峭人，留意它伪装的岩块。"
+      "击败泥峭人，留意它伪装的岩块。（进度页：Mowzie's Mobs）"
      ]
     },
     {
@@ -79865,7 +79865,7 @@
      "icon": "mowziesmobs:naga_fang",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -79874,7 +79874,7 @@
       }
      ],
      "text": [
-      "击败海边的飞蛇，用掩体避开俯冲。"
+      "击败海边的飞蛇，用掩体避开俯冲。（进度页：Mowzie's Mobs）"
      ]
     },
     {
@@ -79887,7 +79887,7 @@
      "icon": "mowziesmobs:earthrend_gauntlet",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -79896,7 +79896,7 @@
       }
      ],
      "text": [
-      "完成雕刻家的挑战，先观察上升路线。"
+      "完成雕刻家的挑战，先观察上升路线。（进度页：Mowzie's Mobs）"
      ]
     },
     {
@@ -79909,7 +79909,7 @@
      "icon": "mowziesmobs:umvuthana_mask_fear",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -79918,7 +79918,7 @@
       }
      ],
      "text": [
-      "戴好伪装面具潜入乌姆塔纳聚落，收好武器。"
+      "戴好伪装面具潜入乌姆塔纳聚落，收好武器。（进度页：Mowzie's Mobs）"
      ]
     },
     {
@@ -79931,7 +79931,7 @@
      "icon": "mowziesmobs:grant_suns_blessing",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -79940,7 +79940,7 @@
       }
      ],
      "text": [
-      "取得太阳祝福，先查乌姆武提的交易需求。"
+      "取得太阳祝福，先查乌姆武提的交易需求。（进度页：Mowzie's Mobs）"
      ]
     },
     {
@@ -79953,7 +79953,7 @@
      "icon": "minecraft:potion",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -79962,7 +79962,7 @@
       }
      ],
      "text": [
-      "趁霜冻巨兽沉睡取走冰晶，留好撤离路线。"
+      "趁霜冻巨兽沉睡取走冰晶，留好撤离路线。（进度页：Mowzie's Mobs）"
      ]
     },
     {
@@ -79975,7 +79975,7 @@
      "icon": "cataclysm:chitin_claw",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition_intro"
      ],
      "tasks": [
       {
@@ -79984,7 +79984,7 @@
       }
      ],
      "text": [
-      "击败巨钳守卫，留足水下移动空间。"
+      "击败巨钳守卫，留足水下移动空间。（进度页：Cataclysm）"
      ]
     },
     {
@@ -79997,7 +79997,7 @@
      "icon": "cataclysm:burning_ashes",
      "optional": true,
      "deps": [
-      "ch1_start"
+      "expedition2_intro"
      ],
      "tasks": [
       {
@@ -80006,7 +80006,7 @@
       }
      ],
      "text": [
-      "击败遗魂，观察盾牌防护的方向。"
+      "击败遗魂，观察盾牌防护的方向。（进度页：Cataclysm）"
      ]
     },
     {
@@ -80019,7 +80019,7 @@
      "icon": "cataclysm:void_core",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "expedition5_intro"
      ],
      "tasks": [
       {
@@ -80028,7 +80028,7 @@
       }
      ],
      "text": [
-      "击败末影傀儡，站在远离虚空的实地。"
+      "击败末影傀儡，站在远离虚空的实地。（进度页：Cataclysm）"
      ]
     }
    ]
@@ -80041,7 +80041,7 @@
    "icon": "minecraft:sculk_sensor",
    "subtitle": [
     "每行一组，按兴趣选做。按游戏内进度自动登记。",
-    "不收物品，不另发奖。跨章内容仍需先解锁。"
+    "不收物品，不另发奖。先在行会页勾选对应那一阶的开头，这里的卡片才会解锁。"
    ],
    "quests": [
     {
@@ -80054,7 +80054,7 @@
      "icon": "minecraft:sculk_sensor",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "expedition4_intro"
      ],
      "tasks": [
       {
@@ -80063,7 +80063,7 @@
       }
      ],
      "text": [
-      "在幽匿感测体附近用潜行避开一次振动触发。"
+      "在幽匿感测体附近用潜行避开一次振动触发。（进度页：原版）"
      ]
     },
     {
@@ -80076,7 +80076,7 @@
      "icon": "minecraft:sculk_catalyst",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "expedition4_intro"
      ],
      "tasks": [
       {
@@ -80085,7 +80085,7 @@
       }
      ],
      "text": [
-      "在幽匿催发体附近击败能掉落经验的生物，观察扩散。"
+      "在幽匿催发体附近击败能掉落经验的生物，观察扩散。（进度页：原版）"
      ]
     },
     {
@@ -80098,7 +80098,7 @@
      "icon": "deeperdarker:reinforced_echo_shard",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "expedition4_intro"
      ],
      "tasks": [
       {
@@ -80107,7 +80107,7 @@
       }
      ],
      "text": [
-      "制作强化回响碎片，预留一份给装备。"
+      "制作强化回响碎片，预留一份给装备。（进度页：彼方）"
      ]
     },
     {
@@ -80120,7 +80120,7 @@
      "icon": "deeperdarker:sculk_transmitter",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "expedition4_intro"
      ],
      "tasks": [
       {
@@ -80129,7 +80129,7 @@
       }
      ],
      "text": [
-      "在远古神殿的隐藏宝箱里找幽匿传讯器，留意暗室。"
+      "在远古神殿的隐藏宝箱里找幽匿传讯器，留意暗室。（进度页：彼方）"
      ]
     },
     {
@@ -80142,7 +80142,7 @@
      "icon": "deeperdarker:sonorous_staff",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "expedition4_intro"
      ],
      "tasks": [
       {
@@ -80151,7 +80151,7 @@
       }
      ],
      "text": [
-      "取得声波法杖，在远离营地的地方试射。"
+      "取得声波法杖，在远离营地的地方试射。（进度页：彼方）"
      ]
     },
     {
@@ -80164,7 +80164,7 @@
      "icon": "deeperdarker:warden_chestplate",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "expedition4_intro"
      ],
      "tasks": [
       {
@@ -80173,7 +80173,7 @@
       }
      ],
      "text": [
-      "把整套监守者盔甲同时放进背包，核对四个部位。"
+      "把整套监守者盔甲同时放进背包，核对四个部位。（进度页：彼方）"
      ]
     },
     {
@@ -80186,7 +80186,7 @@
      "icon": "deeperdarker:warden_sword",
      "optional": true,
      "deps": [
-      "ch4_start"
+      "expedition4_intro"
      ],
      "tasks": [
       {
@@ -80195,7 +80195,7 @@
       }
      ],
      "text": [
-      "按幽匿生物清单逐种击败，回到营地核对缺项。"
+      "按幽匿生物清单逐种击败，回到营地核对缺项。（进度页：彼方）"
      ]
     }
    ]
@@ -89975,7 +89975,8 @@
      "icon": "minecraft:soul_sand",
      "optional": true,
      "deps": [
-      "inspection_minecraft_magma_block"
+      "inspection_minecraft_magma_block",
+      "ch2_start"
      ],
      "tasks": [
       {
@@ -90363,7 +90364,8 @@
      "icon": "minecraft:nether_wart",
      "optional": true,
      "deps": [
-      "inspection_minecraft_cave_vines"
+      "inspection_minecraft_cave_vines",
+      "ch2_start"
      ],
      "tasks": [
       {
@@ -90399,7 +90401,8 @@
      "icon": "minecraft:chorus_flower",
      "optional": true,
      "deps": [
-      "inspection_minecraft_nether_wart"
+      "inspection_minecraft_nether_wart",
+      "ch5_start"
      ],
      "tasks": [
       {
@@ -93252,7 +93255,8 @@
      "icon": "mekanism:metallurgic_infuser",
      "optional": true,
      "deps": [
-      "inspection_thermal_machine_chiller"
+      "inspection_thermal_machine_chiller",
+      "ch4_start"
      ],
      "tasks": [
       {
@@ -93285,7 +93289,8 @@
      "icon": "mekanism:enrichment_chamber",
      "optional": true,
      "deps": [
-      "inspection_mekanism_metallurgic_infuser"
+      "inspection_mekanism_metallurgic_infuser",
+      "ch4_start"
      ],
      "tasks": [
       {
@@ -93318,7 +93323,7 @@
      "icon": "mekanism:electrolytic_separator",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "ch4_start"
      ],
      "tasks": [
       {
@@ -93354,7 +93359,8 @@
      "icon": "mekanism:chemical_infuser",
      "optional": true,
      "deps": [
-      "inspection_mekanism_electrolytic_separator"
+      "inspection_mekanism_electrolytic_separator",
+      "ch4_start"
      ],
      "tasks": [
       {
@@ -93636,7 +93642,8 @@
      "icon": "ae2:io_port",
      "optional": true,
      "deps": [
-      "inspection_ae2_drive"
+      "inspection_ae2_drive",
+      "ch4_start"
      ],
      "tasks": [
       {
@@ -93735,7 +93742,7 @@
      "icon": "ae2:crafting_accelerator",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "ch4_start"
      ],
      "tasks": [
       {
@@ -94083,7 +94090,8 @@
      "icon": "pneumaticcraft:refinery",
      "optional": true,
      "deps": [
-      "inspection_pneumaticcraft_heat_pipe"
+      "inspection_pneumaticcraft_heat_pipe",
+      "ch4_start"
      ],
      "tasks": [
       {
@@ -94149,7 +94157,7 @@
      "icon": "pneumaticcraft:assembly_controller",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "ch4_start"
      ],
      "tasks": [
       {
@@ -94985,7 +94993,7 @@
      "icon": "botania:terra_plate",
      "optional": true,
      "deps": [
-      "ch2_start"
+      "ch4_start"
      ],
      "tasks": [
       {
@@ -97845,7 +97853,8 @@
      "icon": "productivebees:heated_centrifuge",
      "optional": true,
      "deps": [
-      "bench_productivebees_bottler"
+      "bench_productivebees_bottler",
+      "ch4_start"
      ],
      "tasks": [
       {
@@ -99832,7 +99841,7 @@
      "icon": "industrialforegoing:animal_feeder",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "ch4_start"
      ],
      "tasks": [
       {
@@ -99861,7 +99870,8 @@
      "icon": "industrialforegoing:animal_baby_separator",
      "optional": true,
      "deps": [
-      "bench_industrialforegoing_animal_feeder"
+      "bench_industrialforegoing_animal_feeder",
+      "ch4_start"
      ],
      "tasks": [
       {
@@ -99948,7 +99958,7 @@
      "icon": "industrialforegoing:plant_fertilizer",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "ch4_start"
      ],
      "tasks": [
       {
@@ -99977,7 +99987,8 @@
      "icon": "industrialforegoing:marine_fisher",
      "optional": true,
      "deps": [
-      "bench_industrialforegoing_plant_fertilizer"
+      "bench_industrialforegoing_plant_fertilizer",
+      "ch4_start"
      ],
      "tasks": [
       {
@@ -100064,7 +100075,7 @@
      "icon": "industrialforegoing:fluid_collector",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "ch4_start"
      ],
      "tasks": [
       {
@@ -100122,7 +100133,8 @@
      "icon": "industrialforegoing:bioreactor",
      "optional": true,
      "deps": [
-      "bench_industrialforegoing_fluid_placer"
+      "bench_industrialforegoing_fluid_placer",
+      "ch4_start"
      ],
      "tasks": [
       {
@@ -100151,7 +100163,8 @@
      "icon": "industrialforegoing:biofuel_generator",
      "optional": true,
      "deps": [
-      "bench_industrialforegoing_bioreactor"
+      "bench_industrialforegoing_bioreactor",
+      "ch4_start"
      ],
      "tasks": [
       {
@@ -102255,7 +102268,8 @@
      "icon": "ad_astra:water_pump",
      "optional": true,
      "deps": [
-      "bench_ad_astra_fluid_pipe_duct"
+      "bench_ad_astra_fluid_pipe_duct",
+      "ch6_start"
      ],
      "tasks": [
       {
@@ -103151,7 +103165,8 @@
      "icon": "delightful:cactus_chili",
      "optional": true,
      "deps": [
-      "tasting_delightful_cactus_soup"
+      "tasting_delightful_cactus_soup",
+      "ch2_start"
      ],
      "tasks": [
       {
@@ -105119,7 +105134,8 @@
      "icon": "undergarden:roasted_underbeans",
      "optional": true,
      "deps": [
-      "tasting_the_bumblezone_bee_soup"
+      "tasting_the_bumblezone_bee_soup",
+      "ch4_start"
      ],
      "tasks": [
       {
@@ -105148,7 +105164,8 @@
      "icon": "delightful:gloomgourd_pie_slice",
      "optional": true,
      "deps": [
-      "tasting_undergarden_roasted_underbeans"
+      "tasting_undergarden_roasted_underbeans",
+      "ch4_start"
      ],
      "tasks": [
       {
@@ -105177,7 +105194,7 @@
      "icon": "undergarden:inky_stew",
      "optional": true,
      "deps": [
-      "ch3_start"
+      "ch4_start"
      ],
      "tasks": [
       {
@@ -105208,7 +105225,8 @@
      "icon": "undergarden:cooked_gwibling",
      "optional": true,
      "deps": [
-      "tasting_undergarden_inky_stew"
+      "tasting_undergarden_inky_stew",
+      "ch4_start"
      ],
      "tasks": [
       {
