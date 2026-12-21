@@ -101998,45 +101998,16 @@
    ],
    "quests": [
     {
-     "key": "bench_ad_astra_photovoltaic_etrium_cell",
-     "title": "埃忒恩光伏电池",
-     "pos": [
-      0,
-      0
-     ],
-     "icon": "ad_astra:photovoltaic_etrium_cell",
-     "optional": true,
-     "deps": [
-      "ch5_start"
-     ],
-     "tasks": [
-      {
-       "advancement": "everlit:bench/ad_astra_photovoltaic_etrium_cell",
-       "name": "埃忒恩光伏电池"
-      }
-     ],
-     "text": [
-      "在工作台合成埃忒恩光伏电池，单次产出 1。",
-      "先在 EMI 反查光伏电池的用途。把发电组件和储能组件分箱，离港前核对两种余量。"
-     ],
-     "bench": {
-      "output": "ad_astra:photovoltaic_etrium_cell",
-      "recipes": {
-       "ad_astra:photovoltaic_etrium_cell": 1
-      }
-     }
-    },
-    {
      "key": "bench_ad_astra_rocket_nose_cone",
      "title": "火箭鼻锥",
      "pos": [
-      3,
+      0,
       0
      ],
      "icon": "ad_astra:rocket_nose_cone",
      "optional": true,
      "deps": [
-      "bench_ad_astra_photovoltaic_etrium_cell"
+      "ch5_start"
      ],
      "tasks": [
       {
@@ -102046,7 +102017,7 @@
      ],
      "text": [
       "在工作台合成火箭鼻锥，单次产出 1。",
-      "把整流罩留在火箭顶部的备件格，检查装配台上方有没有其他待装部件。"
+      "第五章就能在地面备料。先做鼻锥，再做四片尾翼和一台钢引擎。首航不用光伏电池。"
      ],
      "bench": {
       "output": "ad_astra:rocket_nose_cone",
@@ -102059,7 +102030,7 @@
      "key": "bench_ad_astra_rocket_fin",
      "title": "火箭尾翼",
      "pos": [
-      6,
+      3,
       0
      ],
      "icon": "ad_astra:rocket_fin",
@@ -102088,7 +102059,7 @@
      "key": "bench_ad_astra_steel_engine",
      "title": "钢引擎",
      "pos": [
-      9,
+      6,
       0
      ],
      "icon": "ad_astra:steel_engine",
@@ -102110,6 +102081,36 @@
       "output": "ad_astra:steel_engine",
       "recipes": {
        "ad_astra:steel_engine": 1
+      }
+     }
+    },
+    {
+     "key": "bench_ad_astra_photovoltaic_etrium_cell",
+     "title": "埃忒恩光伏电池",
+     "pos": [
+      9,
+      0
+     ],
+     "icon": "ad_astra:photovoltaic_etrium_cell",
+     "optional": true,
+     "deps": [
+      "bench_ad_astra_steel_engine",
+      "ch6_start"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:bench/ad_astra_photovoltaic_etrium_cell",
+       "name": "埃忒恩光伏电池"
+      }
+     ],
+     "text": [
+      "在工作台合成埃忒恩光伏电池，单次产出 1。",
+      "第六章登月后，把戴斯矿炼成锭，再压成戴斯板。用 EMI 查看光伏电池能装在哪些设备上。"
+     ],
+     "bench": {
+      "output": "ad_astra:photovoltaic_etrium_cell",
+      "recipes": {
+       "ad_astra:photovoltaic_etrium_cell": 1
       }
      }
     },
@@ -102239,7 +102240,7 @@
      "icon": "ad_astra:fluid_pipe_duct",
      "optional": true,
      "deps": [
-      "ch5_start"
+      "ch6_start"
      ],
      "tasks": [
       {
@@ -102249,7 +102250,7 @@
      ],
      "text": [
       "在工作台合成流体入墙管道，单次产出 2。",
-      "用水测试穿墙流体接口。先验证有进有出，再把它接到舱外的供给系统。"
+      "第六章登月后再做。管道和穿墙件都要戴斯板，记得多压几块。接到舱外之前先通水试一试。"
      ],
      "bench": {
       "output": "ad_astra:fluid_pipe_duct",
@@ -102268,8 +102269,7 @@
      "icon": "ad_astra:water_pump",
      "optional": true,
      "deps": [
-      "bench_ad_astra_fluid_pipe_duct",
-      "ch6_start"
+      "bench_ad_astra_fluid_pipe_duct"
      ],
      "tasks": [
       {
