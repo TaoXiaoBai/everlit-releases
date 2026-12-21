@@ -1,16 +1,24 @@
-# 长明专服开服说明
+# 《长明》3.0.0-rc.3 开服说明
 
-使用和客户端**完全相同版本**的 `Everlit-版本-server.zip`。这是专服安装包，需联网安装。不要将它交给客户端启动器。它不包含游戏、模组 JAR、账号、EULA 同意记录或世界存档。
+**客户端和服务器都用 `3.0.0-rc.3`，另建空目录和新世界。** 保留旧实例和备份。请勿迁入 RC.2、RC.1 或更早版本的世界、玩家、队伍或任务数据。
 
-**3.0.0-rc.2 请新开世界。** 给服务器另建空目录，保留原服和备份。请勿导入 RC.1、2.x 或更早版本的世界、玩家数据、队伍和任务进度。所有客户端须使用 3.0.0-rc.2。
+专服安装包名为 `Everlit-3.0.0-rc.3-server.zip`。它只带安装脚本、配置和模组清单，安装时会联网获取游戏和模组。给玩家分发[客户端压缩包](https://github.com/TaoXiaoBai/everlit-releases/releases/download/v3.0.0-rc.3/Everlit-3.0.0-rc.3.zip)，专服包留给服主。
+
+## 取得专服安装包
+
+已有专服 ZIP 和同名 `.sha256` 文件的服主可以直接跳到下一节。只有客户端包时，请按以下步骤生成专服包。生成这一步只需要 Python 3.11 或更高版本。
+
+1. 下载 [RC.3 固定版本快照](https://github.com/TaoXiaoBai/everlit-releases/archive/refs/tags/v3.0.0-rc.3.zip) 并解压。进入同时含有 `pack` 和 `tools` 的目录。请使用这个版本的快照，以免下到其他版本。
+2. 运行 `python3 tools/ci/server_export.py build/server`。Windows 安装了 Python 3.11 和 Python 启动器时，可运行 `py -3.11 tools/ci/server_export.py build/server`。
+3. 在 `build/server` 找到 `Everlit-3.0.0-rc.3-server.zip` 和 `Everlit-3.0.0-rc.3-server.zip.sha256`。把这两个文件一起复制到服务器。下面的安装命令在解压后的专服目录执行。
 
 ## 首次安装
 
-1. 在服务器安装 64 位 Java 17、Python 3.11 或更高版本，确认 `java -version` 和 `python3 --version`。Windows 可把下面的 `python3` 换为 `py -3.11`。给专服一个独立的空目录和普通用户权限。
-2. 核对同次下载的 SHA-256。Linux 在下载目录执行 `sha256sum -c Everlit-版本-server.zip.sha256`，Windows 用 `Get-FileHash -Algorithm SHA256 .\Everlit-版本-server.zip` 对照文件中的摘要。解压到空目录，在包含本文件的目录执行 `python3 everlit_server.py install`。
-3. 等待 Forge 和 packwiz 安装器下载并核验，看到专服模组校验通过后再继续。服务器安装只选 server 和 both。脚本在安装时短暂使用本机回环地址提供清单，无需公开此端口。
-4. 阅读 [Minecraft EULA](https://aka.ms/MinecraftEULA)。决定接受后才在本目录手动创建纯文本 `eula.txt`，单独写一行 `eula=true`。请勿把自己的同意记录打进分发包。
-5. 运行 `python3 everlit_server.py start`。第一次生成世界会比较慢。出现 Done 后再开放连接，默认 TCP 25565。在控制台运行 `whitelist on` 和 `whitelist add 玩家名` 邀请玩家。保留正版验证，RCON 默认关闭。结束用 `stop`，等所有维度保存完再退出。
+1. 在服务器上准备 64 位 Java 17、Python 3.11 或更高版本。用 `java -version` 和 `python3 --version` 确认版本。Windows 可用 `py -3.11` 替换下文的 `python3`。使用普通用户权限。
+2. 在两个文件所在的目录运行 `sha256sum -c Everlit-3.0.0-rc.3-server.zip.sha256`。Windows PowerShell 可运行 `Get-FileHash -Algorithm SHA256 .\Everlit-3.0.0-rc.3-server.zip`，与校验文件逐字比对。校验一致后把专服 ZIP 解压到新的空目录。
+3. 进入含本文件和 `everlit_server.py` 的目录，运行 `python3 everlit_server.py install`。脚本会下载并校验 Forge 和 packwiz 安装器，按清单安装专服及双端模组。安装期间临时使用本机回环地址提供清单，无需开放该端口。看到「专服模组校验通过 197」后继续。以后可用 `python3 everlit_server.py verify` 复查。
+4. 阅读 [Minecraft EULA](https://aka.ms/MinecraftEULA)。自行决定接受后，在专服目录创建纯文本文件 `eula.txt`，单独写一行 `eula=true`。请勿分发自己的同意记录。
+5. 运行 `python3 everlit_server.py start`。首次建世界较慢。看到 `Done` 后，在控制台执行 `whitelist on` 和 `whitelist add 玩家名`，再允许玩家连接默认的 TCP 25565 端口。保留正版验证，RCON 默认关闭。停服输入 `stop`，等各维度保存完成后再退出。
 
 ## 调整和预生成
 
