@@ -541,6 +541,21 @@ class Expansion(unittest.TestCase):
         other["tasks"].append({"submit": product})
         self.assertFalse(check([[{"items": ["fixture:gear"]}]]))
 
+    def test_orbit_bench_before_and_after_first_flight(self):
+        # 首航备件在地面就能做。光伏电池、流体入墙管道都要月球的戴斯板。
+        cards = self.pages["bench_orbit"]["quests"]
+        first = ["rocket_nose_cone", "rocket_fin", "steel_engine", "photovoltaic_etrium_cell"]
+        self.assertEqual([q["bench"]["output"] for q in cards[:4]], ["ad_astra:" + item for item in first])
+        self.assertEqual([q["pos"] for q in cards[:4]], [[0, 0], [3, 0], [6, 0], [9, 0]])
+        self.assertEqual(cards[0]["deps"], ["ch5_start"])
+        for i in (1, 2):
+            self.assertEqual(cards[i]["deps"], [cards[i-1]["key"]])
+        self.assertEqual(cards[3]["deps"], [cards[2]["key"], "ch6_start"])
+        self.assertEqual(cards[4]["deps"], ["ch5_start"])
+        self.assertEqual(cards[8]["bench"]["output"], "ad_astra:fluid_pipe_duct")
+        self.assertEqual(cards[8]["deps"], ["ch6_start"])
+        self.assertEqual(cards[9]["deps"], [cards[8]["key"]])
+
     def test_bench_products(self):
         root = ci_inputs.ROOT
         pages = [c for c in self.pages.values() if c["group"] == "bench"]
