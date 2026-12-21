@@ -5,15 +5,62 @@
 输出 Markdown；最后一行之前打印 state= 和 desc= 两行供工作流读取。判为通过的条件：
 启动步骤成功、进入过单人世界、没有崩溃报告、本包的资源没有加载报错、单人世界自动测试全部通过、EMI 载入了全部插件。
 """
+import gzip
 import re
 import sys
+import zlib
 from collections import Counter
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import compat_errors
 
 LINE = re.compile(r"^\[[^\]]*\] \[[^\]]*/(?P<level>[A-Z]+)\] \[(?P<logger>[^\]]*)\]: (?P<msg>.*)$")
 RESOURCE = re.compile(r"Missing textures in model|Unable to load model|Using missing texture|Missing sprite|Unable to resolve texture|Failed to load model|Couldn't load|Missing model", re.I)
+
+
+def midnight_prefix(out, latest):
+    """只补本轮跨日的 latest.log 前段。缺证据时保留原有的缺版本失败。"""
+    if out != Path("build/client") or not latest or any("ModLauncher running:" in line for line in latest):
+        return []
+
+    def stamp(line):
+        return datetime.strptime(line[:24], "[%d%b%Y %H:%M:%S.%f]")
+
+    logs = Path("run/logs")
+    try:
+        # client.yml 在启动前写 memory.txt。仅接受本次作业时限内跨过的那一个午夜。
+        start = datetime.fromtimestamp((out / "memory.txt").stat().st_mtime)
+        after = stamp(latest[0])
+        if after.date() != start.date() + timedelta(days=1) or after - start > timedelta(minutes=25):
+            return []
+        part = logs / f"{start:%Y-%m-%d}-1.log.gz"
+        debug = logs / "debug.log"
+        if list(logs.glob(f"{start:%Y-%m-%d}-*.log.gz")) != [part]:
+            return []
+        if any(p.is_symlink() or not p.is_file() for p in (part, debug)):
+            return []
+        limit = 32 * 1024 * 1024
+        with gzip.open(part) as stream:
+            data = stream.read(limit + 1)
+        if len(data) > limit or not data.endswith(b"\n") or data.count(b"ModLauncher running:") != 1:
+            return []
+        prefix = data.decode("utf-8").splitlines()
+        launch = stamp(prefix[0])
+        if "ModLauncher running:" not in prefix[0] or launch.date() != start.date() or launch < start:
+            return []
+        # Forge 的 debug.log 在启动时轮转，不按日切分。只用它核对两段首行，不混入 DEBUG 内容。
+        with debug.open(encoding="utf-8", errors="replace") as witness:
+            if witness.readline().rstrip("\n") != prefix[0]:
+                return []
+            for line in witness:
+                if "ModLauncher running:" in line:
+                    return []
+                if line.rstrip("\n") == latest[0]:
+                    return prefix
+    except (OSError, EOFError, ValueError, zlib.error):
+        pass
+    return []
 
 
 def menu_timing(lines, limit=180):
@@ -206,6 +253,10 @@ def main(argv):
         print("\nstate=failure\ndesc=没有客户端日志")
         return 1
     text = log.read_text(encoding="utf-8", errors="replace").splitlines()
+    prefix = midnight_prefix(out, text)
+    if prefix:
+        print(f"| 跨日启动日志 | 记录 | 已核对前一天的 {len(prefix)} 行和当日的 {len(text)} 行 |")
+        text = prefix + text
     level, timing = menu_timing(text)
     print(f"| 启动到主菜单的秒数 | {level} | {timing} |")
     compat = compat_errors.failures(text)
@@ -313,7 +364,9 @@ def main(argv):
                         bad.append("缺少记录 " + name)
             player_ok = bool(results) and not bad
             print(f"| 单人世界自动测试 | {'通过' if player_ok else '**不符**'} | {sum(bool(r.get('ok')) for r in results)}/{len(results)}" + (f"；未通过：{'；'.join(bad)}" if bad else "") + " |")
-    forge = next((m.group(1) for m in (re.search(r"--version, ([^,\]]+)", line) for line in text[:5]) if m), None)
+    # 前段丢失时，LaunchServiceHandler 重复的版本参数不能替代启动行。
+    forge = next((m[1] for line in text[:5]
+                  if (m := re.search(r"\]: ModLauncher running: .*?--version, ([^,\]]+)", line))), None)
     # 客户端测试要用整合包写明的那个 Forge（issue #30）。玩家导入时启动器装的就是它。
     wanted = None
     pack_toml = Path(__file__).resolve().parents[2] / "pack" / "pack.toml"
