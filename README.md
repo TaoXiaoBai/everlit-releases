@@ -47,15 +47,15 @@ Minecraft 1.20.1 Forge 专家向整合包。
 
 任务书有简体中文和英文，跟随游戏语言。
 
-## 试玩 `3.0.0-rc.1`
+## 试玩 `3.0.0-rc.2`
 
-**请另建实例和新世界。不要用候选版打开旧存档。** 原有世界请继续使用对应版本。[2.0.1 稳定版](https://github.com/TaoXiaoBai/everlit-releases/releases/tag/v2.0.1) 仍可下载。
+**请另建实例和新世界。不要用候选版打开旧存档。** RC.1 和更早的世界请继续使用对应版本。[2.0.1 稳定版](https://github.com/TaoXiaoBai/everlit-releases/releases/tag/v2.0.1) 仍可下载。
 
-1. 在 [3.0.0-rc.1 预发布页](https://github.com/TaoXiaoBai/everlit-releases/releases/tag/v3.0.0-rc.1) 下载 `Everlit-3.0.0-rc.1.zip`，用同名的 `.sha256` 文件核对下载结果。
+1. 在 [3.0.0-rc.2 预发布页](https://github.com/TaoXiaoBai/everlit-releases/releases/tag/v3.0.0-rc.2) 下载 `Everlit-3.0.0-rc.2.zip`，用同名的 `.sha256` 文件核对下载结果。
 2. 在 CurseForge 客户端或 Prism Launcher 中选择从压缩包导入。游戏版本为 Minecraft 1.20.1、Forge 47.4.10。建议给游戏分配至少 6 GB 内存。
-3. 新建生存世界，打开任务书，从「醒来」开始。开服用 `Everlit-3.0.0-rc.1-server.zip`，按包内 `SERVER.md` 安装。客户端与专服须使用同一版本。
+3. 新建生存世界，打开任务书，从「醒来」开始。开服用 `Everlit-3.0.0-rc.2-server.zip`，按包内 `SERVER.md` 安装。客户端与专服须使用同一版本。
 
-本次调整了行会货币、产线副产物、远征和世界生成。详情见[候选版说明](docs/releases/3.0.0-rc.1.md)。欢迎按[试玩指引](docs/PLAYTEST.md)反馈。
+本版加入 Exposure 相机和 Redstone Pen 红石笔。任务书扩至 272 页、4,000 项，相比 RC.1 新增 1,591 项选做任务。主线仍为 385 项。想试试拍照、巡检或群系勘察，可以从任务书里直接选对应的分组。详情见[候选版说明](docs/releases/3.0.0-rc.2.md)。欢迎按[试玩指引](docs/PLAYTEST.md)反馈。
 
 ## 常见问题
 
