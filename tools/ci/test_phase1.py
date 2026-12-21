@@ -3274,6 +3274,104 @@ class PhaseOne(unittest.TestCase):
             self.assertEqual("i:everlit:kindling_harvest_t1", result["1"]["unreachable"][0][0])
 
 
+class ReleaseWorkflowTests(unittest.TestCase):
+    """Exercise the actual release steps without GitHub credentials, an installer or network access."""
+
+    def step(self, name):
+        import textwrap
+        source = (ci_inputs.ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
+        block, = (s for s in re.split(r"^      - ", source, flags=re.M) if f"\n        id: {name}\n" in s)
+        header, script = block.split("        run: |\n", 1)
+        if name == "publish":
+            for gate in ("gate", "export", "embedded"):
+                self.assertIn(f"steps.{gate}.outputs.ok == 'yes'", header)
+        return textwrap.dedent(script)
+
+    def shell(self, root, step, stubs, **env):
+        import shutil
+        import subprocess
+        # Only expose the utilities used in the fixture. Real gh, packwiz and Python are absent.
+        commands = root / "bin"
+        commands.mkdir()
+        for name in ("cat", "cut", "grep", "rm", "sha256sum"):
+            (commands / name).symlink_to(shutil.which(name))
+        subprocess.run([shutil.which("bash"), "-ec", stubs + "\n" + self.step(step)], cwd=root,
+                       env=dict(PATH=str(commands), HOME=str(root), GITHUB_OUTPUT="result",
+                                GITHUB_STEP_SUMMARY="summary", GITHUB_SHA="a" * 40,
+                                GITHUB_SERVER_URL="https://example.invalid", GITHUB_REPOSITORY="org/repo",
+                                **env), check=True, capture_output=True, text=True, timeout=10)
+        return (root / "result").read_text().strip()
+
+    @unittest.skipUnless(os.name == "posix" and Path("/usr/bin/sha256sum").is_file(), "Linux release runner")
+    def test_release_requires_two_verified_archives(self):
+        stubs = r'''
+packwiz() { :; }
+python() {
+  if [[ $1 == tools/ci/server_export.py ]]; then
+    [[ $FAIL != export ]] || return 1
+    local name="Everlit-$VERSION-server.zip"
+    (cd "$2" && echo server > "$name" && sha256sum "$name" > "$name.sha256")
+    if [[ $FAIL == checksum ]]; then echo changed >> "$2/$name"; fi
+  fi
+}
+bash() {
+  echo "embedded=0" > "$3/cf-export.md"
+  if [[ $FAIL != missing ]]; then echo client > "$3/$4"; fi
+  if [[ $FAIL == unknown ]]; then echo "embedded=?"; elif [[ $FAIL != report ]]; then echo "embedded=0"; fi
+}
+'''
+        for failure in ("", "export", "checksum", "missing", "report", "unknown", "write"):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / "pack").mkdir()
+                out = root / "build/release"
+                out.mkdir(parents=True)
+                if failure == "write":
+                    (out / "Everlit-1.2.3.zip.sha256").mkdir()
+                result = self.shell(root, "export", stubs, VERSION="1.2.3", FAIL=failure)
+                self.assertEqual(result, "ok=no" if failure else "ok=yes")
+                if not failure:
+                    for name in ("Everlit-1.2.3.zip", "Everlit-1.2.3-server.zip"):
+                        digest = hashlib.sha256((out / name).read_bytes()).hexdigest()
+                        self.assertEqual((out / (name + ".sha256")).read_text(), f"{digest}  {name}\n")
+
+    @unittest.skipUnless(os.name == "posix" and Path("/usr/bin/sha256sum").is_file(), "Linux release runner")
+    def test_release_create_and_update_send_exactly_four_assets(self):
+        stubs = r'''
+gh() {
+  if [[ $2 == view ]]; then [[ $EXISTS == yes ]]; return; fi
+  printf '%s\n' "$@" > args
+  return "$RC"
+}
+'''
+        for version, action, rc in (("1.2.3-rc.1", "create", 0), ("1.2.3", "create", 0),
+                                    ("1.2.3", "upload", 0), ("1.2.3", "upload", 1)):
+            with self.subTest(version=version, action=action, rc=rc), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / "docs/releases").mkdir(parents=True)
+                (root / f"docs/releases/{version}.md").write_text("Original notes\n")
+                (root / "build/release").mkdir(parents=True)
+                names = [f"Everlit-{version}{s}" for s in (".zip", ".zip.sha256", "-server.zip", "-server.zip.sha256")]
+                for name in names + ["plain.zip", "internal.log"]:
+                    (root / "build/release" / name).touch()
+                result = self.shell(root, "publish", stubs, VERSION=version, RC=str(rc),
+                                    EXISTS="yes" if action == "upload" else "no")
+                self.assertEqual(result, "ok=no" if rc else "ok=yes")
+                args = (root / "args").read_text().splitlines()
+                self.assertEqual(args[:3], ["release", action, "v" + version])
+                self.assertEqual(args[3:7], ["build/release/" + n for n in names])
+                if action == "upload":
+                    self.assertEqual(args[7:], ["--clobber"])
+                else:
+                    notes = args[args.index("--notes-file") + 1]
+                    self.assertEqual(args[7:], ["--target", "a" * 40, "--title", "Everlit " + version,
+                                                "--notes-file", notes] + (["--prerelease"] if "-rc." in version else []))
+                    body = (root / notes).read_text()
+                    self.assertIn("Original notes", body)
+                    for name in names:
+                        self.assertIn(f"](https://example.invalid/org/repo/releases/download/v{version}/{name})", body)
+
+
 class ServerPackageTests(unittest.TestCase):
     def test_server_archive_is_deterministic_and_contains_no_mod_binary(self):
         with tempfile.TemporaryDirectory() as temp:
