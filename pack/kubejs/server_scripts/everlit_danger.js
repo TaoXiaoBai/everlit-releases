@@ -32,12 +32,18 @@ function everlitDangerAttribute(mob, attribute, id, amount) {
   }
 }
 
-function everlitDangerApply(mob, chapter) {
+// 专家档下强度翻倍。专家档由 everlit_expert.js 提供，没有它时按一倍。
+function everlitDangerScale(server) {
+  return global.everlitExpert && server != null && global.everlitExpert.on(server) ? 2 : 1
+}
+
+function everlitDangerApply(mob, chapter, scale) {
+  scale = scale || 1
   // 只动本包的两个修饰符。切换时保留血量比例，不能用开关给受伤的怪物回满血。
   var oldMax = mob.getMaxHealth()
   var oldHealth = mob.getHealth()
-  everlitDangerAttribute(mob, EVERLIT_DANGER_ATTR.MAX_HEALTH, EVERLIT_DANGER_HP, 0.10 * chapter)
-  everlitDangerAttribute(mob, EVERLIT_DANGER_ATTR.ATTACK_DAMAGE, EVERLIT_DANGER_HIT, 0.05 * chapter)
+  everlitDangerAttribute(mob, EVERLIT_DANGER_ATTR.MAX_HEALTH, EVERLIT_DANGER_HP, 0.10 * chapter * scale)
+  everlitDangerAttribute(mob, EVERLIT_DANGER_ATTR.ATTACK_DAMAGE, EVERLIT_DANGER_HIT, 0.05 * chapter * scale)
   if (oldMax > 0 && oldHealth > 0) mob.setHealth(mob.getMaxHealth() * oldHealth / oldMax)
 }
 
@@ -51,7 +57,7 @@ function everlitDangerSpawn(mob, server, dim) {
   if (mob.persistentData.getLong(EVERLIT_DANGER_KEY) == epoch) return
   mob.persistentData.putLong(EVERLIT_DANGER_KEY, epoch)
   mob.persistentData.putInt(EVERLIT_DANGER_CH, chapter)
-  everlitDangerApply(mob, chapter)
+  everlitDangerApply(mob, chapter, everlitDangerScale(server))
 }
 
 function everlitDangerClean(mob, epoch) {
@@ -67,6 +73,8 @@ function everlitDangerClean(mob, epoch) {
 function everlitDangerSet(server, enabled) {
   var epoch = everlitDangerEpoch(server)
   if ((epoch > 0) == enabled) return
+  // 专家档不能关。
+  if (!enabled && everlitDangerScale(server) > 1) return
   if (enabled) {
     server.persistentData.putLong(EVERLIT_DANGER_KEY, 1 - epoch)
     return
@@ -83,7 +91,8 @@ global.everlitDanger = {
   set: everlitDangerSet,
   spawn: everlitDangerSpawn,
   clean: everlitDangerClean,
-  chapter: everlitDangerChapter
+  chapter: everlitDangerChapter,
+  scale: everlitDangerScale
 }
 
 global.everlitDangerReload = function (event) {
@@ -101,7 +110,7 @@ global.everlitDangerIndirect = function (event) {
       attacker.getAttribute(EVERLIT_DANGER_ATTR.ATTACK_DAMAGE) != null) return
   var epoch = everlitDangerEpoch(attacker.getServer())
   if (epoch <= 0 || Number(attacker.persistentData.getLong(EVERLIT_DANGER_KEY)) != epoch) return
-  event.setAmount(event.getAmount() * (1 + 0.05 * attacker.persistentData.getInt(EVERLIT_DANGER_CH)))
+  event.setAmount(event.getAmount() * (1 + 0.05 * attacker.persistentData.getInt(EVERLIT_DANGER_CH) * everlitDangerScale(attacker.getServer())))
 }
 
 function everlitDangerCanSet(source) {
@@ -114,6 +123,10 @@ function everlitDangerCommand(ctx, enabled) {
   var source = ctx.getSource()
   var server = source.getServer()
   if (enabled != null) everlitDangerSet(server, enabled)
+  if (enabled === false && everlitDangerEpoch(server) > 0) {
+    source.sendSystemMessage(Text.translate('everlit.expert.danger_locked'))
+    return 0
+  }
   source.sendSystemMessage(Text.of(everlitDangerEpoch(server) > 0 ? '塔外威胁已开启' : '塔外威胁已关闭'))
   return 1
 }

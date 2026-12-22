@@ -404,10 +404,12 @@ function everlitBeaconReadFuel(inventory, tag, other, need) {
 // 九级以上按五秒为一份结算。余额用九级的五秒为单位，不足一次的余量随塔保存。
 // 单次最多结算一个本地堆叠和已有油路余额，不按等级循环。
 // 新周目的一路消耗翻倍。普通世界不改变油量或结算周期。
+// 专家档两路都翻倍，和新周目的翻倍相乘。
 function everlitCycleRate(server, lane) {
-  if (!global.everlitCycle) return 1
+  var expert = global.everlitExpert && global.everlitExpert.on(server) ? 2 : 1
+  if (!global.everlitCycle) return expert
   var rule = server.persistentData.getInt('everlit_cycle_rule')
-  return (rule == 1 && lane == 'harvest') || (rule == 2 && lane == 'builder') ? 2 : 1
+  return ((rule == 1 && lane == 'harvest') || (rule == 2 && lane == 'builder') ? 2 : 1) * expert
 }
 
 function everlitHighCredit(server, b, lane, now, units) {
@@ -812,6 +814,7 @@ global.everlitBeacon = {
   consumesWick: everlitBeaconConsumesWick,
   setConsumesWick: everlitBeaconSetConsumesWick,
   fuelPeriod: EVERLIT_FUEL_PERIOD_TICKS,
+  fuelRate: everlitCycleRate,
   levels: EVERLIT_BEACON_LEVELS
 }
 
@@ -924,7 +927,8 @@ BlockEvents.rightClicked('everlit:beacon_core', function (event) {
     return
   }
   var result = everlitBeaconLight(event.server, event.level, block.x, block.y, block.z, beaconLevel, player)
-  if (result.ok && result.fresh && EVERLIT_BEACON_CONSUMES_WICK && !player.isCreative()) {
+  if (result.ok && result.fresh && !player.isCreative() &&
+      (EVERLIT_BEACON_CONSUMES_WICK || (global.everlitExpert && global.everlitExpert.on(event.server)))) {
     player.getMainHandItem().shrink(1)
   }
   player.tell(result.text != null ? result.text : result.message)

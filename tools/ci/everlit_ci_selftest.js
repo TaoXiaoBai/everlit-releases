@@ -873,6 +873,48 @@ function everlitSelftestDanger(server, level, x, y, z) {
   }
 }
 
+// 专家档：直接写世界规则来测效果，测完清掉。开局条件另测（此时已有灯塔，应当拒绝）。
+function everlitSelftestExpert(server, level) {
+  var expert = global.everlitExpert
+  var mode = global.everlitDanger
+  var api = global.everlitBeacon
+  var data = server.persistentData
+  var Attr = Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes')
+  var record = everlitSelftestRecord
+  var near = function (a, b) { return Math.abs(a - b) < 0.0001 }
+  var stats = function (mob) { return [mob.getMaxHealth(), mob.getAttribute(Attr.ATTACK_DAMAGE).getValue()] }
+  var oldCycle = data.getInt('everlit_cycle_rule')
+  record('专家档默认关闭', !expert.on(server) && mode.scale(server) == 1 &&
+    api.fuelRate(server, 'harvest') == (oldCycle == 1 ? 2 : 1), String(data.getInt(expert.key)))
+  record('从控制台执行不会开启专家档', server.runCommandSilent('everlit_expert start') == 0 && !expert.on(server), '')
+  try {
+    data.putInt(expert.key, 1)
+    mode.set(server, true)
+    record('专家档下强度翻倍', expert.on(server) && mode.scale(server) == 2 && mode.epoch(server) > 0, String(mode.scale(server)))
+    var mob = level.createEntity('minecraft:zombie')
+    var normal = stats(mob)
+    mode.spawn(mob, server, 'minecraft:the_nether')
+    var harder = stats(mob)
+    record('专家档下界僵尸生命 ×1.40、攻击 ×1.20', near(harder[0], normal[0] * 1.40) && near(harder[1], normal[1] * 1.20),
+      normal + ' → ' + harder)
+    var off = server.runCommandSilent('everlit_danger off')
+    record('专家档不能关闭塔外威胁', off == 0 && mode.epoch(server) > 0, off + ' ' + mode.epoch(server))
+    data.putInt('everlit_cycle_rule', 0)
+    record('专家档两路火种消耗翻倍', api.fuelRate(server, 'harvest') == 2 && api.fuelRate(server, 'builder') == 2,
+      api.fuelRate(server, 'harvest') + ' ' + api.fuelRate(server, 'builder'))
+    data.putInt('everlit_cycle_rule', 1)
+    record('专家档和新周目的翻倍相乘', api.fuelRate(server, 'harvest') == 4 && api.fuelRate(server, 'builder') == 2,
+      api.fuelRate(server, 'harvest') + ' ' + api.fuelRate(server, 'builder'))
+  } finally {
+    data.remove(expert.key)
+    if (oldCycle) data.putInt('everlit_cycle_rule', oldCycle)
+    else data.remove('everlit_cycle_rule')
+    mode.set(server, false)
+  }
+  record('专家档测完已清除', !expert.on(server) && mode.scale(server) == 1 && mode.epoch(server) <= 0 &&
+    data.getInt('everlit_cycle_rule') == oldCycle, String(mode.epoch(server)))
+}
+
 function everlitSelftestBuild(level, x, y, z) {
   // 核心座在 (x, y, z)，塔心在它北面一格 (x, z-1)。一级灯塔：3×3，高 5。
   var cz = z - 1
@@ -1192,6 +1234,27 @@ function everlitSelftestPlayer(server) {
     everlitSelftestRecord('测完开关已关回', api.consumesWick() == false, String(api.consumesWick()))
   })
 
+  // 专家档不看配置开关，同样在首次点亮时扣一根灯芯。
+  everlitSelftestGroup('专家档灯芯', function () {
+    var rule = global.everlitExpert.key
+    var denied = global.everlitExpert.start(fake.createCommandSourceStack())
+    everlitSelftestRecord('没有权限的玩家不能开启专家档', denied == 'owner' && !global.everlitExpert.on(server), String(denied))
+    try {
+      api.unregister(server, dim, x, y, z)
+      api.register(server, dim, x, y, z)
+      server.persistentData.putInt(rule, 1)
+      fake.setItemInHand(InteractionHand.MAIN_HAND, Item.of('everlit:wick_l1'))
+      ForgeHooks.onRightClickBlock(fake, InteractionHand.MAIN_HAND, pos, hit)
+      var lit = everlitSelftestFindBeacon(api.load(server), dim, x, y, z)
+      var rest = fake.getItemInHand(InteractionHand.MAIN_HAND)
+      everlitSelftestRecord('专家档：点亮一座没亮过的塔，扣一根灯芯', api.consumesWick() == false && lit != null && lit.lit && rest.isEmpty(),
+        JSON.stringify(lit) + ' 手里剩 ' + rest.getCount())
+    } finally {
+      server.persistentData.remove(rule)
+      fake.setItemInHand(InteractionHand.MAIN_HAND, Item.of('everlit:wick_l1'))
+    }
+  })
+
   everlitSelftestGroup('进度', function () {
     var advancement = server.getAdvancements().getAdvancement(new ResourceLocation('everlit', 'beacon/lit_l1'))
     everlitSelftestRecord('进度 everlit:beacon/lit_l1 已加载', advancement != null, '')
@@ -1330,6 +1393,7 @@ function everlitSelftestPlayer(server) {
     everlitSelftestRecord('半径内刷怪笼刷出的怪不受影响', fromSpawner.isSpawnCancelled() == false, '')
     everlitSelftestGroup('跨维传送', function () { everlitSelftestWarp(level) })
     everlitSelftestGroup('塔外威胁', function () { everlitSelftestDanger(server, level, x, y, z) })
+    everlitSelftestGroup('专家档', function () { everlitSelftestExpert(server, level) })
     api.unregister(server, dim, x, y, z)
     var afterUnregister = fire('minecraft:zombie', 5, MobSpawnType.NATURAL)
     everlitSelftestRecord('灯塔注销后同一位置恢复刷怪', afterUnregister.isSpawnCancelled() == false, '')
