@@ -48,7 +48,7 @@ def write_recipe_tests(out_dir: Path):
             grid = _grid(r)
             remains = r.get("test_remains", r.get("keep", []))
             crafts.append({"name": r["id"], "grid": grid, "out": r["output"], "count": int(r.get("count", 1)), "remains": remains, "negative": False, "stage": r.get("stage", "")})
-            if r["id"] in ("rune_socket_t2", "kindling_blank_expedition_t2"):
+            if r["id"] in ("rune_socket_t2", "kindling_blank_expedition_t2", "kindling_blank_builder_t2"):
                 # 第二批换摆位，再检查一次无序合成的产物、余料和证件。
                 crafts.append({**crafts[-1], "name": r["id"] + "（第二批）", "grid": grid[::-1]})
             # 反例：拿掉最后一样原料，就不该再做出这个东西

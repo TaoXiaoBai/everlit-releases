@@ -241,6 +241,11 @@ StartupEvents.registry('item', function (event) {
   event.create('everlit:kindling_blank_expedition_t2')
   event.create('everlit:smoked_hunt_t2')
   event.create('everlit:kindling_blank_harvest_t2')
+  event.create('everlit:press_artisan_t2')
+  event.create('everlit:kindling_blank_artisan_t2')
+  event.create('everlit:press_nexus_t2')
+  event.create('everlit:kindling_blank_nexus_t2')
+  event.create('everlit:kindling_blank_builder_t2')
 })
 
 StartupEvents.registry('block', function (event) {

@@ -2283,6 +2283,16 @@ function everlitRigOutputs(run) {
   return outs
 }
 
+// 实跑工作盆用同一变体投料、查堵料和续料，避免拿物品和标签字面值比。
+function everlitRigBasinItem(id) {
+  if (id == '#minecraft:stone_bricks') return 'minecraft:stone_bricks'
+  if (id == '#minecraft:planks') return 'minecraft:oak_planks'
+  if (id == '#forge:glass') return 'minecraft:glass'
+  if (id == '#minecraft:terracotta') return 'minecraft:terracotta'
+  if (id == '#forge:plates/brass') return 'gtceu:brass_plate'
+  return id
+}
+
 function everlitRigInputs(run) {
   var ins = []
   var list = run.get('inputs')
@@ -2559,28 +2569,35 @@ function everlitRigCrafter(level, rig, run) {
       var px = x + col
       var py = y + side - 1 - row
       var pointing = row < side - 1 ? 'down' : 'right'
-      everlitRigPlace(level, px, py, z, 'create:mechanical_crafter[facing=north,pointing=' + pointing + ']')
+      var empty = everlitSelftestStr(grid.get(row * side + col)) == ''
+      everlitRigPlace(level, px, py, z, 'create:mechanical_crafter[facing=north,pointing=' + pointing + ']' +
+        (empty ? '{Cover:1b}' : ''))
       positions.push([px, py, z])
     }
   }
   rig.notes.push('马达 ' + everlitRigState(level, x - 1, y + 1, z + 1) + '；齿轮 ' + everlitRigState(level, x - 1, y + 1, z) + '；左上合成器 ' + everlitRigState(level, x, y + side - 1, z))
   rig.kick = [[x - 1, y + 1, z + 1]]
-  var refused = []
-  for (var i = 0; i < grid.size(); i++) {
-    var cell = everlitSelftestStr(grid.get(i))
-    if (cell == '') {
-      continue
+  rig.loadGrid = function () {
+    var covered = 0
+    for (var i = 0; i < grid.size(); i++) {
+      var cell = everlitSelftestStr(grid.get(i))
+      var be = level.getBlockEntity(everlitRigPos(positions[i][0], positions[i][1], positions[i][2]))
+      if (cell == '') {
+        if (be == null || !be.craftingItemOrCoverPresent()) throw Error('空位没有合成槽盖板 ' + (i + 1))
+        covered++
+      } else if (be == null || !everlitRigInsert(be, everlitRigStack(cell, 1))) {
+        throw Error('合成器拒收 ' + (i + 1) + ' 号格 ' + cell)
+      }
     }
-    var be = level.getBlockEntity(everlitRigPos(positions[i][0], positions[i][1], positions[i][2]))
-    if (be == null || !everlitRigInsert(be, everlitRigStack(cell, 1))) {
-      refused.push((i + 1) + ' 号格 ' + cell)
-    }
+    rig.notes.push((positions.length - covered) + ' 格已投料，盖板 ' + covered + ' 格')
   }
-  rig.notes.push(refused.length ? '没放进去：' + refused.join('；') : positions.length + ' 台合成器都放了材料')
+  rig.loadGrid()
+  // 出口的掉落由 extraContents 统计。重复扫描地面会把同一批计作两批。
+  rig.noDrops = true
   rig.be = null
   rig.extraContents = function () {
-    // 最后一台（右下，箭头朝右）把成品往右边吐出来，落在玻璃地板上
-    var all = everlitRigDropped(level, x + side, y, z, 3)
+    // 朝北的出口也可能落在低 X 一侧。按底板 x−3 至 x+7 扫一次，避免遗漏五乘五产物。
+    var all = everlitRigDropped(level, x + 2, y, z, 5)
     for (var j = 0; j < positions.length; j++) {
       var c = everlitRigContents(level.getBlockEntity(everlitRigPos(positions[j][0], positions[j][1], positions[j][2])))
       for (var k = 0; k < c.length; k++) {
@@ -2965,11 +2982,7 @@ function everlitRigPress(level, rig, run) {
     }
   }
   for (var i = 0; i < inputs.length; i++) {
-    var item = inputs[i].id
-    // 同类材料用同一种，避免标签顺序改变导致工作盆被不同变体占满。
-    if (item == '#minecraft:stone_bricks') item = 'minecraft:stone_bricks'
-    if (item == '#minecraft:planks') item = 'minecraft:oak_planks'
-    if (item == '#forge:glass') item = 'minecraft:glass'
+    var item = everlitRigBasinItem(inputs[i].id)
     inputs[i].id = item
     if (!everlitRigInsert(rig.be, everlitRigStack(item, inputs[i].count))) {
       throw Error('工作盆拒收 ' + item)
@@ -3004,7 +3017,7 @@ function everlitRigHeat(level, rig, run) {
       throw Error('投料失败：' + block + ' ' + item)
     }
     rig.notes.push('预放煤 ' + fuel + ' 块')
-    if (rig.id == 'kindling_builder_t1') {
+    if (/^kindling_builder_t[12]$/.test(rig.id)) {
       // 先用整组异物堵住出料槽，清空后必须由同一台炉恢复生产。
       if (!server.runCommandSilent(replace + '2 with minecraft:cobblestone 64')) throw Error('未能堵塞出料槽')
       rig.unblock = function () {
@@ -3281,8 +3294,8 @@ function everlitSelftestMachineRunsStart(server) {
       rig.outputs.push({ id: 'minecraft:bowl', count: 4 })
     }
     rig.wasteTest = rig.kind == 'create:compacting' &&
-      (rig.id.startsWith('press_') || /^builder_panel_t[3-6]$/.test(rig.id))
-    rig.secondTier = /^(kindling_(blank_)?(arcane|expedition|harvest)|smoked_hunt)_t2(_rune|_straw)?$/.test(rig.id)
+      (rig.id.startsWith('press_') || /^builder_panel_t[2-6]$/.test(rig.id))
+    rig.secondTier = /^(kindling_(blank_)?(arcane|expedition|harvest|artisan|nexus|builder)|smoked_hunt)_t2(_rune|_straw)?$/.test(rig.id)
     if (rig.secondTier || rig.wasteTest || (/^kindling_harvest_t[567]$/.test(rig.id) && rig.kind == 'create:mixing') ||
         (rig.id.endsWith('_t1') && (rig.kind == 'create:mixing' || rig.kind == 'create:compacting' ||
         rig.kind == 'farmersdelight:cooking' || rig.kind == 'farmersdelight:cutting' ||
@@ -3422,7 +3435,7 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
             (rig.waitForPart || everlitRigCountIn(contents, rig.outputs[0].id) != 1)) {
           throw Error('外港交接或出货量异常 ' + rig.id)
         }
-        if (rig.unblock || (rig.id == 'kindling_builder_t1' && rig.feed)) throw Error('清堵前已出货')
+        if (rig.unblock || (/^kindling_builder_t[12]$/.test(rig.id) && rig.feed)) throw Error('清堵前已出货')
         if (rig.secondTier || rig.wasteTest || rig.id == 'builder_panel_t1' || rig.id == 'kindling_builder_t1') {
           for (var q = 0; q < rig.outputs.length; q++) {
             if (everlitRigCountIn(contents, rig.outputs[q].id) != rig.outputs[q].count) {
@@ -3439,12 +3452,10 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
           // 祭坛每次完成后有 60 刻冷却。留一个自测采样间隔，再走 addItem 逐件续料。
           var altar = rig.kind == 'botania:runic_altar'
           if (altar) rig.altarReady = rig.age + 70
-          for (var m = 0; !altar && m < rig.nextItems.length; m++) {
+          if (rig.loadGrid) rig.loadGrid()
+          for (var m = 0; !altar && !rig.loadGrid && m < rig.nextItems.length; m++) {
             var entry = rig.nextItems[m]
-            var id = entry.id
-            if (id == '#minecraft:stone_bricks') id = 'minecraft:stone_bricks'
-            if (id == '#minecraft:planks') id = 'minecraft:oak_planks'
-            if (id == '#forge:glass') id = 'minecraft:glass'
+            var id = everlitRigBasinItem(entry.id)
             if (rig.kind == 'botania:mana_infusion') {
               everlitRigDrop(level, rig.x + 0.5, rig.y + 0.3, rig.z + 0.5, everlitRigStack(id, entry.count))
             } else if (!everlitRigInsert(rig.be, everlitRigStack(id, entry.count))) {
