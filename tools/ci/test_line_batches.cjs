@@ -158,3 +158,87 @@ console.log('三乘三和五乘五合成、缺盖拒收、两端掉落去重和�
   }
   console.log('专用窑炉胚唯一出口、普通砖块多选和缺失或重复编号拒收通过')
 }
+
+// 压力室要在材料、配方和压力三项齐备后等足 220 刻。不能把升压耗时算进堵料时间。
+{
+  function chamber() {
+    const board = 'pneumaticcraft:failed_pcb'
+    const inputs = [{id:'plate',count:2},{id:'#part',count:1}]
+    const valve = {itemsInChamber:[{id:'plate',count:2},{id:'part',count:1}],craftedItems:[],
+      isValidRecipeInChamber:true,isSufficientPressureInChamber:false,getPressure:()=>4.5}
+    const rig = {id:'boiler_batch_t6',be:valve,outputs:[{}, {id:board}],pressure:4.5,feed:()=>{},notes:[]}
+    const context = {
+      Java:{loadClass:()=>({})},everlitRigItem:id=>id.replace('#',''),
+      everlitRigChamberItems:(v,k)=>v[k],
+      everlitRigSetChamberBlockage:(v,waste,full)=>{
+        assert.equal(waste,board)
+        v.craftedItems = full ? Array.from({length:9},()=>({id:waste,count:64})) : []
+      }
+    }
+    vm.runInNewContext(functions,context)
+    for (const name of ['everlitRigPressureBatches','everlitRigCheckChamberStock']) {
+      const start = source.indexOf('function '+name+'(')
+      assert.ok(start >= 0)
+      vm.runInNewContext(source.slice(start,source.indexOf('\n}',start)+2),context)
+    }
+    context.everlitRigPressureBatches({},rig,{},inputs)
+    const advance = t=>{rig.age=t; rig.feed()}
+    advance(210)
+    advance(500)
+    assert.equal(rig.readOutput().length,9)
+    valve.isSufficientPressureInChamber = true
+    advance(510)
+    return {rig,valve,advance}
+  }
+  const ok = chamber()
+  for (let t = 520; t < 730; t += 10) {
+    ok.advance(t)
+    assert.equal(ok.rig.readOutput().length,9)
+  }
+  ok.advance(730)
+  assert.equal(ok.rig.readOutput().length,0)
+  assert.match(ok.rig.notes[0],/220 刻/)
+  const lost = chamber()
+  lost.valve.itemsInChamber[0].count--
+  assert.throws(()=>lost.advance(520),/原料不符/)
+  const early = chamber()
+  early.valve.craftedItems.pop()
+  assert.throws(()=>early.advance(520),/堵料数量不符/)
+  const dip = chamber()
+  dip.valve.getPressure = ()=>4.49
+  assert.throws(()=>dip.advance(520),/压力不再满足/)
+  console.log('压力室从达压开始计时、九格堵料、原料缺失和掉压拒收通过')
+}
+
+// 必须从置物台实取十六个，下一批才能累计。仅读数不能证明第一批已被取走。
+{
+  const key = 'everlitRigPressDepot', start = source.indexOf('function '+key+'(')
+  assert.ok(start >= 0)
+  function depot(count) {
+    let held = []
+    const cap = {getSlots:()=>1,extractItem:()=>{
+      held=[]
+      return {isEmpty:()=>false,id:'fire',getCount:()=>count}
+    }}
+    const context = {everlitRigCaps:()=>({}),everlitRigCap:()=>cap,everlitRigContents:()=>held,
+      everlitRigStack:(id,count)=>({id,count}),everlitRigInsert:(_,item)=>{held=[item];return true}}
+    vm.runInNewContext(functions,context)
+    vm.runInNewContext(source.slice(start,source.indexOf('\n}',start)+2),context)
+    const rig = {perBatch:[{id:'fire',count:16}],batch:1}
+    context[key](rig,[{id:'blank',count:1}])
+    return {rig,finish:()=>{held=[{id:'fire',count:16}]},count:()=>context.everlitRigCountIn(rig.readOutput(),'fire')}
+  }
+  const a=depot(16)
+  a.finish()
+  assert.equal(a.count(),16)
+  a.rig.nextCraft()
+  assert.equal(a.count(),16)
+  a.finish()
+  assert.equal(a.count(),32)
+  for (const n of [0,15,17]) {
+    const b = depot(n)
+    b.finish()
+    assert.throws(()=>b.rig.nextCraft(),/数量或物品错误/)
+  }
+  console.log('置物台单批十六、二次投料和实取数量异常拒收通过')
+}

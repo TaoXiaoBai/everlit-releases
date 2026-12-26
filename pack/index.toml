@@ -1208,11 +1208,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "0e9a8ddf19fbf7d590db8c902eadd4b09b214b07dd96215b4847fc943643e6fa"
+hash = "f49a4f550ed1962d2a0ad314020f07e6f27d88c969217aba0207f2ee039f950b"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "96ecb3585f5a6cfe4e9fcf4c7805cea095c9afe3dcb920f89ae289217d45c890"
+hash = "038d91549cd35a7284f9d6d35392c290bb99129444b614728e86baff14f7a179"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -1491,6 +1491,14 @@ file = "kubejs/assets/everlit/textures/item/beacon_shard_ch6.png"
 hash = "590da4abd7a538c6181f1fb2008c87d3632e1576697a1482b700ac3db5ca804c"
 
 [[files]]
+file = "kubejs/assets/everlit/textures/item/boiler_batch_t6.png"
+hash = "150ea6783095f5bd0af009fe3c677f3948245199e65ac67bb5bedee4ee2b63b8"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/boiler_batch_t7.png"
+hash = "9cdedde18fc48916d7bae9ee82561fe86b752e446d8da38583a9de23e3600069"
+
+[[files]]
 file = "kubejs/assets/everlit/textures/item/builder_mortar_t4.png"
 hash = "12811c34563eb3e5c7f8ef36ef88b429bf63a19f61f5b3d93cb44c68f230805d"
 
@@ -1561,6 +1569,10 @@ hash = "9c801ec4b17bd53034f81524bd88568abb7d2525fb9f1bcb673e02a81a272f31"
 [[files]]
 file = "kubejs/assets/everlit/textures/item/guild_coin_nexus.png"
 hash = "cf931917b13b55804adb1d9ca72c199b7664086e962f535765621aee2941b232"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/hearth_batch_t7.png"
+hash = "1497865e059e2f89ab816db60e461f07856844d53747bf508e259aaeee72d9b2"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/item/hunt_license_ch1.png"
@@ -2267,6 +2279,10 @@ file = "kubejs/assets/everlit/textures/item/mastery_seal.png"
 hash = "729df893c19691c155cf3234a0f8b49e0ee98688613dff2dff5f84f0b8bf2c5b"
 
 [[files]]
+file = "kubejs/assets/everlit/textures/item/ostrum_sleeve_t7.png"
+hash = "4e0a4641dbb712ab604844036efe833043cb33c1592083623d32180e5d17ea5c"
+
+[[files]]
 file = "kubejs/assets/everlit/textures/item/permit_t1.png"
 hash = "98549b813495ade12d574e9d05e0ff16eeac181fceaae76e2d2c38a84a172418"
 
@@ -2317,6 +2333,10 @@ hash = "69a1efb959e66045fd47cf3ffe3dc4e65043736d192419d87e65e19e142f0f5c"
 [[files]]
 file = "kubejs/assets/everlit/textures/item/press_artisan_t2.png"
 hash = "e7692aea033651c0cb7f252d03fde4e78e33ad63a4100770240c876a14663c3f"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/press_artisan_t6.png"
+hash = "f13a924603ba0918d209f11183ef8936fe6dd4daa4dca9cde8561406e814530b"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/item/press_artisan_t7.png"
@@ -2401,6 +2421,10 @@ hash = "87180dcb7769f5cb0ffcfa7a496595ef3381b05d7eebccccae46461f506d2cb4"
 [[files]]
 file = "kubejs/assets/everlit/textures/item/rune_socket_t2.png"
 hash = "3e39bef004ef2c234a001ad5aebf199e5e495052a44eabbd8ff41bd3cf567c9f"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/smoked_cheese_t7.png"
+hash = "373d5470d79d1ba1a24263f97c4f6b988e4b9710c27de01117095b34cfa0a4e7"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/item/smoked_hunt_t2.png"
@@ -7776,7 +7800,7 @@ hash = "509fb3ea3c6404c421a0e47fd0b855730afa8efb88ac0d313acb3a3c93ad8bd9"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_loot_limits.js"
-hash = "2f5549d57ec813be76d84c6a9721a699c652020545a4b42589f36ed67b553072"
+hash = "02173f5e3e875665fb91fe4d37109065a3e848f597b6ce85ec9171e628fc54cc"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_machines.js"
@@ -7804,7 +7828,7 @@ hash = "0769d7bd4c27fe6c866d5d3d4fcd374f141464c059c3a3304fe725c14fb1d68e"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_recipes.js"
-hash = "d91ac5aa9abb6cf46bf11bda6f2c965a04979b70950c989fa0d715dd270a423f"
+hash = "8e2a44813964627f7c33e7645abecffb326cdfa5e054263cad2c60a2c9171547"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_station.js"
@@ -7916,7 +7940,7 @@ hash = "415fc57a3ed87e42cc4f71a05832ff2433808c0d6a1140c95fde95a9962ee35f"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_generated_registry.js"
-hash = "95f7eda0584afa43a4e13bfb0151644326380ea88a9a05731052b29962546358"
+hash = "88949e55d6fd613049a4395eb67266ae019dd326cc621eee4e538eb0247ab0f0"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_opening.js"

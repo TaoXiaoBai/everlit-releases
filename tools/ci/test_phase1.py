@@ -1038,9 +1038,9 @@ class Expansion(unittest.TestCase):
             self.assertEqual(pot["result"]["count"], count)
             self.assertEqual(pot["ingredients"][-1]["item"], "farmersdelight:straw" if suffix else "everlit:builder_panel_t2")
         for n in range(4, 8):
-            mix = rows[f"kindling_harvest_t{n}"]["json"]
+            mix = rows["hearth_batch_t7" if n == 7 else f"kindling_harvest_t{n}"]["json"]
             self.assertEqual(mix["heatRequirement"], "heated" if n == 4 else "superheated")
-            self.assertEqual(mix["results"][0]["count"], 4 if n == 4 else 16)
+            self.assertEqual(mix["results"][0]["count"], {4: 4, 5: 16, 6: 16, 7: 1}[n])
             self.assertEqual(mix["results"][1], {"item": "farmersdelight:organic_compost"} if n == 4 else
                              {"item": "mysticalagriculture:inferium_essence", "count": 4})
         self.assertEqual(self.quests["harvest7_pair"]["tasks"][0]["count"], 2)
@@ -2874,7 +2874,7 @@ class PhaseOne(unittest.TestCase):
         }
         checked = set()
         for guild, (binder, waste) in groups.items():
-            tiers = (2, 7) if guild == "artisan" else range(2 if guild in ("nexus", "builder") else 3, 8)
+            tiers = (2, 6, 7) if guild == "artisan" else range(2 if guild in ("nexus", "builder") else 3, 8)
             for tier in tiers:
                 if guild == "artisan":
                     binder, waste = (("#forge:plates/brass", "gtceu:brass_nugget") if tier == 2
@@ -2891,8 +2891,47 @@ class PhaseOne(unittest.TestCase):
                     self.assertEqual(run["inputs"][-1], [binder, 1])
                     self.assertNotIn(waste, [i for i, count in run["inputs"]])
                 self.assertEqual(len([r for r in rows if r.get("output") == part]), 1)
-        self.assertEqual(len(checked), 24)
+        self.assertEqual(len(checked), 25)
         self.assertEqual({k for k in stages if k.startswith("press_")}, {k for k in checked if k.startswith("press_")})
+
+    def test_high_batch_machines(self):
+        recipes = everlit_gen.read_json(ci_inputs.ROOT / "design/sheets/recipes.json", [])
+        runs = {r["id"]: r for r in ci_inputs.machine_runs(recipes)}
+        rows = {r["id"]: r for r in recipes}
+        for tier in (6, 7):
+            batch = f"boiler_batch_t{tier}"
+            run = runs[batch]
+            self.assertEqual((run["kind"], run["pressure"]), ("pneumaticcraft:pressure_chamber", 4.5))
+            self.assertEqual(run["outputs"], [["everlit:" + batch, 1]] +
+                             ([["pneumaticcraft:failed_pcb", 1]] if tier == 6 else []))
+            split = runs[f"kindling_artisan_t{tier}"]
+            self.assertEqual(split["kind"], "create:pressing")
+            self.assertEqual(split["inputs"], [["everlit:" + batch, 1]])
+            self.assertEqual(split["outputs"], [[f"everlit:kindling_artisan_t{tier}", 16]])
+        self.assertEqual(runs["press_artisan_t6"]["inputs"], [["ad_astra:desh_plate", 1]] * 2 +
+                         [["minecraft:gold_ingot", 1]])
+        sleeve = runs["ostrum_sleeve_t7"]
+        self.assertEqual((sleeve["kind"], sleeve["pressure"]), ("pneumaticcraft:pressure_chamber", 4.5))
+        self.assertEqual(sleeve["inputs"], [["#everlit:export_nexus_t7", 2], ["minecraft:gold_nugget", 1]])
+        self.assertEqual(sleeve["outputs"], [["everlit:ostrum_sleeve_t7", 1]])
+        # 任务取证保留标签原文。机台会把标签展开成紫金板，配方采样不会。
+        facts = everlit_quests.load(ci_inputs.ROOT)["facts"]
+        claim, = [f for f in facts if f.get("output") == "everlit:ostrum_sleeve_t7"]
+        self.assertEqual(claim["input_any"], ["everlit:export_nexus_t7"])
+        trace = {claim["output"]: [{"id": sleeve["id"], "type": sleeve["kind"],
+                                    "json": rows[sleeve["id"]]["json"]}]}
+        self.assertTrue(verify_boot.check_fact(claim, trace)[0])
+        smoke = runs["smoked_cheese_t7"]
+        self.assertEqual((smoke["kind"], smoke["ticks"]), ("minecraft:smoking", 100))
+        self.assertEqual(smoke["inputs"], [["ad_astra:cheese_block", 1]])
+        self.assertEqual(smoke["outputs"], [["everlit:smoked_cheese_t7", 1]])
+        self.assertEqual(runs["hearth_batch_t7"]["outputs"], [["everlit:hearth_batch_t7", 1],
+                                                             ["mysticalagriculture:inferium_essence", 4]])
+        cut = runs["kindling_harvest_t7"]
+        self.assertEqual(cut["kind"], "farmersdelight:cutting")
+        self.assertEqual(cut["inputs"], [["everlit:hearth_batch_t7", 1]])
+        self.assertEqual(cut["outputs"], [["everlit:kindling_harvest_t7", 16]])
+        self.assertEqual(rows[cut["id"]]["json"]["tool"], rows["kindling_harvest_t2"]["json"]["tool"])
 
     def test_exports_keep_inputs_and_quantities(self):
         root = ci_inputs.ROOT / "design/sheets"
@@ -2904,10 +2943,41 @@ class PhaseOne(unittest.TestCase):
         expanded = set()
         restored = []
         used = set()
+        batch_keys = {
+            "kindling_artisan_t6": ("boiler_batch_t6", "。戴斯板先压机芯，压力室出一个大胚和废板。"),
+            "kindling_artisan_t7": ("boiler_batch_t7", "。紫金板先压衬套，压力室再出一个大胚。"),
+            "kindling_harvest_t7": ("hearth_batch_t7", "。奶酪块先烟熏，搅拌出一个大胚和四份下级精华。"),
+        }
         for recipe in recipes:
             m = re.fullmatch("kindling_(?:blank_)?([a-z]+)_t([3-7])", recipe["id"])
             if not m:
                 continue
+            # 分切不再耗别的料。把大胚、衬套和熏制还原，再让下方统一展开机芯并比对原指纹。
+            if recipe["id"] in batch_keys:
+                split = recipe
+                batch, suffix = batch_keys[recipe["id"]]
+                recipe = rows[batch]
+                self.assertEqual(recipe["output"], "everlit:" + batch)
+                self.assertEqual(split["json"]["ingredients"], [{"item": recipe["output"]}])
+                self.assertEqual(split["refs"], [recipe["output"]])
+                self.assertEqual(recipe["json"]["results"][0], {"item": recipe["output"], "count": 1})
+                slot = recipe["refs"].index(recipe["output"])
+                recipe["refs"][slot] = split["output"]
+                recipe["json"]["results"][0] = split["json"]["result" if m[1] == "harvest" else "results"][0]
+                recipe.update(id=split["id"], output=split["output"])
+                recipe["source"] = recipe["source"].removesuffix(suffix)
+                if m[1] == "harvest":
+                    cheese = rows["smoked_cheese_t7"]["json"]
+                    self.assertEqual(recipe["json"]["ingredients"][4], {"item": cheese["result"]})
+                    self.assertEqual(recipe["refs"][3], cheese["result"])
+                    recipe["json"]["ingredients"][4] = cheese["ingredient"]
+                    recipe["refs"][3] = cheese["ingredient"]["item"]
+                elif m[2] == "7":
+                    sleeve = rows["ostrum_sleeve_t7"]
+                    self.assertEqual(recipe["json"]["inputs"][3], {"item": sleeve["output"]})
+                    self.assertEqual(recipe["refs"][3], sleeve["output"])
+                    recipe["json"]["inputs"][3] = sleeve["json"]["inputs"][0]
+                    recipe["refs"][3] = "#" + recipe["json"]["inputs"][3]["tag"]
             if m[1] == "builder" and m[2] in ("4", "7"):
                 # 把切石的一整批折回持证工作台，仅扣掉逐项核过的新增灰浆。
                 batch_id = "kiln_batch_t" + m[2]

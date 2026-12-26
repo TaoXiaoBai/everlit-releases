@@ -2530,6 +2530,10 @@ function everlitRigMixing(level, rig, run) {
   var be = level.getBlockEntity(everlitRigPos(x, y, z))
   rig.be = be
   var inputs = everlitRigInputs(run)
+  if (rig.id == 'hearth_batch_t7') {
+    for (var j = 0; j < inputs.length; j++) inputs[j].id = everlitRigItem(inputs[j].id)
+    everlitRigBlockBasin(rig, inputs, level.getBlockEntity(everlitRigPos(x, y + 2, z)), rig.outputs[1].id)
+  }
   var refused = []
   for (var i = 0; i < inputs.length; i++) {
     if (!everlitRigInsert(be, everlitRigStack(inputs[i].id, inputs[i].count))) {
@@ -2818,7 +2822,7 @@ function everlitRigPressure(level, rig, run) {
       } else {
         rig.notes.push('没有室内物品栏的方法（' + inv.error + '）；改为把物品放在室内')
         for (var m = 0; m < rig.items.length; m++) {
-          everlitRigDrop(level, x + 1.5, y + 1.2, z + 1.5, rig.items[m])
+          everlitRigDrop(level, x + 1.5, y + 1.2, z + 1.5, rig.items[m].copy())
         }
       }
       rig.chamberInv = inv.ok ? inv.value : null
@@ -2850,6 +2854,7 @@ function everlitRigPressure(level, rig, run) {
     }
     return all
   }
+  if (rig.batchFinish) everlitRigPressureBatches(level, rig, pos, inputs)
   rig.status = function () {
     var p = everlitRigCall(be, ['getPressure'], [])
     return '气压 ' + (p.ok ? p.value : p.error) + '；' + everlitRigChamber(be) + '；阀门状态 ' + level.getBlockState(pos)
@@ -2933,6 +2938,126 @@ function everlitRigDissolution(level, rig, run) {
   }
 }
 
+// 用真副产物堵满输出格。只取走堵料，不重放机器或补投第一批。
+function everlitRigBlockBasin(rig, inputs, drive, waste) {
+  var output = rig.be.getOutputInventory()
+  var slots = output.getSlots()
+  if (slots < 1) throw Error('工作盆没有输出格')
+  for (var slot = 0; slot < slots; slot++) output.setStackInSlot(slot, Item.of(waste, 64))
+  rig.noDrops = true
+  rig.unblock = function () {
+    var held = everlitRigContents(rig.be)
+    if (everlitRigCountIn(held, waste) != slots * 64 || Number(drive.getSpeed()) == 0) {
+      throw Error('工作盆堵塞时输出或转速异常：' + everlitRigShow(held))
+    }
+    // 配方逐格列料，盆内同类材料会堆叠，按实际投料物品汇总两边。
+    for (var j = 0; j < inputs.length; j++) {
+      var id = inputs[j].id
+      if (everlitRigCountIn(held, id) != everlitRigCountIn(inputs, id)) throw Error('工作盆堵塞时原料不符：' + everlitRigShow(held))
+    }
+    for (var k = 0; k < slots; k++) {
+      var cleared = output.extractItem(k, 64, false)
+      if (cleared.getCount() != 64 || String(cleared.id) != waste) throw Error('未能清空工作盆')
+    }
+    rig.notes.push('工作盆 ' + slots + ' 个输出格塞满 ' + waste + ' 220 刻，原料未扣，取出堵料')
+  }
+}
+
+// 置物台只读真实出货。再次投料前从物品接口抽走整批，累计已经拿到的成品。
+function everlitRigPressDepot(rig, inputs) {
+  var be = rig.be
+  var handler = everlitRigCap(be, everlitRigCaps().ITEM_HANDLER)
+  if (handler == null || inputs.length != 1 || inputs[0].count != 1) throw Error('置物台或大胚输入有误')
+  rig.noDrops = true
+  var taken = []
+  rig.readOutput = function () {
+    return taken.concat(everlitRigContents(be))
+  }
+  function loadBlank() {
+    if (!everlitRigInsert(be, everlitRigStack(inputs[0].id, 1))) throw Error('置物台拒收大胚')
+  }
+  rig.nextCraft = function () {
+    var part = rig.perBatch[0]
+    for (var slot = 0; slot < handler.getSlots(); slot++) {
+      var stack = handler.extractItem(slot, 64, false)
+      if (stack.isEmpty()) continue
+      if (String(stack.id) != part.id || stack.getCount() != part.count) throw Error('置物台取出数量或物品错误')
+      taken.push({ id: String(stack.id), count: stack.getCount() })
+    }
+    if (everlitRigCountIn(taken, part.id) != rig.batch * part.count) throw Error('没有取到整批火种')
+    loadBlank()
+  }
+  loadBlank()
+}
+
+// 6.0.23 的阀门没有输出物品接口，成品在独立的九格 craftedItems 中。
+// 用同一阀门的快照只换这个栏位。输入、压力、成品配方和计时都由原机器处理。
+function everlitRigSetChamberBlockage(be, waste, full) {
+  var tag = be.saveWithoutMetadata()
+  var Handler = Java.loadClass('net.minecraftforge.items.ItemStackHandler')
+  if (tag.getCompound('craftedItems').getInt('Size') != 9) throw Error('压力室输出槽位数异常')
+  var output = new Handler(9)
+  if (full) {
+    for (var slot = 0; slot < 9; slot++) output.setStackInSlot(slot, Item.of(waste, 64))
+  }
+  tag.put('craftedItems', output.serializeNBT())
+  be.load(tag)
+}
+
+function everlitRigCheckChamberStock(be, inputs, waste, blocked) {
+  var ready = everlitRigChamberItems(be, 'craftedItems')
+  if (blocked ? everlitRigCountIn(ready, waste) != 9 * 64 : ready.length != 0) {
+    throw Error('压力室堵料数量不符 ' + everlitRigShow(ready))
+  }
+  var held = everlitRigChamberItems(be, 'itemsInChamber')
+  for (var j = 0; j < inputs.length; j++) {
+    var id = inputs[j].id
+    if (everlitRigCountIn(held, id) != everlitRigCountIn(inputs, id)) {
+      throw Error('压力室堵塞时原料不符 ' + everlitRigShow(held))
+    }
+  }
+}
+
+function everlitRigPressureBatches(level, rig, pos, inputs) {
+  var be = rig.be
+  var Valve = Java.loadClass('me.desht.pneumaticcraft.common.block.entity.PressureChamberValveBlockEntity')
+  rig.noDrops = true
+  rig.extraContents = null
+  rig.readOutput = function () { return everlitRigChamberItems(be, 'craftedItems') }
+  rig.nextCraft = function () {
+    for (var m = 0; m < rig.items.length; m++) {
+      everlitRigDrop(level, rig.x + 1.5, rig.y + 1.2, rig.z + 1.5, rig.items[m].copy())
+    }
+    if (!Valve.checkIfProperlyFormed(level, pos, true)) throw Error('压力室续料后未成型')
+    rig.notes.push('同室续料 ' + everlitRigShow(everlitRigChamberItems(be, 'itemsInChamber')))
+  }
+  if (rig.id != 'boiler_batch_t6') return
+  var waste = rig.outputs[1].id
+  for (var j = 0; j < inputs.length; j++) inputs[j].id = everlitRigItem(inputs[j].id)
+  var feed = rig.feed
+  var since = -1
+  rig.feed = function () {
+    feed()
+    if (rig.age < 210) return
+    if (rig.age == 210) {
+      everlitRigCheckChamberStock(be, inputs, waste, false)
+      everlitRigSetChamberBlockage(be, waste, true)
+    }
+    everlitRigCheckChamberStock(be, inputs, waste, true)
+    var sufficient = be.isValidRecipeInChamber && be.isSufficientPressureInChamber && be.getPressure() >= rig.pressure
+    if (since == -1) {
+      if (sufficient) since = rig.age
+      return
+    }
+    if (!sufficient) throw Error('压力室堵料期间配方或压力不再满足')
+    if (rig.age - since < 220) return
+    everlitRigSetChamberBlockage(be, waste, false)
+    everlitRigCheckChamberStock(be, inputs, waste, false)
+    rig.notes.push('达到 ' + rig.pressure + ' 巴后九格塞满 ' + waste + ' 220 刻，原料未扣，取出堵料')
+    rig.feed = feed
+  }
+}
+
 // 只喂材料和动力。输出一律由原机器生成，沿用统一的超时和掉落物检查。
 function everlitRigPress(level, rig, run) {
   var x = rig.x, y = rig.y, z = rig.z
@@ -2951,35 +3076,18 @@ function everlitRigPress(level, rig, run) {
   var mx = x + (alongX ? 1 : 0), mz = z + (alongX ? 0 : 1)
   var facing = alongX ? 'west' : 'north'
   everlitRigPlace(level, mx, y + 2, mz, 'create:creative_motor[facing=' + facing + ']{ScrollValue:64}')
-  everlitRigPlace(level, x, y, z, 'create:basin')
+  everlitRigPlace(level, x, y, z, rig.kind == 'create:pressing' ? 'create:depot' : 'create:basin')
   rig.notes.push('冲压机 ' + String(state) + '；马达 ' + everlitRigState(level, mx, y + 2, mz))
   rig.kick = [[mx, y + 2, mz]]
   rig.be = level.getBlockEntity(everlitRigPos(x, y, z))
   var inputs = everlitRigInputs(run)
-  // 用真副产物堵满输出格。只取走堵料，不重放机器或补投第一批。
+  rig.status = function () { return String(state) + '，转速 ' + press.getSpeed() }
+  if (rig.kind == 'create:pressing') {
+    everlitRigPressDepot(rig, inputs)
+    return
+  }
   if (rig.id == 'builder_panel_t1' || rig.wasteTest) {
-    var waste = rig.wasteTest ? rig.outputs[1].id : 'minecraft:gravel'
-    var output = rig.be.getOutputInventory()
-    var slots = output.getSlots()
-    if (slots < 1) throw Error('工作盆没有输出格')
-    for (var slot = 0; slot < slots; slot++) output.setStackInSlot(slot, Item.of(waste, 64))
-    rig.noDrops = true
-    rig.unblock = function () {
-      var held = everlitRigContents(rig.be)
-      if (everlitRigCountIn(held, waste) != slots * 64 || Number(press.getSpeed()) == 0) {
-        throw Error('工作盆堵塞时输出或转速异常：' + everlitRigShow(held))
-      }
-      // 配方逐格列料，盆内同类材料会堆叠，按实际投料物品汇总两边。
-      for (var j = 0; j < inputs.length; j++) {
-        var id = inputs[j].id
-        if (everlitRigCountIn(held, id) != everlitRigCountIn(inputs, id)) throw Error('工作盆堵塞时原料不符：' + everlitRigShow(held))
-      }
-      for (var k = 0; k < slots; k++) {
-        var cleared = output.extractItem(k, 64, false)
-        if (cleared.getCount() != 64 || String(cleared.id) != waste) throw Error('未能清空工作盆')
-      }
-      rig.notes.push('工作盆 ' + slots + ' 个输出格塞满 ' + waste + ' 220 刻，原料未扣，取出堵料')
-    }
+    everlitRigBlockBasin(rig, inputs, press, rig.wasteTest ? rig.outputs[1].id : 'minecraft:gravel')
   }
   for (var i = 0; i < inputs.length; i++) {
     var item = everlitRigBasinItem(inputs[i].id)
@@ -2988,7 +3096,6 @@ function everlitRigPress(level, rig, run) {
       throw Error('工作盆拒收 ' + item)
     }
   }
-  rig.status = function () { return String(state) + '，转速 ' + press.getSpeed() }
 }
 
 function everlitRigHeat(level, rig, run) {
@@ -3140,6 +3247,7 @@ function everlitRigStonecutter(level, rig, run) {
 var EVERLIT_RIG_BUILDERS = {
   'minecraft:stonecutting': everlitRigStonecutter,
   'create:compacting': everlitRigPress,
+  'create:pressing': everlitRigPress,
   'minecraft:smelting': everlitRigHeat,
   'minecraft:smoking': everlitRigHeat,
   'minecraft:campfire_cooking': everlitRigHeat,
@@ -3342,7 +3450,8 @@ function everlitSelftestMachineRunsStart(server) {
       (rig.id.startsWith('press_') || /^builder_panel_t[2-6]$/.test(rig.id))
     rig.secondTier = rig.id == 'minecraft:smooth_quartz' ||
       /^(kindling_(blank_)?(arcane|expedition|harvest|artisan|nexus|builder)|smoked_hunt)_t2(_rune|_straw)?$/.test(rig.id)
-    rig.batchFinish = rig.kind == 'minecraft:stonecutting' || rig.id == 'builder_mortar_t4'
+    rig.batchFinish = rig.kind == 'minecraft:stonecutting' || rig.kind == 'create:pressing' ||
+      /^(builder_mortar_t4|boiler_batch_t[67]|ostrum_sleeve_t7|smoked_cheese_t7|hearth_batch_t7|kindling_harvest_t7)$/.test(rig.id)
     if (rig.batchFinish || rig.secondTier || rig.wasteTest || (/^kindling_harvest_t[567]$/.test(rig.id) && rig.kind == 'create:mixing') ||
         (rig.id.endsWith('_t1') && (rig.kind == 'create:mixing' || rig.kind == 'create:compacting' ||
         rig.kind == 'farmersdelight:cooking' || rig.kind == 'farmersdelight:cutting' ||

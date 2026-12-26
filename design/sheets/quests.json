@@ -3308,15 +3308,15 @@
       "ch6_start"
      ],
      "text": [
-      "这一章工匠会把月球的戴斯压成板，再把 PneumaticCraft 的压力室开到极限。",
+      "月球的戴斯先压成板，再在工作盆里镀金做机芯。压力室出大胚，拿到冲压机下分切。",
       "戴斯板还要供给枢机会、秘法会和营造会；终极控制电路找枢机会拿，盖亚之魂找秘法会拿。",
       "沿用上一阶成品电路板线，再接月球的戴斯板。把上天用的燃料桶留给火箭，压力室只接固体。",
       "",
       "首批流程",
-      "→ 压缩机压戴斯板",
+      "→ 压缩机做两块戴斯板，工作盆加一块金锭压机芯",
       "→ 曝光、蚀刻并装板",
-      "→ 戴斯板、成品板、终极控制电路、盖亚之魂入 4.5 bar 压力室",
-      "分流 · 废板送高炉回收。"
+      "→ 机芯、两块成品板、终极控制电路和盖亚之魂进 4.5 巴压力室，大胚再冲压",
+      "分流 · 金粒留给紫金衬套，废板送高炉回收。"
      ],
      "tasks": [
       {
@@ -3370,11 +3370,11 @@
       "artisan6_desh"
      ],
      "text": [
-      "往压力室里放：两块戴斯板、两块成品电路板、一个终极控制电路、一个盖亚之魂，加压到 4.5 巴。",
+      "工作盆里放两块戴斯板和一个金锭，压出一个六阶镀金戴斯机芯和一枚金粒。金粒单独取走，给七阶衬套留些。",
       "",
-      "出十六个六阶锅炉火种。压力和第五章一样，料换成了星球上的东西。",
+      "机芯配两块成品电路板、一个终极控制电路和一个盖亚之魂，压力室加到 4.5 巴，出一个六阶锅炉大胚。把大胚放在置物台上，用动力冲压机压出十六个六阶锅炉火种。",
       "",
-      "每次还多出一块废电路板，和第五章一样烧回空白电路板。"
+      "压力室每次还多出一块废电路板。出口满了先取走废板，和第五章一样送高炉烧回空白电路板。"
      ],
      "tasks": [
       {
@@ -3396,8 +3396,11 @@
       }
      ],
      "yields": {
-      "出{}个六阶锅炉火种": "kindling_artisan_t6",
-      "多出{}块废电路板": "kindling_artisan_t6#2"
+      "压出{}个六阶镀金戴斯机芯": "press_artisan_t6",
+      "和{}枚金粒": "press_artisan_t6#2",
+      "出{}个六阶锅炉大胚": "boiler_batch_t6",
+      "多出{}块废电路板": "boiler_batch_t6#2",
+      "压出{}个六阶锅炉火种": "kindling_artisan_t6"
      }
     },
     {
@@ -3412,11 +3415,11 @@
       "final_start"
      ],
      "text": [
-      "先在机械动力工作盆里放入两个六阶锅炉火种，再加一块金锭。用冲压机压出一个七阶镀金机芯和一份金粒。九粒合成一个金锭。给副产物单独留出口，满了先取走副产物。",
+      "机械动力工作盆里放两个六阶锅炉火种和一块金锭，压出一个七阶镀金机芯和一份金粒。把金粒和两块紫金板送进 4.5 巴压力室，出一只七阶紫金衬套。",
       "",
-      "往压力室里放：一个七阶镀金机芯、一个六阶电弧火种、一个六阶符文火种、两块紫金板，加压到 4.5 巴，出十六个七阶锅炉火种。",
+      "再把衬套、机芯、一个六阶电弧火种和一个六阶符文火种放入同一座 4.5 巴压力室，出一个七阶锅炉大胚。大胚放在置物台上，动力冲压机压出十六个七阶锅炉火种。",
       "",
-      "紫金板来自火星的紫金矿，在压缩机里压。"
+      "火星紫金矿制锭后用压缩机压板。交 1,024 个火种，备 128 块板，做 64 只衬套。"
      ],
      "tasks": [
       {
@@ -3440,7 +3443,9 @@
      "yields": {
       "出{}个七阶锅炉火种": "kindling_artisan_t7",
       "压出{}个七阶": "press_artisan_t7",
-      "和{}份金粒": "press_artisan_t7#2"
+      "和{}份金粒": "press_artisan_t7#2",
+      "出{}只七阶紫金衬套": "ostrum_sleeve_t7",
+      "出{}个七阶锅炉大胚": "boiler_batch_t7"
      }
     },
     {
@@ -4377,7 +4382,7 @@
      ],
      "optional": true,
      "text": [
-      "用压缩机把戴斯锭压成戴斯板。每批留两块，供给枢机和秘法的板另算。"
+      "每批留两块戴斯板和一个金锭给工作盆压机芯。供给枢机、秘法和营造的板另算。"
      ],
      "tasks": [
       {
@@ -4490,9 +4495,9 @@
       "",
       "首批流程",
       "→ 工作盆压两个六阶锅炉火种和金锭",
-      "→ 取出机芯，配六阶电弧与符文火种和两块紫金板",
-      "→ 送入 4.5 bar 压力室",
-      "分流 · 金粒攒九颗回锭。"
+      "→ 将分出的金粒和两块紫金板先送进 4.5 巴压力室，做一只衬套",
+      "→ 衬套配机芯、六阶电弧与符文火种再入室，把大胚冲压分切",
+      "分流 · 每批金粒先供衬套，多出的九粒回一锭。"
      ],
      "tasks": [
       {
@@ -4519,7 +4524,7 @@
      ],
      "optional": true,
      "text": [
-      "工作盆里放两个六阶锅炉火种和一个金锭。动力冲压机压出镀金机芯和一枚金粒，给金粒留出口。"
+      "工作盆里放两个六阶锅炉火种和一个金锭。动力冲压机压出七阶镀金机芯和一枚金粒，金粒送去做衬套。"
      ],
      "tasks": [
       {
@@ -4600,7 +4605,7 @@
      ],
      "optional": true,
      "text": [
-      "换用紫金锭，沿用六阶的压缩机。每批给压力室送两块紫金板。"
+      "压缩机把紫金锭压成板。每两块紫金板加一枚金粒，放入 4.5 巴压力室做一只紫金衬套。"
      ],
      "tasks": [
       {
@@ -4654,7 +4659,7 @@
      ],
      "optional": true,
      "text": [
-      "向秘法会留一个六阶符文火种。与电弧、机芯和两块紫金板一起入室，压力维持 4.5 巴。"
+      "取一个六阶符文火种，配六阶电弧火种、机芯和衬套进 4.5 巴压力室。别把散板直接送进来。"
      ],
      "tasks": [
       {
@@ -15216,9 +15221,9 @@
       "final_start"
      ],
      "text": [
-      "机械动力工作盆，超级加热，搅拌器搅：两个六阶灶台火种、一个六阶狩猎火种、一个六阶窑炉火种、一块奶酪块、两个觉醒精华，出十六个七阶灶台火种。",
+      "把一个奶酪块烟熏五秒。工作盆里放两个六阶灶台火种、六阶狩猎和窑炉火种各一、一个烟熏奶酪块、两个觉醒精华。超级加热搅拌出一个七阶灶台大胚。",
       "",
-      "每次还多出四个下级精华。"
+      "搅拌每次还多出四个下级精华，分流送回升阶线。把大胚放上砧板，用刀切出十六个七阶灶台火种。"
      ],
      "tasks": [
       {
@@ -15241,7 +15246,8 @@
      ],
      "yields": {
       "出{}个七阶灶台火种": "kindling_harvest_t7",
-      "多出{}个下级精华": "kindling_harvest_t7#2"
+      "多出{}个下级精华": "hearth_batch_t7#2",
+      "搅拌出{}个七阶灶台大胚": "hearth_batch_t7"
      }
     },
     {
@@ -16481,8 +16487,8 @@
       "",
       "首批流程",
       "→ 两个六阶灶台火种配六阶狩猎、窑炉火种",
-      "→ 工作台拼奶酪块，再备觉醒精华",
-      "→ 超级加热搅拌",
+      "→ 工作台拼奶酪块，整块烟熏五秒，再备觉醒精华",
+      "→ 超级加热搅拌出大胚，在砧板上用刀分切",
       "分流 · 下级精华回升阶线。"
      ],
      "tasks": [
@@ -16564,7 +16570,7 @@
      ],
      "optional": true,
      "text": [
-      "九块 Ad Astra 奶酪铺满工作台，做一个奶酪块。整块投盆。"
+      "九块 Ad Astra 奶酪铺满工作台，做一个奶酪块。整块放进烟熏炉，五秒后再送工作盆。"
      ],
      "tasks": [
       {
@@ -16591,7 +16597,7 @@
      ],
      "optional": true,
      "text": [
-      "再加两份觉醒精华，确认超级加热后搅拌。收十六个火种和四份下级精华。"
+      "加两份觉醒精华，超级加热搅拌出一个大胚和四份下级精华。大胚上砧板用刀分出十六个火种。"
      ],
      "tasks": [
       {
@@ -42624,7 +42630,7 @@
       "ch6_start"
      ],
      "text": [
-      "每次给压力室分两块戴斯板，另留一份给祭坛工坊。检查废板出口。"
+      "给工作盆留两块戴斯板压机芯，另留一块给祭坛工坊。检查金粒和废板出口。"
      ],
      "tasks": [
       {
@@ -43038,7 +43044,7 @@
       "final_start"
      ],
      "text": [
-      "把紫金板按两块一组打包。六阶电弧和符文火种各留一份在进料口。"
+      "紫金板每两块配一枚金粒压一只衬套。六阶电弧和符文火种各留一份，等下一次加压。"
      ],
      "tasks": [
       {
@@ -115499,7 +115505,7 @@
    ]
   },
   {
-   "claim": "换用紫金锭，沿用六阶的压缩机。每批给压力室送两块紫金板。",
+   "claim": "紫金锭经压缩机压成紫金板。每只衬套要两块。",
    "type": "ad_astra:compressing",
    "output": "ad_astra:ostrum_plate",
    "quests": [
@@ -115682,26 +115688,26 @@
    ]
   },
   {
-   "claim": "六阶锅炉火种终合成",
+   "claim": "用戴斯机芯压出六阶锅炉大胚",
    "type": "pneumaticcraft:pressure_chamber",
-   "output": "everlit:kindling_artisan_t6",
+   "output": "everlit:boiler_batch_t6",
    "quests": [
     "artisan6_kindling",
     "builder7_boiler"
    ],
    "input_any": [
-    "ad_astra:desh_plate"
+    "everlit:press_artisan_t6"
    ]
   },
   {
-   "claim": "七阶锅炉火种终合成",
+   "claim": "用衬套压出七阶锅炉大胚",
    "type": "pneumaticcraft:pressure_chamber",
-   "output": "everlit:kindling_artisan_t7",
+   "output": "everlit:boiler_batch_t7",
    "quests": [
     "artisan7_kindling"
    ],
    "input_any": [
-    "everlit:press_artisan_t7"
+    "everlit:ostrum_sleeve_t7"
    ]
   },
   {
@@ -117173,7 +117179,7 @@
    ]
   },
   {
-   "claim": "九块 Ad Astra 奶酪铺满工作台，做一个奶酪块。整块投盆。",
+   "claim": "九块奶酪合成奶酪块，留给烟熏炉。",
    "type": "minecraft:crafting_shaped",
    "output": "ad_astra:cheese_block",
    "quests": [
@@ -117329,14 +117335,14 @@
    ]
   },
   {
-   "claim": "七阶灶台火种的配方依据",
+   "claim": "用烟熏奶酪块搅拌出七阶灶台大胚",
    "type": "create:mixing",
-   "output": "everlit:kindling_harvest_t7",
+   "output": "everlit:hearth_batch_t7",
    "quests": [
     "harvest7_kindling"
    ],
    "input_any": [
-    "ad_astra:cheese_block"
+    "everlit:smoked_cheese_t7"
    ]
   },
   {
@@ -117358,7 +117364,7 @@
     "harvest7_kindling"
    ],
    "input_any": [
-    "ad_astra:cheese_block"
+    "everlit:smoked_cheese_t7"
    ]
   },
   {
@@ -118273,6 +118279,83 @@
    ],
    "input_any": [
     "everlit:kiln_batch_t7"
+   ]
+  },
+  {
+   "claim": "两块戴斯板和一块金锭在工作盆压出机芯和一枚金粒",
+   "type": "create:compacting",
+   "output": "everlit:press_artisan_t6",
+   "quests": [
+    "artisan6_kindling",
+    "artisan6_intro",
+    "artisan6_batch",
+    "shift6_artisan_sample"
+   ],
+   "input_any": [
+    "ad_astra:desh_plate"
+   ]
+  },
+  {
+   "claim": "两块紫金板和一枚金粒在压力室内合一只衬套",
+   "type": "pneumaticcraft:pressure_chamber",
+   "output": "everlit:ostrum_sleeve_t7",
+   "quests": [
+    "artisan7_kindling",
+    "artisan7_stock",
+    "artisan7_plate",
+    "artisan7_press",
+    "artisan7_rune"
+   ],
+   "input_any": [
+    "everlit:export_nexus_t7"
+   ]
+  },
+  {
+   "claim": "六阶锅炉大胚在动力冲压机下分成十六个火种",
+   "type": "create:pressing",
+   "output": "everlit:kindling_artisan_t6",
+   "quests": [
+    "artisan6_kindling",
+    "builder7_boiler"
+   ],
+   "input_any": [
+    "everlit:boiler_batch_t6"
+   ]
+  },
+  {
+   "claim": "七阶锅炉大胚在动力冲压机下分成十六个火种",
+   "type": "create:pressing",
+   "output": "everlit:kindling_artisan_t7",
+   "quests": [
+    "artisan7_kindling"
+   ],
+   "input_any": [
+    "everlit:boiler_batch_t7"
+   ]
+  },
+  {
+   "claim": "烟熏炉用五秒熏好整块奶酪",
+   "type": "minecraft:smoking",
+   "output": "everlit:smoked_cheese_t7",
+   "quests": [
+    "harvest7_block",
+    "harvest7_pair",
+    "harvest7_kindling"
+   ],
+   "input_any": [
+    "ad_astra:cheese_block"
+   ]
+  },
+  {
+   "claim": "砧板用刀分切出十六个七阶灶台火种",
+   "type": "farmersdelight:cutting",
+   "output": "everlit:kindling_harvest_t7",
+   "quests": [
+    "harvest7_kindling",
+    "harvest7_awake"
+   ],
+   "input_any": [
+    "everlit:hearth_batch_t7"
    ]
   }
  ],
