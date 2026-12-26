@@ -48,6 +48,9 @@ def write_recipe_tests(out_dir: Path):
             grid = _grid(r)
             remains = r.get("test_remains", r.get("keep", []))
             crafts.append({"name": r["id"], "grid": grid, "out": r["output"], "count": int(r.get("count", 1)), "remains": remains, "negative": False, "stage": r.get("stage", "")})
+            if r["id"] in ("rune_socket_t2", "kindling_blank_expedition_t2"):
+                # 第二批换摆位，再检查一次无序合成的产物、余料和证件。
+                crafts.append({**crafts[-1], "name": r["id"] + "（第二批）", "grid": grid[::-1]})
             # 反例：拿掉最后一样原料，就不该再做出这个东西
             last = max(i for i, cell in enumerate(grid) if cell)
             short = list(grid)
@@ -137,14 +140,15 @@ def machine_runs(recipes):
         j = r["json"]
         kind = j["type"]
         run = {"id": rid, "kind": kind, "inputs": [], "fluids": [], "outputs": []}
-        if rid.endswith("_t1") and kind in ("minecraft:smoking", "minecraft:smelting", "minecraft:campfire_cooking"):
+        early = rid.endswith(("_t1", "_t2"))
+        if early and kind in ("minecraft:smoking", "minecraft:smelting", "minecraft:campfire_cooking"):
             run["inputs"] = [_ing(j["ingredient"])]
             run["outputs"] = [[j["result"], 1]]
             run["ticks"] = int(j["cookingtime"])
-        elif rid.endswith("_t1") and kind == "farmersdelight:cutting":
+        elif early and kind == "farmersdelight:cutting":
             run["inputs"] = [_ing(x) for x in j["ingredients"]]
             run["outputs"] = [_ing(x) for x in j["result"]]
-        elif (rid.endswith("_t1") or rid == "kindling_harvest_t3") and kind == "farmersdelight:cooking":
+        elif (early or rid in ("kindling_blank_harvest_t2_straw", "kindling_harvest_t3")) and kind == "farmersdelight:cooking":
             run["inputs"] = [_ing(x) for x in j["ingredients"]]
             run["outputs"] = [_ing(j["result"])]
         elif kind == "create:mixing" or kind == "create:compacting":
@@ -166,6 +170,9 @@ def machine_runs(recipes):
         elif kind == "botania:runic_altar":
             run["inputs"] = [_ing(x) for x in j["ingredients"]]
             run["outputs"] = [_ing(j["output"])]
+            # 符文祭坛在生存下逐枚退回作为材料的符文，不能当成净消耗。
+            if rid in ("kindling_blank_arcane_t2", "kindling_blank_arcane_t2_rune"):
+                run["outputs"].append(["botania:rune_fire", 2 if rid.endswith("_rune") else 1])
             run["mana"] = int(j.get("mana", 0))
         elif kind == "bloodmagic:altar":
             run["inputs"] = [_ing(j["input"])]

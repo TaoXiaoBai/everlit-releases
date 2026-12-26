@@ -236,6 +236,11 @@ StartupEvents.registry('item', function (event) {
   event.create('everlit:leaf_79')
   event.create('everlit:leaf_80')
   event.create('everlit:rancher_treat')
+  event.create('everlit:rune_socket_t2')
+  event.create('everlit:kindling_blank_arcane_t2')
+  event.create('everlit:kindling_blank_expedition_t2')
+  event.create('everlit:smoked_hunt_t2')
+  event.create('everlit:kindling_blank_harvest_t2')
 })
 
 StartupEvents.registry('block', function (event) {

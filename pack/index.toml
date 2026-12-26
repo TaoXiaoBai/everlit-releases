@@ -1208,11 +1208,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "b8d2905c4436ae1a2a80ed1447b4991f528a67200012f58e0605f76a9f6be071"
+hash = "7b0b7030e029cd8b9f6270cac1ae5e3f3a8dd213a315a947b250f40e805d4daf"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "d53a6d3412e18461fb1277fc3a24a18848443f5d318e929cad240968bc3ed0df"
+hash = "c4c32e753647228d7c23b5c96ada8fd66102dff8fa2d2d0e00f40cc3d78fae87"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -1643,6 +1643,10 @@ file = "kubejs/assets/everlit/textures/item/kindling_blank_arcane_t1.png"
 hash = "e39008406fa6c7d9262ddc2ba5057f152229d3fb8345710f83b7652a68dc54d0"
 
 [[files]]
+file = "kubejs/assets/everlit/textures/item/kindling_blank_arcane_t2.png"
+hash = "2d46cc04836a53d4f354b027540d91ccd9ef0742328590e279a7906c0fceb592"
+
+[[files]]
 file = "kubejs/assets/everlit/textures/item/kindling_blank_arcane_t3.png"
 hash = "bda27747fc2e648b196d3e985fda45dea6546dc5988160bdc799e8087e33f79d"
 
@@ -1675,8 +1679,16 @@ file = "kubejs/assets/everlit/textures/item/kindling_blank_expedition_t1.png"
 hash = "89c52d7bcf60ec87d4398f5246722e88c85959054d73f97c0f5432669200e8c5"
 
 [[files]]
+file = "kubejs/assets/everlit/textures/item/kindling_blank_expedition_t2.png"
+hash = "82b41a9892eddef95e1b4660c41edd6567208ba084eed0977371810318c9016d"
+
+[[files]]
 file = "kubejs/assets/everlit/textures/item/kindling_blank_harvest_t1.png"
 hash = "17219567e943e4edb966824ac593713f06eb27fa34b9b5793f1b257f643599d8"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/kindling_blank_harvest_t2.png"
+hash = "bef09946b0bdb2fc811d111006d6e4648bc53654dfde39161917353413b5b565"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/item/kindling_blank_nexus_t1.png"
@@ -2353,6 +2365,14 @@ hash = "7f9f8c3e6be46fafee462898ccd23572d2fe3bab4e3a4ec033e3d99bd3b8dcde"
 [[files]]
 file = "kubejs/assets/everlit/textures/item/relay_seal.png"
 hash = "87180dcb7769f5cb0ffcfa7a496595ef3381b05d7eebccccae46461f506d2cb4"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/rune_socket_t2.png"
+hash = "3e39bef004ef2c234a001ad5aebf199e5e495052a44eabbd8ff41bd3cf567c9f"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/smoked_hunt_t2.png"
+hash = "1e5400f0994c258036e219b214d654702177b58db212412e969702416298920a"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/item/tech_core_ch1.png"
@@ -7724,7 +7744,7 @@ hash = "509fb3ea3c6404c421a0e47fd0b855730afa8efb88ac0d313acb3a3c93ad8bd9"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_loot_limits.js"
-hash = "c5ce88014e27a319f8e41e36ab2d14d254375831836d2ff759607259eaafbe35"
+hash = "9316d07c026b54ba033ae3b5e85f4e9c7861665e362ba1f353f8f7bbc0726075"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_machines.js"
@@ -7752,7 +7772,7 @@ hash = "0769d7bd4c27fe6c866d5d3d4fcd374f141464c059c3a3304fe725c14fb1d68e"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_recipes.js"
-hash = "d41674cc527d6d906c2ca35e7c3d8e85fd576ad63e5315ea07156fd424e06153"
+hash = "5173fdc5ce210c4cf89b4b60eb29d3e3e82e140b099984a42227fe1f6c32df31"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_station.js"
@@ -7864,7 +7884,7 @@ hash = "415fc57a3ed87e42cc4f71a05832ff2433808c0d6a1140c95fde95a9962ee35f"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_generated_registry.js"
-hash = "ff6b7950d9a36bbf9464460290805ebaf122042241b4388f711bcafd009c95f0"
+hash = "0beb349d6647d37b3df7b72e3dc83a4e9896cd5ea3224a9fef9bd1ef85910a7b"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_opening.js"

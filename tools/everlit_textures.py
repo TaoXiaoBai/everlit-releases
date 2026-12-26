@@ -740,6 +740,27 @@ def draw(row):
         return draw_trophy(row)
     item_id = row["id"]
     tier = max(1, number_at_end(item_id))
+    if item_id == "rune_socket_t2":
+        c = Canvas()
+        deep, dark, mid, light, high = tones(rgb(row["color"]))
+        c.spans({4: (5, 10), 5: (3, 12), 6: (2, 13), 7: (2, 13), 8: (2, 13), 9: (3, 12)},
+                lambda x, y: (222, 216, 198) if y < 7 else (159, 147, 140))
+        c.rect(4, 6, 11, 8, (64, 102, 167))
+        c.rect(5, 5, 10, 7, deep)
+        for x, y in ((6, 4), (7, 3), (8, 3), (9, 4), (6, 6), (7, 7), (8, 7), (9, 6)):
+            c.set(x, y, light if y < 6 else mid)
+        c.set(7, 5, high)
+        c.set(8, 5, dark)
+        c.rect(5, 10, 10, 10, deep)
+        draw_base(c, tier)
+        c.outline(INK)
+        return c
+    if item_id == "smoked_hunt_t2":
+        c = draw_kindling(row, "expedition", tier, blank=True)
+        for x, y in ((4, 7), (5, 6), (6, 5), (7, 4), (9, 8), (10, 7), (11, 6)):
+            if c.filled(x, y) and c.get(x, y)[:3] != INK:
+                c.set(x, y, (246, 165, 87))
+        return c
     if item_id == "everlit_lamp":
         return draw_lamp(row)
     if item_id.startswith("press_"):

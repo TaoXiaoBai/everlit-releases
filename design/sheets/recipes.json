@@ -651,9 +651,29 @@
   "source": "docs/ch2.md 第 3 节，枢机会。LV 组装机，耗电 30；电子管来自工匠会"
  },
  {
-  "id": "kindling_arcane_t2",
+  "id": "rune_socket_t2",
+  "type": "shapeless",
+  "output": "everlit:rune_socket_t2",
+  "ingredients": [
+   "2x botania:livingrock",
+   "2x botania:manasteel_ingot"
+  ],
+  "leave": [
+   [
+    "botania:manasteel_ingot",
+    "botania:manasteel_nugget"
+   ]
+  ],
+  "test_remains": [
+   "botania:manasteel_nugget",
+   "botania:manasteel_nugget"
+  ],
+  "source": "二阶秘法。每锭在原格留一粒魔钢。"
+ },
+ {
+  "id": "kindling_blank_arcane_t2",
   "type": "custom",
-  "output": "everlit:kindling_arcane_t2",
+  "output": "everlit:kindling_blank_arcane_t2",
   "json": {
    "type": "botania:runic_altar",
    "ingredients": [
@@ -667,15 +687,12 @@
      "item": "gtceu:vacuum_tube"
     },
     {
-     "item": "botania:manasteel_ingot"
-    },
-    {
-     "item": "botania:manasteel_ingot"
+     "item": "everlit:rune_socket_t2"
     }
    ],
    "mana": 8000,
    "output": {
-    "item": "everlit:kindling_arcane_t2",
+    "item": "everlit:kindling_blank_arcane_t2",
     "count": 4
    }
   },
@@ -683,14 +700,14 @@
    "botania:rune_fire",
    "ars_nouveau:fire_essence",
    "gtceu:vacuum_tube",
-   "botania:manasteel_ingot"
+   "everlit:rune_socket_t2"
   ],
-  "source": "docs/ch2.md 第 3 节，秘法会。符文祭坛，耗魔力 8000；真空管来自枢机会"
+  "source": "二阶秘法。封顶另需活石一块，火之符文退回。真空管路线，得四个胚。"
  },
  {
-  "id": "kindling_arcane_t2_rune",
+  "id": "kindling_blank_arcane_t2_rune",
   "type": "custom",
-  "output": "everlit:kindling_arcane_t2",
+  "output": "everlit:kindling_blank_arcane_t2",
   "json": {
    "type": "botania:runic_altar",
    "ingredients": [
@@ -707,15 +724,12 @@
      "item": "botania:mana_pearl"
     },
     {
-     "item": "botania:manasteel_ingot"
-    },
-    {
-     "item": "botania:manasteel_ingot"
+     "item": "everlit:rune_socket_t2"
     }
    ],
    "mana": 8000,
    "output": {
-    "item": "everlit:kindling_arcane_t2",
+    "item": "everlit:kindling_blank_arcane_t2",
     "count": 2
    }
   },
@@ -723,14 +737,33 @@
    "botania:rune_fire",
    "ars_nouveau:fire_essence",
    "botania:mana_pearl",
-   "botania:manasteel_ingot"
+   "everlit:rune_socket_t2"
   ],
-  "source": "D-63，秘法会不靠科技的做法：用第二个火之符文和一颗魔力珍珠代替真空管，一次只出 2 个；有真空管的做法一次出 4 个"
+  "source": "二阶秘法。封顶另需活石一块，火之符文退回。双符文与魔力珍珠替代真空管，得两个胚。"
  },
  {
-  "id": "kindling_expedition_t2",
+  "id": "kindling_arcane_t2",
+  "type": "custom",
+  "output": "everlit:kindling_arcane_t2",
+  "json": {
+   "type": "botania:mana_infusion",
+   "input": {
+    "item": "everlit:kindling_blank_arcane_t2"
+   },
+   "output": {
+    "item": "everlit:kindling_arcane_t2"
+   },
+   "mana": 1000
+  },
+  "refs": [
+   "everlit:kindling_blank_arcane_t2"
+  ],
+  "source": "二阶符文火种每个耗 1000 魔力。"
+ },
+ {
+  "id": "kindling_blank_expedition_t2",
   "type": "shapeless",
-  "output": "everlit:kindling_expedition_t2",
+  "output": "everlit:kindling_blank_expedition_t2",
   "count": 4,
   "ingredients": [
    "2x minecraft:blaze_powder",
@@ -739,15 +772,68 @@
    "botania:rune_fire",
    "everlit:hunt_license_ch2"
   ],
-  "source": "docs/ch2.md 第 3 节，远征会。火之符文来自秘法会；2.0：加二阶猎证，不消耗",
+  "source": "二阶猎证留在工作台，合四个狩猎火种胚。",
   "keep": [
    "everlit:hunt_license_ch2"
   ]
  },
  {
-  "id": "kindling_harvest_t2",
+  "id": "smoked_hunt_t2",
   "type": "custom",
-  "output": "everlit:kindling_harvest_t2",
+  "output": "everlit:smoked_hunt_t2",
+  "json": {
+   "type": "minecraft:smoking",
+   "ingredient": {
+    "item": "everlit:kindling_blank_expedition_t2"
+   },
+   "result": "everlit:smoked_hunt_t2",
+   "experience": 0.0,
+   "cookingtime": 100
+  },
+  "refs": [
+   "everlit:kindling_blank_expedition_t2"
+  ],
+  "source": "烟熏炉每个 100 刻。"
+ },
+ {
+  "id": "kindling_expedition_t2",
+  "type": "custom",
+  "output": "everlit:kindling_expedition_t2",
+  "json": {
+   "type": "farmersdelight:cutting",
+   "ingredients": [
+    {
+     "item": "everlit:smoked_hunt_t2"
+    }
+   ],
+   "tool": [
+    {
+     "type": "farmersdelight:tool_action",
+     "action": "knife_dig"
+    },
+    {
+     "tag": "forge:tools/knives"
+    }
+   ],
+   "result": [
+    {
+     "item": "everlit:kindling_expedition_t2"
+    },
+    {
+     "item": "minecraft:bone_meal"
+    }
+   ]
+  },
+  "refs": [
+   "everlit:smoked_hunt_t2",
+   "minecraft:bone_meal"
+  ],
+  "source": "烟熏胚切成火种和骨粉。"
+ },
+ {
+  "id": "kindling_blank_harvest_t2",
+  "type": "custom",
+  "output": "everlit:kindling_blank_harvest_t2",
   "json": {
    "type": "farmersdelight:cooking",
    "recipe_book_tab": "meals",
@@ -772,7 +858,7 @@
     }
    ],
    "result": {
-    "item": "everlit:kindling_harvest_t2",
+    "item": "everlit:kindling_blank_harvest_t2",
     "count": 4
    },
    "experience": 1.0,
@@ -786,12 +872,12 @@
    "farmersdelight:steak_and_potatoes",
    "everlit:builder_panel_t2"
   ],
-  "source": "docs/ch2.md（2.0 产线加深），丰饶会：厨锅。红葡萄酒、法棍、三道正餐，加一个营造构件（营造会供给）"
+  "source": "二阶丰饶。红葡萄酒、法棍、三道正餐，加一个二阶营造构件得四个胚。"
  },
  {
-  "id": "kindling_harvest_t2_straw",
+  "id": "kindling_blank_harvest_t2_straw",
   "type": "custom",
-  "output": "everlit:kindling_harvest_t2",
+  "output": "everlit:kindling_blank_harvest_t2",
   "json": {
    "type": "farmersdelight:cooking",
    "recipe_book_tab": "meals",
@@ -816,7 +902,7 @@
     }
    ],
    "result": {
-    "item": "everlit:kindling_harvest_t2",
+    "item": "everlit:kindling_blank_harvest_t2",
     "count": 2
    },
    "experience": 0.5,
@@ -830,7 +916,42 @@
    "farmersdelight:steak_and_potatoes",
    "farmersdelight:straw"
   ],
-  "source": "D-63，丰饶会不靠科技的做法：营造构件换成一把草秆，一次只出 2 个；有营造构件的做法一次出 4 个"
+  "source": "二阶丰饶。红葡萄酒、法棍、三道正餐，加一把草秆得两个胚。"
+ },
+ {
+  "id": "kindling_harvest_t2",
+  "type": "custom",
+  "output": "everlit:kindling_harvest_t2",
+  "json": {
+   "type": "farmersdelight:cutting",
+   "ingredients": [
+    {
+     "item": "everlit:kindling_blank_harvest_t2"
+    }
+   ],
+   "tool": [
+    {
+     "type": "farmersdelight:tool_action",
+     "action": "knife_dig"
+    },
+    {
+     "tag": "forge:tools/knives"
+    }
+   ],
+   "result": [
+    {
+     "item": "everlit:kindling_harvest_t2"
+    },
+    {
+     "item": "farmersdelight:straw"
+    }
+   ]
+  },
+  "refs": [
+   "everlit:kindling_blank_harvest_t2",
+   "farmersdelight:straw"
+  ],
+  "source": "二阶灶台火种胚逐个切分，草秆留给下一锅。"
  },
  {
   "id": "builder_panel_t2",
