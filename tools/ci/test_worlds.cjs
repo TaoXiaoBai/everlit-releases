@@ -24,7 +24,8 @@ const vm = require('node:vm')
       'vazkii.patchouli.common.book.BookRegistry': {INSTANCE: {books: {get: id =>
         String(id) === 'bigreactors:erguide' && {getContents: () => ({entries})}}}},
       'vazkii.patchouli.client.book.ClientBookRegistry': {INSTANCE: {currentLang: locale,
-        gson: {toJson: actual => {
+        // 锁定版 Rhino 注册 JsonIO.of 后，旧的单参 toJson 对 PageText 返回 'null'。
+        gson: {toJson: () => 'null', toJsonTree: actual => {
           assert.equal(actual, page)
           return JSON.stringify({type: actual.type, text: actual.text})
         }}}},

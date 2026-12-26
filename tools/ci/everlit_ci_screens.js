@@ -297,7 +297,9 @@ function everlitCiReactorBook() {
   var name = String(entry.getName().getString())
   // sourceObject 是反序列化时的临时输入。读 PageWithText.onDisplayed 使用的实际 IVariable。
   var registry = Java.loadClass('vazkii.patchouli.client.book.ClientBookRegistry').INSTANCE
-  var page = JSON.parse(String(registry.gson.toJson(entry.getPages().get(0))))
+  // KubeJS 的 JsonIO.of 使 Rhino 选中 toJson(JsonElement)，把 Java 页转成 null。
+  // toJsonTree 的单参签名只接收 Object，保留实际页面类型和正文。
+  var page = JSON.parse(String(registry.gson.toJsonTree(entry.getPages().get(0))))
   var text = page && page.text && page.text.value
   var locale = String(registry.currentLang)
   console.info('[everlit-ci] reactor-state: ' + locale + ' ' + name + ' ' + (page && page.type) +
