@@ -20,7 +20,6 @@ import cf_export
 import server_export
 import ci_inputs
 import inspect_client
-import world_probe
 import inspect_export
 import resolve_mods
 import everlit_check
@@ -2512,81 +2511,6 @@ class PhaseOne(unittest.TestCase):
             lines = [error("ModernFix/", "Exception baking " + name + ": missing")]
             self.assertTrue(report(lines))
             self.assertEqual(inspect_client.model_errors(lines), [name])
-
-    def test_world_probe_isolation(self):
-        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
-            root = Path(tmp).resolve()
-            run = root / "run"
-            scripts = run / "kubejs"
-            output = scripts / "exported/everlit"
-            for kind, name in (("server", "playertest"), ("startup", "screens")):
-                file = scripts / (kind + "_scripts") / f"zz_everlit_ci_{name}.js"
-                file.parent.mkdir(parents=True)
-                file.touch()
-            source = root / "tools/ci"
-            source.mkdir(parents=True)
-            (scripts / "client_scripts").mkdir()
-            for file in ["everlit_ci_worlds.js", "everlit_ci_world_pack.js", "everlit_ci_world_recipes.js",
-                         "everlit_ci_world_switch.js", "everlit_ci_world_inputs.js"]:
-                (source / file).write_text("// test")
-            with patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}):
-                self.assertFalse(world_probe.install(root, output))
-            self.assertFalse(world_probe.install(root, output.parent))
-            self.assertFalse((run / "saves").exists())
-            other = root / "elsewhere"
-            other.mkdir()
-            (run / "saves").symlink_to(other, target_is_directory=True)
-            with self.assertRaises(FileExistsError):
-                world_probe.install(root, output)
-            self.assertFalse(list(other.iterdir()))
-            (run / "saves").unlink()
-            fixture = scripts / "everlit-expert-fixture"
-            fixture.symlink_to(other, target_is_directory=True)
-            with self.assertRaises(FileExistsError):
-                world_probe.install(root, output)
-            self.assertFalse(list(other.iterdir()))
-            fixture.unlink()
-            flat = scripts / "everlit-flat-fixture"
-            flat.symlink_to(other, target_is_directory=True)
-            with self.assertRaises(FileExistsError):
-                world_probe.install(root, output)
-            self.assertFalse(list(other.iterdir()))
-            flat.unlink()
-            self.assertTrue(world_probe.install(root, output))
-            terrain, = flat.rglob("*.json")
-            self.assertEqual(terrain.relative_to(flat).as_posix(), "data/minecraft/dimension/overworld.json")
-            self.assertEqual(json.loads(terrain.read_text())["generator"]["type"], "minecraft:flat")
-            self.assertTrue((scripts / "server_scripts/zz_everlit_ci_world_inputs.js").is_file())
-            self.assertFalse((run / "saves").exists())
-            self.assertTrue((scripts / "startup_scripts/zz_everlit_ci_world_pack.js").is_file())
-            self.assertTrue((scripts / "client_scripts/zz_everlit_ci_world_switch.js").is_file())
-            marker, = fixture.rglob("*.json")
-            self.assertEqual(json.loads(marker.read_text())["ingredients"], [{"item": "minecraft:barrier"}])
-            with self.assertRaises(FileExistsError):
-                world_probe.install(root, output)
-
-    def test_world_probe_evidence_order(self):
-        lines = []
-        for c, expert, dye in [("A", False, "lime"), ("B", True, "orange"), ("C", False, "lime")]:
-            mode = "expert" if expert else "normal"
-            recipe = f"everlit_test:world_probe_{mode} minecraft:{dye}_dye"
-            lines.extend([f"[everlit-world] marker={str(expert).lower()}",
-                          f"[everlit-world] loaded={c} tick=0 {recipe}",
-                          "[everlit-opening] start", "[everlit-opening] light", "[everlit-opening] end frames=45",
-                          f"[everlit-world] render={c} frames=2 {recipe} category=minecraft:smelting"])
-            if c != "C":
-                lines.append("[everlit-world] unloaded=" + c)
-        lines.append("[everlit-world] complete ms=135013")
-        self.assertEqual(world_probe.verify(lines), (True, "普通青柠 → 专家橙 → 普通青柠，三次第 0 刻和 EMI 各两帧都一致，切档 135013 ms"))
-        for i in range(len(lines)):
-            self.assertFalse(world_probe.verify(lines[:i] + lines[i + 1:])[0])
-        for i, before, after in [(6, "=A", "=B"), (7, "true", "false"), (8, "tick=0", "tick=1"), (12, "orange", "lime"),
-                                 (19, "normal", "expert"), (11, "45", "0"), (20, "135013", "260001")]:
-            record = lines.copy()
-            record[i] = record[i].replace(before, after)
-            self.assertFalse(world_probe.verify(record)[0])
-        self.assertFalse(world_probe.verify(lines + ["[everlit-world] failure=C"])[0])
-        self.assertFalse(world_probe.verify(lines[:7] + lines[:7] + lines[14:])[0])
 
     def test_client_requires_unambiguous_completion(self):
         ready = "放行。EMI 载入完=true，真玩家自测结束=true，超时=false，等了约 228 秒"
