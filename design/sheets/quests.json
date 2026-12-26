@@ -5823,7 +5823,7 @@
      "text": [
       "这一章枢机会把电压升到 HV，另外接手 Mekanism 和应用能源的自动合成。",
       "",
-      "一共十步：炼不锈钢、做 HV 机器外壳、做 HV 的组装机、做 HV 电路、做钢质机壳、做冶金灌注机和富集仓、做灌注合金、做高级控制电路、冲压屏蔽电路、合成火种。",
+      "十五步含回收。先备不锈钢、HV 外壳、组装机和电路。用钢质机壳做灌注与富集设备，灌注合金做高级控制电路。冲压屏蔽电路，把不锈钢板做成封装框。",
       "",
       "灌注合金还要供给秘法会和远征会；塑料片找工匠会拿，扼塞锭找远征会拿。",
       "做到进阶集成电路。单晶硅切成晶圆，红色透镜刻 IC，绿色透镜刻 RAM，分开切片。把两种芯片交给电路组装机。",
@@ -5831,8 +5831,8 @@
       "首批流程",
       "→ 高炉备不锈钢板和 HV 外壳",
       "→ 工作盆压 HV 电路与铁锭，灌注合金做高级控制电路",
-      "→ 配钢板、塑料、扼塞锭入 HV 组装机",
-      "分流 · 铁粒回锭。"
+      "→ 不锈钢冲孔、涂胶、压触点、酸洗。封装框配两种电路、塑料片和扼塞锭进 HV 组装机",
+      "分流 · 铁粒回锭。稀硫酸单独抽走，蒸馏室选电路 1 回收硫酸。"
      ],
      "tasks": [
       {
@@ -6093,9 +6093,9 @@
      "text": [
       "先在机械动力工作盆里放入进阶集成电路一块，再加一块铁锭。用冲压机压出一个四阶屏蔽电路和一份铁粒。九粒合成一个铁锭。给副产物单独留出口，满了先取走副产物。",
       "",
-      "往进阶组装机 II 里放：一个四阶屏蔽电路、高级控制电路一块、不锈钢板两块、塑料片一片、扼塞锭一个。",
+      "冲孔框先涂橡胶、压细琥珀金线。触点框进化学浸洗机，用 100 mB 硫酸洗成封装框。每批抽走 100 mB 稀硫酸。蒸馏室选电路 1，每 60 mB 回收 40 mB 硫酸。",
       "",
-      "通电以后出四个四阶电弧火种。"
+      "四阶屏蔽电路、高级控制电路、四阶封装框、塑料片、扼塞锭各一，进 HV 组装机。每刻 480 EU，400 刻出四个四阶电弧火种。"
      ],
      "tasks": [
       {
@@ -7211,7 +7211,7 @@
      ],
      "optional": true,
      "text": [
-      "可用锤子把不锈钢锭打成板。每批火种留两块，机械方块的料另备。"
+      "机械方块的板另备。切割机用两块不锈钢板和 4 mB 润滑油切出冲孔框，另收一小堆不锈钢粉。打包机选电路 1，四小堆合一份。"
      ],
      "tasks": [
       {
@@ -7401,7 +7401,7 @@
      ],
      "optional": true,
      "text": [
-      "进阶集成电路加铁锭在工作盆冲压，单收铁粒。火种用 HV 组装机，每刻 480 EU，共 400 刻。"
+      "进阶集成电路配铁锭冲压，单收铁粒。冲孔框在化学浸洗机用 144 mB 橡胶绝缘，再到组装机压入四根细琥珀金线。"
      ],
      "tasks": [
       {
@@ -118422,6 +118422,90 @@
    "quests": [
     "ch1_wick"
    ]
+  },
+  {
+   "claim": "四阶冲孔框的加工",
+   "type": "gtceu:cutter",
+   "output": "everlit:nexus_part_pierced_t4",
+   "quests": [
+    "nexus4_plate"
+   ],
+   "input_any": [
+    "gtceu:stainless_steel_plate"
+   ],
+   "input_count": 2,
+   "output_count": 1,
+   "max_eut": 480
+  },
+  {
+   "claim": "四阶绝缘框的加工",
+   "type": "gtceu:chemical_bath",
+   "output": "everlit:nexus_part_lined_t4",
+   "quests": [
+    "nexus4_shield"
+   ],
+   "input_any": [
+    "everlit:nexus_part_pierced_t4"
+   ],
+   "input_count": 1,
+   "output_count": 1,
+   "max_eut": 480
+  },
+  {
+   "claim": "四阶触点框的加工",
+   "type": "gtceu:assembler",
+   "output": "everlit:nexus_part_contact_t4",
+   "quests": [
+    "nexus4_shield"
+   ],
+   "input_any": [
+    "everlit:nexus_part_lined_t4"
+   ],
+   "input_count": 1,
+   "output_count": 1,
+   "max_eut": 480
+  },
+  {
+   "claim": "四阶封装框的加工",
+   "type": "gtceu:chemical_bath",
+   "output": "everlit:nexus_part_sealed_t4",
+   "quests": [
+    "nexus4_kindling"
+   ],
+   "input_any": [
+    "everlit:nexus_part_contact_t4"
+   ],
+   "input_count": 1,
+   "output_count": 1,
+   "max_eut": 480
+  },
+  {
+   "claim": "四阶余粉四小堆打包成一份",
+   "type": "gtceu:packer",
+   "output": "gtceu:stainless_steel_dust",
+   "quests": [
+    "nexus4_plate"
+   ],
+   "input_any": [
+    "forge:small_dusts/stainless_steel"
+   ],
+   "input_count": 4,
+   "output_count": 1,
+   "max_eut": 32
+  },
+  {
+   "claim": "四阶封装件组装成电弧火种",
+   "type": "gtceu:assembler",
+   "output": "everlit:kindling_nexus_t4",
+   "quests": [
+    "nexus4_kindling"
+   ],
+   "input_any": [
+    "everlit:nexus_part_sealed_t4"
+   ],
+   "input_count": 1,
+   "output_count": 4,
+   "max_eut": 480
   }
  ],
  "trace_only": [

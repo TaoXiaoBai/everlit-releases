@@ -255,6 +255,10 @@ StartupEvents.registry('item', function (event) {
   event.create('everlit:boiler_batch_t7')
   event.create('everlit:smoked_cheese_t7')
   event.create('everlit:hearth_batch_t7')
+  event.create('everlit:nexus_part_pierced_t4')
+  event.create('everlit:nexus_part_lined_t4')
+  event.create('everlit:nexus_part_contact_t4')
+  event.create('everlit:nexus_part_sealed_t4')
 })
 
 StartupEvents.registry('block', function (event) {
