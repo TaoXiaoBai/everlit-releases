@@ -1829,6 +1829,19 @@ class Expansion(unittest.TestCase):
         self.assertEqual(artillery["munitions"]["damageRestriction"], "NO_DAMAGE")
         self.assertEqual(artillery["failure"]["failureExplosionPower"], 0)
 
+    def test_registry_snapshot_includes_workshops(self):
+        root = ci_inputs.ROOT / "registry-snapshot"
+        mods = json.loads((root / "mods.json").read_text())
+        items = json.loads((root / "items.json").read_text())
+        self.assertEqual(items["count"], len(set(items["ids"])))
+        spaces = {item.split(":")[0] for item in items["ids"]}
+        for mod in ("laserio iceandfire exposure createoreexcavation railways redstonepen aquaculture "
+                    "relics aquamirae alexscaves the_bumblezone powah bigreactors draconicevolution "
+                    "computercraft copycats l2hostility rechiseled modularrouters").split():
+            with self.subTest(mod=mod):
+                self.assertIn(mod, mods)
+                self.assertIn(mod, spaces)
+
     def test_workshop_inputs(self):
         root = ci_inputs.ROOT
         added = json.loads((root / "design/sheets/workshop_items.json").read_text())
@@ -1850,8 +1863,26 @@ class Expansion(unittest.TestCase):
         self.assertTrue(all(x.startswith("aquaculture:") for x in fish))
         drops = {d["item"] for d in self.book["drops"] if d.get("entity") == "alexscaves:luxtructosaurus"}
         self.assertEqual(drops, {"alexscaves:tectonic_shard"})
-        self.assertEqual(set(added) - traced - fish - drops, patterns)
-        self.assertEqual(set(added) & fish, fish)
+        # 快照刷新后，补充表会清空。用任务和货场的实际输入找工坊物品，
+        # 仍要逐一验证来源。热力另有手工作品和归位机器，共用 thermal 命名空间。
+        sheets = root / "design/sheets"
+        machines = {v[1] for v in everlit_gen.machine_tiers(sheets).values()}
+        machines.update(v[1] for v in everlit_gen.capability_gates(sheets).values())
+        machine_added = json.loads((sheets / "machine_items.json").read_text())
+        self.assertEqual(machine_added, sorted(machines - base))
+        workshop_mods = set((
+            "advanced_ae ae2wtlib alexscaves appmek aquaculture aquamirae bellsandwhistles "
+            "bigreactors botanicalmachinery buildinggadgets2 computercraft copycats create_central_kitchen "
+            "create_new_age createbigcannons createdieselgenerators createoreexcavation draconicevolution "
+            "exposure interiors laserio modularrouters nethervinery oceansdelight powah railways rechiseled "
+            "redstonepen the_bumblezone thermal"
+        ).split())
+        workshop = {item for item in wanted if item.split(":")[0] in workshop_mods}
+        bench = {q["bench"]["output"] for q in self.quests.values() if "bench" in q}
+        thermal = {item for item in machines | bench if item.startswith("thermal:")}
+        self.assertEqual(((workshop - thermal) | set(added)) - traced - fish - drops, patterns)
+        self.assertTrue((fish | drops | patterns) <= wanted)
+        self.assertFalse((fish | drops | patterns) - base - set(added))
         self.assertIn("rechiseled:chisel", traced)
         files = [tomllib.loads(p.read_text())["filename"].casefold() for p in (root / "pack/mods").glob("*.pw.toml")]
         self.assertEqual(len(files), len(set(files)), "同一 JAR 不能由两个平台重复引入")
