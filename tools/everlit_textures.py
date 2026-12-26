@@ -770,6 +770,41 @@ def draw(row):
         draw_base(c, tier)
         c.outline(INK)
         return c
+    if item_id.startswith(("boiler_batch_", "hearth_batch_")):
+        c = draw_kindling(row, "artisan" if item_id.startswith("boiler") else "harvest", tier, blank=True)
+        edge, strap, stud = TIER_METAL[tier]
+        for x in (4, 10):
+            c.rect(x, 4, x + 1, 10, edge)
+            c.rect(x, 5, x, 9, strap)
+            c.set(x, 6, stud)
+            c.set(x, 9, stud)
+        c.outline(INK)
+        return c
+    if item_id in ("ostrum_sleeve_t7", "smoked_cheese_t7"):
+        c = Canvas()
+        deep, dark, mid, light, high = tones(rgb(row["color"]))
+        if item_id.startswith("ostrum"):
+            c.rect(3, 4, 12, 9, dark)
+            c.rect(4, 3, 11, 10, mid)
+            c.rect(4, 5, 5, 9, light)
+            c.rect(10, 5, 11, 9, dark)
+            for y in (4, 8):
+                c.rect(3, y, 12, y, (237, 163, 65))
+                c.rect(4, y, 6, y, (255, 232, 142))
+            c.rect(4, 2, 11, 3, high)
+            c.rect(6, 2, 9, 3, deep)
+        else:
+            c.spans({4: (8, 11), 5: (6, 12), 6: (4, 12), 7: (2, 13), 8: (2, 13), 9: (2, 13), 10: (2, 13)},
+                    lambda x, y: deep if x == 13 or y == 10 else (light if y < 7 else mid))
+            for x, y in ((4, 8), (7, 6), (10, 5), (9, 8)):
+                c.rect(x, y, x + 1, y, dark)
+                c.set(x, y + 1, high)
+            c.set(4, 4, (150, 139, 133))
+            c.set(5, 3, (208, 194, 170))
+            c.set(4, 2, (243, 228, 205))
+        draw_base(c, tier)
+        c.outline(INK)
+        return c
     if item_id == "rune_socket_t2":
         c = Canvas()
         deep, dark, mid, light, high = tones(rgb(row["color"]))

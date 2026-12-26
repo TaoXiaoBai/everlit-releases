@@ -324,8 +324,12 @@ ServerEvents.recipes(function (event) {
   event.custom({"type": "create:compacting", "ingredients": [{"item": "minecraft:purpur_block"}, {"item": "minecraft:purpur_block"}, {"item": "minecraft:end_stone_bricks"}, {"item": "minecraft:end_stone_bricks"}, {"item": "minecraft:end_rod"}, {"item": "minecraft:end_rod"}, {"item": "lightmanscurrency:coin_diamond"}, {"item": "lightmanscurrency:coin_diamond"}, {"item": "mysticalagriculture:imperium_essence"}], "results": [{"item": "everlit:builder_panel_t5", "count": 2}, {"item": "minecraft:gravel"}]}).id("everlit:builder_panel_t5")
   // kindling_builder_t5：docs/ch5.md（2.0 产线加深），营造会：四个构件、一瓶紫颂酒（丰饶会供给）加许可证
   event.shapeless(Item.of("everlit:kindling_builder_t5", 16), ["everlit:builder_panel_t5", "everlit:builder_panel_t5", "everlit:builder_panel_t5", "everlit:builder_panel_t5", "#everlit:export_harvest_t5", "everlit:permit_t5"]).keepIngredient("everlit:permit_t5").id("everlit:kindling_builder_t5")
-  // kindling_artisan_t6：docs/ch6.md 第 3 节，工匠会。压力室 4.5 巴：两块戴斯板、两块 Finished PCB、一个终极控制电路（枢机会）、一个盖亚之魂（秘法会）。副产物 Failed PCB，去向同第五章
-  event.custom({"type": "pneumaticcraft:pressure_chamber", "inputs": [{"type": "pneumaticcraft:stacked_item", "count": 2, "item": "ad_astra:desh_plate"}, {"type": "pneumaticcraft:stacked_item", "count": 2, "item": "pneumaticcraft:printed_circuit_board"}, {"tag": "everlit:export_nexus_t6"}, {"tag": "everlit:export_arcane_t6"}], "pressure": 4.5, "results": [{"item": "everlit:kindling_artisan_t6", "count": 16}, {"item": "pneumaticcraft:failed_pcb"}]}).id("everlit:kindling_artisan_t6")
+  // press_artisan_t6：六阶工作盆冲压两块戴斯板和一块金锭。分出一枚金粒。
+  event.custom({"type": "create:compacting", "ingredients": [{"item": "ad_astra:desh_plate"}, {"item": "ad_astra:desh_plate"}, {"item": "minecraft:gold_ingot"}], "results": [{"item": "everlit:press_artisan_t6"}, {"item": "minecraft:gold_nugget"}]}).id("everlit:press_artisan_t6")
+  // boiler_batch_t6：docs/ch6.md 第 3 节，工匠会。压力室 4.5 巴：两块戴斯板、两块 Finished PCB、一个终极控制电路（枢机会）、一个盖亚之魂（秘法会）。副产物 Failed PCB，去向同第五章。戴斯板先压机芯，压力室出一个大胚和废板。
+  event.custom({"type": "pneumaticcraft:pressure_chamber", "inputs": [{"item": "everlit:press_artisan_t6"}, {"type": "pneumaticcraft:stacked_item", "count": 2, "item": "pneumaticcraft:printed_circuit_board"}, {"tag": "everlit:export_nexus_t6"}, {"tag": "everlit:export_arcane_t6"}], "pressure": 4.5, "results": [{"item": "everlit:boiler_batch_t6", "count": 1}, {"item": "pneumaticcraft:failed_pcb"}]}).id("everlit:boiler_batch_t6")
+  // kindling_artisan_t6：动力冲压机把一个六阶锅炉大胚压成十六个火种。
+  event.custom({"type": "create:pressing", "ingredients": [{"item": "everlit:boiler_batch_t6"}], "results": [{"item": "everlit:kindling_artisan_t6", "count": 16}]}).id("everlit:kindling_artisan_t6")
   // kindling_nexus_t6：docs/ch6.md 第 3 节，枢机会。IV 组装机，耗电 7680；戴斯板来自工匠会，耐热金属锭来自远征会
   event.recipes.gtceu.assembler("everlit:kindling_nexus_t6").itemInputs("everlit:press_nexus_t6", "mekanism:ultimate_control_circuit", "2x gtceu:hssg_plate", "#everlit:export_artisan_t6", "#everlit:export_expedition_t6").itemOutputs("16x everlit:kindling_nexus_t6").duration(400).EUt(7680)
   // kindling_blank_arcane_t6：docs/ch6.md 第 3 节，秘法会。终极控制电路来自枢机会，戴斯板来自工匠会
@@ -367,8 +371,12 @@ ServerEvents.recipes(function (event) {
   // home6_luv_machine_hull_assembler：docs/ch6.md 第 2 节；homing.csv
   event.remove({ id: "gtceu:assembler/hull_luv" })
   event.recipes.gtceu.assembler("everlit:home6_luv_machine_hull_assembler").itemInputs("gtceu:luv_machine_casing", "2x gtceu:niobium_titanium_single_cable", "everlit:tech_core_ch5").inputFluids("gtceu:polytetrafluoroethylene 288").itemOutputs("gtceu:luv_machine_hull").duration(50).EUt(16)
-  // kindling_artisan_t7：docs/final.md 第 2 节，工匠会：压力室 4.5 巴，自家六阶火种 ×2、枢机会和秘法会的六阶火种各一、紫金板 ×2
-  event.custom({"type": "pneumaticcraft:pressure_chamber", "inputs": [{"item": "everlit:press_artisan_t7"}, {"item": "everlit:kindling_nexus_t6"}, {"item": "everlit:kindling_arcane_t6"}, {"type": "pneumaticcraft:stacked_item", "count": 2, "tag": "everlit:export_nexus_t7"}], "pressure": 4.5, "results": [{"item": "everlit:kindling_artisan_t7", "count": 16}]}).id("everlit:kindling_artisan_t7")
+  // ostrum_sleeve_t7：七阶压力室先把冲压分出的金粒和两块紫金板压成衬套。
+  event.custom({"type": "pneumaticcraft:pressure_chamber", "inputs": [{"type": "pneumaticcraft:stacked_item", "count": 2, "tag": "everlit:export_nexus_t7"}, {"item": "minecraft:gold_nugget"}], "pressure": 4.5, "results": [{"item": "everlit:ostrum_sleeve_t7"}]}).id("everlit:ostrum_sleeve_t7")
+  // boiler_batch_t7：docs/final.md 第 2 节，工匠会：压力室 4.5 巴，自家六阶火种 ×2、枢机会和秘法会的六阶火种各一、紫金板 ×2。紫金板先压衬套，压力室再出一个大胚。
+  event.custom({"type": "pneumaticcraft:pressure_chamber", "inputs": [{"item": "everlit:press_artisan_t7"}, {"item": "everlit:kindling_nexus_t6"}, {"item": "everlit:kindling_arcane_t6"}, {"item": "everlit:ostrum_sleeve_t7"}], "pressure": 4.5, "results": [{"item": "everlit:boiler_batch_t7", "count": 1}]}).id("everlit:boiler_batch_t7")
+  // kindling_artisan_t7：动力冲压机把一个七阶锅炉大胚压成十六个火种。
+  event.custom({"type": "create:pressing", "ingredients": [{"item": "everlit:boiler_batch_t7"}], "results": [{"item": "everlit:kindling_artisan_t7", "count": 16}]}).id("everlit:kindling_artisan_t7")
   // kindling_nexus_t7：docs/final.md 第 2 节，枢机会：IV 组装机，自家六阶火种 ×2、工匠会和远征会的六阶火种各一、IV 力场发生器、耐热金属板
   event.recipes.gtceu.assembler("everlit:kindling_nexus_t7").itemInputs("everlit:press_nexus_t7", "everlit:kindling_artisan_t6", "everlit:kindling_expedition_t6", "gtceu:iv_field_generator", "#everlit:export_builder_t7").itemOutputs("16x everlit:kindling_nexus_t7").duration(600).EUt(7680)
   // kindling_blank_arcane_t7：docs/final.md 第 2 节，秘法会：自家六阶火种 ×2、枢机会和丰饶会的六阶火种各一、盖亚魂锭
@@ -377,8 +385,12 @@ ServerEvents.recipes(function (event) {
   event.custom({"type": "bloodmagic:altar", "altarSyphon": 12000, "consumptionRate": 50, "drainRate": 25, "input": {"item": "everlit:kindling_blank_arcane_t7"}, "output": {"item": "everlit:kindling_arcane_t7"}, "upgradeLevel": 3}).id("everlit:kindling_arcane_t7")
   // kindling_expedition_t7：docs/final.md 第 2 节，远征会：自家六阶火种 ×2、秘法会和营造会的六阶火种各一、下界之星、冰原羊的毛；六阶猎证不消耗
   event.shapeless(Item.of("everlit:kindling_expedition_t7", 16), ["everlit:press_expedition_t7", "everlit:kindling_arcane_t6", "everlit:kindling_builder_t6", "minecraft:nether_star", "#everlit:export_harvest_t7", "everlit:hunt_license_ch6"]).keepIngredient("everlit:hunt_license_ch6").id("everlit:kindling_expedition_t7")
-  // kindling_harvest_t7：docs/final.md 第 2 节，丰饶会：超级加热搅拌，自家六阶火种 ×2、远征会和营造会的六阶火种各一、奶酪块、觉醒精华 ×2。副产物同第五章
-  event.custom({"type": "create:mixing", "ingredients": [{"item": "everlit:kindling_harvest_t6"}, {"item": "everlit:kindling_harvest_t6"}, {"item": "everlit:kindling_expedition_t6"}, {"item": "everlit:kindling_builder_t6"}, {"item": "ad_astra:cheese_block"}, {"tag": "everlit:export_arcane_t7"}, {"tag": "everlit:export_arcane_t7"}], "results": [{"item": "everlit:kindling_harvest_t7", "count": 16}, {"item": "mysticalagriculture:inferium_essence", "count": 4}], "heatRequirement": "superheated"}).id("everlit:kindling_harvest_t7")
+  // smoked_cheese_t7：整块奶酪在烟熏炉里熏五秒。
+  event.custom({"type": "minecraft:smoking", "ingredient": {"item": "ad_astra:cheese_block"}, "result": "everlit:smoked_cheese_t7", "experience": 0.0, "cookingtime": 100}).id("everlit:smoked_cheese_t7")
+  // hearth_batch_t7：docs/final.md 第 2 节，丰饶会：超级加热搅拌，自家六阶火种 ×2、远征会和营造会的六阶火种各一、奶酪块、觉醒精华 ×2。副产物同第五章。奶酪块先烟熏，搅拌出一个大胚和四份下级精华。
+  event.custom({"type": "create:mixing", "ingredients": [{"item": "everlit:kindling_harvest_t6"}, {"item": "everlit:kindling_harvest_t6"}, {"item": "everlit:kindling_expedition_t6"}, {"item": "everlit:kindling_builder_t6"}, {"item": "everlit:smoked_cheese_t7"}, {"tag": "everlit:export_arcane_t7"}, {"tag": "everlit:export_arcane_t7"}], "results": [{"item": "everlit:hearth_batch_t7", "count": 1}, {"item": "mysticalagriculture:inferium_essence", "count": 4}], "heatRequirement": "superheated"}).id("everlit:hearth_batch_t7")
+  // kindling_harvest_t7：砧板用刀把一个七阶灶台大胚分成十六个火种。
+  event.custom({"type": "farmersdelight:cutting", "ingredients": [{"item": "everlit:hearth_batch_t7"}], "tool": [{"type": "farmersdelight:tool_action", "action": "knife_dig"}, {"tag": "forge:tools/knives"}], "result": [{"item": "everlit:kindling_harvest_t7", "count": 16}]}).id("everlit:kindling_harvest_t7")
   // kiln_batch_t7：docs/final.md 第 2 节，营造会：自家六阶火种 ×2、工匠会和丰饶会的六阶火种各一、霜原星石砖 ×2，七阶许可证不消耗。另加一份砌筑灰浆，持证合一个大胚。
   event.shapeless(Item.of("everlit:kiln_batch_t7", 1), ["everlit:press_builder_t7", "everlit:kindling_artisan_t6", "everlit:kindling_harvest_t6", "#everlit:export_artisan_t7", "#everlit:export_artisan_t7", "everlit:builder_mortar_t4", "everlit:permit_t7"]).keepIngredient("everlit:permit_t7").id("everlit:kiln_batch_t7")
   // kindling_builder_t7：七阶营造。切石机每个大胚切出整批火种。

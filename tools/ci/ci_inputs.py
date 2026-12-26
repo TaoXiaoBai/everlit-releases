@@ -146,20 +146,20 @@ def machine_runs(recipes):
         kind = j["type"]
         run = {"id": rid, "kind": kind, "inputs": [], "fluids": [], "outputs": []}
         early = rid.endswith(("_t1", "_t2"))
-        if early and kind in ("minecraft:smoking", "minecraft:smelting", "minecraft:campfire_cooking"):
+        if kind == "minecraft:smoking" or (early and kind in ("minecraft:smelting", "minecraft:campfire_cooking")):
             run["inputs"] = [_ing(j["ingredient"])]
             run["outputs"] = [[j["result"], 1]]
             run["ticks"] = int(j["cookingtime"])
         elif kind == "minecraft:stonecutting":
             run["inputs"] = [_ing(j["ingredient"])]
             run["outputs"] = [[j["result"], int(j["count"])]]
-        elif early and kind == "farmersdelight:cutting":
+        elif kind == "farmersdelight:cutting":
             run["inputs"] = [_ing(x) for x in j["ingredients"]]
             run["outputs"] = [_ing(x) for x in j["result"]]
         elif (early or rid in ("kindling_blank_harvest_t2_straw", "kindling_harvest_t3")) and kind == "farmersdelight:cooking":
             run["inputs"] = [_ing(x) for x in j["ingredients"]]
             run["outputs"] = [_ing(j["result"])]
-        elif kind == "create:mixing" or kind == "create:compacting":
+        elif kind in ("create:mixing", "create:compacting", "create:pressing"):
             run["inputs"] = [_ing(x) for x in j["ingredients"]]
             run["outputs"] = [_ing(x) for x in j["results"]]
             run["heat"] = j.get("heatRequirement", "")
