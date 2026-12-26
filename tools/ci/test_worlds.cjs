@@ -2,6 +2,55 @@
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const vm = require('node:vm')
+// 用锁定版 Patchouli 的 PageText 序列化形状，验证不能靠原始 JSON 或同长度译文蒙混过关。
+{
+  const source = fs.readFileSync('tools/ci/everlit_ci_screens.js', 'utf8')
+  const check = source.match(/function everlitCiReactorBook\(\) \{[\s\S]*?\n\}/)[0]
+  const file = 'kubejs/assets/bigreactors/patchouli_books/erguide/zh_cn/entries/reactor/passive.json'
+  const expected = JSON.parse(fs.readFileSync('pack/' + file, 'utf8')).pages[0].text
+  function run({name = '被动冷却', text = expected, type = 'patchouli:text', count = 1,
+                locale = 'zh_cn', missing = '', sourceObject = null} = {}) {
+    const page = {sourceObject, type, text: {value: text}}
+    const entry = {
+      getName: () => ({getString: () => name}),
+      getPages: () => ({size: () => count, get: i => i === 0 && page}),
+    }
+    const index = new Map([['bigreactors:reactor/passive', entry], ['bigreactors:intro/first', {}],
+      ['bigreactors:reactor/innerworking', {}]])
+    index.delete(missing)
+    const entries = {get: key => index.get(String(key)), size: () => index.size}
+    const classes = {
+      'net.minecraft.resources.ResourceLocation': String,
+      'vazkii.patchouli.common.book.BookRegistry': {INSTANCE: {books: {get: id =>
+        String(id) === 'bigreactors:erguide' && {getContents: () => ({entries})}}}},
+      'vazkii.patchouli.client.book.ClientBookRegistry': {INSTANCE: {currentLang: locale,
+        gson: {toJson: actual => {
+          assert.equal(actual, page)
+          return JSON.stringify({type: actual.type, text: actual.text})
+        }}}},
+    }
+    const rows = []
+    vm.runInNewContext(check + '\neverlitCiReactorBook()', {
+      console: {info: row => rows.push(row)}, Java: {loadClass: key => classes[key]},
+      JsonIO: {read: path => {
+        assert.equal(path, file)
+        return new Map([['pages', new Map([[0, new Map([['text', expected]])]])]])
+      }},
+    })
+    return rows.at(-1)
+  }
+  assert.equal(run(), '[everlit-ci] reactor-book: OK 被动冷却')
+  for (const count of [0, 2]) assert.throws(() => run({count}), /页数不符/)
+  for (const missing of ['bigreactors:intro/first', 'bigreactors:reactor/innerworking']) {
+    assert.throws(() => run({missing}), /跳转目标缺失/)
+  }
+  for (const bad of [{locale: 'en_us'}, {type: 'patchouli:empty'}, {text: null}, {text: ''}]) {
+    assert.throws(() => run(bad), /语言、页面类型或正文不符/)
+  }
+  assert.throws(() => run({name: 'Passive Cooling'}), /手册文字不符/)
+  assert.throws(() => run({text: expected.slice(0, -1) + 'X', sourceObject: {text: expected}}), /手册文字不符/)
+}
+
 let registry = new Map()
 let indexed = new Map()
 let handlers = {}

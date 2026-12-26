@@ -295,9 +295,19 @@ function everlitCiReactorBook() {
   var entry = entries.get(new RL('bigreactors:reactor/passive'))
   if (!entry || entry.getPages().size() != 1) throw Error('被动冷却页数不符，手册词条 ' + entries.size())
   var name = String(entry.getName().getString())
-  var source = entry.getPages().get(0).sourceObject
-  if (source == null || !source.has('text')) throw Error('缺少被动冷却正文')
-  var text = String(source.get('text').getAsString())
+  // sourceObject 是反序列化时的临时输入。读 PageWithText.onDisplayed 使用的实际 IVariable。
+  var registry = Java.loadClass('vazkii.patchouli.client.book.ClientBookRegistry').INSTANCE
+  var page = JSON.parse(String(registry.gson.toJson(entry.getPages().get(0))))
+  var text = page && page.text && page.text.value
+  var locale = String(registry.currentLang)
+  console.info('[everlit-ci] reactor-state: ' + locale + ' ' + name + ' ' + (page && page.type) +
+    ' ' + typeof text + ' ' + (typeof text == 'string' ? text.length : 0))
+  if (locale != 'zh_cn' || !page || page.type != 'patchouli:text' || typeof text != 'string' || !text) {
+    throw Error('被动冷却语言、页面类型或正文不符')
+  }
+  if (!entries.get(new RL('bigreactors:reactor/innerworking')) || !entries.get(new RL('bigreactors:intro/first'))) {
+    throw Error('被动冷却跳转目标缺失')
+  }
   var json = JsonIO.read('kubejs/assets/bigreactors/patchouli_books/erguide/zh_cn/entries/reactor/passive.json')
   if (name != '被动冷却' || text != String(json.get('pages').get(0).get('text'))) {
     throw Error('反应堆手册文字不符 ' + name + ' ' + text.slice(0, 18))
