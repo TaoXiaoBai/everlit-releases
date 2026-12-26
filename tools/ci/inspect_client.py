@@ -470,6 +470,10 @@ def main(argv):
         opening[i:i + 2] == ["start", "light"] and re.fullmatch(r"end frames=[1-9][0-9]*", opening[i + 2])
         for i in (0, 3, 6))
     worlds_ok, world_detail = world_probe.verify(text)
+    if not worlds_ok:
+        last = next((line.split("[everlit-ci] world stage=", 1)[1] for line in reversed(text)
+                     if "[everlit-ci] world stage=" in line), "未开始")
+        world_detail += f"，最后阶段 {last[:80]}"
     print(f"| 三次切档与 EMI 配方页 | {'通过' if worlds_ok else '**不符**'} | {world_detail} |")
     if joined:
         detail = " / ".join(opening)[:240] or "没有收到片头渲染记录"

@@ -2,7 +2,6 @@
 // 单人服停止时清掉的只有 Minecraft 持有的引用。这里跨世界只留字符串、数字与普通配置。
 var EVERLIT_WORLDS = { step: 'idle', which: 'A', since: 0, frames: 0, ready: 0 }
 var EVERLIT_WORLD_NAME = 'EverlitProbe'
-var EVERLIT_WORLD_PACK = 'everlit_test:optional_expert'
 
 function everlitWorldExpect(which) {
   if (['A', 'B', 'C'].indexOf(which) < 0) throw Error('unexpected world ' + which)
@@ -51,6 +50,7 @@ function everlitWorldFail(state, error) {
   console.error('[everlit-world] failure=' + state.which + ' ' + state.step + ' ' + error)
   state.step = 'failed'
   global.everlitCiExtraWorld = null
+  global.everlitCiSwitchTarget = null
 }
 
 global.everlitCiWorldBegin = function () {
@@ -61,71 +61,30 @@ global.everlitCiWorldBegin = function () {
   everlitWorldStep(state, 'ready')
 }
 
-function everlitWorldLeave(mc, state) {
-  var server = mc.getSingleplayerServer()
-  if (server == null || mc.level == null) throw Error('not integrated')
-  if (state.which == 'A') state.config = server.getWorldData().getDataConfiguration()
-  var Dirt = Java.loadClass('net.minecraft.client.gui.screens.GenericDirtMessageScreen')
-  var Component = Java.loadClass('net.minecraft.network.chat.Component')
+function everlitWorldLeave(state) {
+  if (state.which != 'A' && state.which != 'B') throw Error('unexpected departure')
+  if (global.everlitCiSwitchTarget || global.everlitCiSwitchResult) throw Error('duplicate request')
   everlitWorldStep(state, 'closing')
-  mc.level.disconnect()
-  mc.clearLevel(new Dirt(Component.literal('Everlit CI')))
-  state.which = state.which == 'A' ? 'B' : 'C'
-  state.frames = 0
-  state.ready = 0
-  everlitWorldStep(state, 'create')
-}
-
-// 只改副本。普通、标记、普通三次都从 A 的配置开始，不能让 B 的选择污染 C。
-function everlitWorldSelect(which, enabled, disabled) {
-  if (which != 'B' && which != 'C') throw Error('unexpected new world')
-  if (enabled.contains(EVERLIT_WORLD_PACK)) throw Error('marker enabled in A')
-  if (which == 'B') {
-    if (disabled.contains(EVERLIT_WORLD_PACK)) disabled.remove(EVERLIT_WORLD_PACK)
-    enabled.add(EVERLIT_WORLD_PACK)
-  }
-  if (enabled.contains(EVERLIT_WORLD_PACK) != (which == 'B') ||
-      (which == 'B' && disabled.contains(EVERLIT_WORLD_PACK))) throw Error('pack selection')
-}
-
-function everlitWorldCreate(mc, state) {
-  var name = EVERLIT_WORLD_NAME + state.which
-  var List = Java.loadClass('java.util.ArrayList')
-  var Packs = Java.loadClass('net.minecraft.world.level.DataPackConfig')
-  var Config = Java.loadClass('net.minecraft.world.level.WorldDataConfiguration')
-  var Settings = Java.loadClass('net.minecraft.world.level.LevelSettings')
-  var Options = Java.loadClass('net.minecraft.world.level.levelgen.WorldOptions')
-  var Modes = Java.loadClass('net.minecraft.world.level.GameType')
-  var Difficulty = Java.loadClass('net.minecraft.world.Difficulty')
-  var Rules = Java.loadClass('net.minecraft.world.level.GameRules')
-  var Presets = Java.loadClass('net.minecraft.world.level.levelgen.presets.WorldPresets')
-  var Registries = Java.loadClass('net.minecraft.core.registries.Registries')
-  var config = state.config
-  var enabled = new List(config.dataPacks().getEnabled())
-  var disabled = new List(config.dataPacks().getDisabled())
-  everlitWorldSelect(state.which, enabled, disabled)
-  var selected = new Packs(enabled, disabled)
-  var level = new Settings(name, Modes.SURVIVAL, false, Difficulty.PEACEFUL, false,
-    new Rules(), new Config(selected, config.enabledFeatures()))
-  global.everlitCiExtraWorld = name
-  everlitWorldStep(state, 'loading')
-  // 其余两次只看配方同步与渲染，选原版超平坦，免去额外两次常规地形预生成。
-  mc.createWorldOpenFlows().createFreshLevel(name, level, new Options(318, false, false), function (access) {
-    return access.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(Presets.FLAT).createWorldDimensions()
-  })
-  everlitWorldStep(state, 'ready')
+  global.everlitCiSwitchTarget = state.which == 'A' ? 'B' : 'C'
 }
 
 function everlitWorldPulse(mc) {
   var state = EVERLIT_WORLDS
-  if (state.step == 'idle' || state.step == 'done' || state.step == 'loading' || state.step == 'closing') return
+  if (state.step == 'idle' || state.step == 'done') return
   if (state.step == 'failed') {
     if (mc.player != null && mc.screen != null) mc.setScreen(null)
     return
   }
   if (Date.now() - state.start > 260000 || Date.now() - state.since > 125000) throw Error('world probe timeout')
-  if (state.step == 'create') {
-    if (mc.player == null && mc.level == null && mc.getSingleplayerServer() == null) everlitWorldCreate(mc, state)
+  if (state.step == 'closing') {
+    var result = global.everlitCiSwitchResult
+    if (!result) return
+    if (result != (state.which == 'A' ? 'B' : 'C')) throw Error('switch result: ' + result)
+    global.everlitCiSwitchResult = null
+    state.which = result
+    state.frames = 0
+    state.ready = 0
+    everlitWorldStep(state, 'ready')
     return
   }
   if (state.step == 'rendered') {
@@ -135,7 +94,7 @@ function everlitWorldPulse(mc) {
       everlitWorldStep(state, 'done')
       mc.setScreen(null)
     } else {
-      everlitWorldLeave(mc, state)
+      everlitWorldLeave(state)
     }
     return
   }

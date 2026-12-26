@@ -17,7 +17,7 @@ def install(root, output):
     saves = run / "saves"
     targets = [(scripts / (kind + "_scripts") / ("zz_" + name), Path(root) / "tools/ci" / name)
                for kind, name in (("startup", "everlit_ci_worlds.js"), ("startup", "everlit_ci_world_pack.js"),
-                                  ("server", "everlit_ci_world_recipes.js"))]
+                                  ("server", "everlit_ci_world_recipes.js"), ("client", "everlit_ci_world_switch.js"))]
     pack = scripts / "everlit-expert-fixture"
     paths = [pack] + [saves / ("EverlitProbe" + c) for c in "BC"] + [dst for dst, _ in targets]
     if any(p.exists() or p.is_symlink() or p.resolve() != p for p in paths):
@@ -50,6 +50,8 @@ def verify(lines):
         expected.extend(["marker=" + str(c == "B").lower(), f"loaded={c} tick=0 {identity}",
                          "start", "light", r"end frames=[1-9][0-9]*",
                          f"render={c} frames=2 {identity} category=minecraft:smelting"])
+        if c != "C":
+            expected.append("unloaded=" + c)
     expected.append(r"complete ms=[1-9][0-9]*")
     for i, entry in enumerate(expected):
         actual = traces[i] if i < len(traces) else "缺失"

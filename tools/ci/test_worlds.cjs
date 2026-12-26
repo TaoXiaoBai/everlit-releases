@@ -56,17 +56,78 @@ now += 260001
 assert.throws(() => ctx.everlitWorldPulse(mc), /timeout/)
 console.log('切档装置的时序、错误颜色、客户端与 EMI 缺项、串档、残留标记和超时反例通过')
 
+// 模拟两个独立的脚本上下文，启动脚本只发请求，不持锁等待同步关服。
+const shared = ctx.global
+let tick
+const cli = vm.createContext({
+  global: shared, console: {info() {}}, ClientEvents: {tick: f => {tick = f}},
+  Java: {loadClass(name) {
+    if (name.endsWith('Minecraft')) return {getInstance: () => fake}
+    if (name.endsWith('Component')) return {literal: x => x}
+    if (name.endsWith('DirtMessageScreen')) return class {}
+    throw Error('unexpected ' + name)
+  }}
+})
+vm.runInContext(fs.readFileSync('tools/ci/everlit_ci_world_switch.js', 'utf8'), cli)
 function packList(...ids) {
   const list = new Set(ids)
   return {list, add: k => list.add(k), contains: k => list.has(k), remove: k => list.delete(k)}
 }
 const marker = 'everlit_test:optional_expert'
-assert.throws(() => ctx.everlitWorldSelect('B', packList(marker), packList()))
-assert.throws(() => ctx.everlitWorldSelect('A', packList(), packList()))
+assert.throws(() => cli.everlitWorldSelect('B', packList(marker), packList()))
+assert.throws(() => cli.everlitWorldSelect('A', packList(), packList()))
 for (const which of ['B', 'C']) {
   const enabled = packList('vanilla'), disabled = packList('experiment', marker)
-  ctx.everlitWorldSelect(which, enabled, disabled)
+  cli.everlitWorldSelect(which, enabled, disabled)
   assert.deepEqual([...enabled.list], which === 'B' ? ['vanilla', marker] : ['vanilla'])
   assert.deepEqual([...disabled.list], which === 'B' ? ['experiment'] : ['experiment', marker])
 }
 console.log('标记只在 B 启用，A 意外启用时拒绝，其他数据包保持不变')
+
+const events = []
+const original = {}
+const fake = {}
+function load(which) {
+  const data = {getLevelName: () => which, getDataConfiguration: () => original}
+  fake.player = {}
+  fake.level = {disconnect: () => events.push('leave ' + which)}
+  fake.getSingleplayerServer = () => ({getWorldData: () => data})
+  fake.clearLevel = () => {
+    events.push('closed ' + which)
+    fake.level = fake.player = null
+    fake.getSingleplayerServer = () => null
+  }
+}
+cli.everlitWorldCreate = (client, which, config) => {
+  assert.equal(client, fake)
+  assert.equal(config, original)
+  events.push('create ' + which)
+  load('EverlitProbe' + which)
+}
+load('A')
+const stage = ctx.EVERLIT_WORLDS
+stage.start = stage.since = now
+stage.step = 'rendered'
+ctx.everlitWorldPulse(fake)
+assert.equal(stage.step, 'closing')
+assert.throws(() => ctx.everlitWorldLeave(stage))
+assert.deepEqual(events, [])
+tick()
+tick()
+ctx.everlitWorldPulse(fake)
+assert.deepEqual(events, ['leave A', 'closed A', 'create B'])
+assert.equal(stage.which, 'B')
+assert.equal(stage.step, 'ready')
+stage.step = 'rendered'
+ctx.everlitWorldPulse(fake)
+tick()
+ctx.everlitWorldPulse(fake)
+assert.deepEqual(events.slice(-3), ['leave EverlitProbeB', 'closed EverlitProbeB', 'create C'])
+assert.equal(stage.which, 'C')
+assert.throws(() => ctx.everlitWorldLeave(stage))
+assert.throws(() => cli.everlitWorldSwitch(fake, 'B'))
+load('EverlitProbeB')
+fake.clearLevel = () => {}
+assert.throws(() => cli.everlitWorldSwitch(fake, 'C'), /still active/)
+assert.equal(events.filter(x => x.startsWith('create')).length, 2)
+console.log('主线程交接只执行一次，前一世界仍在时禁止创建下一档')
