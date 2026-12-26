@@ -380,6 +380,11 @@ def main(argv):
                          "值夜簿：先达成进度，持有达标且保留四样物品", "值夜簿：先满足前置，持有达标且保留四样物品"):
                 if name not in names:
                     bad.append("缺少记录 " + name)
+            for step in ("没搭码头不签收", "少一根栅栏不签收", "栅栏横向隔六格不签收",
+                         "栅栏在上方第五格不签收", "搭齐但样品错误不签收", "搭齐后签收并保留码头和样品"):
+                name = "建造路线 · " + step
+                if name not in names:
+                    bad.append("缺少记录 " + name)
             for action in ("营火", "交易", "播种", "繁育"):
                 for step in ("提前达成只记进度", "前置补齐自动完成", "前置已齐仍需进度", "后达成自动完成"):
                     name = f"值夜簿：{action}{step}"
