@@ -150,3 +150,132 @@ for(const builderUntil of [0,100]) {
   assert.equal(baseline,Math.ceil(Math.PI*(builderUntil?168:112)**2/144))
   for(const n of [10,16,101,2000])assert.equal(cost(n),baseline)
 }
+
+// 每轮 17,280 个五秒时段。按一阶、九级塔一个时段的能量分别给两路记账。
+// 只把 FTB 团队存在性、物品栏与持久化替身接入实际灯塔脚本，不模拟实体或区块加载耗时。
+function runFuelDay(n, interruptions) {
+  const lanes = ['harvest','builder']
+  const teams = ['e0ceacc4-337a-472a-b11b-3b1020378642','caa8cc2d-d80f-4b27-b200-864bdebdd6e0']
+  const members = new Set(teams)
+  const group = {id:teams[0],owner:true}
+  const data = {}, opened = []
+  let loaded = true, tick = 0, memory = '', state, tower, hand
+  const storage = lanes.map(l => stack(4,1,l))
+  const world = {dimension:'test',isLoaded:() => loaded,getBlock(x,y,z) {
+    assert.ok(loaded)
+    return {inventory:{getSlots:()=>2,getStackInSlot:i=>storage[i],extractItem(i,k,simulate) {
+      assert.equal(simulate,false)
+      const s = storage[i]
+      assert.equal(k,1)
+      assert.ok(s.count >= 1)
+      s.count--
+      return stack(4,1,s.lane)
+    }}}
+  }}
+  const srv = {getLevel:()=>world,persistentData:{
+    getString:()=>memory, putString:(k,v)=>{memory=v}, getLong:()=>tick,
+    getInt:k=>data[k]??0, putInt:(k,v)=>{assert.ok(v>=0 && v<=128);data[k]=v}
+  }}
+  const actor = {getOffhandItem:()=>hand,stages:{has:key=>key==='everlit_lit_final'},tell(){}}
+  function restore() {
+    const scope = {global:{everlitParty:()=>group,everlitCrewStamp:(s,p,t)=>opened.push(t)}, BlockPos:class {},
+      JsonIO:{read:()=>null},BlockEvents:{placed(){},broken(){},rightClicked(){}},ServerEvents:{tick(){}},
+      Text:{translate:k=>k},Java:{loadClass(path){
+        if (path==='java.util.UUID') return {fromString:x=>x}
+        assert.equal(path,'dev.ftb.mods.ftbteams.api.FTBTeamsAPI')
+        return {api:()=>({getManager:()=>({getTeamByID:id=>({isPresent:()=>members.has(id)})})})}
+      }}}
+    vm.runInNewContext(src,scope)
+    state=scope.global.everlitBeacon
+    if (!memory) state.save(srv,[plain(n)])
+    tower=state.load(srv)[0]
+  }
+  restore()
+  const rates=2**(n-9)
+  const ledger = lanes.map(()=>({paid:1920,used:0,off:0}))
+  const key=(i,j)=>'everlit_oil_party_'+teams[j]+'_'+lanes[i]
+  const total=(i)=>teams.reduce((a,id,j)=>a+(data[key(i,j)]||0),0)
+  function link(i) {
+    hand=i==null ? {isEmpty:()=>true} : {isEmpty:()=>false, id:'everlit:kindling_'+lanes[i]+'_t4',
+      nbt:null,count:1,shrink(amt){assert.equal(amt,1);this.count--}}
+    state.gridUse({player:actor,level:world,block:tower,server:srv,item:{id:'minecraft:chain'}})
+    if (i!=null) {
+      assert.equal(hand.count,0)
+      ledger[i].paid+=1920
+    }
+  }
+  link()
+  assert.equal(tower.grid,'party_'+teams[0])
+  let frozen
+  for (let k=0;k<17280;k++) {
+    tick=k*100
+    if (interruptions) {
+      if (k===1799) assert.ok(tower.harvestUntil<=tick && tower.builderUntil<=tick)
+      if (k===4321) {
+        group.id=teams[1]
+        link()
+        assert.equal(tower.grid,'party_'+teams[0])  // 换队不能直接取走在用的旧队油路
+        members.delete(teams[0])
+        frozen=[data[key(0,0)],data[key(1,0)]]
+        assert.ok(frozen.every(x=>x>0))
+        link()
+        assert.equal(tower.grid,'party_'+teams[1])
+      }
+      loaded=k<7200 || k>=8700
+      if (k===8300 || k===14000) {state.save(srv,[tower]);restore()}
+    }
+    if (loaded) {
+      for (let i=0;i<2;i++) {
+        // 分开复供，避免两条油路同时扣错仍能对平总账。
+        if (interruptions && k<1800+60*i) continue
+        const cur=key(i,group.id===teams[0]?0:1)
+        if ((data[cur]||0)<(i===0?12:20)) link(i)
+      }
+    }
+    if (interruptions && k===1860) assert.equal(ledger[1].off-ledger[0].off,60)
+    const last=[total(0),total(1)]
+    const fed=state.fuelOnce(srv,tower,tick)
+    if (!loaded) {
+      assert.equal(fed,false)
+      assert.deepEqual([total(0),total(1)],last)
+    }
+    if (frozen) assert.deepEqual([data[key(0,0)],data[key(1,0)]],frozen)
+    for (let i=0;i<2;i++) {
+      const account=ledger[i], lane=lanes[i]
+      const periods=Math.max(0,(tower[lane+'Until']-tick)/100)
+      const credit=tower[lane+'Credit']||0
+      assert.ok(Number.isInteger(periods) && credit>=0 && credit<rates)
+      const available=storage[i].count*1920+total(i)*240+periods*rates+credit
+      assert.equal(account.paid,account.used+available,lane+' L'+n+' step '+k)
+      if (interruptions && k>=1800 && k<1860) assert.equal(periods>0,i===0)
+      if (interruptions && (k===1860 || k===8700)) assert.ok(periods>0)
+      if (periods>0) account.used+=rates
+      else account.off++
+    }
+  }
+  const end=17280*100
+  state.save(srv,[tower])
+  restore()
+  for (let i=0;i<2;i++) {
+    const a=ledger[i], lane=lanes[i]
+    const until=Math.max(0,(tower[lane+'Until']-end)/100)
+    const left=storage[i].count*1920+total(i)*240+until*rates+(tower[lane+'Credit']||0)
+    assert.equal(a.paid,a.used+left,lane+' 24h closing L'+n)
+    if (frozen) assert.equal(data[key(i,0)],frozen[i])
+    assert.equal(a.used,(17280-a.off)*rates)
+    if (interruptions) {
+      // 卸载不再扣油，先前付过的时段仍走时。各路复供起点决定卸载瞬间的余量。
+      const start=1800+60*i, online=7200-start
+      const prepaid=Math.floor(Math.ceil(online*rates/240)*240/rates)-online
+      assert.equal(a.off,start-1920/rates+1500-prepaid)
+    }
+    else { assert.equal(a.off,0);assert.equal(a.used/1920,9*rates) }
+  }
+  assert.equal(opened.length,interruptions?2:1)
+  return ledger
+}
+for(const n of [10,11,12,13,14,15]){
+  const stable=runFuelDay(n,false)
+  const gaps=runFuelDay(n,true)
+  console.log('L'+n+' 24h each lane '+stable[0].used/1920+' tier-4, outage periods '+gaps.map(g=>g.off).join('/')+', ledger balanced')
+}
