@@ -1954,6 +1954,28 @@ function everlitSelftestProbePlant(server) {
 }
 
 function everlitSelftestProbeCheck(server, probe) {
+  // 先读第一次关服时留下的值，不能在这次启动补写。验证后恢复普通档，接着验证原来的开关。
+  everlitSelftestGroup('专家档重启', function () {
+    var expert = global.everlitExpert
+    var mode = global.everlitDanger
+    var beacon = global.everlitBeacon
+    var epoch = mode.epoch(server)
+    var flag = server.persistentData.getInt(expert.key)
+    try {
+      everlitSelftestRecord('重启后保留专家档标记和强度', flag == 1 && expert.on(server) &&
+        mode.scale(server) == 2 && epoch > 0, flag + ' ' + epoch)
+      var harvest = beacon.fuelRate(server, 'harvest')
+      var builder = beacon.fuelRate(server, 'builder')
+      everlitSelftestRecord('重启后两路油耗仍翻倍', harvest == 2 && builder == 2, harvest + ' ' + builder)
+      var off = server.runCommandSilent('everlit_danger off')
+      everlitSelftestRecord('重启后专家档仍禁止关闭塔外威胁', off == 0 &&
+        mode.epoch(server) == epoch && epoch > 0 && expert.on(server), off + ' ' + mode.epoch(server))
+    } finally {
+      server.persistentData.remove(expert.key)
+    }
+    everlitSelftestRecord('重启核对后恢复普通档倍率', !expert.on(server) && mode.scale(server) == 1 &&
+      beacon.fuelRate(server, 'harvest') == 1 && beacon.fuelRate(server, 'builder') == 1, String(mode.scale(server)))
+  })
   everlitSelftestGroup('塔外威胁重启', function () {
     var mode = global.everlitDanger
     everlitSelftestRecord('重启后塔外威胁仍然开启', mode.epoch(server) > 0, mode.epoch(server))
@@ -4035,19 +4057,28 @@ ServerEvents.loaded(function (event) {
     // 搜首领的住处可能很慢。先把前面的结果存一份，万一搜索卡住，前面的结果还在。
     everlitSelftestWrite('selftest.json', false)
     everlitSelftestGroup('首领的住处', function () { everlitSelftestLocate(server) })
-    everlitSelftestPartDone()
+    everlitSelftestPartDone(server)
   })
 })
 
 // 第一次启动的两条线（首领住处那一段、机器实跑）都结束了才写“跑完了”
 var EVERLIT_SELFTEST_PARTS_LEFT = 2
 
-function everlitSelftestPartDone() {
+function everlitSelftestPartDone(server) {
   EVERLIT_SELFTEST_PARTS_LEFT--
   if (EVERLIT_SELFTEST_PARTS_LEFT > 0) {
     everlitSelftestWrite('selftest.json', false)
     return
   }
+  // 普通档两组自测都结束后才放入专服重启夹具。真实开局指令由单人客户端测试。
+  everlitSelftestGroup('留存专家档', function () {
+    var expert = global.everlitExpert
+    var mode = global.everlitDanger
+    if (expert.on(server) || mode.epoch(server) <= 0) throw Error('专服关服前的普通档状态异常')
+    server.persistentData.putInt(expert.key, 1)
+    everlitSelftestRecord('留下专家档规则等待重启', expert.on(server) && mode.scale(server) == 2 &&
+      mode.epoch(server) > 0, String(server.persistentData.getInt(expert.key)))
+  })
   everlitSelftestWrite('selftest.json', true)
   console.info('[everlit-ci] selftest finished: 第一次启动 ' + EVERLIT_SELFTEST_RESULTS.length + ' 项')
 }
@@ -4069,7 +4100,7 @@ function everlitSelftestMachineLoop(server, elapsed) {
       var mid = samples[Math.floor(samples.length / 2)]
       var slow = samples[Math.floor(samples.length * 0.95)]
       console.info('[everlit-ci] tick-sample: n=' + samples.length + ' median=' + mid + ' p95=' + slow + ' ms/tick (10 tick windows, includes waiting)')
-      everlitSelftestPartDone()
+      everlitSelftestPartDone(server)
     } else {
       everlitSelftestMachineLoop(server, elapsed + 10)
     }
