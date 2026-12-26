@@ -57,6 +57,9 @@ ctx.everlitPlayertestWrite()
 assert.equal(saved.finished, false)
 assert.equal(ctx.global.everlitCiPlayerCount, 1)
 ctx.EVERLIT_PLAYERTEST_SUBMIT_DONE = true
+ctx.everlitPlayertestWrite()
+assert.equal(saved.finished, false)
+ctx.EVERLIT_PLAYERTEST_LEAF_DONE = true
 broken = true
 ctx.everlitPlayertestWrite()
 assert.equal(warnings, 1)
@@ -181,4 +184,81 @@ console.log('Chest tables: one roll, capacity, overflow, stale items and page co
   blocks.delete('313,66,-824')
   assert.throws(() => ctx.everlitPlayertestBooth(player, false), /1 格不符/)
   assert.equal(blocks.size, 124)
+}
+
+// The real fill routine is checked above. Exercise the scheduling and final report independently.
+function leafQueueTest(options) {
+  const calls = [], queue = [], reports = []
+  let tick = 71
+  const world = {}
+  const rows = Array.from({length: options.length ?? 80}, (_, i) => ({table:'test:row'+i, item:'test:leaf'+i}))
+  const box = {
+    PlayerEvents: { loggedIn() {} }, ForgeEvents: { onEvent() {} },
+    Java: { loadClass: () => class {} }, console: {warn() {}}, global: {everlitLeaves:rows},
+    JsonIO: {write(path,r) {
+      if (options.broken && r.finished) throw Error('final record failed')
+      reports.push(JSON.parse(JSON.stringify(r)))
+    }}
+  }
+  vm.runInNewContext(fs.readFileSync('tools/ci/everlit_ci_playertest.js', 'utf8'), box)
+  const srv = {getTickCount:()=>tick, scheduleInTicks(delay, run) {
+    assert.ok(delay >= 1)
+    assert.equal(queue.length, 0)
+    queue.push(() => { tick += delay; run() })
+  }}
+  box.everlitPlayertestLeaf = (server, level, x, y, z, leaf) => {
+    assert.equal(server, srv)
+    assert.equal(level, world)
+    assert.deepEqual([x,y,z],[8,250,-70])
+    assert.equal(leaf, rows[calls.length])
+    calls.push(leaf.table)
+    if (options.throws && calls.length === 4) throw Error('bad loot table')
+    return {dirty:0, inserted:1, used:1, capacity:54, count:options.extra && calls.length===6 ? 2 : 1}
+  }
+  box.EVERLIT_PLAYERTEST_QUESTBOOK_DONE = true
+  box.EVERLIT_PLAYERTEST_SUBMIT_DONE = !options.late
+  box.everlitPlayertestLeaves(srv,world,8,250,-70)
+  assert.equal(calls.length,0)
+  assert.throws(() => box.everlitPlayertestLeaves(srv,world,8,250,-70),/重复启动/)
+  box.everlitPlayertestWrite()
+  assert.equal(reports.at(-1).finished,false)
+  if (options.stop) {
+    for (let i=0;i<79;i++) queue.shift()()
+    box.everlitPlayertestWrite()
+    assert.equal(calls.length,79)
+    assert.equal(reports.at(-1).finished,false)
+    assert.equal(box.global.everlitCiPlayertestDone,false)
+    return
+  }
+  while (queue.length) {
+    assert.equal(box.global.everlitCiPlayertestDone,false)
+    queue.shift()()
+  }
+  assert.deepEqual(calls,rows.map(x => x.table))
+  if (options.late) {
+    assert.equal(reports.at(-1).finished,false)
+    box.EVERLIT_PLAYERTEST_SUBMIT_DONE = true
+    box.everlitPlayertestWrite()
+  }
+  const complete = !options.broken && rows.length === 80
+  const report = reports.at(-1)
+  assert.equal(report.finished,complete)
+  assert.equal(box.global.everlitCiPlayertestDone,complete)
+  if (complete) {
+    assert.equal(report.leaf_done,true)
+    assert.equal(report.results.length,81)
+    assert.equal(report.results.filter(x => !x.ok).length,Number(!!options.throws)+Number(!!options.extra))
+    if (options.throws) assert.match(report.results[4].detail,/bad loot table/)
+    let previous = 71
+    report.results.slice(1).forEach((x,i) => {
+      assert.equal(x.name,'散页入箱 '+calls[i])
+      if (!x.ok) return
+      const d=JSON.parse(x.detail)
+      assert.ok(d.tick>previous && d.ms>=0)
+      previous=d.tick
+    })
+  }
+}
+for (const options of [{}, {late:true}, {length:79}, {stop:true}, {broken:true}, {throws:true,extra:true}]) {
+  leafQueueTest(options)
 }
