@@ -32,5 +32,6 @@
   {"id": "gtceu:packer/package_stainless_steel_small_dust", "kind": "gtceu", "block": "gtceu:hv_packer", "eut": 12, "ticks": 10, "inputs": [["gtceu:small_stainless_steel_dust", 4]], "fluids": [], "outputs": [["gtceu:stainless_steel_dust", 1]], "circuit": 1},
   {"id": "gtceu:distillery/distill_dilute_sulfuric_to_sulfuric_acid", "kind": "gtceu", "block": "gtceu:hv_distillery", "eut": 30, "ticks": 24, "inputs": [], "fluids": [["gtceu:diluted_sulfuric_acid", 60]], "outputs": [["fluid/gtceu:sulfuric_acid", 40]], "circuit": 1},
   {"id": "gtceu:packer/package_titanium_small_dust", "kind": "gtceu", "block": "gtceu:ev_packer", "eut": 12, "ticks": 10, "inputs": [["gtceu:small_titanium_dust", 4]], "fluids": [], "outputs": [["gtceu:titanium_dust", 1]], "circuit": 1},
-  {"id": "gtceu:distillery/distill_dilute_hcl_to_hydrochloric_acid", "kind": "gtceu", "block": "gtceu:ev_distillery", "eut": 16, "ticks": 48, "inputs": [], "fluids": [["gtceu:diluted_hydrochloric_acid", 80]], "outputs": [["fluid/gtceu:hydrochloric_acid", 40]], "circuit": 1}
+  {"id": "gtceu:distillery/distill_dilute_hcl_to_hydrochloric_acid", "kind": "gtceu", "block": "gtceu:ev_distillery", "eut": 16, "ticks": 48, "inputs": [], "fluids": [["gtceu:diluted_hydrochloric_acid", 80]], "outputs": [["fluid/gtceu:hydrochloric_acid", 40]], "circuit": 1},
+  {"id": "gtceu:packer/package_hssg_small_dust", "kind": "gtceu", "block": "gtceu:iv_packer", "eut": 12, "ticks": 10, "inputs": [["gtceu:small_hssg_dust", 4]], "fluids": [], "outputs": [["gtceu:hssg_dust", 1]], "circuit": 1}
 ]

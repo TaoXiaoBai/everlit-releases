@@ -3522,13 +3522,129 @@
   "source": "动力冲压机把一个六阶锅炉大胚压成十六个火种。"
  },
  {
+  "id": "nexus_part_blend_t6",
+  "type": "gtceu",
+  "machine": "mixer",
+  "inputs": [
+   "gtceu:hssg_dust",
+   "gtceu:carbon_dust"
+  ],
+  "outputs": [
+   "everlit:nexus_part_blend_t6"
+  ],
+  "duration": 80,
+  "eut": 7680,
+  "source": "IV 封装。HSS-G 粉和碳粉各一份。"
+ },
+ {
+  "id": "nexus_part_green_t6",
+  "type": "gtceu",
+  "machine": "compressor",
+  "inputs": [
+   "everlit:nexus_part_blend_t6"
+  ],
+  "outputs": [
+   "everlit:nexus_part_green_t6"
+  ],
+  "duration": 80,
+  "eut": 7680,
+  "source": "IV 封装。压缩机压坯。"
+ },
+ {
+  "id": "nexus_part_sintered_t6",
+  "type": "gtceu",
+  "machine": "arc_furnace",
+  "inputs": [
+   "everlit:nexus_part_green_t6"
+  ],
+  "outputs": [
+   "everlit:nexus_part_sintered_t6"
+  ],
+  "duration": 120,
+  "eut": 7680,
+  "source": "IV 封装。电弧炉通氧烧结。",
+  "fluid_inputs": [
+   "gtceu:oxygen 100"
+  ]
+ },
+ {
+  "id": "nexus_part_annealed_t6",
+  "type": "gtceu",
+  "machine": "autoclave",
+  "inputs": [
+   "everlit:nexus_part_sintered_t6"
+  ],
+  "outputs": [
+   "everlit:nexus_part_annealed_t6"
+  ],
+  "duration": 120,
+  "eut": 7680,
+  "source": "IV 封装。高压釜通氮退火。",
+  "fluid_inputs": [
+   "gtceu:nitrogen 100"
+  ]
+ },
+ {
+  "id": "nexus_part_liner_t6",
+  "type": "gtceu",
+  "machine": "cutter",
+  "inputs": [
+   "everlit:nexus_part_annealed_t6"
+  ],
+  "outputs": [
+   "everlit:nexus_part_liner_t6",
+   "gtceu:small_hssg_dust"
+  ],
+  "duration": 100,
+  "eut": 7680,
+  "source": "IV 封装。润滑油切片。小堆 HSS-G 粉另收。",
+  "fluid_inputs": [
+   "gtceu:lubricant 4"
+  ]
+ },
+ {
+  "id": "nexus_part_drilled_t6",
+  "type": "gtceu",
+  "machine": "laser_engraver",
+  "inputs": [
+   "everlit:nexus_part_liner_t6"
+  ],
+  "outputs": [
+   "everlit:nexus_part_drilled_t6"
+  ],
+  "duration": 120,
+  "eut": 7680,
+  "source": "IV 封装。激光钻孔。红色玻璃透镜留在机内。",
+  "not_consumable": [
+   "gtceu:red_glass_lens"
+  ]
+ },
+ {
+  "id": "nexus_part_cap_t6",
+  "type": "gtceu",
+  "machine": "assembler",
+  "inputs": [
+   "everlit:nexus_part_drilled_t6",
+   "2x gtceu:hssg_plate"
+  ],
+  "outputs": [
+   "everlit:nexus_part_cap_t6"
+  ],
+  "duration": 100,
+  "eut": 7680,
+  "source": "IV 封装。用 144 mB 焊锡把衬片焊在两块 HSS-G 板上。",
+  "fluid_inputs": [
+   "gtceu:soldering_alloy 144"
+  ]
+ },
+ {
   "id": "kindling_nexus_t6",
   "type": "gtceu",
   "machine": "assembler",
   "inputs": [
    "everlit:press_nexus_t6",
    "mekanism:ultimate_control_circuit",
-   "2x gtceu:hssg_plate",
+   "everlit:nexus_part_cap_t6",
    "#everlit:export_artisan_t6",
    "#everlit:export_expedition_t6"
   ],
@@ -3537,7 +3653,7 @@
   ],
   "duration": 400,
   "eut": 7680,
-  "source": "docs/ch6.md 第 3 节，枢机会。IV 组装机，耗电 7680；戴斯板来自工匠会，耐热金属锭来自远征会"
+  "source": "docs/ch6.md 第 3 节，枢机会。IV 组装机，耗电 7680；戴斯板来自工匠会，耐热金属锭来自远征会。板材先加工为封装盖。"
  },
  {
   "id": "kindling_blank_arcane_t6",

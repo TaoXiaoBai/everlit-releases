@@ -350,8 +350,22 @@ ServerEvents.recipes(function (event) {
   event.custom({"type": "pneumaticcraft:pressure_chamber", "inputs": [{"item": "everlit:press_artisan_t6"}, {"type": "pneumaticcraft:stacked_item", "count": 2, "item": "pneumaticcraft:printed_circuit_board"}, {"tag": "everlit:export_nexus_t6"}, {"tag": "everlit:export_arcane_t6"}], "pressure": 4.5, "results": [{"item": "everlit:boiler_batch_t6", "count": 1}, {"item": "pneumaticcraft:failed_pcb"}]}).id("everlit:boiler_batch_t6")
   // kindling_artisan_t6：动力冲压机把一个六阶锅炉大胚压成十六个火种。
   event.custom({"type": "create:pressing", "ingredients": [{"item": "everlit:boiler_batch_t6"}], "results": [{"item": "everlit:kindling_artisan_t6", "count": 16}]}).id("everlit:kindling_artisan_t6")
-  // kindling_nexus_t6：docs/ch6.md 第 3 节，枢机会。IV 组装机，耗电 7680；戴斯板来自工匠会，耐热金属锭来自远征会
-  event.recipes.gtceu.assembler("everlit:kindling_nexus_t6").itemInputs("everlit:press_nexus_t6", "mekanism:ultimate_control_circuit", "2x gtceu:hssg_plate", "#everlit:export_artisan_t6", "#everlit:export_expedition_t6").itemOutputs("16x everlit:kindling_nexus_t6").duration(400).EUt(7680)
+  // nexus_part_blend_t6：IV 封装。HSS-G 粉和碳粉各一份。
+  event.recipes.gtceu.mixer("everlit:nexus_part_blend_t6").itemInputs("gtceu:hssg_dust", "gtceu:carbon_dust").itemOutputs("everlit:nexus_part_blend_t6").duration(80).EUt(7680)
+  // nexus_part_green_t6：IV 封装。压缩机压坯。
+  event.recipes.gtceu.compressor("everlit:nexus_part_green_t6").itemInputs("everlit:nexus_part_blend_t6").itemOutputs("everlit:nexus_part_green_t6").duration(80).EUt(7680)
+  // nexus_part_sintered_t6：IV 封装。电弧炉通氧烧结。
+  event.recipes.gtceu.arc_furnace("everlit:nexus_part_sintered_t6").itemInputs("everlit:nexus_part_green_t6").inputFluids("gtceu:oxygen 100").itemOutputs("everlit:nexus_part_sintered_t6").duration(120).EUt(7680)
+  // nexus_part_annealed_t6：IV 封装。高压釜通氮退火。
+  event.recipes.gtceu.autoclave("everlit:nexus_part_annealed_t6").itemInputs("everlit:nexus_part_sintered_t6").inputFluids("gtceu:nitrogen 100").itemOutputs("everlit:nexus_part_annealed_t6").duration(120).EUt(7680)
+  // nexus_part_liner_t6：IV 封装。润滑油切片。小堆 HSS-G 粉另收。
+  event.recipes.gtceu.cutter("everlit:nexus_part_liner_t6").itemInputs("everlit:nexus_part_annealed_t6").inputFluids("gtceu:lubricant 4").itemOutputs("everlit:nexus_part_liner_t6", "gtceu:small_hssg_dust").duration(100).EUt(7680)
+  // nexus_part_drilled_t6：IV 封装。激光钻孔。红色玻璃透镜留在机内。
+  event.recipes.gtceu.laser_engraver("everlit:nexus_part_drilled_t6").itemInputs("everlit:nexus_part_liner_t6").notConsumable("gtceu:red_glass_lens").itemOutputs("everlit:nexus_part_drilled_t6").duration(120).EUt(7680)
+  // nexus_part_cap_t6：IV 封装。用 144 mB 焊锡把衬片焊在两块 HSS-G 板上。
+  event.recipes.gtceu.assembler("everlit:nexus_part_cap_t6").itemInputs("everlit:nexus_part_drilled_t6", "2x gtceu:hssg_plate").inputFluids("gtceu:soldering_alloy 144").itemOutputs("everlit:nexus_part_cap_t6").duration(100).EUt(7680)
+  // kindling_nexus_t6：docs/ch6.md 第 3 节，枢机会。IV 组装机，耗电 7680；戴斯板来自工匠会，耐热金属锭来自远征会。板材先加工为封装盖。
+  event.recipes.gtceu.assembler("everlit:kindling_nexus_t6").itemInputs("everlit:press_nexus_t6", "mekanism:ultimate_control_circuit", "everlit:nexus_part_cap_t6", "#everlit:export_artisan_t6", "#everlit:export_expedition_t6").itemOutputs("16x everlit:kindling_nexus_t6").duration(400).EUt(7680)
   // kindling_blank_arcane_t6：docs/ch6.md 第 3 节，秘法会。终极控制电路来自枢机会，戴斯板来自工匠会
   event.shapeless(Item.of("everlit:kindling_blank_arcane_t6", 16), ["everlit:press_arcane_t6", "botania:life_essence", "#everlit:export_nexus_t6", "#everlit:export_artisan_t6"]).id("everlit:kindling_blank_arcane_t6")
   // kindling_arcane_t6：docs/ch6.md 第 3 节，秘法会。四级以上的血之祭坛，每个耗 8000 LP（Ethereal Slate 本身要五级祭坛）
