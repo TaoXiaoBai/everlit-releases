@@ -2079,11 +2079,11 @@ class Expansion(unittest.TestCase):
 
     def test_material_routes(self):
         runs = ci_inputs.machine_runs([])
-        self.assertEqual(33, len(runs))
+        self.assertEqual(35, len(runs))
         by_id = {r["id"]: r for r in runs}
         self.assertEqual(len(runs), len(by_id))
         self.assertEqual(['minecraft:smooth_quartz'], [r['id'] for r in runs if r['kind'] == 'minecraft:smelting'])
-        self.assertEqual(28, sum(r["kind"] == "gtceu" for r in runs))
+        self.assertEqual(30, sum(r["kind"] == "gtceu" for r in runs))
         self.assertEqual(3, sum(r["kind"] == "pneumaticcraft:pressure_chamber" for r in runs))
         products = set()
         consumed = set()
@@ -3055,6 +3055,21 @@ class PhaseOne(unittest.TestCase):
         self.assertEqual(still["outputs"], [["fluid/gtceu:sulfuric_acid", 40]])
         self.assertEqual((still["block"], still["circuit"]), ("gtceu:hv_distillery", 1))
 
+    def test_nexus_packaging_tier_5(self):
+        self.assert_nexus_parts(5, "titanium", "ev", 1920, [
+            ("fin", "cutter", 100, ["2x gtceu:titanium_plate"], "gtceu:lubricant 4", None),
+            ("washed", "chemical_bath", 80, [], "gtceu:hydrochloric_acid 100", "gtceu:diluted_hydrochloric_acid 100"),
+            ("grooved", "laser_engraver", 120, [], None, "gtceu:blue_glass_lens"),
+            ("film", "assembler", 100, ["2x gtceu:polyethylene_plate"], None, None),
+            ("potted", "fluid_solidifier", 80, [], "gtceu:polyethylene 144", None),
+            ("heatsink", "electric_furnace", 100, [], None, None),
+        ])
+        machines = {r["id"]: r for r in ci_inputs.machine_runs([])}
+        still = machines["gtceu:distillery/distill_dilute_hcl_to_hydrochloric_acid"]
+        self.assertEqual(still["fluids"], [["gtceu:diluted_hydrochloric_acid", 80]])
+        self.assertEqual(still["outputs"], [["fluid/gtceu:hydrochloric_acid", 40]])
+        self.assertEqual((still["block"], still["circuit"]), ("gtceu:ev_distillery", 1))
+
     def test_exports_keep_inputs_and_quantities(self):
         root = ci_inputs.ROOT / "design/sheets"
         tags = {row["tag"]: row["members"] for row in everlit_gen.read_csv(root / "tags.csv")
@@ -3067,6 +3082,7 @@ class PhaseOne(unittest.TestCase):
         used = set()
         packages = {
             "4": ("nexus_part_sealed_t4", "nexus_part_pierced_t4", 0, "。板材先加工为封装框。"),
+            "5": ("nexus_part_heatsink_t5", "nexus_part_fin_t5", 0, "。板材先加工为散热件。"),
         }
         batch_keys = {
             "kindling_artisan_t6": ("boiler_batch_t6", "。戴斯板先压机芯，压力室出一个大胚和废板。"),

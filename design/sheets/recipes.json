@@ -2826,13 +2826,114 @@
   "source": "docs/ch5.md 第 3 节，工匠会。压力室，4.5 巴；泰拉钢锭来自秘法会，爆裂紫颂果来自远征会。副产物：一块废电路板，去向：高炉烧回空电路板，再进 UV 光箱"
  },
  {
+  "id": "nexus_part_fin_t5",
+  "type": "gtceu",
+  "machine": "cutter",
+  "inputs": [
+   "2x gtceu:titanium_plate"
+  ],
+  "outputs": [
+   "everlit:nexus_part_fin_t5",
+   "gtceu:small_titanium_dust"
+  ],
+  "duration": 100,
+  "eut": 1920,
+  "source": "EV 封装。两块钛板切一坯。小堆钛粉另收。",
+  "fluid_inputs": [
+   "gtceu:lubricant 4"
+  ]
+ },
+ {
+  "id": "nexus_part_washed_t5",
+  "type": "gtceu",
+  "machine": "chemical_bath",
+  "inputs": [
+   "everlit:nexus_part_fin_t5"
+  ],
+  "outputs": [
+   "everlit:nexus_part_washed_t5"
+  ],
+  "duration": 80,
+  "eut": 1920,
+  "source": "EV 封装。盐酸清洗后排出稀盐酸。",
+  "fluid_inputs": [
+   "gtceu:hydrochloric_acid 100"
+  ],
+  "fluid_outputs": [
+   "gtceu:diluted_hydrochloric_acid 100"
+  ]
+ },
+ {
+  "id": "nexus_part_grooved_t5",
+  "type": "gtceu",
+  "machine": "laser_engraver",
+  "inputs": [
+   "everlit:nexus_part_washed_t5"
+  ],
+  "outputs": [
+   "everlit:nexus_part_grooved_t5"
+  ],
+  "duration": 120,
+  "eut": 1920,
+  "source": "EV 封装。激光开槽。蓝色玻璃透镜留在机内。",
+  "not_consumable": [
+   "gtceu:blue_glass_lens"
+  ]
+ },
+ {
+  "id": "nexus_part_film_t5",
+  "type": "gtceu",
+  "machine": "assembler",
+  "inputs": [
+   "everlit:nexus_part_grooved_t5",
+   "2x gtceu:polyethylene_plate"
+  ],
+  "outputs": [
+   "everlit:nexus_part_film_t5"
+  ],
+  "duration": 100,
+  "eut": 1920,
+  "source": "EV 封装。两块聚乙烯板贴膜。"
+ },
+ {
+  "id": "nexus_part_potted_t5",
+  "type": "gtceu",
+  "machine": "fluid_solidifier",
+  "inputs": [
+   "everlit:nexus_part_film_t5"
+  ],
+  "outputs": [
+   "everlit:nexus_part_potted_t5"
+  ],
+  "duration": 80,
+  "eut": 1920,
+  "source": "EV 封装。再用 144 mB 聚乙烯灌封。",
+  "fluid_inputs": [
+   "gtceu:polyethylene 144"
+  ]
+ },
+ {
+  "id": "nexus_part_heatsink_t5",
+  "type": "gtceu",
+  "machine": "electric_furnace",
+  "inputs": [
+   "everlit:nexus_part_potted_t5"
+  ],
+  "outputs": [
+   "everlit:nexus_part_heatsink_t5"
+  ],
+  "duration": 100,
+  "eut": 1920,
+  "source": "EV 封装。单方块电炉固化后送组装机。"
+ },
+ {
   "id": "kindling_nexus_t5",
   "type": "gtceu",
   "machine": "assembler",
   "inputs": [
    "everlit:press_nexus_t5",
    "mekanism:elite_control_circuit",
-   "2x gtceu:titanium_plate",
+   "everlit:nexus_part_heatsink_t5",
    "#everlit:export_artisan_t5",
    "#everlit:export_expedition_t5"
   ],
@@ -2841,7 +2942,7 @@
   ],
   "duration": 400,
   "eut": 1920,
-  "source": "docs/ch5.md 第 3 节，枢机会。EV 组装机，耗电 1920；Finished PCB 来自工匠会，爆裂紫颂果来自远征会"
+  "source": "docs/ch5.md 第 3 节，枢机会。EV 组装机，耗电 1920；Finished PCB 来自工匠会，爆裂紫颂果来自远征会。板材先加工为散热件。"
  },
  {
   "id": "kindling_blank_arcane_t5",
