@@ -3295,7 +3295,8 @@ function everlitSelftestMachineRunsStart(server) {
     }
     rig.wasteTest = rig.kind == 'create:compacting' &&
       (rig.id.startsWith('press_') || /^builder_panel_t[2-6]$/.test(rig.id))
-    rig.secondTier = /^(kindling_(blank_)?(arcane|expedition|harvest|artisan|nexus|builder)|smoked_hunt)_t2(_rune|_straw)?$/.test(rig.id)
+    rig.secondTier = rig.id == 'minecraft:smooth_quartz' ||
+      /^(kindling_(blank_)?(arcane|expedition|harvest|artisan|nexus|builder)|smoked_hunt)_t2(_rune|_straw)?$/.test(rig.id)
     if (rig.secondTier || rig.wasteTest || (/^kindling_harvest_t[567]$/.test(rig.id) && rig.kind == 'create:mixing') ||
         (rig.id.endsWith('_t1') && (rig.kind == 'create:mixing' || rig.kind == 'create:compacting' ||
         rig.kind == 'farmersdelight:cooking' || rig.kind == 'farmersdelight:cutting' ||

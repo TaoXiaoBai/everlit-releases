@@ -83,7 +83,26 @@ def batch_matches(raw, fact):
     return True
 
 
-def check_fact(fact, trace_items):
+def smelting_matches(raw, output, wanted, item_tags):
+    """熔炉只认实际的原料格，标签成员以本次运行导出的物品标签为准。"""
+    result = raw.get("result")
+    if (result.get("item") if isinstance(result, dict) else result) != output:
+        return False
+    slot = raw.get("ingredient")
+    for part in slot if isinstance(slot, list) else [slot]:
+        if not isinstance(part, dict):
+            continue
+        if set(part) == {"item"} and part["item"] in wanted:
+            return True
+        if set(part) == {"tag"} and isinstance(part["tag"], str):
+            tag = part["tag"]
+            members = (item_tags or {}).get(tag)
+            if isinstance(members, list) and members and (tag in wanted or any(item in members for item in wanted)):
+                return True
+    return False
+
+
+def check_fact(fact, trace_items, item_tags=None):
     """返回 (是否成立, 说明)。"""
     recipes = trace_items.get(fact["output"], [])
     expected_type = recipe_type_id(fact["type"])
@@ -95,7 +114,11 @@ def check_fact(fact, trace_items):
     for recipe in same_type:
         body = json.dumps({k: v for k, v in recipe["json"].items() if k not in OUTPUT_KEYS}, ensure_ascii=False)
         wanted = fact.get("input_any") or []
-        if wanted and not any(f'"{x}"' in body for x in wanted):
+        if wanted and expected_type == "minecraft:smelting":
+            if not smelting_matches(recipe["json"], fact["output"], wanted, item_tags):
+                reasons.append(f"{recipe['id']} 的熔炉原料或产物不符，要求原料 {wanted}")
+                continue
+        elif wanted and not any(f'"{x}"' in body for x in wanted):
             reasons.append(f"{recipe['id']} 的原料里没有 {wanted}")
             continue
         if "batch_count" in fact and not batch_matches(recipe["json"], fact):
@@ -594,8 +617,9 @@ def main(out_dir: Path) -> int:
             lines = ["## 任务书文字核对", "", f"导出脚本看了 {trace.get('seen', '?')} 条配方（其中脚本新加的 {trace.get('added', '?')} 条），读不了 {trace.get('unreadable', '?')} 条。", "",
                      "| 任务书里的说法 | 结果 | 依据 |", "| --- | --- | --- |"]
             bad = 0
+            item_tags = (load(reg / "tags_all.json") or {}).get("items", {})
             for fact in sheet.get("facts", []):
-                ok, detail = check_fact(fact, trace_items)
+                ok, detail = check_fact(fact, trace_items, item_tags)
                 bad += 0 if ok else 1
                 lines.append(f"| {fact['claim']} | {'成立' if ok else '**不成立**'} | {detail} |")
             facts = sheet.get("facts", [])

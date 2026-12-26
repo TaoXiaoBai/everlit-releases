@@ -827,6 +827,34 @@ class Expansion(unittest.TestCase):
         self.assertEqual(kiln["inputs"], [["everlit:kindling_blank_builder_t2", 1]])
         self.assertEqual(kiln["outputs"], [["everlit:kindling_builder_t2", 1]])
 
+    def test_quartz_smelting_uses_loaded_item_tag_and_real_furnace(self):
+        quartz = 'minecraft:quartz_block'
+        smooth = 'minecraft:smooth_quartz'
+        tag = 'forge:storage_blocks/quartz'
+        fact, = [f for f in self.book['facts'] if f['output'] == smooth and f['type'] == 'minecraft:smelting']
+        self.assertEqual(fact['input_any'], [quartz])
+        raw = {'type': 'minecraft:smelting', 'ingredient': {'tag': tag}, 'result': smooth}
+        trace = {smooth: [{'type': raw['type'], 'id': smooth, 'json': raw}]}
+        self.assertFalse(verify_boot.check_fact(fact, trace)[0])
+        tags = {tag: ['botania:mana_quartz', quartz]}
+        self.assertEqual(verify_boot.check_fact(fact, trace, tags), (True, smooth))
+        for invalid in ({}, {tag: []}, {tag: ['botania:mana_quartz']}, {tag: quartz}, {'other': [quartz]}):
+            self.assertFalse(verify_boot.check_fact(fact, trace, invalid)[0])
+        self.assertFalse(verify_boot.smelting_matches(raw, smooth, [tag], {}))
+        self.assertTrue(verify_boot.smelting_matches(raw, smooth, [tag], tags))
+        raw['group'] = quartz
+        for ingredient in ({'item': smooth}, {'tag': 'other'}, {'tag': tag, 'type': 'custom'}, None):
+            raw['ingredient'] = ingredient
+            self.assertFalse(verify_boot.check_fact(fact, trace, tags)[0])
+        raw['ingredient'] = {'item': quartz}
+        self.assertTrue(verify_boot.check_fact(fact, trace)[0])
+        raw['result'] = quartz
+        self.assertFalse(verify_boot.check_fact(fact, trace, tags)[0])
+        runs = ci_inputs.machine_runs(everlit_gen.tiered_recipes(ci_inputs.ROOT / 'design/sheets'))
+        furnace, = [r for r in runs if r['id'] == smooth]
+        self.assertEqual((furnace['kind'], furnace['inputs'], furnace['outputs'], furnace['ticks']),
+                         ('minecraft:smelting', [[quartz, 1]], [[smooth, 1]], 200))
+
     def test_tier_two_magic_hunt_and_kitchen(self):
         recipes = everlit_gen.read_json(ci_inputs.ROOT / "design/sheets/recipes.json", [])
         rows = {r["id"]: r for r in recipes}
@@ -1977,9 +2005,10 @@ class Expansion(unittest.TestCase):
 
     def test_material_routes(self):
         runs = ci_inputs.machine_runs([])
-        self.assertEqual(30, len(runs))
+        self.assertEqual(31, len(runs))
         by_id = {r["id"]: r for r in runs}
         self.assertEqual(len(runs), len(by_id))
+        self.assertEqual(['minecraft:smooth_quartz'], [r['id'] for r in runs if r['kind'] == 'minecraft:smelting'])
         self.assertEqual(26, sum(r["kind"] == "gtceu" for r in runs))
         self.assertEqual(3, sum(r["kind"] == "pneumaticcraft:pressure_chamber" for r in runs))
         products = set()
