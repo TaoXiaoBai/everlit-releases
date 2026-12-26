@@ -99,6 +99,14 @@ function everlitCiProbeQuestText() {
     var blank = 0
     var firstBad = ''
     var sample = ''
+    // 七张备料卡分别按稳定编号取实际标题和每一行说明，保留空行供核对。
+    var ids = JsonIO.read('kubejs/exported/everlit/quests_expected.json').get('ids')
+    var cards = {}
+    var keys = ['ch2_anchors', 'ch3_anchors', 'ch4_anchors', 'ch5_anchors', 'ch6_anchors',
+      'gridkit_basic_case', 'gridkit_reinforced_case']
+    for (var pos = 0; pos < keys.length; pos++) {
+      cards[String(ids.get(keys[pos])).replace(/^"|"$/g, '')] = keys[pos]
+    }
     var chapters = file.getAllChapters()
     for (var i = 0; i < chapters.size(); i++) {
       var chapter = chapters.get(i)
@@ -106,12 +114,15 @@ function everlitCiProbeQuestText() {
       var quests = chapter.getQuests()
       for (var j = 0; j < quests.size(); j++) {
         var quest = quests.get(j)
+        var start = texts.length
         texts.push(String(quest.getTitle().getString()))
         // 说明是一个不可变列表，Rhino 不能直接调它的方法（会报 IllegalAccessException），先倒进一个普通列表
         var lines = new ArrayList(quest.getDescription())
         for (var k = 0; k < lines.size(); k++) {
           texts.push(String(lines.get(k).getString()))
         }
+        var card = cards[String(quest.getCodeString())]
+        if (card) console.info('[everlit-ci] anchor-card: ' + JSON.stringify([card, texts.slice(start)]))
       }
       for (var t = 0; t < texts.length; t++) {
         // 说明里用来分段的空行本来就是空的，不算

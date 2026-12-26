@@ -2239,6 +2239,56 @@ class Expansion(unittest.TestCase):
             self.assertTrue(pages[0]["optional"])
             self.assertIn(f"ch{chapter - 1}_light", pages[0]["deps"])
 
+    def test_chapter_anchor_cards_follow_assembled_grids(self):
+        # 按归位后真正写给游戏的配方计数。原稿里第三块反应堆外壳已让位给 EV 零件。
+        import csv
+        sheets = ci_inputs.ROOT / 'design/sheets'
+        with (sheets / 'homing.csv').open(encoding='utf-8') as f:
+            anchors = {r['item']: int(r['chapter']) for r in csv.DictReader(f)
+                       if r['category'] == '锚点件' and 2 <= int(r['chapter']) <= 6}
+        recipes = everlit_gen.tiered_recipes(sheets)
+        active = {r['id']: r for r in recipes}
+        english = json.loads((sheets / 'quests_en.json').read_text(encoding='utf-8'))
+
+        def card(key):
+            lines = self.quests[key]['text']
+            return (' '.join(lines), ' '.join(english[f'everlit.quest.{key}.text{i}']
+                                               for i, line in enumerate(lines) if line))
+
+        for chapter in range(2, 7):
+            zh, en = card(f'ch{chapter}_anchors')
+            n = sum(c == chapter for c in anchors.values())
+            self.assertIn(f'{n} 种', zh)
+            self.assertIn(f'{n} items', en)
+            self.assertNotIn('照旧', zh)
+            for voltage in {v[2] for v in everlit_gen.machine_tiers(sheets).values()
+                            if anchors.get(v[1]) == chapter}:
+                name = 'LuV' if voltage == 'luv' else voltage.upper()
+                self.assertIn(name, zh)
+                self.assertIn(name, en)
+
+        for grade in ('basic', 'reinforced'):
+            recipe = active[f'home_bigreactors_{grade}_reactorcontroller']
+            grid = ci_inputs._grid(recipe)
+            self.assertEqual(grid.count(f'bigreactors:{grade}_reactorcasing'), 2)
+            self.assertEqual(grid.count('gtceu:ev_machine_hull'), 1)
+            self.assertEqual(grid.count('#gtceu:circuits/ev'), 1)
+            zh, en = card(f'gridkit_{grade}_case')
+            self.assertIn('同档外壳 2 块', zh)
+            self.assertIn('2 matching casings', en)
+        nasa = ci_inputs._grid(active['home6_nasa_workbench'])
+        pad = ci_inputs._grid(active['home6_launch_pad'])
+        self.assertEqual(nasa.count('gtceu:luv_machine_hull'), 1)
+        self.assertEqual(nasa.count('#gtceu:circuits/luv'), 1)
+        self.assertEqual(pad.count('gtceu:luv_machine_hull'), 0)
+        core = 'everlit:tech_core_ch5'
+        self.assertEqual([g.count(core) for g in (nasa, pad)], [1, 1])
+        self.assertEqual(ci_inputs._grid(active['home6_luv_machine_hull']).count(core), 1)
+        self.assertEqual(self.quests['ch6_cores']['tasks'], [{'have': core, 'count': 4}])
+        zh, en = card('ch6_anchors')
+        self.assertIn('从零备这两件共用 3 枚', zh)
+        self.assertIn('3 cores from scratch', en)
+
     def test_single_dock_chain(self):
         import csv
         import graphlib
@@ -2522,6 +2572,30 @@ class ServerWait(unittest.TestCase):
 
 
 class PhaseOne(unittest.TestCase):
+    def test_anchor_cards_need_real_client_text(self):
+        keys = {f"ch{n}_anchors" for n in range(2, 7)} | {"gridkit_basic_case", "gridkit_reinforced_case"}
+        source = everlit_quests.load(ci_inputs.ROOT)
+        cards = [[q["key"], [q["title"], *q["text"]]] for page in source["chapters"]
+                 for q in page["quests"] if q["key"] in keys]
+
+        def check(rows):
+            return inspect_client.anchor_cards(["[everlit-ci] anchor-card: " + json.dumps(row) for row in rows])
+
+        self.assertEqual(check(cards), (True, "7/7，标题与 50 行说明一致"))
+        self.assertTrue(check(cards[::-1])[0])
+        for i in range(7):
+            self.assertFalse(check(cards[:i] + cards[i + 1:])[0])
+            self.assertFalse(check(cards + [cards[i]])[0])
+            edited = copy.deepcopy(cards)
+            edited[i][1][-1] = "everlit.quest." + cards[i][0]
+            self.assertFalse(check(edited)[0])
+        unspaced = copy.deepcopy(cards)
+        next(c[1] for c in unspaced if c[0] == "ch6_anchors").remove("")
+        self.assertFalse(check(unspaced)[0])
+        self.assertFalse(check(cards + [["ch7_anchors", []]])[0])
+        self.assertFalse(check(cards + [[]])[0])
+        self.assertFalse(inspect_client.anchor_cards(["[everlit-ci] anchor-card: {"])[0])
+
     def test_client_error_report_uses_source_stack_and_count(self):
         report = inspect_client.new_errors
         def error(logger, msg):
