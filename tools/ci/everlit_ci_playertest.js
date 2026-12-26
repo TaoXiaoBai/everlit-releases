@@ -1941,6 +1941,22 @@ function everlitPlayertestDock(server, player, level, x, y, z, visit) {
   var parts = [['minecraft:stone_bricks', 48], ['minecraft:stone_brick_slab', 48],
     ['minecraft:stone_brick_stairs', 24], ['minecraft:oak_fence', 24]]
   var placed = []
+  function sample(id) {
+    var stack = level.getBlock(x, y, z).inventory.getStackInSlot(0)
+    return String(stack.id) == id && stack.getCount() == 1
+  }
+  function outside(dx, dy, label) {
+    var extra = level.getBlock(x + dx, y + dy, z)
+    if (String(extra.id) != 'minecraft:air') throw Error('码头越界测试位置不空 ' + label)
+    try {
+      extra.set('minecraft:oak_fence')
+      visit()
+      everlitPlayertestRecord('建造路线 · ' + label + '不签收',
+        String(extra.id) == 'minecraft:oak_fence' && !passed() && sample('minecraft:stone_bricks'), '')
+    } finally {
+      extra.set('minecraft:air')
+    }
+  }
   function passed() {
     return records.getOrStartProgress(goal).isDone()
   }
@@ -1966,10 +1982,18 @@ function everlitPlayertestDock(server, player, level, x, y, z, visit) {
     last.set('minecraft:air')
     visit()
     everlitPlayertestRecord('建造路线 · 少一根栅栏不签收', parts.length == 0 && !passed(), '空位 ' + placed.length)
+    // 仍缺同一根栅栏。两次分别越过水平和高度边界，避免把拒签归因于样品错误。
+    outside(-6, 2, '栅栏横向隔六格')
+    outside(-4, 5, '栅栏在上方第五格')
     last.set('minecraft:oak_fence')
+    var replace = 'item replace block ' + x + ' ' + y + ' ' + z + ' container.0 with '
+    server.runCommandSilent(replace + 'minecraft:cobblestone 1')
+    visit()
+    everlitPlayertestRecord('建造路线 · 搭齐但样品错误不签收', !passed() && sample('minecraft:cobblestone'), '')
+    server.runCommandSilent(replace + 'minecraft:stone_bricks 1')
     visit()
     everlitPlayertestRecord('建造路线 · 搭齐后签收并保留码头和样品', passed() && String(last.id) == 'minecraft:oak_fence' &&
-      level.getBlock(x, y, z).inventory.getStackInSlot(0).getCount() == 1, '')
+      sample('minecraft:stone_bricks'), '')
   } finally {
     for (var i = 0; i < placed.length; i++) placed[i].set('minecraft:air')
     fixed[0].set(old[0])
