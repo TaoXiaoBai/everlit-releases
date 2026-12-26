@@ -114,6 +114,44 @@ function everlitPlayertestLeaf(server, level, x, y, z, leaf) {
   return result
 }
 
+// 只在全新的临时单人自测世界，使用当前玩家自己的指令来源，不提升权限。
+function everlitPlayertestExpertFirstDay(server, player) {
+  var expert = global.everlitExpert
+  var api = global.everlitBeacon
+  var danger = global.everlitDanger
+  var data = server.persistentData
+  var source = player.createCommandSourceStack()
+  var oldEpoch = data.getLong('everlit_wild_epoch')
+  var hadEpoch = data.contains('everlit_wild_epoch')
+  var hadExpert = data.contains(expert.key)
+  var oldFlag = data.getInt(expert.key)
+  var tick = api.now(server)
+  if (oldFlag != 0 || tick >= 24000 || api.load(server).length ||
+      player.stages.has('everlit_lit_ch1') || player.stages.has('everlit_lit_final')) {
+    throw Error('首日专家档指令测试需要空白世界，时钟 ' + tick)
+  }
+  try {
+    var result = server.getCommands().performPrefixedCommand(source, 'everlit_expert start')
+    var epoch = danger.epoch(server)
+    everlitPlayertestRecord('首日玩家指令成功开启专家档', result == 1 && expert.on(server) && epoch > 0 &&
+      danger.scale(server) == 2 && api.fuelRate(server, 'builder') == 2 && api.fuelRate(server, 'harvest') == 2,
+      '时钟 ' + tick + '，返回 ' + result + '，塔外威胁 ' + epoch)
+    var repeat = expert.start(source)
+    everlitPlayertestRecord('重复开启不叠加专家档', repeat == 'on' && danger.epoch(server) == epoch &&
+      danger.scale(server) == 2, repeat)
+  } finally {
+    if (hadExpert) data.putInt(expert.key, oldFlag)
+    else data.remove(expert.key)
+    if (oldEpoch <= 0) danger.set(server, false)
+    if (hadEpoch) data.putLong('everlit_wild_epoch', oldEpoch)
+    else data.remove('everlit_wild_epoch')
+  }
+  everlitPlayertestRecord('首日指令测试后恢复普通档', !expert.on(server) && danger.epoch(server) == oldEpoch &&
+    data.contains(expert.key) == hadExpert && data.contains('everlit_wild_epoch') == hadEpoch &&
+    danger.scale(server) == 1 && api.fuelRate(server, 'builder') == 1 && api.fuelRate(server, 'harvest') == 1,
+    String(danger.epoch(server)))
+}
+
 function everlitPlayertestRun(server, player) {
   var api = global.everlitBeacon
   var ForgeHooks = Java.loadClass('net.minecraftforge.common.ForgeHooks')
@@ -125,6 +163,8 @@ function everlitPlayertestRun(server, player) {
   var Direction = Java.loadClass('net.minecraft.core.Direction')
 
   everlitPlayertestRecord('记录：登录的是真玩家', true, String(player.username) + '；类 ' + String(player.getClass().getName()))
+
+  everlitPlayertestGroup('首日开启专家档', function () { everlitPlayertestExpertFirstDay(server, player) })
 
   // 只把构造的取景数据交给运行中的 Exposure 条件，不调用拍摄事件、不发放进度。
   everlitPlayertestGroup('远征影集取景判定', function () {
