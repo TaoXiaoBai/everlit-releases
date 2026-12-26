@@ -17,9 +17,11 @@ def install(root, output):
     saves = run / "saves"
     targets = [(scripts / (kind + "_scripts") / ("zz_" + name), Path(root) / "tools/ci" / name)
                for kind, name in (("startup", "everlit_ci_worlds.js"), ("startup", "everlit_ci_world_pack.js"),
-                                  ("server", "everlit_ci_world_recipes.js"), ("client", "everlit_ci_world_switch.js"))]
+                                  ("server", "everlit_ci_world_inputs.js"), ("server", "everlit_ci_world_recipes.js"),
+                                   ("client", "everlit_ci_world_switch.js"))]
     pack = scripts / "everlit-expert-fixture"
-    paths = [pack] + [saves / ("EverlitProbe" + c) for c in "BC"] + [dst for dst, _ in targets]
+    flat = scripts / "everlit-flat-fixture"
+    paths = [pack, flat] + [saves / ("EverlitProbe" + c) for c in "BC"] + [dst for dst, _ in targets]
     if any(p.exists() or p.is_symlink() or p.resolve() != p for p in paths):
         raise FileExistsError("仅可在空白临时目录启用切档原型")
     recipes = pack / "data/everlit_test/recipes"
@@ -29,6 +31,16 @@ def install(root, output):
     with (recipes / "expert_marker.json").open("x") as out:
         json.dump({"type": "minecraft:crafting_shapeless", "ingredients": [{"item": "minecraft:barrier"}],
                    "result": {"item": "minecraft:structure_void"}}, out)
+    # 仅改这两档的地形。整合包有单独的主世界维度文件，优先级高于开档时传入的超平坦预设。
+    dimension = flat / "data/minecraft/dimension"
+    dimension.mkdir(parents=True)
+    with (flat / "pack.mcmeta").open("x") as out:
+        json.dump({"pack": {"pack_format": 15, "description": "Everlit terrain fixture, test only"}}, out)
+    with (dimension / "overworld.json").open("x") as out:
+        json.dump({"type": "minecraft:overworld", "generator": {"type": "minecraft:flat", "settings": {
+            "biome": "minecraft:plains", "structure_overrides": [], "lakes": False, "features": False,
+            "layers": [{"height": 1, "block": "minecraft:bedrock"}, {"height": 2, "block": "minecraft:dirt"},
+                       {"height": 1, "block": "minecraft:grass_block"}]}}}, out)
     for dst, src in targets:
         with dst.open("xb") as out:
             out.write(src.read_bytes())

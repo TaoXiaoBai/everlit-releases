@@ -13,7 +13,11 @@ const classes = {
 }
 let now = 1
 const ctx = vm.createContext({
-  global: {}, console: { info() {} }, Date: { now: () => now }, Java: {loadClass: name => classes[name]},
+  global: new Proxy({}, {set(obj, key, val) {
+    assert.notEqual(val, null, 'Rhino 不能回读空值 ' + key)
+    obj[key] = val
+    return true
+  }}), console: { info() {} }, Date: { now: () => now }, Java: {loadClass: name => classes[name]},
   ForgeEvents: {onEvent: (name, func) => {handlers[name] = func}}
 })
 vm.runInContext(fs.readFileSync('tools/ci/everlit_ci_worlds.js', 'utf8'), ctx)
@@ -74,12 +78,14 @@ function packList(...ids) {
   return {list, add: k => list.add(k), contains: k => list.has(k), remove: k => list.delete(k)}
 }
 const marker = 'everlit_test:optional_expert'
+const flat = 'everlit_test:optional_flat'
+assert.throws(() => cli.everlitWorldSelect('B', packList(flat), packList()))
 assert.throws(() => cli.everlitWorldSelect('B', packList(marker), packList()))
 assert.throws(() => cli.everlitWorldSelect('A', packList(), packList()))
 for (const which of ['B', 'C']) {
-  const enabled = packList('vanilla'), disabled = packList('experiment', marker)
+  const enabled = packList('vanilla'), disabled = packList('experiment', marker, flat)
   cli.everlitWorldSelect(which, enabled, disabled)
-  assert.deepEqual([...enabled.list], which === 'B' ? ['vanilla', marker] : ['vanilla'])
+  assert.deepEqual([...enabled.list], which === 'B' ? ['vanilla', flat, marker] : ['vanilla', flat])
   assert.deepEqual([...disabled.list], which === 'B' ? ['experiment'] : ['experiment', marker])
 }
 console.log('标记只在 B 启用，A 意外启用时拒绝，其他数据包保持不变')

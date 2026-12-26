@@ -470,6 +470,11 @@ def main(argv):
         opening[i:i + 2] == ["start", "light"] and re.fullmatch(r"end frames=[1-9][0-9]*", opening[i + 2])
         for i in (0, 3, 6))
     worlds_ok, world_detail = world_probe.verify(text)
+    script_errors = [line.split("]: ", 1)[-1] for line in text
+                     if "/ERROR]" in line and "[KubeJS " in line and "Error in '" in line]
+    if script_errors:
+        worlds_ok = False
+        world_detail += f"，脚本事件异常 {len(script_errors)} 条，首条 {script_errors[0][:160]}"
     if not worlds_ok:
         last = next((line.split("[everlit-ci] world stage=", 1)[1] for line in reversed(text)
                      if "[everlit-ci] world stage=" in line), "未开始")

@@ -26,6 +26,13 @@ ServerEvents.loaded(function (event) {
       server.getWorldData().getDataConfiguration().dataPacks().getEnabled().contains(opt) != isB) {
     throw Error('world probe pack selection ' + which)
   }
+  var flat = 'everlit_test:optional_flat'
+  var Generator = Java.loadClass('net.minecraft.world.level.levelgen.FlatLevelSource')
+  var generator = server.overworld().getChunkSource().getGenerator()
+  console.info('[everlit-ci] world generator=' + which + ' ' + generator.getClass().getName())
+  if (!packs.isAvailable(flat) || packs.getSelectedIds().contains(flat) != (which != 'A') ||
+      server.getWorldData().getDataConfiguration().dataPacks().getEnabled().contains(flat) != (which != 'A') ||
+      (which != 'A' && !(generator instanceof Generator))) throw Error('world probe terrain ' + which)
   var recipe = manager.byKey(new RL(id + (isB ? 'expert' : 'normal'))).orElse(null)
   if (server.getTickCount() != 0 || recipe == null ||
       manager.byKey(new RL(id + (isB ? 'normal' : 'expert'))).isPresent() ||
