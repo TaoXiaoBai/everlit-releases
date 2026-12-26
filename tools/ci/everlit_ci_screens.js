@@ -243,31 +243,3 @@ function everlitCiFieldNames() {
     console.info('[everlit-ci] field-name: ' + ids[i] + ' | ' + stack.getDescriptionId() + ' | ' + stack.getHoverName().getString())
   }
 }
-
-// 只用于云端临时实例。保留原日志，单独打印每一次空世界燃料查询的调用栈。
-var EVERLIT_FUEL_TRACE = false
-ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Opening', function (event) {
-  if (EVERLIT_FUEL_TRACE) return
-  EVERLIT_FUEL_TRACE = true
-  var Log = Java.loadClass('org.apache.logging.log4j.LogManager')
-  var Appender = Java.loadClass('org.apache.logging.log4j.core.appender.AbstractAppender')
-  var L = Java.loadClass('org.apache.logging.log4j.Level')
-  var cfg = Log.getContext(false).getConfiguration().getLoggerConfig('pneumaticcraft')
-  var initial = cfg.getAppenders().size()
-  var count = 0
-  var app = new JavaAdapter(Appender, {
-    append: function (event) {
-      if (String(event.getLoggerName()) != 'pneumaticcraft') return
-      var msg = String(event.getMessage().getFormattedMessage())
-      if (msg.indexOf('PneumaticCraftRecipeType[pneumaticcraft:fuel_quality]') == -1 ||
-          msg.indexOf('no world available') == -1 || count >= 48) return
-      count++
-      console.info('[everlit-pnc] fuel start ' + count)
-      console.trace()
-      console.info('[everlit-pnc] fuel end ' + count)
-    }
-  }, 'EverlitFuelTrace', null, null)
-  app.start()
-  cfg.addAppender(app, L.ERROR, null)
-  console.info('[everlit-pnc] attached ' + initial + ' + 1 = ' + cfg.getAppenders().size())
-})
