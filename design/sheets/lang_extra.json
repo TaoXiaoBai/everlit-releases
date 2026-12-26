@@ -222,9 +222,9 @@
     "everlit.cycle.saved": "已导出本人的 %s 项精通。同一实例内，再次导出会覆盖旧文件。",
     "everlit.cycle.received": "已继承 %s 项精通。原任务、物资和余额留在旧世界。",
     "everlit.cycle.help": "本局已继承 %s 项。旧世界用 /everlit_cycle export。新世界由服主用 /everlit_cycle start 启动，各人用 /everlit_cycle inherit 继承。",
-    "everlit.expert.off": "本世界是普通档。专家档只能在开局首日、登记任何灯塔之前，由单人房主或服主用 /everlit_expert start 开启，开启后不能关闭。",
-    "everlit.expert.on": "本世界是专家档：塔外威胁常开且加倍，每座塔首次点亮消耗一根灯芯，灶台和窑炉火种消耗翻倍。",
-    "everlit.expert.started": "专家档已开启，不能关闭。塔外威胁常开且加倍，每座塔首次点亮消耗一根灯芯，灶台和窑炉火种消耗翻倍。",
+    "everlit.expert.off": "普通档。开局首日、登记首塔前，单人房主或服主可用 /everlit_expert start 锁定专家档。保存退出并重进世界或重启专服后生效。",
+    "everlit.expert.on": "专家档。工匠会一阶用十五步长配方。塔外威胁常开且加倍，每座塔首次点亮消耗一根灯芯，灶台和窑炉火种消耗翻倍。",
+    "everlit.expert.started": "已锁定专家档，不能撤销。本次仍按普通档运行。请保存退出再进世界，专服请停服后重启。生存规则和工匠会一阶长配方会一起生效。",
     "everlit.expert.owner": "仅单人房主或服主可开启专家档。",
     "everlit.expert.late": "专家档只能在开局首日、登记任何灯塔之前开启。",
     "everlit.expert.danger_locked": "专家档不能关闭塔外威胁。",
@@ -239,7 +239,9 @@
     "everlit.survey.sample": "「%s」副手请拿%s。",
     "everlit.survey.recorded": "已勘察「%s」。",
     "everlit.survey.again": "「%s」已勘察过。",
-    "everlit.survey.unavailable": "「%s」暂时无法登记。"
+    "everlit.survey.unavailable": "「%s」暂时无法登记。",
+    "everlit.expert.pending": "专家档已锁定，等待重启。本次仍是普通档。保存后重开世界，专服需由服主重启，玩家单独重连无效。",
+    "everlit.expert.unavailable": "专家档标记不可用。本次没有改变规则或配方。请检查整合包是否完整。"
   },
   "en_us": {
     "everlit.travel.warp_locked": "Light a tier V beacon before warping between dimensions. You also need to unlock the destination.",
@@ -464,9 +466,9 @@
     "everlit.cycle.saved": "Exported %s personal masteries. Exporting again in this instance replaces your previous file.",
     "everlit.cycle.received": "Inherited %s masteries. Your quests, items and balances remain in the old world.",
     "everlit.cycle.help": "Inherited %s in this world. Use /everlit_cycle export in the old world. In a new world the owner uses /everlit_cycle start, then each player uses /everlit_cycle inherit.",
-    "everlit.expert.off": "This world uses the standard rules. Expert rules can only be turned on by the single-player owner or a server operator with /everlit_expert start, on the first day and before any lighthouse is registered. They cannot be turned off.",
-    "everlit.expert.on": "This world uses expert rules: wild threat is always on and doubled, each lighthouse uses up one wick when first lit, and hearth and kiln fuel burn twice as fast.",
-    "everlit.expert.started": "Expert rules are now on and cannot be turned off. Wild threat is always on and doubled, each lighthouse uses up one wick when first lit, and hearth and kiln fuel burn twice as fast.",
+    "everlit.expert.off": "Standard world. On day one, before registering a lighthouse, the single-player owner or a server operator can lock in Expert with /everlit_expert start. Save and reopen the world or restart the server to apply it.",
+    "everlit.expert.on": "Expert world. The Tier I Artisan line has 15 steps. Wild threat is always on and doubled, each lighthouse uses one wick when first lit, and hearth and kiln fuel burn twice as fast.",
+    "everlit.expert.started": "Expert is locked in permanently. Standard rules and recipes still apply for this session. Save and reopen the world or restart the server to activate both Expert rules and the extended Tier I Artisan line.",
     "everlit.expert.owner": "Only the single-player owner or a server operator can turn on expert rules.",
     "everlit.expert.late": "Expert rules can only be turned on during the first day, before any lighthouse is registered.",
     "everlit.expert.danger_locked": "Wild threat cannot be turned off under expert rules.",
@@ -481,6 +483,8 @@
     "everlit.survey.sample": "%s · Hold %s in your off hand.",
     "everlit.survey.recorded": "Survey recorded · %s",
     "everlit.survey.again": "Already surveyed · %s",
-    "everlit.survey.unavailable": "Unable to record survey · %s"
+    "everlit.survey.unavailable": "Unable to record survey · %s",
+    "everlit.expert.pending": "Expert is pending. Standard rules still apply. Save and reopen the world or have the operator restart the dedicated server. Reconnecting alone will not activate it.",
+    "everlit.expert.unavailable": "Expert world data is unavailable. Rules and recipes have not changed. Check the pack installation."
   }
 }

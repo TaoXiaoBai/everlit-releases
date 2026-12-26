@@ -815,11 +815,66 @@ def draw_nexus_part(row, tier):
     return c
 
 
+def draw_expert(row):
+    """轮坯、带屑齿轮和净齿轮组共用铜芯。锯齿、铁屑与冷色亮边区分三个工位。"""
+    c = Canvas()
+    part = row["id"].split("_")[1]
+    deep, dark, mid, light, high = tones(rgb(row["color"]))
+    if part in ("ring", "cut", "gear"):
+        rim = tones((143, 157, 172)) if part == "ring" else (deep, dark, mid, light, high)
+        if part != "ring":
+            for x, y in ((6, 1), (6, 10), (2, 5), (11, 5), (3, 2), (10, 2), (3, 9), (10, 9)):
+                c.rect(x, y, x + 2, y + 2, rim[1])
+                c.rect(x, y, x + 1, y + 1, rim[3])
+        for y in range(1, 13):
+            for x in range(2, 14):
+                r = (x - 7.5) ** 2 + (y - 6.5) ** 2
+                if r <= (33 if part == "ring" else 23):
+                    c.set(x, y, rim[3 if x + y < 13 else 1])
+                if r <= 13:
+                    c.set(x, y, (215, 146, 79) if x + y < 13 else (146, 75, 47))
+                if r <= 3:
+                    c.set(x, y, INK)
+        c.rect(6, 3, 9, 3, rim[4])
+        c.set(5, 5, (255, 206, 109))
+        if part == "cut":
+            for x, y in ((1, 2), (13, 9), (2, 8), (4, 11), (10, 4), (13, 5)):
+                c.set(x, y, (214, 218, 210))
+        if part == "gear":
+            c.rect(11, 1, 11, 5, high)
+            c.rect(9, 3, 13, 3, high)
+            c.set(11, 3, (255, 255, 253))
+    elif part == "paste":
+        c.spans({4: (6, 8), 5: (5, 9), 6: (4, 11), 7: (3, 12), 8: (2, 13), 9: (2, 13),
+                 10: (3, 12), 11: (4, 11)}, lambda x, y: light if x + y < 12 else mid)
+        for x, y in ((6, 5), (8, 6), (4, 8), (10, 8), (7, 9)):
+            c.set(x, y, deep)
+        c.rect(2, 9, 13, 9, (197, 141, 104))
+        c.rect(3, 10, 12, 11, (135, 86, 70))
+        c.rect(4, 9, 7, 9, (246, 216, 173))
+    elif part == "cured":
+        for y, x in ((3, 8), (5, 5), (7, 4)):
+            c.rect(x, y, x + 4, y + 4, dark)
+            c.rect(x, y, x + 3, y + 2, mid)
+            c.rect(x, y, x + 2, y, high)
+        c.rect(6, 6, 7, 10, deep)
+        c.rect(7, 6, 10, 7, deep)
+        c.rect(9, 3, 10, 6, deep)
+        c.set(9, 6, light)
+    else:
+        raise ValueError(row["id"])
+    draw_base(c, 1)
+    c.outline(INK)
+    return c
+
+
 def draw(row):
     if row["id"].startswith("trophy_"):
         return draw_trophy(row)
     item_id = row["id"]
     tier = max(1, number_at_end(item_id))
+    if item_id.startswith("expert_"):
+        return draw_expert(row)
     if item_id.startswith("nexus_part_"):
         return draw_nexus_part(row, tier)
     if item_id == "builder_mortar_t4":

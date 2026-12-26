@@ -46,6 +46,11 @@ ServerEvents.loaded(function (event) {
       server.getWorldData().getDataConfiguration().dataPacks().getEnabled().contains(opt) != isB) {
     throw Error('world probe pack selection ' + which)
   }
+  var artisan = global.everlitExpert
+  if (!packs.isAvailable(artisan.pack) || packs.getSelectedIds().contains(artisan.pack) != isB ||
+      artisan.on(server) != isB || artisan.pending(server) || global.everlitDanger.scale(server) != (isB ? 2 : 1)) {
+    throw Error('artisan rules ' + which)
+  }
   var flat = 'everlit_test:optional_flat'
   var Generator = Java.loadClass('net.minecraft.world.level.levelgen.FlatLevelSource')
   var generator = server.overworld().getChunkSource().getGenerator()

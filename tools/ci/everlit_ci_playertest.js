@@ -125,6 +125,14 @@ function everlitPlayertestExpertFirstDay(server, player) {
   var hadEpoch = data.contains('everlit_wild_epoch')
   var hadExpert = data.contains(expert.key)
   var oldFlag = data.getInt(expert.key)
+  var config = server.getWorldData().getDataConfiguration()
+  var RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  function ordinary() {
+    var manager = server.getRecipeManager()
+    return manager.byKey(new RL('everlit:kindling_artisan_t1')).isPresent() &&
+      !manager.byKey(new RL('everlit:expert_kindling_t1')).isPresent() &&
+      !server.getPackRepository().getSelectedIds().contains(expert.pack)
+  }
   var tick = api.now(server)
   if (oldFlag != 0 || tick >= 24000 || api.load(server).length ||
       player.stages.has('everlit_lit_ch1') || player.stages.has('everlit_lit_final')) {
@@ -133,20 +141,26 @@ function everlitPlayertestExpertFirstDay(server, player) {
   try {
     var result = server.getCommands().performPrefixedCommand(source, 'everlit_expert start')
     var epoch = danger.epoch(server)
-    everlitPlayertestRecord('首日玩家指令成功开启专家档', result == 1 && expert.on(server) && epoch > 0 &&
-      danger.scale(server) == 2 && api.fuelRate(server, 'builder') == 2 && api.fuelRate(server, 'harvest') == 2,
+    var next = server.getWorldData().getDataConfiguration()
+    everlitPlayertestRecord('首日玩家指令锁定专家档，重启前规则配方仍普通', result == 1 &&
+      expert.pending(server) && !expert.on(server) && epoch == oldEpoch && ordinary() &&
+      next.dataPacks().getEnabled().contains(expert.pack) && !next.dataPacks().getDisabled().contains(expert.pack) &&
+      next.dataPacks().getEnabled().containsAll(config.dataPacks().getEnabled()) &&
+      danger.scale(server) == 1 && api.fuelRate(server, 'builder') == 1 && api.fuelRate(server, 'harvest') == 1,
       '时钟 ' + tick + '，返回 ' + result + '，塔外威胁 ' + epoch)
     var repeat = expert.start(source)
-    everlitPlayertestRecord('重复开启不叠加专家档', repeat == 'on' && danger.epoch(server) == epoch &&
-      danger.scale(server) == 2, repeat)
+    everlitPlayertestRecord('重复开启不叠加专家档', repeat == 'pending' && danger.epoch(server) == epoch &&
+      server.getWorldData().getDataConfiguration().equals(next) && danger.scale(server) == 1 && ordinary(), repeat)
   } finally {
+    server.getWorldData().setDataConfiguration(config)
     if (hadExpert) data.putInt(expert.key, oldFlag)
     else data.remove(expert.key)
     if (oldEpoch <= 0) danger.set(server, false)
     if (hadEpoch) data.putLong('everlit_wild_epoch', oldEpoch)
     else data.remove('everlit_wild_epoch')
   }
-  everlitPlayertestRecord('首日指令测试后恢复普通档', !expert.on(server) && danger.epoch(server) == oldEpoch &&
+  everlitPlayertestRecord('首日指令测试后恢复普通档', ordinary() && !expert.on(server) && danger.epoch(server) == oldEpoch &&
+    !expert.pending(server) && server.getWorldData().getDataConfiguration().equals(config) &&
     data.contains(expert.key) == hadExpert && data.contains('everlit_wild_epoch') == hadEpoch &&
     danger.scale(server) == 1 && api.fuelRate(server, 'builder') == 1 && api.fuelRate(server, 'harvest') == 1,
     String(danger.epoch(server)))

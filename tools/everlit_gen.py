@@ -248,9 +248,30 @@ def machine_script(sheets):
     return "\n".join([*lines, "}", ""]).encode("utf-8")
 
 
+def world_recipes(recipes, world):
+    """一份源表，两套互斥的工匠一阶。不能误把打错的模式当成共用配方。"""
+    if world not in ("ordinary", "expert"):
+        raise ValueError(f"未知世界类型 {world}")
+    allowed = {
+        "ordinary": {"kindling_blank_artisan_t1", "kindling_artisan_t1"},
+        "expert": {f"expert_{part}_t1" for part in ("ring", "cut", "gear", "blank", "paste", "cured", "kindling")},
+    }
+    for recipe in recipes:
+        if "world" not in recipe:
+            continue
+        # 归位会先移除原配方，不能让一档的改动波及另一档。
+        if (recipe["id"] not in allowed.get(recipe["world"], set())
+                or recipe["type"] != "custom" or recipe.get("replaces")):
+            raise ValueError(f"仅工匠一阶无归位替换的自定义配方可按世界切换，检查 {recipe['id']}")
+    return [r for r in recipes if r.get("world", world) == world]
+
+
 def build_recipes(recipes):
     lines = [HEADER.format(source="design/sheets/recipes.json"),
              "ServerEvents.recipes(function (event) {"]
+    if any("world" in r for r in recipes):
+        world_recipes(recipes, "ordinary")
+        lines.append("  var expert = global.everlitExpert.recipes(event)")
     for r in recipes:
         rid = f"{NAMESPACE}:{r['id']}"
         lines.append(f"  // {r['id']}：{r.get('source', '')}")
@@ -263,7 +284,8 @@ def build_recipes(recipes):
         elif r["type"] == "shapeless":
             call = f"event.shapeless({out}, {js(expand(r['ingredients']))})"
         elif r["type"] == "custom":
-            lines.append(f"  event.custom({js(r['json'])}).id({js(rid)})")
+            condition = {"ordinary": "if (!expert) ", "expert": "if (expert) ", None: ""}[r.get("world")]
+            lines.append(f"  {condition}event.custom({js(r['json'])}).id({js(rid)})")
             continue
         elif r["type"] == "gtceu":
             # GregTech 的配方用它自己的构建器写；最终的配方编号形如 everlit:<机器>/<编号>

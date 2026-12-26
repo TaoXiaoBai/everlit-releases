@@ -2,22 +2,29 @@
 // 客户端脚本有独立的上下文。只用字符串交接请求与结果，关服完成再创建下一档。
 var EVERLIT_WORLD_NAME = 'EverlitProbe'
 var EVERLIT_WORLD_PACK = 'everlit_test:optional_expert'
+var EVERLIT_ARTISAN_PACK = 'everlit:artisan_expert'
 var EVERLIT_INITIAL_CONFIG = null
 var EVERLIT_WORLD_FLAT = 'everlit_test:optional_flat'
 
 // 只改副本。普通、标记、普通三次都从 A 的配置开始，不能让 B 的选择污染 C。
 function everlitWorldSelect(which, enabled, disabled) {
   if (which != 'B' && which != 'C') throw Error('unexpected new world')
-  if (enabled.contains(EVERLIT_WORLD_PACK) || enabled.contains(EVERLIT_WORLD_FLAT)) throw Error('fixture enabled in A')
+  if (enabled.contains(EVERLIT_WORLD_PACK) || enabled.contains(EVERLIT_WORLD_FLAT) ||
+      enabled.contains(EVERLIT_ARTISAN_PACK)) throw Error('fixture enabled in A')
   if (disabled.contains(EVERLIT_WORLD_FLAT)) disabled.remove(EVERLIT_WORLD_FLAT)
   enabled.add(EVERLIT_WORLD_FLAT)
   if (!enabled.contains(EVERLIT_WORLD_FLAT) || disabled.contains(EVERLIT_WORLD_FLAT)) throw Error('flat selection')
   if (which == 'B') {
     if (disabled.contains(EVERLIT_WORLD_PACK)) disabled.remove(EVERLIT_WORLD_PACK)
     enabled.add(EVERLIT_WORLD_PACK)
+    if (disabled.contains(EVERLIT_ARTISAN_PACK)) disabled.remove(EVERLIT_ARTISAN_PACK)
+    enabled.add(EVERLIT_ARTISAN_PACK)
   }
   if (enabled.contains(EVERLIT_WORLD_PACK) != (which == 'B') ||
-      (which == 'B' && disabled.contains(EVERLIT_WORLD_PACK))) throw Error('pack selection')
+      enabled.contains(EVERLIT_ARTISAN_PACK) != (which == 'B') ||
+      (which == 'B' && (disabled.contains(EVERLIT_WORLD_PACK) || disabled.contains(EVERLIT_ARTISAN_PACK)))) {
+    throw Error('pack selection')
+  }
 }
 
 function everlitWorldCreate(mc, which, config) {

@@ -478,6 +478,33 @@
 			x: 4.0d
 			y: -3.0d
 		}
+		{
+			dependencies: ["4034A9D9E69F7F8A"]
+			description: [
+				"{everlit.quest.artisan_expert.text0}"
+				""
+				"{everlit.quest.artisan_expert.text2}"
+				"{everlit.quest.artisan_expert.text3}"
+				"{everlit.quest.artisan_expert.text4}"
+				"{everlit.quest.artisan_expert.text5}"
+				"{everlit.quest.artisan_expert.text6}"
+				""
+				"{everlit.quest.artisan_expert.text8}"
+			]
+			icon: "everlit:expert_gear_t1"
+			id: "7EC55BA7864EAFC2"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "6C56C20984685E0D"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.artisan_expert.title}"
+			x: -2.0d
+			y: 0.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.artisan.sub0}"]
 	title: "{everlit.chapter.artisan.title}"

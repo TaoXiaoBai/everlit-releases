@@ -1,13 +1,75 @@
-// 专家档。世界级规则：只能在开局首日、登记任何灯塔之前开启一次，开启后不能关闭。
-// 第一版只改生存规则，不改配方、任务和交差数量：
-//   1. 塔外威胁常开，强度是普通开关的两倍，不能关；
-//   2. 每座塔第一次点亮消耗一根灯芯；
-//   3. 灶台、窑炉两路火种都按两倍速度消耗（和新周目的翻倍相乘）。
-// 各处通过 global.everlitExpert.on(server) 读取，本文件不在的时候按普通档处理。
+// 工匠一阶的切换只发生在开服读配方时。0 普通，2 已锁定待重启，1 已生效。
+// 所有玩家共用世界选择。倍率、灯芯和塔外威胁只读已生效的状态。
 var EVERLIT_EXPERT_KEY = 'everlit_expert_rule'
+var EVERLIT_EXPERT_PACK = 'everlit:artisan_expert'
 
 function everlitExpertOn(server) {
   return server.persistentData.getInt(EVERLIT_EXPERT_KEY) == 1
+}
+
+function everlitExpertPending(server) {
+  return server.persistentData.getInt(EVERLIT_EXPERT_KEY) == 2
+}
+
+// 只改下次开服读取的清单，保留其他数据包的顺序与功能开关。
+// 不改当前的资源仓库、不热切配方，避免在制品沿用上一套配方。
+function everlitExpertSaveChoice(server, enable) {
+  var data = server.getWorldData()
+  var config = data.getDataConfiguration()
+  var packs = config.dataPacks()
+  var id = EVERLIT_EXPERT_PACK
+  if (enable && !server.getPackRepository().isAvailable(id)) return false
+  if (packs.getEnabled().contains(id) == enable && (!enable || !packs.getDisabled().contains(id))) return true
+  var List = Java.loadClass('java.util.ArrayList')
+  var Packs = Java.loadClass('net.minecraft.world.level.DataPackConfig')
+  var Config = Java.loadClass('net.minecraft.world.level.WorldDataConfiguration')
+  var enabled = new List(packs.getEnabled())
+  var disabled = new List(packs.getDisabled())
+  if (enable) {
+    if (disabled.contains(id)) disabled.remove(id)
+    if (!enabled.contains(id)) enabled.add(id)
+  } else {
+    enabled.remove(id)
+    if (!disabled.contains(id)) disabled.add(id)
+  }
+  data.setDataConfiguration(new Config(new Packs(enabled, disabled), config.enabledFeatures()))
+  return true
+}
+
+function everlitExpertArm(server) {
+  if (!everlitExpertSaveChoice(server, true)) return false
+  server.persistentData.putInt(EVERLIT_EXPERT_KEY, 2)
+  return true
+}
+
+function everlitExpertRecipes(event) {
+  // 首次载入时还没有 server。只读本世界的标记，删除标记后再注册正式配方。
+  var marker = 'everlit:expert_marker'
+  var selected = false
+  event.forEachRecipe({id: marker}, function (recipe) {
+    if (String(recipe.getId()) == marker) selected = true
+  })
+  if (selected) event.remove({id: marker})
+  var active = Java.loadClass('net.minecraftforge.server.ServerLifecycleHooks').getCurrentServer()
+  // /reload 不能让待重启的选择提前生效，也不能把已开专家档的存档改回短配方。
+  return active && active.getTickCount() > 0 ? everlitExpertOn(active) : selected
+}
+
+function everlitExpertLoad(server) {
+  var RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var recipes = server.getRecipeManager()
+  var longLine = recipes.byKey(new RL('everlit:expert_kindling_t1')).isPresent()
+  var shortLine = recipes.byKey(new RL('everlit:kindling_artisan_t1')).isPresent()
+  if (longLine == shortLine || longLine != server.getPackRepository().getSelectedIds().contains(EVERLIT_EXPERT_PACK)) {
+    throw Error('工匠一阶配方与世界选择不符')
+  }
+  if (longLine) {
+    server.persistentData.putInt(EVERLIT_EXPERT_KEY, 1)
+    global.everlitDanger.set(server, true)
+  } else if (everlitExpertOn(server) || everlitExpertPending(server)) {
+    // 旧版世界只存了规则，没有标记。补下次开服的选择，不在运行中切换。
+    if (!everlitExpertArm(server)) throw Error('无法登记专家档标记')
+  }
 }
 
 // 和新周目用同一组开局条件：过了第一天、已有灯塔、或本人点过灯，都不再接受。
@@ -16,18 +78,18 @@ function everlitExpertStart(source) {
   var server = p.server
   if (!source.hasPermission(2) && !server.isSingleplayerOwner(p.getGameProfile())) return 'owner'
   if (everlitExpertOn(server)) return 'on'
+  if (everlitExpertPending(server)) return 'pending'
   if (global.everlitBeacon.now(server) >= 24000 || global.everlitBeacon.load(server).length ||
       p.stages.has('everlit_lit_ch1') || p.stages.has('everlit_lit_final')) return 'late'
-  server.persistentData.putInt(EVERLIT_EXPERT_KEY, 1)
-  global.everlitDanger.set(server, true)
-  return 'started'
+  return everlitExpertArm(server) ? 'started' : 'unavailable'
 }
 
 function everlitExpertRun(source, action) {
   var p = source.getPlayerOrException()
-  var key = action == 'start' ? everlitExpertStart(source) : (everlitExpertOn(p.server) ? 'on' : 'off')
+  var status = everlitExpertOn(p.server) ? 'on' : everlitExpertPending(p.server) ? 'pending' : 'off'
+  var key = action == 'start' ? everlitExpertStart(source) : status
   p.tell(Text.translate('everlit.expert.' + key))
-  return key == 'started' || key == 'on' ? 1 : 0
+  return key == 'started' || key == 'on' || key == 'pending' ? 1 : 0
 }
 
 ServerEvents.commandRegistry(function (event) {
@@ -37,4 +99,10 @@ ServerEvents.commandRegistry(function (event) {
     .then(c.literal('start').executes(function (ctx) { return everlitExpertRun(ctx.getSource(), 'start') })))
 })
 
-global.everlitExpert = {on: everlitExpertOn, start: everlitExpertStart, key: EVERLIT_EXPERT_KEY}
+ServerEvents.loaded(function (event) { everlitExpertLoad(event.server) })
+
+global.everlitExpert = {
+  on: everlitExpertOn, pending: everlitExpertPending, start: everlitExpertStart, arm: everlitExpertArm,
+  recipes: everlitExpertRecipes, key: EVERLIT_EXPERT_KEY, pack: EVERLIT_EXPERT_PACK,
+  save: function (server) { return everlitExpertSaveChoice(server, everlitExpertOn(server) || everlitExpertPending(server)) }
+}

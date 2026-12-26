@@ -272,6 +272,11 @@ StartupEvents.registry('item', function (event) {
   event.create('everlit:nexus_part_liner_t6')
   event.create('everlit:nexus_part_drilled_t6')
   event.create('everlit:nexus_part_cap_t6')
+  event.create('everlit:expert_ring_t1')
+  event.create('everlit:expert_cut_t1')
+  event.create('everlit:expert_gear_t1')
+  event.create('everlit:expert_paste_t1')
+  event.create('everlit:expert_cured_t1')
 })
 
 StartupEvents.registry('block', function (event) {

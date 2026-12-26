@@ -1,6 +1,7 @@
 // 由 tools/everlit_gen.py 生成，不要手改。来源：design/sheets/recipes.json
 
 ServerEvents.recipes(function (event) {
+  var expert = global.everlitExpert.recipes(event)
   // beacon_brazier：docs/ch1.md 第 5 节
   event.shaped(Item.of("everlit:beacon_brazier", 1), ["SIS", "ICI", "SIS"], {"S": "minecraft:stone_bricks", "I": "minecraft:iron_ingot", "C": "minecraft:campfire"}).id("everlit:beacon_brazier")
   // beacon_casing_t1：docs/ch1.md 第 5 节；2.0：火种改为任意行会的同阶火种
@@ -20,9 +21,23 @@ ServerEvents.recipes(function (event) {
   // kindling_expedition_t1：D-62，远征会第 7 步。砧板用刀切，每个火种胚出一个火种和一份骨粉（副产物）
   event.custom({"type": "farmersdelight:cutting", "ingredients": [{"item": "everlit:kindling_blank_expedition_t1"}], "tool": [{"type": "farmersdelight:tool_action", "action": "knife_dig"}, {"tag": "forge:tools/knives"}], "result": [{"item": "everlit:kindling_expedition_t1"}, {"item": "minecraft:bone_meal"}]}).id("everlit:kindling_expedition_t1")
   // kindling_blank_artisan_t1：D-62，工匠会第 6 步。动力冲压机压在工作盆上，不加热
-  event.custom({"type": "create:compacting", "ingredients": [{"item": "gtceu:iron_plate"}, {"item": "gtceu:iron_plate"}, {"item": "minecraft:flint"}, {"item": "minecraft:flint"}, {"item": "create:andesite_alloy"}], "results": [{"item": "everlit:kindling_blank_artisan_t1", "count": 4}]}).id("everlit:kindling_blank_artisan_t1")
+  if (!expert) event.custom({"type": "create:compacting", "ingredients": [{"item": "gtceu:iron_plate"}, {"item": "gtceu:iron_plate"}, {"item": "minecraft:flint"}, {"item": "minecraft:flint"}, {"item": "create:andesite_alloy"}], "results": [{"item": "everlit:kindling_blank_artisan_t1", "count": 4}]}).id("everlit:kindling_blank_artisan_t1")
   // kindling_artisan_t1：D-62，工匠会第 7 步。搅拌盆不加热；副产物灰烬，不取走会占满工作盆的输出
-  event.custom({"type": "create:mixing", "ingredients": [{"item": "everlit:kindling_blank_artisan_t1"}, {"item": "everlit:kindling_blank_artisan_t1"}, {"item": "everlit:kindling_blank_artisan_t1"}, {"item": "everlit:kindling_blank_artisan_t1"}, {"item": "minecraft:charcoal"}, {"item": "minecraft:charcoal"}], "results": [{"item": "everlit:kindling_artisan_t1", "count": 4}, {"item": "gtceu:ash_dust"}]}).id("everlit:kindling_artisan_t1")
+  if (!expert) event.custom({"type": "create:mixing", "ingredients": [{"item": "everlit:kindling_blank_artisan_t1"}, {"item": "everlit:kindling_blank_artisan_t1"}, {"item": "everlit:kindling_blank_artisan_t1"}, {"item": "everlit:kindling_blank_artisan_t1"}, {"item": "minecraft:charcoal"}, {"item": "minecraft:charcoal"}], "results": [{"item": "everlit:kindling_artisan_t1", "count": 4}, {"item": "gtceu:ash_dust"}]}).id("everlit:kindling_artisan_t1")
+  // expert_ring_t1：D-88，工匠一阶专家档。用齿轮和铁板压轮坯，避免铁板直接上锯时和模具争料
+  if (expert) event.custom({"type": "create:compacting", "ingredients": [{"item": "gtceu:iron_plate"}, {"item": "gtceu:iron_plate"}, {"item": "create:cogwheel"}], "results": [{"item": "everlit:expert_ring_t1"}]}).id("everlit:expert_ring_t1")
+  // expert_cut_t1：D-88，工匠一阶专家档。动力锯加工轮坯
+  if (expert) event.custom({"type": "create:cutting", "ingredients": [{"item": "everlit:expert_ring_t1"}], "results": [{"item": "everlit:expert_cut_t1"}], "processingTime": 50}).id("everlit:expert_cut_t1")
+  // expert_gear_t1：D-88，工匠一阶专家档。鼓风机水洗，分出一粒铁
+  if (expert) event.custom({"type": "create:splashing", "ingredients": [{"item": "everlit:expert_cut_t1"}], "results": [{"item": "everlit:expert_gear_t1"}, {"item": "minecraft:iron_nugget"}]}).id("everlit:expert_gear_t1")
+  // expert_blank_t1：D-88，工匠一阶专家档。净齿轮组与燧石压成四个火种胚
+  if (expert) event.custom({"type": "create:compacting", "ingredients": [{"item": "everlit:expert_gear_t1"}, {"item": "minecraft:flint"}, {"item": "minecraft:flint"}], "results": [{"item": "everlit:kindling_blank_artisan_t1", "count": 4}]}).id("everlit:expert_blank_t1")
+  // expert_paste_t1：D-88，工匠一阶专家档。研钵磨出的木炭粉加黏土球，不加热
+  if (expert) event.custom({"type": "create:mixing", "ingredients": [{"item": "gtceu:charcoal_dust"}, {"item": "gtceu:charcoal_dust"}, {"item": "minecraft:clay_ball"}], "results": [{"item": "everlit:expert_paste_t1"}]}).id("everlit:expert_paste_t1")
+  // expert_cured_t1：D-88，工匠一阶专家档。逐个烧制火种胚
+  if (expert) event.custom({"type": "minecraft:smelting", "ingredient": {"item": "everlit:kindling_blank_artisan_t1"}, "result": "everlit:expert_cured_t1", "experience": 0.0, "cookingtime": 200}).id("everlit:expert_cured_t1")
+  // expert_kindling_t1：D-88，工匠一阶专家档。四胚一泥搅拌收尾，灰烬分流
+  if (expert) event.custom({"type": "create:mixing", "ingredients": [{"item": "everlit:expert_cured_t1"}, {"item": "everlit:expert_cured_t1"}, {"item": "everlit:expert_cured_t1"}, {"item": "everlit:expert_cured_t1"}, {"item": "everlit:expert_paste_t1"}], "results": [{"item": "everlit:kindling_artisan_t1", "count": 4}, {"item": "gtceu:ash_dust"}]}).id("everlit:expert_kindling_t1")
   // kindling_blank_nexus_t1：D-62，枢机会第 6 步。蒸汽合金炉能做
   event.recipes.gtceu.alloy_smelter("everlit:kindling_blank_nexus_t1").itemInputs("2x gtceu:bronze_plate", "gtceu:red_alloy_ingot").itemOutputs("4x everlit:kindling_blank_nexus_t1").duration(200).EUt(8)
   // kindling_nexus_t1：D-62，枢机会第 7 步。蒸汽合金炉能做；焦炭来自焦炉，焦炉同时出杂酚油（副产物，不抽走会占满焦炉的液体槽）

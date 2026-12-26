@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """审计服务端总日志 latest.log，而不只是 KubeJS 的日志。
 
-用法: python tools/ci/audit_log.py build/boot [第二次启动的日志路径]
+用法: python tools/ci/audit_log.py build/boot（三轮日志与各自的熔炉索引）
 输出 Markdown；下面任一条成立时退出码为 1：
   - 有不在 tools/ci/log_allowlist.txt 里的 ERROR 或 FATAL 行
   - GregTech 报告有配方没能注册进它的查找表，而且既不在 known_recipe_conflicts.txt 里，也不是“原料相同的熔炉配方”
@@ -117,9 +117,13 @@ def main(argv):
     else:
         print("## 总日志审计\n\n没有 latest.log。\n")
         results.append(False)
-    second = out / "latest-second.log"
-    if second.exists():
-        results.append(audit(second, "第二次启动", cooking))
+    for key, label in (("second", "第二次启动"), ("expert", "第三次启动（专家档）")):
+        path = out / f"latest-{key}.log"
+        if path.exists():
+            results.append(audit(path, label, cooking_index(out / key)))
+        else:
+            print(f"缺少{label}日志 {path.name}")
+            results.append(False)
     return 0 if all(results) else 1
 
 

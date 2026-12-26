@@ -41,8 +41,16 @@ def _grid(recipe):
 
 def write_recipe_tests(out_dir: Path):
     """按 recipes.json 生成自测要用的清单：每条工作台配方实际合成一次；每条配方都要在游戏里；被替换的旧配方都不在了。"""
-    recipes = everlit_gen.tiered_recipes(ROOT / "design" / "sheets")
-    crafts, present, absent = [], [], []
+    all_recipes = everlit_gen.tiered_recipes(ROOT / "design" / "sheets")
+    recipes = everlit_gen.world_recipes(all_recipes, "ordinary")
+    expert = [r for r in all_recipes if r.get("world") == "expert"]
+    absent = ["everlit:" + r["id"] for r in expert] + ["everlit:expert_marker"]
+    exclusive = {"runs": machine_runs(expert, include_materials=False),
+                 "present": ["everlit:" + r["id"] for r in expert],
+                 "absent": ["everlit:" + r["id"] for r in recipes if r.get("world") == "ordinary"] +
+                           ["everlit:expert_marker"]}
+    (out_dir / "expert_expected.json").write_text(json.dumps(exclusive), encoding="utf-8")
+    crafts, present = [], []
     for r in recipes:
         if r["type"] in ("shaped", "shapeless"):
             grid = _grid(r)
@@ -121,7 +129,7 @@ def _counted(spec):
     return [spec, 1]
 
 
-def machine_runs(recipes):
+def machine_runs(recipes, *, include_materials=True):
     """每条机器配方整理成自测能直接用的样子：放进机器的东西、要等出来的东西、机器要的条件。"""
     runs = []
     for r in recipes:
@@ -169,7 +177,7 @@ def machine_runs(recipes):
         elif (early or rid in ("kindling_blank_harvest_t2_straw", "kindling_harvest_t3")) and kind == "farmersdelight:cooking":
             run["inputs"] = [_ing(x) for x in j["ingredients"]]
             run["outputs"] = [_ing(j["result"])]
-        elif kind in ("create:mixing", "create:compacting", "create:pressing"):
+        elif kind in ("create:mixing", "create:compacting", "create:pressing", "create:cutting", "create:splashing"):
             run["inputs"] = [_ing(x) for x in j["ingredients"]]
             run["outputs"] = [_ing(x) for x in j["results"]]
             run["heat"] = j.get("heatRequirement", "")
@@ -211,6 +219,8 @@ def machine_runs(recipes):
         else:
             continue
         runs.append(run)
+    if not include_materials:
+        return runs
     runs.extend(json.loads((ROOT / "tools/ci/material_runs.json").read_text(encoding="utf-8")))
     # 标签有多种石英，必须验证任务书指定的普通石英块能在真实熔炉里烧成平滑石英块。
     runs.append({"id": "minecraft:smooth_quartz", "kind": "minecraft:smelting", "ticks": 200,

@@ -1,7 +1,10 @@
+// priority: -500
+// 保持第 0 刻，在正式脚本读取本世界配方、启用生存规则后检查。
 // 只在 CI 启动测试时由 boot_test.sh 拷进服务端，不随整合包发布。
-// 启动测试用同一个世界启动两次：
+// 启动测试用同一个世界启动三次：
 //   第一次跑全部自测，最后留下一座点亮的灯塔（“探针”），结果写到 selftest.json；
 //   第二次检查探针在重启后是否还在，再量三种场景的每刻耗时，结果写到 selftest_second.json。
+//   第三次复核专家规则、配方和连续生产，结果写到 selftest_expert.json。
 // 每一项测试单独捕获异常：一项写错了不影响其他项，异常本身记为不通过。
 // 写法：只用 var 和具名函数（Rhino 对回调里的 const 会报 redeclaration）。
 
@@ -2664,9 +2667,10 @@ function everlitRigMixing(level, rig, run) {
   var be = level.getBlockEntity(everlitRigPos(x, y, z))
   rig.be = be
   var inputs = everlitRigInputs(run)
-  if (rig.id == 'hearth_batch_t7') {
+  if (rig.id == 'hearth_batch_t7' || rig.expert) {
     for (var j = 0; j < inputs.length; j++) inputs[j].id = everlitRigItem(inputs[j].id)
-    everlitRigBlockBasin(rig, inputs, level.getBlockEntity(everlitRigPos(x, y + 2, z)), rig.outputs[1].id)
+    everlitRigBlockBasin(rig, inputs, level.getBlockEntity(everlitRigPos(x, y + 2, z)),
+      rig.outputs.length > 1 ? rig.outputs[1].id : 'minecraft:gravel')
   }
   var refused = []
   for (var i = 0; i < inputs.length; i++) {
@@ -3351,7 +3355,7 @@ function everlitRigPress(level, rig, run) {
     everlitRigPressDepot(rig, inputs)
     return
   }
-  if (rig.id == 'builder_panel_t1' || rig.wasteTest) {
+  if (rig.id == 'builder_panel_t1' || rig.wasteTest || rig.expert) {
     everlitRigBlockBasin(rig, inputs, press, rig.wasteTest ? rig.outputs[1].id : 'minecraft:gravel')
   }
   for (var i = 0; i < inputs.length; i++) {
@@ -3389,7 +3393,7 @@ function everlitRigHeat(level, rig, run) {
       throw Error('投料失败：' + block + ' ' + item)
     }
     rig.notes.push('预放煤 ' + fuel + ' 块')
-    if (/^kindling_builder_t[12]$/.test(rig.id)) {
+    if (/^kindling_builder_t[12]$/.test(rig.id) || rig.id == 'expert_cured_t1') {
       // 先用整组异物堵住出料槽，清空后必须由同一台炉恢复生产。
       if (!server.runCommandSilent(replace + '2 with minecraft:cobblestone 64')) throw Error('未能堵塞出料槽')
       rig.unblock = function () {
@@ -3509,7 +3513,58 @@ function everlitRigStonecutter(level, rig, run) {
   rig.nextCraft()
 }
 
+// 动力锯和水洗在地面出货，没有输出格。围住落点，按实际掉落逐批核对。
+// 只投喂原料。锯片转动、鼓风和水洗都由 Create 的方块实体执行。
+function everlitRigExpertOpen(level, rig, run) {
+  var x = rig.x, y = rig.y, z = rig.z
+  var saw = rig.kind == 'create:cutting'
+  var input = everlitRigInputs(run)[0]
+  for (var d = -2; d <= 2; d++) {
+    for (var h = 0; h < 3; h++) {
+      for (var side = -2; side <= 2; side += 4) {
+        level.getBlock(x + d, y + h, z + side).set('minecraft:glass')
+        level.getBlock(x + side, y + h, z + d).set('minecraft:glass')
+      }
+    }
+  }
+  var mx = x - 3, mz = z, facing = 'east'
+  var pos = everlitRigPos(saw ? x : x - 2, y, z)
+  if (saw) {
+    everlitRigPlace(level, x, y, z, 'create:mechanical_saw[facing=up]')
+    var state = level.getBlockState(pos)
+    var alongX = String(state.getBlock().getRotationAxis(state)).toLowerCase() == 'x'
+    mx = alongX ? x + 1 : x
+    mz = alongX ? z : z + 1
+    facing = alongX ? 'west' : 'north'
+  } else {
+    everlitRigPlace(level, x - 2, y, z, 'create:encased_fan[facing=east]')
+    // 水源留在风口，物品在水的下游，不靠投影或调用配方函数模拟清洗。
+    everlitRigPlace(level, x - 1, y, z, 'minecraft:iron_bars[waterlogged=true]')
+  }
+  everlitRigPlace(level, mx, y, mz, 'create:creative_motor[facing=' + facing + ']{ScrollValue:64}')
+  var drive = level.getBlockEntity(pos)
+  rig.be = drive
+  rig.kick = [[mx, y, mz]]
+  rig.readOutput = function () { return [] }
+  rig.status = function () {
+    return String(level.getBlockState(pos)) + ' 转速 ' + drive.getSpeed() +
+      (saw ? '' : ' 风向 ' + drive.getAirFlowDirection()) + ' ' + everlitRigShow(everlitRigLook(level, rig))
+  }
+  rig.nextCraft = function () {
+    if (!drive.getSpeed()) throw Error('没有动力 ' + rig.status())
+    var entity = everlitRigDrop(level, x + 0.5, y + (saw ? 1.1 : 0.2), z + 0.5, Item.of(input.id, input.count))
+    if (saw) drive.insertItem(entity)
+  }
+  rig.feed = function () {
+    if (rig.age < 40) return
+    rig.nextCraft()
+    rig.feed = null
+  }
+}
+
 var EVERLIT_RIG_BUILDERS = {
+  'create:cutting': everlitRigExpertOpen,
+  'create:splashing': everlitRigExpertOpen,
   'minecraft:stonecutting': everlitRigStonecutter,
   'create:compacting': everlitRigPress,
   'create:pressing': everlitRigPress,
@@ -3669,20 +3724,29 @@ function everlitFluxfieldTest(server) {
   }
 }
 
-function everlitSelftestMachineRunsStart(server) {
+function everlitSelftestMachineRunsStart(server, expertOnly) {
   var level = server.getLevel('minecraft:overworld')
   var spawn = level.getSharedSpawnPos()
-  var raw = JsonIO.read(EVERLIT_SELFTEST_OUT + 'machines_expected.json')
+  var file = expertOnly ? 'expert_expected.json' : 'machines_expected.json'
+  var raw = JsonIO.read(EVERLIT_SELFTEST_OUT + file)
   if (raw == null) {
-    everlitSelftestRecord('机器实跑：读到了清单', false, '没有 machines_expected.json')
+    everlitSelftestRecord('机器实跑：读到了清单', false, '没有 ' + file)
     return
   }
   var runs = raw.get('runs')
+  if (expertOnly) {
+    if (runs.size() != 7) throw Error('专家机台应为七条，实际 ' + runs.size())
+    for (var index = 0; index < runs.size(); index++) {
+      if (!/^expert_(ring|cut|gear|blank|paste|cured|kindling)_t1$/.test(String(runs.get(index).get('id')))) {
+        throw Error('专家机台混入其他工序')
+      }
+    }
+  }
   everlitSelftestRecord('机器实跑：读到了清单', runs.size() > 0, runs.size() + ' 条')
   var baseX = spawn.getX() - 60
-  var baseY = 200
+  var baseY = expertOnly ? 240 : 200
   var baseZ = spawn.getZ() + 48
-  var total = runs.size() + 1
+  var total = runs.size() + (expertOnly ? 0 : 1)
   var lastZ = baseZ + Math.floor((total - 1) / 10) * 12 + 8
   // 没有玩家在线时，世界空了 300 刻以后就不再让方块实体和实体动（原版的规则），机器会停在半路。
   // 强制加载台子所在的区块，世界就一直在动。测完再取消。
@@ -3715,7 +3779,8 @@ function everlitSelftestMachineRunsStart(server) {
       (rig.id.startsWith('press_') || /^builder_panel_t[2-6]$/.test(rig.id))
     rig.secondTier = rig.id == 'minecraft:smooth_quartz' ||
       /^(kindling_(blank_)?(arcane|expedition|harvest|artisan|nexus|builder)|smoked_hunt)_t2(_rune|_straw)?$/.test(rig.id)
-    rig.batchFinish = (rig.kind == 'gtceu' && run.get('verify_recipe') != null) ||
+    rig.expert = !!expertOnly
+    rig.batchFinish = rig.expert || (rig.kind == 'gtceu' && run.get('verify_recipe') != null) ||
       rig.kind == 'minecraft:stonecutting' || rig.kind == 'create:pressing' ||
       /^(builder_mortar_t4|boiler_batch_t[67]|ostrum_sleeve_t7|smoked_cheese_t7|hearth_batch_t7|kindling_harvest_t7)$/.test(rig.id)
     if (rig.batchFinish || rig.secondTier || rig.wasteTest || (/^kindling_harvest_t[567]$/.test(rig.id) && rig.kind == 'create:mixing') ||
@@ -3723,7 +3788,8 @@ function everlitSelftestMachineRunsStart(server) {
         rig.kind == 'farmersdelight:cooking' || rig.kind == 'farmersdelight:cutting' ||
         rig.kind == 'botania:mana_infusion' ||
         rig.kind == 'gtceu' || rig.kind == 'minecraft:smoking' || rig.kind == 'minecraft:smelting'))) {
-      rig.batches = rig.id == 'builder_panel_t1' ? 12 : (rig.id.endsWith('_t1') ? 6 : 2)
+      rig.batches = rig.expert ? (rig.id == 'expert_cured_t1' ? 8 : 2) :
+        rig.id == 'builder_panel_t1' ? 12 : (rig.id.endsWith('_t1') ? 6 : 2)
       rig.batch = 1
       rig.perBatch = everlitRigOutputs(run)
       rig.nextItems = everlitRigInputs(run)
@@ -3857,7 +3923,7 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
             (rig.waitForPart || everlitRigCountIn(contents, rig.outputs[0].id) != 1)) {
           throw Error('外港交接或出货量异常 ' + rig.id)
         }
-        if (rig.unblock || (/^kindling_builder_t[12]$/.test(rig.id) && rig.feed)) throw Error('清堵前已出货')
+        if (rig.unblock || ((/^kindling_builder_t[12]$/.test(rig.id) || rig.expert) && rig.feed)) throw Error('清堵前已出货')
         if (rig.verifyBatch) rig.verifyBatch(contents)
         if (rig.batchFinish || rig.secondTier || rig.wasteTest || rig.id == 'builder_panel_t1' || rig.id == 'kindling_builder_t1') {
           for (var q = 0; q < rig.outputs.length; q++) {
@@ -4135,8 +4201,48 @@ function everlitSelftestTicks(server, finish) {
 
 // ---------- 入口 ----------
 
+function everlitExpertReceipt(server) {
+  var api = global.everlitExpert
+  var mode = global.everlitDanger
+  var data = JsonIO.read(EVERLIT_SELFTEST_OUT + 'expert_expected.json')
+  var RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var manager = server.getRecipeManager()
+  var ids = []
+  var fields = ['present', 'absent']
+  fields.forEach(function (field) {
+    var list = data.get(field)
+    for (var i = 0; i < list.size(); i++) {
+      var id = String(list.get(i))
+      if (manager.byKey(new RL(id)).isPresent() != (field == 'present')) throw Error('配方切换失败 ' + id)
+      ids.push(id)
+    }
+  })
+  everlitSelftestRecord('第 0 刻专家档只有长配方且没有标记', server.getTickCount() == 0 &&
+    api.on(server) && !api.pending(server) && mode.epoch(server) > 0 && mode.scale(server) == 2 &&
+    global.everlitBeacon.fuelRate(server, 'harvest') == 2 && global.everlitBeacon.fuelRate(server, 'builder') == 2 &&
+    server.getPackRepository().getSelectedIds().contains(api.pack) && data.get('runs').size() == 7 &&
+    data.get('present').size() == 7 && data.get('absent').size() == 3, ids.join(' '))
+}
+
+function everlitExpertLoop(server, elapsed) {
+  server.scheduleInTicks(10, function () {
+    var done = true
+    everlitSelftestGroup('专家机台', function () { done = everlitSelftestMachineRunsTick(server, elapsed) })
+    if (done || elapsed % 200 == 0) everlitSelftestWrite('selftest_expert.json', done)
+    if (!done) everlitExpertLoop(server, elapsed + 10)
+    else console.info('[everlit-ci] selftest finished: 专家档 ' + EVERLIT_SELFTEST_RESULTS.length + ' 项')
+  })
+}
+
 ServerEvents.loaded(function (event) {
   var server = event.server
+  if (JsonIO.read(EVERLIT_SELFTEST_OUT + 'expert_round.json') != null) {
+    everlitSelftestGroup('专家档重启', function () { everlitExpertReceipt(server) })
+    everlitSelftestGroup('专家档机器', function () { everlitSelftestMachineRunsStart(server, true) })
+    everlitSelftestWrite('selftest_expert.json', false)
+    everlitExpertLoop(server, 10)
+    return
+  }
   var probe = null
   try {
     probe = JsonIO.read(EVERLIT_SELFTEST_OUT + 'persist_probe.json')
@@ -4146,8 +4252,16 @@ ServerEvents.loaded(function (event) {
 
   everlitSelftestGroup('领地配置', everlitSelftestClaims)
   if (probe != null) {
+    everlitSelftestGroup('专家档首次生效', function () { everlitExpertReceipt(server) })
     everlitSelftestGroup('重启后状态', function () { everlitSelftestProbeCheck(server, probe) })
     var finish = function () {
+      // 先完成原有的普通倍率和开关测试，再恢复本轮第 0 刻已经验证的专家状态，交给第三次启动。
+      everlitSelftestGroup('恢复专家档夹具', function () {
+        server.persistentData.putInt(global.everlitExpert.key, 1)
+        global.everlitDanger.set(server, true)
+        everlitSelftestRecord('保留已生效的专家档，等待再次启动', global.everlitExpert.on(server) &&
+          global.everlitDanger.scale(server) == 2 && global.everlitDanger.epoch(server) > 0, '')
+      })
       everlitSelftestWrite('selftest_second.json', true)
       console.info('[everlit-ci] selftest finished: 第二次启动 ' + EVERLIT_SELFTEST_RESULTS.length + ' 项')
     }
@@ -4207,9 +4321,11 @@ function everlitSelftestPartDone(server) {
     var expert = global.everlitExpert
     var mode = global.everlitDanger
     if (expert.on(server) || mode.epoch(server) <= 0) throw Error('专服关服前的普通档状态异常')
-    server.persistentData.putInt(expert.key, 1)
-    everlitSelftestRecord('留下专家档规则等待重启', expert.on(server) && mode.scale(server) == 2 &&
-      mode.epoch(server) > 0, String(server.persistentData.getInt(expert.key)))
+    var epoch = mode.epoch(server)
+    everlitSelftestRecord('留下专家档选择，重启前仍用普通配方和倍率', expert.arm(server) &&
+      !expert.on(server) && expert.pending(server) && mode.scale(server) == 1 && mode.epoch(server) == epoch &&
+      server.getWorldData().getDataConfiguration().dataPacks().getEnabled().contains(expert.pack) &&
+      !server.getPackRepository().getSelectedIds().contains(expert.pack), String(server.persistentData.getInt(expert.key)))
   })
   everlitSelftestWrite('selftest.json', true)
   console.info('[everlit-ci] selftest finished: 第一次启动 ' + EVERLIT_SELFTEST_RESULTS.length + ' 项')

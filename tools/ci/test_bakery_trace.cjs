@@ -34,7 +34,7 @@ function collect(native, factOutputs) {
   }}
   const files = {}
   vm.runInNewContext(source.slice(source.indexOf('var EVERLIT_CI_TRACE_KEYS')), {
-    global: {everlitMachineTiers: {}, everlitCapabilities: {}}, EVERLIT_CI_OUT: '',
+    global: {everlitMachineTiers: {}, everlitCapabilities: {}}, EVERLIT_CI_IN: '', EVERLIT_CI_OUT: '',
     everlitCiMachines: {}, everlitCiOres: {}, everlitCiEdges: () => ({ins: [], outs: []}),
     JsonIO: {read: () => ({get: k => fields[k] && {size: () => fields[k].length, get: i => fields[k][i]}}),
       write: (k, v) => { files[k] = v }},

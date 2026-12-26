@@ -444,6 +444,50 @@ def check_bench_overlap(sheet, inventory_goals, tags):
         f"物品标签 {len(groups)} 个，重叠 {len(common)} 件 {common[:8]}")
 
 
+def expert_switch(rows, ordinary, first, restart):
+    """用注册表核对整份 JSON，不能只比数量或产物。跨重启忽略对象键顺序，数组顺序仍检查。"""
+    short, long = [{f"everlit:{r['id']}" for r in rows if r.get("world") == world}
+                   for world in ("ordinary", "expert")]
+    if len(short) != 2 or len(long) != 7 or short & long:
+        return False, "工匠一阶两条普通、七条专家配方的源表不符"
+    for label, (ids, detail) in zip(("普通", "首次专家", "重启专家"), (ordinary, first, restart)):
+        if not ids or len(set(ids)) != len(ids) or set(ids) != set(detail):
+            return False, f"{label}档注册表与完整配方不符，差集 {sorted(set(ids) ^ set(detail))[:6]}"
+        if "everlit:expert_marker" in detail:
+            return False, f"{label}档标记仍留在配方里"
+    base, initial, again = ordinary[1], first[1], restart[1]
+    if not short <= set(base) or long & set(base):
+        return False, "普通档出现长配方或丢失短配方"
+    expected = set(base) - short | long
+    if expected != set(initial) or expected != set(again):
+        return False, "专家档没有精确替换两条普通配方"
+    diff = [k for k in expected if initial[k] != again[k] or (k not in long and base[k] != initial[k])]
+    if diff:
+        return False, f"其他配方或重启后数据变化 {sorted(diff)[:6]}"
+    return True, f"普通 {len(base)} 条，专家 {len(initial)} 条，共用 {len(base) - len(short)} 条完整配方一致，两次专家档逐条相同"
+
+
+def expert_batches(test, runs):
+    """缺项、重复、过早结束、少批次或缺少堵料记录都不算通过。"""
+    results = test.get("results", [])
+    if not test.get("finished") or len(runs) != 7 or len(results) != 9:
+        return False, "专家档自测或机台清单不完整"
+    bad = [r.get("name", "?") for r in results if r.get("ok") is not True]
+    names = {r.get("name") for r in results}
+    if len(names) != len(results) or not {"第 0 刻专家档只有长配方且没有标记", "机器实跑：读到了清单"} <= names:
+        return False, "缺少第 0 刻或机台清单证据"
+    if len({run["id"] for run in runs}) != 7:
+        return False, "专家档机台编号重复"
+    for run in runs:
+        items = [r for r in results if r["name"].startswith("机器实跑：" + run["id"] + "（" + run["kind"] + "，")]
+        batches = 8 if run["id"] == "expert_cured_t1" else 2
+        if len(items) != 1 or f"同机连续 {batches} 批，含全部副产物" not in items[0]["detail"]:
+            bad.append(run["id"])
+        elif run["kind"] not in ("create:cutting", "create:splashing") and "220 刻" not in items[0]["detail"]:
+            bad.append(run["id"] + " 缺堵料恢复")
+    return not bad, "未通过 " + "、".join(bad) if bad else "9/9，七台实跑，四盆一炉堵料 220 刻，两批成品和全部副产物"
+
+
 def main(out_dir: Path) -> int:
     reg = out_dir / "registry"
     sheets = ROOT / "design" / "sheets"
@@ -490,7 +534,7 @@ def main(out_dir: Path) -> int:
     report("进世界后的气动工艺燃料表", *verify_fuels(reg))
     report("丰饶会牧场蜂育种与蜂箱", *verify_rancher(reg))
     report("收藏章食谱、蜂种与水域", *verify_collection(reg, sheets, out_dir.parent / "server/mods"))
-    for log_name in ("latest.log", "latest-second.log"):
+    for log_name in ("latest.log", "latest-second.log", "latest-expert.log"):
         log_path = out_dir / log_name
         if not log_path.exists():
             report("兼容补丁 " + log_name, False, "缺少日志")
@@ -539,7 +583,7 @@ def main(out_dir: Path) -> int:
         report("地形与维度注册 " + name, name in dimensions, name)
     for key in ("everlit:hive/enter", "everlit:hive/leave"):
         report("蜂巢图鉴进度 " + key, key in registered, key)
-    recipes = everlit_gen.read_json(sheets / "recipes.json", [])
+    recipes = everlit_gen.world_recipes(everlit_gen.read_json(sheets / "recipes.json", []), "ordinary")
     if recipes:
         dumped = load(reg / "recipes_everlit.json")
         if dumped is None:
@@ -604,7 +648,21 @@ def main(out_dir: Path) -> int:
             bad.append("没有跑到最后一步")
         report("重启后自测", bool(results) and not bad, f"{len(results) - len([r for r in results if not r.get('ok')])}/{len(results)}" + (f"；未通过：{'；'.join(bad)}" if bad else ""))
 
+    def records(folder):
+        return ((load(folder / "recipes_everlit.json") or {}).get("ids", []),
+                load(folder / "recipes_everlit_detail.json") or {})
+
+    report("专家档配方切换", *expert_switch(everlit_gen.read_json(sheets / "recipes.json", []),
+           records(reg), records(out_dir / "second/registry"), records(out_dir / "expert/registry")))
+    expert = load(reg / "selftest_expert.json") or {}
+    expected = load(reg / "expert_expected.json") or {}
+    report("专家档实跑", *expert_batches(expert, expected.get("runs", [])))
     extra_sections = list(selftest_notes)
+    expert_log = ["## 专家档实跑明细", "", "| 项目 | 结果 | 说明 |", "| --- | --- | --- |"]
+    for row in expert.get("results", []):
+        result = "通过" if row.get("ok") else "**不符**"
+        expert_log.append(f"| {row['name']} | {result} | {row['detail']} |")
+    extra_sections.append("\n".join(expert_log))
     if sheet:
         tag_dump = load(reg / "item_tags_everlit.json") or {}
         empty = [t for t in everlit_quests.tags_used(sheet) if not tag_dump.get(t)]

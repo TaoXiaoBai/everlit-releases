@@ -197,7 +197,8 @@
    "minecraft:flint",
    "create:andesite_alloy"
   ],
-  "source": "D-62，工匠会第 6 步。动力冲压机压在工作盆上，不加热"
+  "source": "D-62，工匠会第 6 步。动力冲压机压在工作盆上，不加热",
+  "world": "ordinary"
  },
  {
   "id": "kindling_artisan_t1",
@@ -240,7 +241,210 @@
    "minecraft:charcoal",
    "gtceu:ash_dust"
   ],
-  "source": "D-62，工匠会第 7 步。搅拌盆不加热；副产物灰烬，不取走会占满工作盆的输出"
+  "source": "D-62，工匠会第 7 步。搅拌盆不加热；副产物灰烬，不取走会占满工作盆的输出",
+  "world": "ordinary"
+ },
+ {
+  "id": "expert_ring_t1",
+  "type": "custom",
+  "output": "everlit:expert_ring_t1",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "gtceu:iron_plate"
+    },
+    {
+     "item": "gtceu:iron_plate"
+    },
+    {
+     "item": "create:cogwheel"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:expert_ring_t1"
+    }
+   ]
+  },
+  "refs": [
+   "gtceu:iron_plate",
+   "create:cogwheel"
+  ],
+  "source": "D-88，工匠一阶专家档。用齿轮和铁板压轮坯，避免铁板直接上锯时和模具争料",
+  "world": "expert"
+ },
+ {
+  "id": "expert_cut_t1",
+  "type": "custom",
+  "output": "everlit:expert_cut_t1",
+  "json": {
+   "type": "create:cutting",
+   "ingredients": [
+    {
+     "item": "everlit:expert_ring_t1"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:expert_cut_t1"
+    }
+   ],
+   "processingTime": 50
+  },
+  "refs": [
+   "everlit:expert_ring_t1"
+  ],
+  "source": "D-88，工匠一阶专家档。动力锯加工轮坯",
+  "world": "expert"
+ },
+ {
+  "id": "expert_gear_t1",
+  "type": "custom",
+  "output": "everlit:expert_gear_t1",
+  "json": {
+   "type": "create:splashing",
+   "ingredients": [
+    {
+     "item": "everlit:expert_cut_t1"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:expert_gear_t1"
+    },
+    {
+     "item": "minecraft:iron_nugget"
+    }
+   ]
+  },
+  "refs": [
+   "everlit:expert_cut_t1",
+   "minecraft:iron_nugget"
+  ],
+  "source": "D-88，工匠一阶专家档。鼓风机水洗，分出一粒铁",
+  "world": "expert"
+ },
+ {
+  "id": "expert_blank_t1",
+  "type": "custom",
+  "output": "everlit:kindling_blank_artisan_t1",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "everlit:expert_gear_t1"
+    },
+    {
+     "item": "minecraft:flint"
+    },
+    {
+     "item": "minecraft:flint"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:kindling_blank_artisan_t1",
+     "count": 4
+    }
+   ]
+  },
+  "refs": [
+   "everlit:expert_gear_t1",
+   "minecraft:flint"
+  ],
+  "source": "D-88，工匠一阶专家档。净齿轮组与燧石压成四个火种胚",
+  "world": "expert"
+ },
+ {
+  "id": "expert_paste_t1",
+  "type": "custom",
+  "output": "everlit:expert_paste_t1",
+  "json": {
+   "type": "create:mixing",
+   "ingredients": [
+    {
+     "item": "gtceu:charcoal_dust"
+    },
+    {
+     "item": "gtceu:charcoal_dust"
+    },
+    {
+     "item": "minecraft:clay_ball"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:expert_paste_t1"
+    }
+   ]
+  },
+  "refs": [
+   "gtceu:charcoal_dust",
+   "minecraft:clay_ball"
+  ],
+  "source": "D-88，工匠一阶专家档。研钵磨出的木炭粉加黏土球，不加热",
+  "world": "expert"
+ },
+ {
+  "id": "expert_cured_t1",
+  "type": "custom",
+  "output": "everlit:expert_cured_t1",
+  "json": {
+   "type": "minecraft:smelting",
+   "ingredient": {
+    "item": "everlit:kindling_blank_artisan_t1"
+   },
+   "result": "everlit:expert_cured_t1",
+   "experience": 0.0,
+   "cookingtime": 200
+  },
+  "refs": [
+   "everlit:kindling_blank_artisan_t1"
+  ],
+  "source": "D-88，工匠一阶专家档。逐个烧制火种胚",
+  "world": "expert"
+ },
+ {
+  "id": "expert_kindling_t1",
+  "type": "custom",
+  "output": "everlit:kindling_artisan_t1",
+  "json": {
+   "type": "create:mixing",
+   "ingredients": [
+    {
+     "item": "everlit:expert_cured_t1"
+    },
+    {
+     "item": "everlit:expert_cured_t1"
+    },
+    {
+     "item": "everlit:expert_cured_t1"
+    },
+    {
+     "item": "everlit:expert_cured_t1"
+    },
+    {
+     "item": "everlit:expert_paste_t1"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:kindling_artisan_t1",
+     "count": 4
+    },
+    {
+     "item": "gtceu:ash_dust"
+    }
+   ]
+  },
+  "refs": [
+   "everlit:expert_cured_t1",
+   "everlit:expert_paste_t1",
+   "gtceu:ash_dust"
+  ],
+  "source": "D-88，工匠一阶专家档。四胚一泥搅拌收尾，灰烬分流",
+  "world": "expert"
  },
  {
   "id": "kindling_blank_nexus_t1",

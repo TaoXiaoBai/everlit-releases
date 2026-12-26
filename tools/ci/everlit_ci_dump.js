@@ -5,7 +5,10 @@
 // 写法说明：KubeJS 用的 Rhino 对回调里的 const 会报“redeclaration”，所以这里只用 var 和具名函数。
 // 导出失败只记警告；哪些导出是必须的，由 tools/ci/verify_boot.py 判断。
 
-var EVERLIT_CI_OUT = 'kubejs/exported/everlit/'
+// 测试输入始终读同一路径。三次启动的注册表各写一份，专家档不能覆盖普通档证据。
+var EVERLIT_CI_IN = 'kubejs/exported/everlit/'
+var EVERLIT_CI_OUT = JsonIO.read(EVERLIT_CI_IN + 'expert_round.json') != null ? 'kubejs/exported/everlit-expert/' :
+  JsonIO.read(EVERLIT_CI_IN + 'second_round.json') != null ? 'kubejs/exported/everlit-second/' : EVERLIT_CI_IN
 
 function everlitCiDumpRegistry(name, registry) {
   var ids = []
@@ -58,7 +61,7 @@ function everlitCiDumpRecipes(server) {
 // 要查哪些标签由 boot_test.sh 写在 tags_wanted.json 里。
 // 不遍历标签注册表：Rhino 调不了 Java 流对象上的方法。
 function everlitCiDumpItemTags() {
-  var wanted = JsonIO.read(EVERLIT_CI_OUT + 'tags_wanted.json')
+  var wanted = JsonIO.read(EVERLIT_CI_IN + 'tags_wanted.json')
   var out = {}
   var count = 0
   if (wanted == null) {
@@ -107,7 +110,7 @@ function everlitCiDumpDimensions(server) {
 // 只是数据包里的掉落表；别的模组用代码额外加的掉落不在这里面。
 // 输出里生物的键是它的编号，方块的键是 block: 加编号。
 function everlitCiDumpLoot(server) {
-  var wanted = JsonIO.read(EVERLIT_CI_OUT + 'loot_wanted.json')
+  var wanted = JsonIO.read(EVERLIT_CI_IN + 'loot_wanted.json')
   if (wanted == null) {
     console.warn('[everlit-ci] 没有 loot_wanted.json')
     return
@@ -358,7 +361,7 @@ function everlitCiDumpAllTags() {
 // 只导出任务引用的非作品进度。读取服务端已加载的判定，能看到数据包覆盖和实际生效的物品标签。
 function everlitCiDumpInventoryGoals(server) {
   var Resource = Java.loadClass('net.minecraft.resources.ResourceLocation')
-  var ids = JsonIO.read(EVERLIT_CI_OUT + 'quests_expected.json').get('other_advancements')
+  var ids = JsonIO.read(EVERLIT_CI_IN + 'quests_expected.json').get('other_advancements')
   var out = {}
   for (var i = 0; i < ids.size(); i++) {
     var id = String(ids.get(i))
@@ -467,7 +470,7 @@ function everlitCiTraceType(parsed, recipe) {
 }
 
 ServerEvents.recipes(function (event) {
-  var wanted = JsonIO.read(EVERLIT_CI_OUT + 'recipes_wanted.json')
+  var wanted = JsonIO.read(EVERLIT_CI_IN + 'recipes_wanted.json')
   if (wanted == null) {
     console.warn('[everlit-ci] 没有 recipes_wanted.json')
     return
@@ -494,6 +497,7 @@ ServerEvents.recipes(function (event) {
       byNamespace[String(namespaceList.get(n))] = []
     }
   }
+  var ours = {}
   var seen = 0
   var unreadable = 0
   var added = 0
@@ -515,6 +519,11 @@ ServerEvents.recipes(function (event) {
     }
     var parsed = null
     var recipeId = String(fresh ? recipe.getOrCreateId() : recipe.getId())
+    if (recipeId.startsWith('everlit:')) {
+      if (ours[recipeId]) throw Error('重复的长明配方 ' + recipeId)
+      parsed = JSON.parse(text)
+      ours[recipeId] = parsed
+    }
     // 熔炉类配方另记一份索引：编号、类型、原料。GregTech 把它们也收进自己的查找表，
     // 原料相同的只收一条；总日志审计拿这份索引判断“收不进去”的是不是这一类。
     if (text.indexOf('"minecraft:smelting"') >= 0 || text.indexOf('"minecraft:blasting"') >= 0 || text.indexOf('"minecraft:smoking"') >= 0 || text.indexOf('"minecraft:campfire_cooking"') >= 0) {
@@ -588,6 +597,7 @@ ServerEvents.recipes(function (event) {
   }
   console.info('[everlit-ci] recipe trace: 原有 ' + (seen - added) + ' 条，脚本新加 ' + added + ' 条')
   JsonIO.write(EVERLIT_CI_OUT + 'recipes_trace.json', { seen: seen, added: added, unreadable: unreadable, items: out })
+  JsonIO.write(EVERLIT_CI_OUT + 'recipes_everlit_detail.json', ours)
   JsonIO.write(EVERLIT_CI_OUT + 'cooking_index.json', cooking)
   JsonIO.write(EVERLIT_CI_OUT + 'ore_yields.json', everlitCiOres)
   JsonIO.write(EVERLIT_CI_OUT + 'recipes_all_json.json', allEdges)

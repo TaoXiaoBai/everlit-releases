@@ -488,7 +488,7 @@ hash = "f9ea4b24ea91edb40d050e51b8934a886ad6127c00c20ca29e1111604cb62f4e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guild_artisan.snbt"
-hash = "5f229a0013b1d379faf06f57ec6537d55f9cae0683fdb8768b8286ee6b042220"
+hash = "4003f8e5635b6bae6f7fafb4f1db75cb8f430e5cd18644dbdb78e0e60942f91f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guild_artisan_t2.snbt"
@@ -1240,11 +1240,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "f153f0e675293a7cb93cff043a6c80d8a47b5689facac26dcf25d53c3d58b35d"
+hash = "420a42d3946d4ce55fff041dc7d1e17fd80972692ffb894c46ab284948e468b0"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "b74c94b3744eeb76f6b66512f26bf5709b0a1173411a8be5ee481279e851a92b"
+hash = "32cb513092920bef1e58100d4d4d19bb06619913e198dc28ea65c5ec5030a311"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -1573,6 +1573,26 @@ hash = "e9dc799763d99b935663d4e6ae6c4bb2acea43ba5b894e46dffe6728f26ac553"
 [[files]]
 file = "kubejs/assets/everlit/textures/item/dock_star.png"
 hash = "b3f3420c0d474caef2cc812d367ef89d08d15c24c885008a471f0657c968dd55"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/expert_cured_t1.png"
+hash = "66da015cbaa70dbd6344f1a3fab8e12dc1dd355a5cdfb4847d568556953bfad9"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/expert_cut_t1.png"
+hash = "0fe4f1b7ab47aa3223e97151ef9ef4cecb9d6fba5f32db25f1fe257bcf5f5d6b"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/expert_gear_t1.png"
+hash = "e29304a84a8d8de8b32fb658e3d972d9597e359a5bfb3594a58635772118d2bc"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/expert_paste_t1.png"
+hash = "bb7b5f8cbdd66a2768ade67fac627814c2d3a30cb66db80ccf9fa0a7befec1bc"
+
+[[files]]
+file = "kubejs/assets/everlit/textures/item/expert_ring_t1.png"
+hash = "9333afcf9bbf3e1349dd04d3be9844a4bf130d1bf37857b5714277f424949cf2"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/item/guild_coin.png"
@@ -7867,6 +7887,14 @@ file = "kubejs/data/towns_and_towers/worldgen/structure_set/towers.json"
 hash = "d092a8961095c437e7dab87715e45801c365adcefd5501116e79eb3467f4fbd9"
 
 [[files]]
+file = "kubejs/everlit-expert/data/everlit/recipes/expert_marker.json"
+hash = "936e19eb1ab8d0d21efb83c766abfe53843625e6bab58c2f700c86ffff78f0af"
+
+[[files]]
+file = "kubejs/everlit-expert/pack.mcmeta"
+hash = "fe9f3b6a749b149988eabea03742e0e78b0f5f653bfce5d2fcc5a3c8b70591e7"
+
+[[files]]
 file = "kubejs/server_scripts/everlit_beacon.js"
 hash = "3f6433c8081cdaddf01c2e6c4b6cc99a8015a58e2c0e0054f125192f31573273"
 
@@ -7892,7 +7920,7 @@ hash = "ab8421fa44f83e3ae68725ec87a3b53f378398831e7d06a74208ab987df78505"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_expert.js"
-hash = "029e78d4e8a047c5a4183d625970b321978f1fd130220b9620e0ce65d191732f"
+hash = "aa4bd4275b5e6a425fc77c58ace350a18e5c20270dfe7659c5394d760ade40c5"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_flawless.js"
@@ -7968,7 +7996,7 @@ hash = "0769d7bd4c27fe6c866d5d3d4fcd374f141464c059c3a3304fe725c14fb1d68e"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_recipes.js"
-hash = "7aa080b67e6a8c5baa453afed7d6f12a8e47c3b91af4d46c6d209f7900830ed9"
+hash = "aa2674d5d73ad381d74a482f3ff817a6a79887f7be80fc2a3f81b2744a0bc1c6"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_generated_station.js"
@@ -8075,12 +8103,16 @@ file = "kubejs/server_scripts/everlit_welcome.js"
 hash = "2ab7d363e839ee79fde36293de35cc31b289ed1eb0ac0672a22fbf11d28c127c"
 
 [[files]]
+file = "kubejs/startup_scripts/everlit_expert_pack.js"
+hash = "f7bfc8fd5dacd3af400c417aae23d244a2a5d2cc72640bcbd065f1bbb6c52464"
+
+[[files]]
 file = "kubejs/startup_scripts/everlit_forge_hooks.js"
 hash = "415fc57a3ed87e42cc4f71a05832ff2433808c0d6a1140c95fde95a9962ee35f"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_generated_registry.js"
-hash = "00d9611464d2d9255976b15e44f4fd6759c0a03a64aeb2946742e40b4ac28c18"
+hash = "b914e34eb71009e67d9b394dd37b0b1221c29119122f4dd501bc7e16047028e9"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_opening.js"

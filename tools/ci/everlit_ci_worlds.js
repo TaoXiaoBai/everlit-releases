@@ -14,6 +14,35 @@ function everlitWorldExpect(which) {
   }
 }
 
+// 机台配方逐条查客户端管理器，EMI 另实查固化胚，三档都不能留下另一种配方。
+function everlitWorldArtisan(mc, state, manager, RL) {
+  var b = state.which == 'B'
+  var vanilla = mc.level.getRecipeManager()
+  var long = ['expert_ring_t1', 'expert_cut_t1', 'expert_gear_t1', 'expert_blank_t1',
+    'expert_paste_t1', 'expert_cured_t1', 'expert_kindling_t1']
+  var short = ['kindling_blank_artisan_t1', 'kindling_artisan_t1']
+  var seen = []
+  long.concat(short, ['expert_marker']).forEach(function (id) {
+    var loc = new RL('everlit:' + id)
+    var expected = (b ? long : short).indexOf(id) != -1
+    var item = manager.getRecipe(loc)
+    if (vanilla.byKey(loc).isPresent() != expected || (item != null && !expected)) throw Error('artisan sync ' + id)
+    if (item != null) seen.push(id)
+  })
+  var cured = manager.getRecipe(new RL('everlit:expert_cured_t1'))
+  if (b) {
+    if (!cured || String(cured.getId()) != 'everlit:expert_cured_t1') throw Error('missing expert smelting')
+    var out = new (Java.loadClass('java.util.ArrayList'))(cured.getOutputs())
+    if (out.size() != 1 || out.get(0).getItemStack().getCount() != 1 ||
+        String(out.get(0).getItemStack().id) != 'everlit:expert_cured_t1') throw Error('wrong cured output')
+  }
+  if (!state.artisanChecked) {
+    console.info('[everlit-ci] artisan ' + state.which + ' live=' + (b ? long : short).length + ' EMI=' + seen.join(','))
+    state.artisanChecked = true
+  }
+  return cured
+}
+
 function everlitWorldInspect(mc, state) {
   var Api = Java.loadClass('dev.emi.emi.api.EmiApi')
   var RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
@@ -38,7 +67,8 @@ function everlitWorldInspect(mc, state) {
       String(client.getResultItem(mc.level.registryAccess()).id) != wanted.output) {
     throw Error('client recipes ' + wanted.id)
   }
-  return recipe
+  var cured = everlitWorldArtisan(mc, state, manager, RL)
+  return state.product ? cured : recipe
 }
 
 function everlitWorldStep(state, step) {
@@ -85,7 +115,19 @@ function everlitWorldPulse(mc) {
     state.which = result
     state.frames = 0
     state.ready = 0
+    state.artisanChecked = false
+    state.product = false
     everlitWorldStep(state, 'ready')
+    return
+  }
+  if (state.step == 'cured') {
+    state.product = true
+    state.frames = 0
+    // 对照卡和固化胚同属熔炼，必须真的换页，不能把上一张卡的两帧重复计数。
+    var previous = mc.screen
+    Java.loadClass('dev.emi.emi.api.EmiApi').displayRecipe(everlitWorldInspect(mc, state))
+    if (!previous || !mc.screen || previous.equals(mc.screen)) throw Error('unchanged smelting page')
+    everlitWorldStep(state, 'page')
     return
   }
   if (state.step == 'rendered') {
@@ -138,8 +180,9 @@ ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Render$Post', f
     if (!screen.getFocusedCategory().equals(recipe.getCategory())) throw Error('wrong EMI page')
     if (++state.frames < 2) return
     console.info('[everlit-world] render=' + state.which + ' frames=' + state.frames + ' ' +
-      recipe.getId() + ' ' + everlitWorldExpect(state.which).output + ' category=' + recipe.getCategory().getId())
-    everlitWorldStep(state, 'rendered')
+      recipe.getId() + ' ' + (state.product ? 'everlit:expert_cured_t1' : everlitWorldExpect(state.which).output) +
+      ' category=' + recipe.getCategory().getId())
+    everlitWorldStep(state, state.which == 'B' && !state.product ? 'cured' : 'rendered')
   } catch (error) {
     everlitWorldFail(state, error)
   }

@@ -62,6 +62,8 @@ def verify(lines):
         expected.extend(["marker=" + str(c == "B").lower(), f"loaded={c} tick=0 {identity} ores=176",
                          "start", "light", r"end frames=[1-9][0-9]*",
                          f"render={c} frames=2 {identity} category=minecraft:smelting"])
+        if c == "B":
+            expected.append("render=B frames=2 everlit:expert_cured_t1 everlit:expert_cured_t1 category=minecraft:smelting")
         if c != "C":
             expected.append("unloaded=" + c)
     expected.append(r"complete ms=[1-9][0-9]*")
@@ -71,4 +73,4 @@ def verify(lines):
             return False, f"第 {i + 1} 条应为 {entry}，实际 {actual[:140]}"
     if len(traces) != len(expected) or int(traces[-1].split("=")[1]) > 260000:
         return False, "额外记录或切档超时"
-    return True, "普通青柠 → 专家橙 → 普通青柠，三次第 0 刻和 EMI 各两帧都一致，切档 " + traces[-1][12:] + " ms"
+    return True, "普通青柠 → 专家橙和固化胚 → 普通青柠，三次第 0 刻和四次 EMI 各两帧都一致，切档 " + traces[-1][12:] + " ms"

@@ -61,7 +61,7 @@ def restore_legacy_prices(page, q):
         assert q["tasks"].pop() == {"submit": SEAL, "count": 1}
 
 
-VOLCANO_RECORDS = {"expedition4_volcano", "expedition4_shard"}
+GUILD_READING = {"expedition4_volcano", "expedition4_shard", "artisan_expert"}
 
 
 def legacy_page(chapter, count):
@@ -960,7 +960,7 @@ class Expansion(unittest.TestCase):
     def test_phase1_book_and_finish(self):
         # 同时核对两页清单和实际生成的任务，包含新加在页尾的可选任务。
         scope = [key for key in self.quests if reach.quest_chapter(key) == 1]
-        self.assertEqual(381, len(scope))
+        self.assertEqual(382, len(scope))
         # 仅源码仓库带设计文档。导出环境始终执行下方任务条件检查。
         docs = ci_inputs.ROOT / "docs"
         if (docs / "ch1.md").exists() or (docs / "PHASE1.md").exists():
@@ -1035,7 +1035,7 @@ class Expansion(unittest.TestCase):
                     self.assertIn(obj["id"], text)
         self.assertCountEqual(found, [q["key"] for q in source])
         for q in source[old:]:
-            if q["key"] in VOLCANO_RECORDS:
+            if q["key"] in GUILD_READING:
                 self.assertFalse(q.get("rewards"))
                 continue
             self.assertTrue(q["optional"])
@@ -1046,8 +1046,139 @@ class Expansion(unittest.TestCase):
         self.assertTrue({f"everlit:kindling_{guild}_t{n}" for n in range(1, 8)} <= outputs)
         return outputs
 
+    def test_expert_artisan_worlds(self):
+        rows = everlit_gen.tiered_recipes(ci_inputs.ROOT / "design/sheets")
+        ordinary = {r["id"]: r for r in everlit_gen.world_recipes(rows, "ordinary")}
+        expert = {r["id"]: r for r in everlit_gen.world_recipes(rows, "expert")}
+        short = {"kindling_blank_artisan_t1", "kindling_artisan_t1"}
+        long = {f"expert_{part}_t1" for part in ("ring", "cut", "gear", "blank", "paste", "cured", "kindling")}
+        self.assertEqual(ordinary.keys() - expert.keys(), short)
+        self.assertEqual(expert.keys() - ordinary.keys(), long)
+        ring = expert["expert_ring_t1"]
+        for bad in [dict(ring, world="expertt"), dict(ring, type="gtceu"), dict(ring, world="ordinary"),
+                    dict(ring, id="kindling_builder_t1"), dict(ring, replaces=["minecraft:iron_ingot"])]:
+            with self.assertRaises(ValueError):
+                everlit_gen.build_recipes([bad])
+        with self.assertRaises(ValueError):
+            everlit_gen.world_recipes(rows, "both")
+        with tempfile.TemporaryDirectory() as td:
+            folder = Path(td)
+            ci_inputs.write_recipe_tests(folder)
+            normal = json.loads((folder / "machines_expected.json").read_text())["runs"]
+            only = json.loads((folder / "expert_expected.json").read_text())
+            actual = {r["id"]: r for r in only["runs"]}
+            expected = json.loads((folder / "recipes_expected.json").read_text())
+            self.assertEqual(set(only["present"]), {"everlit:" + i for i in long})
+            self.assertEqual(set(only["absent"]), {"everlit:" + i for i in short | {"expert_marker"}})
+            self.assertTrue(set(only["present"]) <= set(expected["absent"]))
+            self.assertTrue("everlit:expert_marker" in expected["absent"])
+            self.assertEqual(len(only["runs"]), 7)
+            self.assertEqual(set(actual), long)
+            for sample in json.loads((ci_inputs.ROOT / "tools/ci/material_runs.json").read_text()):
+                self.assertIn(sample, normal)
+            self.assertTrue(short <= {r["id"] for r in normal})
+            self.assertFalse(long & {r["id"] for r in normal})
+        def step(table, name, machine, ingredients, products):
+            self.assertEqual(table[name]["kind"], machine)
+            self.assertCountEqual(table[name]["inputs"], [[part, 1] for part in ingredients])
+            self.assertEqual(table[name]["outputs"], products)
+            self.assertFalse(table[name].get("heat"))
+        plate, flint = "gtceu:iron_plate", "minecraft:flint"
+        blank, fire = "everlit:kindling_blank_artisan_t1", "everlit:kindling_artisan_t1"
+        ring, cut, gear, paste, cured = ("everlit:expert_" + k + "_t1" for k in ("ring", "cut", "gear", "paste", "cured"))
+        finish = [[fire, 4], ["gtceu:ash_dust", 1]]
+        base = {r["id"]: r for r in normal}
+        step(base, blank[8:], "create:compacting", [plate, plate, flint, flint, "create:andesite_alloy"], [[blank, 4]])
+        step(base, fire[8:], "create:mixing", [blank] * 4 + ["minecraft:charcoal"] * 2, finish)
+        step(actual, ring[8:], "create:compacting", [plate, plate, "create:cogwheel"], [[ring, 1]])
+        step(actual, cut[8:], "create:cutting", [ring], [[cut, 1]])
+        step(actual, gear[8:], "create:splashing", [cut], [[gear, 1], ["minecraft:iron_nugget", 1]])
+        step(actual, "expert_blank_t1", "create:compacting", [gear, flint, flint], [[blank, 4]])
+        step(actual, paste[8:], "create:mixing", ["gtceu:charcoal_dust"] * 2 + ["minecraft:clay_ball"], [[paste, 1]])
+        step(actual, cured[8:], "minecraft:smelting", [blank], [[cured, 1]])
+        self.assertEqual(actual[cured[8:]]["ticks"], 200)
+        step(actual, "expert_kindling_t1", "create:mixing", [cured] * 4 + [paste], finish)
+        self.assertEqual(self.quests["ch1_tribute_artisan"]["tasks"], [{"submit": fire, "count": 16}])
+
+    def test_expert_optional_card(self):
+        q = self.quests["artisan_expert"]
+        self.assertTrue(q["optional"])
+        self.assertEqual(q["deps"], ["artisan_intro"])
+        self.assertEqual(q["tasks"], [{"check": True}])
+        self.assertFalse(q.get("rewards"))
+        self.assertFalse(any("artisan_expert" in other.get("deps", []) for other in self.quests.values()))
+        for loc, words in [("zh_cn", ["研钵", "出染料", "两块铁板", "一粒铁", "十六个", "重启专服"]),
+                           ("en_us", ["Mortar", "dye", "two iron plates", "iron nugget", "16 kindling", "restart"])]:
+            lang = json.loads((ci_inputs.ROOT / f"pack/kubejs/assets/everlit/lang/{loc}.json").read_text())
+            text = " ".join(lang[everlit_quests.client_key(f"everlit.quest.artisan_expert.text{i}")]
+                            for i, line in enumerate(q["text"]) if line)
+            for word in words + ["/everlit_expert", "1–4", "5–7", "8–10", "11–13", "14–15"]:
+                self.assertIn(word, text)
+            for key in ("pending", "unavailable", "started", "on", "off", "owner", "late"):
+                self.assertTrue(lang["everlit.expert." + key])
+
+    def test_expert_boot_phases(self):
+        # KubeJS 的同优先级脚本顺序不固定。首次生效时必须先由产品代码处理待重启状态。
+        base = ci_inputs.ROOT
+        ci = base / "tools/ci"
+        def priority(path):
+            match = re.search(r"^// priority: (-?\d+)", path.read_text(), re.M)
+            return int(match[1]) if match else 0
+        start = priority(base / "pack/kubejs/server_scripts/everlit_expert.js")
+        self.assertLess(priority(ci / "everlit_ci_selftest.js"), start)
+        self.assertLess(priority(ci / "everlit_ci_world_recipes.js"), start)
+        # JsonIO.write 不创建父目录。登记夹具时先创建三份独立的输出位置。
+        boot = (ci / "boot_test.sh").read_text().split("run_server first")[0]
+        mkdir = {arg for line in boot.splitlines() if line.startswith("mkdir -p ") for arg in line.split()[2:]}
+        dump = (ci / "everlit_ci_dump.js").read_text()
+        for path in ("everlit", "everlit-second", "everlit-expert"):
+            out = "kubejs/exported/" + path
+            self.assertIn(out, mkdir)
+            self.assertIn("'" + out + "/'", dump)
+        self.assertLess(dump.index("expert_round.json"), dump.index("second_round.json"))
+
+    def test_expert_failure_evidence(self):
+        rows = everlit_gen.tiered_recipes(ci_inputs.ROOT / "design/sheets")
+        def example(which):
+            details = {"everlit:" + r["id"]: r for r in everlit_gen.world_recipes(rows, which)}
+            return list(details), details
+        ordinary, active = example("ordinary"), example("expert")
+        def check(ordinary, active, restart):
+            return verify_boot.expert_switch(rows, ordinary, active, restart)[0]
+        self.assertTrue(check(ordinary, active, active))
+        self.assertFalse(check(ordinary, ordinary, active))
+        self.assertFalse(check(ordinary, active, ordinary))
+        for k in ("everlit:expert_marker", "everlit:kindling_artisan_t1"):
+            contaminated = active[0] + [k], {**active[1], k: {}}
+            self.assertFalse(check(ordinary, contaminated, contaminated))
+        self.assertFalse(check(ordinary, (active[0][:-1], active[1]), active))
+        for rid in ("everlit:expert_blank_t1", "everlit:kindling_builder_t1"):
+            damaged = copy.deepcopy(active)
+            damaged[1][rid]["count"] = 40
+            self.assertFalse(check(ordinary, active, damaged))
+            if rid in ordinary[1]:
+                self.assertFalse(check(ordinary, damaged, damaged))
+        runs = ci_inputs.machine_runs([r for r in rows if r.get("world") == "expert"], include_materials=False)
+        entries = [dict(name=k, ok=True, detail="") for k in ("机器实跑：读到了清单", "第 0 刻专家档只有长配方且没有标记")]
+        for run in runs:
+            n = 8 if run["id"] == "expert_cured_t1" else 2
+            entries.append(dict(name="机器实跑：" + run["id"] + "（" + run["kind"] + "，测试）", ok=True,
+                                detail=f"堵料 220 刻，同机连续 {n} 批，含全部副产物"))
+        def batches(items, finished=True):
+            return verify_boot.expert_batches({"finished": finished, "results": items}, runs)[0]
+        self.assertTrue(batches(entries))
+        self.assertFalse(batches(entries, False))
+        for i, entry in enumerate(entries):
+            self.assertFalse(batches(entries[:i] + entries[i + 1:]))
+            self.assertFalse(batches(entries[:i] + [{**entry, "ok": False}] + entries[i + 1:]))
+            if i >= 2:
+                self.assertFalse(batches(entries[:i] + [{**entry, "detail": "220 刻"}] + entries[i + 1:]))
+                if runs[i - 2]["kind"] not in ("create:cutting", "create:splashing"):
+                    self.assertFalse(batches(entries[:i] + [{**entry, "detail": entry["detail"].replace("220", "20")}] +
+                                             entries[i + 1:]))
+
     def test_artisan_tier_pages(self):
-        outputs = self.assert_guild_pages("artisan", 48, [16, 16, 17, 13, 13, 10, 8])
+        outputs = self.assert_guild_pages("artisan", 48, [17, 16, 17, 13, 13, 10, 8])
         self.assertTrue({"pneumaticcraft:empty_pcb", "pneumaticcraft:transistor",
                          "pneumaticcraft:capacitor", "ad_astra:ostrum_plate",
                          "everlit:press_artisan_t7", "create:mechanical_mixer"} <= outputs)
@@ -1357,7 +1488,7 @@ class Expansion(unittest.TestCase):
             finishes = {f"{guild}{n if n > 1 else ''}_kindling" for n in range(1, 8)}
             self.assertTrue(finishes <= self.quests.keys())
             for q in self.pages[guild]["quests"]:
-                if q["key"] in VOLCANO_RECORDS:
+                if q["key"] in GUILD_READING:
                     self.assertFalse(q.get("rewards"))
                     continue
                 finish = q["key"] in finishes
@@ -1459,7 +1590,9 @@ class Expansion(unittest.TestCase):
                         name = page["key"]
                         totals[name] = totals.get(name, 0) + reward["count"]
         for g in reach.GUILDS:
-            normal = sum(not q.get("repeatable") and q["key"] not in VOLCANO_RECORDS for q in self.pages[g]["quests"])
+            normal = sum(not q.get("repeatable") and q["key"] not in GUILD_READING for q in self.pages[g]["quests"])
+            if g == "artisan":
+                self.assertEqual(totals[g], 156)
             if g == "expedition":
                 self.assertEqual(totals[g], 165)
             self.assertEqual(totals.pop(g), normal + 7 * 9)
@@ -2678,15 +2811,17 @@ class PhaseOne(unittest.TestCase):
                           f"[everlit-world] loaded={c} tick=0 {recipe} ores=176",
                           "[everlit-opening] start", "[everlit-opening] light", "[everlit-opening] end frames=45",
                           f"[everlit-world] render={c} frames=2 {recipe} category=minecraft:smelting"])
+            if c == "B":
+                lines.append("[everlit-world] render=B frames=2 everlit:expert_cured_t1 everlit:expert_cured_t1 category=minecraft:smelting")
             if c != "C":
                 lines.append("[everlit-world] unloaded=" + c)
         lines.append("[everlit-world] complete ms=135013")
-        self.assertEqual(world_probe.verify(lines), (True, "普通青柠 → 专家橙 → 普通青柠，三次第 0 刻和 EMI 各两帧都一致，切档 135013 ms"))
+        self.assertEqual(world_probe.verify(lines), (True, "普通青柠 → 专家橙和固化胚 → 普通青柠，三次第 0 刻和四次 EMI 各两帧都一致，切档 135013 ms"))
         for i in range(len(lines)):
             self.assertFalse(world_probe.verify(lines[:i] + lines[i + 1:])[0])
         for i, before, after in [(6, "=A", "=B"), (7, "true", "false"), (8, "tick=0", "tick=1"), (12, "orange", "lime"),
-                                 (19, "normal", "expert"), (11, "45", "0"), (8, "ores=176", "ores=175"),
-                                 (20, "135013", "260001")]:
+                                 (20, "normal", "expert"), (13, "cured", "blank"), (11, "45", "0"), (8, "ores=176", "ores=175"),
+                                 (21, "135013", "260001")]:
             record = lines.copy()
             record[i] = record[i].replace(before, after)
             self.assertFalse(world_probe.verify(record)[0])
@@ -2961,7 +3096,8 @@ class PhaseOne(unittest.TestCase):
             self.assertEqual([16, 16, 16], [t[2] for t in case["tributes"]])
             self.assertEqual([expected["ids"]["ch1_ignite"]], case["deps"])
         recipes = json.loads((ci_inputs.ROOT / "design/sheets/recipes.json").read_text(encoding="utf-8"))
-        required = {r["id"] for r in recipes if r["type"] in ("custom", "gtceu") and r["id"].endswith("_t1")}
+        ordinary = everlit_gen.world_recipes(recipes, "ordinary")
+        required = {r["id"] for r in ordinary if r["type"] in ("custom", "gtceu") and r["id"].endswith("_t1")}
         self.assertEqual(required, {r["id"] for r in runs if r["id"].endswith("_t1")})
         self.assertEqual(11, len(required))
         sheet = everlit_quests.load(ci_inputs.ROOT)

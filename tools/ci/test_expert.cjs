@@ -1,16 +1,45 @@
-// 用实际注册的指令和开关函数核对权限、昼夜边界和幂等性。真正的关服重开由专服测。
+// 实际开关、指令与生成脚本。专服另用同一世界验证保存和机器出货。
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 const vm = require('node:vm')
-const source = fs.readFileSync(path.resolve(__dirname, '../../pack/kubejs/server_scripts/everlit_expert.js'), 'utf8')
-function instance({owner = true, op = false, now = 0, towers = [], stage = '', data = new Map()} = {}) {
-  let enabled = 0
-  const events = []
-  const profile = {}
+const read = name => fs.readFileSync(path.resolve(__dirname, '../../' + name), 'utf8')
+const source = read('pack/kubejs/server_scripts/everlit_expert.js')
+const pack = 'everlit:artisan_expert'
+const marker = 'everlit:expert_marker'
+const key = 'everlit_expert_rule'
+class List extends Array {
+  static get [Symbol.species]() { return Array }
+  constructor(values) { super(...values) }
+  contains(x) { return this.includes(x) }
+  add(x) { this.push(x) }
+  remove(x) { if (this.includes(x)) this.splice(this.indexOf(x), 1) }
+}
+class Packs {
+  constructor(yes, no) { this.getEnabled = () => yes; this.getDisabled = () => no }
+}
+class Config {
+  constructor(packs, flags) { this.dataPacks = () => packs; this.enabledFeatures = () => flags }
+}
+function instance({owner = true, op = false, now = 0, towers = [], stage = '', data = new Map(),
+  config = new Config(new Packs(new List(['vanilla','mod:keep']), new List([pack,'mod:off'])), {}),
+  available = true} = {}) {
+  let enabled = 0, loaded, active
+  const events = [], profile = {}, live = new List(config.dataPacks().getEnabled())
+  const flags = config.enabledFeatures()
   const server = {
     persistentData: {getInt: k => data.get(k) || 0, putInt: (k, n) => data.set(k, n)},
-    isSingleplayerOwner(p) { assert.equal(p, profile); return owner }
+    isSingleplayerOwner(p) { assert.equal(p, profile); return owner },
+    getPackRepository: () => ({isAvailable: id => available && id === pack, getSelectedIds: () => live}),
+    getWorldData: () => ({getDataConfiguration: () => config, setDataConfiguration(c) { config = c }}),
+    getRecipeManager: () => ({byKey: id => ({isPresent: () => String(id) ===
+      (live.contains(pack) ? 'everlit:expert_kindling_t1' : 'everlit:kindling_artisan_t1')})}),
+    getTickCount: () => 45
+  }
+  const classes = {
+    'net.minecraft.resources.ResourceLocation': String, 'java.util.ArrayList': List,
+    'net.minecraft.world.level.WorldDataConfiguration': Config, 'net.minecraft.world.level.DataPackConfig': Packs,
+    'net.minecraftforge.server.ServerLifecycleHooks': {getCurrentServer: () => active}
   }
   const player = {server, getGameProfile: () => profile, stages: {has: k => k === stage}, tell: k => events.push(k)}
   const src = {getPlayerOrException: () => player, hasPermission(n) { assert.equal(n, 2); return op }}
@@ -23,44 +52,80 @@ function instance({owner = true, op = false, now = 0, towers = [], stage = '', d
     executes(fn) { command[name] = () => fn({getSource: () => src}); return this },
     then() { return this }
   })
-  vm.runInNewContext(source, {
-    global, Text: {translate: k => k},
-    ServerEvents: {commandRegistry(fn) { fn({commands: {literal}, register() {}}) }}
-  })
+  vm.runInNewContext(source, {global, Text: {translate: k => k}, Java: {loadClass: k => classes[k]},
+    ServerEvents: {loaded(fn) { loaded = fn }, commandRegistry(fn) { fn({commands: {literal}, register() {}}) }}})
   const api = global.everlitExpert
-  return {data, events, command, start: () => api.start(src), on: () => api.on(server), count: () => enabled}
+  loaded({server})
+  return {data, events, command, start: () => api.start(src), on: () => api.on(server), count: () => enabled,
+    pending: () => api.pending(server), config: () => config, live, flags,
+    saveAfterReload(c) { config = c; assert.equal(api.save(server), true) },
+    recipes(selected, reload = false) {
+      active = reload ? server : null
+      let deletes = 0
+      const result = api.recipes({
+        forEachRecipe(query, fn) {
+          assert.equal(query.id, marker)
+          if (selected) fn({getId: () => marker})
+        },
+        remove(query) { assert.equal(query.id, marker); deletes++ }
+      })
+      assert.equal(deletes, Number(selected))
+      return result
+    }
+  }
 }
 for (const [config, reason] of [
   [{owner:false}, 'owner'], [{owner:false,now:24000}, 'owner'], [{now:24000}, 'late'],
   [{now:24001,op:true}, 'late'], [{towers:[{lit:false}]}, 'late'], [{stage:'everlit_lit_ch1'}, 'late'],
-  [{stage:'everlit_lit_final'}, 'late']
+  [{stage:'everlit_lit_final'}, 'late'], [{available:false}, 'unavailable']
 ]) {
   const x = instance(config)
   assert.equal(x.start(), reason)
   assert.equal(x.command.start(), 0)
   assert.deepEqual(x.events, ['everlit.expert.' + reason])
   assert.equal(x.on(), false)
+  assert.equal(x.pending(), false)
+  assert.equal(x.config().dataPacks().getEnabled().contains(pack), false)
   assert.equal(x.count(), 0)
   assert.equal(x.data.size, 0)
 }
 for (const config of [{now:23999}, {owner:false,op:true}]) {
   const x = instance(config)
+  const old = x.config()
   assert.equal(x.command.everlit_expert(), 0)
   assert.equal(x.start(), 'started')
-  assert.equal(x.data.get('everlit_expert_rule'), 1)
-  assert.equal(x.on(), true)
-  assert.equal(x.start(), 'on')
+  assert.equal(x.data.get(key), 2)
+  assert.equal(x.on(), false)
+  assert.equal(x.pending(), true)
+  assert.equal(x.start(), 'pending')
   assert.equal(x.command.start(), 1)
-  assert.equal(x.count(), 1)
-  const restored = instance({data: new Map(x.data), now:24001, towers:[{}]})
+  assert.equal(x.count(), 0)
+  assert.equal(x.live.contains(pack), false)
+  assert.equal(old.dataPacks().getEnabled().contains(pack), false)
+  assert.equal(old.dataPacks().getDisabled().contains(pack), true)
+  assert.equal(x.recipes(true, true), false)
+  x.saveAfterReload(old)
+  assert.deepEqual([...x.config().dataPacks().getEnabled()], ['vanilla', 'mod:keep', pack])
+  assert.deepEqual([...x.config().dataPacks().getDisabled()], ['mod:off'])
+  assert.equal(x.config().enabledFeatures(), x.flags)
+  const restored = instance({config:x.config(), data: new Map(x.data), now:24001, towers:[{}]})
+  assert.equal(restored.live.contains(pack), true)
+  assert.equal(restored.recipes(true), true)
+  assert.equal(restored.recipes(false, true), true)
   assert.equal(restored.on(), true)
+  assert.equal(restored.pending(), false)
   assert.equal(restored.start(), 'on')
-  assert.equal(restored.count(), 0)
+  assert.equal(restored.command.start(), 1)
+  assert.equal(restored.count(), 1)
+  assert.equal(restored.data.get(key), 1)
   assert.equal(instance().on(), false)
 }
 const fresh = instance()
 assert.equal(fresh.command.start(), 1)
 assert.equal(fresh.command.everlit_expert(), 1)
-assert.deepEqual(fresh.events, ['everlit.expert.started', 'everlit.expert.on'])
-assert.equal(fresh.count(), 1)
-console.log('专家档开局权限、首日边界、灯塔和阶段拒收、重复开启与隔离通过')
+assert.deepEqual(fresh.events, ['everlit.expert.started', 'everlit.expert.pending'])
+assert.equal(fresh.count(), 0)
+const restored = instance({data: new Map([[key, 1]])})
+assert.equal(restored.pending(), true)
+assert.equal(restored.config().dataPacks().getEnabled().contains(pack), true)
+console.log('专家档开局权限、首日边界、灯塔、阶段、待重启、重载、重新入档和重复开启通过')

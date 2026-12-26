@@ -91,6 +91,38 @@ for (const [key, expected, other, dye] of [['A', normal, expert, 'lime'], ['B', 
   color = dye
   indexed = new Map([[expected.getId(), expected]])
   registry = new Map(indexed)
+  const ids = key == 'B' ? ['expert_ring_t1','expert_cut_t1','expert_gear_t1','expert_blank_t1','expert_paste_t1',
+    'expert_cured_t1','expert_kindling_t1'] : ['kindling_artisan_t1','kindling_blank_artisan_t1']
+  ids.forEach(id => registry.set('everlit:' + id, {}))
+  const cured = 'everlit:expert_cured_t1'
+  const live = {getId: () => cured, getOutputs: () => [{getItemStack: () => ({id:cured,getCount: () => 1})}]}
+  if (key === 'B') {
+    assert.throws(() => test(key), /missing expert smelting/)
+    indexed.set(cured, live)
+    assert.equal(ctx.everlitWorldInspect(mc, {which:key, product:true}), live)
+    const page = {which:key, step:'cured', frames:2, start:now, since:now}
+    const savedState = ctx.EVERLIT_WORLDS
+    ctx.EVERLIT_WORLDS = page
+    mc.screen = {equals(x) {return this === x}}
+    api.displayRecipe = chosen => assert.equal(chosen, live)
+    assert.throws(() => ctx.everlitWorldPulse(mc), /unchanged smelting page/)
+    api.displayRecipe = chosen => {assert.equal(chosen, live); mc.screen = {}}
+    ctx.everlitWorldPulse(mc)
+    assert.equal(page.step, 'page')
+    assert.equal(page.frames, 0)
+    ctx.EVERLIT_WORLDS = savedState
+    delete api.displayRecipe
+    delete mc.screen
+  } else {
+    indexed.set(cured, live)
+    assert.throws(() => test(key), /artisan sync/)
+    indexed.delete(cured)
+  }
+  for (const id of ids) {
+    registry.delete('everlit:' + id)
+    assert.throws(() => test(key), /artisan sync/)
+    registry.set('everlit:' + id, {})
+  }
   assert.equal(test(key), expected)
   for (const entries of [indexed, registry]) {
     entries.set(other.getId(), other)
@@ -131,15 +163,17 @@ function packList(...ids) {
   return {list, add: k => list.add(k), contains: k => list.has(k), remove: k => list.delete(k)}
 }
 const marker = 'everlit_test:optional_expert'
+const artisan = 'everlit:artisan_expert'
+assert.throws(() => cli.everlitWorldSelect('B', packList(artisan), packList()))
 const flat = 'everlit_test:optional_flat'
 assert.throws(() => cli.everlitWorldSelect('B', packList(flat), packList()))
 assert.throws(() => cli.everlitWorldSelect('B', packList(marker), packList()))
 assert.throws(() => cli.everlitWorldSelect('A', packList(), packList()))
 for (const which of ['B', 'C']) {
-  const enabled = packList('vanilla'), disabled = packList('experiment', marker, flat)
+  const enabled = packList('vanilla'), disabled = packList('experiment', marker, flat, artisan)
   cli.everlitWorldSelect(which, enabled, disabled)
-  assert.deepEqual([...enabled.list], which === 'B' ? ['vanilla', flat, marker] : ['vanilla', flat])
-  assert.deepEqual([...disabled.list], which === 'B' ? ['experiment'] : ['experiment', marker])
+  assert.deepEqual([...enabled.list], which === 'B' ? ['vanilla', flat, marker, artisan] : ['vanilla', flat])
+  assert.deepEqual([...disabled.list], which === 'B' ? ['experiment'] : ['experiment', marker, artisan])
 }
 console.log('标记只在 B 启用，A 意外启用时拒绝，其他数据包保持不变')
 
@@ -250,6 +284,8 @@ function oreEvidence(warm, damage) {
     getRecipeManager: () => manager, getPackRepository: () => ({isAvailable: () => true, getSelectedIds: () => selected}),
     overworld: () => ({getChunkSource: () => ({getGenerator: () => terrain})}),
     getTickCount: () => 0, registryAccess() {}}
+  ctx2.global.everlitExpert = {pack:artisan, on:() => false, pending:() => false}
+  ctx2.global.everlitDanger = {scale:() => 1}
   const saved = ctx2.global.everlitCiOreReceipt
   ctx2.onLoaded({server})
   const keys = Array.from(registry).sort()
