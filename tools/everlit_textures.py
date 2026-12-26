@@ -740,6 +740,36 @@ def draw(row):
         return draw_trophy(row)
     item_id = row["id"]
     tier = max(1, number_at_end(item_id))
+    if item_id == "builder_mortar_t4":
+        c = Canvas()
+        deep, dark, mid, light, high = tones(rgb(row["color"]))
+        c.spans({5: (6, 9), 6: (4, 10), 7: (3, 12), 8: (2, 13), 9: (3, 12), 10: (4, 11)},
+                lambda x, y: (high, light, mid, dark)[min(3, (y - 5) // 2 + int(x > 9))])
+        for x, y in ((4, 7), (8, 6), (9, 8), (6, 9), (11, 9)):
+            c.set(x, y, dark if y < 9 else deep)
+        for i in range(5):
+            c.set(9 + i, 6 - i, (152, 97, 58))
+            c.set(10 + i, 6 - i, (232, 157, 83))
+        c.rect(7, 7, 10, 7, (88, 116, 136))
+        c.rect(6, 8, 9, 8, (178, 209, 229))
+        draw_base(c, tier)
+        c.outline(INK)
+        return c
+    if item_id.startswith("kiln_batch_t"):
+        c = Canvas()
+        deep, dark, mid, light, high = tones(rgb(row["color"]))
+        c.rect(2, 4, 13, 10, deep)
+        for x in (2, 6, 10):
+            c.rect(x, 4, x + 2, 9, mid)
+            c.rect(x, 3, x + 2, 4, light)
+            c.set(x, 3, high)
+            c.rect(x + 2, 5, x + 2, 9, dark)
+        c.rect(2, 7, 13, 7, TIER_METAL[tier][0])
+        c.rect(6, 7, 8, 8, TIER_METAL[tier][2])
+        c.set(7, 7, INK)
+        draw_base(c, tier)
+        c.outline(INK)
+        return c
     if item_id == "rune_socket_t2":
         c = Canvas()
         deep, dark, mid, light, high = tones(rgb(row["color"]))

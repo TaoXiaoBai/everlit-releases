@@ -48,7 +48,8 @@ def write_recipe_tests(out_dir: Path):
             grid = _grid(r)
             remains = r.get("test_remains", r.get("keep", []))
             crafts.append({"name": r["id"], "grid": grid, "out": r["output"], "count": int(r.get("count", 1)), "remains": remains, "negative": False, "stage": r.get("stage", "")})
-            if r["id"] in ("rune_socket_t2", "kindling_blank_expedition_t2", "kindling_blank_builder_t2"):
+            if r["id"] in ("rune_socket_t2", "kindling_blank_expedition_t2", "kindling_blank_builder_t2",
+                            "kiln_batch_t4", "kiln_batch_t7"):
                 # 第二批换摆位，再检查一次无序合成的产物、余料和证件。
                 crafts.append({**crafts[-1], "name": r["id"] + "（第二批）", "grid": grid[::-1]})
             # 反例：拿掉最后一样原料，就不该再做出这个东西
@@ -56,6 +57,10 @@ def write_recipe_tests(out_dir: Path):
             short = list(grid)
             short[last] = ""
             crafts.append({"name": r["id"] + "（少一样原料）", "grid": short, "out": r["output"], "count": 0, "remains": [], "negative": True})
+            if r["id"] in ("kiln_batch_t4", "kiln_batch_t7"):
+                bare = ["" if cell == "everlit:builder_mortar_t4" else cell for cell in grid]
+                crafts.append({"name": r["id"] + "（不放灰浆）", "grid": bare, "out": r["output"],
+                               "count": 0, "remains": [], "negative": True})
             # 反例：不消耗的那样东西（碎片、许可证）也必须在场
             for kept in r.get("keep", []):
                 without = ["" if cell == kept else cell for cell in grid]
@@ -145,6 +150,9 @@ def machine_runs(recipes):
             run["inputs"] = [_ing(j["ingredient"])]
             run["outputs"] = [[j["result"], 1]]
             run["ticks"] = int(j["cookingtime"])
+        elif kind == "minecraft:stonecutting":
+            run["inputs"] = [_ing(j["ingredient"])]
+            run["outputs"] = [[j["result"], int(j["count"])]]
         elif early and kind == "farmersdelight:cutting":
             run["inputs"] = [_ing(x) for x in j["ingredients"]]
             run["outputs"] = [_ing(x) for x in j["result"]]

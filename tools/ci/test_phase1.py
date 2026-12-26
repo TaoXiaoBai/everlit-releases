@@ -1059,10 +1059,32 @@ class Expansion(unittest.TestCase):
             permit = self.quests[f"builder{n}_permit"]
             self.assertEqual(self.quests[f"builder{n}_{prep}"]["deps"], permit["deps"])
             self.assertIn(f"builder{n}_permit", self.quests[f"builder{n}_kindling"]["deps"])
-            craft = rows["kindling_blank_builder_t2" if n == 2 else f"kindling_builder_t{n}"]
+            craft_id = "kindling_blank_builder_t2" if n == 2 else f"kindling_builder_t{n}"
+            if n in (4, 7):
+                craft_id = f"kiln_batch_t{n}"
+            craft = rows[craft_id]
             self.assertIn(f"everlit:permit_t{n}", craft["ingredients"])
-            self.assertEqual(craft["count"], 4 if n < 5 else 16)
+            self.assertEqual(craft["keep"], [f"everlit:permit_t{n}"])
+            self.assertEqual(craft["count"], 1 if n in (4, 7) else 4 if n < 5 else 16)
         self.assertEqual(self.quests["builder7_pair"]["tasks"][0]["count"], 2)
+
+    def test_mortar_and_stonecutter_batches(self):
+        rows = everlit_gen.read_json(ci_inputs.ROOT / "design/sheets/recipes.json", [])
+        runs = {r["id"]: r for r in ci_inputs.machine_runs(rows)}
+        mortar = runs["builder_mortar_t4"]
+        self.assertEqual((mortar["kind"], mortar["heat"]), ("create:mixing", ""))
+        self.assertCountEqual(mortar["inputs"], [["minecraft:gravel", 1], ["minecraft:clay_ball", 1],
+                                                 ["immersiveengineering:concrete", 1]])
+        self.assertEqual(mortar["outputs"], [["everlit:builder_mortar_t4", 2]])
+        for tier, n, batches, spare in ((4, 4, 32, 48), (7, 16, 64, 32)):
+            rid = f"kindling_builder_t{tier}"
+            self.assertEqual(runs[rid]["kind"], "minecraft:stonecutting")
+            self.assertEqual(runs[rid]["inputs"], [[f"everlit:kiln_batch_t{tier}", 1]])
+            self.assertEqual(runs[rid]["outputs"], [["everlit:" + rid, n]])
+            self.assertEqual(n * batches, 2 ** (tier + 3))
+            press = runs["builder_panel_t4" if tier == 4 else "press_builder_t7"]
+            self.assertEqual(press["outputs"][1], ["minecraft:gravel", 1])
+            self.assertEqual((2 if tier == 4 else 1) * batches - batches // 2, spare)
 
     def test_line_guides_and_machine_load(self):
         english = everlit_gen.read_json(ci_inputs.ROOT / "design/sheets/quests_en.json", {})
@@ -2878,6 +2900,7 @@ class PhaseOne(unittest.TestCase):
                 if row["tag"].startswith("everlit:export_")}
         recipes = json.loads((root / "recipes.json").read_text(encoding="utf-8"))
         presses = {r["id"]: r for r in recipes if re.fullmatch(r"press_[a-z]+_t[3-7]", r["id"])}
+        rows = {r["id"]: r for r in recipes}
         expanded = set()
         restored = []
         used = set()
@@ -2885,6 +2908,17 @@ class PhaseOne(unittest.TestCase):
             m = re.fullmatch("kindling_(?:blank_)?([a-z]+)_t([3-7])", recipe["id"])
             if not m:
                 continue
+            if m[1] == "builder" and m[2] in ("4", "7"):
+                # 把切石的一整批折回持证工作台，仅扣掉逐项核过的新增灰浆。
+                batch_id = "kiln_batch_t" + m[2]
+                cut = recipe
+                recipe = rows[batch_id]
+                self.assertEqual(recipe["output"], "everlit:" + batch_id)
+                self.assertEqual(recipe["count"], 1)
+                self.assertEqual(cut["json"]["ingredient"], {"item": recipe["output"]})
+                self.assertEqual(recipe["ingredients"].pop(-2), "everlit:builder_mortar_t4")
+                recipe.update(id=cut["id"], count=cut["json"]["count"], output=cut["output"])
+                recipe["source"] = recipe["source"].removesuffix("。另加一份砌筑灰浆，持证合一个大胚。")
             # 拆开牧场点心，扣除逐项断言的两份新增蜜脾。保留原版供料指纹。
             if recipe["id"] == "kindling_harvest_t3":
                 treat = next(r for r in recipes if r["id"] == "rancher_treat")

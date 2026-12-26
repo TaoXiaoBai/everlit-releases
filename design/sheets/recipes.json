@@ -2306,19 +2306,68 @@
   "source": "docs/ch4.md（2.0 产线加深），营造会：深层维度建材加金币"
  },
  {
-  "id": "kindling_builder_t4",
+  "id": "builder_mortar_t4",
+  "type": "custom",
+  "output": "everlit:builder_mortar_t4",
+  "json": {
+   "type": "create:mixing",
+   "ingredients": [
+    {
+     "item": "minecraft:gravel"
+    },
+    {
+     "item": "minecraft:clay_ball"
+    },
+    {
+     "item": "immersiveengineering:concrete"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:builder_mortar_t4",
+     "count": 2
+    }
+   ]
+  },
+  "refs": [
+   "minecraft:gravel",
+   "minecraft:clay_ball",
+   "immersiveengineering:concrete"
+  ],
+  "source": "四阶与七阶营造共用。工作盆不需加热，一份沙砾搅拌两份砌筑灰浆。"
+ },
+ {
+  "id": "kiln_batch_t4",
   "type": "shapeless",
-  "output": "everlit:kindling_builder_t4",
-  "count": 4,
+  "output": "everlit:kiln_batch_t4",
+  "count": 1,
   "ingredients": [
    "4x everlit:builder_panel_t4",
    "#everlit:export_harvest_t4",
+   "everlit:builder_mortar_t4",
    "everlit:permit_t4"
   ],
   "keep": [
    "everlit:permit_t4"
   ],
-  "source": "docs/ch4.md（2.0 产线加深），营造会：四个构件、一瓶红葡萄酒（丰饶会供给）加许可证"
+  "source": "docs/ch4.md（2.0 产线加深），营造会：四个构件、一瓶红葡萄酒（丰饶会供给）加许可证。另加一份砌筑灰浆，持证合一个大胚。"
+ },
+ {
+  "id": "kindling_builder_t4",
+  "type": "custom",
+  "output": "everlit:kindling_builder_t4",
+  "json": {
+   "type": "minecraft:stonecutting",
+   "ingredient": {
+    "item": "everlit:kiln_batch_t4"
+   },
+   "result": "everlit:kindling_builder_t4",
+   "count": 4
+  },
+  "refs": [
+   "everlit:kiln_batch_t4"
+  ],
+  "source": "四阶营造。切石机每个大胚切出整批火种。"
  },
  {
   "id": "beacon_casing_t2",
@@ -3806,21 +3855,39 @@
   "source": "docs/final.md 第 2 节，丰饶会：超级加热搅拌，自家六阶火种 ×2、远征会和营造会的六阶火种各一、奶酪块、觉醒精华 ×2。副产物同第五章"
  },
  {
-  "id": "kindling_builder_t7",
+  "id": "kiln_batch_t7",
   "type": "shapeless",
-  "output": "everlit:kindling_builder_t7",
-  "count": 16,
+  "output": "everlit:kiln_batch_t7",
+  "count": 1,
   "ingredients": [
    "everlit:press_builder_t7",
    "everlit:kindling_artisan_t6",
    "everlit:kindling_harvest_t6",
    "2x #everlit:export_artisan_t7",
+   "everlit:builder_mortar_t4",
    "everlit:permit_t7"
   ],
   "keep": [
    "everlit:permit_t7"
   ],
-  "source": "docs/final.md 第 2 节，营造会：自家六阶火种 ×2、工匠会和丰饶会的六阶火种各一、霜原星石砖 ×2，七阶许可证不消耗"
+  "source": "docs/final.md 第 2 节，营造会：自家六阶火种 ×2、工匠会和丰饶会的六阶火种各一、霜原星石砖 ×2，七阶许可证不消耗。另加一份砌筑灰浆，持证合一个大胚。"
+ },
+ {
+  "id": "kindling_builder_t7",
+  "type": "custom",
+  "output": "everlit:kindling_builder_t7",
+  "json": {
+   "type": "minecraft:stonecutting",
+   "ingredient": {
+    "item": "everlit:kiln_batch_t7"
+   },
+   "result": "everlit:kindling_builder_t7",
+   "count": 16
+  },
+  "refs": [
+   "everlit:kiln_batch_t7"
+  ],
+  "source": "七阶营造。切石机每个大胚切出整批火种。"
  },
  {
   "id": "everlit_lamp",

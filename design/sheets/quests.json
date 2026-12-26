@@ -17309,8 +17309,8 @@
       "首批流程",
       "→ 仓库、小屋和人口领证，铸币机铸金币",
       "→ 工作盆压深岩砖、幽匿石砖、烟梗木板和币",
-      "→ 工作台配红葡萄酒与许可证",
-      "分流 · 沙砾送石磨。"
+      "→ 分出沙砾搅灰浆，配红葡萄酒持证合大胚，再上切石机",
+      "分流 · 两压出两份沙砾，一份搅两批灰浆用量，多余的磨燧石。"
      ],
      "tasks": [
       {
@@ -17384,7 +17384,7 @@
       "",
       "金币也是铸币机铸的，一块金锭一枚。",
       "",
-      "每次压出两个营造构件，还会落下一份沙砾。交给石磨磨燧石。给沙砾单独接出口，堵住时取走沙砾，保留盆内原料。"
+      "每次压出两个营造构件，还会落下一份沙砾。工作盆里搅拌沙砾、黏土球和沉浸工程混凝土各一份，出两份砌筑灰浆，无需加热。沙砾单独接出口，满了先清走，余量磨燧石。"
      ],
      "tasks": [
       {
@@ -17402,7 +17402,8 @@
      "yields": {
       "一次出{}个四阶营造构件": "builder_panel_t4",
       "每次压出{}个营造构件": "builder_panel_t4",
-      "落下{}份沙砾": "builder_panel_t4#2"
+      "落下{}份沙砾": "builder_panel_t4#2",
+      "出{}份砌筑灰浆": "builder_mortar_t4"
      }
     },
     {
@@ -17417,7 +17418,7 @@
       "builder4_panel"
      ],
      "text": [
-      "工作台：四个四阶营造构件、一瓶红葡萄酒，再放上四阶许可证，随便怎么摆，出四个四阶窑炉火种。许可证会留下。",
+      "工作台放四个四阶营造构件、一瓶红葡萄酒、一份砌筑灰浆和四阶许可证，合一个四阶窑炉大胚，许可证收回。切石机每个大胚切出四个四阶窑炉火种。",
       "",
       "放进灯塔的燃料箱，一个管一百六十分钟。"
      ],
@@ -17441,7 +17442,8 @@
       }
      ],
      "yields": {
-      "出{}个四阶窑炉火种": "kindling_builder_t4"
+      "出{}个四阶窑炉火种": "kindling_builder_t4",
+      "合{}个四阶窑炉大胚": "kiln_batch_t4"
      }
     },
     {
@@ -17763,8 +17765,8 @@
       "首批流程",
       "→ 登记三种砖领证",
       "→ 工作盆压两个六阶窑炉火种和石砖",
-      "→ 工作台配六阶锅炉、灶台火种、两块霜原石砖和许可证",
-      "分流 · 沙砾送石磨。"
+      "→ 搅灰浆，配两家来火和霜原石砖持证合大胚，再上切石机",
+      "分流 · 每两份沙砾留一份搅灰浆，其余送石磨。"
      ],
      "tasks": [
       {
@@ -17834,9 +17836,9 @@
       "builder6_kindling"
      ],
      "text": [
-      "先在机械动力工作盆里放入两个六阶窑炉火种，再加一块石砖。用冲压机压出一个七阶砌筑基座和一份沙砾。交给石磨磨燧石。给副产物单独留出口，满了先取走副产物。",
+      "冲压两个六阶窑炉火种和一块石砖，压出一个七阶砌筑基座和一份沙砾。沿用四阶配方，工作盆搅拌沙砾、黏土球、沉浸工程混凝土各一份，出两份砌筑灰浆。沙砾出口满了先清空。",
       "",
-      "工作台：一个七阶砌筑基座、一个六阶锅炉火种、一个六阶灶台火种、两块霜原石砖，再放上七阶许可证，出十六个七阶窑炉火种。许可证会留下。"
+      "基座配六阶锅炉和灶台火种各一、两块霜原石砖、一份砌筑灰浆和七阶许可证，工作台合一个七阶窑炉大胚，许可证留下。用切石机切出十六个七阶窑炉火种。"
      ],
      "tasks": [
       {
@@ -17860,7 +17862,9 @@
      "yields": {
       "出{}个七阶窑炉火种": "kindling_builder_t7",
       "压出{}个七阶": "press_builder_t7",
-      "和{}份沙砾": "press_builder_t7#2"
+      "和{}份沙砾": "press_builder_t7#2",
+      "合{}个七阶窑炉大胚": "kiln_batch_t7",
+      "出{}份砌筑灰浆": "builder_mortar_t4"
      }
     },
     {
@@ -18445,7 +18449,7 @@
      ],
      "optional": true,
      "text": [
-      "取一瓶红葡萄酒，和四个四阶构件、四阶许可证一起合成四个火种。"
+      "红葡萄酒配四个构件、一份砌筑灰浆和四阶许可证合大胚。交 128 个火种要切 32 个大胚，提前备好 32 瓶。"
      ],
      "tasks": [
       {
@@ -18856,7 +18860,7 @@
      ],
      "optional": true,
      "text": [
-      "先登记三种砖领取七阶许可证。用两块霜原石砖、砌筑基座、两家来火和许可证合成十六个火种。"
+      "先登记三种砖领证。每个大胚用两块霜原石砖，另备基座、两家来火和灰浆。交 1,024 个要切 64 个大胚，备 128 块霜原石砖。"
      ],
      "tasks": [
       {
@@ -117490,9 +117494,9 @@
    ]
   },
   {
-   "claim": "窑炉火种 4",
+   "claim": "持证合出一个四阶窑炉大胚",
    "type": "minecraft:crafting_shapeless",
-   "output": "everlit:kindling_builder_t4",
+   "output": "everlit:kiln_batch_t4",
    "quests": [
     "builder4_kindling"
    ],
@@ -117524,9 +117528,9 @@
    ]
   },
   {
-   "claim": "窑炉火种 7",
+   "claim": "持证合出一个七阶窑炉大胚",
    "type": "minecraft:crafting_shapeless",
-   "output": "everlit:kindling_builder_t7",
+   "output": "everlit:kiln_batch_t7",
    "quests": [
     "builder7_kindling"
    ],
@@ -118213,6 +118217,62 @@
    ],
    "input_any": [
     "everlit:kindling_blank_builder_t2"
+   ]
+  },
+  {
+   "claim": "沉浸工程混凝土和沙砾、黏土球搅拌两份砌筑灰浆",
+   "type": "create:mixing",
+   "output": "everlit:builder_mortar_t4",
+   "quests": [
+    "builder4_panel",
+    "builder7_kindling"
+   ],
+   "input_any": [
+    "immersiveengineering:concrete"
+   ]
+  },
+  {
+   "claim": "四阶窑炉大胚需要一份砌筑灰浆",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kiln_batch_t4",
+   "quests": [
+    "builder4_kindling"
+   ],
+   "input_any": [
+    "everlit:builder_mortar_t4"
+   ]
+  },
+  {
+   "claim": "四阶窑炉大胚用切石机分成火种",
+   "type": "minecraft:stonecutting",
+   "output": "everlit:kindling_builder_t4",
+   "quests": [
+    "builder4_kindling"
+   ],
+   "input_any": [
+    "everlit:kiln_batch_t4"
+   ]
+  },
+  {
+   "claim": "七阶窑炉大胚需要一份砌筑灰浆",
+   "type": "minecraft:crafting_shapeless",
+   "output": "everlit:kiln_batch_t7",
+   "quests": [
+    "builder7_kindling"
+   ],
+   "input_any": [
+    "everlit:builder_mortar_t4"
+   ]
+  },
+  {
+   "claim": "七阶窑炉大胚用切石机分成火种",
+   "type": "minecraft:stonecutting",
+   "output": "everlit:kindling_builder_t7",
+   "quests": [
+    "builder7_kindling"
+   ],
+   "input_any": [
+    "everlit:kiln_batch_t7"
    ]
   }
  ],
