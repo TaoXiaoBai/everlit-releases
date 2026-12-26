@@ -2525,7 +2525,9 @@ class PhaseOne(unittest.TestCase):
                 file.touch()
             source = root / "tools/ci"
             source.mkdir(parents=True)
-            for file in ["everlit_ci_worlds.js", "everlit_ci_world_pack.js", "everlit_ci_world_recipes.js"]:
+            (scripts / "client_scripts").mkdir()
+            for file in ["everlit_ci_worlds.js", "everlit_ci_world_pack.js", "everlit_ci_world_recipes.js",
+                         "everlit_ci_world_switch.js"]:
                 (source / file).write_text("// test")
             with patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}):
                 self.assertFalse(world_probe.install(root, output))
@@ -2547,6 +2549,7 @@ class PhaseOne(unittest.TestCase):
             self.assertTrue(world_probe.install(root, output))
             self.assertFalse((run / "saves").exists())
             self.assertTrue((scripts / "startup_scripts/zz_everlit_ci_world_pack.js").is_file())
+            self.assertTrue((scripts / "client_scripts/zz_everlit_ci_world_switch.js").is_file())
             marker, = fixture.rglob("*.json")
             self.assertEqual(json.loads(marker.read_text())["ingredients"], [{"item": "minecraft:barrier"}])
             with self.assertRaises(FileExistsError):
@@ -2561,17 +2564,19 @@ class PhaseOne(unittest.TestCase):
                           f"[everlit-world] loaded={c} tick=0 {recipe}",
                           "[everlit-opening] start", "[everlit-opening] light", "[everlit-opening] end frames=45",
                           f"[everlit-world] render={c} frames=2 {recipe} category=minecraft:smelting"])
+            if c != "C":
+                lines.append("[everlit-world] unloaded=" + c)
         lines.append("[everlit-world] complete ms=135013")
         self.assertEqual(world_probe.verify(lines), (True, "普通青柠 → 专家橙 → 普通青柠，三次第 0 刻和 EMI 各两帧都一致，切档 135013 ms"))
         for i in range(len(lines)):
             self.assertFalse(world_probe.verify(lines[:i] + lines[i + 1:])[0])
-        for i, before, after in [(6, "true", "false"), (7, "tick=0", "tick=1"), (11, "orange", "lime"),
-                                 (17, "normal", "expert"), (10, "45", "0"), (18, "135013", "260001")]:
+        for i, before, after in [(6, "=A", "=B"), (7, "true", "false"), (8, "tick=0", "tick=1"), (12, "orange", "lime"),
+                                 (19, "normal", "expert"), (11, "45", "0"), (20, "135013", "260001")]:
             record = lines.copy()
             record[i] = record[i].replace(before, after)
             self.assertFalse(world_probe.verify(record)[0])
         self.assertFalse(world_probe.verify(lines + ["[everlit-world] failure=C"])[0])
-        self.assertFalse(world_probe.verify(lines[:6] + lines[:6] + lines[12:])[0])
+        self.assertFalse(world_probe.verify(lines[:7] + lines[:7] + lines[14:])[0])
 
     def test_client_requires_unambiguous_completion(self):
         ready = "放行。EMI 载入完=true，真玩家自测结束=true，超时=false，等了约 228 秒"
