@@ -135,6 +135,34 @@ def new_errors(lines):
     return new
 
 
+def anchor_cards(lines):
+    """七张备料卡必须逐张匹配。缺页、重页、未翻译、行序或空行变化均报错。"""
+    import json
+    keys = {f"ch{n}_anchors" for n in range(2, 7)} | {"gridkit_basic_case", "gridkit_reinforced_case"}
+    source = Path(__file__).resolve().parents[2] / "design/sheets/quests.json"
+    book = json.loads(source.read_text(encoding="utf-8"))
+    wanted = {q["key"]: [q["title"], *q["text"]] for ch in book["chapters"]
+              for q in ch["quests"] if q["key"] in keys}
+    prefix = "[everlit-ci] anchor-card: "
+    seen = set()
+    for line in lines:
+        if prefix not in line:
+            continue
+        try:
+            row = json.loads(line.split(prefix, 1)[1])
+        except ValueError:
+            return False, "备料卡记录损坏"
+        if not isinstance(row, list) or len(row) != 2 or not isinstance(row[0], str):
+            return False, "备料卡格式不对"
+        key, texts = row
+        if key in seen or key not in wanted or texts != wanted[key]:
+            return False, f"备料卡重复或文字不符 {key}"
+        seen.add(key)
+    if seen != keys:
+        return False, "缺少 " + "、".join(sorted(keys - seen))
+    return True, f"{len(seen)}/7，标题与 {sum(len(x) - 1 for x in wanted.values())} 行说明一致"
+
+
 def model_errors(lines):
     return [key for key in ("industrialforegoing:transporter#inventory", "supplementaries:block/hanging_flower_pot_rope")
             if any(f"Exception baking {key}:" in line for line in lines)]
@@ -455,9 +483,12 @@ def main(argv):
     probe = [line.split("[everlit-ci] questtext: ", 1)[1].strip() for line in text if "[everlit-ci] questtext: " in line]
     text_ok = True
     if joined:
+        cards_ok, cards_detail = anchor_cards(text)
+        print(f"| 锚点与反应堆备料卡 | {'通过' if cards_ok else '**不符**'} | {cards_detail} |")
         text_ok = bool(probe) and "没换成文字的 0 条" in probe[-1]
         detail = probe[-1][:260] if probe else "没有取到。进了世界以后应该有一条记录"
         print(f"| 任务书文字在客户端里的样子 | {'通过' if text_ok else '**不符**'} | {detail} |")
+        text_ok = text_ok and cards_ok
     translations = [line.split("[everlit-ci] modlang: ", 1)[1].strip()
                     for line in text if "[everlit-ci] modlang: " in line]
     lang_ok = bool(translations) and translations[-1] == "OK"
