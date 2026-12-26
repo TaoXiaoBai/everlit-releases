@@ -782,6 +782,32 @@ def draw_nexus_part(row, tier):
                 c.rect(x, 2, x, 7, high)
                 c.set(x, 1, light)
             c.rect(4, 9, 11, 9, (247, 184, 88))
+    elif tier == 6 and part == "blend":
+        c.spans({4: (7, 8), 5: (6, 9), 6: (5, 10), 7: (4, 11), 8: (2, 13), 9: (2, 13), 10: (3, 12)},
+                lambda x, y: (light, mid, dark)[(x * 2 + y * y) % 3])
+        for x, y in ((3, 8), (7, 7), (8, 4), (10, 9), (12, 8)):
+            c.set(x, y, (59, 50, 53))
+    elif tier == 6 and part in ("green", "sintered", "annealed", "liner", "drilled", "cap"):
+        c.rect(2, 5, 13, 10, deep)
+        c.rect(2, 5, 12, 8, mid)
+        c.rect(3, 4, 12, 5, light)
+        if part in ("green", "sintered", "annealed"):
+            c.rect(4, 2, 11, 7, mid)
+            c.rect(5, 2, 10, 3, light)
+        if part == "sintered":
+            for x in (3, 7, 11):
+                c.rect(x, 5, x + 1, 7, (255, 142, 43))
+                c.set(x, 6, (255, 238, 145))
+        if part == "annealed":
+            c.rect(4, 4, 11, 5, (169, 194, 200))
+            c.rect(5, 4, 7, 4, high)
+        if part in ("drilled", "cap"):
+            for x in (4, 9):
+                c.rect(x, 5, x + 1, 6, INK)
+        if part == "cap":
+            c.rect(1, 8, 14, 9, (204, 167, 62))
+            c.rect(2, 8, 7, 8, (255, 229, 115))
+            c.rect(5, 2, 10, 3, light)
     else:
         return None
     draw_base(c, tier)

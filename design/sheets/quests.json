@@ -6309,9 +6309,9 @@
       "",
       "首批流程",
       "→ 工作盆压纳米处理器超级计算机和铁锭",
-      "→ 升终极控制电路，压 HSS-G 板",
-      "→ 配戴斯板、耐热金属锭入 IV 组装机",
-      "分流 · 铁粒回锭。"
+      "→ 升终极控制电路。混粉、压坯、烧结、退火、切片、钻孔，焊到两块 HSS-G 板上",
+      "→ 封装盖配两种电路、戴斯板、耐热金属锭进 IV 组装机",
+      "分流 · 铁粒回锭。十五步含打包机回收小堆高速钢-G 粉。"
      ],
      "tasks": [
       {
@@ -6367,7 +6367,7 @@
      "text": [
       "HSS-G 在电力高炉里炼，要 4200 K：镍铬合金线圈（3600 K）不够，得换钌钨钼合金线圈。出来是热锭，进真空冷冻机冷却。",
       "",
-      "板、导线、杆都从它做。灯塔的线圈和灯芯也要。"
+      "每批另留一份高速钢-G 粉，与一份碳粉进搅拌机。混粉在压缩机压坯。两块 HSS-G 板留到最后焊接，灯塔线圈和灯芯的料另备。"
      ],
      "tasks": [
       {
@@ -6396,9 +6396,9 @@
      "text": [
       "先在机械动力工作盆里放入一个纳米处理器超级计算机，再加一块铁锭。用冲压机压出一个六阶屏蔽电路和一份铁粒。九粒合成一个铁锭。给副产物单独留出口，满了先取走副产物。",
       "",
-      "往 IV 的组装机里放：一个六阶屏蔽电路、一个终极控制电路、两块 HSS-G 板、一块戴斯板、一个耐热金属锭。",
+      "高速钢-G 粉与碳粉混合压坯，通氧烧结、通氮退火，再切片钻孔。组装机用 144 mB 焊锡把钻孔衬片焊到两块 HSS-G 板上。",
       "",
-      "通电以后出十六个六阶电弧火种。每刻耗电 7680。"
+      "六阶屏蔽电路、终极控制电路、六阶封装盖、戴斯板、耐热金属锭各一，进 IV 组装机。每刻 7680 EU，400 刻出十六个六阶电弧火种。"
      ],
      "tasks": [
       {
@@ -7780,7 +7780,7 @@
      ],
      "optional": true,
      "text": [
-      "真空冷冻机把热 HSS-G 锭冷却成普通锭。热锭和冷锭别共用一条无过滤回路。"
+      "热锭送真空冷冻机再压板。耐热生坯单独走另一条线。电弧炉通 100 mB 氧气烧结，高压釜通 100 mB 氮气退火。"
      ],
      "tasks": [
       {
@@ -7945,7 +7945,7 @@
      ],
      "optional": true,
      "text": [
-      "用纳米处理器超级计算机和铁锭冲压。分流铁粒，送 IV 组装机，每刻 7680 EU，共 400 刻。"
+      "纳米处理器超级计算机配铁锭冲压，单收铁粒。退火坯用 4 mB 润滑油切片。打包机选电路 1，四小堆高速钢-G 粉合一份。激光蚀刻机钻孔，红色玻璃透镜留在机内。"
      ],
      "tasks": [
       {
@@ -118618,6 +118618,132 @@
    "input_count": 1,
    "output_count": 16,
    "max_eut": 1920
+  },
+  {
+   "claim": "六阶耐热混粉的加工",
+   "type": "gtceu:mixer",
+   "output": "everlit:nexus_part_blend_t6",
+   "quests": [
+    "nexus6_hssg"
+   ],
+   "input_any": [
+    "gtceu:hssg_dust"
+   ],
+   "input_count": 1,
+   "output_count": 1,
+   "max_eut": 7680
+  },
+  {
+   "claim": "六阶耐热生坯的加工",
+   "type": "gtceu:compressor",
+   "output": "everlit:nexus_part_green_t6",
+   "quests": [
+    "nexus6_hssg"
+   ],
+   "input_any": [
+    "everlit:nexus_part_blend_t6"
+   ],
+   "input_count": 1,
+   "output_count": 1,
+   "max_eut": 7680
+  },
+  {
+   "claim": "六阶烧结坯的加工",
+   "type": "gtceu:arc_furnace",
+   "output": "everlit:nexus_part_sintered_t6",
+   "quests": [
+    "nexus6_cold"
+   ],
+   "input_any": [
+    "everlit:nexus_part_green_t6"
+   ],
+   "input_count": 1,
+   "output_count": 1,
+   "max_eut": 7680
+  },
+  {
+   "claim": "六阶退火坯的加工",
+   "type": "gtceu:autoclave",
+   "output": "everlit:nexus_part_annealed_t6",
+   "quests": [
+    "nexus6_cold"
+   ],
+   "input_any": [
+    "everlit:nexus_part_sintered_t6"
+   ],
+   "input_count": 1,
+   "output_count": 1,
+   "max_eut": 7680
+  },
+  {
+   "claim": "六阶耐热衬片的加工",
+   "type": "gtceu:cutter",
+   "output": "everlit:nexus_part_liner_t6",
+   "quests": [
+    "nexus6_shield"
+   ],
+   "input_any": [
+    "everlit:nexus_part_annealed_t6"
+   ],
+   "input_count": 1,
+   "output_count": 1,
+   "max_eut": 7680
+  },
+  {
+   "claim": "六阶钻孔衬片的加工",
+   "type": "gtceu:laser_engraver",
+   "output": "everlit:nexus_part_drilled_t6",
+   "quests": [
+    "nexus6_shield"
+   ],
+   "input_any": [
+    "everlit:nexus_part_liner_t6"
+   ],
+   "input_count": 1,
+   "output_count": 1,
+   "max_eut": 7680
+  },
+  {
+   "claim": "六阶封装盖的加工",
+   "type": "gtceu:assembler",
+   "output": "everlit:nexus_part_cap_t6",
+   "quests": [
+    "nexus6_kindling"
+   ],
+   "input_any": [
+    "everlit:nexus_part_drilled_t6"
+   ],
+   "input_count": 1,
+   "output_count": 1,
+   "max_eut": 7680
+  },
+  {
+   "claim": "六阶余粉四小堆打包成一份",
+   "type": "gtceu:packer",
+   "output": "gtceu:hssg_dust",
+   "quests": [
+    "nexus6_shield"
+   ],
+   "input_any": [
+    "forge:small_dusts/hssg"
+   ],
+   "input_count": 4,
+   "output_count": 1,
+   "max_eut": 32
+  },
+  {
+   "claim": "六阶封装件组装成电弧火种",
+   "type": "gtceu:assembler",
+   "output": "everlit:kindling_nexus_t6",
+   "quests": [
+    "nexus6_kindling"
+   ],
+   "input_any": [
+    "everlit:nexus_part_cap_t6"
+   ],
+   "input_count": 1,
+   "output_count": 16,
+   "max_eut": 7680
   }
  ],
  "trace_only": [

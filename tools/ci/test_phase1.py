@@ -2079,11 +2079,11 @@ class Expansion(unittest.TestCase):
 
     def test_material_routes(self):
         runs = ci_inputs.machine_runs([])
-        self.assertEqual(35, len(runs))
+        self.assertEqual(36, len(runs))
         by_id = {r["id"]: r for r in runs}
         self.assertEqual(len(runs), len(by_id))
         self.assertEqual(['minecraft:smooth_quartz'], [r['id'] for r in runs if r['kind'] == 'minecraft:smelting'])
-        self.assertEqual(30, sum(r["kind"] == "gtceu" for r in runs))
+        self.assertEqual(31, sum(r["kind"] == "gtceu" for r in runs))
         self.assertEqual(3, sum(r["kind"] == "pneumaticcraft:pressure_chamber" for r in runs))
         products = set()
         consumed = set()
@@ -3070,6 +3070,17 @@ class PhaseOne(unittest.TestCase):
         self.assertEqual(still["outputs"], [["fluid/gtceu:hydrochloric_acid", 40]])
         self.assertEqual((still["block"], still["circuit"]), ("gtceu:ev_distillery", 1))
 
+    def test_nexus_packaging_tier_6(self):
+        self.assert_nexus_parts(6, "hssg", "iv", 7680, [
+            ("blend", "mixer", 80, ["gtceu:hssg_dust", "gtceu:carbon_dust"], None, None),
+            ("green", "compressor", 80, [], None, None),
+            ("sintered", "arc_furnace", 120, [], "gtceu:oxygen 100", None),
+            ("annealed", "autoclave", 120, [], "gtceu:nitrogen 100", None),
+            ("liner", "cutter", 100, [], "gtceu:lubricant 4", None),
+            ("drilled", "laser_engraver", 120, [], None, "gtceu:red_glass_lens"),
+            ("cap", "assembler", 100, ["2x gtceu:hssg_plate"], "gtceu:soldering_alloy 144", None),
+        ])
+
     def test_exports_keep_inputs_and_quantities(self):
         root = ci_inputs.ROOT / "design/sheets"
         tags = {row["tag"]: row["members"] for row in everlit_gen.read_csv(root / "tags.csv")
@@ -3083,6 +3094,7 @@ class PhaseOne(unittest.TestCase):
         packages = {
             "4": ("nexus_part_sealed_t4", "nexus_part_pierced_t4", 0, "。板材先加工为封装框。"),
             "5": ("nexus_part_heatsink_t5", "nexus_part_fin_t5", 0, "。板材先加工为散热件。"),
+            "6": ("nexus_part_cap_t6", "nexus_part_cap_t6", 1, "。板材先加工为封装盖。"),
         }
         batch_keys = {
             "kindling_artisan_t6": ("boiler_batch_t6", "。戴斯板先压机芯，压力室出一个大胚和废板。"),
