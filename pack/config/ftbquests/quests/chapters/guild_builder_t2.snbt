@@ -133,6 +133,8 @@
 				"{everlit.quest.builder2_kindling.text2}"
 				""
 				"{everlit.quest.builder2_kindling.text4}"
+				""
+				"{everlit.quest.builder2_kindling.text6}"
 			]
 			id: "10720C0113DB19B2"
 			rewards: [
@@ -296,7 +298,10 @@
 		}
 		{
 			dependencies: ["1F8A9CA8161C60E1"]
-			description: ["{everlit.quest.builder2_bread.text0}"]
+			description: [
+				"{everlit.quest.builder2_bread.text0}"
+				"{everlit.quest.builder2_bread.text1}"
+			]
 			id: "1284EF16CE653BAE"
 			optional: true
 			rewards: [
