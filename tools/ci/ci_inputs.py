@@ -385,4 +385,7 @@ def configure_client_fixture(out_dir: Path):
 if __name__ == "__main__":
     output = Path(sys.argv[1])
     configure_client_fixture(output)
+    import world_probe
+    if world_probe.install(ROOT, output):
+        print("ci_inputs: A/C 普通，B 启用隔离的配方标记")
     sys.exit(main(output))
