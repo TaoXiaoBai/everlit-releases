@@ -194,6 +194,9 @@ def machine_runs(recipes):
             continue
         runs.append(run)
     runs.extend(json.loads((ROOT / "tools/ci/material_runs.json").read_text(encoding="utf-8")))
+    # 标签有多种石英，必须验证任务书指定的普通石英块能在真实熔炉里烧成平滑石英块。
+    runs.append({"id": "minecraft:smooth_quartz", "kind": "minecraft:smelting", "ticks": 200,
+                 "inputs": [["minecraft:quartz_block", 1]], "fluids": [], "outputs": [["minecraft:smooth_quartz", 1]]})
     return runs
 
 
