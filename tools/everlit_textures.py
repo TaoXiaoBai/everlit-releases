@@ -735,11 +735,41 @@ def draw_lamp(row):
     return c
 
 
+def draw_nexus_part(row, tier):
+    """同阶共用一副外形，依次出现包边、触点、刻槽或焊道。"""
+    c = Canvas()
+    deep, dark, mid, light, high = tones(rgb(row["color"]))
+    part = row["id"].split("_")[2]
+    if tier == 4 and part in ("pierced", "lined", "contact", "sealed"):
+        c.rect(2, 2, 13, 10, dark)
+        c.rect(2, 2, 12, 9, mid)
+        c.rect(3, 2, 11, 2, high)
+        c.rect(4, 4, 11, 8, (38, 46, 60))
+        if part != "pierced":
+            for x in (3, 11):
+                c.rect(x, 3, x + 1, 9, (40, 50, 68))
+        if part in ("contact", "sealed"):
+            for x in (5, 9):
+                for y in (3, 7):
+                    c.rect(x, y, x + 1, y + 2, (241, 172, 55))
+                    c.set(x, y + 1, (255, 239, 129))
+        if part == "sealed":
+            c.rect(6, 5, 9, 7, light)
+            c.rect(7, 5, 8, 6, high)
+    else:
+        return None
+    draw_base(c, tier)
+    c.outline(INK)
+    return c
+
+
 def draw(row):
     if row["id"].startswith("trophy_"):
         return draw_trophy(row)
     item_id = row["id"]
     tier = max(1, number_at_end(item_id))
+    if item_id.startswith("nexus_part_"):
+        return draw_nexus_part(row, tier)
     if item_id == "builder_mortar_t4":
         c = Canvas()
         deep, dark, mid, light, high = tones(rgb(row["color"]))

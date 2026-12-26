@@ -207,8 +207,16 @@ ServerEvents.recipes(function (event) {
   event.shaped(Item.of("occultism:golden_sacrificial_bowl", 1), ["gXg", "gbg", "gKg"], {"X": "everlit:tech_core_ch2", "K": "#everlit:kindling_t2", "g": "#forge:ingots/gold", "b": "occultism:sacrificial_bowl"}).id("everlit:home_golden_sacrificial_bowl")
   // kindling_artisan_t4：docs/ch4.md 第 3 节，工匠会。溶解成型机，胶乳 250；扼塞锭来自远征会，源质钢锭来自秘法会。副产物：250 毫桶污泥，去向：污泥精炼机（Sludge Refiner）；不抽走会堵住溶解成型机的输出槽
   event.custom({"type": "industrialforegoing:dissolution_chamber", "input": [{"item": "industrialforegoing:plastic"}, {"item": "industrialforegoing:plastic"}, {"item": "create:precision_mechanism"}, {"tag": "everlit:export_expedition_t4"}, {"tag": "everlit:export_arcane_t4"}], "inputFluid": "{Amount:250,FluidName:\"industrialforegoing:latex\"}", "output": {"count": 4, "item": "everlit:kindling_artisan_t4"}, "processingTime": 300, "outputFluid": "{Amount:250,FluidName:\"industrialforegoing:sludge\"}"}).id("everlit:kindling_artisan_t4")
-  // kindling_nexus_t4：docs/ch4.md 第 3 节，枢机会。HV 组装机，耗电 480；塑料片来自工匠会，扼塞锭来自远征会
-  event.recipes.gtceu.assembler("everlit:kindling_nexus_t4").itemInputs("everlit:press_nexus_t4", "mekanism:advanced_control_circuit", "2x gtceu:stainless_steel_plate", "#everlit:export_artisan_t4", "#everlit:export_expedition_t4").itemOutputs("4x everlit:kindling_nexus_t4").duration(400).EUt(480)
+  // nexus_part_pierced_t4：HV 封装。两块不锈钢板切成一框。小堆不锈钢粉另收。
+  event.recipes.gtceu.cutter("everlit:nexus_part_pierced_t4").itemInputs("2x gtceu:stainless_steel_plate").inputFluids("gtceu:lubricant 4").itemOutputs("everlit:nexus_part_pierced_t4", "gtceu:small_stainless_steel_dust").duration(100).EUt(480)
+  // nexus_part_lined_t4：HV 封装。用 144 mB 液态橡胶包覆。
+  event.recipes.gtceu.chemical_bath("everlit:nexus_part_lined_t4").itemInputs("everlit:nexus_part_pierced_t4").inputFluids("gtceu:rubber 144").itemOutputs("everlit:nexus_part_lined_t4").duration(80).EUt(480)
+  // nexus_part_contact_t4：HV 封装。组装机用四根细琥珀金线压触点。
+  event.recipes.gtceu.assembler("everlit:nexus_part_contact_t4").itemInputs("everlit:nexus_part_lined_t4", "4x gtceu:fine_electrum_wire").itemOutputs("everlit:nexus_part_contact_t4").duration(100).EUt(480)
+  // nexus_part_sealed_t4：HV 封装。酸洗后排出稀硫酸，再送组装机。
+  event.recipes.gtceu.chemical_bath("everlit:nexus_part_sealed_t4").itemInputs("everlit:nexus_part_contact_t4").inputFluids("gtceu:sulfuric_acid 100").itemOutputs("everlit:nexus_part_sealed_t4").outputFluids(Fluid.of("gtceu:diluted_sulfuric_acid", 100)).duration(80).EUt(480)
+  // kindling_nexus_t4：docs/ch4.md 第 3 节，枢机会。HV 组装机，耗电 480；塑料片来自工匠会，扼塞锭来自远征会。板材先加工为封装框。
+  event.recipes.gtceu.assembler("everlit:kindling_nexus_t4").itemInputs("everlit:press_nexus_t4", "mekanism:advanced_control_circuit", "everlit:nexus_part_sealed_t4", "#everlit:export_artisan_t4", "#everlit:export_expedition_t4").itemOutputs("4x everlit:kindling_nexus_t4").duration(400).EUt(480)
   // kindling_blank_arcane_t4：docs/ch4.md 第 3 节，秘法会。灌注合金来自枢机会，塑料片来自工匠会
   event.shapeless(Item.of("everlit:kindling_blank_arcane_t4", 4), ["everlit:press_arcane_t4", "botania:elementium_ingot", "#everlit:export_nexus_t4", "#everlit:export_artisan_t4"]).id("everlit:kindling_blank_arcane_t4")
   // kindling_arcane_t4：docs/ch4.md 第 3 节，秘法会。三级血之祭坛，每个耗 2000 LP

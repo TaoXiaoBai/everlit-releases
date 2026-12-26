@@ -2079,11 +2079,11 @@ class Expansion(unittest.TestCase):
 
     def test_material_routes(self):
         runs = ci_inputs.machine_runs([])
-        self.assertEqual(31, len(runs))
+        self.assertEqual(33, len(runs))
         by_id = {r["id"]: r for r in runs}
         self.assertEqual(len(runs), len(by_id))
         self.assertEqual(['minecraft:smooth_quartz'], [r['id'] for r in runs if r['kind'] == 'minecraft:smelting'])
-        self.assertEqual(26, sum(r["kind"] == "gtceu" for r in runs))
+        self.assertEqual(28, sum(r["kind"] == "gtceu" for r in runs))
         self.assertEqual(3, sum(r["kind"] == "pneumaticcraft:pressure_chamber" for r in runs))
         products = set()
         consumed = set()
@@ -3015,6 +3015,46 @@ class PhaseOne(unittest.TestCase):
         self.assertEqual(cut["outputs"], [["everlit:kindling_harvest_t7", 16]])
         self.assertEqual(rows[cut["id"]]["json"]["tool"], rows["kindling_harvest_t2"]["json"]["tool"])
 
+    def assert_nexus_parts(self, tier, metal, grade, eut, chain):
+        source = everlit_gen.read_json(ci_inputs.ROOT / "design/sheets/recipes.json", [])
+        rows = {r["id"]: r for r in source}
+        machines = {r["id"]: r for r in ci_inputs.machine_runs(source)}
+        expected_ids = {f"nexus_part_{part}_t{tier}" for part, *_ in chain}
+        self.assertEqual({k for k in rows if k.startswith("nexus_part_") and k.endswith(f"_t{tier}")}, expected_ids)
+        previous = None
+        for name, machine, ticks, extras, fluid, secondary in chain:
+            key = f"nexus_part_{name}_t{tier}"
+            recipe, rig = rows[key], machines[key]
+            result = "everlit:" + key
+            self.assertEqual(recipe["inputs"], ([previous] if previous else []) + extras)
+            self.assertEqual(recipe["outputs"], [result] + ([f"gtceu:small_{metal}_dust"] if machine == "cutter" else []))
+            self.assertEqual(recipe.get("fluid_inputs", []), [fluid] if fluid else [])
+            self.assertEqual(recipe.get("fluid_outputs", []), [secondary] if secondary and " " in secondary else [])
+            self.assertEqual(recipe.get("not_consumable", []), [secondary] if machine == "laser_engraver" else [])
+            self.assertEqual((rig["eut"], rig["ticks"], rig["block"]), (eut, ticks, f"gtceu:{grade}_{machine}"))
+            self.assertEqual(rig["verify_recipe"], f"everlit:{machine}/{key}")
+            previous = result
+        final = machines[f"kindling_nexus_t{tier}"]
+        self.assertEqual(final["inputs"][2], [previous, 1])
+        self.assertEqual(final["outputs"], [[f"everlit:kindling_nexus_t{tier}", 4 if tier == 4 else 16]])
+        self.assertEqual((final["ticks"], final["eut"]), (400, eut))
+        pack = machines[f"gtceu:packer/package_{metal}_small_dust"]
+        self.assertEqual((pack["inputs"], pack["outputs"], pack["circuit"]),
+                         ([[f"gtceu:small_{metal}_dust", 4]], [[f"gtceu:{metal}_dust", 1]], 1))
+
+    def test_nexus_packaging_tier_4(self):
+        self.assert_nexus_parts(4, "stainless_steel", "hv", 480, [
+            ("pierced", "cutter", 100, ["2x gtceu:stainless_steel_plate"], "gtceu:lubricant 4", None),
+            ("lined", "chemical_bath", 80, [], "gtceu:rubber 144", None),
+            ("contact", "assembler", 100, ["4x gtceu:fine_electrum_wire"], None, None),
+            ("sealed", "chemical_bath", 80, [], "gtceu:sulfuric_acid 100", "gtceu:diluted_sulfuric_acid 100"),
+        ])
+        machines = {r["id"]: r for r in ci_inputs.machine_runs([])}
+        still = machines["gtceu:distillery/distill_dilute_sulfuric_to_sulfuric_acid"]
+        self.assertEqual(still["fluids"], [["gtceu:diluted_sulfuric_acid", 60]])
+        self.assertEqual(still["outputs"], [["fluid/gtceu:sulfuric_acid", 40]])
+        self.assertEqual((still["block"], still["circuit"]), ("gtceu:hv_distillery", 1))
+
     def test_exports_keep_inputs_and_quantities(self):
         root = ci_inputs.ROOT / "design/sheets"
         tags = {row["tag"]: row["members"] for row in everlit_gen.read_csv(root / "tags.csv")
@@ -3025,6 +3065,9 @@ class PhaseOne(unittest.TestCase):
         expanded = set()
         restored = []
         used = set()
+        packages = {
+            "4": ("nexus_part_sealed_t4", "nexus_part_pierced_t4", 0, "。板材先加工为封装框。"),
+        }
         batch_keys = {
             "kindling_artisan_t6": ("boiler_batch_t6", "。戴斯板先压机芯，压力室出一个大胚和废板。"),
             "kindling_artisan_t7": ("boiler_batch_t7", "。紫金板先压衬套，压力室再出一个大胚。"),
@@ -3034,6 +3077,12 @@ class PhaseOne(unittest.TestCase):
             m = re.fullmatch("kindling_(?:blank_)?([a-z]+)_t([3-7])", recipe["id"])
             if not m:
                 continue
+            if m[1] == "nexus" and m[2] in packages:
+                # 逐件拆回真实的板材投料。板材数来自切割或焊合配方，不可直接填原来的常数。
+                finished, board, slot, suffix = packages[m[2]]
+                self.assertEqual(recipe["inputs"][2], "everlit:" + finished)
+                recipe["inputs"][2] = rows[board]["inputs"][slot]
+                recipe["source"] = recipe["source"].removesuffix(suffix)
             # 分切不再耗别的料。把大胚、衬套和熏制还原，再让下方统一展开机芯并比对原指纹。
             if recipe["id"] in batch_keys:
                 split = recipe
