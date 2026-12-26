@@ -1656,6 +1656,22 @@ class Expansion(unittest.TestCase):
             for locale in ("zh_cn", "en_us"):
                 self.assertTrue(lang[locale]["everlit.quay.part." + tag.split(":")[1]])
             self.assertRegex(text, lang["zh_cn"]["everlit.quay.part." + tag.split(":")[1]] + f" {count} ")
+        # 两个手艺条件不加材料：架在水上的台阶、灯柱用的栅栏和灯笼，都从前两步备的数里出。开工前的文字要写明。
+        site = sites["2d"]
+        slab, wet = site["over_water"]
+        lantern, lamps, post = site["lamps"]
+        self.assertLess(wet, build[slab])
+        self.assertLessEqual(lamps * 2, build[post])
+        self.assertIn({"have": lantern, "count": lamps}, self.quests["ch2_route_d2"]["tasks"])
+        en = json.loads((ci_inputs.ROOT / "design/sheets/quests_en.json").read_text(encoding="utf-8"))
+        for words, key in (((f"至少 {wet} 块", "正下方那一格必须是水"), "text1"), ((f"{lamps} 盏灯笼", "两格栅栏"), "text2")):
+            for word in words:
+                self.assertIn(word, self.quests["ch2_route_d3"]["text"][int(key[4:])])
+            self.assertIn(str(wet if key == "text1" else lamps), en["everlit.quest.ch2_route_d3." + key])
+        self.assertIn(f"{wet} 格水面", "".join(self.quests["ch2_route_d1"]["text"]))
+        for part in ("over_water", "lamps"):
+            for locale in ("zh_cn", "en_us"):
+                self.assertTrue(lang[locale]["everlit.quay.part." + part])
 
     def test_build_route_avoids_combat_and_cooking(self):
         # 加这条路是给不想冒险、不想下厨的人。只用原版建材，不要科技机器、首领掉落、料理和魔法物品。

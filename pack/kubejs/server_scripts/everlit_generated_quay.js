@@ -43,6 +43,15 @@ global.everlitQuays = [
         "minecraft:fences",
         24
       ]
+    ],
+    "over_water": [
+      "minecraft:slabs",
+      24
+    ],
+    "lamps": [
+      "minecraft:lantern",
+      4,
+      "minecraft:fences"
     ]
   },
   {

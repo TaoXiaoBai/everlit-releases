@@ -1971,16 +1971,25 @@ function everlitPlayertestSubmitContinue(server, player, file, data, expected, l
 var EVERLIT_PLAYERTEST_LEAF_STARTED = false
 var EVERLIT_PLAYERTEST_LEAF_DONE = false
 
-// 建造路线：在木桶上方的空位里临时搭齐码头，验完原样拆掉。只占用空气方块，不动场地里原有的东西。
+// 建造路线：在木桶上方三层空位里临时搭齐码头，验完原样拆掉。只占用整列都是空气的位置，不动场地里原有的东西。
+// 水、灯柱和台阶在同一刻里放上又拆掉，水来不及流开。
 function everlitPlayertestDock(server, player, level, x, y, z, visit) {
   var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
   var goal = server.getAdvancements().getAdvancement(new ResourceLocation('everlit', 'quay/2d'))
   var records = player.getAdvancements()
   var fixed = [level.getBlock(x - 1, y, z + 1), level.getBlock(x, y, z + 1)]
   var old = [String(fixed[0].id), String(fixed[1].id)]
-  var parts = [['minecraft:stone_bricks', 48], ['minecraft:stone_brick_slab', 48],
-    ['minecraft:stone_brick_stairs', 24], ['minecraft:oak_fence', 24]]
+  var brick = 'minecraft:stone_bricks'
+  var slab = 'minecraft:stone_brick_slab'
+  var fence = 'minecraft:oak_fence'
+  // 每种柱子从下往上三格，各要几列。合计石砖 48、台阶 48、楼梯 24、栅栏 25，多一根栅栏用来单独验灯柱。
+  var stacks = [[['minecraft:water', slab, 'minecraft:air'], 24], [[brick, slab, 'minecraft:air'], 24],
+    [[brick, 'minecraft:air', 'minecraft:air'], 24], [['minecraft:stone_brick_stairs', 'minecraft:air', 'minecraft:air'], 7],
+    [['minecraft:stone_brick_stairs', fence, 'minecraft:air'], 17], [[fence, fence, 'minecraft:lantern'], 4]]
   var placed = []
+  var water = null
+  var post = null
+  var rails = []
   function sample(id) {
     var stack = level.getBlock(x, y, z).inventory.getStackInSlot(0)
     return String(stack.id) == id && stack.getCount() == 1
@@ -2006,36 +2015,56 @@ function everlitPlayertestDock(server, player, level, x, y, z, visit) {
     server.runCommandSilent('item replace block ' + x + ' ' + y + ' ' + z + ' container.0 with minecraft:stone_bricks 1')
     visit()
     everlitPlayertestRecord('建造路线 · 没搭码头不签收', !passed(), '')
-    for (var dy = 2; dy <= 4; dy++) {
-      for (var dx = -5; dx <= 5; dx++) {
-        for (var dz = -5; dz <= 5; dz++) {
-          var spot = level.getBlock(x + dx, y + dy, z + dz)
-          if (parts.length == 0 || String(spot.id) != 'minecraft:air') continue
-          spot.set(parts[0][0])
-          placed.push(spot)
-          parts[0][1]--
-          if (parts[0][1] == 0) parts.shift()
+    for (var dx = -5; dx <= 5; dx++) {
+      for (var dz = -5; dz <= 5; dz++) {
+        if (stacks.length == 0) continue
+        var column = []
+        for (var dy = 2; dy <= 4; dy++) column.push(level.getBlock(x + dx, y + dy, z + dz))
+        if (String(column[0].id) != 'minecraft:air' || String(column[1].id) != 'minecraft:air' ||
+            String(column[2].id) != 'minecraft:air') continue
+        for (var c = 0; c < 3; c++) {
+          var id = stacks[0][0][c]
+          if (id == 'minecraft:air') continue
+          placed.push(column[c])
+          column[c].set(id)
+          if (id == 'minecraft:water') water = column[c]
+          if (id == fence && String(stacks[0][0][0]) == 'minecraft:stone_brick_stairs' && rails.length < 2) rails.push(column[c])
+          if (id == 'minecraft:lantern') post = column[0]
         }
+        stacks[0][1]--
+        if (stacks[0][1] == 0) stacks.shift()
       }
     }
-    var last = placed[placed.length - 1]
-    last.set('minecraft:air')
+    var ready = stacks.length == 0 && water != null && post != null
+    if (ready) water.set('minecraft:air')
     visit()
-    everlitPlayertestRecord('建造路线 · 少一根栅栏不签收', parts.length == 0 && !passed(), '空位 ' + placed.length)
-    // 仍缺同一根栅栏。两次分别越过水平和高度边界，避免把拒签归因于样品错误。
+    everlitPlayertestRecord('建造路线 · 少一块架在水上的台阶不签收', ready && !passed(), '占用 ' + placed.length + ' 格')
+    if (ready) water.set('minecraft:water')
+    if (ready) post.set('minecraft:air')
+    visit()
+    everlitPlayertestRecord('建造路线 · 灯柱只有一格高不签收', ready && !passed(), '')
+    if (ready) post.set(fence)
+    // 场地里有 25 根栅栏，拿掉两根剩 23。两次在界外各补一根，分别越过水平和高度边界，避免把拒签归因于样品错误。
+    for (var r = 0; r < rails.length; r++) rails[r].set('minecraft:air')
+    visit()
+    everlitPlayertestRecord('建造路线 · 少一根栅栏不签收', ready && rails.length == 2 && !passed(), '')
     outside(-6, 2, '栅栏横向隔六格')
     outside(-4, 5, '栅栏在上方第五格')
-    last.set('minecraft:oak_fence')
+    for (var k = 0; k < rails.length; k++) rails[k].set(fence)
     var replace = 'item replace block ' + x + ' ' + y + ' ' + z + ' container.0 with '
     server.runCommandSilent(replace + 'minecraft:cobblestone 1')
     visit()
     everlitPlayertestRecord('建造路线 · 搭齐但样品错误不签收', !passed() && sample('minecraft:cobblestone'), '')
     server.runCommandSilent(replace + 'minecraft:stone_bricks 1')
     visit()
-    everlitPlayertestRecord('建造路线 · 搭齐后签收并保留码头和样品', passed() && String(last.id) == 'minecraft:oak_fence' &&
+    everlitPlayertestRecord('建造路线 · 搭齐后签收并保留码头和样品', passed() && ready && String(post.id) == fence &&
       sample('minecraft:stone_bricks'), '')
+    if (ready) water.set('minecraft:air')
+    visit()
+    everlitPlayertestRecord('建造路线 · 签收过的码头改动后仍算通过', passed(), '')
   } finally {
-    for (var i = 0; i < placed.length; i++) placed[i].set('minecraft:air')
+    // 从上往下拆，灯笼和栅栏不会先失去支撑。
+    for (var i = placed.length - 1; i >= 0; i--) placed[i].set('minecraft:air')
     fixed[0].set(old[0])
     fixed[1].set(old[1])
     server.runCommandSilent('advancement revoke ' + everlitPlayertestTarget(player) + ' only everlit:quay/2d')

@@ -5,7 +5,13 @@ function everlitQuayRecord(server, section, name) {
 }
 
 // 码头要真的搭出来。只在验收那一下数一遍木桶四周的方块，按标签计数，返回还不够的几样。
-function everlitQuayShort(level, block, build) {
+// 架在水上的台阶看正下方一格是不是水方块，源头和流水同一个编号。灯笼看正下方两格是不是都是栅栏。
+function everlitQuayShort(level, block, site) {
+  var build = site.build
+  var wet = site.over_water
+  var lamps = site.lamps
+  var overWater = 0
+  var standing = 0
   var BlockPos = Java.loadClass('net.minecraft.core.BlockPos')
   var counts = []
   for (var i = 0; i < build.length; i++) counts.push(0)
@@ -15,7 +21,11 @@ function everlitQuayShort(level, block, build) {
       var z = block.z + dz
       if (!level.isLoaded(new BlockPos(x, block.y, z))) continue
       for (var dy = -3; dy <= 4; dy++) {
-        var part = level.getBlock(x, block.y + dy, z)
+        var y = block.y + dy
+        var part = level.getBlock(x, y, z)
+        if (lamps && String(part.id) == lamps[0] && level.getBlock(x, y - 1, z).hasTag(lamps[2]) &&
+            level.getBlock(x, y - 2, z).hasTag(lamps[2])) standing++
+        if (wet && part.hasTag(wet[0]) && String(level.getBlock(x, y - 1, z).id) == 'minecraft:water') overWater++
         for (var t = 0; t < build.length; t++) {
           if (part.hasTag(build[t][0])) {
             counts[t]++
@@ -27,8 +37,10 @@ function everlitQuayShort(level, block, build) {
   }
   var gaps = []
   for (var n = 0; n < build.length; n++) {
-    if (counts[n] < build[n][1]) gaps.push([build[n][0], counts[n], build[n][1]])
+    if (counts[n] < build[n][1]) gaps.push([build[n][0].split(':')[1], counts[n], build[n][1]])
   }
+  if (wet && overWater < wet[1]) gaps.push(['over_water', overWater, wet[1]])
+  if (lamps && standing < lamps[1]) gaps.push(['lamps', standing, lamps[1]])
   return gaps
 }
 
@@ -50,16 +62,18 @@ function everlitQuayInspect(event) {
       var site = stations[j]
       if (!seen[site.cargo] || !player.stages.has(site.stage)) continue
       if (global.everlitInspectFixtures(level, block, site.fixtures)) continue
-      var gaps = site.build ? everlitQuayShort(level, block, site.build) : []
+      var adv = everlitQuayRecord(event.server, 'quay', site.key)
+      // 已经验收过的不重查码头。规则后来加严，也不会让旧码头变成不合格。
+      var signed = adv && player.getAdvancements().getOrStartProgress(adv).isDone()
+      var gaps = site.build && !signed ? everlitQuayShort(level, block, site) : []
       if (gaps.length > 0) {
         for (var g = 0; g < gaps.length; g++) {
-          var name = Text.translate('everlit.quay.part.' + gaps[g][0].split(':')[1])
+          var name = Text.translate('everlit.quay.part.' + gaps[g][0])
           player.tell(Text.translate('everlit.quay.short', name, String(gaps[g][1]), String(gaps[g][2])))
         }
         told = true
         continue
       }
-      var adv = everlitQuayRecord(event.server, 'quay', site.key)
       if (adv) {
         player.getAdvancements().award(adv, 'record')
         ok = true

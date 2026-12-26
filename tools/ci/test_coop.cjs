@@ -46,13 +46,37 @@ for(const r of ctx.global.everlitQuays) {
  cargo=r.cargo
  if(r.build) {
   // Every part is counted inside 11 x 11 x 8 around the barrel. One missing block or one outside must fail.
-  const cells=[]
-  for(let y=-3;y<=4;y++) for(let x=-5;x<=5;x++) for(let z=-5;z<=5;z++) if(x||y||z) cells.push([x,y,z].join(','))
-  told.length=0;visit();assert.equal(seen.size,0);assert.equal(told.length,r.build.length)
-  assert(told.every(m=>m[0]==='everlit.quay.short'&&m[2]==='0'))
-  for(const [tag,count] of r.build) for(let i=0;i<count;i++) tags.set(cells.pop(),tag)
+  // Lay out a real dock: 24 slabs over water, 24 on land, four posts of two fences with a lantern on top.
+  const at=(x,y,z)=>[x,y,z].join(','), slabs='minecraft:slabs', fence='minecraft:fences'
+  const gaps=()=>{told.length=0;visit();return [...told].map(m=>[m[1][0].replace('everlit.quay.part.',''),m[2],m[3]].join(' '))}
+  assert.deepEqual(gaps(),['stone_bricks 0 48','slabs 0 48','stairs 0 24','fences 0 24','over_water 0 24','lamps 0 4'])
+  assert.equal(seen.size,0)
+  const row=(n,y,z)=>Array.from({length:n},(_,i)=>at(-5+i%11,y,z+Math.floor(i/11)))
+  const wet=row(24,-1,3).map(p=>{const [x,,z]=p.split(',');return at(x,-2,-5+(z-3))})
+  for(const p of wet) {tags.set(p,slabs);const [x,,z]=p.split(',');world.set(at(x,-3,z),'minecraft:water')}
+  for(const p of row(24,3,-5)) tags.set(p,slabs)
+  for(const p of row(48,4,-5)) tags.set(p,'minecraft:stone_bricks')
+  for(const p of row(24,3,0)) tags.set(p,'minecraft:stairs')
+  for(const p of row(17,4,2)) tags.set(p,fence) // one spare, so losing a post below cannot also fail the fence count
+  const posts=[-5,-4,-3,-2].map(x=>at(x,2,5))
+  for(const p of posts) {const [x,,z]=p.split(',');world.set(p,'minecraft:lantern');tags.set(at(x,1,z),fence);tags.set(at(x,0,z),fence)}
+  assert.equal(tags.size,48+48+24+25)
+  // Water rules. Flowing water shares the block id. Piles, ice, waterlogged blocks and air below do not count.
+  const [wx,,wz]=wet[0].split(','), under=at(wx,-3,wz)
+  for(const below of ['minecraft:ice','minecraft:oak_fence','minecraft:air']) {
+   world.set(under,below);assert.deepEqual(gaps(),['over_water 23 24'],below)
+  }
+  world.set(under,'minecraft:water')
+  // Lamp rules. Each of the two blocks below must be a fence, and the lantern has to be the plain one.
+  const [px,,pz]=posts[0].split(',')
+  for(const level of [1,0]) {
+   tags.delete(at(px,level,pz));assert.deepEqual(gaps(),['lamps 3 4']);tags.set(at(px,level,pz),fence)
+  }
+  world.set(posts[0],'minecraft:soul_lantern');assert.deepEqual(gaps(),['lamps 3 4']);world.set(posts[0],'minecraft:lantern')
+  // The lantern beside the barrel stands on no post here, so it never fills in for one.
+  assert.equal(seen.size,0);tags.delete(at(-5,4,2))
   for(const [tag,count] of r.build) {
-   const spot=[...tags].find(([,t])=>t===tag)[0]
+   const spot=[...tags].filter(([p,t])=>t===tag&&!wet.includes(p)).at(tag===fence?0:-1)[0]
    for(const outside of ['6,0,0','0,0,-6','0,5,0','0,-4,0']) {
     tags.delete(spot);tags.set(outside,tag);told.length=0;visit();assert.equal(seen.size,0)
     assert.equal(told.length,1);assert.equal(told[0][1][0],'everlit.quay.part.'+tag.split(':')[1])
@@ -62,6 +86,13 @@ for(const r of ctx.global.everlitQuays) {
   }
   cargo='minecraft:dirt';told.length=0;visit();assert.equal(seen.size,0);assert.equal(told[0][0],'everlit.quay.invalid')
   cargo=r.cargo
+  // A dock signed off under the earlier rules stays signed off, even after the water and posts are gone.
+  visit();assert(seen.has('everlit:quay/'+r.key));const kept=[...world], parts=[...tags]
+  for(const [p,id] of kept) if(id==='minecraft:water') world.delete(p)
+  tags.clear();told.length=0;visit();assert.deepEqual([...told].map(m=>m[0]),['everlit.quay.pass'])
+  for(const [p,id] of kept) world.set(p,id)
+  for(const [p,t] of parts) tags.set(p,t)
+  seen.clear()
  }
  told.length=0;visit();assert(seen.has('everlit:quay/'+r.key));assert.deepEqual([...told].map(m=>m[0]),['everlit.quay.pass'])
 }
