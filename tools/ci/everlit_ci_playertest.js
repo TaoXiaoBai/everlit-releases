@@ -2524,6 +2524,15 @@ function everlitPlayertestTasting(server, player) {
 }
 
 PlayerEvents.loggedIn(function (event) {
+  // 附加的两次登录只用于检查切档。不重复写第一世界的完整自测结果。
+  var extra = global.everlitCiExtraWorld
+  if (extra === 'EverlitProbeB' || extra === 'EverlitProbeC') {
+    if (global.everlitCiPlayertestDone !== true || String(event.server.getWorldData().getLevelName()) != extra) {
+      throw Error('world probe login before completion or in unexpected level')
+    }
+    console.info('[everlit-ci] extra login ' + extra)
+    return
+  }
   global.everlitCiPlayertestDone = false
   global.everlitCiPlayerCount = 0
   var server = event.server

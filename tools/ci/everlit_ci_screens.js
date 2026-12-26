@@ -199,6 +199,10 @@ function everlitCiHold(mc) {
       console.info('[everlit-ci] modlang: ' + error)
     }
     console.info('[everlit-ci] hold: 放行。EMI 载入完=' + emi + '，真玩家自测结束=' + tested + '，超时=' + timedOut + '，等了约 ' + Math.round((now - EVERLIT_CI_HOLD.start) / 1000) + ' 秒，已写 ' + EVERLIT_CI_HOLD.count + ' 项')
+    if (!timedOut && tested && emi === true && global.everlitCiWorldBegin) {
+      global.everlitCiWorldBegin()
+      return
+    }
     if (mc.screen != null && mc.screen instanceof EverlitCiChatScreen) {
       mc.setScreen(null)
     }
