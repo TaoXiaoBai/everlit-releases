@@ -246,6 +246,9 @@ StartupEvents.registry('item', function (event) {
   event.create('everlit:press_nexus_t2')
   event.create('everlit:kindling_blank_nexus_t2')
   event.create('everlit:kindling_blank_builder_t2')
+  event.create('everlit:builder_mortar_t4')
+  event.create('everlit:kiln_batch_t4')
+  event.create('everlit:kiln_batch_t7')
 })
 
 StartupEvents.registry('block', function (event) {

@@ -219,8 +219,12 @@ ServerEvents.recipes(function (event) {
   event.custom({"type": "create:mixing", "ingredients": [{"item": "farmersdelight:pumpkin_soup"}, {"item": "farmersdelight:noodle_soup"}, {"item": "farmersdelight:chicken_soup"}, {"item": "farmersdelight:baked_cod_stew"}, {"item": "vinery:cristel_wine"}, {"item": "bakery:chocolate_gateau"}, {"tag": "everlit:export_builder_t4"}, {"item": "productivebees:honeycomb_milky"}], "results": [{"item": "everlit:kindling_harvest_t4", "count": 4}, {"item": "farmersdelight:organic_compost"}], "heatRequirement": "heated"}).id("everlit:kindling_harvest_t4")
   // builder_panel_t4：docs/ch4.md（2.0 产线加深），营造会：深层维度建材加金币
   event.custom({"type": "create:compacting", "ingredients": [{"item": "undergarden:depthrock_bricks"}, {"item": "undergarden:depthrock_bricks"}, {"item": "deeperdarker:sculk_stone_bricks"}, {"item": "deeperdarker:sculk_stone_bricks"}, {"item": "undergarden:smogstem_planks"}, {"item": "undergarden:smogstem_planks"}, {"item": "lightmanscurrency:coin_gold"}, {"item": "lightmanscurrency:coin_gold"}], "results": [{"item": "everlit:builder_panel_t4", "count": 2}, {"item": "minecraft:gravel"}]}).id("everlit:builder_panel_t4")
-  // kindling_builder_t4：docs/ch4.md（2.0 产线加深），营造会：四个构件、一瓶红葡萄酒（丰饶会供给）加许可证
-  event.shapeless(Item.of("everlit:kindling_builder_t4", 4), ["everlit:builder_panel_t4", "everlit:builder_panel_t4", "everlit:builder_panel_t4", "everlit:builder_panel_t4", "#everlit:export_harvest_t4", "everlit:permit_t4"]).keepIngredient("everlit:permit_t4").id("everlit:kindling_builder_t4")
+  // builder_mortar_t4：四阶与七阶营造共用。工作盆不需加热，一份沙砾搅拌两份砌筑灰浆。
+  event.custom({"type": "create:mixing", "ingredients": [{"item": "minecraft:gravel"}, {"item": "minecraft:clay_ball"}, {"item": "immersiveengineering:concrete"}], "results": [{"item": "everlit:builder_mortar_t4", "count": 2}]}).id("everlit:builder_mortar_t4")
+  // kiln_batch_t4：docs/ch4.md（2.0 产线加深），营造会：四个构件、一瓶红葡萄酒（丰饶会供给）加许可证。另加一份砌筑灰浆，持证合一个大胚。
+  event.shapeless(Item.of("everlit:kiln_batch_t4", 1), ["everlit:builder_panel_t4", "everlit:builder_panel_t4", "everlit:builder_panel_t4", "everlit:builder_panel_t4", "#everlit:export_harvest_t4", "everlit:builder_mortar_t4", "everlit:permit_t4"]).keepIngredient("everlit:permit_t4").id("everlit:kiln_batch_t4")
+  // kindling_builder_t4：四阶营造。切石机每个大胚切出整批火种。
+  event.custom({"type": "minecraft:stonecutting", "ingredient": {"item": "everlit:kiln_batch_t4"}, "result": "everlit:kindling_builder_t4", "count": 4}).id("everlit:kindling_builder_t4")
   // beacon_casing_t2：docs/ch4.md 第 6 节；2.0：火种改为任意行会的同阶火种
   event.shaped(Item.of("everlit:beacon_casing_t2", 8), ["SSS", "SKS", "SSS"], {"S": "#forge:plates/stainless_steel", "K": "#everlit:kindling_t4"}).id("everlit:beacon_casing_t2")
   // beacon_brazier_t4：docs/ch4.md 第 6 节；2.0：火种改为任意行会的同阶火种
@@ -375,8 +379,10 @@ ServerEvents.recipes(function (event) {
   event.shapeless(Item.of("everlit:kindling_expedition_t7", 16), ["everlit:press_expedition_t7", "everlit:kindling_arcane_t6", "everlit:kindling_builder_t6", "minecraft:nether_star", "#everlit:export_harvest_t7", "everlit:hunt_license_ch6"]).keepIngredient("everlit:hunt_license_ch6").id("everlit:kindling_expedition_t7")
   // kindling_harvest_t7：docs/final.md 第 2 节，丰饶会：超级加热搅拌，自家六阶火种 ×2、远征会和营造会的六阶火种各一、奶酪块、觉醒精华 ×2。副产物同第五章
   event.custom({"type": "create:mixing", "ingredients": [{"item": "everlit:kindling_harvest_t6"}, {"item": "everlit:kindling_harvest_t6"}, {"item": "everlit:kindling_expedition_t6"}, {"item": "everlit:kindling_builder_t6"}, {"item": "ad_astra:cheese_block"}, {"tag": "everlit:export_arcane_t7"}, {"tag": "everlit:export_arcane_t7"}], "results": [{"item": "everlit:kindling_harvest_t7", "count": 16}, {"item": "mysticalagriculture:inferium_essence", "count": 4}], "heatRequirement": "superheated"}).id("everlit:kindling_harvest_t7")
-  // kindling_builder_t7：docs/final.md 第 2 节，营造会：自家六阶火种 ×2、工匠会和丰饶会的六阶火种各一、霜原星石砖 ×2，七阶许可证不消耗
-  event.shapeless(Item.of("everlit:kindling_builder_t7", 16), ["everlit:press_builder_t7", "everlit:kindling_artisan_t6", "everlit:kindling_harvest_t6", "#everlit:export_artisan_t7", "#everlit:export_artisan_t7", "everlit:permit_t7"]).keepIngredient("everlit:permit_t7").id("everlit:kindling_builder_t7")
+  // kiln_batch_t7：docs/final.md 第 2 节，营造会：自家六阶火种 ×2、工匠会和丰饶会的六阶火种各一、霜原星石砖 ×2，七阶许可证不消耗。另加一份砌筑灰浆，持证合一个大胚。
+  event.shapeless(Item.of("everlit:kiln_batch_t7", 1), ["everlit:press_builder_t7", "everlit:kindling_artisan_t6", "everlit:kindling_harvest_t6", "#everlit:export_artisan_t7", "#everlit:export_artisan_t7", "everlit:builder_mortar_t4", "everlit:permit_t7"]).keepIngredient("everlit:permit_t7").id("everlit:kiln_batch_t7")
+  // kindling_builder_t7：七阶营造。切石机每个大胚切出整批火种。
+  event.custom({"type": "minecraft:stonecutting", "ingredient": {"item": "everlit:kiln_batch_t7"}, "result": "everlit:kindling_builder_t7", "count": 16}).id("everlit:kindling_builder_t7")
   // everlit_lamp：docs/final.md 第 3 节：一到六章的工艺核心各一个、六档火盆、一个七阶火种、一颗下界之星
   event.shaped(Item.of("everlit:everlit_lamp", 1), ["ABC", "DLE", "FKN"], {"A": "everlit:tech_core_ch1", "B": "everlit:tech_core_ch2", "C": "everlit:tech_core_ch3", "D": "everlit:tech_core_ch4", "E": "everlit:tech_core_ch5", "F": "everlit:tech_core_ch6", "L": "everlit:beacon_brazier_t6", "K": "#everlit:kindling_t7", "N": "minecraft:nether_star"}).id("everlit:everlit_lamp")
   // wick_l7：docs/final.md 第 3 节

@@ -3093,7 +3093,52 @@ function everlitRigKitchen(level, rig, run) {
   }
 }
 
+// 专用大胚只能有唯一出口。普通砖块有多种装饰做法，仍须精确选择长明的那一条。
+function everlitRigStoneIndex(recipes, id) {
+  if (/^kindling_builder_t[47]$/.test(id) && recipes.size() != 1) {
+    throw Error('大胚未匹配唯一切石配方 ' + id)
+  }
+  var match = -1
+  for (var i = 0; i < recipes.size(); i++) {
+    if (String(recipes.get(i).getId()) != 'everlit:' + id) continue
+    if (match != -1) throw Error('切石机编号重复 ' + id)
+    match = i
+  }
+  if (match == -1) throw Error('切石机缺配方 ' + id)
+  return match
+}
+
+// 打开原版切石机菜单，按配方编号选择，实际取走成品并走 onTake 扣料。
+// Forge 测试玩家只负责点击与取走结果，不赋予阶段、任务或在线玩家身份。
+function everlitRigStonecutter(level, rig, run) {
+  var Fake = Java.loadClass('net.minecraftforge.common.util.FakePlayerFactory')
+  var Menu = Java.loadClass('net.minecraft.world.inventory.StonecutterMenu')
+  var Access = Java.loadClass('net.minecraft.world.inventory.ContainerLevelAccess')
+  var player = Fake.getMinecraft(level)
+  everlitRigPlace(level, rig.x, rig.y, rig.z, 'minecraft:stonecutter')
+  var menu = new Menu(0, player.getInventory(), Access.create(level, everlitRigPos(rig.x, rig.y, rig.z)))
+  var ingredient = everlitRigInputs(run)[0]
+  var taken = []
+  rig.noDrops = true
+  rig.readOutput = function () { return taken.slice() }
+  rig.nextCraft = function () {
+    var input = menu.getSlot(0)
+    var output = menu.getSlot(1)
+    if (input.hasItem() || output.hasItem() || ingredient.count != 1) throw Error('切石机首格或成品格异常')
+    input.set(everlitRigStack(ingredient.id, 1))
+    var index = everlitRigStoneIndex(menu.getRecipes(), rig.id)
+    if (!menu.clickMenuButton(player, index) || !output.hasItem()) throw Error('切石机无法选择配方')
+    var product = output.remove(output.getItem().getCount())
+    output.onTake(player, product)
+    if (product.isEmpty() || input.hasItem() || output.hasItem()) throw Error('切石机取料后仍有余料')
+    taken.push({ id: String(product.id), count: product.getCount() })
+    rig.notes.push('切石机取出 ' + product.getCount() + ' 件，消耗 ' + ingredient.id + ' ×1')
+  }
+  rig.nextCraft()
+}
+
 var EVERLIT_RIG_BUILDERS = {
+  'minecraft:stonecutting': everlitRigStonecutter,
   'create:compacting': everlitRigPress,
   'minecraft:smelting': everlitRigHeat,
   'minecraft:smoking': everlitRigHeat,
@@ -3297,7 +3342,8 @@ function everlitSelftestMachineRunsStart(server) {
       (rig.id.startsWith('press_') || /^builder_panel_t[2-6]$/.test(rig.id))
     rig.secondTier = rig.id == 'minecraft:smooth_quartz' ||
       /^(kindling_(blank_)?(arcane|expedition|harvest|artisan|nexus|builder)|smoked_hunt)_t2(_rune|_straw)?$/.test(rig.id)
-    if (rig.secondTier || rig.wasteTest || (/^kindling_harvest_t[567]$/.test(rig.id) && rig.kind == 'create:mixing') ||
+    rig.batchFinish = rig.kind == 'minecraft:stonecutting' || rig.id == 'builder_mortar_t4'
+    if (rig.batchFinish || rig.secondTier || rig.wasteTest || (/^kindling_harvest_t[567]$/.test(rig.id) && rig.kind == 'create:mixing') ||
         (rig.id.endsWith('_t1') && (rig.kind == 'create:mixing' || rig.kind == 'create:compacting' ||
         rig.kind == 'farmersdelight:cooking' || rig.kind == 'farmersdelight:cutting' ||
         rig.kind == 'botania:mana_infusion' ||
@@ -3437,7 +3483,7 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
           throw Error('外港交接或出货量异常 ' + rig.id)
         }
         if (rig.unblock || (/^kindling_builder_t[12]$/.test(rig.id) && rig.feed)) throw Error('清堵前已出货')
-        if (rig.secondTier || rig.wasteTest || rig.id == 'builder_panel_t1' || rig.id == 'kindling_builder_t1') {
+        if (rig.batchFinish || rig.secondTier || rig.wasteTest || rig.id == 'builder_panel_t1' || rig.id == 'kindling_builder_t1') {
           for (var q = 0; q < rig.outputs.length; q++) {
             if (everlitRigCountIn(contents, rig.outputs[q].id) != rig.outputs[q].count) {
               throw Error('产物或副产物数量不符：' + everlitRigShow(contents))
@@ -3454,7 +3500,8 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
           var altar = rig.kind == 'botania:runic_altar'
           if (altar) rig.altarReady = rig.age + 70
           if (rig.loadGrid) rig.loadGrid()
-          for (var m = 0; !altar && !rig.loadGrid && m < rig.nextItems.length; m++) {
+          if (rig.nextCraft) rig.nextCraft()
+          for (var m = 0; !altar && !rig.loadGrid && !rig.nextCraft && m < rig.nextItems.length; m++) {
             var entry = rig.nextItems[m]
             var id = everlitRigBasinItem(entry.id)
             if (rig.kind == 'botania:mana_infusion') {

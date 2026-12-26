@@ -138,3 +138,23 @@ crafter.everlitRigCrafter(level,large,{get:()=>largeGrid})
 assert.deepEqual(Array.from(crafter.everlitRigLook(level,large),e=>e.id),['out-2','out1','out6'])
 assert.equal(seen.length,1)
 console.log('三乘三和五乘五合成、缺盖拒收、两端掉落去重和工作盆实物映射通过')
+
+// 石砖有多个装饰出口，专用大胚不能混进别的配方。
+{
+  const start = source.indexOf('function everlitRigStoneIndex(')
+  const context = {}
+  vm.runInNewContext(source.slice(start,source.indexOf('\n}',start)+2),context)
+  const index = (id, ...keys)=>context.everlitRigStoneIndex({
+    size:()=>keys.length, get:i=>({getId:()=>keys[i]})
+  },id)
+  const brick = 'createdeco_cracked_red_bricks'
+  assert.equal(index(brick,'other:bricks','everlit:'+brick,'minecraft:brick_slab'),1)
+  assert.throws(()=>index(brick,'minecraft:brick_slab'),/缺配方/)
+  assert.throws(()=>index(brick,'everlit:'+brick,'everlit:'+brick),/编号重复/)
+  for (const tier of [4,7]) {
+    const kiln = 'kindling_builder_t'+tier
+    assert.equal(index(kiln,'everlit:'+kiln),0)
+    assert.throws(()=>index(kiln,'everlit:'+kiln,'other:out'),/唯一切石配方/)
+  }
+  console.log('专用窑炉胚唯一出口、普通砖块多选和缺失或重复编号拒收通过')
+}
