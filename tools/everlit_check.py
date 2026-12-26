@@ -4,7 +4,7 @@
   S-01 目录结构
   M-01 模组清单格式
   I-01 自定义物品表格式
-  I-02 每个自定义物品都有贴图文件
+  I-02 每个自定义物品都有正式贴图
   R-01 配方引用的每个 ID 都在注册表快照或自定义物品表里
   R-02 配方编号唯一，输出是存在的物品
   T-01 标签成员都存在
@@ -113,10 +113,18 @@ def rule_items(root: Path):
 
 def rule_textures(root: Path):
     out = []
+    # 已清点的旧冲压件和长明灯在下一批补齐，不允许新增占位图。
+    pending = {"everlit_lamp", "press_artisan_t7", "press_builder_t7"} | {
+        f"press_{guild}_t{tier}" for guild in ("nexus", "arcane", "expedition") for tier in range(3, 8)}
     for row in _items(root):
         path = everlit_gen.texture_path(root, row)
         if not path.exists():
-            out.append(("FAIL", "I-02", f"缺贴图 {path.relative_to(root).as_posix()}，运行 gen 会生成占位图"))
+            out.append(("FAIL", "I-02", f"缺贴图 {path.relative_to(root).as_posix()}，运行 tools/everlit_textures.py"))
+            continue
+        color = row["color"] or "888888"
+        if re.fullmatch("[0-9a-fA-F]{6}", color) and path.read_bytes() == everlit_gen.placeholder_texture(row["kind"], color):
+            level = "WARN" if row["id"] in pending else "FAIL"
+            out.append((level, "I-02", f"{row['id']} 仍是占位图，请在 tools/everlit_textures.py 补齐画法"))
     return out
 
 
