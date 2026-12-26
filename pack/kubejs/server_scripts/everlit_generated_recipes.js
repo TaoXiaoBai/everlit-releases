@@ -51,10 +51,18 @@ ServerEvents.recipes(function (event) {
   event.recipes.gtceu.assembler("everlit:supply_fire_lv").itemInputs("botania:mana_powder", "botania:manasteel_ingot", "minecraft:nether_brick", "minecraft:gunpowder", "minecraft:nether_wart", "botania:livingrock").itemOutputs("2x botania:rune_fire").duration(200).EUt(30)
   // supply_baguette_altar：docs/ch2.md §3，保留面包坊原料与每批三根法棍的产量
   event.custom({"type": "botania:runic_altar", "ingredients": [{"item": "bakery:sweet_dough"}, {"item": "bakery:dough"}, {"item": "bakery:yeast"}], "mana": 2000, "output": {"item": "bakery:baguette", "count": 3}}).id("everlit:supply_baguette_altar")
-  // kindling_artisan_t2：docs/ch2.md 第 3 节，工匠会。三乘三的动力合成器；烈焰粉来自远征会
-  event.custom({"type": "create:mechanical_crafting", "acceptMirrored": false, "key": {"B": {"tag": "forge:plates/brass"}, "P": {"item": "minecraft:blaze_powder"}, "T": {"item": "create:electron_tube"}, "M": {"item": "create:precision_mechanism"}}, "pattern": ["BPB", "TMT", "BPB"], "result": {"item": "everlit:kindling_artisan_t2", "count": 4}}).id("everlit:kindling_artisan_t2")
-  // kindling_nexus_t2：docs/ch2.md 第 3 节，枢机会。LV 组装机，耗电 30；电子管来自工匠会
-  event.recipes.gtceu.assembler("everlit:kindling_nexus_t2").itemInputs("gtceu:basic_electronic_circuit", "2x create:electron_tube", "2x gtceu:steel_plate").itemOutputs("4x everlit:kindling_nexus_t2").duration(300).EUt(30)
+  // press_artisan_t2：二阶校准机芯。工作盆先分流金属粒。
+  event.custom({"type": "create:compacting", "ingredients": [{"item": "create:precision_mechanism"}, {"tag": "forge:plates/brass"}], "results": [{"item": "everlit:press_artisan_t2"}, {"item": "gtceu:brass_nugget"}]}).id("everlit:press_artisan_t2")
+  // kindling_blank_artisan_t2：二阶工匠。三乘三动力合成器用槽盖封住上下两行中格，四角黄铜板。
+  event.custom({"type": "create:mechanical_crafting", "acceptMirrored": false, "key": {"B": {"tag": "forge:plates/brass"}, "T": {"item": "create:electron_tube"}, "M": {"item": "everlit:press_artisan_t2"}}, "pattern": ["B B", "TMT", "B B"], "result": {"item": "everlit:kindling_blank_artisan_t2", "count": 4}}).id("everlit:kindling_blank_artisan_t2")
+  // kindling_artisan_t2：二阶工匠。烈焰粉在收尾时放，一次四个。
+  event.custom({"type": "create:mixing", "ingredients": [{"item": "everlit:kindling_blank_artisan_t2"}, {"item": "everlit:kindling_blank_artisan_t2"}, {"item": "everlit:kindling_blank_artisan_t2"}, {"item": "everlit:kindling_blank_artisan_t2"}, {"item": "minecraft:blaze_powder"}, {"item": "minecraft:blaze_powder"}], "results": [{"item": "everlit:kindling_artisan_t2", "count": 4}], "heatRequirement": "heated"}).id("everlit:kindling_artisan_t2")
+  // press_nexus_t2：二阶屏蔽电路。工作盆先分流金属粒。
+  event.custom({"type": "create:compacting", "ingredients": [{"item": "gtceu:basic_electronic_circuit"}, {"item": "minecraft:iron_ingot"}], "results": [{"item": "everlit:press_nexus_t2"}, {"item": "minecraft:iron_nugget"}]}).id("everlit:press_nexus_t2")
+  // kindling_blank_nexus_t2：二阶枢机。LV 组装机改用屏蔽电路，做四个胚。
+  event.recipes.gtceu.assembler("everlit:kindling_blank_nexus_t2").itemInputs("everlit:press_nexus_t2", "2x create:electron_tube", "2x gtceu:steel_plate").itemOutputs("4x everlit:kindling_blank_nexus_t2").duration(300).EUt(30)
+  // kindling_nexus_t2：二阶枢机。复用蒸汽合金炉，焦炉记得抽走杂酚油。
+  event.recipes.gtceu.alloy_smelter("everlit:kindling_nexus_t2").itemInputs("4x everlit:kindling_blank_nexus_t2", "gtceu:coke_gem").itemOutputs("4x everlit:kindling_nexus_t2").duration(200).EUt(8)
   // rune_socket_t2：二阶秘法。每锭在原格留一粒魔钢。
   event.shapeless(Item.of("everlit:rune_socket_t2", 1), ["botania:livingrock", "botania:livingrock", "botania:manasteel_ingot", "botania:manasteel_ingot"]).replaceIngredient("botania:manasteel_ingot", "botania:manasteel_nugget").id("everlit:rune_socket_t2")
   // kindling_blank_arcane_t2：二阶秘法。封顶另需活石一块，火之符文退回。真空管路线，得四个胚。
@@ -75,10 +83,12 @@ ServerEvents.recipes(function (event) {
   event.custom({"type": "farmersdelight:cooking", "recipe_book_tab": "meals", "ingredients": [{"item": "vinery:red_wine"}, {"item": "bakery:baguette"}, {"item": "farmersdelight:pasta_with_meatballs"}, {"item": "farmersdelight:ratatouille"}, {"item": "farmersdelight:steak_and_potatoes"}, {"item": "farmersdelight:straw"}], "result": {"item": "everlit:kindling_blank_harvest_t2", "count": 2}, "experience": 0.5, "cookingtime": 400}).id("everlit:kindling_blank_harvest_t2_straw")
   // kindling_harvest_t2：二阶灶台火种胚逐个切分，草秆留给下一锅。
   event.custom({"type": "farmersdelight:cutting", "ingredients": [{"item": "everlit:kindling_blank_harvest_t2"}], "tool": [{"type": "farmersdelight:tool_action", "action": "knife_dig"}, {"tag": "forge:tools/knives"}], "result": [{"item": "everlit:kindling_harvest_t2"}, {"item": "farmersdelight:straw"}]}).id("everlit:kindling_harvest_t2")
-  // builder_panel_t2：docs/ch2.md（2.0 产线加深），营造会：下界建材加铸币机铸的铁币
-  event.custom({"type": "create:compacting", "ingredients": [{"item": "minecraft:nether_bricks"}, {"item": "minecraft:nether_bricks"}, {"item": "minecraft:nether_bricks"}, {"tag": "minecraft:terracotta"}, {"tag": "minecraft:terracotta"}, {"tag": "minecraft:terracotta"}, {"item": "minecraft:quartz_block"}, {"item": "minecraft:quartz_block"}, {"item": "lightmanscurrency:coin_iron"}, {"item": "lightmanscurrency:coin_iron"}], "results": [{"item": "everlit:builder_panel_t2", "count": 2}]}).id("everlit:builder_panel_t2")
-  // kindling_builder_t2：docs/ch2.md（2.0 产线加深），营造会：四个构件、一根法棍（丰饶会供给）加许可证
-  event.shapeless(Item.of("everlit:kindling_builder_t2", 4), ["everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "bakery:baguette", "everlit:permit_t2"]).keepIngredient("everlit:permit_t2").id("everlit:kindling_builder_t2")
+  // builder_panel_t2：二阶营造。每压用两个平滑石英块和两枚铁币，分流一份沙砾。
+  event.custom({"type": "create:compacting", "ingredients": [{"item": "minecraft:nether_bricks"}, {"item": "minecraft:nether_bricks"}, {"item": "minecraft:nether_bricks"}, {"tag": "minecraft:terracotta"}, {"tag": "minecraft:terracotta"}, {"tag": "minecraft:terracotta"}, {"item": "minecraft:smooth_quartz"}, {"item": "minecraft:smooth_quartz"}, {"item": "lightmanscurrency:coin_iron"}, {"item": "lightmanscurrency:coin_iron"}], "results": [{"item": "everlit:builder_panel_t2", "count": 2}, {"item": "minecraft:gravel"}]}).id("everlit:builder_panel_t2")
+  // kindling_blank_builder_t2：二阶营造。法棍与四个构件合四个胚，许可证留下。
+  event.shapeless(Item.of("everlit:kindling_blank_builder_t2", 4), ["everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "bakery:baguette", "everlit:permit_t2"]).keepIngredient("everlit:permit_t2").id("everlit:kindling_blank_builder_t2")
+  // kindling_builder_t2：二阶营造。熔炉每个胚烧 200 刻。
+  event.custom({"type": "minecraft:smelting", "ingredient": {"item": "everlit:kindling_blank_builder_t2"}, "result": "everlit:kindling_builder_t2", "experience": 0.0, "cookingtime": 200}).id("everlit:kindling_builder_t2")
   // beacon_brazier_t2：docs/ch2.md 第 6 节；2.0：火种改为任意行会的同阶火种
   event.shaped(Item.of("everlit:beacon_brazier_t2", 1), ["SKS", "KBK", "SKS"], {"S": "gtceu:brass_plate", "K": "#everlit:kindling_t2", "B": "everlit:beacon_brazier"}).id("everlit:beacon_brazier_t2")
   // beacon_coil_t2：docs/ch2.md 第 6 节；2.0：火种改为任意行会的同阶火种

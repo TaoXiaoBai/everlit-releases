@@ -89,3 +89,52 @@ for (const [suffix,n,runes] of [['',4,1],['_rune',2,2]]) {
   assert.equal(missing.results.at(-1).ok,false,'缺料应在有界窗口内失败')
 }
 console.log('二阶祭坛两种批量、60 刻冷却、续料、退符文不足和超量、超时检查通过')
+
+// 动力合成出口与底板扫描范围重叠。一个掉落只能计一次，原机还要能再次投七格。
+const crafter = {}
+for (const name of ['everlitRigCrafter','everlitRigLook','everlitRigBasinItem']) {
+  const start = source.indexOf('function ' + name + '(')
+  assert.ok(start >= 0)
+  vm.runInNewContext(source.slice(start,source.indexOf('\n}',start)+2),crafter)
+}
+for (const [tag, item] of [
+  ['#minecraft:terracotta','minecraft:terracotta'], ['#forge:plates/brass','gtceu:brass_plate'],
+  ['#minecraft:stone_bricks','minecraft:stone_bricks'], ['#minecraft:planks','minecraft:oak_planks'],
+  ['#forge:glass','minecraft:glass'], ['minecraft:smooth_quartz','minecraft:smooth_quartz']
+]) assert.equal(crafter.everlitRigBasinItem(tag),item)
+const cells = ['plate','','plate','tube','part','tube','plate','','plate']
+const grid = { size:()=>cells.length, get:i=>cells[i] }
+const be = new Map(), pos = (...a)=>a.join(',')
+const level = { getBlockEntity:position=>be.get(position) }
+const rig = {x:2,y:3,z:4,notes:[]}
+let inserts = 0, scans = 0
+Object.assign(crafter,{
+  everlitSelftestStr:String, everlitRigState:()=>'',everlitRigPos:pos,
+  everlitRigPlace:(_,x,y,z,id)=>be.set(pos(x,y,z),{craftingItemOrCoverPresent:()=>id.endsWith('{Cover:1b}')}),
+  everlitRigStack:(id,n)=>({id,n}),everlitRigInsert:(block,stack)=>{
+    assert.ok(!block.craftingItemOrCoverPresent() && stack.id && stack.n === 1)
+    inserts++
+    return true
+  },
+  everlitRigContents:()=>[],everlitRigDropped:()=>{scans++;return [{id:'blank',count:4}]}
+})
+crafter.everlitRigCrafter(level,rig,{get:()=>grid})
+assert.equal(inserts,7)
+assert.equal(crafter.everlitRigLook(level,rig).length,1)
+assert.equal(scans,1)
+rig.loadGrid()
+assert.equal(inserts,14)
+be.get(pos(3,5,4)).craftingItemOrCoverPresent=()=>false
+assert.throws(()=>rig.loadGrid(),/合成槽盖板/)
+// 五乘五的钻机和抽取机能从靠近马达的一侧出货。底板两端都要覆盖，不能扫进隔壁台。
+const large = {x:2,y:3,z:4,notes:[]}
+const largeGrid = {size:()=>25,get:()=>'part'}
+const seen = []
+crafter.everlitRigDropped = (_,x,y,z,r)=>{
+  seen.push([x-r,x+r,z-r,z+r])
+  return [-2,1,6,10].filter(dx=>Math.abs(large.x+dx-x)<=r).map(dx=>({id:'out'+dx,count:1}))
+}
+crafter.everlitRigCrafter(level,large,{get:()=>largeGrid})
+assert.deepEqual(Array.from(crafter.everlitRigLook(level,large),e=>e.id),['out-2','out1','out6'])
+assert.equal(seen.length,1)
+console.log('三乘三和五乘五合成、缺盖拒收、两端掉落去重和工作盆实物映射通过')

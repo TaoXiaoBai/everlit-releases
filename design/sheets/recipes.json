@@ -596,9 +596,39 @@
   "source": "docs/ch2.md §3，保留面包坊原料与每批三根法棍的产量"
  },
  {
-  "id": "kindling_artisan_t2",
+  "id": "press_artisan_t2",
   "type": "custom",
-  "output": "everlit:kindling_artisan_t2",
+  "output": "everlit:press_artisan_t2",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "create:precision_mechanism"
+    },
+    {
+     "tag": "forge:plates/brass"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:press_artisan_t2"
+    },
+    {
+     "item": "gtceu:brass_nugget"
+    }
+   ]
+  },
+  "refs": [
+   "create:precision_mechanism",
+   "gtceu:brass_plate",
+   "gtceu:brass_nugget"
+  ],
+  "source": "二阶校准机芯。工作盆先分流金属粒。"
+ },
+ {
+  "id": "kindling_blank_artisan_t2",
+  "type": "custom",
+  "output": "everlit:kindling_blank_artisan_t2",
   "json": {
    "type": "create:mechanical_crafting",
    "acceptMirrored": false,
@@ -606,49 +636,130 @@
     "B": {
      "tag": "forge:plates/brass"
     },
-    "P": {
-     "item": "minecraft:blaze_powder"
-    },
     "T": {
      "item": "create:electron_tube"
     },
     "M": {
-     "item": "create:precision_mechanism"
+     "item": "everlit:press_artisan_t2"
     }
    },
    "pattern": [
-    "BPB",
+    "B B",
     "TMT",
-    "BPB"
+    "B B"
    ],
    "result": {
-    "item": "everlit:kindling_artisan_t2",
+    "item": "everlit:kindling_blank_artisan_t2",
     "count": 4
    }
   },
   "refs": [
    "gtceu:brass_plate",
-   "minecraft:blaze_powder",
    "create:electron_tube",
-   "create:precision_mechanism"
+   "everlit:press_artisan_t2"
   ],
-  "source": "docs/ch2.md 第 3 节，工匠会。三乘三的动力合成器；烈焰粉来自远征会"
+  "source": "二阶工匠。三乘三动力合成器用槽盖封住上下两行中格，四角黄铜板。"
  },
  {
-  "id": "kindling_nexus_t2",
+  "id": "kindling_artisan_t2",
+  "type": "custom",
+  "output": "everlit:kindling_artisan_t2",
+  "json": {
+   "type": "create:mixing",
+   "ingredients": [
+    {
+     "item": "everlit:kindling_blank_artisan_t2"
+    },
+    {
+     "item": "everlit:kindling_blank_artisan_t2"
+    },
+    {
+     "item": "everlit:kindling_blank_artisan_t2"
+    },
+    {
+     "item": "everlit:kindling_blank_artisan_t2"
+    },
+    {
+     "item": "minecraft:blaze_powder"
+    },
+    {
+     "item": "minecraft:blaze_powder"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:kindling_artisan_t2",
+     "count": 4
+    }
+   ],
+   "heatRequirement": "heated"
+  },
+  "refs": [
+   "everlit:kindling_blank_artisan_t2",
+   "minecraft:blaze_powder"
+  ],
+  "source": "二阶工匠。烈焰粉在收尾时放，一次四个。"
+ },
+ {
+  "id": "press_nexus_t2",
+  "type": "custom",
+  "output": "everlit:press_nexus_t2",
+  "json": {
+   "type": "create:compacting",
+   "ingredients": [
+    {
+     "item": "gtceu:basic_electronic_circuit"
+    },
+    {
+     "item": "minecraft:iron_ingot"
+    }
+   ],
+   "results": [
+    {
+     "item": "everlit:press_nexus_t2"
+    },
+    {
+     "item": "minecraft:iron_nugget"
+    }
+   ]
+  },
+  "refs": [
+   "gtceu:basic_electronic_circuit",
+   "minecraft:iron_ingot",
+   "minecraft:iron_nugget"
+  ],
+  "source": "二阶屏蔽电路。工作盆先分流金属粒。"
+ },
+ {
+  "id": "kindling_blank_nexus_t2",
   "type": "gtceu",
   "machine": "assembler",
   "inputs": [
-   "gtceu:basic_electronic_circuit",
+   "everlit:press_nexus_t2",
    "2x create:electron_tube",
    "2x gtceu:steel_plate"
   ],
   "outputs": [
-   "4x everlit:kindling_nexus_t2"
+   "4x everlit:kindling_blank_nexus_t2"
   ],
   "duration": 300,
   "eut": 30,
-  "source": "docs/ch2.md 第 3 节，枢机会。LV 组装机，耗电 30；电子管来自工匠会"
+  "source": "二阶枢机。LV 组装机改用屏蔽电路，做四个胚。"
+ },
+ {
+  "id": "kindling_nexus_t2",
+  "type": "gtceu",
+  "machine": "alloy_smelter",
+  "inputs": [
+   "4x everlit:kindling_blank_nexus_t2",
+   "gtceu:coke_gem"
+  ],
+  "outputs": [
+   "4x everlit:kindling_nexus_t2"
+  ],
+  "duration": 200,
+  "eut": 8,
+  "source": "二阶枢机。复用蒸汽合金炉，焦炉记得抽走杂酚油。"
  },
  {
   "id": "rune_socket_t2",
@@ -979,10 +1090,10 @@
      "tag": "minecraft:terracotta"
     },
     {
-     "item": "minecraft:quartz_block"
+     "item": "minecraft:smooth_quartz"
     },
     {
-     "item": "minecraft:quartz_block"
+     "item": "minecraft:smooth_quartz"
     },
     {
      "item": "lightmanscurrency:coin_iron"
@@ -995,20 +1106,24 @@
     {
      "item": "everlit:builder_panel_t2",
      "count": 2
+    },
+    {
+     "item": "minecraft:gravel"
     }
    ]
   },
   "refs": [
    "minecraft:nether_bricks",
-   "minecraft:quartz_block",
-   "lightmanscurrency:coin_iron"
+   "minecraft:smooth_quartz",
+   "lightmanscurrency:coin_iron",
+   "minecraft:gravel"
   ],
-  "source": "docs/ch2.md（2.0 产线加深），营造会：下界建材加铸币机铸的铁币"
+  "source": "二阶营造。每压用两个平滑石英块和两枚铁币，分流一份沙砾。"
  },
  {
-  "id": "kindling_builder_t2",
+  "id": "kindling_blank_builder_t2",
   "type": "shapeless",
-  "output": "everlit:kindling_builder_t2",
+  "output": "everlit:kindling_blank_builder_t2",
   "count": 4,
   "ingredients": [
    "4x everlit:builder_panel_t2",
@@ -1018,7 +1133,25 @@
   "keep": [
    "everlit:permit_t2"
   ],
-  "source": "docs/ch2.md（2.0 产线加深），营造会：四个构件、一根法棍（丰饶会供给）加许可证"
+  "source": "二阶营造。法棍与四个构件合四个胚，许可证留下。"
+ },
+ {
+  "id": "kindling_builder_t2",
+  "type": "custom",
+  "output": "everlit:kindling_builder_t2",
+  "json": {
+   "type": "minecraft:smelting",
+   "ingredient": {
+    "item": "everlit:kindling_blank_builder_t2"
+   },
+   "result": "everlit:kindling_builder_t2",
+   "experience": 0.0,
+   "cookingtime": 200
+  },
+  "refs": [
+   "everlit:kindling_blank_builder_t2"
+  ],
+  "source": "二阶营造。熔炉每个胚烧 200 刻。"
  },
  {
   "id": "beacon_brazier_t2",

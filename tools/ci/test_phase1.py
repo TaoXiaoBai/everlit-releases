@@ -747,7 +747,7 @@ class Expansion(unittest.TestCase):
     def test_cross_supply_methods_are_checked_individually(self):
         recipes = [(rid, "test", ["i:" + item], [["i:seed"]])
                    for item, ids in reach.EARLY_SUPPLY.items() for rid in ids]
-        self.assertEqual(21, len(recipes))
+        self.assertEqual(29, len(recipes))
         available = {"i:seed", "i:botania:rune_fire"}.__contains__
         self.assertEqual(reach.early_supply(recipes, available)["failed"], {})
         rid = "everlit:assembler/supply_fire_lv"
@@ -785,6 +785,47 @@ class Expansion(unittest.TestCase):
             self.assertIn(part, rows[key]["refs"])
             self.assertNotIn(part, rows[key + shortcut]["refs"])
             self.assertEqual([rows[k]["json"][result]["count"] for k in (key, key + shortcut)], [4, 2])
+
+    def test_tier_two_artisan_nexus_and_builder(self):
+        recipes = everlit_gen.read_json(ci_inputs.ROOT / "design/sheets/recipes.json", [])
+        rows = {r["id"]: r for r in recipes}
+        runs = {r["id"]: r for r in ci_inputs.machine_runs(recipes)}
+        self.assertEqual(runs["press_artisan_t2"]["inputs"],
+                         [["create:precision_mechanism", 1], ["#forge:plates/brass", 1]])
+        self.assertEqual(runs["press_nexus_t2"]["inputs"],
+                         [["gtceu:basic_electronic_circuit", 1], ["minecraft:iron_ingot", 1]])
+        grid = runs["kindling_blank_artisan_t2"]
+        edge = ["#forge:plates/brass", "", "#forge:plates/brass"]
+        mid = ["create:electron_tube", "everlit:press_artisan_t2", "create:electron_tube"]
+        self.assertEqual((grid["kind"], grid["grid"]), ("create:mechanical_crafting", edge + mid + edge))
+        self.assertEqual(grid["outputs"], [["everlit:kindling_blank_artisan_t2", 4]])
+        heated = runs["kindling_artisan_t2"]
+        self.assertEqual((heated["kind"], heated["heat"]), ("create:mixing", "heated"))
+        self.assertCountEqual(heated["inputs"], [["everlit:kindling_blank_artisan_t2", 1]] * 4
+                              + [["minecraft:blaze_powder", 1]] * 2)
+        self.assertEqual(heated["outputs"], [["everlit:kindling_artisan_t2", 4]])
+        assembled = runs["kindling_blank_nexus_t2"]
+        self.assertEqual((assembled["block"], assembled["ticks"], assembled["eut"]),
+                         ("gtceu:lv_assembler", 300, 30))
+        self.assertEqual(assembled["inputs"], [["everlit:press_nexus_t2", 1], ["create:electron_tube", 2],
+                                               ["gtceu:steel_plate", 2]])
+        self.assertEqual(assembled["outputs"], [["everlit:kindling_blank_nexus_t2", 4]])
+        smelt = runs["kindling_nexus_t2"]
+        self.assertEqual((smelt["block"], smelt["ticks"], smelt["eut"]),
+                         ("gtceu:lp_steam_alloy_smelter", 200, 8))
+        self.assertEqual(smelt["inputs"], [["everlit:kindling_blank_nexus_t2", 4], ["gtceu:coke_gem", 1]])
+        self.assertEqual(smelt["outputs"], [["everlit:kindling_nexus_t2", 4]])
+        self.assertCountEqual(runs["builder_panel_t2"]["inputs"], [["minecraft:nether_bricks", 1]] * 3
+                              + [["#minecraft:terracotta", 1]] * 3 + [["minecraft:smooth_quartz", 1]] * 2
+                              + [["lightmanscurrency:coin_iron", 1]] * 2)
+        table = rows["kindling_blank_builder_t2"]
+        self.assertEqual((table["keep"], table["count"]), (["everlit:permit_t2"], 4))
+        self.assertCountEqual(table["ingredients"], ["4x everlit:builder_panel_t2", "bakery:baguette",
+                                                      "everlit:permit_t2"])
+        kiln = runs["kindling_builder_t2"]
+        self.assertEqual((kiln["kind"], kiln["ticks"]), ("minecraft:smelting", 200))
+        self.assertEqual(kiln["inputs"], [["everlit:kindling_blank_builder_t2", 1]])
+        self.assertEqual(kiln["outputs"], [["everlit:kindling_builder_t2", 1]])
 
     def test_tier_two_magic_hunt_and_kitchen(self):
         recipes = everlit_gen.read_json(ci_inputs.ROOT / "design/sheets/recipes.json", [])
@@ -985,12 +1026,12 @@ class Expansion(unittest.TestCase):
         for n in range(1, 7):
             cycle = rows[f"builder_panel_t{n}"]["json"]["results"]
             self.assertEqual(cycle[0]["count"], 2)
-            self.assertEqual(cycle[1:], [] if n == 2 else [{"item": "minecraft:gravel"}])
+            self.assertEqual(cycle[1:], [{"item": "minecraft:gravel"}])
         for n, prep in enumerate(["hall", "stone", "warehouse", "rod", "bricks", "pair"], 2):
             permit = self.quests[f"builder{n}_permit"]
             self.assertEqual(self.quests[f"builder{n}_{prep}"]["deps"], permit["deps"])
             self.assertIn(f"builder{n}_permit", self.quests[f"builder{n}_kindling"]["deps"])
-            craft = rows[f"kindling_builder_t{n}"]
+            craft = rows["kindling_blank_builder_t2" if n == 2 else f"kindling_builder_t{n}"]
             self.assertIn(f"everlit:permit_t{n}", craft["ingredients"])
             self.assertEqual(craft["count"], 4 if n < 5 else 16)
         self.assertEqual(self.quests["builder7_pair"]["tasks"][0]["count"], 2)
@@ -1019,7 +1060,14 @@ class Expansion(unittest.TestCase):
             en = " ".join(english.get(f"everlit.quest.{key}.text{i}", "") for i in range(len(text)))
             self.assertIn("估算", zh)
             self.assertIn("estimate", en)
-            row = rows[f"kindling_nexus_t{n}"]
+            row = rows["kindling_blank_nexus_t2" if n == 2 else f"kindling_nexus_t{n}"]
+            if n == 2:
+                last = rows["kindling_nexus_t2"]
+                self.assertEqual((last["duration"], last["eut"]), (200, 8))
+                for version in (zh, en):
+                    self.assertIn("200", version)
+                    self.assertIn("8 EU/t", version)
+                    self.assertIn("410", version)
             qty = int(row["outputs"][0].split("x ")[0])
             batches = 2 ** (n + 3) // qty
             capacity = 24000 // tick
@@ -2775,7 +2823,11 @@ class PhaseOne(unittest.TestCase):
         }
         checked = set()
         for guild, (binder, waste) in groups.items():
-            for tier in range(7 if guild == "artisan" else 3, 8):
+            tiers = (2, 7) if guild == "artisan" else range(2 if guild in ("nexus", "builder") else 3, 8)
+            for tier in tiers:
+                if guild == "artisan":
+                    binder, waste = (("#forge:plates/brass", "gtceu:brass_nugget") if tier == 2
+                                     else groups[guild])
                 panel = guild == "builder" and tier < 7
                 key = f"builder_panel_t{tier}" if panel else f"press_{guild}_t{tier}"
                 checked.add(key)
@@ -2788,7 +2840,7 @@ class PhaseOne(unittest.TestCase):
                     self.assertEqual(run["inputs"][-1], [binder, 1])
                     self.assertNotIn(waste, [i for i, count in run["inputs"]])
                 self.assertEqual(len([r for r in rows if r.get("output") == part]), 1)
-        self.assertEqual(len(checked), 21)
+        self.assertEqual(len(checked), 24)
         self.assertEqual({k for k in stages if k.startswith("press_")}, {k for k in checked if k.startswith("press_")})
 
     def test_exports_keep_inputs_and_quantities(self):
@@ -2796,7 +2848,7 @@ class PhaseOne(unittest.TestCase):
         tags = {row["tag"]: row["members"] for row in everlit_gen.read_csv(root / "tags.csv")
                 if row["tag"].startswith("everlit:export_")}
         recipes = json.loads((root / "recipes.json").read_text(encoding="utf-8"))
-        presses = {r["id"]: r for r in recipes if r["id"].startswith("press_")}
+        presses = {r["id"]: r for r in recipes if re.fullmatch(r"press_[a-z]+_t[3-7]", r["id"])}
         expanded = set()
         restored = []
         used = set()
