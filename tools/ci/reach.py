@@ -29,6 +29,7 @@ TRIBUTES = {1: 3, 2: 3, 3: 4, 4: 4, 5: 5, 6: 5, 7: 6}
 
 # 第二章跨行会供料。分别检查每个配方的材料，不能只看成品是否可得。
 # D-58 要求营造构件在盆里压制，D-63 允许丰饶会在做火种时用草秆替代。
+# 营造会可用面包顶替法棍，构件照样要压。
 EARLY_SUPPLY = {
     "minecraft:blaze_powder": ("create:crushing/blaze_rod", "occultism:crushing/blaze_powder_from_rod"),
     "create:electron_tube": ("everlit:assembler/supply_electron_lv", "everlit:supply_electron_altar"),
@@ -42,7 +43,7 @@ EARLY_SUPPLY = {
     "everlit:kindling_blank_nexus_t2": ("everlit:assembler/kindling_blank_nexus_t2",),
     "everlit:kindling_nexus_t2": ("everlit:alloy_smelter/kindling_nexus_t2",),
     "everlit:builder_panel_t2": ("everlit:builder_panel_t2",),
-    "everlit:kindling_blank_builder_t2": ("everlit:kindling_blank_builder_t2",),
+    "everlit:kindling_blank_builder_t2": ("everlit:kindling_blank_builder_t2", "everlit:kindling_blank_builder_t2_bread"),
     "everlit:kindling_builder_t2": ("everlit:kindling_builder_t2",),
     "everlit:kindling_blank_harvest_t2": ("everlit:kindling_blank_harvest_t2", "everlit:kindling_blank_harvest_t2_straw"),
     "everlit:kindling_harvest_t2": ("everlit:kindling_harvest_t2",),

@@ -1136,6 +1136,21 @@
   "source": "二阶营造。法棍与四个构件合四个胚，许可证留下。"
  },
  {
+  "id": "kindling_blank_builder_t2_bread",
+  "type": "shapeless",
+  "output": "everlit:kindling_blank_builder_t2",
+  "count": 2,
+  "ingredients": [
+   "4x everlit:builder_panel_t2",
+   "minecraft:bread",
+   "everlit:permit_t2"
+  ],
+  "keep": [
+   "everlit:permit_t2"
+  ],
+  "source": "二阶营造。没有烤炉时用一块面包顶替法棍，四个构件只合两个胚，每个胚的构件加倍，许可证留下。"
+ },
+ {
   "id": "kindling_builder_t2",
   "type": "custom",
   "output": "everlit:kindling_builder_t2",

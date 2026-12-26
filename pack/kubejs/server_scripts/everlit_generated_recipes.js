@@ -87,6 +87,8 @@ ServerEvents.recipes(function (event) {
   event.custom({"type": "create:compacting", "ingredients": [{"item": "minecraft:nether_bricks"}, {"item": "minecraft:nether_bricks"}, {"item": "minecraft:nether_bricks"}, {"tag": "minecraft:terracotta"}, {"tag": "minecraft:terracotta"}, {"tag": "minecraft:terracotta"}, {"item": "minecraft:smooth_quartz"}, {"item": "minecraft:smooth_quartz"}, {"item": "lightmanscurrency:coin_iron"}, {"item": "lightmanscurrency:coin_iron"}], "results": [{"item": "everlit:builder_panel_t2", "count": 2}, {"item": "minecraft:gravel"}]}).id("everlit:builder_panel_t2")
   // kindling_blank_builder_t2：二阶营造。法棍与四个构件合四个胚，许可证留下。
   event.shapeless(Item.of("everlit:kindling_blank_builder_t2", 4), ["everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "bakery:baguette", "everlit:permit_t2"]).keepIngredient("everlit:permit_t2").id("everlit:kindling_blank_builder_t2")
+  // kindling_blank_builder_t2_bread：二阶营造。没有烤炉时用一块面包顶替法棍，四个构件只合两个胚，每个胚的构件加倍，许可证留下。
+  event.shapeless(Item.of("everlit:kindling_blank_builder_t2", 2), ["everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "minecraft:bread", "everlit:permit_t2"]).keepIngredient("everlit:permit_t2").id("everlit:kindling_blank_builder_t2_bread")
   // kindling_builder_t2：二阶营造。熔炉每个胚烧 200 刻。
   event.custom({"type": "minecraft:smelting", "ingredient": {"item": "everlit:kindling_blank_builder_t2"}, "result": "everlit:kindling_builder_t2", "experience": 0.0, "cookingtime": 200}).id("everlit:kindling_builder_t2")
   // beacon_brazier_t2：docs/ch2.md 第 6 节；2.0：火种改为任意行会的同阶火种

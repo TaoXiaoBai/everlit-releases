@@ -800,7 +800,7 @@ class Expansion(unittest.TestCase):
     def test_cross_supply_methods_are_checked_individually(self):
         recipes = [(rid, "test", ["i:" + item], [["i:seed"]])
                    for item, ids in reach.EARLY_SUPPLY.items() for rid in ids]
-        self.assertEqual(29, len(recipes))
+        self.assertEqual(30, len(recipes))
         available = {"i:seed", "i:botania:rune_fire"}.__contains__
         self.assertEqual(reach.early_supply(recipes, available)["failed"], {})
         rid = "everlit:assembler/supply_fire_lv"
@@ -875,6 +875,20 @@ class Expansion(unittest.TestCase):
         self.assertEqual((table["keep"], table["count"]), (["everlit:permit_t2"], 4))
         self.assertCountEqual(table["ingredients"], ["4x everlit:builder_panel_t2", "bakery:baguette",
                                                       "everlit:permit_t2"])
+        # 面包只省掉烘焙。四个构件一个不少，每批只出两个胚，所以每个火种的构件是法棍做法的两倍。
+        bread = rows["kindling_blank_builder_t2_bread"]
+        self.assertEqual((bread["output"], bread["keep"], bread["count"]), (table["output"], table["keep"], 2))
+        self.assertCountEqual(bread["ingredients"], ["4x everlit:builder_panel_t2", "minecraft:bread",
+                                                     "everlit:permit_t2"])
+        need = {rid: -(-32 // rows[rid]["count"]) * 4 for rid in (table["id"], bread["id"])}
+        self.assertEqual(list(need.values()), [32, 64])
+        for rid in need:
+            self.assertIn(f"everlit:{rid}", reach.EARLY_SUPPLY["everlit:kindling_blank_builder_t2"])
+        with tempfile.TemporaryDirectory() as directory, contextlib.redirect_stdout(io.StringIO()):
+            ci_inputs.write_recipe_tests(Path(directory))
+            crafts = json.loads((Path(directory) / "crafts_expected.json").read_text(encoding="utf-8"))["crafts"]
+        tests = {c["name"][len(bread["id"]):]: c["count"] for c in crafts if c["name"].startswith(bread["id"])}
+        self.assertEqual(tests, {"": 2, "（第二批）": 2, "（少一样原料）": 0, "（不放 everlit:permit_t2）": 0})
         kiln = runs["kindling_builder_t2"]
         self.assertEqual((kiln["kind"], kiln["ticks"]), ("minecraft:smelting", 200))
         self.assertEqual(kiln["inputs"], [["everlit:kindling_blank_builder_t2", 1]])
