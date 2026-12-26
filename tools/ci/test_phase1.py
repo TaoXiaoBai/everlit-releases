@@ -120,6 +120,58 @@ class PowerLimits(unittest.TestCase):
                 self.assertIn(f"powah:{prefix}_{grade}", tiers)
 
 
+class GTMachineOutputs(unittest.TestCase):
+    bath = dict(id="bath_sample", type="gtceu", machine="chemical_bath", source="工位测试",
+                inputs=["gtceu:stainless_steel_plate"], fluid_inputs=["gtceu:sulfuric_acid 100"],
+                outputs=["gtceu:small_stainless_steel_dust"], fluid_outputs=["gtceu:diluted_sulfuric_acid 100"],
+                duration=80, eut=480)
+    laser = dict(id="laser_sample", type="gtceu", machine="laser_engraver", source="透镜测试",
+                 inputs=["gtceu:titanium_plate"], outputs=["gtceu:small_titanium_dust"],
+                 not_consumable=["gtceu:blue_glass_lens"], duration=100, eut=1920)
+
+    def test_builder_and_rig_agree(self):
+        script = everlit_gen.build_recipes([self.bath, self.laser])
+        self.assertIn('.inputFluids("gtceu:sulfuric_acid 100").itemOutputs("gtceu:small_stainless_steel_dust")'
+                      '.outputFluids(Fluid.of("gtceu:diluted_sulfuric_acid", 100)).duration(80).EUt(480)', script)
+        self.assertIn('.itemInputs("gtceu:titanium_plate").notConsumable("gtceu:blue_glass_lens")'
+                      '.itemOutputs("gtceu:small_titanium_dust").duration(100).EUt(1920)', script)
+        bath, laser = ci_inputs.machine_runs([self.bath, self.laser])[:2]
+        self.assertEqual(bath["outputs"], [["gtceu:small_stainless_steel_dust", 1],
+                                           ["fluid/gtceu:diluted_sulfuric_acid", 100]])
+        self.assertEqual(bath["fluids"], [["gtceu:sulfuric_acid", 100]])
+        self.assertEqual(bath["block"], "gtceu:hv_chemical_bath")
+        self.assertEqual(laser["block"], "gtceu:ev_laser_engraver")
+        self.assertEqual(laser["inputs"], [["gtceu:titanium_plate", 1]])
+        self.assertEqual(laser["reusable"], ["gtceu:blue_glass_lens"])
+        self.assertEqual(bath["verify_recipe"], "everlit:chemical_bath/bath_sample")
+        self.assertEqual(laser["verify_recipe"], "everlit:laser_engraver/laser_sample")
+
+    def test_output_validation(self):
+        read = everlit_gen.read_json
+
+        def problems(row):
+            def replace(path, default=None):
+                return [row] if path.name == "recipes.json" else read(path, default)
+
+            with patch.object(everlit_gen, "read_json", replace):
+                return [p[1] for p in everlit_check.rule_recipes(ci_inputs.ROOT) if p[0] == "FAIL"]
+
+        self.assertEqual(problems(self.bath), [])
+        self.assertEqual(problems(self.laser), [])
+        for spec in ["gtceu:sulfuric_acid -1", "gtceu:sulfuric_acid", "gtceu:sulfuric_acid 0",
+                     "gtceu:sulfuric_acid 10.5", "bad id 1", {}, None]:
+            self.assertIn("R-02", problems(dict(self.bath, fluid_outputs=[spec])))
+        self.assertIn("R-01", problems(dict(self.bath, fluid_outputs=["gtceu:unknown_acid 50"])))
+        self.assertIn("R-02", problems(dict(self.bath, fluid_outputs=self.bath["fluid_outputs"] * 2)))
+        self.assertIn("R-01", problems(dict(self.laser, not_consumable=["gtceu:unknown_lens"])))
+        for lens in [self.laser["inputs"], self.laser["not_consumable"] * 2, ["2x gtceu:blue_glass_lens"],
+                     "gtceu:blue_glass_lens", [None]]:
+            self.assertIn("R-02", problems(dict(self.laser, not_consumable=lens)))
+        for field in ("not_consumable", "fluid_inputs", "fluid_outputs"):
+            self.assertIn("R-02", problems(dict(id="invalid", type="shapeless", ingredients=["minecraft:stick"],
+                                                output="minecraft:stick", source="反例", **{field: ["minecraft:stick"]})))
+
+
 class MachineTiers(unittest.TestCase):
     def test_travel_parts_and_gates(self):
         sheets = ci_inputs.ROOT / "design/sheets"

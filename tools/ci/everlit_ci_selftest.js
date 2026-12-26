@@ -2385,6 +2385,117 @@ function everlitRigRefinery(level, rig, run) {
   }
 }
 
+// GregTech 四到六阶。读独立的进、出口，未处理的液体和透镜不会被当成出货。
+function everlitRigGtStock(items, fluids) {
+  var seen = []
+  var registry = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
+  for (var i = 0; i < items.getSlots(); i++) {
+    var item = items.getStackInSlot(i)
+    if (!item.isEmpty()) seen.push({ id: String(item.id), count: item.getCount() })
+  }
+  for (var j = 0; j < fluids.getTanks(); j++) {
+    var stack = fluids.getFluidInTank(j)
+    if (!stack.isEmpty()) seen.push({ id: 'fluid/' + registry.FLUIDS.getKey(stack.getFluid()), count: stack.getAmount() })
+  }
+  return seen
+}
+
+function everlitRigGtExact(expected, actual, label) {
+  var both = expected.concat(actual)
+  for (var i = 0; i < both.length; i++) {
+    var id = both[i].id
+    if (everlitRigCountIn(actual, id) != everlitRigCountIn(expected, id)) {
+      throw Error(label + '，需要 ' + everlitRigShow(expected) + '，实际 ' + everlitRigShow(actual))
+    }
+  }
+}
+
+function everlitRigGtBatches(rig, run, inputs) {
+  var machine = rig.be.getMetaMachine()
+  var logic = machine.getRecipeLogic()
+  var expected = everlitSelftestStr(run.get('verify_recipe'))
+  var tools = run.get('reusable')
+  var retained = []
+  var raw = []
+  var fluids = everlitRigFluids(run)
+  var i
+  for (i = 0; i < tools.size(); i++) {
+    var lens = everlitSelftestStr(tools.get(i))
+    if (!everlitRigInsert(rig.be, Item.of(lens))) throw Error('未装入 ' + lens)
+    retained.push({ id: lens, count: 1 })
+  }
+  for (i = 0; i < inputs.length; i++) raw.push({ id: everlitRigItem(inputs[i].id), count: inputs[i].count })
+  for (i = 0; i < fluids.length; i++) raw.push({ id: 'fluid/' + fluids[i].id, count: fluids[i].amount })
+  var inlet = function () { return everlitRigGtStock(machine.importItems, machine.importFluids) }
+  rig.noDrops = true
+  rig.readOutput = function () { return everlitRigGtStock(machine.exportItems, machine.exportFluids) }
+  var running = ''
+  var feed = rig.feed
+  rig.feed = function () {
+    feed()
+    if (rig.feedError) throw Error(rig.feedError)
+    if (logic.getProgress() > 0) {
+      var recipe = logic.getLastRecipe()
+      running = recipe == null ? '' : String(recipe.id)
+      if (running != expected) throw Error('误选配方 ' + running + '，需要 ' + expected)
+    }
+  }
+  rig.verifyBatch = function (contents) {
+    if (running != expected) throw Error('未在加工时读到配方 ' + expected)
+    everlitRigGtExact(rig.outputs, contents, '出货不符')
+    everlitRigGtExact(retained, inlet(), '原料余量或留在机内的工具不符')
+    rig.notes.push('第 ' + rig.batch + ' 批命中 ' + expected + (retained.length ? '，保留 ' + everlitRigShow(retained) : ''))
+  }
+  rig.nextCraft = function () {
+    running = ''
+    for (var j = 0; j < inputs.length; j++) {
+      if (!everlitRigInsert(rig.be, everlitRigStack(inputs[j].id, inputs[j].count))) throw Error('续料失败 ' + inputs[j].id)
+    }
+    for (var k = 0; k < fluids.length; k++) {
+      if (everlitRigFill(rig.be, fluids[k].id, fluids[k].amount) != fluids[k].amount) throw Error('续液失败 ' + fluids[k].id)
+    }
+  }
+  // 在投第一批前塞满每个相关出口，再取走等量的堵料。只通过机器的真实接口读写。
+  if (rig.outputs.length <= 1) return
+  var waste = rig.outputs[1].id
+  var liquid = waste.indexOf('fluid/') == 0
+  var outlet = liquid ? machine.exportFluids : machine.exportItems
+  var size = liquid ? outlet.getTanks() : outlet.getSlots()
+  var fill = 0
+  if (!size) throw Error('缺少副产物出口 ' + waste)
+  for (i = 0; i < size; i++) {
+    if (liquid) {
+      var cap = outlet.getTankCapacity(i)
+      outlet.setFluidInTank(i, Fluid.of(waste.substring(6), cap))
+      fill += cap
+    } else {
+      outlet.setStackInSlot(i, Item.of(waste, 64))
+      fill += 64
+    }
+  }
+  var full = [{id:waste, count:fill}]
+  if (fill <= 0) throw Error('副产物出口容量为零')
+  everlitRigGtExact(full, rig.readOutput(), '未塞满副产物')
+  rig.unblock = function () {
+    var GT = Java.loadClass('com.gregtechceu.gtceu.api.capability.forge.GTCapability')
+    var energy = everlitRigCap(rig.be, GT.CAPABILITY_ENERGY_CONTAINER)
+    if (!energy || energy.getEnergyStored() <= 0 || running || logic.getProgress() > 0) throw Error('堵料期间供能或进度异常')
+    everlitRigGtExact(full, rig.readOutput(), '堵料发生变化')
+    everlitRigGtExact(raw.concat(retained), inlet(), '堵料时原料被扣')
+    if (liquid) {
+      var Action = Java.loadClass('net.minecraftforge.fluids.capability.IFluidHandler$FluidAction')
+      var drained = outlet.drain(Fluid.of(waste.substring(6), fill), Action.EXECUTE)
+      if (drained.getAmount() != fill) throw Error('废液未抽完')
+    } else {
+      for (var s = 0; s < size; s++) {
+        if (outlet.extractItem(s, 64, false).getCount() != 64) throw Error('余粉未取完')
+      }
+    }
+    everlitRigGtExact([], rig.readOutput(), '副产物出口未清空')
+    rig.notes.push('塞满 ' + waste + ' ×' + fill + ' 220 刻，原料和流体未扣，已清空出口')
+  }
+}
+
 function everlitRigGtceu(level, rig, run) {
   var x = rig.x
   var y = rig.y
@@ -2426,6 +2537,7 @@ function everlitRigGtceu(level, rig, run) {
   rig.feed()
   var inputs = everlitRigInputs(run)
   var refused = []
+  if (run.get('verify_recipe') != null) everlitRigGtBatches(rig, run, inputs)
   // 只把普通洁净室环境作为夹具。先让原机在室外有电有料空转，再提供环境，核对实物出货。
   if (everlitSelftestStr(run.get('cleanroom')) == 'cleanroom') {
     rig.provideCleanroom = function () {
@@ -3450,7 +3562,8 @@ function everlitSelftestMachineRunsStart(server) {
       (rig.id.startsWith('press_') || /^builder_panel_t[2-6]$/.test(rig.id))
     rig.secondTier = rig.id == 'minecraft:smooth_quartz' ||
       /^(kindling_(blank_)?(arcane|expedition|harvest|artisan|nexus|builder)|smoked_hunt)_t2(_rune|_straw)?$/.test(rig.id)
-    rig.batchFinish = rig.kind == 'minecraft:stonecutting' || rig.kind == 'create:pressing' ||
+    rig.batchFinish = (rig.kind == 'gtceu' && run.get('verify_recipe') != null) ||
+      rig.kind == 'minecraft:stonecutting' || rig.kind == 'create:pressing' ||
       /^(builder_mortar_t4|boiler_batch_t[67]|ostrum_sleeve_t7|smoked_cheese_t7|hearth_batch_t7|kindling_harvest_t7)$/.test(rig.id)
     if (rig.batchFinish || rig.secondTier || rig.wasteTest || (/^kindling_harvest_t[567]$/.test(rig.id) && rig.kind == 'create:mixing') ||
         (rig.id.endsWith('_t1') && (rig.kind == 'create:mixing' || rig.kind == 'create:compacting' ||
@@ -3592,6 +3705,7 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
           throw Error('外港交接或出货量异常 ' + rig.id)
         }
         if (rig.unblock || (/^kindling_builder_t[12]$/.test(rig.id) && rig.feed)) throw Error('清堵前已出货')
+        if (rig.verifyBatch) rig.verifyBatch(contents)
         if (rig.batchFinish || rig.secondTier || rig.wasteTest || rig.id == 'builder_panel_t1' || rig.id == 'kindling_builder_t1') {
           for (var q = 0; q < rig.outputs.length; q++) {
             if (everlitRigCountIn(contents, rig.outputs[q].id) != rig.outputs[q].count) {
