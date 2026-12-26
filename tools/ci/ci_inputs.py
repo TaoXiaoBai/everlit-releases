@@ -136,9 +136,18 @@ def machine_runs(recipes):
             for spec in r.get("fluid_inputs", []):
                 fid, amount = spec.rsplit(" ", 1)
                 fluids.append([fid, int(amount)])
-            runs.append({"id": rid, "kind": "gtceu", "block": block, "steam": steam, "eut": eut,
-                         "inputs": [_counted(x) for x in r["inputs"]], "fluids": fluids,
-                         "outputs": [_counted(x) for x in r["outputs"]], "ticks": int(r["duration"])})
+            outputs = [_counted(x) for x in r["outputs"]]
+            for spec in r.get("fluid_outputs", []):
+                fid, amount = spec.rsplit(" ", 1)
+                outputs.append(["fluid/" + fid, int(amount)])
+            run = {"id": rid, "kind": "gtceu", "block": block, "steam": steam, "eut": eut,
+                   "inputs": [_counted(x) for x in r["inputs"]], "fluids": fluids,
+                   "outputs": outputs, "ticks": int(r["duration"])}
+            if r.get("not_consumable") or r.get("fluid_outputs") or rid.startswith("nexus_part_") or rid in (
+                    "kindling_nexus_t4", "kindling_nexus_t5", "kindling_nexus_t6"):
+                run["verify_recipe"] = f"everlit:{r['machine']}/{rid}"
+                run["reusable"] = r.get("not_consumable", [])
+            runs.append(run)
             continue
         if r["type"] != "custom":
             continue

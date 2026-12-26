@@ -269,12 +269,17 @@ def build_recipes(recipes):
             # GregTech 的配方用它自己的构建器写；最终的配方编号形如 everlit:<机器>/<编号>
             inputs = ", ".join(js(x) for x in r["inputs"])
             outputs = ", ".join(js(x) for x in r["outputs"])
+            lenses = "".join(f".notConsumable({js(x)})" for x in r.get("not_consumable", []))
             fluids = ""
             if r.get("fluid_inputs"):
                 # 写法是“流体编号 毫桶数”，和 GregTech 的 KubeJS 接口收的字符串一样
                 fluids = f".inputFluids({', '.join(js(spec) for spec in r['fluid_inputs'])})"
-            lines.append(f"  event.recipes.gtceu.{r['machine']}({js(rid)}).itemInputs({inputs}){fluids}.itemOutputs({outputs})"
-                         f".duration({int(r['duration'])}).EUt({int(r['eut'])})")
+            products = ""
+            if r.get("fluid_outputs"):
+                stacks = [spec.rsplit(" ", 1) for spec in r["fluid_outputs"]]
+                products = ".outputFluids(" + ", ".join(f"Fluid.of({js(fid)}, {int(n)})" for fid, n in stacks) + ")"
+            lines.append(f"  event.recipes.gtceu.{r['machine']}({js(rid)}).itemInputs({inputs}){lenses}{fluids}"
+                         f".itemOutputs({outputs}){products}.duration({int(r['duration'])}).EUt({int(r['eut'])})")
             continue
         else:
             raise ValueError(f"配方 {r['id']} 的 type 不认识：{r['type']}")

@@ -199,14 +199,33 @@ def rule_recipes(root: Path):
                     out.append(("FAIL", "R-02", f"配方 {rid} 是 gtceu 类型，缺少 {field}"))
             if f"gtceu:{r.get('machine')}" not in recipe_types:
                 out.append(("FAIL", "R-01", f"配方 {rid} 的机器 gtceu:{r.get('machine')} 不在配方类型快照里"))
-            for spec in r.get("fluid_inputs", []):
-                parts = spec.split(" ")
-                if len(parts) != 2 or not RL_RE.match(parts[0]) or not parts[1].isdigit():
-                    out.append(("FAIL", "R-02", f"配方 {rid} 的流体写法不对（应为“流体编号 毫桶数”）：{spec!r}"))
-                elif fluids and parts[0] not in fluids:
-                    out.append(("FAIL", "R-01", f"配方 {rid} 用的流体 {parts[0]} 不在注册表快照里"))
-        elif r.get("fluid_inputs"):
-            out.append(("FAIL", "R-02", f"配方 {rid} 不是 gtceu 类型，不能写 fluid_inputs"))
+            for field in ("fluid_inputs", "fluid_outputs"):
+                specs = r.get(field, [])
+                if not isinstance(specs, list):
+                    out.append(("FAIL", "R-02", f"配方 {rid} 的 {field} 必须是列表"))
+                    continue
+                seen_fluids = set()
+                for spec in specs:
+                    parts = spec.split(" ") if isinstance(spec, str) else []
+                    if len(parts) != 2 or not RL_RE.fullmatch(parts[0]) or not re.fullmatch("[1-9][0-9]*", parts[1]):
+                        out.append(("FAIL", "R-02", f"配方 {rid} 的 {field} 应为流体编号和正整数毫桶数，收到 {spec!r}"))
+                        continue
+                    if fluids and parts[0] not in fluids:
+                        out.append(("FAIL", "R-01", f"配方 {rid} 用的流体 {parts[0]} 不在注册表快照里"))
+                    if parts[0] in seen_fluids:
+                        out.append(("FAIL", "R-02", f"配方 {rid} 的 {field} 重复列出 {parts[0]}"))
+                    seen_fluids.add(parts[0])
+            reusable = r.get("not_consumable", [])
+            if not isinstance(reusable, list) or not all(isinstance(x, str) and RL_RE.fullmatch(x) for x in reusable):
+                out.append(("FAIL", "R-02", f"配方 {rid} 的 not_consumable 应逐件列出不消耗的物品编号"))
+            elif len(reusable) != len(set(reusable)) or set(reusable).intersection(refs):
+                out.append(("FAIL", "R-02", f"配方 {rid} 的不消耗物品重复或与消耗项、产物重叠"))
+            else:
+                refs.extend(reusable)
+        else:
+            for field in ("fluid_inputs", "fluid_outputs", "not_consumable"):
+                if field in r:
+                    out.append(("FAIL", "R-02", f"配方 {rid} 不是 gtceu 类型，不能写 {field}"))
         for old_id in r.get("replaces", []):
             if not isinstance(old_id, str) or not RL_RE.match(old_id):
                 out.append(("FAIL", "R-02", f"配方 {rid} 的 replaces 里有写法不对的配方编号：{old_id!r}"))
