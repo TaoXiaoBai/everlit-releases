@@ -2806,23 +2806,40 @@ function everlitRigRunicAltar(level, rig, run) {
   rig.mana = everlitSelftestNum(run.get('mana'))
   rig.waved = 0
   rig.altarStart = 0
+  rig.altarUses = 0
+  rig.verifyBatch = function (contents) {
+    var batch = rig.batch || 1
+    if (rig.altarUses != batch || !rig.altarStone || !rig.altarStone.getItem().isEmpty() ||
+        everlitRigCountIn(contents, 'botania:livingrock') != 0) {
+      throw Error('祭坛第 ' + batch + ' 批未恰好消耗一块活石：' + everlitRigShow(contents))
+    }
+    rig.notes.push('第 ' + batch + ' 批消耗活石 1，场内无残留')
+  }
   rig.feed = function () {
     if (rig.altarReady) {
       if (rig.age < rig.altarReady) return
       addBatch()
       rig.waved = 0
+      rig.altarStone = null
       rig.altarStart = rig.age
       rig.altarReady = 0
     }
     everlitRigCall(be, ['receiveMana'], [rig.mana])
     var active = rig.age - rig.altarStart
-    if (active >= 40 && active % 40 == 0 && rig.waved < 5) {
+    // 活石刚投在 y+1 时还在祭坛检测框外。提前一个采样间隔投放，重试挥杖绝不再投。
+    if (active >= 30 && !rig.altarStone) {
+      rig.altarStone = everlitRigDrop(level, x + 0.5, y + 1.0, z + 0.5, Item.of('botania:livingrock'))
+      rig.altarDropTime = rig.age
+    }
+    if (active >= 40 && active % 40 == 0 && rig.waved < 5 && rig.age > rig.altarDropTime &&
+        rig.altarUses < (rig.batch || 1)) {
+      if (rig.altarStone.getItem().getCount() != 1) throw Error('挥杖前活石缺失或堆叠')
       rig.waved++
-      everlitRigDrop(level, x + 0.5, y + 1.0, z + 0.5, Item.of('botania:livingrock'))
       var FakePlayerFactory = Java.loadClass('net.minecraftforge.common.util.FakePlayerFactory')
       var Direction = Java.loadClass('net.minecraft.core.Direction')
       var fake = FakePlayerFactory.getMinecraft(level)
       var res2 = everlitRigCall(be, ['onUsedByWand'], [fake, Item.of('botania:twig_wand'), Direction.UP])
+      if (res2.ok && rig.altarStone.getItem().isEmpty()) rig.altarUses++
       rig.notes.push('第 ' + rig.age + ' 刻用法杖点：' + (res2.ok ? res2.value : res2.error))
     }
   }
