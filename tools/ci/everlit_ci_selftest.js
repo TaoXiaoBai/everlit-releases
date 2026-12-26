@@ -1909,7 +1909,10 @@ function everlitSelftestLootFinish(server) {
   for (var e = 0; e < extras.length; e++) {
     everlitSelftestRecord('记录：首领被指令击杀后地上的 ' + extras[e] + ' 数量', true, everlitSelftestCountItems(level, extras[e]))
   }
-  server.runCommandSilent('kill @e[type=minecraft:item]')
+  // 这里只清理首领区。机器台从出生点以南 48 格起，首批掉落和正在加工的胚要留给后续采样。
+  var spawn = level.getSharedSpawnPos()
+  server.runCommandSilent('kill @e[type=minecraft:item,x=' + (spawn.getX() - 16) +
+    ',y=-64,z=' + (spawn.getZ() - 16) + ',dx=' + (bosses.length * 4 + 32) + ',dy=383,dz=32]')
 }
 
 // ---------- 五、重启后状态保留 ----------
@@ -2633,23 +2636,32 @@ function everlitRigRunicAltar(level, rig, run) {
   var be = level.getBlockEntity(everlitRigPos(x, y, z))
   rig.be = be
   var inputs = everlitRigInputs(run)
-  var added = 0
-  for (var i = 0; i < inputs.length; i++) {
-    for (var c = 0; c < inputs[i].count; c++) {
-      var res = everlitRigCall(be, ['addItem'], [null, everlitRigStack(inputs[i].id, 1), null])
-      if (res.ok && res.value) {
+  function addBatch() {
+    var added = 0
+    for (var i = 0; i < inputs.length; i++) {
+      for (var c = 0; c < inputs[i].count; c++) {
+        var res = everlitRigCall(be, ['addItem'], [null, everlitRigStack(inputs[i].id, 1), null])
+        if (!res.ok || !res.value) throw Error('祭坛拒收 ' + inputs[i].id + '：' + (res.ok ? res.value : res.error))
         added++
-      } else {
-        rig.notes.push('addItem ' + inputs[i].id + '：' + (res.ok ? res.value : res.error))
       }
     }
+    rig.notes.push('放进祭坛 ' + added + ' 件')
   }
-  rig.notes.push('放进祭坛 ' + added + ' 件')
+  addBatch()
   rig.mana = everlitSelftestNum(run.get('mana'))
   rig.waved = 0
+  rig.altarStart = 0
   rig.feed = function () {
+    if (rig.altarReady) {
+      if (rig.age < rig.altarReady) return
+      addBatch()
+      rig.waved = 0
+      rig.altarStart = rig.age
+      rig.altarReady = 0
+    }
     everlitRigCall(be, ['receiveMana'], [rig.mana])
-    if (rig.age >= 40 && rig.age % 40 == 0 && rig.waved < 5) {
+    var active = rig.age - rig.altarStart
+    if (active >= 40 && active % 40 == 0 && rig.waved < 5) {
       rig.waved++
       everlitRigDrop(level, x + 0.5, y + 1.0, z + 0.5, Item.of('botania:livingrock'))
       var FakePlayerFactory = Java.loadClass('net.minecraftforge.common.util.FakePlayerFactory')
@@ -2769,7 +2781,7 @@ function everlitRigPressure(level, rig, run) {
         rig.notes.push('第 190 刻成型检查出错：' + error)
       }
     }
-    // 首领测试在第 160 刻左右清掉地上所有掉落物，所以等它过去再放
+    // 保留首轮成型检查后十刻的投料时序。
     if (rig.age == 200) {
       // 先试阀门自己的室内物品栏；不行就把物品放在室内，看它会不会收进去
       var inv = everlitRigCall(be, ['getItemsInChamber', 'getChamberItems'], [])
@@ -3270,7 +3282,8 @@ function everlitSelftestMachineRunsStart(server) {
     }
     rig.wasteTest = rig.kind == 'create:compacting' &&
       (rig.id.startsWith('press_') || /^builder_panel_t[3-6]$/.test(rig.id))
-    if (rig.wasteTest || (/^kindling_harvest_t[567]$/.test(rig.id) && rig.kind == 'create:mixing') ||
+    rig.secondTier = /^(kindling_(blank_)?(arcane|expedition|harvest)|smoked_hunt)_t2(_rune|_straw)?$/.test(rig.id)
+    if (rig.secondTier || rig.wasteTest || (/^kindling_harvest_t[567]$/.test(rig.id) && rig.kind == 'create:mixing') ||
         (rig.id.endsWith('_t1') && (rig.kind == 'create:mixing' || rig.kind == 'create:compacting' ||
         rig.kind == 'farmersdelight:cooking' || rig.kind == 'farmersdelight:cutting' ||
         rig.kind == 'botania:mana_infusion' ||
@@ -3283,7 +3296,8 @@ function everlitSelftestMachineRunsStart(server) {
     }
     // 防止砧板、厨锅和营火弹出的物品在多个批次间越过玻璃地板边缘。
     if (rig.kind == 'farmersdelight:cooking' || rig.kind == 'farmersdelight:cutting' ||
-        rig.kind == 'minecraft:campfire_cooking' || rig.kind == 'botania:mana_infusion') {
+        rig.kind == 'minecraft:campfire_cooking' || rig.kind == 'botania:mana_infusion' ||
+        (rig.secondTier && rig.kind == 'botania:runic_altar')) {
       for (var edge = -2; edge <= 2; edge++) {
         for (var height = 0; height <= 2; height++) {
           for (var side = -2; side <= 2; side += 4) {
@@ -3409,10 +3423,10 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
           throw Error('外港交接或出货量异常 ' + rig.id)
         }
         if (rig.unblock || (rig.id == 'kindling_builder_t1' && rig.feed)) throw Error('清堵前已出货')
-        if (rig.wasteTest || rig.id == 'builder_panel_t1' || rig.id == 'kindling_builder_t1') {
+        if (rig.secondTier || rig.wasteTest || rig.id == 'builder_panel_t1' || rig.id == 'kindling_builder_t1') {
           for (var q = 0; q < rig.outputs.length; q++) {
             if (everlitRigCountIn(contents, rig.outputs[q].id) != rig.outputs[q].count) {
-              throw Error('清堵后产物或副产物数量不符：' + everlitRigShow(contents))
+              throw Error('产物或副产物数量不符：' + everlitRigShow(contents))
             }
           }
         }
@@ -3422,7 +3436,10 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
           throw Error('厨锅的胚或退碗计数有误，批次 ' + rig.batch + '：' + everlitRigShow(contents))
         }
         if (rig.batches && rig.batch < rig.batches) {
-          for (var m = 0; m < rig.nextItems.length; m++) {
+          // 祭坛每次完成后有 60 刻冷却。留一个自测采样间隔，再走 addItem 逐件续料。
+          var altar = rig.kind == 'botania:runic_altar'
+          if (altar) rig.altarReady = rig.age + 70
+          for (var m = 0; !altar && m < rig.nextItems.length; m++) {
             var entry = rig.nextItems[m]
             var id = entry.id
             if (id == '#minecraft:stone_bricks') id = 'minecraft:stone_bricks'

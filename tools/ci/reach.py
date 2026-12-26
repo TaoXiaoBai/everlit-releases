@@ -36,8 +36,14 @@ EARLY_SUPPLY = {
     "botania:rune_fire": ("everlit:assembler/supply_fire_lv", "botania:runic_altar/fire"),
     "bakery:baguette": ("bakery:stove/baguette", "everlit:supply_baguette_altar"),
     "everlit:builder_panel_t2": ("everlit:builder_panel_t2",),
-    "everlit:kindling_harvest_t2": ("everlit:kindling_harvest_t2", "everlit:kindling_harvest_t2_straw"),
-    "everlit:kindling_arcane_t2": ("everlit:kindling_arcane_t2", "everlit:kindling_arcane_t2_rune"),
+    "everlit:kindling_blank_harvest_t2": ("everlit:kindling_blank_harvest_t2", "everlit:kindling_blank_harvest_t2_straw"),
+    "everlit:kindling_harvest_t2": ("everlit:kindling_harvest_t2",),
+    "everlit:rune_socket_t2": ("everlit:rune_socket_t2",),
+    "everlit:kindling_blank_arcane_t2": ("everlit:kindling_blank_arcane_t2", "everlit:kindling_blank_arcane_t2_rune"),
+    "everlit:kindling_arcane_t2": ("everlit:kindling_arcane_t2",),
+    "everlit:kindling_blank_expedition_t2": ("everlit:kindling_blank_expedition_t2",),
+    "everlit:smoked_hunt_t2": ("everlit:smoked_hunt_t2",),
+    "everlit:kindling_expedition_t2": ("everlit:kindling_expedition_t2",),
 }
 
 

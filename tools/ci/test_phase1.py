@@ -747,7 +747,7 @@ class Expansion(unittest.TestCase):
     def test_cross_supply_methods_are_checked_individually(self):
         recipes = [(rid, "test", ["i:" + item], [["i:seed"]])
                    for item, ids in reach.EARLY_SUPPLY.items() for rid in ids]
-        self.assertEqual(15, len(recipes))
+        self.assertEqual(21, len(recipes))
         available = {"i:seed", "i:botania:rune_fire"}.__contains__
         self.assertEqual(reach.early_supply(recipes, available)["failed"], {})
         rid = "everlit:assembler/supply_fire_lv"
@@ -781,10 +781,45 @@ class Expansion(unittest.TestCase):
             ("arcane", "_rune", "output", "gtceu:vacuum_tube"),
             ("harvest", "_straw", "result", "everlit:builder_panel_t2"),
         ]:
-            key = f"kindling_{guild}_t2"
+            key = f"kindling_blank_{guild}_t2"
             self.assertIn(part, rows[key]["refs"])
             self.assertNotIn(part, rows[key + shortcut]["refs"])
             self.assertEqual([rows[k]["json"][result]["count"] for k in (key, key + shortcut)], [4, 2])
+
+    def test_tier_two_magic_hunt_and_kitchen(self):
+        recipes = everlit_gen.read_json(ci_inputs.ROOT / "design/sheets/recipes.json", [])
+        rows = {r["id"]: r for r in recipes}
+        runs = {r["id"]: r for r in ci_inputs.machine_runs(recipes)}
+        socket = rows["rune_socket_t2"]
+        self.assertCountEqual(everlit_gen.expand(socket["ingredients"]),
+                              ["botania:livingrock", "botania:manasteel_ingot"] * 2)
+        self.assertEqual(socket["test_remains"], ["botania:manasteel_nugget"] * 2)
+        self.assertEqual(socket["leave"], [["botania:manasteel_ingot", "botania:manasteel_nugget"]])
+        for suffix, n, extra in (("", 4, "gtceu:vacuum_tube"), ("_rune", 2, "botania:mana_pearl")):
+            altar = runs["kindling_blank_arcane_t2" + suffix]
+            self.assertEqual(altar["mana"], 8000)
+            self.assertEqual(altar["outputs"], [["everlit:kindling_blank_arcane_t2", n],
+                                                ["botania:rune_fire", 2 if suffix else 1]])
+            self.assertCountEqual(altar["inputs"], [["botania:rune_fire", 1]] * (2 if suffix else 1)
+                                  + [[extra, 1], ["ars_nouveau:fire_essence", 1], ["everlit:rune_socket_t2", 1]])
+        pool = runs["kindling_arcane_t2"]
+        self.assertEqual(pool["inputs"], [["everlit:kindling_blank_arcane_t2", 1]])
+        self.assertEqual((pool["kind"], pool["mana"], pool["outputs"]),
+                         ("botania:mana_infusion", 1000, [["everlit:kindling_arcane_t2", 1]]))
+        hunt = rows["kindling_blank_expedition_t2"]
+        self.assertEqual((hunt["count"], hunt["keep"]), (4, ["everlit:hunt_license_ch2"]))
+        self.assertEqual(runs["smoked_hunt_t2"]["ticks"], 100)
+        self.assertEqual(runs["smoked_hunt_t2"]["inputs"], [["everlit:kindling_blank_expedition_t2", 1]])
+        for suffix, n in (("", 4), ("_straw", 2)):
+            pot = runs["kindling_blank_harvest_t2" + suffix]
+            self.assertEqual(pot["outputs"], [["everlit:kindling_blank_harvest_t2", n]])
+            self.assertEqual(len(pot["inputs"]), 6)
+        for guild, source, waste in (("expedition", "smoked_hunt_t2", "minecraft:bone_meal"),
+                                     ("harvest", "kindling_blank_harvest_t2", "farmersdelight:straw")):
+            final = runs[f"kindling_{guild}_t2"]
+            self.assertEqual(final["kind"], "farmersdelight:cutting")
+            self.assertEqual(final["inputs"], [["everlit:" + source, 1]])
+            self.assertEqual(final["outputs"], [[f"everlit:kindling_{guild}_t2", 1], [waste, 1]])
 
     def test_phase1_book_and_finish(self):
         # 同时核对两页清单和实际生成的任务，包含新加在页尾的可选任务。
@@ -930,7 +965,7 @@ class Expansion(unittest.TestCase):
         self.assertTrue({f"everlit:builder_panel_t{n}" for n in range(2, 7)} <= outputs)
         rows = {r["id"]: r for r in everlit_gen.read_json(ci_inputs.ROOT / "design/sheets/recipes.json", [])}
         for suffix, count in [("", 4), ("_straw", 2)]:
-            pot = rows["kindling_harvest_t2" + suffix]["json"]
+            pot = rows["kindling_blank_harvest_t2" + suffix]["json"]
             self.assertEqual(pot["result"]["count"], count)
             self.assertEqual(pot["ingredients"][-1]["item"], "farmersdelight:straw" if suffix else "everlit:builder_panel_t2")
         for n in range(4, 8):
