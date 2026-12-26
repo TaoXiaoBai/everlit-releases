@@ -1,0 +1,22 @@
+{
+  "commands.neruina.id.tooltip": "点击复制到剪贴板。",
+  "commands.neruina.report.success.tooltip": "点击在 GitHub 查看此问题。",
+  "neruina.cancel.tooltip": "取消身份验证请求。",
+  "neruina.clear.tooltip": "清空已记录的刻更新条目。当前暂停更新的实体仍会保持暂停状态。",
+  "neruina.copy_crash.tooltip": "将捕获的刻更新异常复制到剪贴板。",
+  "neruina.info.tooltip": "点击了解刻更新异常及 Neruina 的处理方式。",
+  "neruina.kick.message": "你的玩家实体发生刻更新异常，已被移出服务器。详见服务器日志。",
+  "neruina.kill.tooltip": "杀死引发刻更新异常的实体。",
+  "neruina.open_log.tooltip": "打开 latest.log 日志文件。",
+  "neruina.open_report.tooltip": "打开为本次刻更新异常创建的 GitHub 问题。",
+  "neruina.report.tooltip": "将本次刻更新异常的信息整理成 GitHub 问题，提交至 Neruina 和已同意接收报告的模组的问题跟踪页。",
+  "neruina.teleport.block_entity.tooltip": "传送至发生刻更新异常的方块实体。",
+  "neruina.teleport.block_state.tooltip": "传送至发生刻更新异常的方块。",
+  "neruina.teleport.entity.tooltip": "传送至发生刻更新异常的实体。",
+  "neruina.teleport.unknown.tooltip": "传送至发生刻更新异常的条目所在位置。",
+  "neruina.ticking_entries.entry.tooltip": "点击查看此条目的详细信息。",
+  "neruina.try_resume.block_entity.tooltip": "恢复方块实体的刻更新。若再次崩溃，更新将重新暂停。",
+  "neruina.try_resume.block_state.tooltip": "恢复方块的刻更新。若再次崩溃，更新将重新暂停。",
+  "neruina.try_resume.entity.tooltip": "恢复实体的刻更新。若再次崩溃，更新将重新暂停。",
+  "neruina.try_resume.item_stack.tooltip": "恢复手持物品堆的刻更新。若再次崩溃，更新将重新暂停。"
+}

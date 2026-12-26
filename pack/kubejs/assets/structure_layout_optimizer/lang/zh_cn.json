@@ -1,0 +1,4 @@
+{
+  "config.structure_layout_optimizer.deduplicate_shuffled_template_pool_element_list": "为打乱顺序后的模板池元素去重",
+  "config.structure_layout_optimizer.deduplicate_shuffled_template_pool_element_list.desc": "启用后，结构从模板池抽取部件时会去掉重复条目，在默认的权重优化基础上进一步加快布局生成。\n结构仍可正常生成，但同一种子下的布局会与关闭此选项时不同。若大型整合包中有许多结构模组使用了很高的模板池权重，可以考虑启用。\n\n优点是权重较高的模板池结构生成得更快。\n代价是同一种子的结构布局可能与原版不同，结构本身仍然完整。"
+}

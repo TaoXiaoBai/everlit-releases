@@ -492,6 +492,18 @@ def main(argv):
     translations = [line.split("[everlit-ci] modlang: ", 1)[1].strip()
                     for line in text if "[everlit-ci] modlang: " in line]
     lang_ok = bool(translations) and translations[-1] == "OK"
+    reactor = [line.split("[everlit-ci] reactor-book: ", 1)[1].strip() for line in text
+               if "[everlit-ci] reactor-book: " in line]
+    reactor_ok = reactor == ["OK 被动冷却"]
+    if joined:
+        detail = " / ".join(reactor)[:360] or "未取得客户端实际手册"
+        print(f"| 极限反应堆手册试译 | {'通过' if reactor_ok else '**不符**'} | {detail} |")
+    interfaces = [line.split("[everlit-ci] interfaces: ", 1)[1].strip() for line in text
+                  if "[everlit-ci] interfaces: " in line]
+    interfaces_ok = interfaces == ["560/560"]
+    if joined:
+        detail = " / ".join(interfaces)[:360] or "未收到界面译文核对记录"
+        print(f"| 模组界面简中键 | {'通过' if interfaces_ok else '**不符**'} | {detail} |")
     if joined:
         detail = translations[-1][:250] if translations else "未记录中文名称"
         print(f"| 模组物品中文抽查 | {'通过' if lang_ok else '**不符**'} | {detail} |")
@@ -572,7 +584,7 @@ def main(argv):
         print("\n日志末尾：\n\n```")
         print("\n".join(x[:300] for x in text[-60:]))
         print("```")
-    ok = not missing_models and not side_errors and outcome == "success" and joined and not compat and not structures and not resets and not crashes and not resource_own and menu_ok and player_ok and hold_ok and not oom and emi_ok and text_ok and lang_ok and forge_ok and popup_ok and opening_ok and worlds_ok and names_ok and not broken
+    ok = not missing_models and not side_errors and outcome == "success" and joined and not compat and not structures and not resets and not crashes and not resource_own and menu_ok and player_ok and hold_ok and not oom and emi_ok and text_ok and lang_ok and reactor_ok and interfaces_ok and forge_ok and popup_ok and opening_ok and worlds_ok and names_ok and not broken
     desc = f"{'进了世界' if joined else '没进世界'}；ERROR {levels['ERROR']}；本包资源报错 {len(resource_own)}"
     if unexpected:
         desc += f"；基线外 {sum(unexpected.values())} 行"

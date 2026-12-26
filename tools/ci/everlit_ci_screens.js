@@ -193,6 +193,8 @@ function everlitCiHold(mc) {
     EVERLIT_CI_HOLD_RELEASED = true
     everlitCiTimes('frame', EVERLIT_CI_FRAMES)
     everlitCiProbeQuestText()
+    try { everlitCiReactorBook() } catch (error) { console.info('[everlit-ci] reactor-book: ' + error) }
+    try { everlitCiInterfaceNames() } catch (error) { console.info('[everlit-ci] interfaces: ' + error) }
     try { everlitCiFieldNames() } catch (error) { console.info('[everlit-ci] field-name: ' + error) }
     try {
       var samples = [['pneumaticcraft:pressure_tube', '气压管道'], ['bloodmagic:altar', '血之祭坛'],
@@ -257,4 +259,48 @@ function everlitCiFieldNames() {
     var stack = Item.of(ids[i])
     console.info('[everlit-ci] field-name: ' + ids[i] + ' | ' + stack.getDescriptionId() + ' | ' + stack.getHoverName().getString())
   }
+}
+
+// 用游戏合并后的简中表核对整批界面文字，不能拿回退的英文或键名充数。
+function everlitCiInterfaceNames() {
+  var lang = Java.loadClass('net.minecraft.locale.Language').getInstance()
+  var namespaces = [
+    'ae2addonlib', 'aquamirae', 'bettercombat', 'bigreactors', 'brandonscore', 'create_new_age',
+    'createbigcannons', 'createdieselgenerators', 'draconicevolution', 'exposure', 'iceandfire',
+    'incendium', 'neruina', 'obscure_api', 'relics', 'structure_layout_optimizer', 'the_bumblezone', 'zerocore'
+  ]
+  var wrong = [], total = 0
+  for (var i = 0; i < namespaces.length; i++) {
+    var values = JsonIO.read('kubejs/assets/' + namespaces[i] + '/lang/zh_cn.json')
+    var keys = values.keySet().toArray()
+    for (var j = 0; j < keys.length; j++) {
+      var key = String(keys[j])
+      // Language.loadFromJson 会把数字占位符改为字符串占位符。
+      var expected = String(values.get(key)).replace(/%(\d+\$)?[\d.]*[df]/g, '%$1s')
+      if (!lang.has(key) || String(lang.getOrDefault(key)) != expected) wrong.push(key)
+      total++
+    }
+  }
+  console.info('[everlit-ci] interfaces: ' + (total - wrong.length) + '/' + total +
+    (wrong.length ? ' ' + wrong.slice(0, 8).join(', ') : ''))
+}
+
+// Patchouli 的正文不走常规语言键。检查客户端实际解析后的词条，避免把英文回退当成已加载。
+function everlitCiReactorBook() {
+  var RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var Books = Java.loadClass('vazkii.patchouli.common.book.BookRegistry').INSTANCE.books
+  var book = Books.get(new RL('bigreactors:erguide'))
+  if (!book) throw Error('找不到反应堆手册')
+  var entries = book.getContents().entries
+  var entry = entries.get(new RL('bigreactors:reactor/passive'))
+  if (!entry || entry.getPages().size() != 1) throw Error('被动冷却页数不符，手册词条 ' + entries.size())
+  var name = String(entry.getName().getString())
+  var source = entry.getPages().get(0).sourceObject
+  if (source == null || !source.has('text')) throw Error('缺少被动冷却正文')
+  var text = String(source.get('text').getAsString())
+  var json = JsonIO.read('kubejs/assets/bigreactors/patchouli_books/erguide/zh_cn/entries/reactor/passive.json')
+  if (name != '被动冷却' || text != String(json.get('pages').get(0).get('text'))) {
+    throw Error('反应堆手册文字不符 ' + name + ' ' + text.slice(0, 18))
+  }
+  console.info('[everlit-ci] reactor-book: OK ' + name)
 }

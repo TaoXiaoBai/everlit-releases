@@ -3069,8 +3069,19 @@ class PhaseOne(unittest.TestCase):
                 with self.subTest(key=key):
                     if mod == "ftblibrary":
                         self.assertTrue(key.startswith("ftblibrary.gui."))
+                    elif mod == "iceandfire" and key == "bestiary_gui":
+                        self.assertEqual(label, "龙之研究")
                     else:
-                        self.assertEqual(mod, key.split(".")[1])
+                        # 有些库把模组名放在开头，或放在两段界面名后。只认原版文件实际使用的前缀。
+                        extra = {
+                            "ae2addonlib": "gui.tooltips.ae2addonlib.", "bettercombat": "text.autoconfig.bettercombat.",
+                            "create_new_age": "create.tooltip.create_new_age.", "createdieselgenerators": "createdieselgenerators.ponder.",
+                            "exposure": "exposure.configuration.", "incendium": "incendium.book.", "neruina": "neruina.",
+                            "obscure_api": "obscure_api.tooltip.", "the_bumblezone": "the_bumblezone.midnightconfig.",
+                            "zerocore": "zerocore:",
+                        }
+                        if mod not in extra or not key.startswith(extra[mod]):
+                            self.assertEqual(mod, key.split(".")[1])
                     if key == "entity.productivebees.bee_configurable":
                         self.assertEqual(label, "%s")
                     else:
@@ -3080,6 +3091,129 @@ class PhaseOne(unittest.TestCase):
         self.assertEqual(sum("%s" in v for v in bees.values()), 4)
         library = json.loads((root / "ftblibrary/lang/zh_cn.json").read_text(encoding="utf-8"))
         self.assertEqual(library["ftblibrary.gui.key_reference"], "按键说明")
+
+    def test_translated_interface_formats(self):
+        # 与锁定版本英文原值逐项比过，保留参数顺序、换行、颜色、私用字形和思索的强调标记。
+        sizes = {
+            "ae2addonlib": 3,
+            "aquamirae": 21,
+            "bettercombat": 19,
+            "bigreactors": 254,
+            "brandonscore": 90,
+            "create_new_age": 3,
+            "createbigcannons": 34,
+            "createdieselgenerators": 1,
+            "draconicevolution": 19,
+            "exposure": 1,
+            "iceandfire": 1,
+            "incendium": 1,
+            "neruina": 20,
+            "obscure_api": 3,
+            "relics": 52,
+            "structure_layout_optimizer": 2,
+            "the_bumblezone": 8,
+            "zerocore": 28,
+        }
+        formats = {
+            "book.aquamirae.pillager_outpost_logbook.page_1": ["\n", "\n"],
+            "book.aquamirae.pillager_outpost_logbook.page_2": ["\n", "\n"],
+            "book.aquamirae.pillager_outpost_logbook.page_3.start": ["\n", "\n"],
+            "book.aquamirae.pillager_outpost_logbook.page_4": ["\n", "\n"],
+            "book.aquamirae.pillager_shelter_logbook.page_1": ["\n", "\n"],
+            "book.aquamirae.pillager_shelter_logbook.page_2": ["\n", "\n"],
+            "book.aquamirae.pillager_shelter_logbook.page_3": ["\n", "\n", "\n", "\n"],
+            "book.aquamirae.pillager_ship_logbook.page_1": ["\n", "\n"],
+            "config.structure_layout_optimizer.deduplicate_shuffled_template_pool_element_list.desc": ["\n", "\n", "\n", "\n"],
+            "gui.bigreactors.reactor.controller.coreheatbar.tooltip.body": ["\n", "\n"],
+            "gui.bigreactors.reactor.controller.energyratio.tooltip.body": ["\n", "\n"],
+            "gui.bigreactors.reactor.controller.fuelbar.tooltip.value1": ["@0"],
+            "gui.bigreactors.reactor.controller.fuelbar.tooltip.value2": ["@1"],
+            "gui.bigreactors.reactor.controller.fuelbar.tooltip.value3": ["@5"],
+            "gui.bigreactors.reactor.controller.fuelbar.tooltip.value4": ["@6"],
+            "gui.bigreactors.reactor.controller.fuelbar.tooltip.value5": ["@2"],
+            "gui.bigreactors.reactor.controller.fuelbar.tooltip.value6": ["@3"],
+            "gui.bigreactors.reactor.controller.fuelbar.tooltip.value7": ["@4"],
+            "gui.bigreactors.reactor.controller.wasteeject.tooltip.body": ["\n", "\n"],
+            "gui.bigreactors.reactor.controlrod.insertion.input.tooltip.body": ["\n", "\n", "\n", "\n"],
+            "gui.bigreactors.reactor.fluidaccessport.item.fuel": ["%1$s", "%2$d", "%3$d"],
+            "gui.bigreactors.reactor.fluidaccessport.item.waste": ["%1$s", "%2$d", "%3$d"],
+            "gui.bigreactors.reactor_turbine.controller.energybar.tooltip.body": ["\n", "\n"],
+            "gui.bigreactors.turbine.controller.energyratio.tooltip.body": ["\n", "\n"],
+            "gui.bigreactors.turbine.controller.flowrate.tooltip.body": ["\n", "\n", "\n", "\n", "\n", "\n"],
+            "gui.bigreactors.turbine.controller.inductor.tooltip.body": ["\n", "\n", "\n", "\n"],
+            "gui.bigreactors.turbine.controller.rotorstatus.tooltip.body": ["\n", "\n"],
+            "gui.bigreactors.turbine.controller.rotorstatus.tooltip.value2": ["%1$d"],
+            "gui.bigreactors.turbine.controller.rotorstatus.tooltip.value3": ["@1"],
+            "gui.bigreactors.turbine.controller.rpmbar.tooltip.body": ["\n", "\n", "\n", "\n"],
+            "gui.draconicevolution.entity_detector.pulse_mode.info": ["\n", "\n"],
+            "gui.draconicevolution.grinder.xp_value": ["%s"],
+            "gui.draconicevolution.item_config.preset_applied.msg": ["%s"],
+            "hud.brandonscore.block_hud.info": ["\n"],
+            "hud.brandonscore.item_hud.info": ["\n"],
+            "incendium.book.altar.page1": ["\u00a7k", "\u00a7r", "\u00a7k", "\u00a7r", "\u00a7k", "\u00a7r", "\u00a7k", "\u00a7r", "\n", "\n", "\u00a7k", "\u00a7r", "\u00a7k", "\u00a7r", "\n", "\n", "\u00a7k", "\u00a7r", "\u00a7k", "\u00a7r", "\u00a7k", "\u00a7r", "\n", "\n", "\u00a7k", "\u00a7r", "\u00a7k", "\u00a7r", "\u00a7k", "\u00a7r"],
+            "item.createbigcannons.block_armor_inspection_tool.tooltip.action1": ["_", "_"],
+            "item.createbigcannons.block_armor_inspection_tool.tooltip.summary": ["_", "_", "_", "_", "_", "_", "_", "_"],
+            "item.createbigcannons.delayed_impact_fuze.tooltip.shell_info": ["_", "%s", "%s", "_"],
+            "item.createbigcannons.delayed_impact_fuze.tooltip.shell_info.item": ["%s", "%s"],
+            "item.createbigcannons.delayed_inertia_fuze.tooltip.behaviour1": ["_", "_"],
+            "item.createbigcannons.delayed_inertia_fuze.tooltip.chance.value": ["_", "%s", "%%", "_"],
+            "item.createbigcannons.delayed_inertia_fuze.tooltip.durability.value": ["_", "%s", "_"],
+            "item.createbigcannons.delayed_inertia_fuze.tooltip.shell_info": ["_", "%s", "%s", "_"],
+            "item.createbigcannons.delayed_inertia_fuze.tooltip.shell_info.chance": ["_", "%s", "%%", "_"],
+            "item.createbigcannons.delayed_inertia_fuze.tooltip.shell_info.item": ["%s", "%s"],
+            "item.createbigcannons.delayed_inertia_fuze.tooltip.summary": ["_", "_", "_", "_", "_", "_", "_", "_"],
+            "item.createbigcannons.inertia_fuze.tooltip.behaviour1": ["_", "_", "_", "_"],
+            "item.createbigcannons.inertia_fuze.tooltip.chance.value": ["_", "%s", "%%", "_"],
+            "item.createbigcannons.inertia_fuze.tooltip.durability.value": ["_", "%s", "_"],
+            "item.createbigcannons.inertia_fuze.tooltip.shell_info.chance": ["_", "%s", "%%", "_"],
+            "item.createbigcannons.inertia_fuze.tooltip.summary": ["_", "_", "_", "_", "_", "_", "_", "_"],
+            "mod_gui.brandonscore.entity_filter.item.fuzzy.info": ["\n"],
+            "mod_gui.brandonscore.entity_filter.item.tag_matches": ["%s"],
+            "mod_gui.brandonscore.entity_filter.player.info": ["\n"],
+            "mod_gui.brandonscore.entity_filter.set_stack": ["\n"],
+            "obscure_api.tooltip.collapse": ["\u00a7f", "\uea17", "\u00a78"],
+            "obscure_api.tooltip.expand": ["\u00a7f", "\uea16", "\u00a78"],
+            "obscure_api.tooltip.knowledge": ["\u00a7f", "\uea21", "\u00a79"],
+            "tooltip.relics.amphibian_boot.ability.slipping.stat.duration.value": ["%1$s"],
+            "tooltip.relics.drowned_belt.ability.slots.stat.charm.value": ["%1$s"],
+            "tooltip.relics.holy_locket.ability.belief.stat.amount.value": ["%1$s", "%%"],
+            "tooltip.relics.holy_locket.ability.belief.stat.capacity.value": ["%1$s"],
+            "tooltip.relics.holy_locket.ability.belief.stat.count.value": ["%1$s"],
+            "tooltip.relics.holy_locket.ability.belief.stat.radius.value": ["%1$s"],
+            "tooltip.relics.holy_locket.ability.blessing.stat.consumption.value": ["%1$s"],
+            "tooltip.relics.holy_locket.ability.repentance.stat.damage.value": ["%1$s"],
+            "tooltip.relics.holy_locket.ability.repentance.stat.radius.value": ["%1$s"],
+            "tooltip.relics.hunter_belt.ability.slots.stat.charm.value": ["%1$s"],
+            "tooltip.relics.leather_belt.ability.slots.stat.charm.value": ["%1$s"],
+            "tooltip.relics.researching.info": ["%1$s"],
+            "tooltip.relics.researching.relic.card.low_level": ["%1$s"],
+            "zerocore:debugTool.block.tooltip2": ["%1$s"],
+            "zerocore:debugTool.block.tooltip3": ["%1$s", "%2$s"],
+        }
+        actual = {}
+        for ns, n in sizes.items():
+            path = ci_inputs.ROOT / "pack/kubejs/assets" / ns / "lang/zh_cn.json"
+            values = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(len(values), n, ns)
+            for key, value in values.items():
+                self.assertNotIn(key, actual)
+                actual[key] = re.findall(r"%(?:\d+\$)?[.\d]*[dsf%]|§.|@\d+|[\ue000-\uf8ff]|\{\d+\}|\n|_", value)
+        self.assertEqual({k: t for k, t in actual.items() if t}, formats)
+
+    def test_passive_cooling_page(self):
+        path = ci_inputs.ROOT / "pack/kubejs/assets/bigreactors/patchouli_books/erguide/zh_cn/entries/reactor/passive.json"
+        page = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(page["name"], "被动冷却")
+        self.assertEqual(page["category"], "bigreactors:reactor-operational_mode")
+        self.assertEqual(page["icon"], "bigreactors:graphite_block")
+        self.assertEqual(page["sortnum"], 1)
+        self.assertIs(page["read_by_default"], True)
+        self.assertEqual(len(page["pages"]), 1)
+        self.assertEqual(page["pages"][0]["type"], "patchouli:text")
+        body = page["pages"][0]["text"]
+        self.assertIn("被动冷却的反应堆", body)
+        self.assertEqual(re.findall(r"\$\(([^)]+)\)", body),
+                         ["l:bigreactors:reactor/innerworking", "/l", "br2", "l:bigreactors:intro/first", "/l"])
 
     def test_default_recipe_namespace(self):
         item = "sereneseasons:calendar"

@@ -1,0 +1,13 @@
+{
+  "name": "被动冷却",
+  "icon": "bigreactors:graphite_block",
+  "category": "bigreactors:reactor-operational_mode",
+  "read_by_default": true,
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "被动冷却的反应堆直接$(l:bigreactors:reactor/innerworking)发电$(/l)，无需接入外部冷却介质来带走堆内的热量。$(br2)按本书开头的步骤搭建的$(l:bigreactors:intro/first)第一座反应堆$(/l)，用的就是被动冷却。"
+    }
+  ]
+}
