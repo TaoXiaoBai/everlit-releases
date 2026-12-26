@@ -22,10 +22,12 @@ const server={persistentData:{
   getBoolean:k=>!!balances.get(k),putBoolean:(k,v)=>balances.set(k,v),
   getLong:k=>balances.get(k)||0,putLong:(k,v)=>balances.set(k,v),
   getInt:k=>balances.get(k)||0,putInt:(k,v)=>balances.set(k,v)},getAdvancements:()=>({getAdvancement:loc=>loc.key})}
-const level={dimension:'minecraft:overworld',isLoaded:()=>true,getBlock:(...args)=>({id:world.get(args.join(','))||'minecraft:air'})}
+const tags=new Map
+const level={dimension:'minecraft:overworld',isLoaded:()=>true,getBlock:(...args)=>({id:world.get(args.join(','))||'minecraft:air',hasTag:t=>tags.get(args.join(','))===t})}
 const player={level,stages:{has:k=>stages.has(k)},uuid:'00000000-0000-4000-8000-000000000001',getOffhandItem:()=>off,
  isShiftKeyDown:()=>true,isSpectator:()=>false,getAdvancements:()=>({award(adv){if(seen.has(adv))return false;seen.add(adv);return true},getOrStartProgress:adv=>({isDone:()=>seen.has(adv)})}),
- give(pay){assert.equal(pay.id,'everlit:guild_coin_'+deskGuild);coins+=pay.count}, potionEffects:{add:(...args)=>effects.push(args)}, tell(){}}
+ give(pay){assert.equal(pay.id,'everlit:guild_coin_'+deskGuild);coins+=pay.count}, potionEffects:{add:(...args)=>effects.push(args)}, tell:m=>told.push(m)}
+const told=[]
 let cargo
 function click(held,id) {
  deskGuild=ctx.global.everlitDispatchDesks.find(d=>d.block===id)?.guild
@@ -34,16 +36,36 @@ function click(held,id) {
  assert(event.done)
 }
 for(const r of ctx.global.everlitQuays) {
- seen.clear();stages.clear();world.clear()
+ seen.clear();stages.clear();world.clear();tags.clear();told.length=0
  cargo=r.cargo
  world.set('0,1,0','minecraft:hopper');world.set('-2,0,2',r.fixtures[0]);world.set('2,-1,-2',r.fixtures[1])
  const visit=()=>click('stick','minecraft:barrel')
  visit();assert.equal(seen.size,0)
  stages.add(r.stage);world.delete('-2,0,2');visit();assert.equal(seen.size,0)
  world.set('-2,0,2',r.fixtures[0]);cargo='minecraft:dirt';visit();assert.equal(seen.size,0)
- cargo=r.cargo;visit();assert(seen.has('everlit:quay/'+r.key))
+ cargo=r.cargo
+ if(r.build) {
+  // Every part is counted inside 11 x 11 x 8 around the barrel. One missing block or one outside must fail.
+  const cells=[]
+  for(let y=-3;y<=4;y++) for(let x=-5;x<=5;x++) for(let z=-5;z<=5;z++) if(x||y||z) cells.push([x,y,z].join(','))
+  told.length=0;visit();assert.equal(seen.size,0);assert.equal(told.length,r.build.length)
+  assert(told.every(m=>m[0]==='everlit.quay.short'&&m[2]==='0'))
+  for(const [tag,count] of r.build) for(let i=0;i<count;i++) tags.set(cells.pop(),tag)
+  for(const [tag,count] of r.build) {
+   const spot=[...tags].find(([,t])=>t===tag)[0]
+   for(const outside of ['6,0,0','0,0,-6','0,5,0','0,-4,0']) {
+    tags.delete(spot);tags.set(outside,tag);told.length=0;visit();assert.equal(seen.size,0)
+    assert.equal(told.length,1);assert.equal(told[0][1][0],'everlit.quay.part.'+tag.split(':')[1])
+    assert.deepEqual([...told[0]].slice(2),[String(count-1),String(count)])
+    tags.delete(outside);tags.set(spot,tag)
+   }
+  }
+  cargo='minecraft:dirt';told.length=0;visit();assert.equal(seen.size,0);assert.equal(told[0][0],'everlit.quay.invalid')
+  cargo=r.cargo
+ }
+ told.length=0;visit();assert(seen.has('everlit:quay/'+r.key));assert.deepEqual([...told].map(m=>m[0]),['everlit.quay.pass'])
 }
-console.log('10 sites valid, missing stage, equipment and cargo tested')
+console.log(ctx.global.everlitQuays.length+' sites valid, missing stage, equipment, cargo and dock parts tested')
 for (const d of ctx.global.everlitDispatchDesks) {
  stages.clear();balances.clear();seen.clear();coins=0;effects.length=0
  const desk=()=>click('book',d.block)

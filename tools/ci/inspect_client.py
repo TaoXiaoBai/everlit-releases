@@ -391,7 +391,7 @@ def main(argv):
                              prefix + "两家时下界仍关闭", prefix + "三家后下界放行",
                              prefix + "领取的碎片能被任务识别", prefix + "九块黑曜石不够",
                              prefix + "备齐门料仍缺工艺核心", prefix + "工艺核心只查持有，待手动收尾",
-                             prefix + "未勾选第一章完时渡口三路关闭", prefix + "勾选第一章完后渡口三路开放",
+                             prefix + "未勾选第一章完时渡口各路关闭", prefix + "勾选第一章完后渡口各路开放",
                              prefix + "勾选第一章完并开始第二章"):
                     if name not in names:
                         bad.append("缺少记录 " + name)

@@ -19,6 +19,33 @@ global.everlitQuays = [
     "stage": "everlit_lit_ch1"
   },
   {
+    "key": "2d",
+    "fixtures": [
+      "minecraft:stonecutter",
+      "minecraft:lantern"
+    ],
+    "cargo": "minecraft:stone_bricks",
+    "stage": "everlit_lit_ch1",
+    "build": [
+      [
+        "minecraft:stone_bricks",
+        48
+      ],
+      [
+        "minecraft:slabs",
+        48
+      ],
+      [
+        "minecraft:stairs",
+        24
+      ],
+      [
+        "minecraft:fences",
+        24
+      ]
+    ]
+  },
+  {
     "key": "3a",
     "fixtures": [
       "ae2:inscriber",
