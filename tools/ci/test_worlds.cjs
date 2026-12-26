@@ -177,12 +177,50 @@ function oreEvidence(warm, damage) {
   hooks[1](ctx)
   if (damage) damage(rows, id)
   hooks[2](ctx)
-  assert.equal(world.EVERLIT_CI_WORLD_ORES.length, 176)
-  assert.equal(world.global.everlitCiWorldOres, '')
+  // 新建世界会在配方注册后再次加载脚本，只让两次加载共享 global。
+  const registry = new Set(Object.keys(rows))
+  const checked = []
+  class RL { constructor(id) { this.id = id } }
+  const ctx2 = vm.createContext({global: world.global, console: {info() {}},
+    ServerEvents: {recipes() {}, loaded(fn) { ctx2.onLoaded = fn }},
+    Java: {loadClass: name => name.endsWith('ResourceLocation') ? RL : class Generator {}}})
+  for (const file of ['pack/kubejs/server_scripts/everlit_generated_ore.js','tools/ci/everlit_ci_world_recipes.js']) {
+    vm.runInContext(fs.readFileSync(file, 'utf8'), ctx2)
+  }
+  const dye = {getResultItem: () => ({id: 'minecraft:lime_dye', getCount: () => 1}),
+    getId: () => 'everlit_test:world_probe_normal'}
+  const manager = {byKey(k) {
+    if (registry.has(k.id)) checked.push(k.id)
+    return {isPresent: () => registry.has(k.id), orElse: other => k.id === dye.getId() ? dye : other}
+  }}
+  const selected = {contains: () => false}
+  const config = {dataPacks: () => ({getEnabled: () => selected})}
+  const terrain = {getClass: () => ({getName: () => 'normal'})}
+  const server = {getWorldData: () => ({getLevelName: () => 'A', getDataConfiguration: () => config}),
+    getRecipeManager: () => manager, getPackRepository: () => ({isAvailable: () => true, getSelectedIds: () => selected}),
+    overworld: () => ({getChunkSource: () => ({getGenerator: () => terrain})}),
+    getTickCount: () => 0, registryAccess() {}}
+  const saved = ctx2.global.everlitCiOreReceipt
+  ctx2.onLoaded({server})
+  const keys = Array.from(registry).sort()
+  assert.equal(keys.length, 176)
+  assert.deepEqual(checked.sort(), keys)
+  assert.throws(() => ctx2.onLoaded({server}), /missing ore records/)
+  ctx2.global.everlitCiOreReceipt = saved
+  assert.throws(() => hooks[2](ctx), /stale ore inputs/)
+  registry.delete(id)
+  assert.throws(() => ctx2.onLoaded({server}), /missing recipe/)
+  registry.add(id)
+  for (const bad of [keys.slice(1), keys.concat(keys[0]), keys.slice(1).concat(keys[1]),
+    keys.slice(1).concat('gtceu:macerator/unknown')]) {
+    ctx2.global.everlitCiOreReceipt = JSON.stringify(bad)
+    assert.throws(() => ctx2.onLoaded({server}), /missing ore records|unexpected ore record/)
+  }
+  assert.equal(ctx2.global.everlitCiWorldOres, '')
 }
 oreEvidence(false)
 oreEvidence(true)
 assert.throws(() => oreEvidence(true, (rows, id) => { delete rows[id] }), /missing ore outputs/)
 assert.throws(() => oreEvidence(true, (rows, id) => { rows[id].outputs.item.pop() }), /ore output changed/)
 assert.throws(() => oreEvidence(true, (rows, id) => { rows[id].outputs.item[0].content.count++ }), /ore output changed/)
-console.log('切档的前后 176 条 GT 粉碎记录独立比对，缺行、误删围岩粉和改主产量均拒绝')
+console.log('切档的 176 条粉碎记录跨脚本重载逐项核对，拒绝缺行、重复、残留、未注册、误删围岩粉和改主产量')
