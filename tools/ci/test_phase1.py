@@ -2309,6 +2309,36 @@ class Expansion(unittest.TestCase):
 
 
 
+class ClientLeafSamples(unittest.TestCase):
+    def test_exact_tables_and_ticks(self):
+        leaves = [{"table": f"test:chest_{i}"} for i in range(80)]
+
+        def sample(i, **changes):
+            d = dict(tick=i + 200, ms=2, capacity=54, dirty=0, inserted=2, used=2, count=1)
+            d.update(changes)
+            return {"name": "散页入箱 " + leaves[i]["table"], "ok": True, "detail": json.dumps(d)}
+
+        rows = [sample(i) for i in range(80)]
+
+        def verify(results, done=True, table=leaves):
+            return inspect_client.leaf_samples({"results": results, "leaf_done": done}, table)[0]
+
+        self.assertTrue(verify(rows))
+        rhino = sample(0, dirty=0.0, inserted=40.0, used=40.0, capacity=54, count=1.0, tick=21, ms=28.0)
+        self.assertTrue(verify([rhino] + rows[1:]))
+        self.assertFalse(verify(rows, False))
+        self.assertFalse(verify(rows, table=leaves[:-1] + leaves[:1]))
+        self.assertFalse(verify(rows[:-1]))
+        self.assertFalse(verify(rows + rows[:1]))
+        self.assertFalse(verify(rows[:-1] + rows[:1]))
+        for bad in (sample(79, tick=278), sample(79, ms=-1), sample(79, count=2),
+                    sample(79, dirty=1), sample(79, used=0, inserted=0), sample(79, capacity=27),
+                    sample(79, count=True), sample(79, tick=279.5), sample(79, ms=float("inf")),
+                    sample(79, inserted=1.5, used=1.5), dict(sample(79), ok=False), dict(sample(79), detail="{}"),
+                    dict(sample(79), detail="bad"), dict(sample(79), name="散页入箱 test:wrong")):
+            self.assertFalse(verify(rows[:-1] + [bad]), bad)
+
+
 class ClientRollover(unittest.TestCase):
     def setUp(self):
         from datetime import datetime

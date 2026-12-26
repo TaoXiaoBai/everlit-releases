@@ -1024,15 +1024,7 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
       everlitPlayertestRecord('现场巡检 · 补回后登记并保留样品', records.getOrStartProgress(sample).isDone() && left() == 2, '')
       records.revoke(sample, 'record')
       records.revoke(panel, 'record')
-      // 每张真实表只抽取一次，逐表使用新的空双箱。
-      var leaves = global.everlitLeaves
-      everlitPlayertestRecord('八十张散页的战利品表', leaves.length == 80, leaves.length)
-      for (var l = 0; l < leaves.length; l++) {
-        var leaf = leaves[l]
-        var sample = everlitPlayertestLeaf(server, level, x, y, z, leaf)
-        everlitPlayertestRecord('散页入箱 ' + leaf.table,
-          sample.dirty == 0 && sample.inserted > 0 && sample.count == 1, JSON.stringify(sample))
-      }
+      everlitPlayertestLeaves(server, level, x, y, z)
       server.runCommandSilent('advancement revoke ' + everlitPlayertestTarget(player) + ' only everlit:quay/2c')
     }
   } finally {
@@ -1923,13 +1915,50 @@ function everlitPlayertestSubmitContinue(server, player, file, data, expected, l
   })
 }
 
+// 登录阶段只固定位置。结构地图会同步搜索区块，每个服务端刻至多填一次新双箱。
+// 其他玩家测试与这条队列独立，写完全部结果才能通知客户端。
+var EVERLIT_PLAYERTEST_LEAF_STARTED = false
+var EVERLIT_PLAYERTEST_LEAF_DONE = false
+
+function everlitPlayertestLeaves(server, level, x, y, z) {
+  if (EVERLIT_PLAYERTEST_LEAF_STARTED) throw Error('散页抽样重复启动')
+  EVERLIT_PLAYERTEST_LEAF_STARTED = true
+  var leaves = global.everlitLeaves
+  var total = leaves.length
+  var index = 0
+  var last = server.getTickCount()
+  everlitPlayertestRecord('八十张散页的战利品表', total == 80, total)
+  function sampleNext() {
+    var tick = server.getTickCount()
+    if (tick <= last || index >= total) throw Error('散页抽样时序异常 '+ index)
+    last = tick
+    var leaf = leaves[index++]
+    var name = '散页入箱 ' + leaf.table
+    var start = Date.now()
+    try {
+      var sample = everlitPlayertestLeaf(server, level, x, y, z, leaf)
+      sample.tick = tick
+      sample.ms = Date.now() - start
+      everlitPlayertestRecord(name, sample.dirty == 0 && sample.inserted > 0 && sample.count == 1, JSON.stringify(sample))
+    } catch (error) {
+      // 不重抽。坏表记失败，其余表仍需留下实测记录。
+      everlitPlayertestRecord(name, false, String(error))
+    }
+    if (index < total) server.scheduleInTicks(1, sampleNext)
+    else EVERLIT_PLAYERTEST_LEAF_DONE = index == 80
+    if (index == total || index % 10 == 0) everlitPlayertestWrite()
+  }
+  if (total > 0) server.scheduleInTicks(2, sampleNext)
+}
+
 var EVERLIT_PLAYERTEST_QUESTBOOK_DONE = false
 var EVERLIT_PLAYERTEST_SUBMIT_DONE = false
 
 function everlitPlayertestWrite() {
   try {
-    var finished = EVERLIT_PLAYERTEST_QUESTBOOK_DONE && EVERLIT_PLAYERTEST_SUBMIT_DONE
-    JsonIO.write('kubejs/exported/everlit/selftest_player.json', { finished: finished, questbook_done: EVERLIT_PLAYERTEST_QUESTBOOK_DONE, submit_done: EVERLIT_PLAYERTEST_SUBMIT_DONE, results: EVERLIT_PLAYERTEST_RESULTS })
+    var finished = EVERLIT_PLAYERTEST_QUESTBOOK_DONE && EVERLIT_PLAYERTEST_SUBMIT_DONE && EVERLIT_PLAYERTEST_LEAF_DONE
+    JsonIO.write('kubejs/exported/everlit/selftest_player.json', { finished: finished, questbook_done: EVERLIT_PLAYERTEST_QUESTBOOK_DONE, submit_done: EVERLIT_PLAYERTEST_SUBMIT_DONE,
+      leaf_done: EVERLIT_PLAYERTEST_LEAF_DONE, results: EVERLIT_PLAYERTEST_RESULTS })
     // 仅在文件写入后通知界面。完成标志只代表记录齐备，断言由 inspect_client.py 逐项检查。
     global.everlitCiPlayerCount = EVERLIT_PLAYERTEST_RESULTS.length
     global.everlitCiPlayertestDone = finished

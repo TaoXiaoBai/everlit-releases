@@ -235,6 +235,39 @@ def menu_check(screens):
     return menus == [VANILLA_MENU], "；".join(menus)
 
 
+def leaf_samples(data, leaves):
+    """Require one independent, successful double-chest observation per configured loot table."""
+    import json
+
+    prefix = "散页入箱 "
+    expected = {row["table"] for row in leaves}
+    if data.get("leaf_done") is not True or len(leaves) != 80 or len(expected) != 80:
+        return False, "散页未跑完，或源表缺项、重复"
+    rows = [r for r in data["results"] if r["name"].startswith(prefix)]
+    if len(rows) != len(expected) or {r["name"][len(prefix):] for r in rows} != expected:
+        return False, "散页抽样有缺失、重复或多余的表"
+    previous = -1
+    times = []
+    for row in rows:
+        name = row["name"][len(prefix):]
+        try:
+            d = json.loads(row["detail"])
+            # Rhino 的 JSON.stringify 会把 1 写成 1.0。接受数学整数，拒绝布尔、分数和非有限值。
+            if row["ok"] is not True or not all(
+                    type(d[k]) is int or (type(d[k]) is float and d[k].is_integer()) for k in (
+                    "tick", "ms", "capacity", "dirty", "inserted", "used", "count")):
+                return False, f"{name} 抽样失败或缺字段"
+            if not (d["tick"] > previous and d["ms"] >= 0 and d["capacity"] == 54 and d["dirty"] == 0
+                    and 0 < d["used"] == d["inserted"] <= 54 and d["count"] == 1):
+                return False, f"{name} 抽样时序或物品数量不符"
+            previous = d["tick"]
+            times.append((int(d["ms"]), name))
+        except (ValueError, KeyError, TypeError):
+            return False, f"{name} 缺少抽样记录"
+    ms, name = max(times)
+    return True, f"{len(rows)} 张表分刻填箱，累计 {sum(t for t, _ in times)} ms，最慢 {name} {ms} ms"
+
+
 def main(argv):
     out = Path(argv[1])
     resets = profile_client(out)
@@ -362,6 +395,12 @@ def main(argv):
                              prefix + "勾选第一章完并开始第二章"):
                     if name not in names:
                         bad.append("缺少记录 " + name)
+            quest_file = Path(__file__).resolve().parents[2] / "design/sheets/quests.json"
+            leaves = json.loads(quest_file.read_text(encoding="utf-8"))["leaves"]
+            sampled, detail = leaf_samples(player_data, leaves)
+            print(f"| 散页抽样 | {'通过' if sampled else '**不符**'} | {detail} |")
+            if not sampled:
+                bad.append(detail)
             player_ok = bool(results) and not bad
             print(f"| 单人世界自动测试 | {'通过' if player_ok else '**不符**'} | {sum(bool(r.get('ok')) for r in results)}/{len(results)}" + (f"；未通过：{'；'.join(bad)}" if bad else "") + " |")
     # 前段丢失时，LaunchServiceHandler 重复的版本参数不能替代启动行。
