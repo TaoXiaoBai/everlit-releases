@@ -966,6 +966,7 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
       server.runCommandSilent('item replace block ' + x + ' ' + y + ' ' + z + ' container.0 with farmersdelight:cabbage_rolls 1')
       visit()
       everlitPlayertestRecord('实地验收保留样品', player.getAdvancements().getOrStartProgress(goal).isDone() && level.getBlock(x, y, z).inventory.getStackInSlot(0).getCount() == 1, '')
+      everlitPlayertestDock(server, player, level, x, y, z, visit)
       level.getBlock(x, y + 1, z).set('minecraft:air')
       // 在主世界验证返港签收。此处用指令授予异地登记，不能替代跨维度生存试玩。
       player.setItemInHand(Hand.MAIN_HAND, Item.of('minecraft:feather'))
@@ -1354,23 +1355,33 @@ function everlitPlayertestQuestbook(server, player) {
     var memory = prefix + 'keepsake'
     var ignition = prefix + 'ignite'
     var ends = [prefix + 'route_a3', prefix + 'route_b3', prefix + 'route_c3']
+    // 第二章多一条建造路线。仍是任选两条签收，任意三条留念。
+    if (chapter == 2) ends.push(prefix + 'route_d3')
     var title = '渡口工程第 ' + chapter + ' 章 '
     progress(seal, false)
     progress(memory, false)
     progress(ignition, false)
-    for (var e = 0; e < 3; e++) progress(ends[e], false)
+    for (var e = 0; e < ends.length; e++) progress(ends[e], false)
     note(title + '空白不能签收', !available(seal), '')
-    for (var i = 0; i < 3; i++) {
-      var next = (i + 1) % 3
+    for (var i = 0; i < ends.length; i++) {
       progress(ends[i], true)
       note(title + ends[i] + ' 单路不能签收', !available(seal), '')
-      progress(ends[next], true)
-      note(title + ends[i] + ' 和 ' + ends[next] + ' 可签收但不能留念', available(seal) && !available(memory), '')
-      progress(ends[next], false)
+      for (var next = i + 1; next < ends.length; next++) {
+        progress(ends[next], true)
+        note(title + ends[i] + ' 和 ' + ends[next] + ' 可签收但不能留念', available(seal) && !available(memory), '')
+        progress(ends[next], false)
+      }
       progress(ends[i], false)
     }
-    for (var all = 0; all < 3; all++) progress(ends[all], true)
-    note(title + '三路可以留念', available(memory), '')
+    for (var all = 0; all < ends.length; all++) progress(ends[all], true)
+    if (ends.length > 3) {
+      for (var skip = 0; skip < ends.length; skip++) {
+        progress(ends[skip], false)
+        note(title + '缺 ' + ends[skip] + ' 仍有三路可以留念', available(memory), '')
+        progress(ends[skip], true)
+      }
+    }
+    note(title + '各路走完可以留念', available(memory), '')
     progress(ignition, true)
     note(title + '只点火不能交差', openCount(prefix) == 0, '')
     progress(seal, true)
@@ -1378,7 +1389,7 @@ function everlitPlayertestQuestbook(server, player) {
     progress(ignition, false)
     note(title + '只签收不能交差', openCount(prefix) == 0, '')
     progress(seal, false)
-    for (var clean = 0; clean < 3; clean++) progress(ends[clean], false)
+    for (var clean = 0; clean < ends.length; clean++) progress(ends[clean], false)
   }
   return records
 }
@@ -1545,8 +1556,8 @@ function everlitPlayertestChapterOneFinish(server, player, data, ids, label) {
   var keys = ['ch2_start', 'ch1_done', 'ch1_nether_prep', 'ch1_tech_core', 'ch1_shard']
   var samples = ['minecraft:obsidian', 'minecraft:flint_and_steel', 'everlit:tech_core_ch1']
   var quests = {}
-  // ch2_start 是可提前阅读的说明。真正受「第一章完」限制的是渡口复航的三个起点。
-  var routes = ['ch2_route_a1', 'ch2_route_b1', 'ch2_route_c1']
+  // ch2_start 是可提前阅读的说明。真正受「第一章完」限制的是渡口复航的四个起点。
+  var routes = ['ch2_route_a1', 'ch2_route_b1', 'ch2_route_c1', 'ch2_route_d1']
   function routeCount() {
     var count = 0
     for (var i = 0; i < routes.length; i++) {
@@ -1589,10 +1600,10 @@ function everlitPlayertestChapterOneFinish(server, player, data, ids, label) {
       everlitPlayertestCount(player, samples[2]) == 1 && data.canStartTasks(quests.ch1_done) &&
       !data.isCompleted(quests.ch1_done), '')
     var before = routeCount()
-    everlitPlayertestRecord(label + '未勾选第一章完时渡口三路关闭', before == 0, '开放 ' + before)
+    everlitPlayertestRecord(label + '未勾选第一章完时渡口各路关闭', before == 0, '开放 ' + before)
     var done = submit('ch1_done')
     var after = routeCount()
-    everlitPlayertestRecord(label + '勾选第一章完后渡口三路开放', done && after == 3, '开放 ' + after)
+    everlitPlayertestRecord(label + '勾选第一章完后渡口各路开放', done && after == routes.length, '开放 ' + after)
     everlitPlayertestRecord(label + '勾选第一章完并开始第二章', done && submit('ch2_start'), '')
   } finally {
     reset()
@@ -1919,6 +1930,53 @@ function everlitPlayertestSubmitContinue(server, player, file, data, expected, l
 // 其他玩家测试与这条队列独立，写完全部结果才能通知客户端。
 var EVERLIT_PLAYERTEST_LEAF_STARTED = false
 var EVERLIT_PLAYERTEST_LEAF_DONE = false
+
+// 建造路线：在木桶上方的空位里临时搭齐码头，验完原样拆掉。只占用空气方块，不动场地里原有的东西。
+function everlitPlayertestDock(server, player, level, x, y, z, visit) {
+  var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var goal = server.getAdvancements().getAdvancement(new ResourceLocation('everlit', 'quay/2d'))
+  var records = player.getAdvancements()
+  var fixed = [level.getBlock(x - 1, y, z + 1), level.getBlock(x, y, z + 1)]
+  var old = [String(fixed[0].id), String(fixed[1].id)]
+  var parts = [['minecraft:stone_bricks', 48], ['minecraft:stone_brick_slab', 48],
+    ['minecraft:stone_brick_stairs', 24], ['minecraft:oak_fence', 24]]
+  var placed = []
+  function passed() {
+    return records.getOrStartProgress(goal).isDone()
+  }
+  try {
+    fixed[0].set('minecraft:stonecutter')
+    fixed[1].set('minecraft:lantern')
+    server.runCommandSilent('item replace block ' + x + ' ' + y + ' ' + z + ' container.0 with minecraft:stone_bricks 1')
+    visit()
+    everlitPlayertestRecord('建造路线 · 没搭码头不签收', !passed(), '')
+    for (var dy = 2; dy <= 4; dy++) {
+      for (var dx = -5; dx <= 5; dx++) {
+        for (var dz = -5; dz <= 5; dz++) {
+          var spot = level.getBlock(x + dx, y + dy, z + dz)
+          if (parts.length == 0 || String(spot.id) != 'minecraft:air') continue
+          spot.set(parts[0][0])
+          placed.push(spot)
+          parts[0][1]--
+          if (parts[0][1] == 0) parts.shift()
+        }
+      }
+    }
+    var last = placed[placed.length - 1]
+    last.set('minecraft:air')
+    visit()
+    everlitPlayertestRecord('建造路线 · 少一根栅栏不签收', parts.length == 0 && !passed(), '空位 ' + placed.length)
+    last.set('minecraft:oak_fence')
+    visit()
+    everlitPlayertestRecord('建造路线 · 搭齐后签收并保留码头和样品', passed() && String(last.id) == 'minecraft:oak_fence' &&
+      level.getBlock(x, y, z).inventory.getStackInSlot(0).getCount() == 1, '')
+  } finally {
+    for (var i = 0; i < placed.length; i++) placed[i].set('minecraft:air')
+    fixed[0].set(old[0])
+    fixed[1].set(old[1])
+    server.runCommandSilent('advancement revoke ' + everlitPlayertestTarget(player) + ' only everlit:quay/2d')
+  }
+}
 
 function everlitPlayertestLeaves(server, level, x, y, z) {
   if (EVERLIT_PLAYERTEST_LEAF_STARTED) throw Error('散页抽样重复启动')

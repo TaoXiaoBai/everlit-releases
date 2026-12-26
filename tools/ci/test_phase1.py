@@ -968,7 +968,7 @@ class Expansion(unittest.TestCase):
             gate(key, ["ch1_ignite"])
         self.assertEqual(["ch0_done"], self.quests["ch1_start"]["deps"])
         self.assertEqual(["ch1_done"], self.quests["ch2_start"]["deps"])
-        for entry in ("ch2_route_a1", "ch2_route_b1", "ch2_route_c1"):
+        for entry in ("ch2_route_a1", "ch2_route_b1", "ch2_route_c1", "ch2_route_d1"):
             gate(entry, ["ch1_done"])
         self.assertEqual([{"check": True}], self.quests["ch1_done"]["tasks"])
         self.assertCountEqual(self.quests["ch1_nether_prep"]["tasks"], [
@@ -1304,6 +1304,11 @@ class Expansion(unittest.TestCase):
                         self.assertTrue(q.pop("hide_until_deps_complete"))
                     if q["key"].startswith("final_tribute_"):
                         self.assertEqual(q["deps"].pop(), "ch6_done")
+                    # 第二章加的建造路线只多给一种选法。去掉它，原三行、签收和留念须与旧档逐字吻合。
+                    if q["key"] in ("ch2_project", "ch2_keepsake"):
+                        self.assertEqual(q["deps"].pop(), "ch2_route_d3")
+                    if q["key"] == "ch2_keepsake":
+                        self.assertEqual(q.pop("min_deps"), 3)
                 self.assertEqual(legacy_page(original, n), digest)
 
     def test_party_payouts(self):
@@ -1611,7 +1616,7 @@ class Expansion(unittest.TestCase):
 
     def test_site_gates(self):
         sites = {s["key"]: s for s in self.book["inspections"]}
-        self.assertEqual(set(sites), {str(n) + r for n in range(2, 7) for r in "ac"})
+        self.assertEqual(set(sites), {str(n) + r for n in range(2, 7) for r in "ac"} | {"2d"})
         checks = [(key, t["advancement"]) for key, q in self.quests.items()
                   for t in q["tasks"] if t.get("advancement", "").startswith("everlit:quay/")]
         self.assertCountEqual(checks, [(f"ch{k[0]}_route_{k[1]}3", "everlit:quay/" + k) for k in sites])
@@ -1621,6 +1626,30 @@ class Expansion(unittest.TestCase):
             q = self.quests[f"ch{k[0]}_route_{k[1]}3"]
             self.assertEqual(q["tasks"][-1]["advancement"], "everlit:quay/" + k)
             self.assertEqual(everlit_quests._quest(q)["progression_mode"], "linear")
+        # 建造路线要真的搭出来。前两步备的料必须够铺末步的码头，各种样式都按标签算。
+        self.assertEqual(["2d"], [k for k, s in sites.items() if "build" in s])
+        build = dict(sites["2d"]["build"])
+        have = {t["have"][1:]: t["count"] for step in "12"
+                for t in self.quests["ch2_route_d" + step]["tasks"] if t["have"].startswith("#")}
+        cut = have["minecraft:stairs"] + have["minecraft:slabs"] // 2
+        self.assertGreaterEqual(have["minecraft:stone_bricks"] - cut, build["minecraft:stone_bricks"])
+        for tag in ("minecraft:stairs", "minecraft:slabs", "minecraft:fences"):
+            self.assertGreaterEqual(have[tag], build[tag])
+        lang = json.loads((ci_inputs.ROOT / "design/sheets/lang_extra.json").read_text(encoding="utf-8"))
+        text = "".join(self.quests["ch2_route_d3"]["text"])
+        for tag, count in build.items():
+            for locale in ("zh_cn", "en_us"):
+                self.assertTrue(lang[locale]["everlit.quay.part." + tag.split(":")[1]])
+            self.assertRegex(text, lang["zh_cn"]["everlit.quay.part." + tag.split(":")[1]] + f" {count} ")
+
+    def test_build_route_avoids_combat_and_cooking(self):
+        # 加这条路是给不想冒险、不想下厨的人。只用原版建材，不要科技机器、首领掉落、料理和魔法物品。
+        site = next(s for s in self.book["inspections"] if s["key"] == "2d")
+        needed = {t["have"] for step in "123" for t in self.quests["ch2_route_d" + step]["tasks"] if "have" in t}
+        needed |= {*site["fixtures"], site["cargo"], *("#" + tag for tag, _ in site["build"])}
+        self.assertEqual(needed, {
+            "minecraft:stonecutter", "#minecraft:stone_bricks", "#minecraft:planks", "#minecraft:slabs",
+            "#minecraft:stairs", "#minecraft:fences", "minecraft:lantern", "minecraft:hopper", "minecraft:stone_bricks"})
 
     def test_freight_and_loose_leaves(self):
         dimensions = set(everlit_check._snapshot_ids(ci_inputs.ROOT, "dimensions"))
@@ -3478,7 +3507,7 @@ class PhaseOne(unittest.TestCase):
             prefix = f"ch{n}_"
             ends = []
             page = {q["key"] for q in pages[f"crossing{n}"]["quests"]}
-            for row in "abc":
+            for row in "abcd" if n == 2 else "abc":
                 last = f"ch{n-1}_done"
                 for step in range(1, 4):
                     key = f"{prefix}route_{row}{step}"
@@ -3492,8 +3521,16 @@ class PhaseOne(unittest.TestCase):
                 ends.append(last)
             seal = prefix + "project"
             self.assertEqual([{"check": True}], check(seal, ends, 2)["tasks"])
+            if n == 2:
+                # 只做过原三行的旧档，签收和留念的开放条件必须和改动前一模一样。
+                for done in range(8):
+                    count = bin(done).count("1")
+                    old = [f"{prefix}route_{r}3" for i, r in enumerate("abc") if done >> i & 1]
+                    for key, before in ((seal, count >= 2), (prefix + "keepsake", count == 3)):
+                        q = quests[key]
+                        self.assertEqual(before, len(set(old) & set(q["deps"])) >= q["min_deps"], (key, old))
             memories.append(prefix + "keepsake")
-            self.assertTrue(check(memories[-1], ends)["optional"])
+            self.assertTrue(check(memories[-1], ends, 3 if n == 2 else None)["optional"])
             self.assertTrue({seal, memories[-1]} <= page)
             light = prefix + "light"
             self.assertEqual(6, len(quests[light]["deps"]))
@@ -3528,6 +3565,9 @@ class PhaseOne(unittest.TestCase):
                         q["tasks"] = [{"have": "#everlit:luv_assembly"}]
                 if "_route_" in q["key"]:
                     q["tasks"] = [{"have": "everlit:kit_" + q["key"][:-1]}]
+                    # 建造路线认标签，核对时也要按标签成员算。
+                    if "_route_d" in q["key"]:
+                        q["tasks"] = [{"have": "#everlit:kits"}]
             (sheets / "quests.json").write_text(json.dumps(sheet))
             (sheets / "loot.csv").write_text("entity,item,chapter\nminecraft:wither,everlit:mark_wither,2\n")
             ingredients = ["stone", "obsidian", "flint_and_steel", "soul_sand", "wither_skeleton_skull"]
@@ -3605,6 +3645,16 @@ class PhaseOne(unittest.TestCase):
             self.assertFalse(one["no_tech"]["2"]["enough"])
             self.assertFalse(one["2"]["lit"])
             self.assertFalse(one["7"]["complete"])
+            # 机械和料理都做不出时，建造路线能和下界凑成两条。标签里没有做得出的成员就不行。
+            tags = json.loads((reg / "tags_all.json").read_text())
+            for member, allowed in (("missing", False), ("kit_build", True)):
+                make("kit_build")
+                (reg / "tags_all.json").write_text(json.dumps({
+                    "items": {**tags.get("items", {}), "everlit:kits": ["everlit:" + member]}}))
+                built = result()
+                self.assertEqual(allowed, built["no_tech"]["2"]["enough"])
+                self.assertEqual(["b", "d"] if allowed else ["b"], built["2"]["project_routes"])
+            (reg / "tags_all.json").write_text(json.dumps(tags))
             make("kit_ch2_route_c")
             ingredients.remove("wither_skeleton_skull")
             self.assertFalse(result()["7"]["complete"])

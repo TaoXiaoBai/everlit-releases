@@ -4,6 +4,34 @@ function everlitQuayRecord(server, section, name) {
   return server.getAdvancements().getAdvancement(new Location('everlit', section + '/' + name))
 }
 
+// 码头要真的搭出来。只在验收那一下数一遍木桶四周的方块，按标签计数，返回还不够的几样。
+function everlitQuayShort(level, block, build) {
+  var BlockPos = Java.loadClass('net.minecraft.core.BlockPos')
+  var counts = []
+  for (var i = 0; i < build.length; i++) counts.push(0)
+  for (var dx = -5; dx <= 5; dx++) {
+    for (var dz = -5; dz <= 5; dz++) {
+      var x = block.x + dx
+      var z = block.z + dz
+      if (!level.isLoaded(new BlockPos(x, block.y, z))) continue
+      for (var dy = -3; dy <= 4; dy++) {
+        var part = level.getBlock(x, block.y + dy, z)
+        for (var t = 0; t < build.length; t++) {
+          if (part.hasTag(build[t][0])) {
+            counts[t]++
+            break
+          }
+        }
+      }
+    }
+  }
+  var gaps = []
+  for (var n = 0; n < build.length; n++) {
+    if (counts[n] < build[n][1]) gaps.push([build[n][0], counts[n], build[n][1]])
+  }
+  return gaps
+}
+
 function everlitQuayInspect(event) {
   var block = event.block
   var player = event.player
@@ -11,6 +39,7 @@ function everlitQuayInspect(event) {
   var inventory = block.inventory
   var seen = {}
   var ok = false
+  var told = false
   if (inventory && String(level.getBlock(block.x, block.y + 1, block.z).id) == 'minecraft:hopper') {
     for (var i = 0; i < inventory.getSlots(); i++) {
       var stack = inventory.getStackInSlot(i)
@@ -21,6 +50,15 @@ function everlitQuayInspect(event) {
       var site = stations[j]
       if (!seen[site.cargo] || !player.stages.has(site.stage)) continue
       if (global.everlitInspectFixtures(level, block, site.fixtures)) continue
+      var gaps = site.build ? everlitQuayShort(level, block, site.build) : []
+      if (gaps.length > 0) {
+        for (var g = 0; g < gaps.length; g++) {
+          var name = Text.translate('everlit.quay.part.' + gaps[g][0].split(':')[1])
+          player.tell(Text.translate('everlit.quay.short', name, String(gaps[g][1]), String(gaps[g][2])))
+        }
+        told = true
+        continue
+      }
       var adv = everlitQuayRecord(event.server, 'quay', site.key)
       if (adv) {
         player.getAdvancements().award(adv, 'record')
@@ -28,7 +66,7 @@ function everlitQuayInspect(event) {
       }
     }
   }
-  player.tell(Text.translate('everlit.quay.' + (ok ? 'pass' : 'invalid')))
+  if (ok || !told) player.tell(Text.translate('everlit.quay.' + (ok ? 'pass' : 'invalid')))
 }
 
 // 序号和难度分开保存。换单只轮转序号，不能抬高报酬。

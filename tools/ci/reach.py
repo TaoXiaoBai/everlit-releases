@@ -262,7 +262,8 @@ def main(out_dir: Path) -> int:
     projects = defaultdict(lambda: defaultdict(set))
 
     def ready_routes(have, n):
-        return sorted(row for row, needs in projects[n].items() if needs <= have)
+        return sorted(row for row, needs in projects[n].items()
+                      if all(t in have or any(x in have for x in tag_members.get(t, [])) for t in needs))
 
     def can_light(have, n, guilds, rows):
         if n > 1 and f"i:everlit:beacon_shard_ch{n - 1}" not in have:
@@ -302,7 +303,7 @@ def main(out_dir: Path) -> int:
                         if match:
                             needs.append([token("everlit:permit_t" + (match[1] or "1"))])
                     manual.append((quest["key"], "quest", [token(item)], needs, n))
-            route = re.fullmatch(r"ch[2-6]_route_([abc])[1-3]", quest["key"])
+            route = re.fullmatch(r"ch[2-6]_route_([a-d])[1-3]", quest["key"])
             if route:
                 needs = projects[n][route[1]]
                 for t in quest["tasks"]:
@@ -311,6 +312,10 @@ def main(out_dir: Path) -> int:
                         for item in [*site["fixtures"], site["cargo"], "minecraft:stick", "minecraft:hopper", "minecraft:barrel"]:
                             needs.add(token(item))
                             required[n].add(token(item))
+                        # 要在现场搭出来的方块按标签计，同名物品标签里有一样做得出就算备得齐。
+                        for tag, _ in site.get("build", []):
+                            needs.add("#i:" + tag)
+                            required[n].add("#i:" + tag)
             for task in quest["tasks"]:
                 ref = task.get("have") or task.get("submit")
                 if not ref:

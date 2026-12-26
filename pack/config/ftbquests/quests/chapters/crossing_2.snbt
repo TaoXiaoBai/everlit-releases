@@ -288,6 +288,7 @@
 				"2CF74857E76FED1B"
 				"248AFF14840033C1"
 				"76488DC679B06D08"
+				"5E856F5844C3F78F"
 			]
 			description: ["{everlit.quest.ch2_project.text0}"]
 			icon: "minecraft:writable_book"
@@ -311,6 +312,7 @@
 				"2CF74857E76FED1B"
 				"248AFF14840033C1"
 				"76488DC679B06D08"
+				"5E856F5844C3F78F"
 			]
 			description: [
 				"{everlit.quest.ch2_keepsake.text0}"
@@ -320,6 +322,7 @@
 			hide_dependency_lines: true
 			icon: "minecraft:shelter_pottery_sherd"
 			id: "753AFC62C09A9280"
+			min_required_dependencies: 3
 			optional: true
 			progression_mode: "linear"
 			rewards: [
@@ -339,6 +342,148 @@
 			title: "{everlit.quest.ch2_keepsake.title}"
 			x: 5.0d
 			y: 3.0d
+		}
+		{
+			dependencies: ["1EC199702A0F64B2"]
+			description: [
+				"{everlit.quest.ch2_route_d1.text0}"
+				""
+				"{everlit.quest.ch2_route_d1.text2}"
+				"{everlit.quest.ch2_route_d1.text3}"
+			]
+			id: "7219DECDFBA42733"
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "65335C5FE0633C43"
+					item: "minecraft:stonecutter"
+					type: "item"
+				}
+				{
+					count: 128L
+					id: "2341DA926E32C3E1"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "minecraft:stone_bricks"
+						}
+					}
+					title: "{everlit.quest.ch2_route_d1.task1}"
+					type: "item"
+				}
+				{
+					count: 64L
+					id: "5516CB90323A774A"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "minecraft:planks"
+						}
+					}
+					title: "{everlit.quest.ch2_route_d1.task2}"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch2_route_d1.title}"
+			x: -2.5d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7219DECDFBA42733"]
+			description: [
+				"{everlit.quest.ch2_route_d2.text0}"
+				"{everlit.quest.ch2_route_d2.text1}"
+			]
+			icon: "minecraft:stone_brick_stairs"
+			id: "7FFCF6C714AD5688"
+			progression_mode: "linear"
+			tasks: [
+				{
+					count: 64L
+					id: "1105227AA3E275C2"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "minecraft:slabs"
+						}
+					}
+					title: "{everlit.quest.ch2_route_d2.task0}"
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "458C28662BF0B49D"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "minecraft:stairs"
+						}
+					}
+					title: "{everlit.quest.ch2_route_d2.task1}"
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "06F5DC3EA1EB9D26"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "minecraft:fences"
+						}
+					}
+					title: "{everlit.quest.ch2_route_d2.task2}"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "016630D774FD0C46"
+					item: "minecraft:lantern"
+					type: "item"
+				}
+			]
+			title: "{everlit.quest.ch2_route_d2.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7FFCF6C714AD5688"]
+			description: [
+				"{everlit.quest.ch2_route_d3.text0}"
+				"{everlit.quest.ch2_route_d3.text1}"
+			]
+			icon: "minecraft:lantern"
+			id: "5E856F5844C3F78F"
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "3808BE0447DB9226"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "4265AA64C9550D17"
+					item: "minecraft:hopper"
+					type: "item"
+				}
+				{
+					advancement: "everlit:quay/2d"
+					criterion: ""
+					id: "4D53683B66B67DE2"
+					title: "{everlit.quest.ch2_route_d3.task1}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch2_route_d3.title}"
+			x: 2.5d
+			y: 6.0d
 		}
 	]
 	subtitle: ["{everlit.chapter.crossing2.sub0}"]
