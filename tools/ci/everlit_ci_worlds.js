@@ -49,8 +49,8 @@ function everlitWorldStep(state, step) {
 function everlitWorldFail(state, error) {
   console.error('[everlit-world] failure=' + state.which + ' ' + state.step + ' ' + error)
   state.step = 'failed'
-  global.everlitCiExtraWorld = null
-  global.everlitCiSwitchTarget = null
+  global.everlitCiExtraWorld = ''
+  global.everlitCiSwitchTarget = ''
 }
 
 global.everlitCiWorldBegin = function () {
@@ -80,7 +80,7 @@ function everlitWorldPulse(mc) {
     var result = global.everlitCiSwitchResult
     if (!result) return
     if (result != (state.which == 'A' ? 'B' : 'C')) throw Error('switch result: ' + result)
-    global.everlitCiSwitchResult = null
+    global.everlitCiSwitchResult = ''
     state.which = result
     state.frames = 0
     state.ready = 0
@@ -89,7 +89,7 @@ function everlitWorldPulse(mc) {
   }
   if (state.step == 'rendered') {
     if (state.which == 'C') {
-      global.everlitCiExtraWorld = null
+      global.everlitCiExtraWorld = ''
       console.info('[everlit-world] complete ms=' + (Date.now() - state.start))
       everlitWorldStep(state, 'done')
       mc.setScreen(null)

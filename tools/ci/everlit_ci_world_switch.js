@@ -3,11 +3,15 @@
 var EVERLIT_WORLD_NAME = 'EverlitProbe'
 var EVERLIT_WORLD_PACK = 'everlit_test:optional_expert'
 var EVERLIT_INITIAL_CONFIG = null
+var EVERLIT_WORLD_FLAT = 'everlit_test:optional_flat'
 
 // 只改副本。普通、标记、普通三次都从 A 的配置开始，不能让 B 的选择污染 C。
 function everlitWorldSelect(which, enabled, disabled) {
   if (which != 'B' && which != 'C') throw Error('unexpected new world')
-  if (enabled.contains(EVERLIT_WORLD_PACK)) throw Error('marker enabled in A')
+  if (enabled.contains(EVERLIT_WORLD_PACK) || enabled.contains(EVERLIT_WORLD_FLAT)) throw Error('fixture enabled in A')
+  if (disabled.contains(EVERLIT_WORLD_FLAT)) disabled.remove(EVERLIT_WORLD_FLAT)
+  enabled.add(EVERLIT_WORLD_FLAT)
+  if (!enabled.contains(EVERLIT_WORLD_FLAT) || disabled.contains(EVERLIT_WORLD_FLAT)) throw Error('flat selection')
   if (which == 'B') {
     if (disabled.contains(EVERLIT_WORLD_PACK)) disabled.remove(EVERLIT_WORLD_PACK)
     enabled.add(EVERLIT_WORLD_PACK)
@@ -65,7 +69,7 @@ function everlitWorldSwitch(mc, next) {
 ClientEvents.tick(function () {
   var next = global.everlitCiSwitchTarget
   if (!next) return
-  global.everlitCiSwitchTarget = null
+  global.everlitCiSwitchTarget = ''
   try {
     everlitWorldSwitch(Java.loadClass('net.minecraft.client.Minecraft').getInstance(), next)
     global.everlitCiSwitchResult = next

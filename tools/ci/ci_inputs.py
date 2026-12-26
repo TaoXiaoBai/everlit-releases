@@ -387,5 +387,5 @@ if __name__ == "__main__":
     configure_client_fixture(output)
     import world_probe
     if world_probe.install(ROOT, output):
-        print("ci_inputs: A/C 普通，B 启用隔离的配方标记")
+        print("ci_inputs: A 原地形，B/C 用独立超平坦地形。A/C 普通，B 启用隔离的配方标记")
     sys.exit(main(output))

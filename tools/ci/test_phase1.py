@@ -2527,7 +2527,7 @@ class PhaseOne(unittest.TestCase):
             source.mkdir(parents=True)
             (scripts / "client_scripts").mkdir()
             for file in ["everlit_ci_worlds.js", "everlit_ci_world_pack.js", "everlit_ci_world_recipes.js",
-                         "everlit_ci_world_switch.js"]:
+                         "everlit_ci_world_switch.js", "everlit_ci_world_inputs.js"]:
                 (source / file).write_text("// test")
             with patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}):
                 self.assertFalse(world_probe.install(root, output))
@@ -2546,7 +2546,17 @@ class PhaseOne(unittest.TestCase):
                 world_probe.install(root, output)
             self.assertFalse(list(other.iterdir()))
             fixture.unlink()
+            flat = scripts / "everlit-flat-fixture"
+            flat.symlink_to(other, target_is_directory=True)
+            with self.assertRaises(FileExistsError):
+                world_probe.install(root, output)
+            self.assertFalse(list(other.iterdir()))
+            flat.unlink()
             self.assertTrue(world_probe.install(root, output))
+            terrain, = flat.rglob("*.json")
+            self.assertEqual(terrain.relative_to(flat).as_posix(), "data/minecraft/dimension/overworld.json")
+            self.assertEqual(json.loads(terrain.read_text())["generator"]["type"], "minecraft:flat")
+            self.assertTrue((scripts / "server_scripts/zz_everlit_ci_world_inputs.js").is_file())
             self.assertFalse((run / "saves").exists())
             self.assertTrue((scripts / "startup_scripts/zz_everlit_ci_world_pack.js").is_file())
             self.assertTrue((scripts / "client_scripts/zz_everlit_ci_world_switch.js").is_file())

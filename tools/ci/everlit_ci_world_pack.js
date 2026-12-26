@@ -8,13 +8,17 @@ ForgeModEvents.onEvent('net.minecraftforge.event.AddPackFindersEvent', function(
     var Source = Java.loadClass('net.minecraft.server.packs.repository.PackSource')
     var Resource = Java.loadClass('net.minecraft.server.packs.PathPackResources')
     var Component = Java.loadClass('net.minecraft.network.chat.Component')
-    var id = 'everlit_test:optional_expert'
-    var selected = Pack.readMetaAndCreate(id, Component.literal('Everlit optional fixture'), false,
-      function(name) { return new Resource(name, 'kubejs/everlit-expert-fixture', true) },
-      T.SERVER_DATA, Position.TOP, Source.FEATURE)
-    if (selected == null) throw Error('metadata')
-    if (selected.isRequired() || selected.getPackSource().shouldAddAutomatically()) throw Error('auto selection')
-    acceptor.accept(selected)
-    console.info('[everlit-ci] optional pack registered, default off')
+    function optional(kind) {
+      var id = 'everlit_test:optional_' + kind
+      var selected = Pack.readMetaAndCreate(id, Component.literal('Everlit optional fixture ' + kind), false,
+        function(name) { return new Resource(name, 'kubejs/everlit-' + kind + '-fixture', true) },
+        T.SERVER_DATA, Position.TOP, Source.FEATURE)
+      if (selected == null) throw Error('metadata ' + kind)
+      if (selected.isRequired() || selected.getPackSource().shouldAddAutomatically()) throw Error('auto selection')
+      acceptor.accept(selected)
+      console.info('[everlit-ci] optional pack ' + kind + ' registered, default off')
+    }
+    optional('expert')
+    optional('flat')
   })
 })
