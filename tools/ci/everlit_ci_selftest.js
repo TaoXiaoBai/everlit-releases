@@ -2832,14 +2832,124 @@ function everlitRigRunicAltar(level, rig, run) {
   }
 }
 
+// 机械花房按机器实际完成刻取数，另用四级祭坛整组灌注。只在第一次启动与主机台同时跑。
+var EVERLIT_MAGIC_BATCH = null
+
+function everlitMagicInventory(inventory) {
+  var stacks = []
+  for (var i = 0; i < inventory.getSlots(); i++) {
+    var item = inventory.getStackInSlot(i)
+    if (!item.isEmpty()) stacks.push(String(item.id) + '×' + item.getCount())
+  }
+  return stacks.join('、')
+}
+
+function everlitMagicMachine(level, x, y, z, name, from, inputs, output, count, supply, cost) {
+  everlitRigPlace(level, x, y, z, 'botanicalmachinery:' + name)
+  var be = level.getBlockEntity(everlitRigPos(x, y, z))
+  var inv = be.getInventory()
+  var sides = Java.loadClass('net.minecraft.core.Direction').values()
+  var fe = everlitRigCaps().ENERGY
+  for (var side = 0; side <= sides.length; side++) {
+    if (be.getCapability(fe, side == sides.length ? null : sides[side]).isPresent()) throw Error(name + ' 存在 FE 接口')
+  }
+  if (be.getCurrentMana() != 0 || everlitMagicInventory(inv)) throw Error(name + ' 不是空机')
+  be.receiveMana(supply)
+  if (be.getCurrentMana() != supply) throw Error(name + ' 魔力未填足')
+  for (var i = 0; i < inputs.length; i++) {
+    var stack = Item.of(inputs[i])
+    if (stack.isEmpty() || !inv.insertItem(from + i, stack, false).isEmpty()) throw Error(name + ' 不能放入 ' + inputs[i])
+  }
+  return function (age) {
+    var content = everlitMagicInventory(inv)
+    if (content.indexOf(output + '×') < 0 && age < 400) return false
+    var used = supply - be.getCurrentMana()
+    everlitSelftestRecord('记录：机械花房 ' + name, used == cost && content == output + '×' + count,
+      age + ' 刻，注入 ' + supply + ' 魔力，消耗 ' + used + '，无 FE 接口，收 ' + content)
+    return true
+  }
+}
+
+// 祭坛会把 LP 移到出口。只减主槽会把尚未消耗的出口存量算进成本。
+function everlitMagicLp(be) {
+  var tag = be.saveWithFullMetadata().getCompound('bloodAltar')
+  return be.getCurrentBlood() + tag.getInt('inputAmount') + tag.getInt('outputAmount')
+}
+
+function everlitMagicAltar(level, x, y, z) {
+  var be = everlitRigBuildAltar(level, {x: x, y: y - 2, z: z, notes: []}, 3)
+  be.checkTier()
+  var before = everlitMagicLp(be)
+  if (be.getTier() != 4 || before != 0 || !be.getItem(0).isEmpty()) throw Error('需要空的四级祭坛')
+  var added = be.fillMainTank(10000)
+  be.setItem(0, Item.of('everlit:kindling_blank_arcane_t5', 16))
+  if (be.getItem(0).getCount() != 16) throw Error('未放入 16 个五阶胚')
+  return function (age) {
+    var stack = be.getItem(0)
+    if (String(stack.id) == 'everlit:kindling_blank_arcane_t5' && age < 2000) {
+      added += be.fillMainTank(5000)
+      return false
+    }
+    var rest = everlitMagicLp(be)
+    var used = before + added - rest
+    everlitSelftestRecord('记录：四级血之祭坛一次放 16 个五阶胚',
+      be.getTier() == 4 && used == 64000 && String(stack.id) == 'everlit:kindling_arcane_t5' && stack.getCount() == 16,
+      age + ' 刻，补入 ' + added + ' LP，主槽与出入口共余 ' + rest + '，消耗 ' + used + '，收 ' + stack.id + '×' + stack.getCount())
+    return true
+  }
+}
+
+function everlitMagicSetup(server) {
+  var level = server.getLevel('minecraft:overworld')
+  var pos = level.getSharedSpawnPos()
+  var x = pos.getX()
+  var y = 280
+  var z = pos.getZ() - 16
+  return [
+    everlitMagicMachine(level, x, y, z, 'mechanical_mana_pool', 1, ['minecraft:diamond'],
+      'botania:mana_diamond', 1, 20000, 10000),
+    everlitMagicMachine(level, x + 3, y, z, 'mechanical_runic_altar', 0, ['botania:livingrock', 'botania:mana_powder',
+      'botania:manasteel_ingot', 'minecraft:stone', 'minecraft:coal_block', 'minecraft:brown_mushroom'],
+      'botania:rune_earth', 2, 15000, 5200),
+    everlitMagicMachine(level, x + 6, y, z, 'industrial_agglomeration_factory', 0,
+      ['botania:manasteel_ingot', 'botania:mana_pearl', 'botania:mana_diamond'],
+      'botania:terrasteel_ingot', 1, 510000, 500000),
+    everlitMagicAltar(level, x - 11, y, z)
+  ]
+}
+
+ServerEvents.tick(function (event) {
+  var test = EVERLIT_MAGIC_BATCH
+  if (!test) return
+  var server = event.server
+  var tick = server.getTickCount()
+  if (tick < 40) return
+  try {
+    if (test.start == null) {
+      test.start = tick
+      test.probes = everlitMagicSetup(server)
+      return
+    }
+    var pending = []
+    for (var i = 0; i < test.probes.length; i++) {
+      if (!test.probes[i](tick - test.start)) pending.push(test.probes[i])
+    }
+    test.probes = pending
+    if (pending.length) return
+  } catch (error) {
+    everlitSelftestRecord('魔力台架没有抛异常', false, error)
+  }
+  EVERLIT_MAGIC_BATCH = null
+  everlitSelftestPartDone(server)
+})
+
 // Blood Magic 血之祭坛：按祭坛等级的结构表摆符文和柱子，灌生命源质，放材料
-function everlitRigBloodAltar(level, rig, run) {
+function everlitRigBuildAltar(level, rig, level2) {
   var x = rig.x
   var y = rig.y + 2
   var z = rig.z
   rig.y = y
   everlitRigPlace(level, x, y, z, 'bloodmagic:altar')
-  var level2 = parseInt(everlitSelftestNum(run.get('level')))
   var AltarTier = Java.loadClass('wayoftime.bloodmagic.altar.AltarTier')
   var tiers = AltarTier.values()
   var blocks = { GLOWSTONE: 'minecraft:glowstone', BLOODSTONE: 'bloodmagic:largebloodstonebrick', BEACON: 'minecraft:beacon', BLOODRUNE: 'bloodmagic:blankrune', NOTAIR: 'minecraft:stone_bricks' }
@@ -2860,7 +2970,11 @@ function everlitRigBloodAltar(level, rig, run) {
     }
   }
   rig.notes.push('摆了 ' + placed + ' 个祭坛部件（到第 ' + (level2 + 1) + ' 级）')
-  var be = level.getBlockEntity(everlitRigPos(x, y, z))
+  return level.getBlockEntity(everlitRigPos(x, y, z))
+}
+
+function everlitRigBloodAltar(level, rig, run) {
+  var be = everlitRigBuildAltar(level, rig, parseInt(everlitSelftestNum(run.get('level'))))
   rig.be = be
   rig.lp = everlitSelftestNum(run.get('lp'))
   var inputs = everlitRigInputs(run)
@@ -4041,6 +4155,7 @@ ServerEvents.loaded(function (event) {
   everlitSelftestGroup('首领掉落', function () { everlitSelftestLootStart(server) })
   everlitSelftestGroup('远征口粮', function () { everlitTestMeals(server) })
   everlitSelftestGroup('魔力转换', function () { everlitFluxfieldTest(server) })
+  EVERLIT_MAGIC_BATCH = {}
   everlitSelftestGroup('机器实跑', function () { everlitSelftestMachineRunsStart(server) })
   everlitSelftestGroup('修理材料', function () { everlitSelftestRepairScan(server) })
   everlitSelftestWrite('selftest.json', false)
@@ -4061,8 +4176,8 @@ ServerEvents.loaded(function (event) {
   })
 })
 
-// 第一次启动的两条线（首领住处那一段、机器实跑）都结束了才写“跑完了”
-var EVERLIT_SELFTEST_PARTS_LEFT = 2
+// 第一次启动的首领住处、机器实跑和魔力台架三组全部结束才能写完。
+var EVERLIT_SELFTEST_PARTS_LEFT = 3
 
 function everlitSelftestPartDone(server) {
   EVERLIT_SELFTEST_PARTS_LEFT--
@@ -4070,7 +4185,7 @@ function everlitSelftestPartDone(server) {
     everlitSelftestWrite('selftest.json', false)
     return
   }
-  // 普通档两组自测都结束后才放入专服重启夹具。真实开局指令由单人客户端测试。
+  // 普通档三组自测都结束后才放入专服重启夹具。真实开局指令由单人客户端测试。
   everlitSelftestGroup('留存专家档', function () {
     var expert = global.everlitExpert
     var mode = global.everlitDanger
