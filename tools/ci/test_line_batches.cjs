@@ -29,6 +29,7 @@ function start(id, kind, amount, runes) {
   const first = {id:'everlit:kindling_blank_arcane_t2', count:amount}
   const rune = {id:'botania:rune_fire', count:runes}
   const calls = []
+  const stones = [], waves = []
   const results = []
   const level = {
     getSharedSpawnPos:() => ({getX:()=>0,getZ:()=>0}),
@@ -45,10 +46,19 @@ function start(id, kind, amount, runes) {
     everlitRigPlace:()=>{}, everlitRigPos:()=>0, everlitRigLatex:(_,rig)=>{rig.done=true},
     everlitRigLook:(_,rig)=>rig.goods, everlitRigOutputs:()=>[{...first},{...rune}],
     everlitRigInputs:()=>[{...rune},{id:'everlit:rune_socket_t2',count:1}],
-    everlitRigStack:(item,count)=>({item,count}), everlitRigMethods:()=>'', everlitRigDrop:()=>{},
+    everlitRigStack:(item,count)=>({item,count}), everlitRigMethods:()=>'', everlitRigDrop:(_,x,y,z,item)=>{
+      assert.equal(item.id,'botania:livingrock')
+      const stack = {amount:1, getCount:()=>stack.amount, isEmpty:()=>stack.amount===0}
+      stones.push(stack)
+      return {getItem:()=>stack}
+    },
     Item:{of:id=>({id})}, Java:{loadClass:()=>({getMinecraft:()=>({}),UP:1})},
     everlitRigCall:(_,names,args)=>{
       if (names[0] === 'addItem') calls.push(args[1].item)
+      if (names[0] === 'onUsedByWand') {
+        waves.push(rig.age)
+        if (!rig.skipStone) stones.at(-1).amount--
+      }
       return {ok:true,value:true}
     },
     everlitSelftestRecord:(name,ok,detail)=>results.push({name,ok,detail})
@@ -60,13 +70,16 @@ function start(id, kind, amount, runes) {
   assert.equal(rig.setupError,undefined)
   const set = (n,r) => { rig.goods=[{...first,count:n},{...rune,count:r}] }
   const tick = age=>fixture.everlitSelftestMachineRunsTick(server,age)
-  return {rig,calls,results,set,tick}
+  return {rig,calls,results,set,tick,stones,waves}
 }
 for (const [suffix,n,runes] of [['',4,1],['_rune',2,2]]) {
   const id = 'kindling_blank_arcane_t2'+suffix
-  const {rig,calls,results,set,tick} = start(id,'botania:runic_altar',n,runes)
+  const {rig,calls,results,set,tick,stones,waves} = start(id,'botania:runic_altar',n,runes)
   assert.equal(rig.batches,2)
   set(n,0)
+  assert.equal(tick(30),false)
+  assert.equal(stones.length,1)
+  assert.deepEqual(waves,[])
   assert.equal(tick(40),false)
   assert.equal(rig.batch,1,'只出胚未退符文，不能交账')
   set(n,runes)
@@ -75,20 +88,56 @@ for (const [suffix,n,runes] of [['',4,1],['_rune',2,2]]) {
   assert.equal(calls.length,runes+1,'冷却期间不得提前续料')
   assert.equal(tick(150),false)
   assert.equal(calls.length,2*(runes+1))
+  assert.equal(stones.length,1)
+  assert.equal(tick(180),false)
+  assert.equal(stones.length,2)
   assert.equal(tick(190),false,'第一批产物不能重复记作第二批')
   set(n*2,runes*2)
   assert.equal(tick(230),true)
   assert.equal(results.at(-1).ok,true)
+  assert.deepEqual(waves,[40,190])
+  assert.equal(stones.length,2)
+  assert.ok(stones.every(s=>s.isEmpty()))
+  const retry = start(id,'botania:runic_altar',n,runes)
+  retry.set(0,0)
+  retry.rig.skipStone = true
+  retry.tick(30)
+  retry.tick(40)
+  assert.equal(retry.rig.altarUses,0,'法杖返回 true 不代表消耗活石')
+  retry.rig.skipStone = false
+  retry.set(n,runes)
+  assert.equal(retry.tick(80),false)
+  assert.equal(retry.stones.length,1,'同一批重试不能再投活石')
+  assert.deepEqual(retry.waves,[40,80])
+  assert.equal(retry.rig.altarUses,1)
+  retry.set(n*2,runes*2)
+  assert.equal(retry.tick(150),true)
+  assert.equal(retry.results.at(-1).ok,false,'第二批少投不能通过')
+  for (const mode of ['left','skipped','early','missing']) {
+    const bad = start(id,'botania:runic_altar',n,runes)
+    bad.set(0,0)
+    if (mode !== 'early') bad.tick(30)
+    if (mode === 'skipped') bad.rig.skipStone = true
+    if (mode === 'missing') bad.stones[0].amount = 0
+    bad.set(n,runes)
+    if (mode === 'left') bad.rig.goods.push({id:'botania:livingrock',count:1})
+    assert.equal(bad.tick(mode === 'early' ? 20 : 40),true)
+    assert.equal(bad.results.at(-1).ok,false,mode)
+  }
   const excess = start(id,'botania:runic_altar',n,runes)
+  excess.set(0,0)
+  excess.tick(30)
   excess.set(n,runes+1)
   assert.equal(excess.tick(80),true)
   assert.equal(excess.results.at(-1).ok,false,'超量返还也必须失败')
   const missing = start(id,'botania:runic_altar',n,runes)
+  missing.set(0,0)
+  missing.tick(30)
   missing.set(n-1,runes)
   assert.equal(missing.tick(3200),true)
   assert.equal(missing.results.at(-1).ok,false,'缺料应在有界窗口内失败')
 }
-console.log('二阶祭坛两种批量、60 刻冷却、续料、退符文不足和超量、超时检查通过')
+console.log('二阶祭坛两种批量、每批只投一块活石、挥杖时机、60 刻冷却、续料、退符文不足和超量、超时检查通过')
 
 // 动力合成出口与底板扫描范围重叠。一个掉落只能计一次，原机还要能再次投七格。
 const crafter = {}
