@@ -259,6 +259,12 @@ StartupEvents.registry('item', function (event) {
   event.create('everlit:nexus_part_lined_t4')
   event.create('everlit:nexus_part_contact_t4')
   event.create('everlit:nexus_part_sealed_t4')
+  event.create('everlit:nexus_part_fin_t5')
+  event.create('everlit:nexus_part_washed_t5')
+  event.create('everlit:nexus_part_grooved_t5')
+  event.create('everlit:nexus_part_film_t5')
+  event.create('everlit:nexus_part_potted_t5')
+  event.create('everlit:nexus_part_heatsink_t5')
 })
 
 StartupEvents.registry('block', function (event) {

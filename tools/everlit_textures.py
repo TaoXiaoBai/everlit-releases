@@ -756,6 +756,32 @@ def draw_nexus_part(row, tier):
         if part == "sealed":
             c.rect(6, 5, 9, 7, light)
             c.rect(7, 5, 8, 6, high)
+    elif tier == 5 and part in ("fin", "washed", "grooved", "film", "potted", "heatsink"):
+        c.rect(2, 5, 13, 10, deep)
+        c.rect(3, 3, 12, 9, mid)
+        c.rect(3, 3, 11, 3, light)
+        if part == "fin":
+            c.rect(4, 4, 6, 5, dark)
+            c.rect(9, 7, 11, 8, dark)
+        if part == "washed":
+            c.rect(4, 5, 10, 5, light)
+            c.rect(7, 4, 7, 7, high)
+        if part not in ("fin", "washed"):
+            for x in (4, 7, 10):
+                c.rect(x, 3, x, 8, deep)
+                c.rect(x + 1, 3, x + 1, 8, high)
+        if part in ("film", "potted"):
+            c.rect(3, 6, 12, 7, (108, 184, 210))
+            c.rect(3, 6, 7, 6, (194, 247, 250))
+        if part == "potted":
+            for x in (3, 10):
+                c.rect(x, 4, x + 2, 8, light)
+        if part == "heatsink":
+            for x in (2, 5, 8, 11):
+                c.rect(x, 2, x + 1, 8, mid)
+                c.rect(x, 2, x, 7, high)
+                c.set(x, 1, light)
+            c.rect(4, 9, 11, 9, (247, 184, 88))
     else:
         return None
     draw_base(c, tier)

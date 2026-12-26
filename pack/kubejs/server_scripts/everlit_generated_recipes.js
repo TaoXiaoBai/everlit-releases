@@ -277,8 +277,20 @@ ServerEvents.recipes(function (event) {
   event.shaped(Item.of("botania:terra_plate", 1), ["XLK", "0M1", "283"], {"X": "everlit:tech_core_ch3", "K": "#everlit:kindling_t3", "L": "minecraft:lapis_block", "0": "botania:rune_water", "1": "botania:rune_fire", "2": "botania:rune_earth", "3": "botania:rune_air", "8": "botania:rune_mana", "M": "#botania:manasteel_blocks"}).id("everlit:home_terra_plate")
   // kindling_artisan_t5：docs/ch5.md 第 3 节，工匠会。压力室，4.5 巴；泰拉钢锭来自秘法会，爆裂紫颂果来自远征会。副产物：一块废电路板，去向：高炉烧回空电路板，再进 UV 光箱
   event.custom({"type": "pneumaticcraft:pressure_chamber", "inputs": [{"type": "pneumaticcraft:stacked_item", "count": 2, "item": "pneumaticcraft:printed_circuit_board"}, {"item": "create:precision_mechanism"}, {"tag": "everlit:export_arcane_t5"}, {"tag": "everlit:export_expedition_t5"}], "pressure": 4.5, "results": [{"item": "everlit:kindling_artisan_t5", "count": 16}, {"item": "pneumaticcraft:failed_pcb"}]}).id("everlit:kindling_artisan_t5")
-  // kindling_nexus_t5：docs/ch5.md 第 3 节，枢机会。EV 组装机，耗电 1920；Finished PCB 来自工匠会，爆裂紫颂果来自远征会
-  event.recipes.gtceu.assembler("everlit:kindling_nexus_t5").itemInputs("everlit:press_nexus_t5", "mekanism:elite_control_circuit", "2x gtceu:titanium_plate", "#everlit:export_artisan_t5", "#everlit:export_expedition_t5").itemOutputs("16x everlit:kindling_nexus_t5").duration(400).EUt(1920)
+  // nexus_part_fin_t5：EV 封装。两块钛板切一坯。小堆钛粉另收。
+  event.recipes.gtceu.cutter("everlit:nexus_part_fin_t5").itemInputs("2x gtceu:titanium_plate").inputFluids("gtceu:lubricant 4").itemOutputs("everlit:nexus_part_fin_t5", "gtceu:small_titanium_dust").duration(100).EUt(1920)
+  // nexus_part_washed_t5：EV 封装。盐酸清洗后排出稀盐酸。
+  event.recipes.gtceu.chemical_bath("everlit:nexus_part_washed_t5").itemInputs("everlit:nexus_part_fin_t5").inputFluids("gtceu:hydrochloric_acid 100").itemOutputs("everlit:nexus_part_washed_t5").outputFluids(Fluid.of("gtceu:diluted_hydrochloric_acid", 100)).duration(80).EUt(1920)
+  // nexus_part_grooved_t5：EV 封装。激光开槽。蓝色玻璃透镜留在机内。
+  event.recipes.gtceu.laser_engraver("everlit:nexus_part_grooved_t5").itemInputs("everlit:nexus_part_washed_t5").notConsumable("gtceu:blue_glass_lens").itemOutputs("everlit:nexus_part_grooved_t5").duration(120).EUt(1920)
+  // nexus_part_film_t5：EV 封装。两块聚乙烯板贴膜。
+  event.recipes.gtceu.assembler("everlit:nexus_part_film_t5").itemInputs("everlit:nexus_part_grooved_t5", "2x gtceu:polyethylene_plate").itemOutputs("everlit:nexus_part_film_t5").duration(100).EUt(1920)
+  // nexus_part_potted_t5：EV 封装。再用 144 mB 聚乙烯灌封。
+  event.recipes.gtceu.fluid_solidifier("everlit:nexus_part_potted_t5").itemInputs("everlit:nexus_part_film_t5").inputFluids("gtceu:polyethylene 144").itemOutputs("everlit:nexus_part_potted_t5").duration(80).EUt(1920)
+  // nexus_part_heatsink_t5：EV 封装。单方块电炉固化后送组装机。
+  event.recipes.gtceu.electric_furnace("everlit:nexus_part_heatsink_t5").itemInputs("everlit:nexus_part_potted_t5").itemOutputs("everlit:nexus_part_heatsink_t5").duration(100).EUt(1920)
+  // kindling_nexus_t5：docs/ch5.md 第 3 节，枢机会。EV 组装机，耗电 1920；Finished PCB 来自工匠会，爆裂紫颂果来自远征会。板材先加工为散热件。
+  event.recipes.gtceu.assembler("everlit:kindling_nexus_t5").itemInputs("everlit:press_nexus_t5", "mekanism:elite_control_circuit", "everlit:nexus_part_heatsink_t5", "#everlit:export_artisan_t5", "#everlit:export_expedition_t5").itemOutputs("16x everlit:kindling_nexus_t5").duration(400).EUt(1920)
   // kindling_blank_arcane_t5：docs/ch5.md 第 3 节，秘法会。强化合金来自枢机会，Finished PCB 来自工匠会
   event.shapeless(Item.of("everlit:kindling_blank_arcane_t5", 16), ["everlit:press_arcane_t5", "botania:terrasteel_ingot", "#everlit:export_nexus_t5", "#everlit:export_artisan_t5"]).id("everlit:kindling_blank_arcane_t5")
   // kindling_arcane_t5：docs/ch5.md 第 3 节，秘法会。四级血之祭坛，每个耗 4000 LP
