@@ -211,7 +211,7 @@
       "丰饶会：料理，出灶台火种。",
       "营造会：建材，出窑炉火种。",
       "",
-      "第一、二章任选三家交差，第三、四章选四家，第五、六章选五家。到终章再把六家火种凑齐。先挑你喜欢的手艺。",
+      "先挑最顺手的一家，靠它就能点亮第一座塔。第一、二章总共向三家交差，第三、四章四家，第五、六章五家。到终章再把六家火种凑齐。",
       "",
       "灶台火种和窑炉火种还可以放进灯塔的燃料箱，换一些额外的好处。",
       "",
@@ -492,7 +492,7 @@
      "text": [
       "火盆有了，家有了，六个行会你也认识了。",
       "",
-      "接下来，从六个行会里挑三家。先各做一批火种，再搭起第一座灯塔。",
+      "接下来，先从六个行会里挑一家。用它的火种搭起第一座灯塔，点亮以后再开另外两家。",
       "",
       "你把纸举到火边，背面浮出一行小字。“船还在。雾太大，我们看不见岸。” 指印旁各有一枚行会印章。去「指南」翻翻「渡口值夜簿」，挑自己用得上的几页。"
      ],
@@ -546,7 +546,7 @@
    "icon": "everlit:beacon_core",
    "group": "main",
    "subtitle": [
-    "六门手艺，任选三门点亮第一座灯塔"
+    "先用一门手艺点亮第一座灯塔，再向三家交差"
    ],
    "quests": [
     {
@@ -562,13 +562,19 @@
      "text": [
       "这一章先点亮一级灯塔，再做出第一枚工艺核心，备好下界门。",
       "",
-      "一级灯塔占地三乘三，高五格。这一章分四步走。",
-      "一、六家选三家，每家先试做 4 个火种。做完第一批，给每家各留一个箱子。",
-      "二、建议每家做到 24 个。各留 16 个交差，其余混在一起，取 17 个做塔和灯芯。",
-      "三、点火后向三家交差。下界自动解锁，碎片要在「点灯」里手动领。",
-      "四、再用 3 个火种做工艺核心。备齐 10 块黑曜石和打火石，勾选「第一章完」。",
+      "一级灯塔占地三乘三，高五格。先用一家点亮自己的塔，再开另外两家。这一章分四步走。",
+      "一、挑最顺手的一家，先试做 4 个火种，再做到 20 个。取 17 个做塔和灯芯，留 3 个做工艺核心。",
+      "二、搭塔，点火。水平二十四格之内不再自然生成敌对生物，后面的活可以在塔下慢慢做。",
+      "三、再开两家。三家各交 16 个本家火种，下界自动解锁，碎片要在「点灯」里手动领。",
+      "四、用碎片和留下的 3 个火种做工艺核心。备齐 10 块黑曜石和打火石，勾选「第一章完」。",
       "",
-      "选工匠和营造，可以共用冲压机和工作盆。选枢机，先找铜锡。秘法、远征、丰饶可以全程不搭科技机器走完前两章。只有选远征才要为一阶猎证打两个首领。 热带草原部落可能远在三千格外。先看「长路有灯」领船、安排返程，再决定是否先走远征。",
+      "三家怎么搭，照喜好来：",
+      "爱摆弄机器：工匠、营造、枢机。不打首领，不学魔法，也不做菜。工匠和营造共用冲压机和工作盆。选枢机，先找铜锡。",
+      "想边种地边开工：丰饶、工匠、营造。不打首领，也不学魔法。",
+      "想背着法术书出门：秘法、远征，再添一家。只有选远征才要为一阶猎证打两个首领。",
+      "一台科技机器都不想搭：秘法、远征、丰饶。这样能走完前两章。",
+      "",
+      "选远征前先看「长路有灯」领船、安排返程。热带草原部落可能远在三千格外。",
       "",
       "起步规模（估算）",
       "每条选中的线先配一套收尾设备。选枢机可用两台低压蒸汽合金炉分做合胚和收尾，另备焦炉和蒸汽。",
@@ -741,7 +747,7 @@
      "title": "工匠会入门",
      "pos": [
       3,
-      -8
+      -4
      ],
      "deps": [
       "ch1_start"
@@ -764,7 +770,7 @@
      "title": "第一批锅炉火种",
      "pos": [
       5,
-      -8
+      -4
      ],
      "deps": [
       "ch1_artisan_door"
@@ -795,7 +801,7 @@
      "title": "备足锅炉火种",
      "pos": [
       7,
-      -8
+      -4
      ],
      "deps": [
       "ch1_artisan_first"
@@ -803,7 +809,7 @@
      "text": [
       "选这家交差就留好十六个锅炉火种。",
       "",
-      "建议三家各做 24 个。每家先留 16 个交差，余下合计 24 个。第一座塔用 17 个，第一个工艺核心用 3 个，还剩 4 个。"
+      "如果这是你开的第一家，总共做 9 批、36 个：塔和灯芯用 17 个，交差 16 个，第一个工艺核心 3 个，刚好用完。后开的两家各做 4 批、16 个，只管交差。"
      ],
      "tasks": [
       {
@@ -845,7 +851,7 @@
      "title": "枢机会入门",
      "pos": [
       3,
-      -6
+      -8
      ],
      "deps": [
       "ch1_start"
@@ -868,7 +874,7 @@
      "title": "第一批电弧火种",
      "pos": [
       5,
-      -6
+      -8
      ],
      "deps": [
       "ch1_nexus_door"
@@ -899,7 +905,7 @@
      "title": "备足电弧火种",
      "pos": [
       7,
-      -6
+      -8
      ],
      "deps": [
       "ch1_nexus_first"
@@ -907,7 +913,7 @@
      "text": [
       "选这家交差就留好十六个电弧火种。",
       "",
-      "建议三家各做 24 个。每家先留 16 个交差，余下合计 24 个。第一座塔用 17 个，第一个工艺核心用 3 个，还剩 4 个。"
+      "如果这是你开的第一家，总共做 9 批、36 个：塔和灯芯用 17 个，交差 16 个，第一个工艺核心 3 个，刚好用完。后开的两家各做 4 批、16 个，只管交差。"
      ],
      "tasks": [
       {
@@ -946,7 +952,7 @@
      "title": "秘法会入门",
      "pos": [
       3,
-      -4
+      6
      ],
      "deps": [
       "ch1_start"
@@ -969,7 +975,7 @@
      "title": "第一批符文火种",
      "pos": [
       5,
-      -4
+      6
      ],
      "deps": [
       "ch1_arcane_door"
@@ -1001,7 +1007,7 @@
      "title": "备足符文火种",
      "pos": [
       7,
-      -4
+      6
      ],
      "deps": [
       "ch1_arcane_first"
@@ -1009,7 +1015,7 @@
      "text": [
       "选这家交差就留好十六个符文火种。",
       "",
-      "建议三家各做 24 个。每家先留 16 个交差，余下合计 24 个。第一座塔用 17 个，第一个工艺核心用 3 个，还剩 4 个。"
+      "如果这是你开的第一家，总共做 9 批、36 个：塔和灯芯用 17 个，交差 16 个，第一个工艺核心 3 个，刚好用完。后开的两家各做 4 批、16 个，只管交差。"
      ],
      "tasks": [
       {
@@ -1051,7 +1057,7 @@
      "title": "远征会入门",
      "pos": [
       3,
-      4
+      8
      ],
      "deps": [
       "ch1_start"
@@ -1074,7 +1080,7 @@
      "title": "第一批狩猎火种",
      "pos": [
       5,
-      4
+      8
      ],
      "deps": [
       "ch1_expedition_door"
@@ -1106,7 +1112,7 @@
      "title": "备足狩猎火种",
      "pos": [
       7,
-      4
+      8
      ],
      "deps": [
       "ch1_expedition_first"
@@ -1114,7 +1120,7 @@
      "text": [
       "选这家交差就留好十六个狩猎火种。",
       "",
-      "建议三家各做 24 个。每家先留 16 个交差，余下合计 24 个。第一座塔用 17 个，第一个工艺核心用 3 个，还剩 4 个。"
+      "如果这是你开的第一家，总共做 9 批、36 个：塔和灯芯用 17 个，交差 16 个，第一个工艺核心 3 个，刚好用完。后开的两家各做 4 批、16 个，只管交差。"
      ],
      "tasks": [
       {
@@ -1135,7 +1141,7 @@
       "ch1_blueprint"
      ],
      "text": [
-      "工作台：中间放木炭，上下左右四个火种，四个角四根线。",
+      "工作台：中间放木炭，上下左右四个火种，四个角四根线。不想找蜘蛛，就用剪刀剪羊毛，放进石磨磨出线。",
       "",
       "灯芯用来点火，点完还在手里，不会被用掉。",
       "",
@@ -1393,7 +1399,7 @@
      "text": [
       "第一座灯塔亮了。",
       "",
-      "下界已开放。第二章仍然任选三家交差。想暂时不搭科技机器，可以走秘法、远征和丰饶，秘法和丰饶的替代配方看各自行会页。",
+      "下界已开放。第二章仍然任选三家交差，另外要在「渡口复航」的机械、下界、料理三排里完成两排。想暂时不搭科技机器，可以走秘法、远征和丰饶，秘法和丰饶的替代配方看各自行会页。",
       "",
       "留着一阶产线。做四个第一章工艺核心共需十二个一阶火种，已经做出的核心也算。",
       "",
@@ -1553,7 +1559,7 @@
      "title": "丰饶会入门",
      "pos": [
       3,
-      6
+      4
      ],
      "deps": [
       "ch1_start"
@@ -1574,7 +1580,7 @@
      "title": "第一批灶台火种",
      "pos": [
       5,
-      6
+      4
      ],
      "deps": [
       "ch1_harvest_door"
@@ -1603,7 +1609,7 @@
      "title": "备足灶台火种",
      "pos": [
       7,
-      6
+      4
      ],
      "deps": [
       "ch1_harvest_first"
@@ -1611,7 +1617,7 @@
      "text": [
       "选这家交差就留好十六个灶台火种。",
       "",
-      "建议三家各做 24 个。每家先留 16 个交差，余下合计 24 个。第一座塔用 17 个，第一个工艺核心用 3 个，还剩 4 个。"
+      "如果这是你开的第一家，总共做 9 批、36 个：塔和灯芯用 17 个，交差 16 个，第一个工艺核心 3 个，刚好用完。后开的两家各做 4 批、16 个，只管交差。"
      ],
      "tasks": [
       {
@@ -1626,7 +1632,7 @@
      "title": "营造会入门",
      "pos": [
       3,
-      8
+      -6
      ],
      "deps": [
       "ch1_start"
@@ -1647,7 +1653,7 @@
      "title": "第一批窑炉火种",
      "pos": [
       5,
-      8
+      -6
      ],
      "deps": [
       "ch1_builder_door"
@@ -1676,7 +1682,7 @@
      "title": "备足窑炉火种",
      "pos": [
       7,
-      8
+      -6
      ],
      "deps": [
       "ch1_builder_first"
@@ -1684,7 +1690,7 @@
      "text": [
       "选这家交差就留好十六个窑炉火种。",
       "",
-      "建议三家各做 24 个。每家先留 16 个交差，余下合计 24 个。第一座塔用 17 个，第一个工艺核心用 3 个，还剩 4 个。"
+      "如果这是你开的第一家，总共做 9 批、36 个：塔和灯芯用 17 个，交差 16 个，第一个工艺核心 3 个，刚好用完。后开的两家各做 4 批、16 个，只管交差。"
      ],
      "tasks": [
       {
@@ -1973,7 +1979,8 @@
        "item": "everlit:guild_coin_artisan",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "artisan_power",
@@ -2005,7 +2012,8 @@
        "item": "everlit:guild_coin_artisan",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "artisan_millstone",
@@ -2031,7 +2039,8 @@
        "item": "everlit:guild_coin_artisan",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "artisan_gravel",
@@ -2057,7 +2066,8 @@
        "item": "everlit:guild_coin_artisan",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "artisan_flint",
@@ -2085,7 +2095,8 @@
        "item": "everlit:guild_coin_artisan",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "artisan_press",
@@ -2111,7 +2122,8 @@
        "item": "everlit:guild_coin_artisan",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "artisan_sheet",
@@ -2137,7 +2149,8 @@
        "item": "everlit:guild_coin_artisan",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "artisan_basin",
@@ -2169,7 +2182,8 @@
        "item": "everlit:guild_coin_artisan",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "artisan_blank",
@@ -2200,7 +2214,8 @@
      ],
      "yields": {
       "出{}个一阶锅炉火种胚": "kindling_blank_artisan_t1"
-     }
+     },
+     "shape": "rsquare"
     },
     {
      "key": "artisan_fan",
@@ -2232,7 +2247,8 @@
        "item": "everlit:guild_coin_artisan",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "artisan_kindling",
@@ -2271,7 +2287,8 @@
      "yields": {
       "出{}个一阶锅炉火种": "kindling_artisan_t1",
       "多出{}份灰烬": "kindling_artisan_t1#2"
-     }
+     },
+     "shape": "rsquare"
     },
     {
      "key": "artisan_done",
@@ -2284,11 +2301,11 @@
       "artisan_kindling"
      ],
      "text": [
-      "选这家交差时建议备 24 个锅炉火种，也就是最后一步做六次。",
+      "第一家就开工匠，总共备 36 个锅炉火种，也就是最后一步做九次。后面才开，备 16 个，做四次。",
       "",
       "冲压和搅拌各用一个工作盆。备好铁板、燧石、安山合金和木炭，先试两批。给灰烬留出口，再把供料接上。",
       "",
-      "不想接也行，手动做六次也能过关。"
+      "不想接也行，手动把这几次做完也能过关。"
      ],
      "tasks": [
       {
@@ -2301,7 +2318,8 @@
        "item": "everlit:guild_coin_artisan",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "artisan2_intro",
@@ -4798,7 +4816,8 @@
        "item": "everlit:guild_coin_nexus",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "nexus_bronze",
@@ -4826,7 +4845,8 @@
        "item": "everlit:guild_coin_nexus",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "nexus_boiler",
@@ -4858,7 +4878,8 @@
        "item": "everlit:guild_coin_nexus",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "nexus_hammer",
@@ -4884,7 +4905,8 @@
        "item": "everlit:guild_coin_nexus",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "nexus_plate",
@@ -4912,7 +4934,8 @@
        "item": "everlit:guild_coin_nexus",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "nexus_smelter",
@@ -4938,7 +4961,8 @@
        "item": "everlit:guild_coin_nexus",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "nexus_red_alloy",
@@ -4964,7 +4988,8 @@
        "item": "everlit:guild_coin_nexus",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "nexus_blank",
@@ -4995,7 +5020,8 @@
      ],
      "yields": {
       "出{}个一阶电弧火种胚": "kindling_blank_nexus_t1"
-     }
+     },
+     "shape": "rsquare"
     },
     {
      "key": "nexus_coke_oven",
@@ -5023,7 +5049,8 @@
        "item": "everlit:guild_coin_nexus",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "nexus_coke",
@@ -5053,7 +5080,8 @@
        "item": "everlit:guild_coin_nexus",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "nexus_kindling",
@@ -5091,7 +5119,8 @@
      ],
      "yields": {
       "出{}个一阶电弧火种": "kindling_nexus_t1"
-     }
+     },
+     "shape": "rsquare"
     },
     {
      "key": "nexus_done",
@@ -5104,7 +5133,7 @@
       "nexus_kindling"
      ],
      "text": [
-      "选这家交差时建议备 24 个电弧火种，也就是最后一步做六次，要六块焦煤。",
+      "第一家就开枢机，总共备 36 个电弧火种，也就是最后一步做九次，要九块焦煤。后面才开，备 16 个，做四次，要四块焦煤。",
       "",
       "锅炉边上放个水源，接上管道，水就不用操心了。燃料用木炭或焦煤。焦炉的杂酚油是液体，固体燃料锅炉烧不了，要低压蒸汽液体燃料锅炉，用不上就先存着。",
       "",
@@ -5121,7 +5150,8 @@
        "item": "everlit:guild_coin_nexus",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "nexus2_intro",
@@ -8247,7 +8277,8 @@
        "item": "everlit:guild_coin_arcane",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "arcane_livingrock",
@@ -8273,7 +8304,8 @@
        "item": "everlit:guild_coin_arcane",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "arcane_pool",
@@ -8299,7 +8331,8 @@
        "item": "everlit:guild_coin_arcane",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "arcane_flower",
@@ -8337,7 +8370,8 @@
        "item": "everlit:guild_coin_arcane",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "arcane_manasteel",
@@ -8363,7 +8397,8 @@
        "item": "everlit:guild_coin_arcane",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "arcane_powder",
@@ -8389,7 +8424,8 @@
        "item": "everlit:guild_coin_arcane",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "arcane_jar",
@@ -8417,7 +8453,8 @@
        "item": "everlit:guild_coin_arcane",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "arcane_imbue",
@@ -8443,7 +8480,8 @@
        "item": "everlit:guild_coin_arcane",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "arcane_gem",
@@ -8469,7 +8507,8 @@
        "item": "everlit:guild_coin_arcane",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "arcane_blank",
@@ -8500,7 +8539,8 @@
      ],
      "yields": {
       "出{}个一阶符文火种胚": "kindling_blank_arcane_t1"
-     }
+     },
+     "shape": "rsquare"
     },
     {
      "key": "arcane_kindling",
@@ -8538,7 +8578,8 @@
      ],
      "yields": {
       "变成{}个一阶符文火种": "kindling_arcane_t1"
-     }
+     },
+     "shape": "rsquare"
     },
     {
      "key": "arcane_done",
@@ -8551,7 +8592,7 @@
       "arcane_kindling"
      ],
      "text": [
-      "选这家交差时建议备 24 个符文火种。每个都要吃魔力，一朵花会供不上。",
+      "第一家就开秘法，总共备 36 个符文火种。后面才开，备 16 个。每个都要吃魔力，一朵花会供不上。",
       "",
       "多种几朵产能花，燃料用漏斗喂。火种胚可以用投掷器丢进池子，成品用漏斗从池子下面接。"
      ],
@@ -8566,7 +8607,8 @@
        "item": "everlit:guild_coin_arcane",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "arcane2_intro",
@@ -11044,7 +11086,8 @@
        "item": "everlit:guild_coin_expedition",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "expedition_drops",
@@ -11082,7 +11125,8 @@
        "item": "everlit:guild_coin_expedition",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "expedition_smoke",
@@ -11114,7 +11158,8 @@
        "item": "everlit:guild_coin_expedition",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "expedition_eye",
@@ -11140,7 +11185,8 @@
        "item": "everlit:guild_coin_expedition",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "expedition_blank",
@@ -11170,7 +11216,8 @@
      ],
      "yields": {
       "出{}个一阶狩猎火种胚": "kindling_blank_expedition_t1"
-     }
+     },
+     "shape": "rsquare"
     },
     {
      "key": "expedition_kindling",
@@ -11209,7 +11256,8 @@
      "yields": {
       "出{}个一阶狩猎火种": "kindling_expedition_t1",
       "掉出{}份骨粉": "kindling_expedition_t1#2"
-     }
+     },
+     "shape": "rsquare"
     },
     {
      "key": "expedition_farm",
@@ -11222,7 +11270,7 @@
       "expedition_kindling"
      ],
      "text": [
-      "选这家交差时建议备 24 个狩猎火种，也就是火种胚做六次。",
+      "第一家就开远征，总共备 36 个狩猎火种，也就是火种胚做九次。后面才开，备 16 个，做四次。",
       "",
       "灯塔亮了以后家附近不刷怪，材料要到塔的范围外面去打。找到刷怪笼的话，围起来做个刷怪塔是最省事的：刷怪笼不受灯塔影响。"
      ],
@@ -11237,7 +11285,8 @@
        "item": "everlit:guild_coin_expedition",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "expedition_compass",
@@ -11304,7 +11353,8 @@
        "item": "everlit:guild_coin_expedition",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "expedition_umvuthi",
@@ -11334,7 +11384,8 @@
        "item": "everlit:guild_coin_expedition",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "expedition_license",
@@ -11367,7 +11418,8 @@
      ],
      "yields": {
       "出{}张一阶猎证": "hunt_license_ch1"
-     }
+     },
+     "shape": "rsquare"
     },
     {
      "key": "expedition2_intro",
@@ -14487,7 +14539,8 @@
        "item": "everlit:mastery_seal",
        "count": 1
       }
-     ]
+     ],
+     "shape": "rsquare"
     },
     {
      "key": "harvest_fuel",
@@ -16956,7 +17009,8 @@
      ],
      "yields": {
       "出{}个一阶窑炉火种": "kindling_builder_t1"
-     }
+     },
+     "shape": "rsquare"
     },
     {
      "key": "builder_fuel",
@@ -18956,11 +19010,11 @@
       "",
       "二、产线之间互相用料。工匠会的电子管给枢机会，枢机会的真空管给秘法会，秘法会的火之符文给远征会，远征会的烈焰粉给工匠会。这些都是模组里现成的东西：没选那一家，就照那个模组的做法自己做一点。",
       "",
-      "三、要去下界。远征会这一章有四个首领。",
+      "三、要去下界。不管选哪三家，二级灯芯都要四根烈焰棒。远征会这一章有四个首领。",
       "",
       "仍然任选三家。不搭科技机器可以选秘法、远征、丰饶。想走营造线，先看营造会的二阶许可证。即使这章跳过营造，终章也要沿着四阶许可证补上殖民地建设。",
       "",
-      "交差前，打开「渡口工程」第 2 页「渡口复航」。三条路线任选两条，每条从左向右完成三步，再点签收。物品只检查持有，不收走。不搭科技机器可以走中间的下界线和下方的料理线。",
+      "交差前，打开「渡口工程」第 2 页「渡口复航」。上排是机械，中间是下界，下方是料理，三排任选两排。每排从左向右完成三步，再点签收。物品只检查持有，不收走。不搭科技机器可以走中间和下方。只爱摆弄机器的话，除了上排，还要在下界和料理里再挑一排。",
       "",
       "收尾规模（估算）",
       "以枢机交 32 个为例。LV 组装机按每批 310 刻估算。合金炉配方为 200 刻、8 EU/t，低压蒸汽机按每批约 410 刻估算。",
@@ -37638,7 +37692,7 @@
      ],
      "text": [
       "“雾起时别划。等岸上亮灯。”",
-      "六间工坊各留下一张交班条。挑三间就能点亮第一座塔，其余的留到以后。上排是出门的路，下排看工坊。右边几页认你已经做过的事。整本值夜簿都不收走物品。"
+      "六间工坊各留下一张交班条。先挑一间点亮第一座塔，再添两间凑齐三家交差，其余的留到以后。上排是出门的路，下排看工坊。右边几页认你已经做过的事。整本值夜簿都不收走物品。"
      ],
      "tasks": [
       {
@@ -118356,6 +118410,17 @@
    ],
    "input_any": [
     "everlit:hearth_batch_t7"
+   ]
+  },
+  {
+   "claim": "石磨磨羊毛出线",
+   "type": "create:milling",
+   "output": "minecraft:string",
+   "input_any": [
+    "minecraft:wool"
+   ],
+   "quests": [
+    "ch1_wick"
    ]
   }
  ],
