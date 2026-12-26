@@ -3332,6 +3332,27 @@ class ItemArtTests(unittest.TestCase):
                     self.assertEqual(image.px[12].count((255, 248, 220, 255)), tier)
                     self.assertIn((*art.TIER_METAL[tier][2], 255), image.px[11])
 
+    def test_registered_textures_match_generator(self):
+        import everlit_textures as art
+        rows = everlit_gen.read_csv(art.SHEET)
+        stamps = set()
+        for row in rows:
+            item = row["id"]
+            with self.subTest(item=item):
+                image = art.draw(row)
+                self.assertIsNotNone(image)
+                self.assertEqual(image.bytes(), everlit_gen.texture_path(ci_inputs.ROOT, row).read_bytes())
+                self.assertNotEqual(image.bytes(), everlit_gen.placeholder_texture(row["kind"], row["color"] or "888888"))
+                if item.startswith("press_"):
+                    self.assertEqual(image.px[13].count((255, 248, 220, 255)), art.number_at_end(item))
+                    self.assertNotIn(image.bytes(), stamps)
+                    stamps.add(image.bytes())
+                if item == "everlit_lamp":
+                    self.assertTrue(all(p[3] == 255 for line in image.px for p in line))
+                    for i in range(6):
+                        x, y = (1 if i < 3 else 13), 3 + 4 * (i % 3)
+                        self.assertEqual((*art.TIER_METAL[i + 1][2], 255), image.get(x, y))
+        self.assertGreaterEqual(len(stamps), 17)
 
 class ReleaseWorkflowTests(unittest.TestCase):
     """Exercise the actual release steps without GitHub credentials, an installer or network access."""

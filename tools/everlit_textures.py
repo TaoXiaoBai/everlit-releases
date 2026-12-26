@@ -600,11 +600,150 @@ def draw_trophy(row):
     return canvas
 
 
+# ---------- 冲压件和长明灯 ----------
+
+# 14×11 的物件居中放在 16×16 图标上，下方两行给阶数标记留白。
+# a 到 e 为物品表的五级明暗，g/G 为黄铜，s/S 为钢，点号留空。
+PRESS_FACES = {
+    "nexus": (
+        "..dddddddddd..",
+        ".dccGccccGccb.",
+        ".cccbcGGcbccb.",
+        "Gsbbassssaabcg",
+        ".cGbacddcabbc.",
+        ".cbGacSecaGGb.",
+        ".cbbacccaabcc.",
+        "GsbbaSSssaabsg",
+        ".ccGbbgbcGccb.",
+        ".bccbbgbbcbbb.",
+        "..bbbbbbbbbb..",
+    ),
+    "arcane": (
+        ".....dddd.....",
+        "...dddeeddc...",
+        "..dcccaacccb..",
+        ".dccaaddaaacb.",
+        ".ccabeccceabb.",
+        ".ccabbddccabb.",
+        ".bcabeaadcbab.",
+        ".bbcbaeeabbab.",
+        "..bbccddcbab..",
+        "...bbccccab...",
+        ".....bbbb.....",
+    ),
+    "expedition": (
+        "....GGGGGG....",
+        "....gggggg....",
+        "....scSScs....",
+        "...dccccccb...",
+        "..dGggggggGb..",
+        "..dscbbcSSsb..",
+        "..dcbbcSSScb..",
+        "..cccbSSccbb..",
+        "..bcSSScbcbb..",
+        "..bgSSccccgb..",
+        "...bbbbbbbb...",
+    ),
+    "artisan": (
+        "......dd......",
+        "..dd.dddc.cc..",
+        "..dedccccccb..",
+        "...ccgaagcb...",
+        ".ddcgaSSagccb.",
+        ".dcgaSsbsagbb.",
+        ".cccgassagcbb.",
+        "...ccgaagcb...",
+        "..dccccccbbb..",
+        "..cb.bbbb.bb..",
+        "......bb......",
+    ),
+    "builder": (
+        ".....dddd.....",
+        "...ddeecddc...",
+        ".ddccaccaccbb.",
+        ".ccadccaccbbb.",
+        ".bdccaccbbabb.",
+        ".bbcddbbabbba.",
+        "..abbcabbbba..",
+        ".dccbaabbcbbb.",
+        ".bbccddcccbbb.",
+        "...bbbbbaab...",
+        ".....bbbb.....",
+    ),
+}
+
+
+def draw_press(row, tier):
+    face = PRESS_FACES.get(row["id"].split("_")[1])
+    if not face:
+        return None
+    canvas = Canvas()
+    palette = dict(zip("abcde", tones(rgb(row["color"]))))
+    palette.update(g=(161, 91, 37), G=(255, 202, 93), s=(90, 110, 128), S=(224, 239, 235))
+    for y, line in enumerate(face, start=1):
+        for x, token in enumerate(line, start=1):
+            if token != ".":
+                canvas.set(x, y, palette[token])
+    dark, mid, light = TIER_METAL[tier]
+    canvas.rect(2, 12, 13, 12, mid)
+    canvas.rect(3, 12, 7, 12, light)
+    canvas.rect(1, 13, 14, 13, dark)
+    canvas.rect(4, 14, 11, 14, mid)
+    for i in range(tier):
+        canvas.set(8 - tier + 2 * i, 13, (255, 248, 220))
+    canvas.outline(INK)
+    return canvas
+
+
+def draw_lamp(row):
+    """六枚章印嵌在灯框两侧，中央是白热的四芒灯火。所有面均不透明。"""
+    c = Canvas()
+    dark, red, gold = TIER_METAL[7]
+    core = rgb(row["color"])
+    for y in range(N):
+        for x in range(N):
+            dx, dy = abs(x - 7.5), abs(y - 7.5)
+            edge, dist = max(dx, dy), dx + dy
+            if edge == 7.5:
+                color = dark if x + y > 14 else (179, 92, 43)
+            elif edge == 6.5:
+                color = (213, 125, 55) if x + y > 14 else gold
+            elif dist >= 9:
+                color = (82, 45, 48)
+            elif dist >= 7:
+                color = (51, 28, 44)
+            elif min(dx, dy) == 0.5 or dist <= 3:
+                color = (255, 255, 244) if dist < 3 else core
+            elif dist <= 4:
+                color = gold
+            elif dist <= 5:
+                color = (254, 130, 39)
+            else:
+                color = red
+            c.set(x, y, color)
+    for x in (0, 13):
+        for y in (0, 13):
+            c.rect(x, y, x + 2, y + 2, INK)
+            c.set(x + 1, y + 1, gold)
+    for i in range(6):
+        x, y = (1 if i < 3 else 13), 3 + 4 * (i % 3)
+        shade, metal, light = TIER_METAL[i + 1]
+        c.rect(x - 1, y, x + 2, y + 1, INK)
+        c.rect(x, y, x + 1, y + 1, metal)
+        c.set(x, y, light)
+        c.set(x + 1, y + 1, shade)
+    return c
+
+
 def draw(row):
     if row["id"].startswith("trophy_"):
         return draw_trophy(row)
     item_id = row["id"]
     tier = max(1, number_at_end(item_id))
+    if item_id == "everlit_lamp":
+        return draw_lamp(row)
+    if item_id.startswith("press_"):
+        return draw_press(row, tier)
     if item_id.startswith("dock_"):
         c = Canvas()
         base = rgb(row["color"])
