@@ -14,6 +14,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import compat_errors
+import world_probe
 
 LINE = re.compile(r"^\[[^\]]*\] \[[^\]]*/(?P<level>[A-Z]+)\] \[(?P<logger>[^\]]*)\]: (?P<msg>.*)$")
 RESOURCE = re.compile(r"Missing textures in model|Unable to load model|Using missing texture|Missing sprite|Unable to resolve texture|Failed to load model|Couldn't load|Missing model", re.I)
@@ -464,8 +465,12 @@ def main(argv):
         print(f"| 模组物品中文抽查 | {'通过' if lang_ok else '**不符**'} | {detail} |")
     opening = [line.split("[everlit-opening] ", 1)[1].strip()
                for line in text if "[everlit-opening] " in line]
-    opening_ok = (len(opening) == 3 and opening[:2] == ["start", "light"]
-                  and bool(re.fullmatch(r"end frames=[1-9][0-9]*", opening[2])))
+    # 三个独立新世界各完整渲染一次，顺序、帧数和所在世界均须匹配。
+    opening_ok = len(opening) == 9 and all(
+        opening[i:i + 2] == ["start", "light"] and re.fullmatch(r"end frames=[1-9][0-9]*", opening[i + 2])
+        for i in (0, 3, 6))
+    worlds_ok, world_detail = world_probe.verify(text)
+    print(f"| 三次切档与 EMI 配方页 | {'通过' if worlds_ok else '**不符**'} | {world_detail} |")
     if joined:
         detail = " / ".join(opening)[:240] or "没有收到片头渲染记录"
         print(f"| 首次进世界的开场动画 | {'通过' if opening_ok else '**不符**'} | {detail} |")
@@ -492,7 +497,7 @@ def main(argv):
         reloaded = [line for line in text if "[EMI] Reloaded EMI in" in line]
         bad_plugins = sorted({m.group(1) for m in (re.search(r"Exception loading plugin provided by (\S+)", line) for line in text) if m})
         repair = sum(1 for line in text if "Exception thrown registering repair recipes" in line)
-        emi_ok = bool(reloaded) and not bad_plugins
+        emi_ok = len(reloaded) >= 3 and not bad_plugins
         detail = (reloaded[-1].split("[EMI] ", 1)[1] if reloaded else "日志里没有 EMI 载入完成的记录")
         if bad_plugins:
             detail += f"；载入出错的插件：{bad_plugins}"
@@ -526,7 +531,7 @@ def main(argv):
         print("\n日志末尾：\n\n```")
         print("\n".join(x[:300] for x in text[-60:]))
         print("```")
-    ok = not missing_models and not side_errors and outcome == "success" and joined and not compat and not structures and not resets and not crashes and not resource_own and menu_ok and player_ok and hold_ok and not oom and emi_ok and text_ok and lang_ok and forge_ok and popup_ok and opening_ok and names_ok and not broken
+    ok = not missing_models and not side_errors and outcome == "success" and joined and not compat and not structures and not resets and not crashes and not resource_own and menu_ok and player_ok and hold_ok and not oom and emi_ok and text_ok and lang_ok and forge_ok and popup_ok and opening_ok and worlds_ok and names_ok and not broken
     desc = f"{'进了世界' if joined else '没进世界'}；ERROR {levels['ERROR']}；本包资源报错 {len(resource_own)}"
     if unexpected:
         desc += f"；基线外 {sum(unexpected.values())} 行"
