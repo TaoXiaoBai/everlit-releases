@@ -3274,6 +3274,34 @@ class PhaseOne(unittest.TestCase):
             self.assertEqual("i:everlit:kindling_harvest_t1", result["1"]["unreachable"][0][0])
 
 
+class ItemArtTests(unittest.TestCase):
+    def test_placeholder_has_to_be_replaced(self):
+        for kind in ("item", "block"):
+            row = dict(id="new_workpiece", kind=kind, color="6789ab")
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as tmp, \
+                    patch.object(everlit_check, "_items", return_value=[row]):
+                root = Path(tmp)
+                path = everlit_gen.texture_path(root, row)
+                path.parent.mkdir(parents=True)
+                path.write_bytes(everlit_gen.placeholder_texture(kind, row["color"]))
+                errors = everlit_check.rule_textures(root)
+                self.assertEqual([p[:2] for p in errors], [("FAIL", "I-02")])
+                self.assertIn(row["id"], errors[0][2])
+
+    def test_kindling_trays_show_all_seven_tiers(self):
+        import everlit_textures as art
+        rows = {r["id"]: r for r in everlit_gen.read_csv(art.SHEET)}
+        self.assertEqual(len(set(art.TIER_METAL.values())), 7)
+        for family in art.FLAMES:
+            for tier in range(1, 8):
+                row = rows[f"kindling_{family}_t{tier}"]
+                with self.subTest(item=row["id"]):
+                    image = art.draw(row)
+                    self.assertEqual(image.bytes(), everlit_gen.texture_path(ci_inputs.ROOT, row).read_bytes())
+                    self.assertEqual(image.px[12].count((255, 248, 220, 255)), tier)
+                    self.assertIn((*art.TIER_METAL[tier][2], 255), image.px[11])
+
+
 class ReleaseWorkflowTests(unittest.TestCase):
     """Exercise the actual release steps without GitHub credentials, an installer or network access."""
 

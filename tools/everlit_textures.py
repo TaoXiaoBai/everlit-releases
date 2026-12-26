@@ -29,6 +29,8 @@ TIER_METAL = {
     3: ((146, 102, 20), (228, 180, 54), (252, 228, 132)),    # 金
     4: ((30, 116, 132), (84, 200, 208), (186, 244, 244)),    # 青色晶体
     5: ((84, 52, 128), (160, 112, 216), (226, 200, 250)),    # 末地紫
+    6: ((24, 51, 105), (65, 124, 210), (169, 224, 255)),     # 星港蓝
+    7: ((121, 31, 46), (211, 70, 50), (255, 205, 103)),      # 赤金
 }
 INK = (34, 26, 30)
 
@@ -147,6 +149,13 @@ def draw_base(canvas, tier, y0=11):
     for x in range(5, 11):
         canvas.set(x, y0 + 2, dark)
     canvas.set(11, y0 + 1, dark)
+    if tier >= 6:
+        # 高阶托盘延展到两侧，保留一圈轮廓，七颗铆钉也不会悬空。
+        canvas.rect(2, y0, 13, y0, mid)
+        canvas.rect(3, y0, 8, y0, light)
+        canvas.rect(1, y0 + 1, 14, y0 + 1, dark)
+        canvas.rect(3, y0 + 2, 12, y0 + 2, mid)
+        canvas.rect(5, y0 + 3, 10, y0 + 3, dark)
     start = 8 - tier
     for i in range(tier):
         canvas.set(start + i * 2, y0 + 1, (255, 248, 220))
@@ -229,7 +238,10 @@ def draw_permit(row, tier):
     canvas.set(9, 10, seal_light)
     canvas.set(11, 12, seal_dark)
     for i in range(tier):
-        canvas.set(4 + i, 11, seal_dark)
+        if tier >= 6:
+            canvas.set(4 + i % 4, 10 + 2 * (i // 4), seal_dark)
+        else:
+            canvas.set(4 + i, 11, seal_dark)
     canvas.outline(INK)
     return canvas
 
@@ -260,9 +272,10 @@ def draw_shard(row, chapter):
     for x, y in ((6, 5), (7, 5), (5, 9), (6, 9)):
         canvas.set(x, y, deep)
     metal_dark, metal, _ = TIER_METAL[chapter]
+    top = 10 if chapter == 6 else 11
     for i in range(chapter):
-        canvas.set(11 + (i % 2) * 2, 11 + (i // 2) * 2, metal)
-        canvas.set(12 + (i % 2) * 2, 11 + (i // 2) * 2, metal_dark)
+        canvas.set(11 + (i % 2) * 2, top + (i // 2) * 2, metal)
+        canvas.set(12 + (i % 2) * 2, top + (i // 2) * 2, metal_dark)
     canvas.outline(INK)
     return canvas
 
@@ -591,7 +604,7 @@ def draw(row):
     if row["id"].startswith("trophy_"):
         return draw_trophy(row)
     item_id = row["id"]
-    tier = max(1, min(5, number_at_end(item_id)))
+    tier = max(1, number_at_end(item_id))
     if item_id.startswith("dock_"):
         c = Canvas()
         base = rgb(row["color"])
