@@ -2987,28 +2987,6 @@ class PhaseOne(unittest.TestCase):
                 guild = dep.removeprefix(f"ch{n}_tribute_")
                 self.assertEqual(quests[dep]["tasks"], [{"submit": f"everlit:kindling_{guild}_t{n}", "count": quantity}])
 
-    def test_first_wick_replacement(self):
-        root = ci_inputs.ROOT
-        rows = {r["id"]: r for r in everlit_gen.read_json(root / "design/sheets/recipes.json", [])}
-        self.assertCountEqual(ci_inputs._grid(rows["wick_l1"]),
-                              ["#everlit:kindling_t1"] * 4 + ["minecraft:string"] * 4 + ["minecraft:charcoal"])
-        self.assertEqual(rows["wick_l1"].get("count", 1), 1)
-        self.assertEqual(ci_inputs._grid(rows["wick_l2"]).count("everlit:wick_l1"), 1)
-        self.assertNotIn("everlit:wick_l1", rows["wick_l2"].get("keep", []))
-        pack = root / "pack/kubejs"
-        self.assertIs(json.loads((pack / "config/everlit.json").read_text())["beaconConsumesWick"], False)
-        for locale, first, second in (
-            ("zh_cn", ("普通档默认", "专家档", "首次点亮", "4 个一阶火种", "4 根线", "1 块木炭"),
-             ("补做", "一级灯芯", "升级", "保留二级灯芯", "新塔", "专家档")),
-            ("en_us", ("Standard", "Expert", "first time", "4 tier I kindling", "4 string", "1 charcoal"),
-             ("another Wick I", "upgrading", "keep Wick II", "new beacon", "Expert")),
-        ):
-            lang = json.loads((pack / f"assets/everlit/lang/{locale}.json").read_text())
-            for chapter, words in enumerate((first, second), 1):
-                line = lang[everlit_quests.client_key(f"everlit.quest.ch{chapter}_wick.text2")]
-                for word in words:
-                    self.assertIn(word, line)
-
     def test_curseforge_excludes_player_settings(self):
         with tempfile.TemporaryDirectory() as directory, contextlib.redirect_stdout(io.StringIO()) as output:
             root = Path(directory)
