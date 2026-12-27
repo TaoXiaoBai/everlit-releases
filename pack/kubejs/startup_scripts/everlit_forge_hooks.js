@@ -13,7 +13,6 @@ global.everlitDimensionGates = {
   'undergarden:undergarden': 'everlit_lit_ch3',
   'deeperdarker:otherside': 'everlit_lit_ch3',
   'minecraft:the_end': 'everlit_lit_ch4',
-  'lostcities:lostcity': 'everlit_lit_ch4',
   'ad_astra:moon': 'everlit_lit_ch5',
   'ad_astra:moon_orbit': 'everlit_lit_ch5',
   'ad_astra:mars': 'everlit_lit_ch5',
