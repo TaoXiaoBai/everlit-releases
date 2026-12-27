@@ -706,6 +706,18 @@ def outputs(root: Path):
                 path = f"{kjs}/data/everlit/advancements/{section}/{key}.json"
                 criteria = {"criteria": {"record": {"trigger": "minecraft:impossible"}}}
                 files[path] = (json.dumps(criteria, indent=2) + "\n").encode("utf-8")
+        # These optional contracts are stamped only by server-side interactions.
+        optional_contracts = {"recovery"}
+        for page in quests["chapters"]:
+            if page["key"] not in optional_contracts:
+                continue
+            for goal in page["quests"]:
+                receipt = goal["tasks"][0]["advancement"]
+                if not receipt.startswith("everlit:" + page["key"] + "/") or ".." in receipt:
+                    raise ValueError("Invalid optional contract " + receipt)
+                path = f"{kjs}/data/everlit/advancements/{receipt[8:]}.json"
+                criteria = {"criteria": {"record": {"trigger": "minecraft:impossible"}}}
+                files[path] = (json.dumps(criteria, indent=2) + "\n").encode("utf-8")
         receipts = [r["id"] for _, q in everlit_quests.all_quests(quests)
                     if not q.get("repeatable")
                     for r in everlit_quests._quest(q).get("rewards", []) if r.get("team_reward")]

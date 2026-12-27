@@ -111602,6 +111602,336 @@
      }
     }
    ]
+  },
+  {
+   "key": "recovery",
+   "file": "recovery",
+   "title": "停电复产 · 最后的四千",
+   "group": "works",
+   "icon": "mekanism:basic_energy_cube",
+   "subtitle": [
+    "第五次点灯后选做。主手拿时钟，蹲下右击木桶。副手空查验，放纸撤单，红石粉先粉碎，煤炭先熔炼。",
+    "留住每一份玻璃。只接独立设备，勿接基地电网。"
+   ],
+   "quests": [
+    {
+     "key": "recovery_desk",
+     "title": "五点钟的值班表",
+     "icon": "minecraft:clock",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch5_light"
+     ],
+     "text": [
+      "主世界放一只木桶。同高，距桶各两格，北放基础能量立方，南放生物能发电机，西放粉碎机，东放电力熔炼炉。",
+      "每台下垫石头，四面与顶上留空气。用你自己放的空机，保持默认端口，拆下升级。主手时钟、副手空，蹲下右击木桶。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:recovery/desk",
+       "name": "登记四台独立空机"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "recovery_charge",
+     "title": "把一夜的电分开",
+     "icon": "mekanism:bio_fuel",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "recovery_desk"
+     ],
+     "text": [
+      "备四份砂砾、两份生物燃料、两组沙子、红石粉和煤炭。每次按票投料，别多放。",
+      "粉碎机放一份砂砾，发电机放一份燃料。等它烧完，用时钟空副手查验。值班台先存 12,000 FE，余量留在发电机。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:recovery/charge",
+       "name": "用一份燃料建起储备"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "recovery_baseline",
+     "title": "留一块旧玻璃",
+     "icon": "minecraft:glass",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "recovery_charge"
+     ],
+     "text": [
+      "在台旁看首批跑完。台子按真实端口送电，把粉碎机刚出的沙子送进炉。",
+      "这块玻璃留在炉里当底数。试验期间不拿成品、不拆机，离开后原地查验。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:recovery/baseline",
+       "name": "实测一次两机串联出货"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "recovery_dark",
+     "title": "灯灭后再等十一秒",
+     "icon": "minecraft:redstone_torch",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "recovery_baseline"
+     ],
+     "text": [
+      "第二份砂砾入粉碎机。让中间两格保持空，空副手查验。",
+      "盯住机器。两路都断了 220 刻，原料和旧货一件没动，这次停机才算数。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:recovery/dark",
+       "name": "确认失电与库存静止"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "recovery_pass",
+     "title": "炉里还缺什么",
+     "icon": "mekanism:crusher",
+     "pos": [
+      8,
+      0
+     ],
+     "deps": [
+      "recovery_dark"
+     ],
+     "text": [
+      "眼下只够一台干一批。主手时钟，副手红石粉先给粉碎机，或拿煤炭先给炉，蹲下右击桶。",
+      "先给空炉也能完成，但它会握着电等沙子。看第一份沙子何时过手。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:recovery/pass",
+       "name": "缺料时选路并交接沙子"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "recovery_empty",
+     "title": "两只电表归零",
+     "icon": "mekanism:energized_smelter",
+     "pos": [
+      8,
+      2
+     ],
+     "deps": [
+      "recovery_pass"
+     ],
+     "text": [
+      "第一路启动 260 刻后，台子自动给另一路送电。留在桶旁，等两台做完，炉内玻璃由一变二。",
+      "不要急着往炉里补沙子。第二次轮到出口堵住。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:recovery/empty",
+       "name": "两机完成缺料班次"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "recovery_buffer",
+     "title": "用旧货堵一次出口",
+     "icon": "minecraft:sand",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "recovery_empty"
+     ],
+     "text": [
+      "第三份砂砾入粉碎机，炉内输入格放满 64 个普通沙子。副手再拿整组 64 个沙子，用时钟蹲点木桶。",
+      "第二组会移进粉碎机输出格。这 128 个都是你的旧货，稍后全部取回。等停机确认。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:recovery/buffer",
+       "name": "登记两组旧货并验证停机"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "recovery_jam",
+     "title": "给上游腾一个空位",
+     "icon": "minecraft:hopper",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "recovery_buffer"
+     ],
+     "text": [
+      "两格全满时，哪边先动才能腾出位置？副手煤炭先熔炼，红石粉先粉碎。慢一步也不扣物资。",
+      "等第三块玻璃出炉、两格都补到 64。对照两次复产用时。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:recovery/jam",
+       "name": "疏通后补齐两格库存"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "recovery_clear",
+     "title": "原数交还两组沙子",
+     "icon": "minecraft:barrel",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "recovery_jam"
+     ],
+     "text": [
+      "把粉碎机输出和炉内输入的两组沙子取走，保留三份玻璃。放最后一份砂砾，空副手查验。",
+      "别急着放第二份燃料。先试备用电不足时能保住多少进度。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:recovery/clear",
+       "name": "清走旧库存并接入末批"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "recovery_stall",
+     "title": "走到三十就停了",
+     "icon": "minecraft:repeater",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "recovery_clear"
+     ],
+     "text": [
+      "台子先送出 600 FE。观察粉碎机进度停在 30/200，等到短供确认再补燃料。",
+      "可以留在现场，也可以保存后回来查验。任务不要求重启服务器。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:recovery/stall",
+       "name": "实测短供留下的进度"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "recovery_resume",
+     "title": "从断点接班",
+     "icon": "mekanismgenerators:bio_generator",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "recovery_stall"
+     ],
+     "text": [
+      "把第二份生物燃料投入发电机。等它烧完，再空副手查验。",
+      "粉碎机只补差额，炉子接过这一批。三份旧玻璃不能顶账。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:recovery/resume",
+       "name": "续做并烧出第四块玻璃"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "recovery_reserve",
+     "title": "下一班还有电",
+     "icon": "mekanism:basic_energy_cube",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "recovery_resume"
+     ],
+     "text": [
+      "产出后别拆线。台子还会把备用电回充到 12,000 FE。",
+      "核对机内不再加工，玻璃保持四块，下一班才能接手。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:recovery/reserve",
+       "name": "余电回充完毕"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "recovery_close",
+     "title": "签掉这次抢修",
+     "icon": "minecraft:paper",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "recovery_reserve"
+     ],
+     "text": [
+      "主手时钟、副手空，最后一次蹲下右击原桶。交班不会收走玻璃或余电。",
+      "领完经验即可拆台。班次只登记一次，原有电厂从头到尾不用停。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:recovery/close",
+       "name": "在原台核验并交班"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 2
+      }
+     ]
+    }
+   ]
   }
  ],
  "facts": [

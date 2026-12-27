@@ -1,0 +1,349 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "recovery"
+	group: "6158DAFE3B9418F5"
+	icon: "mekanism:basic_energy_cube"
+	id: "0E191E107706A665"
+	order_index: 19
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["735224A267C7B83F"]
+			description: [
+				"{everlit.quest.recovery_desk.text0}"
+				"{everlit.quest.recovery_desk.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:clock"
+			id: "29D64C7AB24CD27B"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:recovery/desk"
+					criterion: ""
+					id: "7DAB8FBA54FBD7CC"
+					title: "{everlit.quest.recovery_desk.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.recovery_desk.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["29D64C7AB24CD27B"]
+			description: [
+				"{everlit.quest.recovery_charge.text0}"
+				"{everlit.quest.recovery_charge.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "mekanism:bio_fuel"
+			id: "0D0E284CCCFA1C1B"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:recovery/charge"
+					criterion: ""
+					id: "6C35E5BF81269A24"
+					title: "{everlit.quest.recovery_charge.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.recovery_charge.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0D0E284CCCFA1C1B"]
+			description: [
+				"{everlit.quest.recovery_baseline.text0}"
+				"{everlit.quest.recovery_baseline.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:glass"
+			id: "4A561FF7B0404BC6"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:recovery/baseline"
+					criterion: ""
+					id: "4963D1BEF723940E"
+					title: "{everlit.quest.recovery_baseline.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.recovery_baseline.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4A561FF7B0404BC6"]
+			description: [
+				"{everlit.quest.recovery_dark.text0}"
+				"{everlit.quest.recovery_dark.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:redstone_torch"
+			id: "3424DFD2E9F8621D"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:recovery/dark"
+					criterion: ""
+					id: "61B258FE751B063D"
+					title: "{everlit.quest.recovery_dark.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.recovery_dark.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3424DFD2E9F8621D"]
+			description: [
+				"{everlit.quest.recovery_pass.text0}"
+				"{everlit.quest.recovery_pass.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "mekanism:crusher"
+			id: "539F5FC76D5E9996"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:recovery/pass"
+					criterion: ""
+					id: "0AEEA04B0A15A650"
+					title: "{everlit.quest.recovery_pass.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.recovery_pass.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["539F5FC76D5E9996"]
+			description: [
+				"{everlit.quest.recovery_empty.text0}"
+				"{everlit.quest.recovery_empty.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "mekanism:energized_smelter"
+			id: "66AE2454A567661E"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:recovery/empty"
+					criterion: ""
+					id: "09374CE783326257"
+					title: "{everlit.quest.recovery_empty.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.recovery_empty.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["66AE2454A567661E"]
+			description: [
+				"{everlit.quest.recovery_buffer.text0}"
+				"{everlit.quest.recovery_buffer.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:sand"
+			id: "459FD3A26241433D"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:recovery/buffer"
+					criterion: ""
+					id: "25E1C815C78BF6C8"
+					title: "{everlit.quest.recovery_buffer.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.recovery_buffer.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["459FD3A26241433D"]
+			description: [
+				"{everlit.quest.recovery_jam.text0}"
+				"{everlit.quest.recovery_jam.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:hopper"
+			id: "017EB52232EF6BC0"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:recovery/jam"
+					criterion: ""
+					id: "34D90D1589D8F3F3"
+					title: "{everlit.quest.recovery_jam.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.recovery_jam.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["017EB52232EF6BC0"]
+			description: [
+				"{everlit.quest.recovery_clear.text0}"
+				"{everlit.quest.recovery_clear.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:barrel"
+			id: "75BF1992F9F6F18F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:recovery/clear"
+					criterion: ""
+					id: "10EEF5DEB7088ED8"
+					title: "{everlit.quest.recovery_clear.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.recovery_clear.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["75BF1992F9F6F18F"]
+			description: [
+				"{everlit.quest.recovery_stall.text0}"
+				"{everlit.quest.recovery_stall.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:repeater"
+			id: "41D8F73C47A0689B"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:recovery/stall"
+					criterion: ""
+					id: "6E61BB486325777E"
+					title: "{everlit.quest.recovery_stall.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.recovery_stall.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["41D8F73C47A0689B"]
+			description: [
+				"{everlit.quest.recovery_resume.text0}"
+				"{everlit.quest.recovery_resume.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "mekanismgenerators:bio_generator"
+			id: "27159CD3335CAF15"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:recovery/resume"
+					criterion: ""
+					id: "41DBEBEF3035243D"
+					title: "{everlit.quest.recovery_resume.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.recovery_resume.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["27159CD3335CAF15"]
+			description: [
+				"{everlit.quest.recovery_reserve.text0}"
+				"{everlit.quest.recovery_reserve.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "mekanism:basic_energy_cube"
+			id: "1BD41C1E62076588"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:recovery/reserve"
+					criterion: ""
+					id: "2AD6FE9A403745DC"
+					title: "{everlit.quest.recovery_reserve.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.recovery_reserve.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1BD41C1E62076588"]
+			description: [
+				"{everlit.quest.recovery_close.text0}"
+				"{everlit.quest.recovery_close.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:paper"
+			id: "06968962B8D566FF"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "6545320E09DD4ECA"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:recovery/close"
+					criterion: ""
+					id: "2DFC54A715FC87EB"
+					title: "{everlit.quest.recovery_close.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.recovery_close.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.recovery.sub0}"
+		"{everlit.chapter.recovery.sub1}"
+	]
+	title: "{everlit.chapter.recovery.title}"
+}

@@ -324,6 +324,33 @@ class Expansion(unittest.TestCase):
         self.pages = {c["key"]: c for c in self.book["chapters"]}
         self.quests = {q["key"]: q for c in self.pages.values() for q in c["quests"]}
 
+    def test_optional_recovery(self):
+        import subprocess
+        root = ci_inputs.ROOT
+        page = self.pages["recovery"]
+        self.assertEqual(page["group"], "works")
+        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 385)
+        keys = {q["key"] for q in page["quests"]}
+        self.assertEqual(len(keys), 13)
+        for quest in self.quests.values():
+            if quest["key"] not in keys:
+                self.assertFalse(set(quest.get("deps", [])) & keys, quest["key"])
+        previous = "ch5_light"
+        for q in page["quests"]:
+            self.assertTrue(q["optional"] and q["hide_until_deps_complete"])
+            self.assertEqual(q["deps"], [previous])
+            self.assertFalse(q.get("repeatable"))
+            self.assertEqual(len(q["tasks"]), 1)
+            name = q["key"].removeprefix("recovery_")
+            aid = "everlit:recovery/" + name
+            self.assertEqual(q["tasks"][0]["advancement"], aid)
+            proof = root / "pack/kubejs/data/everlit/advancements/recovery" / (name + ".json")
+            self.assertEqual(json.loads(proof.read_text(encoding="utf-8")),
+                             {"criteria": {"record": {"trigger": "minecraft:impossible"}}})
+            self.assertEqual(q.get("rewards", []), [{"xp_levels": 2}] if q == page["quests"][-1] else [])
+            previous = q["key"]
+        subprocess.run(["node", "tools/ci/test_recovery.cjs"], cwd=root, check=True)
+
     def test_distinguish_field_quest_titles(self):
         # 同一对象可以有拍摄、制作、兑换等不同目标。按标题搜索时也要能分辨。
         groups = {"album", "inspection", "bench", "tasting", "pasture", "survey"}

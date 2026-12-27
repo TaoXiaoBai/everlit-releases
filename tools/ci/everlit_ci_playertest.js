@@ -2625,8 +2625,10 @@ PlayerEvents.loggedIn(function (event) {
         everlitPlayertestGroup('实地勘察', function () { everlitPlayertestSurveys(server, player) })
         everlitPlayertestGroup('牧场与水族箱', function () { everlitPlayertestPasture(server, player) })
         everlitPlayertestGroup('旅途食单', function () { everlitPlayertestTasting(server, player) })
-        EVERLIT_PLAYERTEST_SUBMIT_DONE = true
-        everlitPlayertestWrite()
+        everlitPlayertestRecovery(server, player, function () {
+          EVERLIT_PLAYERTEST_SUBMIT_DONE = true
+          everlitPlayertestWrite()
+        })
       })
     } catch (error) {
       everlitPlayertestRecord('真实上交没有抛异常', false, error)
@@ -2635,3 +2637,157 @@ PlayerEvents.loggedIn(function (event) {
     }
   })
 })
+
+// Disposable CI world only. Exercise the same ticket controls as clock-on-barrel.
+// Blocks, account ownership and starting materials are fixture inputs. Generation and smelting are real.
+function everlitPlayertestRecovery(server, player, done) {
+  var Pos = Java.loadClass('net.minecraft.core.BlockPos')
+  var Hands = Java.loadClass('net.minecraft.world.InteractionHand')
+  var Loc = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var level = player.level
+  var target = everlitPlayertestTarget(player)
+  var px = player.getX(), py = player.getY(), pz = player.getZ()
+  var x = Math.floor(px) + 5, y = 286, z = Math.floor(pz)
+  var stage = 'everlit_lit_ch5', had = player.stages.has(stage)
+  var hand = player.getMainHandItem().copy(), off = player.getOffhandItem().copy()
+  var placed = [], stopped = false, moved = false, phase = '', begin = server.getTickCount()
+  var desk, a, b, c, g
+  var ticket = 'everlit_recovery_v1_' + global.everlitAccountId(player)
+  function note(label, ok, detail) {
+    console.info('[recovery] ' + label + ' ok=' + ok + ' ' + detail)
+    everlitPlayertestRecord('复产 · ' + label, ok, detail)
+    if (!ok) throw Error(label + ' ' + detail)
+    everlitPlayertestWrite()
+  }
+  function place(dx,dy,dz,id) {
+    var coords = (x+dx) + ' ' + (y+dy) + ' ' + (z+dz)
+    if (String(level.getBlock(x+dx,y+dy,z+dz).id) != 'minecraft:air' ||
+        server.runCommandSilent('setblock ' + coords + ' ' + id) != 1) throw Error('no room for ' + id)
+    placed.push(coords)
+    return level.getBlockEntity(new Pos(x+dx,y+dy,z+dz))
+  }
+  function machine(dx,dz,id) {
+    place(dx,-1,dz,'minecraft:stone')
+    var tile = place(dx,0,dz,id)
+    tile.getSecurity().setOwnerUUID(player.uuid)
+    return tile
+  }
+  function input(tile,id,n) {
+    var slot = tile.getInventorySlots(null).get(0)
+    if (!slot.getStack().isEmpty()) throw Error('slot occupied')
+    slot.setStack(Item.of('minecraft:' + id,n))
+  }
+  function fuel() {
+    var slot = g.getInventorySlots(null).get(0)
+    if (!slot.getStack().isEmpty()) throw Error('fuel slot occupied')
+    slot.setStack(Item.of('mekanism:bio_fuel'))
+  }
+  function visit(id,n) {
+    player.setItemInHand(Hands.OFF_HAND,Item.of('minecraft:' + (id || 'air'), n || 1))
+    return global.everlitRecoveryVisit({player:player,server:server,block:desk})
+  }
+  function finish(err) {
+    if (stopped) return
+    stopped = true
+    if (err) {
+      console.info('[recovery] failure ' + phase + ' ' + err)
+      everlitPlayertestRecord('复产 · 整班走完',false,phase+' '+err)
+    }
+    everlitPlayertestGroup('复产清理', function () {
+      server.persistentData.remove(ticket)
+      if (!had) player.stages.remove(stage)
+      player.setItemInHand(Hands.MAIN_HAND,hand)
+      player.setItemInHand(Hands.OFF_HAND,off)
+      if (moved) server.runCommandSilent('tp ' + target + ' ' + px.toFixed(5) + ' ' + py.toFixed(5) + ' ' + pz.toFixed(5))
+      for (var j = placed.length - 1; j >= 0; j--) {
+        if (!server.runCommandSilent('setblock ' + placed[j] + ' minecraft:air')) throw Error('cleanup '+j)
+      }
+    })
+    done()
+  }
+  function check() {
+    if (stopped) return
+    try {
+      var s = global.everlitRecoveryRead(server, player)
+      var now = server.getTickCount() - begin
+      if (!s || s.phase == 'fault' || now > 3600) throw Error('state at '+now+' '+JSON.stringify(s && [s.phase,s.elapsed]))
+      if (!s.job) {
+        if (phase == 'fuel1' && now >= 225) {
+          note('首班实物启动', visit() == 'running' && visit() == 'running','one timer')
+          phase = 'base'
+        } else if (phase == 'base' && s.phase == 'second') {
+          note('首件留样',b.getInventorySlots(null).get(1).getStack().getCount() == 1,'glass=1')
+          input(a,'gravel',1)
+          if (visit() != 'running') throw Error('outage')
+          phase = 'empty'
+        } else if (phase == 'empty' && s.phase == 'choose_empty') {
+          note('空炉先得电', visit('coal') == 'running','slow order')
+          phase = 'jam'
+        } else if (phase == 'jam' && s.phase == 'stock') {
+          note('空炉实等供料',s.emptyTime >= 650 && s.emptyTime <= 680,'ticks='+s.emptyTime)
+          input(a,'gravel',1)
+          input(b,'sand',64)
+          note('堵料只移整组',visit('sand',63)=='need_stock' && player.getOffhandItem().getCount()==63 &&
+            visit('sand',64)=='running' && player.getOffhandItem().isEmpty(),'63 rejected, 64 moved')
+          phase = 'full'
+        } else if (phase == 'full' && s.phase == 'choose_full') {
+          if (visit('coal') != 'running') throw Error('branch')
+          phase = 'unload'
+        } else if (phase == 'unload' && s.phase == 'unload') {
+          var left = a.getInventorySlots(null).get(1), right = b.getInventorySlots(null).get(0)
+          note('同样先熔炼，库存改变用时',s.fullTime>=450 && s.fullTime<=480 &&
+            left.getStack().getCount()==64 && right.getStack().getCount()==64,'empty='+s.emptyTime+' full='+s.fullTime)
+          left.setEmpty()
+          right.setEmpty()
+          input(a,'gravel',1)
+          if (visit() != 'running') throw Error('partial')
+          phase = 'short'
+        } else if (phase == 'short' && s.phase == 'fuel') {
+          note('短供实停',a.getOperatingTicks() == 30 && visit()=='fuel','30/200')
+          fuel()
+          beginFuel = now
+          phase = 'fuel2'
+        } else if (phase == 'fuel2' && now - beginFuel >= 225) {
+          if (visit() != 'running') throw Error('resume')
+          phase = 'sign'
+        } else if (phase == 'sign' && s.phase == 'sign') {
+          note('补余量、回充与一次交班',visit()=='closed' && visit()=='done' && visit('paper')=='done' &&
+            b.getInventorySlots(null).get(1).getStack().getCount()==4,'glass=4')
+          var keys = 'desk charge baseline dark pass empty buffer jam clear stall resume reserve close'.split(' ')
+          var seen = 0
+          for (var i = 0; i < keys.length; i++) {
+            var proof = server.getAdvancements().getAdvancement(new Loc('everlit','recovery/'+keys[i]))
+            if (proof && player.getAdvancements().getOrStartProgress(proof).isDone()) seen++
+          }
+          note('本人逐项验收',seen==keys.length,'records='+seen)
+          finish(null)
+          return
+        }
+      }
+      server.scheduleInTicks(5,check)
+    } catch (e) { finish(e) }
+  }
+  var beginFuel = 0
+  try {
+    if (server.persistentData.contains(ticket)) throw Error('fixture not fresh')
+    place(0,0,0,'minecraft:barrel')
+    desk = level.getBlock(x,y,z)
+    a = machine(-2,0,'mekanism:crusher')
+    b = machine(2,0,'mekanism:energized_smelter')
+    c = machine(0,-2,'mekanism:basic_energy_cube')
+    g = machine(0,2,'mekanismgenerators:bio_generator')
+    moved = true
+    if (!server.runCommandSilent('tp '+target+' '+(x+0.5)+' '+(y+1)+' '+(z+0.5))) throw Error('move')
+    player.setItemInHand(Hands.MAIN_HAND,Item.of('minecraft:clock'))
+    if (!had) {
+      note('第五灯门槛',visit()=='locked','locked')
+      player.stages.add(stage)
+    }
+    note('认领四机',visit()=='load','bound')
+    input(a,'gravel',1)
+    fuel()
+    phase='fuel1'
+    begin = server.getTickCount()
+    server.scheduleInTicks(5,check)
+  } catch (e) { finish(e) }
+}
