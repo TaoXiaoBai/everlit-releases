@@ -918,6 +918,42 @@ function everlitSelftestExpert(server, level) {
     data.getInt('everlit_cycle_rule') == oldCycle, String(mode.epoch(server)))
 }
 
+// 仅试装用：在废城维度实际生成区块，量时间，看有没有楼。
+function everlitSelftestLostCity(server) {
+  var record = everlitSelftestRecord
+  var city = server.getLevel('lostcities:lostcity')
+  record('废城维度已注册', city != null, String(city))
+  if (city == null) return
+  var Types = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
+  var Runtime = Java.loadClass('java.lang.Runtime').getRuntime()
+  var sample = function (cx0, cz0, n) {
+    var t0 = Date.now(), tall = 0, top = -999, chests = 0
+    for (var cx = cx0; cx < cx0 + n; cx++) {
+      for (var cz = cz0; cz < cz0 + n; cz++) {
+        var chunk = city.getChunk(cx, cz)
+        var h = chunk.getHeight(Types.WORLD_SURFACE, 8, 8)
+        if (h > top) top = h
+        if (h > 90) tall++
+        chests += chunk.getBlockEntities().size()
+      }
+    }
+    return {ms: Date.now() - t0, chunks: n * n, tall: tall, top: top, blockEntities: chests}
+  }
+  var used = function () { return Math.round((Runtime.totalMemory() - Runtime.freeMemory()) / 1048576) }
+  var before = used()
+  var a = sample(0, 0, 7)
+  var b = sample(40, 40, 7)
+  var c = sample(-60, 25, 7)
+  var after = used()
+  var all = [a, b, c]
+  var detail = JSON.stringify({areas: all, heapBeforeMiB: before, heapAfterMiB: after})
+  console.info('[everlit-ci] lostcity ' + detail)
+  record('废城三处各 49 个区块生成完成', a.chunks + b.chunks + c.chunks == 147, detail)
+  record('废城至少一处有高楼', a.tall + b.tall + c.tall > 0, detail)
+  record('废城每区块生成不超过 1 秒', (a.ms + b.ms + c.ms) / 147 < 1000, detail)
+  record('废城入口挂在第四章点灯之后', global.everlitDimensionGates['lostcities:lostcity'] == 'everlit_lit_ch4', '')
+}
+
 function everlitSelftestBuild(level, x, y, z) {
   // 核心座在 (x, y, z)，塔心在它北面一格 (x, z-1)。一级灯塔：3×3，高 5。
   var cz = z - 1
@@ -1397,6 +1433,7 @@ function everlitSelftestPlayer(server) {
     everlitSelftestGroup('跨维传送', function () { everlitSelftestWarp(level) })
     everlitSelftestGroup('塔外威胁', function () { everlitSelftestDanger(server, level, x, y, z) })
     everlitSelftestGroup('专家档', function () { everlitSelftestExpert(server, level) })
+    everlitSelftestGroup('失落都市试验', function () { everlitSelftestLostCity(server) })
     api.unregister(server, dim, x, y, z)
     var afterUnregister = fire('minecraft:zombie', 5, MobSpawnType.NATURAL)
     everlitSelftestRecord('灯塔注销后同一位置恢复刷怪', afterUnregister.isSpawnCancelled() == false, '')
