@@ -930,7 +930,8 @@ function everlitSelftestLostCity(server) {
     for (var cx = cx0; cx < cx0 + n; cx++) {
       for (var cz = cz0; cz < cz0 + n; cz++) {
         var chunk = city.getChunk(cx, cz)
-        var h = chunk.getHeight(Types.WORLD_SURFACE, 8, 8)
+        var h = Math.max(chunk.getHeight(Types.WORLD_SURFACE, 3, 3), chunk.getHeight(Types.WORLD_SURFACE, 12, 3),
+          chunk.getHeight(Types.WORLD_SURFACE, 3, 12), chunk.getHeight(Types.WORLD_SURFACE, 12, 12), chunk.getHeight(Types.WORLD_SURFACE, 8, 8))
         if (h > top) top = h
         if (h > 90) tall++
         chests += chunk.getBlockEntities().size()
