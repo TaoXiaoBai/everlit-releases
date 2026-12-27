@@ -2625,8 +2625,10 @@ PlayerEvents.loggedIn(function (event) {
         everlitPlayertestGroup('实地勘察', function () { everlitPlayertestSurveys(server, player) })
         everlitPlayertestGroup('牧场与水族箱', function () { everlitPlayertestPasture(server, player) })
         everlitPlayertestGroup('旅途食单', function () { everlitPlayertestTasting(server, player) })
-        EVERLIT_PLAYERTEST_SUBMIT_DONE = true
-        everlitPlayertestWrite()
+        everlitCiSalvage(server, player, function () {
+          EVERLIT_PLAYERTEST_SUBMIT_DONE = true
+          everlitPlayertestWrite()
+        })
       })
     } catch (error) {
       everlitPlayertestRecord('真实上交没有抛异常', false, error)
@@ -2635,3 +2637,178 @@ PlayerEvents.loggedIn(function (event) {
     }
   })
 })
+
+// CI only. Real engine, real passenger and world ticks in a sealed test tank.
+// The throttle, damaged starting hull and ticket rules are test inputs, not player progress.
+function everlitCiSalvage(server, player, done) {
+  var level = player.level
+  var Hand = Java.loadClass('net.minecraft.world.InteractionHand')
+  var Pos = Java.loadClass('net.minecraft.core.BlockPos')
+  var hand = Hand.MAIN_HAND
+  var held = player.getMainHandItem().copy()
+  var air = player.getAirSupply()
+  var px = player.getX(), py = player.getY(), pz = player.getZ()
+  var x = Math.floor(px) + 6, y = 295, z = Math.floor(pz)
+  var data = server.persistentData, key = 'everlit_ci_salvage_test_'
+  var vessel = null, age = 0, ended = false, built = false, moved = false
+  var maxZ = 0, wetTicks = 0, observed = 0, airAtStart = 0, airUnder = 0
+  var direction = 1, acc = 0.33, startZ = 0
+  var target = everlitPlayertestTarget(player)
+  var owner = global.everlitAccountId(player)
+  var account = key + 'owner', hull = key + 'vessel', phase = key + 'stage', credits = key + 'count'
+  function expect(title, ok, detail) {
+    everlitPlayertestRecord('潜艇台架 · ' + title, ok, detail)
+    console.info('[salvage-trial] ' + title + ' ok=' + ok + ' ' + detail)
+    if (!ok) throw Error(title + ' ' + detail)
+  }
+  function xyz(dx, dy, dz) { return (x + dx) + ' ' + (y + dy) + ' ' + (z + dz) }
+  function block(dx, dy, dz) { return level.getBlock(x + dx, y + dy, z + dz) }
+  function boats() {
+    var list = level.getEntities(), found = []
+    for (var i = 0; i < list.size(); i++) {
+      var e = list.get(i)
+      if (String(e.type) == 'alexscaves:submarine' && Math.abs(e.getX() - x) < 3 && Math.abs(e.getY() - y) < 4 && Math.abs(e.getZ() - z) < 3) found.push(e)
+    }
+    return found
+  }
+  function aboard() {
+    var vehicle = player.getVehicle()
+    return vehicle != null && String(vehicle.uuid) == String(vessel.uuid) &&
+      vessel.getPassengers().size() == 1 && String(vessel.getPassengers().get(0).uuid) == String(player.uuid)
+  }
+  function use(id, count) {
+    player.setItemInHand(hand, Item.of(id, count))
+    player.interactOn(vessel, hand)
+  }
+  function issue() {
+    data.putString(account, owner)
+    data.putString(hull, String(vessel.uuid))
+    data.putInt(phase, 1)
+  }
+  // No real reward. Only a test counter may advance, and only while actually mounted.
+  function sample() {
+    if (!aboard() || !player.isAlive() || !vessel.isAlive() || String(player.level.dimension) != 'minecraft:overworld' ||
+        String(data.getString(account)) != global.everlitAccountId(player) || String(data.getString(hull)) != String(vessel.uuid)) return false
+    var diff = vessel.getZ() - startZ
+    if (data.getInt(phase) == 1 && diff >= 6 && vessel.getWaterHeight() >= 1.5) data.putInt(phase, 2)
+    if (data.getInt(phase) != 2 || Math.abs(diff) > 0.8 || vessel.getWaterHeight() < 1.5) return false
+    data.putInt(phase, 3)
+    data.putInt(credits, data.getInt(credits) + 1)
+    return true
+  }
+  function clean() {
+    if (vessel != null) {
+      if (player.getVehicle() != null) player.stopRiding()
+      vessel.discard()
+    }
+    player.setItemInHand(hand, held)
+    player.setAirSupply(air)
+    if (moved) server.runCommandSilent('tp ' + target + ' ' + px.toFixed(5) + ' ' + py.toFixed(5) + ' ' + pz.toFixed(5))
+    if (built) server.runCommandSilent('fill ' + xyz(-4, -3, -5) + ' ' + xyz(4, 4, 14) + ' minecraft:air')
+    data.remove(account)
+    data.remove(hull)
+    data.remove(phase)
+    data.remove(credits)
+    expect('恢复玩家、拆池与清账', player.isAlive() && player.getVehicle() == null && Math.abs(player.getY() - py) < 0.1 &&
+      !data.contains(hull) && !data.contains(credits) && String(block(0, 0, 0).id) == 'minecraft:air', 'elapsed=' + age)
+  }
+  function finish(problem) {
+    if (ended) return
+    ended = true
+    if (problem) {
+      everlitPlayertestRecord('潜艇台架 · 全程完成', false, problem)
+      console.info('[salvage-trial] failed ' + problem)
+    }
+    everlitPlayertestGroup('潜艇台架清理', clean)
+    done()
+  }
+  function step() {
+    try {
+      age++
+      if (!aboard()) throw Error('boat/passenger lost t=' + age)
+      var diff = vessel.getZ() - startZ
+      var depth = vessel.getWaterHeight()
+      if (age > 180) throw Error('route timeout z=' + diff + ' peak=' + maxZ + ' wet=' + wetTicks + ' depth=' + depth)
+      if (depth >= 1.5) {
+        wetTicks++
+        if (player.getAirSupply() > airUnder) airUnder = player.getAirSupply()
+      }
+      if (diff > maxZ) maxZ = diff
+      if (diff > 0.8 && diff < 6 && depth >= 1.5) observed++
+      if (direction == 1 && diff >= 6) {
+        var original = String(data.getString(hull))
+        data.putString(hull, String(level.createEntity('alexscaves:submarine').uuid))
+        expect('换艇不能登记到达', !sample() && data.getInt(phase) == 1, 'held=' + data.getInt(phase))
+        data.putString(hull, original)
+        data.putString(account, 'other')
+        expect('其他账户不能代签', !sample() && data.getInt(phase) == 1, 'held=' + data.getInt(phase))
+        data.putString(account, owner)
+        expect('同艇同乘员出港抵达', !sample() && data.getInt(phase) == 2 && observed >= 4 && wetTicks > 5,
+          'tick=' + age + ' z=' + diff.toFixed(3) + ' wet=' + wetTicks + ' intermediate=' + observed)
+        direction = -1
+      } else if (direction == -1 && diff <= 0.8) {
+        expect('同艇返港只结一次', sample() && !sample() && data.getInt(phase) == 3 && data.getInt(credits) == 1,
+          'tick=' + age + ' peak=' + maxZ.toFixed(3) + ' return=' + diff.toFixed(3) + ' wet=' + wetTicks + ' paid=' + data.getInt(credits))
+        expect('水下乘员恢复空气', airUnder > airAtStart && wetTicks >= 10, 'air=' + airAtStart + '->' + airUnder)
+        finish(null)
+        return
+      } else if (sample()) throw Error('unexpected settlement')
+      vessel.setAcceleration(direction == 1 ? acc : -0.25)
+      server.scheduleInTicks(1, step)
+    } catch (e) { finish(e) }
+  }
+  try {
+    if (player.getVehicle() != null || data.contains(hull) || !owner || player.isCreative()) throw Error('invalid starting fixture')
+    for (var a = -4; a <= 4; a++) for (var b = -3; b <= 4; b++) for (var c = -5; c <= 14; c++) {
+      if (String(block(a, b, c).id) != 'minecraft:air') throw Error('test site occupied')
+    }
+    built = true
+    server.runCommandSilent('fill ' + xyz(-4, -3, -5) + ' ' + xyz(4, 4, 14) + ' minecraft:glass hollow')
+    server.runCommandSilent('fill ' + xyz(-3, -2, -4) + ' ' + xyz(3, 3, 13) + ' minecraft:water')
+    var glass = 'alexscaves:depth_glass', copper = 'minecraft:copper_block'
+    var n = 0, panes = 0
+    for (a = -1; a <= 1; a++) for (b = -1; b <= 1; b++) for (c = -1; c <= 1; c++) {
+      if (a == 0 && b == 0 && c == 0) continue
+      var front = c == 1 && b >= 0
+      block(a, b, c).set(front ? glass : copper)
+      if (front) panes++
+      else n++
+    }
+    block(-1, 1, 1).set('minecraft:water')
+    block(0, 0, 0).set('alexscaves:enigmatic_engine')
+    var engine = level.getBlockEntity(new Pos(x, y, z))
+    expect('少一块观察窗不组装', !engine.attemptAssembly() && !boats().length, 'glass=5')
+    block(1, -1, -1).set('minecraft:water')
+    block(-1, 1, 1).set(glass)
+    expect('缺一块船壳不组装', !engine.attemptAssembly() && !boats().length, 'hull=19')
+    block(1, -1, -1).set(copper)
+    if (level.getBlockEntity(new Pos(x, y, z)) != null) engine.attemptAssembly()
+    var found = boats()
+    if (found.length == 1) vessel = found[0]
+    var remains = 0
+    for (a = -1; a <= 1; a++) for (b = -1; b <= 1; b++) for (c = -1; c <= 1; c++) {
+      var id = String(block(a, b, c).id)
+      if (id != 'minecraft:air' && id != 'minecraft:water') remains++
+    }
+    expect('引擎生成一艇并消耗全结构', vessel != null && n == 20 && panes == 6 && !remains, 'entities=' + found.length + ' left=' + remains)
+    server.runCommandSilent('fill ' + xyz(-1, -1, -1) + ' ' + xyz(1, 1, 1) + ' minecraft:water')
+    moved = true
+    if (!server.runCommandSilent('tp ' + target + ' ' + xyz(2, 0, 0))) throw Error('tank placement')
+    vessel.setDamageLevel(4)
+    use('minecraft:iron_ingot', 1)
+    expect('四级损坏拒载且铁锭无效', !aboard() && vessel.getDamageLevel() == 4 && player.getMainHandItem().getCount() == 1, 'damage=4')
+    use('minecraft:copper_ingot', 4)
+    expect('一锭修一级', !aboard() && vessel.getDamageLevel() == 3 && player.getMainHandItem().getCount() == 3, '4->3')
+    for (var k = 0; k < 3; k++) player.interactOn(vessel, hand)
+    expect('再修三级消耗三枚铜锭', vessel.getDamageLevel() == 0 && player.getMainHandItem().isEmpty(), '3->0')
+    player.interactOn(vessel, hand)
+    expect('交互登艇与乘员互认', aboard(), 'damage=' + vessel.getDamageLevel())
+    startZ = vessel.getZ()
+    issue()
+    expect('未出航不可交差', !sample() && data.getInt(credits) == 0 && data.getInt(phase) == 1, 'paid=0')
+    player.setAirSupply(160)
+    airAtStart = player.getAirSupply()
+    vessel.setAcceleration(acc)
+    server.scheduleInTicks(1, step)
+  } catch (e) { finish(e) }
+}
