@@ -1,5 +1,7 @@
 # 接手进度
 
+> 旧测试保留当时的结果。公开提交链接指向内容相同的新提交，已移除的测试运行只保留文字记录。
+
 原来的施工 agent 额度用完、暂停期间，由审查这边接手继续施工。施工 agent 回来时先看这一页，再看下面列的合并请求。
 
 规则（仓库所有者 2026-12-15 定）：
@@ -39,7 +41,7 @@
 **第四批（#109 机制说法）**，分支 `fix/109-mechanics`。核对来源：上次启动测试导出的配方（`recipes_ns_*`、`recipes_trace`）、上游 1.20.1 源码和语言文件。
 - 改了：HSS-G 要钌钨钼合金线圈（镍铬 3600 K 加电压加成到不了 4500 K）；固体锅炉烧不了杂酚油；寒冰碎片、奶酪矿挖了直接掉（上游掉落表）；《入门熔炼术》只讲熔化炉和铸造，冶炼炉在《大师熔炼术》；星宝石兽要用支配之杖指定箱子；墓碑要挖掉才拿回东西（右键只显示死亡信息）。
 - 查过是对的，没改：灌注合金就是铁锭加红石（导出的配方是 `forge:ingots/iron`），反过来把 `manual_edges.csv` 里写的铜锭改成铁锭；胶乳加工机 1.20 版直接出干橡胶；模具一次 6 个；蜂笼一次 4 个。
-- 后补（启动测试 dev `a4f1aee` 列出的做法）：TNT 只剩 GregTech 化学反应器（硫酸加凝胶甲苯）一条做法，`artisan3_iron` 改成引苦力怕或去沙漠神殿拿 TNT（压缩铁的爆炸配方认任何爆炸）；锻造锤一个粗锡石出两个，`guide_gt_crushed` 写明是锡石。`recipe_dump.json` 里临时加的几样已删回去。
+- 后补（启动测试 dev `f7f2b01` 列出的做法）：TNT 只剩 GregTech 化学反应器（硫酸加凝胶甲苯）一条做法，`artisan3_iron` 改成引苦力怕或去沙漠神殿拿 TNT（压缩铁的爆炸配方认任何爆炸）；锻造锤一个粗锡石出两个，`guide_gt_crushed` 写明是锡石。`recipe_dump.json` 里临时加的几样已删回去。
 
 ## 渡口工程与灯塔生活 · 2026-12-16 · #101 / #103
 
@@ -47,8 +49,8 @@
 
 | 批次 | 私库测试 → 合并 | 公开 dev | 构建结果 |
 | --- | --- | --- | --- |
-| #101 渡口工程 | `94f2714` → `7689d33` | [506f584](https://github.com/TaoXiaoBai/everlit-releases/commit/506f5846480f1cc698929c2efe2c1595b0d181dc) | [服务端与导出](https://github.com/TaoXiaoBai/everlit-releases/actions/runs/49764032343) 541/541，重启 6/6。[客户端](https://github.com/TaoXiaoBai/everlit-releases/actions/runs/49764032368) 443/443，含 55 项工程检查。30 页、890 个任务，2720 条文字全部解析。 |
-| #103 灯塔生活 | `7d00216` → `9fc1f6e` | [69bd0c4](https://github.com/TaoXiaoBai/everlit-releases/commit/69bd0c4779bfff495a27f45e5de67dbb9aa93e9d) | [服务端与导出](https://github.com/TaoXiaoBai/everlit-releases/actions/runs/49775397642) 541/541，重启 6/6。[客户端](https://github.com/TaoXiaoBai/everlit-releases/actions/runs/49775397772) 539/539，含 84 项柜台检查。32 页、931 个任务，2843 条文字全部解析。 |
+| #101 渡口工程 | `94f2714` → `7689d33` | [e705dc3](https://github.com/TaoXiaoBai/everlit-releases/commit/e705dc3bbbc003d64f133d494322dade394412a8) | 服务端与导出 541/541，重启 6/6。客户端 443/443，含 55 项工程检查。30 页、890 个任务，2720 条文字全部解析。 |
+| #103 灯塔生活 | `7d00216` → `9fc1f6e` | [38784dd](https://github.com/TaoXiaoBai/everlit-releases/commit/38784dd9836e09704dd50a6ef557893803377e4d) | 服务端与导出 541/541，重启 6/6。客户端 539/539，含 84 项柜台检查。32 页、931 个任务，2843 条文字全部解析。 |
 
 - #101 对齐 21 个文件。客户端检查任意两条能签收、单条不能签收、三条才可留念，以及仅点火或仅签收均不可交差。按任务依赖枚举五章的 243 种选法并逆序补做，均可解锁最后一封信。七组故意引入的碎片循环依赖均按预期放行或阻断。七阶段材料推算未发现缺失来源，第二章不搭科技机器时仍可走下界和料理。
 - #103 对齐 43 个测试文件。首轮柜台交货因物品栈不支持 `getTag()` 失败。改读 `nbt` 后全量复测通过，含七级点火、十四种订单的实际收付、错货及带标签货物拒收、拆除复建和重复经营。保留 #101 的工程与主线条件。
@@ -56,19 +58,19 @@
 
 ## 画面设置保护 · 2026-12-16 · #96 / #97
 
-- 私库代码 `af6b9d7` 与公开 dev [`84a84b8`](https://github.com/TaoXiaoBai/everlit-releases/commit/84a84b816f1caeb3b1a2300f4e2b954a4ad2daf1) 的 design、pack、tools 一致。五项通过。[客户端](https://github.com/TaoXiaoBai/everlit-releases/actions/runs/49749475405) 388/388，刷新索引后保留两处 preserve。Entity Culling 1.12.3 的配置版本为 9。[专服与导出](https://github.com/TaoXiaoBai/everlit-releases/actions/runs/49749475427) 541/541，重启 6/6。
+- 私库代码 `af6b9d7` 与公开 dev [`31bf478`](https://github.com/TaoXiaoBai/everlit-releases/commit/31bf478bf57736d30dcec07b239a20b70204b427) 的 design、pack、tools 一致。五项通过。客户端 388/388，刷新索引后保留两处 preserve。Entity Culling 1.12.3 的配置版本为 9。专服与导出 541/541，重启 6/6。
 - packwiz 只在文件缺失时提供画面配置，CurseForge 导出排除这两项。文件级模拟覆盖零份、一份和两份已有配置，连续两轮更新后自定义值保持一致。尚未用图形启动器原地升级。见[构建说明](WORKFLOW.md)。
 - 用 `Everlit-Phase1-SettingsFix-20261216.zip` 替代 #95 开发包。与 #95 相比，138 个模组引用不变，218 个保留的覆盖文件逐字节一致。SHA-256 为 `f3a15439ca58dfc397e97407456a8ae175f1a719261518df092adaaf62b0e229`。未动公开 main，未发版。
 
 ## 第一阶段调优与渡口支线 · 2026-12-16 · #95
 
-- 私库代码 `ecb602e` 与公开 dev [`83c98e2`](https://github.com/TaoXiaoBai/everlit-releases/commit/83c98e2d3d57c7518a63eaee5fe71d39960e3539) 的 design、pack、tools 子树一致。[源表](https://github.com/TaoXiaoBai/everlit-releases/actions/runs/49746290131)、[解析、导出与专服](https://github.com/TaoXiaoBai/everlit-releases/actions/runs/49746290099)、[客户端](https://github.com/TaoXiaoBai/everlit-releases/actions/runs/49746290202)五项均通过。541 项专服、6 项重启、388 项客户端自测通过，开场和 18 个中文名通过。两组首塔实测使用预置物料，详见[第一阶段验收](PHASE1.md)。
+- 私库代码 `ecb602e` 与公开 dev [`43c9441`](https://github.com/TaoXiaoBai/everlit-releases/commit/43c94417b5e61410d96d30f8a332575a564550e1) 的 design、pack、tools 子树一致。源表、解析、导出与专服、客户端五项均通过。541 项专服、6 项重启、388 项客户端自测通过，开场和 18 个中文名通过。两组首塔实测使用预置物料，详见[第一阶段验收](PHASE1.md)。
 - 全包 834 个任务，第一阶段 341 个。渡口值夜簿新增四项可选进度。原有 830 个任务的条件、依赖和奖励均未改变，2017 个旧编号全部保留。配方说明 190/190，掉落 35/35，第一章 167 项可达。保留数量和首领间距，待两个生存新档跑完后复核 #6、#19、#20、#42、#44。继续跟踪 #28。未动公开 main，未发版。
 - 开发包 `Everlit-Phase1-Fieldwork-20261216.zip` 与 CI 的 220 个覆盖文件逐字节相同，沿用 138 个模组引用，无模组 JAR。SHA-256 为 `8cd48eec0aff04cbf9c8025c71b250de54793503c24c1623c254af9492fa84eb`。已有实例升级前备份自己的 Embeddium 和 EntityCulling 配置。
 
 ## 第一阶段灯塔调优 · 2026-12-16 · #94
 
-- 私库 `8f03b2e` 与公开 dev [`25d166d`](https://github.com/TaoXiaoBai/everlit-releases/commit/25d166d98dcdaacade65223a2345a880054c2f95) 的 design、pack、tools 子树一致。五项通过。[专服](https://github.com/TaoXiaoBai/everlit-releases/actions/runs/49737458056) 541/541，重启 6/6，KubeJS 报错 0。[客户端](https://github.com/TaoXiaoBai/everlit-releases/actions/runs/49737458024) 369/369，含六选三全部 20 种组合，开场和 18 个中文名通过。
+- 私库 `8f03b2e` 与公开 dev [`0be04ef`](https://github.com/TaoXiaoBai/everlit-releases/commit/0be04efbc8df2d5abacf238cc3104554e1961448) 的 design、pack、tools 子树一致。五项通过。专服 541/541，重启 6/6，KubeJS 报错 0。客户端 369/369，含六选三全部 20 种组合，开场和 18 个中文名通过。
 - 减少灯塔查询、空箱读取、催熟与错误朝向检查的重复工作。半径、间隔、抽样数和存档格式不变。多塔索引只在内存中生成。对照方法见[第一阶段验收](PHASE1.md)。多人实机帧时间和每刻计算耗时仍待测。
 - `Everlit-Phase1-Tuned-20261216.zip` 与 #93 开发包的 138 个模组引用相同，210 个覆盖文件只有灯塔脚本改动。无需为本次调优开新档。SHA-256 为 `beacfb8e4e60312892fb32071de4a6c3841ca1c5f130c90647ead066050a99ee`。未发版，未动公开 main。
 
@@ -77,16 +79,16 @@
 - 当前开发内容共 830 个任务，第一阶段 337 个。新增 13 个可选任务，补首塔故事、行前准备和六家收尾。原有 817 个任务的完成条件、前置和奖励不变，1,981 个原有章节、任务及子项 ID 都保留。任务图的 8 处穿图标连线已调整，里程碑汇总节点仅隐藏连线，仍检查六个前置。
 - [第一阶段验收](PHASE1.md)记录了同种子散矿对照、烟熏炉停产原因和新一轮试玩步骤。保留 GT 矿脉和每种一处散矿来源。不要把这次采样当成矿量校准，也不要给现有区块补刷。
 - 20 个外部模组共 1,838 个简体中文键。第一阶段的 18 个存疑名称已在游戏里查过。保留 EMI 1.1.22（#28），天境空修理材料的 28 条日志见 #29。没有改战利品的修理规则，新增检查会拦截 EMI 缺失或同类报错超过 28 条的情况。
-- 私库 `132db4b` 对应公开 dev [`69d36cc`](https://github.com/TaoXiaoBai/everlit-releases/commit/69d36ccf1a966564ead635cc6e38bb530242fc35)。客户端 369/369，专服 536/537。已修正连续生产测试的煤量并补双语提示。
-- 私库 `4c26c22` 对应公开 dev [`8611084`](https://github.com/TaoXiaoBai/everlit-releases/commit/8611084be614e736d65cb42b1b3f530496388782)，design、pack、tools 三棵子树完全一致。五项通过。[专服与导出](https://github.com/TaoXiaoBai/everlit-releases/actions/runs/49734124093) 537/537，重启 6/6，KubeJS 报错 0，烟熏炉六张全部出货。[客户端](https://github.com/TaoXiaoBai/everlit-releases/actions/runs/49734124091) 369/369，本包资源错误 0，全客户端 79 行 ERROR，仍有 EMI、气动工艺等第三方日志。
+- 私库 `132db4b` 对应公开 dev [`def6a5b`](https://github.com/TaoXiaoBai/everlit-releases/commit/def6a5bb7f7c1a8150852a4b41e8f5511eb65f2a)。客户端 369/369，专服 536/537。已修正连续生产测试的煤量并补双语提示。
+- 私库 `4c26c22` 对应公开 dev [`e88b8d8`](https://github.com/TaoXiaoBai/everlit-releases/commit/e88b8d825f4ad68047989a9ed7bef5be53bd456e)，design、pack、tools 三棵子树完全一致。五项通过。专服与导出 537/537，重启 6/6，KubeJS 报错 0，烟熏炉六张全部出货。客户端 369/369，本包资源错误 0，全客户端 79 行 ERROR，仍有 EMI、气动工艺等第三方日志。
 - 开发包 `Everlit-Phase1-Crossing-20261216.zip`，210 个覆盖文件逐字节一致，138 个模组引用，无模组 JAR。SHA-256 为 `95fe84e9d3313e414ea0830fe5ff5632e71fadd977ab834a72aa90028fdcd437`。未发布，公开 main 未动。
 
 ## 序章开场 · 2026-12-16 · #92
 
 新玩家首次领书时播放「醒火」片头，旧存档和已跳过的玩家可用 `/everlit_intro` 单独重看。画面中的点灯不改变世界和任务。规则与资源位置见 [序章规格](ch1.md)，手动测试见[试玩步骤](PHASE1.md)。
 
-- 私库 `8435dbb` 对应公开 dev [`1efe64a`](https://github.com/TaoXiaoBai/everlit-releases/commit/1efe64a0d3beb1860f6cd04e078c076d72bb6463)。design、pack、tools 三棵子树一致。先改用 KubeJS 内置环境判断隔离专服，再修正火种绘制参数。保留检查片头实际开始、点亮和结束的客户端测试。
-- [客户端](https://github.com/TaoXiaoBai/everlit-releases/actions/runs/49726166044)记录播放约 9.3 秒，37 帧，369/369 项通过，本包资源错误 0。[专服](https://github.com/TaoXiaoBai/everlit-releases/actions/runs/49726166172) 535/535，重启 6/6，KubeJS 报错 0。无界面运行只验证流程，实际观感、声音和多人联机仍需核对。跳过、中断、重播和两个玩家互不影响另做了本地模拟。
+- 私库 `8435dbb` 对应公开 dev [`4c71598`](https://github.com/TaoXiaoBai/everlit-releases/commit/4c715982d3a196b1e7c4c41722bc3a4c722febf2)。design、pack、tools 三棵子树一致。先改用 KubeJS 内置环境判断隔离专服，再修正火种绘制参数。保留检查片头实际开始、点亮和结束的客户端测试。
+- 客户端记录播放约 9.3 秒，37 帧，369/369 项通过，本包资源错误 0。专服 535/535，重启 6/6，KubeJS 报错 0。无界面运行只验证流程，实际观感、声音和多人联机仍需核对。跳过、中断、重播和两个玩家互不影响另做了本地模拟。
 - 当时的开发包 `Everlit-Phase1-Opening-20261216.zip`，199 个覆盖文件、138 个模组引用、0 个模组 JAR。SHA-256 为 `c5e88cd4cc93512edba5beda7d877bdda39cab4755e05955f39d4eedce662c2c`。下方 #91 的开发包是加入片头前的版本。
 
 ## 第一阶段任务 · 2026-12-16
@@ -125,11 +127,11 @@
 | `#87 分支` | `24ee1c4` → `3dd15cc` | 同一分支 | 每轮都全过（3dd15cc 只改了 csv，没触发客户端启动；24ee1c4 的客户端启动通过）。文字核对 220 条全部成立；可达性 1 到 5 章 0 个做不出来；“不搭科技机器”一节第一章变成“没有”。第二章还报二阶符文火种（要枢机会的真空管）和二阶灶台火种（要营造会的营造构件，构件要工作盆压），这两条是 ch2 设计和 D-58 定的互相供料，不是缺配方；但这样不搭科技机器的话第二章只剩远征、营造两家，凑不够三家，和这一节检查的前提（2.0 六选三不搭科技也能点亮前两座灯塔）对不上，要所有者或施工 agent 定哪个算数 |
 | `7aa9f06`（#88 分支） | `7c496e8` | 同一分支 | 五项全部通过。文字核对 187 条、掉落 35 条全部成立，两条新配方（`kindling_arcane_t2_rune`、`kindling_harvest_t2_straw`）在游戏里。可达性那次报了木头、营火、塑料做不出来：成环收紧得太宽，原木、塑料这类多步成环的要靠旧的放宽才算得出 |
 | `ac927a8`（#88 分支） | `544528b` | 同一分支 | 源表校验、模组解析、启动测试、导出测试通过（只改了脚本，没触发客户端启动）。可达性 1 到 5 章 0 个做不出来；不搭科技机器：第一章没有缺的、够；第二章只缺营造会二阶火种（构件要工作盆压），三家够点灯 |
-| #91 首批汉化、灯塔 | `fc68c37` | 仅相关文件 | 五项通过。服务端 528/528、重启 6/6，客户端 169/169，抽查四个译名通过。该批仍用 790 个任务。 |
-| #91 机器实跑 | `9ecb9e7` | 仅测试输入变动 | 531/535。砧板、厨锅、营火首次实跑通过。冲压机未放下，熔炉和烟熏炉没出货。改为读取实际轴向接马达，原版容器投料并从底部查产物。 |
-| #91 全部模组译名 | `2546414` | 测试与汉化 | 客户端自测 169/169，抽查气压管道、血之祭坛、空白石板、感应炉和蜂笼均通过，本包资源错误 0。服务端测试装置误改压力室导致 6 条失败，下一轮恢复。 |
-| #91 机器复测 | `9072018` | 相对上一轮只变更服务端自测脚本 | 源表、解析、导出、启动通过。服务端自测 535/535，重启 6/6，KubeJS 报错 0。40 条机器测试含一阶 11 条全部通过，冲压机第 20 刻产出火种胚、构件和沙砾。客户端未重跑。 |
-| #91 完整任务书（含 #90） `8757a77` | [`eb9fea1`](https://github.com/TaoXiaoBai/everlit-releases/commit/eb9fea1ca598168111b3859faaea972f045b648e) | design、pack、tools 三棵子树一致 | 五项通过。[服务端](https://github.com/TaoXiaoBai/everlit-releases/actions/runs/49719095207) 535/535，重启 6/6，40 条机器配方实跑通过，含一阶 11 条。KubeJS 报错 0。[客户端](https://github.com/TaoXiaoBai/everlit-releases/actions/runs/49719095209) 369/369，第一章实际交差 20/20。 |
+| #91 首批汉化、灯塔 | `7596d53` | 仅相关文件 | 五项通过。服务端 528/528、重启 6/6，客户端 169/169，抽查四个译名通过。该批仍用 790 个任务。 |
+| #91 机器实跑 | `58497c0` | 仅测试输入变动 | 531/535。砧板、厨锅、营火首次实跑通过。冲压机未放下，熔炉和烟熏炉没出货。改为读取实际轴向接马达，原版容器投料并从底部查产物。 |
+| #91 全部模组译名 | `20949c9` | 测试与汉化 | 客户端自测 169/169，抽查气压管道、血之祭坛、空白石板、感应炉和蜂笼均通过，本包资源错误 0。服务端测试装置误改压力室导致 6 条失败，下一轮恢复。 |
+| #91 机器复测 | `fe58490` | 相对上一轮只变更服务端自测脚本 | 源表、解析、导出、启动通过。服务端自测 535/535，重启 6/6，KubeJS 报错 0。40 条机器测试含一阶 11 条全部通过，冲压机第 20 刻产出火种胚、构件和沙砾。客户端未重跑。 |
+| #91 完整任务书（含 #90） `8757a77` | [`83b5be5`](https://github.com/TaoXiaoBai/everlit-releases/commit/83b5be5d3d916f4a853cb772a28e43c5e46d86d1) | design、pack、tools 三棵子树一致 | 五项通过。服务端 535/535，重启 6/6，40 条机器配方实跑通过，含一阶 11 条。KubeJS 报错 0。客户端 369/369，第一章实际交差 20/20。 |
 
 公开仓库的 `main` 还停在 `5dc9d54`（2.0.0），没有快进；要发版时由施工 agent 或所有者按发布流程来。
 
