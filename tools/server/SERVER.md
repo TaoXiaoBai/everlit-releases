@@ -1,24 +1,27 @@
-# 《长明》3.0.0-rc.3 开服说明
+# 《长明》3.0.0-rc.4 开服说明
 
-**客户端和服务器都用 `3.0.0-rc.3`，另建空目录和新世界。** 保留旧实例和备份。请勿迁入 RC.2、RC.1 或更早版本的世界、玩家、队伍或任务数据。
+**客户端和服务器都用 `3.0.0-rc.4`，另建空目录和新世界。** 请把 RC.3 及更早版本的世界、玩家、队伍和任务数据留在原实例。
 
-专服安装包名为 `Everlit-3.0.0-rc.3-server.zip`。它只带安装脚本、配置和模组清单，安装时会联网获取游戏和模组。给玩家分发[客户端压缩包](https://github.com/TaoXiaoBai/everlit-releases/releases/download/v3.0.0-rc.3/Everlit-3.0.0-rc.3.zip)，专服包留给服主。
+## 下载专服安装包
 
-## 取得专服安装包
+从 [RC.4 发布页](https://github.com/TaoXiaoBai/everlit-releases/releases/tag/v3.0.0-rc.4) 下载下面两个文件，放在同一目录。服务端 ZIP 里有安装脚本、配置和模组清单。安装时会联网下载游戏和模组。
 
-已有专服 ZIP 和同名 `.sha256` 文件的服主可以直接跳到下一节。只有客户端包时，请按以下步骤生成专服包。生成这一步只需要 Python 3.11 或更高版本。
+- [Everlit-3.0.0-rc.4-server.zip](https://github.com/TaoXiaoBai/everlit-releases/releases/download/v3.0.0-rc.4/Everlit-3.0.0-rc.4-server.zip)
+- [Everlit-3.0.0-rc.4-server.zip.sha256](https://github.com/TaoXiaoBai/everlit-releases/releases/download/v3.0.0-rc.4/Everlit-3.0.0-rc.4-server.zip.sha256)
 
-1. 下载 [RC.3 固定版本快照](https://github.com/TaoXiaoBai/everlit-releases/archive/refs/tags/v3.0.0-rc.3.zip) 并解压。进入同时含有 `pack` 和 `tools` 的目录。请使用这个版本的快照，以免下到其他版本。
-2. 运行 `python3 tools/ci/server_export.py build/server`。Windows 安装了 Python 3.11 和 Python 启动器时，可运行 `py -3.11 tools/ci/server_export.py build/server`。
-3. 在 `build/server` 找到 `Everlit-3.0.0-rc.3-server.zip` 和 `Everlit-3.0.0-rc.3-server.zip.sha256`。把这两个文件一起复制到服务器。下面的安装命令在解压后的专服目录执行。
+给玩家发[同版客户端 ZIP](https://github.com/TaoXiaoBai/everlit-releases/releases/download/v3.0.0-rc.4/Everlit-3.0.0-rc.4.zip)和[客户端校验文件](https://github.com/TaoXiaoBai/everlit-releases/releases/download/v3.0.0-rc.4/Everlit-3.0.0-rc.4.zip.sha256)。请让玩家直接导入客户端 ZIP，专服包留给服主。
 
 ## 首次安装
 
 1. 在服务器上准备 64 位 Java 17、Python 3.11 或更高版本。用 `java -version` 和 `python3 --version` 确认版本。Windows 可用 `py -3.11` 替换下文的 `python3`。使用普通用户权限。
-2. 在两个文件所在的目录运行 `sha256sum -c Everlit-3.0.0-rc.3-server.zip.sha256`。Windows PowerShell 可运行 `Get-FileHash -Algorithm SHA256 .\Everlit-3.0.0-rc.3-server.zip`，与校验文件逐字比对。校验一致后把专服 ZIP 解压到新的空目录。
+2. 在两个文件所在的目录运行 `sha256sum -c Everlit-3.0.0-rc.4-server.zip.sha256`。Windows PowerShell 可运行 `Get-FileHash -Algorithm SHA256 .\Everlit-3.0.0-rc.4-server.zip`，与校验文件逐字比对。校验一致后把专服 ZIP 解压到新的空目录。
 3. 进入含本文件和 `everlit_server.py` 的目录，运行 `python3 everlit_server.py install`。脚本会下载并校验 Forge 和 packwiz 安装器，按清单安装专服及双端模组。安装期间临时使用本机回环地址提供清单，无需开放该端口。看到「专服模组校验通过 197」后继续。以后可用 `python3 everlit_server.py verify` 复查。
 4. 阅读 [Minecraft EULA](https://aka.ms/MinecraftEULA)。自行决定接受后，在专服目录创建纯文本文件 `eula.txt`，单独写一行 `eula=true`。请勿分发自己的同意记录。
 5. 运行 `python3 everlit_server.py start`。首次建世界较慢。看到 `Done` 后，在控制台执行 `whitelist on` 和 `whitelist add 玩家名`，再允许玩家连接默认的 TCP 25565 端口。保留正版验证，RCON 默认关闭。停服输入 `stop`，等各维度保存完成后再退出。
+
+## 第一天想开专家档
+
+默认是普通档。让有二级权限的管理员进游戏输入 `/everlit_expert`，核对资格并和队友商量。首日按世界累计运行 24,000 刻计算，停服后不计时。想玩专家档，须在首日且登记首塔前由管理员在游戏里执行 `/everlit_expert start`。**一旦锁定就不能撤销。** 收到等待重启的提示后，先收好在制品，正常停服再启动。所有人重进后用查询命令确认。只让玩家重连或执行 `/reload` 都不会切换配方。
 
 ## 调整和预生成
 
