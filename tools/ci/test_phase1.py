@@ -1336,12 +1336,15 @@ class Expansion(unittest.TestCase):
             kind = run["kind"]
             if kind in ("gtceu", "farmersdelight:cooking"):
                 n = 4
-                detail = "普通投料 220 刻未启动，出口堵料 220 刻未扣原料，" + run["outputs"][0][0] + "×16"
+                items = run["outputs"][0][0] + "×16"
+                detail = "普通投料 220 刻未启动，出口堵料 220 刻未扣原料，"
                 if kind == "gtceu":
                     kind += " " + run["block"]
                     detail += "".join(f"第 {i} 批命中 {run['verify_recipe']}" for i in range(1, 5))
                 else:
-                    detail += "粗布同格 220 刻未启动，minecraft:bowl×16"
+                    items += ", minecraft:bowl×16"
+                    detail += "粗布同格 220 刻未启动"
+                detail = f"第 1460 刻出来了：{items}；{detail}"
             entries.append(dict(name="机器实跑：" + run["id"] + "（" + kind + "，测试）", ok=True,
                                 detail=f"{detail}，同机连续 {n} 批，含全部副产物"))
         def batches(items, finished=True):
@@ -1357,6 +1360,16 @@ class Expansion(unittest.TestCase):
                 if runs[i - offset]["kind"] not in ("create:cutting", "create:splashing"):
                     self.assertFalse(batches(entries[:i] + [{**entry, "detail": entry["detail"].replace("220", "20")}] +
                                              entries[i + 1:]))
+        def bowls(stacks):
+            return batches([{**e, "detail": e["detail"].replace("minecraft:bowl×16", stacks)} for e in entries])
+        # 实机首轮在取样时看到 12 只已经合堆，最后一锅的 4 只仍分散在地上。
+        split = "minecraft:bowl×12" + ", minecraft:bowl×1" * 4
+        self.assertTrue(bowls(split))
+        self.assertTrue(bowls(", ".join(["minecraft:bowl×1"] * 16)))
+        for bad in (split.replace("×12", "×11"), split.replace("×12", "×13"), "minecraft:bowl×160",
+                    "minecraft:bowl×16, minecraft:stone×1", "minecraft:bowl×16, minecraft:bowl×1",
+                    "minecraft:bowl×15；备注 minecraft:bowl×16", "minecraft:bowl×16, minecraft:bowl×0"):
+            self.assertFalse(bowls(bad), bad)
         for marker in ("minecraft:bowl×16", "普通投料", "粗布同格", "第 4 批命中", "配方 everlit:", "出口堵料"):
             self.assertFalse(batches([{**e, "detail": e["detail"].replace(marker, "")} for e in entries]))
 

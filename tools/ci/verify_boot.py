@@ -5,6 +5,7 @@
 输出 Markdown 到标准输出；有任何一项不符时退出码为 1。
 """
 import json
+import re
 import zipfile
 import sys
 from collections import Counter
@@ -486,6 +487,21 @@ def expert_switch(rows, ordinary, first, restart):
     return True, f"普通 {len(base)} 条，专家 {len(initial)} 条，共用 {len(base) - len(short)} 条完整配方一致，两次专家档逐条相同"
 
 
+def machine_totals(detail):
+    """只读实际出货段。掉落物可能尚未合堆，按物品累计，不计期望值和备注。"""
+    row, sep, _ = detail.partition("；")
+    match = re.fullmatch(r"第 [1-9][0-9]* 刻出来了：(.+)", row)
+    if not sep or not match:
+        return None
+    totals = Counter()
+    for stack in match[1].split(", "):
+        item = re.fullmatch(r"([a-z0-9_.-]+:[a-z0-9_./-]+)×([1-9][0-9]?)", stack)
+        if not item or int(item[2]) > 64:
+            return None
+        totals[item[1]] += int(item[2])
+    return totals
+
+
 def expert_batches(test, runs, crafts):
     """缺项、重复、过早结束、少批次或缺少堵料记录都不算通过。"""
     results = test.get("results", [])
@@ -517,11 +533,16 @@ def expert_batches(test, runs, crafts):
         if run["kind"] not in ("create:cutting", "create:splashing"):
             needed.append("220 刻")
         if batches == 4:
-            needed.extend(["普通投料 220 刻未启动", "出口堵料 220 刻未扣原料", run["outputs"][0][0] + "×16"])
+            needed.extend(["普通投料 220 刻未启动", "出口堵料 220 刻未扣原料"])
+            expected = {run["outputs"][0][0]: 16}
             if run["kind"] == "gtceu":
                 needed.extend([f"第 {i} 批命中 {run['verify_recipe']}" for i in range(1, 5)])
             else:
-                needed.extend(["粗布同格 220 刻未启动", "minecraft:bowl×16"])
+                needed.append("粗布同格 220 刻未启动")
+                expected["minecraft:bowl"] = 16
+            actual = machine_totals(detail)
+            if actual != expected:
+                bad.append(f"{run['id']} 出货不符，期望 {expected}，实际 {actual}")
         bad.extend(run["id"] + " 缺" + mark for mark in needed if mark not in detail)
     return not bad, "未通过 " + "、".join(bad) if bad else "31/31，九台实跑、十九项合成，五家各四批，含普通投料反例、堵料恢复与退还"
 
