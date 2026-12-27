@@ -927,7 +927,7 @@ function everlitSelftestLostCity(server) {
   var Types = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
   var pts = [[3, 3], [12, 3], [3, 12], [12, 12], [8, 8]]
   var sample = function (cx0, cz0, n) {
-    var t0 = Date.now(), tall = 0, top = -999, be = 0, built = 0
+    var t0 = Date.now(), tall = 0, top = -999, be = 0, built = 0, glass = 0, air62 = 0
     for (var cx = cx0; cx < cx0 + n; cx++) {
       for (var cz = cz0; cz < cz0 + n; cz++) {
         var chunk = city.getChunk(cx, cz)
@@ -937,9 +937,17 @@ function everlitSelftestLostCity(server) {
         if (h > 90) tall++
         if (h > 75) built++
         be += chunk.getBlockEntities().size()
+        // 穹顶是玻璃做的：在每个区块的五个点上，从 70 到 200 数玻璃。再看 62 高度是不是空气（悬空地形）。
+        for (var j = 0; j < pts.length; j++) {
+          var bx = cx * 16 + pts[j][0], bz = cz * 16 + pts[j][1]
+          for (var y = 70; y <= 200; y += 2) {
+            if (String(city.getBlock(bx, y, bz).id).indexOf('glass') >= 0) glass++
+          }
+          if (String(city.getBlock(bx, 40, bz).id) == 'minecraft:air') air62++
+        }
       }
     }
-    return {ms: Date.now() - t0, chunks: n * n, tall: tall, built: built, top: top, blockEntities: be}
+    return {ms: Date.now() - t0, chunks: n * n, tall: tall, built: built, top: top, blockEntities: be, glass: glass, airAt40: air62}
   }
   var all = [sample(0, 0, 7), sample(40, 40, 7), sample(-60, 25, 7), sample(120, -90, 7)]
   var detail = JSON.stringify({areas: all})
