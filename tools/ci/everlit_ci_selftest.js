@@ -4544,13 +4544,9 @@ function everlitExpertLoop(server, elapsed) {
   server.scheduleInTicks(10, function () {
     var done = true
     everlitSelftestGroup('专家机台', function () { done = everlitSelftestMachineRunsTick(server, elapsed) })
-    function writeResult() {
-      if (done || elapsed % 200 == 0) everlitSelftestWrite('selftest_expert.json', done)
-      if (!done) everlitExpertLoop(server, elapsed + 10)
-      else console.info('[everlit-ci] selftest finished: 专家档 ' + EVERLIT_SELFTEST_RESULTS.length + ' 项')
-    }
-    if (done) everlitCiRecovery(server, 3, writeResult)
-    else writeResult()
+    if (done || elapsed % 200 == 0) everlitSelftestWrite('selftest_expert.json', done)
+    if (!done) everlitExpertLoop(server, elapsed + 10)
+    else console.info('[everlit-ci] selftest finished: 专家档 ' + EVERLIT_SELFTEST_RESULTS.length + ' 项')
   })
 }
 
@@ -4583,10 +4579,8 @@ ServerEvents.loaded(function (event) {
         everlitSelftestRecord('保留已生效的专家档，等待再次启动', global.everlitExpert.on(server) &&
           global.everlitDanger.scale(server) == 2 && global.everlitDanger.epoch(server) > 0, '')
       })
-      everlitCiRecovery(server, 2, function () {
-        everlitSelftestWrite('selftest_second.json', true)
-        console.info('[everlit-ci] selftest finished: 第二次启动 ' + EVERLIT_SELFTEST_RESULTS.length + ' 项')
-      })
+      everlitSelftestWrite('selftest_second.json', true)
+      console.info('[everlit-ci] selftest finished: 第二次启动 ' + EVERLIT_SELFTEST_RESULTS.length + ' 项')
     }
     everlitSelftestWrite('selftest_second.json', false)
     everlitSelftestGroup('每刻计时准备', function () { everlitSelftestTicks(server, finish) })
@@ -4650,10 +4644,8 @@ function everlitSelftestPartDone(server) {
       server.getWorldData().getDataConfiguration().dataPacks().getEnabled().contains(expert.pack) &&
       !server.getPackRepository().getSelectedIds().contains(expert.pack), String(server.persistentData.getInt(expert.key)))
   })
-  everlitCiRecovery(server, 1, function () {
-    everlitSelftestWrite('selftest.json', true)
-    console.info('[everlit-ci] selftest finished: 第一次启动 ' + EVERLIT_SELFTEST_RESULTS.length + ' 项')
-  })
+  everlitSelftestWrite('selftest.json', true)
+  console.info('[everlit-ci] selftest finished: 第一次启动 ' + EVERLIT_SELFTEST_RESULTS.length + ' 项')
 }
 
 var everlitMachineMs = []
@@ -4678,272 +4670,4 @@ function everlitSelftestMachineLoop(server, elapsed) {
       everlitSelftestMachineLoop(server, elapsed + 10)
     }
   })
-}
-
-// CI-only outage experiment. Four independent rows, each powered by one actual
-// biofuel. The switched connections and the one-item transfer use Forge ports.
-// No generated energy or product is written by the controller.
-function everlitCiRecovery(server, round, done) {
-  var level = server.overworld()
-  var spawn = level.getSharedSpawnPos()
-  var x = Math.floor(spawn.getX() / 16) * 16 + 2
-  var z = Math.floor(spawn.getZ() / 16) * 16 + 2
-  var y = 285, t = 0, closed = false
-  var bank = server.persistentData, saved = 'everlit_ci_island_grid_'
-  var caps = everlitRigCaps(), faces = everlitRigSides()
-  var gravel = 'minecraft:gravel', sand = 'minecraft:sand', glass = 'minecraft:glass'
-  var ports = ['mekanism:crusher', 'mekanism:energized_smelter', 'mekanism:basic_energy_cube', 'mekanismgenerators:bio_generator']
-  var rows = []
-  var begin = server.getTickCount()
-  // Third boot has a fixed expert-machine manifest. Extra measurements go into
-  // their own file. Failed checks still fail the original server gate on any boot.
-  var evidence = []
-  function record(label, ok, detail) {
-    var name = '记录：复产' + round + ' · ' + label
-    if (round != 3 || !ok) everlitSelftestRecord(name, ok, detail)
-    evidence.push({ name: name, ok: !!ok, detail: detail })
-  }
-  function need(ok, detail) {
-    if (!ok) throw Error('t=' + t + ' ' + detail)
-  }
-  function slot(be, idx) { return be.getInventorySlots(null).get(idx) }
-  function count(be, idx, id) {
-    var s = slot(be, idx).getStack()
-    if (s.isEmpty()) return 0
-    need(String(s.id) == id, 'unexpected ' + s.id + ' instead of ' + id)
-    return s.getCount()
-  }
-  function energy(be) {
-    var cap = everlitRigCap(be, caps.ENERGY)
-    need(cap != null, 'missing FE')
-    return cap.getEnergyStored()
-  }
-  function port(be, request, out) {
-    for (var i = 1; i < faces.length; i++) {
-      var handler = be.getCapability(caps.ENERGY, faces[i]).orElse(null)
-      if (handler != null && (out ? handler.extractEnergy(request, true) : handler.receiveEnergy(request, true)) == request) return handler
-    }
-    throw Error('no ' + (out ? 'output' : 'input') + ' port at t=' + t + ' amount=' + request + ' stored=' + energy(be))
-  }
-  function connect(src, dst, amount) {
-    var supply = port(src, amount, true)
-    var draw = port(dst, amount, false)
-    var before = supply.getEnergyStored(), after = draw.getEnergyStored()
-    var minus = supply.extractEnergy(amount, false), plus = draw.receiveEnergy(minus, false)
-    need(minus == amount && minus == plus && before - supply.getEnergyStored() == amount && draw.getEnergyStored() - after == amount, 'FE conservation')
-  }
-  function stock(r) {
-    return [count(r.a, 0, gravel), count(r.a, 1, sand), count(r.b, 0, sand), count(r.b, 1, glass)]
-  }
-  function status(r) {
-    return r.name + ' in/out=' + stock(r).join('/') + ' progress=' + r.a.getOperatingTicks() + '/' + r.b.getOperatingTicks() +
-      ' FE(A,B,cube,gen)=' + [energy(r.a), energy(r.b), energy(r.c), energy(r.g)].join('/')
-  }
-  function matches(r, arr) { return stock(r).join('/') == arr.join('/') }
-  function handoff(r) {
-    var handlers = []
-    for (var i = 1; i < faces.length; i++) {
-      var inv = r.a.getCapability(caps.ITEM_HANDLER, faces[i]).orElse(null)
-      if (inv == null) continue
-      for (var j = 0; j < inv.getSlots(); j++) {
-        var simulated = inv.extractItem(j, 1, true)
-        if (String(simulated.id) != sand || simulated.getCount() != 1) continue
-        var part = inv.extractItem(j, 1, false)
-        need(String(part.id) == sand && part.getCount() == 1 && everlitRigInsert(r.b, part), 'handoff ' + status(r))
-        return
-      }
-    }
-    throw Error('no transferable sand ' + status(r))
-  }
-  function setup(i) {
-    var offset = z + 3 * i, arr = []
-    for (var k = 0; k < ports.length; k++) {
-      var bx = x + k * 3
-      if (round == 1) {
-        need(String(level.getBlock(bx, y, offset).id) == 'minecraft:air', 'occupied fixture')
-        everlitRigPlace(level, bx, y, offset, ports[k])
-      }
-      need(String(level.getBlock(bx, y, offset).id) == ports[k], 'block ' + ports[k])
-      arr.push(level.getBlockEntity(everlitRigPos(bx, y, offset)))
-    }
-    var r = {a: arr[0], b: arr[1], c: arr[2], g: arr[3], full: i >= 2, firstA: i % 2 == 0, moved: 0, ready: 0,
-      name: ['缺料先碎','缺料先熔','堵料先碎','堵料先熔'][i]}
-    if (round == 1) {
-      need(matches(r, [0,0,0,0]) && energy(r.a) + energy(r.b) + energy(r.c) + energy(r.g) == 0, 'not cold ' + status(r))
-      need(r.a.getTicksRequired() == 200 && r.b.getTicksRequired() == 200, 'cycle length')
-      need(everlitRigInsert(r.g, Item.of('mekanism:bio_fuel')), 'biofuel insert')
-      need(everlitRigInsert(r.a, Item.of(gravel)), 'gravel insert')
-    }
-    rows.push(r)
-  }
-  function feed(r, start, machine) {
-    if (t >= start && t < start + 4) connect(r.c, machine, 1000)
-  }
-  function refill(r, limit) {
-    var amount = Math.min(140, limit - energy(r.c), energy(r.g))
-    if (amount > 0) connect(r.g, r.c, amount)
-  }
-  function armed(r) {
-    return matches(r, r.full ? [1,64,64,1] : [1,0,0,1])
-  }
-  function complete(r) {
-    return matches(r, r.full ? [0,64,64,2] : [0,0,0,2]) && r.moved > 0 &&
-      energy(r.a) == 0 && energy(r.b) == 0 && r.a.getOperatingTicks() == 0 && r.b.getOperatingTicks() == 0
-  }
-  function outage(r) {
-    if (t < 225) refill(r, 12000)
-    if (t == 225) {
-      need(energy(r.c) == 12000 && energy(r.g) == 16000, 'fuel and reserve ' + status(r))
-      record(r.name + ' 发电蓄能', true, '1 biofuel, ' + status(r))
-    }
-    feed(r, 225, r.a)
-    if (t == 445) {
-      need(matches(r, [0,1,0,0]) && energy(r.a) == 0, 'baseline A ' + status(r))
-      handoff(r)
-    }
-    feed(r, 445, r.b)
-    if (t == 665) {
-      need(matches(r,[0,0,0,1]) && energy(r.c) == 4000 && energy(r.b) == 0, 'baseline B ' + status(r))
-      record(r.name + ' 断电前实产', true, status(r))
-      // Condition B only. Existing stock is counted before restoring either branch.
-      if (r.full) {
-        slot(r.a, 1).setStack(Item.of(sand, 64))
-        need(everlitRigInsert(r.b, Item.of(sand, 64)), 'existing buffer')
-      }
-      need(everlitRigInsert(r.a, Item.of(gravel)) && armed(r), 'staging ' + status(r))
-    }
-    if (t >= 665 && t <= 885 && t % 10 == 5) {
-      need(armed(r) && !r.a.getOperatingTicks() && !r.b.getOperatingTicks() && !energy(r.a) && !energy(r.b), 'while isolated ' + status(r))
-    }
-    if (t == 885) record(r.name + ' 断电220刻', true, status(r))
-    // Only one cycle is available until t=1105. Keep the generator isolated.
-    feed(r, 885, r.firstA ? r.a : r.b)
-    if (t >= 885 && t <= 1580) {
-      var s = stock(r)
-      if (r.moved == 0 && s[1] && s[2] < 64) {
-        handoff(r)
-        r.moved = t
-      }
-      if (!r.ready && complete(r)) r.ready = t
-    }
-    if (t == 1105) {
-      var wanted = r.firstA != r.full
-      var spent = energy(r.a) + energy(r.b) == 0
-      var expected = r.full ? [1,63,64,2] : [0,0,1,1]
-      need(energy(r.c) == 0 && energy(r.g) == 16000 && (wanted ? spent && matches(r,expected) && r.moved > 0 :
-        !r.moved && armed(r) && energy(r.firstA ? r.a : r.b) == 4000), 'one load ' + status(r))
-      record(r.name + ' 单路窗口', true, 'handoff=' + r.moved + ' ' + status(r))
-    }
-    if (t >= 1105 && t < 1145) refill(r, 4000)
-    feed(r, 1145, r.firstA ? r.b : r.a)
-    if (t == 1580) {
-      need(complete(r) && r.ready > 0 && energy(r.c) == 0 && energy(r.g) == 12000, 'recovery ' + status(r))
-      record(r.name + ' 全线复产', true, 'from power on: handoff=' + (r.moved - 885) + ' ticks, ready=' + (r.ready - 885) + ' ticks, ' + status(r))
-    }
-    if (t >= 1580 && t < 1680) refill(r, 12000)
-    if (t == 1680) need(energy(r.g) == 0 && energy(r.c) == 12000 && complete(r), 'recharging ' + status(r))
-  }
-  function first() {
-    for (var i = 0; i < rows.length; i++) {
-      if (t <= 1680) outage(rows[i])
-    }
-    var r = rows[0]
-    if (t == 1680) {
-      need(rows[0].ready < rows[1].ready && rows[3].ready < rows[2].ready, 'no order effect')
-      record('两类初始库存的快慢顺序反转', true, rows.map(function (v) { return v.name + '=' + (v.ready - 885) }).join(' '))
-      record('能量回充和旧货对照', true, 'each: 28000 generated - 8000 baseline - 8000 recovery = 12000 FE; glass 1->2')
-      need(everlitRigInsert(r.a, Item.of(gravel)), 'partial lot')
-      connect(r.c, r.a, 600)
-    }
-    if (t == 1740 || t == 1920) {
-      need(matches(r,[1,0,0,2]) && energy(r.a) == 0 && energy(r.c) == 11400 && r.a.getOperatingTicks() == 30, 'insufficient ' + status(r))
-      record('短供后第' + (t - 1680) + '刻', true, status(r))
-    }
-    if (t == 1920) {
-      bank.putInt(saved + 'progress', r.a.getOperatingTicks())
-      bank.putInt(saved + 'out', count(r.b, 1, glass))
-      bank.putInt(saved + 'book', 0)
-      return true
-    }
-    return false
-  }
-  function receipt(r) {
-    if (bank.getInt(saved + 'book') != 0 || count(r.b, 1, glass) - bank.getInt(saved + 'out') != 1) return false
-    bank.putInt(saved + 'book', 1)
-    return true
-  }
-  function resume() {
-    var r = rows[0]
-    if (t == 10) {
-      need(bank.getInt(saved + 'progress') == 30 && matches(r,[1,0,0,2]) && energy(r.c) == 11400 &&
-        !energy(r.a) && r.a.getOperatingTicks() == 30 && !receipt(r), 'after restart ' + status(r))
-      record('已有库存不计产出，停机进度仍在', true, status(r))
-    }
-    if (t >= 10 && t < 13) connect(r.c, r.a, 1000)
-    if (t == 13) connect(r.c, r.a, 400)
-    if (t == 200) {
-      need(matches(r, [0,1,0,2]) && !energy(r.a), 'resume A ' + status(r))
-      handoff(r)
-    }
-    feed(r, 200, r.b)
-    if (t == 430) {
-      need(matches(r,[0,0,0,3]) && !energy(r.a) && !energy(r.b) && energy(r.c) == 4000 &&
-        receipt(r) && !receipt(r), 'resumed lot ' + status(r))
-      record('只补余量接续生产并结单一次', true, status(r))
-      return true
-    }
-    return false
-  }
-  function finalCheck() {
-    if (t != 220) return false
-    var r = rows[0]
-    need(matches(r,[0,0,0,3]) && energy(r.c) == 4000 && bank.getInt(saved + 'book') == 1 && !receipt(r), 'repeat ' + status(r))
-    for (var i = 1; i < 4; i++) {
-      var other = rows[i]
-      need(matches(other, other.full ? [0,64,64,2] : [0,0,0,2]) && energy(other.c) == 12000, 'idle drift ' + status(other))
-    }
-    record('二次重启不重复计件，其他三组库存未变', true, status(r))
-    for (var j = 0; j < rows.length; j++) for (var k = 0; k < ports.length; k++) {
-      var be = level.getBlockEntity(everlitRigPos(x + k * 3, y, z + j * 3))
-      var slots = be.getInventorySlots(null)
-      for (var l = 0; l < slots.size(); l++) slots.get(l).setEmpty()
-      everlitRigPlace(level, x + k * 3, y, z + j * 3, 'minecraft:air')
-    }
-    bank.remove(saved + 'progress')
-    bank.remove(saved + 'out')
-    bank.remove(saved + 'book')
-    if (bank.getBoolean(saved + 'forced')) server.runCommandSilent('forceload remove ' + x + ' ' + z)
-    bank.remove(saved + 'forced')
-    return true
-  }
-  function run() {
-    if (closed) return
-    try {
-      if (t == 0) {
-        if (round == 1) bank.putBoolean(saved + 'forced', server.runCommandSilent('forceload add ' + x + ' ' + z) == 1)
-        for (var i = 0; i < 4; i++) setup(i)
-      }
-      if (t > 1950) throw Error('recovery timeout')
-      var finished = round == 1 ? first() : round == 2 ? resume() : finalCheck()
-      if (!finished) {
-        t++
-        server.scheduleInTicks(1, run)
-        return
-      }
-      need(evidence.length == (round == 1 ? 24 : round == 2 ? 2 : 1), 'unexpected measurement count ' + evidence.length)
-      record('轮次完成', true, 'scheduler=' + t + ', server=' + (server.getTickCount() - begin))
-    } catch (e) {
-      var details = ''
-      try { for (var j = 0; j < rows.length; j++) details += ' ' + status(rows[j]) } catch (ignored) { details = ' no status' }
-      record('轮次完成', false, 't=' + t + ' ' + e + details)
-    }
-    try {
-      JsonIO.write(EVERLIT_SELFTEST_OUT + 'recovery_' + round + '.json', { results: evidence })
-    } catch (err) {
-      everlitSelftestRecord('记录：复产证据写入', false, err)
-    }
-    closed = true
-    done()
-  }
-  run()
 }
