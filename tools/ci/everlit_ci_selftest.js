@@ -925,7 +925,6 @@ function everlitSelftestLostCity(server) {
   record('废城维度已注册', city != null, String(city))
   if (city == null) return
   var Types = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
-  var Runtime = Java.loadClass('java.lang.Runtime').getRuntime()
   var sample = function (cx0, cz0, n) {
     var t0 = Date.now(), tall = 0, top = -999, chests = 0
     for (var cx = cx0; cx < cx0 + n; cx++) {
@@ -939,14 +938,11 @@ function everlitSelftestLostCity(server) {
     }
     return {ms: Date.now() - t0, chunks: n * n, tall: tall, top: top, blockEntities: chests}
   }
-  var used = function () { return Math.round((Runtime.totalMemory() - Runtime.freeMemory()) / 1048576) }
-  var before = used()
   var a = sample(0, 0, 7)
   var b = sample(40, 40, 7)
   var c = sample(-60, 25, 7)
-  var after = used()
   var all = [a, b, c]
-  var detail = JSON.stringify({areas: all, heapBeforeMiB: before, heapAfterMiB: after})
+  var detail = JSON.stringify({areas: all})
   console.info('[everlit-ci] lostcity ' + detail)
   record('废城三处各 49 个区块生成完成', a.chunks + b.chunks + c.chunks == 147, detail)
   record('废城至少一处有高楼', a.tall + b.tall + c.tall > 0, detail)
