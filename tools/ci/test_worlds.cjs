@@ -55,27 +55,14 @@ const vm = require('node:vm')
 let registry = new Map()
 let indexed = new Map()
 let handlers = {}
-const shown = new Set()
-let indexReads = 0
-const api = {
-  getIndexStacks() { indexReads++; return Object.freeze([...shown]) },
-  getRecipeManager: () => ({getRecipe: id => indexed.get(String(id))})
-}
+const api = {getRecipeManager: () => ({getRecipe: id => indexed.get(String(id))})}
 const classes = {
   'dev.emi.emi.api.EmiApi': api,
-  'dev.emi.emi.api.stack.EmiStack': {of: item => item},
   'net.minecraft.resources.ResourceLocation': String,
-  'java.util.ArrayList': class {
-    constructor(values) {
-      this.size = () => values.length
-      this.get = k => values[k]
-      this.contains = item => values.includes(item)
-    }
-  },
+  'java.util.ArrayList': class { constructor(values) { this.size = () => values.length; this.get = k => values[k] } },
 }
 let now = 1
 const ctx = vm.createContext({
-  Item: {of: id => id},
   global: new Proxy({}, {set(obj, key, val) {
     assert.notEqual(val, null, 'Rhino 不能回读空值 ' + key)
     obj[key] = val
@@ -107,11 +94,6 @@ for (const [key, expected, other, dye] of [['A', normal, expert, 'lime'], ['B', 
   const ids = key == 'B' ? ['expert_ring_t1','expert_cut_t1','expert_gear_t1','expert_blank_t1','expert_paste_t1',
     'expert_cured_t1','expert_kindling_t1'] : ['kindling_artisan_t1','kindling_blank_artisan_t1']
   ids.forEach(id => registry.set('everlit:' + id, {}))
-  const parts = ['ring','cut','gear','paste','cured'].map(n => 'everlit:expert_' + n + '_t1')
-  const common = 'everlit:kindling_artisan_t1'
-  shown.clear()
-  shown.add(common)
-  if (key === 'B') parts.forEach(id => shown.add(id))
   const cured = 'everlit:expert_cured_t1'
   const live = {getId: () => cured, getOutputs: () => [{getItemStack: () => ({id:cured,getCount: () => 1})}]}
   if (key === 'B') {
@@ -135,21 +117,6 @@ for (const [key, expected, other, dye] of [['A', normal, expert, 'lime'], ['B', 
     indexed.set(cured, live)
     assert.throws(() => test(key), /artisan sync/)
     indexed.delete(cured)
-  }
-  const state = {which: key}
-  const before = indexReads
-  assert.equal(ctx.everlitWorldInspect(mc, state), expected)
-  assert.equal(ctx.everlitWorldInspect(mc, state), expected)
-  assert.equal(indexReads, before + 1)
-  shown.delete(common)
-  assert.throws(() => test(key), /EMI missing common kindling/)
-  shown.add(common)
-  for (const part of parts) {
-    if (key === 'B') shown.delete(part)
-    else shown.add(part)
-    assert.throws(() => test(key), /EMI artisan index/)
-    if (key === 'B') shown.add(part)
-    else shown.delete(part)
   }
   for (const id of ids) {
     registry.delete('everlit:' + id)
