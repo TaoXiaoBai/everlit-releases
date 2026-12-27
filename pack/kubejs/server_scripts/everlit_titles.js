@@ -48,6 +48,14 @@ function everlitTitleChoose(player, choice, price) {
       player.tell(Text.translate('everlit.title.locked'))
       return false
     }
+  } else if (choice == 'expert') {
+    // 专家档里点亮长明的人才有。看的是本人点没点亮、这个世界是不是专家档，不看队伍。
+    id = 'expert'
+    if (!data.getBoolean(key + id) && !(player.stages.has('everlit_lit_final') &&
+        global.everlitExpert && global.everlitExpert.on(player.server))) {
+      player.tell(Text.translate('everlit.title.expert_locked'))
+      return false
+    }
   } else if (choice != 'off') {
     if (EVERLIT_TITLE_GUILDS.indexOf(choice) < 0 || EVERLIT_TITLE_COSTS.indexOf(price) < 0) return false
     id = choice + '_' + price
@@ -90,5 +98,6 @@ ServerEvents.commandRegistry(function (event) {
     .executes(everlitTitleAction())
     .then(c.literal('off').executes(everlitTitleAction('off')))
     .then(c.literal('archive').executes(everlitTitleAction('archive')))
+    .then(c.literal('expert').executes(everlitTitleAction('expert')))
     .then(shop))
 })

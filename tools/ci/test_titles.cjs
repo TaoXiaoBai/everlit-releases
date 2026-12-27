@@ -59,7 +59,7 @@ function player(uuid) {
 function run(p, sub) {
   return commands[('everlit_title ' + sub).trim()]({getSource: () => ({getPlayerOrException: () => p})})
 }
-assert.equal(Object.keys(commands).length, 21)
+assert.equal(Object.keys(commands).length, 22)
 const guilds = ['artisan', 'nexus', 'arcane', 'expedition', 'harvest', 'builder']
 for (const guild of guilds) {
   for (const price of [100, 300, 500]) {
@@ -99,4 +99,22 @@ assert.equal(run(collector, 'archive'), 1)
 assert.equal(collector.tab[1][0], 'everlit.title.archive')
 assert.equal(run(player('collector'), 'archive'), 1)
 assert.equal(run(player('someone-else'), 'archive'), 0)
-console.log('Titles: 18 prices, 21 actions, payment, re-selection, account isolation and archive gate passed')
+// 专家档称号：要本人点亮长明，而且这个世界是专家档。两个条件缺一个都不给；拿到以后不再重查。
+const veteran = player('veteran')
+assert.equal(run(veteran, 'expert'), 0)
+assert.equal(veteran.message[0], 'everlit.title.expert_locked')
+veteran.stages.has = k => k === 'everlit_lit_final'
+assert.equal(run(veteran, 'expert'), 0)
+let expertWorld = false
+c.global.everlitExpert = {on: () => expertWorld}
+assert.equal(run(veteran, 'expert'), 0)
+expertWorld = true
+const early = player('early')
+early.stages.has = k => k === 'everlit_lit_ch1'
+assert.equal(run(early, 'expert'), 0)
+assert.equal(run(veteran, 'expert'), 1)
+assert.equal(veteran.tab[1][0], 'everlit.title.expert')
+expertWorld = false
+assert.equal(run(player('veteran'), 'expert'), 1)
+assert.equal(run(player('someone-else'), 'expert'), 0)
+console.log('Titles: 18 prices, 22 actions, payment, re-selection, account isolation, archive gate and expert gate passed')
