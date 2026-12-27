@@ -4684,8 +4684,14 @@ function everlitCiMoored(server, round) {
   var bank = server.persistentData, base = 'everlit_ci_moored_'
   var saved = base + 'vessel', state = base + 'phase', awards = base + 'receipts'
   var token = 'everlit_ci_voyage'
+  // The expert machine manifest is a fixed-size contract. Store supplemental
+  // receipts separately. Every failure still reaches the normal test reporter.
+  var evidence = []
   function check(label, ok, note) {
-    everlitSelftestRecord('记录：潜艇' + round + ' · ' + label, ok, note)
+    var name = '记录：潜艇' + round + ' · ' + label
+    if (round != 3 || !ok) everlitSelftestRecord(name, ok, note)
+    evidence.push({ name: name, ok: !!ok, detail: note })
+    JsonIO.write(EVERLIT_SELFTEST_OUT + 'salvage_' + round + '.json', { results: evidence })
     if (!ok) throw Error(label + ' ' + note)
   }
   function same(e) {
@@ -4735,6 +4741,7 @@ function everlitCiMoored(server, round) {
     check('同艇连交仅记一次', close(vessel) && !close(vessel) && bank.getInt(awards) == 1, 'stage=3')
   } else {
     check('再次重启仍不可重领', bank.getInt(state) == 3 && !close(vessel) && bank.getInt(awards) == 1, 'stage=3')
+    if (evidence.length != 2) throw Error('missing mooring receipts')
     vessel.discard()
     for (var a = -2; a <= 2; a++) for (var b = -2; b <= 2; b++) level.getBlock(x + a, y - 1, z + b).set('minecraft:air')
     bank.remove(saved)

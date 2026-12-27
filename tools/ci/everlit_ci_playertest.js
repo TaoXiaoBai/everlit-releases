@@ -2625,6 +2625,7 @@ PlayerEvents.loggedIn(function (event) {
         everlitPlayertestGroup('实地勘察', function () { everlitPlayertestSurveys(server, player) })
         everlitPlayertestGroup('牧场与水族箱', function () { everlitPlayertestPasture(server, player) })
         everlitPlayertestGroup('旅途食单', function () { everlitPlayertestTasting(server, player) })
+        everlitPlayertestGroup('潜水服补气', function () { everlitCiAirCheck(player) })
         everlitCiSalvage(server, player, function () {
           EVERLIT_PLAYERTEST_SUBMIT_DONE = true
           everlitPlayertestWrite()
@@ -2655,6 +2656,7 @@ function everlitCiSalvage(server, player, done) {
   var direction = 1, acc = 0.33, startZ = 0
   var target = everlitPlayertestTarget(player)
   var owner = global.everlitAccountId(player)
+  var sampleId = 'minecraft:prismarine_shard', crate = null, recovered = false
   var account = key + 'owner', hull = key + 'vessel', phase = key + 'stage', credits = key + 'count'
   function expect(title, ok, detail) {
     everlitPlayertestRecord('潜艇台架 · ' + title, ok, detail)
@@ -2692,6 +2694,8 @@ function everlitCiSalvage(server, player, done) {
     var diff = vessel.getZ() - startZ
     if (data.getInt(phase) == 1 && diff >= 6 && vessel.getWaterHeight() >= 1.5) data.putInt(phase, 2)
     if (data.getInt(phase) != 2 || Math.abs(diff) > 0.8 || vessel.getWaterHeight() < 1.5) return false
+    if (!recovered || String(player.getMainHandItem().id) != sampleId || player.getMainHandItem().getCount() != 1) return false
+    player.getMainHandItem().shrink(1)
     data.putInt(phase, 3)
     data.putInt(credits, data.getInt(credits) + 1)
     return true
@@ -2722,6 +2726,21 @@ function everlitCiSalvage(server, player, done) {
     everlitPlayertestGroup('潜艇台架清理', clean)
     done()
   }
+  function boardAgain() {
+    try {
+      if (vessel == null || !vessel.isAlive()) throw Error('mooring lost')
+      var cargo = player.getMainHandItem().copy()
+      player.setItemInHand(hand, Item.of('minecraft:air'))
+      player.interactOn(vessel, hand)
+      player.setItemInHand(hand, cargo)
+      expect('出舱后重登同艇', aboard() && String(data.getString(hull)) == String(vessel.uuid) && data.getInt(phase) == 2,
+        'elapsed=' + (server.getTickCount() - launch))
+      direction = -1
+      vessel.setAcceleration(-0.25)
+      server.scheduleInTicks(1, step)
+    } catch (e) { finish(e) }
+  }
+  var launch = 0
   function step() {
     try {
       age++
@@ -2745,9 +2764,23 @@ function everlitCiSalvage(server, player, done) {
         data.putString(account, owner)
         expect('同艇同乘员出港抵达', !sample() && data.getInt(phase) == 2 && observed >= 4 && wetTicks > 5,
           'tick=' + age + ' z=' + diff.toFixed(3) + ' wet=' + wetTicks + ' intermediate=' + observed)
-        direction = -1
+        vessel.setAcceleration(0)
+        player.stopRiding()
+        expect('出舱不提前结单', !aboard() && !sample() && data.getInt(credits) == 0, 'paid=0')
+        var cargo = crate.removeItem(0, 1)
+        player.setItemInHand(hand, cargo)
+        recovered = String(cargo.id) == sampleId && cargo.getCount() == 1 && crate.getItem(0).isEmpty()
+        expect('回收箱取样一次', recovered && crate.removeItem(0, 1).isEmpty(), 'count=' + cargo.getCount())
+        server.scheduleInTicks(70, boardAgain)
+        return
       } else if (direction == -1 && diff <= 0.8) {
-        expect('同艇返港只结一次', sample() && !sample() && data.getInt(phase) == 3 && data.getInt(credits) == 1,
+        var actual = player.getMainHandItem().copy()
+        player.setItemInHand(hand, Item.of('minecraft:stone'))
+        expect('错误样品不扣不结', !sample() && data.getInt(credits) == 0 && player.getMainHandItem().getCount() == 1, 'paid=0')
+        player.setItemInHand(hand, actual)
+        var first = sample() && player.getMainHandItem().isEmpty()
+        player.setItemInHand(hand, Item.of(sampleId))
+        expect('同艇返港只结一次', first && !sample() && player.getMainHandItem().getCount() == 1 && data.getInt(phase) == 3 && data.getInt(credits) == 1,
           'tick=' + age + ' peak=' + maxZ.toFixed(3) + ' return=' + diff.toFixed(3) + ' wet=' + wetTicks + ' paid=' + data.getInt(credits))
         expect('水下乘员恢复空气', airUnder > airAtStart && wetTicks >= 10, 'air=' + airAtStart + '->' + airUnder)
         finish(null)
@@ -2767,10 +2800,10 @@ function everlitCiSalvage(server, player, done) {
     server.runCommandSilent('fill ' + xyz(-3, -2, -4) + ' ' + xyz(3, 3, 13) + ' minecraft:water')
     var glass = 'alexscaves:depth_glass', copper = 'minecraft:copper_block'
     var n = 0, panes = 0
-    for (a = -1; a <= 1; a++) for (b = -1; b <= 1; b++) for (c = -1; c <= 1; c++) {
-      if (a == 0 && b == 0 && c == 0) continue
-      var front = c == 1 && b >= 0
-      block(a, b, c).set(front ? glass : copper)
+    for (var a1 = -1; a1 <= 1; a1++) for (var b1 = -1; b1 <= 1; b1++) for (var c1 = -1; c1 <= 1; c1++) {
+      if (a1 == 0 && b1 == 0 && c1 == 0) continue
+      var front = c1 == 1 && b1 >= 0
+      block(a1, b1, c1).set(front ? glass : copper)
       if (front) panes++
       else n++
     }
@@ -2786,12 +2819,15 @@ function everlitCiSalvage(server, player, done) {
     var found = boats()
     if (found.length == 1) vessel = found[0]
     var remains = 0
-    for (a = -1; a <= 1; a++) for (b = -1; b <= 1; b++) for (c = -1; c <= 1; c++) {
-      var id = String(block(a, b, c).id)
+    for (var a2 = -1; a2 <= 1; a2++) for (var b2 = -1; b2 <= 1; b2++) for (var c2 = -1; c2 <= 1; c2++) {
+      var id = String(block(a2, b2, c2).id)
       if (id != 'minecraft:air' && id != 'minecraft:water') remains++
     }
     expect('引擎生成一艇并消耗全结构', vessel != null && n == 20 && panes == 6 && !remains, 'entities=' + found.length + ' left=' + remains)
     server.runCommandSilent('fill ' + xyz(-1, -1, -1) + ' ' + xyz(1, 1, 1) + ' minecraft:water')
+    block(3, 0, 7).set('minecraft:barrel')
+    crate = level.getBlockEntity(new Pos(x + 3, y, z + 7))
+    crate.setItem(0, Item.of(sampleId))
     moved = true
     if (!server.runCommandSilent('tp ' + target + ' ' + xyz(2, 0, 0))) throw Error('tank placement')
     vessel.setDamageLevel(4)
@@ -2808,7 +2844,49 @@ function everlitCiSalvage(server, player, done) {
     expect('未出航不可交差', !sample() && data.getInt(credits) == 0 && data.getInt(phase) == 1, 'paid=0')
     player.setAirSupply(160)
     airAtStart = player.getAirSupply()
+    launch = server.getTickCount()
     vessel.setAcceleration(acc)
     server.scheduleInTicks(1, step)
   } catch (e) { finish(e) }
+}
+
+// Item behavior control. Call the same armor hook directly to isolate zero-air
+// activation from the timing of other food or status effects in this CI world.
+function everlitCiAirCheck(player) {
+  var Gear = Java.loadClass('net.minecraft.world.entity.EquipmentSlot')
+  var Hand = Java.loadClass('net.minecraft.world.InteractionHand')
+  var helmet = player.getItemBySlot(Gear.HEAD).copy()
+  var chest = player.getItemBySlot(Gear.CHEST).copy()
+  var held = player.getMainHandItem().copy()
+  var air = player.getAirSupply()
+  var suit = Item.of('aquamirae:three_bolt_suit')
+  var tank = Item.of('aquamirae:oxygen_tank')
+  function check(label, ok, detail) {
+    everlitPlayertestRecord('潜水服 · ' + label, ok, detail)
+    console.info('[salvage-trial] ' + label + ' ok=' + ok + ' ' + detail)
+  }
+  function tick(amount) {
+    player.setAirSupply(amount)
+    var piece = player.getItemBySlot(Gear.CHEST)
+    piece.getItem().onArmorTick(piece, player.level, player)
+    return 'air=' + player.getAirSupply() + ' worn=' + piece.getDamageValue()
+  }
+  try {
+    player.setItemSlot(Gear.HEAD, Item.of('minecraft:air'))
+    player.setItemSlot(Gear.CHEST, suit)
+    player.setItemInHand(Hand.MAIN_HAND, tank)
+    var alone = tick(0)
+    check('胸甲与手持气罐缺头盔', !tank.isEmpty() && player.getAirSupply() == 0 && suit.getDamageValue() == 0, alone)
+    player.setItemInHand(Hand.MAIN_HAND, Item.of('minecraft:air'))
+    player.setItemSlot(Gear.HEAD, Item.of('aquamirae:three_bolt_helmet'))
+    var one = tick(1)
+    check('尚有一格空气不触发', player.getAirSupply() == 1 && suit.getDamageValue() == 0, one)
+    var zero = tick(0)
+    check('二件套耗尽补气', player.getAirSupply() == 280 && suit.getDamageValue() == 10, zero)
+  } finally {
+    player.setAirSupply(air)
+    player.setItemSlot(Gear.HEAD, helmet)
+    player.setItemSlot(Gear.CHEST, chest)
+    player.setItemInHand(Hand.MAIN_HAND, held)
+  }
 }
