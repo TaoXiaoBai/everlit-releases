@@ -98,7 +98,7 @@ finish() {
     { echo; python3 "$ROOT/tools/ci/audit_log.py" "$OUT"; } >> "$OUT/summary.md" 2>&1 || audit_rc=1
     # 主线、两章非科技路线或导出缺失时阻止通过。个别可选物品只提示。
     { echo; python3 "$ROOT/tools/ci/reach.py" "$OUT"; } >> "$OUT/summary.md" 2>&1 || verify_rc=1
-    { echo; echo "## 六家专家档可达性"; python3 "$ROOT/tools/ci/reach.py" "$OUT/expert"; } >> "$OUT/expert-reach.md" 2>&1 || verify_rc=1
+    { echo; echo "## 六家专家档可达性"; python3 "$ROOT/tools/ci/reach.py" "$OUT/expert" --expert; } >> "$OUT/expert-reach.md" 2>&1 || verify_rc=1
     cat "$OUT/expert-reach.md" >> "$OUT/summary.md"
   fi
   cat "$OUT/summary.md"

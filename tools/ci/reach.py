@@ -2,6 +2,7 @@
 """可达性校验（DESIGN.md H-07，issue #16）。主线连通与两章非科技路线缺失会阻止通过，支线缺项仍作提示。
 
 用法: python tools/ci/reach.py build/boot
+专家档: python tools/ci/reach.py build/boot/expert --expert
 读启动测试导出的全量配方（recipes_all_obj.json、recipes_all_json.json）、全部标签（tags_all.json）、
 注册表（items.json、fluids.json），以及两张源表：
   design/sheets/reach_gates.csv    天然物品从第几章起才拿得到（按维度门槛）
@@ -14,12 +15,15 @@
   二、只能由“它自己压成的块”之类做回来的物品（两步成环：粗铁和粗铁块、钻石和钻石块）。
 这两条以外，在世界里挖得到、但恰好也有配方的东西，要写进 manual_edges.csv，否则会被误报为做不出来。
 """
+import argparse
 import csv
 import json
 import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+
+import ci_inputs
 
 ROOT = Path(__file__).resolve().parents[2]
 CHAPTERS = range(1, 8)
@@ -56,11 +60,20 @@ EARLY_SUPPLY = {
 }
 
 
-def early_supply(recipes, available):
-    wanted = {rid: "i:" + item for item, ids in EARLY_SUPPLY.items() for rid in ids}
-    found = {rid: (outs, ins) for rid, _, outs, ins in recipes if rid in wanted}
+def early_supply(recipes, available, *, expert=False):
+    # 档位由本轮启动指定，不能根据导出的配方猜，或在缺方时退回另一档。
+    ordinary = {rid: "i:" + item for item, ids in EARLY_SUPPLY.items() for rid in ids}
+    pairs = {"everlit:" + c["ordinary"]: "everlit:" + c["expert"] for c in ci_inputs.higher_cases()
+             if "everlit:" + c["ordinary"] in ordinary}
+    wanted = {pairs.get(rid, rid) if expert else rid: product for rid, product in ordinary.items()}
+    forbidden = {alt: rid for rid, alt in pairs.items()} if expert else pairs
+    relevant = wanted.keys() | forbidden.values()
+    found = {rid: (outs, ins) for rid, _, outs, ins in recipes if rid in relevant}
     failed = {}
     for rid, product in wanted.items():
+        if forbidden.get(rid) in found:
+            failed[rid] = [f"不应有另一档配方 {forbidden[rid]}"]
+            continue
         outs, ins = found.get(rid, ([], []))
         if product not in outs or not ins:
             failed[rid] = [f"缺配方、原料或目标产物 {product}"]
@@ -146,7 +159,7 @@ def shop_export(quest, desk, tier, lit, have):
     return "i:" + quest["rewards"][0]["item"]
 
 
-def main(out_dir: Path) -> int:
+def main(out_dir: Path, *, expert=False) -> int:
     reg = out_dir / "registry"
     obj = load(reg / "recipes_all_obj.json")
     js = load(reg / "recipes_all_json.json")
@@ -439,7 +452,7 @@ def main(out_dir: Path) -> int:
         report[n].update(project_routes=rows, previous_complete=previous_complete, lit=lit, complete=complete)
         previous_complete = complete
         if n == 2:
-            supply = report[n]["supply"] = early_supply(recipes, ok)
+            supply = report[n]["supply"] = early_supply(recipes, ok, expert=expert)
             print(f"第二章交叉供料 {supply['checked']} 条，未通过 {len(supply['failed'])} 条")
             for rid, reasons in supply["failed"].items():
                 print(f"- {rid}：{'、'.join(reasons)}")
@@ -651,4 +664,8 @@ def main(out_dir: Path) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(Path(sys.argv[1] if len(sys.argv) > 1 else "build/boot")))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("out_dir", type=Path, nargs="?", default=Path("build/boot"))
+    parser.add_argument("--expert", action="store_true", help="核对专家档的第二章交叉供料")
+    args = parser.parse_args()
+    sys.exit(main(args.out_dir, expert=args.expert))

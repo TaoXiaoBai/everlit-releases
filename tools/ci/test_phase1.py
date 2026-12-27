@@ -813,6 +813,38 @@ class Expansion(unittest.TestCase):
             bad = without + [(rid, "gtceu:assembler", [out], ins)]
             self.assertEqual(set(reach.early_supply(bad, available)["failed"]), {rid})
 
+    def test_cross_supply_requires_only_the_selected_world_recipes(self):
+        # 固定二阶八对编号，包含两条替代方和保留机器前缀的组装机。
+        changed = ("press_artisan_t2", "assembler/kindling_blank_nexus_t2", "rune_socket_t2",
+                   "kindling_blank_expedition_t2", "kindling_blank_harvest_t2",
+                   "kindling_blank_harvest_t2_straw", "kindling_blank_builder_t2",
+                   "kindling_blank_builder_t2_bread")
+        pairs = {}
+        for path in changed:
+            prefix, sep, name = path.rpartition("/")
+            pairs["everlit:" + path] = f"everlit:{prefix}{sep}expert_{name}"
+        normal = {rid: ("i:" + item, [["i:seed"]]) for item, ids in reach.EARLY_SUPPLY.items() for rid in ids}
+        switched = {pairs.get(rid, rid): case for rid, case in normal.items()}
+        self.assertEqual(len(set(switched) & set(normal)), 22)
+        for expert, expected, other in [(False, normal, switched), (True, switched, normal)]:
+            def check(cases):
+                recipes = [(key, "test", [out], ins) for key, (out, ins) in cases.items()]
+                return reach.early_supply(recipes, {"i:seed"}.__contains__, expert=expert)
+
+            self.assertEqual(check(expected), {"checked": 30, "failed": {}})
+            unique = set(expected) - set(other)
+            self.assertEqual(len(unique), 8)
+            self.assertEqual(set(check(other)["failed"]), unique)
+            self.assertEqual(set(check(expected | other)["failed"]), unique)
+            for rid, (product, _) in expected.items():
+                with self.subTest(expert=expert, rid=rid):
+                    absent = expected.copy()
+                    del absent[rid]
+                    self.assertEqual(set(check(absent)["failed"]), {rid})
+                    for bad in [("i:wrong", [["i:seed"]]), (product, []), (product, [[product]]),
+                                (product, [["i:seed"], ["i:unavailable"]])]:
+                        self.assertEqual(set(check(absent | {rid: bad})["failed"]), {rid})
+
     def test_early_supply_batches_and_preserved_shortcuts(self):
         recipes = everlit_gen.read_json(ci_inputs.ROOT / "design/sheets/recipes.json", [])
         rows = {row["id"]: row for row in recipes}
