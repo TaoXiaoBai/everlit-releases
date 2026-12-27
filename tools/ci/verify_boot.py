@@ -464,10 +464,11 @@ def expert_index_tags(ordinary, first, restart):
 
 def expert_switch(rows, ordinary, first, restart):
     """用注册表核对整份 JSON，不能只比数量或产物。跨重启忽略对象键顺序，数组顺序仍检查。"""
-    short, long = [{f"everlit:{r['id']}" for r in rows if r.get("world") == world}
+    variants = everlit_gen.recipe_variants(rows)
+    short, long = [{everlit_gen.recipe_id(r) for r in variants if r.get("world") == world}
                    for world in ("ordinary", "expert")]
-    if len(short) != 2 or len(long) != 7 or short & long:
-        return False, "工匠一阶两条普通、七条专家配方的源表不符"
+    if len(short) != 7 or len(long) != 12 or short & long:
+        return False, "一阶七条普通、十二条专家配方的源表不符"
     for label, (ids, detail) in zip(("普通", "首次专家", "重启专家"), (ordinary, first, restart)):
         if not ids or len(set(ids)) != len(ids) or set(ids) != set(detail):
             return False, f"{label}档注册表与完整配方不符，差集 {sorted(set(ids) ^ set(detail))[:6]}"
@@ -478,32 +479,51 @@ def expert_switch(rows, ordinary, first, restart):
         return False, "普通档出现长配方或丢失短配方"
     expected = set(base) - short | long
     if expected != set(initial) or expected != set(again):
-        return False, "专家档没有精确替换两条普通配方"
+        return False, "专家档没有精确替换七条普通配方"
     diff = [k for k in expected if initial[k] != again[k] or (k not in long and base[k] != initial[k])]
     if diff:
         return False, f"其他配方或重启后数据变化 {sorted(diff)[:6]}"
     return True, f"普通 {len(base)} 条，专家 {len(initial)} 条，共用 {len(base) - len(short)} 条完整配方一致，两次专家档逐条相同"
 
 
-def expert_batches(test, runs):
+def expert_batches(test, runs, crafts):
     """缺项、重复、过早结束、少批次或缺少堵料记录都不算通过。"""
     results = test.get("results", [])
-    if not test.get("finished") or len(runs) != 7 or len(results) != 9:
-        return False, "专家档自测或机台清单不完整"
+    if not test.get("finished") or len(runs) != 9 or len(crafts) != 19 or len(results) != 31:
+        return False, "专家档自测、合成或机台清单不完整"
     bad = [r.get("name", "?") for r in results if r.get("ok") is not True]
-    names = {r.get("name") for r in results}
-    if len(names) != len(results) or not {"第 0 刻专家档只有长配方且没有标记", "机器实跑：读到了清单"} <= names:
-        return False, "缺少第 0 刻或机台清单证据"
-    if len({run["id"] for run in runs}) != 7:
-        return False, "专家档机台编号重复"
+    receipts = {r.get("name"): r.get("detail", "") for r in results}
+    required = {"第 0 刻专家档只有长配方且没有标记", "机器实跑：读到了清单", "合成：读到了测试清单"}
+    if len(receipts) != len(results) or not required <= receipts.keys():
+        return False, "缺少第 0 刻、合成或机台清单证据"
+    if len({run["id"] for run in runs}) != 9 or len({c["name"] for c in crafts}) != 19:
+        return False, "专家档实跑编号重复"
+    for craft in crafts:
+        name = "合成：" + craft["name"]
+        detail = receipts.get(name, "")
+        recipe = "everlit:" + craft["name"].split("（")[0]
+        if not detail or (not craft["negative"] and not detail.endswith("配方 " + recipe)):
+            bad.append(name)
     for run in runs:
-        items = [r for r in results if r["name"].startswith("机器实跑：" + run["id"] + "（" + run["kind"] + "，")]
-        batches = 8 if run["id"] == "expert_cured_t1" else 2
-        if len(items) != 1 or f"同机连续 {batches} 批，含全部副产物" not in items[0]["detail"]:
+        kind = run["kind"] + (" " + run["block"] if run.get("block") else "")
+        items = [r for r in results if r["name"].startswith("机器实跑：" + run["id"] + "（" + kind + "，")]
+        batches = {"expert_cured_t1": 8, "expert_kindling_nexus_t1": 4,
+                   "expert_kindling_blank_harvest_t1": 4}.get(run["id"], 2)
+        if len(items) != 1:
             bad.append(run["id"])
-        elif run["kind"] not in ("create:cutting", "create:splashing") and "220 刻" not in items[0]["detail"]:
-            bad.append(run["id"] + " 缺堵料恢复")
-    return not bad, "未通过 " + "、".join(bad) if bad else "9/9，七台实跑，四盆一炉堵料 220 刻，两批成品和全部副产物"
+            continue
+        detail = items[0]["detail"]
+        needed = [f"同机连续 {batches} 批，含全部副产物"]
+        if run["kind"] not in ("create:cutting", "create:splashing"):
+            needed.append("220 刻")
+        if batches == 4:
+            needed.extend(["普通投料 220 刻未启动", "出口堵料 220 刻未扣原料", run["outputs"][0][0] + "×16"])
+            if run["kind"] == "gtceu":
+                needed.extend([f"第 {i} 批命中 {run['verify_recipe']}" for i in range(1, 5)])
+            else:
+                needed.extend(["粗布同格 220 刻未启动", "minecraft:bowl×16"])
+        bad.extend(run["id"] + " 缺" + mark for mark in needed if mark not in detail)
+    return not bad, "未通过 " + "、".join(bad) if bad else "31/31，九台实跑、十九项合成，五家各四批，含普通投料反例、堵料恢复与退还"
 
 
 def main(out_dir: Path) -> int:
@@ -677,7 +697,7 @@ def main(out_dir: Path) -> int:
         for folder in (reg, out_dir / "second/registry", out_dir / "expert/registry")]))
     expert = load(reg / "selftest_expert.json") or {}
     expected = load(reg / "expert_expected.json") or {}
-    report("专家档实跑", *expert_batches(expert, expected.get("runs", [])))
+    report("专家档实跑", *expert_batches(expert, expected.get("runs", []), expected.get("crafts", [])))
     extra_sections = list(selftest_notes)
     expert_log = ["## 专家档实跑明细", "", "| 项目 | 结果 | 说明 |", "| --- | --- | --- |"]
     for row in expert.get("results", []):

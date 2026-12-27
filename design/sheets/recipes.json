@@ -125,7 +125,11 @@
   "keep": [
    "everlit:hunt_license_ch1"
   ],
-  "source": "D-62，远征会第 6 步。一阶猎证不消耗（D-56）"
+  "source": "D-62，远征会第 6 步。一阶猎证不消耗（D-56）",
+  "expert_cost": {
+   "item": "minecraft:bone",
+   "count": 3
+  }
  },
  {
   "id": "kindling_expedition_t1",
@@ -474,7 +478,11 @@
   ],
   "duration": 200,
   "eut": 8,
-  "source": "D-62，枢机会第 7 步。蒸汽合金炉能做；焦炭来自焦炉，焦炉同时出杂酚油（副产物，不抽走会占满焦炉的液体槽）"
+  "source": "D-62，枢机会第 7 步。蒸汽合金炉能做；焦炭来自焦炉，焦炉同时出杂酚油（副产物，不抽走会占满焦炉的液体槽）",
+  "expert_cost": {
+   "item": "gtceu:coke_gem",
+   "count": 2
+  }
  },
  {
   "id": "kindling_blank_arcane_t1",
@@ -496,7 +504,11 @@
   ],
   "test_remains": [
    "botania:manasteel_nugget"
-  ]
+  ],
+  "expert_cost": {
+   "item": "botania:livingrock",
+   "count": 4
+  }
  },
  {
   "id": "kindling_arcane_t1",
@@ -555,7 +567,11 @@
    "farmersdelight:fish_stew",
    "farmersdelight:canvas"
   ],
-  "source": "D-62，丰饶会第 5 步。厨锅：四道菜加一块粗布；四道菜的碗由厨锅退出来"
+  "source": "D-62，丰饶会第 5 步。厨锅：四道菜加粗布，粗布每块占一格；四道菜的碗由厨锅退出来",
+  "expert_cost": {
+   "item": "farmersdelight:canvas",
+   "count": 2
+  }
  },
  {
   "id": "kindling_harvest_t1",
@@ -650,7 +666,11 @@
   "keep": [
    "everlit:permit_t1"
   ],
-  "source": "D-62，营造会第 6 步。许可证不消耗"
+  "source": "D-62，营造会第 6 步。许可证不消耗",
+  "expert_cost": {
+   "item": "everlit:builder_panel_t1",
+   "count": 6
+  }
  },
  {
   "id": "kindling_builder_t1",

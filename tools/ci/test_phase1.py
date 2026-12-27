@@ -11,6 +11,7 @@ import json
 import math
 import os
 import re
+from itertools import combinations
 from pathlib import Path
 import tempfile
 import unittest
@@ -1088,8 +1089,13 @@ class Expansion(unittest.TestCase):
         expert = {r["id"]: r for r in everlit_gen.world_recipes(rows, "expert")}
         short = {"kindling_blank_artisan_t1", "kindling_artisan_t1"}
         long = {f"expert_{part}_t1" for part in ("ring", "cut", "gear", "blank", "paste", "cured", "kindling")}
+        short |= {"kindling_nexus_t1", "kindling_blank_arcane_t1", "kindling_blank_expedition_t1",
+                  "kindling_blank_harvest_t1", "kindling_blank_builder_t1"}
+        long |= {"expert_" + k for k in short if "artisan" not in k}
         self.assertEqual(ordinary.keys() - expert.keys(), short)
         self.assertEqual(expert.keys() - ordinary.keys(), long)
+        self.assertEqual({k: ordinary[k] for k in ordinary.keys() & expert.keys()},
+                         {k: expert[k] for k in ordinary.keys() & expert.keys()})
         ring = expert["expert_ring_t1"]
         for bad in [dict(ring, world="expertt"), dict(ring, type="gtceu"), dict(ring, world="ordinary"),
                     dict(ring, id="kindling_builder_t1"), dict(ring, replaces=["minecraft:iron_ingot"])]:
@@ -1104,15 +1110,19 @@ class Expansion(unittest.TestCase):
             only = json.loads((folder / "expert_expected.json").read_text())
             actual = {r["id"]: r for r in only["runs"]}
             expected = json.loads((folder / "recipes_expected.json").read_text())
-            self.assertEqual(set(only["present"]), {"everlit:" + i for i in long})
-            self.assertEqual(set(only["absent"]), {"everlit:" + i for i in short | {"expert_marker"}})
+            self.assertEqual(set(only["present"]), {everlit_gen.recipe_id(expert[i]) for i in long})
+            self.assertEqual(set(only["absent"]), {everlit_gen.recipe_id(ordinary[i]) for i in short} |
+                             {"everlit:expert_marker"})
+            self.assertIn("everlit:alloy_smelter/expert_kindling_nexus_t1", only["present"])
             self.assertTrue(set(only["present"]) <= set(expected["absent"]))
             self.assertTrue("everlit:expert_marker" in expected["absent"])
-            self.assertEqual(len(only["runs"]), 7)
-            self.assertEqual(set(actual), long)
+            self.assertEqual(len(only["runs"]), 9)
+            self.assertEqual(set(actual), {k for k in long if expert[k]["type"] != "shapeless"})
+            self.assertEqual(len(only["crafts"]), 19)
+            self.assertEqual(sum(c["negative"] for c in only["crafts"]), 7)
             for sample in json.loads((ci_inputs.ROOT / "tools/ci/material_runs.json").read_text()):
                 self.assertIn(sample, normal)
-            self.assertTrue(short <= {r["id"] for r in normal})
+            self.assertTrue({k for k in short if ordinary[k]["type"] != "shapeless"} <= {r["id"] for r in normal})
             self.assertFalse(long & {r["id"] for r in normal})
         def step(table, name, machine, ingredients, products):
             self.assertEqual(table[name]["kind"], machine)
@@ -1135,6 +1145,82 @@ class Expansion(unittest.TestCase):
         self.assertEqual(actual[cured[8:]]["ticks"], 200)
         step(actual, "expert_kindling_t1", "create:mixing", [cured] * 4 + [paste], finish)
         self.assertEqual(self.quests["ch1_tribute_artisan"]["tasks"], [{"submit": fire, "count": 16}])
+
+    def test_expert_batch_costs(self):
+        # 额外的耗材必须来自原配方，设备、回收、证件、产量和前置不变。
+        rows = everlit_gen.tiered_recipes(ci_inputs.ROOT / "design/sheets")
+        snapshot = copy.deepcopy(rows)
+        ordinary, expert = [{r["id"]: r for r in everlit_gen.world_recipes(rows, mode)}
+                            for mode in ("ordinary", "expert")]
+        self.assertEqual(rows, snapshot)
+        costs = {"nexus": ("gtceu:coke_gem", 1, 2), "arcane": ("botania:livingrock", 2, 4),
+                 "expedition": ("minecraft:bone", 2, 3), "harvest": ("farmersdelight:canvas", 1, 2),
+                 "builder": ("everlit:builder_panel_t1", 4, 6)}
+        totals = {}
+        for guild, (item, old, new) in costs.items():
+            key = "kindling_nexus_t1" if guild == "nexus" else f"kindling_blank_{guild}_t1"
+            a, b = ordinary[key], expert["expert_" + key]
+            expected = dict(a, world="expert", id=b["id"])
+            if guild == "harvest":
+                pot = a["json"]
+                self.assertEqual(pot["ingredients"].count({"item": item}), old)
+                expected["json"] = dict(pot, ingredients=pot["ingredients"] + [{"item": item}])
+                self.assertEqual(len(b["json"]["ingredients"]), 6)
+                self.assertEqual(b["json"]["result"]["count"], 4)
+            else:
+                field = "inputs" if guild == "nexus" else "ingredients"
+                token = item if old == 1 else f"{old}x {item}"
+                self.assertEqual(everlit_gen.expand(a[field]).count(item), old)
+                expected[field] = [f"{new}x {item}" if x == token else x for x in a[field]]
+                self.assertEqual(everlit_gen.expand(b[field]).count(item), new)
+                if guild == "nexus":
+                    self.assertEqual((b["machine"], b["eut"], b["duration"], b["outputs"]),
+                                     ("alloy_smelter", 8, 200, ["4x everlit:kindling_nexus_t1"]))
+                else:
+                    self.assertEqual(b["count"], 4)
+                    self.assertEqual(len(ci_inputs._grid(b)), 9)
+            self.assertEqual(b, expected)
+            totals[guild] = new * 4
+        self.assertEqual(totals, {"nexus": 8, "arcane": 16, "expedition": 12, "harvest": 8, "builder": 24})
+        groups = list(combinations(["artisan", *costs], 3))
+        self.assertEqual(len(groups), 20)
+        self.assertIn(("arcane", "expedition", "harvest"), groups)
+        for group in groups:
+            for guild in group:
+                self.assertEqual(self.quests["ch1_tribute_" + guild]["tasks"],
+                                 [{"submit": f"everlit:kindling_{guild}_t1", "count": 16}])
+
+    def test_expert_bad_batch(self):
+        rows = {r["id"]: r for r in everlit_gen.tiered_recipes(ci_inputs.ROOT / "design/sheets")}
+        sample = rows["kindling_blank_builder_t1"]
+        for edit in (dict(world="ordinary"), dict(replaces=["minecraft:iron_ingot"]),
+                     dict(id="kindling_blank_builder_t2"), dict(type="gtceu"),
+                     *(dict(expert_cost={"item": item, "count": count}) for item, count in (
+                         ("everlit:builder_panel_t1", 4), ("everlit:builder_panel_t1", 9),
+                         ("everlit:permit_t1", 2), ("minecraft:bone", 2), ("everlit:builder_panel_t1", 4.5)))):
+            with self.assertRaises(ValueError):
+                everlit_gen.build_recipes([{**sample, **edit}])
+        for key, item in [("kindling_blank_harvest_t1", "farmersdelight:canvas"),
+                          ("kindling_blank_arcane_t1", "botania:manasteel_ingot")]:
+            with self.assertRaises(ValueError):
+                everlit_gen.build_recipes([dict(rows[key], expert_cost={"item": item, "count": 3})])
+        with self.assertRaises(ValueError):
+            everlit_gen.build_recipes([sample, {"id": "expert_" + sample["id"]}])
+
+    def test_expert_task_quantities(self):
+        for loc, marker, expected in [
+                ("zh_cn", "专家档", ("专家档加 2 块", "专家档 4 块", "专家档放 3 根", "2 块，分放两格", "专家档用 6 个")),
+                ("en_us", "Expert", ("2 in Expert", "4 in Expert", "3 in Expert", "separate slots", "6 in Expert"))]:
+            lang = json.loads((ci_inputs.ROOT / f"pack/kubejs/assets/everlit/lang/{loc}.json").read_text())
+            for key, qty in zip(("nexus_kindling", "arcane_blank", "expedition_blank", "harvest_blank", "builder_blank"), expected):
+                line = lang[everlit_quests.client_key(f"everlit.quest.{key}.text0")]
+                self.assertIn(qty, line)
+                self.assertIn(marker, line)
+            for key in ("expedition_pair", "builder_gravel", "nexus_coke", "arcane_livingrock", "harvest_canvas",
+                        "ch1_harvest_first", "ch1_builder_first", "auto1_builder_8", "auto1_harvest_8"):
+                self.assertIn(marker, lang[everlit_quests.client_key(f"everlit.quest.{key}.text0")])
+            self.assertIn("五家" if loc == "zh_cn" else "five guilds", lang["everlit.expert.line"])
+            self.assertIn("六家" if loc == "zh_cn" else "six Tier I", lang["everlit.expert.started"])
 
     def test_expert_optional_card(self):
         q = self.quests["artisan_expert"]
@@ -1217,7 +1303,7 @@ class Expansion(unittest.TestCase):
     def test_expert_failure_evidence(self):
         rows = everlit_gen.tiered_recipes(ci_inputs.ROOT / "design/sheets")
         def example(which):
-            details = {"everlit:" + r["id"]: r for r in everlit_gen.world_recipes(rows, which)}
+            details = {everlit_gen.recipe_id(r): r for r in everlit_gen.world_recipes(rows, which)}
             return list(details), details
         ordinary, active = example("ordinary"), example("expert")
         def check(ordinary, active, restart):
@@ -1225,7 +1311,7 @@ class Expansion(unittest.TestCase):
         self.assertTrue(check(ordinary, active, active))
         self.assertFalse(check(ordinary, ordinary, active))
         self.assertFalse(check(ordinary, active, ordinary))
-        for k in ("everlit:expert_marker", "everlit:kindling_artisan_t1"):
+        for k in ["everlit:expert_marker", *(ordinary[1].keys() - active[1].keys())]:
             contaminated = active[0] + [k], {**active[1], k: {}}
             self.assertFalse(check(ordinary, contaminated, contaminated))
         self.assertFalse(check(ordinary, (active[0][:-1], active[1]), active))
@@ -1235,24 +1321,44 @@ class Expansion(unittest.TestCase):
             self.assertFalse(check(ordinary, active, damaged))
             if rid in ordinary[1]:
                 self.assertFalse(check(ordinary, damaged, damaged))
-        runs = ci_inputs.machine_runs([r for r in rows if r.get("world") == "expert"], include_materials=False)
-        entries = [dict(name=k, ok=True, detail="") for k in ("机器实跑：读到了清单", "第 0 刻专家档只有长配方且没有标记")]
+        exclusive = [r for r in active[1].values() if r.get("world") == "expert"]
+        runs = ci_inputs.machine_runs(exclusive, include_materials=False)
+        crafts = ci_inputs.expert_crafts(exclusive, ordinary[1].values())
+        entries = [dict(name=k, ok=True, detail="") for k in
+                   ("机器实跑：读到了清单", "第 0 刻专家档只有长配方且没有标记", "合成：读到了测试清单")]
+        for craft in crafts:
+            detail = "做不出任何东西" if craft["negative"] else "配方 everlit:" + craft["name"].split("（")[0]
+            entries.append(dict(name="合成：" + craft["name"], ok=True, detail=detail))
+        offset = len(entries)
         for run in runs:
             n = 8 if run["id"] == "expert_cured_t1" else 2
-            entries.append(dict(name="机器实跑：" + run["id"] + "（" + run["kind"] + "，测试）", ok=True,
-                                detail=f"堵料 220 刻，同机连续 {n} 批，含全部副产物"))
+            detail = "堵料 220 刻"
+            kind = run["kind"]
+            if kind in ("gtceu", "farmersdelight:cooking"):
+                n = 4
+                detail = "普通投料 220 刻未启动，出口堵料 220 刻未扣原料，" + run["outputs"][0][0] + "×16"
+                if kind == "gtceu":
+                    kind += " " + run["block"]
+                    detail += "".join(f"第 {i} 批命中 {run['verify_recipe']}" for i in range(1, 5))
+                else:
+                    detail += "粗布同格 220 刻未启动，minecraft:bowl×16"
+            entries.append(dict(name="机器实跑：" + run["id"] + "（" + kind + "，测试）", ok=True,
+                                detail=f"{detail}，同机连续 {n} 批，含全部副产物"))
         def batches(items, finished=True):
-            return verify_boot.expert_batches({"finished": finished, "results": items}, runs)[0]
+            return verify_boot.expert_batches({"finished": finished, "results": items}, runs, crafts)[0]
         self.assertTrue(batches(entries))
         self.assertFalse(batches(entries, False))
         for i, entry in enumerate(entries):
             self.assertFalse(batches(entries[:i] + entries[i + 1:]))
             self.assertFalse(batches(entries[:i] + [{**entry, "ok": False}] + entries[i + 1:]))
-            if i >= 2:
+            self.assertFalse(batches(entries[:i] + [entries[i - 1]] + entries[i + 1:]))
+            if i >= offset:
                 self.assertFalse(batches(entries[:i] + [{**entry, "detail": "220 刻"}] + entries[i + 1:]))
-                if runs[i - 2]["kind"] not in ("create:cutting", "create:splashing"):
+                if runs[i - offset]["kind"] not in ("create:cutting", "create:splashing"):
                     self.assertFalse(batches(entries[:i] + [{**entry, "detail": entry["detail"].replace("220", "20")}] +
                                              entries[i + 1:]))
+        for marker in ("minecraft:bowl×16", "普通投料", "粗布同格", "第 4 批命中", "配方 everlit:", "出口堵料"):
+            self.assertFalse(batches([{**e, "detail": e["detail"].replace(marker, "")} for e in entries]))
 
     def test_artisan_tier_pages(self):
         outputs = self.assert_guild_pages("artisan", 48, [17, 16, 17, 13, 13, 10, 8])

@@ -14,13 +14,21 @@ function everlitWorldExpect(which) {
   }
 }
 
-// 机台配方逐条查客户端管理器，EMI 另实查固化胚，三档都不能留下另一种配方。
+// 六家一阶逐条查客户端管理器，EMI 另实查固化胚，三档都不能留下另一种配方。
 function everlitWorldArtisan(mc, state, manager, RL) {
   var b = state.which == 'B'
   var vanilla = mc.level.getRecipeManager()
   var long = ['expert_ring_t1', 'expert_cut_t1', 'expert_gear_t1', 'expert_blank_t1',
     'expert_paste_t1', 'expert_cured_t1', 'expert_kindling_t1']
   var short = ['kindling_blank_artisan_t1', 'kindling_artisan_t1']
+  var costs = {arcane: ['botania:livingrock', 2, 4], expedition: ['minecraft:bone', 2, 3],
+    harvest: ['farmersdelight:canvas', 1, 2], builder: ['everlit:builder_panel_t1', 4, 6]}
+  Object.keys(costs).forEach(function (guild) {
+    short.push('kindling_blank_' + guild + '_t1')
+    long.push('expert_kindling_blank_' + guild + '_t1')
+  })
+  short.push('alloy_smelter/kindling_nexus_t1')
+  long.push('alloy_smelter/expert_kindling_nexus_t1')
   var seen = []
   long.concat(short, ['expert_marker']).forEach(function (id) {
     var loc = new RL('everlit:' + id)
@@ -29,6 +37,17 @@ function everlitWorldArtisan(mc, state, manager, RL) {
     if (vanilla.byKey(loc).isPresent() != expected || (item != null && !expected)) throw Error('artisan sync ' + id)
     if (item != null) seen.push(id)
   })
+  // 检查客户端收到的实际原料格数。GT 合金炉堆叠数量在专服以真实进出料核对。
+  if (!state.artisanChecked) {
+    Object.keys(costs).forEach(function (guild) {
+      var loc = new RL('everlit:' + (b ? 'expert_' : '') + 'kindling_blank_' + guild + '_t1')
+      var slots = vanilla.byKey(loc).orElse(null).getIngredients()
+      var sample = Item.of(costs[guild][0])
+      var count = 0
+      for (var i = 0; i < slots.size(); i++) if (slots.get(i).test(sample)) count++
+      if (count != costs[guild][b ? 2 : 1]) throw Error('client batch inputs ' + guild + ' ' + count)
+    })
+  }
   var cured = manager.getRecipe(new RL('everlit:expert_cured_t1'))
   if (b) {
     if (!cured || String(cured.getId()) != 'everlit:expert_cured_t1') throw Error('missing expert smelting')

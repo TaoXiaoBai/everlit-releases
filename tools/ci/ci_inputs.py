@@ -39,15 +39,44 @@ def _grid(recipe):
     return cells
 
 
+def expert_crafts(expert, ordinary):
+    """三条无序方各做四批，逐批核对退还。旧用量、差一份和缺证件不能过。"""
+    tests = []
+    by_id = {r["id"]: r for r in ordinary}
+    for r in expert:
+        if r["type"] != "shapeless":
+            continue
+        base = by_id[r["id"].removeprefix("expert_")]
+        normal, full = _grid(base), _grid(r)
+        extra = next(x for x in full if x and full.count(x) > normal.count(x))
+        def add(label, grid, negative=False):
+            tests.append({"name": r["id"] + label, "grid": grid, "out": r["output"],
+                          "count": 0 if negative else r["count"], "negative": negative, "stage": "",
+                          "remains": [] if negative else r.get("test_remains", r.get("keep", []))})
+        add("", full)
+        add("（第二批）", full[::-1])
+        add("（第三批）", full[3:] + full[:3])
+        add("（第四批）", full[6:] + full[:6])
+        add("（普通用量）", normal, True)
+        if full.count(extra) > normal.count(extra) + 1:
+            short = full.copy()
+            short[short.index(extra)] = ""
+            add("（少一份）", short, True)
+        for kept in r.get("keep", []):
+            add("（不放证件）", ["" if x == kept else x for x in full], True)
+    return tests
+
+
 def write_recipe_tests(out_dir: Path):
     """按 recipes.json 生成自测要用的清单：每条工作台配方实际合成一次；每条配方都要在游戏里；被替换的旧配方都不在了。"""
     all_recipes = everlit_gen.tiered_recipes(ROOT / "design" / "sheets")
     recipes = everlit_gen.world_recipes(all_recipes, "ordinary")
-    expert = [r for r in all_recipes if r.get("world") == "expert"]
-    absent = ["everlit:" + r["id"] for r in expert] + ["everlit:expert_marker"]
-    exclusive = {"runs": machine_runs(expert, include_materials=False),
-                 "present": ["everlit:" + r["id"] for r in expert],
-                 "absent": ["everlit:" + r["id"] for r in recipes if r.get("world") == "ordinary"] +
+    expert = [r for r in everlit_gen.world_recipes(all_recipes, "expert") if r.get("world") == "expert"]
+    ids = [everlit_gen.recipe_id(r) for r in expert]
+    absent = ids + ["everlit:expert_marker"]
+    exclusive = {"runs": machine_runs(expert, include_materials=False), "crafts": expert_crafts(expert, recipes),
+                 "present": ids,
+                 "absent": [everlit_gen.recipe_id(r) for r in recipes if r.get("world") == "ordinary"] +
                            ["everlit:expert_marker"]}
     (out_dir / "expert_expected.json").write_text(json.dumps(exclusive), encoding="utf-8")
     crafts, present = [], []
@@ -153,7 +182,7 @@ def machine_runs(recipes, *, include_materials=True):
                    "inputs": [_counted(x) for x in r["inputs"]], "fluids": fluids,
                    "outputs": outputs, "ticks": int(r["duration"])}
             if r.get("not_consumable") or r.get("fluid_outputs") or rid.startswith("nexus_part_") or rid in (
-                    "kindling_nexus_t4", "kindling_nexus_t5", "kindling_nexus_t6"):
+                    "expert_kindling_nexus_t1", "kindling_nexus_t4", "kindling_nexus_t5", "kindling_nexus_t6"):
                 run["verify_recipe"] = f"everlit:{r['machine']}/{rid}"
                 run["reusable"] = r.get("not_consumable", [])
             runs.append(run)

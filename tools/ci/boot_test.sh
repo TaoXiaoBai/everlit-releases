@@ -2,7 +2,7 @@
 # 启动测试：装 Forge 服务端，从专服包安装模组，然后用同一个世界启动三次。
 #   第一次：启动到 "Done"，导出注册表，跑脚本自测，留下一座点亮的灯塔后关服。
 #   第二次：确认灯塔的登记和方块都还在，检查专家档首次生效。
-#   第三次：核对专家档持久化，实跑一阶七条专用配方。
+#   第三次：核对专家档持久化，实跑一阶九条机器和三条工作台专用配方。
 # 结果写到 build/boot/。退出码 0 表示全部通过：三次都启动成功、KubeJS 没有报错、
 # 注册表已导出、启动后核对通过、总日志审计通过。
 set -uo pipefail
@@ -98,7 +98,7 @@ finish() {
     { echo; python3 "$ROOT/tools/ci/audit_log.py" "$OUT"; } >> "$OUT/summary.md" 2>&1 || audit_rc=1
     # 主线、两章非科技路线或导出缺失时阻止通过。个别可选物品只提示。
     { echo; python3 "$ROOT/tools/ci/reach.py" "$OUT"; } >> "$OUT/summary.md" 2>&1 || verify_rc=1
-    { echo; echo "## 工匠专家档可达性"; python3 "$ROOT/tools/ci/reach.py" "$OUT/expert"; } >> "$OUT/expert-reach.md" 2>&1 || verify_rc=1
+    { echo; echo "## 六家专家档可达性"; python3 "$ROOT/tools/ci/reach.py" "$OUT/expert"; } >> "$OUT/expert-reach.md" 2>&1 || verify_rc=1
     cat "$OUT/expert-reach.md" >> "$OUT/summary.md"
   fi
   cat "$OUT/summary.md"

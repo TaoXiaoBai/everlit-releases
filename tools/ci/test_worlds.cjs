@@ -107,7 +107,19 @@ for (const [key, expected, other, dye] of [['A', normal, expert, 'lime'], ['B', 
   registry = new Map(indexed)
   const ids = key == 'B' ? ['expert_ring_t1','expert_cut_t1','expert_gear_t1','expert_blank_t1','expert_paste_t1',
     'expert_cured_t1','expert_kindling_t1'] : ['kindling_artisan_t1','kindling_blank_artisan_t1']
-  ids.forEach(id => registry.set('everlit:' + id, {}))
+  const ordinary = ['kindling_blank_arcane_t1', 'kindling_blank_expedition_t1', 'kindling_blank_harvest_t1',
+    'kindling_blank_builder_t1', 'alloy_smelter/kindling_nexus_t1']
+  const adjusted = ordinary.map(id => id.replace('kindling_', 'expert_kindling_'))
+  ids.push(...(key == 'B' ? adjusted : ordinary))
+  const samples = new Map()
+  for (const [i, [item, amount]] of [
+    ['botania:livingrock', key == 'B' ? 4 : 2], ['minecraft:bone', key == 'B' ? 3 : 2],
+    ['farmersdelight:canvas', key == 'B' ? 2 : 1], ['everlit:builder_panel_t1', key == 'B' ? 6 : 4]
+  ].entries()) {
+    const id = (key == 'B' ? adjusted : ordinary)[i]
+    samples.set(id, {getIngredients: () => ({size: () => amount + 1, get: n => ({test: v => v == item && n < amount})})})
+  }
+  ids.forEach(id => registry.set('everlit:' + id, samples.get(id) || {}))
   const parts = ['ring','cut','gear','paste','cured'].map(n => 'everlit:expert_' + n + '_t1')
   const common = 'everlit:kindling_artisan_t1'
   shown.clear()
@@ -152,10 +164,21 @@ for (const [key, expected, other, dye] of [['A', normal, expert, 'lime'], ['B', 
     if (key === 'B') shown.add(part)
     else shown.delete(part)
   }
+  for (const id of (key == 'B' ? ordinary : adjusted)) {
+    for (const entries of [indexed, registry]) {
+      entries.set('everlit:' + id, {})
+      assert.throws(() => test(key), /artisan sync/)
+      entries.delete('everlit:' + id)
+    }
+  }
   for (const id of ids) {
     registry.delete('everlit:' + id)
     assert.throws(() => test(key), /artisan sync/)
-    registry.set('everlit:' + id, {})
+    if (samples.has(id)) {
+      registry.set('everlit:' + id, {getIngredients: () => ({size: () => 0})})
+      assert.throws(() => test(key), /client batch inputs/)
+    }
+    registry.set('everlit:' + id, samples.get(id) || {})
   }
   assert.equal(test(key), expected)
   for (const entries of [indexed, registry]) {

@@ -248,31 +248,82 @@ def machine_script(sheets):
     return "\n".join([*lines, "}", ""]).encode("utf-8")
 
 
-def world_recipes(recipes, world):
-    """一份源表，两套互斥的工匠一阶。不能误把打错的模式当成共用配方。"""
-    if world not in ("ordinary", "expert"):
-        raise ValueError(f"未知世界类型 {world}")
+def recipe_id(recipe):
+    """GregTech 会在编号前加机器名。"""
+    prefix = recipe["machine"] + "/" if recipe["type"] == "gtceu" else ""
+    return f"{NAMESPACE}:{prefix}{recipe['id']}"
+
+
+def expert_batch(recipe, cost):
+    """同一条配方只多用一种已有耗材，保留产量、证件、余料、设备与耗时。"""
+    if not isinstance(cost, dict) or set(cost) != {"item", "count"} or not isinstance(cost["item"], str):
+        raise ValueError(f"专家投料需要材料和数量，检查 {recipe['id']}")
+    item, count = cost["item"], cost["count"]
+    kinds = {"kindling_nexus_t1": "gtceu", "kindling_blank_harvest_t1": "custom",
+             **{f"kindling_blank_{g}_t1": "shapeless" for g in ("arcane", "expedition", "builder")}}
+    if (type(count) is not int or not 2 <= count <= 9
+            or recipe["type"] != kinds.get(recipe["id"]) or recipe.get("replaces") or "world" in recipe
+            or item in recipe.get("keep", []) or any(a == item for a, _ in recipe.get("leave", []))):
+        raise ValueError(f"专家投料只能增加一阶指定配方的一种消耗品，检查 {recipe['id']}")
+    result = dict(recipe, id="expert_" + recipe["id"], world="expert")
+    if recipe["type"] == "custom":
+        pot = recipe["json"]
+        ingredients = pot["ingredients"]
+        extra = count - ingredients.count({"item": item})
+        if (pot["type"] != "farmersdelight:cooking" or item != "farmersdelight:canvas"
+                or not 0 < extra < count or len(ingredients) + extra > 6):
+            raise ValueError("专家厨锅只能在六格内增加粗布")
+        result["json"] = dict(pot, ingredients=ingredients + [{"item": item}] * extra)
+    else:
+        field = "inputs" if recipe["type"] == "gtceu" else "ingredients"
+        inputs = list(recipe[field])
+        slots = [i for i, value in enumerate(inputs) if item in expand([value])]
+        if len(slots) != 1 or len(expand([inputs[slots[0]]])) >= count:
+            raise ValueError(f"专家投料必须增加已有材料，检查 {recipe['id']}")
+        inputs[slots[0]] = f"{count}x {item}"
+        if field == "ingredients" and len(expand(inputs)) > 9:
+            raise ValueError(f"专家工作台超过九格，检查 {recipe['id']}")
+        result[field] = inputs
+    return result
+
+
+def recipe_variants(recipes):
+    """工匠整条换工序。其余五家从普通方派生，不维护两份基础用料。"""
     allowed = {
         "ordinary": {"kindling_blank_artisan_t1", "kindling_artisan_t1"},
         "expert": {f"expert_{part}_t1" for part in ("ring", "cut", "gear", "blank", "paste", "cured", "kindling")},
     }
+    result = []
     for recipe in recipes:
-        if "world" not in recipe:
+        if "expert_cost" in recipe:
+            base = recipe.copy()
+            cost = base.pop("expert_cost")
+            result.extend([dict(base, world="ordinary"), expert_batch(base, cost)])
             continue
         # 归位会先移除原配方，不能让一档的改动波及另一档。
-        if (recipe["id"] not in allowed.get(recipe["world"], set())
-                or recipe["type"] != "custom" or recipe.get("replaces")):
-            raise ValueError(f"仅工匠一阶无归位替换的自定义配方可按世界切换，检查 {recipe['id']}")
-    return [r for r in recipes if r.get("world", world) == world]
+        if "world" in recipe and (recipe["id"] not in allowed.get(recipe["world"], set())
+                                  or recipe["type"] != "custom" or recipe.get("replaces")):
+            raise ValueError(f"仅工匠一阶无归位替换的自定义配方可整条切换，检查 {recipe['id']}")
+        result.append(recipe)
+    if len({r["id"] for r in result}) != len(result):
+        raise ValueError("按世界展开后的配方编号重复")
+    return result
+
+
+def world_recipes(recipes, world):
+    if world not in ("ordinary", "expert"):
+        raise ValueError(f"未知世界类型 {world}")
+    return [r for r in recipe_variants(recipes) if r.get("world", world) == world]
 
 
 def build_recipes(recipes):
     lines = [HEADER.format(source="design/sheets/recipes.json"),
              "ServerEvents.recipes(function (event) {"]
+    recipes = recipe_variants(recipes)
     if any("world" in r for r in recipes):
-        world_recipes(recipes, "ordinary")
         lines.append("  var expert = global.everlitExpert.recipes(event)")
     for r in recipes:
+        condition = {"ordinary": "if (!expert) ", "expert": "if (expert) ", None: ""}[r.get("world")]
         rid = f"{NAMESPACE}:{r['id']}"
         lines.append(f"  // {r['id']}：{r.get('source', '')}")
         # 配方归位：先删掉别的模组原来的配方，再加上带工艺核心的新配方
@@ -284,7 +335,6 @@ def build_recipes(recipes):
         elif r["type"] == "shapeless":
             call = f"event.shapeless({out}, {js(expand(r['ingredients']))})"
         elif r["type"] == "custom":
-            condition = {"ordinary": "if (!expert) ", "expert": "if (expert) ", None: ""}[r.get("world")]
             lines.append(f"  {condition}event.custom({js(r['json'])}).id({js(rid)})")
             continue
         elif r["type"] == "gtceu":
@@ -300,7 +350,7 @@ def build_recipes(recipes):
             if r.get("fluid_outputs"):
                 stacks = [spec.rsplit(" ", 1) for spec in r["fluid_outputs"]]
                 products = ".outputFluids(" + ", ".join(f"Fluid.of({js(fid)}, {int(n)})" for fid, n in stacks) + ")"
-            lines.append(f"  event.recipes.gtceu.{r['machine']}({js(rid)}).itemInputs({inputs}){lenses}{fluids}"
+            lines.append(f"  {condition}event.recipes.gtceu.{r['machine']}({js(rid)}).itemInputs({inputs}){lenses}{fluids}"
                          f".itemOutputs({outputs}){products}.duration({int(r['duration'])}).EUt({int(r['eut'])})")
             continue
         else:
@@ -312,7 +362,7 @@ def build_recipes(recipes):
         # 合成后在格子里留下的副产物：[原料, 换成的物品]
         for used, left in r.get("leave", []):
             call += f".replaceIngredient({js(used)}, {js(left)})"
-        lines.append(f"  {call}.id({js(rid)})")
+        lines.append(f"  {condition}{call}.id({js(rid)})")
     lines.append("})")
     return "\n".join(lines) + "\n"
 

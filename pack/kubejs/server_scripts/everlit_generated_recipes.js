@@ -17,7 +17,9 @@ ServerEvents.recipes(function (event) {
   // leather_from_flesh_t1：D-62，远征会第 4 步。烟熏炉把腐肉熏成皮革
   event.custom({"type": "minecraft:smoking", "ingredient": {"item": "minecraft:rotten_flesh"}, "result": "minecraft:leather", "experience": 0.1, "cookingtime": 200}).id("everlit:leather_from_flesh_t1")
   // kindling_blank_expedition_t1：D-62，远征会第 6 步。一阶猎证不消耗（D-56）
-  event.shapeless(Item.of("everlit:kindling_blank_expedition_t1", 4), ["minecraft:leather", "minecraft:fermented_spider_eye", "minecraft:bone", "minecraft:bone", "minecraft:gunpowder", "everlit:hunt_license_ch1"]).keepIngredient("everlit:hunt_license_ch1").id("everlit:kindling_blank_expedition_t1")
+  if (!expert) event.shapeless(Item.of("everlit:kindling_blank_expedition_t1", 4), ["minecraft:leather", "minecraft:fermented_spider_eye", "minecraft:bone", "minecraft:bone", "minecraft:gunpowder", "everlit:hunt_license_ch1"]).keepIngredient("everlit:hunt_license_ch1").id("everlit:kindling_blank_expedition_t1")
+  // expert_kindling_blank_expedition_t1：D-62，远征会第 6 步。一阶猎证不消耗（D-56）
+  if (expert) event.shapeless(Item.of("everlit:kindling_blank_expedition_t1", 4), ["minecraft:leather", "minecraft:fermented_spider_eye", "minecraft:bone", "minecraft:bone", "minecraft:bone", "minecraft:gunpowder", "everlit:hunt_license_ch1"]).keepIngredient("everlit:hunt_license_ch1").id("everlit:expert_kindling_blank_expedition_t1")
   // kindling_expedition_t1：D-62，远征会第 7 步。砧板用刀切，每个火种胚出一个火种和一份骨粉（副产物）
   event.custom({"type": "farmersdelight:cutting", "ingredients": [{"item": "everlit:kindling_blank_expedition_t1"}], "tool": [{"type": "farmersdelight:tool_action", "action": "knife_dig"}, {"tag": "forge:tools/knives"}], "result": [{"item": "everlit:kindling_expedition_t1"}, {"item": "minecraft:bone_meal"}]}).id("everlit:kindling_expedition_t1")
   // kindling_blank_artisan_t1：D-62，工匠会第 6 步。动力冲压机压在工作盆上，不加热
@@ -41,19 +43,27 @@ ServerEvents.recipes(function (event) {
   // kindling_blank_nexus_t1：D-62，枢机会第 6 步。蒸汽合金炉能做
   event.recipes.gtceu.alloy_smelter("everlit:kindling_blank_nexus_t1").itemInputs("2x gtceu:bronze_plate", "gtceu:red_alloy_ingot").itemOutputs("4x everlit:kindling_blank_nexus_t1").duration(200).EUt(8)
   // kindling_nexus_t1：D-62，枢机会第 7 步。蒸汽合金炉能做；焦炭来自焦炉，焦炉同时出杂酚油（副产物，不抽走会占满焦炉的液体槽）
-  event.recipes.gtceu.alloy_smelter("everlit:kindling_nexus_t1").itemInputs("4x everlit:kindling_blank_nexus_t1", "gtceu:coke_gem").itemOutputs("4x everlit:kindling_nexus_t1").duration(200).EUt(8)
+  if (!expert) event.recipes.gtceu.alloy_smelter("everlit:kindling_nexus_t1").itemInputs("4x everlit:kindling_blank_nexus_t1", "gtceu:coke_gem").itemOutputs("4x everlit:kindling_nexus_t1").duration(200).EUt(8)
+  // expert_kindling_nexus_t1：D-62，枢机会第 7 步。蒸汽合金炉能做；焦炭来自焦炉，焦炉同时出杂酚油（副产物，不抽走会占满焦炉的液体槽）
+  if (expert) event.recipes.gtceu.alloy_smelter("everlit:expert_kindling_nexus_t1").itemInputs("4x everlit:kindling_blank_nexus_t1", "2x gtceu:coke_gem").itemOutputs("4x everlit:kindling_nexus_t1").duration(200).EUt(8)
   // kindling_blank_arcane_t1：D-62，秘法会第 5 步。魔力钢锭合成后留下一个魔钢粒（副产物）
-  event.shapeless(Item.of("everlit:kindling_blank_arcane_t1", 4), ["botania:manasteel_ingot", "ars_nouveau:source_gem", "botania:livingrock", "botania:livingrock", "botania:mana_powder"]).replaceIngredient("botania:manasteel_ingot", "botania:manasteel_nugget").id("everlit:kindling_blank_arcane_t1")
+  if (!expert) event.shapeless(Item.of("everlit:kindling_blank_arcane_t1", 4), ["botania:manasteel_ingot", "ars_nouveau:source_gem", "botania:livingrock", "botania:livingrock", "botania:mana_powder"]).replaceIngredient("botania:manasteel_ingot", "botania:manasteel_nugget").id("everlit:kindling_blank_arcane_t1")
+  // expert_kindling_blank_arcane_t1：D-62，秘法会第 5 步。魔力钢锭合成后留下一个魔钢粒（副产物）
+  if (expert) event.shapeless(Item.of("everlit:kindling_blank_arcane_t1", 4), ["botania:manasteel_ingot", "ars_nouveau:source_gem", "botania:livingrock", "botania:livingrock", "botania:livingrock", "botania:livingrock", "botania:mana_powder"]).replaceIngredient("botania:manasteel_ingot", "botania:manasteel_nugget").id("everlit:expert_kindling_blank_arcane_t1")
   // kindling_arcane_t1：docs/ch1.md 第 3 节，秘法会。魔力池灌注，每个耗魔力 1000
   event.custom({"type": "botania:mana_infusion", "input": {"item": "everlit:kindling_blank_arcane_t1"}, "output": {"item": "everlit:kindling_arcane_t1"}, "mana": 1000}).id("everlit:kindling_arcane_t1")
-  // kindling_blank_harvest_t1：D-62，丰饶会第 5 步。厨锅：四道菜加一块粗布；四道菜的碗由厨锅退出来
-  event.custom({"type": "farmersdelight:cooking", "recipe_book_tab": "meals", "ingredients": [{"item": "farmersdelight:beef_stew"}, {"item": "farmersdelight:vegetable_soup"}, {"item": "farmersdelight:fried_rice"}, {"item": "farmersdelight:fish_stew"}, {"item": "farmersdelight:canvas"}], "result": {"item": "everlit:kindling_blank_harvest_t1", "count": 4}, "experience": 0.5, "cookingtime": 200}).id("everlit:kindling_blank_harvest_t1")
+  // kindling_blank_harvest_t1：D-62，丰饶会第 5 步。厨锅：四道菜加粗布，粗布每块占一格；四道菜的碗由厨锅退出来
+  if (!expert) event.custom({"type": "farmersdelight:cooking", "recipe_book_tab": "meals", "ingredients": [{"item": "farmersdelight:beef_stew"}, {"item": "farmersdelight:vegetable_soup"}, {"item": "farmersdelight:fried_rice"}, {"item": "farmersdelight:fish_stew"}, {"item": "farmersdelight:canvas"}], "result": {"item": "everlit:kindling_blank_harvest_t1", "count": 4}, "experience": 0.5, "cookingtime": 200}).id("everlit:kindling_blank_harvest_t1")
+  // expert_kindling_blank_harvest_t1：D-62，丰饶会第 5 步。厨锅：四道菜加粗布，粗布每块占一格；四道菜的碗由厨锅退出来
+  if (expert) event.custom({"type": "farmersdelight:cooking", "recipe_book_tab": "meals", "ingredients": [{"item": "farmersdelight:beef_stew"}, {"item": "farmersdelight:vegetable_soup"}, {"item": "farmersdelight:fried_rice"}, {"item": "farmersdelight:fish_stew"}, {"item": "farmersdelight:canvas"}, {"item": "farmersdelight:canvas"}], "result": {"item": "everlit:kindling_blank_harvest_t1", "count": 4}, "experience": 0.5, "cookingtime": 200}).id("everlit:expert_kindling_blank_harvest_t1")
   // kindling_harvest_t1：D-62，丰饶会第 6 步。营火或者炉灶上烤，一个火种胚出一个火种
   event.custom({"type": "minecraft:campfire_cooking", "ingredient": {"item": "everlit:kindling_blank_harvest_t1"}, "result": "everlit:kindling_harvest_t1", "experience": 0.35, "cookingtime": 600}).id("everlit:kindling_harvest_t1")
   // builder_panel_t1：D-62，营造会第 5 步。工作盆压：石砖、木板、玻璃各四块，加一个红砖块；副产物沙砾，不取走会占满工作盆的输出
   event.custom({"type": "create:compacting", "ingredients": [{"tag": "minecraft:stone_bricks"}, {"tag": "minecraft:stone_bricks"}, {"tag": "minecraft:stone_bricks"}, {"tag": "minecraft:stone_bricks"}, {"tag": "minecraft:planks"}, {"tag": "minecraft:planks"}, {"tag": "minecraft:planks"}, {"tag": "minecraft:planks"}, {"tag": "forge:glass"}, {"tag": "forge:glass"}, {"tag": "forge:glass"}, {"tag": "forge:glass"}, {"item": "minecraft:bricks"}], "results": [{"item": "everlit:builder_panel_t1", "count": 2}, {"item": "minecraft:gravel"}]}).id("everlit:builder_panel_t1")
   // kindling_blank_builder_t1：D-62，营造会第 6 步。许可证不消耗
-  event.shapeless(Item.of("everlit:kindling_blank_builder_t1", 4), ["everlit:builder_panel_t1", "everlit:builder_panel_t1", "everlit:builder_panel_t1", "everlit:builder_panel_t1", "everlit:permit_t1"]).keepIngredient("everlit:permit_t1").id("everlit:kindling_blank_builder_t1")
+  if (!expert) event.shapeless(Item.of("everlit:kindling_blank_builder_t1", 4), ["everlit:builder_panel_t1", "everlit:builder_panel_t1", "everlit:builder_panel_t1", "everlit:builder_panel_t1", "everlit:permit_t1"]).keepIngredient("everlit:permit_t1").id("everlit:kindling_blank_builder_t1")
+  // expert_kindling_blank_builder_t1：D-62，营造会第 6 步。许可证不消耗
+  if (expert) event.shapeless(Item.of("everlit:kindling_blank_builder_t1", 4), ["everlit:builder_panel_t1", "everlit:builder_panel_t1", "everlit:builder_panel_t1", "everlit:builder_panel_t1", "everlit:builder_panel_t1", "everlit:builder_panel_t1", "everlit:permit_t1"]).keepIngredient("everlit:permit_t1").id("everlit:expert_kindling_blank_builder_t1")
   // kindling_builder_t1：D-62，营造会第 7 步。熔炉烧，一个火种胚出一个火种
   event.custom({"type": "minecraft:smelting", "ingredient": {"item": "everlit:kindling_blank_builder_t1"}, "result": "everlit:kindling_builder_t1", "experience": 0.35, "cookingtime": 200}).id("everlit:kindling_builder_t1")
   // supply_electron_lv：docs/ch2.md §3，电子管自动装配，保留手工配方
