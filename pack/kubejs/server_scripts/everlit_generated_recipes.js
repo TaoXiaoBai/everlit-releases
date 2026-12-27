@@ -77,7 +77,9 @@ ServerEvents.recipes(function (event) {
   // supply_baguette_altar：docs/ch2.md §3，保留面包坊原料与每批三根法棍的产量
   event.custom({"type": "botania:runic_altar", "ingredients": [{"item": "bakery:sweet_dough"}, {"item": "bakery:dough"}, {"item": "bakery:yeast"}], "mana": 2000, "output": {"item": "bakery:baguette", "count": 3}}).id("everlit:supply_baguette_altar")
   // press_artisan_t2：二阶校准机芯。工作盆先分流金属粒。
-  event.custom({"type": "create:compacting", "ingredients": [{"item": "create:precision_mechanism"}, {"tag": "forge:plates/brass"}], "results": [{"item": "everlit:press_artisan_t2"}, {"item": "gtceu:brass_nugget"}]}).id("everlit:press_artisan_t2")
+  if (!expert) event.custom({"type": "create:compacting", "ingredients": [{"item": "create:precision_mechanism"}, {"tag": "forge:plates/brass"}], "results": [{"item": "everlit:press_artisan_t2"}, {"item": "gtceu:brass_nugget"}]}).id("everlit:press_artisan_t2")
+  // expert_press_artisan_t2：二阶校准机芯。工作盆先分流金属粒。
+  if (expert) event.custom({"type": "create:compacting", "ingredients": [{"item": "create:precision_mechanism"}, {"tag": "forge:plates/brass"}, {"tag": "forge:plates/brass"}], "results": [{"item": "everlit:press_artisan_t2"}, {"item": "gtceu:brass_nugget"}]}).id("everlit:expert_press_artisan_t2")
   // kindling_blank_artisan_t2：二阶工匠。三乘三动力合成器用槽盖封住上下两行中格，四角黄铜板。
   event.custom({"type": "create:mechanical_crafting", "acceptMirrored": false, "key": {"B": {"tag": "forge:plates/brass"}, "T": {"item": "create:electron_tube"}, "M": {"item": "everlit:press_artisan_t2"}}, "pattern": ["B B", "TMT", "B B"], "result": {"item": "everlit:kindling_blank_artisan_t2", "count": 4}}).id("everlit:kindling_blank_artisan_t2")
   // kindling_artisan_t2：二阶工匠。烈焰粉在收尾时放，一次四个。
@@ -85,11 +87,15 @@ ServerEvents.recipes(function (event) {
   // press_nexus_t2：二阶屏蔽电路。工作盆先分流金属粒。
   event.custom({"type": "create:compacting", "ingredients": [{"item": "gtceu:basic_electronic_circuit"}, {"item": "minecraft:iron_ingot"}], "results": [{"item": "everlit:press_nexus_t2"}, {"item": "minecraft:iron_nugget"}]}).id("everlit:press_nexus_t2")
   // kindling_blank_nexus_t2：二阶枢机。LV 组装机改用屏蔽电路，做四个胚。
-  event.recipes.gtceu.assembler("everlit:kindling_blank_nexus_t2").itemInputs("everlit:press_nexus_t2", "2x create:electron_tube", "2x gtceu:steel_plate").itemOutputs("4x everlit:kindling_blank_nexus_t2").duration(300).EUt(30)
+  if (!expert) event.recipes.gtceu.assembler("everlit:kindling_blank_nexus_t2").itemInputs("everlit:press_nexus_t2", "2x create:electron_tube", "2x gtceu:steel_plate").itemOutputs("4x everlit:kindling_blank_nexus_t2").duration(300).EUt(30)
+  // expert_kindling_blank_nexus_t2：二阶枢机。LV 组装机改用屏蔽电路，做四个胚。
+  if (expert) event.recipes.gtceu.assembler("everlit:expert_kindling_blank_nexus_t2").itemInputs("everlit:press_nexus_t2", "2x create:electron_tube", "3x gtceu:steel_plate").itemOutputs("4x everlit:kindling_blank_nexus_t2").duration(300).EUt(30)
   // kindling_nexus_t2：二阶枢机。复用蒸汽合金炉，焦炉记得抽走杂酚油。
   event.recipes.gtceu.alloy_smelter("everlit:kindling_nexus_t2").itemInputs("4x everlit:kindling_blank_nexus_t2", "gtceu:coke_gem").itemOutputs("4x everlit:kindling_nexus_t2").duration(200).EUt(8)
   // rune_socket_t2：二阶秘法。每锭在原格留一粒魔钢。
-  event.shapeless(Item.of("everlit:rune_socket_t2", 1), ["botania:livingrock", "botania:livingrock", "botania:manasteel_ingot", "botania:manasteel_ingot"]).replaceIngredient("botania:manasteel_ingot", "botania:manasteel_nugget").id("everlit:rune_socket_t2")
+  if (!expert) event.shapeless(Item.of("everlit:rune_socket_t2", 1), ["botania:livingrock", "botania:livingrock", "botania:manasteel_ingot", "botania:manasteel_ingot"]).replaceIngredient("botania:manasteel_ingot", "botania:manasteel_nugget").id("everlit:rune_socket_t2")
+  // expert_rune_socket_t2：二阶秘法。每锭在原格留一粒魔钢。
+  if (expert) event.shapeless(Item.of("everlit:rune_socket_t2", 1), ["botania:livingrock", "botania:livingrock", "botania:livingrock", "botania:manasteel_ingot", "botania:manasteel_ingot"]).replaceIngredient("botania:manasteel_ingot", "botania:manasteel_nugget").id("everlit:expert_rune_socket_t2")
   // kindling_blank_arcane_t2：二阶秘法。封顶另需活石一块，火之符文退回。真空管路线，得四个胚。
   event.custom({"type": "botania:runic_altar", "ingredients": [{"item": "botania:rune_fire"}, {"item": "ars_nouveau:fire_essence"}, {"item": "gtceu:vacuum_tube"}, {"item": "everlit:rune_socket_t2"}], "mana": 8000, "output": {"item": "everlit:kindling_blank_arcane_t2", "count": 4}}).id("everlit:kindling_blank_arcane_t2")
   // kindling_blank_arcane_t2_rune：二阶秘法。封顶另需活石一块，火之符文退回。双符文与魔力珍珠替代真空管，得两个胚。
@@ -97,23 +103,33 @@ ServerEvents.recipes(function (event) {
   // kindling_arcane_t2：二阶符文火种每个耗 1000 魔力。
   event.custom({"type": "botania:mana_infusion", "input": {"item": "everlit:kindling_blank_arcane_t2"}, "output": {"item": "everlit:kindling_arcane_t2"}, "mana": 1000}).id("everlit:kindling_arcane_t2")
   // kindling_blank_expedition_t2：二阶猎证留在工作台，合四个狩猎火种胚。
-  event.shapeless(Item.of("everlit:kindling_blank_expedition_t2", 4), ["minecraft:blaze_powder", "minecraft:blaze_powder", "minecraft:magma_cream", "minecraft:magma_cream", "minecraft:bone", "minecraft:bone", "botania:rune_fire", "everlit:hunt_license_ch2"]).keepIngredient("everlit:hunt_license_ch2").id("everlit:kindling_blank_expedition_t2")
+  if (!expert) event.shapeless(Item.of("everlit:kindling_blank_expedition_t2", 4), ["minecraft:blaze_powder", "minecraft:blaze_powder", "minecraft:magma_cream", "minecraft:magma_cream", "minecraft:bone", "minecraft:bone", "botania:rune_fire", "everlit:hunt_license_ch2"]).keepIngredient("everlit:hunt_license_ch2").id("everlit:kindling_blank_expedition_t2")
+  // expert_kindling_blank_expedition_t2：二阶猎证留在工作台，合四个狩猎火种胚。
+  if (expert) event.shapeless(Item.of("everlit:kindling_blank_expedition_t2", 4), ["minecraft:blaze_powder", "minecraft:blaze_powder", "minecraft:magma_cream", "minecraft:magma_cream", "minecraft:bone", "minecraft:bone", "minecraft:bone", "botania:rune_fire", "everlit:hunt_license_ch2"]).keepIngredient("everlit:hunt_license_ch2").id("everlit:expert_kindling_blank_expedition_t2")
   // smoked_hunt_t2：烟熏炉每个 100 刻。
   event.custom({"type": "minecraft:smoking", "ingredient": {"item": "everlit:kindling_blank_expedition_t2"}, "result": "everlit:smoked_hunt_t2", "experience": 0.0, "cookingtime": 100}).id("everlit:smoked_hunt_t2")
   // kindling_expedition_t2：烟熏胚切成火种和骨粉。
   event.custom({"type": "farmersdelight:cutting", "ingredients": [{"item": "everlit:smoked_hunt_t2"}], "tool": [{"type": "farmersdelight:tool_action", "action": "knife_dig"}, {"tag": "forge:tools/knives"}], "result": [{"item": "everlit:kindling_expedition_t2"}, {"item": "minecraft:bone_meal"}]}).id("everlit:kindling_expedition_t2")
   // kindling_blank_harvest_t2：二阶丰饶。红葡萄酒、法棍、三道正餐，加一个二阶营造构件得四个胚。
-  event.custom({"type": "farmersdelight:cooking", "recipe_book_tab": "meals", "ingredients": [{"item": "vinery:red_wine"}, {"item": "bakery:baguette"}, {"item": "farmersdelight:pasta_with_meatballs"}, {"item": "farmersdelight:ratatouille"}, {"item": "farmersdelight:steak_and_potatoes"}, {"item": "everlit:builder_panel_t2"}], "result": {"item": "everlit:kindling_blank_harvest_t2", "count": 4}, "experience": 1.0, "cookingtime": 400}).id("everlit:kindling_blank_harvest_t2")
+  if (!expert) event.custom({"type": "farmersdelight:cooking", "recipe_book_tab": "meals", "ingredients": [{"item": "vinery:red_wine"}, {"item": "bakery:baguette"}, {"item": "farmersdelight:pasta_with_meatballs"}, {"item": "farmersdelight:ratatouille"}, {"item": "farmersdelight:steak_and_potatoes"}, {"item": "everlit:builder_panel_t2"}], "result": {"item": "everlit:kindling_blank_harvest_t2", "count": 4}, "experience": 1.0, "cookingtime": 400}).id("everlit:kindling_blank_harvest_t2")
+  // expert_kindling_blank_harvest_t2：二阶丰饶。红葡萄酒、法棍、三道正餐，加一个二阶营造构件得四个胚。
+  if (expert) event.custom({"type": "farmersdelight:cooking", "recipe_book_tab": "meals", "ingredients": [{"item": "vinery:red_wine"}, {"item": "bakery:baguette"}, {"item": "farmersdelight:pasta_with_meatballs"}, {"item": "farmersdelight:ratatouille"}, {"item": "farmersdelight:steak_and_potatoes"}, {"item": "everlit:builder_panel_t2"}], "result": {"item": "everlit:kindling_blank_harvest_t2", "count": 4}, "experience": 1.0, "cookingtime": 500}).id("everlit:expert_kindling_blank_harvest_t2")
   // kindling_blank_harvest_t2_straw：二阶丰饶。红葡萄酒、法棍、三道正餐，加一把草秆得两个胚。
-  event.custom({"type": "farmersdelight:cooking", "recipe_book_tab": "meals", "ingredients": [{"item": "vinery:red_wine"}, {"item": "bakery:baguette"}, {"item": "farmersdelight:pasta_with_meatballs"}, {"item": "farmersdelight:ratatouille"}, {"item": "farmersdelight:steak_and_potatoes"}, {"item": "farmersdelight:straw"}], "result": {"item": "everlit:kindling_blank_harvest_t2", "count": 2}, "experience": 0.5, "cookingtime": 400}).id("everlit:kindling_blank_harvest_t2_straw")
+  if (!expert) event.custom({"type": "farmersdelight:cooking", "recipe_book_tab": "meals", "ingredients": [{"item": "vinery:red_wine"}, {"item": "bakery:baguette"}, {"item": "farmersdelight:pasta_with_meatballs"}, {"item": "farmersdelight:ratatouille"}, {"item": "farmersdelight:steak_and_potatoes"}, {"item": "farmersdelight:straw"}], "result": {"item": "everlit:kindling_blank_harvest_t2", "count": 2}, "experience": 0.5, "cookingtime": 400}).id("everlit:kindling_blank_harvest_t2_straw")
+  // expert_kindling_blank_harvest_t2_straw：二阶丰饶。红葡萄酒、法棍、三道正餐，加一把草秆得两个胚。
+  if (expert) event.custom({"type": "farmersdelight:cooking", "recipe_book_tab": "meals", "ingredients": [{"item": "vinery:red_wine"}, {"item": "bakery:baguette"}, {"item": "farmersdelight:pasta_with_meatballs"}, {"item": "farmersdelight:ratatouille"}, {"item": "farmersdelight:steak_and_potatoes"}, {"item": "farmersdelight:straw"}], "result": {"item": "everlit:kindling_blank_harvest_t2", "count": 2}, "experience": 0.5, "cookingtime": 500}).id("everlit:expert_kindling_blank_harvest_t2_straw")
   // kindling_harvest_t2：二阶灶台火种胚逐个切分，草秆留给下一锅。
   event.custom({"type": "farmersdelight:cutting", "ingredients": [{"item": "everlit:kindling_blank_harvest_t2"}], "tool": [{"type": "farmersdelight:tool_action", "action": "knife_dig"}, {"tag": "forge:tools/knives"}], "result": [{"item": "everlit:kindling_harvest_t2"}, {"item": "farmersdelight:straw"}]}).id("everlit:kindling_harvest_t2")
   // builder_panel_t2：二阶营造。每压用两个平滑石英块和两枚铁币，分流一份沙砾。
   event.custom({"type": "create:compacting", "ingredients": [{"item": "minecraft:nether_bricks"}, {"item": "minecraft:nether_bricks"}, {"item": "minecraft:nether_bricks"}, {"tag": "minecraft:terracotta"}, {"tag": "minecraft:terracotta"}, {"tag": "minecraft:terracotta"}, {"item": "minecraft:smooth_quartz"}, {"item": "minecraft:smooth_quartz"}, {"item": "lightmanscurrency:coin_iron"}, {"item": "lightmanscurrency:coin_iron"}], "results": [{"item": "everlit:builder_panel_t2", "count": 2}, {"item": "minecraft:gravel"}]}).id("everlit:builder_panel_t2")
   // kindling_blank_builder_t2：二阶营造。法棍与四个构件合四个胚，许可证留下。
-  event.shapeless(Item.of("everlit:kindling_blank_builder_t2", 4), ["everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "bakery:baguette", "everlit:permit_t2"]).keepIngredient("everlit:permit_t2").id("everlit:kindling_blank_builder_t2")
+  if (!expert) event.shapeless(Item.of("everlit:kindling_blank_builder_t2", 4), ["everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "bakery:baguette", "everlit:permit_t2"]).keepIngredient("everlit:permit_t2").id("everlit:kindling_blank_builder_t2")
+  // expert_kindling_blank_builder_t2：二阶营造。法棍与四个构件合四个胚，许可证留下。
+  if (expert) event.shapeless(Item.of("everlit:kindling_blank_builder_t2", 4), ["everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "bakery:baguette", "everlit:permit_t2"]).keepIngredient("everlit:permit_t2").id("everlit:expert_kindling_blank_builder_t2")
   // kindling_blank_builder_t2_bread：二阶营造。没有烤炉时用一块面包顶替法棍，四个构件只合两个胚，每个胚的构件加倍，许可证留下。
-  event.shapeless(Item.of("everlit:kindling_blank_builder_t2", 2), ["everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "minecraft:bread", "everlit:permit_t2"]).keepIngredient("everlit:permit_t2").id("everlit:kindling_blank_builder_t2_bread")
+  if (!expert) event.shapeless(Item.of("everlit:kindling_blank_builder_t2", 2), ["everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "minecraft:bread", "everlit:permit_t2"]).keepIngredient("everlit:permit_t2").id("everlit:kindling_blank_builder_t2_bread")
+  // expert_kindling_blank_builder_t2_bread：二阶营造。没有烤炉时用一块面包顶替法棍，四个构件只合两个胚，每个胚的构件加倍，许可证留下。
+  if (expert) event.shapeless(Item.of("everlit:kindling_blank_builder_t2", 2), ["everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "everlit:builder_panel_t2", "minecraft:bread", "everlit:permit_t2"]).keepIngredient("everlit:permit_t2").id("everlit:expert_kindling_blank_builder_t2_bread")
   // kindling_builder_t2：二阶营造。熔炉每个胚烧 200 刻。
   event.custom({"type": "minecraft:smelting", "ingredient": {"item": "everlit:kindling_blank_builder_t2"}, "result": "everlit:kindling_builder_t2", "experience": 0.0, "cookingtime": 200}).id("everlit:kindling_builder_t2")
   // beacon_brazier_t2：docs/ch2.md 第 6 节；2.0：火种改为任意行会的同阶火种

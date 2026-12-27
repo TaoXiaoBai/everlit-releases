@@ -39,8 +39,42 @@ def _grid(recipe):
     return cells
 
 
+# 专家二阶起，独立列出获准的差额。游戏只读 recipes.json，测试不能直接拿修改后的配方当答案。
+# 键为未加机器前缀的普通编号，值为工位、耗材（或炉时）、普通和专家的每批总量。
+HIGHER_COSTS = {
+    "press_artisan_t2": ("create:compacting", "#forge:plates/brass", 1, 2),
+    "kindling_blank_nexus_t2": ("assembler", "gtceu:steel_plate", 2, 3),
+    "rune_socket_t2": ("shapeless", "botania:livingrock", 2, 3),
+    "kindling_blank_expedition_t2": ("shapeless", "minecraft:bone", 2, 3),
+    "kindling_blank_harvest_t2": ("farmersdelight:cooking", "cookingtime", 400, 500),
+    "kindling_blank_harvest_t2_straw": ("farmersdelight:cooking", "cookingtime", 400, 500),
+    "kindling_blank_builder_t2": ("shapeless", "everlit:builder_panel_t2", 4, 6),
+    "kindling_blank_builder_t2_bread": ("shapeless", "everlit:builder_panel_t2", 4, 6),
+}
+
+
+def higher_cases():
+    """客户端和专服共用的核对清单。普通与专家分别核对 ID，不能只对数量。"""
+    cases = []
+    for key, (station, item, normal, expert) in HIGHER_COSTS.items():
+        prefix = "assembler/" if station == "assembler" else ""
+        crafts = 0
+        if station == "shapeless":
+            # 4 次正例、普通用量、少一件（若不同）、漏证件。
+            permit = "expedition" in key or "builder" in key or key.startswith("kiln_batch_")
+            crafts = 5 + (expert > normal + 1) + permit
+        cases.append({"ordinary": prefix + key, "expert": prefix + "expert_" + key,
+                      "station": station, "item": item, "normal": normal, "target": expert, "crafts": crafts})
+    return cases
+
+
+def expert_sizes():
+    cases = higher_cases()
+    return (9 + sum(not c["crafts"] for c in cases), 19 + sum(c["crafts"] for c in cases))
+
+
 def expert_crafts(expert, ordinary):
-    """三条无序方各做四批，逐批核对退还。旧用量、差一份和缺证件不能过。"""
+    """每条无序方各做四批，逐批核对退还。旧用量、差一份和缺证件不能过。"""
     tests = []
     by_id = {r["id"]: r for r in ordinary}
     for r in expert:
@@ -51,7 +85,7 @@ def expert_crafts(expert, ordinary):
         extra = next(x for x in full if x and full.count(x) > normal.count(x))
         def add(label, grid, negative=False):
             tests.append({"name": r["id"] + label, "grid": grid, "out": r["output"],
-                          "count": 0 if negative else r["count"], "negative": negative, "stage": "",
+                          "count": 0 if negative else r.get("count", 1), "negative": negative, "stage": "",
                           "remains": [] if negative else r.get("test_remains", r.get("keep", []))})
         add("", full)
         add("（第二批）", full[::-1])
@@ -75,9 +109,11 @@ def write_recipe_tests(out_dir: Path):
     ids = [everlit_gen.recipe_id(r) for r in expert]
     absent = ids + ["everlit:expert_marker"]
     exclusive = {"runs": machine_runs(expert, include_materials=False), "crafts": expert_crafts(expert, recipes),
-                 "present": ids,
+                 "present": ids, "higher": higher_cases(),
                  "absent": [everlit_gen.recipe_id(r) for r in recipes if r.get("world") == "ordinary"] +
                            ["everlit:expert_marker"]}
+    if (len(exclusive["runs"]), len(exclusive["crafts"])) != expert_sizes():
+        raise ValueError("专家实跑清单与核对表不一致")
     (out_dir / "expert_expected.json").write_text(json.dumps(exclusive), encoding="utf-8")
     crafts, present = [], []
     for r in recipes:
@@ -163,6 +199,7 @@ def machine_runs(recipes, *, include_materials=True):
     runs = []
     for r in recipes:
         rid = r["id"]
+        cost = HIGHER_COSTS.get(rid[7:]) if rid.startswith("expert_") else None
         if r["type"] == "gtceu":
             eut = int(r["eut"])
             if r["machine"] == "alloy_smelter" and eut <= 8:
@@ -181,10 +218,12 @@ def machine_runs(recipes, *, include_materials=True):
             run = {"id": rid, "kind": "gtceu", "block": block, "steam": steam, "eut": eut,
                    "inputs": [_counted(x) for x in r["inputs"]], "fluids": fluids,
                    "outputs": outputs, "ticks": int(r["duration"])}
-            if r.get("not_consumable") or r.get("fluid_outputs") or rid.startswith("nexus_part_") or rid in (
+            if cost or r.get("not_consumable") or r.get("fluid_outputs") or rid.startswith("nexus_part_") or rid in (
                     "expert_kindling_nexus_t1", "kindling_nexus_t4", "kindling_nexus_t5", "kindling_nexus_t6"):
                 run["verify_recipe"] = f"everlit:{r['machine']}/{rid}"
                 run["reusable"] = r.get("not_consumable", [])
+            if cost:
+                run.update(changed=cost[1], normal=cost[2], target=cost[3])
             runs.append(run)
             continue
         if r["type"] != "custom":
@@ -192,6 +231,8 @@ def machine_runs(recipes, *, include_materials=True):
         j = r["json"]
         kind = j["type"]
         run = {"id": rid, "kind": kind, "inputs": [], "fluids": [], "outputs": []}
+        if cost:
+            run.update(changed=cost[1], normal=cost[2], target=cost[3])
         early = rid.endswith(("_t1", "_t2"))
         if kind == "minecraft:smoking" or (early and kind in ("minecraft:smelting", "minecraft:campfire_cooking")):
             run["inputs"] = [_ing(j["ingredient"])]
@@ -203,7 +244,10 @@ def machine_runs(recipes, *, include_materials=True):
         elif kind == "farmersdelight:cutting":
             run["inputs"] = [_ing(x) for x in j["ingredients"]]
             run["outputs"] = [_ing(x) for x in j["result"]]
-        elif (early or rid in ("kindling_blank_harvest_t2_straw", "kindling_harvest_t3")) and kind == "farmersdelight:cooking":
+        elif (cost or early or rid in ("kindling_blank_harvest_t2_straw", "kindling_harvest_t3")) and kind == "farmersdelight:cooking":
+            if cost:
+                run["ticks"] = int(j["cookingtime"])
+                run["bowls"] = 3 if "_t2" in rid else 2
             run["inputs"] = [_ing(x) for x in j["ingredients"]]
             run["outputs"] = [_ing(j["result"])]
         elif kind in ("create:mixing", "create:compacting", "create:pressing", "create:cutting", "create:splashing"):

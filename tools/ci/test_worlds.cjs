@@ -74,8 +74,25 @@ const classes = {
     }
   },
 }
+// 与客户端相同的 JSON 结构。Node 从基础方推导原用量，Python 另按独立核对表验证。
+const higher = JSON.parse(fs.readFileSync('design/sheets/recipes.json', 'utf8'))
+  .filter(r => r.expert_cost && !r.id.endsWith('_t1'))
+  .map(r => {
+    const station = r.machine || r.json?.type || r.type
+    const prefix = r.machine ? r.machine + '/' : ''
+    const item = r.expert_cost.item || 'cookingtime'
+    const normal = item === 'cookingtime' ? r.json.cookingtime : station === 'shapeless' ?
+      Number(r.ingredients.find(x => x.endsWith(item)).match(/^(\d+)x /)?.[1] || 1) : 0
+    return {ordinary:prefix + r.id, expert:prefix + 'expert_' + r.id, station, item,
+      normal, target:r.expert_cost.count || r.expert_cost.cookingtime}
+  })
+const tiers = {size: () => higher.length, get: i => new Map(Object.entries(higher[i]))}
 let now = 1
 const ctx = vm.createContext({
+  JsonIO: {read(p) {
+    assert.equal(p, 'kubejs/exported/everlit/expert_expected.json')
+    return new Map([['higher', tiers]])
+  }},
   Item: {of: id => id},
   global: new Proxy({}, {set(obj, key, val) {
     assert.notEqual(val, null, 'Rhino 不能回读空值 ' + key)
@@ -118,6 +135,19 @@ for (const [key, expected, other, dye] of [['A', normal, expert, 'lime'], ['B', 
   ].entries()) {
     const id = (key == 'B' ? adjusted : ordinary)[i]
     samples.set(id, {getIngredients: () => ({size: () => amount + 1, get: n => ({test: v => v == item && n < amount})})})
+  }
+  for (const pair of higher) {
+    ordinary.push(pair.ordinary)
+    adjusted.push(pair.expert)
+    const id = key === 'B' ? pair.expert : pair.ordinary
+    ids.push(id)
+    const amount = key === 'B' ? pair.target : pair.normal
+    if (pair.station === 'shapeless') {
+      samples.set(id, {getIngredients: () => ({size: () => amount, get: () => ({test: x => x === pair.item})})})
+    } else if (pair.item === 'cookingtime') {
+      samples.set(id, {getCookTime: () => amount})
+    }
+    indexed.set('everlit:' + id, {})
   }
   ids.forEach(id => registry.set('everlit:' + id, samples.get(id) || {}))
   const parts = ['ring','cut','gear','paste','cured'].map(n => 'everlit:expert_' + n + '_t1')
@@ -164,6 +194,12 @@ for (const [key, expected, other, dye] of [['A', normal, expert, 'lime'], ['B', 
     if (key === 'B') shown.add(part)
     else shown.delete(part)
   }
+  for (const pair of higher.filter(x => ['shapeless','farmersdelight:cooking'].includes(x.station))) {
+    const id = 'everlit:' + (key === 'B' ? pair.expert : pair.ordinary)
+    indexed.delete(id)
+    assert.throws(() => test(key), /EMI missing tier recipe/)
+    indexed.set(id, {})
+  }
   for (const id of (key == 'B' ? ordinary : adjusted)) {
     for (const entries of [indexed, registry]) {
       entries.set('everlit:' + id, {})
@@ -174,7 +210,10 @@ for (const [key, expected, other, dye] of [['A', normal, expert, 'lime'], ['B', 
   for (const id of ids) {
     registry.delete('everlit:' + id)
     assert.throws(() => test(key), /artisan sync/)
-    if (samples.has(id)) {
+    if (samples.has(id) && samples.get(id).getCookTime) {
+      registry.set('everlit:' + id, {getCookTime: () => 450})
+      assert.throws(() => test(key), /client cook time/)
+    } else if (samples.has(id)) {
       registry.set('everlit:' + id, {getIngredients: () => ({size: () => 0})})
       assert.throws(() => test(key), /client batch inputs/)
     }

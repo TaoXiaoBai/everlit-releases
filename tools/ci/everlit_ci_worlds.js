@@ -14,7 +14,7 @@ function everlitWorldExpect(which) {
   }
 }
 
-// 六家一阶逐条查客户端管理器，EMI 另实查固化胚，三档都不能留下另一种配方。
+// 六家各阶逐条查客户端管理器，EMI 另实查固化胚，三档都不能留下另一种配方。
 function everlitWorldArtisan(mc, state, manager, RL) {
   var b = state.which == 'B'
   var vanilla = mc.level.getRecipeManager()
@@ -29,6 +29,22 @@ function everlitWorldArtisan(mc, state, manager, RL) {
   })
   short.push('alloy_smelter/kindling_nexus_t1')
   long.push('alloy_smelter/expert_kindling_nexus_t1')
+  // 核对表由隔离实例的 ci_inputs 写入，与游戏生成器分开维护。每档只读一次。
+  if (!state.higher) {
+    var rows = JsonIO.read('kubejs/exported/everlit/expert_expected.json').get('higher')
+    if (!rows || !rows.size()) throw Error('missing expert tier cases')
+    state.higher = []
+    for (var h = 0; h < rows.size(); h++) {
+      var row = rows.get(h)
+      state.higher.push({base:String(row.get('ordinary')), active:String(row.get('expert')),
+        station:String(row.get('station')), item:String(row.get('item')),
+        normal:Number(row.get('normal')), target:Number(row.get('target'))})
+    }
+  }
+  state.higher.forEach(function (pair) {
+    short.push(pair.base)
+    long.push(pair.active)
+  })
   var seen = []
   long.concat(short, ['expert_marker']).forEach(function (id) {
     var loc = new RL('everlit:' + id)
@@ -46,6 +62,23 @@ function everlitWorldArtisan(mc, state, manager, RL) {
       var count = 0
       for (var i = 0; i < slots.size(); i++) if (slots.get(i).test(sample)) count++
       if (count != costs[guild][b ? 2 : 1]) throw Error('client batch inputs ' + guild + ' ' + count)
+    })
+  }
+  if (!state.artisanChecked) {
+    state.higher.forEach(function (pair) {
+      if (pair.station != 'shapeless' && pair.station != 'farmersdelight:cooking') return
+      var id = b ? pair.active : pair.base
+      if (seen.indexOf(id) == -1) throw Error('EMI missing tier recipe ' + id)
+      var recipe = vanilla.byKey(new RL('everlit:' + id)).orElse(null)
+      if (pair.item == 'cookingtime') {
+        if (Number(recipe.getCookTime()) != (b ? pair.target : pair.normal)) throw Error('client cook time ' + id)
+      } else {
+        var choices = recipe.getIngredients()
+        var sample = Item.of(pair.item)
+        var actual = 0
+        for (var i = 0; i < choices.size(); i++) if (choices.get(i).test(sample)) actual++
+        if (actual != (b ? pair.target : pair.normal)) throw Error('client batch inputs ' + id)
+      }
     })
   }
   var cured = manager.getRecipe(new RL('everlit:expert_cured_t1'))

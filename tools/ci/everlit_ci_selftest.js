@@ -2501,21 +2501,37 @@ function everlitRigGtBatches(rig, run, inputs) {
       if (everlitRigFill(rig.be, fluids[k].id, fluids[k].amount) != fluids[k].amount) throw Error('续液失败 ' + fluids[k].id)
     }
   }
-  if (rig.id == 'expert_kindling_nexus_t1') {
-    if (!rig.steam || inputs.length != 2 || inputs[1].id != 'gtceu:coke_gem' || inputs[1].count != 2 ||
-        machine.exportItems.getSlots() < 1) throw Error('专家合金炉规格不符')
+  if (rig.id == 'expert_kindling_nexus_t1' || rig.change) {
+    var delta = rig.change || {id:'gtceu:coke_gem', normal:1, target:2}
+    var slot = -1
+    for (var n = 0; n < inputs.length; n++) if (inputs[n].id == delta.id) slot = n
+    if ((!rig.change && (!rig.steam || inputs.length != 2 || slot != 1)) ||
+        slot < 0 || inputs[slot].count != delta.target || machine.exportItems.getSlots() < 1) {
+      throw Error('专家机台或差额不符 ' + rig.id)
+    }
+    rig.shortSlot = slot
+    rig.shortCount = delta.normal
+    var ordinary = raw.slice()
+    ordinary[slot] = {id:raw[slot].id, count:delta.normal}
     rig.probe = function (elapsed) {
       if (elapsed != 220) return
-      if (!rig.steamOk || running || logic.getProgress() > 0) throw Error('缺焦炭时供汽或进度异常')
-      everlitRigGtExact([raw[0], {id:raw[1].id, count:1}], inlet(), '普通投料已被扣')
+      if (rig.steam) {
+        if (!rig.steamOk) throw Error('缺料测试供汽不足')
+      } else {
+        var cap = Java.loadClass('com.gregtechceu.gtceu.api.capability.forge.GTCapability')
+        var power = everlitRigCap(rig.be, cap.CAPABILITY_ENERGY_CONTAINER)
+        if (!power || power.getEnergyStored() <= 0) throw Error('缺料测试没有电力')
+      }
+      if (running || logic.getProgress() > 0) throw Error('普通用量已启动')
+      everlitRigGtExact(ordinary.concat(retained), inlet(), '普通投料已被扣')
       rig.notes.push('普通投料 220 刻未启动')
       var slots = []
-      for (var slot = 0; slot < machine.exportItems.getSlots(); slot++) slots.push(slot)
+      for (var j = 0; j < machine.exportItems.getSlots(); j++) slots.push(j)
       everlitRigHoldOutput(rig, machine.exportItems, slots, function () {
-        if (!everlitRigInsert(rig.be, Item.of('gtceu:coke_gem'))) throw Error('补焦炭失败')
+        if (!everlitRigInsert(rig.be, Item.of(delta.id, delta.target - delta.normal))) throw Error('补料失败 ' + delta.id)
       }, function () {
-        if (running || logic.getProgress() > 0) throw Error('堵料期间合金炉已启动')
-        everlitRigGtExact(raw, inlet(), '堵料期间合金炉扣料')
+        if (running || logic.getProgress() > 0) throw Error('堵料期间已启动')
+        everlitRigGtExact(raw.concat(retained), inlet(), '堵料期间扣料')
       })
       rig.probe = null
     }
@@ -2635,7 +2651,7 @@ function everlitRigGtceu(level, rig, run) {
       rig.waitForPart = inputs[i].id
       continue
     }
-    var count = rig.id == 'expert_kindling_nexus_t1' && i == 1 ? 1 : inputs[i].count
+    var count = i === rig.shortSlot ? rig.shortCount : inputs[i].count
     if (!everlitRigInsert(be, everlitRigStack(inputs[i].id, count))) {
       refused.push(inputs[i].id)
     }
@@ -3275,6 +3291,33 @@ function everlitRigBlockBasin(rig, inputs, drive, waste) {
   }
 }
 
+// 新增材料在配方末尾。先用普通量空出口运行，再补齐并堵出口，不能出现扣料或提前出货。
+function everlitRigShortBasin(rig, inputs, drive, waste) {
+  var delta = rig.change
+  var id = everlitRigItem(everlitRigBasinItem(delta.id))
+  var split = inputs.length - (delta.target - delta.normal)
+  if (split <= 0 || everlitRigCountIn(inputs, id) != delta.target ||
+      everlitRigCountIn(inputs.slice(0, split), id) != delta.normal) throw Error('工作盆差额不符 ' + id)
+  var put = function (start, end) {
+    for (var j = start; j < end; j++) {
+      if (!everlitRigInsert(rig.be, everlitRigStack(inputs[j].id, inputs[j].count))) throw Error('工作盆拒收 ' + inputs[j].id)
+    }
+  }
+  rig.noDrops = true
+  put(0, split)
+  rig.probe = function (elapsed) {
+    if (elapsed != 220) return
+    var held = everlitRigContents(rig.be)
+    if (Number(drive.getSpeed()) == 0) throw Error('缺料时没有转速')
+    everlitRigGtExact(inputs.slice(0, split), held, '普通用量已被加工')
+    rig.notes.push('普通投料 220 刻未启动')
+    everlitRigBlockBasin(rig, inputs, drive, waste)
+    put(split, inputs.length)
+    rig.probe = null
+  }
+  rig.resumeTick = 440
+}
+
 // 置物台只读真实出货。再次投料前从物品接口抽走整批，累计已经拿到的成品。
 function everlitRigPressDepot(rig, inputs) {
   var be = rig.be
@@ -3396,6 +3439,11 @@ function everlitRigPress(level, rig, run) {
   rig.status = function () { return String(state) + '，转速 ' + press.getSpeed() }
   if (rig.kind == 'create:pressing') {
     everlitRigPressDepot(rig, inputs)
+    return
+  }
+  if (rig.change) {
+    for (var j = 0; j < inputs.length; j++) inputs[j].id = everlitRigItem(everlitRigBasinItem(inputs[j].id))
+    everlitRigShortBasin(rig, inputs, press, rig.outputs[1].id)
     return
   }
   if (rig.id == 'builder_panel_t1' || rig.wasteTest || rig.expert) {
@@ -3526,6 +3574,35 @@ function everlitRigExpertPot(rig, inputs) {
   }
 }
 
+// 满六格的厨锅不追加材料。堵住两个出货格，清堵后按服务器刻逐锅验实际耗时和退碗。
+function everlitRigTimedPot(rig, inputs, run) {
+  var inv = rig.be.getInventory()
+  var ticks = everlitSelftestNum(run.get('ticks'))
+  if (inputs.length != 6 || ticks != rig.change.target || ticks <= rig.change.normal) throw Error('厨锅规格不符')
+  var start = 220
+  var load = function () {
+    for (var i = 0; i < 6; i++) {
+      if (!inv.insertItem(i, everlitRigStack(inputs[i].id, 1), false).isEmpty()) throw Error('厨锅拒收第 ' + i + ' 格')
+    }
+  }
+  everlitRigHoldOutput(rig, inv, [6, 8], load, function () {
+    for (var i = 0; i < 6; i++) {
+      var stack = inv.getStackInSlot(i)
+      if (stack.getCount() != 1 || String(stack.id) != everlitRigItem(inputs[i].id)) throw Error('堵料时扣了第 ' + i + ' 格')
+    }
+  })
+  rig.nextCraft = load
+  rig.verifyBatch = function () {
+    var elapsed = rig.age - start
+    if (elapsed < ticks || elapsed > ticks + 10) throw Error('实际煮制时长不符 ' + elapsed + ' 刻')
+    for (var slot = 0; slot < 6; slot++) {
+      if (!inv.getStackInSlot(slot).isEmpty()) throw Error('出锅后第 ' + slot + ' 格还有余料')
+    }
+    rig.notes.push('第 ' + rig.batch + ' 锅用 ' + elapsed + ' 刻')
+    start = rig.age
+  }
+}
+
 function everlitRigKitchen(level, rig, run) {
   var cutting = rig.kind == 'farmersdelight:cutting'
   var x = rig.x, y = rig.y, z = rig.z
@@ -3536,6 +3613,8 @@ function everlitRigKitchen(level, rig, run) {
   var inputs = everlitRigInputs(run)
   if (rig.id == 'expert_kindling_blank_harvest_t1') {
     everlitRigExpertPot(rig, inputs)
+  } else if (rig.change && rig.change.id == 'cookingtime') {
+    everlitRigTimedPot(rig, inputs, run)
   } else {
     for (var i = 0; i < inputs.length; i++) {
       if (!everlitRigInsert(be, everlitRigStack(inputs[i].id, inputs[i].count))) {
@@ -3811,6 +3890,25 @@ function everlitFluxfieldTest(server) {
   }
 }
 
+function everlitRigHigher(raw) {
+  var list = raw.get('higher')
+  var rigs = {}, count = 0, crafts = 0, seen = {}
+  if (!list || !list.size()) throw Error('无高阶专家清单')
+  for (var i = 0; i < list.size(); i++) {
+    var row = list.get(i)
+    var id = String(row.get('expert')).split('/').pop()
+    if (seen[id] || !/^expert_[a-z_]+_t[2-7](_straw|_bread)?$/.test(id)) throw Error('高阶专家编号不符 ' + id)
+    seen[id] = true
+    var cases = everlitSelftestNum(row.get('crafts'))
+    if (cases) crafts += cases
+    else {
+      rigs[id] = true
+      count++
+    }
+  }
+  return {rigs:rigs, count:count, crafts:crafts, pairs:list.size()}
+}
+
 function everlitSelftestMachineRunsStart(server, expertOnly) {
   var level = server.getLevel('minecraft:overworld')
   var spawn = level.getSharedSpawnPos()
@@ -3821,10 +3919,12 @@ function everlitSelftestMachineRunsStart(server, expertOnly) {
     return
   }
   var runs = raw.get('runs')
+  var higher = expertOnly ? everlitRigHigher(raw) : null
   if (expertOnly) {
-    if (runs.size() != 9) throw Error('专家机台应为九条，实际 ' + runs.size())
+    if (runs.size() != 9 + higher.count) throw Error('专家机台数量不符 ' + runs.size())
     for (var index = 0; index < runs.size(); index++) {
-      if (!/^expert_(ring|cut|gear|blank|paste|cured|kindling|kindling_nexus|kindling_blank_harvest)_t1$/.test(String(runs.get(index).get('id')))) {
+      var rid = String(runs.get(index).get('id'))
+      if (!higher.rigs[rid] && !/^expert_(ring|cut|gear|blank|paste|cured|kindling|kindling_nexus|kindling_blank_harvest)_t1$/.test(rid)) {
         throw Error('专家机台混入其他工序')
       }
     }
@@ -3859,9 +3959,15 @@ function everlitSelftestMachineRunsStart(server, expertOnly) {
     rig.outputs = everlitRigOutputs(run)
     rig.material = rig.id.indexOf(':') !== -1
     // 原位连续生产。首批按原流程投料，其后增加目标总量，不能用首批产物冒充下一批。
+    if (expertOnly && higher.rigs[rig.id]) {
+      rig.change = {id:String(run.get('changed')), normal:everlitSelftestNum(run.get('normal')),
+        target:everlitSelftestNum(run.get('target'))}
+      if (!(rig.change.target > rig.change.normal && rig.change.normal > 0)) throw Error('机台差额无效 ' + rig.id)
+    }
     rig.returnsBowls = /^(expert_)?kindling_blank_harvest_t1$/.test(rig.id)
-    if (rig.returnsBowls) {
-      rig.outputs.push({ id: 'minecraft:bowl', count: 4 })
+    var bowls = rig.returnsBowls ? 4 : (rig.change && rig.kind == 'farmersdelight:cooking' ? everlitSelftestNum(run.get('bowls')) : 0)
+    if (bowls) {
+      rig.outputs.push({ id: 'minecraft:bowl', count: bowls })
     }
     rig.wasteTest = rig.kind == 'create:compacting' &&
       (rig.id.startsWith('press_') || /^builder_panel_t[2-6]$/.test(rig.id))
@@ -3882,7 +3988,7 @@ function everlitSelftestMachineRunsStart(server, expertOnly) {
       rig.batch = 1
       rig.perBatch = everlitRigOutputs(run)
       rig.nextItems = everlitRigInputs(run)
-      if (rig.returnsBowls) rig.perBatch.push({ id: 'minecraft:bowl', count: 4 })
+      if (bowls) rig.perBatch.push({ id: 'minecraft:bowl', count: bowls })
     }
     // 防止砧板、厨锅和营火弹出的物品在多个批次间越过玻璃地板边缘。
     if (rig.kind == 'farmersdelight:cooking' || rig.kind == 'farmersdelight:cutting' ||
@@ -4014,7 +4120,7 @@ function everlitSelftestMachineRunsTick(server, elapsed) {
           throw Error('外港交接或出货量异常 ' + rig.id)
         }
         if (rig.probe || rig.unblock ||
-            ((/^kindling_builder_t[12]$/.test(rig.id) || (rig.expert && !rig.steam)) && rig.feed)) throw Error('清堵前已出货')
+            ((/^kindling_builder_t[12]$/.test(rig.id) || (rig.expert && !rig.change && !rig.steam)) && rig.feed)) throw Error('清堵前已出货')
         if (rig.verifyBatch) rig.verifyBatch(contents)
         if (rig.batchFinish || rig.secondTier || rig.wasteTest || rig.id == 'builder_panel_t1' || rig.id == 'kindling_builder_t1') {
           for (var q = 0; q < rig.outputs.length; q++) {
@@ -4308,11 +4414,12 @@ function everlitExpertReceipt(server) {
       ids.push(id)
     }
   })
+  var higher = everlitRigHigher(data)
   everlitSelftestRecord('第 0 刻专家档只有长配方且没有标记', server.getTickCount() == 0 &&
     api.on(server) && !api.pending(server) && mode.epoch(server) > 0 && mode.scale(server) == 2 &&
     global.everlitBeacon.fuelRate(server, 'harvest') == 2 && global.everlitBeacon.fuelRate(server, 'builder') == 2 &&
-    server.getPackRepository().getSelectedIds().contains(api.pack) && data.get('runs').size() == 9 && data.get('crafts').size() == 19 &&
-    data.get('present').size() == 12 && data.get('absent').size() == 8, ids.join(' '))
+    server.getPackRepository().getSelectedIds().contains(api.pack) && data.get('runs').size() == 9 + higher.count && data.get('crafts').size() == 19 + higher.crafts &&
+    data.get('present').size() == 12 + higher.pairs && data.get('absent').size() == 8 + higher.pairs, ids.join(' '))
 }
 
 function everlitExpertLoop(server, elapsed) {

@@ -254,41 +254,70 @@ def recipe_id(recipe):
     return f"{NAMESPACE}:{prefix}{recipe['id']}"
 
 
+# 只允许这些工位按档改用量。具体数量在原配方中维护，普通档不复制一份。
+EXPERT_STATIONS = {
+    "shapeless": {"kindling_blank_arcane_t1", "kindling_blank_expedition_t1", "kindling_blank_builder_t1",
+                  "rune_socket_t2", "kindling_blank_expedition_t2", "kindling_blank_builder_t2",
+                  "kindling_blank_builder_t2_bread"},
+    "alloy_smelter": {"kindling_nexus_t1"},
+    "assembler": {"kindling_blank_nexus_t2"},
+    "create:compacting": {"press_artisan_t2"},
+    "farmersdelight:cooking": {"kindling_blank_harvest_t1", "kindling_blank_harvest_t2",
+                               "kindling_blank_harvest_t2_straw"},
+}
+
+
 def expert_batch(recipe, cost):
-    """同一条配方只多用一种已有耗材，保留产量、证件、余料、设备与耗时。"""
-    if not isinstance(cost, dict) or set(cost) != {"item", "count"} or not isinstance(cost["item"], str):
-        raise ValueError(f"专家投料需要材料和数量，检查 {recipe['id']}")
+    """只增一种原有耗材或已满厨锅的炉时。工位、产量、证件和余料沿用普通档。"""
+    rid = recipe["id"]
+    kind = recipe["type"]
+    data = recipe.get("json", {})
+    station = data.get("type") if kind == "custom" else recipe.get("machine") if kind == "gtceu" else kind
+    if (not isinstance(cost, dict) or kind not in ("gtceu", "shapeless", "custom")
+            or rid not in EXPERT_STATIONS.get(station, ()) or recipe.get("replaces") or "world" in recipe
+            or (kind == "custom") != (":" in station)):
+        raise ValueError(f"不允许按档调整工位，检查 {rid}")
+    result = dict(recipe, id="expert_" + rid, world="expert")
+    if set(cost) == {"cookingtime"}:
+        ticks = cost["cookingtime"]
+        if (station != "farmersdelight:cooking" or rid.endswith("_t1") or len(data["ingredients"]) != 6
+                or type(ticks) is not int or not data["cookingtime"] < ticks <= data["cookingtime"] * 1.5):
+            raise ValueError(f"只能适度延长满六格厨锅的炉时，检查 {rid}")
+        result["json"] = dict(data, cookingtime=ticks)
+        return result
+    if set(cost) != {"item", "count"} or not isinstance(cost["item"], str):
+        raise ValueError(f"专家投料需要材料和数量，检查 {rid}")
     item, count = cost["item"], cost["count"]
-    kinds = {"kindling_nexus_t1": "gtceu", "kindling_blank_harvest_t1": "custom",
-             **{f"kindling_blank_{g}_t1": "shapeless" for g in ("arcane", "expedition", "builder")}}
-    if (type(count) is not int or not 2 <= count <= 9
-            or recipe["type"] != kinds.get(recipe["id"]) or recipe.get("replaces") or "world" in recipe
-            or item in recipe.get("keep", []) or any(a == item for a, _ in recipe.get("leave", []))):
-        raise ValueError(f"专家投料只能增加一阶指定配方的一种消耗品，检查 {recipe['id']}")
-    result = dict(recipe, id="expert_" + recipe["id"], world="expert")
-    if recipe["type"] == "custom":
-        pot = recipe["json"]
-        ingredients = pot["ingredients"]
-        extra = count - ingredients.count({"item": item})
-        if (pot["type"] != "farmersdelight:cooking" or item != "farmersdelight:canvas"
-                or not 0 < extra < count or len(ingredients) + extra > 6):
-            raise ValueError("专家厨锅只能在六格内增加粗布")
-        result["json"] = dict(pot, ingredients=ingredients + [{"item": item}] * extra)
+    tier = rid.rsplit("_t", 1)[1].split("_")[0]
+    if (type(count) is not int or not 2 <= count <= 9 or not item
+            or item in recipe.get("keep", []) or item in recipe.get("not_consumable", [])
+            or any(a == item for a, _ in recipe.get("leave", []))
+            or (item.startswith("everlit:builder_panel_t") and item != "everlit:builder_panel_t" + tier)):
+        raise ValueError(f"专家投料只能增加同阶配方的一种消耗品，检查 {rid}")
+    if kind == "custom":
+        inputs = data["ingredients"]
+        token = {"tag": item[1:]} if item.startswith("#") else {"item": item}
+        extra = count - inputs.count(token)
+        if not 0 < extra < count:
+            raise ValueError(f"专家投料必须增加已有材料，检查 {rid}")
+        if station == "farmersdelight:cooking" and (item != "farmersdelight:canvas" or len(inputs) + extra > 6):
+            raise ValueError("一阶厨锅只能在六格内增加粗布")
+        result["json"] = dict(data, ingredients=inputs + [token.copy() for _ in range(extra)])
     else:
-        field = "inputs" if recipe["type"] == "gtceu" else "ingredients"
+        field = "inputs" if kind == "gtceu" else "ingredients"
         inputs = list(recipe[field])
         slots = [i for i, value in enumerate(inputs) if item in expand([value])]
         if len(slots) != 1 or len(expand([inputs[slots[0]]])) >= count:
-            raise ValueError(f"专家投料必须增加已有材料，检查 {recipe['id']}")
+            raise ValueError(f"专家投料必须增加已有材料，检查 {rid}")
         inputs[slots[0]] = f"{count}x {item}"
         if field == "ingredients" and len(expand(inputs)) > 9:
-            raise ValueError(f"专家工作台超过九格，检查 {recipe['id']}")
+            raise ValueError(f"专家工作台超过九格，检查 {rid}")
         result[field] = inputs
     return result
 
 
 def recipe_variants(recipes):
-    """工匠整条换工序。其余五家从普通方派生，不维护两份基础用料。"""
+    """工匠一阶整条换工序。其他差额从普通方派生，不维护两份基础用料。"""
     allowed = {
         "ordinary": {"kindling_blank_artisan_t1", "kindling_artisan_t1"},
         "expert": {f"expert_{part}_t1" for part in ("ring", "cut", "gear", "blank", "paste", "cured", "kindling")},

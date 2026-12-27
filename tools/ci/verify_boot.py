@@ -468,8 +468,10 @@ def expert_switch(rows, ordinary, first, restart):
     variants = everlit_gen.recipe_variants(rows)
     short, long = [{everlit_gen.recipe_id(r) for r in variants if r.get("world") == world}
                    for world in ("ordinary", "expert")]
-    if len(short) != 7 or len(long) != 12 or short & long:
-        return False, "一阶七条普通、十二条专家配方的源表不符"
+    cases = ci_inputs.higher_cases()
+    if (len(short) != 7 + len(cases) or len(long) != 12 + len(cases) or short & long
+            or any("everlit:" + c["ordinary"] not in short or "everlit:" + c["expert"] not in long for c in cases)):
+        return False, "专家档配方与分阶核对表不符"
     for label, (ids, detail) in zip(("普通", "首次专家", "重启专家"), (ordinary, first, restart)):
         if not ids or len(set(ids)) != len(ids) or set(ids) != set(detail):
             return False, f"{label}档注册表与完整配方不符，差集 {sorted(set(ids) ^ set(detail))[:6]}"
@@ -480,7 +482,7 @@ def expert_switch(rows, ordinary, first, restart):
         return False, "普通档出现长配方或丢失短配方"
     expected = set(base) - short | long
     if expected != set(initial) or expected != set(again):
-        return False, "专家档没有精确替换七条普通配方"
+        return False, f"专家档没有精确替换 {len(short)} 条普通配方"
     diff = [k for k in expected if initial[k] != again[k] or (k not in long and base[k] != initial[k])]
     if diff:
         return False, f"其他配方或重启后数据变化 {sorted(diff)[:6]}"
@@ -505,15 +507,23 @@ def machine_totals(detail):
 def expert_batches(test, runs, crafts):
     """缺项、重复、过早结束、少批次或缺少堵料记录都不算通过。"""
     results = test.get("results", [])
-    if not test.get("finished") or len(runs) != 9 or len(crafts) != 19 or len(results) != 31:
+    machines, checks = ci_inputs.expert_sizes()
+    total = machines + checks + 3
+    if not test.get("finished") or len(runs) != machines or len(crafts) != checks or len(results) != total:
         return False, "专家档自测、合成或机台清单不完整"
     bad = [r.get("name", "?") for r in results if r.get("ok") is not True]
     receipts = {r.get("name"): r.get("detail", "") for r in results}
     required = {"第 0 刻专家档只有长配方且没有标记", "机器实跑：读到了清单", "合成：读到了测试清单"}
     if len(receipts) != len(results) or not required <= receipts.keys():
         return False, "缺少第 0 刻、合成或机台清单证据"
-    if len({run["id"] for run in runs}) != 9 or len({c["name"] for c in crafts}) != 19:
+    run_ids = {run["id"] for run in runs}
+    craft_ids = Counter(c["name"].split("（")[0] for c in crafts)
+    if len(run_ids) != machines or len({c["name"] for c in crafts}) != checks:
         return False, "专家档实跑编号重复"
+    for case in ci_inputs.higher_cases():
+        rid = case["expert"].split("/")[-1]
+        if (rid in run_ids) != (not case["crafts"]) or craft_ids[rid] != case["crafts"]:
+            return False, f"高阶实跑缺项 {rid}"
     for craft in crafts:
         name = "合成：" + craft["name"]
         detail = receipts.get(name, "")
@@ -532,7 +542,26 @@ def expert_batches(test, runs, crafts):
         needed = [f"同机连续 {batches} 批，含全部副产物"]
         if run["kind"] not in ("create:cutting", "create:splashing"):
             needed.append("220 刻")
-        if batches == 4:
+        if "changed" in run:
+            expected = Counter({k: n * batches for k, n in run["outputs"]})
+            if run["kind"] == "farmersdelight:cooking":
+                expected["minecraft:bowl"] = run["bowls"] * batches
+                needed.append("出口堵料 220 刻未扣原料")
+                times = re.findall(r"第 (\d+) 锅用 (\d+) 刻", detail)
+                if ([int(i) for i, _ in times] != list(range(1, batches + 1))
+                        or any(not run["target"] <= int(t) <= run["target"] + 10 for _, t in times)):
+                    bad.append(run["id"] + " 逐锅炉时不符")
+            else:
+                needed.append("普通投料 220 刻未启动")
+                if run["kind"] == "gtceu":
+                    needed.append("出口堵料 220 刻未扣原料")
+                    needed.extend(f"第 {i} 批命中 {run['verify_recipe']}" for i in range(1, batches + 1))
+                else:
+                    needed.append("220 刻，原料未扣，取出堵料")
+            actual = machine_totals(detail)
+            if actual != expected:
+                bad.append(f"{run['id']} 出货不符，期望 {expected}，实际 {actual}")
+        elif batches == 4:
             needed.extend(["普通投料 220 刻未启动", "出口堵料 220 刻未扣原料"])
             expected = {run["outputs"][0][0]: 16}
             if run["kind"] == "gtceu":
@@ -544,7 +573,7 @@ def expert_batches(test, runs, crafts):
             if actual != expected:
                 bad.append(f"{run['id']} 出货不符，期望 {expected}，实际 {actual}")
         bad.extend(run["id"] + " 缺" + mark for mark in needed if mark not in detail)
-    return not bad, "未通过 " + "、".join(bad) if bad else "31/31，九台实跑、十九项合成，五家各四批，含普通投料反例、堵料恢复与退还"
+    return not bad, "未通过 " + "、".join(bad) if bad else f"{total}/{total}，{machines} 组机台、{checks} 项合成，含普通投料反例、堵料恢复、炉时与退还"
 
 
 def main(out_dir: Path) -> int:

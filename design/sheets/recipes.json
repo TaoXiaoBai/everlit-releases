@@ -847,7 +847,11 @@
    "gtceu:brass_plate",
    "gtceu:brass_nugget"
   ],
-  "source": "二阶校准机芯。工作盆先分流金属粒。"
+  "source": "二阶校准机芯。工作盆先分流金属粒。",
+  "expert_cost": {
+   "item": "#forge:plates/brass",
+   "count": 2
+  }
  },
  {
   "id": "kindling_blank_artisan_t2",
@@ -968,7 +972,11 @@
   ],
   "duration": 300,
   "eut": 30,
-  "source": "二阶枢机。LV 组装机改用屏蔽电路，做四个胚。"
+  "source": "二阶枢机。LV 组装机改用屏蔽电路，做四个胚。",
+  "expert_cost": {
+   "item": "gtceu:steel_plate",
+   "count": 3
+  }
  },
  {
   "id": "kindling_nexus_t2",
@@ -1003,7 +1011,11 @@
    "botania:manasteel_nugget",
    "botania:manasteel_nugget"
   ],
-  "source": "二阶秘法。每锭在原格留一粒魔钢。"
+  "source": "二阶秘法。每锭在原格留一粒魔钢。",
+  "expert_cost": {
+   "item": "botania:livingrock",
+   "count": 3
+  }
  },
  {
   "id": "kindling_blank_arcane_t2",
@@ -1110,7 +1122,11 @@
   "source": "二阶猎证留在工作台，合四个狩猎火种胚。",
   "keep": [
    "everlit:hunt_license_ch2"
-  ]
+  ],
+  "expert_cost": {
+   "item": "minecraft:bone",
+   "count": 3
+  }
  },
  {
   "id": "smoked_hunt_t2",
@@ -1207,7 +1223,10 @@
    "farmersdelight:steak_and_potatoes",
    "everlit:builder_panel_t2"
   ],
-  "source": "二阶丰饶。红葡萄酒、法棍、三道正餐，加一个二阶营造构件得四个胚。"
+  "source": "二阶丰饶。红葡萄酒、法棍、三道正餐，加一个二阶营造构件得四个胚。",
+  "expert_cost": {
+   "cookingtime": 500
+  }
  },
  {
   "id": "kindling_blank_harvest_t2_straw",
@@ -1251,7 +1270,10 @@
    "farmersdelight:steak_and_potatoes",
    "farmersdelight:straw"
   ],
-  "source": "二阶丰饶。红葡萄酒、法棍、三道正餐，加一把草秆得两个胚。"
+  "source": "二阶丰饶。红葡萄酒、法棍、三道正餐，加一把草秆得两个胚。",
+  "expert_cost": {
+   "cookingtime": 500
+  }
  },
  {
   "id": "kindling_harvest_t2",
@@ -1357,7 +1379,11 @@
   "keep": [
    "everlit:permit_t2"
   ],
-  "source": "二阶营造。法棍与四个构件合四个胚，许可证留下。"
+  "source": "二阶营造。法棍与四个构件合四个胚，许可证留下。",
+  "expert_cost": {
+   "item": "everlit:builder_panel_t2",
+   "count": 6
+  }
  },
  {
   "id": "kindling_blank_builder_t2_bread",
@@ -1372,7 +1398,11 @@
   "keep": [
    "everlit:permit_t2"
   ],
-  "source": "二阶营造。没有烤炉时用一块面包顶替法棍，四个构件只合两个胚，每个胚的构件加倍，许可证留下。"
+  "source": "二阶营造。没有烤炉时用一块面包顶替法棍，四个构件只合两个胚，每个胚的构件加倍，许可证留下。",
+  "expert_cost": {
+   "item": "everlit:builder_panel_t2",
+   "count": 6
+  }
  },
  {
   "id": "kindling_builder_t2",
