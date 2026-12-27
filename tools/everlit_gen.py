@@ -256,14 +256,21 @@ def recipe_id(recipe):
 
 # 只允许这些工位按档改用量。具体数量在原配方中维护，普通档不复制一份。
 EXPERT_STATIONS = {
-    "shapeless": {"kindling_blank_arcane_t1", "kindling_blank_expedition_t1", "kindling_blank_builder_t1",
-                  "rune_socket_t2", "kindling_blank_expedition_t2", "kindling_blank_builder_t2",
-                  "kindling_blank_builder_t2_bread"},
+    "shapeless": {
+        "kindling_blank_arcane_t1", "kindling_blank_expedition_t1", "kindling_blank_builder_t1",
+        "rune_socket_t2", "kindling_blank_expedition_t2", "kindling_blank_builder_t2",
+        "kindling_blank_builder_t2_bread", "kindling_blank_arcane_t3", "kindling_builder_t3", "kiln_batch_t4",
+    },
     "alloy_smelter": {"kindling_nexus_t1"},
-    "assembler": {"kindling_blank_nexus_t2"},
-    "create:compacting": {"press_artisan_t2"},
-    "farmersdelight:cooking": {"kindling_blank_harvest_t1", "kindling_blank_harvest_t2",
-                               "kindling_blank_harvest_t2_straw"},
+    "assembler": {"kindling_blank_nexus_t2", "kindling_nexus_t3", "nexus_part_contact_t4"},
+    "create:compacting": {"press_artisan_t2", "press_expedition_t3", "press_arcane_t4", "press_expedition_t4"},
+    "create:mixing": {"kindling_harvest_t4"},
+    "farmersdelight:cooking": {
+        "kindling_blank_harvest_t1", "kindling_blank_harvest_t2", "kindling_blank_harvest_t2_straw",
+        "kindling_harvest_t3",
+    },
+    "pneumaticcraft:pressure_chamber": {"kindling_artisan_t3"},
+    "industrialforegoing:dissolution_chamber": {"kindling_artisan_t4"},
 }
 
 
@@ -295,14 +302,27 @@ def expert_batch(recipe, cost):
             or (item.startswith("everlit:builder_panel_t") and item != "everlit:builder_panel_t" + tier)):
         raise ValueError(f"专家投料只能增加同阶配方的一种消耗品，检查 {rid}")
     if kind == "custom":
-        inputs = data["ingredients"]
         token = {"tag": item[1:]} if item.startswith("#") else {"item": item}
+        if station == "pneumaticcraft:pressure_chamber":
+            # 压力室检查同一摞的件数，不能多塞一份独立原料。
+            inputs = list(data["inputs"])
+            slots = [i for i, x in enumerate(inputs) if x.get("type") == "pneumaticcraft:stacked_item"
+                     and token.items() <= x.items()]
+            if len(slots) != 1 or not 0 < inputs[slots[0]]["count"] < count:
+                raise ValueError(f"压力室只能加大一摞现有材料，检查 {rid}")
+            inputs[slots[0]] = dict(inputs[slots[0]], count=count)
+            result["json"] = dict(data, inputs=inputs)
+            return result
+        field = "input" if station == "industrialforegoing:dissolution_chamber" else "ingredients"
+        inputs = data[field]
         extra = count - inputs.count(token)
         if not 0 < extra < count:
             raise ValueError(f"专家投料必须增加已有材料，检查 {rid}")
         if station == "farmersdelight:cooking" and (item != "farmersdelight:canvas" or len(inputs) + extra > 6):
             raise ValueError("一阶厨锅只能在六格内增加粗布")
-        result["json"] = dict(data, ingredients=inputs + [token.copy() for _ in range(extra)])
+        if field == "input" and len(inputs) + extra > 8:
+            raise ValueError("溶解室不能超过八个输入格")
+        result["json"] = {**data, field: inputs + [token.copy() for _ in range(extra)]}
     else:
         field = "inputs" if kind == "gtceu" else "ingredients"
         inputs = list(recipe[field])

@@ -544,8 +544,9 @@ def expert_batches(test, runs, crafts):
             needed.append("220 刻")
         if "changed" in run:
             expected = Counter({k: n * batches for k, n in run["outputs"]})
-            if run["kind"] == "farmersdelight:cooking":
+            if "bowls" in run:
                 expected["minecraft:bowl"] = run["bowls"] * batches
+            if run["kind"] == "farmersdelight:cooking":
                 needed.append("出口堵料 220 刻未扣原料")
                 times = re.findall(r"第 (\d+) 锅用 (\d+) 刻", detail)
                 if ([int(i) for i, _ in times] != list(range(1, batches + 1))
@@ -553,11 +554,20 @@ def expert_batches(test, runs, crafts):
                     bad.append(run["id"] + " 逐锅炉时不符")
             else:
                 needed.append("普通投料 220 刻未启动")
-                if run["kind"] == "gtceu":
+                if run["kind"] == "industrialforegoing:dissolution_chamber":
+                    needed.extend(["出口堵料 220 刻未扣原料", "第 1 批后污泥 250 mB", "第 2 批后污泥 500 mB"])
+                elif run["kind"] == "gtceu":
                     needed.append("出口堵料 220 刻未扣原料")
                     needed.extend(f"第 {i} 批命中 {run['verify_recipe']}" for i in range(1, batches + 1))
                 else:
                     needed.append("220 刻，原料未扣，取出堵料")
+                    if run["id"] == "expert_kindling_harvest_t4":
+                        needed.extend(["首批无过滤，用实际成品设过滤", "第二批成品过滤有效"])
+                    if run["kind"] == "pneumaticcraft:pressure_chamber":
+                        # 不能将压力不足、塞错副产物或另一段的等待时间拼成一次有效堵料。
+                        waste = run["outputs"][1][0]
+                        needed.append(f"达到 {run['pressure']:g} 巴后九格塞满 {waste} 220 刻，原料未扣，取出堵料")
+                        needed.append("同室续料")
             actual = machine_totals(detail)
             if actual != expected:
                 bad.append(f"{run['id']} 出货不符，期望 {expected}，实际 {actual}")

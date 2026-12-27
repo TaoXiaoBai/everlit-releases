@@ -1834,7 +1834,11 @@
    "#everlit:export_arcane_t3",
    "immersiveengineering:slag"
   ],
-  "source": "docs/ch3.md 第 3 节，工匠会。压力室，3 巴；铁木锭来自远征会，Blank Slate 来自秘法会。副产物：一份炉渣，去向：机械动力粉碎轮碾碎，或切石机切成炉渣砖"
+  "source": "docs/ch3.md 第 3 节，工匠会。压力室，3 巴；铁木锭来自远征会，Blank Slate 来自秘法会。副产物：一份炉渣，去向：机械动力粉碎轮碾碎，或切石机切成炉渣砖",
+  "expert_cost": {
+   "item": "#forge:ingots/invar",
+   "count": 3
+  }
  },
  {
   "id": "kindling_nexus_t3",
@@ -1852,7 +1856,11 @@
   ],
   "duration": 400,
   "eut": 120,
-  "source": "docs/ch3.md 第 3 节，枢机会。MV 组装机，耗电 120；Turbine Blade 来自工匠会，铁木锭来自远征会"
+  "source": "docs/ch3.md 第 3 节，枢机会。MV 组装机，耗电 120；Turbine Blade 来自工匠会，铁木锭来自远征会",
+  "expert_cost": {
+   "item": "enderio:conductive_alloy_ingot",
+   "count": 3
+  }
  },
  {
   "id": "kindling_blank_arcane_t3",
@@ -1865,7 +1873,11 @@
    "#everlit:export_nexus_t3",
    "#everlit:export_artisan_t3"
   ],
-  "source": "docs/ch3.md 第 3 节，秘法会。逻辑处理器来自枢机会，Turbine Blade 来自工匠会"
+  "source": "docs/ch3.md 第 3 节，秘法会。逻辑处理器来自枢机会，Turbine Blade 来自工匠会",
+  "expert_cost": {
+   "item": "occultism:otherstone",
+   "count": 3
+  }
  },
  {
   "id": "kindling_arcane_t3",
@@ -1949,7 +1961,10 @@
    "farmersdelight:mushroom_rice",
    "#everlit:export_builder_t3"
   ],
-  "source": "docs/ch3.md（2.0 产线加深），丰饶会：厨锅。蜂蜜酒、蜂蜜点心、蜂蜡（离心机）、两道菜，加一个营造构件"
+  "source": "docs/ch3.md（2.0 产线加深），丰饶会：厨锅。蜂蜜酒、蜂蜜点心、蜂蜡（离心机）、两道菜，加一个营造构件",
+  "expert_cost": {
+   "cookingtime": 500
+  }
  },
  {
   "id": "builder_panel_t3",
@@ -2019,7 +2034,11 @@
   "keep": [
    "everlit:permit_t3"
   ],
-  "source": "docs/ch3.md（2.0 产线加深），营造会：四个构件、一块蜂蜜点心（丰饶会供给）加许可证"
+  "source": "docs/ch3.md（2.0 产线加深），营造会：四个构件、一块蜂蜜点心（丰饶会供给）加许可证",
+  "expert_cost": {
+   "item": "everlit:builder_panel_t3",
+   "count": 6
+  }
  },
  {
   "id": "beacon_brazier_t3",
@@ -2393,7 +2412,11 @@
    "#everlit:export_expedition_t4",
    "#everlit:export_arcane_t4"
   ],
-  "source": "docs/ch4.md 第 3 节，工匠会。溶解成型机，胶乳 250；扼塞锭来自远征会，源质钢锭来自秘法会。副产物：250 毫桶污泥，去向：污泥精炼机（Sludge Refiner）；不抽走会堵住溶解成型机的输出槽"
+  "source": "docs/ch4.md 第 3 节，工匠会。溶解成型机，胶乳 250；扼塞锭来自远征会，源质钢锭来自秘法会。副产物：250 毫桶污泥，去向：污泥精炼机（Sludge Refiner）；不抽走会堵住溶解成型机的输出槽",
+  "expert_cost": {
+   "item": "industrialforegoing:plastic",
+   "count": 3
+  }
  },
  {
   "id": "nexus_part_pierced_t4",
@@ -2443,7 +2466,11 @@
   ],
   "duration": 100,
   "eut": 480,
-  "source": "HV 封装。组装机用四根细琥珀金线压触点。"
+  "source": "HV 封装。组装机用四根细琥珀金线压触点。",
+  "expert_cost": {
+   "item": "gtceu:fine_electrum_wire",
+   "count": 6
+  }
  },
  {
   "id": "nexus_part_sealed_t4",
@@ -2591,7 +2618,11 @@
    "farmersdelight:organic_compost",
    "productivebees:honeycomb_milky"
   ],
-  "source": "docs/ch4.md（2.0 产线加深），丰饶会：机械动力搅拌盆加热。四道汤、水晶葡萄酒、巧克力蛋糕，加一个营造构件。副产物：一块有机堆肥，去向：切片模组的搅拌配方做肥料，或直接铺地"
+  "source": "docs/ch4.md（2.0 产线加深），丰饶会：机械动力搅拌盆加热。四道汤、水晶葡萄酒、巧克力蛋糕，加一个营造构件。副产物：一块有机堆肥，去向：切片模组的搅拌配方做肥料，或直接铺地",
+  "expert_cost": {
+   "item": "productivebees:honeycomb_milky",
+   "count": 2
+  }
  },
  {
   "id": "builder_panel_t4",
@@ -2689,7 +2720,11 @@
   "keep": [
    "everlit:permit_t4"
   ],
-  "source": "docs/ch4.md（2.0 产线加深），营造会：四个构件、一瓶红葡萄酒（丰饶会供给）加许可证。另加一份砌筑灰浆，持证合一个大胚。"
+  "source": "docs/ch4.md（2.0 产线加深），营造会：四个构件、一瓶红葡萄酒（丰饶会供给）加许可证。另加一份砌筑灰浆，持证合一个大胚。",
+  "expert_cost": {
+   "item": "everlit:builder_panel_t4",
+   "count": 6
+  }
  },
  {
   "id": "kindling_builder_t4",
@@ -5672,7 +5707,11 @@
    "minecraft:quartz_block",
    "minecraft:quartz"
   ],
-  "source": "docs/PRODUCTION.md 第 4 阶，冲压后分流下界石英"
+  "source": "docs/PRODUCTION.md 第 4 阶，冲压后分流下界石英",
+  "expert_cost": {
+   "item": "minecraft:quartz_block",
+   "count": 2
+  }
  },
  {
   "id": "press_arcane_t5",
@@ -5798,7 +5837,11 @@
    "minecraft:bone_block",
    "minecraft:bone_meal"
   ],
-  "source": "docs/PRODUCTION.md 第 3 阶，冲压后分流骨粉"
+  "source": "docs/PRODUCTION.md 第 3 阶，冲压后分流骨粉",
+  "expert_cost": {
+   "item": "aether:swet_ball",
+   "count": 3
+  }
  },
  {
   "id": "press_expedition_t4",
@@ -5831,7 +5874,11 @@
    "minecraft:bone_block",
    "minecraft:bone_meal"
   ],
-  "source": "docs/PRODUCTION.md 第 4 阶，冲压后分流骨粉"
+  "source": "docs/PRODUCTION.md 第 4 阶，冲压后分流骨粉",
+  "expert_cost": {
+   "item": "minecraft:bone_block",
+   "count": 2
+  }
  },
  {
   "id": "press_expedition_t5",

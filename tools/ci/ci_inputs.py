@@ -50,6 +50,18 @@ HIGHER_COSTS = {
     "kindling_blank_harvest_t2_straw": ("farmersdelight:cooking", "cookingtime", 400, 500),
     "kindling_blank_builder_t2": ("shapeless", "everlit:builder_panel_t2", 4, 6),
     "kindling_blank_builder_t2_bread": ("shapeless", "everlit:builder_panel_t2", 4, 6),
+    "kindling_artisan_t3": ("pneumaticcraft:pressure_chamber", "#forge:ingots/invar", 2, 3),
+    "kindling_nexus_t3": ("assembler", "enderio:conductive_alloy_ingot", 2, 3),
+    "kindling_blank_arcane_t3": ("shapeless", "occultism:otherstone", 2, 3),
+    "press_expedition_t3": ("create:compacting", "aether:swet_ball", 2, 3),
+    "kindling_harvest_t3": ("farmersdelight:cooking", "cookingtime", 400, 500),
+    "kindling_builder_t3": ("shapeless", "everlit:builder_panel_t3", 4, 6),
+    "kindling_artisan_t4": ("industrialforegoing:dissolution_chamber", "industrialforegoing:plastic", 2, 3),
+    "nexus_part_contact_t4": ("assembler", "gtceu:fine_electrum_wire", 4, 6),
+    "press_arcane_t4": ("create:compacting", "minecraft:quartz_block", 1, 2),
+    "press_expedition_t4": ("create:compacting", "minecraft:bone_block", 1, 2),
+    "kindling_harvest_t4": ("create:mixing", "productivebees:honeycomb_milky", 1, 2),
+    "kiln_batch_t4": ("shapeless", "everlit:builder_panel_t4", 4, 6),
 }
 
 
@@ -233,6 +245,8 @@ def machine_runs(recipes, *, include_materials=True):
         run = {"id": rid, "kind": kind, "inputs": [], "fluids": [], "outputs": []}
         if cost:
             run.update(changed=cost[1], normal=cost[2], target=cost[3])
+        if rid == "expert_kindling_harvest_t4":
+            run["bowls"] = 4
         early = rid.endswith(("_t1", "_t2"))
         if kind == "minecraft:smoking" or (early and kind in ("minecraft:smelting", "minecraft:campfire_cooking")):
             run["inputs"] = [_ing(j["ingredient"])]

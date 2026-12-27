@@ -2728,16 +2728,18 @@ function everlitRigMixing(level, rig, run) {
   var inputs = everlitRigInputs(run)
   if (rig.id == 'hearth_batch_t7' || rig.expert) {
     for (var j = 0; j < inputs.length; j++) inputs[j].id = everlitRigItem(inputs[j].id)
-    everlitRigBlockBasin(rig, inputs, level.getBlockEntity(everlitRigPos(x, y + 2, z)),
-      rig.outputs.length > 1 ? rig.outputs[1].id : 'minecraft:gravel')
+    var drive = level.getBlockEntity(everlitRigPos(x, y + 2, z))
+    var waste = rig.outputs.length > 1 ? rig.outputs[1].id : 'minecraft:gravel'
+    if (rig.change) everlitRigShortBasin(rig, inputs, drive, waste)
+    else everlitRigBlockBasin(rig, inputs, drive, waste)
   }
   var refused = []
-  for (var i = 0; i < inputs.length; i++) {
+  for (var i = 0; !rig.change && i < inputs.length; i++) {
     if (!everlitRigInsert(be, everlitRigStack(inputs[i].id, inputs[i].count))) {
       refused.push(inputs[i].id)
     }
   }
-  rig.notes.push(refused.length ? '没放进去：' + refused.join('；') : '材料都放进了工作盆')
+  if (!rig.change) rig.notes.push(refused.length ? '没放进去：' + refused.join('；') : '材料都放进了工作盆')
   rig.status = function () {
     var mixer = level.getBlockEntity(everlitRigPos(x, y + 2, z))
     var motor = level.getBlockEntity(everlitRigPos(x + 1, y + 3, z))
@@ -3228,6 +3230,57 @@ function everlitRigChamber(be) {
 }
 
 // Industrial Foregoing 溶解成型机：通电，放材料，灌流体
+// 专家溶解室先校验普通用量，再补足塑料、清空堵料，按批读取实际污泥和火种。
+function everlitRigExpertDissolution(rig, inputs, fluids) {
+  var be = rig.be
+  // 无方向的总接口还包含升级栏。只堵标题为 output 的三格，避免误占进料口。
+  var handlers = be.getMultiInventoryComponent().getInventoryHandlers().iterator()
+  var inv = null
+  while (handlers.hasNext()) {
+    var part = handlers.next()
+    if (String(part.getName()) == 'output') inv = part
+  }
+  var delta = rig.change
+  if (inputs[inputs.length - 1].id != delta.id || delta.target != delta.normal + 1 ||
+      fluids.length != 1 || fluids[0].id != 'industrialforegoing:latex' || fluids[0].amount != 250 ||
+      !inv || inv.getSlots() != 3) throw Error('溶解室投料、罐或槽位不符 ' + (inv && inv.getSlots()))
+  for (var j = 0; j < inputs.length; j++) inputs[j].id = everlitRigItem(inputs[j].id)
+  var fill = function (list) {
+    for (var i = 0; i < list.length; i++) {
+      if (!everlitRigInsert(be, everlitRigStack(list[i].id, list[i].count))) throw Error('溶解室拒收 ' + list[i].id)
+    }
+    if (everlitRigFill(be, fluids[0].id, 250) != 250) throw Error('溶解室拒收胶乳')
+  }
+  var ordinary = inputs.slice(0, -1)
+  var held = function (stock) {
+    var power = everlitRigCap(be, everlitRigCaps().ENERGY)
+    if (!power || power.getEnergyStored() <= 0 || be.canIncrease()) throw Error('溶解室无电或提前开工')
+    everlitRigGtExact(stock, everlitRigContents(be), '溶解室投料不符')
+    everlitRigGtExact([{id:'fluid/industrialforegoing:latex', count:250}], everlitRigTankContents(be), '胶乳不符')
+  }
+  fill(ordinary)
+  rig.noDrops = true
+  rig.probe = function (elapsed) {
+    if (elapsed != 220) return
+    held(ordinary)
+    rig.notes.push('普通投料 220 刻未启动')
+    everlitRigHoldOutput(rig, inv, [0, 1, 2], function () {
+      if (!everlitRigInsert(be, Item.of(delta.id))) throw Error('溶解室补料失败')
+    }, function () {
+      held(inputs.concat([{id:'minecraft:cobblestone', count:192}]))
+    })
+    rig.probe = null
+  }
+  rig.resumeTick = 440
+  rig.nextCraft = function () { fill(inputs) }
+  rig.verifyBatch = function (contents) {
+    everlitRigGtExact(rig.outputs, contents, '溶解室仍有余料')
+    var volume = 250 * rig.batch
+    everlitRigGtExact([{id:'fluid/industrialforegoing:sludge', count:volume}], everlitRigTankContents(be), '污泥不符')
+    rig.notes.push('第 ' + rig.batch + ' 批后污泥 ' + volume + ' mB')
+  }
+}
+
 function everlitRigDissolution(level, rig, run) {
   var x = rig.x
   var y = rig.y
@@ -3236,6 +3289,22 @@ function everlitRigDissolution(level, rig, run) {
   var be = level.getBlockEntity(everlitRigPos(x, y, z))
   rig.be = be
   var inputs = everlitRigInputs(run)
+  rig.feed = function () {
+    var energy = everlitRigCap(be, everlitRigCaps().ENERGY)
+    if (energy != null) {
+      energy.receiveEnergy(100000, false)
+    } else {
+      rig.feedError = '拿不到能量接口'
+    }
+  }
+  rig.status = function () {
+    var energy = everlitRigCap(be, everlitRigCaps().ENERGY)
+    return '电量 ' + (energy == null ? '?' : energy.getEnergyStored())
+  }
+  if (rig.change) {
+    everlitRigExpertDissolution(rig, inputs, everlitRigFluids(run))
+    return
+  }
   var refused = []
   for (var i = 0; i < inputs.length; i++) {
     if (!everlitRigInsert(be, everlitRigStack(inputs[i].id, inputs[i].count))) {
@@ -3252,18 +3321,6 @@ function everlitRigDissolution(level, rig, run) {
     }
   }
   rig.notes.push(refused.length ? '没放进去：' + refused.join('；') : '材料和流体都放进去了')
-  rig.feed = function () {
-    var energy = everlitRigCap(be, everlitRigCaps().ENERGY)
-    if (energy != null) {
-      energy.receiveEnergy(100000, false)
-    } else {
-      rig.feedError = '拿不到能量接口'
-    }
-  }
-  rig.status = function () {
-    var energy = everlitRigCap(be, everlitRigCaps().ENERGY)
-    return '电量 ' + (energy == null ? '?' : energy.getEnergyStored())
-  }
 }
 
 // 用真副产物堵满输出格。只取走堵料，不重放机器或补投第一批。
@@ -3303,6 +3360,29 @@ function everlitRigShortBasin(rig, inputs, drive, waste) {
       if (!everlitRigInsert(rig.be, everlitRigStack(inputs[j].id, inputs[j].count))) throw Error('工作盆拒收 ' + inputs[j].id)
     }
   }
+  // 四阶蜜脾在热盆里还会命中其他工序。缺料时限定成品。满料后首批无过滤，用这批实物制样再跑第二批。
+  var filter = null
+  if (rig.id == 'expert_kindling_harvest_t4') {
+    filter = rig.be.getFilter()
+    var product = Item.of(rig.outputs[0].id)
+    if (!filter.setFilter(product) || String(filter.getFilter().id) != rig.outputs[0].id) throw Error('未设工作盆成品过滤')
+    rig.verifyBatch = function () {
+      if (rig.batch == 1) {
+        if (!filter.getFilter().isEmpty()) throw Error('首批仍有过滤')
+        var output = rig.be.getOutputInventory()
+        for (var k = 0; k < output.getSlots(); k++) {
+          var sample = output.getStackInSlot(k)
+          if (String(sample.id) == rig.outputs[0].id && !sample.isEmpty() && filter.setFilter(sample.copy())) {
+            rig.notes.push('首批无过滤，用实际成品设过滤')
+            return
+          }
+        }
+        throw Error('没有拿到首批过滤样品')
+      }
+      if (String(filter.getFilter().id) != rig.outputs[0].id) throw Error('续料丢失过滤')
+      rig.notes.push('第二批成品过滤有效')
+    }
+  }
   rig.noDrops = true
   put(0, split)
   rig.probe = function (elapsed) {
@@ -3313,6 +3393,14 @@ function everlitRigShortBasin(rig, inputs, drive, waste) {
     rig.notes.push('普通投料 220 刻未启动')
     everlitRigBlockBasin(rig, inputs, drive, waste)
     put(split, inputs.length)
+    if (filter) {
+      var clear = rig.unblock
+      rig.unblock = function () {
+        if (!filter.setFilter(Item.of('minecraft:air')) || !filter.getFilter().isEmpty()) throw Error('未撤工作盆过滤')
+        clear()
+        rig.notes.push('缺料时限定成品，整批到齐后撤掉过滤')
+      }
+    }
     rig.probe = null
   }
   rig.resumeTick = 440
@@ -3386,15 +3474,45 @@ function everlitRigPressureBatches(level, rig, pos, inputs) {
     if (!Valve.checkIfProperlyFormed(level, pos, true)) throw Error('压力室续料后未成型')
     rig.notes.push('同室续料 ' + everlitRigShow(everlitRigChamberItems(be, 'itemsInChamber')))
   }
-  if (rig.id != 'boiler_batch_t6') return
+  if (rig.id != 'boiler_batch_t6' && !rig.change) return
   var waste = rig.outputs[1].id
-  for (var j = 0; j < inputs.length; j++) inputs[j].id = everlitRigItem(inputs[j].id)
+  var short = null
+  var slot = -1
+  for (var j = 0; j < inputs.length; j++) {
+    if (rig.change && inputs[j].id == rig.change.id) slot = j
+    inputs[j].id = everlitRigItem(inputs[j].id)
+  }
+  if (rig.change) {
+    if (slot < 0 || inputs[slot].count != rig.change.target) throw Error('压力室缺少对照材料')
+    short = inputs.slice()
+    short[slot] = {id:inputs[slot].id, count:rig.change.normal}
+    rig.items[slot] = Item.of(inputs[slot].id, rig.change.normal)
+  }
   var feed = rig.feed
   var since = -1
   rig.feed = function () {
     feed()
     if (rig.age < 210) return
-    if (rig.age == 210) {
+    var blockNow = rig.age == 210
+    if (short) {
+      // 压力到位后开始计时，不把充气时间算成缺料验证。
+      everlitRigCheckChamberStock(be, short, waste, false)
+      if (be.getPressure() < rig.pressure) {
+        if (since != -1) throw Error('缺料期间压力不足')
+        return
+      }
+      if (since == -1) since = rig.age
+      if (rig.age - since < 220) return
+      rig.notes.push('普通投料 220 刻未启动')
+      var part = inputs[slot]
+      everlitRigDrop(level, rig.x + 1.5, rig.y + 1.2, rig.z + 1.5, Item.of(part.id, part.count - rig.change.normal))
+      if (!Valve.checkIfProperlyFormed(level, pos, true)) throw Error('补料后未成型')
+      rig.items[slot] = Item.of(part.id, part.count)
+      short = null
+      blockNow = true
+      since = -1
+    }
+    if (blockNow) {
       everlitRigCheckChamberStock(be, inputs, waste, false)
       everlitRigSetChamberBlockage(be, waste, true)
     }
@@ -3965,7 +4083,7 @@ function everlitSelftestMachineRunsStart(server, expertOnly) {
       if (!(rig.change.target > rig.change.normal && rig.change.normal > 0)) throw Error('机台差额无效 ' + rig.id)
     }
     rig.returnsBowls = /^(expert_)?kindling_blank_harvest_t1$/.test(rig.id)
-    var bowls = rig.returnsBowls ? 4 : (rig.change && rig.kind == 'farmersdelight:cooking' ? everlitSelftestNum(run.get('bowls')) : 0)
+    var bowls = rig.returnsBowls ? 4 : (rig.change && run.get('bowls') != null ? everlitSelftestNum(run.get('bowls')) : 0)
     if (bowls) {
       rig.outputs.push({ id: 'minecraft:bowl', count: bowls })
     }

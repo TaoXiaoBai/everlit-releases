@@ -1233,8 +1233,8 @@ class Expansion(unittest.TestCase):
         self.assertEqual(rows, original)
         self.assertEqual({r["id"] for r in rows if "expert_cost" in r and not r["id"].endswith("_t1")},
                          set(ci_inputs.HIGHER_COSTS))
-        self.assertEqual(ci_inputs.expert_sizes(), (13, 44))
-        self.assertEqual(len(ci_inputs.HIGHER_COSTS), 8)
+        self.assertEqual(ci_inputs.expert_sizes(), (22, 63))
+        self.assertEqual(len(ci_inputs.HIGHER_COSTS), 20)
         for rid, (station, item, normal, target) in ci_inputs.HIGHER_COSTS.items():
             with self.subTest(rid=rid):
                 src = next(r for r in rows if r["id"] == rid)
@@ -1252,9 +1252,18 @@ class Expansion(unittest.TestCase):
                     self.assertNotIn(item, expected.get("keep", []))
                     if expected["type"] == "custom":
                         token = {"tag": item[1:]} if item.startswith("#") else {"item": item}
-                        inputs = expected["json"]["ingredients"]
-                        self.assertEqual(inputs.count(token), normal)
-                        inputs.extend([token] * (target - normal))
+                        if station == "pneumaticcraft:pressure_chamber":
+                            inputs = expected["json"]["inputs"]
+                            stack = dict(token, type="pneumaticcraft:stacked_item", count=normal)
+                            self.assertEqual(inputs.count(stack), 1)
+                            inputs[inputs.index(stack)]["count"] = target
+                        else:
+                            field = "input" if station == "industrialforegoing:dissolution_chamber" else "ingredients"
+                            inputs = expected["json"][field]
+                            self.assertEqual(inputs.count(token), normal)
+                            inputs.extend([token] * (target - normal))
+                            if field == "input":
+                                self.assertLessEqual(len(inputs), 8)
                     else:
                         field = "inputs" if expected["type"] == "gtceu" else "ingredients"
                         inputs = expected[field]
@@ -1267,6 +1276,13 @@ class Expansion(unittest.TestCase):
                 for cost in [*wrong, {"item": item, "count": target, "cookingtime": 500}, {}]:
                     with self.assertRaises(ValueError):
                         everlit_gen.build_recipes([dict(src, expert_cost=cost)])
+        for key, item, count in [
+                ("kindling_artisan_t3", "pneumaticcraft:turbine_rotor", 2),
+                ("kindling_artisan_t4", "industrialforegoing:plastic", 6),
+                ("kiln_batch_t4", "everlit:permit_t4", 2),
+                ("kiln_batch_t4", "everlit:builder_panel_t4", 7)]:
+            with self.assertRaises(ValueError):
+                everlit_gen.expert_batch(next(r for r in rows if r["id"] == key), dict(item=item, count=count))
         for key, yield_ in (("kindling_blank_builder_t2", 4), ("kindling_blank_builder_t2_bread", 2),
                             ("kindling_blank_harvest_t2", 4), ("kindling_blank_harvest_t2_straw", 2)):
             r = active["expert_" + key]
@@ -1322,6 +1338,26 @@ class Expansion(unittest.TestCase):
             "harvest2_straw": (0, "专家档 400 秒", "400 in Expert"),
             "builder2_kindling": (0, "专家档 6 个", "6 in Expert"),
             "builder2_bread": (0, "专家档 6 个", "6 in Expert"),
+            "artisan3_kindling": (0, "专家档 3 锭", "3 in Expert"),
+            "nexus3_kindling": (2, "专家档 3 锭", "3 in Expert"),
+            "arcane3_blank": (2, "专家档 3 块", "3 in Expert"),
+            "expedition3_kindling": (0, "专家档 3 颗", "3 in Expert"),
+            "harvest3_kindling": (0, "专家档 25 秒", "25 in Expert"),
+            "harvest3_panel": (0, "专家档 400 秒", "400 in Expert"),
+            "builder3_kindling": (0, "专家档 6 个", "6 in Expert"),
+            "builder3_rail": (0, "专家档 3 件", "3 in Expert"),
+            "builder4_planks": (0, "专家档 6 块", "6 in Expert"),
+            "builder3_supply": (0, "专家档 96 个", "96 in Expert"),
+            "artisan4_kindling": (0, "专家档 3 片", "3 in Expert"),
+            "artisan4_done": (0, "专家档 96 片", "96 in Expert"),
+            "nexus4_shield": (0, "专家档 6 根", "6 in Expert"),
+            "nexus4_done": (0, "专家档 192 根", "192 in Expert"),
+            "arcane4_blank": (0, "专家档 2 块", "2 in Expert"),
+            "expedition4_kindling": (0, "专家档 2 块", "2 in Expert"),
+            "harvest4_kindling": (0, "专家档 2 份", "2 in Expert"),
+            "harvest4_panel": (0, "成品过滤", "Basin filter"),
+            "builder4_kindling": (0, "专家档 6 个", "6 in Expert"),
+            "builder4_wine": (0, "专家档 192 个", "192 in Expert"),
         }
         for loc in ("zh_cn", "en_us"):
             lang = json.loads((ci_inputs.ROOT / f"pack/kubejs/assets/everlit/lang/{loc}.json").read_text())
@@ -1329,7 +1365,7 @@ class Expansion(unittest.TestCase):
                 return lang[everlit_quests.client_key(f"everlit.quest.{key}.text{n}")]
             for key, (n, zh, en) in cards.items():
                 self.assertIn(zh if loc == "zh_cn" else en, text(key, n), key)
-            for tier in (2,):
+            for tier in (2, 3, 4):
                 for key, n in [(f"harvest{tier}_intro", 2), (f"builder{tier}_kindling", 6 if tier == 2 else 2),
                                (f"ch{tier}_fuel", 0)]:
                     amount = 20 * 2 ** (tier - 1)
@@ -1337,7 +1373,11 @@ class Expansion(unittest.TestCase):
                         self.assertIn(prefix + (" 分钟" if loc == "zh_cn" else " min"), text(key, n))
                     self.assertIn("再减半" if loc == "zh_cn" else "halves", text(key, n))
         for key, item, count in (("nexus2_plates", "gtceu:steel_plate", 2), ("expedition2_drops", "minecraft:bone", 2),
-                                 ("builder2_brick", "minecraft:nether_bricks", 6), ("builder2_iron", "lightmanscurrency:coin_iron", 4)):
+                                 ("builder2_brick", "minecraft:nether_bricks", 6), ("builder2_iron", "lightmanscurrency:coin_iron", 4),
+                                 ("artisan3_invar", "gtceu:invar_ingot", 2), ("arcane3_otherstone", "occultism:otherstone", 2),
+                                 ("nexus3_alloy", "enderio:conductive_alloy_ingot", 2), ("expedition3_swet", "aether:swet_ball", 2),
+                                 ("builder3_supply", "everlit:builder_panel_t3", 4), ("builder4_gold", "lightmanscurrency:coin_gold", 4),
+                                 ("artisan4_plastic", "industrialforegoing:plastic", 4)):
             self.assertIn({"have": item, "count": count}, self.quests[key]["tasks"])
         for tier in range(2, 8):
             for guild in ("artisan", "nexus", "arcane", "expedition", "harvest", "builder"):
@@ -1459,8 +1499,11 @@ class Expansion(unittest.TestCase):
             kind = run["kind"]
             if "changed" in run:
                 stock = [item + "×" + str(n * qty) for item, qty in run["outputs"]]
-                if kind == "farmersdelight:cooking":
+                if "bowls" in run:
                     stock.append("minecraft:bowl×" + str(n * run["bowls"]))
+                if kind == "industrialforegoing:dissolution_chamber":
+                    detail = "普通投料 220 刻未启动，出口堵料 220 刻未扣原料，第 1 批后污泥 250 mB，第 2 批后污泥 500 mB"
+                elif kind == "farmersdelight:cooking":
                     detail = "出口堵料 220 刻未扣原料，第 1 锅用 510 刻，第 2 锅用 500 刻"
                 elif kind == "gtceu":
                     kind += " " + run["block"]
@@ -1468,6 +1511,11 @@ class Expansion(unittest.TestCase):
                     detail += "".join(f"第 {i} 批命中 {run['verify_recipe']}" for i in range(1, n + 1))
                 else:
                     detail = "普通投料 220 刻未启动，工作盆 220 刻，原料未扣，取出堵料"
+                    if run["id"] == "expert_kindling_harvest_t4":
+                        detail += "，首批无过滤，用实际成品设过滤，第二批成品过滤有效"
+                    if kind == "pneumaticcraft:pressure_chamber":
+                        waste = run["outputs"][1][0]
+                        detail += f"，达到 {run['pressure']:g} 巴后九格塞满 {waste} 220 刻，原料未扣，取出堵料，同室续料"
                 detail = f"第 1230 刻出来了：{', '.join(stock)}；{detail}"
             elif kind in ("gtceu", "farmersdelight:cooking"):
                 n = 4
@@ -1496,6 +1544,11 @@ class Expansion(unittest.TestCase):
                     self.assertFalse(batches(entries[:i] + [{**entry, "detail": entry["detail"].replace("220", "20")}] +
                                              entries[i + 1:]))
         for old, new in (("第 1 锅用 510 刻", "第 1 锅用 410 刻"), ("第 2 锅用 500 刻", "第 1 锅用 500 刻"),
+                         ("首批无过滤", ""), ("第二批成品过滤有效", ""), ("同室续料", ""),
+                         ("达到 3 巴", "达到 2 巴"), ("塞满 immersiveengineering:slag", "塞满 minecraft:stone"),
+                         ("immersiveengineering:slag 220 刻", "immersiveengineering:slag 20 刻"),
+                         ("第 2 批后污泥 500 mB", "第 2 批后污泥 250 mB"), ("第 1 批后污泥 250 mB", ""),
+                         ("minecraft:bowl×8", "minecraft:bowl×7"), ("immersiveengineering:slag×2", "immersiveengineering:slag×1"),
                          ("minecraft:bowl×6", "minecraft:bowl×5"), ("gtceu:brass_nugget×2", "gtceu:brass_nugget×3"),
                          ("第 2 批命中 everlit:assembler/expert_", "第 2 批命中 everlit:assembler/")):
             self.assertFalse(batches([{**e, "detail": e["detail"].replace(old, new)} for e in entries]), old)
@@ -3923,6 +3976,12 @@ class PhaseOne(unittest.TestCase):
         tags = {row["tag"]: row["members"] for row in everlit_gen.read_csv(root / "tags.csv")
                 if row["tag"].startswith("everlit:export_")}
         recipes = json.loads((root / "recipes.json").read_text(encoding="utf-8"))
+        # 用实际生效的普通配方比对旧指纹。专家差额及各工位由 test_expert_higher_costs 逐条核对。
+        recipes = everlit_gen.world_recipes(recipes, "ordinary")
+        for row in recipes:
+            self.assertNotIn("expert_cost", row)
+            if "world" in row:
+                self.assertEqual(row.pop("world"), "ordinary")
         presses = {r["id"]: r for r in recipes if re.fullmatch(r"press_[a-z]+_t[3-7]", r["id"])}
         rows = {r["id"]: r for r in recipes}
         expanded = set()
