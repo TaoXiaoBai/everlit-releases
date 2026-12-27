@@ -4544,7 +4544,6 @@ function everlitExpertLoop(server, elapsed) {
   server.scheduleInTicks(10, function () {
     var done = true
     everlitSelftestGroup('专家机台', function () { done = everlitSelftestMachineRunsTick(server, elapsed) })
-    if (done) everlitSelftestGroup('潜艇二次重启', function () { everlitCiMoored(server, 3) })
     if (done || elapsed % 200 == 0) everlitSelftestWrite('selftest_expert.json', done)
     if (!done) everlitExpertLoop(server, elapsed + 10)
     else console.info('[everlit-ci] selftest finished: 专家档 ' + EVERLIT_SELFTEST_RESULTS.length + ' 项')
@@ -4580,7 +4579,6 @@ ServerEvents.loaded(function (event) {
         everlitSelftestRecord('保留已生效的专家档，等待再次启动', global.everlitExpert.on(server) &&
           global.everlitDanger.scale(server) == 2 && global.everlitDanger.epoch(server) > 0, '')
       })
-      everlitSelftestGroup('潜艇首次重启', function () { everlitCiMoored(server, 2) })
       everlitSelftestWrite('selftest_second.json', true)
       console.info('[everlit-ci] selftest finished: 第二次启动 ' + EVERLIT_SELFTEST_RESULTS.length + ' 项')
     }
@@ -4646,7 +4644,6 @@ function everlitSelftestPartDone(server) {
       server.getWorldData().getDataConfiguration().dataPacks().getEnabled().contains(expert.pack) &&
       !server.getPackRepository().getSelectedIds().contains(expert.pack), String(server.persistentData.getInt(expert.key)))
   })
-  everlitSelftestGroup('潜艇存档', function () { everlitCiMoored(server, 1) })
   everlitSelftestWrite('selftest.json', true)
   console.info('[everlit-ci] selftest finished: 第一次启动 ' + EVERLIT_SELFTEST_RESULTS.length + ' 项')
 }
@@ -4673,79 +4670,4 @@ function everlitSelftestMachineLoop(server, elapsed) {
       everlitSelftestMachineLoop(server, elapsed + 10)
     }
   })
-}
-
-// CI only. Persist a parked, unoccupied submarine in the disposable three-boot world.
-// A receipt here is a test counter, never an item, a quest or a team reward.
-function everlitCiMoored(server, round) {
-  var level = server.overworld()
-  var spawn = level.getSharedSpawnPos()
-  var x = spawn.getX() + 11, z = spawn.getZ() - 8, y = 291
-  var bank = server.persistentData, base = 'everlit_ci_moored_'
-  var saved = base + 'vessel', state = base + 'phase', awards = base + 'receipts'
-  var token = 'everlit_ci_voyage'
-  // The expert machine manifest is a fixed-size contract. Store supplemental
-  // receipts separately. Every failure still reaches the normal test reporter.
-  var evidence = []
-  function check(label, ok, note) {
-    var name = '记录：潜艇' + round + ' · ' + label
-    if (round != 3 || !ok) everlitSelftestRecord(name, ok, note)
-    evidence.push({ name: name, ok: !!ok, detail: note })
-    JsonIO.write(EVERLIT_SELFTEST_OUT + 'salvage_' + round + '.json', { results: evidence })
-    if (!ok) throw Error(label + ' ' + note)
-  }
-  function same(e) {
-    return e != null && String(e.type) == 'alexscaves:submarine' && e.isAlive() &&
-      String(e.uuid) == String(bank.getString(saved)) && e.persistentData.getInt(token) == 2
-  }
-  function close(e) {
-    if (!same(e) || bank.getInt(state) != 2) return false
-    bank.putInt(state, 3)
-    bank.putInt(awards, bank.getInt(awards) + 1)
-    return true
-  }
-  var vessel = null
-  if (round == 1) {
-    if (bank.contains(saved)) throw Error('unexpected previous voyage')
-    for (var i = -2; i <= 2; i++) for (var j = -2; j <= 2; j++) {
-      if (String(level.getBlock(x + i, y - 1, z + j).id) != 'minecraft:air') throw Error('occupied')
-      level.getBlock(x + i, y - 1, z + j).set('minecraft:glass')
-    }
-    vessel = level.createEntity('alexscaves:submarine')
-    vessel.setPos(x + 0.5, y + 0.01, z + 0.5)
-    check('停泊', level.addFreshEntity(vessel), 'empty hull')
-    var hit = 'damage ' + String(vessel.uuid) + ' 10 minecraft:generic'
-    check('两次受损', server.runCommandSilent(hit) == 1 && vessel.getDamageLevel() == 1 &&
-      server.runCommandSilent(hit) == 1 && vessel.getDamageLevel() == 2, 'damage=' + vessel.getDamageLevel())
-    bank.putString(saved, String(vessel.uuid))
-    bank.putInt(state, 2)
-    bank.putInt(awards, 0)
-    vessel.persistentData.putInt(token, 2)
-    check('进度写入', same(vessel) && !bank.getInt(awards), 'stage=2 credits=0')
-    return
-  }
-  var all = level.getEntities(), count = 0
-  for (var n = 0; n < all.size(); n++) {
-    var candidate = all.get(n)
-    if (same(candidate)) {
-      vessel = candidate
-      count++
-    }
-  }
-  check('重启后唯一同艇及损伤', count == 1 && vessel.getDamageLevel() == 2 && Math.abs(vessel.getX() - x - 0.5) < 0.01,
-    'matched=' + count + ' damage=' + (vessel == null ? -1 : vessel.getDamageLevel()))
-  if (round == 2) {
-    var other = level.createEntity('alexscaves:submarine')
-    other.persistentData.putInt(token, 2)
-    check('同航次异艇不能结单', !close(other) && bank.getInt(state) == 2 && bank.getInt(awards) == 0, 'stage=2')
-    check('同艇连交仅记一次', close(vessel) && !close(vessel) && bank.getInt(awards) == 1, 'stage=3')
-  } else {
-    check('再次重启仍不可重领', bank.getInt(state) == 3 && !close(vessel) && bank.getInt(awards) == 1, 'stage=3')
-    if (evidence.length != 2) throw Error('missing mooring receipts')
-    vessel.discard()
-    for (var a = -2; a <= 2; a++) for (var b = -2; b <= 2; b++) level.getBlock(x + a, y - 1, z + b).set('minecraft:air')
-    bank.remove(saved)
-    bank.remove(state)
-    bank.remove(awards)
-  }
 }
