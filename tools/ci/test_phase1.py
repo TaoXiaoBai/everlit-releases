@@ -1348,6 +1348,7 @@ class Expansion(unittest.TestCase):
             "builder3_rail": (0, "专家档 3 件", "3 in Expert"),
             "builder4_planks": (0, "专家档 6 块", "6 in Expert"),
             "builder3_supply": (0, "专家档 96 个", "96 in Expert"),
+            "artisan4_plastic": (2, "普通档用 2 片塑料，专家档用 3 片", "2 sheets of Plastic per batch in Standard or 3 in Expert"),
             "artisan4_kindling": (0, "专家档 3 片", "3 in Expert"),
             "artisan4_done": (0, "专家档 96 片", "96 in Expert"),
             "nexus4_shield": (0, "专家档 6 根", "6 in Expert"),
