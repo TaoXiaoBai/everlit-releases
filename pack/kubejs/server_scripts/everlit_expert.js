@@ -55,6 +55,14 @@ function everlitExpertRecipes(event) {
   return active && active.getTickCount() > 0 ? everlitExpertOn(active) : selected
 }
 
+// 锁定后执行 /reload 会提前选中世界标记。和配方一样，查询清单在下次开服时才切换。
+ServerEvents.tags('item', function (event) {
+  var server = Java.loadClass('net.minecraftforge.server.ServerLifecycleHooks').getCurrentServer()
+  if (server && server.getTickCount() > 0 && everlitExpertPending(server)) {
+    event.removeAll('everlit:active_expert_parts')
+  }
+})
+
 function everlitExpertLoad(server) {
   var RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
   var recipes = server.getRecipeManager()
