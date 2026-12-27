@@ -107,11 +107,14 @@ function everlitExpertRun(source, action) {
   if (action == 'show' && key == 'off') {
     p.tell(Text.translate('everlit.expert.line'))
     p.tell(Text.translate('everlit.expert.threat'))
-    // 当前为普通档。一阶火种在专家档的 10 分钟还要除以本局新周目各路倍率。
+  }
+  if (action == 'show' && (key == 'off' || key == 'on')) {
+    // 普通档预览时再减半。已生效时，实际时长已经包含专家档和新周目倍率。
     var api = global.everlitBeacon
-    p.tell(Text.translate('everlit.expert.fuel', String(10 / api.fuelRate(server, 'harvest')),
-      String(10 / api.fuelRate(server, 'builder'))))
-    p.tell(Text.translate('everlit.expert.' + everlitExpertChoice(source)))
+    var scale = key == 'off' ? 2 : 1
+    p.tell(Text.translate('everlit.expert.fuel', String(api.fuelMinutes(server, 'harvest') / scale),
+      String(api.fuelMinutes(server, 'builder') / scale)))
+    if (key == 'off') p.tell(Text.translate('everlit.expert.' + everlitExpertChoice(source)))
   }
   return key == 'started' || key == 'on' || key == 'pending' ? 1 : 0
 }

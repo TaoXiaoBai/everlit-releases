@@ -412,6 +412,11 @@ function everlitCycleRate(server, lane) {
   return ((rule == 1 && lane == 'harvest') || (rule == 2 && lane == 'builder') ? 2 : 1) * expert
 }
 
+// 只作显示。一份油等于一个一阶生活火种，以九级及以下的单座接收塔为准。
+function everlitFuelMinutes(server, lane) {
+  return EVERLIT_FUEL_PERIOD_TICKS / 1200 / everlitCycleRate(server, lane)
+}
+
 function everlitHighCredit(server, b, lane, now, units) {
   var rate = Math.pow(2, b.level - 9) * everlitCycleRate(server, lane)
   var key = lane + 'Credit'
@@ -577,7 +582,8 @@ function everlitGridUse(event) {
     if (shared && !party.owner) global.everlitCrewStamp(server, p, 'supply')
     msg(shared ? 'contribute' : 'deposit')
   }
-  p.tell(Text.translate('everlit.grid.balance', String(data.getInt(prefix + 'harvest')), String(data.getInt(prefix + 'builder'))))
+  p.tell(Text.translate('everlit.grid.balance', String(data.getInt(prefix + 'harvest')), String(data.getInt(prefix + 'builder')),
+    String(everlitFuelMinutes(server, 'harvest')), String(everlitFuelMinutes(server, 'builder'))))
 }
 
 // ---- #37：核心座不在了就注销 ----
@@ -815,6 +821,7 @@ global.everlitBeacon = {
   setConsumesWick: everlitBeaconSetConsumesWick,
   fuelPeriod: EVERLIT_FUEL_PERIOD_TICKS,
   fuelRate: everlitCycleRate,
+  fuelMinutes: everlitFuelMinutes,
   levels: EVERLIT_BEACON_LEVELS
 }
 

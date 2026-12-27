@@ -326,3 +326,45 @@ for (const status of [0,2,1]) for (const override of [false,true]) {
   for (const creative of [false,true]) firstWick(status, override, creative)
 }
 console.log('灯芯扣取覆盖普通、待重启、专家，配置开关与生存、创造共 84 次交互')
+
+// 右键存油的回执必须和实际扣油一致。用不对称的余额和倍率检查两路的顺序。
+function fuelReceipt(status, rule, shared) {
+  const scope = vm.createContext({
+    global:{everlitCycle:{}, everlitParty:()=>({id:team.id,owner:true})}, JsonIO:env.JsonIO, Text:env.Text,
+    BlockEvents:{placed(){}, broken(){}, rightClicked(){}},
+    ServerEvents:{tick(){}, loaded(){}, commandRegistry(){}, tags(){}},
+    Java:{loadClass(name) {
+      if (name === 'java.util.UUID') return {fromString:id=>id}
+      assert.equal(name, 'dev.ftb.mods.ftbteams.api.FTBTeamsAPI')
+      return {api:()=>({getManager:()=>({getTeamByID:id=>({isPresent:()=>id === team.id})})})}
+    }}
+  })
+  vm.runInContext(src, scope)
+  vm.runInContext(fs.readFileSync(path.join(path.dirname(file), 'everlit_expert.js'), 'utf8'), scope)
+  const beacon = scope.global.everlitBeacon
+  const tower = plain(8), rows = []
+  tower.grid = shared ? 'party_' + team.id : uid
+  const prefix = 'everlit_oil_' + tower.grid + '_'
+  const data = {[scope.global.everlitExpert.key]:status, everlit_cycle_rule:rule, [prefix+'builder']:3}
+  const world = {persistentData:{
+    getInt:k=>data[k] || 0, putInt:(k,v)=>{data[k]=v}, putString(){}, getLong:()=>0
+  }}
+  beacon.save(world, [tower])
+  const fuel = {id:'everlit:kindling_harvest_t2', count:1, isEmpty:()=>false, shrink(n){this.count-=n}}
+  beacon.gridUse({server:world, level, block:tower, item:{id:shared?'minecraft:chain':'minecraft:ender_eye'},
+    player:{...player, getOffhandItem:()=>fuel, tell:row=>rows.push(row)}})
+  const base = status === 1 ? 10 : 20
+  const hearth = rule === 1 ? base / 2 : base
+  const kiln = rule === 2 ? base / 2 : base
+  assert.equal(fuel.count, 0)
+  assert.deepEqual(rows, [[shared ? 'everlit.grid.contribute' : 'everlit.grid.deposit'],
+    ['everlit.grid.balance','2','3',String(hearth),String(kiln)]])
+  assert.equal(beacon.gridDraw(world, tower, 300), true)
+  assert.equal(tower.harvestUntil, 300 + hearth * 1200)
+  assert.equal(tower.builderUntil, 300 + kiln * 1200)
+  assert.equal(data[prefix+'harvest'], 1)
+  assert.equal(data[prefix+'builder'], 2)
+}
+for (const status of [0,2,1]) for (const rule of [0,1,2]) {
+  for (const shared of [false,true]) fuelReceipt(status, rule, shared)
+}

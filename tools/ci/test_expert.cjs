@@ -23,8 +23,9 @@ class Config {
 }
 // 使用和游戏同一套油耗计算，避免把预期值直接填给预览。
 const rates = {global:{everlitCycle:{}}, JsonIO:{read:()=>null},
-  BlockEvents:{placed(){},broken(){},rightClicked(){}}, ServerEvents:{tick(){}}}
+  BlockEvents:{placed(){},broken(){},rightClicked(){}}, ServerEvents:{tick(){}, commandRegistry(){}, loaded(){}, tags(){}}}
 vm.runInNewContext(read('pack/kubejs/server_scripts/everlit_beacon.js'), rates)
+vm.runInNewContext(source, rates)
 function instance({owner = true, op = false, now = 0, towers = [], stage = '', data = new Map(),
   config = new Config(new Packs(new List(['vanilla','mod:keep']), new List([pack,'mod:off'])), {}),
   available = true} = {}) {
@@ -48,7 +49,8 @@ function instance({owner = true, op = false, now = 0, towers = [], stage = '', d
   const player = {server, getGameProfile: () => profile, stages: {has: k => k === stage}, tell: k => events.push(k)}
   const src = {getPlayerOrException: () => player, hasPermission(n) { assert.equal(n, 2); return op }}
   const global = {
-    everlitBeacon: {now: s => { assert.equal(s, server); return now }, load: () => towers, fuelRate: rates.global.everlitBeacon.fuelRate},
+    everlitBeacon: {now: s => { assert.equal(s, server); return now }, load: () => towers, fuelRate: rates.global.everlitBeacon.fuelRate,
+      fuelMinutes: rates.global.everlitBeacon.fuelMinutes},
     everlitDanger: {set(s, on) { assert.equal(s, server); assert.equal(on, true); enabled++ }}
   }
   const command = {}
@@ -111,13 +113,13 @@ for (const [opts, reason] of [
   assert.equal(x.data.size, 0)
   assert.equal(x.start(), reason === 'ready' ? 'started' : reason)
 }
-for (const [cycle, expected] of [[1,'5 10'], [2,'10 5']]) {
+for (const [cycle, expected] of [[0,'10 10'], [1,'5 10'], [2,'10 5']]) {
   const x = instance({data:new Map([['everlit_cycle_rule',cycle]])})
   preview(x, 0, ['off', 'line', 'threat', 'fuel ' + expected, 'ready'])
   assert.equal(x.command.start(), 1)
   preview(x, 1, ['pending'])
   const guest = instance({owner:false,config:x.config(),data:new Map(x.data),now:24010})
-  preview(guest, 1, ['on'])
+  preview(guest, 1, ['on', 'fuel ' + expected])
   assert.equal(guest.start(), 'owner')
 }
 

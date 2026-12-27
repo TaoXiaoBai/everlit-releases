@@ -1175,6 +1175,25 @@ class Expansion(unittest.TestCase):
             for factor in ("×1.20", "×1.10"):
                 self.assertIn(factor, info["threat"])
 
+    def test_expert_fuel_guidance(self):
+        # 同一份任务书供所有世界使用。核对实际输出的中英文本与油网回执。
+        for loc, words, reference in [
+                ("zh_cn", ("1–9 级", "20 分钟", "专家档", "10 分钟", "新周目", "减半"), ("1–9 级", "灶台", "窑炉")),
+                ("en_us", ("1–9", "20 min", "Expert", "10 min", "new cycle", "halves"), ("1–9", "Hearth", "Kiln"))]:
+            lang = json.loads((ci_inputs.ROOT / f"pack/kubejs/assets/everlit/lang/{loc}.json").read_text())
+            for quest, line in [("ch1_fuel", 5), ("harvest_fuel", 2), ("builder_fuel", 2), ("relay_25", 0)]:
+                text = lang[everlit_quests.client_key(f"everlit.quest.{quest}.text{line}")]
+                for word in words:
+                    self.assertIn(word, text, (loc, quest, word))
+            receipt = lang["everlit.grid.balance"]
+            self.assertEqual(receipt.count("%s"), 4)
+            for word in reference:
+                self.assertIn(word, receipt)
+            self.assertNotIn("20", receipt)
+            self.assertIn("8+" if loc == "en_us" else "八级及以上", lang["everlit.grid.source"])
+            self.assertIn("above 9" if loc == "en_us" else "十级起", receipt)
+            self.assertIn("level 9" if loc == "en_us" else "本局九级", lang["everlit.grid.more"])
+
     def test_expert_boot_phases(self):
         # KubeJS 的同优先级脚本顺序不固定。首次生效时必须先由产品代码处理待重启状态。
         base = ci_inputs.ROOT
