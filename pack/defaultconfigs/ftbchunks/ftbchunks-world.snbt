@@ -1,0 +1,23 @@
+{
+  max_claimed_chunks: 200
+  max_force_loaded_chunks: 25
+  hard_team_claim_limit: 200
+  hard_team_force_limit: 25
+  party_limit_mode: "largest"
+  disable_protection: false
+  protect_unknown_explosions: true
+  fake_players: "check"
+  force_disable_minimap: true
+  team_prop_defaults: {
+    def_fake_players: false
+    def_fake_player_ids: false
+    def_named_fake_players: []
+    def_entity_interact: "private"
+    def_block_interact: "private"
+    def_block_edit: "private"
+    def_block_edit_interact: "private"
+    def_entity_attack: "private"
+    def_allow_explosions: false
+    def_mob_griefing: false
+  }
+}
