@@ -260,16 +260,24 @@ EXPERT_STATIONS = {
         "kindling_blank_arcane_t1", "kindling_blank_expedition_t1", "kindling_blank_builder_t1",
         "rune_socket_t2", "kindling_blank_expedition_t2", "kindling_blank_builder_t2",
         "kindling_blank_builder_t2_bread", "kindling_blank_arcane_t3", "kindling_builder_t3", "kiln_batch_t4",
+        "kindling_expedition_t5", "kindling_builder_t5", "kindling_builder_t6",
     },
     "alloy_smelter": {"kindling_nexus_t1"},
-    "assembler": {"kindling_blank_nexus_t2", "kindling_nexus_t3", "nexus_part_contact_t4"},
-    "create:compacting": {"press_artisan_t2", "press_expedition_t3", "press_arcane_t4", "press_expedition_t4"},
-    "create:mixing": {"kindling_harvest_t4"},
+    "assembler": {
+        "kindling_blank_nexus_t2", "kindling_nexus_t3", "nexus_part_contact_t4", "nexus_part_film_t5",
+        "nexus_part_cap_t6",
+    },
+    "create:compacting": {
+        "press_artisan_t2", "press_expedition_t3", "press_arcane_t4", "press_expedition_t4", "press_arcane_t5",
+        "press_artisan_t6", "press_arcane_t6", "press_expedition_t6", "press_artisan_t7", "press_nexus_t7",
+        "press_arcane_t7", "press_expedition_t7", "press_builder_t7",
+    },
+    "create:mixing": {"kindling_harvest_t4", "kindling_harvest_t5", "kindling_harvest_t6", "hearth_batch_t7"},
     "farmersdelight:cooking": {
         "kindling_blank_harvest_t1", "kindling_blank_harvest_t2", "kindling_blank_harvest_t2_straw",
         "kindling_harvest_t3",
     },
-    "pneumaticcraft:pressure_chamber": {"kindling_artisan_t3"},
+    "pneumaticcraft:pressure_chamber": {"kindling_artisan_t3", "kindling_artisan_t5"},
     "industrialforegoing:dissolution_chamber": {"kindling_artisan_t4"},
 }
 
@@ -301,6 +309,10 @@ def expert_batch(recipe, cost):
             or any(a == item for a, _ in recipe.get("leave", []))
             or (item.startswith("everlit:builder_panel_t") and item != "everlit:builder_panel_t" + tier)):
         raise ValueError(f"专家投料只能增加同阶配方的一种消耗品，检查 {rid}")
+    if tier == "7":
+        guild = "harvest" if rid == "hearth_batch_t7" else rid.split("_")[1]
+        if item != f"everlit:kindling_{guild}_t6" or count != 3:
+            raise ValueError(f"专家终章每批只把本家六阶火种增加到 3 个，检查 {rid}")
     if kind == "custom":
         token = {"tag": item[1:]} if item.startswith("#") else {"item": item}
         if station == "pneumaticcraft:pressure_chamber":

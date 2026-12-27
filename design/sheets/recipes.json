@@ -3127,7 +3127,11 @@
    "#everlit:export_expedition_t5",
    "pneumaticcraft:failed_pcb"
   ],
-  "source": "docs/ch5.md 第 3 节，工匠会。压力室，4.5 巴；泰拉钢锭来自秘法会，爆裂紫颂果来自远征会。副产物：一块废电路板，去向：高炉烧回空电路板，再进 UV 光箱"
+  "source": "docs/ch5.md 第 3 节，工匠会。压力室，4.5 巴；泰拉钢锭来自秘法会，爆裂紫颂果来自远征会。副产物：一块废电路板，去向：高炉烧回空电路板，再进 UV 光箱",
+  "expert_cost": {
+   "item": "pneumaticcraft:printed_circuit_board",
+   "count": 3
+  }
  },
  {
   "id": "nexus_part_fin_t5",
@@ -3197,7 +3201,11 @@
   ],
   "duration": 100,
   "eut": 1920,
-  "source": "EV 封装。两块聚乙烯板贴膜。"
+  "source": "EV 封装。两块聚乙烯板贴膜。",
+  "expert_cost": {
+   "item": "gtceu:polyethylene_plate",
+   "count": 3
+  }
  },
  {
   "id": "nexus_part_potted_t5",
@@ -3300,7 +3308,11 @@
   "source": "docs/ch5.md 第 3 节，远征会。泰拉钢锭来自秘法会，强化合金来自枢机会；2.0：加五阶猎证，不消耗",
   "keep": [
    "everlit:hunt_license_ch5"
-  ]
+  ],
+  "expert_cost": {
+   "item": "minecraft:popped_chorus_fruit",
+   "count": 3
+  }
  },
  {
   "id": "beacon_brazier_t5",
@@ -3654,7 +3666,11 @@
    "#everlit:export_builder_t5",
    "mysticalagriculture:inferium_essence"
   ],
-  "source": "docs/ch5.md（2.0 产线加深），丰饶会：机械动力搅拌盆超级加热。四种宴席、爆裂紫颂果、神秘农业至尊精华，加一个营造构件。副产物：四个下级精华，去向：灌注升阶成上一级精华"
+  "source": "docs/ch5.md（2.0 产线加深），丰饶会：机械动力搅拌盆超级加热。四种宴席、爆裂紫颂果、神秘农业至尊精华，加一个营造构件。副产物：四个下级精华，去向：灌注升阶成上一级精华",
+  "expert_cost": {
+   "item": "mysticalagriculture:supremium_essence",
+   "count": 3
+  }
  },
  {
   "id": "builder_panel_t5",
@@ -3724,7 +3740,11 @@
   "keep": [
    "everlit:permit_t5"
   ],
-  "source": "docs/ch5.md（2.0 产线加深），营造会：四个构件、一瓶紫颂酒（丰饶会供给）加许可证"
+  "source": "docs/ch5.md（2.0 产线加深），营造会：四个构件、一瓶紫颂酒（丰饶会供给）加许可证",
+  "expert_cost": {
+   "item": "everlit:builder_panel_t5",
+   "count": 6
+  }
  },
  {
   "id": "press_artisan_t6",
@@ -3757,7 +3777,11 @@
    "minecraft:gold_ingot",
    "minecraft:gold_nugget"
   ],
-  "source": "六阶工作盆冲压两块戴斯板和一块金锭。分出一枚金粒。"
+  "source": "六阶工作盆冲压两块戴斯板和一块金锭。分出一枚金粒。",
+  "expert_cost": {
+   "item": "ad_astra:desh_plate",
+   "count": 3
+  }
  },
  {
   "id": "boiler_batch_t6",
@@ -3939,7 +3963,11 @@
   "source": "IV 封装。用 144 mB 焊锡把衬片焊在两块 HSS-G 板上。",
   "fluid_inputs": [
    "gtceu:soldering_alloy 144"
-  ]
+  ],
+  "expert_cost": {
+   "item": "gtceu:hssg_plate",
+   "count": 3
+  }
  },
  {
   "id": "kindling_nexus_t6",
@@ -4066,7 +4094,11 @@
    "everlit:kindling_harvest_t6",
    "mysticalagriculture:inferium_essence"
   ],
-  "source": "docs/ch6.md 第 3 节，丰饶会：超级加热搅拌。月球奶酪、两种星球蘑菇、觉醒至尊精华，加耐热金属锭（远征会）和营造构件（营造会）。副产物同第五章"
+  "source": "docs/ch6.md 第 3 节，丰饶会：超级加热搅拌。月球奶酪、两种星球蘑菇、觉醒至尊精华，加耐热金属锭（远征会）和营造构件（营造会）。副产物同第五章",
+  "expert_cost": {
+   "item": "ad_astra:cheese",
+   "count": 3
+  }
  },
  {
   "id": "builder_panel_t6",
@@ -4138,7 +4170,11 @@
   "keep": [
    "everlit:permit_t6"
   ],
-  "source": "docs/ch6.md 第 3 节，营造会：四个构件、两块奶酪（丰饶会供给）加许可证"
+  "source": "docs/ch6.md 第 3 节，营造会：四个构件、两块奶酪（丰饶会供给）加许可证",
+  "expert_cost": {
+   "item": "everlit:builder_panel_t6",
+   "count": 6
+  }
  },
  {
   "id": "beacon_brazier_t6",
@@ -4566,7 +4602,11 @@
    "everlit:hearth_batch_t7",
    "mysticalagriculture:inferium_essence"
   ],
-  "source": "docs/final.md 第 2 节，丰饶会：超级加热搅拌，自家六阶火种 ×2、远征会和营造会的六阶火种各一、奶酪块、觉醒精华 ×2。副产物同第五章。奶酪块先烟熏，搅拌出一个大胚和四份下级精华。"
+  "source": "docs/final.md 第 2 节，丰饶会：超级加热搅拌，自家六阶火种 ×2、远征会和营造会的六阶火种各一、奶酪块、觉醒精华 ×2。副产物同第五章。奶酪块先烟熏，搅拌出一个大胚和四份下级精华。",
+  "expert_cost": {
+   "item": "everlit:kindling_harvest_t6",
+   "count": 3
+  }
  },
  {
   "id": "kindling_harvest_t7",
@@ -5647,7 +5687,11 @@
    "minecraft:iron_ingot",
    "minecraft:iron_nugget"
   ],
-  "source": "docs/PRODUCTION.md 第 7 阶，冲压后分流铁粒"
+  "source": "docs/PRODUCTION.md 第 7 阶，冲压后分流铁粒",
+  "expert_cost": {
+   "item": "everlit:kindling_nexus_t6",
+   "count": 3
+  }
  },
  {
   "id": "press_arcane_t3",
@@ -5741,7 +5785,11 @@
    "minecraft:quartz_block",
    "minecraft:quartz"
   ],
-  "source": "docs/PRODUCTION.md 第 5 阶，冲压后分流下界石英"
+  "source": "docs/PRODUCTION.md 第 5 阶，冲压后分流下界石英",
+  "expert_cost": {
+   "item": "minecraft:quartz_block",
+   "count": 2
+  }
  },
  {
   "id": "press_arcane_t6",
@@ -5771,7 +5819,11 @@
    "minecraft:quartz_block",
    "minecraft:quartz"
   ],
-  "source": "docs/PRODUCTION.md 第 6 阶，冲压后分流下界石英"
+  "source": "docs/PRODUCTION.md 第 6 阶，冲压后分流下界石英",
+  "expert_cost": {
+   "item": "minecraft:quartz_block",
+   "count": 2
+  }
  },
  {
   "id": "press_arcane_t7",
@@ -5804,7 +5856,11 @@
    "minecraft:quartz_block",
    "minecraft:quartz"
   ],
-  "source": "docs/PRODUCTION.md 第 7 阶，冲压后分流下界石英"
+  "source": "docs/PRODUCTION.md 第 7 阶，冲压后分流下界石英",
+  "expert_cost": {
+   "item": "everlit:kindling_arcane_t6",
+   "count": 3
+  }
  },
  {
   "id": "press_expedition_t3",
@@ -5944,7 +6000,11 @@
    "minecraft:bone_block",
    "minecraft:bone_meal"
   ],
-  "source": "docs/PRODUCTION.md 第 6 阶，冲压后分流骨粉"
+  "source": "docs/PRODUCTION.md 第 6 阶，冲压后分流骨粉",
+  "expert_cost": {
+   "item": "minecraft:bone_block",
+   "count": 2
+  }
  },
  {
   "id": "press_expedition_t7",
@@ -5977,7 +6037,11 @@
    "minecraft:bone_block",
    "minecraft:bone_meal"
   ],
-  "source": "docs/PRODUCTION.md 第 7 阶，冲压后分流骨粉"
+  "source": "docs/PRODUCTION.md 第 7 阶，冲压后分流骨粉",
+  "expert_cost": {
+   "item": "everlit:kindling_expedition_t6",
+   "count": 3
+  }
  },
  {
   "id": "press_artisan_t7",
@@ -6010,7 +6074,11 @@
    "minecraft:gold_ingot",
    "minecraft:gold_nugget"
   ],
-  "source": "docs/PRODUCTION.md 第 7 阶，冲压后分流金粒"
+  "source": "docs/PRODUCTION.md 第 7 阶，冲压后分流金粒",
+  "expert_cost": {
+   "item": "everlit:kindling_artisan_t6",
+   "count": 3
+  }
  },
  {
   "id": "press_builder_t7",
@@ -6043,7 +6111,11 @@
    "minecraft:stone_bricks",
    "minecraft:gravel"
   ],
-  "source": "docs/PRODUCTION.md 第 7 阶，冲压后分流沙砾"
+  "source": "docs/PRODUCTION.md 第 7 阶，冲压后分流沙砾",
+  "expert_cost": {
+   "item": "everlit:kindling_builder_t6",
+   "count": 3
+  }
  },
  {
   "id": "hunt_copy_ch3",

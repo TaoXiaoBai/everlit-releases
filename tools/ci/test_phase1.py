@@ -1233,8 +1233,8 @@ class Expansion(unittest.TestCase):
         self.assertEqual(rows, original)
         self.assertEqual({r["id"] for r in rows if "expert_cost" in r and not r["id"].endswith("_t1")},
                          set(ci_inputs.HIGHER_COSTS))
-        self.assertEqual(ci_inputs.expert_sizes(), (22, 63))
-        self.assertEqual(len(ci_inputs.HIGHER_COSTS), 20)
+        self.assertEqual(ci_inputs.expert_sizes(), (37, 83))
+        self.assertEqual(len(ci_inputs.HIGHER_COSTS), 38)
         for rid, (station, item, normal, target) in ci_inputs.HIGHER_COSTS.items():
             with self.subTest(rid=rid):
                 src = next(r for r in rows if r["id"] == rid)
@@ -1280,7 +1280,16 @@ class Expansion(unittest.TestCase):
                 ("kindling_artisan_t3", "pneumaticcraft:turbine_rotor", 2),
                 ("kindling_artisan_t4", "industrialforegoing:plastic", 6),
                 ("kiln_batch_t4", "everlit:permit_t4", 2),
-                ("kiln_batch_t4", "everlit:builder_panel_t4", 7)]:
+                ("kiln_batch_t4", "everlit:builder_panel_t4", 7),
+                ("kindling_builder_t6", "everlit:builder_panel_t6", 7),
+                ("kindling_expedition_t5", "everlit:hunt_license_ch5", 2),
+                ("press_artisan_t7", "minecraft:gold_ingot", 2),
+                ("press_arcane_t7", "minecraft:quartz_block", 2),
+                ("press_expedition_t7", "minecraft:bone_block", 2),
+                ("press_builder_t7", "minecraft:stone_bricks", 2),
+                ("press_nexus_t7", "everlit:kindling_nexus_t6", 4),
+                ("hearth_batch_t7", "everlit:kindling_harvest_t6", 4),
+                ("hearth_batch_t7", "everlit:kindling_expedition_t6", 2)]:
             with self.assertRaises(ValueError):
                 everlit_gen.expert_batch(next(r for r in rows if r["id"] == key), dict(item=item, count=count))
         for key, yield_ in (("kindling_blank_builder_t2", 4), ("kindling_blank_builder_t2_bread", 2),
@@ -1289,6 +1298,84 @@ class Expansion(unittest.TestCase):
             self.assertEqual((r["count"] if r["type"] == "shapeless" else r["json"]["result"]["count"]), yield_)
         self.assertIn("kindling_blank_arcane_t2_rune", active)
         self.assertEqual(active["expert_rune_socket_t2"]["test_remains"], ["botania:manasteel_nugget"] * 2)
+
+    def test_expert_final_reserves(self):
+        """逐条追七阶的投料，每家六阶供给两家，不能漏算本家或重复加第六章交差。"""
+        from collections import Counter
+        rows = everlit_gen.tiered_recipes(ci_inputs.ROOT / "design/sheets")
+        partners = {
+            "artisan": ("nexus", "arcane"), "nexus": ("artisan", "expedition"),
+            "arcane": ("nexus", "harvest"), "expedition": ("arcane", "builder"),
+            "harvest": ("expedition", "builder"), "builder": ("artisan", "harvest"),
+        }
+        self.assertCountEqual(self.quests["outbound_7_2"]["tasks"],
+                              [{"have": f"everlit:kindling_{g}_t6", "count": 4} for g in partners])
+        auxiliary = {"artisan": "minecraft:gold_ingot", "arcane": "minecraft:quartz_block",
+                     "expedition": "minecraft:bone_block"}
+        tags = {"#" + t["tag"]: t["members"] for t in everlit_gen.read_csv(ci_inputs.ROOT / "design/sheets/tags.csv")}
+        self.assertEqual(tags["#everlit:export_arcane_t6"], "botania:life_essence")
+        self.assertEqual(tags["#everlit:export_expedition_t7"], "botania:gaia_ingot")
+        upstream = {}
+        for world, own, due in (("ordinary", 2, 256), ("expert", 3, 320)):
+            active = everlit_gen.world_recipes(rows, world)
+            by_id = {r["id"].removeprefix("expert_"): r for r in active}
+            runs = {r["id"].removeprefix("expert_"): r for r in ci_inputs.machine_runs(active, include_materials=False)}
+            def inputs(rid):
+                if rid in runs:
+                    return [item for item, n in runs[rid]["inputs"] for _ in range(n)]
+                return everlit_gen.expand(by_id[rid]["ingredients"])
+            def output(rid):
+                if rid in runs:
+                    return runs[rid]["outputs"][0][1]
+                return by_id[rid]["count"]
+            total = Counter()
+            for guild, others in partners.items():
+                split = f"press_{guild}_t7"
+                last = f"kindling_{guild}_t7"
+                finish = {"artisan": "boiler_batch_t7", "arcane": "kindling_blank_arcane_t7",
+                          "harvest": "hearth_batch_t7", "builder": "kiln_batch_t7"}.get(guild, last)
+                stages = [finish] if guild == "harvest" else [split, finish]
+                parts = [item for stage in stages for item in inputs(stage)]
+                if guild != "harvest":
+                    self.assertEqual(inputs(finish).count("everlit:" + split), 1)
+                    self.assertEqual(output(split), 1)
+                if last != finish:
+                    self.assertEqual(inputs(last), ["everlit:" + finish])
+                yields = output(last) * (output(finish) if finish != last else 1)
+                self.assertEqual(yields, 16)
+                self.assertEqual(self.quests["final_tribute_" + guild]["tasks"][0]["count"], yields * 64)
+                sixth = [x for x in parts if re.fullmatch(r"everlit:kindling_[a-z]+_t6", x)]
+                if guild in auxiliary:
+                    self.assertEqual(inputs(split).count(auxiliary[guild]), 1)
+                expect = [f"everlit:kindling_{g}_t6" for g in [guild] * own + list(others)]
+                self.assertCountEqual(sixth, expect)
+                total.update(sixth * 64)
+            self.assertEqual(total, {f"everlit:kindling_{g}_t6": due for g in partners})
+            self.assertEqual(sum(total.values()), 1536 if world == "ordinary" else 1920)
+            # 只算终章交差。各家六阶库存从零起算，散魂与七阶魂锭单独记账。
+            souls = batches = 0
+            for guild in partners:
+                final = f"kindling_{guild}_t6"
+                step = {"artisan": "boiler_batch_t6", "arcane": "kindling_blank_arcane_t6"}.get(guild, final)
+                size = output(final) * (output(step) if final != step else 1)
+                self.assertEqual(size, 16)
+                pieces = [tags.get(item, item) for item in inputs(step)].count("botania:life_essence")
+                self.assertEqual(pieces, int(guild in auxiliary), guild)
+                runs_needed, remainder = divmod(total["everlit:" + final], size)
+                self.assertEqual(remainder, 0)
+                batches += runs_needed
+                souls += pieces * runs_needed
+            self.assertEqual((batches, souls), (96, 48) if world == "ordinary" else (120, 60))
+            upstream[world] = souls
+            self.assertEqual(inputs("kindling_blank_arcane_t7").count("#everlit:export_expedition_t7"), 1)
+            self.assertEqual(by_id["kindling_expedition_t7"]["keep"], ["everlit:hunt_license_ch6"])
+            self.assertEqual(inputs("kindling_expedition_t7").count("minecraft:nether_star"), 1)
+            self.assertEqual(by_id["kiln_batch_t7"]["keep"], ["everlit:permit_t7"])
+            cap = runs["nexus_part_cap_t6"]
+            self.assertEqual((cap["block"], cap["eut"], cap["ticks"]), ("gtceu:iv_assembler", 7680, 100))
+            self.assertEqual(cap["fluids"], [["gtceu:soldering_alloy", 144]])
+
+        self.assertEqual(upstream["expert"] - upstream["ordinary"], 12)
 
     def test_expert_bad_batch(self):
         rows = {r["id"]: r for r in everlit_gen.tiered_recipes(ci_inputs.ROOT / "design/sheets")}
@@ -1359,6 +1446,34 @@ class Expansion(unittest.TestCase):
             "harvest4_panel": (0, "成品过滤", "Basin filter"),
             "builder4_kindling": (0, "专家档 6 个", "6 in Expert"),
             "builder4_wine": (0, "专家档 192 个", "192 in Expert"),
+            "artisan5_pcb": (4, "普通档用 2 块成品板，专家档用 3 块", "2 Finished PCBs per batch of Boiler Kindling in Standard or 3 in Expert"),
+            "artisan5_kindling": (0, "专家档 3 块", "3 in Expert"),
+            "artisan5_recover": (0, "专家档 48 块", "48 in Expert"),
+            "nexus5_kindling": (2, "专家档 3 块", "3 in Expert"),
+            "nexus5_shield": (0, "专家档 48 块", "48 in Expert"),
+            "arcane5_kindling": (0, "专家档 2 块", "2 in Expert"),
+            "expedition3_block": (0, "四、六阶用 2 个，三、五、七阶用 1 个", "2 at IV and VI and 1 at III, V and VII"),
+            "expedition5_kindling": (2, "专家档 3 个", "3 in Expert"),
+            "harvest5_kindling": (0, "专家档 3 份", "3 in Expert"),
+            "builder5_kindling": (0, "专家档 6 个", "6 in Expert"),
+            "builder5_wine": (0, "专家档 96 个", "96 in Expert"),
+            "artisan6_desh": (2, "普通档用 2 块戴斯板，专家档用 3 块", "2 Desh Plates in Standard or 3 in Expert"),
+            "artisan6_kindling": (0, "专家档 3 块", "3 in Expert"),
+            "artisan6_batch": (0, "专家档 96 块", "96 in Expert"),
+            "nexus6_kindling": (2, "专家档 3 块", "3 in Expert"),
+            "nexus6_shield": (0, "专家档 96 块", "96 in Expert"),
+            "arcane6_kindling": (0, "专家档 2 块", "2 in Expert"),
+            "expedition6_kindling": (0, "专家档 2 块", "2 in Expert"),
+            "harvest6_kindling": (0, "专家档 3 块", "3 in Expert"),
+            "builder6_kindling": (0, "专家档 6 个", "6 in Expert"),
+            "builder6_cheese": (0, "专家档 192 个", "192 in Expert"),
+            "harvest7_kiln": (0, "普通档 2 个，专家档 3 个", "2 Hearth Kindling VI in Standard or 3 in Expert"),
+            "builder7_base": (0, "专家档 3 个", "3 in Expert"),
+            "outbound_7_2": (0, "专家档 5 个", "5 in Expert"),
+            "shift5_harvest_sample": (0, "专家档 3 份", "3 in Expert"),
+            "shift6_artisan_sample": (0, "专家档 3 块", "3 in Expert"),
+            "final_start": (4, "专家档留 3 个", "3 in Expert"),
+            "final_supply": (7, "专家档 320 个", "320 in Expert"),
         }
         for loc in ("zh_cn", "en_us"):
             lang = json.loads((ci_inputs.ROOT / f"pack/kubejs/assets/everlit/lang/{loc}.json").read_text())
@@ -1366,6 +1481,20 @@ class Expansion(unittest.TestCase):
                 return lang[everlit_quests.client_key(f"everlit.quest.{key}.text{n}")]
             for key, (n, zh, en) in cards.items():
                 self.assertIn(zh if loc == "zh_cn" else en, text(key, n), key)
+            for guild, card in (("artisan", "stock"), ("nexus", "stock"), ("arcane", "stock"),
+                                ("expedition", "reserve"), ("harvest", "pair"), ("builder", "pair")):
+                key = f"{guild}7_{card}"
+                self.assertEqual(self.quests[key]["tasks"], [{"have": f"everlit:kindling_{guild}_t6", "count": 2}])
+                for name in (key, f"{guild}7_kindling"):
+                    self.assertIn("专家档 3 个" if loc == "zh_cn" else "3 in Expert", text(name, 0), name)
+                self.assertIn("128 或 192" if loc == "zh_cn" else "128 or 192", text(key, 0))
+            self.assertIn("六阶狩猎和窑炉火种两档都各用 1 个" if loc == "zh_cn"
+                          else "Both modes use 1 Hunt and 1 Kiln Kindling VI", text("harvest7_kiln", 0))
+            self.assertIn("普通档 48 份，专家档 60 份" if loc == "zh_cn"
+                          else "48 Gaia Spirits in Standard or 60 in Expert", text("final_supply", 7))
+            for number in ("1,536", "1,920", "512"):
+                self.assertIn(number, text("final_supply", 7))
+            self.assertIn("另算" if loc == "zh_cn" else "separately", text("final_supply", 7))
             for tier in (2, 3, 4):
                 for key, n in [(f"harvest{tier}_intro", 2), (f"builder{tier}_kindling", 6 if tier == 2 else 2),
                                (f"ch{tier}_fuel", 0)]:
@@ -1378,7 +1507,13 @@ class Expansion(unittest.TestCase):
                                  ("artisan3_invar", "gtceu:invar_ingot", 2), ("arcane3_otherstone", "occultism:otherstone", 2),
                                  ("nexus3_alloy", "enderio:conductive_alloy_ingot", 2), ("expedition3_swet", "aether:swet_ball", 2),
                                  ("builder3_supply", "everlit:builder_panel_t3", 4), ("builder4_gold", "lightmanscurrency:coin_gold", 4),
-                                 ("artisan4_plastic", "industrialforegoing:plastic", 4)):
+                                 ("artisan4_plastic", "industrialforegoing:plastic", 4),
+                                 ("artisan5_pcb", "pneumaticcraft:printed_circuit_board", 2),
+                                 ("expedition5_popped", "minecraft:popped_chorus_fruit", 2),
+                                 ("harvest5_essence", "mysticalagriculture:supremium_essence", 2),
+                                 ("builder5_diamond", "lightmanscurrency:coin_diamond", 4),
+                                 ("artisan6_batch", "ad_astra:desh_plate", 2), ("harvest6_cheese", "ad_astra:cheese", 2),
+                                 ("builder6_coins", "lightmanscurrency:coin_netherite", 2)):
             self.assertIn({"have": item, "count": count}, self.quests[key]["tasks"])
         for tier in range(2, 8):
             for guild in ("artisan", "nexus", "arcane", "expedition", "harvest", "builder"):
@@ -1548,6 +1683,7 @@ class Expansion(unittest.TestCase):
                          ("首批无过滤", ""), ("第二批成品过滤有效", ""), ("同室续料", ""),
                          ("达到 3 巴", "达到 2 巴"), ("塞满 immersiveengineering:slag", "塞满 minecraft:stone"),
                          ("immersiveengineering:slag 220 刻", "immersiveengineering:slag 20 刻"),
+                         ("达到 4.5 巴", "达到 3 巴"), ("塞满 pneumaticcraft:failed_pcb", "塞满 minecraft:stone"),
                          ("第 2 批后污泥 500 mB", "第 2 批后污泥 250 mB"), ("第 1 批后污泥 250 mB", ""),
                          ("minecraft:bowl×8", "minecraft:bowl×7"), ("immersiveengineering:slag×2", "immersiveengineering:slag×1"),
                          ("minecraft:bowl×6", "minecraft:bowl×5"), ("gtceu:brass_nugget×2", "gtceu:brass_nugget×3"),
@@ -1630,7 +1766,9 @@ class Expansion(unittest.TestCase):
             self.assertEqual(mix["results"][0]["count"], {4: 4, 5: 16, 6: 16, 7: 1}[n])
             self.assertEqual(mix["results"][1], {"item": "farmersdelight:organic_compost"} if n == 4 else
                              {"item": "mysticalagriculture:inferium_essence", "count": 4})
-        self.assertEqual(self.quests["harvest7_pair"]["tasks"][0]["count"], 2)
+        for key, guild, count in (("pair", "harvest", 2), ("hunt", "expedition", 1), ("kiln", "builder", 1)):
+            self.assertEqual(self.quests["harvest7_" + key]["tasks"],
+                             [{"have": f"everlit:kindling_{guild}_t6", "count": count}])
 
     def test_builder_tier_pages(self):
         outputs = self.assert_guild_pages("builder", 32, [15, 10, 9, 9, 8, 9, 9])
