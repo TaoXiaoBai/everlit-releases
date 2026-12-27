@@ -55,6 +55,14 @@ function everlitExpertRecipes(event) {
   return active && active.getTickCount() > 0 ? everlitExpertOn(active) : selected
 }
 
+// 锁定后执行 /reload 会提前选中世界标记。和配方一样，查询清单在下次开服时才切换。
+ServerEvents.tags('item', function (event) {
+  var server = Java.loadClass('net.minecraftforge.server.ServerLifecycleHooks').getCurrentServer()
+  if (server && server.getTickCount() > 0 && everlitExpertPending(server)) {
+    event.removeAll('everlit:active_expert_parts')
+  }
+})
+
 function everlitExpertLoad(server) {
   var RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
   var recipes = server.getRecipeManager()
@@ -72,8 +80,8 @@ function everlitExpertLoad(server) {
   }
 }
 
-// 和新周目用同一组开局条件：过了第一天、已有灯塔、或本人点过灯，都不再接受。
-function everlitExpertStart(source) {
+// 查询和锁定共享同一组资格条件。查询本身不改数据包、规则或进度。
+function everlitExpertChoice(source) {
   var p = source.getPlayerOrException()
   var server = p.server
   if (!source.hasPermission(2) && !server.isSingleplayerOwner(p.getGameProfile())) return 'owner'
@@ -81,14 +89,30 @@ function everlitExpertStart(source) {
   if (everlitExpertPending(server)) return 'pending'
   if (global.everlitBeacon.now(server) >= 24000 || global.everlitBeacon.load(server).length ||
       p.stages.has('everlit_lit_ch1') || p.stages.has('everlit_lit_final')) return 'late'
-  return everlitExpertArm(server) ? 'started' : 'unavailable'
+  return server.getPackRepository().isAvailable(EVERLIT_EXPERT_PACK) ? 'ready' : 'unavailable'
+}
+
+function everlitExpertStart(source) {
+  var choice = everlitExpertChoice(source)
+  if (choice != 'ready') return choice
+  return everlitExpertArm(source.getPlayerOrException().server) ? 'started' : 'unavailable'
 }
 
 function everlitExpertRun(source, action) {
   var p = source.getPlayerOrException()
-  var status = everlitExpertOn(p.server) ? 'on' : everlitExpertPending(p.server) ? 'pending' : 'off'
+  var server = p.server
+  var status = everlitExpertOn(server) ? 'on' : everlitExpertPending(server) ? 'pending' : 'off'
   var key = action == 'start' ? everlitExpertStart(source) : status
   p.tell(Text.translate('everlit.expert.' + key))
+  if (action == 'show' && key == 'off') {
+    p.tell(Text.translate('everlit.expert.line'))
+    p.tell(Text.translate('everlit.expert.threat'))
+    // 当前为普通档。一阶火种在专家档的 10 分钟还要除以本局新周目各路倍率。
+    var api = global.everlitBeacon
+    p.tell(Text.translate('everlit.expert.fuel', String(10 / api.fuelRate(server, 'harvest')),
+      String(10 / api.fuelRate(server, 'builder'))))
+    p.tell(Text.translate('everlit.expert.' + everlitExpertChoice(source)))
+  }
   return key == 'started' || key == 'on' || key == 'pending' ? 1 : 0
 }
 

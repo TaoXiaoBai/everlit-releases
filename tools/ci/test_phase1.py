@@ -1046,6 +1046,42 @@ class Expansion(unittest.TestCase):
         self.assertTrue({f"everlit:kindling_{guild}_t{n}" for n in range(1, 8)} <= outputs)
         return outputs
 
+    def test_expert_index_only_hides_exclusive_outputs(self):
+        script = ci_inputs.ROOT / "pack/kubejs"
+        shared = "data/c/tags/items/hidden_from_recipe_viewers.json"
+        own = "data/everlit/tags/items/inactive_expert_parts.json"
+        self.assertEqual(json.loads((script / shared).read_text()),
+                         {"replace": False, "values": ["#everlit:inactive_expert_parts"]})
+        override = script / "everlit-expert"
+        self.assertFalse((override / shared).exists())
+        self.assertFalse((override / own).exists())
+        rows = everlit_gen.tiered_recipes(ci_inputs.ROOT / "design/sheets")
+        def outputs(world):
+            return {r["output"] for r in everlit_gen.world_recipes(rows, world) if "output" in r}
+        parts = outputs("expert") - outputs("ordinary")
+        self.assertEqual(len(parts), 5)
+        rule = json.loads((script / own).read_text())
+        self.assertFalse(rule["replace"])
+        self.assertCountEqual(rule["values"], parts)
+        self.assertEqual(rule["remove"], [{"id": "#everlit:active_expert_parts", "required": False}])
+        active_path = "data/everlit/tags/items/active_expert_parts.json"
+        self.assertFalse((script / active_path).exists())
+        self.assertEqual(json.loads((override / active_path).read_text()), {"replace": False, "values": rule["values"]})
+        key = "c:hidden_from_recipe_viewers"
+        base, active = {key: ["other:hidden", *parts]}, {key: ["other:hidden"]}
+        check = verify_boot.expert_index_tags
+        self.assertTrue(check(base, active, active)[0])
+        for wrong in ({}, base, {key: []}, {key: ["extra:removed"]}):
+            self.assertFalse(check(base, wrong, active)[0])
+            self.assertFalse(check(base, active, wrong)[0])
+        for bad in parts:
+            self.assertFalse(check({key: list(set(base[key]) - {bad})}, active, active)[0])
+            stale = {key: [*active[key], bad]}
+            self.assertFalse(check(base, stale, stale)[0])
+        for tag in (base, active):
+            tag[key].append("everlit:kindling_artisan_t1")
+        self.assertFalse(check(base, active, active)[0])
+
     def test_expert_artisan_worlds(self):
         rows = everlit_gen.tiered_recipes(ci_inputs.ROOT / "design/sheets")
         ordinary = {r["id"]: r for r in everlit_gen.world_recipes(rows, "ordinary")}
@@ -1116,6 +1152,28 @@ class Expansion(unittest.TestCase):
                 self.assertIn(word, text)
             for key in ("pending", "unavailable", "started", "on", "off", "owner", "late"):
                 self.assertTrue(lang["everlit.expert." + key])
+
+    def test_expert_wake_preview(self):
+        q = self.quests["ch0_wake"]
+        self.assertFalse(q["deps"])
+        for loc, words in [("zh_cn", ("首日", "登记首塔前", "查询", "不能撤销")),
+                           ("en_us", ("day one", "before registering", "Viewing", "permanent"))]:
+            lang = json.loads((ci_inputs.ROOT / f"pack/kubejs/assets/everlit/lang/{loc}.json").read_text())
+            lines = [lang[everlit_quests.client_key(f"everlit.quest.ch0_wake.text{i}")]
+                     for i, line in enumerate(q["text"]) if line]
+            notice, = [line for line in lines if "/everlit_expert" in line]
+            for word in words:
+                self.assertIn(word, notice)
+            self.assertNotIn("/everlit_expert start", notice)
+            self.assertLess(lines.index(notice), next(i for i, line in enumerate(lines) if "/everlit_cycle" in line))
+            info = {key: lang["everlit.expert." + key] for key in
+                    ("off", "line", "threat", "fuel", "ready", "owner", "late", "unavailable", "on", "pending")}
+            self.assertEqual([k for k, v in info.items() if "/everlit_expert start" in v], ["ready"])
+            self.assertEqual(info["fuel"].count("%s"), 2)
+            for amount in ("7", "15", "16"):
+                self.assertIn(amount, info["line"])
+            for factor in ("×1.20", "×1.10"):
+                self.assertIn(factor, info["threat"])
 
     def test_expert_boot_phases(self):
         # KubeJS 的同优先级脚本顺序不固定。首次生效时必须先由产品代码处理待重启状态。
@@ -2928,6 +2986,28 @@ class PhaseOne(unittest.TestCase):
             for dep in light["deps"]:
                 guild = dep.removeprefix(f"ch{n}_tribute_")
                 self.assertEqual(quests[dep]["tasks"], [{"submit": f"everlit:kindling_{guild}_t{n}", "count": quantity}])
+
+    def test_first_wick_replacement(self):
+        root = ci_inputs.ROOT
+        rows = {r["id"]: r for r in everlit_gen.read_json(root / "design/sheets/recipes.json", [])}
+        self.assertCountEqual(ci_inputs._grid(rows["wick_l1"]),
+                              ["#everlit:kindling_t1"] * 4 + ["minecraft:string"] * 4 + ["minecraft:charcoal"])
+        self.assertEqual(rows["wick_l1"].get("count", 1), 1)
+        self.assertEqual(ci_inputs._grid(rows["wick_l2"]).count("everlit:wick_l1"), 1)
+        self.assertNotIn("everlit:wick_l1", rows["wick_l2"].get("keep", []))
+        pack = root / "pack/kubejs"
+        self.assertIs(json.loads((pack / "config/everlit.json").read_text())["beaconConsumesWick"], False)
+        for locale, first, second in (
+            ("zh_cn", ("普通档默认", "专家档", "首次点亮", "4 个一阶火种", "4 根线", "1 块木炭"),
+             ("补做", "一级灯芯", "升级", "保留二级灯芯", "新塔", "专家档")),
+            ("en_us", ("Standard", "Expert", "first time", "4 tier I kindling", "4 string", "1 charcoal"),
+             ("another Wick I", "upgrading", "keep Wick II", "new beacon", "Expert")),
+        ):
+            lang = json.loads((pack / f"assets/everlit/lang/{locale}.json").read_text())
+            for chapter, words in enumerate((first, second), 1):
+                line = lang[everlit_quests.client_key(f"everlit.quest.ch{chapter}_wick.text2")]
+                for word in words:
+                    self.assertIn(word, line)
 
     def test_curseforge_excludes_player_settings(self):
         with tempfile.TemporaryDirectory() as directory, contextlib.redirect_stdout(io.StringIO()) as output:

@@ -139,6 +139,12 @@ function everlitPlayertestExpertFirstDay(server, player) {
     throw Error('首日专家档指令测试需要空白世界，时钟 ' + tick)
   }
   try {
+    var preview = server.getCommands().performPrefixedCommand(source, 'everlit_expert')
+    everlitPlayertestRecord('首日查询专家档不锁定世界或切换配方', preview == 0 &&
+      !expert.pending(server) && !expert.on(server) && danger.epoch(server) == oldEpoch &&
+      data.contains(expert.key) == hadExpert && data.getInt(expert.key) == oldFlag &&
+      server.getWorldData().getDataConfiguration().equals(config) && ordinary(),
+      '时钟 ' + tick + '，查询返回 ' + preview)
     var result = server.getCommands().performPrefixedCommand(source, 'everlit_expert start')
     var epoch = danger.epoch(server)
     var next = server.getWorldData().getDataConfiguration()
@@ -148,6 +154,10 @@ function everlitPlayertestExpertFirstDay(server, player) {
       next.dataPacks().getEnabled().containsAll(config.dataPacks().getEnabled()) &&
       danger.scale(server) == 1 && api.fuelRate(server, 'builder') == 1 && api.fuelRate(server, 'harvest') == 1,
       '时钟 ' + tick + '，返回 ' + result + '，塔外威胁 ' + epoch)
+    var waiting = server.getCommands().performPrefixedCommand(source, 'everlit_expert')
+    everlitPlayertestRecord('锁定后查询仍待重启，不提前生效', waiting == 1 &&
+      expert.pending(server) && !expert.on(server) && danger.epoch(server) == epoch &&
+      server.getWorldData().getDataConfiguration().equals(next) && ordinary(), '查询返回 ' + waiting)
     var repeat = expert.start(source)
     everlitPlayertestRecord('重复开启不叠加专家档', repeat == 'pending' && danger.epoch(server) == epoch &&
       server.getWorldData().getDataConfiguration().equals(next) && danger.scale(server) == 1 && ordinary(), repeat)

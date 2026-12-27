@@ -444,6 +444,24 @@ def check_bench_overlap(sheet, inventory_goals, tags):
         f"物品标签 {len(groups)} 个，重叠 {len(common)} 件 {common[:8]}")
 
 
+def expert_index_tags(ordinary, first, restart):
+    """物品注册不切换。只允许工匠五件中间品随世界进出 EMI 隐藏清单。"""
+    parts = {f"everlit:expert_{name}_t1" for name in ("ring", "cut", "gear", "paste", "cured")}
+    key = "c:hidden_from_recipe_viewers"
+    if not all(tags.get(key) for tags in (ordinary, first, restart)):
+        return False, "缺少 EMI 原有隐藏标签"
+    base, active, again = (set(tags[key]) for tags in (ordinary, first, restart))
+    if active != again:
+        return False, f"重启后隐藏项变化 {sorted(active ^ again)[:6]}"
+    if parts & active:
+        return False, f"专家档仍隐藏中间品 {sorted(parts & active)}"
+    if base != (active | parts):
+        return False, f"普通档隐藏清单差异 {sorted(base ^ (active | parts))[:6]}"
+    if "everlit:kindling_artisan_t1" in base:
+        return False, "共用锅炉火种被隐藏"
+    return True, f"普通 {len(base)}、专家 {len(active)}、重启 {len(again)}，仅五件中间品随世界切换"
+
+
 def expert_switch(rows, ordinary, first, restart):
     """用注册表核对整份 JSON，不能只比数量或产物。跨重启忽略对象键顺序，数组顺序仍检查。"""
     short, long = [{f"everlit:{r['id']}" for r in rows if r.get("world") == world}
@@ -654,6 +672,9 @@ def main(out_dir: Path) -> int:
 
     report("专家档配方切换", *expert_switch(everlit_gen.read_json(sheets / "recipes.json", []),
            records(reg), records(out_dir / "second/registry"), records(out_dir / "expert/registry")))
+    report("专家档查询隐藏标签", *expert_index_tags(*[
+        (load(folder / "tags_all.json") or {}).get("items", {})
+        for folder in (reg, out_dir / "second/registry", out_dir / "expert/registry")]))
     expert = load(reg / "selftest_expert.json") or {}
     expected = load(reg / "expert_expected.json") or {}
     report("专家档实跑", *expert_batches(expert, expected.get("runs", [])))

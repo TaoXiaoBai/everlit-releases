@@ -37,6 +37,20 @@ function everlitWorldArtisan(mc, state, manager, RL) {
         String(out.get(0).getItemStack().id) != 'everlit:expert_cured_t1') throw Error('wrong cured output')
   }
   if (!state.artisanChecked) {
+    // 配方页与右侧物品索引是两条路径。只在每个世界第一次确认页面时查一次。
+    // Java 17 的 Stream.toList() 可能返回非公开实现，和上方配方输出一样先复制到 ArrayList。
+    var stacks = Java.loadClass('dev.emi.emi.api.EmiApi').getIndexStacks()
+    var index = new (Java.loadClass('java.util.ArrayList'))(stacks)
+    var Stack = Java.loadClass('dev.emi.emi.api.stack.EmiStack')
+    var listed = function (id) { return index.contains(Stack.of(Item.of(id))) }
+    if (!listed('everlit:kindling_artisan_t1')) throw Error('EMI missing common kindling')
+    var parts = ['ring', 'cut', 'gear', 'paste', 'cured']
+    for (var n = 0; n < parts.length; n++) {
+      var id = 'everlit:expert_' + parts[n] + '_t1'
+      if (listed(id) != b) throw Error('EMI artisan index ' + state.which + ' ' + id)
+    }
+    console.info('[everlit-ci] artisan index ' + state.which + ' parts=' + (b ? 5 : 0))
+
     console.info('[everlit-ci] artisan ' + state.which + ' live=' + (b ? long : short).length + ' EMI=' + seen.join(','))
     state.artisanChecked = true
   }

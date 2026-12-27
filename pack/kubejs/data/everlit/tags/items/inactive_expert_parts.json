@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "everlit:expert_ring_t1",
+    "everlit:expert_cut_t1",
+    "everlit:expert_gear_t1",
+    "everlit:expert_paste_t1",
+    "everlit:expert_cured_t1"
+  ],
+  "remove": [
+    {
+      "id": "#everlit:active_expert_parts",
+      "required": false
+    }
+  ]
+}
