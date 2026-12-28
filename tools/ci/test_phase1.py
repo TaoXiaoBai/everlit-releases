@@ -368,7 +368,8 @@ class Expansion(unittest.TestCase):
             self.assertEqual(q["deps"], [previous])
             self.assertFalse(q.get("repeatable"))
             self.assertEqual(len(q["tasks"]), 1)
-            name = q["key"].removeprefix("salvage_")
+            # 潜艇试灯仍登记既有的 light 回执，任务键避开章节点灯专用的 _light 后缀。
+            name = "light" if q["key"] == "salvage_floodlight" else q["key"].removeprefix("salvage_")
             aid = "everlit:salvage/" + name
             self.assertEqual(q["tasks"][0]["advancement"], aid)
             proof = root / "pack/kubejs/data/everlit/advancements/salvage" / (name + ".json")
@@ -3693,6 +3694,12 @@ class PhaseOne(unittest.TestCase):
                          [("hunt_license_ch4", "everlit_volcano_hunt")])
         self.assertCountEqual(["gtceu:copper_dust"] * 3 + ["gtceu:tin_dust"] + [""] * 5, bronze[0]["grid"])
         self.assertEqual((3, []), (bronze[0]["count"], bronze[0]["remains"]))
+        # 真实上交会据任务键生成章节阶段和碎片编号，只有六座灯塔和终章能走这条路径。
+        beacons = {f"ch{i}_light" for i in range(1, 7)} | {"final_light"}
+        self.assertEqual(set(expected["light"]), beacons)
+        self.assertTrue(all(expected["light"].values()))
+        self.assertIn("salvage_floodlight", expected["ids"])
+        self.assertIn("everlit:salvage/light", expected["other_advancements"])
         cases = expected["light"]["ch1_light"]
         self.assertEqual(20, len({frozenset(t[1] for t in case["tributes"]) for case in cases}))
         for case in cases:

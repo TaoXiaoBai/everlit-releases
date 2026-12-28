@@ -86,12 +86,12 @@
 		{
 			dependencies: ["51879F4226CAC49F"]
 			description: [
-				"{everlit.quest.salvage_light.text0}"
-				"{everlit.quest.salvage_light.text1}"
+				"{everlit.quest.salvage_floodlight.text0}"
+				"{everlit.quest.salvage_floodlight.text1}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:sea_lantern"
-			id: "37F14EE2B1A4A57E"
+			id: "25B3064A1456EC37"
 			optional: true
 			progression_mode: "linear"
 			shape: "rsquare"
@@ -99,17 +99,17 @@
 				{
 					advancement: "everlit:salvage/light"
 					criterion: ""
-					id: "28AADA20D45E2973"
-					title: "{everlit.quest.salvage_light.task0}"
+					id: "24A42683D9D2D6DD"
+					title: "{everlit.quest.salvage_floodlight.task0}"
 					type: "advancement"
 				}
 			]
-			title: "{everlit.quest.salvage_light.title}"
+			title: "{everlit.quest.salvage_floodlight.title}"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["37F14EE2B1A4A57E"]
+			dependencies: ["25B3064A1456EC37"]
 			description: ["{everlit.quest.salvage_away.text0}"]
 			hide_until_deps_complete: true
 			icon: "minecraft:compass"
