@@ -11,6 +11,7 @@ function everlitInstallOpening() {
   var RenderSystem = Java.loadClass('com.mojang.blaze3d.systems.RenderSystem')
   var atlas = new Resource('everlit', 'textures/gui/wake.png')
   var fx = new Resource('everlit', 'textures/gui/wake_fx.png')
+  var scene = new Resource('everlit', 'textures/gui/wake_scene.png')
   // 暖光的叠加混合。这个方法有枚举和整数两套重载，传数字会被引擎当成枚举序号，直接让游戏崩溃，
   // 而且脚本里的 try 接不住。所以只传枚举本身。
   var glow = [Java.loadClass('com.mojang.blaze3d.platform.GlStateManager$SourceFactor').SRC_ALPHA,
@@ -23,7 +24,7 @@ function everlitInstallOpening() {
 
   global.everlitRequestOpening = function () {
     // 慢机器在接收地形时可能停留超过 30 秒。首帧之前不计时，退出世界和手动跳过仍会清空请求。
-    state = { last: 0, elapsed: 0, lit: false, frames: 0, howl: false, again: 0 }
+    state = { last: 0, elapsed: 0, lit: false, frames: 0, howl: false, again: 0, slow: 0 }
   }
 
   // none 没在放，play 正在放，hold 放完停在灯塔上等难度选择接手。
@@ -45,13 +46,13 @@ function everlitInstallOpening() {
 
   // 选完以后合上幕，再回到世界。
   global.everlitOpeningClose = function (clock) {
-    state = { last: 0, elapsed: 8230, lit: true, frames: 0, closing: true, clock: clock || 8230 }
+    state = { last: 0, elapsed: 8230, lit: true, frames: 0, closing: true, clock: clock || 8230, slow: 0 }
   }
 
   // 界面里画停住的那一幕。
   global.everlitOpeningScene = function (g, width, height, clock) {
     everlitDrawOpening(g, atlas, width, height, Math.max(hold, clock), false, RenderSystem,
-      { fx: fx, glow: glow, bare: true, open: true })
+      { fx: fx, scene: scene, glow: glow, bare: true, open: true })
   }
 
   function end() {
@@ -82,13 +83,15 @@ function everlitInstallOpening() {
         state.english = String(mc.getLanguageManager().getSelected()) != 'zh_cn'
         if (!mc.getResourceManager().getResource(atlas).isPresent()) throw Error('wake.png')
         if (!mc.getResourceManager().getResource(fx).isPresent()) throw Error('wake_fx.png')
+        if (!mc.getResourceManager().getResource(scene).isPresent()) throw Error('wake_scene.png')
       } else {
-        state.elapsed += Math.max(0, now - state.last)
+        // 刚进世界还在加载地形，偶尔会停一下。一帧最多走 0.1 秒，停完接着放，镜头不会突然跳过去一截。
+        // 整段都慢的机器放到四分之一秒一帧为止，不至于拖太久。
+        var gap = Math.max(0, now - state.last)
+        state.slow = 0.8 * state.slow + 0.2 * Math.min(gap, 250)
+        state.elapsed += Math.min(gap, Math.max(100, 1.25 * state.slow))
       }
       state.last = now
-      // 卡顿跨过整个亮灯段时，至少画一帧完整标题和灯光，再继续合幕。
-      // 已显示过亮灯的正常播放不延时，按键或登出仍立即取消。
-      if (!state.lit && state.elapsed >= 7500) state.elapsed = 6250
       // 聊天框开着时不接手，照常放完。
       var next = !state.closing && mc.screen == null && global.everlitTierWaiting && global.everlitTierWaiting()
       if (next && !state.hold && state.elapsed >= hold && state.elapsed < 8230) {
@@ -101,7 +104,7 @@ function everlitInstallOpening() {
         return end()
       }
       var g = event.getGuiGraphics()
-      var mode = { fx: fx, glow: glow, bare: !!state.closing, open: !!state.hold,
+      var mode = { fx: fx, scene: scene, glow: glow, bare: !!state.closing, open: !!state.hold,
         again: state.again > 0 && state.elapsed - state.again < 2600 }
       if (next) mode.leave = leave
       if (state.closing) mode.clock = state.clock + state.elapsed - 8230
@@ -181,20 +184,59 @@ function everlitInstallOpening() {
   })
 }
 
-// 图集 512×1024。以 480×240 为画幅，在任意 GUI 缩放下保持比例，不改变玩家镜头。
-// mode 可省：bare 不画标题、字幕和跳过提示；open 不合幕；leave 是标题提前收起的时刻；
-// clock 是灯束、火星和水光用的时间；again 表示已经按过一次跳过；fx 是第二张图集，glow 是它的混合方式。
+// 以 480×240 为画幅，在任意 GUI 缩放下保持比例，不改变玩家镜头。
+// atlas 是原画，只用里面的标题、字幕和跳过提示。mode.scene 是拆好层的背景，由 tools/everlit_opening_art.py 画出。
+// mode 其余几项：fx 是第二句跳过提示那张图，glow 是暖光的混合方式；bare 不画标题、字幕和跳过提示；
+// open 不合幕；leave 是标题提前收起的时刻；clock 是镜头晃动、灯束和水光用的时间；again 表示已经按过一次跳过。
+//
+// 坐标以六十四分之一格为单位取整，再由 pose 缩到屏幕上。按界面的整数格取整会让慢慢移动的东西一跳一跳。
+var EVERLIT_OPENING_UNIT = 64
+
 function everlitDrawOpening(g, atlas, width, height, ms, english, renderSystem, mode) {
   // 快捷栏物品和聊天框已写入深度，片头要整体画在它们前面。
   var pose = g.pose()
+  var s = Math.min(width / 480, height / 240)
+  var ox = (width - 480 * s) / 2
+  var oy = (height - 240 * s) / 2
   g.flush()
   pose.pushPose()
   try {
-    pose.translate(0, 0, 600)
-    everlitDrawOpeningFrame(g, atlas, width, height, ms, english, renderSystem, mode || {})
+    pose.translate(ox, oy, 600)
+    pose.scale(s / EVERLIT_OPENING_UNIT, s / EVERLIT_OPENING_UNIT, 1)
+    everlitDrawOpeningFrame(g, atlas, ox / s, oy / s, ms, english, renderSystem, mode)
     g.flush()
   } finally {
     pose.popPose()
+  }
+}
+
+// 背景分层，由远到近：图里的位置、大小、在画幅里的位置，和 tools/everlit_opening_art.py 的 LAYERS 是同一张表。
+// 最后一项是远近，镜头推近和晃动时越近的动得越多。
+var EVERLIT_OPENING_LAYERS = {
+  sky: [0, 0, 480, 162, 0, 0, 0.12],
+  cloud: [0, 164, 504, 70, -12, 80, 0.18],
+  far: [0, 236, 480, 72, 0, 118, 0.26],
+  near: [0, 310, 480, 56, 0, 134, 0.34],
+  shore: [0, 368, 480, 90, 0, 150, 0.42],
+  tower: [0, 460, 130, 152, 272, 44, 0.5],
+  front: [0, 614, 480, 142, 0, 98, 1]
+}
+
+// 镜头。zoom 从 0 到 1 慢慢推近；clock 让画面推近以后还轻轻晃着，停在难度选择时也不是一张死图。
+// 返回某一层里的一格落在画幅的哪里。晃动的幅度跟着 zoom 走，不会晃出边。
+function everlitOpeningCamera(zoom, clock) {
+  var panX = 5 * zoom * Math.sin(clock / 3900)
+  var panY = 1.6 * zoom * Math.sin(clock / 2700 + 1)
+  return function (name) {
+    var depth = EVERLIT_OPENING_LAYERS[name][6]
+    var k = 1 + 0.2 * depth * zoom
+    var dx = 240 - 240 * k - panX * depth + (name == 'cloud' ? 9 * Math.sin(clock / 14000) : 0)
+    var dy = 120 - 120 * k - panY * depth
+    return {
+      k: k,
+      x: function (u) { return u * k + dx },
+      y: function (v) { return v * k + dy }
+    }
   }
 }
 
@@ -212,7 +254,7 @@ var EVERLIT_OPENING_STARS = [[31, 34], [66, 41], [118, 22], [152, 52], [190, 14]
 // 六团火种用六家行会的颜色，顺序是工匠、枢机、秘法、远征、丰饶、营造。
 var EVERLIT_OPENING_GUILDS = [0xe8843c, 0x58c0f0, 0xb184f0, 0xe4604f, 0x8fd06a, 0xdcb078]
 
-function everlitDrawOpeningFrame(g, atlas, width, height, ms, english, renderSystem, mode) {
+function everlitDrawOpeningFrame(g, atlas, sideX, sideY, ms, english, renderSystem, mode) {
   function ramp(a, b) {
     var v = Math.min(1, Math.max(0, (ms - a) / (b - a)))
     return v * v * (3 - 2 * v)
@@ -221,88 +263,107 @@ function everlitDrawOpeningFrame(g, atlas, width, height, ms, english, renderSys
   function tint(rgb, alpha) {
     return (Math.max(0, Math.min(255, Math.round(alpha))) << 24) | rgb
   }
-  var clock = mode.clock == null ? ms : mode.clock
-  var s = Math.min(width / 480, height / 240)
-  var ox = (width - 480 * s) / 2
-  var oy = (height - 240 * s) / 2
-  function px(x) { return Math.round(ox + s * x) }
-  function py(y) { return Math.round(oy + s * y) }
+  function unit(v) { return Math.round(v * EVERLIT_OPENING_UNIT) }
   function layer(tex, x, y, w, h, u, v, sw, sh, tw, th, add) {
-    if (sw <= 0 || sh <= 0) return
+    if (w <= 0 || h <= 0) return
+    var left = unit(x)
+    var top = unit(y)
     // fill 会重置混合状态，逐层开启，保留灯光渐变与半透明前景。
     renderSystem.enableBlend()
     try {
       renderSystem.defaultBlendFunc()
       // 暖光按叠加画，夜色只会被照亮，不会蒙上一层灰。
       if (add) renderSystem.blendFunc(mode.glow[0], mode.glow[1])
-      g.blit(tex, px(x), py(y), px(x + w) - px(x), py(y + h) - py(y), u, v, sw, sh, tw, th)
+      g.blit(tex, left, top, unit(x + w) - left, unit(y + h) - top, u, v, sw, sh, tw, th)
     } finally {
       renderSystem.defaultBlendFunc()
       renderSystem.disableBlend()
     }
   }
+  function light(x, y, w, h, u, v, sw, sh, alpha, add) {
+    renderSystem.setShaderColor(1, 1, 1, Math.min(1, alpha))
+    try {
+      layer(mode.scene, x, y, w, h, u, v, sw, sh, 1536, 2304, add)
+    } finally {
+      renderSystem.setShaderColor(1, 1, 1, 1)
+    }
+  }
+  // 太细的色块在小窗口里会漏画，至少留半格多一点。
   function box(x, y, w, h, color) {
-    var left = px(x)
-    var top = py(y)
-    g.fill(left, top, Math.max(left + 1, px(x + w)), Math.max(top + 1, py(y + h)), color)
+    var left = unit(x)
+    var top = unit(y)
+    g.fill(left, top, left + Math.max(40, unit(w)), top + Math.max(40, unit(h)), color)
+  }
+  // 整个屏幕的一块，y 从画幅的 from 到 to。
+  function veil(from, to, color) {
+    g.fill(unit(-sideX - 1), unit(from), unit(481 + sideX), unit(to), color)
   }
   if (!mode.open && ms >= 8790) {
-    g.fill(0, 0, width, height, tint(0, 255 * (1 - ramp(8790, 9200))))
+    veil(-sideY - 1, 241 + sideY, tint(0, 255 * (1 - ramp(8790, 9200))))
     return
   }
-  var zoom = ramp(0, 8500)
-  var crop = Math.round(8 * zoom)
-  function sx(u) { return (u - 2 * crop) * 480 / (480 - 4 * crop) }
-  function sy(v) { return (v - crop) * 240 / (240 - 2 * crop) }
-  var light = ramp(4770, 5060)
-  var lampX = sx(338)
-  var lampY = sy(84)
-  g.fill(0, 0, width, height, -16777216)
-  layer(atlas, 0, 0, 480, 240, 2 * crop, crop, 480 - 4 * crop, 240 - 2 * crop, 512, 1024)
+  var clock = mode.clock == null ? ms : mode.clock
+  var camera = everlitOpeningCamera(ramp(0, 8500), clock)
+  function plane(name) {
+    var at = EVERLIT_OPENING_LAYERS[name]
+    var seen = camera(name)
+    layer(mode.scene, seen.x(at[4]), seen.y(at[5]), at[2] * seen.k, at[3] * seen.k,
+      3 * at[0], 3 * at[1], 3 * at[2], 3 * at[3], 1536, 2304)
+  }
+  var tower = camera('tower')
+  var lit = ramp(4770, 5060)
+  var lampX = tower.x(338)
+  var lampY = tower.y(84)
+  veil(-sideY - 1, 241 + sideY, -16777216)
+  plane('sky')
+  plane('cloud')
+  plane('far')
+  plane('near')
+  plane('shore')
+  plane('tower')
 
   // 一整批色块合成一次提交，画面里的零碎再多也只占几次绘制。
   g.drawManaged(function () {
-    everlitDrawOpeningNight(box, tint, ramp, sx, sy, ms, clock)
+    everlitDrawOpeningNight(box, tint, ramp, camera, ms, clock)
   })
   g.drawManaged(function () {
     everlitDrawOpeningSparks(box, tint, ramp, lampX, lampY, ms)
   })
-  if (light > 0) {
+  if (lit > 0) {
     var swing = Math.cos((clock - 5060) / 1700)
-    if (mode.fx) {
-      // 灯亮的一刻，暖光从塔顶一圈推开，压过夜色。之后随灯头转向微微起伏。
-      var burst = ramp(4770, 4950) * (1 - ramp(4950, 5900))
-      var wave = 70 + 190 * ramp(4770, 5600) + 120 * burst + 14 * (1 - Math.abs(swing))
-      renderSystem.setShaderColor(1, 1, 1, light * (0.4 + 0.5 * burst + 0.12 * (1 - Math.abs(swing))))
-      try {
-        layer(mode.fx, lampX - wave, lampY - wave, 2 * wave, 2 * wave, 0, 0, 128, 128, 256, 256, true)
-      } finally {
-        renderSystem.setShaderColor(1, 1, 1, 1)
-      }
+    // 灯亮的一刻，暖光从塔顶一圈推开，压过夜色。之后随灯头转向微微起伏。
+    var burst = ramp(4770, 4950) * (1 - ramp(4950, 5900))
+    var toward = 1 - swing * swing
+    var wave = 70 + 190 * ramp(4770, 5600) + 120 * burst + 14 * toward
+    light(lampX - wave, lampY - wave, 2 * wave, 2 * wave, 786, 1380, 128, 128, lit * (0.4 + 0.5 * burst + 0.12 * toward), true)
+    // 灯束。灯头转一圈，两道光一明一暗扫过水面，正对玩家时收拢。
+    var power = ramp(5000, 5700) * (0.35 + 0.65 * Math.abs(swing)) * Math.min(1, 6 * Math.abs(swing))
+    var reach = 270 * Math.abs(swing)
+    for (var side = -1; side <= 1; side += 2) {
+      var right = swing * side > 0
+      light(right ? lampX + 6 : lampX - 6 - reach, lampY - 32, reach, 64, right ? 918 : 1174, 1380, right ? 256 : -256, 128,
+        power * (side < 0 ? 0.8 : 1), true)
     }
+    // 灯室里的光照着塔身的窗格画，跟塔一起动，只有明暗在跳。
+    var r = 64 * tower.k
+    light(lampX - r, lampY - r, 2 * r, 2 * r, 396, 1380, 384, 384, lit * (0.93 + 0.07 * Math.sin(clock / 135)))
     g.drawManaged(function () {
-      everlitDrawOpeningBeam(box, tint, lampX, lampY, swing, ramp(5000, 5700))
-    })
-    var r = (64 + 2 * Math.sin(clock / 135)) * light
-    layer(atlas, lampX - r, lampY - r, 2 * r, 2 * r, 0, 480, 128, 128, 512, 1024)
-    g.drawManaged(function () {
-      everlitDrawOpeningGlow(box, tint, lampX, lampY, light, ms, clock)
+      everlitDrawOpeningGlow(box, tint, camera('shore'), lampX, lampY, lit, ms, clock)
     })
   }
-  // 暖光和灯束会画出画幅，上下左右的黑边重新盖一遍。
-  if (oy >= 1) {
-    g.fill(0, 0, width, py(0), -16777216)
-    g.fill(0, py(240), width, height, -16777216)
-  }
-  if (ox >= 1) {
-    g.fill(0, 0, px(0), height, -16777216)
-    g.fill(px(480), 0, width, height, -16777216)
-  }
-  var margin = Math.round(16 * zoom)
-  layer(atlas, 0, 0, 480, 240, 2 * margin, 240 + margin, 480 - 4 * margin, 240 - 2 * margin, 512, 1024)
+  plane('front')
   g.drawManaged(function () {
-    everlitDrawOpeningEyes(box, tint, margin, ms)
+    everlitDrawOpeningEyes(box, tint, camera('front'), ms)
   })
+  // 各层都会画出画幅，上下左右的黑边最后盖。
+  if (sideY > 0) {
+    veil(-sideY - 1, 0, -16777216)
+    veil(240, 241 + sideY, -16777216)
+  }
+  if (sideX > 0) {
+    g.fill(unit(-sideX - 1), 0, 0, unit(240), -16777216)
+    g.fill(unit(480), 0, unit(481 + sideX), unit(240), -16777216)
+  }
 
   if (!mode.bare) {
     // 标题从中心展开，字幕与序章任务书对应。后面接难度选择时提前收起。
@@ -315,29 +376,32 @@ function everlitDrawOpeningFrame(g, atlas, width, height, ms, english, renderSys
     var h = Math.round(32 * ramp(a0, a0 + 360) * (1 - ramp(a1 - 220, a1)) * gone)
     layer(atlas, 20, 174 + 32 - h, 440, h, 0, 719 + (line + (english ? 1 : 0)) * 35, 440, h, 512, 1024)
     if (gone == 1) {
-      if (mode.again && mode.fx) layer(mode.fx, 317, 210, 160, 22, 0, english ? 152 : 128, 160, 22, 256, 256)
+      if (mode.again) layer(mode.fx, 317, 210, 160, 22, 0, english ? 152 : 128, 160, 22, 256, 256)
       else layer(atlas, 317, 210, 160, 22, 0, 947 + (english ? 24 : 0), 160, 22, 512, 1024)
     }
   }
   // 黑场淡入、上下合幕，最后淡回玩家所在世界。
   var alpha = 255 * (1 - ramp(0, 560))
-  if (alpha > 0.5) g.fill(0, 0, width, height, tint(0, alpha))
-  var shut = mode.open ? 0 : Math.round(120 * ramp(8230, 8790))
-  if (shut) {
-    g.fill(0, 0, width, py(shut), -16777216)
-    g.fill(0, py(240 - shut), width, height, -16777216)
+  if (alpha > 0.5) veil(-sideY - 1, 241 + sideY, tint(0, alpha))
+  var shut = mode.open ? 0 : 120 * ramp(8230, 8790)
+  if (shut > 0) {
+    veil(-sideY - 1, shut, -16777216)
+    veil(240 - shut, 241 + sideY, -16777216)
   }
 }
 
 // 夜色。灯亮以前越来越暗，对岸的窗一扇扇灭掉；灯亮以后由近到远重新亮起来。
-function everlitDrawOpeningNight(box, tint, ramp, sx, sy, ms, clock) {
+function everlitDrawOpeningNight(box, tint, ramp, camera, ms, clock) {
+  var sky = camera('sky')
+  var shore = camera('shore')
+  var tower = camera('tower')
   for (var i = 0; i < EVERLIT_OPENING_STARS.length; i++) {
     var star = EVERLIT_OPENING_STARS[i]
     var beat = Math.sin(clock / (310 + i * 41) + i * 2.1)
     if (beat < 0.35) continue
     var a = 150 * (beat - 0.35)
-    box(sx(star[0]) - 1, sy(star[1]), 3, 1, tint(0xdfe8ff, a))
-    box(sx(star[0]), sy(star[1]) - 1, 1, 3, tint(0xdfe8ff, a))
+    box(sky.x(star[0] - 1), sky.y(star[1]), 3, 1, tint(0xdfe8ff, a))
+    box(sky.x(star[0]), sky.y(star[1] - 1), 1, 3, tint(0xdfe8ff, a))
   }
   // 一颗流星，在第一句字幕的时候划过去。
   if (ms > 1750 && ms < 2450) {
@@ -351,6 +415,8 @@ function everlitDrawOpeningNight(box, tint, ramp, sx, sy, ms, clock) {
   if (dark > 0) box(-2, -2, 484, 244, tint(0x05081a, 118 * dark))
   for (var w = 0; w < EVERLIT_OPENING_WINDOWS.length; w++) {
     var win = EVERLIT_OPENING_WINDOWS[w]
+    // 头两扇是灯塔自己的。
+    var seen = w < 2 ? tower : shore
     // 远处先灭，灯塔自己的窗最后灭。
     var out = 3700 - w * 115
     var back = 5000 + w * 72
@@ -358,15 +424,15 @@ function everlitDrawOpeningNight(box, tint, ramp, sx, sy, ms, clock) {
       if (ms < back) continue
       // 刚亮的窗多亮一下。
       var glow = 1 - Math.min(1, (ms - back) / 420)
-      if (glow > 0) box(sx(win[0]) - 1, sy(win[1]) - 1, win[2] + 2, win[3] + 2, tint(0xffca77, 150 * glow))
+      if (glow > 0) box(seen.x(win[0] - 1), seen.y(win[1] - 1), (win[2] + 2) * seen.k, (win[3] + 2) * seen.k, tint(0xffca77, 150 * glow))
       continue
     }
-    box(sx(win[0]) - 0.2, sy(win[1]) - 0.2, win[2] + 0.6, win[3] + 0.6, tint(0x1d2338, 255))
+    box(seen.x(win[0]) - 0.2, seen.y(win[1]) - 0.2, win[2] * seen.k + 0.4, win[3] * seen.k + 0.4, tint(0x1d2338, 255))
   }
   // 水面上贴着几道薄雾。
   for (var f = 0; f < 5; f++) {
     var drift = Math.sin(clock / (2600 + f * 470) + f * 1.7) * 26
-    box(20 + f * 92 + drift, 184 + f * 9 % 30, 120, 2, tint(0x9fb0d8, 20))
+    box(shore.x(20 + f * 92 + drift), shore.y(184 + f * 9 % 30), 120, 2, tint(0x9fb0d8, 20))
   }
 }
 
@@ -392,25 +458,8 @@ function everlitDrawOpeningSparks(box, tint, ramp, lampX, lampY, ms) {
   }
 }
 
-// 灯束。灯头转一圈，两道光一明一暗扫过水面，正对玩家时收拢。
-function everlitDrawOpeningBeam(box, tint, lampX, lampY, swing, power) {
-  if (power <= 0) return
-  for (var side = -1; side <= 1; side += 2) {
-    var reach = swing * side
-    var step = 9 * Math.abs(reach)
-    if (step < 0.8) continue
-    for (var k = 1; k <= 30; k++) {
-      var a = power * (112 - 3.5 * k) * (0.35 + 0.65 * Math.abs(reach)) * (side < 0 ? 0.8 : 1)
-      if (a < 2) break
-      var x = lampX + (reach > 0 ? 1 : -1) * (6 + (k - 1) * step) - (reach > 0 ? 0 : step)
-      var half = 1.5 + 0.62 * k
-      box(x, lampY - half + 0.18 * k, step, 2 * half, tint(0xffdf9e, a * 0.55))
-      box(x, lampY - half * 0.45 + 0.18 * k, step, half * 0.9, tint(0xfff0c8, a * 0.6))
-    }
-  }
-}
-
-function everlitDrawOpeningGlow(box, tint, lampX, lampY, light, ms, clock) {
+// 灯室冒出的火星，和塔脚下水面映着的灯。
+function everlitDrawOpeningGlow(box, tint, shore, lampX, lampY, light, ms, clock) {
   for (var k = 0; k < 22; k++) {
     var life = (clock - 4770) / 1600
     var age = (life + k * 0.618) % 1
@@ -422,12 +471,12 @@ function everlitDrawOpeningGlow(box, tint, lampX, lampY, light, ms, clock) {
   for (var a = 0; a < 15; a++) {
     var wide = (22 - a) * (0.75 + 0.25 * Math.sin(clock / 210 + a * 1.9)) * light
     var xx = lampX - wide / 2 + Math.sin(a * 12 + clock / 600) * (2 + a * 0.6)
-    box(xx, 194 + a * 2.6, wide, 1, tint(a % 3 ? 0xffb765 : 0xffdf9e, (150 - 8 * a) * light))
+    box(xx, shore.y(192.5 + a * 2.6), wide, 1, tint(a % 3 ? 0xffb765 : 0xffdf9e, (150 - 8 * a) * light))
   }
 }
 
 // 天黑以后，林子里有东西看着。灯一亮就都闭上了。
-function everlitDrawOpeningEyes(box, tint, margin, ms) {
+function everlitDrawOpeningEyes(box, tint, front, ms) {
   if (ms < 1300 || ms > 5200) return
   for (var i = 0; i < EVERLIT_OPENING_EYES.length; i++) {
     var born = 1350 + i * 420
@@ -436,8 +485,8 @@ function everlitDrawOpeningEyes(box, tint, margin, ms) {
     var phase = (ms + i * 631) % 2100
     if (phase < 130) continue
     var eye = EVERLIT_OPENING_EYES[i]
-    var x = (eye[0] - 2 * margin) * 480 / (480 - 4 * margin)
-    var y = (eye[1] - margin) * 240 / (240 - 2 * margin)
+    var x = front.x(eye[0])
+    var y = front.y(eye[1])
     var open = Math.min(1, (ms - born) / 260) * (ms > shut ? 0.4 : 1)
     var rgb = i % 2 ? 0xe2604a : 0xf0d06a
     var gaze = Math.sin(ms / 900 + i) > 0.4 ? 0.8 : 0
