@@ -158,6 +158,7 @@ function everlitInstallOpening() {
     hush = false
     calm = 0
     rows.forEach(function (row) { mc.getToasts().addToast(row.toast) })
+    if (rows.length) console.info('[everlit-toast] shown=' + rows.length)
   }
 
   ForgeEvents.onEvent('net.minecraftforge.client.event.ToastAddEvent', toast)

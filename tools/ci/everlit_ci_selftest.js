@@ -956,7 +956,8 @@ function everlitSelftestVigil(server) {
   var Blocks = Java.loadClass('net.minecraft.world.level.block.Blocks')
   var UUID = Java.loadClass('java.util.UUID')
   var spawn = level.getSharedSpawnPos()
-  var spot = {x: spawn.getX(), y: 281, z: spawn.getZ()}
+  // 250、280 一带有别的台架，血之祭坛要跑一千多刻。石台放在它们上面。
+  var spot = {x: spawn.getX(), y: 301, z: spawn.getZ()}
   var day = level.getDayTime()
   var realCrew = api.crew, realStamp = api.stamp
   var stamps = [], heard = [], off = 'minecraft:air'
@@ -995,6 +996,17 @@ function everlitSelftestVigil(server) {
   try {
     api.crew = function () { return [watcher] }
     api.stamp = function (s, p, key) { stamps.push(key); return true }
+    var taken = 0
+    for (var tx = -23; tx <= 23; tx++) {
+      for (var tz = -23; tz <= 23; tz++) {
+        for (var ty = -1; ty <= 3; ty++) if (!level.getBlockState(new Pos(spot.x + tx, spot.y + ty, spot.z + tz)).isAir()) taken++
+      }
+    }
+    record('守夜：石台的位置没有压到别的台架', taken == 0, taken + ' 格有东西')
+    if (taken) {
+      restore = function () { api.crew = realCrew; api.stamp = realStamp }
+      return done()
+    }
     floor(Blocks.STONE.defaultBlockState())
     level.setDayTime(6000)
     var noon = start('minecraft:air')
