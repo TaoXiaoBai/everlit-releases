@@ -1315,6 +1315,19 @@ function everlitSelftestPlayer(server) {
     beacon.builderUntil = builderBefore
     everlitSelftestRecord('烧灶台火种时，范围内的小麦被催到成熟', grown >= 1 && age(cx, y + 1, cz) == 7, '这一次范围内一共催了 ' + grown + ' 株次，小麦现在 age=' + age(cx, y + 1, cz))
     everlitSelftestRecord('成熟以后不再动', api.growAt(level, cx, cz, y) == 0 && age(cx, y + 1, cz) == 7, 'age=' + age(cx, y + 1, cz))
+    // 上面指定了取样数。真正结算时按面积自己算，这个数在引擎里算成 NaN 就一次都不催，所以照玩家的走法再测一遍。
+    beacon.builderUntil = 0
+    var columns = api.cropColumns(beacon, now)
+    var area = Math.ceil(3.141592653589793 * Math.pow(api.levels[beacon.level].radius, 2) / 144)
+    level.getBlock(cx, y + 1, cz).set('minecraft:wheat')
+    var rounds = 0
+    while (rounds < 12000 && age(cx, y + 1, cz) < 7) {
+      api.growCrops(server, beacon, now)
+      rounds++
+    }
+    beacon.builderUntil = builderBefore
+    everlitSelftestRecord('不指定取样数时按面积催熟', columns == area && columns > 0 && age(cx, y + 1, cz) == 7,
+      '每次 ' + columns + ' 列，第 ' + rounds + ' 次结算时成熟')
     // 模组作物：Farmer's Delight 的卷心菜。催到头，方块还得是卷心菜。
     level.getBlock(cx, y + 1, cz).set('farmersdelight:cabbages')
     var cabbageStart = String(level.getBlock(cx, y + 1, cz).id) + ' age=' + age(cx, y + 1, cz)

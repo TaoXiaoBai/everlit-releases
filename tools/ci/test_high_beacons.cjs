@@ -136,7 +136,9 @@ for (const n of [1,9,10,30,100,1100]) {
 }
 console.log('逐级升级、油路权限、余量折算、重启、双路、局部提取和范围索引通过')
 let draws=0
+// 包里这版 Rhino 的 Math 没有常数。照着去掉，免得只在 Node 里算得对。
 env.Math=Object.create(Math)
+for(const name of ['E','PI','LN10','LN2','LOG2E','LOG10E','SQRT1_2','SQRT2'])Object.defineProperty(env.Math,name,{value:undefined})
 env.Math.random=()=>{draws++;return 0.5}
 env.everlitBeaconGrowAt=()=>1
 for(const builderUntil of [0,100]) {

@@ -656,6 +656,8 @@ function everlitBeaconTick(server) {
 // 上下找的范围是核心座往下 6 格到往上 12 格，所以盖了顶的温室、室内和多层的农田也算。
 // 什么算作物：能撒骨粉，并且是照原版作物写的方块（CropBlock）或者带 minecraft:crops 标签。生长用的是方块自己的骨粉逻辑，
 // 所以模组作物上别的属性（比如番茄藤有没有绑绳）不会被冲掉。树苗、草、花不带这个标签，不管。
+// 包里这版 Rhino 的 Math 没有 PI、E 这些常数，读出来是 undefined，算式会变成 NaN，循环一次都不跑。
+var EVERLIT_CIRCLE = 3.141592653589793
 var EVERLIT_CROP_COLUMN_PERIOD = 144 // 每一格平均隔多少次结算被取到一次（一次结算 5 秒）
 var EVERLIT_CROP_SCAN_DOWN = 6
 var EVERLIT_CROP_SCAN_UP = 12
@@ -704,6 +706,12 @@ function everlitBeaconGrowAt(level, x, z, centerY) {
   return grown
 }
 
+// 一次结算要取多少个位置。九级以上扩大取样范围，不增加单塔每五秒扫描列数。
+function everlitBeaconCropColumns(beacon, now) {
+  var budget = beacon.level > 9 ? (beacon.builderUntil > now ? 168 : 112) : everlitBeaconRadius(beacon, now)
+  return Math.ceil(EVERLIT_CIRCLE * budget * budget / EVERLIT_CROP_COLUMN_PERIOD)
+}
+
 // 给一座灯塔结算一次催熟。samples 不给时按面积算。返回这一次催了几株次。
 function everlitBeaconGrowCrops(server, beacon, now, samples) {
   if (beacon.harvestUntil <= now) {
@@ -714,9 +722,7 @@ function everlitBeaconGrowCrops(server, beacon, now, samples) {
     return 0
   }
   var radius = everlitBeaconRadius(beacon, now)
-  // 九级以上扩大取样范围，不增加单塔每五秒扫描列数。
-  var budget = beacon.level > 9 ? (beacon.builderUntil > now ? 168 : 112) : radius
-  var count = samples != null ? samples : Math.ceil(Math.PI * budget * budget / EVERLIT_CROP_COLUMN_PERIOD)
+  var count = samples != null ? samples : everlitBeaconCropColumns(beacon, now)
   var grown = 0
   for (var i = 0; i < count; i++) {
     var dx = Math.floor((Math.random() * 2 - 1) * radius)
@@ -811,6 +817,7 @@ global.everlitBeacon = {
   fuelOnce: everlitBeaconFuelOnce,
   buffPlayer: everlitBeaconBuffPlayer,
   growAt: everlitBeaconGrowAt,
+  cropColumns: everlitBeaconCropColumns,
   growCrops: everlitBeaconGrowCrops,
   grant: everlitBeaconGrant,
   covers: everlitBeaconCovers,
