@@ -72,7 +72,7 @@ def verify(lines):
             expected.append("unloaded=" + c)
     # 在 C 里用指令再打开，锁定专家档，自动存档重进。重进后没有片头，也不再问难度。
     expected.extend(["tier=confirm go,back", "marker=false", f"loaded=D tick=0 {lime} ores=176",
-                     "reopened=C tier=expert", r"complete ms=[1-9][0-9]*"])
+                     "toast=held,shown", "reopened=C tier=expert", r"complete ms=[1-9][0-9]*"])
     for i, entry in enumerate(expected):
         actual = traces[i] if i < len(traces) else "缺失"
         if not re.fullmatch(entry, actual):

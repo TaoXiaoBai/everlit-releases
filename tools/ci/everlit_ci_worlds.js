@@ -234,9 +234,22 @@ function everlitWorldReopened(mc, state) {
   }
   if (!state.gone) return everlitWorldHold(mc)
   var Chat = Java.loadClass('net.minecraft.client.gui.screens.ChatScreen')
-  if (state.ready == 0) state.ready = Date.now()
-  // 先让界面空着两秒，确认没有第二次弹出选择。
-  if (Date.now() - state.ready < 2500) {
+  var toasts = global.everlitToasts()
+  if (state.ready == 0) {
+    state.ready = Date.now()
+    // 刚进世界时的提示要先收着，等界面空出来再放。塞一张原版提示走一遍。
+    var Toast = Java.loadClass('net.minecraft.client.gui.components.toasts.SystemToast')
+    var Kind = Java.loadClass('net.minecraft.client.gui.components.toasts.SystemToast$SystemToastIds')
+    state.toasts = toasts
+    Toast.add(mc.getToasts(), Kind.PERIODIC_NOTIFICATION, Text.of('everlit'), Text.of('everlit'))
+    toasts = global.everlitToasts()
+    if (toasts.held < 1 || toasts.shown != state.toasts.shown) throw Error('toast not held')
+  }
+  // 先让界面空着两秒，确认没有第二次弹出选择，收着的提示也放出来了。
+  var waited = Date.now() - state.ready
+  var freed = toasts.held == 0 && toasts.shown > state.toasts.shown
+  if (!freed && waited > 40000) throw Error('toast not shown')
+  if (!freed || waited < 2500) {
     everlitWorldHold(mc)
     if (everlitWorldTier(mc)) throw Error('tier asked twice')
     return
@@ -250,6 +263,7 @@ function everlitWorldReopened(mc, state) {
   everlitWorldArtisan(mc, {which: 'B', label: 'D', higher: state.higher}, Java.loadClass('dev.emi.emi.api.EmiApi').getRecipeManager(),
     Java.loadClass('net.minecraft.resources.ResourceLocation'))
   global.everlitCiExtraWorld = ''
+  console.info('[everlit-world] toast=held,shown')
   console.info('[everlit-world] reopened=C tier=expert')
   console.info('[everlit-world] complete ms=' + (Date.now() - state.start))
   everlitWorldStep(state, 'done')

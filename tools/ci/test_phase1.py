@@ -3456,7 +3456,8 @@ class PhaseOne(unittest.TestCase):
                 lines.append("[everlit-world] unloaded=" + c)
         lines.extend(["[everlit-world] tier=confirm go,back", "[everlit-world] marker=false",
                       "[everlit-world] loaded=D tick=0 everlit_test:world_probe_normal minecraft:lime_dye ores=176",
-                      "[everlit-world] reopened=C tier=expert", "[everlit-world] complete ms=135013"])
+                      "[everlit-world] toast=held,shown", "[everlit-world] reopened=C tier=expert",
+                      "[everlit-world] complete ms=135013"])
         ok, detail = world_probe.verify(lines)
         self.assertTrue(ok, detail)
         self.assertTrue(detail.endswith("锁定专家档后自动重进，切档 135013 ms"))
@@ -3465,7 +3466,7 @@ class PhaseOne(unittest.TestCase):
         for i, before, after in [(6, "=A", "=B"), (7, "true", "false"), (8, "tick=0", "tick=1"), (12, "orange", "lime"),
                                  (21, "normal", "expert"), (13, "cured", "blank"), (11, "45", "0"), (8, "ores=176", "ores=175"),
                                  (20, "expert", ""), (22, "go,back", "go"), (24, "loaded=D", "loaded=C"),
-                                 (25, "tier=expert", "tier=open"), (26, "135013", "360001")]:
+                                 (25, "held,shown", "held"), (26, "tier=expert", "tier=open"), (27, "135013", "360001")]:
             record = lines.copy()
             record[i] = record[i].replace(before, after)
             self.assertFalse(world_probe.verify(record)[0])

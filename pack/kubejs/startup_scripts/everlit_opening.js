@@ -131,6 +131,10 @@ function everlitInstallOpening() {
   var held = []
   var hush = false
   var calm = 0
+  var shown = 0
+
+  // 给自动测试看的只读计数。
+  global.everlitToasts = function () { return {held: held.length, shown: shown} }
 
   function busy() {
     return state != null || (global.everlitTierWaiting && (global.everlitTierWaiting() || global.everlitTierView() != null))
@@ -158,7 +162,7 @@ function everlitInstallOpening() {
     hush = false
     calm = 0
     rows.forEach(function (row) { mc.getToasts().addToast(row.toast) })
-    if (rows.length) console.info('[everlit-toast] shown=' + rows.length)
+    shown += rows.length
   }
 
   ForgeEvents.onEvent('net.minecraftforge.client.event.ToastAddEvent', toast)

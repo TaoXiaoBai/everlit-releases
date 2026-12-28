@@ -410,12 +410,13 @@ console.log('切档的 176 条粉碎记录跨脚本重载逐项核对，拒绝�
 // C 世界的难度选择和自动重进：片头接手、截图、先不选、指令再开、确认、等旧世界关掉、核对专家档。
 {
   const source = fs.readFileSync('tools/ci/everlit_ci_worlds.js', 'utf8')
-  function run({asks = false, expertOn = true, name = 'EverlitProbeC'} = {}) {
+  function run({asks = false, expertOn = true, name = 'EverlitProbeC', keeps = true, frees = true} = {}) {
     const log = [], hooks = {}, shots = [], sent = [], pressed = []
     let clock = 1000, time = -1, view = null, live = true
     class Chat {}
     const screen = page => ({page, equals(o) { return this === o }})
-    const mc = {level: {}, screen: null, getMainRenderTarget: () => 'target', setScreen(s) { mc.screen = s; if (!s) view = null },
+    const toasts = {held: 0, shown: 3}
+    const mc = {level: {}, screen: null, getToasts: () => 'toasts', getMainRenderTarget: () => 'target', setScreen(s) { mc.screen = s; if (!s) view = null },
       player: {age: 500, connection: {sendCommand: c => { sent.push(c); time = -2 }}},
       getSingleplayerServer: () => ({getWorldData: () => ({getLevelName: () => name})})}
     function open(page) {
@@ -427,13 +428,14 @@ console.log('切档的 176 条粉碎记录跨脚本重载逐项核对，拒绝�
           later: button('later', () => mc.setScreen(null))} :
         {go: button('go', () => mc.setScreen(null)), back: button('back', () => {})}}
     }
-    const global = {everlitTierView: () => view, everlitOpeningTime: () => time, everlitCiPlayertestDone: true,
+    const global = {everlitToasts: () => ({...toasts}), everlitTierView: () => view, everlitOpeningTime: () => time, everlitCiPlayertestDone: true,
       everlitExpert: {on: () => expertOn}, everlitTier: {now: () => expertOn ? 'expert' : 'open'}}
-    const ctx = vm.createContext({global, console: {info: s => log.push(s), error: s => log.push(s)}, Date: {now: () => clock},
+    const ctx = vm.createContext({global, Text: {of: s => s}, console: {info: s => log.push(s), error: s => log.push(s)}, Date: {now: () => clock},
       ForgeEvents: {onEvent: (n, fn) => { (hooks[n.split('.').pop()] ||= []).push(fn) }},
       Java: {loadClass: n => n.endsWith('.Minecraft') ? {getInstance: () => mc} : n.endsWith('.ChatScreen') ? Chat :
         n.endsWith('.Screenshot') ? {grab: (dir, file, target) => { assert.deepEqual([dir, target], ['.', 'target']); shots.push(file) }} :
-        n.endsWith('.EmiReloadManager') ? {isLoaded: () => true} : n.endsWith('.EmiApi') ? {getRecipeManager: () => 1, displayRecipe() {}} : class {}}})
+        n.endsWith('.SystemToast') ? {add: (to, kind) => { assert.deepEqual([to, kind], ['toasts', 'note']); toasts[keeps ? 'held' : 'shown']++ }} :
+        n.endsWith('$SystemToastIds') ? {PERIODIC_NOTIFICATION: 'note'} : n.endsWith('.EmiReloadManager') ? {isLoaded: () => true} : n.endsWith('.EmiApi') ? {getRecipeManager: () => 1, displayRecipe() {}} : class {}}})
     vm.runInContext(source, ctx)
     const checks = []
     ctx.everlitWorldArtisan = (m, state) => checks.push([state.which, state.label])
@@ -473,7 +475,10 @@ console.log('切档的 176 条粉碎记录跨脚本重载逐项核对，拒绝�
     Object.assign(mc, old)
     mc.player.age = 300
     if (asks) open('pick')
-    beat(70)
+    beat(60)
+    if (frees) { toasts.shown += toasts.held; toasts.held = 0 }
+    else assert.equal(state.step, 'reopen')
+    beat(frees ? 10 : 800)
     return {log, checks, state, mc}
   }
   const good = run()
@@ -481,11 +486,12 @@ console.log('切档的 176 条粉碎记录跨脚本重载逐项核对，拒绝�
   assert.equal(good.mc.screen, null)
   assert.deepEqual(good.checks, [['B', 'D']])
   assert.deepEqual(good.log.filter(s => s.startsWith('[everlit-world]')).map(s => s.slice(16).replace(/=\d+$/, '')),
-    ['tier=auto traveler,standard,expert,later', 'tier=confirm go,back', 'reopened=C tier=expert', 'complete ms'])
-  for (const [bad, why] of [[{asks: true}, /tier asked twice/], [{expertOn: false}, /expert not active/], [{name: '别的世界'}, /reopened wrong level/]]) {
+    ['tier=auto traveler,standard,expert,later', 'tier=confirm go,back', 'toast=held,shown', 'reopened=C tier=expert', 'complete ms'])
+  for (const [bad, why] of [[{asks: true}, /tier asked twice/], [{expertOn: false}, /expert not active/], [{name: '别的世界'}, /reopened wrong level/],
+    [{keeps: false}, /toast not held/], [{frees: false}, /toast not shown/]]) {
     const result = run(bad)
     assert.equal(result.state.step, 'failed')
     assert.match(result.log.at(-1), why)
   }
-  console.log('难度选择实机步骤：片头接手、截图、稍后、指令再开、确认、重进和三种失败都能认出来')
+  console.log('难度选择实机步骤：片头接手、截图、稍后、指令再开、确认、重进、提示先收后放和五种失败都能认出来')
 }
