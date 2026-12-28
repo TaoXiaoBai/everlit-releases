@@ -200,4 +200,36 @@ function scenario(crew,repair,compare) {
 }
 scenario(null,false,false)
 scenario('team-1',true,true)
+
+// Run the real login callback and hold both asynchronous fixtures open.
+// Bee soup can levitate the player for 800 ticks. The tasting test must run last.
+function fixtureOrder() {
+  const check = require('node:assert/strict')
+  const queue = [], seen = [], saved = []
+  let login, endShift, endVoyage
+  const ctx = {global:{}, console:{info(){}}, PlayerEvents:{loggedIn(fn){login=fn}},
+    JsonIO:{write(_,out){saved.push([out.submit_done,seen.length])}}}
+  vm.runInNewContext(fs.readFileSync('tools/ci/everlit_ci_playertest.js','utf8'),ctx)
+  for (const name of ['Welcome','Run','QuestbookAttempt','Party','Surveys','Pasture']) {
+    ctx['everlitPlayertest'+name] = () => {}
+  }
+  ctx.everlitPlayertestBooth = () => 'booth'
+  ctx.everlitPlayertestSubmitAll = (server,p,done) => done()
+  ctx.everlitPlayertestRecovery = (server,p,done) => { seen.push('recovery'); endShift=done }
+  ctx.everlitPlayertestSalvage = (server,p,done) => { seen.push('salvage'); endVoyage=done }
+  ctx.everlitPlayertestTasting = () => { seen.push('tasting') }
+  login({server:{scheduleInTicks(t,fn){queue.push([t,fn])}}, player:{isAlive:()=>true}})
+  for (const [,run] of queue.sort((a,b)=>a[0]-b[0])) run()
+  check.deepEqual(seen,['recovery'])
+  check.equal(saved.some(([done])=>done),false)
+  endShift()
+  check.deepEqual(seen,['recovery','salvage'])
+  check.equal(saved.some(([done])=>done),false)
+  endVoyage()
+  check.deepEqual(seen,['recovery','salvage','tasting'])
+  check.deepEqual(saved.filter(([done])=>done),[[true,3]])
+  check.ok(ctx.EVERLIT_PLAYERTEST_RESULTS.every(row=>row.ok))
+}
+fixtureOrder()
 console.log('salvage: '+checks+' route checks for clean and damaged voyages, voids and reconnects, '+reads+' loaded reads')
+console.log('salvage: both fixtures completed before tasting and the final submission record')

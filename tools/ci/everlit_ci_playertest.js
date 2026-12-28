@@ -2624,9 +2624,10 @@ PlayerEvents.loggedIn(function (event) {
         everlitPlayertestGroup('多人协作', function () { everlitPlayertestParty(server, player) })
         everlitPlayertestGroup('实地勘察', function () { everlitPlayertestSurveys(server, player) })
         everlitPlayertestGroup('牧场与水族箱', function () { everlitPlayertestPasture(server, player) })
-        everlitPlayertestGroup('旅途食单', function () { everlitPlayertestTasting(server, player) })
         everlitPlayertestRecovery(server, player, function () {
           everlitPlayertestSalvage(server, player, function () {
+            // 蜜蜂汤可能让玩家飘浮 800 刻。两处现场都已清理后再试吃，避免影响距离判定。
+            everlitPlayertestGroup('旅途食单', function () { everlitPlayertestTasting(server, player) })
             EVERLIT_PLAYERTEST_SUBMIT_DONE = true
             everlitPlayertestWrite()
           })
