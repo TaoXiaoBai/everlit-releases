@@ -201,7 +201,10 @@ ServerEvents.tick(function (event) {
 PlayerEvents.loggedIn(function (event) {
   var p = event.player
   var now = everlitTierNow(event.server)
-  if (now == 'traveler') return everlitTierCredit(p)
+  if (now == 'traveler') {
+    everlitTierCredit(p)
+    return
+  }
   if (now == 'expert') {
     if (p.stages.has('everlit_expert_seen')) return
     p.stages.add('everlit_expert_seen')

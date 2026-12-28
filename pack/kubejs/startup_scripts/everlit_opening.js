@@ -11,6 +11,10 @@ function everlitInstallOpening() {
   var RenderSystem = Java.loadClass('com.mojang.blaze3d.systems.RenderSystem')
   var atlas = new Resource('everlit', 'textures/gui/wake.png')
   var fx = new Resource('everlit', 'textures/gui/wake_fx.png')
+  // 暖光的叠加混合。这个方法有枚举和整数两套重载，传数字会被引擎当成枚举序号，直接让游戏崩溃，
+  // 而且脚本里的 try 接不住。所以只传枚举本身。
+  var glow = [Java.loadClass('com.mojang.blaze3d.platform.GlStateManager$SourceFactor').SRC_ALPHA,
+    Java.loadClass('com.mojang.blaze3d.platform.GlStateManager$DestFactor').ONE]
   var state = null
   var duration = 9200
   // 后面要接难度选择时，标题在这时收起，画面停在亮着的灯塔上。
@@ -47,7 +51,7 @@ function everlitInstallOpening() {
   // 界面里画停住的那一幕。
   global.everlitOpeningScene = function (g, width, height, clock) {
     everlitDrawOpening(g, atlas, width, height, Math.max(hold, clock), false, RenderSystem,
-      { fx: fx, bare: true, open: true })
+      { fx: fx, glow: glow, bare: true, open: true })
   }
 
   function end() {
@@ -97,7 +101,7 @@ function everlitInstallOpening() {
         return end()
       }
       var g = event.getGuiGraphics()
-      var mode = { fx: fx, bare: !!state.closing, open: !!state.hold,
+      var mode = { fx: fx, glow: glow, bare: !!state.closing, open: !!state.hold,
         again: state.again > 0 && state.elapsed - state.again < 2600 }
       if (next) mode.leave = leave
       if (state.closing) mode.clock = state.clock + state.elapsed - 8230
@@ -130,7 +134,7 @@ function everlitInstallOpening() {
 
 // 图集 512×1024。以 480×240 为画幅，在任意 GUI 缩放下保持比例，不改变玩家镜头。
 // mode 可省：bare 不画标题、字幕和跳过提示；open 不合幕；leave 是标题提前收起的时刻；
-// clock 是灯束、火星和水光用的时间；again 表示已经按过一次跳过；fx 是第二张图集。
+// clock 是灯束、火星和水光用的时间；again 表示已经按过一次跳过；fx 是第二张图集，glow 是它的混合方式。
 function everlitDrawOpening(g, atlas, width, height, ms, english, renderSystem, mode) {
   // 快捷栏物品和聊天框已写入深度，片头要整体画在它们前面。
   var pose = g.pose()
@@ -180,8 +184,8 @@ function everlitDrawOpeningFrame(g, atlas, width, height, ms, english, renderSys
     renderSystem.enableBlend()
     try {
       renderSystem.defaultBlendFunc()
-      // 暖光按叠加画，夜色只会被照亮，不会蒙上一层灰。770 是 SRC_ALPHA，1 是 ONE。
-      if (add) renderSystem.blendFunc(770, 1)
+      // 暖光按叠加画，夜色只会被照亮，不会蒙上一层灰。
+      if (add) renderSystem.blendFunc(mode.glow[0], mode.glow[1])
       g.blit(tex, px(x), py(y), px(x + w) - px(x), py(y + h) - py(y), u, v, sw, sh, tw, th)
     } finally {
       renderSystem.defaultBlendFunc()

@@ -17,6 +17,7 @@ const ctx = {
   Platform: {isClientEnvironment: () => true}, global: {}, Date: {now: () => now},
   Java: {loadClass: name => name.endsWith('.Minecraft') ? {getInstance: () => mc} :
     name.endsWith('.ChatScreen') ? Chat :
+    name.endsWith('$SourceFactor') ? {SRC_ALPHA: 'src'} : name.endsWith('$DestFactor') ? {ONE: 'one'} :
     name.endsWith('.SoundEvents') ? {WOLF_HOWL: 'howl', AMETHYST_BLOCK_CHIME: 'chime', FIRECHARGE_USE: 'fire', BEACON_ACTIVATE: 'beacon'} :
     class {}},
   ForgeEvents: {onEvent: (name, fn) => {handlers[name.split('.').pop()] = fn}},
@@ -94,6 +95,7 @@ step(2950)
 assert.equal(phase(), 'hold')
 assert.equal(seen.at(-1).mode.open, true)
 assert.equal(seen.at(-1).mode.leave, 7500)
+assert(seen.every(row => row.mode.glow[0] === 'src' && row.mode.glow[1] === 'one'))
 step(4000)
 assert.equal(phase(), 'hold', '界面没打开就一直停着')
 press('InputEvent$Key')
@@ -143,7 +145,7 @@ for (const name of ['E', 'PI', 'LN10', 'LN2', 'LOG2E', 'LOG10E', 'SQRT1_2', 'SQR
   Object.defineProperty(drawCtx.Math, name, {value: undefined})
 }
 vm.runInNewContext(source, drawCtx)
-const atlas = {name: 'wake'}, fx = {name: 'fx'}
+const atlas = {name: 'wake'}, fx = {name: 'fx'}, glow = [{name: 'SRC_ALPHA'}, {name: 'ONE'}]
 let depth = 0, active = false, blend = false, batch = 0, halo = 0, title = 0, words = 0, again = 0, tint = 1
 let area = []
 const pose = {
@@ -154,7 +156,8 @@ const pose = {
 const renderer = {
   enableBlend() {blend = true},
   defaultBlendFunc() {},
-  blendFunc(from, to) {assert.deepEqual([from, to], [770, 1])},
+  // 传数字会命中枚举那套重载，游戏当场崩溃。只收枚举对象。
+  blendFunc(from, to) {assert.deepEqual([from, to], glow)},
   setShaderColor(r, g, b, a) {tint = a},
   disableBlend() {blend = false}
 }
@@ -181,7 +184,7 @@ const gui = {
 }
 function frame(g, t, english, mode, w = 550, h = 340) {
   area = []
-  drawCtx.everlitDrawOpening(g, atlas, w, h, t, english, renderer, mode)
+  drawCtx.everlitDrawOpening(g, atlas, w, h, t, english, renderer, mode && {glow, ...mode})
   assert.deepEqual([depth, active, blend, batch, tint], [0, false, false, 0, 1])
 }
 for (const t of [0, 2500, 5500, 8000, 9100]) for (const english of [false, true]) frame(gui, t, english)
