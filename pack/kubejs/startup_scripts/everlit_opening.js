@@ -24,7 +24,7 @@ function everlitInstallOpening() {
 
   global.everlitRequestOpening = function () {
     // 慢机器在接收地形时可能停留超过 30 秒。首帧之前不计时，退出世界和手动跳过仍会清空请求。
-    state = { last: 0, elapsed: 0, lit: false, frames: 0, howl: false, again: 0, slow: 0 }
+    state = { last: 0, elapsed: 0, lit: false, frames: 0, howl: false, again: 0, slow: 0, lastGap: 0 }
   }
 
   // none 没在放，play 正在放，hold 放完停在灯塔上等难度选择接手。
@@ -46,7 +46,7 @@ function everlitInstallOpening() {
 
   // 选完以后合上幕，再回到世界。
   global.everlitOpeningClose = function (clock) {
-    state = { last: 0, elapsed: 8230, lit: true, frames: 0, closing: true, clock: clock || 8230, slow: 0 }
+    state = { last: 0, elapsed: 8230, lit: true, frames: 0, closing: true, clock: clock || 8230, slow: 0, lastGap: 0 }
   }
 
   // 界面里画停住的那一幕。
@@ -85,11 +85,14 @@ function everlitInstallOpening() {
         if (!mc.getResourceManager().getResource(fx).isPresent()) throw Error('wake_fx.png')
         if (!mc.getResourceManager().getResource(scene).isPresent()) throw Error('wake_scene.png')
       } else {
-        // 刚进世界还在加载地形，偶尔会停一下。一帧最多走 0.1 秒，停完接着放，镜头不会突然跳过去一截。
-        // 整段都慢的机器放到四分之一秒一帧为止，不至于拖太久。
+        // 只有上一帧也慢、这帧没有突然变长时，才按近期帧间隔放宽到最多 250 毫秒。
+        // 单次加载停顿最多推进 100 毫秒，不能让这次停顿抬高自己的限额。
         var gap = Math.max(0, now - state.last)
+        var steady = state.lastGap > 100 && gap <= 1.25 * state.lastGap
+        state.lastGap = gap
         state.slow = 0.8 * state.slow + 0.2 * Math.min(gap, 250)
-        state.elapsed += Math.min(gap, Math.max(100, 1.25 * state.slow))
+        var limit = steady ? Math.min(250, Math.max(100, 1.25 * state.slow)) : 100
+        state.elapsed += Math.min(gap, limit)
       }
       state.last = now
       // 聊天框开着时不接手，照常放完。
@@ -187,7 +190,7 @@ function everlitInstallOpening() {
 // 以 480×240 为画幅，在任意 GUI 缩放下保持比例，不改变玩家镜头。
 // atlas 是原画，只用里面的标题、字幕和跳过提示。mode.scene 是拆好层的背景，由 tools/everlit_opening_art.py 画出。
 // mode 其余几项：fx 是第二句跳过提示那张图，glow 是暖光的混合方式；bare 不画标题、字幕和跳过提示；
-// open 不合幕；leave 是标题提前收起的时刻；clock 是镜头晃动、灯束和水光用的时间；again 表示已经按过一次跳过。
+// open 不合幕；leave 是标题提前收起的时刻；clock 是镜头、灯束和水光用的时间；again 表示已经按过一次跳过。
 //
 // 坐标以六十四分之一格为单位取整，再由 pose 缩到屏幕上。按界面的整数格取整会让慢慢移动的东西一跳一跳。
 var EVERLIT_OPENING_UNIT = 64
@@ -255,8 +258,8 @@ var EVERLIT_OPENING_STARS = [[31, 34], [66, 41], [118, 22], [152, 52], [190, 14]
 var EVERLIT_OPENING_GUILDS = [0xe8843c, 0x58c0f0, 0xb184f0, 0xe4604f, 0x8fd06a, 0xdcb078]
 
 function everlitDrawOpeningFrame(g, atlas, sideX, sideY, ms, english, renderSystem, mode) {
-  function ramp(a, b) {
-    var v = Math.min(1, Math.max(0, (ms - a) / (b - a)))
+  function ramp(a, b, time) {
+    var v = Math.min(1, Math.max(0, ((time == null ? ms : time) - a) / (b - a)))
     return v * v * (3 - 2 * v)
   }
   // GuiGraphics.fill 收有符号的 ARGB。
@@ -303,7 +306,8 @@ function everlitDrawOpeningFrame(g, atlas, sideX, sideY, ms, english, renderSyst
     return
   }
   var clock = mode.clock == null ? ms : mode.clock
-  var camera = everlitOpeningCamera(ramp(0, 8500), clock)
+  // 合幕固定从 8230 毫秒开始，镜头推近和晃动都要接着选档时的进度。
+  var camera = everlitOpeningCamera(ramp(0, 8500, clock), clock)
   function plane(name) {
     var at = EVERLIT_OPENING_LAYERS[name]
     var seen = camera(name)

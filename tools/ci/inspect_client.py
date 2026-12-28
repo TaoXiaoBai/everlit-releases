@@ -308,7 +308,7 @@ def collect_shots(out, source=Path("run/screenshots")):
     """把游戏里截下的画面收进产物，供人看一眼。只收测试自己命名的，不影响判定。"""
     if not source.is_dir():
         return []
-    kept = [p for p in sorted(source.glob("*.png")) if re.fullmatch(r"(opening|tier)-[a-z0-9]+\.png", p.name)
+    kept = [p for p in sorted(source.glob("*.png")) if re.fullmatch(r"(opening|tier|book|quest|items|menu|tower)-[a-z0-9_-]+\.png", p.name)
             and not p.is_symlink() and p.stat().st_size < 4 << 20]
     if kept:
         (out / "screenshots").mkdir(exist_ok=True)

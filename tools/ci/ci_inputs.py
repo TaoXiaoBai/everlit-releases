@@ -498,10 +498,32 @@ def configure_client_fixture(out_dir: Path):
     print("ci_inputs: 仅临时实例使用 ModernFix 按需加载模型")
 
 
+def install_tour(root, out_dir):
+    """tools/ci/client_profile.txt 写着 tour 时，这一轮只逐个打开界面截图，不跑自测，也不作验收。"""
+    profile, run = root / "tools/ci/client_profile.txt", root / "run"
+    if not profile.is_file() or profile.read_text(encoding="ascii", errors="replace").strip() != "tour":
+        return False
+    if os.environ.get("GITHUB_ACTIONS") != "true" or out_dir.resolve() != run / "kubejs/exported/everlit":
+        return False
+    scripts = run / "kubejs"
+    screens = scripts / "startup_scripts/zz_everlit_ci_screens.js"
+    if not screens.is_file():
+        return False  # 专服
+    screens.unlink()
+    (scripts / "server_scripts/zz_everlit_ci_playertest.js").unlink()
+    (scripts / "client_scripts").mkdir(exist_ok=True)
+    for kind, name in (("startup", "everlit_ci_tour.js"), ("client", "everlit_ci_tour_client.js"),
+                       ("server", "everlit_ci_tour_server.js")):
+        (scripts / (kind + "_scripts") / ("zz_" + name)).write_bytes((root / "tools/ci" / name).read_bytes())
+    return True
+
+
 if __name__ == "__main__":
     output = Path(sys.argv[1])
     configure_client_fixture(output)
     import world_probe
-    if world_probe.install(ROOT, output):
+    if install_tour(ROOT, output):
+        print("ci_inputs: 只逐个打开界面截图，不跑自测")
+    elif world_probe.install(ROOT, output):
         print("ci_inputs: A 原地形，B/C 用独立超平坦地形。A/C 普通，B 启用隔离的配方标记")
     sys.exit(main(output))

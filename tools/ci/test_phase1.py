@@ -2651,9 +2651,37 @@ class Expansion(unittest.TestCase):
             [f"null -> {vanilla}", f"{vanilla} -> net.minecraft.client.gui.screens.worldselection.SelectWorldScreen"])[0])
 
     def test_client_profile_not_left_on_player(self):
-        """量内存用的开关不能留在主干上：留着的话每一轮都不再测功能。"""
+        """量内存和截图用的开关不能留在主干上：留着的话每一轮都不再测功能。"""
         profile = ci_inputs.ROOT / "tools/ci/client_profile.txt"
-        self.assertFalse(profile.is_file() and profile.read_text().strip() == "player")
+        self.assertFalse(profile.is_file() and profile.read_text().strip() in ("player", "tour"))
+
+    def test_tour_replaces_selftest_only_on_request(self):
+        """写着 tour 才换成截图脚本，而且只动测试机上的临时目录。"""
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            out = root / "run/kubejs/exported/everlit"
+            out.mkdir(parents=True)
+            screens = root / "run/kubejs/startup_scripts/zz_everlit_ci_screens.js"
+            player = root / "run/kubejs/server_scripts/zz_everlit_ci_playertest.js"
+            for path in (screens, player):
+                path.parent.mkdir(parents=True)
+                path.touch()
+            (root / "tools/ci").mkdir(parents=True)
+            names = ["everlit_ci_tour.js", "everlit_ci_tour_client.js", "everlit_ci_tour_server.js"]
+            for name in names:
+                (root / "tools/ci" / name).write_bytes((ci_inputs.ROOT / "tools/ci" / name).read_bytes())
+            profile = root / "tools/ci/client_profile.txt"
+            with patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
+                self.assertFalse(ci_inputs.install_tour(root, out))
+                profile.write_text("player\n")
+                self.assertFalse(ci_inputs.install_tour(root, out))
+                self.assertTrue(screens.exists() and player.exists())
+                profile.write_text("tour\n")
+                with patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}):
+                    self.assertFalse(ci_inputs.install_tour(root, out))
+                self.assertTrue(ci_inputs.install_tour(root, out))
+            self.assertFalse(screens.exists() or player.exists())
+            self.assertEqual(sorted(p.name for p in (root / "run/kubejs").glob("*_scripts/*")), ["zz_" + n for n in names])
 
     def test_flawless_encounters(self):
         import subprocess

@@ -86,13 +86,29 @@ step(16)
 assert.deepEqual(seen.slice(-3).map(row => row.ms), [960, 1060, 1076])
 play(9000)
 assert.equal(phase(), 'none')
-marks.length = seen.length = 0
-ctx.global.everlitRequestOpening()
-draw()
-for (let i = 0; i < 60; i++) step(200)
-assert.deepEqual(marks.length, 3)
-assert(seen.length < 52, '慢机器放完用了 ' + seen.length + ' 帧')
-for (let i = 1; i < seen.length; i++) assert(seen[i].ms - seen[i - 1].ms <= 250.001)
+// 中低帧率也会遇到单独的加载停顿。恢复的第一帧不能按这次停顿本身放宽限额。
+for (const gap of [50, 100, 200, 500]) {
+  marks.length = seen.length = sounds.length = 0
+  ctx.global.everlitRequestOpening()
+  draw()
+  for (let i = 0; i < 12; i++) step(gap)
+  const at = seen.at(-1).ms
+  step(12000)
+  step(16)
+  assert.deepEqual(seen.slice(-2).map(row => row.ms), [at + 100, at + 116], gap + ' 毫秒一帧后出现停顿')
+  play(9200)
+  assert.equal(phase(), 'none')
+  assert.deepEqual(sounds, ['howl', 'chime', 'fire', 'beacon'])
+}
+for (const gap of [200, 500]) {
+  marks.length = seen.length = 0
+  ctx.global.everlitRequestOpening()
+  draw()
+  for (let i = 0; i < 60; i++) step(gap)
+  assert.deepEqual(marks.length, 3)
+  assert(seen.length < 52, '慢机器放完用了 ' + seen.length + ' 帧')
+  for (let i = 1; i < seen.length; i++) assert(seen[i].ms - seen[i - 1].ms <= 250.001)
+}
 
 // 后面要选难度：标题提前收起，停在灯塔上等界面接手，结束只记一次。
 marks.length = seen.length = 0
@@ -198,7 +214,7 @@ for (const name of ['E', 'PI', 'LN10', 'LN2', 'LOG2E', 'LOG10E', 'SQRT1_2', 'SQR
 vm.runInNewContext(source, drawCtx)
 const atlas = {name: 'wake'}, fx = {name: 'fx'}, scene = {name: 'scene'}, glow = [{name: 'SRC_ALPHA'}, {name: 'ONE'}]
 let depth = 0, active = false, blend = false, batch = 0, halo = 0, title = 0, words = 0, again = 0, tint = 1
-let area = [], quads = [], place = [0, 0, 1]
+let area = [], quads = [], place = [0, 0, 1], additive = false
 const pose = {
   pushPose() {assert.equal(depth, 0); depth++},
   translate(x, y, z) {assert.equal(depth, 1); assert(z > 200); active = true; place = [x, y, 1]},
@@ -207,9 +223,9 @@ const pose = {
 }
 const renderer = {
   enableBlend() {blend = true},
-  defaultBlendFunc() {},
+  defaultBlendFunc() {additive = false},
   // 传数字会命中枚举那套重载，游戏当场崩溃。只收枚举对象。
-  blendFunc(from, to) {assert.deepEqual([from, to], glow)},
+  blendFunc(from, to) {assert.deepEqual([from, to], glow); additive = true},
   setShaderColor(r, g, b, a) {tint = a},
   disableBlend() {blend = false}
 }
@@ -231,7 +247,7 @@ const gui = {
     for (const value of [x, y, w, h, u, v, sw, sh]) assert(Number.isInteger(value), '坐标不是整数')
     assert(w > 0 && h > 0 && sh > 0)
     assert(Math.min(u, u + sw) >= 0 && v >= 0 && Math.max(u, u + sw) <= tw && v + sh <= th, '取图出界')
-    if (tex === scene) quads.push({v, u, x: x / 64, y: y / 64, w: w / 64, h: h / 64, sw})
+    if (tex === scene) quads.push({v, u, x: x / 64, y: y / 64, w: w / 64, h: h / 64, sw, sh, tint, additive})
     if (tex === scene && u === 396) halo++
     if (tex === atlas && v === 610 && sw > 0) title++
     if (tex === atlas && v >= 719) words++
@@ -242,7 +258,7 @@ function frame(g, t, english, mode, w = 550, h = 340) {
   area = []
   quads = []
   drawCtx.everlitDrawOpening(g, atlas, w, h, t, english, renderer, {glow, fx, scene, ...mode})
-  assert.deepEqual([depth, active, blend, batch, tint], [0, false, false, 0, 1])
+  assert.deepEqual([depth, active, blend, batch, tint, additive], [0, false, false, 0, 1, false])
 }
 for (const t of [0, 2500, 5500, 8000, 9100]) for (const english of [false, true]) frame(gui, t, english)
 assert.equal(halo, 4)
@@ -263,6 +279,25 @@ assert(covers(0, 0, 480, 15) && covers(0, 255, 480, 270))
 frame(gui, 7000, false, {}, 640, 240)
 assert(covers(0, 0, 80, 240) && covers(560, 0, 640, 240))
 
+// 正转和反转各取一帧。两道灯束取同一段渐变，方向相反，暖光和灯束均采用叠加混合。
+for (const t of [6000, 10000]) {
+  frame(gui, t, false, {bare: true, open: true})
+  const rays = quads.filter(q => Math.abs(q.sw) === 256)
+  const warm = quads.find(q => q.u === 786)
+  assert.deepEqual(rays.map(q => q.sw).sort((a, b) => a - b), [-256, 256])
+  for (const q of [warm, ...rays]) assert(q && q.tint > 0 && q.additive)
+  for (const q of rays) assert.deepEqual([Math.min(q.u, q.u + q.sw), q.v, q.sh], [918, 1380, 128])
+  assert(rays.find(q => q.sw < 0).x < rays.find(q => q.sw > 0).x)
+}
+
+// 点选前后，时钟相同就要画在同一处。既测刚弹出就选，也测推近结束后再选。
+for (const clock of [7900, 8000, 8500, 20000]) {
+  frame(gui, clock, false, {bare: true, open: true})
+  const previous = quads
+  frame(gui, 8230, false, {bare: true, clock})
+  assert.deepEqual(quads, previous, '选档后合幕第一帧跳动，镜头时间 ' + clock)
+}
+
 // 背景分层：脚本里的表和画图工具里的是同一张，图的大小和线性采样的开关都在。
 const layers = drawCtx.EVERLIT_OPENING_LAYERS
 {
@@ -281,21 +316,29 @@ const layers = drawCtx.EVERLIT_OPENING_LAYERS
   const last = {}, still = {}, most = {}
   const look = (t, mode) => {
     frame(gui, t, false, mode, 480, 270)
+    const planes = {}
     for (const [name, row] of Object.entries(layers)) {
       const q = quads.find(o => o.u === 3 * row[0] && o.v === 3 * row[1])
       assert(q, name)
+      planes[name] = q
+      if (t === 0) assert.deepEqual([q.x, q.y, q.w, q.h], [row[4], row[5], row[2], row[3]], name)
       if (name !== 'tower') assert(q.x <= 0 && q.x + q.w >= 480, `${name} 在 ${t} 毫秒露出左右的空白`)
       if (name === 'sky') assert(q.y <= 0)
       if (name === 'shore' || name === 'front') assert(q.y + q.h >= 240, `${name} 在 ${t} 毫秒露出底下的空白`)
       if (last[name]) {
         const moved = Math.max(Math.abs(q.x - last[name].x), Math.abs(q.x + q.w - last[name].x - last[name].w))
-        most[name] = Math.max(most[name] || 0, moved)
+        const vertical = Math.max(Math.abs(q.y - last[name].y), Math.abs(q.y + q.h - last[name].y - last[name].h))
+        most[name] = Math.max(most[name] || 0, moved, vertical)
         still[name] = moved > 0 ? 0 : (still[name] || 0) + 1
         // 开头和转向的一瞬间会慢到看不出来，其余时候不能连着停。
         if (t > 1500 && t < 7900) assert(still[name] <= 12, `${name} 在 ${t} 毫秒停住不动`)
       }
-      last[name] = {x: q.x, w: q.w}
+      last[name] = q
     }
+    // 原画中远山从第 149 行、对岸从第 178 行起整行不透明。只核对外框会漏掉层间的空隙。
+    const {sky, far, shore} = planes
+    assert(sky.y + sky.h >= far.y + (149 - layers.far[5]) * far.h / layers.far[3], '天空和远山之间露边')
+    assert(far.y + far.h >= shore.y + (178 - layers.shore[5]) * shore.h / layers.shore[3], '远山和对岸之间露边')
   }
   for (let i = 0; i * 1000 / 60 < 8790; i++) look(i * 1000 / 60, {})
   for (const [name, value] of Object.entries(most)) assert(value < 0.25, `${name} 一帧跳了 ${value} 格`)
