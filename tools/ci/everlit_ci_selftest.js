@@ -914,6 +914,35 @@ function everlitSelftestExpert(server, level) {
     else data.remove('everlit_cycle_rule')
     mode.set(server, false)
   }
+  // 旅人档：直接写世界规则，看真的燃料箱、状态文字和收尾。
+  var tier = global.everlitTier
+  var Pos = Java.loadClass('net.minecraft.core.BlockPos')
+  var spot = level.getSharedSpawnPos()
+  var x = spot.getX() + 3, y = 250, z = spot.getZ() + 3
+  var box = level.getBlock(x, y - 1, z)
+  var rows = [], ruleBefore = data.getInt(tier.key)
+  try {
+    box.set('minecraft:barrel')
+    box.inventory.insertItem(0, Item.of('everlit:kindling_harvest_t1', 4), false)
+    data.putInt(tier.key, 2)
+    ;[1, 9, 10, 12].forEach(function (n) {
+      var tower = {dim: String(level.dimension), x: x, y: y, z: z, level: n, lit: true, harvestUntil: 0, builderUntil: 0, grid: ''}
+      var filled = api.fuelOnce(server, tower, 1000)
+      rows.push([n, filled, tower.harvestUntil, tower.builderUntil, box.inventory.getStackInSlot(0).getCount()].join('/'))
+    })
+    record('旅人档灯塔两路续满，不动燃料箱', rows.join(' ') == '1/true/25000/25000/4 9/true/25000/25000/4 10/true/25000/25000/4 12/true/25000/25000/4' &&
+      api.fuelRate(server, 'harvest') >= 1, rows.join(' '))
+    data.putInt(tier.key, 1)
+    var usual = {dim: String(level.dimension), x: x, y: y, z: z, level: 1, lit: true, harvestUntil: 0, builderUntil: 0, grid: ''}
+    api.fuelOnce(server, usual, 1000)
+    record('标准档照旧从燃料箱取一个', usual.harvestUntil > 1000 && usual.builderUntil == 0 && box.inventory.getStackInSlot(0).getCount() == 3,
+      usual.harvestUntil + ' ' + usual.builderUntil + ' 剩 ' + box.inventory.getStackInSlot(0).getCount())
+  } finally {
+    if (ruleBefore) data.putInt(tier.key, ruleBefore)
+    else data.remove(tier.key)
+    box.set('minecraft:air')
+  }
+  record('控制台不能替玩家选难度', server.runCommandSilent('everlit_tier traveler') == 0 && !tier.traveler(server), tier.now(server))
   record('专家档测完已清除', !expert.on(server) && mode.scale(server) == 1 && mode.epoch(server) <= 0 &&
     data.getInt('everlit_cycle_rule') == oldCycle, String(mode.epoch(server)))
 }

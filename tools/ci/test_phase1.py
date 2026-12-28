@@ -329,7 +329,7 @@ class Expansion(unittest.TestCase):
         root = ci_inputs.ROOT
         page = self.pages["recovery"]
         self.assertEqual(page["group"], "works")
-        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 385)
+        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 386)
         keys = {q["key"] for q in page["quests"]}
         self.assertEqual(len(keys), 13)
         for quest in self.quests.values():
@@ -356,7 +356,7 @@ class Expansion(unittest.TestCase):
         root = ci_inputs.ROOT
         page = self.pages["salvage"]
         self.assertEqual(page["group"], "harbor")
-        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 385)
+        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 386)
         keys = {q["key"] for q in page["quests"]}
         self.assertEqual(len(keys), 15)
         for quest in self.quests.values():
@@ -1048,7 +1048,7 @@ class Expansion(unittest.TestCase):
     def test_phase1_book_and_finish(self):
         # 同时核对两页清单和实际生成的任务，包含新加在页尾的可选任务。
         scope = [key for key in self.quests if reach.quest_chapter(key) == 1]
-        self.assertEqual(382, len(scope))
+        self.assertEqual(383, len(scope))
         # 仅源码仓库带设计文档。导出环境始终执行下方任务条件检查。
         docs = ci_inputs.ROOT / "docs"
         if (docs / "ch1.md").exists() or (docs / "PHASE1.md").exists():
@@ -1593,21 +1593,28 @@ class Expansion(unittest.TestCase):
             for key in ("pending", "unavailable", "started", "on", "off", "owner", "late"):
                 self.assertTrue(lang["everlit.expert." + key])
 
-    def test_expert_wake_preview(self):
-        q = self.quests["ch0_wake"]
-        self.assertFalse(q["deps"])
-        for loc, words in [("zh_cn", ("首日", "登记首塔前", "查询", "不能撤销")),
-                           ("en_us", ("day one", "before registering", "Viewing", "permanent"))]:
+    def test_tier_guide(self):
+        # 醒来只指路，三档的差别、期限和入口写在旁边的选读里。
+        wake, q = self.quests["ch0_wake"], self.quests["ch0_tier"]
+        self.assertFalse(wake["deps"])
+        self.assertEqual((q["deps"], q["tasks"], q["optional"]), (["ch0_wake"], [{"check": True}], True))
+        self.assertFalse(q.get("rewards"))
+        self.assertFalse(any("ch0_tier" in other.get("deps", []) for other in self.quests.values()))
+        for loc, title, words in [
+                ("zh_cn", "三档难度", ("首日", "登记首塔前", "查询不会改档", "不能撤销", "减半", "少四分之一", "重启专服")),
+                ("en_us", "Three Tiers", ("day one", "before registering", "Looking changes nothing", "permanent",
+                                          "halved", "a quarter less", "server restarts"))]:
             lang = json.loads((ci_inputs.ROOT / f"pack/kubejs/assets/everlit/lang/{loc}.json").read_text())
-            lines = [lang[everlit_quests.client_key(f"everlit.quest.ch0_wake.text{i}")]
-                     for i, line in enumerate(q["text"]) if line]
-            notice, = [line for line in lines if "/everlit_expert" in line]
-            for word in words:
-                self.assertIn(word, notice)
-            self.assertNotIn("/everlit_expert start", notice)
-            self.assertLess(lines.index(notice), next(i for i, line in enumerate(lines) if "/everlit_cycle" in line))
+            lines = {key: [lang[everlit_quests.client_key(f"everlit.quest.{key}.text{i}")]
+                           for i, line in enumerate(self.quests[key]["text"]) if line] for key in ("ch0_wake", "ch0_tier")}
+            pointer, = [i for i, line in enumerate(lines["ch0_wake"]) if title in line]
+            self.assertLess(pointer, next(i for i, line in enumerate(lines["ch0_wake"]) if "/everlit_cycle" in line))
+            text = " ".join(lines["ch0_tier"])
+            for word in words + ("/everlit_tier", "/everlit_expert", "/everlit_danger"):
+                self.assertIn(word, text)
+            self.assertNotIn("/everlit_expert start", text)
             info = {key: lang["everlit.expert." + key] for key in
-                    ("off", "line", "threat", "fuel", "ready", "owner", "late", "unavailable", "on", "pending")}
+                    ("off", "line", "threat", "fuel", "ready", "owner", "late", "unavailable", "on", "pending", "traveler", "live")}
             self.assertEqual([k for k, v in info.items() if "/everlit_expert start" in v], ["ready"])
             self.assertEqual(info["fuel"].count("%s"), 2)
             for amount in ("7", "15", "16"):
@@ -3391,19 +3398,26 @@ class PhaseOne(unittest.TestCase):
             recipe = f"everlit_test:world_probe_{mode} minecraft:{dye}_dye"
             lines.extend([f"[everlit-world] marker={str(expert).lower()}",
                           f"[everlit-world] loaded={c} tick=0 {recipe} ores=176",
-                          "[everlit-opening] start", "[everlit-opening] light", "[everlit-opening] end frames=45",
-                          f"[everlit-world] render={c} frames=2 {recipe} category=minecraft:smelting"])
+                          "[everlit-opening] start", "[everlit-opening] light", "[everlit-opening] end frames=45"])
+            if c == "C":
+                lines.append("[everlit-world] tier=auto traveler,standard,expert,later")
+            lines.append(f"[everlit-world] render={c} frames=2 {recipe} category=minecraft:smelting")
             if c == "B":
                 lines.append("[everlit-world] render=B frames=2 everlit:expert_cured_t1 everlit:expert_cured_t1 category=minecraft:smelting")
             if c != "C":
                 lines.append("[everlit-world] unloaded=" + c)
-        lines.append("[everlit-world] complete ms=135013")
-        self.assertEqual(world_probe.verify(lines), (True, "普通青柠 → 专家橙和固化胚 → 普通青柠，三次第 0 刻和四次 EMI 各两帧都一致，切档 135013 ms"))
+        lines.extend(["[everlit-world] tier=confirm go,back", "[everlit-world] marker=false",
+                      "[everlit-world] loaded=D tick=0 everlit_test:world_probe_normal minecraft:lime_dye ores=176",
+                      "[everlit-world] reopened=C tier=expert", "[everlit-world] complete ms=135013"])
+        ok, detail = world_probe.verify(lines)
+        self.assertTrue(ok, detail)
+        self.assertTrue(detail.endswith("锁定专家档后自动重进，切档 135013 ms"))
         for i in range(len(lines)):
             self.assertFalse(world_probe.verify(lines[:i] + lines[i + 1:])[0])
         for i, before, after in [(6, "=A", "=B"), (7, "true", "false"), (8, "tick=0", "tick=1"), (12, "orange", "lime"),
-                                 (20, "normal", "expert"), (13, "cured", "blank"), (11, "45", "0"), (8, "ores=176", "ores=175"),
-                                 (21, "135013", "260001")]:
+                                 (21, "normal", "expert"), (13, "cured", "blank"), (11, "45", "0"), (8, "ores=176", "ores=175"),
+                                 (20, "expert", ""), (22, "go,back", "go"), (24, "loaded=D", "loaded=C"),
+                                 (25, "tier=expert", "tier=open"), (26, "135013", "360001")]:
             record = lines.copy()
             record[i] = record[i].replace(before, after)
             self.assertFalse(world_probe.verify(record)[0])

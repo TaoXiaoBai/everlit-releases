@@ -724,6 +724,16 @@ def outputs(root: Path):
         header = HEADER.format(source="design/sheets/quests.json (rewards)")
         source = header + "global.everlitOldSharedRewards = " + json.dumps(receipts, indent=2) + "\n"
         files[f"{kjs}/server_scripts/everlit_generated_receipts.js"] = source.encode("utf-8")
+        # 旅人档替玩家记上一半的交差任务。只认单项上交，名字和数量改了也不会认错。
+        tributes = {everlit_quests.object_id("quest", q["key"]): q["key"]
+                    for _, q in everlit_quests.all_quests(quests) if "_tribute_" in q["key"]}
+        for _, q in everlit_quests.all_quests(quests):
+            if q["key"] in tributes.values() and (len(q["tasks"]) != 1 or "submit" not in q["tasks"][0]
+                                                  or q["tasks"][0]["count"] % 2):
+                raise ValueError("Tribute must be one even submit task: " + q["key"])
+        header = HEADER.format(source="design/sheets/quests.json (tribute)")
+        source = header + "global.everlitTributes = " + json.dumps(tributes, indent=2) + "\n"
+        files[f"{kjs}/server_scripts/everlit_generated_tribute.js"] = source.encode("utf-8")
         work = quests.get("tower_work", [])
         if work:
             header = HEADER.format(source="design/sheets/quests.json (tower_work)")

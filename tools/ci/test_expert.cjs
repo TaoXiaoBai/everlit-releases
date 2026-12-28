@@ -5,6 +5,7 @@ const path = require('node:path')
 const vm = require('node:vm')
 const read = name => fs.readFileSync(path.resolve(__dirname, '../../' + name), 'utf8')
 const source = read('pack/kubejs/server_scripts/everlit_expert.js')
+const tierSource = read('pack/kubejs/server_scripts/everlit_tier.js')
 const pack = 'everlit:artisan_expert'
 const marker = 'everlit:expert_marker'
 const key = 'everlit_expert_rule'
@@ -33,7 +34,7 @@ function instance({owner = true, op = false, now = 0, towers = [], stage = '', d
   const events = [], profile = {}, live = new List(config.dataPacks().getEnabled())
   const flags = config.enabledFeatures()
   const server = {
-    persistentData: {getInt: k => data.get(k) || 0, putInt: (k, n) => data.set(k, n)},
+    persistentData: {getInt: k => data.get(k) || 0, putInt: (k, n) => data.set(k, n), contains: k => data.has(k)},
     isSingleplayerOwner(p) { assert.equal(p, profile); return owner },
     getPackRepository: () => ({isAvailable: id => available && id === pack, getSelectedIds: () => live}),
     getWorldData: () => ({getDataConfiguration: () => config, setDataConfiguration(c) { config = c }}),
@@ -58,10 +59,15 @@ function instance({owner = true, op = false, now = 0, towers = [], stage = '', d
     executes(fn) { command[name] = () => fn({getSource: () => src}); return this },
     then() { return this }
   })
-  vm.runInNewContext(source, {global, Text: {translate: (k, ...args) => [k, ...args].join(' ')}, Java: {loadClass: k => classes[k]},
+  // 时间窗口和互斥由总入口提供，两份脚本一起装。
+  const none = () => {}
+  const env = vm.createContext({global, Text: {translate: (k, ...args) => [k, ...args].join(' ')}, Java: {loadClass: k => classes[k]},
     ServerEvents: {loaded(fn) { loaded = fn },
       tags(kind, fn) { assert.equal(kind, 'item'); tags = fn },
-      commandRegistry(fn) { fn({commands: {literal}, register() {}}) }}})
+      tick: none, commandRegistry(fn) { fn({commands: {literal}, register() {}}) }},
+    PlayerEvents: {loggedIn: none}, NetworkEvents: {dataReceived: none}, FTBQuestsEvents: {completed: none}})
+  vm.runInContext(tierSource, env)
+  vm.runInContext(source, env)
   const api = global.everlitExpert
   loaded({server})
   return {data, events, command, start: () => api.start(src), on: () => api.on(server), count: () => enabled,

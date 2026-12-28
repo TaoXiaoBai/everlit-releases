@@ -451,6 +451,31 @@
 			x: 5.5d
 			y: 4.5d
 		}
+		{
+			dependencies: ["4C12A631F4547CBE"]
+			description: [
+				"{everlit.quest.ch0_tier.text0}"
+				""
+				"{everlit.quest.ch0_tier.text2}"
+				"{everlit.quest.ch0_tier.text3}"
+				"{everlit.quest.ch0_tier.text4}"
+				""
+				"{everlit.quest.ch0_tier.text6}"
+			]
+			icon: "minecraft:lantern"
+			id: "52B6CF29298651E1"
+			optional: true
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "00A8C73CB459CD90"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.ch0_tier.title}"
+			x: 0.0d
+			y: -2.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.ch0.sub0}"]
 	title: "{everlit.chapter.ch0.title}"

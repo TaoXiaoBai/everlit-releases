@@ -35,7 +35,8 @@ ServerEvents.recipes(function (event) {
 ServerEvents.loaded(function (event) {
   var server = event.server
   var name = String(server.getWorldData().getLevelName())
-  var which = name == 'EverlitProbeB' ? 'B' : name == 'EverlitProbeC' ? 'C' : 'A'
+  // D 是 C 在界面里锁定专家档以后自动重进的同一个世界：假配方不变，正式的专家数据包已经启用。
+  var which = name == 'EverlitProbeB' ? 'B' : name == 'EverlitProbeC' ? (global.everlitCiReopen === true ? 'D' : 'C') : 'A'
   var manager = server.getRecipeManager()
   var RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
   var id = 'everlit_test:world_probe_'
@@ -47,8 +48,9 @@ ServerEvents.loaded(function (event) {
     throw Error('world probe pack selection ' + which)
   }
   var artisan = global.everlitExpert
-  if (!packs.isAvailable(artisan.pack) || packs.getSelectedIds().contains(artisan.pack) != isB ||
-      artisan.on(server) != isB || artisan.pending(server) || global.everlitDanger.scale(server) != (isB ? 2 : 1)) {
+  var expert = isB || which == 'D'
+  if (!packs.isAvailable(artisan.pack) || packs.getSelectedIds().contains(artisan.pack) != expert ||
+      artisan.on(server) != expert || artisan.pending(server) || global.everlitDanger.scale(server) != (expert ? 2 : 1)) {
     throw Error('artisan rules ' + which)
   }
   var flat = 'everlit_test:optional_flat'

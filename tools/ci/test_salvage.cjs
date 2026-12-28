@@ -210,7 +210,7 @@ function fixtureOrder() {
   const ctx = {global:{}, console:{info(){}}, PlayerEvents:{loggedIn(fn){login=fn}},
     JsonIO:{write(_,out){saved.push([out.submit_done,seen.length])}}}
   vm.runInNewContext(fs.readFileSync('tools/ci/everlit_ci_playertest.js','utf8'),ctx)
-  for (const name of ['Welcome','Run','QuestbookAttempt','Party','Surveys','Pasture']) {
+  for (const name of ['Welcome','Run','QuestbookAttempt','Party','Surveys','Pasture','Traveler']) {
     ctx['everlitPlayertest'+name] = () => {}
   }
   ctx.everlitPlayertestBooth = () => 'booth'

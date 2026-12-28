@@ -39,7 +39,7 @@ jobs:
     # 这个测试一次十分钟左右，私有仓库的 Actions 时长有限额，所以只在公开仓库里跑；私有仓库里只有手动运行才会跑。
     if: ${{ github.event.repository.private == false || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 32
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -116,14 +116,14 @@ jobs:
           # 一、出现崩溃报告。模组加载失败时游戏会停在报错界面不退出。
           # 二、换出去的内存超过 4 GB。物理内存只有 8 GB，到这个地步整台机器会卡到连超时都触发不了：
           #     有一次这一步卡了四十多分钟，步骤和任务的超时都没有生效。
-          # 三、过了 13 分钟还没结束。
+          # 三、超过 20 分钟。测试要载入四次世界，机器慢的时候一次就要一分半。
           # 每 5 秒记一行内存，留在产物里。
           nohup bash tools/ci/client_watchdog.sh > /dev/null 2>&1 &
       - name: 启动客户端并进单人世界
         id: mc
         continue-on-error: true
         # 正常情况下几分钟就能进世界并退出。卡住时不必等太久。
-        timeout-minutes: 15
+        timeout-minutes: 22
         uses: headlesshq/mc-runtime-test@4.5.1
         env:
           # 没有这一行时，客户端在进世界处理配方时堆内存耗尽。

@@ -176,6 +176,92 @@ function everlitPlayertestExpertFirstDay(server, player) {
     String(danger.epoch(server)))
 }
 
+// 用玩家自己的指令走一遍标准、旅人和互斥，测完恢复成没选过。
+function everlitPlayertestTierFirstDay(server, player) {
+  var tier = global.everlitTier
+  var expert = global.everlitExpert
+  var data = server.persistentData
+  var source = player.createCommandSourceStack()
+  var config = server.getWorldData().getDataConfiguration()
+  function run(command) { return server.getCommands().performPrefixedCommand(source, command) }
+  if (data.contains(tier.key) || tier.now(server) != 'open' || tier.gate(source) != 'ready') {
+    throw Error('选难度测试需要没选过的首日世界 ' + tier.now(server) + ' ' + tier.gate(source) + ' ' + tier.clock(server))
+  }
+  try {
+    everlitPlayertestRecord('没选难度时按标准档走，查询不改档', run('everlit_tier') == 1 && tier.now(server) == 'open' &&
+      !tier.traveler(server) && !global.everlitBeacon.fuelFree(server), '有人在线 ' + tier.clock(server) + ' 刻')
+    everlitPlayertestRecord('选标准档以后首日内还能改', run('everlit_tier standard') == 1 && tier.now(server) == 'standard' &&
+      tier.gate(source) == 'ready', tier.now(server))
+    everlitPlayertestRecord('旅人档当场生效并锁定', run('everlit_tier traveler') == 1 && tier.now(server) == 'traveler' &&
+      tier.gate(source) == 'locked' && global.everlitBeacon.fuelFree(server) && run('everlit_tier standard') == 0 &&
+      tier.now(server) == 'traveler', tier.now(server))
+    everlitPlayertestRecord('锁定旅人档以后不能再开专家档', run('everlit_expert start') == 0 && run('everlit_tier expert') == 0 &&
+      !expert.pending(server) && !expert.on(server) && server.getWorldData().getDataConfiguration().equals(config), tier.now(server))
+  } finally {
+    data.remove(tier.key)
+  }
+  everlitPlayertestRecord('选难度测试后恢复成没选过', tier.now(server) == 'open' && tier.gate(source) == 'ready' &&
+    !global.everlitBeacon.fuelFree(server), tier.now(server))
+}
+
+// 旅人档的交差和减伤，用真的任务书进度、真的上交和 Forge 的受伤事件。
+function everlitPlayertestTraveler(server, player) {
+  var ids = JsonIO.read('kubejs/exported/everlit/quests_expected.json').get('ids')
+  var tier = global.everlitTier
+  var rules = server.persistentData
+  var Hooks = Java.loadClass('net.minecraftforge.common.ForgeHooks')
+  var empty = Java.loadClass('net.minecraft.world.item.ItemStack').EMPTY
+  var data = Java.loadClass('dev.ftb.mods.ftbquests.quest.TeamData').get(player)
+  var target = everlitPlayertestTarget(player)
+  var guilds = ['artisan', 'nexus', 'arcane', 'expedition', 'harvest', 'builder']
+  var gate = everlitPlayertestStr(ids.get('ch1_ignite'))
+  function quest(guild) { return everlitPlayertestFindQuest(everlitPlayertestStr(ids.get('ch1_tribute_' + guild))) }
+  function amount(guild) { return Number(data.getProgress(everlitPlayertestTasks(quest(guild))[0])) }
+  function row() { return guilds.map(amount).join(' ') }
+  function reset() {
+    server.runCommandSilent('clear ' + target + ' everlit:kindling_artisan_t1')
+    guilds.forEach(function (guild) {
+      server.runCommandSilent('ftbquests change_progress ' + target + ' reset ' + everlitPlayertestStr(ids.get('ch1_tribute_' + guild)))
+    })
+    server.runCommandSilent('ftbquests change_progress ' + target + ' reset ' + gate)
+  }
+  function hurt(type) {
+    var mob = player.level.createEntity(type)
+    try {
+      return Number(Hooks.onLivingHurt(player, player.level.damageSources().mobAttack(mob), 8))
+    } finally {
+      mob.discard()
+    }
+  }
+  if (rules.contains(tier.key)) throw Error('旅人档测试需要没选过的世界')
+  reset()
+  try {
+    everlitPlayertestRecord('旅人档认得出 42 项交差', tier.tasks().length == 42, tier.tasks().length)
+    var zombie = hurt('minecraft:zombie')
+    var wither = hurt('minecraft:wither')
+    everlitPlayertestRecord('标准档不替玩家记交差', tier.credit(player) == 0 && row() == '0 0 0 0 0 0', row())
+    rules.putInt(tier.key, 2)
+    everlitPlayertestRecord('旅人档前置没做完时先不记', tier.credit(player) == 0 && row() == '0 0 0 0 0 0', row())
+    server.runCommandSilent('ftbquests change_progress ' + target + ' complete ' + gate)
+    var raised = tier.credit(player)
+    everlitPlayertestRecord('点火以后六家交差各记一半，再核一遍不多给', row() == '8 8 8 8 8 8' && raised <= 6 &&
+      tier.credit(player) == 0 && row() == '8 8 8 8 8 8', '这一次抬了 ' + raised + ' 项，进度 ' + row())
+    player.give(Item.of('everlit:kindling_artisan_t1', 11))
+    everlitPlayertestTasks(quest('artisan'))[0].submitTask(data, player, empty)
+    everlitPlayertestRecord('再交八个就完成，多出来的留在背包', data.isCompleted(quest('artisan')) &&
+      everlitPlayertestCount(player, 'everlit:kindling_artisan_t1') == 3 && row() == '16 8 8 8 8 8', row())
+    var soft = hurt('minecraft:zombie')
+    var boss = hurt('minecraft:wither')
+    everlitPlayertestRecord('旅人档僵尸伤害少四分之一', zombie > 0 && Math.abs(soft - zombie * 0.75) < 0.001, zombie + ' → ' + soft)
+    everlitPlayertestRecord('旅人档首领伤害不变', wither > 0 && Math.abs(boss - wither) < 0.001, wither + ' → ' + boss)
+  } finally {
+    rules.remove(tier.key)
+    reset()
+  }
+  everlitPlayertestRecord('旅人档测试后恢复', tier.now(server) == 'open' && row() == '0 0 0 0 0 0' &&
+    !data.isCompleted(quest('artisan')), row())
+}
+
 function everlitPlayertestRun(server, player) {
   var api = global.everlitBeacon
   var ForgeHooks = Java.loadClass('net.minecraftforge.common.ForgeHooks')
@@ -189,6 +275,7 @@ function everlitPlayertestRun(server, player) {
   everlitPlayertestRecord('记录：登录的是真玩家', true, String(player.username) + '；类 ' + String(player.getClass().getName()))
 
   everlitPlayertestGroup('首日开启专家档', function () { everlitPlayertestExpertFirstDay(server, player) })
+  everlitPlayertestGroup('首日选难度', function () { everlitPlayertestTierFirstDay(server, player) })
 
   // 只把构造的取景数据交给运行中的 Exposure 条件，不调用拍摄事件、不发放进度。
   everlitPlayertestGroup('远征影集取景判定', function () {
@@ -2669,6 +2756,7 @@ PlayerEvents.loggedIn(function (event) {
   })
   // 指令那一段跑完、复原以后，再一章一章地走一遍真实上交；全部结束才让客户端退出
   server.scheduleInTicks(140, function () {
+    everlitPlayertestGroup('旅人档', function () { everlitPlayertestTraveler(server, player) })
     try {
       everlitPlayertestSubmitAll(server, player, function () {
         everlitPlayertestGroup('交差结束', function () {

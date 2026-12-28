@@ -3,57 +3,149 @@
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const vm = require('node:vm')
-const handlers = {}, marks = []
+const source = fs.readFileSync('pack/kubejs/startup_scripts/everlit_opening.js', 'utf8')
+const handlers = {}, marks = [], sounds = []
 let now = 0
 const mc = {
-  level: {}, player: { isAlive: () => true, hurtTime: 0, playSound() {} },
+  level: {}, player: {isAlive: () => true, hurtTime: 0, playSound(sound) { sounds.push(sound) }},
   screen: {},
   getLanguageManager: () => ({getSelected: () => 'zh_cn'}),
   getResourceManager: () => ({getResource: () => ({isPresent: () => true})})
 }
+class Chat {}
 const ctx = {
   Platform: {isClientEnvironment: () => true}, global: {}, Date: {now: () => now},
-  Java: {loadClass: name => name.endsWith('.Minecraft') ? {getInstance: () => mc} : class {}},
+  Java: {loadClass: name => name.endsWith('.Minecraft') ? {getInstance: () => mc} :
+    name.endsWith('.ChatScreen') ? Chat :
+    name.endsWith('.SoundEvents') ? {WOLF_HOWL: 'howl', AMETHYST_BLOCK_CHIME: 'chime', FIRECHARGE_USE: 'fire', BEACON_ACTIVATE: 'beacon'} :
+    class {}},
   ForgeEvents: {onEvent: (name, fn) => {handlers[name.split('.').pop()] = fn}},
   console: {info: msg => marks.push(msg), error: msg => assert.fail(msg)}
 }
-vm.runInNewContext(fs.readFileSync('pack/kubejs/startup_scripts/everlit_opening.js', 'utf8'), ctx)
-ctx.everlitDrawOpening = () => {}
+vm.runInNewContext(source, ctx)
+const seen = []
+ctx.everlitDrawOpening = (g, atlas, w, h, ms, english, rs, mode) => seen.push({ms, mode})
 const draw = () => handlers['RenderGuiEvent$Post']({getGuiGraphics: () => ({guiWidth: () => 480, guiHeight: () => 240})})
+const phase = () => ctx.global.everlitOpeningPhase()
+const step = ms => { now += ms; draw() }
+const press = (name, action = 1) => handlers[name]({getAction: () => action})
+assert.equal(phase(), 'none')
 ctx.global.everlitRequestOpening()
-now += 45000
-draw()
+assert.equal(phase(), 'play')
+step(45000)
 assert.deepEqual(marks, [])
 mc.screen = null
 draw()
-now += 5000
-draw()
-now += 4500
-draw()
+step(5000)
+step(4500)
 assert.deepEqual(marks, ['[everlit-opening] start', '[everlit-opening] light', '[everlit-opening] end frames=2'])
-for (const cancel of ['ClientPlayerNetworkEvent$LoggingOut', 'InputEvent$Key', 'InputEvent$MouseButton$Pre']) {
-  ctx.global.everlitRequestOpening()
-  handlers[cancel]({getAction: () => 1})
-  draw()
-  assert.equal(marks.length, 3, cancel)
-}
-console.log('Opening waits for first drawable frame and respects logout, key and mouse cancellation')
+assert.deepEqual(sounds, ['chime', 'fire', 'beacon'])
+assert.equal(phase(), 'none')
 
-const elapsed = []
-ctx.everlitDrawOpening = (g, atlas, w, h, ms) => elapsed.push(ms)
+// 登出立刻清空。按键：头 0.7 秒不算，长按的重复不算，隔太久的两下不算，连按两下才跳过。
 ctx.global.everlitRequestOpening()
 draw()
-now += 12000
+handlers['ClientPlayerNetworkEvent$LoggingOut']()
+assert.equal(phase(), 'none')
+for (const key of ['InputEvent$Key', 'InputEvent$MouseButton$Pre']) {
+  ctx.global.everlitRequestOpening()
+  press(key)
+  press(key)
+  assert.equal(phase(), 'play', '首帧之前的按键不算')
+  draw()
+  step(300)
+  press(key)
+  press(key)
+  assert.equal(phase(), 'play', '刚进世界时按着的键不算')
+  step(700)
+  press(key, 2)
+  press(key, 0)
+  press(key)
+  assert.equal(phase(), 'play')
+  draw()
+  assert.equal(seen.at(-1).mode.again, true, '第一下以后提示再按一次')
+  step(2700)
+  assert.equal(seen.at(-1).mode.again, false)
+  press(key)
+  assert.equal(phase(), 'play', '隔太久的第二下重新算第一下')
+  step(100)
+  press(key)
+  assert.equal(phase(), 'none', key)
+}
+marks.length = seen.length = 0
+console.log('片头等首帧、误碰不跳过、连按两次跳过、登出清空通过')
+
+// 卡顿跨过亮灯段时仍要把灯亮和标题画出来。
+ctx.global.everlitRequestOpening()
 draw()
-now += 3100
+step(12000)
+step(3100)
+assert.deepEqual(seen.map(row => row.ms), [0, 6250])
+assert.deepEqual(marks, ['[everlit-opening] start', '[everlit-opening] light', '[everlit-opening] end frames=2'])
+
+// 后面要选难度：标题提前收起，停在灯塔上等界面接手，结束只记一次。
+marks.length = seen.length = 0
+let wait = true
+ctx.global.everlitTierWaiting = () => wait
+ctx.global.everlitRequestOpening()
 draw()
-assert.deepEqual(elapsed, [0, 6250])
-assert.deepEqual(marks.slice(3), ['[everlit-opening] start', '[everlit-opening] light', '[everlit-opening] end frames=2'])
+step(5000)
+step(2950)
+assert.equal(phase(), 'hold')
+assert.equal(seen.at(-1).mode.open, true)
+assert.equal(seen.at(-1).mode.leave, 7500)
+step(4000)
+assert.equal(phase(), 'hold', '界面没打开就一直停着')
+press('InputEvent$Key')
+press('InputEvent$Key')
+assert.equal(phase(), 'hold', '停住以后按键不再跳过')
+assert.equal(ctx.global.everlitOpeningTake(), 11950)
+assert.equal(phase(), 'none')
+assert.deepEqual(marks, ['[everlit-opening] start', '[everlit-opening] light', '[everlit-opening] end frames=2'])
+// 没有片头直接打开时，底图从停住的那一刻画起。
+assert.equal(ctx.global.everlitOpeningTake(), 7900)
+
+// 聊天框开着时不接手，照常合幕。
+marks.length = seen.length = 0
+mc.screen = new Chat()
+ctx.global.everlitRequestOpening()
+draw()
+step(5000)
+step(3000)
+assert.equal(phase(), 'play')
+assert.equal(seen.at(-1).mode.leave, undefined)
+step(1300)
+assert.deepEqual([phase(), marks.at(-1)], ['none', '[everlit-opening] end frames=3'])
+
+// 选完以后合幕：不再出标题，不记日志，灯束接着原来的角度转，按一下就跳过。
+mc.screen = null
+wait = false
+marks.length = seen.length = 0
+ctx.global.everlitOpeningClose(20000)
+assert.equal(phase(), 'none')
+draw()
+step(300)
+assert.deepEqual(seen.map(row => [row.ms, row.mode.clock, row.mode.bare, row.mode.open]),
+  [[8230, 20000, true, false], [8530, 20300, true, false]])
+step(700)
+assert.equal(seen.length, 2)
+ctx.global.everlitOpeningClose(20000)
+draw()
+press('InputEvent$Key')
+draw()
+assert.deepEqual([seen.length, marks.length], [3, 0])
+console.log('片头停住交给难度选择、聊天时不交、选完合幕通过')
 
 // Keep the real drawing function separate from the clock stub above.
-const drawCtx = {Platform: {isClientEnvironment: () => false}}
-vm.runInNewContext(fs.readFileSync('pack/kubejs/startup_scripts/everlit_opening.js', 'utf8'), drawCtx)
-let depth = 0, active = false, blend = false, halo = 0
+const drawCtx = {Platform: {isClientEnvironment: () => false}, Math: Object.create(Math)}
+// 包里这版 Rhino 的 Math 没有常数。
+for (const name of ['E', 'PI', 'LN10', 'LN2', 'LOG2E', 'LOG10E', 'SQRT1_2', 'SQRT2']) {
+  Object.defineProperty(drawCtx.Math, name, {value: undefined})
+}
+vm.runInNewContext(source, drawCtx)
+const atlas = {name: 'wake'}, fx = {name: 'fx'}
+let depth = 0, active = false, blend = false, batch = 0, halo = 0, title = 0, words = 0, again = 0, tint = 1
+let area = []
 const pose = {
   pushPose() {assert.equal(depth, 0); depth++},
   translate(x, y, z) {assert.equal(depth, 1); assert(z > 200); active = true},
@@ -61,25 +153,53 @@ const pose = {
 }
 const renderer = {
   enableBlend() {blend = true},
-  defaultBlendFunc() {assert(blend)},
+  defaultBlendFunc() {},
+  blendFunc(from, to) {assert.deepEqual([from, to], [770, 1])},
+  setShaderColor(r, g, b, a) {tint = a},
   disableBlend() {blend = false}
 }
 const gui = {
   pose: () => pose, flush() {},
-  fill() {assert(active); blend = false},
-  blit(atlas, x, y, w, h, u, v) {
-    assert(active && blend)
-    if (u === 0 && v === 480) halo++
+  drawManaged(run) {assert.equal(batch, 0); batch++; run(); batch--},
+  fill(a, b, c, d, color) {
+    assert(active)
+    for (const value of [a, b, c, d]) assert(Number.isInteger(value), '坐标不是整数')
+    assert(c >= a && d >= b, '色块反了')
+    assert.equal(color, color | 0, '颜色要是有符号整数')
+    blend = false
+    area.push([a, b, c, d, color])
+  },
+  blit(tex, x, y, w, h, u, v, sw, sh, tw, th) {
+    assert(active && blend && batch === 0)
+    assert.deepEqual([tw, th], tex === fx ? [256, 256] : [512, 1024])
+    assert(u >= 0 && v >= 0 && u + sw <= tw && v + sh <= th, '取图出界')
+    if (tex === atlas && u === 0 && v === 480) halo++
+    if (tex === atlas && v === 610 && sw > 0) title++
+    if (tex === atlas && v >= 719) words++
+    if (tex === fx && v >= 128) again++
   }
 }
-function frame(g, t, english) {
-  drawCtx.everlitDrawOpening(g, {}, 550, 340, t, english, renderer)
+function frame(g, t, english, mode, w = 550, h = 340) {
+  area = []
+  drawCtx.everlitDrawOpening(g, atlas, w, h, t, english, renderer, mode)
+  assert.deepEqual([depth, active, blend, batch, tint], [0, false, false, 0, 1])
 }
-for (const t of [0, 2500, 5500, 8000, 9100]) {
-  frame(gui, t, false)
-  frame(gui, t, true)
-}
+for (const t of [0, 2500, 5500, 8000, 9100]) for (const english of [false, true]) frame(gui, t, english)
 assert.equal(halo, 4)
+for (let t = 0; t <= 9200; t += 37) for (const [w, h] of [[320, 240], [480, 270], [960, 540]]) frame(gui, t, false, {fx}, w, h)
+assert(title > 0 && words > 0 && again === 0)
+frame(gui, 2000, false, {fx, again: true})
+frame(gui, 2000, true, {fx, again: true})
+assert.equal(again, 2)
+title = words = halo = 0
+for (let t = 7900; t < 60000; t += 977) frame(gui, t, false, {fx, bare: true, open: true})
+assert.deepEqual([title, words], [0, 0], '停住的画面不带标题、字幕和跳过提示')
+assert(halo > 0)
+// 上下黑边在 16:9 里始终是黑的，暖光不能溢出来。
+frame(gui, 7000, false, {fx}, 480, 270)
+assert(area.some(row => row[0] === 0 && row[1] === 0 && row[2] === 480 && row[3] === 15 && row[4] === -16777216))
+assert(area.some(row => row[1] === 255 && row[3] === 270 && row[4] === -16777216))
 assert.throws(() => frame({...gui, blit() {throw Error('test failure')}}, 6000, false), /test failure/)
 assert.deepEqual([depth, active, blend], [0, false, false])
+batch = 0
 console.log('Opening draws above the HUD, blends atlas layers and restores state after errors')

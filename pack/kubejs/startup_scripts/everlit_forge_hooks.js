@@ -76,6 +76,7 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.EntityJoinLevelEvent', func
 
 ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingHurtEvent', function (event) {
   if (global.everlitDangerIndirect) everlitGuard('塔外威胁伤害', global.everlitDangerIndirect, event)
+  if (global.everlitTierHurt) everlitGuard('旅人减伤', global.everlitTierHurt, event)
   if (global.everlitPerkHurt) everlitGuard('精通减伤', global.everlitPerkHurt, event)
 })
 
@@ -137,6 +138,7 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerInteractEvent$
 // 仅在跨维成功后计站。传送申请可能被维度门槛取消。
 ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerEvent$PlayerChangedDimensionEvent', function (event) {
   if (global.everlitTrialTravel) everlitGuard('速通到站', global.everlitTrialTravel, event)
+  if (global.everlitDangerNotice) everlitGuard('塔外威胁提示', global.everlitDangerNotice, event)
 })
 
 ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerInteractEvent$EntityInteract', function (event) {

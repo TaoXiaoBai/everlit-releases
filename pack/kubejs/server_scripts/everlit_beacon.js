@@ -417,6 +417,11 @@ function everlitFuelMinutes(server, lane) {
   return EVERLIT_FUEL_PERIOD_TICKS / 1200 / everlitCycleRate(server, lane)
 }
 
+// 旅人档的灯塔不烧火种。只看世界选择，不改倍率函数：十级以上的算式要除以倍率，不能让它变成 0。
+function everlitFuelFree(server) {
+  return !!(global.everlitTier && global.everlitTier.traveler(server))
+}
+
 function everlitHighCredit(server, b, lane, now, units) {
   var rate = Math.pow(2, b.level - 9) * everlitCycleRate(server, lane)
   var key = lane + 'Credit'
@@ -478,6 +483,12 @@ function everlitBeaconFuelOnce(server, beacon, now) {
     return false
   }
   if (beacon.harvestUntil > now && beacon.builderUntil > now) return false
+  if (everlitFuelFree(server)) {
+    // 不碰燃料箱和油路。两路一起续满，到期再续。
+    beacon.harvestUntil = now + EVERLIT_FUEL_PERIOD_TICKS
+    beacon.builderUntil = now + EVERLIT_FUEL_PERIOD_TICKS
+    return true
+  }
   var inventory = level.getBlock(beacon.x, beacon.y - 1, beacon.z).inventory
   var taken = false
   var other = beacon.builderUntil <= now && beacon.harvestUntil <= now ? { checkBuilder: false } : null
@@ -582,6 +593,7 @@ function everlitGridUse(event) {
     if (shared && !party.owner) global.everlitCrewStamp(server, p, 'supply')
     msg(shared ? 'contribute' : 'deposit')
   }
+  if (everlitFuelFree(server)) p.tell(Text.translate('everlit.grid.free'))
   p.tell(Text.translate('everlit.grid.balance', String(data.getInt(prefix + 'harvest')), String(data.getInt(prefix + 'builder')),
     String(everlitFuelMinutes(server, 'harvest')), String(everlitFuelMinutes(server, 'builder'))))
 }
@@ -797,8 +809,13 @@ function everlitBeaconStatusLines(level, beacon, now) {
   var box = level.getBlock(beacon.x, beacon.y - 1, beacon.z).inventory
   var lines = [Text.translate('everlit.beacon.status', String(beacon.level), String(Math.floor(100 * everlitBeaconRadius(beacon, now)) / 100),
     Text.translate(box == null ? 'everlit.beacon.box.off' : 'everlit.beacon.box.on'))]
-  lines.push(beacon.harvestUntil > now ? Text.translate('everlit.beacon.hearth.on', everlitFuelTimeText(beacon.harvestUntil, now)) : Text.translate('everlit.beacon.hearth.off'))
-  lines.push(beacon.builderUntil > now ? Text.translate('everlit.beacon.kiln.on', everlitFuelTimeText(beacon.builderUntil, now)) : Text.translate('everlit.beacon.kiln.off'))
+  var free = everlitFuelFree(level.getServer())
+  var lanes = [['hearth', beacon.harvestUntil], ['kiln', beacon.builderUntil]]
+  for (var i = 0; i < lanes.length; i++) {
+    var key = 'everlit.beacon.' + lanes[i][0]
+    if (lanes[i][1] <= now) lines.push(Text.translate(key + '.off'))
+    else lines.push(free ? Text.translate(key + '.free') : Text.translate(key + '.on', everlitFuelTimeText(lanes[i][1], now)))
+  }
   if (beacon.level >= 9) lines.push(Text.translate('everlit.grid.more', String(beacon.level), String(beacon.level - 9)))
   return lines
 }
@@ -829,6 +846,7 @@ global.everlitBeacon = {
   fuelPeriod: EVERLIT_FUEL_PERIOD_TICKS,
   fuelRate: everlitCycleRate,
   fuelMinutes: everlitFuelMinutes,
+  fuelFree: everlitFuelFree,
   levels: EVERLIT_BEACON_LEVELS
 }
 

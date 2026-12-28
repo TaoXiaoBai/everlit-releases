@@ -297,6 +297,26 @@ def leaf_samples(data, leaves):
     return True, f"{len(rows)} 张表分刻填箱，累计 {sum(t for t, _ in times)} ms，最慢 {name} {ms} ms"
 
 
+TIER_CHECKS = (
+    "没选难度时按标准档走，查询不改档", "选标准档以后首日内还能改", "旅人档当场生效并锁定", "锁定旅人档以后不能再开专家档",
+    "选难度测试后恢复成没选过", "旅人档认得出 42 项交差", "标准档不替玩家记交差", "旅人档前置没做完时先不记",
+    "点火以后六家交差各记一半，再核一遍不多给", "再交八个就完成，多出来的留在背包", "旅人档僵尸伤害少四分之一",
+    "旅人档首领伤害不变", "旅人档测试后恢复")
+
+
+def collect_shots(out, source=Path("run/screenshots")):
+    """把游戏里截下的画面收进产物，供人看一眼。只收测试自己命名的，不影响判定。"""
+    if not source.is_dir():
+        return []
+    kept = [p for p in sorted(source.glob("*.png")) if re.fullmatch(r"(opening|tier)-[a-z0-9]+\.png", p.name)
+            and not p.is_symlink() and p.stat().st_size < 4 << 20]
+    if kept:
+        (out / "screenshots").mkdir(exist_ok=True)
+    for path in kept:
+        (out / "screenshots" / path.name).write_bytes(path.read_bytes())
+    return [p.stem for p in kept]
+
+
 def main(argv):
     out = Path(argv[1])
     resets = profile_client(out)
@@ -409,6 +429,7 @@ def main(argv):
                          "值夜簿：先达成进度，持有达标且保留四样物品", "值夜簿：先满足前置，持有达标且保留四样物品"):
                 if name not in names:
                     bad.append("缺少记录 " + name)
+            bad.extend("缺少记录 " + name for name in TIER_CHECKS if name not in names)
             for step in ("没搭码头不签收", "少一根栅栏不签收", "栅栏横向隔六格不签收",
                          "栅栏在上方第五格不签收", "少一块架在水上的台阶不签收", "灯柱只有一格高不签收",
                          "搭齐但样品错误不签收", "搭齐后签收并保留码头和样品", "签收过的码头改动后仍算通过"):
@@ -527,6 +548,8 @@ def main(argv):
     if joined:
         detail = " / ".join(opening)[:240] or "没有收到片头渲染记录"
         print(f"| 首次进世界的开场动画 | {'通过' if opening_ok else '**不符**'} | {detail} |")
+        shots = collect_shots(out)
+        print(f"| 真实画面截图 | 记录 | {len(shots)} 张{'：' + '、'.join(shots) if shots else ''}。在产物的 screenshots 里，要人看 |")
     # 这些名称只有客户端能解析。连同手册链接一并核对，避免静态扫描漏掉回退到英文的条目。
     names = {}
     for line in text:
@@ -550,7 +573,8 @@ def main(argv):
         reloaded = [line for line in text if "[EMI] Reloaded EMI in" in line]
         bad_plugins = sorted({m.group(1) for m in (re.search(r"Exception loading plugin provided by (\S+)", line) for line in text) if m})
         repair = sum(1 for line in text if "Exception thrown registering repair recipes" in line)
-        emi_ok = len(reloaded) == 3 and not bad_plugins
+        # 三个世界各一次，锁定专家档自动重进再一次。
+        emi_ok = len(reloaded) == 4 and not bad_plugins
         detail = " / ".join(line.split("[EMI] ", 1)[1] for line in reloaded) or "日志里没有 EMI 载入完成的记录"
         if bad_plugins:
             detail += f"；载入出错的插件：{bad_plugins}"

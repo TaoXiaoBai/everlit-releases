@@ -47,13 +47,18 @@ function everlitDangerApply(mob, chapter, scale) {
   if (oldMax > 0 && oldHealth > 0) mob.setHealth(mob.getMaxHealth() * oldHealth / oldMax)
 }
 
+// 首领名单。塔外威胁不加强它们，旅人档也不减它们的伤害。
+function everlitDangerExempt(mob) {
+  var type = EVERLIT_DANGER_REG.getValue(new EVERLIT_DANGER_RL(String(mob.type)))
+  return type == null || EVERLIT_DANGER_REG.tags().getTag(EVERLIT_DANGER_TAG).contains(type)
+}
+
 function everlitDangerSpawn(mob, server, dim) {
   var epoch = everlitDangerEpoch(server)
   if (epoch <= 0) return
   var chapter = everlitDangerChapter(dim)
   if (!chapter) return
-  var type = EVERLIT_DANGER_REG.getValue(new EVERLIT_DANGER_RL(String(mob.type)))
-  if (type == null || EVERLIT_DANGER_REG.tags().getTag(EVERLIT_DANGER_TAG).contains(type)) return
+  if (everlitDangerExempt(mob)) return
   if (mob.persistentData.getLong(EVERLIT_DANGER_KEY) == epoch) return
   mob.persistentData.putLong(EVERLIT_DANGER_KEY, epoch)
   mob.persistentData.putInt(EVERLIT_DANGER_CH, chapter)
@@ -86,7 +91,24 @@ function everlitDangerSet(server, enabled) {
   })
 }
 
+// 给玩家看的倍率，和 everlitDangerApply 用同一套数。没开威胁或该维度不加强时返回 null。
+function everlitDangerFactors(server, dim) {
+  var chapter = everlitDangerEpoch(server) > 0 ? everlitDangerChapter(dim) : 0
+  if (!chapter) return null
+  var scale = everlitDangerScale(server)
+  return [(1 + 0.10 * chapter * scale).toFixed(2), (1 + 0.05 * chapter * scale).toFixed(2)]
+}
+
+// 换维度时在快捷栏上方提示一行，不进聊天栏。
+global.everlitDangerNotice = function (event) {
+  var p = event.getEntity()
+  var factors = everlitDangerFactors(p.getServer(), String(p.level.dimension))
+  if (factors) p.displayClientMessage(Text.translate('everlit.danger.here', factors[0], factors[1]), true)
+}
+
 global.everlitDanger = {
+  exempt: everlitDangerExempt,
+  factors: everlitDangerFactors,
   epoch: everlitDangerEpoch,
   set: everlitDangerSet,
   spawn: everlitDangerSpawn,
@@ -127,7 +149,10 @@ function everlitDangerCommand(ctx, enabled) {
     source.sendSystemMessage(Text.translate('everlit.expert.danger_locked'))
     return 0
   }
-  source.sendSystemMessage(Text.of(everlitDangerEpoch(server) > 0 ? '塔外威胁已开启' : '塔外威胁已关闭'))
+  source.sendSystemMessage(Text.translate('everlit.danger.' + (everlitDangerEpoch(server) > 0 ? 'on' : 'off')))
+  var player = source.getPlayer()
+  var factors = player ? everlitDangerFactors(server, String(player.level.dimension)) : null
+  if (factors) source.sendSystemMessage(Text.translate('everlit.danger.here', factors[0], factors[1]))
   return 1
 }
 

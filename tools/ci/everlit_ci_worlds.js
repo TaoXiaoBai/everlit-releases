@@ -1,6 +1,6 @@
 // 只在客户端测试的临时目录安装。第一世界沿用全部原自测，原时限和放行条件不变。
 // 单人服停止时清掉的只有 Minecraft 持有的引用。这里跨世界只留字符串、数字与普通配置。
-var EVERLIT_WORLDS = { step: 'idle', which: 'A', since: 0, frames: 0, ready: 0 }
+var EVERLIT_WORLDS = { step: 'idle', which: 'A', since: 0, frames: 0, ready: 0, tier: '', shot: '', shots: 0 }
 var EVERLIT_WORLD_NAME = 'EverlitProbe'
 
 function everlitWorldExpect(which) {
@@ -103,9 +103,10 @@ function everlitWorldArtisan(mc, state, manager, RL) {
       var id = 'everlit:expert_' + parts[n] + '_t1'
       if (listed(id) != b) throw Error('EMI artisan index ' + state.which + ' ' + id)
     }
-    console.info('[everlit-ci] artisan index ' + state.which + ' parts=' + (b ? 5 : 0))
+    var label = state.label || state.which
+    console.info('[everlit-ci] artisan index ' + label + ' parts=' + (b ? 5 : 0))
 
-    console.info('[everlit-ci] artisan ' + state.which + ' live=' + (b ? long : short).length + ' EMI=' + seen.join(','))
+    console.info('[everlit-ci] artisan ' + label + ' live=' + (b ? long : short).length + ' EMI=' + seen.join(','))
     state.artisanChecked = true
   }
   return cured
@@ -145,6 +146,115 @@ function everlitWorldStep(state, step) {
   console.info('[everlit-ci] world stage=' + state.which + ' ' + step)
 }
 
+// 测试程序看到没有界面、玩家又满了 100 刻就收工。需要让界面空着的时候，把刻数按住。
+function everlitWorldHold(mc) {
+  mc.player.tickCount = 0
+}
+
+// 截下真正画出来的画面，由 inspect_client.py 收进产物。截不到只记一行，不影响判定。
+function everlitWorldShoot(mc, state) {
+  if (!state.shot) return
+  var name = state.shot
+  state.shot = ''
+  try {
+    Java.loadClass('net.minecraft.client.Screenshot').grab('.', name + '.png', mc.getMainRenderTarget(), function (text) {})
+    console.info('[everlit-ci] shot ' + name)
+  } catch (error) {
+    console.info('[everlit-ci] shot failed ' + name + ' ' + error)
+  }
+}
+
+// 当前是不是难度选择界面。是就返回它的状态。
+function everlitWorldTier(mc) {
+  var view = global.everlitTierView()
+  return view && mc.screen != null && mc.screen.equals(view.screen) ? view : null
+}
+
+// C 世界照玩家的走法：不开聊天框，片头放完自己接到难度选择。先点“以后再说”。
+var EVERLIT_WORLD_SHOTS = [1700, 4400, 5000, 5700, 7200]
+function everlitWorldFirstTier(mc, state) {
+  everlitWorldHold(mc)
+  var time = global.everlitOpeningTime()
+  if (state.shots < EVERLIT_WORLD_SHOTS.length && time >= EVERLIT_WORLD_SHOTS[state.shots]) {
+    state.shots++
+    state.shot = 'opening-' + state.shots
+  }
+  var view = everlitWorldTier(mc)
+  if (!view) return
+  if (view.page != 'pick' || view.frames < 6) return
+  if (state.tier == '') {
+    state.tier = 'shown'
+    state.shot = 'tier-pick'
+    return
+  }
+  if (state.shot) return
+  console.info('[everlit-world] tier=auto ' + Object.keys(view.buttons).join(','))
+  state.tier = 'later'
+  view.buttons.later.onPress()
+}
+
+// 再用指令打开，点专家、确认，等它自己存档并重进同一个世界。
+function everlitWorldChoose(mc, state) {
+  if (mc.player == null) return
+  everlitWorldHold(mc)
+  if (state.tier == 'later') {
+    state.tier = 'asked'
+    mc.setScreen(null)
+    mc.player.connection.sendCommand('everlit_tier')
+    return
+  }
+  var view = everlitWorldTier(mc)
+  if (!view) return
+  if (view.page == 'pick' && state.tier == 'asked') {
+    if (view.frames < 3) return
+    state.tier = 'confirm'
+    view.buttons.expert.onPress()
+    state.frames = 0
+    return
+  }
+  if (view.page != 'expert' || ++state.frames < 12) return
+  if (state.frames == 12) {
+    state.shot = 'tier-expert'
+    return
+  }
+  if (state.shot) return
+  console.info('[everlit-world] tier=confirm ' + Object.keys(view.buttons).join(','))
+  global.everlitCiReopen = true
+  state.gone = false
+  everlitWorldStep(state, 'reopen')
+  view.buttons.go.onPress()
+}
+
+// 重进以后还是那个世界，规则和配方都换成专家档，也不会再问一次难度。
+function everlitWorldReopened(mc, state) {
+  if (mc.player == null || mc.level == null) {
+    state.gone = true
+    return
+  }
+  if (!state.gone) return everlitWorldHold(mc)
+  var Chat = Java.loadClass('net.minecraft.client.gui.screens.ChatScreen')
+  if (state.ready == 0) state.ready = Date.now()
+  // 先让界面空着两秒，确认没有第二次弹出选择。
+  if (Date.now() - state.ready < 2500) {
+    everlitWorldHold(mc)
+    if (everlitWorldTier(mc)) throw Error('tier asked twice')
+    return
+  }
+  if (mc.screen == null) mc.setScreen(new Chat(''))
+  if (!(mc.screen instanceof Chat)) return
+  if (!Java.loadClass('dev.emi.emi.runtime.EmiReloadManager').isLoaded()) return
+  var server = mc.getSingleplayerServer()
+  if (server == null || String(server.getWorldData().getLevelName()) != EVERLIT_WORLD_NAME + 'C') throw Error('reopened wrong level')
+  if (!global.everlitExpert.on(server) || global.everlitTier.now(server) != 'expert') throw Error('expert not active')
+  everlitWorldArtisan(mc, {which: 'B', label: 'D', higher: state.higher}, Java.loadClass('dev.emi.emi.api.EmiApi').getRecipeManager(),
+    Java.loadClass('net.minecraft.resources.ResourceLocation'))
+  global.everlitCiExtraWorld = ''
+  console.info('[everlit-world] reopened=C tier=expert')
+  console.info('[everlit-world] complete ms=' + (Date.now() - state.start))
+  everlitWorldStep(state, 'done')
+  mc.setScreen(null)
+}
+
 function everlitWorldFail(state, error) {
   console.error('[everlit-world] failure=' + state.which + ' ' + state.step + ' ' + error)
   state.step = 'failed'
@@ -174,7 +284,9 @@ function everlitWorldPulse(mc) {
     if (mc.player != null && mc.screen != null) mc.setScreen(null)
     return
   }
-  if (Date.now() - state.start > 260000 || Date.now() - state.since > 125000) throw Error('world probe timeout')
+  if (Date.now() - state.start > 360000 || Date.now() - state.since > 125000) throw Error('world probe timeout')
+  if (state.step == 'choose') return everlitWorldChoose(mc, state)
+  if (state.step == 'reopen') return everlitWorldReopened(mc, state)
   if (state.step == 'closing') {
     var result = global.everlitCiSwitchResult
     if (!result) return
@@ -200,21 +312,20 @@ function everlitWorldPulse(mc) {
   }
   if (state.step == 'rendered') {
     if (state.which == 'C') {
-      global.everlitCiExtraWorld = ''
-      console.info('[everlit-world] complete ms=' + (Date.now() - state.start))
-      everlitWorldStep(state, 'done')
-      mc.setScreen(null)
+      state.ready = 0
+      everlitWorldStep(state, 'choose')
     } else {
       everlitWorldLeave(state)
     }
     return
   }
   if (state.step != 'ready' || mc.player == null || mc.level == null) return
+  if (state.which == 'C' && state.tier != 'later') return everlitWorldFirstTier(mc, state)
   var Chat = Java.loadClass('net.minecraft.client.gui.screens.ChatScreen')
   if (mc.screen == null) mc.setScreen(new Chat(''))
   if (!(mc.screen instanceof Chat)) return
   if (state.ready == 0) state.ready = Date.now()
-  if (state.which != 'A' && Date.now() - state.ready < 13500) return
+  if (state.which == 'B' && Date.now() - state.ready < 13500) return
   var Reload = Java.loadClass('dev.emi.emi.runtime.EmiReloadManager')
   if (!Reload.isLoaded()) return
   var server = mc.getSingleplayerServer()
@@ -235,6 +346,10 @@ ForgeEvents.onEvent('net.minecraftforge.event.TickEvent$ClientTickEvent', functi
   } catch (error) {
     everlitWorldFail(EVERLIT_WORLDS, error)
   }
+})
+
+ForgeEvents.onEvent('net.minecraftforge.event.TickEvent$RenderTickEvent', function (event) {
+  if (String(event.phase) == 'END') everlitWorldShoot(Java.loadClass('net.minecraft.client.Minecraft').getInstance(), EVERLIT_WORLDS)
 })
 
 ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Render$Post', function (event) {

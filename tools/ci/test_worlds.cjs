@@ -406,3 +406,86 @@ assert.throws(() => oreEvidence(true, (rows, id) => { delete rows[id] }), /missi
 assert.throws(() => oreEvidence(true, (rows, id) => { rows[id].outputs.item.pop() }), /ore output changed/)
 assert.throws(() => oreEvidence(true, (rows, id) => { rows[id].outputs.item[0].content.count++ }), /ore output changed/)
 console.log('切档的 176 条粉碎记录跨脚本重载逐项核对，拒绝缺行、重复、残留、未注册、误删围岩粉和改主产量')
+
+// C 世界的难度选择和自动重进：片头接手、截图、先不选、指令再开、确认、等旧世界关掉、核对专家档。
+{
+  const source = fs.readFileSync('tools/ci/everlit_ci_worlds.js', 'utf8')
+  function run({asks = false, expertOn = true, name = 'EverlitProbeC'} = {}) {
+    const log = [], hooks = {}, shots = [], sent = [], pressed = []
+    let clock = 1000, time = -1, view = null, live = true
+    class Chat {}
+    const screen = page => ({page, equals(o) { return this === o }})
+    const mc = {level: {}, screen: null, getMainRenderTarget: () => 'target', setScreen(s) { mc.screen = s; if (!s) view = null },
+      player: {tickCount: 500, connection: {sendCommand: c => { sent.push(c); time = -2 }}},
+      getSingleplayerServer: () => ({getWorldData: () => ({getLevelName: () => name})})}
+    function open(page) {
+      const s = screen(page)
+      mc.screen = s
+      const button = (n, next) => ({onPress() { pressed.push(page + '.' + n); next() }})
+      view = {page, screen: s, frames: 0, buttons: page === 'pick' ?
+        {traveler: button('traveler', () => {}), standard: button('standard', () => {}), expert: button('expert', () => open('expert')),
+          later: button('later', () => mc.setScreen(null))} :
+        {go: button('go', () => mc.setScreen(null)), back: button('back', () => {})}}
+    }
+    const global = {everlitTierView: () => view, everlitOpeningTime: () => time, everlitCiPlayertestDone: true,
+      everlitExpert: {on: () => expertOn}, everlitTier: {now: () => expertOn ? 'expert' : 'open'}}
+    const ctx = vm.createContext({global, console: {info: s => log.push(s), error: s => log.push(s)}, Date: {now: () => clock},
+      ForgeEvents: {onEvent: (n, fn) => { (hooks[n.split('.').pop()] ||= []).push(fn) }},
+      Java: {loadClass: n => n.endsWith('.Minecraft') ? {getInstance: () => mc} : n.endsWith('.ChatScreen') ? Chat :
+        n.endsWith('.Screenshot') ? {grab: (dir, file, target) => { assert.deepEqual([dir, target], ['.', 'target']); shots.push(file) }} :
+        n.endsWith('.EmiReloadManager') ? {isLoaded: () => true} : n.endsWith('.EmiApi') ? {getRecipeManager: () => 1, displayRecipe() {}} : class {}}})
+    vm.runInContext(source, ctx)
+    const checks = []
+    ctx.everlitWorldArtisan = (m, state) => checks.push([state.which, state.label])
+    ctx.everlitWorldInspect = () => ({}) // 配方页本身上面已经逐条测过
+    const state = ctx.EVERLIT_WORLDS
+    Object.assign(state, {which: 'C', step: 'ready', start: clock, since: clock, ready: 0})
+    const beat = (n = 1) => {
+      for (let i = 0; i < n; i++) {
+        clock += 50
+        hooks['TickEvent$ClientTickEvent'].forEach(fn => fn({phase: 'END'}))
+        if (view) view.frames++
+        hooks['TickEvent$RenderTickEvent'].forEach(fn => fn({phase: 'END'}))
+      }
+    }
+    beat(3)
+    assert.equal(mc.player.tickCount, 0, '界面空着时不能让测试程序收工')
+    for (time = 0; time < 7900; time += 100) beat()
+    assert.equal(mc.screen, null)
+    open('pick')
+    beat(12)
+    assert.deepEqual(shots, ['opening-1.png', 'opening-2.png', 'opening-3.png', 'opening-4.png', 'opening-5.png', 'tier-pick.png'])
+    assert.deepEqual([pressed, state.tier], [['pick.later'], 'later'])
+    ctx.everlitWorldStep(state, 'rendered')
+    beat()
+    assert.equal(state.step, 'choose')
+    beat()
+    assert.deepEqual(sent, ['everlit_tier'])
+    beat(5)
+    open('pick')
+    beat(40)
+    assert.deepEqual([pressed.slice(1), shots.at(-1), state.step, global.everlitCiReopen],
+      [['pick.expert', 'expert.go'], 'tier-expert.png', 'reopen', true])
+    beat(3)
+    const old = {player: mc.player, level: mc.level}
+    mc.player = mc.level = null
+    beat(2)
+    Object.assign(mc, old)
+    mc.player.tickCount = 300
+    if (asks) open('pick')
+    beat(70)
+    return {log, checks, state, mc}
+  }
+  const good = run()
+  assert.equal(good.state.step, 'done')
+  assert.equal(good.mc.screen, null)
+  assert.deepEqual(good.checks, [['B', 'D']])
+  assert.deepEqual(good.log.filter(s => s.startsWith('[everlit-world]')).map(s => s.slice(16).replace(/=\d+$/, '')),
+    ['tier=auto traveler,standard,expert,later', 'tier=confirm go,back', 'reopened=C tier=expert', 'complete ms'])
+  for (const [bad, why] of [[{asks: true}, /tier asked twice/], [{expertOn: false}, /expert not active/], [{name: '别的世界'}, /reopened wrong level/]]) {
+    const result = run(bad)
+    assert.equal(result.state.step, 'failed')
+    assert.match(result.log.at(-1), why)
+  }
+  console.log('难度选择实机步骤：片头接手、截图、稍后、指令再开、确认、重进和三种失败都能认出来')
+}

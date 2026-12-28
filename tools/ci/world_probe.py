@@ -56,21 +56,27 @@ def verify(lines):
         elif "[everlit-opening] " in line:
             traces.append(line.split("[everlit-opening] ", 1)[1].strip())
     expected = []
+    lime = "everlit_test:world_probe_normal minecraft:lime_dye"
     for c in "ABC":
         mode, dye = ("expert", "orange") if c == "B" else ("normal", "lime")
         identity = f"everlit_test:world_probe_{mode} minecraft:{dye}_dye"
         expected.extend(["marker=" + str(c == "B").lower(), f"loaded={c} tick=0 {identity} ores=176",
-                         "start", "light", r"end frames=[1-9][0-9]*",
-                         f"render={c} frames=2 {identity} category=minecraft:smelting"])
+                         "start", "light", r"end frames=[1-9][0-9]*"])
+        # C 不开聊天框，片头要自己接到难度选择，四个按钮齐全。
+        if c == "C":
+            expected.append("tier=auto traveler,standard,expert,later")
+        expected.extend([f"render={c} frames=2 {identity} category=minecraft:smelting"])
         if c == "B":
             expected.append("render=B frames=2 everlit:expert_cured_t1 everlit:expert_cured_t1 category=minecraft:smelting")
         if c != "C":
             expected.append("unloaded=" + c)
-    expected.append(r"complete ms=[1-9][0-9]*")
+    # 在 C 里用指令再打开，锁定专家档，自动存档重进。重进后没有片头，也不再问难度。
+    expected.extend(["tier=confirm go,back", "marker=false", f"loaded=D tick=0 {lime} ores=176",
+                     "reopened=C tier=expert", r"complete ms=[1-9][0-9]*"])
     for i, entry in enumerate(expected):
         actual = traces[i] if i < len(traces) else "缺失"
         if not re.fullmatch(entry, actual):
             return False, f"第 {i + 1} 条应为 {entry}，实际 {actual[:140]}"
-    if len(traces) != len(expected) or int(traces[-1].split("=")[1]) > 260000:
+    if len(traces) != len(expected) or int(traces[-1].split("=")[1]) > 360000:
         return False, "额外记录或切档超时"
-    return True, "普通青柠 → 专家橙和固化胚 → 普通青柠，三次第 0 刻和四次 EMI 各两帧都一致，切档 " + traces[-1][12:] + " ms"
+    return True, "普通青柠 → 专家橙和固化胚 → 普通青柠，三次第 0 刻和四次 EMI 各两帧都一致。片头接到难度选择，锁定专家档后自动重进，切档 " + traces[-1][12:] + " ms"

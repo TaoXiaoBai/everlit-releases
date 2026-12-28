@@ -87,8 +87,9 @@ function everlitExpertChoice(source) {
   if (!source.hasPermission(2) && !server.isSingleplayerOwner(p.getGameProfile())) return 'owner'
   if (everlitExpertOn(server)) return 'on'
   if (everlitExpertPending(server)) return 'pending'
-  if (global.everlitBeacon.now(server) >= 24000 || global.everlitBeacon.load(server).length ||
-      p.stages.has('everlit_lit_ch1') || p.stages.has('everlit_lit_final')) return 'late'
+  // 旅人档和专家档互斥，时间窗口也是同一个，见 everlit_tier.js。
+  if (global.everlitTier.traveler(server)) return 'traveler'
+  if (!global.everlitTier.early(p)) return 'late'
   return server.getPackRepository().isAvailable(EVERLIT_EXPERT_PACK) ? 'ready' : 'unavailable'
 }
 
