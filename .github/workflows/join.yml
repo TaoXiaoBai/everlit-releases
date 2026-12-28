@@ -1,0 +1,109 @@
+name: join
+
+# 真客户端连独立服务器：进服、收任务书、管理员选难度、点灯、交差、退出再连。
+# 一次二十分钟左右，平时不跑。改了 tools/ci/join/ 或手动运行时才跑，发版前跑一次。
+# 只在公开仓库里跑。结果写在提交状态“联机进服”里。
+on:
+  push:
+    branches: [dev]
+    paths:
+      - "tools/ci/join/**"
+      - ".github/workflows/join.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  statuses: write
+
+concurrency:
+  group: join-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+jobs:
+  join:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+          cache: false
+      - run: go install github.com/packwiz/packwiz@latest
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 装专服
+        run: |
+          set -e
+          mkdir -p build/server build/join
+          bundle="$(python3 tools/ci/server_export.py build/join)"
+          unzip -q "$bundle" -d build/server
+          rm -f build/join/*.zip build/join/*.sha256
+          cd build/server
+          MC="$(python3 -c "import tomllib;print(tomllib.load(open('../../pack/pack.toml','rb'))['versions']['minecraft'])")"
+          FORGE="$(python3 -c "import tomllib;print(tomllib.load(open('../../pack/pack.toml','rb'))['versions']['forge'])")"
+          curl -fsSL --retry 3 -o forge-installer.jar "https://maven.minecraftforge.net/net/minecraftforge/forge/${MC}-${FORGE}/forge-${MC}-${FORGE}-installer.jar"
+          python3 everlit_server.py install > ../join/server-install.log 2>&1 || { tail -30 ../join/server-install.log; exit 1; }
+      - name: 装客户端
+        run: |
+          set +e
+          mkdir -p run HeadlessMC "$HOME/.minecraft"
+          (cd pack && packwiz refresh) > build/join/refresh.log 2>&1
+          (cd pack && exec python3 -m http.server 8643 --bind 127.0.0.1) > /dev/null 2>&1 &
+          sleep 2
+          cd run
+          curl -fsSL --retry 3 -o packwiz-installer-bootstrap.jar https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest/download/packwiz-installer-bootstrap.jar
+          curl -fsSL --retry 3 -o packwiz-installer.jar https://github.com/packwiz/packwiz-installer/releases/latest/download/packwiz-installer.jar
+          java -jar packwiz-installer-bootstrap.jar --bootstrap-no-update --bootstrap-main-jar packwiz-installer.jar \
+            -g -s client http://127.0.0.1:8643/pack.toml > ../build/join/packwiz-install.log 2>&1
+          rm -f packwiz-installer-bootstrap.jar packwiz-installer.jar
+          mkdir -p config && printf 'earlyWindowControl = false\n' > config/fml.toml
+          cd ..
+          FORGE="$(grep -m1 '^forge' pack/pack.toml | cut -d'"' -f2)"
+          cat <<EOF >> HeadlessMC/config.properties
+          hmc.java.versions=$JAVA_HOME/bin/java
+          hmc.gamedir=$PWD/run
+          hmc.mcdir=$HOME/.minecraft
+          hmc.offline=true
+          hmc.offline.username=EverlitJoin
+          hmc.assets.dummy=true
+          EOF
+          curl -fsSL --retry 3 -o headlessmc-launcher-2.10.0.jar https://github.com/3arthqu4ke/headlessmc/releases/download/2.10.0/headlessmc-launcher-2.10.0.jar
+          java -jar headlessmc-launcher-2.10.0.jar --command download 1.20.1
+          java -jar headlessmc-launcher-2.10.0.jar --command forge 1.20.1 --uid "$FORGE" --java 17
+          python tools/ci/client_assets.py "$HOME/.minecraft"
+          ls "$HOME/.minecraft/versions"
+          sudo fallocate -l 6G /everlit-swap && sudo chmod 600 /everlit-swap && sudo mkswap /everlit-swap > /dev/null && sudo swapon /everlit-swap
+          free -m
+      - name: 起专服，连上去
+        id: join
+        timeout-minutes: 32
+        run: |
+          bash tools/ci/join/run.sh
+          cat build/join/summary.md >> "$GITHUB_STEP_SUMMARY"
+          echo "state=$(grep -m1 '^state=' build/join/summary.md | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+          echo "desc=$(grep -m1 '^desc=' build/join/summary.md | cut -d= -f2- | cut -c1-120)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: join-result
+          retention-days: 7
+          path: build/join/
+      - name: 回报结果
+        if: always()
+        env:
+          STATE: ${{ steps.join.outputs.state || 'error' }}
+          DESC: ${{ steps.join.outputs.desc || '联机测试没有跑完' }}
+        run: |
+          gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" -f state="$STATE" -f context="联机进服" \
+            -f description="$DESC" -f target_url="$RUN_URL" > /dev/null || true

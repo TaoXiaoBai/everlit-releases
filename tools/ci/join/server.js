@@ -1,0 +1,69 @@
+// 联机测试的服务端一侧，只装进测试用的专服。替客户端备料、报状态，规则和判定都走整合包自己的代码。
+var EVERLIT_JOIN_CORE = null
+
+function everlitJoinSend(p, row) {
+  console.info('[everlit-join] server ' + JSON.stringify(row))
+  p.sendData('everlit_ci', {row: JSON.stringify(row)})
+}
+
+function everlitJoinState(p) {
+  var RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var server = p.server
+  var lit = 0
+  global.everlitBeacon.load(server).forEach(function (row) { if (row.lit) lit++ })
+  var award = server.getAdvancements().getAdvancement(new RL('everlit', 'beacon/lit_l1'))
+  return {tier: String(global.everlitTier.now(server)), lit: lit, award: p.getAdvancements().getOrStartProgress(award).isDone(),
+    online: Number(server.players.size()), tick: Math.round(Number(server.getAverageTickTime()) * 10) / 10}
+}
+
+// 一级塔搭在玩家北边，核心座朝着玩家。
+function everlitJoinTower(p) {
+  var spec = global.everlitBeacon.levels[1]
+  var level = p.level
+  var x = Math.floor(p.x), y = Math.floor(p.y), z = Math.floor(p.z) - 3
+  for (var dy = 0; dy < spec.height; dy++) {
+    for (var dx = -1; dx <= 1; dx++) {
+      for (var dz = -2; dz <= 0; dz++) {
+        var center = dx == 0 && dz == -1
+        var lamp = dy == spec.height - 2
+        var id = dy == 0 || dy == spec.height - 1 ? 'everlit:beacon_casing_t1'
+          : lamp ? (center ? 'everlit:beacon_brazier' : 'everlit:beacon_lens_t1') : center ? 'minecraft:air' : 'everlit:beacon_casing_t1'
+        level.getBlock(x + dx, y + dy, z + dz).set(id)
+      }
+    }
+  }
+  level.getBlock(x, y, z).set('everlit:beacon_core')
+  p.setMainHandItem(Item.of(spec.wick))
+  return {x: x, y: y, z: z}
+}
+
+ServerEvents.commandRegistry(function (event) {
+  var c = event.commands
+  var root = c.literal('everlit_ci')
+  function add(name, run) {
+    root.then(c.literal(name).executes(function (ctx) {
+      var p = ctx.getSource().getPlayerOrException()
+      try {
+        everlitJoinSend(p, run(p))
+      } catch (error) {
+        console.info('[everlit-join] server failed ' + name + ' ' + error)
+      }
+      return 1
+    }))
+  }
+  add('op', function (p) {
+    p.server.runCommandSilent('op ' + p.username)
+    return {op: true}
+  })
+  add('state', everlitJoinState)
+  add('tower', everlitJoinTower)
+  // 交差要先完成本章点火。替玩家勾上，再给八个火种。
+  add('tribute', function (p) {
+    var ids = JsonIO.read('kubejs/exported/everlit/quests_expected.json').get('ids')
+    var code = function (key) { return String(ids.get(key)).replace(/"/g, '') }
+    p.server.runCommandSilent('ftbquests change_progress ' + p.username + ' complete ' + code('ch1_ignite'))
+    p.give(Item.of('8x everlit:kindling_artisan_t1'))
+    return {quest: code('ch1_tribute_artisan')}
+  })
+  event.register(root)
+})

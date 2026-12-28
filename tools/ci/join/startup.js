@@ -1,0 +1,199 @@
+// 真客户端连独立服务器的测试，只在测试机的临时目录里用，由 tools/ci/join/run.sh 装进客户端。
+// 一步一步走：连上、不是管理员时选不了难度、给了管理员以后选旅人档、右击点灯、远程交差、退出再连一次。
+// 每一条记一行 [everlit-join] ok 或 bad，report.py 按清单核对，少一条也算不过。
+
+var EVERLIT_JOIN = { step: 'title', since: Date.now(), start: 0, round: 1, opening: false, sent: false, frames: 0, shot: '' }
+var EVERLIT_JOIN_BOOK = 'dev.ftb.mods.ftbquests.client.ClientQuestFile'
+
+function everlitJoinMc() { return Java.loadClass('net.minecraft.client.Minecraft').getInstance() }
+
+function everlitJoinCheck(name, ok, detail) {
+  console.info('[everlit-join] ' + (ok ? 'ok ' : 'bad ') + name + ' | ' + (detail == null ? '' : detail))
+}
+
+function everlitJoinStep(name) {
+  EVERLIT_JOIN.step = name
+  EVERLIT_JOIN.since = Date.now()
+  EVERLIT_JOIN.sent = false
+  EVERLIT_JOIN.frames = 0
+  console.info('[everlit-join] step ' + EVERLIT_JOIN.round + ' ' + name)
+}
+
+// 向服务端的测试脚本问话，回话由 client.js 放进 global.everlitJoinReply。
+function everlitJoinAsk(mc, what) {
+  global.everlitJoinReply = null
+  mc.player.connection.sendCommand('everlit_ci ' + what)
+}
+
+function everlitJoinConnect(mc) {
+  var Connect = Java.loadClass('net.minecraft.client.gui.screens.ConnectScreen')
+  var Address = Java.loadClass('net.minecraft.client.multiplayer.resolver.ServerAddress')
+  var Data = Java.loadClass('net.minecraft.client.multiplayer.ServerData')
+  EVERLIT_JOIN.start = Date.now()
+  EVERLIT_JOIN.opening = false
+  Connect.startConnecting(mc.screen, mc, Address.parseString('127.0.0.1:25565'), new Data('Everlit', '127.0.0.1:25565', false), false)
+}
+
+function everlitJoinTask(code) {
+  var file = Java.loadClass(EVERLIT_JOIN_BOOK).INSTANCE
+  var quest = file.getQuest(file.getID(code))
+  return {file: file, quest: quest, task: new (Java.loadClass('java.util.ArrayList'))(quest.getTasks()).get(0)}
+}
+
+function everlitJoinTick(mc) {
+  var state = EVERLIT_JOIN
+  var name = mc.screen == null ? '' : String(mc.screen.getClass().getName())
+  var waited = Date.now() - state.since
+  if (state.step == 'done') return
+  if (waited > 240000) throw Error('timeout')
+  if (name == 'net.minecraft.client.gui.screens.DisconnectedScreen') throw Error('disconnected ' + mc.screen.getNarrationMessage().getString())
+  if (mc.player != null && global.everlitOpeningPhase() == 'play') state.opening = true
+
+  if (state.step == 'title') {
+    if (name.indexOf('TitleScreen') < 0 || mc.getOverlay() != null || waited < 2000) return
+    everlitJoinConnect(mc)
+    return everlitJoinStep('connect')
+  }
+  if (state.step == 'connect') {
+    if (mc.player == null || mc.level == null || mc.screen != null) return
+    everlitJoinCheck('第 ' + state.round + ' 次连上', !mc.hasSingleplayerServer(), (Date.now() - state.start) + ' 毫秒')
+    return everlitJoinStep('settle')
+  }
+  if (state.step == 'settle') {
+    if (!Java.loadClass('dev.emi.emi.runtime.EmiReloadManager').isLoaded() || global.everlitOpeningPhase() != 'none' || waited < 12000) return
+    var book = Java.loadClass(EVERLIT_JOIN_BOOK).INSTANCE
+    var chapters = book == null ? 0 : Number(book.getAllChapters().size())
+    everlitJoinCheck('第 ' + state.round + ' 次收到任务书', chapters == global.everlitJoinChapters, chapters + ' 页')
+    everlitJoinCheck('第 ' + state.round + ' 次没有弹出难度选择', global.everlitTierView() == null, '')
+    if (state.round == 1) {
+      everlitJoinCheck('首次进服放了片头', state.opening, '')
+      return everlitJoinStep('guest')
+    }
+    everlitJoinCheck('重连不再放片头', !state.opening, '')
+    return everlitJoinStep('again')
+  }
+  if (state.step == 'guest') {
+    if (!state.sent) {
+      state.sent = true
+      mc.player.connection.sendCommand('everlit_tier')
+      return
+    }
+    if (waited < 4000) return
+    everlitJoinCheck('不是管理员打不开难度选择', global.everlitTierView() == null, '')
+    everlitJoinAsk(mc, 'op')
+    return everlitJoinStep('op')
+  }
+  if (state.step == 'op') {
+    if (!global.everlitJoinReply || !mc.player.hasPermissions(2)) return
+    if (!state.sent) {
+      state.sent = true
+      mc.player.connection.sendCommand('everlit_tier')
+      return
+    }
+    var view = global.everlitTierView()
+    if (view == null || view.frames < 6) return
+    everlitJoinCheck('管理员用指令打开难度选择', view.page == 'pick' && !view.single, '剩 ' + view.left + ' 分钟')
+    state.shot = 'join-tier-pick'
+    return everlitJoinStep('traveler')
+  }
+  if (state.step == 'traveler') {
+    if (state.shot) return
+    var page = global.everlitTierView()
+    if (page == null) throw Error('tier screen closed')
+    if (page.page == 'pick') return page.buttons.traveler.onPress()
+    if (++state.frames < 12) return
+    if (state.frames == 12) {
+      state.shot = 'join-tier-traveler'
+      return
+    }
+    page.buttons.go.onPress()
+    return everlitJoinStep('locked')
+  }
+  if (state.step == 'locked') {
+    if (waited < 3000) return
+    if (!state.sent) {
+      state.sent = true
+      return everlitJoinAsk(mc, 'state')
+    }
+    if (!global.everlitJoinReply) return
+    everlitJoinCheck('服务器锁定旅人档', global.everlitJoinReply.tier == 'traveler' && global.everlitTierView() == null, JSON.stringify(global.everlitJoinReply))
+    everlitJoinAsk(mc, 'tower')
+    return everlitJoinStep('tower')
+  }
+  if (state.step == 'tower') {
+    var at = global.everlitJoinReply
+    if (!at || waited < 3000) return
+    if (!state.sent) {
+      state.sent = true
+      var Pos = Java.loadClass('net.minecraft.core.BlockPos')
+      var Vec = Java.loadClass('net.minecraft.world.phys.Vec3')
+      var Hit = Java.loadClass('net.minecraft.world.phys.BlockHitResult')
+      var Side = Java.loadClass('net.minecraft.core.Direction')
+      var Hand = Java.loadClass('net.minecraft.world.InteractionHand')
+      state.core = at
+      console.info('[everlit-join] core ' + JSON.stringify(at) + ' client=' + mc.level.getBlockState(new Pos(at.x, at.y, at.z)))
+      mc.gameMode.useItemOn(mc.player, Hand.MAIN_HAND, new Hit(new Vec(at.x + 0.5, at.y + 0.5, at.z + 1), Side.SOUTH, new Pos(at.x, at.y, at.z), false))
+      return
+    }
+    if (waited < 6000) return
+    everlitJoinAsk(mc, 'state')
+    return everlitJoinStep('lit')
+  }
+  if (state.step == 'lit') {
+    if (!global.everlitJoinReply) return
+    everlitJoinCheck('隔着网络右击点亮灯塔', global.everlitJoinReply.lit == 1 && global.everlitJoinReply.award, JSON.stringify(global.everlitJoinReply))
+    everlitJoinAsk(mc, 'tribute')
+    return everlitJoinStep('credit')
+  }
+  if (state.step == 'credit') {
+    if (!global.everlitJoinReply) return
+    var row = everlitJoinTask(global.everlitJoinReply.quest)
+    var progress = Number(row.file.selfTeamData.getProgress(row.task))
+    if (progress == 0 && waited < 20000) return
+    everlitJoinCheck('旅人档的一半同步到客户端', progress == 8, progress + '/16')
+    state.quest = global.everlitJoinReply.quest
+    new (Java.loadClass('dev.ftb.mods.ftbquests.net.SubmitTaskMessage'))(row.task.id).sendToServer()
+    return everlitJoinStep('submit')
+  }
+  if (state.step == 'submit') {
+    var now = everlitJoinTask(state.quest)
+    if (!now.file.selfTeamData.isCompleted(now.quest) && waited < 20000) return
+    everlitJoinCheck('再交八个就完成', now.file.selfTeamData.isCompleted(now.quest), '背包还剩 ' + mc.player.getInventory().countItem(Item.of('everlit:kindling_artisan_t1').getItem()))
+    global.everlitJoinLeave = true
+    state.round = 2
+    return everlitJoinStep('title')
+  }
+  if (state.step == 'again') {
+    if (!state.sent) {
+      state.sent = true
+      mc.player.connection.sendCommand('everlit_tier')
+      return everlitJoinAsk(mc, 'state')
+    }
+    if (!global.everlitJoinReply || waited < 5000) return
+    var kept = everlitJoinTask(state.quest)
+    everlitJoinCheck('重连后档位、灯塔和交差都在', global.everlitJoinReply.tier == 'traveler' && global.everlitJoinReply.lit == 1 &&
+      kept.file.selfTeamData.isCompleted(kept.quest), JSON.stringify(global.everlitJoinReply))
+    everlitJoinCheck('锁定后打不开难度选择', global.everlitTierView() == null, '')
+    console.info('[everlit-join] complete')
+    everlitJoinStep('done')
+    mc.stop()
+  }
+}
+
+ForgeEvents.onEvent('net.minecraftforge.event.TickEvent$ClientTickEvent', function (event) {
+  if (String(event.phase) != 'END' || EVERLIT_JOIN.step == 'done') return
+  var mc = everlitJoinMc()
+  try {
+    everlitJoinTick(mc)
+  } catch (error) {
+    everlitJoinCheck('走到底', false, EVERLIT_JOIN.round + ' ' + EVERLIT_JOIN.step + ' ' + error)
+    EVERLIT_JOIN.step = 'done'
+    mc.stop()
+  }
+})
+
+ForgeEvents.onEvent('net.minecraftforge.event.TickEvent$RenderTickEvent', function (event) {
+  if (String(event.phase) != 'END' || !EVERLIT_JOIN.shot) return
+  Java.loadClass('net.minecraft.client.Screenshot').grab('.', EVERLIT_JOIN.shot + '.png', everlitJoinMc().getMainRenderTarget(), function (text) {})
+  EVERLIT_JOIN.shot = ''
+})

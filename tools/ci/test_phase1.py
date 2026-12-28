@@ -3195,6 +3195,25 @@ class Expansion(unittest.TestCase):
 
 
 
+class JoinReport(unittest.TestCase):
+    def test_every_step_must_be_seen(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("join_report", ci_inputs.ROOT / "tools/ci/join/report.py")
+        report = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(report)
+        script = (ci_inputs.ROOT / "tools/ci/join/startup.js").read_text(encoding="utf-8")
+        for name in report.EXPECTED:
+            # 带轮次的名字在脚本里是拼出来的
+            text = re.sub(r"^第 \d 次", "", name)
+            self.assertIn(text.strip(), script, name)
+        full = [f"[12:00:00] [Render thread/INFO]: [everlit-join] ok {name} | 详情" for name in report.EXPECTED]
+        full.append("[everlit-join] complete")
+        self.assertTrue(report.judge(full)[0])
+        self.assertFalse(report.judge(full[:-1])[0])
+        self.assertEqual(report.judge(full[1:])[3], [report.EXPECTED[0]])
+        self.assertFalse(report.judge(full + ["[everlit-join] bad 走到底 | 1 connect Error: timeout"])[0])
+
+
 class ClientAssets(unittest.TestCase):
     def test_real_font_is_placed_before_dummy_assets(self):
         import client_assets

@@ -30,10 +30,9 @@ function everlitTourConfirm(mc) {
   }
 }
 
-function everlitTourSize(mc, w, h, scale) {
+// 窗口大小变了以后，游戏要到下一帧才重算缩放，所以缩放另起一步再设。
+function everlitTourSize(mc, w, h) {
   if (Number(mc.getWindow().getScreenWidth()) != w || Number(mc.getWindow().getScreenHeight()) != h) mc.getWindow().setWindowed(w, h)
-  mc.options.guiScale().set(scale)
-  mc.resizeDisplay()
 }
 
 // 和选语言界面点“完成”走同一条路，只是不重载贴图和模型。
@@ -45,14 +44,16 @@ function everlitTourLang(mc, code) {
   if (file != null) file.clearCachedData()
 }
 
+// 每次重新打开都会回到上次那一页，所以开一次以后就接着用。
 function everlitTourBook() {
-  return Java.loadClass('dev.ftb.mods.ftbquests.client.ClientQuestFile').openGui()
+  var gui = Java.loadClass('dev.ftb.mods.ftbquests.client.ClientQuestFile').INSTANCE.getQuestScreen().orElse(null)
+  if (gui == null) throw Error('任务书没有开着')
+  return gui
 }
 
 // 缩到整页放得下。页面大到缩到底也放不下时照样截，名字后面加 cut。
 function everlitTourChapter(chapter) {
   var gui = everlitTourBook()
-  if (gui == null) throw Error('任务书打不开')
   gui.closeQuest()
   gui.selectChapter(chapter)
   gui.addZoom(3)
@@ -77,12 +78,14 @@ function everlitTourSteps(mc) {
   var Quests = Java.loadClass('dev.ftb.mods.ftbquests.client.ClientQuestFile')
   function add(name, wait, open, close) { steps.push({name: name, wait: wait, open: open, close: close}) }
   function look(w, h, scale, lang) {
-    add('', 700, function (m) {
+    add('', 900, function (m) {
       m.setScreen(null)
-      everlitTourSize(m, w, h, scale)
+      everlitTourSize(m, w, h)
       if (lang) everlitTourLang(m, lang)
     })
+    add('', 300, function (m) { m.getWindow().setGuiScale(scale) })
   }
+  function book() { add('', 2500, function () { Quests.openGui() }) }
   function tier(tag) {
     add('tier-pick-' + tag, 900, function () { global.everlitTierNotice({left: 20, single: true}) })
     add('tier-traveler-' + tag, 900, function () { global.everlitTierView().buttons.traveler.onPress() })
@@ -116,6 +119,7 @@ function everlitTourSteps(mc) {
   look(1280, 720, 2, 'zh_cn')
   add('', 25000, function () { global.everlitTourCommand = 'ftbquests change_progress @a complete 1' })
   add('', 3000, function (m) { m.setScreen(null) })
+  book()
   var chapters = new (Java.loadClass('java.util.ArrayList'))(Quests.INSTANCE.getAllChapters())
   var all = []
   for (var i = 0; i < chapters.size(); i++) {
@@ -147,33 +151,57 @@ function everlitTourSteps(mc) {
     })
   }
   look(1280, 720, 3, '')
+  book()
   details('zh')
   look(1280, 720, 3, 'en_us')
+  book()
   details('en')
 
   // 自己的物品和方块在 EMI 里的样子。
-  look(1280, 720, 1, 'zh_cn')
-  function items(tag) {
+  function items(tag, text) {
     add('items-' + tag, 4000, function (m) {
-      Java.loadClass('dev.emi.emi.api.EmiApi').setSearchText('@everlit')
+      Java.loadClass('dev.emi.emi.api.EmiApi').setSearchText(text || '@everlit')
       m.setScreen(new (Java.loadClass('net.minecraft.client.gui.screens.inventory.InventoryScreen'))(m.player))
     })
   }
-  items('s1')
+  look(1280, 720, 3, 'zh_cn')
+  items('bar')
+  // 背包整理模组在背包下面画的存档条。关掉再存盘，把它自己写出来的格式打出来，照着放进整合包。
+  add('', 1500, function (m) {
+    m.setScreen(null)
+    Java.loadClass('org.anti_ad.mc.ipnext.config.GuiSettings').INSTANCE.getENABLE_PROFILES_UI().setValue(false)
+    Java.loadClass('org.anti_ad.mc.ipnext.config.SaveLoadManager').INSTANCE.save()
+  })
+  add('', 500, function () {
+    console.info('[everlit-tour] ipn ' + JsonIO.read('config/inventoryprofilesnext/inventoryprofiles.json'))
+  })
+  items('s3')
   look(1280, 720, 2, '')
-  items('s2')
+  ;['二阶', '三阶', '四阶', '五阶', '六阶', '七阶', '灯塔', '声望币', '专家'].forEach(function (word, i) { items('s2-' + i, '@everlit ' + word) })
+  look(1280, 720, 1, '')
+  items('s1')
+
+  // 九级灯塔的外形，搭塔和站位由服务端脚本做。
+  look(1280, 720, 3, '')
+  for (var n = 1; n <= 9; n++) {
+    (function (tier) {
+      add('tower-' + tier, 9000, function (m) {
+        m.options.hideGui = true
+        global.everlitTourCommand = 'tower ' + tier
+      }, function (m) { m.options.hideGui = false })
+    })(n)
+  }
 
   // 主菜单。离开世界要交给客户端脚本做。
-  look(1280, 720, 3, '')
   add('', 6000, function () { global.everlitTourLeave = true })
   function menu(tag) {
     add('menu-' + tag, 1500, function (m) { m.setScreen(new (Java.loadClass('net.minecraft.client.gui.screens.TitleScreen'))()) })
   }
   menu('zh')
   add('menu-zh-later', 9000, function () {})
-  add('', 500, function (m) { everlitTourSize(m, 854, 480, 0) })
+  add('', 800, function (m) { everlitTourSize(m, 854, 480) })
   menu('zh-small')
-  add('', 500, function (m) { everlitTourSize(m, 1280, 720, 3); everlitTourLang(m, 'en_us') })
+  add('', 800, function (m) { everlitTourSize(m, 1280, 720); everlitTourLang(m, 'en_us') })
   menu('en')
   return steps
 }
