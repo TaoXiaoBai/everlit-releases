@@ -947,6 +947,132 @@ function everlitSelftestExpert(server, level) {
     data.getInt('everlit_cycle_rule') == oldCycle, String(mode.epoch(server)))
 }
 
+// 守夜：半空搭一块石台，用真的营火、真的怪物走一遍。守夜的人用替身，凭据只记名字不发。
+// 前半段在一刻里推完，后半段让怪物自己走过去把火弄灭。
+function everlitSelftestVigil(server) {
+  var api = global.everlitVigil
+  var level = server.getLevel('minecraft:overworld')
+  var Pos = Java.loadClass('net.minecraft.core.BlockPos')
+  var Blocks = Java.loadClass('net.minecraft.world.level.block.Blocks')
+  var UUID = Java.loadClass('java.util.UUID')
+  var spawn = level.getSharedSpawnPos()
+  var spot = {x: spawn.getX(), y: 281, z: spawn.getZ()}
+  var day = level.getDayTime()
+  var realCrew = api.crew, realStamp = api.stamp
+  var stamps = [], heard = [], off = 'minecraft:air'
+  var record = everlitSelftestRecord
+  var watcher = {uuid: '00000000-0000-4000-8000-00000000e071', isAlive: function () { return true }, isSpectator: function () { return false },
+    isCreative: function () { return false }, stages: {has: function () { return true }}, getOffhandItem: function () { return Item.of(off) },
+    tell: function (text) { heard.push(String(text.getString())) }, displayClientMessage: function (text, bar) {}}
+  function floor(state) {
+    for (var dx = -23; dx <= 23; dx++) {
+      for (var dz = -23; dz <= 23; dz++) level.setBlock(new Pos(spot.x + dx, spot.y - 1, spot.z + dz), state, 2)
+    }
+  }
+  function light(x, on) { level.getBlock(x, spot.y, spot.z).set('minecraft:campfire', {lit: on ? 'true' : 'false'}) }
+  function burning() { return String(level.getBlock(spot.x, spot.y, spot.z).properties.get('lit')) }
+  function entity(id) { return level.getEntity(UUID.fromString(id)) }
+  function start(item) {
+    off = item
+    stamps = []
+    light(spot.x, true)
+    var result = api.start(server, watcher, level, spot)
+    return {result: result, v: api.find('minecraft:overworld', spot)}
+  }
+  function beats(v, n) { var last = ''; for (var i = 0; i < n; i++) last = api.beat(server, v); return last }
+  function restore() {
+    global.everlitVigilLive.slice().forEach(function (v) { api.clear(server, v) })
+    api.crew = realCrew
+    api.stamp = realStamp
+    ;[0, 14].forEach(function (dx) { level.setBlock(new Pos(spot.x + dx, spot.y, spot.z), Blocks.AIR.defaultBlockState(), 2) })
+    floor(Blocks.AIR.defaultBlockState())
+    level.setDayTime(day)
+  }
+  var done = function () {
+    everlitSelftestGroup('守夜收尾', restore)
+    everlitSelftestPartDone(server)
+  }
+  try {
+    api.crew = function () { return [watcher] }
+    api.stamp = function (s, p, key) { stamps.push(key); return true }
+    floor(Blocks.STONE.defaultBlockState())
+    level.setDayTime(6000)
+    var noon = start('minecraft:air')
+    record('守夜：白天只看地方，不开始', noon.result == 'site' && noon.v == null && stamps.join(',') == 'site', noon.result)
+    level.setDayTime(13000)
+    var first = start('minecraft:air')
+    var v = first.v
+    beats(v, 11)
+    var mobs = v.mobs.map(function (row) { return entity(row.id) })
+    var placed = mobs.every(function (mob) {
+      var dx = mob.getX() - spot.x - 0.5, dz = mob.getZ() - spot.z - 0.5, far = Math.sqrt(dx * dx + dz * dz)
+      return mob.isAlive() && mob.isPersistenceRequired() && mob.getY() == spot.y && far > 13 && far < 23
+    })
+    record('守夜：第一拨三只落在十五到二十一格外的地面', first.result == 'started' && mobs.length == 3 && placed,
+      mobs.map(function (mob) { return String(mob.type) + '@' + Math.round(mob.getX() - spot.x) + ',' + Math.round(mob.getZ() - spot.z) }).join(' '))
+    record('守夜：骷髅带着弓', String(mobs[1].type) == 'minecraft:skeleton' && String(mobs[1].getMainHandItem().id) == 'minecraft:bow',
+      String(mobs[1].getMainHandItem().id))
+    mobs[0].setPos(spot.x + 1.5, spot.y, spot.z + 0.5)
+    beats(v, 2)
+    var dark = burning()
+    mobs[0].setPos(spot.x + 18.5, spot.y, spot.z + 0.5)
+    light(spot.x, true)
+    beats(v, 1)
+    record('守夜：来客站到火边两秒营火熄灭，重新点着继续', dark == 'false' && burning() == 'true' && v.out == 1 && v.relit == 1,
+      dark + ' ' + burning() + ' ' + v.out + '/' + v.relit)
+    mobs[2].attack(level.damageSources().genericKill(), 100000)
+    record('守夜：不是玩家杀的只记倒下', v.kills == 1 && v.byHand == 0, v.kills + '/' + v.byHand)
+    var Join = Java.loadClass('net.minecraftforge.event.entity.EntityJoinLevelEvent')
+    var Bus = Java.loadClass('net.minecraftforge.common.MinecraftForge').EVENT_BUS
+    var kept = Bus.post(new Join(mobs[0], level, true))
+    v.age = api.length - 20
+    var end = beats(v, 1)
+    record('守夜：天亮以后来客全部收走，凭据齐全', end == 'done' && global.everlitVigilLive.length == 0 &&
+      mobs.every(function (mob) { return !mob.isAlive() }) && stamps.join(',') == 'site,first,relight,quiet,open,alone', stamps.join(','))
+    var stale = Bus.post(new Join(mobs[1], level, true))
+    record('守夜：正在守的来客照常加载，旧来客被拦下', kept == false && stale == true, kept + ' ' + stale)
+
+    var guest = start('minecraft:bread')
+    var lodger = guest.v && entity(guest.v.guest)
+    beats(guest.v, 1)
+    lodger.attack(level.damageSources().generic(), 4)
+    beats(guest.v, 1)
+    var hurt = guest.v.hurt
+    lodger.attack(level.damageSources().genericKill(), 100000)
+    record('守夜：借宿的人坐着不动，受伤有记录，倒下就作废', guest.result == 'started' && String(lodger.type) == 'minecraft:villager' &&
+      lodger.isNoAi() && hurt && beats(guest.v, 1) == 'guest' && global.everlitVigilLive.length == 0, guest.result + ' ' + hurt)
+
+    light(spot.x + 14, true)
+    var twin = start('minecraft:lantern')
+    record('守夜：十四格外的第二堆火也算进来', twin.result == 'started' && twin.v.fires.length == 2 && twin.v.fires[1].x == spot.x + 14, twin.result)
+    api.clear(server, twin.v)
+    level.setBlock(new Pos(spot.x + 14, spot.y, spot.z), Blocks.AIR.defaultBlockState(), 2)
+
+    var long = start('minecraft:shield')
+    long.v.wave = 4
+    long.v.age = 5200
+    beats(long.v, 1)
+    var leaders = long.v.mobs.filter(function (row) { return String(entity(row.id).type) == 'minecraft:ravager' }).length
+    record('守夜：长夜第五拨由一头劫掠兽带头', long.result == 'started' && leaders == 1 && long.v.mobs.length == 7, leaders + '/' + long.v.mobs.length)
+    api.clear(server, long.v)
+
+    // 接下来由游戏自己每秒推进。来客要自己走到火边。
+    var walk = start('minecraft:air')
+    var waited = 0
+    var poll = function () {
+      waited += 20
+      var v = walk.v
+      if (v.out == 0 && waited < 1600 && global.everlitVigilLive.length == 1) return server.scheduleInTicks(20, poll)
+      record('守夜：来客自己走到火边把火弄灭', v.out == 1 && v.age >= 220, '第 ' + v.age + ' 刻，等了 ' + waited + ' 刻，还剩 ' + v.mobs.length + ' 只')
+      done()
+    }
+    server.scheduleInTicks(20, poll)
+  } catch (error) {
+    record('守夜：没有抛异常', false, error)
+    done()
+  }
+}
+
 function everlitSelftestBuild(level, x, y, z) {
   // 核心座在 (x, y, z)，塔心在它北面一格 (x, z-1)。一级灯塔：3×3，高 5。
   var cz = z - 1
@@ -1060,7 +1186,7 @@ function everlitSelftestBeaconGrid(server) {
     isLoaded: function () { return true },
     getBlock: function () { boxes++; return { inventory: inventory } }
   }
-  var noFuel = !api.fuelOnce({getLevel: function () { return emptyLevel }}, {
+  var noFuel = !api.fuelOnce({persistentData: server.persistentData, getLevel: function () { return emptyLevel }}, {
     x: 0, y: 64, z: 0, dim: dim, harvestUntil: 0, builderUntil: 0
   }, now)
   everlitSelftestRecord('双路缺料只读一次空箱', noFuel && reads == 54 && boxes == 1, '箱子 ' + boxes + ' 次，槽位 ' + reads + ' 次')
@@ -4647,6 +4773,7 @@ ServerEvents.loaded(function (event) {
   everlitSelftestGroup('魔力转换', function () { everlitFluxfieldTest(server) })
   EVERLIT_MAGIC_BATCH = {}
   everlitSelftestGroup('机器实跑', function () { everlitSelftestMachineRunsStart(server) })
+  everlitSelftestVigil(server)
   everlitSelftestGroup('修理材料', function () { everlitSelftestRepairScan(server) })
   everlitSelftestWrite('selftest.json', false)
   everlitSelftestMachineLoop(server, 10)
@@ -4666,8 +4793,8 @@ ServerEvents.loaded(function (event) {
   })
 })
 
-// 第一次启动的首领住处、机器实跑和魔力台架三组全部结束才能写完。
-var EVERLIT_SELFTEST_PARTS_LEFT = 3
+// 第一次启动的首领住处、机器实跑、魔力台架和守夜四组全部结束才能写完。
+var EVERLIT_SELFTEST_PARTS_LEFT = 4
 
 function everlitSelftestPartDone(server) {
   EVERLIT_SELFTEST_PARTS_LEFT--

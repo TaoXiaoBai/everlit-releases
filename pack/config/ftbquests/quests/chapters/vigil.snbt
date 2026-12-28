@@ -1,0 +1,397 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "vigil"
+	group: "28462CCB54C9EA46"
+	icon: "minecraft:campfire"
+	id: "06CDF732EE27A393"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["095663093F98233E"]
+			description: [
+				"{everlit.quest.vigil_site.text0}"
+				"{everlit.quest.vigil_site.text1}"
+				""
+				"{everlit.quest.vigil_site.text3}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:clock"
+			id: "7A23E4E4B360DA6C"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:vigil/site"
+					criterion: ""
+					id: "1709CC3557FF1A2C"
+					title: "{everlit.quest.vigil_site.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.vigil_site.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7A23E4E4B360DA6C"]
+			description: [
+				"{everlit.quest.vigil_first.text0}"
+				"{everlit.quest.vigil_first.text1}"
+				""
+				"{everlit.quest.vigil_first.text3}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:campfire"
+			id: "39AC044F897E8BE8"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "27F1E52646A6B165"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:vigil/first"
+					criterion: ""
+					id: "6DC2E31274779239"
+					title: "{everlit.quest.vigil_first.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.vigil_first.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["39AC044F897E8BE8"]
+			description: [
+				"{everlit.quest.vigil_clean.text0}"
+				"{everlit.quest.vigil_clean.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:soul_campfire"
+			id: "37F3C1D666CE2501"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:vigil/clean"
+					criterion: ""
+					id: "7383DB27B9B8F2E2"
+					title: "{everlit.quest.vigil_clean.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.vigil_clean.title}"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["39AC044F897E8BE8"]
+			description: [
+				"{everlit.quest.vigil_relight.text0}"
+				"{everlit.quest.vigil_relight.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:flint_and_steel"
+			id: "660165BE0BB7CBC9"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:vigil/relight"
+					criterion: ""
+					id: "235766E532FA4650"
+					title: "{everlit.quest.vigil_relight.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.vigil_relight.title}"
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["39AC044F897E8BE8"]
+			description: [
+				"{everlit.quest.vigil_open.text0}"
+				"{everlit.quest.vigil_open.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:oak_fence"
+			id: "4A0A57ED7EBB5853"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:vigil/open"
+					criterion: ""
+					id: "447B6D35799AFA0C"
+					title: "{everlit.quest.vigil_open.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.vigil_open.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["39AC044F897E8BE8"]
+			description: [
+				"{everlit.quest.vigil_quiet.text0}"
+				"{everlit.quest.vigil_quiet.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:shield"
+			id: "79679868EEF43D06"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:vigil/quiet"
+					criterion: ""
+					id: "03710E7EFEF9FBB9"
+					title: "{everlit.quest.vigil_quiet.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.vigil_quiet.title}"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["39AC044F897E8BE8"]
+			description: [
+				"{everlit.quest.vigil_alone.text0}"
+				"{everlit.quest.vigil_alone.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:leather_boots"
+			id: "457113F0B56DFEF2"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:vigil/alone"
+					criterion: ""
+					id: "222C27152D6AF67E"
+					title: "{everlit.quest.vigil_alone.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.vigil_alone.title}"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"39AC044F897E8BE8"
+				"42A02738B7A4E4CA"
+			]
+			description: [
+				"{everlit.quest.vigil_guest.text0}"
+				"{everlit.quest.vigil_guest.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:bread"
+			id: "75EB9AEFE407E284"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "7E581148841B01AA"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:vigil/guest"
+					criterion: ""
+					id: "37B2A5FD7CBDC23E"
+					title: "{everlit.quest.vigil_guest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.vigil_guest.title}"
+			x: 7.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["75EB9AEFE407E284"]
+			description: [
+				"{everlit.quest.vigil_unhurt.text0}"
+				"{everlit.quest.vigil_unhurt.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:white_bed"
+			id: "06F2FEDA8638EE11"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:vigil/unhurt"
+					criterion: ""
+					id: "79D52B911D8029F9"
+					title: "{everlit.quest.vigil_unhurt.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.vigil_unhurt.title}"
+			x: 9.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"39AC044F897E8BE8"
+				"42A02738B7A4E4CA"
+			]
+			description: [
+				"{everlit.quest.vigil_twin.text0}"
+				"{everlit.quest.vigil_twin.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:lantern"
+			id: "1029E1DA6AFCF79F"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "16426C65534CCED0"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:vigil/twin"
+					criterion: ""
+					id: "5CBB289FC7BE8E16"
+					title: "{everlit.quest.vigil_twin.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.vigil_twin.title}"
+			x: 7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["39AC044F897E8BE8"]
+			description: [
+				"{everlit.quest.vigil_far.text0}"
+				"{everlit.quest.vigil_far.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:netherrack"
+			id: "01C5FE3ADA0FFE2D"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "7B5D762E7ABD215D"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:vigil/far"
+					criterion: ""
+					id: "1D5B0FA5F2D5B066"
+					title: "{everlit.quest.vigil_far.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.vigil_far.title}"
+			x: 7.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"75EB9AEFE407E284"
+				"1029E1DA6AFCF79F"
+				"75D6B57102F233CA"
+			]
+			description: [
+				"{everlit.quest.vigil_long.text0}"
+				"{everlit.quest.vigil_long.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:iron_axe"
+			id: "23A41017BD0A4C74"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "5488F1C2C017AF86"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:vigil/long"
+					criterion: ""
+					id: "17E493D397340044"
+					title: "{everlit.quest.vigil_long.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.vigil_long.title}"
+			x: 11.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["23A41017BD0A4C74"]
+			description: [
+				"{everlit.quest.vigil_end.text0}"
+				""
+				"{everlit.quest.vigil_end.text2}"
+				"{everlit.quest.vigil_end.text3}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:sunflower"
+			id: "681625F47BEE3AFC"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "74276E1D216331F7"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "34D62DD4A10CF15B"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.vigil_end.title}"
+			x: 13.0d
+			y: 0.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.vigil.sub0}"
+		"{everlit.chapter.vigil.sub1}"
+	]
+	title: "{everlit.chapter.vigil.title}"
+}

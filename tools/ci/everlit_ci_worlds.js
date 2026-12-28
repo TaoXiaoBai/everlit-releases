@@ -147,8 +147,9 @@ function everlitWorldStep(state, step) {
 }
 
 // 测试程序看到没有界面、玩家又满了 100 刻就收工。需要让界面空着的时候，把刻数按住。
+// KubeJS 把实体的 tickCount 改名叫 age，用原名会报没有这个字段。
 function everlitWorldHold(mc) {
-  mc.player.tickCount = 0
+  mc.player.age = 0
 }
 
 // 截下真正画出来的画面，由 inspect_client.py 收进产物。截不到只记一行，不影响判定。

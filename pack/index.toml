@@ -1099,6 +1099,10 @@ file = "config/ftbquests/quests/chapters/tower_nexus.snbt"
 hash = "6a8f326f449c5675f171e3517b71ba4d80f56f8db9e1378b4dad392ddb906484"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/vigil.snbt"
+hash = "a74283bc369cdea88e132c0d50f03898c13d44a891f1ba4634adb3324e2185f6"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/wharfpower.snbt"
 hash = "7a9bc6ad8b9993083623924554c8f3417258f79a4b41ce04641fb5b28623b36c"
 
@@ -1248,11 +1252,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "2b7b8465e77fcb4101d543961adc4c934eac6174a21e732a3bde2cda18a619d6"
+hash = "89c3ad6c28f420508fa267e601a2d0afb58b4edd7e00056b4db4280bb9e91a0a"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "11ffbd49dc35185dcd753d690b598755d75874ff9480dc6410f258bf14301a65"
+hash = "7da982a7081786fb0f30ee3cc1901ae5abebbfba18f8d351a444272052476590"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -7795,6 +7799,54 @@ file = "kubejs/data/everlit/advancements/trial/strike_zombie.json"
 hash = "c661736f8f173767e6e381049c304666aba02739b03c5f3f38f84d1799ba8ea7"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/vigil/alone.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/vigil/clean.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/vigil/far.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/vigil/first.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/vigil/guest.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/vigil/long.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/vigil/open.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/vigil/quiet.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/vigil/relight.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/vigil/site.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/vigil/twin.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/vigil/unhurt.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/forge/biome_modifier/remove_iceandfire_silver.json"
 hash = "9743f17a56043e5a32d660ccf082d233a010b25c0f7407d0743f4b6d84d55307"
 
@@ -8243,6 +8295,10 @@ file = "kubejs/server_scripts/everlit_trials.js"
 hash = "1e5b8fb43b77d7564aca3e662fbb0346f64c6a4122bd2b968488c0e8212f242f"
 
 [[files]]
+file = "kubejs/server_scripts/everlit_vigil.js"
+hash = "aa14bd786b2c5563515b3246e8735ec556610ee6cb20585fde925f6fe70658af"
+
+[[files]]
 file = "kubejs/server_scripts/everlit_volcano.js"
 hash = "1a55e27a9481a0a126c3b32e9accb2b347defb080ee1a3d310c437a4ff29f8d6"
 
@@ -8264,7 +8320,7 @@ hash = "f7bfc8fd5dacd3af400c417aae23d244a2a5d2cc72640bcbd065f1bbb6c52464"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_forge_hooks.js"
-hash = "c0267a9328973fbdb21b877344c7c07f08bc599ad9a4e0a927c53da4dd856ad3"
+hash = "9c4f5d5a1596bd5e4a5590e527cc010ae4495abe80f26ec507dc2a5e5a7c3f4a"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_generated_registry.js"

@@ -416,7 +416,7 @@ console.log('切档的 176 条粉碎记录跨脚本重载逐项核对，拒绝�
     class Chat {}
     const screen = page => ({page, equals(o) { return this === o }})
     const mc = {level: {}, screen: null, getMainRenderTarget: () => 'target', setScreen(s) { mc.screen = s; if (!s) view = null },
-      player: {tickCount: 500, connection: {sendCommand: c => { sent.push(c); time = -2 }}},
+      player: {age: 500, connection: {sendCommand: c => { sent.push(c); time = -2 }}},
       getSingleplayerServer: () => ({getWorldData: () => ({getLevelName: () => name})})}
     function open(page) {
       const s = screen(page)
@@ -449,7 +449,7 @@ console.log('切档的 176 条粉碎记录跨脚本重载逐项核对，拒绝�
       }
     }
     beat(3)
-    assert.equal(mc.player.tickCount, 0, '界面空着时不能让测试程序收工')
+    assert.equal(mc.player.age, 0, '界面空着时不能让测试程序收工')
     for (time = 0; time < 7900; time += 100) beat()
     assert.equal(mc.screen, null)
     open('pick')
@@ -471,7 +471,7 @@ console.log('切档的 176 条粉碎记录跨脚本重载逐项核对，拒绝�
     mc.player = mc.level = null
     beat(2)
     Object.assign(mc, old)
-    mc.player.tickCount = 300
+    mc.player.age = 300
     if (asks) open('pick')
     beat(70)
     return {log, checks, state, mc}

@@ -351,6 +351,32 @@ class Expansion(unittest.TestCase):
             previous = q["key"]
         subprocess.run(["node", "tools/ci/test_recovery.cjs"], cwd=root, check=True)
 
+    def test_optional_vigil(self):
+        import subprocess
+        root = ci_inputs.ROOT
+        page = self.pages["vigil"]
+        self.assertEqual(page["group"], "harbor")
+        quests = {q["key"].removeprefix("vigil_"): q for q in page["quests"]}
+        self.assertEqual(len(quests), 13)
+        for quest in self.quests.values():
+            if not quest["key"].startswith("vigil_"):
+                self.assertFalse(any(dep.startswith("vigil_") for dep in quest.get("deps", [])), quest["key"])
+        gates = {"site": {"ch1_light"}, "guest": {"ch2_light"}, "twin": {"ch2_light"}, "long": {"ch3_light"}}
+        for name, q in quests.items():
+            self.assertTrue(q["optional"] and q["hide_until_deps_complete"])
+            self.assertFalse(q.get("repeatable"))
+            self.assertEqual({dep for dep in q["deps"] if not dep.startswith("vigil_")}, gates.get(name, set()))
+            self.assertTrue(all(set(r) == {"xp_levels"} and r["xp_levels"] <= 5 for r in q.get("rewards", [])))
+            if name == "end":
+                self.assertEqual(q["tasks"], [{"check": True}])
+                continue
+            self.assertEqual([t["advancement"] for t in q["tasks"]], ["everlit:vigil/" + name])
+            proof = root / f"pack/kubejs/data/everlit/advancements/vigil/{name}.json"
+            self.assertEqual(json.loads(proof.read_text(encoding="utf-8")),
+                             {"criteria": {"record": {"trigger": "minecraft:impossible"}}})
+        self.assertEqual(sum(r["xp_levels"] for q in quests.values() for r in q.get("rewards", [])), 18)
+        subprocess.run(["node", "tools/ci/test_vigil.cjs"], cwd=root, check=True)
+
     def test_optional_salvage(self):
         import subprocess
         root = ci_inputs.ROOT

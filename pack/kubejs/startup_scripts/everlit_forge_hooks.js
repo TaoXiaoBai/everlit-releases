@@ -72,6 +72,7 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.living.MobSpawnEvent$Finali
 
 ForgeEvents.onEvent('net.minecraftforge.event.entity.EntityJoinLevelEvent', function (event) {
   if (global.everlitDangerReload) everlitGuard('塔外威胁重载', global.everlitDangerReload, event)
+  if (global.everlitVigilReload) everlitGuard('守夜旧来客', global.everlitVigilReload, event)
 })
 
 ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingHurtEvent', function (event) {

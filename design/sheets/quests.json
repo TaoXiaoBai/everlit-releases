@@ -112332,6 +112332,370 @@
      ]
     }
    ]
+  },
+  {
+   "key": "vigil",
+   "file": "vigil",
+   "title": "守夜 · 塔外的一堆火",
+   "group": "harbor",
+   "icon": "minecraft:campfire",
+   "subtitle": [
+    "第一次点灯后选做。单人能守，人多来得也多。主手拿时钟，蹲下右击一堆点着的营火。",
+    "没守住不扣东西，换一夜再来。三档难度都能做。"
+   ],
+   "quests": [
+    {
+     "key": "vigil_site",
+     "title": "光照不到的地方",
+     "icon": "minecraft:clock",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch1_light"
+     ],
+     "text": [
+      "塔把周围照得很亮，可路上的人看不见那么远。走出塔光，在平地上生一堆营火。",
+      "主手拿时钟，蹲下右击营火。白天来问，也会先帮你把地方看好：不能在灯塔保护圈里，四周十五到二十一格要有落脚的平地。",
+      "",
+      "真要守，等天刚黑再问一次。副手空着是普通的一夜，拿面包、灯笼、盾牌各有各的夜。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:vigil/site",
+       "name": "选好一处守夜的营火"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "vigil_first",
+     "title": "第一夜",
+     "icon": "minecraft:campfire",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "vigil_site"
+     ],
+     "text": [
+      "天黑以后到入夜不久，副手空着，蹲下右击营火。守七分钟，来四拨。",
+      "它们有的冲你来，有的只想把火扑灭。火灭了三十秒内要重新点着，打火石就行。火边二十四格内要一直有人。",
+      "",
+      "睡过去、走开太久、中途关服，这一夜都作废。睡袋收好，水和吃的先备齐。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:vigil/first",
+       "name": "守一堆火到天亮"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ]
+    },
+    {
+     "key": "vigil_clean",
+     "title": "一次也没灭",
+     "icon": "minecraft:soul_campfire",
+     "pos": [
+      4,
+      -3
+     ],
+     "deps": [
+      "vigil_first"
+     ],
+     "text": [
+      "扑火的那几只会直奔营火，站到火边两秒就灭。把它们拦在两格外。",
+      "可以站得近一点，也可以在来路上挖沟、立栅栏。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:vigil/clean",
+       "name": "整夜营火没有灭过"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "vigil_relight",
+     "title": "灭了再点",
+     "icon": "minecraft:flint_and_steel",
+     "pos": [
+      4,
+      -1.5
+     ],
+     "deps": [
+      "vigil_first"
+     ],
+     "text": [
+      "火灭了不等于输了。打火石、火矢、火焰弹都能再点着，三十秒内有效。",
+      "营火被炸掉也一样，原地补一堆，点着就算。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:vigil/relight",
+       "name": "灭过又点着，照样守到天亮"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "vigil_open",
+     "title": "一块墙也不搭",
+     "icon": "minecraft:oak_fence",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "vigil_first"
+     ],
+     "text": [
+      "从开始到天亮，火边十二格内不放一块方块。开始之前搭好的不算。补营火不算。",
+      "地方选得好，比墙管用。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:vigil/open",
+       "name": "守夜时没有放过方块"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "vigil_quiet",
+     "title": "没有亲手动刀",
+     "icon": "minecraft:shield",
+     "pos": [
+      4,
+      1.5
+     ],
+     "deps": [
+      "vigil_first"
+     ],
+     "text": [
+      "一整夜，没有一只是死在你手上的。拦住、引开、让铁傀儡去，都行。",
+      "弓箭也算你的。陷阱、岩浆、狼和铁傀儡不算。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:vigil/quiet",
+       "name": "一夜没有亲手杀过来客"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "vigil_alone",
+     "title": "只有一个人",
+     "icon": "minecraft:leather_boots",
+     "pos": [
+      4,
+      3
+     ],
+     "deps": [
+      "vigil_first"
+     ],
+     "text": [
+      "从头到尾，火边只有你自己。",
+      "一个人守时来得最少。队友想帮忙，就请他在三十格外看着。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:vigil/alone",
+       "name": "独自守完一夜"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "vigil_guest",
+     "title": "有人借宿",
+     "icon": "minecraft:bread",
+     "pos": [
+      7,
+      -2.5
+     ],
+     "deps": [
+      "vigil_first",
+      "ch2_light"
+     ],
+     "text": [
+      "第二次点灯后，副手拿面包开始。会有一个赶路的人在火边坐下，他不会跑，也不会还手。",
+      "来五拨，僵尸会先找他。他要是倒下，这一夜就没守住。火边两格内给他留个座位。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:vigil/guest",
+       "name": "让借宿的人平安等到天亮"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ]
+    },
+    {
+     "key": "vigil_unhurt",
+     "title": "客人睡得很好",
+     "icon": "minecraft:white_bed",
+     "pos": [
+      9,
+      -2.5
+     ],
+     "deps": [
+      "vigil_guest"
+     ],
+     "text": [
+      "一整夜，借宿的人一点伤都没受。",
+      "箭会拐弯绕过墙角，别只防着走路的。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:vigil/unhurt",
+       "name": "借宿的人没有受过伤"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "vigil_twin",
+     "title": "两堆火",
+     "icon": "minecraft:lantern",
+     "pos": [
+      7,
+      0
+     ],
+     "deps": [
+      "vigil_first",
+      "ch2_light"
+     ],
+     "text": [
+      "第二次点灯后，副手拿灯笼开始。先在十到二十格外点好第二堆营火，两堆都要守。",
+      "哪一堆灭满三十秒都算没守住。来的东西会分头走，先想好从哪边跑到哪边。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:vigil/twin",
+       "name": "两堆火都亮到天亮"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ]
+    },
+    {
+     "key": "vigil_far",
+     "title": "异乡的一夜",
+     "icon": "minecraft:netherrack",
+     "pos": [
+      7,
+      2.5
+     ],
+     "deps": [
+      "vigil_first"
+     ],
+     "text": [
+      "换一个维度守。那边没有天亮，随时能开始，同样是七分钟。",
+      "下界来的是下界的东西。先看好脚下有没有岩浆，再决定火生在哪里。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:vigil/far",
+       "name": "在主世界以外守完一夜"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 2
+      }
+     ]
+    },
+    {
+     "key": "vigil_long",
+     "title": "长夜",
+     "icon": "minecraft:iron_axe",
+     "pos": [
+      11,
+      0
+     ],
+     "deps": [
+      "vigil_guest",
+      "vigil_twin",
+      "ch3_light"
+     ],
+     "text": [
+      "第三次点灯后，副手拿盾牌开始。来六拨，越到后面越密。",
+      "第五拨里有一头劫掠兽，会撞开树叶和庄稼，也会把人顶飞。给自己留一条绕着火跑的路。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:vigil/long",
+       "name": "守完长夜"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 5
+      }
+     ]
+    },
+    {
+     "key": "vigil_end",
+     "title": "天亮以后",
+     "icon": "minecraft:sunflower",
+     "pos": [
+      13,
+      0
+     ],
+     "deps": [
+      "vigil_long"
+     ],
+     "text": [
+      "火堆里只剩下灰，锅还是温的。河对岸有人朝这边挥了挥手。",
+      "",
+      "借宿的人留下一句话：“昨晚远远看见有光，就知道有人醒着。”",
+      "营火留在原处也好，收走也好。夜里再有人路过，他会记得这儿有过一堆火。"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 2
+      }
+     ]
+    }
+   ]
   }
  ],
  "facts": [

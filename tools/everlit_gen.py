@@ -707,11 +707,13 @@ def outputs(root: Path):
                 criteria = {"criteria": {"record": {"trigger": "minecraft:impossible"}}}
                 files[path] = (json.dumps(criteria, indent=2) + "\n").encode("utf-8")
         # These optional contracts are stamped only by server-side interactions.
-        optional_contracts = {"recovery", "salvage"}
+        optional_contracts = {"recovery", "salvage", "vigil"}
         for page in quests["chapters"]:
             if page["key"] not in optional_contracts:
                 continue
             for goal in page["quests"]:
+                if goal["tasks"] == [{"check": True}]:
+                    continue  # 收尾的话只读一遍，没有凭据
                 receipt = goal["tasks"][0]["advancement"]
                 if not receipt.startswith("everlit:" + page["key"] + "/") or ".." in receipt:
                     raise ValueError("Invalid optional contract " + receipt)

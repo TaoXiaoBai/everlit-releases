@@ -7,7 +7,7 @@ const source = fs.readFileSync(path.join(__dirname, 'everlit_ci_selftest.js'), '
 const start = source.indexOf('var EVERLIT_MAGIC_BATCH = null')
 const stop = source.indexOf('// Blood Magic 血之祭坛：', start)
 assert.ok(start >= 0 && stop > start)
-assert.match(source, /var EVERLIT_SELFTEST_PARTS_LEFT = 3\b/)
+assert.match(source, /var EVERLIT_SELFTEST_PARTS_LEFT = 4\b/)
 assert.match(source, /EVERLIT_MAGIC_BATCH = \{\}\s*everlitSelftestGroup\('机器实跑'/)
 const checks = []
 const stack = (id, count = 1) => ({id, getCount: () => count, isEmpty: () => count === 0})
