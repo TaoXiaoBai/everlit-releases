@@ -274,9 +274,8 @@ function everlitVigilDouse(level, spot) {
   var old = block.properties
   block.set(String(block.id), {lit: 'false', facing: String(old.get('facing')), signal_fire: String(old.get('signal_fire')),
     waterlogged: String(old.get('waterlogged'))})
-  var Sounds = Java.loadClass('net.minecraft.sounds.SoundEvents')
-  var Source = Java.loadClass('net.minecraft.sounds.SoundSource')
-  level.playSound(null, everlitVigilPos(spot.x, spot.y, spot.z), Sounds.GENERIC_EXTINGUISH_FIRE, Source.BLOCKS, 1, 1)
+  // 1009 是原版浇灭营火的那一声。playSound 传空玩家时引擎分不清两套重载。
+  level.levelEvent(1009, everlitVigilPos(spot.x, spot.y, spot.z), 0)
 }
 
 function everlitVigilMobs(level, v) {

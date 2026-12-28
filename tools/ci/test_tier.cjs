@@ -306,7 +306,9 @@ function client({single = true} = {}) {
   const handlers = {}, sent = [], closed = [], log = []
   let now = 1000, phase = 'none', drawn = 0
   class Alert { constructor(back, title) { this.back = back; this.title = title; this.width = 480; this.height = 270 } equals(o) { return this === o } }
-  const font = {width: () => 40, wordWrapHeight: () => 18}
+  // 传组件进去，真的引擎分不清重载。
+  const plainText = s => { assert.equal(typeof s, 'string', '量字只能传普通字符串'); return s.length * 6 }
+  const font = {width: plainText, wordWrapHeight: s => plainText(s) && 18}
   const mc = {player: {isAlive: () => true, sendData: (c, d) => sent.push(plain(d))}, level: {}, screen: null, font,
     setScreen(s) {
       mc.screen = s
@@ -319,7 +321,7 @@ function client({single = true} = {}) {
   const Button = {builder: (text, fn) => ({bounds: (x, y, w, h) => ({build: () => ({text, press: fn, x, y, w, h, isFocused: () => false})})})}
   const env = vm.createContext({Platform: {isClientEnvironment: () => true}, Date: {now: () => now},
     console: {info: s => log.push(s), error: s => assert.fail(s)},
-    Text: {translate: (key, ...args) => ({key, args}), empty: () => ({})},
+    Text: {translate: (key, ...args) => ({key, args, getString: () => key}), empty: () => ({})},
     Java: {loadClass: name => name.endsWith('.Minecraft') ? {getInstance: () => mc} : name.endsWith('.AlertScreen') ? Alert :
       name.endsWith('.Button') ? Button : name.endsWith('.ArrayList') ? Rows :
       name.endsWith('.RenderSystem') ? {enableBlend() {}, disableBlend() {}, defaultBlendFunc() {}, setShaderColor() {}} : class {}},
@@ -329,7 +331,7 @@ function client({single = true} = {}) {
   vm.runInContext(read('startup_scripts/everlit_tier_screen.js'), env)
   const g = {guiWidth: () => 480, guiHeight: () => 270, pose: () => ({pushPose() {}, popPose() {}, translate(x, y, z) { assert(z > 600) }}),
     flush() {}, fill(...n) { n.forEach(v => assert(Number.isInteger(v))) }, blit() {},
-    drawString(f, t, x, y, color, ...rest) { assert.equal(rest.length, 0, '六个参数的写法在引擎里有歧义'); assert(t.key); assert((color >>> 24) >= 8) },
+    drawString() { assert.fail('这个方法在引擎里有歧义') },
     drawWordWrap(f, t, x, y, w, color) { assert(t.key && w > 100); assert((color >>> 24) >= 8) }}
   return {mc, sent, closed, log, env, global: env.global, handlers, drawn: () => drawn,
     phase: p => { phase = p },

@@ -9,11 +9,11 @@ const lang = JSON.parse(fs.readFileSync('design/sheets/lang_extra.json', 'utf8')
 const said = new Set()
 
 function setup({ground = () => true, covers = () => false, danger = false, tier = 'open', dim = 'minecraft:overworld', time = 13000, difficulty = 'NORMAL'} = {}) {
-  const hooks = {}, blocks = new Map(), entities = new Map(), stamps = [], boosted = [], calls = {finalize: 0}
+  const hooks = {}, blocks = new Map(), entities = new Map(), stamps = [], boosted = [], calls = {finalize: 0, hiss: 0}
   let day = time, serial = 0
   const at = (x, y, z) => [x, y, z].join(',')
   const level = {dimension: dim, getDifficulty: () => difficulty, getDayTime: () => day, isLoaded: () => true,
-    getCurrentDifficultyAt: () => 'local', playSound() {},
+    getCurrentDifficultyAt: () => 'local', levelEvent(id, pos, data) { assert.deepEqual([id, pos.y, data], [1009, 64, 0]); calls.hiss++ },
     getBlockState(pos) {
       const solid = blocks.has(at(pos.x, pos.y, pos.z)) ? blocks.get(at(pos.x, pos.y, pos.z)).solid : pos.y < 64 && ground(pos.x, pos.z)
       return {blocksMotion: () => !!solid, getFluidState: () => ({isEmpty: () => true})}
@@ -39,8 +39,7 @@ function setup({ground = () => true, covers = () => false, danger = false, tier 
     addFreshEntity(mob) { entities.set(mob.uuid, mob); return true }}
   const classes = {
     'net.minecraft.core.BlockPos': class { constructor(x, y, z) { Object.assign(this, {x, y, z}) } },
-    'net.minecraft.world.entity.MobSpawnType': {EVENT: 'EVENT'}, 'java.util.UUID': {fromString: s => s},
-    'net.minecraft.sounds.SoundEvents': {GENERIC_EXTINGUISH_FIRE: 1}, 'net.minecraft.sounds.SoundSource': {BLOCKS: 1}}
+    'net.minecraft.world.entity.MobSpawnType': {EVENT: 'EVENT'}, 'java.util.UUID': {fromString: s => s}}
   const on = name => (...args) => { (hooks[name] ||= []).push(args.at(-1)) }
   const players = []
   players.size = () => players.length
@@ -157,6 +156,7 @@ console.log('守夜的开始条件、时间、场地和误触通过')
   assert.equal(w.lit(0, 0), false)
   assert.equal(last(p), 'out')
   assert.equal(w.blocks.get('0,64,0').id, 'minecraft:soul_campfire')
+  assert.equal(w.calls.hiss, 1)
   assert.equal(p.bars.at(-1)[0], 'bar_cold')
   w.die(mob, p)
   w.run(28)

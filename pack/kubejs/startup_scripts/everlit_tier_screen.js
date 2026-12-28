@@ -29,6 +29,12 @@ function everlitTierLayout(width, height, page, lines) {
   return {x: x, w: w, top: top, total: total, boxes: boxes}
 }
 
+// 量字宽只能传普通字符串，写字只能用 drawWordWrap。Font.width 和 drawString 都有文本、组件、字符序列几套重载，
+// KubeJS 又能把组件自动转成文本，传组件进去引擎分不清该用哪一套，直接报错。
+function everlitTierWidth(font, what) {
+  return font.width(String(what.getString()))
+}
+
 // 确认页每行说明的位置，量高和绘制用同一份，不会对不上。
 function everlitTierLines(font, page, width) {
   var w = Math.min(width - 20, 372) - 38
@@ -37,7 +43,7 @@ function everlitTierLines(font, page, width) {
   for (var i = 1; i <= 5; i++) {
     var line = Text.translate('everlit.tier.' + page + '.' + i)
     rows.push({text: line, y: y, w: w, last: i == 5})
-    y += font.wordWrapHeight(line, w) + 6
+    y += font.wordWrapHeight(String(line.getString()), w) + 6
   }
   return {rows: rows, height: y}
 }
@@ -214,9 +220,13 @@ function everlitDrawTier(g, font, fx, view, label, mouseX, mouseY, age, renderSy
   var lift = Math.round((1 - ease) * 8)
   function tint(rgb, alpha) { return (Math.round(Math.max(0, Math.min(255, alpha * ease))) << 24) | rgb }
   function ink(rgb) { return (Math.max(8, Math.round(255 * ease)) << 24) | rgb }
-  // 只能用五个参数的写法。带阴影开关的那一种有整数和小数两套重载，脚本引擎分不清。
-  function text(what, x, y, rgb) { g.drawString(font, what, Math.round(x), Math.round(y + lift), ink(rgb)) }
-  function centered(what, y, rgb) { text(what, plan.x + plan.w / 2 - font.width(what) / 2, y, rgb) }
+  // 影子自己垫一层，比字暗，往右下错一格。
+  function text(what, x, y, rgb) {
+    var left = Math.round(x), top = Math.round(y + lift)
+    g.drawWordWrap(font, what, left + 1, top + 1, 1000, ink(rgb >> 2 & 0x3f3f3f))
+    g.drawWordWrap(font, what, left, top, 1000, ink(rgb))
+  }
+  function centered(what, y, rgb) { text(what, plan.x + plan.w / 2 - everlitTierWidth(font, what) / 2, y, rgb) }
   function frame(x, y, w, h, fill, edge) {
     y += lift
     g.fill(x, y, x + w, y + h, fill)
@@ -245,7 +255,7 @@ function everlitDrawTier(g, font, fx, view, label, mouseX, mouseY, age, renderSy
     var on = hot(box)
     frame(box.x, box.y, box.w, box.h, tint(on ? 0x4a3320 : 0x10162a, on ? 236 : 214), tint(on ? 0xffca77 : 0x55608a, 255))
     var what = label(box.name)
-    text(what, box.x + box.w / 2 - font.width(what) / 2, box.y + 6, on ? 0xfff0cf : 0xd7dcec)
+    text(what, box.x + box.w / 2 - everlitTierWidth(font, what) / 2, box.y + 6, on ? 0xfff0cf : 0xd7dcec)
   }
 
   g.fill(0, 0, g.guiWidth(), g.guiHeight(), tint(0x05081a, 64))
@@ -261,7 +271,7 @@ function everlitDrawTier(g, font, fx, view, label, mouseX, mouseY, age, renderSy
       icon(box.name, box.x + 9, box.y + 9)
       var name = label(box.name)
       text(name, box.x + 50, box.y + 7, on ? edge : 0xf4ead2)
-      text(Text.translate('everlit.tier.' + box.name + '.tag'), box.x + 50 + font.width(name) + 8, box.y + 7, 0x8f9abc)
+      text(Text.translate('everlit.tier.' + box.name + '.tag'), box.x + 50 + everlitTierWidth(font, name) + 8, box.y + 7, 0x8f9abc)
       g.drawWordWrap(font, Text.translate('everlit.tier.' + box.name + '.text'), box.x + 50, box.y + 20 + lift, box.w - 58, ink(0xc9cfe2))
     })
     return
