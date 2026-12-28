@@ -3167,6 +3167,28 @@ class Expansion(unittest.TestCase):
 
 
 
+class ClientAssets(unittest.TestCase):
+    def test_real_font_is_placed_before_dummy_assets(self):
+        import client_assets
+        body = {name: name.encode() for name in client_assets.WANTED}
+        objects = {name: {"hash": hashlib.sha1(data).hexdigest()} for name, data in body.items()}
+        web = {client_assets.MANIFEST: json.dumps({"versions": [{"id": "1.20.1", "url": "v"}]}),
+               "v": json.dumps({"assetIndex": {"url": "i"}}), "i": json.dumps({"objects": objects})}
+        for name, data in body.items():
+            sha = objects[name]["hash"]
+            web[f"{client_assets.OBJECTS}{sha[:2]}/{sha}"] = data
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(client_assets.install(tmp, web.__getitem__), list(client_assets.WANTED))
+            for name, data in body.items():
+                sha = objects[name]["hash"]
+                self.assertEqual((Path(tmp) / "assets/objects" / sha[:2] / sha).read_bytes(), data)
+            web[f"{client_assets.OBJECTS}{sha[:2]}/{sha}"] = b"broken"
+            with self.assertRaises(ValueError):
+                client_assets.install(tmp, web.__getitem__)
+        flow = (ci_inputs.ROOT / ".github/workflows/client.yml").read_text(encoding="utf-8")
+        self.assertLess(flow.index("client_assets.py"), flow.index("mc-runtime-test@"))
+
+
 class ClientLeafSamples(unittest.TestCase):
     def test_exact_tables_and_ticks(self):
         leaves = [{"table": f"test:chest_{i}"} for i in range(80)]

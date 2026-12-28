@@ -549,7 +549,8 @@ def main(argv):
         detail = " / ".join(opening)[:240] or "没有收到片头渲染记录"
         print(f"| 首次进世界的开场动画 | {'通过' if opening_ok else '**不符**'} | {detail} |")
         shots = collect_shots(out)
-        print(f"| 真实画面截图 | 记录 | {len(shots)} 张{'：' + '、'.join(shots) if shots else ''}。在产物的 screenshots 里，要人看 |")
+        fonts = not any("Unable to load font 'minecraft:include/unifont'" in line for line in text)
+        print(f"| 真实画面截图 | 记录 | {len(shots)} 张{'：' + '、'.join(shots) if shots else ''}。{'' if fonts else '没有原版字体，汉字是方框。'}在产物的 screenshots 里，要人看 |")
     # 这些名称只有客户端能解析。连同手册链接一并核对，避免静态扫描漏掉回退到英文的条目。
     names = {}
     for line in text:

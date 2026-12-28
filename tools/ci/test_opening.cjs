@@ -138,6 +138,47 @@ draw()
 assert.deepEqual([seen.length, marks.length], [3, 0])
 console.log('片头停住交给难度选择、聊天时不交、选完合幕通过')
 
+// 刚进世界的提示先收着：片头和难度选择都结束、没有界面、稳两秒以后再放，配方提示只留一张。
+{
+  const shown = []
+  mc.getToasts = () => ({addToast(t) { if (!toast(t)) shown.push(t.name) }})
+  const toast = t => { let stop = false; handlers.ToastAddEvent({getToast: () => t, setCanceled(v) { stop = v }}); return stop }
+  const make = (kind, name) => ({name, toString: () => `net.minecraft.client.gui.components.toasts.${kind}@1f`})
+  const tick = n => { for (let i = 0; i < n; i++) handlers['TickEvent$ClientTickEvent']({phase: 'END'}) }
+  let view = null
+  ctx.global.everlitTierView = () => view
+  assert.equal(toast(make('AdvancementToast', '平时')), false)
+  handlers['ClientPlayerNetworkEvent$LoggingIn']()
+  mc.screen = {}
+  assert.equal(toast(make('RecipeToast', '配方一')), true)
+  assert.equal(toast(make('RecipeToast', '配方二')), true)
+  for (const n of [1, 2, 3, 4]) assert.equal(toast(make('AdvancementToast', '进度' + n)), true)
+  tick(100)
+  mc.screen = null
+  ctx.global.everlitRequestOpening()
+  tick(100)
+  handlers['ClientPlayerNetworkEvent$LoggingOut']()
+  assert.deepEqual(shown, [])
+  tick(100)
+  assert.deepEqual(shown, [], '退出世界时丢掉没放的')
+  handlers['ClientPlayerNetworkEvent$LoggingIn']()
+  toast(make('RecipeToast', '配方一'))
+  toast(make('AdvancementToast', '进度'))
+  toast(make('RecipeToast', '配方二'))
+  view = {}
+  tick(100)
+  wait = true
+  view = null
+  tick(100)
+  wait = false
+  tick(39)
+  assert.deepEqual(shown, [])
+  tick(1)
+  assert.deepEqual(shown, ['进度', '配方二'])
+  assert.equal(toast(make('AdvancementToast', '之后')), false)
+}
+console.log('进世界时的提示不盖住片头和选择界面')
+
 // Keep the real drawing function separate from the clock stub above.
 const drawCtx = {Platform: {isClientEnvironment: () => false}, Math: Object.create(Math)}
 // 包里这版 Rhino 的 Math 没有常数。

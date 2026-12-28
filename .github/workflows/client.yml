@@ -104,6 +104,8 @@ jobs:
             java -jar forge-installer.jar --installClient "$HOME/.minecraft" > build/client/forge-install.log 2>&1
             tail -5 build/client/forge-install.log
           fi
+          # 动作会把原版的 json 资源换成空文件，已经在的不动。先放真的字体和中文，截图里的汉字才看得见。
+          python tools/ci/client_assets.py "$HOME/.minecraft" || echo "没有拿到原版字体，截图里的汉字会是方框"
           echo "装好的版本："
           ls "$HOME/.minecraft/versions"
       - name: 加交换空间并记录内存

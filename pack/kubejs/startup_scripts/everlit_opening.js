@@ -126,10 +126,54 @@ function everlitInstallOpening() {
     }
   }
 
+  // 刚进世界时“解锁了新配方”“达成进度”会一张张盖在画面右上角。先收着，回到世界两秒后再放出来。
+  // 配方提示每解锁一次就新建一张，只留最后一张，其余的最多留四张。
+  var held = []
+  var hush = false
+  var calm = 0
+
+  function busy() {
+    return state != null || (global.everlitTierWaiting && (global.everlitTierWaiting() || global.everlitTierView() != null))
+  }
+
+  function toast(event) {
+    if (!hush && !busy()) return
+    event.setCanceled(true)
+    var recipe = String(event.getToast()).indexOf('RecipeToast') >= 0
+    if (recipe) held = held.filter(function (row) { return !row.recipe })
+    held.push({recipe: recipe, toast: event.getToast()})
+    if (held.length > 4) held.shift()
+  }
+
+  function release(event) {
+    if (String(event.phase) != 'END' || (!hush && !held.length)) return
+    var mc = Minecraft.getInstance()
+    if (mc.player == null || mc.screen != null || busy()) {
+      calm = 0
+      return
+    }
+    if (++calm < 40) return
+    var rows = held
+    held = []
+    hush = false
+    calm = 0
+    rows.forEach(function (row) { mc.getToasts().addToast(row.toast) })
+  }
+
+  ForgeEvents.onEvent('net.minecraftforge.client.event.ToastAddEvent', toast)
+  ForgeEvents.onEvent('net.minecraftforge.event.TickEvent$ClientTickEvent', release)
+  ForgeEvents.onEvent('net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingIn', function () {
+    held = []
+    hush = true
+    calm = 0
+  })
   ForgeEvents.onEvent('net.minecraftforge.client.event.RenderGuiEvent$Post', render)
   ForgeEvents.onEvent('net.minecraftforge.client.event.InputEvent$Key', input)
   ForgeEvents.onEvent('net.minecraftforge.client.event.InputEvent$MouseButton$Pre', input)
-  ForgeEvents.onEvent('net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingOut', end)
+  ForgeEvents.onEvent('net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingOut', function () {
+    held = []
+    end()
+  })
 }
 
 // 图集 512×1024。以 480×240 为画幅，在任意 GUI 缩放下保持比例，不改变玩家镜头。
