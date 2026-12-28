@@ -1,0 +1,384 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "salvage"
+	group: "28462CCB54C9EA46"
+	icon: "minecraft:tripwire_hook"
+	id: "593CCD089DE319F7"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["7DEE47B11D837029"]
+			description: [
+				"{everlit.quest.salvage_port.text0}"
+				"{everlit.quest.salvage_port.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:barrel"
+			id: "250832BBC5503FDA"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:salvage/port"
+					criterion: ""
+					id: "4FE2943867080805"
+					title: "{everlit.quest.salvage_port.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.salvage_port.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["250832BBC5503FDA"]
+			description: [
+				"{everlit.quest.salvage_bottle.text0}"
+				"{everlit.quest.salvage_bottle.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:glass_bottle"
+			id: "2DBBF3DF46BA6FA7"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:salvage/bottle"
+					criterion: ""
+					id: "3D3D548CB9320969"
+					title: "{everlit.quest.salvage_bottle.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.salvage_bottle.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2DBBF3DF46BA6FA7"]
+			description: [
+				"{everlit.quest.salvage_hull.text0}"
+				"{everlit.quest.salvage_hull.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:copper_block"
+			id: "51879F4226CAC49F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:salvage/hull"
+					criterion: ""
+					id: "0B586ABB23CEBFE0"
+					title: "{everlit.quest.salvage_hull.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.salvage_hull.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["51879F4226CAC49F"]
+			description: [
+				"{everlit.quest.salvage_light.text0}"
+				"{everlit.quest.salvage_light.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:sea_lantern"
+			id: "37F14EE2B1A4A57E"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:salvage/light"
+					criterion: ""
+					id: "28AADA20D45E2973"
+					title: "{everlit.quest.salvage_light.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.salvage_light.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["37F14EE2B1A4A57E"]
+			description: ["{everlit.quest.salvage_away.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:compass"
+			id: "0ADD4A33864BD79B"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:salvage/away"
+					criterion: ""
+					id: "0DC4017AFABD74DC"
+					title: "{everlit.quest.salvage_away.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.salvage_away.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0ADD4A33864BD79B"]
+			description: [
+				"{everlit.quest.salvage_deep.text0}"
+				"{everlit.quest.salvage_deep.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:kelp"
+			id: "6914A0E3BF7A3E98"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:salvage/deep"
+					criterion: ""
+					id: "7B9C9FAEF2A764D3"
+					title: "{everlit.quest.salvage_deep.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.salvage_deep.title}"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6914A0E3BF7A3E98"]
+			description: [
+				"{everlit.quest.salvage_dive.text0}"
+				"{everlit.quest.salvage_dive.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:turtle_helmet"
+			id: "64E16D0152643CB5"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:salvage/dive"
+					criterion: ""
+					id: "2F9F3B91A9C02C5E"
+					title: "{everlit.quest.salvage_dive.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.salvage_dive.title}"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["64E16D0152643CB5"]
+			description: [
+				"{everlit.quest.salvage_sample.text0}"
+				"{everlit.quest.salvage_sample.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:gravel"
+			id: "1E646C4D2BBE55AD"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:salvage/sample"
+					criterion: ""
+					id: "688EB32FC90677FC"
+					title: "{everlit.quest.salvage_sample.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.salvage_sample.title}"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1E646C4D2BBE55AD"]
+			description: [
+				"{everlit.quest.salvage_cargo.text0}"
+				"{everlit.quest.salvage_cargo.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:nautilus_shell"
+			id: "1D028EDCCB0995A9"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:salvage/cargo"
+					criterion: ""
+					id: "3D6159AFE49EBFAF"
+					title: "{everlit.quest.salvage_cargo.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.salvage_cargo.title}"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1D028EDCCB0995A9"]
+			description: ["{everlit.quest.salvage_inlet.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:prismarine_shard"
+			id: "1576CA59AF9F96CC"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:salvage/inlet"
+					criterion: ""
+					id: "2CA0F91FAAA22691"
+					title: "{everlit.quest.salvage_inlet.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.salvage_inlet.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1576CA59AF9F96CC"]
+			description: ["{everlit.quest.salvage_home.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:lantern"
+			id: "272E2B026B207851"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:salvage/home"
+					criterion: ""
+					id: "42EE51C1062BBDE6"
+					title: "{everlit.quest.salvage_home.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.salvage_home.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["272E2B026B207851"]
+			description: ["{everlit.quest.salvage_land.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:tripwire_hook"
+			id: "63E5A7EF4C2FEE27"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:salvage/land"
+					criterion: ""
+					id: "46187A3A1C38CD0F"
+					title: "{everlit.quest.salvage_land.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.salvage_land.title}"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["63E5A7EF4C2FEE27"]
+			description: [
+				"{everlit.quest.salvage_mend.text0}"
+				"{everlit.quest.salvage_mend.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:copper_ingot"
+			id: "2206B41F3BCA7CD1"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:salvage/mend"
+					criterion: ""
+					id: "17D4750A82F6A65F"
+					title: "{everlit.quest.salvage_mend.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.salvage_mend.title}"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["2206B41F3BCA7CD1"]
+			description: ["{everlit.quest.salvage_ready.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:spyglass"
+			id: "13F87292A2E63D4C"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:salvage/ready"
+					criterion: ""
+					id: "036A9E7D7DC7494E"
+					title: "{everlit.quest.salvage_ready.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.salvage_ready.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["13F87292A2E63D4C"]
+			description: [
+				"{everlit.quest.salvage_close.text0}"
+				"{everlit.quest.salvage_close.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:heart_of_the_sea"
+			id: "39EDAD48997720B1"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "259C30595FD693DF"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:salvage/close"
+					criterion: ""
+					id: "6BA0D00D0B02C67F"
+					title: "{everlit.quest.salvage_close.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.salvage_close.title}"
+			x: 8.0d
+			y: 4.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.salvage.sub0}"
+		"{everlit.chapter.salvage.sub1}"
+	]
+	title: "{everlit.chapter.salvage.title}"
+}

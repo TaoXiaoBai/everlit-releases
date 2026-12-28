@@ -959,6 +959,10 @@ file = "config/ftbquests/quests/chapters/road.snbt"
 hash = "b73c5dab3f0505c0da3fa99c896c57903fd93e4d3de9ae243d751297b855aa40"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/salvage.snbt"
+hash = "97504ed9482acd7fec828fd4625cebdaac1bb69ccfc9a8eea3b95de4fd364dfc"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/scriptorium.snbt"
 hash = "36addbc65c87a4646c627b3d070d51648d871671e58d8d2a46d1d4f891a1ba97"
 
@@ -1244,11 +1248,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "249004dd31609b3a16f982592c4b3a7bde2dd25b1f495e98e01994460988287e"
+hash = "3a06b5862bc13c6ee937f730490467fd82fe9b84d5fc5307a3672d328529125f"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "ed5d1684123219e884a7d45cb28657accfbc0dc25c6d9df5b55bd129eca16e64"
+hash = "f4793633768904d8e6955c1eb91103626cf706c66f95945eb435762d653fdfce"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -6583,6 +6587,66 @@ file = "kubejs/data/everlit/advancements/recovery/stall.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/salvage/away.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/salvage/bottle.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/salvage/cargo.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/salvage/close.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/salvage/deep.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/salvage/dive.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/salvage/home.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/salvage/hull.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/salvage/inlet.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/salvage/land.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/salvage/light.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/salvage/mend.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/salvage/port.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/salvage/ready.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/salvage/sample.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/advancements/station/ch1_hall.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
@@ -8137,6 +8201,10 @@ hash = "98bbefe621623b39572bd02ab884a90d1920956754571e676a7c6435bd147973"
 [[files]]
 file = "kubejs/server_scripts/everlit_recovery.js"
 hash = "68fb750ed63c217442ae13d8d68d814f2d3b460640fddb1c2dc55cbb3accc817"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_salvage.js"
+hash = "b06c10175285d32ad8b087c072605420bcd436f37ff0855683fae518b96dab40"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_spawn_elites.js"

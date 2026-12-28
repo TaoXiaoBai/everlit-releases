@@ -1,0 +1,203 @@
+// Deterministic inputs for the production server script. Not real Forge or multiplayer sessions.
+const fs = require('node:fs')
+const vm = require('node:vm')
+const source = fs.readFileSync('pack/kubejs/server_scripts/everlit_salvage.js','utf8')
+const expected = 'port bottle hull light away deep dive sample cargo inlet home land mend ready close'.split(' ')
+let checks = 0, reads = 0
+function assert(ok,note) {
+  checks++
+  if (!ok) throw Error('salvage: ' + note)
+}
+function stack(id,n=1,tags) {
+  if (!id.includes(':')) id = 'minecraft:'+id
+  return {id, n:id=='minecraft:air'?0:n, nbt:tags?{getString:k=>tags[k]}:null,
+    isEmpty(){return !this.n},getCount(){return this.n},setHoverName(name){this.label=name}}
+}
+function entity(id,x,y,z) {
+  return {uuid:id,x,y,z,getX(){return this.x},getY(){return this.y},getZ(){return this.z},isAlive(){return !this.dead}}
+}
+function scenario(crew,repair,compare) {
+  const store = {}, receipts = [], messages = []
+  const data = {getInt:k=>Number(store[k]||0),putInt:(k,v)=>store[k]=v,
+    getString:k=>String(store[k]||''),putString:(k,v)=>store[k]=String(v),remove:k=>delete store[k]}
+  const server = {persistentData:data,getAdvancements:()=>({getAdvancement:loc=>loc.path.split('/')[1]}),
+    getTickCount:()=>time}
+  let time = 0, click, tick, logout, ctx
+  let loaded = true, wet = true, stage = false, team = crew, playerWet = true, hole = false
+  let hull = Object.assign(entity('boat',1.5,60,0.5),{type:'alexscaves:submarine',water:2,damage:repair?4:0,lights:false,
+    getPassengers(){return {size:()=>this.riders.length,get:i=>this.riders[i]}},
+    getWaterHeight(){return this.water},getDamageLevel(){return this.damage},areLightsOn(){return this.lights},riders:[]})
+  const world = {dimension:'minecraft:overworld',isLoaded:()=>loaded,getEntity:id=>id===hull.uuid&&loaded?hull:null,
+    getBlock(x,y,z) {if(!loaded) throw Error('read unloaded block')
+      reads++
+      return {x,y,z,id:wet && y<=62 && !(hole && y==55)?'minecraft:water':'minecraft:air'}}}
+  const p = Object.assign(entity('pilot',0.5,63,0.5),{level:world,stages:{has:s=>s=='everlit_lit_ch4'&&stage},
+    isSpectator(){return !!this.spectator},isCreative(){return !!this.creative},isInWater:()=>playerWet,
+    isShiftKeyDown(){return !this.upright},getMainHandItem(){return this.main},
+    getOffhandItem(){return this.off},setItemInHand(hand,item){this[hand]=item},
+    tell:text=>messages.push(text),getVehicle(){return this.v||null},
+    getAdvancements(){return {getOrStartProgress:key=>({isDone:()=>receipts.includes(key)}),
+      award:(key,criterion)=>{
+        assert(criterion=='record' && key==expected[receipts.length],'receipt sequence '+key+' after '+receipts)
+        receipts.push(key)
+        return true
+      }}}})
+  const Loc = function (ns,path) {this.path=path}
+  const types = {'net.minecraft.resources.ResourceLocation':Loc,'net.minecraft.core.BlockPos':function () {},
+    'java.util.UUID':{fromString:id=>id},'net.minecraft.world.InteractionHand':{MAIN_HAND:'main',OFF_HAND:'off'}}
+  function reboot() {
+    ctx = {BlockEvents:{rightClicked:f=>click=f},PlayerEvents:{tick:f=>tick=f,loggedOut:f=>logout=f},
+      Item:{of:stack},Text:{translate:(k,...args)=>[k.split('.').pop(),...args]},
+      Java:{loadClass:n=>types[n]},global:{everlitAccountId:x=>x.uuid,everlitParty:x=>team?{id:team}:null}}
+    vm.runInNewContext(source,ctx)
+  }
+  const port = {id:'minecraft:barrel',x:0,y:63,z:0}
+  const bed = {id:'minecraft:sand',x:44,y:47,z:0}
+  function state(){return ctx.global.everlitSalvageRead(server,p)}
+  function at(phase){assert((state()||{}).phase==phase,'expected '+phase+' got '+JSON.stringify(state()))}
+  function use(code,block=port,hand='MAIN_HAND') {
+    let consumed = false
+    const n = messages.length
+    click({server,player:p,block,hand,item:p.main,cancel(){consumed=true}})
+    assert(code?consumed && messages.length==n+1 && messages[n][0]==code:!consumed && messages.length==n,
+      'use '+code+' got '+JSON.stringify(messages.slice(n)))
+  }
+  function poll(n=1) {for(let i=0;i<n;i++){time+=5;tick({server,player:p})}}
+  function ride(on=true) {p.v=on?hull:null;hull.riders=on?[p]:[]}
+  function move(x,y=48) {hull.x=p.x=x+0.5;hull.y=p.y=y;poll()}
+  function open() {
+    p.main=stack('tripwire_hook')
+    p.off=stack('air')
+    use('port')
+    use('kit')
+    p.off=stack('glass_bottle',2)
+    use('kit')
+    p.off=stack('glass_bottle')
+    use('bottle')
+  }
+  reboot()
+  p.main=stack('tripwire_hook')
+  p.off=stack('air')
+  use(null,bed)
+  use(null,port,'OFF_HAND')
+  p.upright=true;use(null);p.upright=false
+  p.spectator=true;use(null);p.spectator=false
+  use('locked')
+  stage=true
+  p.creative=true;use('locked');p.creative=false
+  world.dimension='minecraft:the_nether';use('locked');world.dimension='minecraft:overworld'
+  p.main=stack('tripwire_hook',1,{named:1});use('start')
+  loaded=false;use('shore');loaded=true
+  wet=false;use('shore');wet=true
+  open()
+  const first=state().serial
+  p.off=stack('paper')
+  use('cancel')
+  assert(!state(),'void a lost boat')
+  open()
+  assert(state().serial>first,'new serial after cancellation')
+  use('origin',{...port,x:1})
+  team='another';use('party');team=crew
+  ride()
+  hull.riders=[entity('driver'),p];poll();at('bottle')
+  hull.riders=[p]
+  hull.water=1;poll();at('bottle');hull.water=2
+  if(repair){poll();at('bottle');hull.damage=3}
+  poll();at('hull')
+  poll();at('hull')
+  hull.lights=true
+  move(12,60);at('hull')
+  move(1,60);at('light')
+  move(42);at('light')
+  assert(messages[messages.length-1][0]=='gap','jump rejected')
+  move(8,59)
+  move(16,57);at('light')
+  move(20);at('away')
+  hull.uuid='wrong';move(26);at('away');hull.uuid='boat'
+  stage=false;move(27);at('away');stage=true
+  team='another';move(28);at('away');team=crew
+  assert(state().lx==20.5,'foreign hull, locked stage and changed party pause the route')
+  move(28)
+  logout({player:p})
+  reboot()
+  move(36);at('away')
+  move(42,59);poll(4);at('away')
+  move(44);poll(2);at('away')
+  ride(false);poll(2);ride();poll();at('away')
+  hull.water=0;poll();hull.water=2;poll(3);at('away')
+  team='other';poll();team=crew;poll(3);at('away')
+  logout({player:p})
+  reboot()
+  poll(3);at('away')
+  stage=false;poll();stage=true;poll(3);at('away')
+  hole=true;poll();at('away');hole=false
+  poll(4);at('deep')
+  ride(false)
+  playerWet=false;poll();at('deep');playerWet=true
+  loaded=false;poll();at('deep');loaded=true
+  poll();at('dive')
+  use(null,{...bed,id:'minecraft:dirt'})
+  use('bed',{...bed,x:38})
+  hull.dead=true;use('bed',bed);hull.dead=false
+  hull.uuid='other';use('bed',bed);hull.uuid='boat'
+  hole=true;use('bed',bed);hole=false
+  p.off=stack('glass_bottle',1,{named:1});use('kit',bed)
+  p.off=stack('glass_bottle');use('sample',bed)
+  assert(p.main.label[0]=='item_worn'&&p.off.label[0]=='item_sample','both stamped')
+  const worn=p.main, sealed=p.off
+  if (compare) {
+    use('different',bed)
+    use('different',{...bed,x:45,id:'minecraft:clay'})
+    use('extra',{...bed,x:48,id:'minecraft:gravel'})
+    use('enough',bed)
+    assert(state().extra=='minecraft:gravel' && p.main===worn && p.off===sealed,'non-paying second point')
+  }
+  reboot()
+  ride()
+  p.off=stack('glass_bottle',1,{everlit_voyage:String(first),everlit_part:'sample'})
+  poll();at('sample')
+  p.off=sealed
+  hull.uuid='rental';poll();at('sample');hull.uuid='boat'
+  if(repair){hull.damage=4;poll();at('sample');hull.damage=2}
+  poll();at('cargo')
+  assert(state().damage===hull.damage,'current hull condition')
+  move(4,60);at('cargo')
+  move(36)
+  p.off=stack('glass_bottle');move(29);at('cargo')
+  assert(state().lx==36.5,'unsealed cargo cannot continue')
+  p.off=sealed;move(29)
+  move(21);at('inlet')
+  move(13,55);at('inlet')
+  move(5,60);at('home')
+  ride(false)
+  p.x=0.5;p.y=63
+  reboot()
+  team='other';use('party');team=crew
+  p.uuid='substitute';use('start');p.uuid='pilot'
+  hull.uuid='other';use('mooring');hull.uuid='boat'
+  hull.water=0;use('mooring');hull.water=2
+  p.off=stack('glass_bottle');use('cargo_missing')
+  p.off=sealed;use('land')
+  assert(p.off.id=='minecraft:glass_bottle' && !p.off.nbt && p.main===worn,'vial cleared')
+  use('copper')
+  p.off=stack('copper_ingot',2);use('copper')
+  p.off=stack('copper_ingot');use('mend')
+  assert(p.off.isEmpty() && p.main.label[0]=='item_refit','one copper spent')
+  p.off=stack('glass_bottle')
+  ride()
+  if(repair){poll();at('mend');hull.damage=0}
+  poll();at('ready')
+  ride(false)
+  hull.damage=1;use('refit');hull.damage=0
+  use('close')
+  assert(!p.main.nbt && p.main.id=='minecraft:tripwire_hook' && !p.off.nbt && p.off.id=='minecraft:glass_bottle','both tools returned')
+  reboot()
+  use('done')
+  p.off=stack('paper');use('done')
+  p.main=worn;p.off=sealed;use('done')
+  assert(receipts.join(' ')==expected.join(' '),'complete once')
+  assert(messages.every(row=>row[0]),'messages')
+}
+scenario(null,false,false)
+scenario('team-1',true,true)
+console.log('salvage: '+checks+' route checks for clean and damaged voyages, voids and reconnects, '+reads+' loaded reads')

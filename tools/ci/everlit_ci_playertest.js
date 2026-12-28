@@ -2626,8 +2626,10 @@ PlayerEvents.loggedIn(function (event) {
         everlitPlayertestGroup('牧场与水族箱', function () { everlitPlayertestPasture(server, player) })
         everlitPlayertestGroup('旅途食单', function () { everlitPlayertestTasting(server, player) })
         everlitPlayertestRecovery(server, player, function () {
-          EVERLIT_PLAYERTEST_SUBMIT_DONE = true
-          everlitPlayertestWrite()
+          everlitPlayertestSalvage(server, player, function () {
+            EVERLIT_PLAYERTEST_SUBMIT_DONE = true
+            everlitPlayertestWrite()
+          })
         })
       })
     } catch (error) {
@@ -2789,5 +2791,229 @@ function everlitPlayertestRecovery(server, player, done) {
     phase='fuel1'
     begin = server.getTickCount()
     server.scheduleInTicks(5,check)
+  } catch (e) { finish(e) }
+}
+
+// Disposable single-player fixture. Only positioning the swimmer and moving to/from the
+// tank use commands. The hull makes both crossings under its own in-game acceleration.
+function everlitPlayertestSalvage(server, player, done) {
+  var level = player.level
+  var Hand = Java.loadClass('net.minecraft.world.InteractionHand')
+  var Pos = Java.loadClass('net.minecraft.core.BlockPos')
+  var Loc = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var hand = Hand.MAIN_HAND
+  var held = player.getMainHandItem().copy(), spare = player.getOffhandItem().copy()
+  var air = player.getAirSupply(), stage = 'everlit_lit_ch4', had = player.stages.has(stage)
+  var px = player.getX(), py = player.getY(), pz = player.getZ()
+  var x = Math.floor(px) + 6, y = 293, z = Math.floor(pz) - 22
+  var data = server.persistentData, ticket = 'everlit_salvage_v1_' + global.everlitAccountId(player)
+  var vessel = null, age = 0, ended = false, built = false, moved = false, owns = false
+  var target = everlitPlayertestTarget(player), barrel, bed, previous = '', startZ, peak = 0, reboard = 0
+  var proof = 'port bottle hull light away deep dive sample cargo inlet home land mend ready close'.split(' ')
+  var progress = player.getAdvancements()
+  function entry(k) {
+    return server.getAdvancements().getAdvancement(new Loc('everlit','salvage/' + k))
+  }
+  function expect(title, ok, detail) {
+    everlitPlayertestRecord('打捞 · ' + title, ok, detail)
+    console.info('[salvage] ' + title + ' ok=' + ok + ' ' + detail)
+    if (!ok) throw Error(title + ' ' + detail)
+    everlitPlayertestWrite()
+  }
+  function xyz(dx, dy, dz) { return (x + dx) + ' ' + (y + dy) + ' ' + (z + dz) }
+  function block(dx, dy, dz) { return level.getBlock(x + dx, y + dy, z + dz) }
+  function boats() {
+    var list = level.getEntities(), found = []
+    for (var i = 0; i < list.size(); i++) {
+      var e = list.get(i)
+      if (String(e.type) == 'alexscaves:submarine' && Math.abs(e.getX() - x) < 3 && Math.abs(e.getY() - y) < 4 && Math.abs(e.getZ() - z) < 3) found.push(e)
+    }
+    return found
+  }
+  function aboard() {
+    var vehicle = player.getVehicle()
+    return vehicle != null && String(vehicle.uuid) == String(vessel.uuid) &&
+      vessel.getPassengers().size() == 1 && String(vessel.getPassengers().get(0).uuid) == String(player.uuid)
+  }
+  function use(id, count) {
+    player.setItemInHand(hand, Item.of(id, count))
+    player.interactOn(vessel, hand)
+  }
+  function visit(b) {
+    return global.everlitSalvageVisit({player:player,server:server,block:b || barrel})
+  }
+  function off(id) { player.setItemInHand(Hand.OFF_HAND,Item.of('minecraft:' + id)) }
+  function position(dx,dy,dz) {
+    if (!server.runCommandSilent('tp ' + target + ' ' + xyz(dx,dy,dz))) throw Error('test station')
+    moved = true
+  }
+  function clean() {
+    if (vessel != null) {
+      if (player.getVehicle() != null) player.stopRiding()
+      vessel.discard()
+    }
+    player.setItemInHand(hand,held)
+    player.setItemInHand(Hand.OFF_HAND,spare)
+    if (moved) server.runCommandSilent('tp ' + target + ' ' + px.toFixed(5) + ' ' + py.toFixed(5) + ' ' + pz.toFixed(5))
+    player.setAirSupply(air)
+    if (built) server.runCommandSilent('fill ' + xyz(-4,-4,-5) + ' ' + xyz(4,12,54) + ' minecraft:air')
+    if (owns) {
+      data.remove(ticket)
+      if (!had) player.stages.remove(stage)
+      for (var j = 0; j < proof.length; j++) {
+        var a = entry(proof[j])
+        if (progress.getOrStartProgress(a).isDone()) progress.revoke(a,'record')
+      }
+    }
+    expect('恢复玩家、拆除试验池', player.isAlive() && player.getVehicle() == null &&
+      Math.abs(player.getY() - py) < 0.1 && !data.contains(ticket) && String(block(0,0,0).id) == 'minecraft:air','ticks=' + age)
+  }
+  function finish(problem) {
+    if (ended) return
+    ended = true
+    if (problem) {
+      everlitPlayertestRecord('打捞 · 全程完成',false,String(problem))
+      console.info('[salvage] failed ' + problem)
+    }
+    everlitPlayertestGroup('打捞清理',clean)
+    done()
+  }
+  function board() {
+    var cargo = player.getMainHandItem().copy()
+    player.setItemInHand(hand,Item.of('minecraft:air'))
+    player.interactOn(vessel,hand)
+    player.setItemInHand(hand,cargo)
+    if (!aboard()) throw Error('failed to reboard')
+  }
+  function step() {
+    if (ended) return
+    try {
+      age++
+      var s = global.everlitSalvageRead(server,player)
+      var dz = vessel.getZ() - startZ
+      if (dz > peak) peak = dz
+      if (!s || age > 620 || !vessel.isAlive() || !player.isAlive()) throw Error('voyage t='+age+' state='+(s && s.phase)+' z='+dz)
+      if (s.phase != previous) {
+        previous = s.phase
+        expect('进度 ' + s.phase, progress.getOrStartProgress(entry(s.phase)).isDone(),
+          'tick='+age+' z='+dz.toFixed(2)+' wet='+vessel.getWaterHeight())
+      }
+      if (s.phase == 'hull') {
+        if (s.hull != String(vessel.uuid) || !aboard()) throw Error('pilot mismatch')
+        if (!vessel.areLightsOn()) vessel.onKeyPacket(player,2)
+      } else if (s.phase == 'light' || s.phase == 'away') {
+        vessel.setAcceleration(dz < 43 ? 0.43 : 0)
+      } else if (s.phase == 'deep' && aboard()) {
+        expect('实航到达深水',peak >= 40 && s.dwell >= 4,'peak='+peak)
+        vessel.setAcceleration(0)
+        player.stopRiding()
+        reboard = age + 70
+        var iz = Math.floor(vessel.getZ()) - z
+        bed = block(2,-2,iz)
+        bed.set('minecraft:clay')
+        bed = block(2,-2,iz)
+        position(2,-1,iz)
+      } else if (s.phase == 'dive') {
+        off('copper_ingot')
+        expect('不收错件',visit(bed)=='kit' && String(player.getOffhandItem().id)=='minecraft:copper_ingot','no charge')
+        off('glass_bottle')
+        expect('离艇封样',visit(bed)=='sample' && player.getMainHandItem().nbt != null &&
+          player.getOffhandItem().nbt != null,'both marked')
+      } else if ((s.phase == 'sample' || s.phase == 'mend') && !aboard() && age >= reboard) {
+        board()
+      } else if (s.phase == 'cargo' || s.phase == 'inlet') {
+        vessel.setAcceleration(-0.25)
+      } else if (s.phase == 'home' && dz > 1.5) {
+        vessel.setAcceleration(-0.20)
+      } else if (s.phase == 'home') {
+        vessel.setAcceleration(0)
+        player.stopRiding()
+        position(2,0,0)
+        var signed = player.getOffhandItem().copy()
+        off('glass_bottle')
+        expect('空瓶不能冒领',visit()=='cargo_missing' && player.getOffhandItem().nbt == null,'kept')
+        player.setItemInHand(Hand.OFF_HAND,signed)
+        expect('同艇交回样本',visit()=='land' && player.getOffhandItem().nbt == null && visit()=='copper','separated')
+        off('copper_ingot')
+        expect('修钩扣一铜',visit()=='mend' && player.getOffhandItem().isEmpty(),'spent=1')
+        off('glass_bottle')
+        reboard = age + 70
+      } else if (s.phase == 'ready') {
+        player.stopRiding()
+        position(2,0,0)
+        expect('整备只收一次',visit()=='close' && visit()=='done' && player.getMainHandItem().nbt == null,'peak='+peak)
+        for (var r = 0; r < proof.length; r++) {
+          if (!progress.getOrStartProgress(entry(proof[r])).isDone()) throw Error('missed '+proof[r])
+        }
+        expect('全部航次回执',proof.length==15,'receipts='+proof.length)
+        finish(null)
+        return
+      }
+      server.scheduleInTicks(1,step)
+    } catch (e) { finish(e) }
+  }
+  try {
+    if (player.getVehicle() != null || data.contains(ticket) || player.isCreative()) throw Error('invalid starting fixture')
+    for (var r = 0; r < proof.length; r++) {
+      if (progress.getOrStartProgress(entry(proof[r])).isDone()) throw Error('voyage already recorded')
+    }
+    owns = true
+    for (var a = -4; a <= 4; a++) for (var b = -4; b <= 12; b++) for (var c = -5; c <= 54; c++) {
+      if (String(block(a,b,c).id) != 'minecraft:air') throw Error('test site occupied')
+    }
+    built = true
+    server.runCommandSilent('fill ' + xyz(-4,-4,-5) + ' ' + xyz(4,12,54) + ' minecraft:glass hollow')
+    server.runCommandSilent('fill ' + xyz(-3,-3,-4) + ' ' + xyz(3,11,53) + ' minecraft:water')
+    var glass = 'alexscaves:depth_glass', copper = 'minecraft:copper_block'
+    var n = 0, panes = 0
+    for (var a1 = -1; a1 <= 1; a1++) for (var b1 = -1; b1 <= 1; b1++) for (var c1 = -1; c1 <= 1; c1++) {
+      if (a1 == 0 && b1 == 0 && c1 == 0) continue
+      var front = c1 == 1 && b1 >= 0
+      block(a1, b1, c1).set(front ? glass : copper)
+      if (front) panes++
+      else n++
+    }
+    block(-1, 1, 1).set('minecraft:water')
+    block(0, 0, 0).set('alexscaves:enigmatic_engine')
+    var engine = level.getBlockEntity(new Pos(x, y, z))
+    expect('少一块观察窗不组装', !engine.attemptAssembly() && !boats().length, 'glass=5')
+    block(1, -1, -1).set('minecraft:water')
+    block(-1, 1, 1).set(glass)
+    expect('缺一块船壳不组装', !engine.attemptAssembly() && !boats().length, 'hull=19')
+    block(1, -1, -1).set(copper)
+    if (level.getBlockEntity(new Pos(x, y, z)) != null) engine.attemptAssembly()
+    var found = boats()
+    if (found.length == 1) vessel = found[0]
+    var remains = 0
+    for (var a2 = -1; a2 <= 1; a2++) for (var b2 = -1; b2 <= 1; b2++) for (var c2 = -1; c2 <= 1; c2++) {
+      var id = String(block(a2, b2, c2).id)
+      if (id != 'minecraft:air' && id != 'minecraft:water') remains++
+    }
+    expect('引擎生成一艇并消耗全结构', vessel != null && n == 20 && panes == 6 && !remains, 'entities=' + found.length + ' left=' + remains)
+    server.runCommandSilent('fill ' + xyz(-1, -1, -1) + ' ' + xyz(1, 1, 1) + ' minecraft:water')
+    block(3,0,0).set('minecraft:barrel')
+    barrel = block(3,0,0)
+    position(2,0,0)
+    player.setItemInHand(hand,Item.of('minecraft:tripwire_hook'))
+    off('air')
+    if (!had) {
+      expect('第四灯门槛',visit()=='locked','locked')
+      player.stages.add(stage)
+    }
+    expect('登记岸站',visit()=='port','waterfront')
+    off('glass_bottle')
+    expect('查验取样瓶',visit()=='bottle','kit')
+    vessel.setDamageLevel(4)
+    use('minecraft:iron_ingot', 1)
+    expect('四级损坏拒载且铁锭无效', !aboard() && vessel.getDamageLevel() == 4 && player.getMainHandItem().getCount() == 1, 'damage=4')
+    use('minecraft:copper_ingot', 4)
+    expect('一锭修一级', !aboard() && vessel.getDamageLevel() == 3 && player.getMainHandItem().getCount() == 3, '4->3')
+    for (var k = 0; k < 3; k++) player.interactOn(vessel, hand)
+    expect('再修三级消耗三枚铜锭', vessel.getDamageLevel() == 0 && player.getMainHandItem().isEmpty(), '3->0')
+    player.interactOn(vessel, hand)
+    expect('交互登艇与乘员互认', aboard(), 'damage=' + vessel.getDamageLevel())
+    player.setItemInHand(hand,Item.of('minecraft:tripwire_hook'))
+    startZ = vessel.getZ()
+    server.scheduleInTicks(1,step)
   } catch (e) { finish(e) }
 }

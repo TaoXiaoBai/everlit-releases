@@ -111932,6 +111932,379 @@
      ]
     }
    ]
+  },
+  {
+   "key": "salvage",
+   "file": "salvage",
+   "title": "深海打捞 · 回港的灯",
+   "group": "harbor",
+   "icon": "minecraft:tripwire_hook",
+   "subtitle": [
+    "第四次点灯后选做。单人可办。主手拿一只绊线钩，蹲下右击岸边木桶。整段航程由同一人驾驶同一艘艇。",
+    "失艇或丢件时，副手拿纸在任意木桶废单。换队要重领。已做过的步骤会保留勾选，新航次仍要按顺序重走。"
+   ],
+   "quests": [
+    {
+     "key": "salvage_port",
+     "title": "给岸站挂号",
+     "icon": "minecraft:barrel",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch4_light"
+     ],
+     "text": [
+      "先挑一片开阔深水，离岸四十格外有十余格深的沙砾或沙底。记下岸站坐标，出发前备好水下呼吸。",
+      "主世界岸边放木桶，一侧紧挨水面，水可低一格。主手一只普通绊线钩，副手空，蹲下右击木桶。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:salvage/port",
+       "name": "登记一个临水木桶"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "salvage_bottle",
+     "title": "清点空瓶",
+     "icon": "minecraft:glass_bottle",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "salvage_port"
+     ],
+     "text": [
+      "副手只拿一个普通玻璃瓶，主手留一只绊线钩，再蹲下右击原桶。另备一枚铜锭修钩，船有伤就多带铜。",
+      "艇内可回气。出舱后要靠自己的装备或水肺药水。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:salvage/bottle",
+       "name": "查验一钩一瓶"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "salvage_hull",
+     "title": "旧艇也能下水",
+     "icon": "minecraft:copper_block",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "salvage_bottle"
+     ],
+     "text": [
+      "旧艇每一级损伤用一枚铜锭右击修理，低于四级才能上艇。也可用奥秘引擎居中，迎面六格深海玻璃、其余二十格船壳，组装成艇。",
+      "在桶八格内把艇停入水中，主手钩、副手瓶。正常右击登上驾驶位，等岸站认艇。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:salvage/hull",
+       "name": "驾驶新艇或修好的旧艇"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "salvage_light",
+     "title": "离港前试灯",
+     "icon": "minecraft:sea_lantern",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "salvage_hull"
+     ],
+     "text": [
+      "在岸站八格内打开潜水艇泛光灯。看登艇提示，或在控制设置查找「Alex的洞穴 - 特殊能力」。",
+      "若用错艇，先拿纸废单。中途下线时，重新登上这艘艇，接着上个位置走。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:salvage/light",
+       "name": "在水中确认泛光灯亮起"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "salvage_away",
+     "title": "岸灯渐远",
+     "icon": "minecraft:compass",
+     "pos": [
+      8,
+      0
+     ],
+     "deps": [
+      "salvage_light"
+     ],
+     "text": [
+      "沿水路把登记艇开到距桶水平十八格外。航程采样看艇的位置，徒步、换艇和传送都不能补上缺的那段。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:salvage/away",
+       "name": "驶过十八格线"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "salvage_deep",
+     "title": "灯光照不到岸",
+     "icon": "minecraft:kelp",
+     "pos": [
+      8,
+      2
+     ],
+     "deps": [
+      "salvage_away"
+     ],
+     "text": [
+      "继续驶到距桶水平四十格外。往下潜，直到艇所在位置上方有连续十格水，保持约一秒。",
+      "找一片艇旁八格内能摸到的沙、沙砾、黏土或灵魂沙，取样点也要离桶四十格。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:salvage/deep",
+       "name": "在深水停稳"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "salvage_dive",
+     "title": "出舱前吸一口气",
+     "icon": "minecraft:turtle_helmet",
+     "pos": [
+      6,
+      2
+     ],
+     "deps": [
+      "salvage_deep"
+     ],
+     "text": [
+      "确认水下呼吸时间，等艇停稳后离开驾驶位。在水里留在原艇八格内，等打捞提示。",
+      "让艇空着等你，队友可在水里护送。缺氧先回艇，安全后再试。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:salvage/dive",
+       "name": "在原艇旁离舱"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "salvage_sample",
+     "title": "海床上的划痕",
+     "icon": "minecraft:gravel",
+     "pos": [
+      4,
+      2
+     ],
+     "deps": [
+      "salvage_dive"
+     ],
+     "text": [
+      "主手一只普通绊线钩，副手一个普通玻璃瓶。蹲下右击合格海床，底材上方要有连续十格水。",
+      "收起带相同航次号的旧钩和样瓶。别放置旧钩或拿瓶装水，失件只能废单重领。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:salvage/sample",
+       "name": "封存原航次样本"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "salvage_cargo",
+     "title": "再探一处或返航",
+     "icon": "minecraft:nautilus_shell",
+     "pos": [
+      2,
+      2
+     ],
+     "deps": [
+      "salvage_sample"
+     ],
+     "text": [
+      "还有余气，可沿海床走出四格，拿原钩原瓶在另一种底材再取一次对照，仍要靠近原艇。也可以直接返回。",
+      "主手旧钩、副手样瓶，登回原艇。两件要一直拿到返港，换了手就停船换回来。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:salvage/cargo",
+       "name": "携带封样重登登记艇"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "salvage_inlet",
+     "title": "穿过回流",
+     "icon": "minecraft:prismarine_shard",
+     "pos": [
+      0,
+      2
+     ],
+     "deps": [
+      "salvage_cargo"
+     ],
+     "text": [
+      "把艇驶回岸站二十二格内。断线重新登艇时看准航次号。运动中丢失记录，按提示退回上次的水平坐标。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:salvage/inlet",
+       "name": "同艇带样驶入近岸"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "salvage_home",
+     "title": "靠上老码头",
+     "icon": "minecraft:lantern",
+     "pos": [
+      0,
+      4
+     ],
+     "deps": [
+      "salvage_inlet"
+     ],
+     "text": [
+      "同艇带样，驶到原木桶八格内，等看见靠岸回执再下艇。艇要留在水里，不必把完好的艇撞坏。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:salvage/home",
+       "name": "确认登记艇到港"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "salvage_land",
+     "title": "一瓶两用",
+     "icon": "minecraft:tripwire_hook",
+     "pos": [
+      2,
+      4
+     ],
+     "deps": [
+      "salvage_home"
+     ],
+     "text": [
+      "让艇空着停在水里。主手旧钩、副手样瓶，蹲下右击原木桶分出样本。收好退回的空瓶，旧钩还要修。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:salvage/land",
+       "name": "分出样本，留下空瓶与旧钩"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "salvage_mend",
+     "title": "补上一圈铜",
+     "icon": "minecraft:copper_ingot",
+     "pos": [
+      4,
+      4
+     ],
+     "deps": [
+      "salvage_land"
+     ],
+     "text": [
+      "主手旧钩，副手只拿一枚普通铜锭，蹲下右击同一木桶。只消耗这枚铜锭，修好钩头。",
+      "艇身有伤就另拿铜锭直接右击船身。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:salvage/mend",
+       "name": "用一枚铜锭修好旧钩"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "salvage_ready",
+     "title": "下一班的装备",
+     "icon": "minecraft:spyglass",
+     "pos": [
+      6,
+      4
+     ],
+     "deps": [
+      "salvage_mend"
+     ],
+     "text": [
+      "在岸站八格内重新驾驶无损的原艇。主手修复钩，副手一个普通空玻璃瓶。看到整备回执即可离艇，不必再跑一趟。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:salvage/ready",
+       "name": "无损同艇复验工具"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "salvage_close",
+     "title": "潮水退去之后",
+     "icon": "minecraft:heart_of_the_sea",
+     "pos": [
+      8,
+      4
+     ],
+     "deps": [
+      "salvage_ready"
+     ],
+     "text": [
+      "艇空着留在岸边水中。主手修复钩、副手瓶，蹲下右击原桶，取回普通工具。",
+      "在任务书领两级经验。此单只结一次，对照样本不另发奖励。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:salvage/close",
+       "name": "交回航次记录"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 2
+      }
+     ]
+    }
+   ]
   }
  ],
  "facts": [
