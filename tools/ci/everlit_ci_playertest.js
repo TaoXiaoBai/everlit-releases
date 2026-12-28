@@ -1461,7 +1461,7 @@ function everlitPlayertestQuestbook(server, player) {
 // 真实上交：照玩家在任务书里点条目上交的做法走一遍，不再用指令把任务直接标成完成（issue #10）。
 // 玩家点上交时，客户端发一条消息，服务端收到后调用的就是 task.submitTask(队伍数据, 玩家, 空物品)。这里直接调这一步。
 // 进度那一条不调 submitTask：用指令给玩家这个进度，看任务书自己会不会给它打勾。
-// 分两段：第一段准备前置、发东西、上交、给进度；隔 60 刻第二段检查结果、领奖、复原。
+// 分两段：准备前置、发东西、上交、给进度。最迟第 60 刻检查结果、领奖、复原。
 var EVERLIT_PLAYERTEST_SUBMIT = []
 
 function everlitPlayertestTasks(quest) {
@@ -1967,6 +1967,40 @@ function everlitPlayertestSubmitStep(server, player, file, data, expected, light
   everlitPlayertestSubmitContinue(server, player, file, data, expected, light, list, index, done, quest, id, key, false)
 }
 
+// Let FTB update on its own. Two consecutive observations must agree before
+// finishing early. At the 60-tick deadline the full assertions still run.
+function everlitPlayertestWaitForSubmit(server, player, entry, finish) {
+  if (!entry || entry.field) {
+    server.scheduleInTicks(60, finish)
+    return
+  }
+  var stage = 'everlit_lit_' + entry.key.split('_')[0]
+  var elapsed = 0, seen = false
+  function probe() {
+    elapsed += 5
+    if (elapsed < 60) {
+      try {
+        var ready = entry.advTasks.length > 0 && entry.data.isCompleted(entry.quest) && player.stages.has(stage)
+        for (var i = 0; ready && i < entry.advTasks.length; i++) {
+          ready = entry.data.isCompleted(entry.advTasks[i])
+        }
+        if (!seen || !ready) {
+          seen = ready
+          server.scheduleInTicks(5, probe)
+          return
+        }
+      } catch (error) {
+        everlitPlayertestRecord(entry.key + ' 真实上交：等待期间没有抛异常', false, error)
+        server.scheduleInTicks(60 - elapsed, finish)
+        return
+      }
+    }
+    console.info('[everlit-ci] turn-in ' + entry.key + ' ticks=' + elapsed)
+    finish()
+  }
+  server.scheduleInTicks(5, probe)
+}
+
 function everlitPlayertestSubmitContinue(server, player, file, data, expected, light, list, index, done, quest, id, key, field) {
   var before = EVERLIT_PLAYERTEST_SUBMIT.length
   try {
@@ -1974,9 +2008,9 @@ function everlitPlayertestSubmitContinue(server, player, file, data, expected, l
   } catch (error) {
     everlitPlayertestRecord(key + ' 真实上交：第一段没有抛异常', false, error)
   }
-  server.scheduleInTicks(60, function () {
-    if (EVERLIT_PLAYERTEST_SUBMIT.length > before) {
-      var entry = EVERLIT_PLAYERTEST_SUBMIT[EVERLIT_PLAYERTEST_SUBMIT.length - 1]
+  var entry = EVERLIT_PLAYERTEST_SUBMIT.length > before ? EVERLIT_PLAYERTEST_SUBMIT[before] : null
+  everlitPlayertestWaitForSubmit(server, player, entry, function () {
+    if (entry) {
       try {
         everlitPlayertestSubmitFinish(server, player, entry, expected.get('ids'))
       } catch (error) {
@@ -2308,7 +2342,26 @@ function everlitPlayertestParty(server, player) {
 }
 
 
-// 仅用于每次重建的客户端测试世界。连续交差会让同一个玩家站立约两分钟。
+// Keep the original level and integer centre even if the player moves.
+function everlitPlayertestBoothSite(player) {
+  var level = player.level
+  var x = Math.floor(player.x), y = Math.floor(player.y), z = Math.floor(player.z)
+  return {level: level, x: x, y: y, z: z, key: String(level.dimension) + ' ' + [x, y, z].join(',')}
+}
+
+function everlitPlayertestBoothEnd(player, origin) {
+  everlitPlayertestRecord('交差结束 · 玩家存活', player.isAlive(), '')
+  var current = everlitPlayertestBoothSite(player)
+  everlitPlayertestRecord('交差结束 · 玩家仍在原维度原位', origin.key == current.key, origin.key + ' -> ' + current.key)
+  try {
+    var checked = everlitPlayertestBooth(origin, false)
+    everlitPlayertestRecord('交差结束 · 原测试间完整', true, checked)
+  } catch (error) {
+    everlitPlayertestRecord('交差结束 · 原测试间完整', false, error)
+  }
+}
+
+// 仅用于每次重建的客户端测试世界。先搭建测试间，交差结束后在同一处复查。
 // 沿海出生时先封外壁再排水。死亡重生会使排队的回调仍引用已死亡的玩家。
 function everlitPlayertestBooth(player, build) {
   var level = player.level
@@ -2601,8 +2654,9 @@ PlayerEvents.loggedIn(function (event) {
   var booth
   server.scheduleInTicks(1, function () {
     everlitPlayertestGroup('交差测试间', function () {
-      booth = everlitPlayertestBooth(player, true)
-      everlitPlayertestRecord('临时世界交差起点已隔水', true, booth)
+      booth = everlitPlayertestBoothSite(player)
+      var centre = everlitPlayertestBooth(booth, true)
+      everlitPlayertestRecord('临时世界交差起点已隔水', true, centre)
     })
   })
   // 任务书要等队伍数据就绪。登录当下先试一次，不行就隔一会儿再试。
@@ -2618,8 +2672,7 @@ PlayerEvents.loggedIn(function (event) {
     try {
       everlitPlayertestSubmitAll(server, player, function () {
         everlitPlayertestGroup('交差结束', function () {
-          var end = everlitPlayertestBooth(player, false)
-          everlitPlayertestRecord('交差结束仍在原位且玩家存活', end == booth && player.isAlive(), end)
+          everlitPlayertestBoothEnd(player, booth)
         })
         everlitPlayertestGroup('多人协作', function () { everlitPlayertestParty(server, player) })
         everlitPlayertestGroup('实地勘察', function () { everlitPlayertestSurveys(server, player) })

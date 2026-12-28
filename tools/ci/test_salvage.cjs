@@ -218,7 +218,7 @@ function fixtureOrder() {
   ctx.everlitPlayertestRecovery = (server,p,done) => { seen.push('recovery'); endShift=done }
   ctx.everlitPlayertestSalvage = (server,p,done) => { seen.push('salvage'); endVoyage=done }
   ctx.everlitPlayertestTasting = () => { seen.push('tasting') }
-  login({server:{scheduleInTicks(t,fn){queue.push([t,fn])}}, player:{isAlive:()=>true}})
+  login({server:{scheduleInTicks(t,fn){queue.push([t,fn])}}, player:{level:{dimension:'minecraft:overworld'},x:0,y:64,z:0,isAlive:()=>true}})
   for (const [,run] of queue.sort((a,b)=>a[0]-b[0])) run()
   check.deepEqual(seen,['recovery'])
   check.equal(saved.some(([done])=>done),false)
@@ -231,5 +231,71 @@ function fixtureOrder() {
   check.ok(ctx.EVERLIT_PLAYERTEST_RESULTS.every(row=>row.ok))
 }
 fixtureOrder()
+// The same login supplies a stationary player for turn-ins and both DLC fixtures.
+function testStaging() {
+  const check = require('node:assert/strict')
+  const ctx = {PlayerEvents:{loggedIn(){}}, console:{info(){}}}
+  vm.runInNewContext(fs.readFileSync('tools/ci/everlit_ci_playertest.js','utf8'),ctx)
+  const blocks = new Map()
+  const level = {dimension:'minecraft:overworld', getBlock(x,y,z){
+    const key = [x,y,z].join(',')
+    return {get id(){return blocks.get(key)},set(id){blocks.set(key,id)}}
+  }}
+  const p = {level,x:300.5,y:82,z:-870.5,isAlive:()=>true}
+  const start = ctx.everlitPlayertestBoothSite(p)
+  check.equal(ctx.everlitPlayertestBooth(start,true),'300,82,-871')
+  const before = [...blocks]
+  function failures(player) {
+    ctx.EVERLIT_PLAYERTEST_RESULTS = []
+    ctx.everlitPlayertestBoothEnd(player,start)
+    const rows = Array.from(ctx.EVERLIT_PLAYERTEST_RESULTS)
+    check.equal(rows.length,3)
+    return rows.filter(r=>!r.ok).map(r=>r.name)
+  }
+  const movement = '交差结束 · 玩家仍在原维度原位', room = '交差结束 · 原测试间完整'
+  check.deepEqual(failures(p),[])
+  check.deepEqual(failures({...p,x:p.x-1,z:p.z-1}),[movement])
+  check.deepEqual(failures({...p,level:{dimension:'minecraft:the_nether'}}),[movement])
+  check.deepEqual(failures({...p,isAlive:()=>false}),['交差结束 · 玩家存活'])
+  check.deepEqual([...blocks],before)
+  blocks.delete('301,83,-871')
+  check.deepEqual(failures(p),[room])
+  check.deepEqual(failures({...p,x:p.x-1,z:p.z-1}).sort(),[room,movement].sort())
+  check.equal(blocks.size,124)
+
+  // Drive the real scheduler with a clock. Deadline cases must still run the finish assertions.
+  function wait(adv,quest,stage,field=false,key='ch1_light') {
+    let tick=0, checks=0
+    const queue=[], finishes=[]
+    const server={scheduleInTicks(n,fn){queue.push([tick+n,fn])}}
+    const player={stages:{has(k){return k==='everlit_lit_'+key.split('_')[0] && tick>=stage}}}
+    const data={isCompleted(k){return k==='quest'?tick>=quest:adv(tick)}}
+    const entry={data,quest:'quest',advTasks:['adv'],key,field}
+    ctx.everlitPlayertestWaitForSubmit(server,player,entry,()=>finishes.push(tick))
+    while (queue.length) {
+      const [t,fn]=queue.shift()
+      check.ok(t>tick && t<=60 && ++checks<=12)
+      tick=t
+      fn()
+    }
+    check.equal(finishes.length,1)
+    return finishes[0]
+  }
+  check.equal(wait(t=>true,0,0),10)
+  check.equal(wait(t=>true,0,17,false,'final_light'),25)
+  check.equal(wait(t=>t===5 || t>=20,0,0),25)
+  check.equal(wait(t=>true,32,0),40)
+  check.equal(wait(t=>false,0,0),60)
+  check.equal(wait(t=>true,0,61),60)
+  check.equal(wait(t=>true,61,0),60)
+  check.equal(wait(t=>true,0,0,true),60)
+  ctx.EVERLIT_PLAYERTEST_RESULTS = []
+  check.equal(wait(()=>{throw Error('broken readiness')},0,0),60)
+  check.equal(ctx.EVERLIT_PLAYERTEST_RESULTS.length,1)
+  check.equal(ctx.EVERLIT_PLAYERTEST_RESULTS[0].ok,false)
+  check.match(ctx.EVERLIT_PLAYERTEST_RESULTS[0].detail,/broken readiness/)
+}
+testStaging()
 console.log('salvage: '+checks+' route checks for clean and damaged voyages, voids and reconnects, '+reads+' loaded reads')
 console.log('salvage: both fixtures completed before tasting and the final submission record')
+console.log('salvage: original booth, displacement, dimension, life and bounded turn-in timing checked')
