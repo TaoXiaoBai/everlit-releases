@@ -49,7 +49,7 @@ function world(dim) {
     // 碰撞高度按方块来：半砖半格，栅栏一格半，水、火、藤蔓没有碰撞
     getBlockState(pos) {
       const id = level.getBlock(pos.x, pos.y, pos.z).id
-      const tall = /:(air|water|lava|grass|fire|wither_rose|cobweb|powder_snow|nether_portal|sweet_berry_bush)$/.test(id) ? 0 : /slab$/.test(id) ? 0.5 : /(fence|wall)$/.test(id) ? 1.5 : 1
+      const tall = /:(air|water|lava|grass|fire|wither_rose|cobweb|powder_snow|nether_portal|sweet_berry_bush)$/.test(id) ? 0 : /slab$/.test(id) ? 0.5 : /carpet$/.test(id) ? 0.0625 : /(fence|wall)$/.test(id) ? 1.5 : 1
       return {blocksMotion: () => tall > 0, getFluidState: () => ({isEmpty: () => !/:(water|lava)$/.test(id)}),
         getCollisionShape: (where, at) => { assert.equal(where, level); assert(at.x === pos.x && at.y === pos.y); return {isEmpty: () => !tall, max: axis => { assert.equal(axis, 'y'); return tall }} }}
     },
@@ -667,9 +667,9 @@ for (const spoil of [(t, s) => { t.claims[DIM + ' ' + (s.x >> 4) + ' ' + (s.z >>
 {
   const t = setup(), p = t.player(1), stand = (level, x, y, z) => t.old.stand(level, x, y, z)
   const lab = (floor, feet, head) => { [floor, feet, head].forEach((id, i) => t.over.getBlock(500, 99 + i, 500).set('minecraft:' + id)); return stand(t.over, 500, 100, 500) }
-  for (const row of [['stone', 'air', 'air'], ['stone_slab', 'air', 'air'], ['stone', 'grass', 'air']]) assert(lab(...row), row.join())
+  for (const row of [['stone', 'air', 'air'], ['stone_slab', 'air', 'air'], ['stone', 'grass', 'air'], ['stone', 'white_carpet', 'air']]) assert(lab(...row), row.join())
   for (const row of [['air', 'air', 'air'], ['stone', 'stone', 'air'], ['stone', 'air', 'stone'], ['oak_fence', 'air', 'air'], ['lava', 'air', 'air'], ['stone', 'lava', 'air'],
-    ['stone', 'water', 'air'], ['stone', 'fire', 'air'], ['magma_block', 'air', 'air'], ['campfire', 'air', 'air'], ['stone', 'powder_snow', 'air'], ['stone', 'air', 'cobweb'], ['stone', 'nether_portal', 'air']]) assert(!lab(...row), row.join())
+    ['stone', 'water', 'air'], ['stone', 'fire', 'air'], ['magma_block', 'air', 'air'], ['campfire', 'air', 'air'], ['stone', 'powder_snow', 'air'], ['stone', 'air', 'cobweb'], ['stone', 'stone_slab', 'air'], ['stone', 'air', 'white_carpet'], ['stone', 'nether_portal', 'air']]) assert(!lab(...row), row.join())
   t.ride(p)
   const s = t.site(p)
   t.back(p)

@@ -348,17 +348,19 @@ function everlitOldHarm(block) {
   return EVERLIT_OLD_HARM.indexOf(String(block.id)) >= 0 || block.hasTag('minecraft:fire') || block.hasTag('minecraft:campfires')
 }
 
-// 脚下有东西托着、不高过一格，身位两格没有碰撞、没有水和岩浆，也不烫不扎。
+// 脚下有东西托着、不高过一格，身位两格没有碰撞、没有水和岩浆，也不烫不扎。脚边铺着地毯不碍事。
 function everlitOldStand(level, x, y, z) {
+  var Y = Java.loadClass('net.minecraft.core.Direction$Axis').Y
   for (var up = 0; up < 2; up++) {
     var at = everlitOldPos(x, y + up, z)
     var state = level.getBlockState(at)
-    if (!state.getCollisionShape(level, at).isEmpty() || !state.getFluidState().isEmpty() || everlitOldHarm(level.getBlock(x, y + up, z))) return false
+    var body = state.getCollisionShape(level, at)
+    if (!body.isEmpty() && (up == 1 || Number(body.max(Y)) > 0.2) || !state.getFluidState().isEmpty() || everlitOldHarm(level.getBlock(x, y + up, z))) return false
   }
   var below = everlitOldPos(x, y - 1, z)
   var shape = level.getBlockState(below).getCollisionShape(level, below)
   if (shape.isEmpty() || everlitOldHarm(level.getBlock(x, y - 1, z))) return false
-  return Number(shape.max(Java.loadClass('net.minecraft.core.Direction$Axis').Y)) <= 1
+  return Number(shape.max(Y)) <= 1
 }
 
 // 钟边上能站人的一格，由近到远，最后才是钟顶上。一格都没有就是 null。

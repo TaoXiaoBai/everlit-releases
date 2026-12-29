@@ -33,11 +33,16 @@ for _ in $(seq 1 120); do
   sleep 5
 done
 grep -E 'Done \([0-9.]+s\)!' "$OUT/server-console.log" || echo "专服没有起来"
-# 开测之前核对监听地址。有一个不是回环就停下，客户端不启动。
-PORTS="$(pgrep -f unix_args.txt | sed 's/.*/pid=&,/' | paste -sd'|')"
-ss -Hlntup 2>/dev/null | grep -E "${PORTS:-没有进程}" | awk '{print $1, $5}' | sort -u > "$OUT/listen.txt"
+# 开测之前核对监听地址。游戏端口有一个不是回环就停下，客户端不启动。
+GAMEPID="$(pgrep -f unix_args.txt | tail -1)"
+ss -Hlntup 2>/dev/null | grep "pid=${GAMEPID:-没有进程}," | awk '{print $1, $5}' | sort -u > "$OUT/listen.txt"
 cat "$OUT/listen.txt"
-if ! grep -q ':25565$' "$OUT/listen.txt" || grep -vqE '^(tcp|udp) (127\.0\.0\.1|\[::ffff:127\.0\.0\.1\]|\[::1\]):[0-9]+$' "$OUT/listen.txt"; then
+# 别的模组也可能开端口。留一份全部线程的快照，查得到是谁开的。
+if grep -vqE '^(tcp|udp) (127\.0\.0\.1|\[::ffff:127\.0\.0\.1\]|\[::1\]):[0-9]+$' "$OUT/listen.txt"; then
+  "${JAVA_HOME:+$JAVA_HOME/bin/}jstack" -l "$GAMEPID" > "$OUT/listen-threads.txt" 2>&1
+  sleep 15; ss -Hlnup 2>/dev/null | grep "pid=$GAMEPID," > "$OUT/listen-again.txt"
+fi
+if ! grep -q '^tcp .*:25565$' "$OUT/listen.txt" || grep '^tcp' "$OUT/listen.txt" | grep -vqE '^tcp (127\.0\.0\.1|\[::ffff:127\.0\.0\.1\]|\[::1\]):[0-9]+$'; then
   echo "监听地址不只是本机，不往下测"
   echo stop > stdin.fifo; sleep 20; kill -9 "$SERVER_PID" 2>/dev/null; kill "$HOLD" 2>/dev/null
   : > "$OUT/client-console.log"

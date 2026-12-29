@@ -1020,7 +1020,7 @@ function everlitSelftestFooting(level) {
   try {
     var good = [['stone', 'air', 'air'], ['stone_slab', 'air', 'air'], ['dirt_path', 'air', 'air'], ['stone', 'white_carpet', 'air']]
     var bad = [['air', 'air', 'air'], ['stone', 'stone', 'air'], ['stone', 'air', 'stone'], ['oak_fence', 'air', 'air'], ['stone_brick_wall', 'air', 'air'],
-      ['stone', 'water', 'air'], ['stone', 'lava', 'air'], ['magma_block', 'air', 'air'], ['campfire', 'air', 'air'], ['stone', 'powder_snow', 'air'], ['stone', 'cobweb', 'air']]
+      ['stone', 'water', 'air'], ['stone', 'lava', 'air'], ['magma_block', 'air', 'air'], ['campfire', 'air', 'air'], ['stone', 'powder_snow', 'air'], ['stone', 'cobweb', 'air'], ['stone', 'stone_slab', 'air'], ['stone', 'air', 'white_carpet']]
     var wrong = good.filter(function (row) { return !put(row[0], row[1], row[2]) }).concat(bad.filter(function (row) { return put(row[0], row[1], row[2]) }))
     everlitSelftestRecord('旧城：落脚点认得清实心、半砖、水火和压顶', !wrong.length, JSON.stringify(wrong))
   } finally {
