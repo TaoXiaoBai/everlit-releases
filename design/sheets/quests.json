@@ -20428,6 +20428,110 @@
      ],
      "optional": true,
      "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch2_way_gate",
+     "title": "给门留个记号",
+     "icon": "minecraft:obsidian",
+     "pos": [
+      1.25,
+      10.25
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "阿棠摊开地图。烧焦的那一角，正好是回家的路。出发前带上纸和两支普通火把。沿途找四块玄武岩，也可以借用现成的路标。",
+      "",
+      "选做。第一盏灯亮后，在主世界点燃下界门。主手拿纸，蹲下右击紧挨紫色门面的黑曜石，再穿过这扇门。纸会留下，下界这头的门也记下了。",
+      "",
+      "忘了位置？在下界拿纸蹲下右击黑曜石，查看门或返程路标的坐标。想换门就回主世界照旧点门框，读完提示再确认。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:wayhome/gate",
+       "name": "从记下的门走进下界"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch2_way_posts",
+     "title": "火把朝哪边",
+     "icon": "minecraft:basalt",
+     "pos": [
+      2.5,
+      10.25
+     ],
+     "deps": [
+      "ch2_way_gate"
+     ],
+     "text": [
+      "挑一段能安全走过去再折返的路。离门走出一段，叠两块玄武岩。在上面那块朝向门的一侧插普通火把。主手拿纸，蹲下右击这支火把。",
+      "",
+      "再走一段，立第二根。这次火把朝第一根。两根都离门至少六格，彼此也隔六格以上，按水平距离算。斜着走就选更正对来路的一面。",
+      "",
+      "可以借用别人的路标。只认自己读过的两处，纸和路标都不消耗。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:wayhome/posts",
+       "name": "查验两处朝向来路的路标"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch2_way_trace",
+     "title": "倒着读地图",
+     "icon": "minecraft:torch",
+     "pos": [
+      3.75,
+      10.25
+     ],
+     "deps": [
+      "ch2_way_posts"
+     ],
+     "text": [
+      "顺着第一根到第二根的方向，走过第二根至少四格。等看见折返提示，再掉头。",
+      "",
+      "照旧拿纸蹲下右击火把，先读第二根，再读第一根。记的是柱子的位置，火把掉了补上就行。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:wayhome/trace",
+       "name": "先认第二根，再认第一根"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch2_way_home",
+     "title": "到了",
+     "icon": "minecraft:paper",
+     "pos": [
+      5,
+      10.25
+     ],
+     "deps": [
+      "ch2_way_trace"
+     ],
+     "text": [
+      "沿着火把指的方向回到最初记下的下界门，从这扇门回主世界。换门、用回程石或死亡回家都不算。走错门可以回去再试。",
+      "",
+      "阿棠把那张纸折好，塞进鞍袋。这次，她不用拆开信也知道上面写的是什么了。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:wayhome/home",
+       "name": "从记下的下界门回主世界"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
     }
    ]
   },

@@ -304,7 +304,7 @@ hash = "303b271c8952542d38fa21d3a9d6bb8bcffd53967d3d193e4147f85942c89ef7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch2_gears.snbt"
-hash = "b397458f98ecb89b326639586bc1a3c761c41fa44d0d2f42e4df3c0d119519ba"
+hash = "4d084838517685d254b9500d29e81e5f1bf5c8904aebfdf8905679ed703551a2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch3_steam.snbt"
@@ -1272,11 +1272,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "68764dc7ef5438f0d7d77f6097e04441fcd6758fac7d6f5b67cfca10b982c59e"
+hash = "66c80c0dc7826a9081ae612e92fa5849cbb95b1b80bffa12761e18cbde7d7428"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "347c0043c93199d620ec57cd32e6e92f6502798c17f127189e73033b696ff730"
+hash = "92a819e107b36cecee037eea05a7b4740137877d2353a786eec2130b700ee5b4"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -7951,6 +7951,22 @@ file = "kubejs/data/everlit/advancements/vigil/unhurt.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/wayhome/gate.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/wayhome/home.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/wayhome/posts.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/wayhome/trace.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/forge/biome_modifier/remove_iceandfire_silver.json"
 hash = "9743f17a56043e5a32d660ccf082d233a010b25c0f7407d0743f4b6d84d55307"
 
@@ -8415,6 +8431,10 @@ file = "kubejs/server_scripts/everlit_volcano.js"
 hash = "1a55e27a9481a0a126c3b32e9accb2b347defb080ee1a3d310c437a4ff29f8d6"
 
 [[files]]
+file = "kubejs/server_scripts/everlit_wayhome.js"
+hash = "f2e4635cd13d2ace61a44d1d3703ccbac770e199ff278af369b5079c7f9792b6"
+
+[[files]]
 file = "kubejs/server_scripts/everlit_week.js"
 hash = "6c7d7b0f614267a666e6c662424e4aa3553849405b31ad101068b525231b2e0e"
 
@@ -8432,7 +8452,7 @@ hash = "f7bfc8fd5dacd3af400c417aae23d244a2a5d2cc72640bcbd065f1bbb6c52464"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_forge_hooks.js"
-hash = "b597a65fe7e077ca5934f7691dfbe2de55b6edddd0da945ca5577f564776b5bf"
+hash = "7ec921c9ec73d3662d0bef5ab492c843a58b4a5a3278ebacad7be5d4f603e445"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_generated_registry.js"

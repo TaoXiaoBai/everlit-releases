@@ -60,6 +60,7 @@ function everlitGuard(name, action, event) {
 
 ForgeEvents.onEvent('net.minecraftforge.event.entity.EntityTravelToDimensionEvent', function (event) {
   everlitGuard('维度门槛', global.everlitOnTravel, event)
+  if (global.everlitWayLeave) everlitGuard('回家的路出发', global.everlitWayLeave, event)
 })
 
 // ---------- 灯塔半径内不刷敌对生物（docs/DESIGN.md 第 6 节） ----------
@@ -140,6 +141,7 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerInteractEvent$
 // 仅在跨维成功后计站。传送申请可能被维度门槛取消。
 ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerEvent$PlayerChangedDimensionEvent', function (event) {
   if (global.everlitTrialTravel) everlitGuard('速通到站', global.everlitTrialTravel, event)
+  if (global.everlitWayArrive) everlitGuard('回家的路到站', global.everlitWayArrive, event)
   if (global.everlitDangerNotice) everlitGuard('塔外威胁提示', global.everlitDangerNotice, event)
 })
 

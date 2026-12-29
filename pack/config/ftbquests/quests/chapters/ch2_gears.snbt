@@ -1309,6 +1309,114 @@
 			x: -2.0d
 			y: 14.0d
 		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
+				"{everlit.quest.ch2_way_gate.text0}"
+				""
+				"{everlit.quest.ch2_way_gate.text2}"
+				""
+				"{everlit.quest.ch2_way_gate.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:obsidian"
+			id: "367F5E0246902DCD"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:wayhome/gate"
+					criterion: ""
+					id: "45CCDBE4795AA5CC"
+					title: "{everlit.quest.ch2_way_gate.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch2_way_gate.title}"
+			x: 1.25d
+			y: 10.25d
+		}
+		{
+			dependencies: ["367F5E0246902DCD"]
+			description: [
+				"{everlit.quest.ch2_way_posts.text0}"
+				""
+				"{everlit.quest.ch2_way_posts.text2}"
+				""
+				"{everlit.quest.ch2_way_posts.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:basalt"
+			id: "6ADC12902A36709B"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:wayhome/posts"
+					criterion: ""
+					id: "6842812BBB45CFE6"
+					title: "{everlit.quest.ch2_way_posts.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch2_way_posts.title}"
+			x: 2.5d
+			y: 10.25d
+		}
+		{
+			dependencies: ["6ADC12902A36709B"]
+			description: [
+				"{everlit.quest.ch2_way_trace.text0}"
+				""
+				"{everlit.quest.ch2_way_trace.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:torch"
+			id: "42172D354B47919B"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:wayhome/trace"
+					criterion: ""
+					id: "6C505B9AF7C4644B"
+					title: "{everlit.quest.ch2_way_trace.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch2_way_trace.title}"
+			x: 3.75d
+			y: 10.25d
+		}
+		{
+			dependencies: ["42172D354B47919B"]
+			description: [
+				"{everlit.quest.ch2_way_home.text0}"
+				""
+				"{everlit.quest.ch2_way_home.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:paper"
+			id: "60F18610CB24B8E5"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:wayhome/home"
+					criterion: ""
+					id: "63EB6E413DEF9F2E"
+					title: "{everlit.quest.ch2_way_home.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch2_way_home.title}"
+			x: 5.0d
+			y: 10.25d
+		}
 	]
 	subtitle: ["{everlit.chapter.ch2.sub0}"]
 	title: "{everlit.chapter.ch2.title}"

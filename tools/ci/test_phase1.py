@@ -331,12 +331,34 @@ class Expansion(unittest.TestCase):
         self.pages = {c["key"]: c for c in self.book["chapters"]}
         self.quests = {q["key"]: q for c in self.pages.values() for q in c["quests"]}
 
+    def test_chapter_two_wayhome(self):
+        page = self.pages["ch2"]
+        self.assertEqual(page["group"], "main")
+        names = ("gate", "posts", "trace", "home")
+        keys = {"ch2_way_" + name for name in names}
+        self.assertEqual({q["key"] for q in page["quests"] if q["key"].startswith("ch2_way_")}, keys)
+        for q in self.quests.values():
+            if q["key"] not in keys:
+                self.assertFalse(keys.intersection(q.get("deps", [])), q["key"])
+        previous = "ch2_start"
+        for name in names:
+            card = self.quests["ch2_way_" + name]
+            self.assertEqual(card["deps"], [previous])
+            self.assertTrue(card["optional"] and card["hide_until_deps_complete"])
+            self.assertFalse(card.get("repeatable") or card.get("rewards"))
+            self.assertEqual([t["advancement"] for t in card["tasks"]], ["everlit:wayhome/" + name])
+            proof = ci_inputs.ROOT / f"pack/kubejs/data/everlit/advancements/wayhome/{name}.json"
+            self.assertEqual(json.loads(proof.read_text(encoding="utf-8")),
+                             {"criteria": {"record": {"trigger": "minecraft:impossible"}}})
+            previous = card["key"]
+        self.assertEqual(self.quests["ch2_mail_2"]["tasks"], [{"have": "minecraft:basalt", "count": 12}])
+
     def test_optional_recovery(self):
         import subprocess
         root = ci_inputs.ROOT
         page = self.pages["recovery"]
         self.assertEqual(page["group"], "works")
-        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 386)
+        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 390)
         keys = {q["key"] for q in page["quests"]}
         self.assertEqual(len(keys), 13)
         for quest in self.quests.values():
@@ -416,7 +438,7 @@ class Expansion(unittest.TestCase):
         root = ci_inputs.ROOT
         page = self.pages["salvage"]
         self.assertEqual(page["group"], "harbor")
-        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 386)
+        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 390)
         keys = {q["key"] for q in page["quests"]}
         self.assertEqual(len(keys), 15)
         for quest in self.quests.values():
