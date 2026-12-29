@@ -31077,7 +31077,8 @@
        "item": "everlit:guild_coin_nexus",
        "count": 10
       }
-     ]
+     ],
+     "hide_dependency_lines": true
     },
     {
      "key": "challenge_ultimate",
@@ -31107,7 +31108,8 @@
        "item": "everlit:guild_coin_nexus",
        "count": 10
       }
-     ]
+     ],
+     "hide_dependency_lines": true
     },
     {
      "key": "challenge_gaia_ingot",
@@ -31134,7 +31136,8 @@
        "item": "everlit:guild_coin_arcane",
        "count": 10
       }
-     ]
+     ],
+     "hide_dependency_lines": true
     },
     {
      "key": "challenge_archmage",
@@ -31161,7 +31164,8 @@
        "item": "everlit:guild_coin_arcane",
        "count": 10
       }
-     ]
+     ],
+     "hide_dependency_lines": true
     },
     {
      "key": "challenge_marks",
@@ -31267,7 +31271,8 @@
        "count": 20
       }
      ],
-     "icon": "everlit:mark_ender_guardian"
+     "icon": "everlit:mark_ender_guardian",
+     "hide_dependency_lines": true
     },
     {
      "key": "challenge_discs",
@@ -31313,7 +31318,8 @@
        "count": 20
       }
      ],
-     "icon": "cataclysm:music_disc_ignis"
+     "icon": "cataclysm:music_disc_ignis",
+     "hide_dependency_lines": true
     },
     {
      "key": "challenge_shards",
@@ -31357,7 +31363,8 @@
        "count": 5
       }
      ],
-     "icon": "everlit:beacon_shard_ch5"
+     "icon": "everlit:beacon_shard_ch5",
+     "hide_dependency_lines": true
     },
     {
      "key": "challenge_life",
@@ -31388,7 +31395,8 @@
        "item": "everlit:guild_coin_harvest",
        "count": 10
       }
-     ]
+     ],
+     "hide_dependency_lines": true
     },
     {
      "key": "challenge_outbound_2",
@@ -31873,7 +31881,8 @@
        "count": 10
       }
      ],
-     "hide_until_deps_complete": true
+     "hide_until_deps_complete": true,
+     "hide_dependency_lines": true
     },
     {
      "key": "challenge_rate_nexus",
@@ -31902,7 +31911,8 @@
        "count": 10
       }
      ],
-     "hide_until_deps_complete": true
+     "hide_until_deps_complete": true,
+     "hide_dependency_lines": true
     },
     {
      "key": "challenge_rate_arcane",
@@ -31931,7 +31941,8 @@
        "count": 10
       }
      ],
-     "hide_until_deps_complete": true
+     "hide_until_deps_complete": true,
+     "hide_dependency_lines": true
     },
     {
      "key": "challenge_rate_expedition",
@@ -31960,7 +31971,8 @@
        "count": 10
       }
      ],
-     "hide_until_deps_complete": true
+     "hide_until_deps_complete": true,
+     "hide_dependency_lines": true
     },
     {
      "key": "challenge_rate_harvest",
@@ -31989,7 +32001,8 @@
        "count": 10
       }
      ],
-     "hide_until_deps_complete": true
+     "hide_until_deps_complete": true,
+     "hide_dependency_lines": true
     },
     {
      "key": "challenge_rate_builder",
@@ -32018,7 +32031,8 @@
        "count": 10
       }
      ],
-     "hide_until_deps_complete": true
+     "hide_until_deps_complete": true,
+     "hide_dependency_lines": true
     },
     {
      "key": "challenge_strike_zombie",
@@ -32047,7 +32061,8 @@
        "count": 5
       }
      ],
-     "hide_until_deps_complete": true
+     "hide_until_deps_complete": true,
+     "hide_dependency_lines": true
     },
     {
      "key": "challenge_strike_skeleton",
@@ -32076,7 +32091,8 @@
        "count": 5
       }
      ],
-     "hide_until_deps_complete": true
+     "hide_until_deps_complete": true,
+     "hide_dependency_lines": true
     },
     {
      "key": "challenge_strike_creeper",
@@ -32105,7 +32121,8 @@
        "count": 5
       }
      ],
-     "hide_until_deps_complete": true
+     "hide_until_deps_complete": true,
+     "hide_dependency_lines": true
     },
     {
      "key": "challenge_race_nether",
@@ -32118,7 +32135,8 @@
       "challenge_intro"
      ],
      "text": [
-      "点亮五级塔后在主世界输入 /everlit_race nether。本人在 60 秒内依次进入下界，最后返回主世界。允许途经其他维度。重开命令会清掉上次路线，离线时间照算。"
+      "点亮五级塔后在主世界输入 /everlit_race nether。本人在 60 秒内依次进入下界，最后返回主世界。允许途经其他维度。重开命令会清掉上次路线，离线时间照算。",
+      "完成以后还可以重跑，只记你最快的一次，奖励不再发。输入 /everlit_race top nether 看本服前十。"
      ],
      "tasks": [
       {
@@ -32134,7 +32152,8 @@
        "count": 10
       }
      ],
-     "hide_until_deps_complete": true
+     "hide_until_deps_complete": true,
+     "hide_dependency_lines": true
     },
     {
      "key": "challenge_race_sky",
@@ -32147,7 +32166,8 @@
       "challenge_intro"
      ],
      "text": [
-      "点亮五级塔后在主世界输入 /everlit_race sky。本人在 180 秒内依次进入暮色森林、天境，最后返回主世界。允许途经其他维度。重开命令会清掉上次路线，离线时间照算。"
+      "点亮五级塔后在主世界输入 /everlit_race sky。本人在 180 秒内依次进入暮色森林、天境，最后返回主世界。允许途经其他维度。重开命令会清掉上次路线，离线时间照算。",
+      "完成以后还可以重跑，只记你最快的一次，奖励不再发。输入 /everlit_race top sky 看本服前十。"
      ],
      "tasks": [
       {
@@ -32163,7 +32183,8 @@
        "count": 15
       }
      ],
-     "hide_until_deps_complete": true
+     "hide_until_deps_complete": true,
+     "hide_dependency_lines": true
     },
     {
      "key": "challenge_race_end",
@@ -32176,7 +32197,8 @@
       "challenge_intro"
      ],
      "text": [
-      "点亮五级塔后在主世界输入 /everlit_race end。本人在 300 秒内依次进入深园、彼方、末地，最后返回主世界。允许途经其他维度。重开命令会清掉上次路线，离线时间照算。"
+      "点亮五级塔后在主世界输入 /everlit_race end。本人在 300 秒内依次进入深园、彼方、末地，最后返回主世界。允许途经其他维度。重开命令会清掉上次路线，离线时间照算。",
+      "完成以后还可以重跑，只记你最快的一次，奖励不再发。输入 /everlit_race top end 看本服前十。"
      ],
      "tasks": [
       {
@@ -32192,7 +32214,8 @@
        "count": 20
       }
      ],
-     "hide_until_deps_complete": true
+     "hide_until_deps_complete": true,
+     "hide_dependency_lines": true
     },
     {
      "key": "challenge_seal_5",
@@ -45135,7 +45158,8 @@
       "master_builder_desk"
      ],
      "text": [
-      "提交 8 枚营造会声望币。本行会每笔加单额外付一枚。"
+      "提交 8 枚营造会声望币。本行会每笔加单额外付一枚。",
+      "个人加成每级主手拿着方块时移速增加2%。同组五个节点各计一级，本局点亮一、二、四、五、七级灯塔依次解锁上限。"
      ],
      "tasks": [
       {
@@ -45226,7 +45250,8 @@
      ],
      "text": [
       "提交 32 枚营造会声望币。加单增益延至三分钟，第四档再加一枚营造会声望币，常规合计三枚。",
-      "精通 IV 级还需上交 1 枚精通令。"
+      "精通 IV 级还需上交 1 枚精通令。",
+      "个人加成每级和村民、流浪商人每成交一次多得1点经验。同组五个节点各计一级，本局点亮一、二、四、五、七级灯塔依次解锁上限。"
      ],
      "tasks": [
       {
@@ -53565,7 +53590,8 @@
       "master_builder_lead"
      ],
      "text": [
-      "交 8 枚营造会声望币。在1级或更高的亮塔，主手棕色染料，副手放普通石头 5 个，蹲下右键核心座。得到石砖 4 个。染料保留。"
+      "交 8 枚营造会声望币。在1级或更高的亮塔，主手棕色染料，副手放普通石头 5 个，蹲下右键核心座。得到石砖 4 个。染料保留。",
+      "个人加成每级主手拿着方块时移速增加2%。同组五个节点各计一级，本局点亮一、二、四、五、七级灯塔依次解锁上限。"
      ],
      "tasks": [
       {
@@ -53594,7 +53620,8 @@
       "master_builder_stone_bricks_open"
      ],
      "text": [
-      "交 16 枚营造会声望币。每批只收石头 4 个，仍出石砖 4 个。"
+      "交 16 枚营造会声望币。每批只收石头 4 个，仍出石砖 4 个。",
+      "个人加成每级主手拿着方块时移速增加2%。同组五个节点各计一级，本局点亮一、二、四、五、七级灯塔依次解锁上限。"
      ],
      "tasks": [
       {
@@ -53623,7 +53650,8 @@
       "master_builder_stone_bricks_trim"
      ],
      "text": [
-      "交 24 枚营造会声望币。主手拿几份棕色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+      "交 24 枚营造会声望币。主手拿几份棕色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。",
+      "个人加成每级主手拿着方块时移速增加2%。同组五个节点各计一级，本局点亮一、二、四、五、七级灯塔依次解锁上限。"
      ],
      "tasks": [
       {
@@ -53652,7 +53680,8 @@
       "master_builder_stone_bricks_batch"
      ],
      "text": [
-      "交 32 枚营造会声望币。每批另得石砖台阶 1 个。给副产物留一个空位。"
+      "交 32 枚营造会声望币。每批另得石砖台阶 1 个。给副产物留一个空位。",
+      "个人加成每级主手拿着方块时移速增加2%。同组五个节点各计一级，本局点亮一、二、四、五、七级灯塔依次解锁上限。"
      ],
      "tasks": [
       {
@@ -53921,7 +53950,8 @@
       "master_builder_lead"
      ],
      "text": [
-      "交 8 枚营造会声望币。在4级或更高的亮塔，主手棕色染料，副手放普通花岗岩 5 个，蹲下右键核心座。得到磨制花岗岩 4 个。染料保留。"
+      "交 8 枚营造会声望币。在4级或更高的亮塔，主手棕色染料，副手放普通花岗岩 5 个，蹲下右键核心座。得到磨制花岗岩 4 个。染料保留。",
+      "个人加成每级和村民、流浪商人每成交一次多得1点经验。同组五个节点各计一级，本局点亮一、二、四、五、七级灯塔依次解锁上限。"
      ],
      "tasks": [
       {
@@ -53950,7 +53980,8 @@
       "master_builder_polished_granite_open"
      ],
      "text": [
-      "交 16 枚营造会声望币。每批只收花岗岩 4 个，仍出磨制花岗岩 4 个。"
+      "交 16 枚营造会声望币。每批只收花岗岩 4 个，仍出磨制花岗岩 4 个。",
+      "个人加成每级和村民、流浪商人每成交一次多得1点经验。同组五个节点各计一级，本局点亮一、二、四、五、七级灯塔依次解锁上限。"
      ],
      "tasks": [
       {
@@ -53979,7 +54010,8 @@
       "master_builder_polished_granite_trim"
      ],
      "text": [
-      "交 24 枚营造会声望币。主手拿几份棕色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。"
+      "交 24 枚营造会声望币。主手拿几份棕色染料就最多做几批，上限四批。副手原料不够时只做整批。拿一份仍只做一批。",
+      "个人加成每级和村民、流浪商人每成交一次多得1点经验。同组五个节点各计一级，本局点亮一、二、四、五、七级灯塔依次解锁上限。"
      ],
      "tasks": [
       {
@@ -54008,7 +54040,8 @@
       "master_builder_polished_granite_batch"
      ],
      "text": [
-      "交 32 枚营造会声望币。每批另得花岗岩台阶 1 个。给副产物留一个空位。"
+      "交 32 枚营造会声望币。每批另得花岗岩台阶 1 个。给副产物留一个空位。",
+      "个人加成每级和村民、流浪商人每成交一次多得1点经验。同组五个节点各计一级，本局点亮一、二、四、五、七级灯塔依次解锁上限。"
      ],
      "tasks": [
       {
@@ -123212,6 +123245,20 @@
    "everlit_master_builder_polished_diorite_trim",
    "everlit_master_builder_polished_diorite_batch",
    "everlit_master_builder_polished_diorite_save"
+  ],
+  "placesave": [
+   "everlit_master_builder_pay",
+   "everlit_master_builder_stone_bricks_open",
+   "everlit_master_builder_stone_bricks_trim",
+   "everlit_master_builder_stone_bricks_batch",
+   "everlit_master_builder_stone_bricks_save"
+  ],
+  "merchant": [
+   "everlit_master_builder_lead",
+   "everlit_master_builder_polished_granite_open",
+   "everlit_master_builder_polished_granite_trim",
+   "everlit_master_builder_polished_granite_batch",
+   "everlit_master_builder_polished_granite_save"
   ]
  }
 }

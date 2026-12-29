@@ -8,6 +8,8 @@ on:
     branches: [dev]
     paths:
       - "tools/ci/join/**"
+      - "pack/mods/**"
+      - "pack/config/packetfixer.properties"
       - ".github/workflows/join.yml"
   workflow_dispatch:
 

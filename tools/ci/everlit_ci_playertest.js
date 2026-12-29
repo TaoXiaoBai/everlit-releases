@@ -355,6 +355,23 @@ function everlitPlayertestRun(server, player) {
       server.runCommandSilent('execute as ' + everlitPlayertestTarget(player) + ' run everlit_race nether')
       everlitPlayertestRecord('下界速通起点按本人记账', String(bank.getString(race + 'route')) == 'nether' &&
         bank.getInt(race + 'next') == 1, id)
+      var board = global.everlitRace
+      var kept = String(bank.getString('everlit_race_top_nether'))
+      bank.remove('everlit_race_top_nether')
+      try {
+        everlitPlayertestRecord('游玩时间读得到', board.played(player) > 0, board.time(board.played(player)))
+        var first = board.record(player, 'nether', 31000)
+        var slower = board.record(player, 'nether', 32000)
+        var rows = board.rows(server, 'nether')
+        everlitPlayertestRecord('本服排行只留最快一次', first == 1 && slower == 0 && rows.length == 1 && rows[0].t == 31000 &&
+          rows[0].id == String(id) && rows[0].n.length > 0, JSON.stringify(rows))
+        server.runCommandSilent('execute as ' + everlitPlayertestTarget(player) + ' run everlit_race top nether')
+        server.runCommandSilent('execute as ' + everlitPlayertestTarget(player) + ' run everlit_race clear nether')
+        everlitPlayertestRecord('管理员可以清空一张榜', !board.rows(server, 'nether').length, '')
+      } finally {
+        if (kept) bank.putString('everlit_race_top_nether', kept)
+        else bank.remove('everlit_race_top_nether')
+      }
     } finally {
       if (!had) player.stages.remove('everlit_lit_ch5')
       bank.remove(rate + 'count')
@@ -363,6 +380,48 @@ function everlitPlayertestRun(server, player) {
       bank.remove(race + 'route')
       bank.remove(race + 'start')
       bank.remove(race + 'next')
+    }
+  })
+
+  everlitPlayertestGroup('营造两项加成', function () {
+    var Hand = Java.loadClass('net.minecraft.world.InteractionHand')
+    var Attr = Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes').MOVEMENT_SPEED
+    var speed = player.getAttribute(Attr)
+    var hand = player.getMainHandItem().copy()
+    var added = []
+    var give = function (key) {
+      if (player.stages.has(key)) return
+      player.stages.add(key)
+      added.push(key)
+    }
+    var villager = null
+    try {
+      player.setItemInHand(Hand.MAIN_HAND, Item.of('minecraft:stick'))
+      global.everlitPerks.placesave.slice(0, 2).forEach(give)
+      global.everlitPerks.merchant.slice(0, 2).forEach(give)
+      give('everlit_lit_ch1')
+      give('everlit_lit_ch2')
+      global.everlitPerkTest.refresh(player, false)
+      var base = speed.getValue()
+      player.setItemInHand(Hand.MAIN_HAND, Item.of('minecraft:stone_bricks'))
+      global.everlitPerkTest.refresh(player, false)
+      var carry = speed.getValue()
+      player.setItemInHand(Hand.MAIN_HAND, Item.of('minecraft:stick'))
+      global.everlitPerkTest.refresh(player, false)
+      everlitPlayertestRecord('拿着方块走得快，放下就恢复', carry > base * 1.02 && carry < base * 1.05 &&
+        Math.abs(speed.getValue() - base) < 0.000001, base + ' -> ' + carry)
+      // 走真的 Forge 事件，确认挂钩接上了。
+      var Deal = Java.loadClass('net.minecraftforge.event.entity.player.TradeWithVillagerEvent')
+      var Offer = Java.loadClass('net.minecraft.world.item.trading.MerchantOffer')
+      villager = player.level.createEntity('minecraft:villager')
+      var points = player.totalExperience
+      Java.loadClass('net.minecraftforge.common.MinecraftForge').EVENT_BUS.post(
+        new Deal(player, new Offer(Item.of('minecraft:emerald'), Item.of('minecraft:bread'), 1, 1, 0), villager))
+      everlitPlayertestRecord('和村民成交多得两点经验', player.totalExperience - points == 2, player.totalExperience - points)
+    } finally {
+      player.setItemInHand(Hand.MAIN_HAND, hand)
+      added.forEach(function (key) { player.stages.remove(key) })
+      global.everlitPerkTest.refresh(player, false)
     }
   })
 

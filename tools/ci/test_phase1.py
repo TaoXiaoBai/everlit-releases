@@ -80,6 +80,13 @@ def legacy_page(chapter, count):
     return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
 
 
+def everlit_lang(locale):
+    """玩家看到的文字。中文正文按面板宽度排过行，这里换回源表原文再逐字核对。"""
+    path = ci_inputs.ROOT / "pack/kubejs/assets/everlit/lang" / (locale + ".json")
+    values = json.loads(path.read_text(encoding="utf-8"))
+    return everlit_quests.unwrap_zh(everlit_quests.load(ci_inputs.ROOT), values) if locale == "zh_cn" else values
+
+
 class PowerLimits(unittest.TestCase):
     def test_fuel_time_and_new_world_default(self):
         root = ci_inputs.ROOT / "pack"
@@ -491,9 +498,10 @@ class Expansion(unittest.TestCase):
         for locale, entries, raw in (("zh_cn", zh, names), ("en_us", en, source)):
             actual = root / "pack/kubejs/assets/everlit/lang" / (locale + ".json")
             data = json.loads(actual.read_text(encoding="utf-8"))
+            plain = everlit_lang(locale)
             self.assertEqual(set(entries), set(back))
             for short, key in back.items():
-                self.assertEqual(data[short], everlit_quests.lang_value(raw[key]), key)
+                self.assertEqual(plain[short], everlit_quests.lang_value(raw[key]), key)
                 self.assertEqual(data[short], entries[short], key)
                 if short != key:
                     self.assertRegex(short, r"^everlit\.q\.[0-7][0-9a-f]{15}\.[dt]\d+$")
@@ -1479,7 +1487,7 @@ class Expansion(unittest.TestCase):
         for loc, marker, expected in [
                 ("zh_cn", "专家档", ("专家档加 2 块", "专家档 4 块", "专家档放 3 根", "2 块，分放两格", "专家档用 6 个")),
                 ("en_us", "Expert", ("2 in Expert", "4 in Expert", "3 in Expert", "separate slots", "6 in Expert"))]:
-            lang = json.loads((ci_inputs.ROOT / f"pack/kubejs/assets/everlit/lang/{loc}.json").read_text())
+            lang = everlit_lang(loc)
             for key, qty in zip(("nexus_kindling", "arcane_blank", "expedition_blank", "harvest_blank", "builder_blank"), expected):
                 line = lang[everlit_quests.client_key(f"everlit.quest.{key}.text0")]
                 self.assertIn(qty, line)
@@ -1557,7 +1565,7 @@ class Expansion(unittest.TestCase):
             "final_supply": (7, "专家档 320 个", "320 in Expert"),
         }
         for loc in ("zh_cn", "en_us"):
-            lang = json.loads((ci_inputs.ROOT / f"pack/kubejs/assets/everlit/lang/{loc}.json").read_text())
+            lang = everlit_lang(loc)
             def text(key, n):
                 return lang[everlit_quests.client_key(f"everlit.quest.{key}.text{n}")]
             for key, (n, zh, en) in cards.items():
@@ -1611,7 +1619,7 @@ class Expansion(unittest.TestCase):
         self.assertFalse(any("artisan_expert" in other.get("deps", []) for other in self.quests.values()))
         for loc, words in [("zh_cn", ["研钵", "出染料", "两块铁板", "一粒铁", "十六个", "重启专服"]),
                            ("en_us", ["Mortar", "dye", "two iron plates", "iron nugget", "16 kindling", "restart"])]:
-            lang = json.loads((ci_inputs.ROOT / f"pack/kubejs/assets/everlit/lang/{loc}.json").read_text())
+            lang = everlit_lang(loc)
             text = " ".join(lang[everlit_quests.client_key(f"everlit.quest.artisan_expert.text{i}")]
                             for i, line in enumerate(q["text"]) if line)
             for word in words + ["/everlit_expert", "1–4", "5–7", "8–10", "11–13", "14–15"]:
@@ -1630,7 +1638,7 @@ class Expansion(unittest.TestCase):
                 ("zh_cn", "三档难度", ("首日", "登记首塔前", "查询不会改档", "不能撤销", "减半", "少四分之一", "重启专服")),
                 ("en_us", "Three Tiers", ("day one", "before registering", "Looking changes nothing", "permanent",
                                           "halved", "a quarter less", "server restarts"))]:
-            lang = json.loads((ci_inputs.ROOT / f"pack/kubejs/assets/everlit/lang/{loc}.json").read_text())
+            lang = everlit_lang(loc)
             lines = {key: [lang[everlit_quests.client_key(f"everlit.quest.{key}.text{i}")]
                            for i, line in enumerate(self.quests[key]["text"]) if line] for key in ("ch0_wake", "ch0_tier")}
             pointer, = [i for i, line in enumerate(lines["ch0_wake"]) if title in line]
@@ -1653,7 +1661,7 @@ class Expansion(unittest.TestCase):
         for loc, words, reference in [
                 ("zh_cn", ("1–9 级", "20 分钟", "专家档", "10 分钟", "新周目", "减半"), ("1–9 级", "灶台", "窑炉")),
                 ("en_us", ("1–9", "20 min", "Expert", "10 min", "new cycle", "halves"), ("1–9", "Hearth", "Kiln"))]:
-            lang = json.loads((ci_inputs.ROOT / f"pack/kubejs/assets/everlit/lang/{loc}.json").read_text())
+            lang = everlit_lang(loc)
             for quest, line in [("ch1_fuel", 5), ("harvest_fuel", 2), ("builder_fuel", 2), ("relay_25", 0)]:
                 text = lang[everlit_quests.client_key(f"everlit.quest.{quest}.text{line}")]
                 for word in words:
@@ -2270,8 +2278,7 @@ class Expansion(unittest.TestCase):
             self.assertEqual(self.quests["nexus_" + key]["tasks"], [{"have": "gtceu:" + item, "count": count}])
         for lang, terms in (("zh_cn", ("4 份粗锡或 2 份粗锡石", "遇水回撤", "12 份铜粉", "4 份锡粉", "5 块青铜板")),
                             ("en_us", ("4 Raw Tin or 2 Raw Cassiterite", "tunnel floods", "12 copper dust", "4 tin dust", "five Bronze Plates"))):
-            path = ci_inputs.ROOT / "pack/kubejs/assets/everlit/lang" / (lang + ".json")
-            lines = json.loads(path.read_text(encoding="utf-8"))
+            lines = everlit_lang(lang)
             guide = " ".join(v for k, v in lines.items() if k.startswith(
                 ("everlit.quest.guide_gt_tin.", "everlit.quest.nexus_bronze.", "everlit.quest.nexus_boiler.")))
             for term in (*terms, "EMI", "−20", "94", "−32", "72"):
@@ -2313,8 +2320,7 @@ class Expansion(unittest.TestCase):
                                   ("Hold the boiler", "both", "Nexus Guild", "register it", "then place it")),
         }
         for i, lang in enumerate(("zh_cn", "en_us")):
-            path = ci_inputs.ROOT / "pack/kubejs/assets/everlit/lang" / (lang + ".json")
-            lines = json.loads(path.read_text(encoding="utf-8"))
+            lines = everlit_lang(lang)
             for key, terms in hints.items():
                 with self.subTest(language=lang, quest=key):
                     for term in terms[i]:
@@ -2613,6 +2619,47 @@ class Expansion(unittest.TestCase):
         entry = [e for e in index["files"] if e["file"] == "config/modernfix-mixins.properties"]
         self.assertEqual(len(entry), 1)
         self.assertIsNot(entry[0].get("preserve"), True)
+
+    def test_quest_lines_miss_other_quests(self):
+        """挑战页的连线不从别的任务身上穿过去。同一行里挨个连过去的除外。"""
+        page = self.pages["challenge"]
+        spots = {q["key"]: q["pos"] for q in page["quests"]}
+        for quest in page["quests"]:
+            if quest.get("hide_dependency_lines"):
+                continue
+            for dep in quest.get("deps", []):
+                if dep not in spots or spots[dep][1] == quest["pos"][1]:
+                    continue
+                (ax, ay), (bx, by) = spots[dep], quest["pos"]
+                for key, (x, y) in spots.items():
+                    if key in (dep, quest["key"]):
+                        continue
+                    t = ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)
+                    if 0 < t < 1:
+                        away = ((ax + t * (bx - ax) - x) ** 2 + (ay + t * (by - ay) - y) ** 2) ** 0.5
+                        self.assertGreater(away, 0.5, (dep, quest["key"], key))
+
+    def test_quest_text_lines(self):
+        """中文正文的换行：数字和量词不分家，标点不放行首，英文词不拆开，每行放得进任务面板。"""
+        wrap, width = everlit_quests.wrap_zh, everlit_quests.text_width
+        self.assertEqual(width("锅炉 MV，·I"), 9 * 3 + 4 + 12 + 2 + 4)
+        self.assertEqual(wrap("21 种设备或部件要用第二章工艺核心。只选本队要用的。"), "21 种设备或部件要用第二章工艺核心。只选本\n队要用的。")
+        self.assertEqual(wrap("四、电压升到 MV。GregTech 这一步要先搭电力高炉炼铝。"),
+                         "四、电压升到 MV。GregTech 这一步要先搭电\n力高炉炼铝。")
+        self.assertEqual(wrap("短的一行 24 个。"), "短的一行 24 个。")
+        self.assertEqual(wrap("第一层：二十五格铺满二档外壳，一条边正中间换。"), "第一层：二十五格铺满二档外壳，一条边正\n中间换。")
+        wrapped = 0
+        for quest in self.quests.values():
+            for text in filter(str.strip, quest.get("text", [])):
+                lines = wrap(text).split("\n")
+                wrapped += len(lines) > 1
+                for index, line in enumerate(lines):
+                    self.assertTrue(line.strip(), text)
+                    self.assertTrue(width(line) <= 194 or " " not in line and line[:-1].isascii(), (text, line))
+                    if index:
+                        self.assertNotIn(line[0], "，。、；：！？）」』》”· ", text)
+                        self.assertNotRegex(lines[index - 1], r"\d$" if not line[0].isascii() else "$^", text)
+        self.assertGreater(wrapped, 5000)
 
     def test_login_names_fit(self):
         """四万多个物品的名单超过原版 1 MiB 的单包上限。少了这个模组或这份配置，谁都进不了独立服务器。"""
@@ -3649,7 +3696,7 @@ class PhaseOne(unittest.TestCase):
             ("en_us", ("Standard", "Expert", "first time", "4 tier I kindling", "4 string", "1 charcoal"),
              ("another Wick I", "upgrading", "keep Wick II", "new beacon", "Expert")),
         ):
-            lang = json.loads((pack / f"assets/everlit/lang/{locale}.json").read_text())
+            lang = everlit_lang(locale)
             for chapter, words in enumerate((first, second), 1):
                 line = lang[everlit_quests.client_key(f"everlit.quest.ch{chapter}_wick.text2")]
                 for word in words:

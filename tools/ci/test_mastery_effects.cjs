@@ -15,7 +15,8 @@ const classes={
   ForgeMod:{BLOCK_REACH:{get:()=>'reach'},ENTITY_REACH:{get:()=>'entity'},STEP_HEIGHT_ADDITION:{get:()=>'step'},SWIM_SPEED:{get:()=>'swim'}},
   TeamData:{get:()=>team},LootContextParams:{BLOCK_STATE:'state'}, UUID:{fromString:s=>s},
   AttributeModifier:class{constructor(id,name,amount,op){Object.assign(this,{id,name,amount,op})} getAmount(){return this.amount}},
-  AttributeModifier$Operation:{ADDITION:'add',MULTIPLY_BASE:'base'}
+  AttributeModifier$Operation:{ADDITION:'add',MULTIPLY_BASE:'base'},
+  BlockItem:class {}
 }
 let join,tick,drop,online,fishLoot
 const env={global:{},FTBQuestsEvents:{completed:f=>{env.trade=f}}, Item:{of:(id,count)=>({id,count})},Math:Object.create(Math),Java:{loadClass:s=>classes[s.split('.').pop()]},
@@ -28,9 +29,9 @@ function boot(){
 boot()
 const g=env.global
 const skills=g.everlitPerks
-assert.equal(Object.keys(skills).length,34)
+assert.equal(Object.keys(skills).length,36)
 const all=Object.values(skills).flat()
-assert.equal(new Set(all).size,170)
+assert.equal(new Set(all).size,180)
 assert.deepEqual(JSON.parse(JSON.stringify(skills)),book.mastery_perks)
 const quests=book.chapters.flatMap(c=>c.quests)
 for(const key of all){
@@ -41,7 +42,7 @@ const ledger=new Map()
 const server={persistentData:{getLong:k=>ledger.get(k)||0,putLong:(k,v)=>ledger.set(k,v),
   getInt:k=>ledger.get(k)||0,putInt:(k,v)=>ledger.set(k,v),remove:k=>ledger.delete(k)},players:{contains:p=>p===online,get:()=>online,size:()=>1}}
 function tool(damage,id='minecraft:iron_pickaxe'){
-  return {id,isEmpty:()=>false,isDamaged:()=>damage>0,getDamageValue:()=>damage,setDamageValue:v=>{damage=v}}
+  return {id,getItem:()=>({}),isEmpty:()=>false,isDamaged:()=>damage>0,getDamageValue:()=>damage,setDamageValue:v=>{damage=v}}
 }
 function login(state){
   const attributes={speed:stat(0.1),reach:stat(4.5),entity:stat(3),hp:stat(20),luck:stat(0),attack:stat(1),armor:stat(0),kb:stat(0),step:stat(0),swim:stat(1)}
@@ -223,4 +224,45 @@ login(new Set())
 verify(0)
 assert.deepEqual(catchFish(['minecraft:cod'],0),['minecraft:cod'])
 assert.equal(g.everlitPerkPayment(old,'commission','builder',20),0)
-console.log('170 mastery stages, 34 effects, 97 fixed orders and purchases, personal ownership, exclusions and replay tests passed')
+// 拿着方块才快，换手半秒内生效，不碰原来那项移速，也不叠两层。
+{
+  const got=new Set([...Object.values(skills).flat(),'everlit_lit_ch1','everlit_lit_ch2','everlit_lit_ch4','everlit_lit_ch5','everlit_lit_final'])
+  login(got)
+  const speed=()=>Math.round(online.attributes.speed.current()*1e6)/1e6
+  assert.equal(speed(),0.11)
+  const block={id:'minecraft:stone',getItem:()=>new classes.BlockItem(),isEmpty:()=>false,isDamaged:()=>false}
+  online.tool=block
+  refresh(10)
+  assert.equal(speed(),0.12)
+  refresh(20);refresh(100)
+  assert.equal(speed(),0.12)
+  refresh(107)
+  online.tool=tool(5)
+  refresh(107)
+  assert.equal(speed(),0.12)
+  refresh(110)
+  assert.equal(speed(),0.11)
+  online.tool=block
+  got.delete('everlit_lit_final')
+  refresh(120)
+  assert.equal(speed(),0.118)
+  got.add('everlit_lit_final')
+  online.spectator=true
+  refresh(200)
+  assert.equal(speed(),0.1)
+  online.spectator=false
+  refresh(300)
+  let deals=0
+  online.giveExperiencePoints=n=>{deals+=n}
+  g.everlitPerkDeal({getEntity:()=>online})
+  assert.equal(deals,5)
+  online.creative=true
+  g.everlitPerkDeal({getEntity:()=>online})
+  online.creative=false
+  g.everlitPerkDeal({getEntity:()=>({...online})})
+  assert.equal(deals,5)
+  login(new Set())
+  g.everlitPerkDeal({getEntity:()=>online})
+  assert.equal(deals,5)
+}
+console.log('180 mastery stages, 36 effects, 97 fixed orders and purchases, personal ownership, exclusions and replay tests passed')

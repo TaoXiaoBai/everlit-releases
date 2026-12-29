@@ -165,16 +165,6 @@ function everlitTourSteps(mc) {
     })
   }
   look(1280, 720, 3, 'zh_cn')
-  items('bar')
-  // 背包整理模组在背包下面画的存档条。关掉再存盘，把它自己写出来的格式打出来，照着放进整合包。
-  add('', 1500, function (m) {
-    m.setScreen(null)
-    Java.loadClass('org.anti_ad.mc.ipnext.config.GuiSettings').INSTANCE.getENABLE_PROFILES_UI().setValue(false)
-    Java.loadClass('org.anti_ad.mc.ipnext.config.SaveLoadManager').INSTANCE.save()
-  })
-  add('', 500, function () {
-    console.info('[everlit-tour] ipn ' + JsonIO.read('config/inventoryprofilesnext/inventoryprofiles.json'))
-  })
   items('s3')
   look(1280, 720, 2, '')
   ;['二阶', '三阶', '四阶', '五阶', '六阶', '七阶', '灯塔', '声望币', '专家'].forEach(function (word, i) { items('s2-' + i, '@everlit ' + word) })

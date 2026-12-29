@@ -750,7 +750,7 @@ def outputs(root: Path):
             source = header + "global.everlitMasteryStages = " + json.dumps(mastery, indent=2) + "\n"
             perks = quests.get("mastery_perks", {})
             nodes = [stage for row in perks.values() for stage in row]
-            if (len(perks) != 34 or any(len(row) != 5 for row in perks.values()) or set(nodes) - set(mastery)
+            if (len(perks) != 36 or any(len(row) != 5 for row in perks.values()) or set(nodes) - set(mastery)
                     or len(nodes) != len(set(nodes))):
                 raise ValueError("Each player bonus requires five distinct existing mastery stages")
             source += "global.everlitPerks = " + json.dumps(perks, indent=2) + "\n"

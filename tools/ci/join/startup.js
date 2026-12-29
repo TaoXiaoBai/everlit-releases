@@ -21,7 +21,7 @@ function everlitJoinStep(name) {
 
 // 向服务端的测试脚本问话，回话由 client.js 放进 global.everlitJoinReply。
 function everlitJoinAsk(mc, what) {
-  global.everlitJoinReply = null
+  global.everlitJoinReply = false
   mc.player.connection.sendCommand('everlit_ci ' + what)
 }
 

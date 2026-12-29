@@ -30,6 +30,10 @@ var EVERLIT_PERK_STATS = [
     EVERLIT_PERK_UUID.fromString('4ac0e751-1320-4097-b2a3-d19fece46185')]
 ]
 
+// 拿着能放的方块时才算的移速，和上面那项移速分开记。
+var EVERLIT_PERK_CARRY = EVERLIT_PERK_UUID.fromString('5d0f2f0a-4a8e-4f0e-9a37-3c1b6f2f7d18')
+var EVERLIT_PERK_BLOCK = Java.loadClass('net.minecraft.world.item.BlockItem')
+
 function everlitPerkRank(player, key) {
   var nodes = global.everlitPerks[key]
   var rank = 0
@@ -61,6 +65,7 @@ function everlitPerkRefresh(p, repair) {
     var rank = eligible ? everlitPerkRank(p, row[0]) : 0
     everlitPerkSet(p, row[1], row[4], rank * row[2], row[3])
   }
+  everlitPerkCarry(p)
   if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth())
   if (eligible && repair) {
     var stack = p.getMainHandItem()
@@ -70,6 +75,13 @@ function everlitPerkRefresh(p, repair) {
   }
 }
 
+function everlitPerkCarry(p) {
+  var stack = p.getMainHandItem()
+  var held = !p.isCreative() && !p.isSpectator() && stack && !stack.isEmpty() && stack.getItem() instanceof EVERLIT_PERK_BLOCK
+  everlitPerkSet(p, EVERLIT_PERK_ATTR.MOVEMENT_SPEED, EVERLIT_PERK_CARRY,
+    held ? everlitPerkRank(p, 'placesave') * 0.02 : 0, EVERLIT_PERK_OP.MULTIPLY_BASE)
+}
+
 // 登录、复活、切换模式和任务领奖后按同一 UUID 重建，不重复叠加。
 PlayerEvents.loggedIn(function (event) {
   everlitPerkRefresh(event.player, false)
@@ -77,9 +89,14 @@ PlayerEvents.loggedIn(function (event) {
 })
 ServerEvents.tick(function (event) {
   var server = event.server
-  if (server.tickCount % 100 != 0) return
+  if (server.tickCount % 10 != 0) return
   var players = server.players
-  for (var i = 0; i < players.size(); i++) everlitPerkRefresh(players.get(i), server.tickCount % 1200 == 0)
+  // 手里的东西随时在换，半秒看一次。其余的五秒一次。
+  var full = server.tickCount % 100 == 0
+  for (var i = 0; i < players.size(); i++) {
+    if (full) everlitPerkRefresh(players.get(i), server.tickCount % 1200 == 0)
+    else everlitPerkCarry(players.get(i))
+  }
 })
 
 function everlitPerkEligible(p) {
@@ -115,6 +132,14 @@ global.everlitPerkPickup = function (event) {
   if (!everlitPerkEligible(p) || event.isCanceled()) return
   var extra = everlitPerkXpBonus(p, event.getOrb().getValue(), 'xpgain', 6)
   if (extra) p.giveExperiencePoints(extra)
+}
+
+// 和村民、流浪商人每成交一次多得几点经验。不多给货，也不动价钱。
+global.everlitPerkDeal = function (event) {
+  var p = event.getEntity()
+  if (!everlitPerkEligible(p)) return
+  var rank = everlitPerkRank(p, 'merchant')
+  if (rank) p.giveExperiencePoints(rank)
 }
 
 global.everlitExtraMark = function (event) {

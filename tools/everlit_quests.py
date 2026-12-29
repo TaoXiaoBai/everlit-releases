@@ -102,6 +102,59 @@ def lang_value(text: str) -> str:
     return text.replace("%", "%%")
 
 
+# ---------- 中文正文的换行 ----------
+# 原版只在半角空格处断行。中文里夹了数字或英文，就会把“21”单独留在一行，或把句号甩到下一行开头。
+# 任务面板的正文至少有 195 像素宽，和界面缩放无关，所以按原版字体的宽度提前排好。
+# 宽度取自 1.20.1 客户端的 ascii.png、accented.png 和 nonlatin_european.png，汉字和全角标点一律 9。
+WRAP_WIDTH = 194
+_NARROW = {" ": 4, "!": 2, '"': 4, "'": 2, "(": 4, ")": 4, "*": 4, ",": 2, ".": 2, ":": 2, ";": 2, "<": 5, ">": 5, "@": 7,
+           "I": 4, "[": 4, "]": 4, "`": 3, "f": 5, "i": 2, "k": 5, "l": 3, "t": 4, "{": 4, "|": 2, "}": 4, "~": 7,
+           "·": 2, "×": 6, "–": 7, "“": 5, "”": 5, "→": 8, "−": 6}
+_NO_START = "，。、；：！？）」』》〕”’…·,.;:!?)]%"
+_NO_END = "（「『《〔“‘(["
+_WORD = re.compile(r"[!-~×–−]+|[ \u3000]+|.", re.S)
+
+
+def text_width(text: str) -> int:
+    return sum(_NARROW.get(c, 6 if c.isascii() else 9) for c in text)
+
+
+def _may_break(before: str, after: str) -> bool:
+    if after[0] in _NO_START or before[-1] in _NO_END:
+        return False
+    # 数字和后面的量词、“第”和后面的数字不分开
+    if before[-1].isdigit() and not after[0].isascii():
+        return False
+    return not (before[-1] == "第" and after[0].isdigit())
+
+
+def wrap_zh(text: str, limit: int = WRAP_WIDTH) -> str:
+    if text_width(text) <= limit:
+        return text
+    chunks, gap = [], ""
+    for word in _WORD.findall(text):
+        if not word.strip(" \u3000"):
+            gap += word
+        elif chunks and not _may_break(chunks[-1][1], word) and (
+                word[0] in _NO_START or text_width(chunks[-1][1] + gap + word) <= limit):
+            chunks[-1][1] += gap + word
+            gap = ""
+        else:
+            chunks.append([gap, word])
+            gap = ""
+    lines = [[chunks[0]]]
+    for chunk in chunks[1:]:
+        if text_width("".join(g + w for g, w in lines[-1]) + "".join(chunk)) <= limit:
+            lines[-1].append(chunk)
+        else:
+            lines.append([chunk])
+    # 末行只剩两三个字时，从上一行匀一点下来
+    while len(lines) > 1 and len(lines[-2]) > 1 and text_width("".join(g + w for g, w in lines[-1])) < 36:
+        lines[-1].insert(0, lines[-2].pop())
+    return "\n".join("".join(g + w for g, w in line).strip(" \u3000") if n else "".join(g + w for g, w in line).rstrip()
+                     for n, line in enumerate(lines))
+
+
 def _key(name: str) -> str:
     return name if name.replace("_", "").isalnum() and name.isascii() else _string(name)
 
@@ -349,13 +402,27 @@ def lang_entries(sheet: dict, english: dict):
         dest = client_key(key)
         if dest in zh:
             raise ValueError(f"任务书翻译键重复：{dest}（{key}）")
-        zh[dest] = lang_value(text)
+        zh[dest] = lang_value(wrap_zh(text) if re.fullmatch(r"everlit\.quest\..+\.text\d+", key) else text)
         if english.get(key):
             en[dest] = lang_value(english[key])
         else:
             en[dest] = zh[dest]
             missing.append(key)
     return zh, en, missing
+
+
+def unwrap_zh(sheet: dict, values: dict) -> dict:
+    """把语言文件里排好行的正文换回源表原文，给逐字核对用。除了空白以外有出入就报错。"""
+    build(sheet)
+    out = dict(values)
+    for key, text in TEXTS.items():
+        dest, plain = client_key(key), lang_value(text)
+        if out.get(dest) in (None, plain):
+            continue
+        if re.sub(r"\s", "", out[dest]) != re.sub(r"\s", "", plain):
+            raise ValueError(f"{key} 排行时改了字")
+        out[dest] = plain
+    return out
 
 
 # ---------- 给校验和 CI 用的汇总 ----------

@@ -902,7 +902,10 @@
 		}
 		{
 			dependencies: ["22C4580AAE4ADA5A"]
-			description: ["{everlit.quest.master_builder_pay.text0}"]
+			description: [
+				"{everlit.quest.master_builder_pay.text0}"
+				"{everlit.quest.master_builder_pay.text1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:crafting_table"
 			id: "0CA944766CC689F0"
@@ -1007,6 +1010,7 @@
 			description: [
 				"{everlit.quest.master_builder_lead.text0}"
 				"{everlit.quest.master_builder_lead.text1}"
+				"{everlit.quest.master_builder_lead.text2}"
 			]
 			hide_until_deps_complete: true
 			icon: "minecraft:crafting_table"

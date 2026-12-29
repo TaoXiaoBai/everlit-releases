@@ -424,6 +424,7 @@
 				"{everlit.quest.challenge_bridge.text2}"
 				"{everlit.quest.challenge_bridge.text3}"
 			]
+			hide_dependency_lines: true
 			id: "3976B4B3A5085904"
 			optional: true
 			rewards: [
@@ -462,6 +463,7 @@
 				"{everlit.quest.challenge_ultimate.text2}"
 				"{everlit.quest.challenge_ultimate.text3}"
 			]
+			hide_dependency_lines: true
 			id: "2F2CE1CB57621C13"
 			optional: true
 			rewards: [
@@ -489,6 +491,7 @@
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
 			description: ["{everlit.quest.challenge_gaia_ingot.text0}"]
+			hide_dependency_lines: true
 			id: "1A9354F42E388222"
 			optional: true
 			rewards: [
@@ -515,6 +518,7 @@
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
 			description: ["{everlit.quest.challenge_archmage.text0}"]
+			hide_dependency_lines: true
 			id: "0FB8D6F279658310"
 			optional: true
 			rewards: [
@@ -545,6 +549,7 @@
 				""
 				"{everlit.quest.challenge_marks.text2}"
 			]
+			hide_dependency_lines: true
 			icon: "everlit:mark_ender_guardian"
 			id: "23B8FEE9786380AD"
 			optional: true
@@ -671,6 +676,7 @@
 				""
 				"{everlit.quest.challenge_discs.text2}"
 			]
+			hide_dependency_lines: true
 			icon: "cataclysm:music_disc_ignis"
 			id: "1C4C94962931E430"
 			optional: true
@@ -717,6 +723,7 @@
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
 			description: ["{everlit.quest.challenge_shards.text0}"]
+			hide_dependency_lines: true
 			icon: "everlit:beacon_shard_ch5"
 			id: "13A786006C00BFD6"
 			optional: true
@@ -764,6 +771,7 @@
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
 			description: ["{everlit.quest.challenge_life.text0}"]
+			hide_dependency_lines: true
 			id: "4820AED467E3059D"
 			optional: true
 			rewards: [
@@ -1310,6 +1318,7 @@
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
 			description: ["{everlit.q.01d8211abd34d386.d0}"]
+			hide_dependency_lines: true
 			hide_until_deps_complete: true
 			icon: "everlit:guild_coin_artisan"
 			id: "01D8211ABD34D386"
@@ -1341,6 +1350,7 @@
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
 			description: ["{everlit.quest.challenge_rate_nexus.text0}"]
+			hide_dependency_lines: true
 			hide_until_deps_complete: true
 			icon: "everlit:guild_coin_nexus"
 			id: "45516084781703FC"
@@ -1372,6 +1382,7 @@
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
 			description: ["{everlit.q.22d69d751d0cda45.d0}"]
+			hide_dependency_lines: true
 			hide_until_deps_complete: true
 			icon: "everlit:guild_coin_arcane"
 			id: "22D69D751D0CDA45"
@@ -1403,6 +1414,7 @@
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
 			description: ["{everlit.q.0ee6afbf87086f03.d0}"]
+			hide_dependency_lines: true
 			hide_until_deps_complete: true
 			icon: "everlit:guild_coin_expedition"
 			id: "0EE6AFBF87086F03"
@@ -1434,6 +1446,7 @@
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
 			description: ["{everlit.q.090789b806caac91.d0}"]
+			hide_dependency_lines: true
 			hide_until_deps_complete: true
 			icon: "everlit:guild_coin_harvest"
 			id: "090789B806CAAC91"
@@ -1465,6 +1478,7 @@
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
 			description: ["{everlit.q.7f4d4a13e9e94440.d0}"]
+			hide_dependency_lines: true
 			hide_until_deps_complete: true
 			icon: "everlit:guild_coin_builder"
 			id: "7F4D4A13E9E94440"
@@ -1496,6 +1510,7 @@
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
 			description: ["{everlit.q.4a8c990042460e1f.d0}"]
+			hide_dependency_lines: true
 			hide_until_deps_complete: true
 			icon: "minecraft:wooden_sword"
 			id: "4A8C990042460E1F"
@@ -1527,6 +1542,7 @@
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
 			description: ["{everlit.q.00a41088639f5f34.d0}"]
+			hide_dependency_lines: true
 			hide_until_deps_complete: true
 			icon: "minecraft:stone_axe"
 			id: "00A41088639F5F34"
@@ -1558,6 +1574,7 @@
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
 			description: ["{everlit.q.3523f8628b00f1ec.d0}"]
+			hide_dependency_lines: true
 			hide_until_deps_complete: true
 			icon: "minecraft:iron_pickaxe"
 			id: "3523F8628B00F1EC"
@@ -1588,7 +1605,11 @@
 		}
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
-			description: ["{everlit.q.7cb3b214ac83327d.d0}"]
+			description: [
+				"{everlit.q.7cb3b214ac83327d.d0}"
+				"{everlit.q.7cb3b214ac83327d.d1}"
+			]
+			hide_dependency_lines: true
 			hide_until_deps_complete: true
 			icon: "minecraft:netherrack"
 			id: "7CB3B214AC83327D"
@@ -1619,7 +1640,11 @@
 		}
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
-			description: ["{everlit.quest.challenge_race_sky.text0}"]
+			description: [
+				"{everlit.quest.challenge_race_sky.text0}"
+				"{everlit.quest.challenge_race_sky.text1}"
+			]
+			hide_dependency_lines: true
 			hide_until_deps_complete: true
 			icon: "minecraft:feather"
 			id: "09431D0D159D762E"
@@ -1650,7 +1675,11 @@
 		}
 		{
 			dependencies: ["4F7D7EF6DCA83401"]
-			description: ["{everlit.quest.challenge_race_end.text0}"]
+			description: [
+				"{everlit.quest.challenge_race_end.text0}"
+				"{everlit.quest.challenge_race_end.text1}"
+			]
+			hide_dependency_lines: true
 			hide_until_deps_complete: true
 			icon: "minecraft:end_stone"
 			id: "69EC46CBBF3B3939"

@@ -10,7 +10,10 @@
 	quests: [
 		{
 			dependencies: ["0A0D4340DB01E173"]
-			description: ["{everlit.q.25cfe3a11dcaf782.d0}"]
+			description: [
+				"{everlit.q.25cfe3a11dcaf782.d0}"
+				"{everlit.q.25cfe3a11dcaf782.d1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:stone_bricks"
 			id: "25CFE3A11DCAF782"
@@ -41,7 +44,10 @@
 		}
 		{
 			dependencies: ["25CFE3A11DCAF782"]
-			description: ["{everlit.q.11b77bfaf0bf15d9.d0}"]
+			description: [
+				"{everlit.q.11b77bfaf0bf15d9.d0}"
+				"{everlit.q.11b77bfaf0bf15d9.d1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:stone_bricks"
 			id: "11B77BFAF0BF15D9"
@@ -72,7 +78,10 @@
 		}
 		{
 			dependencies: ["11B77BFAF0BF15D9"]
-			description: ["{everlit.q.46ff4ea5c28a2d0d.d0}"]
+			description: [
+				"{everlit.q.46ff4ea5c28a2d0d.d0}"
+				"{everlit.q.46ff4ea5c28a2d0d.d1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:stone_bricks"
 			id: "46FF4EA5C28A2D0D"
@@ -103,7 +112,10 @@
 		}
 		{
 			dependencies: ["46FF4EA5C28A2D0D"]
-			description: ["{everlit.q.6401d2e7eeb73ca2.d0}"]
+			description: [
+				"{everlit.q.6401d2e7eeb73ca2.d0}"
+				"{everlit.q.6401d2e7eeb73ca2.d1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:stone_bricks"
 			id: "6401D2E7EEB73CA2"
@@ -406,7 +418,10 @@
 		}
 		{
 			dependencies: ["0A0D4340DB01E173"]
-			description: ["{everlit.q.23696c463fd501ff.d0}"]
+			description: [
+				"{everlit.q.23696c463fd501ff.d0}"
+				"{everlit.q.23696c463fd501ff.d1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:polished_granite"
 			id: "23696C463FD501FF"
@@ -437,7 +452,10 @@
 		}
 		{
 			dependencies: ["23696C463FD501FF"]
-			description: ["{everlit.q.0de0a6b83031ac51.d0}"]
+			description: [
+				"{everlit.q.0de0a6b83031ac51.d0}"
+				"{everlit.q.0de0a6b83031ac51.d1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:polished_granite"
 			id: "0DE0A6B83031AC51"
@@ -468,7 +486,10 @@
 		}
 		{
 			dependencies: ["0DE0A6B83031AC51"]
-			description: ["{everlit.q.5288f1b90b9ca748.d0}"]
+			description: [
+				"{everlit.q.5288f1b90b9ca748.d0}"
+				"{everlit.q.5288f1b90b9ca748.d1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:polished_granite"
 			id: "5288F1B90B9CA748"
@@ -499,7 +520,10 @@
 		}
 		{
 			dependencies: ["5288F1B90B9CA748"]
-			description: ["{everlit.q.76f220396bfc2654.d0}"]
+			description: [
+				"{everlit.q.76f220396bfc2654.d0}"
+				"{everlit.q.76f220396bfc2654.d1}"
+			]
 			hide_until_deps_complete: true
 			icon: "minecraft:polished_granite"
 			id: "76F220396BFC2654"

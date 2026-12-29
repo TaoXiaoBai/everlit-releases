@@ -419,6 +419,20 @@ global.everlitPerks = {
     "everlit_master_builder_polished_diorite_trim",
     "everlit_master_builder_polished_diorite_batch",
     "everlit_master_builder_polished_diorite_save"
+  ],
+  "placesave": [
+    "everlit_master_builder_pay",
+    "everlit_master_builder_stone_bricks_open",
+    "everlit_master_builder_stone_bricks_trim",
+    "everlit_master_builder_stone_bricks_batch",
+    "everlit_master_builder_stone_bricks_save"
+  ],
+  "merchant": [
+    "everlit_master_builder_lead",
+    "everlit_master_builder_polished_granite_open",
+    "everlit_master_builder_polished_granite_trim",
+    "everlit_master_builder_polished_granite_batch",
+    "everlit_master_builder_polished_granite_save"
   ]
 }
 global.everlitPerkTrades = {

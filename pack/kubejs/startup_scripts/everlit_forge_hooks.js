@@ -151,6 +151,10 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingEntityUseItemE
   if (global.everlitMeal) everlitGuard('远征口粮', global.everlitMeal, event)
 })
 
+ForgeEvents.onEvent('net.minecraftforge.event.entity.player.TradeWithVillagerEvent', function (event) {
+  if (global.everlitPerkDeal) everlitGuard('村民成交', global.everlitPerkDeal, event)
+})
+
 ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerXpEvent$PickupXp', function (event) {
   if (global.everlitPerkPickup) everlitGuard('拾取经验', global.everlitPerkPickup, event)
 })

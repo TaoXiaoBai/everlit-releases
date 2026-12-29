@@ -52,10 +52,6 @@ function everlitTrialStart(p, key, now) {
     everlitTrialMessage(p, 'locked')
     return 0
   }
-  if (!everlitTrialProgress(p, 'race_' + key)) {
-    everlitTrialMessage(p, 'done')
-    return 0
-  }
   var data = p.server.persistentData
   var prefix = 'everlit_race_' + global.everlitAccountId(p) + '_'
   data.putString(prefix + 'route', key)
@@ -88,8 +84,95 @@ global.everlitTrialTravel = function (event) {
   }
   var finish = everlitTrialProgress(p, 'race_' + key)
   data.remove(prefix + 'route')
+  everlitRaceRecord(p, key, elapsed)
+  // 完成过的可以再跑，奖励只有第一次。
   if (finish) finish()
 }
+
+// ---------- 本服排行 ----------
+// 三条路线记最快一次往返，主线记第一次点亮各级灯塔时本人玩了多久。只存在这个世界里，不联网。
+var EVERLIT_RACE_LAMPS = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'final']
+var EVERLIT_RACE_KEEP = 200
+
+function everlitRaceBoards() { return Object.keys(EVERLIT_TRIAL_ROUTES).concat(EVERLIT_RACE_LAMPS) }
+
+function everlitRaceRows(server, board) {
+  var raw = String(server.persistentData.getString('everlit_race_top_' + board))
+  if (!raw) return []
+  try {
+    return JSON.parse(raw)
+  } catch (error) {
+    console.warn('[everlit] 排行数据读不出来 ' + board + ' ' + error)
+    return []
+  }
+}
+
+// 每人一行，只留最快的。一样快的，先跑出来的在前。返回名次，没有更快就返回 0。
+function everlitRaceRecord(p, board, time) {
+  var server = p.server
+  var id = String(global.everlitAccountId(p))
+  var rows = everlitRaceRows(server, board)
+  var old = rows.filter(function (row) { return row.id == id })[0]
+  if (old && old.t <= time) return 0
+  rows = rows.filter(function (row) { return row.id != id })
+  var at = 0
+  while (at < rows.length && rows[at].t <= time) at++
+  if (at >= EVERLIT_RACE_KEEP) return 0
+  rows.splice(at, 0, {id: id, n: String(p.username), t: Math.round(time)})
+  server.persistentData.putString('everlit_race_top_' + board, JSON.stringify(rows.slice(0, EVERLIT_RACE_KEEP)))
+  p.tell(Text.translate('everlit.race.best', Text.translate('everlit.race.board.' + board), everlitRaceTime(time), String(at + 1)))
+  return at + 1
+}
+
+function everlitRaceTime(ms) {
+  var tenth = Math.floor(ms / 100)
+  var second = Math.floor(tenth / 10)
+  var minute = Math.floor(second / 60)
+  var two = function (v) { return v < 10 ? '0' + v : '' + v }
+  if (minute >= 60) return Math.floor(minute / 60) + ':' + two(minute % 60) + ':' + two(second % 60)
+  return minute + ':' + two(second % 60) + '.' + tenth % 10
+}
+
+function everlitRaceShow(p, board) {
+  var rows = everlitRaceRows(p.server, board)
+  p.tell(Text.translate('everlit.race.title', Text.translate('everlit.race.board.' + board)))
+  if (!rows.length) p.tell(Text.translate('everlit.race.empty'))
+  rows.slice(0, 10).forEach(function (row, i) {
+    p.tell(Text.translate('everlit.race.row', String(i + 1), row.n, everlitRaceTime(row.t)))
+  })
+  var id = String(global.everlitAccountId(p))
+  for (var i = 10; i < rows.length; i++) {
+    if (rows[i].id == id) p.tell(Text.translate('everlit.race.mine', String(i + 1), everlitRaceTime(rows[i].t)))
+  }
+  return 1
+}
+
+// 本人的游玩时间，原版统计，离线不算。
+function everlitRacePlayed(p) {
+  var stats = p.stats
+  if (stats.getPlayTime) return Number(stats.getPlayTime()) * 50
+  var Stats = Java.loadClass('net.minecraft.stats.Stats')
+  return Number(stats.getValue(Stats.CUSTOM.get(Stats.PLAY_TIME))) * 50
+}
+
+// 更新之前就点亮的塔不知道当时玩了多久，第一次见到这个人时先划掉，不拿现在的时间充数。
+function everlitRaceLamps(p) {
+  var data = p.persistentData
+  var fresh = !data.getBoolean('everlit_race_seen')
+  EVERLIT_RACE_LAMPS.forEach(function (lamp) {
+    var key = 'everlit_race_lamp_' + lamp
+    if (data.getBoolean(key) || !p.stages.has('everlit_lit_' + lamp)) return
+    data.putBoolean(key, true)
+    if (!fresh && !p.isCreative() && !p.isSpectator()) everlitRaceRecord(p, lamp, everlitRacePlayed(p))
+  })
+  data.putBoolean('everlit_race_seen', true)
+}
+
+ServerEvents.tick(function (event) {
+  if (event.server.tickCount % 100 != 50) return
+  var players = event.server.players
+  for (var i = 0; i < players.size(); i++) everlitRaceLamps(players.get(i))
+})
 
 ServerEvents.commandRegistry(function (event) {
   var c = event.commands
@@ -102,8 +185,25 @@ ServerEvents.commandRegistry(function (event) {
       return everlitTrialStart(ctx.getSource().getPlayerOrException(), key, Date.now())
     }))
   })
+  var top = c.literal('top').executes(function (ctx) {
+    ctx.getSource().getPlayerOrException().tell(Text.translate('everlit.race.help'))
+    return 1
+  })
+  var clear = c.literal('clear').requires(function (source) { return source.hasPermission(2) })
+  everlitRaceBoards().forEach(function (board) {
+    top.then(c.literal(board).executes(function (ctx) { return everlitRaceShow(ctx.getSource().getPlayerOrException(), board) }))
+    clear.then(c.literal(board).executes(function (ctx) {
+      var source = ctx.getSource()
+      source.getServer().persistentData.remove('everlit_race_top_' + board)
+      source.getPlayerOrException().tell(Text.translate('everlit.race.clear', Text.translate('everlit.race.board.' + board)))
+      return 1
+    }))
+  })
+  root.then(top)
+  root.then(clear)
   event.register(root)
 })
 
 global.everlitTrialEligible = everlitTrialEligible
+global.everlitRace = {record: everlitRaceRecord, rows: everlitRaceRows, lamps: everlitRaceLamps, played: everlitRacePlayed, time: everlitRaceTime, boards: everlitRaceBoards}
 global.everlitTrialProgress = everlitTrialProgress
