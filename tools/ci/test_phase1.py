@@ -2714,7 +2714,7 @@ class Expansion(unittest.TestCase):
         self.assertEqual(rows["allSizesUnlimited"], "false")
         self.assertEqual(int(rows["packetSize"]), 8 * 1024 * 1024)
         self.assertEqual((rows["varInt21"], rows["varInt"], rows["varLong"]), ("3", "5", "10"))
-        # 其余上限和原版一样。只有超时不是：登录等待 600 刻变 2,400 刻，心跳判定 15 秒变 120 秒，一个数同时管两处，拆不开（D-99）
+        # 其余上限和原版一样。只有时限不是：登录总时长 600 刻变 2,400 刻，心跳 15 秒变 120 秒，一个数同时管两处，拆不开（D-99）
         self.assertEqual((int(rows["nbtMaxSize"]), int(rows["stringSize"]), int(rows["chunkPacketData"])), (2097152, 32767, 2097152))
         self.assertEqual((rows["forceUnlimitedNbtEnabled"], rows["timeout"], int(rows["decoderSize"])), ("false", "120", 8388608))
 
@@ -3335,14 +3335,16 @@ class JoinReport(unittest.TestCase):
         # 测试机这一侧：监听地址、测试脚本、登录身份、登录超时，各有反例。缺记录也算不过。
         login = "[03:47:30] [Server thread/INFO]: {}[/{}:38050] logged in with entity id 846 at (0, 0, 0)"
         good = {"listen": ["tcp [::ffff:127.0.0.1]:25565"], "leaked": [], "server": [login.format("EverlitJoin", "127.0.0.1")] * 2,
-                "slow": ["seconds=120.4 bytes=812"]}
+                "silent": ["seconds=31.0 bytes=9"], "drip": ["seconds=120.4 bytes=9"], "frozen": ["23:59:50"]}
+        good["server"].append("[00:00:21] [Server thread/INFO]: EverlitJoin lost connection: Timed out")
         self.assertTrue(report.judge(full, report.host(**good))[0])
         for key, wrong in (("listen", ["tcp *:25565"]), ("listen", ["tcp 0.0.0.0:25565"]), ("listen", ["tcp 127.0.0.1:25565", "udp 0.0.0.0:24454"]),
                            ("listen", ["tcp 10.1.0.4:25565"]), ("listen", []), ("listen", None), ("leaked", ["kubejs/server_scripts/a.js"]), ("leaked", None),
-                           ("server", good["server"][:1]), ("server", good["server"] + [login.format("Visitor", "127.0.0.1")]),
-                           ("server", [good["server"][0], login.format("EverlitJoin", "10.0.0.8")]),
+                           ("server", good["server"][1:]), ("server", good["server"] + [login.format("Visitor", "127.0.0.1")]),
+                           ("server", good["server"][1:] + [login.format("EverlitJoin", "10.0.0.8")]),
                            ("server", good["server"] + ["[everlit-join] stranger Visitor"]),
-                           ("slow", ["seconds=30.1 bytes=812"]), ("slow", ["seconds=-1 bytes=812"]), ("slow", None)):
+                           ("silent", ["seconds=120.0 bytes=9"]), ("silent", None), ("drip", ["seconds=30.1 bytes=9"]), ("drip", ["seconds=-1 bytes=9"]),
+                           ("frozen", None), ("frozen", ["23:58:00"]), ("server", good["server"][:2])):
             self.assertFalse(report.judge(full, report.host(**{**good, key: wrong}))[0], (key, wrong))
         runner = (ci_inputs.ROOT / "tools/ci/join/run.sh").read_text(encoding="utf-8")
         self.assertIn("server-ip=127.0.0.1 online-mode=false", runner)

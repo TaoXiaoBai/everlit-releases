@@ -87,6 +87,15 @@ function everlitJoinTick(mc) {
   var waited = Date.now() - state.since
   if (state.step == 'done') return
   if (waited > 240000) throw Error('timeout')
+  // 查完以后 run.sh 会把整个客户端冻住一分钟，看服务器多久认定它离线。醒来、掉线或等太久都收工，结果由 report.py 从服务器日志里判。
+  if (state.step == 'freeze') {
+    var clock = Date.now()
+    var woke = clock - state.beat > 30000
+    state.beat = clock
+    if (!woke && waited < 120000 && name != 'net.minecraft.client.gui.screens.DisconnectedScreen') return
+    everlitJoinStep('done')
+    return mc.stop()
+  }
   if (name == 'net.minecraft.client.gui.screens.DisconnectedScreen') throw Error('disconnected ' + mc.screen.getNarrationMessage().getString())
   if (mc.player != null && global.everlitOpeningPhase() == 'play') state.opening = true
 
@@ -243,7 +252,11 @@ function everlitJoinTick(mc) {
     if (!state.sent) {
       state.sent = true
       state.looked = name.indexOf('ContainerScreen') >= 0
-      if (mc.screen != null) mc.player.closeContainer()
+      if (mc.screen != null) {
+        var Close = Java.loadClass('net.minecraft.network.protocol.game.ServerboundContainerClosePacket')
+        mc.player.connection.send(new Close(mc.player.containerMenu.containerId))
+        mc.setScreen(null)
+      }
       return everlitJoinAsk(mc, 'notes')
     }
     everlitJoinCheck('堵住的箱子不算，打开了才出字条', state.blocked && state.looked && clear.opened == 1 && clear.notes == 1,
@@ -291,28 +304,8 @@ function everlitJoinTick(mc) {
     everlitJoinCheck('锁定后打不开难度选择', global.everlitTierView() == null, '')
     everlitJoinCheck('点灯榜记下本人的时间', global.everlitJoinReply.race > 0, global.everlitJoinReply.race + ' 毫秒')
     state.beat = Date.now()
-    return everlitJoinStep('freeze')
-  }
-  // run.sh 会把整个客户端冻住四十秒。醒来以后问服务器一句，答得上就是没被踢。
-  if (state.step == 'freeze') {
-    var clock = Date.now()
-    if (clock - state.beat > 30000) {
-      state.gap = clock - state.beat
-      state.since = clock
-      global.everlitJoinReply = false
-    }
-    state.beat = clock
-    if (!state.gap && waited < 90000) return
-    if (state.gap && waited < 8000) return
-    if (state.gap && !state.sent) {
-      state.sent = true
-      return everlitJoinAsk(mc, 'state')
-    }
-    if (state.gap && !global.everlitJoinReply && waited < 30000) return
-    everlitJoinCheck('四十秒没有回音也不掉线', !!state.gap && !!global.everlitJoinReply, '停了 ' + (state.gap || 0) + ' 毫秒')
     console.info('[everlit-join] complete')
-    everlitJoinStep('done')
-    mc.stop()
+    return everlitJoinStep('freeze')
   }
 }
 

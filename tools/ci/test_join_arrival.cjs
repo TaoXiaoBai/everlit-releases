@@ -113,8 +113,13 @@ function box({blockedOpened = 0, blockedNotes = 0, opens = true, opened = 1, not
   t.env.everlitJoinStand = () => { stood++ }
   t.env.everlitJoinUse = () => { used++; if (t.state.step === 'open' && opens) t.mc.screen = {getClass: () => ({getName: () => 'net.minecraft.client.gui.screens.inventory.ContainerScreen'})} }
   t.env.everlitJoinBell = () => {}
+  const load = t.env.Java.loadClass
+  t.env.Java.loadClass = name => name.endsWith('.ServerboundContainerClosePacket') ? class { constructor(id) { assert.equal(id, 7) } } : load(name)
+  t.mc.setScreen = screen => { t.mc.screen = screen }
+  t.mc.player.containerMenu = {containerId: 7}
+  t.mc.player.connection.send = () => { closed++ }
   t.mc.level.dimension = city
-  Object.assign(t.mc.player, {blockX: station.x, blockY: station.y, blockZ: station.z + 1, closeContainer: () => { closed++; t.mc.screen = null }})
+  Object.assign(t.mc.player, {blockX: station.x, blockY: station.y, blockZ: station.z + 1})
   t.mc.level.getBlock = () => ({id: 'minecraft:bell'})
   const reply = row => { t.env.global.everlitJoinReply = row }
   const pass = () => { t.state.since = -8000; t.tick() }
@@ -136,27 +141,21 @@ function box({blockedOpened = 0, blockedNotes = 0, opens = true, opened = 1, not
 assert(box())
 for (const wrong of [{blockedOpened: 1}, {blockedNotes: 1}, {opens: false}, {opened: 0}, {opened: 2}, {notes: 0}]) assert(!box(wrong), JSON.stringify(wrong))
 
-// 冻住四十秒：醒来问得到话才算没掉线。没冻成、问不到，都不算过。
-function thaw({gap = 40000, answers = true} = {}) {
-  let now = 0
+// 查完以后等着被冻住。醒来、掉线、一直没人来冻，都要收工，不能把前面的结果搭进去
+for (const wake of ['gap', 'dropped', 'never']) {
+  let now = 0, stopped = 0
   const t = replay('freeze')
   t.env.Date.now = () => now
-  Object.assign(t.state, {since: 0, beat: 0, sent: false})
+  t.mc.stop = () => { stopped++ }
+  Object.assign(t.state, {since: 0, beat: 0})
   for (let i = 0; i < 20; i++) { now += 50; t.tick() }
-  now += gap
-  t.tick()
-  for (let i = 0; i < 2000 && t.state.step === 'freeze'; i++) {
-    now += 50
-    t.tick()
-    if (answers && t.commands.at(-1) === 'everlit_ci state') t.env.global.everlitJoinReply = {tier: 'traveler'}
-  }
-  assert.equal(t.state.step, 'done')
-  assert(t.messages.some(s => s.includes('complete')))
-  return t.messages.some(s => s.includes('ok 四十秒没有回音也不掉线'))
+  assert.equal(stopped, 0)
+  if (wake === 'gap') now += 60000
+  if (wake === 'dropped') { t.mc.player = t.mc.level = null; t.mc.screen = {getClass: () => ({getName: () => 'net.minecraft.client.gui.screens.DisconnectedScreen'})} }
+  for (let i = 0; i < 3000 && !stopped; i++) { now += 50; t.tick() }
+  assert.deepEqual([stopped, t.state.step], [1, 'done'], wake)
+  assert(!t.messages.some(s => s.includes('bad')))
 }
-assert(thaw())
-assert(!thaw({gap: 50}))
-assert(!thaw({answers: false}))
 
 // 服务端夹具：没有提权指令，每一条都要管理权限，只认那一个名字
 {

@@ -1,6 +1,8 @@
-"""登录到一半不再说话的连接，服务器多久才断。用来核对 Packet Fixer 把登录等待从 30 秒放宽到 120 秒。
+"""登录到一半停住的连接，服务器多久才断。只连本机，走到 Forge 的登录协商就停。
 
-只连本机。走到 Forge 的登录协商就停住，之后只收不发，记下服务器主动断开用了多少秒。
+silent  之后一个字节也不发。连接层三十秒没收到数据就断。
+drip    报一个很长的包，然后每五秒发一个字节，永远发不完。连接层一直有数据，只剩登录总时长在管。
+        原版 600 刻（30 秒），Packet Fixer 的 timeout=120 把它变成 2,400 刻（120 秒）。
 """
 import socket
 import struct
@@ -27,24 +29,38 @@ def packet(number, body):
     return varint(len(raw)) + raw
 
 
-def main(port=25565, limit=200):
+def main(mode, port=25565, limit=220):
     started = time.monotonic()
     got = 0
     with socket.create_connection(("127.0.0.1", port), timeout=20) as link:
         # 763 是 1.20.1 的协议号。地址后面的 FML3 是 Forge 客户端的记号，没有它服务器当场就断。
         link.sendall(packet(0, varint(763) + text("127.0.0.1\0FML3\0") + struct.pack(">H", port) + varint(2)))
-        link.sendall(packet(0, text("SlowProbe") + b"\0"))
-        link.settimeout(limit)
-        try:
-            while chunk := link.recv(65536):
+        link.sendall(packet(0, text("Slow" + mode.capitalize()) + b"\0"))
+        if mode == "drip":
+            link.sendall(varint(10000))
+        sent = time.monotonic()
+        link.settimeout(1)
+        while time.monotonic() - started < limit:
+            try:
+                chunk = link.recv(65536)
+                if not chunk:
+                    break
                 got += len(chunk)
-        except TimeoutError:
+            except TimeoutError:
+                pass
+            except ConnectionError:
+                break
+            if mode == "drip" and time.monotonic() - sent >= 5:
+                sent = time.monotonic()
+                try:
+                    link.sendall(b"\0")
+                except OSError:
+                    break
+        else:
             print(f"seconds=-1 bytes={got}")
             return
-        except ConnectionError:
-            pass
     print(f"seconds={time.monotonic() - started:.1f} bytes={got}")
 
 
 if __name__ == "__main__":
-    main(*map(int, sys.argv[1:]))
+    main(sys.argv[1], *map(int, sys.argv[2:]))
