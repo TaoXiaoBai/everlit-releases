@@ -43,10 +43,10 @@ kill "$WATCH" 2>/dev/null
 echo stop > "$SERVER/stdin.fifo"
 for _ in $(seq 1 24); do kill -0 "$SERVER_PID" 2>/dev/null || break; sleep 5; done
 kill -9 "$SERVER_PID" 2>/dev/null; kill "$HOLD" 2>/dev/null
-cp -f run/logs/latest.log "$OUT/client.log" 2>/dev/null
-cp -f "$SERVER/logs/latest.log" "$OUT/server.log" 2>/dev/null
-cp -f run/logs/kubejs/*.log "$OUT/" 2>/dev/null
+mkdir -p "$OUT/kubejs-client" "$OUT/kubejs-server"
+cp -f run/logs/kubejs/*.log "$OUT/kubejs-client/" 2>/dev/null
+cp -f "$SERVER"/logs/kubejs/*.log "$OUT/kubejs-server/" 2>/dev/null
 [ -d run/crash-reports ] && cp -r run/crash-reports "$OUT/crash-client"
 [ -d "$SERVER/crash-reports" ] && cp -r "$SERVER/crash-reports" "$OUT/crash-server"
 mkdir -p "$OUT/screenshots" && cp -f run/screenshots/join-*.png "$OUT/screenshots/" 2>/dev/null
-python3 tools/ci/join/report.py "$OUT/client.log" "$OUT/server.log" | tee "$OUT/summary.md"
+python3 tools/ci/join/report.py "$OUT/client-console.log" "$OUT/server-console.log" | tee "$OUT/summary.md"

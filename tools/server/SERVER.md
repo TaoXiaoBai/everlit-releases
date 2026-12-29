@@ -38,4 +38,5 @@
 - 每次从上述 start 入口启动已有世界前，自动将世界保存到 `backups/everlit-时间.zip` 并检查压缩包。备份失败会停止启动。不要同时启动两个进程。备份不自动删除，请定期离机复制、核对剩余空间。长期不停机请另排维护窗口，先正常停服再备份。另存配置、白名单、权限和日志。
 - 恢复备份时先停服，在新目录里安装与备份完全相同版本的服务端，保留备份原件。旧版本的世界请在原版本中恢复。不要把旧 mods、kubejs 或整套 config 覆盖到新版本。
 - `python3 everlit_server.py verify` 会逐个核对服务端模组文件名及摘要。下载失败时检查 Forge Maven、GitHub、Modrinth 和 CurseForge 的网络，核对安装器文件，换干净目录重试。如果主机限制 Forge Maven 下载，可以把从 [Forge 官方页面](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html) 正常取得的 1.20.1-47.4.10 安装器放在本目录，命名为 `forge-installer.jar`。安装入口会检查同一摘要。不要关闭正版验证或跳过摘要核对。
+- 客户端提示 `Payload may not be larger than 1048576 bytes`，说明有一端没装 Packet Fixer，或者 `config/packetfixer.properties` 不是整合包自带的那份。两端都用同一版安装包重装。
 - 进服报模组表不一致先比对两端版本和额外模组。启动提示 Java 版本错误先查 PATH。卡住或崩溃先看 `logs/latest.log`、`logs/kubejs/server.log` 和 `crash-reports`。提交日志前遮去地址、个人信息与密钥。

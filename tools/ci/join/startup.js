@@ -92,7 +92,7 @@ function everlitJoinTick(mc) {
     }
     var view = global.everlitTierView()
     if (view == null || view.frames < 6) return
-    everlitJoinCheck('管理员用指令打开难度选择', view.page == 'pick' && !view.single, '剩 ' + view.left + ' 分钟')
+    everlitJoinCheck('管理员用指令打开难度选择', view.page == 'pick' && !view.single, '')
     state.shot = 'join-tier-pick'
     return everlitJoinStep('traveler')
   }

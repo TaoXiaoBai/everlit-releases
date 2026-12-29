@@ -359,7 +359,6 @@ function everlitPlayertestRun(server, player) {
       var kept = String(bank.getString('everlit_race_top_nether'))
       bank.remove('everlit_race_top_nether')
       try {
-        everlitPlayertestRecord('游玩时间读得到', board.played(player) > 0, board.time(board.played(player)))
         var first = board.record(player, 'nether', 31000)
         var slower = board.record(player, 'nether', 32000)
         var rows = board.rows(server, 'nether')
@@ -2811,6 +2810,8 @@ PlayerEvents.loggedIn(function (event) {
   server.scheduleInTicks(10, function () { everlitPlayertestQuestbookAttempt(server, player, 2, false) })
   server.scheduleInTicks(40, function () { everlitPlayertestQuestbookAttempt(server, player, 3, false) })
   server.scheduleInTicks(100, function () {
+    // 刚进世界那一刻还没有计时，过几秒再读。
+    everlitPlayertestRecord('游玩时间读得到', global.everlitRace.played(player) >= 4000, global.everlitRace.time(global.everlitRace.played(player)))
     everlitPlayertestQuestbookAttempt(server, player, 4, true)
   })
   // 指令那一段跑完、复原以后，再一章一章地走一遍真实上交；全部结束才让客户端退出
