@@ -100,7 +100,8 @@ assert.equal(silent.state.step, 'done')
 assert.deepEqual(silent.shots, [])
 
 const seat = {tall: 1.95, clear: true, beside: true}
-const crew = {folk: 3, runs: 1, notes: 0, power: true, last: true, ticket: false, low: true, landed: [seat, seat, seat]}
+const crew = {folk: 3, runs: 1, notes: 0, power: true, last: true, ticket: false, low: true, landed: [seat, seat, seat],
+  placed: [[false, 0.0625], [false, 0], [false, 0.0625], [true, 0.1875], [true, 0.0625], [true, 0]].map(([seat, up]) => ({seat, up, clear: true, stands: true}))}
 const back = replay('back')
 back.tick()
 assert(back.messages.some(s => s.includes('ok 从月台回到原来的钟')))
@@ -117,6 +118,13 @@ for (const wrong of [{folk: 2}, {folk: 6}, {runs: 0}, {notes: 3}, {power: false}
   t.env.global.everlitJoinReply = {...crew, ...wrong}
   t.tick()
   assert(t.messages.some(s => s.includes('bad 月台通了电')), JSON.stringify(wrong))
+}
+for (const spoil of [rows => rows.pop(), rows => rows.shift() && rows.shift(), rows => { rows[1].clear = false }, rows => { rows[4].stands = false }, rows => { rows[3].up = 0 }, rows => { rows[0].up = rows[2].up = 0 }, rows => rows.push(rows[5])]) {
+  const t = replay('crew'), placed = crew.placed.map(row => ({...row}))
+  spoil(placed)
+  t.env.global.everlitJoinReply = {...crew, placed}
+  t.tick()
+  assert(t.messages.some(s => s.includes('ok 月台通了电')) && t.messages.some(s => s.includes('bad 楼里和月台')), spoil.toString())
 }
 for (const wrong of [{low: false}, {landed: []}, {landed: [seat, seat]}, {landed: [seat, seat, seat, seat]}, {landed: [seat, {...seat, clear: false}, seat]}, {landed: [seat, seat, {...seat, beside: false}]}, {landed: [{...seat, tall: 1.8}, seat, seat]}]) {
   const t = replay('crew')
@@ -198,7 +206,12 @@ function chapter({missing = false, usedBox = false, earlyNote = false, meals = 3
   const level = {dimension: over, noCollision: arg => { assert.equal(arg, box); return true }}
   land({entity: mob, level})
   land({entity: {...mob, hasCustomName: () => false}, level})
-  land({entity: mob, level: {...level, dimension: city}})
+  land({entity: mob, level: {...level, dimension: 'minecraft:the_nether'}})
+  // 旧城里的记到另一份：离月台七格以内算座位，脚下实不实按正式的量法比
+  env.global = {everlitOldtown: {folk: 1.95, foot: (where, x, y, z, tall) => { assert.equal(tall, 1.95); return y === 64.0625 ? y : null }}}
+  env.EVERLIT_JOIN_YARD = {x: 0, z: 0}
+  for (const at of [{y: 64.0625}, {x: 90, y: 64.0625}, {y: 64}]) land({entity: {...mob, ...at}, level: {...level, dimension: 'lostcities:lostcity'}})
+  assert.deepEqual(JSON.parse(JSON.stringify(env.EVERLIT_JOIN_PLACED)), [{seat: true, up: 0.0625, clear: true, stands: true}, {seat: false, up: 0.0625, clear: true, stands: true}, {seat: true, up: 0, clear: true, stands: false}])
   assert.deepEqual(JSON.parse(JSON.stringify(env.EVERLIT_JOIN_LANDED)), [{x: 3, y: 64, z: -3, tall: 1.95, clear: true}])
 }
 

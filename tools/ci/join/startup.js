@@ -368,6 +368,10 @@ function everlitJoinTick(mc) {
     var crew = global.everlitJoinReply
     if (!crew) return
     everlitJoinCheck('月台通了电，三个人跟末班车到家', crew.folk == 3 && crew.runs == 1 && crew.notes == 0 && crew.power && crew.last && !crew.ticket, JSON.stringify(crew))
+    var seats = crew.placed.filter(function (at) { return at.seat }).map(function (at) { return at.up }).sort()
+    var rooms = crew.placed.filter(function (at) { return !at.seat })
+    everlitJoinCheck('楼里和月台的三个人都站在实处', seats.join() == '0,0.0625,0.1875' && rooms.length >= 3 && rooms.some(function (at) { return at.up == 0.0625 }) &&
+      crew.placed.every(function (at) { return at.clear && at.stands }), JSON.stringify(crew.placed))
     everlitJoinCheck('钟边顶太矮，玩家落得下，三个人换到站得直的地方', crew.low && crew.landed.length == 3 &&
       crew.landed.every(function (at) { return at.clear && at.beside && at.tall > 1.9 }), JSON.stringify(crew.landed))
     global.everlitJoinLeave = true

@@ -82,9 +82,21 @@ function everlitJoinSet(p, x, y, z, what) {
 // 三位乘客落地的那一刻量一次，用村民自己的身子。过后他们会走开，再量就看不出当时卡没卡住。
 var EVERLIT_JOIN_HOME = null
 var EVERLIT_JOIN_LANDED = []
+// 旧城里放出来的人也当场量：高出整格多少、身子碰没碰着东西、脚下是不是实的
+var EVERLIT_JOIN_PLACED = []
+var EVERLIT_JOIN_YARD = null
 EntityEvents.spawned('minecraft:villager', function (event) {
   var v = event.entity
-  if (String(event.level.dimension) != 'minecraft:overworld' || !v.hasCustomName()) return
+  if (!v.hasCustomName()) return
+  if (String(event.level.dimension) == 'lostcities:lostcity') {
+    var api = global.everlitOldtown
+    var foot = api.foot(event.level, Number(v.x), Number(v.y), Number(v.z), api.folk)
+    var yard = EVERLIT_JOIN_YARD
+    EVERLIT_JOIN_PLACED.push({seat: yard != null && Math.abs(v.x - yard.x) <= 7 && Math.abs(v.z - yard.z) <= 7, up: Math.round((v.y - Math.floor(v.y)) * 10000) / 10000,
+      clear: !!event.level.noCollision(v.getBoundingBox()), stands: foot != null && Math.abs(foot - v.y) < 0.001})
+    return
+  }
+  if (String(event.level.dimension) != 'minecraft:overworld') return
   EVERLIT_JOIN_LANDED.push({x: Math.floor(v.x), y: Number(v.y), z: Math.floor(v.z), tall: Math.round(Number(v.getBbHeight()) * 100) / 100, clear: !!event.level.noCollision(v.getBoundingBox())})
 })
 
@@ -158,13 +170,18 @@ ServerEvents.commandRegistry(function (event) {
     var put = 0
     for (var k = 0; cell != null && k < 400 && put < 400000; k++) put += Number(cell.receiveEnergy(100000, false))
     p.server.runCommandSilent('effect give ' + p.username + ' minecraft:resistance 900 4 true')
+    // 三个座位里，一个铺地毯，一个盖活板门，一个不动
+    p.level.getBlock(s.x - 1, s.y + 1, s.z + 2).set('minecraft:white_carpet')
+    p.level.getBlock(s.x + 1, s.y + 1, s.z + 2).set('minecraft:oak_trapdoor')
+    EVERLIT_JOIN_YARD = {x: s.x, z: s.z}
     return {charge: put}
   })
-  // 照字条走到楼里。人由每秒那一拍自己放出来，这里不插手。
+  // 照字条走到楼里。人由每秒那一拍自己放出来，这里只先在他要站的那格铺上地毯。
   add('visit', function (p) {
     var l = everlitJoinSite(p).leads[EVERLIT_JOIN_NOW]
     p.level.getChunk(l.x >> 4, l.z >> 4)
     var at = l.px == null ? global.everlitOldtown.room(p.level, l) : {x: l.px, y: l.py, z: l.pz}
+    if (!l.id) p.level.getBlock(at.x, at.y, at.z).set('minecraft:white_carpet')
     everlitJoinGo(p, at.x, at.y, at.z)
     return {k: l.k, x: at.x, y: at.y, z: at.z}
   })
@@ -197,7 +214,7 @@ ServerEvents.commandRegistry(function (event) {
     var low = EVERLIT_JOIN_HOME
     return {low: String(p.level.getBlock(low.x, low.y + 2, low.z).id) == 'minecraft:stone' && Number(p.blockX) == low.x && Number(p.blockZ) == low.z,
       landed: EVERLIT_JOIN_LANDED.map(function (at) { return {tall: at.tall, clear: at.clear, beside: at.x != low.x || at.z != low.z} }),
-      folk: named, runs: s.runs, notes: s.leads.length, power: has('power'), last: has('last'),
+      placed: EVERLIT_JOIN_PLACED, folk: named, runs: s.runs, notes: s.leads.length, power: has('power'), last: has('last'),
       ticket: p.server.persistentData.contains('everlit_oldtown_ride_' + global.everlitAccountId(p))}
   })
   // 交差要先完成本章点火。替玩家勾上，再给八个火种。

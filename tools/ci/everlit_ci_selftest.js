@@ -1054,6 +1054,10 @@ function everlitSelftestFooting(level) {
       level.getBlock(x + 1, y, z).set('minecraft:air')
     })
     everlitSelftestRecord('旧城：身子跨到的每一格都查水火', lean.join('；') == 'lava false,true；water false,true；fire false,true；air true,true', lean.join('；'))
+    // 月台四周全站不下时，把六格以内翻一遍要多久。悬空最费事，每格都要往下探。记下来给隔几秒找一次作依据
+    level.getBlock(x, y, z).set('minecraft:air')
+    var cost = [0, 1, 2, 3].map(function () { var began = Date.now(); var none = api.beside(level, {x: x, y: y + 1, z: z}, 6, api.folk); return none == null ? Date.now() - began : -1 })
+    everlitSelftestRecord('旧城：四周没处站就说没有，翻一遍的耗时', cost.every(function (ms) { return ms >= 0 }), cost + ' 毫秒')
   } finally {
     for (var i = 0; i < 4; i++) level.getBlock(x, y + i, z).set('minecraft:air')
     for (var j = 0; j < 2; j++) level.getBlock(x + 1, y + j, z).set('minecraft:air')

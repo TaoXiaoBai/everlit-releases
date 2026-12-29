@@ -61,7 +61,7 @@ function world(dim) {
     },
     getBlockState(pos) {
       const id = level.getBlock(pos.x, pos.y, pos.z).id
-      return {blocksMotion: () => shape(id).length > 0, getFluidState: () => ({isEmpty: () => !/:(water|lava)$/.test(id)})}
+      return {blocksMotion: () => shape(id).length > 0 && !/carpet$/.test(id), getFluidState: () => ({isEmpty: () => !/:(water|lava)$/.test(id)})}
     },
     // 身子碰到的方块。下面一格也要看：栅栏高出自己的格子半格
     solids(box) {
@@ -983,6 +983,82 @@ const tall = level => mob => {
     for (let x = -2; x <= 2; x++) for (let z = -1; z <= 2; z++) if (x || z) { t.city.getBlock(s.x + x, s.y + 1, s.z + z).set('minecraft:white_carpet'); t.city.getBlock(s.x + x, s.y + 3, s.z + z).set('minecraft:stone') }
     t.beat(6)
     assert(t.city.entities.size === 3 && [...t.city.entities.values()].every(tall(t.city)))
+  }
+  // 候车时也要用实际脚面高度。头顶够高时，三位各站回原位。
+  {
+    const t = setup(), p = t.player(1), s = ready(t, p)
+    for (const v of t.city.entities.values()) v.discard()
+    t.city.getBlock(s.x - 1, s.y + 1, s.z + 2).set('minecraft:white_carpet')
+    t.city.getBlock(s.x + 1, s.y + 1, s.z + 2).set('minecraft:oak_trapdoor_shut')
+    t.city.getBlock(s.x + 1, s.y, s.z - 1).set('minecraft:stone_slab')
+    t.beat(6)
+    const waiting = [...t.city.entities.values()]
+    assert.deepEqual(waiting.map(v => v.y - s.y).sort((a, b) => a - b), [0.5, 1 + 1 / 16, 1 + 3 / 16], '候车不能埋进地毯、活板门或悬在半砖上')
+    assert(waiting.every(tall(t.city)))
+    assert.equal(t.back(p), 'last')
+  }
+  // 楼里等着的人也按脚下实高放：地毯不埋脚，半砖不悬空；顶太矮、站不直的格子换一格。登记的格子仍是整数，找钟和补人都靠它
+  for (const [id, up, roof, dy] of [['white_carpet', 0, 'air', 1 / 16], ['stone_slab', -1, 'air', -0.5], ['white_carpet', 0, 'stone', 0]]) {
+    const t = setup(), p = t.player(1)
+    t.ride(p)
+    for (let i = 0; i < 6; i++) t.old.opened(t.server, p, t.city)
+    const l = t.site(p).leads[0], spot = t.old.room(t.city, l)
+    t.city.getBlock(spot.x, spot.y + up, spot.z).set('minecraft:' + id)
+    t.city.getBlock(spot.x, spot.y + 2, spot.z).set('minecraft:' + roof)
+    Object.assign(p, {x: l.x, y: l.y, z: l.z})
+    t.beat()
+    const now = t.site(p).leads[0], v = t.city.getEntity(now.id)
+    assert(tall(t.city)(v), id + roof)
+    assert.equal(v.y, spot.y + dy)
+    assert.equal(now.py, spot.y)
+    assert.equal(now.px === spot.x && now.pz === spot.z, roof === 'air')
+    // 人没了，原来那格又被填上：在楼里另找，不塞回墙里；没填就回原位
+    v.discard()
+    if (dy > 0) for (let y = 0; y < 3; y++) t.city.getBlock(now.px, now.py + y, now.pz).set('minecraft:stone')
+    t.beat(6)
+    const again = t.site(p).leads[0], w = t.city.getEntity(again.id)
+    assert(tall(t.city)(w))
+    assert.equal(again.px === now.px && again.pz === now.pz, dy <= 0)
+  }
+  // 座位和附近都被堵住，先不把人放进墙。腾出一格后再等一拍，三条线索仍然在。
+  {
+    const t = setup(), p = t.player(1), s = ready(t, p)
+    for (const v of t.city.entities.values()) v.discard()
+    const block = (x, y, z) => t.city.getBlock(s.x + x, s.y + y, s.z + z)
+    for (let x = -6; x <= 6; x++) for (let z = -6; z <= 6; z++) {
+      for (let y = 0; y <= 3; y++) if (x || z || y !== 1) block(x, y, z).set('minecraft:stone')
+    }
+    block(1, 1, 0).set('minecraft:white_carpet')
+    block(1, 2, 0).set('minecraft:air')
+    t.beat(6)
+    assert.equal(t.city.entities.size, 0, '找不到候车位置时别用原来的堵死座位')
+    assert.equal(t.site(p).leads.length, 3)
+    // 三个人一轮只找一次，隔五秒再找
+    const look = t.city.noCollision
+    let tries = 0
+    t.city.noCollision = box => { tries++; return look(box) }
+    const spent = []
+    for (let i = 0; i < 10; i++) { tries = 0; t.beat(); spent.push(tries) }
+    assert.equal(spent.filter(n => n > 0).length, 2, spent.join())
+    assert(Math.max(...spent) <= 2 * (3 + 168 * 4 + 1), '三个人合起来只找一遍：' + spent.join())
+    block(1, 1, 0).set('minecraft:air')
+    t.beat(5)
+    assert(t.city.entities.size === 3 && [...t.city.entities.values()].every(tall(t.city)))
+    assert.equal(t.site(p).runs, 0)
+  }
+  // 月台堵着、三位没现身，灯亮着照样能一起走，到家的还是三位
+  {
+    const t = setup(), p = t.player(1), s = ready(t, p)
+    for (const v of t.city.entities.values()) v.discard()
+    for (let x = -7; x <= 7; x++) for (let z = -7; z <= 7; z++) {
+      t.city.getBlock(s.x + x, s.y + 3, s.z + z).set('minecraft:stone')
+      if (x || z) t.city.getBlock(s.x + x, s.y + 1, s.z + z).set('minecraft:white_carpet')
+    }
+    t.beat(6)
+    assert.equal(t.city.entities.size, 0)
+    assert.equal(t.back(p), 'last')
+    assert([...t.over.entities.values()].every(tall(t.over)))
+    assert.deepEqual([t.over.entities.size, t.city.entities.size, t.site(p).runs, t.site(p).leads.length], [3, 0, 1, 0])
   }
   // 四周都压成这么低：人回得来，三位住不下，进度原样留着，清开以后再坐一趟，三位不多不少
   {

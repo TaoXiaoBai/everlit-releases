@@ -782,7 +782,7 @@ function everlitOldVillager(level, scope, kind, at) {
   return String(v.uuid)
 }
 
-// 楼里能站人的一格：脚下实心、身位两格空、没有水。先找字条上写的那一层，塌了就换别的层，再不行上楼顶。
+// 楼里能站人的一格：脚下实心、身位两格空、没有水，按村民的身高站得直。先找字条上写的那一层，塌了就换别的层，再不行上楼顶。
 function everlitOldRoom(level, l) {
   for (var turn = 0; turn < 8; turn++) {
     var floor = (l.floor + turn) % 8
@@ -796,6 +796,7 @@ function everlitOldRoom(level, l) {
           if (level.getBlockState(everlitOldPos(l.x + i, y + 1, l.z + j)).blocksMotion()) return false
           if (!level.getBlockState(everlitOldPos(l.x + i, y - 1, l.z + j)).blocksMotion()) return false
           if (level.canSeeSky(everlitOldPos(l.x + i, y, l.z + j))) return false
+          if (everlitOldStand(level, l.x + i, y, l.z + j, EVERLIT_OLD_FOLK) == null) return false
           hit = {x: l.x + i, y: y, z: l.z + j}
           return true
         })
@@ -808,8 +809,10 @@ function everlitOldRoom(level, l) {
 }
 
 // 队员走到四十格内才把人放出来。区块重新载入后人不见了，隔几秒补一个。
+// 楼里和月台都按脚下实际的高度放，铺了地毯不埋脚，半砖上不悬空。
 function everlitOldPeople(level, scope, s, live, here) {
   var changed = false
+  var spare // 座位站不下时另找的空位。三个人找的是同一片，一轮只找一次
   s.leads.forEach(function (l, i) {
     var at = l.done ? {x: s.x + [-1, 1, 1][i], y: s.y + 1, z: s.z + [2, 2, -1][i]} : {x: l.px == null ? l.x : l.px, y: l.py == null ? l.y : l.py, z: l.pz == null ? l.z : l.pz}
     var near = here.some(function (p) { var dx = p.x - at.x, dz = p.z - at.z; return dx * dx + dz * dz <= 1600 })
@@ -819,18 +822,25 @@ function everlitOldPeople(level, scope, s, live, here) {
       live.missing[i] = 0
       return
     }
+    if (l.done && live.foreign) return
     live.missing[i] = (live.missing[i] || 0) + 1
     if (l[key] && live.missing[i] < 5) return
-    if (l.done) {
-      if (live.foreign) return
-      if (everlitOldStand(level, at.x, at.y, at.z, EVERLIT_OLD_FOLK) == null) at = everlitOldBeside(level, {x: s.x, y: s.y + 1, z: s.z}, 6, EVERLIT_OLD_FOLK) || at
-    }
-    if (!l.done && l.px == null) {
+    // 月台上一轮没找到空位，隔五秒再找，不每秒翻一遍
+    if (l.done && live.missing[i] > 1 && live.missing[i] % 5 != 0) return
+    var foot = !l.done && l.px == null ? null : everlitOldStand(level, at.x, at.y, at.z, EVERLIT_OLD_FOLK)
+    if (foot == null && l.done) {
+      if (spare === undefined) spare = everlitOldBeside(level, {x: s.x, y: s.y + 1, z: s.z}, 6, EVERLIT_OLD_FOLK)
+      if (!spare) return // 先留着进度，月台腾出地方再放人
+      at = spare
+    } else if (foot == null) {
+      // 头一回放，或者原来那一格站不下了，就在楼里找
       at = everlitOldRoom(level, l)
       l.px = at.x
       l.py = at.y
       l.pz = at.z
+      foot = everlitOldStand(level, at.x, at.y, at.z, EVERLIT_OLD_FOLK)
     }
+    if (foot != null) at.y = foot
     l[key] = everlitOldVillager(level, scope, l.k, at)
     live.missing[i] = 0
     changed = true
@@ -1025,7 +1035,7 @@ function everlitOldCount(p, key) {
 
 global.everlitOldtown = {site: everlitOldSite, keep: everlitOldKeep, find: everlitOldFind, scope: everlitOldScope, hunt: everlitOldHunt, info: everlitOldInfo,
   bell: everlitOldBell, opened: everlitOldOpened, talk: everlitOldTalk, beat: everlitOldBeat, queue: everlitOldQueue, cell: everlitOldCell, chunk: everlitOldChunk, room: everlitOldRoom,
-  touch: everlitOldTouch, open: everlitOldOpen, stand: everlitOldStand, foot: everlitOldFoot, folk: EVERLIT_OLD_FOLK, anchor: everlitOldAnchor, foreign: everlitOldForeign, lit: everlitOldLit, migrate: everlitOldMigrate,
+  touch: everlitOldTouch, open: everlitOldOpen, stand: everlitOldStand, foot: everlitOldFoot, beside: everlitOldBeside, folk: EVERLIT_OLD_FOLK, anchor: everlitOldAnchor, foreign: everlitOldForeign, lit: everlitOldLit, migrate: everlitOldMigrate,
   dim: EVERLIT_OLD_DIM, prefix: EVERLIT_OLD_SITE}
 
 ServerEvents.loaded(function (event) {
