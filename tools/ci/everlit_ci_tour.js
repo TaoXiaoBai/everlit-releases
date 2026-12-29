@@ -87,7 +87,7 @@ function everlitTourSteps(mc) {
   }
   function book() { add('', 2500, function () { Quests.openGui() }) }
   function tier(tag) {
-    add('tier-pick-' + tag, 900, function () { global.everlitTierNotice({left: 20, single: true}) })
+    add('tier-pick-' + tag, 2600, function () { global.everlitTierNotice({left: 20, single: true}) })
     add('tier-traveler-' + tag, 900, function () { global.everlitTierView().buttons.traveler.onPress() })
     add('tier-expert-' + tag, 900, function () {
       global.everlitTierView().buttons.back.onPress()
@@ -107,6 +107,41 @@ function everlitTourSteps(mc) {
     add(name, wait, function (m) { if (open) open(m); global.everlitTourCommand = 'lc ' + command }, close)
   }
   look(1280, 720, 3, 'zh_cn')
+  look(1280, 720, 3, 'en_us')
+  tier('en-s3')
+  look(854, 480, 2, '')
+  tier('en-small')
+  look(1280, 720, 3, 'zh_cn')
+  book()
+  var files = new (Java.loadClass('java.util.ArrayList'))(Quests.INSTANCE.getAllChapters())
+  var stock = []
+  for (var i = 0; i < files.size(); i++) {
+    var qs = files.get(i).getQuests()
+    for (var j = 0; j < qs.size(); j++) {
+      var lines = new (Java.loadClass('java.util.ArrayList'))(qs.get(j).getDescription())
+      var size = 0
+      for (var k = 0; k < lines.size(); k++) size += String(lines.get(k).getString()).length
+      stock.push({quest: qs.get(j), chapter: files.get(i), size: size})
+    }
+  }
+  stock.sort(function (a, b) { return b.size - a.size })
+  stock.slice(0, 40).forEach(function (row, n) {
+    if (n % 4) return
+    add('quest-wrap-' + n, 700, function () {
+      var gui = everlitTourBook()
+      gui.closeQuest()
+      gui.selectChapter(row.chapter)
+      gui.viewQuest(row.quest)
+    })
+  })
+  for (var i2 = 0; i2 < files.size(); i2++) {
+    if (String(files.get(i2).getFilename()) != 'affairs_challenge') continue
+    ;(function (chapter) { add('book-challenge', 700, function () { everlitTourChapter(chapter) }) })(files.get(i2))
+  }
+  add('items-first', 4000, function (m) {
+    Java.loadClass('dev.emi.emi.api.EmiApi').setSearchText('@everlit')
+    m.setScreen(new (Java.loadClass('net.minecraft.client.gui.screens.inventory.InventoryScreen'))(m.player))
+  }, function (m) { m.setScreen(null) })
   lc('', 40000, 'mark home-before')
   lc('', 4000, 'deny')
   lc('', 1000, 'where after-deny')
