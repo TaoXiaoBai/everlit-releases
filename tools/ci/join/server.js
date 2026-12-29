@@ -14,7 +14,7 @@ function everlitJoinState(p) {
   global.everlitBeacon.load(server).forEach(function (row) { if (row.lit) lit++ })
   var award = server.getAdvancements().getAdvancement(new RL('everlit', 'beacon/lit_l1'))
   var rows = global.everlitRace.rows(server, 'ch1')
-  return {race: rows.length == 1 && rows[0].n == EVERLIT_JOIN_NAME ? rows[0].t : -1,
+  return {race: rows.length == 1 && rows[0].n == EVERLIT_JOIN_NAME ? rows[0].t : -1, played: global.everlitRace.played(p),
     tier: String(global.everlitTier.now(server)), lit: lit, award: p.getAdvancements().getOrStartProgress(award).isDone(),
     online: Number(server.players.size()), tick: Math.round(Number(server.getAverageTickTime()) * 10) / 10}
 }
@@ -38,6 +38,14 @@ function everlitJoinTower(p) {
   level.getBlock(x, y, z).set('everlit:beacon_core')
   p.setMainHandItem(Item.of(spec.wick))
   return {x: x, y: y, z: z}
+}
+
+function everlitJoinCode(key) {
+  return String(JsonIO.read('kubejs/exported/everlit/quests_expected.json').get('ids').get(key)).replace(/"/g, '')
+}
+
+function everlitJoinFinish(p, key) {
+  p.server.runCommandSilent('ftbquests change_progress ' + p.username + ' complete ' + everlitJoinCode(key))
 }
 
 // 月台东边放一只没人动过的箱子，上面压一块石头，原版规则下打不开。
@@ -95,13 +103,49 @@ ServerEvents.commandRegistry(function (event) {
     return at
   })
   add('notes', everlitJoinBox)
+  // 三个人的要求另有离线测试，这里只记成办妥。铜板上放一只真的能量单元，充上电，灯亮不亮由每秒那一拍自己判。
+  add('rescue', function (p) {
+    var api = global.everlitOldtown
+    var scope = api.scope(p)
+    var s = api.site(p.server, scope)
+    for (var n = 0; n < 6 && s.leads.length < 3; n++) {
+      api.opened(p.server, p, p.level)
+      s = api.site(p.server, scope)
+    }
+    s.leads.forEach(function (l) { l.done = true })
+    api.keep(p.server, scope, s)
+    everlitJoinSet(p, s.x, s.y + 1, s.z - 2, 'thermal:energy_cell')
+    var be = p.level.getBlockEntity(new (Java.loadClass('net.minecraft.core.BlockPos'))(s.x, s.y + 1, s.z - 2))
+    var cap = Java.loadClass('net.minecraftforge.common.capabilities.ForgeCapabilities').ENERGY
+    var sides = Java.loadClass('net.minecraft.core.Direction').values()
+    var put = 0
+    for (var i = 0; i < sides.length; i++) {
+      var cell = be.getCapability(cap, sides[i]).orElse(null)
+      for (var k = 0; cell != null && k < 400 && put < 100000; k++) put += Number(cell.receiveEnergy(1000, false))
+    }
+    return {notes: s.leads.length, charge: put}
+  })
+  add('crew', function (p) {
+    var api = global.everlitOldtown
+    var s = api.site(p.server, api.scope(p))
+    var RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
+    var has = function (key) { return p.getAdvancements().getOrStartProgress(p.server.getAdvancements().getAdvancement(new RL('everlit', 'oldtown/' + key))).isDone() }
+    var folk = p.level.getEntitiesOfClass(Java.loadClass('net.minecraft.world.entity.npc.Villager'), p.getBoundingBox().inflate(8))
+    var named = 0
+    for (var i = 0; i < folk.size(); i++) if (folk.get(i).hasCustomName()) named++
+    return {folk: named, runs: s.runs, notes: s.leads.length, power: has('power'), last: has('last'),
+      ticket: p.server.persistentData.contains('everlit_oldtown_ride_' + global.everlitAccountId(p))}
+  })
   // 交差要先完成本章点火。替玩家勾上，再给八个火种。
   add('tribute', function (p) {
-    var ids = JsonIO.read('kubejs/exported/everlit/quests_expected.json').get('ids')
-    var code = function (key) { return String(ids.get(key)).replace(/"/g, '') }
-    p.server.runCommandSilent('ftbquests change_progress ' + p.username + ' complete ' + code('ch1_ignite'))
+    everlitJoinFinish(p, 'ch1_ignite')
     p.give(Item.of('8x everlit:kindling_artisan_t1'))
-    return {quest: code('ch1_tribute_artisan')}
+    return {quest: everlitJoinCode('ch1_tribute_artisan')}
+  })
+  // 灯早就点了，前置任务这时候才补完，发下一章的阶段
+  add('light', function (p) {
+    everlitJoinFinish(p, 'ch1_light')
+    return {light: true}
   })
   event.register(root)
 })

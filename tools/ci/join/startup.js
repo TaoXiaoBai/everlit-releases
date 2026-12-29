@@ -261,6 +261,13 @@ function everlitJoinTick(mc) {
     }
     everlitJoinCheck('堵住的箱子不算，打开了才出字条', state.blocked && state.looked && clear.opened == 1 && clear.notes == 1,
       '堵住时 ' + state.blocked + '，看到箱子界面 ' + state.looked + '，' + JSON.stringify(clear))
+    everlitJoinAsk(mc, 'rescue')
+    return everlitJoinStep('rescue')
+  }
+  // 等几秒，让灯亮起来、三个人坐到月台上
+  if (state.step == 'rescue') {
+    if (!global.everlitJoinReply || waited < 6000) return
+    console.info('[everlit-join] rescue ' + JSON.stringify(global.everlitJoinReply))
     state.boxed = true
     everlitJoinAsk(mc, 'platform')
     return everlitJoinStep('return')
@@ -287,6 +294,13 @@ function everlitJoinTick(mc) {
       state.shot = 'join-oldtown'
       return everlitJoinStep('return')
     }
+    everlitJoinAsk(mc, 'crew')
+    return everlitJoinStep('crew')
+  }
+  if (state.step == 'crew') {
+    var crew = global.everlitJoinReply
+    if (!crew) return
+    everlitJoinCheck('月台通了电，三个人跟末班车到家', crew.folk == 3 && crew.runs == 1 && crew.notes == 0 && crew.power && crew.last && !crew.ticket, JSON.stringify(crew))
     global.everlitJoinLeave = true
     state.round = 2
     return everlitJoinStep('title')
@@ -302,7 +316,20 @@ function everlitJoinTick(mc) {
     everlitJoinCheck('重连后档位、灯塔和交差都在', global.everlitJoinReply.tier == 'traveler' && global.everlitJoinReply.lit == 1 &&
       kept.file.selfTeamData.isCompleted(kept.quest), JSON.stringify(global.everlitJoinReply))
     everlitJoinCheck('锁定后打不开难度选择', global.everlitTierView() == null, '')
-    everlitJoinCheck('点灯榜记下本人的时间', global.everlitJoinReply.race > 0, global.everlitJoinReply.race + ' 毫秒')
+    state.early = global.everlitJoinReply.race
+    everlitJoinAsk(mc, 'light')
+    return everlitJoinStep('race')
+  }
+  // 上一次在线时点的灯，前置任务现在才补完。上榜的要是点灯那一刻的时间，不是现在的。
+  if (state.step == 'race') {
+    if (!global.everlitJoinReply || waited < 9000) return
+    if (!state.sent) {
+      state.sent = true
+      return everlitJoinAsk(mc, 'state')
+    }
+    var row = global.everlitJoinReply
+    everlitJoinCheck('先点灯后补前置，榜上是点灯那一刻', state.early == -1 && row.race > 0 && row.race < row.played - 15000,
+      '补完前 ' + state.early + '，榜上 ' + row.race + '，现在 ' + row.played + ' 毫秒')
     state.beat = Date.now()
     console.info('[everlit-join] complete')
     return everlitJoinStep('freeze')

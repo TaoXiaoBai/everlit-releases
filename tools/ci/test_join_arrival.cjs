@@ -102,8 +102,20 @@ assert.deepEqual(silent.shots, [])
 const back = replay('back')
 back.tick()
 assert(back.messages.some(s => s.includes('ok 从月台回到原来的钟')))
+assert.deepEqual([back.state.step, back.commands.at(-1)], ['crew', 'everlit_ci crew'])
+back.tick()
+assert(!back.env.global.everlitJoinLeave, '没等到回话不能走')
+back.env.global.everlitJoinReply = {folk: 3, runs: 1, notes: 0, power: true, last: true, ticket: false}
+back.tick()
+assert(back.messages.some(s => s.includes('ok 月台通了电，三个人跟末班车到家')))
 assert(back.env.global.everlitJoinLeave)
 assert.equal(back.state.round, 2)
+for (const wrong of [{folk: 2}, {folk: 6}, {runs: 0}, {notes: 3}, {power: false}, {last: false}, {ticket: true}]) {
+  const t = replay('crew')
+  t.env.global.everlitJoinReply = {folk: 3, runs: 1, notes: 0, power: true, last: true, ticket: false, ...wrong}
+  t.tick()
+  assert(t.messages.some(s => s.includes('bad 月台通了电')), JSON.stringify(wrong))
+}
 
 // 到站以后先试箱子：压着石头点三下不算，搬走石头打开了才算。每一步都要服务器答过话才往下走。
 function box({blockedOpened = 0, blockedNotes = 0, opens = true, opened = 1, notes = 1} = {}) {
@@ -135,6 +147,10 @@ function box({blockedOpened = 0, blockedNotes = 0, opens = true, opened = 1, not
   reply({x: 1, y: 2, z: 3}); pass(); pass()
   assert.deepEqual([used, t.commands.at(-1), closed], [4, 'everlit_ci notes', opens ? 1 : 0])
   reply({x: 1, y: 2, z: 3, opened, notes}); pass()
+  assert.deepEqual([t.state.step, t.commands.at(-1)], ['rescue', 'everlit_ci rescue'])
+  pass()
+  assert.equal(t.state.step, 'rescue')
+  reply({notes: 3, charge: 100000}); pass()
   assert.deepEqual([t.state.step, t.state.boxed, t.commands.at(-1)], ['return', true, 'everlit_ci platform'])
   return t.messages.some(s => s.includes('ok 堵住的箱子不算，打开了才出字条'))
 }

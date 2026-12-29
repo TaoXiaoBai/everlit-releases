@@ -30,6 +30,16 @@ def packet(number, body):
 
 
 def main(mode, port=25565, limit=220):
+    # 专服说“好了”以后，还要过几秒 Forge 才放人进来，太早连会当场被请出去
+    for _ in range(20):
+        took, got = attempt(mode, port, limit)
+        if took < 0 or took >= 5:
+            break
+        time.sleep(5)
+    print(f"seconds={took:.1f} bytes={got}")
+
+
+def attempt(mode, port, limit):
     started = time.monotonic()
     got = 0
     with socket.create_connection(("127.0.0.1", port), timeout=20) as link:
@@ -57,9 +67,8 @@ def main(mode, port=25565, limit=220):
                 except OSError:
                     break
         else:
-            print(f"seconds=-1 bytes={got}")
-            return
-    print(f"seconds={time.monotonic() - started:.1f} bytes={got}")
+            return -1, got
+    return time.monotonic() - started, got
 
 
 if __name__ == "__main__":
