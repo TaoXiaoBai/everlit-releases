@@ -117,12 +117,10 @@ ServerEvents.commandRegistry(function (event) {
     everlitJoinSet(p, s.x, s.y + 1, s.z - 2, 'thermal:energy_cell')
     var be = p.level.getBlockEntity(new (Java.loadClass('net.minecraft.core.BlockPos'))(s.x, s.y + 1, s.z - 2))
     var cap = Java.loadClass('net.minecraftforge.common.capabilities.ForgeCapabilities').ENERGY
-    var sides = Java.loadClass('net.minecraft.core.Direction').values()
+    // 新放的能量单元每一面都只出不进，充电走不分面的那个口
+    var cell = be.getCapability(cap, null).orElse(null)
     var put = 0
-    for (var i = 0; i < sides.length; i++) {
-      var cell = be.getCapability(cap, sides[i]).orElse(null)
-      for (var k = 0; cell != null && k < 400 && put < 100000; k++) put += Number(cell.receiveEnergy(1000, false))
-    }
+    for (var k = 0; cell != null && k < 400 && put < 100000; k++) put += Number(cell.receiveEnergy(100000, false))
     return {notes: s.leads.length, charge: put}
   })
   add('crew', function (p) {
