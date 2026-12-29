@@ -87,9 +87,27 @@ function everlitTourSteps(mc) {
   }
   function book() { add('', 2500, function () { Quests.openGui() }) }
   function tier(tag) {
-    add('tier-pick-' + tag, 900, function () { global.everlitTierNotice({left: 20, single: true}) })
-    add('tier-traveler-' + tag, 900, function () { global.everlitTierView().buttons.traveler.onPress() })
-    add('tier-expert-' + tag, 900, function () {
+    // 没接片头时要等 20 个客户端刻才弹窗。切语言或改窗口时，不能用固定延时猜按钮是否可点。
+    function page(name, open, close) {
+      var screen = null, first = 0, since = 0
+      steps.push({name: 'tier-' + name + '-' + tag, open: open, close: close, until: function (m) {
+        var view = global.everlitTierView()
+        if (!view || view.page != name || !view.screen.equals(m.screen)) {
+          screen = null
+          return false
+        }
+        if (!screen || !view.screen.equals(screen)) {
+          screen = view.screen
+          first = view.frames
+          since = Date.now()
+        }
+        // 只数这一页的渲染帧，等按钮的 260 毫秒渐显结束。
+        return view.frames >= first + 3 && Date.now() - since >= 300
+      }})
+    }
+    page('pick', function () { global.everlitTierNotice({left: 20, single: true}) })
+    page('traveler', function () { global.everlitTierView().buttons.traveler.onPress() })
+    page('expert', function () {
       global.everlitTierView().buttons.back.onPress()
       global.everlitTierView().buttons.expert.onPress()
     }, function (m) { m.setScreen(null) })
@@ -226,7 +244,8 @@ function everlitTourTick(mc) {
     return
   }
   var waited = Date.now() - tour.since
-  var ready = step.until ? step.until() || waited > 30000 : waited >= step.wait && tour.frames >= 3
+  var ready = step.until ? step.until(mc) : waited >= step.wait && tour.frames >= 3
+  if (!ready && step.until && waited > 30000) throw Error('巡检等待超时 ' + step.name)
   if (!ready) return
   if (step.name) {
     Java.loadClass('net.minecraft.client.Screenshot').grab('.', step.name + '.png', mc.getMainRenderTarget(), function (text) {})

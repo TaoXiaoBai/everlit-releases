@@ -2681,6 +2681,15 @@ class Expansion(unittest.TestCase):
                          "四、电压升到 MV。GregTech 这一步要先搭电\n力高炉炼铝。")
         self.assertEqual(wrap("短的一行 24 个。"), "短的一行 24 个。")
         self.assertEqual(wrap("第一层：二十五格铺满二档外壳，一条边正中间换。"), "第一层：二十五格铺满二档外壳，一条边正\n中间换。")
+        for ref in ("github.com/TaoXiaoBai/everlit-releases/issues",
+                    "create_connected:crafting/kinetics/fluid_vessel。",
+                    "moredelight:diced_potatoes_with_egg_and_tomato。"):
+            parts = wrap(ref).split("\n")
+            self.assertGreater(len(parts), 1)
+            self.assertEqual("".join(parts), ref)
+            self.assertTrue(all(line[-1] in ":/_-" for line in parts[:-1]))
+            self.assertTrue(all(width(line) <= 194 for line in parts))
+        self.assertEqual(wrap("minecraft:iron_ingot"), "minecraft:iron_ingot")
         wrapped = 0
         for quest in self.quests.values():
             for text in filter(str.strip, quest.get("text", [])):
@@ -2688,7 +2697,7 @@ class Expansion(unittest.TestCase):
                 wrapped += len(lines) > 1
                 for index, line in enumerate(lines):
                     self.assertTrue(line.strip(), text)
-                    self.assertTrue(width(line) <= 194 or " " not in line and line[:-1].isascii(), (text, line))
+                    self.assertLessEqual(width(line), 194, (text, line))
                     if index:
                         self.assertNotIn(line[0], "，。、；：！？）」』》”· ", text)
                         self.assertNotRegex(lines[index - 1], r"\d$" if not line[0].isascii() else "$^", text)
@@ -2705,6 +2714,9 @@ class Expansion(unittest.TestCase):
         self.assertEqual(rows["allSizesUnlimited"], "false")
         self.assertEqual(int(rows["packetSize"]), 8 * 1024 * 1024)
         self.assertEqual((rows["varInt21"], rows["varInt"], rows["varLong"]), ("3", "5", "10"))
+        # 其余上限和原版一样。只有超时不是：登录等待 600 刻变 2,400 刻，心跳判定 15 秒变 120 秒，一个数同时管两处，拆不开（D-99）
+        self.assertEqual((int(rows["nbtMaxSize"]), int(rows["stringSize"]), int(rows["chunkPacketData"])), (2097152, 32767, 2097152))
+        self.assertEqual((rows["forceUnlimitedNbtEnabled"], rows["timeout"], int(rows["decoderSize"])), ("false", "120", 8388608))
 
     def test_main_menu_assets(self):
         """主菜单：冰与火自带的菜单关掉，原版菜单的贴图由本包顶替，尺寸和原版画的区域对得上。"""
@@ -3287,7 +3299,23 @@ class Expansion(unittest.TestCase):
 
 
 
+class NodeChecks(unittest.TestCase):
+    def test_every_script_check_passes(self):
+        """脚本规则的检查都在这里跑一遍。以前只点名跑九份，其余要靠人记得。"""
+        import subprocess
+        found = sorted((ci_inputs.ROOT / "tools/ci").glob("test_*.cjs"))
+        self.assertGreater(len(found), 35)
+        for path in found:
+            with self.subTest(path=path.name):
+                done = subprocess.run(["node", str(path)], cwd=ci_inputs.ROOT, capture_output=True, text=True, encoding="utf-8")
+                self.assertEqual(done.returncode, 0, done.stderr[-1500:])
+
+
 class JoinReport(unittest.TestCase):
+    def test_join_arrival(self):
+        import subprocess
+        subprocess.run(["node", "tools/ci/test_join_arrival.cjs"], cwd=ci_inputs.ROOT, check=True)
+
     def test_every_step_must_be_seen(self):
         import importlib.util
         spec = importlib.util.spec_from_file_location("join_report", ci_inputs.ROOT / "tools/ci/join/report.py")
@@ -3304,6 +3332,24 @@ class JoinReport(unittest.TestCase):
         self.assertFalse(report.judge(full[:-1])[0])
         self.assertEqual(report.judge(full[1:])[3], [report.EXPECTED[0]])
         self.assertFalse(report.judge(full + ["[everlit-join] bad 走到底 | 1 connect Error: timeout"])[0])
+        # 测试机这一侧：监听地址、测试脚本、登录身份、登录超时，各有反例。缺记录也算不过。
+        login = "[03:47:30] [Server thread/INFO]: {}[/{}:38050] logged in with entity id 846 at (0, 0, 0)"
+        good = {"listen": ["tcp [::ffff:127.0.0.1]:25565"], "leaked": [], "server": [login.format("EverlitJoin", "127.0.0.1")] * 2,
+                "slow": ["seconds=120.4 bytes=812"]}
+        self.assertTrue(report.judge(full, report.host(**good))[0])
+        for key, wrong in (("listen", ["tcp *:25565"]), ("listen", ["tcp 0.0.0.0:25565"]), ("listen", ["tcp 127.0.0.1:25565", "udp 0.0.0.0:24454"]),
+                           ("listen", ["tcp 10.1.0.4:25565"]), ("listen", []), ("listen", None), ("leaked", ["kubejs/server_scripts/a.js"]), ("leaked", None),
+                           ("server", good["server"][:1]), ("server", good["server"] + [login.format("Visitor", "127.0.0.1")]),
+                           ("server", [good["server"][0], login.format("EverlitJoin", "10.0.0.8")]),
+                           ("server", good["server"] + ["[everlit-join] stranger Visitor"]),
+                           ("slow", ["seconds=30.1 bytes=812"]), ("slow", ["seconds=-1 bytes=812"]), ("slow", None)):
+            self.assertFalse(report.judge(full, report.host(**{**good, key: wrong}))[0], (key, wrong))
+        runner = (ci_inputs.ROOT / "tools/ci/join/run.sh").read_text(encoding="utf-8")
+        self.assertIn("server-ip=127.0.0.1 online-mode=false", runner)
+        self.assertLess(runner.index("everlit_ci|everlit-join"), runner.index("zz_everlit_ci_join.js"))
+        # 发行内容的身份校验没有改，两份导出只从 pack/ 取文件，那里没有测试脚本
+        for path in (ci_inputs.ROOT / "pack/kubejs").rglob("*.js"):
+            self.assertNotRegex(path.read_text(encoding="utf-8"), r"everlit_ci\b|everlit-join", str(path))
 
 
 class ClientAssets(unittest.TestCase):

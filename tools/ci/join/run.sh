@@ -7,6 +7,9 @@ ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 OUT="$ROOT/build/join"; SERVER="$ROOT/build/server"; RUN="$ROOT/run"
 mkdir -p "$OUT"
 
+# 两份发行内容里都不能有测试脚本。要在装进测试脚本之前查。
+if grep -rlE "everlit_ci|everlit-join" "$SERVER/kubejs" "$RUN/kubejs" > "$OUT/leaked.txt" 2>/dev/null; then echo "发行内容里混进了测试脚本"; fi
+
 for side in "$SERVER" "$RUN"; do
   mkdir -p "$side/kubejs/exported/everlit" "$side/kubejs/server_scripts" "$side/kubejs/client_scripts" "$side/kubejs/startup_scripts"
   python3 "$ROOT/tools/ci/ci_inputs.py" "$side/kubejs/exported/everlit" > /dev/null
@@ -17,7 +20,8 @@ cp "$ROOT/tools/ci/join/client.js" "$RUN/kubejs/client_scripts/zz_everlit_ci_joi
 
 cd "$SERVER" || exit 1
 echo "eula=true" > eula.txt
-printf '%s\n' online-mode=false level-seed=everlit max-tick-time=-1 view-distance=4 simulation-distance=4 \
+# 关掉了身份校验，所以只听本机。发行用的设置不动。
+printf '%s\n' server-ip=127.0.0.1 online-mode=false level-seed=everlit max-tick-time=-1 view-distance=4 simulation-distance=4 \
   spawn-protection=0 enable-rcon=false allow-flight=true "motd=Everlit CI" > server.properties
 { echo "-Xmx3500M"; grep -v '^-Xm[sx]' "$ROOT/tools/server/user_jvm_args.txt"; } > user_jvm_args.txt
 rm -f stdin.fifo; mkfifo stdin.fifo
@@ -29,6 +33,19 @@ for _ in $(seq 1 120); do
   sleep 5
 done
 grep -E 'Done \([0-9.]+s\)!' "$OUT/server-console.log" || echo "专服没有起来"
+# 开测之前核对监听地址。有一个不是回环就停下，客户端不启动。
+PORTS="$(pgrep -f unix_args.txt | sed 's/.*/pid=&,/' | paste -sd'|')"
+ss -Hlntup 2>/dev/null | grep -E "${PORTS:-没有进程}" | awk '{print $1, $5}' | sort -u > "$OUT/listen.txt"
+cat "$OUT/listen.txt"
+if ! grep -q ':25565$' "$OUT/listen.txt" || grep -vqE '^(tcp|udp) (127\.0\.0\.1|\[::ffff:127\.0\.0\.1\]|\[::1\]):[0-9]+$' "$OUT/listen.txt"; then
+  echo "监听地址不只是本机，不往下测"
+  echo stop > stdin.fifo; sleep 20; kill -9 "$SERVER_PID" 2>/dev/null; kill "$HOLD" 2>/dev/null
+  : > "$OUT/client-console.log"
+  python3 "$ROOT/tools/ci/join/report.py" "$OUT" | tee "$OUT/summary.md"
+  exit 0
+fi
+# 客户端启动要好几分钟，趁这时候测登录到一半不说话的连接多久才断。
+python3 "$ROOT/tools/ci/join/slow_login.py" > "$OUT/slow-login.txt" 2>&1 & SLOW=$!
 
 cd "$ROOT" || exit 1
 printf '%s\n' lang:zh_cn renderDistance:4 simulationDistance:5 maxFps:30 mipmapLevels:0 onboardAccessibility:false \
@@ -43,10 +60,17 @@ for _ in $(seq 1 45); do
   timeout 5 "${JAVA_HOME:+$JAVA_HOME/bin/}jstack" "$(pgrep -f unix_args.txt | tail -1)" 2>/dev/null | awk '/^"Server thread"/ {on=1} on {print} on && /^$/ {exit}' | head -45
   sleep 0.6
 done > "$OUT/server-stacks.txt") & STACKS=$!
-JAVA_TOOL_OPTIONS=-Xmx4300m timeout 1100 xvfb-run java -Dhmc.check.xvfb=true -jar headlessmc-launcher-2.10.0.jar \
+# 管理权限由这里的控制台给，要等客户端先证明普通玩家打不开难度选择。玩家自己没有提权的指令。
+(for _ in $(seq 1 1100); do grep -q "everlit-join\] step 1 op" "$OUT/client-console.log" 2>/dev/null && break; sleep 1; done
+echo "op EverlitJoin" > "$SERVER/stdin.fifo"
+# 全部测完以后把客户端冻住四十秒再放开。原版三十秒之内会踢掉它，这里看放宽以后还在不在。
+for _ in $(seq 1 1100); do grep -q "everlit-join\] step 2 freeze" "$OUT/client-console.log" 2>/dev/null && break; sleep 1; done
+GAME="$(pgrep -f 'launchTarget forgeclient' | tail -1)"
+[ -n "$GAME" ] && kill -STOP "$GAME" && sleep 40 && kill -CONT "$GAME" && date +%T > "$OUT/thawed.txt") & CONSOLE=$!
+JAVA_TOOL_OPTIONS=-Xmx4300m timeout 1200 xvfb-run java -Dhmc.check.xvfb=true -jar headlessmc-launcher-2.10.0.jar \
   --command launch ".*forge.*" -regex --jvm "-Djava.awt.headless=true" > "$OUT/client-console.log" 2>&1
 echo "客户端退出码 $?"
-kill "$WATCH" "$STACKS" 2>/dev/null
+kill "$WATCH" "$STACKS" "$CONSOLE" 2>/dev/null; wait "$SLOW"; cat "$OUT/slow-login.txt"
 echo stop > "$SERVER/stdin.fifo"
 for _ in $(seq 1 24); do kill -0 "$SERVER_PID" 2>/dev/null || break; sleep 5; done
 kill -9 "$SERVER_PID" 2>/dev/null; kill "$HOLD" 2>/dev/null
@@ -56,4 +80,4 @@ cp -f "$SERVER"/logs/kubejs/*.log "$OUT/kubejs-server/" 2>/dev/null
 [ -d run/crash-reports ] && cp -r run/crash-reports "$OUT/crash-client"
 [ -d "$SERVER/crash-reports" ] && cp -r "$SERVER/crash-reports" "$OUT/crash-server"
 mkdir -p "$OUT/screenshots" && cp -f run/screenshots/join-*.png "$OUT/screenshots/" 2>/dev/null
-python3 tools/ci/join/report.py "$OUT/client-console.log" "$OUT/server-console.log" | tee "$OUT/summary.md"
+python3 tools/ci/join/report.py "$OUT" | tee "$OUT/summary.md"

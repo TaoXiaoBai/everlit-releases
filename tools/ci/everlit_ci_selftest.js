@@ -975,14 +975,14 @@ function everlitSelftestOldtown(server) {
   record('旧城：用自己的城市设定，主世界不长城市', String(Config.getProfileForDimension(info.dimensionInfo().getType())) == 'everlit' && over == null,
     String(Config.getProfileForDimension(info.dimensionInfo().getType())))
   record('旧城：模组自带的床入口关着', String(Config.SPECIAL_BED_BLOCK.get()) == 'minecraft:barrier', String(Config.SPECIAL_BED_BLOCK.get()))
-  var before = api.read(server)
-  var kept = JSON.stringify(before)
+  var data = server.persistentData
+  var ring = data.getInt('everlit_oldtown_ring'), step = data.getInt('everlit_oldtown_step')
+  var names = ['ci-one', 'ci-two']
   try {
     var spent = 0, steps = 0, longest = 0
-    var names = ['ci-one', 'ci-two']
     for (var i = 0; i < 2; i++) {
       global.everlitOldtownWait = {ci: {scope: names[i]}}
-      while (!api.read(server).sites[names[i]] && steps < 20000 && spent < 90000) {
+      while (!api.site(server, names[i]) && steps < 20000 && spent < 90000) {
         var from = Date.now()
         api.hunt(server, 12)
         var took = Date.now() - from
@@ -991,19 +991,43 @@ function everlitSelftestOldtown(server) {
         steps++
       }
     }
-    var sites = api.read(server).sites
-    var a = sites['ci-one'], b = sites['ci-two']
+    var a = api.site(server, names[0]), b = api.site(server, names[1])
     var street = a && b && [a, b].every(function (s) {
       var c = api.chunk(info, s.x >> 4, s.z >> 4)
       return c.city && !c.id && c.y == s.y
     })
-    record('旧城：找得到两处隔开的月台，都在街上', !!street && Math.max(Math.abs(a.x - b.x), Math.abs(a.z - b.z)) >= 28 * 16,
+    record('旧城：找得到两处隔开的月台，都在街上', !!street && Math.max(Math.abs(a.x - b.x), Math.abs(a.z - b.z)) >= 450,
       JSON.stringify([a && [a.x, a.y, a.z], b && [b.x, b.y, b.z]]) + ' ' + steps + ' 刻，共 ' + spent + ' 毫秒，最长一刻 ' + longest)
   } finally {
     global.everlitOldtownWait = {}
     global.everlitOldtownHunt = false
-    api.write(server, JSON.parse(kept))
+    names.forEach(function (name) { global.everlitStore.remove(server, api.prefix + name) })
+    data.putInt('everlit_oldtown_ring', ring)
+    data.putInt('everlit_oldtown_step', step)
   }
+  everlitSelftestFooting(server.getLevel('minecraft:overworld'))
+}
+
+// 落脚点在真的方块上量一遍：碰撞形状、流体、标签都问游戏自己。认领那边确认问得到，没人认领时不算别人的。
+function everlitSelftestFooting(level) {
+  var api = global.everlitOldtown
+  var spawn = level.getSharedSpawnPos()
+  var x = spawn.getX() + 6, y = 240, z = spawn.getZ() + 6
+  function put(floor, feet, head) {
+    [floor, feet, head].forEach(function (id, i) { level.getBlock(x, y + i, z).set('minecraft:' + id) })
+    return api.stand(level, x, y + 1, z)
+  }
+  try {
+    var good = [['stone', 'air', 'air'], ['stone_slab', 'air', 'air'], ['dirt_path', 'air', 'air'], ['stone', 'white_carpet', 'air']]
+    var bad = [['air', 'air', 'air'], ['stone', 'stone', 'air'], ['stone', 'air', 'stone'], ['oak_fence', 'air', 'air'], ['stone_brick_wall', 'air', 'air'],
+      ['stone', 'water', 'air'], ['stone', 'lava', 'air'], ['magma_block', 'air', 'air'], ['campfire', 'air', 'air'], ['stone', 'powder_snow', 'air'], ['stone', 'cobweb', 'air']]
+    var wrong = good.filter(function (row) { return !put(row[0], row[1], row[2]) }).concat(bad.filter(function (row) { return put(row[0], row[1], row[2]) }))
+    everlitSelftestRecord('旧城：落脚点认得清实心、半砖、水火和压顶', !wrong.length, JSON.stringify(wrong))
+  } finally {
+    for (var i = 0; i < 3; i++) level.getBlock(x, y + i, z).set('minecraft:air')
+  }
+  var free = api.foreign(level, {x: x, y: y, z: z}, null)
+  everlitSelftestRecord('旧城：没人认领的地方不算别人的', free === false, free)
 }
 
 function everlitSelftestVigil(server) {
@@ -2157,6 +2181,12 @@ function everlitSelftestLootFinish(server) {
 
 // ---------- 五、重启后状态保留 ----------
 
+function everlitSelftestLong() {
+  var out = []
+  for (var i = 0; i < 20000; i++) out.push('灯塔' + i)
+  return out.join('，')
+}
+
 function everlitSelftestProbePlant(server) {
   var api = global.everlitBeacon
   var level = server.getLevel('minecraft:overworld')
@@ -2176,6 +2206,8 @@ function everlitSelftestProbePlant(server) {
   // 本地箱里有一份灶台火种，油路同样有存量。本地优先，存量和加单数都要跨重启。
   var bank = server.persistentData
   bank.putInt('everlit_oil_probe_harvest', 3)
+  // 一条远超 65,535 字节的记录，重启后要一字不差。旧写法会被清成空串。
+  global.everlitStore.write(server, 'everlit_ci_long', everlitSelftestLong())
   var budget = global.everlitDispatchBudget
   everlitSelftestRecord('加单初始与久置最多三单', budget(0, 0).left == 3 && budget(96000, 2000).left == 3, '')
   everlitSelftestRecord('恢复前一刻仍满额，整点只恢复一单', budget(7999, 24000).left == 0 &&
@@ -2235,6 +2267,14 @@ function everlitSelftestProbeCheck(server, probe) {
     bank.getInt('everlit_oil_probe_harvest') == 3, '')
   everlitSelftestRecord('重启后加单数与轮换位置保留', bank.getInt('everlit_orders_harvest_probe') == 8 &&
     bank.getInt('everlit_orders_harvest_probe_slot') == 2, '')
+  var kept = ''
+  try {
+    kept = global.everlitStore.read(server, 'everlit_ci_long')
+  } catch (error) {
+    kept = String(error)
+  }
+  everlitSelftestRecord('重启后超过单条上限的长记录一字不差', kept == everlitSelftestLong(), kept.length + ' 字')
+  global.everlitStore.remove(server, 'everlit_ci_long')
   bank.remove('everlit_oil_probe_harvest')
   var fullAt = Number(bank.getLong('everlit_dispatch_full_probe'))
   everlitSelftestRecord('重启保留个人加单限额', fullAt == parseInt(probe.get('now')) + 24000 &&

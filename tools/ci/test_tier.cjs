@@ -318,7 +318,7 @@ function client({single = true} = {}) {
         removeListener: k => s.kids.splice(s.kids.indexOf(k), 1), addListener: k => s.kids.push(k)})
     }}
   class Rows { constructor(rows) { return List.from(rows) } }
-  const Button = {builder: (text, fn) => ({bounds: (x, y, w, h) => ({build: () => ({text, press: fn, x, y, w, h, isFocused: () => false})})})}
+  const Button = {builder: (text, fn) => ({bounds: (x, y, w, h) => ({build: () => ({text, press: fn, onPress: fn, x, y, w, h, isFocused: () => false})})})}
   const env = vm.createContext({Platform: {isClientEnvironment: () => true}, Date: {now: () => now},
     console: {info: s => log.push(s), error: s => assert.fail(s)},
     Text: {translate: (key, ...args) => ({key, args, getString: () => key}), empty: () => ({})},
@@ -343,6 +343,54 @@ function client({single = true} = {}) {
     names: () => mc.screen.kids.map(k => k.text.key.replace('everlit.tier.', '')),
     key(code) { let stop = false; handlers['ScreenEvent$KeyPressed$Pre']({getScreen: () => mc.screen, getKeyCode: () => code, setCanceled: v => { stop = v }}); return stop },
     open: () => env.global.everlitTierNotice({left: 18, single})}
+}
+// 巡检曾在英文页打开前就截图、点下一步。沿用上面的真实界面回调，刻和渲染帧分开推进。
+for (const tag of ['en-s3', 'en-small', 'zh-s1', 'zh-s2', 'zh-s3']) {
+  const c = client(), shots = []
+  let now = 1000
+  const tour = vm.createContext({global: c.global, Date: {now: () => now}, ForgeEvents: {onEvent() {}},
+    Java: {loadClass: name => {
+      if (name.endsWith('.ClientQuestFile')) return {INSTANCE: {getAllChapters: () => []}}
+      if (name.endsWith('.ArrayList')) return class {constructor() {return new List()}}
+      if (name.endsWith('.Screenshot')) return {grab: (_, file) => shots.push([file, c.global.everlitTierView()?.page])}
+      throw Error(name)
+    }}})
+  vm.runInContext(fs.readFileSync('tools/ci/everlit_ci_tour.js', 'utf8'), tour)
+  const state = tour.EVERLIT_TOUR
+  state.steps = tour.everlitTourSteps(c.mc).filter(step => step.name.startsWith('tier-') && step.name.endsWith(tag))
+  state.step = 0
+  c.mc.getMainRenderTarget = () => ({})
+  function frame(ms) {
+    now += ms
+    c.pass(ms)
+    if (c.mc.screen) c.paint()
+    state.frames++
+    tour.everlitTourTick(c.mc)
+  }
+  frame(0)
+  for (let i = 0; i < 18; i++) { c.tick(); frame(50) }
+  assert.deepEqual(shots, [], '900 毫秒时还没到打开选择页的第 20 刻')
+  if (tag === 'en-small') frame(4000)
+  assert.equal(state.step, 0)
+  c.tick(2)
+  frame(50)
+  now += 2000
+  tour.everlitTourTick(c.mc)
+  assert.equal(state.step, 0, '时间过去了但还没有画满三帧')
+  const pick = c.mc.screen
+  c.mc.screen = null
+  frame(50)
+  c.mc.screen = pick
+  for (let i = 0; i < 4; i++) frame(50)
+  assert.equal(state.step, 0, '被别的界面打断后重新等待渐显')
+  for (let i = 0; i < 100 && state.step < state.steps.length; i++) frame(50)
+  assert.deepEqual(shots, ['pick', 'traveler', 'expert'].map(page => ['tier-' + page + '-' + tag + '.png', page]))
+  assert.deepEqual(c.sent, [])
+  assert.equal(c.mc.screen, null)
+  state.step = 0
+  frame(0)
+  assert.throws(() => frame(30001), /tier-pick/)
+  assert.equal(shots.length, 3, '超时不能拿别的画面充数')
 }
 // 等片头放完、没有别的界面、人还活着，才打开。
 {

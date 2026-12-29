@@ -1,5 +1,6 @@
 // 联机测试的服务端一侧，只装进测试用的专服。替客户端备料、报状态，规则和判定都走整合包自己的代码。
-var EVERLIT_JOIN_CORE = null
+// 只听 EverlitJoin 一个人的，而且要先由控制台给他管理权限。这里没有让玩家自己提权的指令。
+var EVERLIT_JOIN_NAME = 'EverlitJoin'
 
 function everlitJoinSend(p, row) {
   console.info('[everlit-join] server ' + JSON.stringify(row))
@@ -12,7 +13,9 @@ function everlitJoinState(p) {
   var lit = 0
   global.everlitBeacon.load(server).forEach(function (row) { if (row.lit) lit++ })
   var award = server.getAdvancements().getAdvancement(new RL('everlit', 'beacon/lit_l1'))
-  return {tier: String(global.everlitTier.now(server)), lit: lit, award: p.getAdvancements().getOrStartProgress(award).isDone(),
+  var rows = global.everlitRace.rows(server, 'ch1')
+  return {race: rows.length == 1 && rows[0].n == EVERLIT_JOIN_NAME ? rows[0].t : -1,
+    tier: String(global.everlitTier.now(server)), lit: lit, award: p.getAdvancements().getOrStartProgress(award).isDone(),
     online: Number(server.players.size()), tick: Math.round(Number(server.getAverageTickTime()) * 10) / 10}
 }
 
@@ -37,12 +40,26 @@ function everlitJoinTower(p) {
   return {x: x, y: y, z: z}
 }
 
+// 月台东边放一只没人动过的箱子，上面压一块石头，原版规则下打不开。
+function everlitJoinBox(p) {
+  var s = global.everlitOldtown.site(p.server, global.everlitOldtown.scope(p))
+  return {x: s.x + 2, y: s.y + 1, z: s.z, opened: s.opened, notes: s.leads.length, box: true}
+}
+
+function everlitJoinSet(p, x, y, z, what) {
+  p.server.runCommandSilent('execute in ' + p.level.dimension + ' run setblock ' + x + ' ' + y + ' ' + z + ' ' + what)
+}
+
 ServerEvents.commandRegistry(function (event) {
   var c = event.commands
-  var root = c.literal('everlit_ci')
+  var root = c.literal('everlit_ci').requires(function (source) { return source.hasPermission(2) })
   function add(name, run) {
     root.then(c.literal(name).executes(function (ctx) {
       var p = ctx.getSource().getPlayerOrException()
+      if (String(p.username) != EVERLIT_JOIN_NAME) {
+        console.info('[everlit-join] stranger ' + p.username)
+        return 0
+      }
       try {
         everlitJoinSend(p, run(p))
       } catch (error) {
@@ -51,10 +68,6 @@ ServerEvents.commandRegistry(function (event) {
       return 1
     }))
   }
-  add('op', function (p) {
-    p.server.runCommandSilent('op ' + p.username)
-    return {op: true}
-  })
   add('state', everlitJoinState)
   add('tower', everlitJoinTower)
   // 旧城要第四次点灯。替玩家记上，在旁边放一口钟，主手换成指南针。
@@ -67,9 +80,21 @@ ServerEvents.commandRegistry(function (event) {
     return {x: x, y: y, z: z, home: true}
   })
   add('platform', function (p) {
-    var s = global.everlitOldtown.read(p.server).sites[global.everlitOldtown.scope(p)]
+    var s = global.everlitOldtown.site(p.server, global.everlitOldtown.scope(p))
     return {x: s.x, y: s.y + 1, z: s.z}
   })
+  add('box', function (p) {
+    var at = everlitJoinBox(p)
+    everlitJoinSet(p, at.x, at.y, at.z, 'minecraft:chest{LootTable:"minecraft:chests/simple_dungeon"}')
+    everlitJoinSet(p, at.x, at.y + 1, at.z, 'minecraft:stone')
+    return everlitJoinBox(p)
+  })
+  add('unblock', function (p) {
+    var at = everlitJoinBox(p)
+    everlitJoinSet(p, at.x, at.y + 1, at.z, 'minecraft:air')
+    return at
+  })
+  add('notes', everlitJoinBox)
   // 交差要先完成本章点火。替玩家勾上，再给八个火种。
   add('tribute', function (p) {
     var ids = JsonIO.read('kubejs/exported/everlit/quests_expected.json').get('ids')

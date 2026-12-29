@@ -1,5 +1,5 @@
 // 真客户端连独立服务器的测试，只在测试机的临时目录里用，由 tools/ci/join/run.sh 装进客户端。
-// 一步一步走：连上、不是管理员时选不了难度、给了管理员以后选旅人档、右击点灯、远程交差、退出再连一次。
+// 一步一步走：连上、不是管理员时选不了难度、控制台给了权限以后选旅人档、右击点灯、远程交差、去旧城开箱、退出再连一次。
 // 每一条记一行 [everlit-join] ok 或 bad，report.py 按清单核对，少一条也算不过。
 
 var EVERLIT_JOIN = { step: 'title', since: Date.now(), start: 0, round: 1, opening: false, sent: false, frames: 0, shot: '' }
@@ -25,6 +25,19 @@ function everlitJoinAsk(mc, what) {
   mc.player.connection.sendCommand('everlit_ci ' + what)
 }
 
+// 切维度时坐标可能先到，随后才撤掉“加载地形中”。等玩家、钟和客户端画面都到位。
+function everlitJoinReady(mc, dim) {
+  return mc.level != null && String(mc.level.dimension) == dim && mc.player != null && mc.player.isAlive() &&
+    mc.screen == null && mc.getOverlay() == null
+}
+
+function everlitJoinAtBell(mc, dim, bell) {
+  if (!bell || !everlitJoinReady(mc, dim)) return false
+  var p = mc.player
+  return Math.abs(p.blockX - bell.x) <= 1 && Math.abs(p.blockZ - bell.z) <= 1 &&
+    p.blockY >= bell.y - 2 && p.blockY <= bell.y + 1 && String(mc.level.getBlock(bell.x, bell.y, bell.z).id) == 'minecraft:bell'
+}
+
 // 蹲下，主手拿着指南针右击一口钟。
 function everlitJoinBell(mc, at) {
   var Pos = Java.loadClass('net.minecraft.core.BlockPos')
@@ -36,6 +49,21 @@ function everlitJoinBell(mc, at) {
   mc.player.connection.send(new Command(mc.player, Action.PRESS_SHIFT_KEY))
   mc.gameMode.useItemOn(mc.player, Java.loadClass('net.minecraft.world.InteractionHand').MAIN_HAND,
     new Hit(new Vec(at.x + 0.5, at.y + 0.5, at.z + 0.5), Java.loadClass('net.minecraft.core.Direction').UP, new Pos(at.x, at.y, at.z), false))
+}
+
+// 站着空手点一下方块。先松开潜行，等一会儿服务器才知道。
+function everlitJoinUse(mc, at) {
+  var Pos = Java.loadClass('net.minecraft.core.BlockPos')
+  var Vec = Java.loadClass('net.minecraft.world.phys.Vec3')
+  var Hit = Java.loadClass('net.minecraft.world.phys.BlockHitResult')
+  mc.gameMode.useItemOn(mc.player, Java.loadClass('net.minecraft.world.InteractionHand').MAIN_HAND,
+    new Hit(new Vec(at.x + 0.1, at.y + 0.5, at.z + 0.5), Java.loadClass('net.minecraft.core.Direction').WEST, new Pos(at.x, at.y, at.z), false))
+}
+
+function everlitJoinStand(mc) {
+  var Command = Java.loadClass('net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket')
+  var Action = Java.loadClass('net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket$Action')
+  mc.player.connection.send(new Command(mc.player, Action.RELEASE_SHIFT_KEY))
 }
 
 function everlitJoinConnect(mc) {
@@ -93,11 +121,11 @@ function everlitJoinTick(mc) {
     }
     if (waited < 4000) return
     everlitJoinCheck('不是管理员打不开难度选择', global.everlitTierView() == null, '')
-    everlitJoinAsk(mc, 'op')
+    // run.sh 看到这一步的记录，才从服务器控制台给管理权限
     return everlitJoinStep('op')
   }
   if (state.step == 'op') {
-    if (!global.everlitJoinReply || !mc.player.hasPermissions(2)) return
+    if (!mc.player.hasPermissions(2)) return
     if (!state.sent) {
       state.sent = true
       mc.player.connection.sendCommand('everlit_tier')
@@ -178,20 +206,72 @@ function everlitJoinTick(mc) {
   // 坐末班车去旧城，再坐回来。两次都是隔着网络蹲下右击钟。
   if (state.step == 'board' || state.step == 'return') {
     var bell = global.everlitJoinReply
-    if (!bell || waited < 3000) return
+    if (!bell || state.shot || waited < 3000) return
+    if (state.step == 'return' && !everlitJoinAtBell(mc, 'lostcities:lostcity', bell)) return
+    if (state.step == 'return' && !state.boxed) {
+      everlitJoinStand(mc)
+      everlitJoinAsk(mc, 'box')
+      return everlitJoinStep('box')
+    }
     everlitJoinBell(mc, bell)
     return everlitJoinStep(state.step == 'board' ? 'oldtown' : 'back')
   }
+  // 上面压着石头的箱子点三下打不开，不能算开过。搬走石头真的打开一次，才翻出字条。
+  if (state.step == 'box') {
+    var box = global.everlitJoinReply
+    if (!box || waited < 3000 + state.frames * 1000) return
+    if (state.frames < 3) {
+      state.frames++
+      return everlitJoinUse(mc, box)
+    }
+    if (!state.sent) {
+      state.sent = true
+      return everlitJoinAsk(mc, 'notes')
+    }
+    state.blocked = mc.screen == null && box.opened == 0 && box.notes == 0
+    everlitJoinAsk(mc, 'unblock')
+    return everlitJoinStep('open')
+  }
+  if (state.step == 'open') {
+    var clear = global.everlitJoinReply
+    if (!clear || waited < 2000) return
+    if (state.frames == 0) {
+      state.frames = 1
+      return everlitJoinUse(mc, clear)
+    }
+    if (waited < 6000) return
+    if (!state.sent) {
+      state.sent = true
+      state.looked = name.indexOf('ContainerScreen') >= 0
+      if (mc.screen != null) mc.player.closeContainer()
+      return everlitJoinAsk(mc, 'notes')
+    }
+    everlitJoinCheck('堵住的箱子不算，打开了才出字条', state.blocked && state.looked && clear.opened == 1 && clear.notes == 1,
+      '堵住时 ' + state.blocked + '，看到箱子界面 ' + state.looked + '，' + JSON.stringify(clear))
+    state.boxed = true
+    everlitJoinAsk(mc, 'platform')
+    return everlitJoinStep('return')
+  }
   if (state.step == 'oldtown' || state.step == 'back') {
-    var there = String(mc.level.dimension) == 'lostcities:lostcity'
     var want = state.step == 'oldtown'
-    if (there != want && waited < 150000) return
-    if (waited < 8000 && there == want) return
-    everlitJoinCheck(want ? '坐末班车到旧城' : '从月台回到原来的钟', there == want && (want || Math.abs(mc.player.x - state.home.x) < 4),
-      waited + ' 毫秒，' + mc.player.blockX + ' ' + mc.player.blockY + ' ' + mc.player.blockZ)
+    var dim = want ? 'lostcities:lostcity' : 'minecraft:overworld'
+    if (waited < 8000) return
+    if (want && !state.sent && waited < 150000 && everlitJoinReady(mc, dim)) {
+      state.sent = true
+      return everlitJoinAsk(mc, 'platform')
+    }
+    var target = want ? state.sent && global.everlitJoinReply : state.home
+    var ready = everlitJoinAtBell(mc, dim, target)
+    if (!ready && waited < 150000) return
+    var where = mc.player == null || mc.level == null ? '玩家或世界未就绪' :
+      String(mc.level.dimension) + ' ' + mc.player.blockX + ' ' + mc.player.blockY + ' ' + mc.player.blockZ
+    everlitJoinCheck(want ? '坐末班车到旧城' : '从月台回到原来的钟', ready, waited + ' 毫秒，' + where)
+    if (!ready) {
+      everlitJoinStep('done')
+      return mc.stop()
+    }
     if (want) {
       state.shot = 'join-oldtown'
-      everlitJoinAsk(mc, 'platform')
       return everlitJoinStep('return')
     }
     global.everlitJoinLeave = true
@@ -209,6 +289,27 @@ function everlitJoinTick(mc) {
     everlitJoinCheck('重连后档位、灯塔和交差都在', global.everlitJoinReply.tier == 'traveler' && global.everlitJoinReply.lit == 1 &&
       kept.file.selfTeamData.isCompleted(kept.quest), JSON.stringify(global.everlitJoinReply))
     everlitJoinCheck('锁定后打不开难度选择', global.everlitTierView() == null, '')
+    everlitJoinCheck('点灯榜记下本人的时间', global.everlitJoinReply.race > 0, global.everlitJoinReply.race + ' 毫秒')
+    state.beat = Date.now()
+    return everlitJoinStep('freeze')
+  }
+  // run.sh 会把整个客户端冻住四十秒。醒来以后问服务器一句，答得上就是没被踢。
+  if (state.step == 'freeze') {
+    var clock = Date.now()
+    if (clock - state.beat > 30000) {
+      state.gap = clock - state.beat
+      state.since = clock
+      global.everlitJoinReply = false
+    }
+    state.beat = clock
+    if (!state.gap && waited < 90000) return
+    if (state.gap && waited < 8000) return
+    if (state.gap && !state.sent) {
+      state.sent = true
+      return everlitJoinAsk(mc, 'state')
+    }
+    if (state.gap && !global.everlitJoinReply && waited < 30000) return
+    everlitJoinCheck('四十秒没有回音也不掉线', !!state.gap && !!global.everlitJoinReply, '停了 ' + (state.gap || 0) + ' 毫秒')
     console.info('[everlit-join] complete')
     everlitJoinStep('done')
     mc.stop()
@@ -229,6 +330,13 @@ ForgeEvents.onEvent('net.minecraftforge.event.TickEvent$ClientTickEvent', functi
 
 ForgeEvents.onEvent('net.minecraftforge.event.TickEvent$RenderTickEvent', function (event) {
   if (String(event.phase) != 'END' || !EVERLIT_JOIN.shot) return
+  if (EVERLIT_JOIN.shot == 'join-oldtown') {
+    if (!everlitJoinAtBell(everlitJoinMc(), 'lostcities:lostcity', global.everlitJoinReply)) {
+      EVERLIT_JOIN.frames = 0
+      return
+    }
+    if (++EVERLIT_JOIN.frames < 3) return
+  }
   Java.loadClass('net.minecraft.client.Screenshot').grab('.', EVERLIT_JOIN.shot + '.png', everlitJoinMc().getMainRenderTarget(), function (text) {})
   EVERLIT_JOIN.shot = ''
 })

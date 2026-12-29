@@ -10,7 +10,8 @@ let failed=false, random=0.2, owner=false, op=false
 const world=()=>{
   const state=new Map()
   return {state, persistentData:{getInt:k=>state.get(k)||0, putInt:(k,v)=>state.set(k,v),
-    getString:k=>state.get(k)||'', putString:(k,v)=>state.set(k,v),getLong:k=>state.get(k)||0},
+    getString:k=>state.get(k)||'', putString:(k,v)=>state.set(k,v),getLong:k=>state.get(k)||0,
+    contains:k=>state.has(k), remove:k=>state.delete(k)},
     isSingleplayerOwner:()=>owner}
 }
 const make=(server,id=uuid)=>{
@@ -27,7 +28,7 @@ function boot(){
     BlockPos:class{},Math:Object.create(Math),console:{warn(){}}}
   ctx.Math.random=()=>random
   vm.createContext(ctx)
-  for(const name of ['generated_mastery','beacon','cycle'])vm.runInContext(fs.readFileSync(path.join(root,'everlit_'+name+'.js'),'utf8'),ctx)
+  for(const name of ['generated_mastery','store','beacon','cycle'])vm.runInContext(fs.readFileSync(path.join(root,'everlit_'+name+'.js'),'utf8'),ctx)
   return ctx
 }
 function command(p,name){return actions[name]({getSource:()=>({getPlayerOrException:()=>p,hasPermission:n=>op&&n===2})})}

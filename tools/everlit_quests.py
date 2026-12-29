@@ -128,6 +128,17 @@ def _may_break(before: str, after: str) -> bool:
     return not (before[-1] == "第" and after[0].isdigit())
 
 
+def _reference_parts(word: str, limit: int) -> list[str]:
+    """过长的网址和资源编号只在分隔符后折行，不拆英文单词，也不把句号单留在行首。"""
+    if text_width(word) <= limit:
+        return [word]
+    cuts = [m.end() for m in re.finditer(r"(?<=[a-zA-Z0-9])[:/_-](?=[a-zA-Z0-9])", word)]
+    if not cuts:
+        return [word]
+    cut = min(cuts, key=lambda i: max(text_width(word[:i]), text_width(word[i:])))
+    return _reference_parts(word[:cut], limit) + _reference_parts(word[cut:], limit)
+
+
 def wrap_zh(text: str, limit: int = WRAP_WIDTH) -> str:
     if text_width(text) <= limit:
         return text
@@ -142,14 +153,17 @@ def wrap_zh(text: str, limit: int = WRAP_WIDTH) -> str:
         else:
             chunks.append([gap, word])
             gap = ""
-    lines = [[chunks[0]]]
-    for chunk in chunks[1:]:
-        if text_width("".join(g + w for g, w in lines[-1]) + "".join(chunk)) <= limit:
+    lines = [[]]
+    for gap, word in chunks:
+        for i, part in enumerate(_reference_parts(word, limit)):
+            chunk = [gap if i == 0 else "", part]
+            if lines[-1] and text_width("".join(g + w for g, w in lines[-1]) + "".join(chunk)) > limit:
+                lines.append([])
             lines[-1].append(chunk)
-        else:
-            lines.append([chunk])
     # 末行只剩两三个字时，从上一行匀一点下来
     while len(lines) > 1 and len(lines[-2]) > 1 and text_width("".join(g + w for g, w in lines[-1])) < 36:
+        if text_width("".join(g + w for g, w in [lines[-2][-1], *lines[-1]])) > limit:
+            break
         lines[-1].insert(0, lines[-2].pop())
     return "\n".join("".join(g + w for g, w in line).strip(" \u3000") if n else "".join(g + w for g, w in line).rstrip()
                      for n, line in enumerate(lines))

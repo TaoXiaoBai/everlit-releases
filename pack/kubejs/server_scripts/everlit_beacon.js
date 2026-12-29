@@ -94,14 +94,14 @@ function everlitBeaconLoad(server) {
     return EVERLIT_BEACON_CACHE
   }
   var list = []
-  var raw = String(server.persistentData.getString(EVERLIT_BEACON_KEY))
-  if (raw.length > 0) {
-    try {
-      list = JSON.parse(raw)
-    } catch (error) {
-      console.warn('[everlit] 灯塔登记数据损坏，已重置: ' + error)
-      list = []
-    }
+  try {
+    var raw = global.everlitStore.read(server, EVERLIT_BEACON_KEY)
+    if (raw) list = JSON.parse(raw)
+  } catch (error) {
+    // 登记丢了没法从别处找回，塔要重新点。读到的残片另存一份，方便查。
+    console.error('[everlit] 灯塔登记读不出来，先按一座都没有处理，要重新点灯。残片留在 everlit_beacons_broken：' + error)
+    global.everlitStore.write(server, EVERLIT_BEACON_KEY + '_broken', String(server.persistentData.getString(EVERLIT_BEACON_KEY)))
+    list = []
   }
   // 到期时间不可能比“现在加上一个火种最长能管的时间”更晚。更晚的是旧口径（按开服刻数）留下的值，截回来。
   var limit = everlitBeaconNow(server) + everlitBeaconMaxFuelTicks()
@@ -154,7 +154,7 @@ function everlitBeaconCandidates(list, dim, x, z) {
 function everlitBeaconSave(server, list) {
   EVERLIT_COVER_INDEX = null
   EVERLIT_BEACON_CACHE = list
-  server.persistentData.putString(EVERLIT_BEACON_KEY, JSON.stringify(list))
+  global.everlitStore.write(server, EVERLIT_BEACON_KEY, JSON.stringify(list))
 }
 
 function everlitBeaconFind(list, dim, x, y, z) {
@@ -307,6 +307,8 @@ function everlitBeaconLight(server, level, x, y, z, beaconLevel, player) {
   list[index].lit = true
   list[index].level = beaconLevel
   everlitBeaconSave(server, list)
+  // 排行要在发凭据之前记：它靠凭据分辨更新以前就点过的塔。已经亮着的塔再点一次不算。
+  if (first && player != null && global.everlitRace) global.everlitRace.lit(player, beaconLevel)
   if (player != null) {
     everlitBeaconGrant(server, player, beaconLevel)
   }

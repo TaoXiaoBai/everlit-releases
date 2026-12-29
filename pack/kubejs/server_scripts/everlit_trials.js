@@ -90,7 +90,7 @@ global.everlitTrialTravel = function (event) {
 }
 
 // ---------- 本服排行 ----------
-// 三条路线记最快一次往返，主线记第一次点亮各级灯塔时本人玩了多久。只存在这个世界里，不联网。
+// 三条路线记最快一次往返，主线记本人第一次亲手点亮各级灯塔时玩了多久。只存在这个世界里，不联网。
 var EVERLIT_RACE_LAMPS = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'final']
 var EVERLIT_RACE_KEEP = 200
 
@@ -155,18 +155,52 @@ function everlitRacePlayed(p) {
   return Number(stats.getValue(Stats.CUSTOM.get(Stats.PLAY_TIME))) * 50
 }
 
-// 更新之前就点亮的塔不知道当时玩了多久，第一次见到这个人时先划掉，不拿现在的时间充数。
-function everlitRaceLamps(p) {
-  var data = p.persistentData
-  var fresh = !data.getBoolean('everlit_race_seen')
-  EVERLIT_RACE_LAMPS.forEach(function (lamp) {
-    var key = 'everlit_race_lamp_' + lamp
-    if (data.getBoolean(key) || !p.stages.has('everlit_lit_' + lamp)) return
-    data.putBoolean(key, true)
-    if (!fresh && !p.isCreative() && !p.isSpectator()) everlitRaceRecord(p, lamp, everlitRacePlayed(p))
-  })
-  data.putBoolean('everlit_race_seen', true)
+// 时间在本人亲手点亮的那一刻记下，存在世界里，一个账号一级只记一次。
+// 阶段是任务奖励，队友完成任务也会发到，不能拿来当点灯。它只管什么时候上榜：阶段还没到手，时间先留着。
+// 存的数：没有这一项是没点过，-1 是不再计，其余是当时玩了多少毫秒。
+function everlitRaceLampKey(p, lamp) {
+  return 'everlit_race_lit_' + global.everlitAccountId(p) + '_' + lamp
 }
+
+// 更新之前就有的进度不知道当时玩了多久，第一次见到这个账号时划掉。要赶在这次点灯发凭据之前看。
+function everlitRaceSeen(p) {
+  var data = p.server.persistentData
+  var key = 'everlit_race_seen_' + global.everlitAccountId(p)
+  if (data.getBoolean(key)) return
+  var Id = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  EVERLIT_RACE_LAMPS.forEach(function (lamp, i) {
+    var token = p.server.getAdvancements().getAdvancement(new Id('everlit', 'beacon/lit_l' + (i + 1)))
+    var had = p.stages.has('everlit_lit_' + lamp) || (token != null && p.getAdvancements().getOrStartProgress(token).isDone())
+    if (had) data.putLong(everlitRaceLampKey(p, lamp), -1)
+  })
+  data.putBoolean(key, true)
+}
+
+// 灯塔那边确认点亮以后来报，只报实际点灯的人。机械手替人点的不算。
+function everlitRaceLit(p, beaconLevel) {
+  var lamp = EVERLIT_RACE_LAMPS[beaconLevel - 1]
+  if (!lamp || p instanceof Java.loadClass('net.minecraftforge.common.util.FakePlayer')) return
+  everlitRaceSeen(p)
+  var data = p.server.persistentData
+  var key = everlitRaceLampKey(p, lamp)
+  if (!data.contains(key)) data.putLong(key, p.isCreative() || p.isSpectator() ? -1 : everlitRacePlayed(p))
+}
+
+function everlitRaceLamps(p) {
+  var data = p.server.persistentData
+  EVERLIT_RACE_LAMPS.forEach(function (lamp) {
+    var key = everlitRaceLampKey(p, lamp)
+    if (!data.contains(key) || !p.stages.has('everlit_lit_' + lamp)) return
+    var time = Number(data.getLong(key))
+    if (time < 0) return
+    data.putLong(key, -1)
+    everlitRaceRecord(p, lamp, time)
+  })
+}
+
+PlayerEvents.loggedIn(function (event) {
+  everlitRaceSeen(event.player)
+})
 
 ServerEvents.tick(function (event) {
   if (event.server.tickCount % 100 != 50) return
@@ -195,7 +229,7 @@ ServerEvents.commandRegistry(function (event) {
     clear.then(c.literal(board).executes(function (ctx) {
       var source = ctx.getSource()
       source.getServer().persistentData.remove('everlit_race_top_' + board)
-      source.getPlayerOrException().tell(Text.translate('everlit.race.clear', Text.translate('everlit.race.board.' + board)))
+      source.sendSystemMessage(Text.translate('everlit.race.clear', Text.translate('everlit.race.board.' + board)))
       return 1
     }))
   })
@@ -205,5 +239,5 @@ ServerEvents.commandRegistry(function (event) {
 })
 
 global.everlitTrialEligible = everlitTrialEligible
-global.everlitRace = {record: everlitRaceRecord, rows: everlitRaceRows, lamps: everlitRaceLamps, played: everlitRacePlayed, time: everlitRaceTime, boards: everlitRaceBoards}
+global.everlitRace = {record: everlitRaceRecord, rows: everlitRaceRows, lamps: everlitRaceLamps, seen: everlitRaceSeen, lit: everlitRaceLit, played: everlitRacePlayed, time: everlitRaceTime, boards: everlitRaceBoards}
 global.everlitTrialProgress = everlitTrialProgress

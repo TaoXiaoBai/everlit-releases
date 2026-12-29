@@ -3,7 +3,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const vm = require('node:vm')
 const file = path.resolve(__dirname, '../../pack/kubejs/server_scripts/everlit_beacon.js')
-const src = fs.readFileSync(file, 'utf8')
+const src = fs.readFileSync(path.join(path.dirname(file), 'everlit_store.js'), 'utf8') + fs.readFileSync(file, 'utf8')
 let click, oil = {}, saved = '', now = 0
 const uid = '01234567-89ab-4def-8321-0123456789ab'
 const team = {id: '3aa994f2-a721-4a37-b539-058f71c41b8a', owner: false}
@@ -13,7 +13,7 @@ const env = {global: {everlitParty: () => team}, JsonIO: {read: () => null}, Blo
 vm.createContext(env)
 const level = {dimension:'test', isLoaded:() => true, getBlock:() => ({inventory:box})}
 const server = {getLevel:() => level, persistentData: {
-  getString:() => saved, putString:(k,v) => {saved = v}, getLong:() => now,
+  getString:() => saved, putString:(k,v) => {saved = v}, contains:() => saved !== '', remove(){}, getLong:() => now,
   getInt:k => oil[k] || 0, putInt:(k,v) => {oil[k] = v}
 }}
 let enabled = true, emptyHand = true, intact = true
@@ -179,7 +179,7 @@ function runFuelDay(n, interruptions) {
     }}}
   }}
   const srv = {getLevel:()=>world,persistentData:{
-    getString:()=>memory, putString:(k,v)=>{memory=v}, getLong:()=>tick,
+    getString:()=>memory, putString:(k,v)=>{memory=v}, contains:()=>memory!=='', remove(){}, getLong:()=>tick,
     getInt:k=>data[k]??0, putInt:(k,v)=>{assert.ok(v>=0 && v<=128);data[k]=v}
   }}
   const actor = {getOffhandItem:()=>hand,stages:{has:key=>key==='everlit_lit_final'},tell(){}}
@@ -301,7 +301,8 @@ function firstWick(status, override, creative) {
   const world = {players:{size:()=>0}, persistentData: {
     getLong: () => 0,
     getInt: key => key === scope.global.everlitExpert.key ? status : 0,
-    getString: () => saved, putString(k, value) { assert.equal(k, 'everlit_beacons'); saved = value }
+    getString: () => saved, putString(k, value) { assert.equal(k, 'everlit_beacons'); saved = value },
+    contains: () => saved !== '', remove() {}
   }}
   scope.everlitBeaconCheck = () => ({ok:valid, problems:['fixture']})
   scope.everlitBeaconWrongText = () => 'broken'
@@ -353,7 +354,7 @@ function fuelReceipt(status, rule, shared) {
   const prefix = 'everlit_oil_' + tower.grid + '_'
   const data = {[scope.global.everlitExpert.key]:status, everlit_cycle_rule:rule, [prefix+'builder']:3}
   const world = {persistentData:{
-    getInt:k=>data[k] || 0, putInt:(k,v)=>{data[k]=v}, putString(){}, getLong:()=>0
+    getInt:k=>data[k] || 0, putInt:(k,v)=>{data[k]=v}, putString(){}, contains:()=>false, remove(){}, getLong:()=>0
   }}
   beacon.save(world, [tower])
   const fuel = {id:'everlit:kindling_harvest_t2', count:1, isEmpty:()=>false, shrink(n){this.count-=n}}
