@@ -29,6 +29,12 @@ function everlitPlayertestRecord(name, ok, detail) {
   EVERLIT_PLAYERTEST_RESULTS.push({ name: name, ok: ok ? true : false, detail: String(detail) })
 }
 
+// 刚进世界那一刻还没有计时，要过几秒再读。
+function everlitPlayertestClock(player) {
+  var played = global.everlitRace.played(player)
+  everlitPlayertestRecord('游玩时间读得到', played >= 4000, global.everlitRace.time(played))
+}
+
 function everlitPlayertestGroup(name, action) {
   try {
     action()
@@ -2810,8 +2816,7 @@ PlayerEvents.loggedIn(function (event) {
   server.scheduleInTicks(10, function () { everlitPlayertestQuestbookAttempt(server, player, 2, false) })
   server.scheduleInTicks(40, function () { everlitPlayertestQuestbookAttempt(server, player, 3, false) })
   server.scheduleInTicks(100, function () {
-    // 刚进世界那一刻还没有计时，过几秒再读。
-    everlitPlayertestRecord('游玩时间读得到', global.everlitRace.played(player) >= 4000, global.everlitRace.time(global.everlitRace.played(player)))
+    everlitPlayertestGroup('游玩时间', function () { everlitPlayertestClock(player) })
     everlitPlayertestQuestbookAttempt(server, player, 4, true)
   })
   // 指令那一段跑完、复原以后，再一章一章地走一遍真实上交；全部结束才让客户端退出
