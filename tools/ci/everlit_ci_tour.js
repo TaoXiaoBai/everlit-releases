@@ -103,96 +103,41 @@ function everlitTourSteps(mc) {
     add('', 2600, function () {})
   }
 
-  look(1280, 720, 3, '')
-  tier('zh-s3')
-  look(1280, 720, 2, '')
-  tier('zh-s2')
-  look(1280, 720, 1, '')
-  tier('zh-s1')
-  look(1280, 720, 3, 'en_us')
-  tier('en-s3')
-  opening('en')
-  look(854, 480, 2, '')
-  tier('en-small')
-
-  // 任务全部做完再看书，藏着的页也看得到。
-  look(1280, 720, 2, 'zh_cn')
-  add('', 25000, function () { global.everlitTourCommand = 'ftbquests change_progress @a complete 1' })
-  add('', 3000, function (m) { m.setScreen(null) })
-  book()
-  var chapters = new (Java.loadClass('java.util.ArrayList'))(Quests.INSTANCE.getAllChapters())
-  var all = []
-  for (var i = 0; i < chapters.size(); i++) {
-    (function (chapter, at) {
-      add('book-' + ('00' + at).slice(-3) + '-' + String(chapter.getFilename()), 350, function () { everlitTourChapter(chapter) })
-      var quests = chapter.getQuests()
-      for (var j = 0; j < quests.size(); j++) {
-        var quest = quests.get(j)
-        var lines = new (Java.loadClass('java.util.ArrayList'))(quest.getDescription())
-        var size = 0
-        for (var k = 0; k < lines.size(); k++) size += String(lines.get(k).getString()).length
-        all.push({quest: quest, chapter: chapter, size: size, title: String(quest.getTitle().getString()), at: all.length})
-      }
-    })(chapters.get(i), i)
-  }
-  // 单个任务：字最多的二十四个、所有图纸，再隔一段抽一个。
-  var picked = all.slice().sort(function (a, b) { return b.size - a.size }).slice(0, 24)
-  all.forEach(function (row) {
-    if ((row.title.indexOf('图纸') >= 0 || row.at % 170 == 7) && picked.indexOf(row) < 0 && picked.length < 60) picked.push(row)
-  })
-  function details(tag) {
-    picked.forEach(function (row) {
-      add('quest-' + String(row.quest.getCodeString()).toLowerCase() + '-' + tag, 450, function () {
-        var gui = everlitTourBook()
-        gui.closeQuest()
-        gui.selectChapter(row.chapter)
-        gui.viewQuest(row.quest)
-      })
-    })
-  }
-  look(1280, 720, 3, '')
-  book()
-  details('zh')
-  look(1280, 720, 3, 'en_us')
-  book()
-  details('en')
-
-  // 自己的物品和方块在 EMI 里的样子。
-  function items(tag, text) {
-    add('items-' + tag, 4000, function (m) {
-      Java.loadClass('dev.emi.emi.api.EmiApi').setSearchText(text || '@everlit')
-      m.setScreen(new (Java.loadClass('net.minecraft.client.gui.screens.inventory.InventoryScreen'))(m.player))
-    })
+  function lc(name, wait, command, open, close) {
+    add(name, wait, function (m) { if (open) open(m); global.everlitTourCommand = 'lc ' + command }, close)
   }
   look(1280, 720, 3, 'zh_cn')
-  items('s3')
-  look(1280, 720, 2, '')
-  ;['二阶', '三阶', '四阶', '五阶', '六阶', '七阶', '灯塔', '声望币', '专家'].forEach(function (word, i) { items('s2-' + i, '@everlit ' + word) })
-  look(1280, 720, 1, '')
-  items('s1')
-
-  // 九级灯塔的外形，搭塔和站位由服务端脚本做。
-  look(1280, 720, 3, '')
-  for (var n = 1; n <= 9; n++) {
-    (function (tier) {
-      add('tower-' + tier, 9000, function (m) {
-        m.options.hideGui = true
-        global.everlitTourCommand = 'tower ' + tier
-      }, function (m) { m.options.hideGui = false })
-    })(n)
+  lc('', 40000, 'mark home-before')
+  lc('', 4000, 'deny')
+  lc('', 1000, 'where after-deny')
+  lc('', 60000, 'scan')
+  lc('tower-old-platform', 30000, 'ride')
+  lc('', 1000, 'where after-ride')
+  lc('', 30000, 'mark city')
+  lc('', 6000, 'chests')
+  lc('', 3000, 'leads')
+  lc('', 5000, 'power')
+  lc('tower-old-lit', 6000, 'where lit')
+  for (var n = 0; n < 3; n++) {
+    lc('', 14000, 'visit ' + n)
+    lc('tower-old-person-' + n, 2500, 'face ' + n)
+    lc('', 1500, 'help ' + n)
   }
-
-  // 主菜单。离开世界要交给客户端脚本做。
-  add('', 6000, function () { global.everlitTourLeave = true })
-  function menu(tag) {
-    add('menu-' + tag, 1500, function (m) { m.setScreen(new (Java.loadClass('net.minecraft.client.gui.screens.TitleScreen'))()) })
-  }
-  menu('zh')
-  add('menu-zh-later', 9000, function () {})
-  add('', 800, function (m) { everlitTourSize(m, 854, 480) })
-  menu('zh-small')
-  add('', 800, function (m) { everlitTourSize(m, 1280, 720); everlitTourLang(m, 'en_us') })
-  menu('en')
+  lc('tower-old-seats', 9000, 'platform')
+  lc('', 9000, 'last')
+  lc('tower-old-home', 1500, 'where after-last')
+  lc('', 9000, 'ride')
+  lc('', 1000, 'where second-ride')
+  lc('', 45000, 'spawners')
+  lc('tower-lc-mobs', 1500, 'mobs')
+  lc('', 20000, 'pick')
+  for (var v = 0; v < 12; v++) lc('tower-lc-view-' + v, 9000, 'view ' + v, function (m) { m.options.hideGui = true })
+  for (var r = 0; r < 4; r++) lc('', 12000, 'run ' + r)
+  lc('', 4000, 'die', function (m) { m.options.hideGui = false })
+  add('', 8000, function (m) { m.player.respawn(); m.setScreen(null) })
+  lc('', 1000, 'where after-death')
+  lc('', 330000, 'mark home-after')
+  lc('', 1000, 'mark end')
   return steps
 }
 

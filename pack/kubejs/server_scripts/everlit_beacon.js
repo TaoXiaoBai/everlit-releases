@@ -986,7 +986,8 @@ global.everlitSpawnHook = function (event) {
     return
   }
   var level = event.getLevel().getLevel()
-  if (everlitBeaconCovers(level.getServer(), String(level.dimension), event.getX(), event.getZ())) {
+  if (everlitBeaconCovers(level.getServer(), String(level.dimension), event.getX(), event.getZ()) ||
+      (global.everlitOldtownShelter && global.everlitOldtownShelter(String(level.dimension), event.getX(), event.getZ()))) {
     event.setSpawnCancelled(true)
   } else if (global.everlitDanger) {
     global.everlitDanger.spawn(mob, level.getServer(), String(level.dimension))

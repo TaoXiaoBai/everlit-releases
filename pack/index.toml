@@ -1139,6 +1139,14 @@ file = "config/l2_configs/l2hostility-common.toml"
 hash = "53aa5bd13758262a7185cd5ba05d198868d11113c8edc46f0b3fc21657072fbc"
 
 [[files]]
+file = "config/lostcities/common.toml"
+hash = "d695b2910700462e911bc83311cff4eb22f53fa86e7244f3dc91a01b0ee96856"
+
+[[files]]
+file = "config/lostcities/profiles/everlit.json"
+hash = "576ce5bb43717ba6e8150b9ff1624037aa7571e6dc5bb3a70cbbecc5648ab57a"
+
+[[files]]
 file = "config/modernfix-mixins.properties"
 hash = "b15092149fca23795a521314869a633604e40f6e472fd413532d808c89af1221"
 
@@ -1169,6 +1177,10 @@ hash = "59a1948f57ea83b12b53cce5e665c560af0975a186e1fb4873585f9f2341ac70"
 [[files]]
 file = "defaultconfigs/immersiveengineering-server.toml"
 hash = "8285bc42d937dceeb896c5a788580943298250726b57e9dcf5f1ad56eaa70d7e"
+
+[[files]]
+file = "defaultconfigs/lostcities-server.toml"
+hash = "4ab34fb9a54dda3b7e815869d0df6f62a5bf4b9a7fd2642d57f156935c63daa6"
 
 [[files]]
 file = "defaultconfigs/occultism-server.toml"
@@ -6319,6 +6331,78 @@ file = "kubejs/data/everlit/advancements/inspection/vinery_grapevine_pot.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/oldtown/again.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/oldtown/arrive.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/oldtown/call.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/oldtown/charge.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/oldtown/deep.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/oldtown/high.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/oldtown/home.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/oldtown/last.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/oldtown/light.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/oldtown/meal.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/oldtown/nest.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/oldtown/note.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/oldtown/power.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/oldtown/roof.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/oldtown/scrap.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/oldtown/sights.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/oldtown/steady.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/oldtown/three.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/advancements/pasture/breed_minecraft_axolotl.json"
 hash = "e15876087fc3c333d9f52790bbe161d9f0d60b8ed9cef9cbb7888baf1201e2e8"
 
@@ -8104,7 +8188,7 @@ hash = "fe9f3b6a749b149988eabea03742e0e78b0f5f653bfce5d2fcc5a3c8b70591e7"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_beacon.js"
-hash = "1dee40eeb85408071386bcf3bb3d797f15ff863869aa3599b70b979a3dfc3bd6"
+hash = "769d84a598849aa93e572cd17f617555f6e4208e093e5e057340d40ebe8021e8"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_bee_book.js"
@@ -8251,6 +8335,10 @@ file = "kubejs/server_scripts/everlit_observatory.js"
 hash = "b382e1ba7bd60e7cfd68b76e80f6ad060a6a7086a0a711e2b89c162def5c8891"
 
 [[files]]
+file = "kubejs/server_scripts/everlit_oldtown.js"
+hash = "dad09baa36779b35c70f63f19c38532d824bd86d80c888cf7eb9a5f94bd8c174"
+
+[[files]]
 file = "kubejs/server_scripts/everlit_optional_data.js"
 hash = "c4d92a5190ea4221c5354327833df5105a1d2406a2d682470a046e77244b46df"
 
@@ -8336,7 +8424,7 @@ hash = "f7bfc8fd5dacd3af400c417aae23d244a2a5d2cc72640bcbd065f1bbb6c52464"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_forge_hooks.js"
-hash = "8a1b5b0ba1794971e0bfc1f8d5e91fc60f5606462c3be46fd8967ececafeb0f8"
+hash = "b597a65fe7e077ca5934f7691dfbe2de55b6edddd0da945ca5577f564776b5bf"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_generated_registry.js"
@@ -9250,6 +9338,11 @@ metafile = true
 [[files]]
 file = "mods/the-bumblezone-forge.pw.toml"
 hash = "23b27f2141b4c6495b8f6fef337697c5b63ae11912b0cd521b07659084ee22fc"
+metafile = true
+
+[[files]]
+file = "mods/the-lost-cities.pw.toml"
+hash = "94abeadd893254525258f2d92311fd03781468693f7a07d3e9dcb27a22d8e9d7"
 metafile = true
 
 [[files]]

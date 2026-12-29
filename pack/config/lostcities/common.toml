@@ -1,0 +1,6 @@
+#General settings
+[profiles]
+	#废城维度用 profiles/everlit.json。主世界不列进来，地形不受影响。
+	dimensionsWithProfiles = ["lostcities:lostcity=everlit"]
+	optimizedHeightmap = false
+	heightSampleSize = 3
