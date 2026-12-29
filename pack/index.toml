@@ -308,7 +308,7 @@ hash = "4d084838517685d254b9500d29e81e5f1bf5c8904aebfdf8905679ed703551a2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch3_steam.snbt"
-hash = "8af70884c47c312264f8feefb89953d4160079769dc704464644e25d4a8ee537"
+hash = "59936ef642ca7ad51fa7b3941166240f52ae2569e8768246d4fabad7cc795a90"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch4_electric.snbt"
@@ -1272,11 +1272,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "66c80c0dc7826a9081ae612e92fa5849cbb95b1b80bffa12761e18cbde7d7428"
+hash = "b3fb16083b13a41c993a4a9475066e24044bf93091dac48340e9abe4bcac2a58"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "92a819e107b36cecee037eea05a7b4740137877d2353a786eec2130b700ee5b4"
+hash = "732daa7116645e5d5dc7930ff1ada70572030f394db72eb80cb3cc35e92a30c1"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -6763,6 +6763,22 @@ file = "kubejs/data/everlit/advancements/salvage/sample.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/skypath/bank.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/skypath/pave.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/skypath/return.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/skypath/ridge.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/advancements/station/ch1_hall.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
@@ -8393,6 +8409,10 @@ hash = "68fb750ed63c217442ae13d8d68d814f2d3b460640fddb1c2dc55cbb3accc817"
 [[files]]
 file = "kubejs/server_scripts/everlit_salvage.js"
 hash = "b06c10175285d32ad8b087c072605420bcd436f37ff0855683fae518b96dab40"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_skypath.js"
+hash = "6c7c4b639d67f1db9ab77fc60a839feb008f35f79e1ccd3d448dce6fc1854579"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_spawn_elites.js"

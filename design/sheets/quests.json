@@ -21942,6 +21942,112 @@
      ],
      "optional": true,
      "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch3_sky_bank",
+     "title": "两张图之间",
+     "icon": "minecraft:compass",
+     "pos": [
+      1.25,
+      10.25
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "小满把两张图叠起来。河岸的折痕正好压在云岛的边上。",
+      "",
+      "选做。第二次点灯后去暮色森林。主手拿指南针，蹲下右击正前方一格的顶面。",
+      "",
+      "脚下和前面都是同高的整块，上面各空两格。前面那块的左侧或右侧要紧挨一道至少两格深的落差，旁边从上到下都要露出空气。站稳再量，不用跳下去。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:skypath/bank",
+       "name": "在暮色森林量一段崖壁"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch3_sky_ridge",
+     "title": "沿岛边画一笔",
+     "icon": "aether:holystone",
+     "pos": [
+      2.5,
+      10.25
+     ],
+     "deps": [
+      "ch3_sky_bank"
+     ],
+     "text": [
+      "到天境找同样的落差，沿着岛边站，别朝着虚空。照刚才的办法，用指南针量正前方一格。",
+      "",
+      "点到的是起点。从你脚下指向它的方向再延伸四格，就是终点。聊天里记的是路面方块的坐标。",
+      "",
+      "主手拿指南针，蹲下右击地面可查坐标。要换地方，副手再拿纸，在新起点重测。两样都留着。可以借路，测点各记各的。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:skypath/ridge",
+       "name": "在天境标定退路的方向"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch3_sky_pave",
+     "title": "给退路留五格",
+     "icon": "minecraft:paper",
+     "pos": [
+      3.75,
+      10.25
+     ],
+     "deps": [
+      "ch3_sky_ridge"
+     ],
+     "text": [
+      "从起点到终点，连两头共五格。铺平一条直路，原有的路也行。用完整方块，避开岩浆块，每格上面留两格空气。",
+      "",
+      "回到测量时站的位置，主手换纸，蹲下右击起点顶面。看到坐标就先修那格，再回来验。纸不会用掉。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:skypath/pave",
+       "name": "核对路面和头顶的空当"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch3_sky_return",
+     "title": "铅笔线的另一头",
+     "icon": "minecraft:leather_boots",
+     "pos": [
+      5.0,
+      10.25
+     ],
+     "deps": [
+      "ch3_sky_pave"
+     ],
+     "text": [
+      "验好路就从起点直走，看到折返提示再掉头，沿原路走回起点。留在这一行，别跳、别飞、别骑乘。",
+      "",
+      "走偏、离线或中途离开天境，回去用纸重验起点即可。",
+      "",
+      "小满擦掉岛边的虚线，拿铅笔描了一遍。这次她把回来的脚印也画上了。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:skypath/return",
+       "name": "走到终点，再沿原路返回"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
     }
    ]
   },

@@ -470,7 +470,20 @@
     "everlit.wayhome.start": "先回主世界，拿纸蹲下右击门框，再从那扇门进来。",
     "everlit.wayhome.trace": "路标都对上了。从记下的下界门回主世界。",
     "everlit.wayhome.turn": "回头看。拿纸蹲下右击火把，先读第二根，再读第一根。",
-    "everlit.wayhome.wrong": "走的是另一扇门，路线保留。请从记下的门再走一次。"
+    "everlit.wayhome.wrong": "走的是另一扇门，路线保留。请从记下的门再走一次。",
+    "everlit.skypath.bank": "小满记下了崖壁。去天境沿岛边量一次，留好往前走四格的地方。",
+    "everlit.skypath.edge": "前面这格的左边或右边，需紧挨一道敞开、至少两格深的落差。",
+    "everlit.skypath.first": "先用指南针在暮色森林找一段崖壁。",
+    "everlit.skypath.floor": "查路面（%s，%s，%s）。这里要用干燥、能站稳的整块。修好再拿纸验起点。",
+    "everlit.skypath.head": "路面（%s，%s，%s）上面要空两格。清好再拿纸验起点。",
+    "everlit.skypath.home": "两串脚印合上了。小满把这段退路描成了实线。",
+    "everlit.skypath.retry": "脚印断在半路。回去拿纸蹲下右击起点，再走一趟。",
+    "everlit.skypath.stand": "站在整块上，蹲下点正前方同高的一格。两处都要有两格净空。",
+    "everlit.skypath.start": "站在起点上或测量时的原位，拿纸蹲下右击起点顶面。",
+    "everlit.skypath.turn": "到头了。掉头，顺着原路走回起点。",
+    "everlit.skypath.unknown": "暂时看不到（%s，%s，%s）。待路面载入再拿纸验起点。",
+    "everlit.skypath.walk": "五格都能走。沿着这条直线走到头，等提示再转身。",
+    "everlit.skypath.where": "起点（%s，%s，%s），终点（%s，%s，%s）。主手拿纸验起点，副手拿纸可用指南针改址。"
   },
   "en_us": {
     "everlit.travel.warp_locked": "Light a tier V beacon before warping between dimensions. You also need to unlock the destination.",
@@ -943,6 +956,19 @@
     "everlit.wayhome.start": "In the Overworld, sneak and right-click the frame with paper, then walk through.",
     "everlit.wayhome.trace": "The markers match. Take the recorded Nether gate home.",
     "everlit.wayhome.turn": "Turn back. Sneak and right-click the torches with paper, second post first.",
-    "everlit.wayhome.wrong": "That was a different gate. Your route is saved. Try the recorded gate."
+    "everlit.wayhome.wrong": "That was a different gate. Your route is saved. Try the recorded gate.",
+    "everlit.skypath.bank": "Xiaoman marks the drop. Take another reading along an Aether island with room for four more steps.",
+    "everlit.skypath.edge": "Look for an open drop at least two blocks deep just left or right of the block ahead.",
+    "everlit.skypath.first": "First use the compass to mark a drop in the Twilight Forest.",
+    "everlit.skypath.floor": "Check the floor at (%s, %s, %s). Use a solid, dry full block, then check the start with paper.",
+    "everlit.skypath.head": "Leave two air blocks above (%s, %s, %s), then check the start with paper.",
+    "everlit.skypath.home": "The footprints meet. Xiaoman inks in the way back.",
+    "everlit.skypath.retry": "The trail broke. Sneak and right-click the start with paper to try again.",
+    "everlit.skypath.stand": "Stand on a full block. Sneak and mark the next level block straight ahead. Leave two air blocks above both.",
+    "everlit.skypath.start": "Stand on the start or where you took the reading. Sneak and right-click the top of the start with paper.",
+    "everlit.skypath.turn": "End of the line. Turn around and walk back to the start.",
+    "everlit.skypath.unknown": "Cannot see (%s, %s, %s) yet. Wait for the path to load and check again with paper.",
+    "everlit.skypath.walk": "All five blocks are clear. Walk straight to the end and wait for the signal.",
+    "everlit.skypath.where": "Start (%s, %s, %s), end (%s, %s, %s). Main-hand paper checks the start. Off-hand paper lets the compass move it."
   }
 }

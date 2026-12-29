@@ -1338,6 +1338,116 @@
 			x: -2.0d
 			y: 14.0d
 		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
+				"{everlit.quest.ch3_sky_bank.text0}"
+				""
+				"{everlit.quest.ch3_sky_bank.text2}"
+				""
+				"{everlit.quest.ch3_sky_bank.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:compass"
+			id: "3FC2E58F01DE7C0D"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:skypath/bank"
+					criterion: ""
+					id: "0337DEDF256EA5CE"
+					title: "{everlit.quest.ch3_sky_bank.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch3_sky_bank.title}"
+			x: 1.25d
+			y: 10.25d
+		}
+		{
+			dependencies: ["3FC2E58F01DE7C0D"]
+			description: [
+				"{everlit.quest.ch3_sky_ridge.text0}"
+				""
+				"{everlit.quest.ch3_sky_ridge.text2}"
+				""
+				"{everlit.quest.ch3_sky_ridge.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "aether:holystone"
+			id: "1CB6C460EA809171"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:skypath/ridge"
+					criterion: ""
+					id: "787F785A733B3110"
+					title: "{everlit.quest.ch3_sky_ridge.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch3_sky_ridge.title}"
+			x: 2.5d
+			y: 10.25d
+		}
+		{
+			dependencies: ["1CB6C460EA809171"]
+			description: [
+				"{everlit.quest.ch3_sky_pave.text0}"
+				""
+				"{everlit.quest.ch3_sky_pave.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:paper"
+			id: "42A47AD250C12D12"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:skypath/pave"
+					criterion: ""
+					id: "4AD402320A598797"
+					title: "{everlit.quest.ch3_sky_pave.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch3_sky_pave.title}"
+			x: 3.75d
+			y: 10.25d
+		}
+		{
+			dependencies: ["42A47AD250C12D12"]
+			description: [
+				"{everlit.quest.ch3_sky_return.text0}"
+				""
+				"{everlit.quest.ch3_sky_return.text2}"
+				""
+				"{everlit.quest.ch3_sky_return.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:leather_boots"
+			id: "22430CDFABD88620"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:skypath/return"
+					criterion: ""
+					id: "4665C330C8307868"
+					title: "{everlit.quest.ch3_sky_return.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch3_sky_return.title}"
+			x: 5.0d
+			y: 10.25d
+		}
 	]
 	subtitle: ["{everlit.chapter.ch3.sub0}"]
 	title: "{everlit.chapter.ch3.title}"
