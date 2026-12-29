@@ -117,45 +117,87 @@ for (const wrong of [{folk: 2}, {folk: 6}, {runs: 0}, {notes: 3}, {power: false}
   assert(t.messages.some(s => s.includes('bad 月台通了电')), JSON.stringify(wrong))
 }
 
-// 到站以后先试箱子：压着石头点三下不算，搬走石头打开了才算。每一步都要服务器答过话才往下走。
-function box({blockedOpened = 0, blockedNotes = 0, opens = true, opened = 1, notes = 1} = {}) {
+// 到站以后把整章走一遍。服务器的回话由这里给，每一步都要等到回话才往下走。
+const screen = name => ({getClass: () => ({getName: () => 'net.minecraft.client.gui.screens.' + name})})
+function chapter({shut = true, looted = true, early = 0, opens = 6, opened = 6, notes = 3, eager = false, stubborn = false, empty = false} = {}) {
   const t = replay('return')
   t.state.boxed = false
-  let stood = 0, used = 0, closed = 0
-  t.env.everlitJoinStand = () => { stood++ }
-  t.env.everlitJoinUse = () => { used++; if (t.state.step === 'open' && opens) t.mc.screen = {getClass: () => ({getName: () => 'net.minecraft.client.gui.screens.inventory.ContainerScreen'})} }
+  let used = 0, closed = 0, talked = 0, spoke = 0, seen = 0, stopped = 0
+  t.env.everlitJoinStand = () => {}
   t.env.everlitJoinBell = () => {}
+  t.env.everlitJoinUse = () => { used++; if (t.state.step === 'box' && !shut || t.state.step === 'open' && seen++ < opens) t.mc.screen = screen('inventory.ContainerScreen') }
+  t.env.everlitJoinPerson = () => empty ? null : {}
+  t.env.everlitJoinTalk = () => { talked++; spoke++ }
   const load = t.env.Java.loadClass
   t.env.Java.loadClass = name => name.endsWith('.ServerboundContainerClosePacket') ? class { constructor(id) { assert.equal(id, 7) } } : load(name)
-  t.mc.setScreen = screen => { t.mc.screen = screen }
-  t.mc.player.containerMenu = {containerId: 7}
-  t.mc.player.connection.send = () => { closed++ }
+  t.mc.stop = () => { stopped++ }
+  t.mc.setScreen = to => { t.mc.screen = to }
   t.mc.level.dimension = city
-  Object.assign(t.mc.player, {blockX: station.x, blockY: station.y, blockZ: station.z + 1})
   t.mc.level.getBlock = () => ({id: 'minecraft:bell'})
-  const reply = row => { t.env.global.everlitJoinReply = row }
-  const pass = () => { t.state.since = -8000; t.tick() }
-  reply(station); pass()
-  assert.deepEqual([t.state.step, stood, t.commands.at(-1)], ['box', 1, 'everlit_ci box'])
-  pass()
-  assert.equal(used, 0, '服务器还没放好箱子')
-  reply({x: 1, y: 2, z: 3, opened: 0, notes: 0})
-  for (let i = 0; i < 4; i++) pass()
-  assert.deepEqual([used, t.commands.at(-1)], [3, 'everlit_ci notes'])
-  reply({x: 1, y: 2, z: 3, opened: blockedOpened, notes: blockedNotes}); pass()
-  assert.deepEqual([t.state.step, t.commands.at(-1)], ['open', 'everlit_ci unblock'])
-  reply({x: 1, y: 2, z: 3}); pass(); pass()
-  assert.deepEqual([used, t.commands.at(-1), closed], [4, 'everlit_ci notes', opens ? 1 : 0])
-  reply({x: 1, y: 2, z: 3, opened, notes}); pass()
-  assert.deepEqual([t.state.step, t.commands.at(-1)], ['rescue', 'everlit_ci rescue'])
-  pass()
-  assert.equal(t.state.step, 'rescue')
-  reply({notes: 3, charge: 100000}); pass()
-  assert.deepEqual([t.state.step, t.state.boxed, t.commands.at(-1)], ['return', true, 'everlit_ci platform'])
-  return t.messages.some(s => s.includes('ok 堵住的箱子不算，打开了才出字条'))
+  Object.assign(t.mc.player, {blockX: station.x, blockY: station.y, blockZ: station.z + 1, containerMenu: {containerId: 7}})
+  t.mc.player.connection.send = () => { closed++ }
+  const needs = {meal: 3, stairs: 1, call: 1}, kinds = Object.keys(needs)
+  let at = 0, met = 0
+  const answer = what => {
+    if (what === 'box' || what === 'fresh') return {x: 1, y: 2, z: 3}
+    if (what === 'notes') return t.state.step === 'drain' ? {looted, opened: early, notes: early} : {opened, notes}
+    if (what === 'visit') return {k: kinds[at]}
+    if (what === 'platform') return station
+    if (what !== 'prep') return {[what]: true}
+    const k = kinds[at]
+    if (!stubborn && (eager || met >= needs[k])) { at++; met = 0; return {done: true, k, more: at < 3} }
+    met++
+    return {done: false, k}
+  }
+  t.env.global.everlitJoinReply = station
+  let asked = t.commands.length
+  for (let i = 0; i < 400 && !t.state.boxed && !stopped; i++) {
+    t.state.since = -50000
+    const step = t.state.step
+    try { t.tick() } catch (error) { t.messages.push('bad 走到底 | ' + error); break }
+    if (t.commands.length > asked) {
+      asked = t.commands.length
+      const stay = t.state.step
+      for (let n = 0; n < 3; n++) { t.state.since = -50000; t.tick() }
+      assert.equal(t.state.step, stay, step + ' 没等到回话就往下走')
+      assert.equal(t.commands.length, asked)
+      t.env.global.everlitJoinReply = answer(t.commands.at(-1).split(' ')[1])
+    }
+  }
+  const good = name => t.messages.some(s => s.includes('ok ' + name))
+  return {boxes: good('堵住和抽空的箱子不算，亲手打开六只出三张字条'), people: good('三个人各按要求办妥才肯走'), used, closed, talked, boxed: t.state.boxed, bad: t.messages.filter(s => s.includes('bad '))}
 }
-assert(box())
-for (const wrong of [{blockedOpened: 1}, {blockedNotes: 1}, {opens: false}, {opened: 0}, {opened: 2}, {notes: 0}]) assert(!box(wrong), JSON.stringify(wrong))
+{
+  const run = chapter()
+  assert.deepEqual([run.boxes, run.people, run.boxed, run.bad], [true, true, true, []])
+  assert.deepEqual([run.used, run.closed, run.talked], [9, 6, 8], '堵着点三下，打开六只，空口三次加照办五次')
+  for (const wrong of [{shut: false}, {looted: false}, {early: 1}, {opens: 5}, {opened: 5}, {opened: 7}, {notes: 2}]) assert(!chapter(wrong).boxes, JSON.stringify(wrong))
+  assert(!chapter({eager: true}).people, '没办就肯走的不对')
+  for (const wrong of [{stubborn: true}, {empty: true}]) { const run = chapter(wrong); assert(!run.people && run.bad.length, JSON.stringify(wrong)) }
+}
+
+// 重放同一玩家点灯前后的服务端时间，重连后只接受这个区间内的个人成绩。
+function score(race, before = 80750, after = 86850, early = -1, played = 210600) {
+  const t = replay('locked')
+  t.env.global.everlitTierView = () => null
+  t.state.sent = true
+  t.env.global.everlitJoinReply = {tier: 'traveler', played: before}
+  t.tick()
+  assert.equal(t.commands.at(-1), 'everlit_ci tower')
+  t.state.step = 'lit'
+  t.env.global.everlitJoinReply = {lit: 1, award: true, played: after}
+  t.tick()
+  assert.equal(t.commands.at(-1), 'everlit_ci tribute')
+  Object.assign(t.state, {step: 'race', round: 2, since: -12121, sent: true, early})
+  t.env.global.everlitJoinReply = {played, race}
+  t.tick()
+  assert.equal(t.state.step, 'freeze')
+  return t.messages.some(s => s.includes('ok 先点灯后补前置'))
+}
+for (const when of [80750, 83850, 86850]) assert(score(when))
+for (const when of [1, 80749, 86851, 195599, 210600]) assert(!score(when), '误收点灯区间外的成绩 ' + when)
+assert(!score(83850, null) && !score(83850, 80750, null))
+assert(!score(83850, 80750, 86850, 83850) && !score(83850, 80750, 86850, -1, 98850))
 
 // 查完以后等着被冻住。醒来、掉线、一直没人来冻，都要收工，不能把前面的结果搭进去
 for (const wake of ['gap', 'dropped', 'never']) {

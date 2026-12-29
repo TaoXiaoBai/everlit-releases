@@ -3339,6 +3339,8 @@ class JoinReport(unittest.TestCase):
         good["server"].append("[00:00:21] [Server thread/INFO]: EverlitJoin lost connection: Timed out")
         self.assertTrue(report.judge(full, report.host(**good))[0])
         for key, wrong in (("listen", ["tcp *:25565"]), ("listen", ["tcp 0.0.0.0:25565"]), ("listen", ["tcp 127.0.0.1:25565", "udp 0.0.0.0:24454"]),
+                           ("listen", ["udp 127.0.0.1:25565"]), ("listen", ["tcp 127.0.0.1:12345", "udp [::1]:25565"]),
+                           ("leaked", ["发行内容扫描失败"]),
                            ("listen", ["tcp 10.1.0.4:25565"]), ("listen", []), ("listen", None), ("leaked", ["kubejs/server_scripts/a.js"]), ("leaked", None),
                            ("server", good["server"][1:]), ("server", good["server"] + [login.format("Visitor", "127.0.0.1")]),
                            ("server", good["server"][1:] + [login.format("EverlitJoin", "10.0.0.8")]),

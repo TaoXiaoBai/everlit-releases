@@ -1014,15 +1014,26 @@ function everlitSelftestFooting(level) {
   var spawn = level.getSharedSpawnPos()
   var x = spawn.getX() + 6, y = 240, z = spawn.getZ() + 6
   function put(floor, feet, head) {
-    [floor, feet, head].forEach(function (id, i) { level.getBlock(x, y + i, z).set('minecraft:' + id) })
+    [floor, feet, head].forEach(function (id, i) {
+      var door = /^trapdoor_(\w+)$/.exec(id)
+      if (door) level.getBlock(x, y + i, z).set('minecraft:oak_trapdoor', {open: door[1] == 'shut' ? 'false' : 'true', facing: door[1] == 'shut' ? 'north' : door[1], half: 'bottom'})
+      else level.getBlock(x, y + i, z).set('minecraft:' + id)
+    })
     return api.stand(level, x, y + 1, z)
   }
   try {
-    var good = [['stone', 'air', 'air'], ['stone_slab', 'air', 'air'], ['dirt_path', 'air', 'air'], ['stone', 'white_carpet', 'air']]
-    var bad = [['air', 'air', 'air'], ['stone', 'stone', 'air'], ['stone', 'air', 'stone'], ['oak_fence', 'air', 'air'], ['stone_brick_wall', 'air', 'air'],
-      ['stone', 'water', 'air'], ['stone', 'lava', 'air'], ['magma_block', 'air', 'air'], ['campfire', 'air', 'air'], ['stone', 'powder_snow', 'air'], ['stone', 'cobweb', 'air'], ['stone', 'stone_slab', 'air'], ['stone', 'air', 'white_carpet']]
-    var wrong = good.filter(function (row) { return !put(row[0], row[1], row[2]) }).concat(bad.filter(function (row) { return put(row[0], row[1], row[2]) }))
-    everlitSelftestRecord('旧城：落脚点认得清实心、半砖、水火和压顶', !wrong.length, JSON.stringify(wrong))
+    // 站定以后脚比那一格的底高多少。竖着的活板门贴在边上，下面是空的，人会从中间漏下去
+    var rows = [[0, 'stone', 'air', 'air'], [-0.5, 'stone_slab', 'air', 'air'], [-0.0625, 'dirt_path', 'air', 'air'], [0.0625, 'stone', 'white_carpet', 'air'], [0.1875, 'stone', 'trapdoor_shut', 'air'],
+      [-0.8125, 'trapdoor_shut', 'air', 'air'], [null, 'trapdoor_north', 'air', 'air'], [null, 'trapdoor_south', 'air', 'air'], [null, 'trapdoor_west', 'air', 'air'], [null, 'trapdoor_east', 'air', 'air'],
+      [null, 'air', 'air', 'air'], [null, 'stone', 'stone', 'air'], [null, 'stone', 'air', 'stone'], [null, 'oak_fence', 'air', 'air'], [null, 'stone_brick_wall', 'air', 'air'],
+      [null, 'stone', 'water', 'air'], [null, 'stone', 'lava', 'air'], [null, 'magma_block', 'air', 'air'], [null, 'campfire', 'air', 'air'], [null, 'stone', 'powder_snow', 'air'],
+      [null, 'stone', 'cobweb', 'air'], [null, 'stone', 'stone_slab', 'air'], [null, 'stone', 'air', 'white_carpet']]
+    var wrong = []
+    rows.forEach(function (row) {
+      var foot = put(row[1], row[2], row[3])
+      if (foot == null ? row[0] != null : row[0] == null || Math.abs(foot - (y + 1) - row[0]) > 0.001) wrong.push(row.concat([foot]))
+    })
+    everlitSelftestRecord('旧城：按身子大小量落脚点，活板门、半砖、水火和压顶都认得', !wrong.length, rows.length + ' 种，' + JSON.stringify(wrong))
   } finally {
     for (var i = 0; i < 3; i++) level.getBlock(x, y + i, z).set('minecraft:air')
   }

@@ -66,6 +66,17 @@ function everlitJoinStand(mc) {
   mc.player.connection.send(new Command(mc.player, Action.RELEASE_SHIFT_KEY))
 }
 
+// 身边四格内那个有名字的村民
+function everlitJoinPerson(mc) {
+  var folk = mc.level.getEntitiesOfClass(Java.loadClass('net.minecraft.world.entity.npc.Villager'), mc.player.getBoundingBox().inflate(4))
+  for (var i = 0; i < folk.size(); i++) if (folk.get(i).hasCustomName()) return folk.get(i)
+  return null
+}
+
+function everlitJoinTalk(mc, who) {
+  mc.gameMode.interact(mc.player, who, Java.loadClass('net.minecraft.world.InteractionHand').MAIN_HAND)
+}
+
 function everlitJoinConnect(mc) {
   var Connect = Java.loadClass('net.minecraft.client.gui.screens.ConnectScreen')
   var Address = Java.loadClass('net.minecraft.client.multiplayer.resolver.ServerAddress')
@@ -167,6 +178,7 @@ function everlitJoinTick(mc) {
     }
     if (!global.everlitJoinReply) return
     everlitJoinCheck('服务器锁定旅人档', global.everlitJoinReply.tier == 'traveler' && global.everlitTierView() == null, JSON.stringify(global.everlitJoinReply))
+    state.beforeLight = global.everlitJoinReply.played
     everlitJoinAsk(mc, 'tower')
     return everlitJoinStep('tower')
   }
@@ -192,6 +204,7 @@ function everlitJoinTick(mc) {
   if (state.step == 'lit') {
     if (!global.everlitJoinReply) return
     everlitJoinCheck('隔着网络右击点亮灯塔', global.everlitJoinReply.lit == 1 && global.everlitJoinReply.award, JSON.stringify(global.everlitJoinReply))
+    state.afterLight = global.everlitJoinReply.played
     everlitJoinAsk(mc, 'tribute')
     return everlitJoinStep('credit')
   }
@@ -225,7 +238,7 @@ function everlitJoinTick(mc) {
     everlitJoinBell(mc, bell)
     return everlitJoinStep(state.step == 'board' ? 'oldtown' : 'back')
   }
-  // 上面压着石头的箱子点三下打不开，不能算开过。搬走石头真的打开一次，才翻出字条。
+  // 上面压着石头的箱子点三下打不开，再让漏斗在底下把它抽空，都不能算开过。
   if (state.step == 'box') {
     var box = global.everlitJoinReply
     if (!box || waited < 3000 + state.frames * 1000) return
@@ -233,41 +246,88 @@ function everlitJoinTick(mc) {
       state.frames++
       return everlitJoinUse(mc, box)
     }
+    state.shut = mc.screen == null
+    everlitJoinAsk(mc, 'drain')
+    return everlitJoinStep('drain')
+  }
+  if (state.step == 'drain') {
+    if (!global.everlitJoinReply || waited < 3000) return
     if (!state.sent) {
       state.sent = true
       return everlitJoinAsk(mc, 'notes')
     }
-    state.blocked = mc.screen == null && box.opened == 0 && box.notes == 0
-    everlitJoinAsk(mc, 'unblock')
+    state.blocked = state.shut && global.everlitJoinReply.looted && global.everlitJoinReply.opened == 0 && global.everlitJoinReply.notes == 0
+    state.boxes = 0
+    everlitJoinAsk(mc, 'fresh')
     return everlitJoinStep('open')
   }
+  // 换上没人动过的，亲手打开六只，每一只都要看到箱子界面。
   if (state.step == 'open') {
-    var clear = global.everlitJoinReply
-    if (!clear || waited < 2000) return
+    var fresh = global.everlitJoinReply
+    if (!fresh || waited < 1500) return
     if (state.frames == 0) {
       state.frames = 1
-      return everlitJoinUse(mc, clear)
+      return everlitJoinUse(mc, fresh)
     }
-    if (waited < 6000) return
-    if (!state.sent) {
-      state.sent = true
-      state.looked = name.indexOf('ContainerScreen') >= 0
-      if (mc.screen != null) {
-        var Close = Java.loadClass('net.minecraft.network.protocol.game.ServerboundContainerClosePacket')
-        mc.player.connection.send(new Close(mc.player.containerMenu.containerId))
-        mc.setScreen(null)
+    if (name.indexOf('ContainerScreen') >= 0 && !state.sent) {
+      var Close = Java.loadClass('net.minecraft.network.protocol.game.ServerboundContainerClosePacket')
+      mc.player.connection.send(new Close(mc.player.containerMenu.containerId))
+      mc.setScreen(null)
+      if (++state.boxes < 6) {
+        everlitJoinAsk(mc, 'fresh')
+        return everlitJoinStep('open')
       }
+      state.sent = true
       return everlitJoinAsk(mc, 'notes')
     }
-    everlitJoinCheck('堵住的箱子不算，打开了才出字条', state.blocked && state.looked && clear.opened == 1 && clear.notes == 1,
-      '堵住时 ' + state.blocked + '，看到箱子界面 ' + state.looked + '，' + JSON.stringify(clear))
-    everlitJoinAsk(mc, 'rescue')
-    return everlitJoinStep('rescue')
+    if (!state.sent && waited < 12000) return
+    everlitJoinCheck('堵住和抽空的箱子不算，亲手打开六只出三张字条', state.blocked && state.boxes == 6 && fresh.opened == 6 && fresh.notes == 3,
+      '不该算的没算 ' + state.blocked + '，看到箱子界面 ' + state.boxes + ' 次，' + JSON.stringify(fresh))
+    if (fresh.notes != 3) throw Error('no notes')
+    everlitJoinAsk(mc, 'power')
+    return everlitJoinStep('power')
   }
-  // 等几秒，让灯亮起来、三个人坐到月台上
-  if (state.step == 'rescue') {
-    if (!global.everlitJoinReply || waited < 6000) return
-    console.info('[everlit-join] rescue ' + JSON.stringify(global.everlitJoinReply))
+  if (state.step == 'power') {
+    if (!global.everlitJoinReply) return
+    console.info('[everlit-join] power ' + JSON.stringify(global.everlitJoinReply))
+    state.helped = state.eager = 0
+    everlitJoinAsk(mc, 'visit')
+    return everlitJoinStep('visit')
+  }
+  // 到楼里等人出现，先空口说一次，再照他要的办。没办就肯走的不对。
+  if (state.step == 'visit') {
+    if (!global.everlitJoinReply || waited < 3000) return
+    var who = everlitJoinPerson(mc)
+    if (who == null && waited < 40000) return
+    if (who == null) throw Error('nobody ' + JSON.stringify(global.everlitJoinReply))
+    everlitJoinTalk(mc, who)
+    state.tries = 0
+    return everlitJoinStep('ask')
+  }
+  if (state.step == 'ask') {
+    if (waited < 1500) return
+    everlitJoinAsk(mc, 'prep')
+    return everlitJoinStep('talk')
+  }
+  if (state.step == 'talk') {
+    var need = global.everlitJoinReply
+    if (!need || waited < 1500) return
+    if (need.done) {
+      console.info('[everlit-join] helped ' + need.k + ' ' + state.tries)
+      if (state.tries == 0) state.eager++
+      state.helped++
+      everlitJoinAsk(mc, need.more ? 'visit' : 'gather')
+      return everlitJoinStep(need.more ? 'visit' : 'gather')
+    }
+    if (++state.tries > 6) throw Error('will not go ' + JSON.stringify(need))
+    var again = everlitJoinPerson(mc)
+    if (again != null) everlitJoinTalk(mc, again)
+    return everlitJoinStep('ask')
+  }
+  // 回月台等几秒，看三个人自己坐过来
+  if (state.step == 'gather') {
+    if (!global.everlitJoinReply || waited < 8000) return
+    everlitJoinCheck('三个人各按要求办妥才肯走', state.helped == 3 && state.eager == 0, '办妥 ' + state.helped + ' 个，没办就走的 ' + state.eager + ' 个')
     state.boxed = true
     everlitJoinAsk(mc, 'platform')
     return everlitJoinStep('return')
@@ -328,8 +388,10 @@ function everlitJoinTick(mc) {
       return everlitJoinAsk(mc, 'state')
     }
     var row = global.everlitJoinReply
-    everlitJoinCheck('先点灯后补前置，榜上是点灯那一刻', state.early == -1 && row.race > 0 && row.race < row.played - 15000,
-      '补完前 ' + state.early + '，榜上 ' + row.race + '，现在 ' + row.played + ' 毫秒')
+    var inWindow = typeof state.beforeLight == 'number' && typeof state.afterLight == 'number' &&
+      row.race >= state.beforeLight && row.race <= state.afterLight
+    everlitJoinCheck('先点灯后补前置，榜上是点灯那一刻', state.early == -1 && row.race > 0 && row.race < row.played - 15000 && inWindow,
+      '点灯区间 ' + state.beforeLight + '–' + state.afterLight + '，补完前 ' + state.early + '，榜上 ' + row.race + '，现在 ' + row.played + ' 毫秒')
     state.beat = Date.now()
     console.info('[everlit-join] complete')
     return everlitJoinStep('freeze')

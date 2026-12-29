@@ -89,6 +89,23 @@ var EVERLIT_DIRECTIONS = [[0, -1], [0, 1], [-1, 0], [1, 0]]
 // 脚本重载时这个变量会重新变成 null，下一次读取会从持久数据重新加载。
 var EVERLIT_BEACON_CACHE = null
 
+// 每座塔是一小段互不嵌套的 JSON，断开的地方只会丢正好跨在上面的那一座。
+function everlitBeaconSalvage(shards) {
+  var list = []
+  shards.forEach(function (text) {
+    var rows = text.match(/\{"dim":[^{}]*\}/g) || []
+    rows.forEach(function (raw) {
+      try {
+        var row = JSON.parse(raw)
+        if (typeof row.dim == 'string' && row.x % 1 == 0 && row.y % 1 == 0 && row.z % 1 == 0 && row.level >= 0 && everlitBeaconFind(list, row.dim, row.x, row.y, row.z) < 0) list.push(row)
+      } catch (error) {
+        // 半截的不要
+      }
+    })
+  })
+  return list
+}
+
 function everlitBeaconLoad(server) {
   if (EVERLIT_BEACON_CACHE != null) {
     return EVERLIT_BEACON_CACHE
@@ -98,10 +115,11 @@ function everlitBeaconLoad(server) {
     var raw = global.everlitStore.read(server, EVERLIT_BEACON_KEY)
     if (raw) list = JSON.parse(raw)
   } catch (error) {
-    // 登记丢了没法从别处找回，塔要重新点。读到的残片另存一份，方便查。
-    console.error('[everlit] 灯塔登记读不出来，先按一座都没有处理，要重新点灯。残片留在 everlit_beacons_broken：' + error)
-    global.everlitStore.write(server, EVERLIT_BEACON_KEY + '_broken', String(server.persistentData.getString(EVERLIT_BEACON_KEY)))
-    list = []
+    // 残片整份留着，读得出来的塔先接着用，缺的那几座要重新点。
+    var kept = global.everlitStore.aside(server, EVERLIT_BEACON_KEY)
+    list = everlitBeaconSalvage(global.everlitStore.shards(server, kept))
+    console.error('[everlit] 灯塔登记读不全，救回 ' + list.length + ' 座，其余要重新点灯。残片留在 ' + kept + '：' + error)
+    if (list.length) global.everlitStore.write(server, EVERLIT_BEACON_KEY, JSON.stringify(list))
   }
   // 到期时间不可能比“现在加上一个火种最长能管的时间”更晚。更晚的是旧口径（按开服刻数）留下的值，截回来。
   var limit = everlitBeaconNow(server) + everlitBeaconMaxFuelTicks()

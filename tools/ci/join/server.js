@@ -48,11 +48,30 @@ function everlitJoinFinish(p, key) {
   p.server.runCommandSilent('ftbquests change_progress ' + p.username + ' complete ' + everlitJoinCode(key))
 }
 
-// 月台东边放一只没人动过的箱子，上面压一块石头，原版规则下打不开。
+// 月台东边放一只没人动过的箱子。looted 是战利品有没有倒出来。
 function everlitJoinBox(p) {
-  var s = global.everlitOldtown.site(p.server, global.everlitOldtown.scope(p))
-  return {x: s.x + 2, y: s.y + 1, z: s.z, opened: s.opened, notes: s.leads.length, box: true}
+  var s = everlitJoinSite(p)
+  var be = p.level.getBlockEntity(new (Java.loadClass('net.minecraft.core.BlockPos'))(s.x + 2, s.y + 1, s.z))
+  return {x: s.x + 2, y: s.y + 1, z: s.z, opened: s.opened, notes: s.leads.length, looted: be == null || !be.saveWithoutMetadata().contains('LootTable'), box: true}
 }
+
+function everlitJoinSite(p) {
+  return global.everlitOldtown.site(p.server, global.everlitOldtown.scope(p))
+}
+
+function everlitJoinChest(p) {
+  var s = everlitJoinSite(p)
+  everlitJoinSet(p, s.x + 2, s.y + 1, s.z, 'minecraft:air')
+  everlitJoinSet(p, s.x + 2, s.y + 1, s.z, 'minecraft:chest{LootTable:"minecraft:chests/simple_dungeon"}')
+}
+
+function everlitJoinGo(p, x, y, z) {
+  p.server.runCommandSilent('execute in ' + p.level.dimension + ' run tp ' + p.uuid + ' ' + (x + 0.5) + ' ' + y + ' ' + (z + 0.5))
+}
+
+// 正在找第几个人，给厨子端第几样
+var EVERLIT_JOIN_NOW = 0
+var EVERLIT_JOIN_FOODS = ['minecraft:cooked_beef', 'minecraft:cooked_porkchop', 'minecraft:cooked_mutton']
 
 function everlitJoinSet(p, x, y, z, what) {
   p.server.runCommandSilent('execute in ' + p.level.dimension + ' run setblock ' + x + ' ' + y + ' ' + z + ' ' + what)
@@ -88,40 +107,69 @@ ServerEvents.commandRegistry(function (event) {
     return {x: x, y: y, z: z, home: true}
   })
   add('platform', function (p) {
-    var s = global.everlitOldtown.site(p.server, global.everlitOldtown.scope(p))
+    var s = everlitJoinSite(p)
     return {x: s.x, y: s.y + 1, z: s.z}
   })
+  // 上面压一块石头，原版规则下打不开
   add('box', function (p) {
-    var at = everlitJoinBox(p)
-    everlitJoinSet(p, at.x, at.y, at.z, 'minecraft:chest{LootTable:"minecraft:chests/simple_dungeon"}')
-    everlitJoinSet(p, at.x, at.y + 1, at.z, 'minecraft:stone')
+    var s = everlitJoinSite(p)
+    everlitJoinChest(p)
+    everlitJoinSet(p, s.x + 2, s.y + 2, s.z, 'minecraft:stone')
     return everlitJoinBox(p)
   })
-  add('unblock', function (p) {
-    var at = everlitJoinBox(p)
-    everlitJoinSet(p, at.x, at.y + 1, at.z, 'minecraft:air')
-    return at
+  // 底下换成漏斗，不用谁开界面，战利品也会倒出来
+  add('drain', function (p) {
+    var s = everlitJoinSite(p)
+    everlitJoinSet(p, s.x + 2, s.y, s.z, 'minecraft:hopper')
+    return {drain: true}
   })
   add('notes', everlitJoinBox)
-  // 三个人的要求另有离线测试，这里只记成办妥。铜板上放一只真的能量单元，充上电，灯亮不亮由每秒那一拍自己判。
-  add('rescue', function (p) {
-    var api = global.everlitOldtown
-    var scope = api.scope(p)
-    var s = api.site(p.server, scope)
-    for (var n = 0; n < 6 && s.leads.length < 3; n++) {
-      api.opened(p.server, p, p.level)
-      s = api.site(p.server, scope)
-    }
-    s.leads.forEach(function (l) { l.done = true })
-    api.keep(p.server, scope, s)
+  // 撤掉石头和漏斗，换一只没人动过的
+  add('fresh', function (p) {
+    var s = everlitJoinSite(p)
+    everlitJoinSet(p, s.x + 2, s.y + 2, s.z, 'minecraft:air')
+    everlitJoinSet(p, s.x + 2, s.y, s.z, 'minecraft:polished_andesite')
+    everlitJoinChest(p)
+    return everlitJoinBox(p)
+  })
+  // 铜板上放一只真的能量单元，充上电，灯亮不亮由每秒那一拍自己判。楼里刷怪笼多，先给点抗性，免得半路死掉。
+  add('power', function (p) {
+    var s = everlitJoinSite(p)
     everlitJoinSet(p, s.x, s.y + 1, s.z - 2, 'thermal:energy_cell')
     var be = p.level.getBlockEntity(new (Java.loadClass('net.minecraft.core.BlockPos'))(s.x, s.y + 1, s.z - 2))
     var cap = Java.loadClass('net.minecraftforge.common.capabilities.ForgeCapabilities').ENERGY
     // 新放的能量单元每一面都只出不进，充电走不分面的那个口
     var cell = be.getCapability(cap, null).orElse(null)
     var put = 0
-    for (var k = 0; cell != null && k < 400 && put < 100000; k++) put += Number(cell.receiveEnergy(100000, false))
-    return {notes: s.leads.length, charge: put}
+    for (var k = 0; cell != null && k < 400 && put < 400000; k++) put += Number(cell.receiveEnergy(100000, false))
+    p.server.runCommandSilent('effect give ' + p.username + ' minecraft:resistance 900 4 true')
+    return {charge: put}
+  })
+  // 照字条走到楼里。人由每秒那一拍自己放出来，这里不插手。
+  add('visit', function (p) {
+    var l = everlitJoinSite(p).leads[EVERLIT_JOIN_NOW]
+    p.level.getChunk(l.x >> 4, l.z >> 4)
+    var at = l.px == null ? global.everlitOldtown.room(p.level, l) : {x: l.px, y: l.py, z: l.pz}
+    everlitJoinGo(p, at.x, at.y, at.z)
+    return {k: l.k, x: at.x, y: at.y, z: at.z}
+  })
+  // 说过一次话以后来看：办妥了就换下一个，没办妥就照他要的备一样
+  add('prep', function (p) {
+    var l = everlitJoinSite(p).leads[EVERLIT_JOIN_NOW]
+    if (l.done) {
+      EVERLIT_JOIN_NOW++
+      return {done: true, k: l.k, more: EVERLIT_JOIN_NOW < 3}
+    }
+    if (l.k == 'meal') p.setMainHandItem(Item.of(EVERLIT_JOIN_FOODS[l.fed.length]))
+    else if (l.k == 'stairs') everlitJoinSet(p, l.px, l.py + 2, l.pz, 'minecraft:glowstone')
+    else everlitJoinSet(p, l.px + 1, l.py, l.pz, 'minecraft:bell')
+    return {done: false, k: l.k, fed: l.fed.length}
+  })
+  add('gather', function (p) {
+    var s = everlitJoinSite(p)
+    everlitJoinGo(p, s.x, s.y + 1, s.z + 1)
+    p.setMainHandItem(Item.of('minecraft:compass'))
+    return {gather: true}
   })
   add('crew', function (p) {
     var api = global.everlitOldtown

@@ -8,7 +8,19 @@ OUT="$ROOT/build/join"; SERVER="$ROOT/build/server"; RUN="$ROOT/run"
 mkdir -p "$OUT"
 
 # 两份发行内容里都不能有测试脚本。要在装进测试脚本之前查。
-if grep -rlE "everlit_ci|everlit-join" "$SERVER/kubejs" "$RUN/kubejs" > "$OUT/leaked.txt" 2>/dev/null; then echo "发行内容里混进了测试脚本"; fi
+grep -rlE "everlit_ci|everlit-join" "$SERVER/kubejs" "$RUN/kubejs" > "$OUT/leaked.txt"
+scan=$?
+# 只有退出码 1 表示两份都查完且没有命中。目录缺失、读失败也要保留失败记录。
+if [ "$scan" -ne 1 ]; then
+  if [ "$scan" -eq 0 ]; then
+    echo "发行内容里混进了测试脚本"
+  else
+    echo "发行内容扫描失败" >> "$OUT/leaked.txt"
+  fi
+  : > "$OUT/client-console.log"
+  python3 "$ROOT/tools/ci/join/report.py" "$OUT" | tee "$OUT/summary.md"
+  exit 0
+fi
 
 for side in "$SERVER" "$RUN"; do
   mkdir -p "$side/kubejs/exported/everlit" "$side/kubejs/server_scripts" "$side/kubejs/client_scripts" "$side/kubejs/startup_scripts"
@@ -72,10 +84,20 @@ for _ in $(seq 1 45); do
   sleep 0.6
 done > "$OUT/server-stacks.txt") & STACKS=$!
 # 管理权限由这里的控制台给，要等客户端先证明普通玩家打不开难度选择。玩家自己没有提权的指令。
-(for _ in $(seq 1 1100); do grep -q "everlit-join\] step 1 op" "$OUT/client-console.log" 2>/dev/null && break; sleep 1; done
+wait_for_client_step() {
+  local i
+  for i in $(seq 1 1100); do
+    grep -q "\[everlit-join\] step $1$" "$OUT/client-console.log" && return 0
+    sleep 1
+  done
+  return 1
+}
+: > "$OUT/client-console.log"
+(wait_for_client_step "1 op" || exit 1
+grep -Fq "[everlit-join] ok 不是管理员打不开难度选择 |" "$OUT/client-console.log" || exit 1
 echo "op EverlitJoin" > "$SERVER/stdin.fifo"
 # 全部测完以后把客户端冻住，当作网线被拔掉，看服务器多久认定它离线。
-for _ in $(seq 1 1100); do grep -q "everlit-join\] step 2 freeze" "$OUT/client-console.log" 2>/dev/null && break; sleep 1; done
+wait_for_client_step "2 freeze" || exit 1
 GAME="$(pgrep -f 'launchTarget forgeclient' | tail -1)"
 [ -n "$GAME" ] && kill -STOP "$GAME" && date +%T > "$OUT/frozen.txt" && sleep 60 && kill -CONT "$GAME") & CONSOLE=$!
 JAVA_TOOL_OPTIONS=-Xmx4300m timeout 1200 xvfb-run java -Dhmc.check.xvfb=true -jar headlessmc-launcher-2.10.0.jar \

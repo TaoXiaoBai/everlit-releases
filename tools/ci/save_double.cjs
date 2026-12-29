@@ -6,7 +6,7 @@ function bank(start = {}) {
   const number = k => typeof data.get(k) === 'number' ? data.get(k) : 0
   const put = (k, v) => { data.set(k, v) }
   return {
-    contains: k => data.has(k), remove: k => { data.delete(k) },
+    contains: k => data.has(k), getTagType: k => !data.has(k) ? 0 : typeof data.get(k) === 'string' ? 8 : 3, remove: k => { data.delete(k) },
     getString: k => typeof data.get(k) === 'string' ? data.get(k) : '', putString: (k, v) => put(k, String(v)),
     getInt: number, putInt: put, getLong: number, putLong: put, getBoolean: k => !!data.get(k), putBoolean: put,
     getAllKeys: () => { const keys = [...data.keys()]; keys.iterator = () => { let i = 0; return {hasNext: () => i < keys.length, next: () => keys[i++]} }; return keys },

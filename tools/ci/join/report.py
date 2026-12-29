@@ -10,7 +10,7 @@ PLAYER = "EverlitJoin"
 EXPECTED = (
     "第 1 次连上", "第 1 次收到任务书", "第 1 次没有弹出难度选择", "首次进服放了片头",
     "不是管理员打不开难度选择", "管理员用指令打开难度选择", "服务器锁定旅人档", "隔着网络右击点亮灯塔",
-    "旅人档的一半同步到客户端", "再交八个就完成", "坐末班车到旧城", "堵住的箱子不算，打开了才出字条", "从月台回到原来的钟",
+    "旅人档的一半同步到客户端", "再交八个就完成", "坐末班车到旧城", "堵住和抽空的箱子不算，亲手打开六只出三张字条", "三个人各按要求办妥才肯走", "从月台回到原来的钟",
     "月台通了电，三个人跟末班车到家",
     "第 2 次连上", "第 2 次收到任务书", "第 2 次没有弹出难度选择", "重连不再放片头",
     "重连后档位、灯塔和交差都在", "锁定后打不开难度选择", "先点灯后补前置，榜上是点灯那一刻")
@@ -47,7 +47,7 @@ def host(listen, leaked, server, silent, drip, frozen):
     # 连接层三十秒没收到任何字节就断，Packet Fixer 不管这一条。它管的是登录总时长：timeout=120，从原版 600 刻变成 2,400 刻
     waits = [(seconds(silent), 25, 50), (seconds(drip), 115, 160), (dropped(frozen, server), 25, 50)]
     return {
-        HOST[0]: (any(row.endswith(":25565") for row in rows) and all(LOOPBACK.fullmatch(row) for row in rows), "，".join(rows)),
+        HOST[0]: (any(row.startswith("tcp ") and row.endswith(":25565") for row in rows) and all(LOOPBACK.fullmatch(row) for row in rows), "，".join(rows)),
         HOST[1]: (leaked is not None and not [line for line in leaked if line.strip()], "，".join(leaked or [])),
         HOST[2]: (len(logins) == 2 and not strangers and all(who == (PLAYER, "127.0.0.1") for who in logins),
                   "，".join(f"{name} {address}" for name, address in logins)),

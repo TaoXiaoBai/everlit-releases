@@ -21,6 +21,19 @@ function town(cx, cz) {
     getNumFloors: () => 5, getNumCellars: () => 1, getMaxHighwayLevel: () => -1, getCityLevel: () => 0}
 }
 
+// 方块的碰撞盒。竖着的活板门只有薄薄一片贴在边上，水、火、藤蔓没有碰撞。
+class AABB { constructor(...v) { [this.x1, this.y1, this.z1, this.x2, this.y2, this.z2] = v } }
+const flat = top => [[0, 0, 0, 1, top, 1]]
+const T = 3 / 16
+const SHAPES = {north: [[0, 0, 1 - T, 1, 1, 1]], south: [[0, 0, 0, 1, 1, T]], west: [[1 - T, 0, 0, 1, 1, 1]], east: [[0, 0, 0, T, 1, 1]], shut: flat(T)}
+function shape(id) {
+  const name = id.split(':')[1], door = /^oak_trapdoor_(.+)$/.exec(name)
+  if (door) return SHAPES[door[1]]
+  if (/^(air|water|lava|grass|fire|wither_rose|cobweb|powder_snow|nether_portal|sweet_berry_bush)$/.test(name)) return []
+  if (/(fence|wall)$/.test(name)) return [[0.375, 0, 0.375, 0.625, 1.5, 0.625]]
+  return flat(/slab$/.test(name) ? 0.5 : /carpet$/.test(name) ? 0.0625 : /path$/.test(name) ? 0.9375 : /campfire$/.test(name) ? 0.4375 : 1)
+}
+
 function world(dim) {
   const blocks = new Map(), entities = new Map()
   let serial = 0
@@ -46,13 +59,19 @@ function world(dim) {
         hasTag: tag => ({'forge:glass': /glass$/, 'minecraft:replaceable': /:(air|water|lava|grass|snow)$/, 'minecraft:fire': /:(soul_)?fire$/, 'minecraft:campfires': /campfire$/})[tag].test(id()),
         set(id, props) { blocks.set(k, {id, props: new Map(Object.entries(props || {lit: 'false'}))}) }}
     },
-    // 碰撞高度按方块来：半砖半格，栅栏一格半，水、火、藤蔓没有碰撞
     getBlockState(pos) {
       const id = level.getBlock(pos.x, pos.y, pos.z).id
-      const tall = /:(air|water|lava|grass|fire|wither_rose|cobweb|powder_snow|nether_portal|sweet_berry_bush)$/.test(id) ? 0 : /slab$/.test(id) ? 0.5 : /carpet$/.test(id) ? 0.0625 : /(fence|wall)$/.test(id) ? 1.5 : 1
-      return {blocksMotion: () => tall > 0, getFluidState: () => ({isEmpty: () => !/:(water|lava)$/.test(id)}),
-        getCollisionShape: (where, at) => { assert.equal(where, level); assert(at.x === pos.x && at.y === pos.y); return {isEmpty: () => !tall, max: axis => { assert.equal(axis, 'y'); return tall }} }}
+      return {blocksMotion: () => shape(id).length > 0, getFluidState: () => ({isEmpty: () => !/:(water|lava)$/.test(id)})}
     },
+    // 身子碰到的方块。下面一格也要看：栅栏高出自己的格子半格
+    solids(box) {
+      const out = []
+      for (let x = Math.floor(box.x1); x <= Math.floor(box.x2); x++) for (let z = Math.floor(box.z1); z <= Math.floor(box.z2); z++) {
+        for (let y = Math.floor(box.y1) - 1; y <= Math.floor(box.y2); y++) for (const [a, b, c, d, e, f] of shape(level.getBlock(x, y, z).id)) out.push([x + a, y + b, z + c, x + d, y + e, z + f])
+      }
+      return out.filter(([a,, c, d,, f]) => a < box.x2 - 1e-7 && d > box.x1 + 1e-7 && c < box.z2 - 1e-7 && f > box.z1 + 1e-7)
+    },
+    noCollision: box => { assert(box instanceof AABB); return !level.solids(box).some(([, b,,, e]) => b < box.y2 - 1e-7 && e > box.y1 + 1e-7) },
     getBlockEntity: pos => level.cells?.get(key(pos.x, pos.y, pos.z)) || null,
     getEntity: id => entities.get(String(id)) || null,
     createEntity(type) {
@@ -69,13 +88,15 @@ function world(dim) {
   return level
 }
 
+class Pair { constructor(a, b) { this.halves = [a, b] } contains(box) { return this.halves.includes(box) } }
+
 function setup(data = bank()) {
   const hooks = {}, levels = {[OVER]: world(OVER), [DIM]: world(DIM)}, stamps = {}, players = [], errors = [], claims = {}
   players.size = () => players.length
   players.get = i => players[i]
   const server = {tickCount: 0, players, getLevel: d => levels[d],
     persistentData: data, sight: 10, getPlayerList: () => ({getViewDistance: () => server.sight}),
-    deny: () => false,
+    deny: () => false, drift: (who, dim, at) => at,
     getAdvancements: () => ({getAdvancement: id => id}),
     runCommandSilent(line) {
       const m = /^execute in (\S+) run tp (\S+) (\S+) (\S+) (\S+)$/.exec(line)
@@ -83,7 +104,8 @@ function setup(data = bank()) {
       const p = players.find(q => q.uuid === m[2])
       if (server.deny(p, m[1])) return 0
       p.level = levels[m[1]]
-      Object.assign(p, {x: +m[3], y: +m[4], z: +m[5]})
+      const [x, y, z] = server.drift(p, m[1], [+m[3], +m[4], +m[5]])
+      Object.assign(p, {x, y, z})
     }}
   const info = {getChunkInfo: town, getRealHeight: n => 71 + n * 6, dimensionInfo: () => null}
   const classes = {
@@ -92,6 +114,13 @@ function setup(data = bank()) {
     'net.minecraft.server.level.TicketType': {PORTAL: 'portal'},
     'net.minecraft.resources.ResourceLocation': class { constructor(ns, path) { this.path = path } },
     'net.minecraft.core.Direction$Axis': {Y: 'y'},
+    'net.minecraft.world.phys.AABB': AABB, 'java.util.ArrayList': class {}, 'net.minecraft.world.CompoundContainer': Pair,
+    'net.minecraft.world.phys.Vec3': class { constructor(x, y, z) { Object.assign(this, {x, y, z}) } },
+    'net.minecraft.world.entity.Entity': {collideBoundingBox(who, move, box, level) {
+      assert(who === null && move.x === 0 && move.z === 0 && move.y < 0)
+      const y = level.solids(new AABB(box.x1, box.y1 + move.y, box.z1, box.x2, box.y2, box.z2)).reduce((d, [, , , , top]) => top <= box.y1 + 1e-7 ? Math.max(d, top - box.y1) : d, move.y)
+      return {get: axis => { assert.equal(axis, 'y'); return y }}
+    }},
     'dev.ftb.mods.ftblibrary.math.ChunkDimPos': class { constructor(level, pos) { this.key = level.dimension + ' ' + (pos.x >> 4) + ' ' + (pos.z >> 4) } },
     'dev.ftb.mods.ftbchunks.api.FTBChunksAPI': {api: () => ({getManager: () => ({getChunk: at => claims[at.key] ? {getTeamData: () => ({isTeamMember: id => claims[at.key].includes(id)})} : null})})},
     'net.minecraft.core.Direction': {values: () => ['down', 'up', 'north', 'south', 'west', 'east']},
@@ -111,7 +140,7 @@ function setup(data = bank()) {
     }},
     Java: {loadClass: n => classes[n] || assert.fail(n)},
     global: {everlitParty: p => teams[p.uuid] ? {id: teams[p.uuid]} : null, everlitAccountId: p => p.uuid},
-    ServerEvents: {tick: on('tick'), loaded: on('loaded')}, ItemEvents: {entityInteracted: on('talk')},
+    ServerEvents: {tick: on('tick'), loaded: on('loaded')}, ItemEvents: {entityInteracted: on('talk')}, PlayerEvents: {inventoryOpened: on('opened')},
     BlockEvents: {placed: on('placed'), broken: on('broken'), rightClicked: on('click')}})
   vm.runInContext(source, env)
   function player(n) {
@@ -483,51 +512,63 @@ function rescue(t, p, runs) {
   assert(t.has(p, 'sights'))
 }
 
-// 箱子：右击只是伸手，战利品真的倒出来才算。替身照原版的顺序走：先发事件，再决定开不开得了
+// 箱子：右击只是伸手，界面真的弹出来才算。替身照原版的顺序走：发右击事件，开得了就倒出战利品，再弹界面
 {
   const t = setup(), p = t.player(1), q = t.player(2), far = t.player(3)
   t.teams[p.uuid] = t.teams[q.uuid] = 'red'
   ;[p, q, far].forEach((who, i) => { who.x += 10 * i; t.ride(who, 102 + 10 * i); who.sneaking = false })
   t.city.cells = new Map()
+  const menu = (...boxes) => { const list = boxes.map(b => ({container: b})); return {slots: {size: () => list.length, get: i => list[i]}} }
+  const body = state => { const be = {saveWithoutMetadata: () => ({contains: k => k === 'LootTable' && state.full}), getCapability: () => ({orElse: none => none}), equals: o => o === be}; return be }
+  const show = (who, m) => t.fire('opened', {player: who, server: t.server, inventoryContainer: m})
   const chest = (x, state = {}) => {
     const box = {full: true, blocked: false, ...state}
-    t.city.cells.set(x + ',72,5', box.be = {saveWithoutMetadata: () => ({contains: k => k === 'LootTable' && box.full}), getCapability: () => ({orElse: none => none})})
+    t.city.cells.set(x + ',72,5', box.be = body(box))
+    box.touch = who => t.fire('click', {player: who, hand: 'MAIN_HAND', item: {id: 'minecraft:air'}, level: t.city, server: t.server, block: {id: 'minecraft:chest', x, y: 72, z: 5}, cancel: () => assert.fail('不拦开箱')})
     box.click = who => {
-      t.fire('click', {player: who, hand: 'MAIN_HAND', item: {id: 'minecraft:air'}, level: t.city, server: t.server, block: {id: 'minecraft:chest', x, y: 72, z: 5}, cancel: () => assert.fail('不拦开箱')})
-      if (!box.blocked) box.full = false
+      box.touch(who)
+      if (box.blocked) return
+      box.full = false
+      show(who, menu({}, box.half ? new Pair(body({}), box.be) : box.be, {}))
     }
     return box
   }
-  const tick = (n = 1) => { for (let i = 0; i < n; i++) { t.server.tickCount = 1; t.fire('tick', {server: t.server}) } }
+  const tick = (n = 1) => { for (let i = 0; i < n; i++) { t.server.tickCount++; t.fire('tick', {server: t.server}) } }
+  const opened = who => t.site(who).opened
   // 被压住的箱子点六下，一张字条也没有
   const jammed = chest(5, {blocked: true})
   for (let i = 0; i < 6; i++) { jammed.click(p); tick() }
-  tick(5)
-  assert.equal(t.site(p).opened, 0)
+  assert.equal(opened(p), 0)
   assert(!t.has(p, 'note'))
+  // 点过以后被漏斗抽空、原地换成别的箱子、转头开了别处的界面，都不算
+  const drained = chest(20, {blocked: true})
+  drained.touch(p); drained.full = false; tick(3)
+  const swapped = chest(21, {blocked: true})
+  swapped.touch(p); chest(21, {full: false}); tick(3)
+  const other = chest(22, {blocked: true})
+  other.touch(p); other.full = false; show(p, menu(body({})))
+  const stale = chest(23, {blocked: true})
+  stale.touch(p); tick(); stale.full = false; show(p, menu(stale.be))
+  const still = chest(24, {blocked: true})
+  still.touch(p); show(p, menu(still.be))
+  const mine = chest(25, {blocked: true})
+  mine.touch(p); mine.full = false; show(q, menu(mine.be))
+  assert.equal(opened(p), 0)
   // 搬开以后真打开，算一次；再点已经空了的不算
   jammed.blocked = false
   jammed.click(p); tick()
-  assert.deepEqual([t.site(p).opened, t.site(p).leads.length], [1, 1])
+  assert.deepEqual([opened(p), t.site(p).leads.length], [1, 1])
   jammed.click(p); tick(3)
-  assert.equal(t.site(p).opened, 1)
-  // 同一刻两个人点，只算一次；被拦下的人先点、别队的人真打开，算打开的那一队
-  const pair = chest(6)
+  assert.equal(opened(p), 1)
+  // 同一刻两个人点，只算一次；被拦下的人先点、别队的人真打开，算打开的那一队。大箱子点哪一半都算
+  const pair = chest(6, {half: true})
   pair.click(p); pair.click(q); tick()
-  assert.equal(t.site(p).opened, 2)
+  assert.equal(opened(p), 2)
   const guarded = chest(7, {blocked: true})
   guarded.click(p)
   guarded.blocked = false
   guarded.click(far); tick()
-  assert.deepEqual([t.site(p).opened, t.site(far).opened], [2, 1])
-  // 点了以后被拆掉、人离开了，都不算
-  const smashed = chest(8, {blocked: true})
-  smashed.click(p)
-  t.city.cells.delete('8,72,5'); tick()
-  const gone = chest(9)
-  gone.click(p)
-  p.level = t.over; tick(); p.level = t.city
-  assert.equal(t.site(p).opened, 2)
+  assert.deepEqual([opened(p), opened(far)], [2, 1])
   // 潜行空手也能开箱
   p.sneaking = true
   chest(10).click(p); tick()
@@ -553,14 +594,48 @@ function rescue(t, p, runs) {
   t.ride(p)
   const s = t.site(p), fire = t.fire
   let kept = 0
-  const broke = (id, x = 0, y = 0, z = 0) => fire('broken', {player: p, level: t.city, server: t.server, block: {id, x, y, z}, cancel: () => kept++})
-  broke('minecraft:bell', s.x, s.y + 1, s.z)
-  assert.deepEqual([kept, last(p)], [1, 'bell_fixed'])
+  const broke = (id, x = 0, y = 0, z = 0, who = p) => fire('broken', {player: who, level: t.city, server: t.server, block: {id, x, y, z}, cancel: () => kept++})
+  // 钟和托着它的那一块，谁来拆都不行，队里有没有人在城里都一样
+  const thief = t.player(2)
+  thief.level = t.city
+  for (const who of [p, thief]) {
+    kept = 0
+    broke('minecraft:bell', s.x, s.y + 1, s.z, who)
+    broke('minecraft:polished_andesite', s.x, s.y, s.z, who)
+    assert.deepEqual([kept, last(who)], [2, 'bell_fixed'])
+    p.level = t.over
+  }
+  p.level = t.city
+  kept = 0
+  // 别处的钟、石台上别的格子、创造模式都不拦；钟没了以后，下面那块也就随便拆
   broke('minecraft:bell', s.x + 1, s.y + 1, s.z)
+  broke('minecraft:bell', s.x, s.y + 2, s.z)
+  broke('minecraft:polished_andesite', s.x + 1, s.y, s.z)
+  broke('minecraft:bell', s.x + 160, s.y + 1, s.z)
   p.creative = true
   broke('minecraft:bell', s.x, s.y + 1, s.z)
   p.creative = false
-  assert.equal(kept, 1, '自己带来的钟、创造模式不拦')
+  t.city.getBlock(s.x, s.y + 1, s.z).set('minecraft:air')
+  broke('minecraft:polished_andesite', s.x, s.y, s.z)
+  t.city.getBlock(s.x, s.y + 1, s.z).set('minecraft:bell')
+  assert.equal(kept, 0)
+  // 后来搭好的月台也认得
+  thief.level = t.over
+  assert.equal(t.ride(thief), 'arrive')
+  const r = t.site(thief)
+  broke('minecraft:bell', r.x, r.y + 1, r.z)
+  assert.equal(kept, 1)
+  // 分片和挪开的残片不算月台
+  t.data.putString('everlit_oldtown_site_x_broken', JSON.stringify({...s, x: 5000}))
+  t.data.putString('everlit_oldtown_site_x.1', JSON.stringify({...s, x: 6000}))
+  assert.deepEqual(plain(t.env.everlitOldSites(t.server)).map(row => row.x).sort(), [s.x, r.x].sort())
+  // 换世界以后名单重扫，不沿用上一个世界的
+  t.data.remove('everlit_oldtown_site_' + t.old.scope(thief))
+  t.fire('loaded', {server: t.server})
+  broke('minecraft:bell', r.x, r.y + 1, r.z)
+  assert.equal(kept, 1)
+  broke('minecraft:bell', s.x, s.y + 1, s.z)
+  assert.equal(kept, 2)
   for (let i = 0; i < 31; i++) broke('minecraft:iron_bars')
   assert(!t.has(p, 'scrap'))
   broke('minecraft:iron_bars')
@@ -606,7 +681,7 @@ function rescue(t, p, runs) {
   assert(!t.has(p, 'roof'))
 }
 
-// 月台搭好以后归玩家：换掉的地板、立柱、箱子都不动，只补钟，半分钟后才补
+// 月台搭好以后归玩家：换掉的地板、立柱、箱子都不动。钟没了也不补，拆一口补一口就成了白送的金子
 {
   const t = setup(), p = t.player(1)
   t.ride(p)
@@ -616,35 +691,75 @@ function rescue(t, p, runs) {
   at(1, 1, -1).set('minecraft:crafting_table')
   at(-1, 0, -1).set('minecraft:air')
   at(0, 1, 0).set('minecraft:air')
-  t.beat(29)
-  assert.equal(at(0, 1, 0).id, 'minecraft:air')
-  t.beat()
-  assert.equal(at(0, 1, 0).id, 'minecraft:bell')
-  assert.deepEqual([at(1, 0, 1).id, at(2, 2, 2).id, at(1, 1, -1).id, at(-1, 0, -1).id], ['minecraft:barrel', 'minecraft:chest', 'minecraft:crafting_table', 'minecraft:air'])
-  // 钟位被占：不顶掉，说一声，石台上哪一格都能当钟用
-  at(0, 1, 0).set('minecraft:barrel')
-  t.beat(200)
-  assert.equal(at(0, 1, 0).id, 'minecraft:barrel')
-  assert.equal(p.heard.filter(m => m.key === 'bell_jammed').length, 1)
+  const now = JSON.stringify([...t.city.blocks])
+  t.beat(600)
+  assert.equal(JSON.stringify([...t.city.blocks]), now)
+  const said = () => p.heard.filter(m => m.key === 'bell_gone').length
+  assert.equal(said(), 1)
+  // 钟没了、钟位摆了别的，石台上哪一格都能当钟用
   let stopped = 0
   const use = (x, y, z, id) => t.fire('click', {player: p, hand: 'MAIN_HAND', item: {id: 'minecraft:compass'}, level: p.level, server: t.server, block: {id, x, y, z}, cancel: () => stopped++})
   use(s.x + 3, s.y, s.z, 'minecraft:stone_bricks')
   assert.equal(stopped, 0, '石台外面不算')
   use(s.x + 1, s.y, s.z, 'minecraft:polished_andesite')
   assert.deepEqual([stopped, p.level], [1, t.over])
-  // 钟在的时候，石台只是石台
+  t.ride(p)
+  at(0, 1, 0).set('minecraft:barrel')
+  use(s.x + 1, s.y, s.z, 'minecraft:polished_andesite')
+  assert.deepEqual([stopped, p.level], [2, t.over])
+  // 自己放一口回去：石台只是石台，再没了再说一声
   t.ride(p)
   at(0, 1, 0).set('minecraft:bell')
+  t.beat(3)
   use(s.x + 1, s.y, s.z, 'minecraft:polished_andesite')
-  assert.deepEqual([stopped, p.level], [1, t.city])
-  // 脚下空了先垫一块，别人认领了就不插手
-  at(0, 1, 0).set('minecraft:air'); at(0, 0, 0).set('minecraft:air')
-  t.claims[DIM + ' ' + (s.x >> 4) + ' ' + (s.z >> 4)] = ['someone']
-  t.beat(60)
-  assert.equal(at(0, 1, 0).id, 'minecraft:air')
-  t.claims[DIM + ' ' + (s.x >> 4) + ' ' + (s.z >> 4)] = [p.uuid]
+  assert.deepEqual([stopped, p.level], [2, t.city])
+  const before = said()
+  at(0, 1, 0).set('minecraft:air')
+  t.beat(3)
+  assert.equal(said(), before + 1)
+}
+
+// 搭好以后被别的队认领：不抽人家的电，不改灯，庇护和计时作废，字条照旧，车还能坐。认领撤了从头数
+{
+  const t = setup(), p = t.player(1)
+  t.ride(p)
+  const s = t.site(p), plot = DIM + ' ' + (s.x >> 4) + ' ' + (s.z >> 4), shelter = t.env.global.everlitOldtownShelter
   t.beat()
-  assert.deepEqual([at(0, 0, 0).id, at(0, 1, 0).id], ['minecraft:polished_andesite', 'minecraft:bell'])
+  t.claims[plot] = ['someone']
+  const theirs = battery(40000), look = () => JSON.stringify([...t.city.blocks])
+  t.plug(s, theirs)
+  const now = look()
+  t.beat(60)
+  assert.deepEqual([theirs.stored, look(), t.lit(p), t.has(p, 'power'), shelter(DIM, s.x, s.z)], [40000, now, false, false, false])
+  assert.equal(p.heard.filter(m => m.key === 'claimed').length, 1)
+  assert.equal(t.back(p), 'back')
+  assert.equal(t.ride(p), 'arrive')
+  assert.equal(look(), now, '来回都不动人家的方块')
+  // 自己队认领的照常
+  t.claims[plot] = [p.uuid]
+  theirs.stored = 1e6
+  t.beat(200)
+  assert(t.lit(p) && t.has(p, 'power'))
+  t.claims[plot] = ['someone']
+  const left = theirs.stored
+  t.beat(5)
+  assert(!t.lit(p) && theirs.stored === left)
+  delete t.claims[plot]
+  t.beat(299)
+  assert(!t.has(p, 'steady'))
+  t.beat()
+  assert(t.has(p, 'steady'))
+  // 办妥的人也不往人家地里放
+  t.claims[plot] = ['someone']
+  for (let i = 0; i < 6; i++) t.old.opened(t.server, p, t.city)
+  const site = t.old.site(t.server, t.old.scope(p))
+  site.leads.forEach(l => { l.done = true })
+  t.old.keep(t.server, t.old.scope(p), site)
+  t.beat(10)
+  assert.equal(t.city.entities.size, 0)
+  delete t.claims[plot]
+  t.beat(3)
+  assert.equal(t.city.entities.size, 3)
 }
 
 // 第一次选的地方已经有人认领，或摆着箱子：不搭，接着找下一处
@@ -665,14 +780,30 @@ for (const spoil of [(t, s) => { t.claims[DIM + ' ' + (s.x >> 4) + ' ' + (s.z >>
 
 // 落点：脚、头、脚下都要看。堵死了就不走，什么都不改，清开以后能再试
 {
-  const t = setup(), p = t.player(1), stand = (level, x, y, z) => t.old.stand(level, x, y, z)
+  const t = setup(), p = t.player(1), stand = (level, x, y, z) => t.old.stand(level, x, y, z) != null
   const lab = (floor, feet, head) => { [floor, feet, head].forEach((id, i) => t.over.getBlock(500, 99 + i, 500).set('minecraft:' + id)); return stand(t.over, 500, 100, 500) }
-  for (const row of [['stone', 'air', 'air'], ['stone_slab', 'air', 'air'], ['stone', 'grass', 'air'], ['stone', 'white_carpet', 'air']]) assert(lab(...row), row.join())
+  // 站定以后脚的高度也要对
+  for (const [foot, ...row] of [[100, 'stone', 'air', 'air'], [99.5, 'stone_slab', 'air', 'air'], [99.9375, 'dirt_path', 'air', 'air'], [100, 'stone', 'grass', 'air'],
+    [100.0625, 'stone', 'white_carpet', 'air'], [100.1875, 'stone', 'oak_trapdoor_shut', 'air'], [100, 'stone', 'oak_trapdoor_north', 'air']]) {
+    assert(lab(...row), row.join())
+    assert.equal(t.old.stand(t.over, 500, 100, 500), foot, row.join())
+  }
+  // 竖着的活板门贴在边上，下面是空的，人会从中间漏下去
+  t.over.getBlock(500, 98, 500).set('minecraft:air')
+  for (const side of ['north', 'south', 'west', 'east']) assert(!lab('oak_trapdoor_' + side, 'air', 'air'), side)
   for (const row of [['air', 'air', 'air'], ['stone', 'stone', 'air'], ['stone', 'air', 'stone'], ['oak_fence', 'air', 'air'], ['lava', 'air', 'air'], ['stone', 'lava', 'air'],
     ['stone', 'water', 'air'], ['stone', 'fire', 'air'], ['magma_block', 'air', 'air'], ['campfire', 'air', 'air'], ['stone', 'powder_snow', 'air'], ['stone', 'air', 'cobweb'], ['stone', 'stone_slab', 'air'], ['stone', 'air', 'white_carpet'], ['stone', 'nether_portal', 'air']]) assert(!lab(...row), row.join())
   t.ride(p)
   const s = t.site(p)
   t.back(p)
+  // 去和回两头：首选那格的地板换成竖着的活板门，下面掏空，换旁边一格
+  for (const [level, x, y, z, go] of [[t.city, s.x, s.y, s.z + 1, () => t.ride(p)], [t.over, 102, 63, 101, () => t.back(p)]]) {
+    const old = level.getBlock(x, y, z).id
+    level.getBlock(x, y, z).set('minecraft:oak_trapdoor_east'); level.getBlock(x, y - 1, z).set('minecraft:air')
+    go()
+    assert(p.level === level && !(Math.floor(p.x) === x && Math.floor(p.z) === z), '没有落在活板门上')
+    level.getBlock(x, y, z).set(old); level.getBlock(x, y - 1, z).set(old)
+  }
   // 南边那格封上，换到旁边；四周全封上，不发车
   t.city.getBlock(s.x, s.y + 1, s.z + 1).set('minecraft:stone'); t.city.getBlock(s.x, s.y + 2, s.z + 1).set('minecraft:stone')
   assert.equal(t.ride(p), 'arrive')
@@ -713,6 +844,41 @@ for (const spoil of [(t, s) => { t.claims[DIM + ' ' + (s.x >> 4) + ' ' + (s.z >>
   t.server.deny = () => false
   assert.equal(t.back(p), 'back')
   assert(t.has(p, 'home'))
+}
+
+// 传送被挪了地方：挪进墙里不算到，换出生点；出生点也被挪进墙里，就送回月台，票和进度原样。挪到能站的地方照样算
+{
+  const inside = at => [at[0] + 1, at[1] + 1, at[2]]
+  for (const [drift, want] of [
+    [(who, dim, at) => dim === OVER && at[0] > 50 ? inside(at) : at, 'spawn'],
+    [(who, dim, at) => dim === OVER ? inside(at) : at, 'stay'],
+    [(who, dim, at) => dim === OVER && at[0] > 50 ? [at[0] - 1, at[1], at[2]] : at, 'shifted']]) {
+    const t = setup(), p = t.player(1), s = ready(t, p), before = t.site(p)
+    // 钟和出生点东边各垒一堵墙，挪过去正好在石头里
+    for (const [x, z] of [[103, 101], [1, 0]]) for (let y = 64; y < 68; y++) t.over.getBlock(x, y, z).set('minecraft:stone')
+    const from = [p.x, p.y, p.z]
+    t.server.drift = drift
+    const said = t.back(p)
+    if (want === 'stay') {
+      assert.equal(said, 'stay')
+      assert.deepEqual([p.level, p.x, p.y, p.z, last(p)], [t.city, ...from, 'stuck'])
+      assert.deepEqual(t.site(p), before)
+      assert(t.ride0(p) && !t.has(p, 'last') && t.over.entities.size === 0)
+      t.server.drift = (who, dim, at) => at
+      assert.equal(t.back(p), 'last')
+    } else assert.equal(said, 'last')
+    assert(p.level === t.over && t.old.foot(t.over, p.x, p.y, p.z) != null)
+    assert.equal(p.x < 50, want === 'spawn')
+    assert.deepEqual([t.over.entities.size, t.site(p).runs, t.ride0(p)], [3, 1, null])
+  }
+  // 去程也一样：挪进墙里就送回钟边，不记票
+  const t = setup(), p = t.player(1)
+  t.ride(p); t.back(p)
+  const s = t.site(p), at = [p.x, p.y, p.z]
+  for (let y = 1; y < 5; y++) t.city.getBlock(s.x + 1, s.y + y, s.z + 1).set('minecraft:stone')
+  t.server.drift = (who, dim, to) => dim === DIM ? inside(to) : to
+  assert.equal(t.call(p), 'stuck')
+  assert.deepEqual([p.level, p.x, p.y, p.z, t.ride0(p)], [t.over, ...at, null])
 }
 
 // 末班车：发车人到家、三个人落地，才销掉这一趟。谁没走成谁再试，不丢人也不多发
@@ -763,6 +929,26 @@ function ready(t, ...crew) {
   assert(t.has(q, 'last') && !t.has(q, 'again'))
   assert.deepEqual([q.level, t.ride0(q), t.over.entities.size], [t.over, null, 3])
 }
+// 同队也要符合乘车条件。旁观、创造和已死亡的队员不领字条，也不被末班车带走或补记车票。
+for (const disable of [who => { who.isSpectator = () => true }, who => { who.creative = true }, who => { who.alive = false }]) {
+  const t = setup(), p = t.player(1), q = t.player(2), r = t.player(3)
+  ready(t, p, q, r)
+  disable(q)
+  const before = t.ride0(q)
+  assert.equal(t.back(p), 'last')
+  assert(q.level === t.city && !t.has(q, 'last'), '不符合条件的队员应当留在原地')
+  assert.deepEqual(t.ride0(q), before)
+  assert(r.level === t.over && t.has(r, 'last') && !t.ride0(r))
+
+  const n = setup(), a = n.player(1), b = n.player(2)
+  n.teams[a.uuid] = n.teams[b.uuid] = 'red'
+  n.ride(a)
+  n.ride(b)
+  disable(b)
+  for (let i = 0; i < 6; i++) n.old.opened(n.server, a, n.city)
+  assert(n.has(a, 'note') && n.has(a, 'three'))
+  assert(!n.has(b, 'note') && !n.has(b, 'three'))
+}
 // 没有钟也能发末班车：钟位被占的时候，点石台一样走
 {
   const t = setup(), p = t.player(1), s = ready(t, p)
@@ -804,6 +990,34 @@ function ready(t, ...crew) {
   const keys = legacy.keys()
   setup(legacy)
   assert.deepEqual(legacy.keys(), keys)
+  // 换过队的人在几支队伍的旧记录里都留着钟。迁移时都留下，等他真的坐车回去，再看他在哪座月台附近、现在是哪一队
+  const bells = {red: [102, 64, 100], blue: [502, 64, 500]}
+  for (const order of [['red', 'blue'], ['blue', 'red']]) for (const [now, at, want] of [
+    ['blue', 'blue', 'blue'], ['red', 'red', 'red'], ['blue', 'red', 'red'], ['blue', null, 'blue'], ['green', 'blue', 'blue'], ['green', null, null], [null, 'red', 'red'], [null, null, null]]) {
+    const id = '10000000-0000-4000-8000-000000000001', sites = {}
+    order.forEach(name => { sites[name] = {x: name === 'red' ? 8 : 968, y: 71, z: 8, opened: 0, leads: [], runs: 0, built: true, lit: false, homes: {[id]: bells[name], other: bells.red}} })
+    const save = bank({everlit_oldtown_v1: JSON.stringify({r: 3, sites})})
+    setup(save)
+    for (let i = 0; i < 2; i++) { save.restart(); setup(save) }
+    const t = setup(save), p = t.player(1), why = [order, now, at].join()
+    if (now) t.teams[p.uuid] = now
+    assert.equal(p.uuid, id)
+    assert.deepEqual(JSON.parse(save.getString('everlit_oldtown_ride_other')), {x: 102, y: 64, z: 100}, '几处一样就不算有歧义')
+    Object.values(bells).forEach(b => t.over.getBlock(...b).set('minecraft:bell'))
+    const s = at ? sites[at] : {x: 4000, y: 71, z: 4000}
+    Object.assign(p, {level: t.city, x: s.x + 60, y: 72, z: s.z})
+    assert.equal(t.old.bell(t.server, p, t.city, {x: 0, y: 0, z: 0}), 'back', why)
+    assert.deepEqual([p.x, p.z], want ? [bells[want][0] + 0.5, bells[want][2] + 1.5] : [0.5, 0.5], why)
+    if (!want) assert.equal(last(p), 'old_ticket')
+    assert.equal(t.ride0(p), null)
+    assert.deepEqual(t.errors, [])
+  }
+  // 已经有新票的，不被旧记录改掉
+  {
+    const id = 'acc', save = bank({everlit_oldtown_ride_acc: '{"x":1,"y":2,"z":3,"late":1}', everlit_oldtown_v1: JSON.stringify({r: 0, sites: {red: {x: 8, y: 71, z: 8, leads: [], homes: {[id]: [9, 9, 9]}}}})})
+    setup(save)
+    assert.equal(save.getString('everlit_oldtown_ride_acc'), '{"x":1,"y":2,"z":3,"late":1}')
+  }
   // 已经被清空或写坏的旧记录要报出来
   for (const raw of ['', '{"r":']) {
     const lost = setup(bank({everlit_oldtown_v1: raw}))
