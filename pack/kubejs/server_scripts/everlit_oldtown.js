@@ -20,6 +20,7 @@ var EVERLIT_OLD_SIGHTS = [['library', /library/], ['hall', /town/], ['shop', /sh
 // 只放普通数据。换世界时清空，/reload 时保留。
 if (!global.everlitOldtownLive) global.everlitOldtownLive = {}
 if (!global.everlitOldtownWait) global.everlitOldtownWait = {}
+if (!global.everlitOldtownHunt) global.everlitOldtownHunt = false
 
 function everlitOldPos(x, y, z) {
   return new (Java.loadClass('net.minecraft.core.BlockPos'))(x, y, z)
@@ -31,7 +32,7 @@ function everlitOldLoaded(level, x, y, z) {
 
 function everlitOldRead(server) {
   var raw = String(server.persistentData.getString(EVERLIT_OLD_KEY))
-  return raw ? JSON.parse(raw) : {n: 0, sites: {}}
+  return raw ? JSON.parse(raw) : {r: 0, sites: {}}
 }
 
 function everlitOldWrite(server, book) {
@@ -91,43 +92,66 @@ function everlitOldRing(r, run) {
   return false
 }
 
-// 从原点往外一圈圈找一片像样的城区，中间挑一段没有楼、没有高架的街。别的队伍站过的地方隔开。
-function everlitOldFind(info, taken) {
-  var spot = null, looked = 0
-  for (var r = 0; r <= 60 && !spot; r++) {
-    everlitOldRing(r, function (i, j) {
-      var cx = i * 5, cz = j * 5
-      if (++looked > 6000) throw Error('附近找不到旧城')
-      if (!info.getChunkInfo(cx, cz).isCity()) return false
-      if (taken.some(function (t) { return Math.abs((t.x >> 4) - cx) < 28 && Math.abs((t.z >> 4) - cz) < 28 })) return false
-      var houses = 0
-      for (var a = -6; a <= 6; a += 2) for (var b = -6; b <= 6; b += 2) if (everlitOldChunk(info, cx + a, cz + b).id) houses++
-      if (houses < 14) return false
-      for (var q = 0; q <= 4 && !spot; q++) {
-        everlitOldRing(q, function (m, n) {
-          var c = everlitOldChunk(info, cx + m, cz + n)
-          if (!c.city || c.id || c.road >= 0) return false
-          spot = {x: (cx + m) * 16 + 8, y: c.y, z: (cz + n) * 16 + 8}
-          return true
-        })
-      }
-      return !!spot
+// 这一处够不够当月台：是城区，离别队的月台够远，周围楼够多，中间有一段没有楼、没有高架的街。
+function everlitOldTry(info, taken, cx, cz) {
+  if (taken.some(function (t) { return Math.abs((t.x >> 4) - cx) < 28 && Math.abs((t.z >> 4) - cz) < 28 })) return null
+  if (!info.getChunkInfo(cx, cz).isCity()) return null
+  var houses = 0
+  for (var a = -6; a <= 6; a += 3) for (var b = -6; b <= 6; b += 3) if (everlitOldChunk(info, cx + a, cz + b).id) houses++
+  if (houses < 7) return null
+  var spot = null
+  for (var q = 0; q <= 4 && !spot; q++) {
+    everlitOldRing(q, function (m, n) {
+      var c = everlitOldChunk(info, cx + m, cz + n)
+      if (!c.city || c.id || c.road >= 0) return false
+      spot = {x: (cx + m) * 16 + 8, y: c.y, z: (cz + n) * 16 + 8}
+      return true
     })
   }
-  if (!spot) throw Error('附近找不到旧城')
   return spot
 }
 
-function everlitOldSite(server, scope) {
+// 每看一处要算地形，几百处一口气看完会卡住全服几秒。所以每刻只看几毫秒，从原点往外一圈圈找。
+// 一次只替一支队伍找。下一支从上次找到的那一圈接着往外。
+function everlitOldHunt(server, budget) {
+  var from = Date.now()
+  var hunt = global.everlitOldtownHunt
   var book = everlitOldRead(server)
-  if (!book.sites[scope]) {
-    var taken = Object.keys(book.sites).map(function (k) { return book.sites[k] })
-    var spot = everlitOldFind(everlitOldInfo(server.getLevel(EVERLIT_OLD_DIM)), taken)
-    book.sites[scope] = {x: spot.x, y: spot.y, z: spot.z, homes: {}, opened: 0, leads: [], runs: 0, lit: false}
-    book.n++
-    everlitOldWrite(server, book)
+  if (!hunt) {
+    var waiting = Object.keys(global.everlitOldtownWait)
+    for (var n = 0; n < waiting.length && !hunt; n++) {
+      var scope = global.everlitOldtownWait[waiting[n]].scope
+      if (!book.sites[scope]) hunt = {scope: scope, r: book.r || 0, i: 0}
+    }
+    if (!hunt) return false
   }
-  return book
+  var info = everlitOldInfo(server.getLevel(EVERLIT_OLD_DIM))
+  var taken = Object.keys(book.sites).map(function (k) { return book.sites[k] })
+  var spot = null
+  while (!spot && hunt.r <= 80 && Date.now() - from < budget) {
+    var ring = []
+    everlitOldRing(hunt.r, function (i, j) { ring.push([i, j]); return false })
+    while (!spot && hunt.i < ring.length && Date.now() - from < budget) {
+      spot = everlitOldTry(info, taken, ring[hunt.i][0] * 5, ring[hunt.i][1] * 5)
+      hunt.i++
+    }
+    if (!spot && hunt.i >= ring.length) {
+      hunt.r++
+      hunt.i = 0
+    }
+  }
+  global.everlitOldtownHunt = hunt
+  if (!spot && hunt.r <= 80) return true
+  global.everlitOldtownHunt = false
+  if (!spot) {
+    // 走到了边上也没有合适的城区，让等车的人别等了
+    for (var id in global.everlitOldtownWait) if (global.everlitOldtownWait[id].scope == hunt.scope) global.everlitOldtownWait[id].hunt = 999
+    return false
+  }
+  book.sites[hunt.scope] = {x: spot.x, y: spot.y, z: spot.z, homes: {}, opened: 0, leads: [], runs: 0, lit: false}
+  book.r = hunt.r
+  everlitOldWrite(server, book)
+  return true
 }
 
 // ---------- 月台 ----------
@@ -215,18 +239,24 @@ function everlitOldGo(server, p, spot) {
     everlitOldTell(p, 'locked')
     return 'locked'
   }
-  var scope = everlitOldScope(p)
-  var book = everlitOldSite(server, scope)
-  var s = book.sites[scope]
-  s.homes[global.everlitAccountId(p)] = [spot.x, spot.y, spot.z]
-  everlitOldWrite(server, book)
+  var w = {x: spot.x, y: spot.y, z: spot.z, left: EVERLIT_OLD_WAIT, hunt: 0, scope: everlitOldScope(p)}
+  var said = everlitOldCall(server, p, w)
+  if (said == 'wait') {
+    global.everlitOldtownWait[String(p.uuid)] = w
+    everlitOldTell(p, 'wait')
+  }
+  return said
+}
+
+// 车能不能上。月台还没选好、街区还没生成，就再等等。
+function everlitOldCall(server, p, w) {
+  var s = everlitOldRead(server).sites[w.scope]
+  if (!s) return ++w.hunt > 180 ? 'late' : 'wait'
   var level = server.getLevel(EVERLIT_OLD_DIM)
-  if (level.hasChunk(s.x >> 4, s.z >> 4)) return everlitOldBoard(server, p)
-  // 街区还没有生成。留一张十五秒的临时票让它在后台生成，好了再上车，不让全服陪着等。
-  everlitOldTicket(level, s)
-  global.everlitOldtownWait[String(p.uuid)] = {x: spot.x, y: spot.y, z: spot.z, left: EVERLIT_OLD_WAIT}
-  everlitOldTell(p, 'wait')
-  return 'wait'
+  if (level.hasChunk(s.x >> 4, s.z >> 4)) return everlitOldBoard(server, p, w)
+  // 留一张十五秒的临时票，让街区在后台生成，不让全服陪着等。
+  if (w.left % 10 == 0) everlitOldTicket(level, s)
+  return --w.left < 0 ? 'late' : 'wait'
 }
 
 function everlitOldTicket(level, s) {
@@ -234,7 +264,7 @@ function everlitOldTicket(level, s) {
   level.getChunkSource().addRegionTicket(Java.loadClass('net.minecraft.server.level.TicketType').PORTAL, new Chunk(s.x >> 4, s.z >> 4), 3, everlitOldPos(s.x, s.y, s.z))
 }
 
-// 每秒看一眼车到了没有。人走开就不等了。
+// 每秒看一眼车到了没有。人走开、换了队就不等了。
 function everlitOldQueue(server) {
   var waiting = global.everlitOldtownWait
   Object.keys(waiting).forEach(function (id) {
@@ -243,29 +273,23 @@ function everlitOldQueue(server) {
     for (var i = 0; i < server.players.size(); i++) if (String(server.players.get(i).uuid) == id) p = server.players.get(i)
     if (p == null) return delete waiting[id]
     var dx = p.x - w.x - 0.5, dz = p.z - w.z - 0.5
-    if (!everlitOldFit(p) || String(p.level.dimension) != 'minecraft:overworld' || dx * dx + dz * dz > 64 || Math.abs(p.y - w.y) > 6) {
+    if (!everlitOldFit(p) || String(p.level.dimension) != 'minecraft:overworld' || dx * dx + dz * dz > 64 || Math.abs(p.y - w.y) > 6 ||
+        everlitOldScope(p) != w.scope) {
       delete waiting[id]
       return everlitOldTell(p, 'missed')
     }
-    var s = everlitOldRead(server).sites[everlitOldScope(p)]
-    var level = server.getLevel(EVERLIT_OLD_DIM)
-    if (s && level.hasChunk(s.x >> 4, s.z >> 4)) {
-      delete waiting[id]
-      return everlitOldBoard(server, p)
-    }
-    if (!s || --w.left <= 0) {
-      delete waiting[id]
-      return everlitOldTell(p, 'late')
-    }
-    if (w.left % 10 == 0) everlitOldTicket(level, s)
+    var said = everlitOldCall(server, p, w)
+    if (said != 'wait') delete waiting[id]
+    if (said == 'late') everlitOldTell(p, 'late')
   })
 }
 
-function everlitOldBoard(server, p) {
+function everlitOldBoard(server, p, w) {
   var book = everlitOldRead(server)
-  var s = book.sites[everlitOldScope(p)]
-  var level = server.getLevel(EVERLIT_OLD_DIM)
-  if (everlitOldBuild(level, s)) everlitOldWrite(server, book)
+  var s = book.sites[w.scope]
+  s.homes[global.everlitAccountId(p)] = [w.x, w.y, w.z]
+  everlitOldBuild(server.getLevel(EVERLIT_OLD_DIM), s)
+  everlitOldWrite(server, book)
   everlitOldTeleport(server, p, EVERLIT_OLD_DIM, s.x + 0.5, s.y + 1, s.z + 1.5)
   if (String(p.level.dimension) != EVERLIT_OLD_DIM) return 'refused'
   everlitOldStamp(server, p, 'arrive')
@@ -363,7 +387,7 @@ function everlitOldHouse(info, s, serial) {
       var cx = (s.x >> 4) + i, cz = (s.z >> 4) + j
       var c = everlitOldChunk(info, cx, cz)
       if (c.city && c.id && c.floors >= 2 && !s.leads.some(function (l) { return l.x >> 4 == cx && l.z >> 4 == cz })) {
-        found.push({x: cx * 16 + 8, y: c.y, z: cz * 16 + 8, floor: 1 + serial % Math.min(c.floors, 4)})
+        found.push({x: cx * 16 + 8, y: c.y, z: cz * 16 + 8, floor: 1 + serial % Math.min(c.floors - 1, 3)})
       }
       return false
     })
@@ -462,7 +486,7 @@ function everlitOldPeople(server, level, scope, book, here) {
   var live = global.everlitOldtownLive[scope]
   var changed = false
   s.leads.forEach(function (l, i) {
-    var at = l.done ? {x: s.x + [-1, 0, 1][i], y: s.y + 1, z: s.z + 2} : {x: l.px == null ? l.x : l.px, y: l.py == null ? l.y : l.py, z: l.pz == null ? l.z : l.pz}
+    var at = l.done ? {x: s.x + [-1, 1, 1][i], y: s.y + 1, z: s.z + [2, 2, -1][i]} : {x: l.px == null ? l.x : l.px, y: l.py == null ? l.y : l.py, z: l.pz == null ? l.z : l.pz}
     var near = here.some(function (p) { var dx = p.x - at.x, dz = p.z - at.z; return dx * dx + dz * dz <= 1600 })
     if (!near || !everlitOldLoaded(level, at.x, at.y, at.z)) return
     var key = l.done ? 'seat' : 'id'
@@ -656,24 +680,33 @@ function everlitOldCount(p, key) {
   return n
 }
 
-global.everlitOldtown = {read: everlitOldRead, write: everlitOldWrite, scope: everlitOldScope, find: everlitOldFind, info: everlitOldInfo,
+global.everlitOldtown = {read: everlitOldRead, write: everlitOldWrite, scope: everlitOldScope, hunt: everlitOldHunt, info: everlitOldInfo,
   bell: everlitOldBell, opened: everlitOldOpened, talk: everlitOldTalk, beat: everlitOldBeat, queue: everlitOldQueue, cell: everlitOldCell, chunk: everlitOldChunk, room: everlitOldRoom,
   dim: EVERLIT_OLD_DIM}
 
 ServerEvents.loaded(function (event) {
   global.everlitOldtownLive = {}
   global.everlitOldtownWait = {}
+  global.everlitOldtownHunt = false
 })
 
-ServerEvents.tick(function (event) {
-  if (event.server.tickCount % 20 != 0) return
+function everlitOldGuard(server, run) {
   try {
-    everlitOldQueue(event.server)
-    everlitOldBeat(event.server)
+    run(server)
   } catch (error) {
     if (!global.everlitOldtownError) console.error('[everlit] 旧城出错：' + error)
     global.everlitOldtownError = true
+    global.everlitOldtownWait = {}
+    global.everlitOldtownHunt = false
   }
+}
+
+ServerEvents.tick(function (event) {
+  // 有人等车、月台还没选好时才逐刻找，平时只看一眼
+  if (Object.keys(global.everlitOldtownWait).length) everlitOldGuard(event.server, function (server) { everlitOldHunt(server, 12) })
+  if (event.server.tickCount % 20 != 0) return
+  everlitOldGuard(event.server, everlitOldQueue)
+  everlitOldGuard(event.server, everlitOldBeat)
 })
 
 BlockEvents.rightClicked(function (event) {

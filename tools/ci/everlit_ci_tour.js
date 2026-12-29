@@ -108,16 +108,34 @@ function everlitTourSteps(mc) {
   }
   look(1280, 720, 3, 'zh_cn')
   look(1280, 720, 3, 'zh_cn')
+  // 任务书新的一页和挑战页
+  add('', 25000, function () { global.everlitTourCommand = 'lc finish' })
+  add('', 2000, function (m) { m.setScreen(null) })
+  book()
+  var files = new (Java.loadClass('java.util.ArrayList'))(Quests.INSTANCE.getAllChapters())
+  for (var i2 = 0; i2 < files.size(); i2++) {
+    (function (chapter, name) {
+      if (name != 'oldtown' && name != 'affairs_challenge' && name != 'vigil') return
+      add('book-' + name, 900, function () { everlitTourChapter(chapter) })
+      if (name != 'oldtown') return
+      var qs = chapter.getQuests()
+      for (var j = 0; j < qs.size(); j += 3) (function (quest, n) {
+        add('quest-old-' + n, 700, function () { var gui = everlitTourBook(); gui.closeQuest(); gui.selectChapter(chapter); gui.viewQuest(quest) })
+      })(qs.get(j), j)
+    })(files.get(i2), String(files.get(i2).getFilename()))
+  }
+  add('items-first', 4000, function (m) {
+    Java.loadClass('dev.emi.emi.api.EmiApi').setSearchText('@everlit')
+    m.setScreen(new (Java.loadClass('net.minecraft.client.gui.screens.inventory.InventoryScreen'))(m.player))
+  }, function (m) { m.setScreen(null) })
   lc('', 15000, 'mark home-before')
   lc('', 4000, 'deny')
   lc('', 1000, 'where after-deny')
-  lc('', 60000, 'scan')
-  lc('tower-old-platform', 30000, 'ride')
+  lc('tower-old-platform', 75000, 'ride')
   lc('', 1000, 'where after-ride')
   lc('', 30000, 'mark city')
   lc('', 6000, 'chests')
   lc('', 3000, 'leads')
-  lc('', 9000, 'cells')
   lc('', 5000, 'power')
   lc('tower-old-lit', 6000, 'where lit')
   for (var n = 0; n < 3; n++) {
@@ -126,15 +144,11 @@ function everlitTourSteps(mc) {
     lc('', 1500, 'help ' + n)
   }
   lc('tower-old-seats', 9000, 'platform')
-  lc('', 9000, 'last')
+  lc('', 12000, 'last')
   lc('tower-old-home', 1500, 'where after-last')
   lc('', 20000, 'ride again')
   lc('', 1000, 'where second-ride')
-  lc('', 45000, 'spawners')
-  lc('tower-lc-mobs', 1500, 'mobs')
-  lc('', 20000, 'pick')
-  for (var v = 0; v < 12; v++) lc('tower-lc-view-' + v, 9000, 'view ' + v, function (m) { m.options.hideGui = true })
-  for (var r = 0; r < 4; r++) lc('', 12000, 'run ' + r)
+  lc('', 1000, 'chests')
   lc('', 4000, 'die', function (m) { m.options.hideGui = false })
   add('', 8000, function (m) { m.player.respawn(); m.setScreen(null) })
   lc('', 1000, 'where after-death')

@@ -118,7 +118,13 @@ function setup() {
   const has = (p, k) => !!stamps[p.uuid]?.has('oldtown/' + k)
   return {hooks, levels, server, env, old, player, teams, has, city: levels[DIM], over: levels[OVER], site: p => old.read(server).sites[old.scope(p)],
     beat(n = 1) { for (let i = 0; i < n; i++) old.beat(server) },
-    ride(p, x = 102, z = 100) { levels[OVER].getBlock(x, 64, z).set('minecraft:bell'); return old.bell(server, p, levels[OVER], {x, y: 64, z}) },
+    call(p, x = 102, z = 100) { levels[OVER].getBlock(x, 64, z).set('minecraft:bell'); return old.bell(server, p, levels[OVER], {x, y: 64, z}) },
+    ride(p, x, z) {
+      const said = this.call(p, x, z)
+      if (said !== 'wait') return said
+      for (let i = 0; i < 60 && p.level === levels[OVER]; i++) { old.hunt(server, 50); old.queue(server) }
+      return p.level === levels[DIM] ? 'arrive' : 'lost'
+    },
     back(p) { const s = this.site(p); return old.bell(server, p, levels[DIM], {x: s.x, y: s.y + 1, z: s.z}) }}
 }
 const food = (id, nutrition, count = 1) => ({id, count, isEmpty: () => false, shrink(n) { this.count -= n }, isEdible: () => nutrition > 0, getFoodProperties: who => { assert(who.uuid); return {getNutrition: () => nutrition} }})
@@ -166,7 +172,15 @@ const last = p => p.heard.at(-1).key
   const t = setup(), p = t.player(1)
   const queue = n => { for (let i = 0; i < n; i++) t.old.queue(t.server) }
   t.city.ready = false
-  assert.equal(t.ride(p), 'wait')
+  assert.equal(t.call(p), 'wait')
+  assert(!t.site(p), '找城分摊到后面几刻')
+  assert.equal(t.city.tickets.length, 0)
+  // 一刻只看几毫秒：零预算什么都不看，但会记住找到哪了
+  assert.equal(t.old.hunt(t.server, 0), true)
+  assert(!t.site(p))
+  while (!t.site(p)) t.old.hunt(t.server, 50)
+  assert.equal(t.old.hunt(t.server, 50), false)
+  queue(1)
   assert.equal(t.city.tickets.length, 1)
   assert.equal(t.city.blocks.size, 0, '没生成好不动方块')
   queue(5)
@@ -179,12 +193,17 @@ const last = p => p.heard.at(-1).key
   assert.equal(p.heard.filter(m => m.key === 'arrive').length, 1)
   t.back(p)
   t.city.ready = false
-  t.ride(p)
+  t.call(p)
   p.x += 20
   queue(1)
   assert.equal(last(p), 'missed')
   p.x -= 20
-  t.ride(p)
+  t.call(p)
+  t.teams[p.uuid] = 'blue'
+  queue(1)
+  assert.equal(last(p), 'missed', '换了队要重新叫车')
+  delete t.teams[p.uuid]
+  t.call(p)
   queue(59)
   assert.equal(last(p), 'wait')
   assert(t.city.tickets.length >= 7)
@@ -259,7 +278,7 @@ function rescue(t, p, runs) {
 {
   const t = setup(), p = t.player(1), q = t.player(2), far = t.player(3)
   t.teams[p.uuid] = t.teams[q.uuid] = 'red'
-  ;[p, q, far].forEach(who => t.ride(who, 102 + 10 * (who.uuid.at(-1) - 1)))
+  ;[p, q, far].forEach((who, i) => { who.x += 10 * i; assert.equal(t.ride(who, 102 + 10 * i), 'arrive') })
   let s = rescue(t, p, 0)
   assert(t.has(p, 'note') && t.has(q, 'three') && !t.has(far, 'note'))
   t.beat()

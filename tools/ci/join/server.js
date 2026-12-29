@@ -57,6 +57,19 @@ ServerEvents.commandRegistry(function (event) {
   })
   add('state', everlitJoinState)
   add('tower', everlitJoinTower)
+  // 旧城要第四次点灯。替玩家记上，在旁边放一口钟，主手换成指南针。
+  add('bell', function (p) {
+    p.stages.add('everlit_lit_ch4')
+    var x = Math.floor(p.x) + 2, y = Math.floor(p.y), z = Math.floor(p.z)
+    p.level.getBlock(x, y - 1, z).set('minecraft:stone')
+    p.level.getBlock(x, y, z).set('minecraft:bell')
+    p.setMainHandItem(Item.of('minecraft:compass'))
+    return {x: x, y: y, z: z, home: true}
+  })
+  add('platform', function (p) {
+    var s = global.everlitOldtown.read(p.server).sites[global.everlitOldtown.scope(p)]
+    return {x: s.x, y: s.y + 1, z: s.z}
+  })
   // 交差要先完成本章点火。替玩家勾上，再给八个火种。
   add('tribute', function (p) {
     var ids = JsonIO.read('kubejs/exported/everlit/quests_expected.json').get('ids')

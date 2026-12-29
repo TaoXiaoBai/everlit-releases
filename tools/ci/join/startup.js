@@ -25,6 +25,19 @@ function everlitJoinAsk(mc, what) {
   mc.player.connection.sendCommand('everlit_ci ' + what)
 }
 
+// 蹲下，主手拿着指南针右击一口钟。
+function everlitJoinBell(mc, at) {
+  var Pos = Java.loadClass('net.minecraft.core.BlockPos')
+  var Vec = Java.loadClass('net.minecraft.world.phys.Vec3')
+  var Hit = Java.loadClass('net.minecraft.world.phys.BlockHitResult')
+  var Command = Java.loadClass('net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket')
+  var Action = Java.loadClass('net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket$Action')
+  if (at.home) EVERLIT_JOIN.home = at
+  mc.player.connection.send(new Command(mc.player, Action.PRESS_SHIFT_KEY))
+  mc.gameMode.useItemOn(mc.player, Java.loadClass('net.minecraft.world.InteractionHand').MAIN_HAND,
+    new Hit(new Vec(at.x + 0.5, at.y + 0.5, at.z + 0.5), Java.loadClass('net.minecraft.core.Direction').UP, new Pos(at.x, at.y, at.z), false))
+}
+
 function everlitJoinConnect(mc) {
   var Connect = Java.loadClass('net.minecraft.client.gui.screens.ConnectScreen')
   var Address = Java.loadClass('net.minecraft.client.multiplayer.resolver.ServerAddress')
@@ -159,6 +172,28 @@ function everlitJoinTick(mc) {
     var now = everlitJoinTask(state.quest)
     if (!now.file.selfTeamData.isCompleted(now.quest) && waited < 20000) return
     everlitJoinCheck('再交八个就完成', now.file.selfTeamData.isCompleted(now.quest), '背包还剩 ' + mc.player.getInventory().countItem(Item.of('everlit:kindling_artisan_t1').getItem()))
+    everlitJoinAsk(mc, 'bell')
+    return everlitJoinStep('board')
+  }
+  // 坐末班车去旧城，再坐回来。两次都是隔着网络蹲下右击钟。
+  if (state.step == 'board' || state.step == 'return') {
+    var bell = global.everlitJoinReply
+    if (!bell || waited < 3000) return
+    everlitJoinBell(mc, bell)
+    return everlitJoinStep(state.step == 'board' ? 'oldtown' : 'back')
+  }
+  if (state.step == 'oldtown' || state.step == 'back') {
+    var there = String(mc.level.dimension) == 'lostcities:lostcity'
+    var want = state.step == 'oldtown'
+    if (there != want && waited < 150000) return
+    if (waited < 8000 && there == want) return
+    everlitJoinCheck(want ? '坐末班车到旧城' : '从月台回到原来的钟', there == want && (want || Math.abs(mc.player.x - state.home.x) < 4),
+      waited + ' 毫秒，' + mc.player.blockX + ' ' + mc.player.blockY + ' ' + mc.player.blockZ)
+    if (want) {
+      state.shot = 'join-oldtown'
+      everlitJoinAsk(mc, 'platform')
+      return everlitJoinStep('return')
+    }
     global.everlitJoinLeave = true
     state.round = 2
     return everlitJoinStep('title')

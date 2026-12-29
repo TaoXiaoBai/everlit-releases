@@ -93,6 +93,7 @@ function lcEach(level, p, range, run) {
 
 function lcDo(server, words) {
   var p = server.players.get(0), what = words[0]
+  if (what == 'finish') return lcSay('finish ' + server.runCommandSilent('ftbquests change_progress @a complete 1'))
   if (what == 'mark') return lcSay('mark ' + words[1] + ' at ' + new Date().toISOString())
   if (what == 'where') {
     var under = p.level.getBlock(p.blockX, p.blockY - 1, p.blockZ), at = p.level.getBlock(p.blockX, p.blockY, p.blockZ)
@@ -154,9 +155,9 @@ function lcDo(server, words) {
   if (what == 'power') {
     var s1 = site()
     level.getBlock(s1.x, s1.y + 1, s1.z - 2).set('minecraft:air')
-    level.getBlock(s1.x, s1.y + 1, s1.z - 2).set('powah:energy_cell_starter')
+    level.getBlock(s1.x, s1.y + 1, s1.z - 2).set('thermal:energy_cell')
     var be = level.getBlockEntity(new (Java.loadClass('net.minecraft.core.BlockPos'))(s1.x, s1.y + 1, s1.z - 2))
-    var cell = be.getCapability(Java.loadClass('net.minecraftforge.common.capabilities.ForgeCapabilities').ENERGY, Java.loadClass('net.minecraft.core.Direction').UP).orElse(null)
+    var cell = be.getCapability(Java.loadClass('net.minecraftforge.common.capabilities.ForgeCapabilities').ENERGY, null).orElse(null)
     var put = 0
     for (var e = 0; cell != null && e < 400; e++) put += Number(cell.receiveEnergy(1000000, false))
     return lcSay('power cell=' + (cell != null) + ' put=' + put + ' stored=' + (cell == null ? '' : cell.getEnergyStored()))

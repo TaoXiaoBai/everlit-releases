@@ -964,6 +964,48 @@ function everlitSelftestExpert(server, level) {
 
 // 守夜：半空搭一块石台，用真的营火、真的怪物走一遍。守夜的人用替身，凭据只记名字不发。
 // 前半段在一刻里推完，后半段让怪物自己走过去把火弄灭。
+// 真的问一遍城市模组：旧城用自己的设定，主世界不长城市，自带的床入口关着，能找到两处隔开的月台。
+// 只算地形，不生成区块。找完把记录清掉。
+function everlitSelftestOldtown(server) {
+  var api = global.everlitOldtown
+  var record = everlitSelftestRecord
+  var Config = Java.loadClass('mcjty.lostcities.setup.Config')
+  var info = api.info(server.getLevel(api.dim))
+  var over = Java.loadClass('mcjty.lostcities.LostCities').lostCitiesImp.getLostInfo(server.getLevel('minecraft:overworld'))
+  record('旧城：用自己的城市设定，主世界不长城市', String(Config.getProfileForDimension(info.dimensionInfo().getType())) == 'everlit' && over == null,
+    String(Config.getProfileForDimension(info.dimensionInfo().getType())))
+  record('旧城：模组自带的床入口关着', String(Config.SPECIAL_BED_BLOCK.get()) == 'minecraft:barrier', String(Config.SPECIAL_BED_BLOCK.get()))
+  var before = api.read(server)
+  var kept = JSON.stringify(before)
+  try {
+    var spent = 0, steps = 0, longest = 0
+    var names = ['ci-one', 'ci-two']
+    for (var i = 0; i < 2; i++) {
+      global.everlitOldtownWait = {ci: {scope: names[i]}}
+      while (!api.read(server).sites[names[i]] && steps < 20000 && spent < 90000) {
+        var from = Date.now()
+        api.hunt(server, 12)
+        var took = Date.now() - from
+        spent += took
+        longest = Math.max(longest, took)
+        steps++
+      }
+    }
+    var sites = api.read(server).sites
+    var a = sites['ci-one'], b = sites['ci-two']
+    var street = a && b && [a, b].every(function (s) {
+      var c = api.chunk(info, s.x >> 4, s.z >> 4)
+      return c.city && !c.id && c.y == s.y
+    })
+    record('旧城：找得到两处隔开的月台，都在街上', !!street && Math.max(Math.abs(a.x - b.x), Math.abs(a.z - b.z)) >= 28 * 16,
+      JSON.stringify([a && [a.x, a.y, a.z], b && [b.x, b.y, b.z]]) + ' ' + steps + ' 刻，共 ' + spent + ' 毫秒，最长一刻 ' + longest)
+  } finally {
+    global.everlitOldtownWait = {}
+    global.everlitOldtownHunt = false
+    api.write(server, JSON.parse(kept))
+  }
+}
+
 function everlitSelftestVigil(server) {
   var api = global.everlitVigil
   var level = server.getLevel('minecraft:overworld')
@@ -4812,6 +4854,7 @@ ServerEvents.loaded(function (event) {
     everlitSelftestGroup('现场巡检', function () { everlitSelftestInspections(server) })
     everlitSelftestGroup('任务书登录同步', everlitSelftestQuestSync)
     everlitSelftestGroup('登录名单', everlitSelftestLoginNames)
+    everlitSelftestGroup('旧城', function () { everlitSelftestOldtown(server) })
     everlitSelftestGroup('任务书', function () { everlitSelftestQuests(server) })
     everlitSelftestGroup('探针', function () { everlitSelftestProbePlant(server) })
     // 搜首领的住处可能很慢。先把前面的结果存一份，万一搜索卡住，前面的结果还在。
