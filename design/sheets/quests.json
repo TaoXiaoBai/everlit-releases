@@ -23482,6 +23482,114 @@
      ],
      "optional": true,
      "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch4_mine_stops",
+     "title": "井底第一班",
+     "icon": "minecraft:detector_rail",
+     "pos": [
+      1.25,
+      10.25
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "石伯把末班车的牌子翻过来。背面就写了一个「早」字。",
+      "",
+      "选做。第三次点灯后，在主世界铺一条水平直线。两头各放一条探测铁轨，中间铺 5 到 15 条普通铁轨或动力铁轨。已有的路也能用。",
+      "",
+      "主手拿钟，副手留空。先蹲下右击车库的探测铁轨，再到井底那头照做一次。车库和井底由你定，记好哪头是哪头。",
+      "",
+      "一个人开车，先用中间五格的短线。每站向外接一条普通铁轨，再接一条动力铁轨。尽头放整块，侧边装按钮，按下就能发车。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:pitshift/stops",
+       "name": "登记车库和井底两站"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch4_mine_tare",
+     "title": "先听空车响",
+     "icon": "minecraft:chest_minecart",
+     "pos": [
+      2.5,
+      10.25
+     ],
+     "deps": [
+      "ch4_mine_stops"
+     ],
+     "text": [
+      "把空的运输矿车放在井底那头的动力铁轨上。主手拿钟右击车，再按按钮。两分钟内从井底的探测铁轨出发，沿直线逐格开到车库的探测铁轨。",
+      "",
+      "别离车太远，每个方向都在 32 格内。停着没关系。中途倒退、换货、离线或离场，带车回出发站，拿钟重发这一趟。",
+      "",
+      "三趟都用这辆车。车丢了或想换路，副手拿纸，主手拿钟，蹲下右击新车库的探测铁轨。收起纸再登记井底，从空车试跑开始。钟和纸都留着。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:pitshift/tare",
+       "name": "空车从井底开到车库"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch4_mine_load",
+     "title": "把早晨装进去",
+     "icon": "minecraft:lantern",
+     "pos": [
+      3.75,
+      10.25
+     ],
+     "deps": [
+      "ch4_mine_tare"
+     ],
+     "text": [
+      "换下钟，打开车库这辆运输矿车。装一支普通火把，或一盏普通灯笼。两样都装也行，别夹带别的货。",
+      "",
+      "还用这辆车。拿钟点车后发往井底，别在路上装卸。等到站的消息，再卸货。",
+      "",
+      "这班车单独记在你名下。它不顶替列车货单，也不收走你的灯。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:pitshift/load",
+       "name": "装上火把或灯笼，送到井底"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch4_mine_return",
+     "title": "车库还等着它",
+     "icon": "minecraft:clock",
+     "pos": [
+      5.0,
+      10.25
+     ],
+     "deps": [
+      "ch4_mine_load"
+     ],
+     "text": [
+      "拿开钟，把灯全取出来。可以就地照亮井口。等车停稳，拿钟点车，空车沿原路回库。",
+      "",
+      "车库的探测铁轨再亮一次，石伯就知道那头已经天亮了。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:pitshift/return",
+       "name": "在井底卸空，原车回库"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
     }
    ]
   },

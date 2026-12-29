@@ -312,7 +312,7 @@ hash = "59936ef642ca7ad51fa7b3941166240f52ae2569e8768246d4fabad7cc795a90"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch4_electric.snbt"
-hash = "81d0bd635d8936de7457d5c1dea128d4cae8ca8d27f0361f39c45c48a0269296"
+hash = "5d9b6b005f2531708a79405b0857cdc2381851c0cfdbcd4273f58135ac8250d9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch5_void.snbt"
@@ -1272,11 +1272,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "b3fb16083b13a41c993a4a9475066e24044bf93091dac48340e9abe4bcac2a58"
+hash = "d10c02dac2d3fcdb004faa78642969a7d0affa134fe29506522004c9de758654"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "732daa7116645e5d5dc7930ff1ada70572030f394db72eb80cb3cc35e92a30c1"
+hash = "8aa7a431d7ca542c6b2afae8ed91413697e324eeb1b5b83ebe23cdab6b9c9303"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -6599,6 +6599,22 @@ file = "kubejs/data/everlit/advancements/pasture/tame_minecraft_wolf.json"
 hash = "7826801cdb01431e46cb7be856133acf80e0fa7fb89d20f069f31d4fba37a638"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/pitshift/load.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pitshift/return.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pitshift/stops.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pitshift/tare.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/advancements/quay/2a.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
@@ -8389,6 +8405,10 @@ hash = "02aeb12b42e170eaa879dd6350b40885ad0d8cc376f90531a71d0f725e54e6b0"
 [[files]]
 file = "kubejs/server_scripts/everlit_perks.js"
 hash = "fe4b91a4b23e62f030d1f1bb29bcd0c0944b4ac174ba331698912e1dadbdf3d5"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_pitshift.js"
+hash = "dd23d29770855c3a15316cc4edfa43f2c556bb207d0ec23f2060e634ee82c5a3"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_quay.js"

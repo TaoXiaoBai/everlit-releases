@@ -381,12 +381,16 @@ class Expansion(unittest.TestCase):
         self.assert_field_trip("ch3", "ch3_sky_", "skypath", ("bank", "ridge", "pave", "return"))
         self.assertEqual(self.quests["ch3_mail_2"]["tasks"], [{"have": "aether:holystone", "count": 16}])
 
+    def test_chapter_four_pitshift(self):
+        self.assert_field_trip("ch4", "ch4_mine_", "pitshift", ("stops", "tare", "load", "return"))
+        self.assertEqual(self.quests["ch4_mail_3"]["tasks"], [{"have": "minecraft:powered_rail", "count": 8}])
+
     def test_optional_recovery(self):
         import subprocess
         root = ci_inputs.ROOT
         page = self.pages["recovery"]
         self.assertEqual(page["group"], "works")
-        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 394)
+        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 398)
         keys = {q["key"] for q in page["quests"]}
         self.assertEqual(len(keys), 13)
         for quest in self.quests.values():
@@ -466,7 +470,7 @@ class Expansion(unittest.TestCase):
         root = ci_inputs.ROOT
         page = self.pages["salvage"]
         self.assertEqual(page["group"], "harbor")
-        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 394)
+        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 398)
         keys = {q["key"] for q in page["quests"]}
         self.assertEqual(len(keys), 15)
         for quest in self.quests.values():

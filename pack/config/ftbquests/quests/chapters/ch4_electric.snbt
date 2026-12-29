@@ -1362,6 +1362,118 @@
 			x: -2.0d
 			y: 14.0d
 		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: [
+				"{everlit.quest.ch4_mine_stops.text0}"
+				""
+				"{everlit.quest.ch4_mine_stops.text2}"
+				""
+				"{everlit.quest.ch4_mine_stops.text4}"
+				""
+				"{everlit.quest.ch4_mine_stops.text6}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:detector_rail"
+			id: "725B2F441CAC14AF"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pitshift/stops"
+					criterion: ""
+					id: "743F8D0CC3EEBB46"
+					title: "{everlit.quest.ch4_mine_stops.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch4_mine_stops.title}"
+			x: 1.25d
+			y: 10.25d
+		}
+		{
+			dependencies: ["725B2F441CAC14AF"]
+			description: [
+				"{everlit.quest.ch4_mine_tare.text0}"
+				""
+				"{everlit.quest.ch4_mine_tare.text2}"
+				""
+				"{everlit.quest.ch4_mine_tare.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:chest_minecart"
+			id: "019AFCFD06D8BFEA"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pitshift/tare"
+					criterion: ""
+					id: "476BD20687A9F4FA"
+					title: "{everlit.quest.ch4_mine_tare.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch4_mine_tare.title}"
+			x: 2.5d
+			y: 10.25d
+		}
+		{
+			dependencies: ["019AFCFD06D8BFEA"]
+			description: [
+				"{everlit.quest.ch4_mine_load.text0}"
+				""
+				"{everlit.quest.ch4_mine_load.text2}"
+				""
+				"{everlit.quest.ch4_mine_load.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:lantern"
+			id: "37F69F972858B99F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pitshift/load"
+					criterion: ""
+					id: "4A09B2C89BE32FE6"
+					title: "{everlit.quest.ch4_mine_load.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch4_mine_load.title}"
+			x: 3.75d
+			y: 10.25d
+		}
+		{
+			dependencies: ["37F69F972858B99F"]
+			description: [
+				"{everlit.quest.ch4_mine_return.text0}"
+				""
+				"{everlit.quest.ch4_mine_return.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:clock"
+			id: "13DA67FC58E1FF97"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pitshift/return"
+					criterion: ""
+					id: "236261DBD8A953CF"
+					title: "{everlit.quest.ch4_mine_return.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch4_mine_return.title}"
+			x: 5.0d
+			y: 10.25d
+		}
 	]
 	subtitle: ["{everlit.chapter.ch4.sub0}"]
 	title: "{everlit.chapter.ch4.title}"

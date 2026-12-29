@@ -483,7 +483,22 @@
     "everlit.skypath.turn": "到头了。掉头，顺着原路走回起点。",
     "everlit.skypath.unknown": "暂时看不到（%s，%s，%s）。待路面载入再拿纸验起点。",
     "everlit.skypath.walk": "五格都能走。沿着这条直线走到头，等提示再转身。",
-    "everlit.skypath.where": "起点（%s，%s，%s），终点（%s，%s，%s）。主手拿纸验起点，副手拿纸可用指南针改址。"
+    "everlit.skypath.where": "起点（%s，%s，%s），终点（%s，%s，%s）。主手拿纸验起点，副手拿纸可用指南针改址。",
+    "everlit.pitshift.busy": "这辆车正在替别人跑这一趟。等它到站。",
+    "everlit.pitshift.depot": "车库记好了。收起副手的纸，蹲下拿钟点井底的探测铁轨。",
+    "everlit.pitshift.empty": "这趟要空车。拿开钟，打开运输矿车，取出全部物品。",
+    "everlit.pitshift.go": "可以发车了。两分钟内压过两站，别换货或倒车。",
+    "everlit.pitshift.length": "两站要同高、排成直线，中间留 5 到 15 格。要改车库，副手拿纸再点。",
+    "everlit.pitshift.lights": "这趟只装普通火把或灯笼，至少一件。",
+    "everlit.pitshift.load": "灯送到了。在井底卸空原车，再拿钟点车回库。",
+    "everlit.pitshift.retry": "这趟没记上。检查货物和轨道，回出发站拿钟点车重试。",
+    "everlit.pitshift.return": "空车回库了。石伯把牌子挂回了井口。",
+    "everlit.pitshift.running": "这趟已经发车了。等到站再拿钟点车。",
+    "everlit.pitshift.same": "请用试跑过的原车。车丢了就副手拿纸，蹲下拿钟点车库，重新登记两站。",
+    "everlit.pitshift.stops": "先从井底发空运输矿车去车库。拿钟点车，再按发车按钮。",
+    "everlit.pitshift.tare": "空车到库。打开原车，装上普通火把或灯笼，再拿钟点车送往井底。",
+    "everlit.pitshift.track": "检查直线上的铁轨。两站用探测铁轨，其余只铺普通铁轨或动力铁轨。修好后重试。",
+    "everlit.pitshift.where": "车库（%s，%s，%s），井底（%s，%s，%s）。在探测铁轨或向外两格内发车。"
   },
   "en_us": {
     "everlit.travel.warp_locked": "Light a tier V beacon before warping between dimensions. You also need to unlock the destination.",
@@ -969,6 +984,21 @@
     "everlit.skypath.turn": "End of the line. Turn around and walk back to the start.",
     "everlit.skypath.unknown": "Cannot see (%s, %s, %s) yet. Wait for the path to load and check again with paper.",
     "everlit.skypath.walk": "All five blocks are clear. Walk straight to the end and wait for the signal.",
-    "everlit.skypath.where": "Start (%s, %s, %s), end (%s, %s, %s). Main-hand paper checks the start. Off-hand paper lets the compass move it."
+    "everlit.skypath.where": "Start (%s, %s, %s), end (%s, %s, %s). Main-hand paper checks the start. Off-hand paper lets the compass move it.",
+    "everlit.pitshift.busy": "Someone else has dispatched this cart. Wait for it to arrive.",
+    "everlit.pitshift.depot": "Depot marked. Put away any off-hand paper, then sneak and use the clock on the pit detector.",
+    "everlit.pitshift.empty": "Run empty this time. Put away the clock, open the chest minecart and take everything out.",
+    "everlit.pitshift.go": "Ready to go. Cross both detectors in two minutes without reversing or changing the load.",
+    "everlit.pitshift.length": "Line the detectors up at the same height with 5 to 15 rails between them. Use off-hand paper to move the depot.",
+    "everlit.pitshift.lights": "Load at least one regular torch or lantern, and nothing else.",
+    "everlit.pitshift.load": "Lights delivered. Unload the same cart at the pit, then dispatch it empty to the depot.",
+    "everlit.pitshift.retry": "Run interrupted. Check the load and track, return to the departure station and dispatch again.",
+    "everlit.pitshift.return": "The empty cart is home. Uncle Shi hangs the sign back at the pit entrance.",
+    "everlit.pitshift.running": "You have dispatched a cart. Wait for it to arrive.",
+    "everlit.pitshift.same": "Use the cart from the empty run. If it was lost, sneak and use the clock on the depot with paper in your off hand to start over.",
+    "everlit.pitshift.stops": "Send an empty chest minecart from the pit to the depot. Use the clock on it before pressing the launch button.",
+    "everlit.pitshift.tare": "Empty cart at the depot. Load it with regular torches or lanterns, then use the clock to send it to the pit.",
+    "everlit.pitshift.track": "Check the straight track. Use detectors at the two stations and regular or powered rails elsewhere. Repair and retry.",
+    "everlit.pitshift.where": "Depot (%s, %s, %s), pit (%s, %s, %s). Dispatch on the detector or up to two rails beyond it."
   }
 }
