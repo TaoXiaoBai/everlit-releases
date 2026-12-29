@@ -3451,7 +3451,8 @@ class PhaseOne(unittest.TestCase):
     def test_anchor_cards_need_real_client_text(self):
         keys = {f"ch{n}_anchors" for n in range(2, 7)} | {"gridkit_basic_case", "gridkit_reinforced_case"}
         source = everlit_quests.load(ci_inputs.ROOT)
-        cards = [[q["key"], [q["title"], *q["text"]]] for page in source["chapters"]
+        wrap = everlit_quests.wrap_zh
+        cards = [[q["key"], [q["title"], *(wrap(t) if t.strip() else t for t in q["text"])]] for page in source["chapters"]
                  for q in page["quests"] if q["key"] in keys]
 
         def check(rows):

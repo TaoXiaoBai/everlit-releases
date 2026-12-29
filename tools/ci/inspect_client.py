@@ -141,7 +141,10 @@ def anchor_cards(lines):
     keys = {f"ch{n}_anchors" for n in range(2, 7)} | {"gridkit_basic_case", "gridkit_reinforced_case"}
     source = Path(__file__).resolve().parents[2] / "design/sheets/quests.json"
     book = json.loads(source.read_text(encoding="utf-8"))
-    wanted = {q["key"]: [q["title"], *q["text"]] for ch in book["chapters"]
+    # 正文在屏幕上按面板宽度排过行，和生成语言文件时用同一套规则
+    sys.path.insert(0, str(source.parents[2] / "tools"))
+    from everlit_quests import wrap_zh
+    wanted = {q["key"]: [q["title"], *(wrap_zh(t) if t.strip() else t for t in q["text"])] for ch in book["chapters"]
               for q in ch["quests"] if q["key"] in keys}
     prefix = "[everlit-ci] anchor-card: "
     seen = set()
