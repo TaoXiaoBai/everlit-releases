@@ -36,10 +36,17 @@ printf '%s\n' lang:zh_cn renderDistance:4 simulationDistance:5 maxFps:30 mipmapL
 (while sleep 5; do
   echo "$(date +%s) $(awk '/MemAvailable/ {printf "avail_mb=%d", $2/1024}' /proc/meminfo) $(ps -C java -o rss= | awk '{s+=$1} END {printf "java_rss_mb=%d", s/1024}')"
 done >> "$OUT/memory.txt") & WATCH=$!
+# 进旧城那半分钟每秒记一次服务器主线程在做什么。卡顿时看这份就知道卡在哪。
+(for _ in $(seq 1 1100); do grep -q '"home":true' "$OUT/server-console.log" && break; sleep 1; done
+for _ in $(seq 1 45); do
+  date +%T.%N
+  timeout 5 "${JAVA_HOME:+$JAVA_HOME/bin/}jstack" "$(pgrep -f unix_args.txt | tail -1)" 2>/dev/null | awk '/^"Server thread"/ {on=1} on {print} on && /^$/ {exit}' | head -45
+  sleep 0.6
+done > "$OUT/server-stacks.txt") & STACKS=$!
 JAVA_TOOL_OPTIONS=-Xmx4300m timeout 1100 xvfb-run java -Dhmc.check.xvfb=true -jar headlessmc-launcher-2.10.0.jar \
   --command launch ".*forge.*" -regex --jvm "-Djava.awt.headless=true" > "$OUT/client-console.log" 2>&1
 echo "客户端退出码 $?"
-kill "$WATCH" 2>/dev/null
+kill "$WATCH" "$STACKS" 2>/dev/null
 echo stop > "$SERVER/stdin.fifo"
 for _ in $(seq 1 24); do kill -0 "$SERVER_PID" 2>/dev/null || break; sleep 5; done
 kill -9 "$SERVER_PID" 2>/dev/null; kill "$HOLD" 2>/dev/null
