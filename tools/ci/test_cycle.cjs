@@ -11,7 +11,7 @@ const world=()=>{
   const state=new Map()
   return {state, persistentData:{getInt:k=>state.get(k)||0, putInt:(k,v)=>state.set(k,v),
     getString:k=>state.get(k)||'', putString:(k,v)=>state.set(k,v),getLong:k=>state.get(k)||0,
-    contains:k=>state.has(k), remove:k=>state.delete(k)},
+    getAllKeys:()=>({iterator:()=>({hasNext:()=>false})}), contains:k=>state.has(k), remove:k=>state.delete(k)},
     isSingleplayerOwner:()=>owner}
 }
 const make=(server,id=uuid)=>{

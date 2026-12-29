@@ -26,7 +26,6 @@ var EVERLIT_OLD_SIGHTS = [['library', /library/], ['hall', /town/], ['shop', /sh
 if (!global.everlitOldtownLive) global.everlitOldtownLive = {}
 if (!global.everlitOldtownWait) global.everlitOldtownWait = {}
 if (!global.everlitOldtownHunt) global.everlitOldtownHunt = false
-if (!global.everlitOldtownTouch) global.everlitOldtownTouch = {}
 if (!global.everlitOldtownPlots) global.everlitOldtownPlots = false
 if (!global.everlitOldtownBroken) global.everlitOldtownBroken = {}
 
@@ -389,12 +388,17 @@ function everlitOldHarm(block) {
   return EVERLIT_OLD_HARM.indexOf(String(block.id)) >= 0 || block.hasTag('minecraft:fire') || block.hasTag('minecraft:campfires')
 }
 
-// 按玩家身子的大小量：0.6 见方、1.8 高，放在 (x, z) 正中、脚在 feet。身子不能碰着东西，往下一格多以内要有托得住脚的面。
+// 身子的高矮。村民比玩家高一截，玩家钻得进的地方他不一定站得下。宽都是 0.6
+var EVERLIT_OLD_TALL = 1.8
+var EVERLIT_OLD_FOLK = 1.95
+
+// 按身子的大小量：0.6 见方、tall 那么高，放在 (x, z) 正中、脚在 feet。身子不能碰着东西，往下一格多以内要有托得住脚的面。
 // 只看碰撞形状不够：竖着的活板门有形状，可它贴在边上，人会从中间漏下去。
-// 返回站定以后脚的高度。站不住、泡在水和岩浆里、烫的扎的，都是 null。
-function everlitOldFoot(level, x, feet, z) {
+// 返回站定以后脚的高度。站不住、泡在水和岩浆里、烫的扎的，都是 null。人站偏了会跨到隔壁那一格，碰到的每一列都要查。
+function everlitOldFoot(level, x, feet, z, tall) {
   var Box = Java.loadClass('net.minecraft.world.phys.AABB')
-  var body = new Box(x - 0.3, feet, z - 0.3, x + 0.3, feet + 1.8, z + 0.3)
+  var high = tall || EVERLIT_OLD_TALL
+  var body = new Box(x - 0.3, feet, z - 0.3, x + 0.3, feet + high, z + 0.3)
   if (!level.noCollision(body)) return null
   var fall = Java.loadClass('net.minecraft.world.entity.Entity').collideBoundingBox(null, new (Java.loadClass('net.minecraft.world.phys.Vec3'))(0, -1.2, 0),
     body, level, new (Java.loadClass('java.util.ArrayList'))())
@@ -402,32 +406,37 @@ function everlitOldFoot(level, x, feet, z) {
   if (drop < -1.199) return null
   // 方块的高度都是十六分之一格的倍数，四位小数正好抹掉误差
   var foot = Math.round((feet + drop) * 10000) / 10000
-  var bx = Math.floor(x), bz = Math.floor(z)
-  for (var y = Math.floor(foot - 0.01); y <= Math.floor(foot + 1.79); y++) {
-    if (everlitOldHarm(level.getBlock(bx, y, bz))) return null
-    if (y + 1 > foot + 0.001 && !level.getBlockState(everlitOldPos(bx, y, bz)).getFluidState().isEmpty()) return null
+  var half = 0.3 - 1e-7
+  for (var bx = Math.floor(x - half); bx <= Math.floor(x + half); bx++) {
+    for (var bz = Math.floor(z - half); bz <= Math.floor(z + half); bz++) {
+      for (var y = Math.floor(foot - 0.01); y <= Math.floor(feet + high - 0.01); y++) {
+        if (everlitOldHarm(level.getBlock(bx, y, bz))) return null
+        if (y + 1 > foot + 0.001 && !level.getBlockState(everlitOldPos(bx, y, bz)).getFluidState().isEmpty()) return null
+      }
+    }
   }
   return foot
 }
 
-// 在这一格站不站得住。从高出两成的地方往下放，脚边铺着地毯不碍事。
-function everlitOldStand(level, x, y, z) {
-  return everlitOldFoot(level, x + 0.5, y + 0.2, z + 0.5)
+// 在这一格站不站得住。从高出两成的地方往下放，脚边铺着地毯不碍事。高个子在两格高的屋里这样放会顶头，再贴着地放一次。
+function everlitOldStand(level, x, y, z, tall) {
+  var foot = everlitOldFoot(level, x + 0.5, y + 0.2, z + 0.5, tall)
+  return foot == null && tall > EVERLIT_OLD_TALL ? everlitOldFoot(level, x + 0.5, y, z + 0.5, tall) : foot
 }
 
 // 钟边上能站人的一格。先找和钟一样高的，由近到远，再找高一格矮一格的，免得把人放进旁边的坑里。钟顶上排最后。没有就是 null。
-function everlitOldBeside(level, b, reach) {
+function everlitOldBeside(level, b, reach, tall) {
   var spots = [[0, 1], [1, 0], [0, -1], [-1, 0], [1, 1], [-1, 1], [1, -1], [-1, -1]]
   for (var r = 2; r <= reach; r++) everlitOldRing(r, function (i, j) { spots.push([i, j]); return false })
   var drops = [0, -1, 1, -2]
   for (var d = 0; d < drops.length; d++) {
     for (var n = 0; n < spots.length; n++) {
       var x = b.x + spots[n][0], z = b.z + spots[n][1]
-      var foot = everlitOldStand(level, x, b.y + drops[d], z)
+      var foot = everlitOldStand(level, x, b.y + drops[d], z, tall)
       if (foot != null) return {x: x, y: foot, z: z}
     }
   }
-  var top = everlitOldStand(level, b.x, b.y + 1, b.z)
+  var top = everlitOldStand(level, b.x, b.y + 1, b.z, tall)
   return top == null ? null : {x: b.x, y: top, z: b.z}
 }
 
@@ -534,8 +543,8 @@ function everlitOldSpawn(level) {
   return spot
 }
 
-// 先回出发的钟边。钟没了、边上站不下、传过去却没站稳，就去出生点。人真的站稳了才把票收走，返回落脚的地方。
-// 两处都不行就送回原地，返回 null，票和进度都不动，可以再试。
+// 先回出发的钟边。钟没了、边上站不下、传过去却没站稳，就去出生点。人真的站稳了才把票收走，返回 true。
+// 两处都不行就送回原地，返回 false，票和进度都不动，可以再试。
 function everlitOldBack(server, p) {
   var ride = everlitOldOrigin(server, p, everlitOldTicketRead(server, p))
   var level = server.getLevel('minecraft:overworld')
@@ -561,12 +570,12 @@ function everlitOldBack(server, p) {
   if (!spot) {
     everlitOldUndo(server, p, from)
     everlitOldTell(p, tried ? 'stuck' : 'nowhere')
-    return null
+    return false
   }
   everlitOldTicketKeep(server, p, null)
   if (word) everlitOldTell(p, word)
   if (ride && ride.late) everlitOldCredit(server, p, ride.late)
-  return spot
+  return true
 }
 
 function everlitOldCredit(server, p, runs) {
@@ -579,6 +588,23 @@ function everlitOldAllHome(s) {
   return s.leads.length == 3 && s.leads.every(function (l) { return l.done })
 }
 
+// 送一位在发车人身边住下。按发车人这会儿真站着的地方找，先看他脚边这一格，再往外四格，用村民自己的高矮量。
+// 放下去以后再量一次，没站稳就收回来。返回 null 就是没住成。
+function everlitOldSettle(level, p, kind) {
+  var b = {x: Math.floor(p.x), y: Math.ceil(p.y - 0.2), z: Math.floor(p.z)}
+  var foot = everlitOldStand(level, b.x, b.y, b.z, EVERLIT_OLD_FOLK)
+  var at = foot == null ? everlitOldBeside(level, b, 4, EVERLIT_OLD_FOLK) : {x: b.x, y: foot, z: b.z}
+  var v = at && level.createEntity('minecraft:villager')
+  if (!v) return null
+  v.setPos(at.x + 0.5, at.y, at.z + 0.5)
+  v.setCustomName(Text.translate('everlit.oldtown.name.' + kind))
+  v.setPersistenceRequired()
+  if (!level.addFreshEntity(v)) return null
+  if (everlitOldFoot(level, Number(v.x), Number(v.y), Number(v.z), EVERLIT_OLD_FOLK) != null) return v
+  v.discard()
+  return null
+}
+
 // 三位都到齐、灯亮着，站台上的队员一起走，三位在发车人的钟边住下。
 // 顺序不能换：发车人先到家，三位都落了地，才销掉这一趟。中间哪一步没成，月台上的人和进度都原样留着。
 function everlitOldLast(server, level, p, scope, s) {
@@ -589,17 +615,12 @@ function everlitOldLast(server, level, p, scope, s) {
     if (String(q.uuid) != String(p.uuid) && String(q.level.dimension) == EVERLIT_OLD_DIM && everlitOldFit(q) && everlitOldScope(q) == scope &&
         dx * dx + dz * dz <= 144 && Math.abs(q.y - s.y) <= 8) others.push(q)
   }
-  var spot = everlitOldBack(server, p)
-  if (!spot) return 'stay'
+  if (!everlitOldBack(server, p)) return 'stay'
   var over = server.getLevel('minecraft:overworld')
   var folk = []
   for (var n = 0; n < 3; n++) {
-    var v = over.createEntity('minecraft:villager')
+    var v = everlitOldSettle(over, p, EVERLIT_OLD_KINDS[n])
     if (v == null) break
-    v.setPos(spot.x + 0.5, spot.y, spot.z + 0.5)
-    v.setCustomName(Text.translate('everlit.oldtown.name.' + EVERLIT_OLD_KINDS[n]))
-    v.setPersistenceRequired()
-    if (!over.addFreshEntity(v)) break
     folk.push(v)
   }
   if (folk.length < 3) {
@@ -672,21 +693,24 @@ function everlitOldHouse(info, s, serial, sight) {
   return found.length ? found[(serial * 7 + 3) % found.length] : null
 }
 
+// 只在本刻临时保留方块实体，既能区分原地换箱，也不把世界对象存进跨重载的 global。
+var EVERLIT_OLD_TOUCH = {}
+
 // 右击的那一刻箱子还没开，可能被压着、被护着、被别的模组拦下。先记下这个人这一刻点的是哪只没人动过的箱子。
 function everlitOldTouch(server, p, level, at) {
   var be = level.getBlockEntity(everlitOldPos(at.x, at.y, at.z))
-  if (be != null && be.saveWithoutMetadata().contains('LootTable')) global.everlitOldtownTouch[String(p.uuid)] = {x: at.x, y: at.y, z: at.z, tick: server.tickCount}
-  else delete global.everlitOldtownTouch[String(p.uuid)]
+  if (be != null && be.saveWithoutMetadata().contains('LootTable')) EVERLIT_OLD_TOUCH[String(p.uuid)] = {x: at.x, y: at.y, z: at.z, tick: server.tickCount, entity: be}
+  else delete EVERLIT_OLD_TOUCH[String(p.uuid)]
 }
 
 // 界面真的打开了，才算开过。要同一个人、同一刻、同一只箱子：漏斗抽空的、原地换了别的箱子的、别人打开的，都对不上。
 function everlitOldOpen(server, p, menu) {
-  var at = global.everlitOldtownTouch[String(p.uuid)]
+  var at = EVERLIT_OLD_TOUCH[String(p.uuid)]
   if (!at) return
-  delete global.everlitOldtownTouch[String(p.uuid)]
+  delete EVERLIT_OLD_TOUCH[String(p.uuid)]
   if (at.tick != server.tickCount || String(p.level.dimension) != EVERLIT_OLD_DIM || !everlitOldFit(p)) return
   var be = p.level.getBlockEntity(everlitOldPos(at.x, at.y, at.z))
-  if (be == null || be.saveWithoutMetadata().contains('LootTable') || !everlitOldHolds(menu, be)) return
+  if (be == null || !be.equals(at.entity) || be.saveWithoutMetadata().contains('LootTable') || !everlitOldHolds(menu, be)) return
   return everlitOldOpened(server, p, p.level)
 }
 
@@ -799,7 +823,7 @@ function everlitOldPeople(level, scope, s, live, here) {
     if (l[key] && live.missing[i] < 5) return
     if (l.done) {
       if (live.foreign) return
-      if (everlitOldStand(level, at.x, at.y, at.z) == null) at = everlitOldBeside(level, {x: s.x, y: s.y + 1, z: s.z}, 6) || at
+      if (everlitOldStand(level, at.x, at.y, at.z, EVERLIT_OLD_FOLK) == null) at = everlitOldBeside(level, {x: s.x, y: s.y + 1, z: s.z}, 6, EVERLIT_OLD_FOLK) || at
     }
     if (!l.done && l.px == null) {
       at = everlitOldRoom(level, l)
@@ -1001,14 +1025,14 @@ function everlitOldCount(p, key) {
 
 global.everlitOldtown = {site: everlitOldSite, keep: everlitOldKeep, find: everlitOldFind, scope: everlitOldScope, hunt: everlitOldHunt, info: everlitOldInfo,
   bell: everlitOldBell, opened: everlitOldOpened, talk: everlitOldTalk, beat: everlitOldBeat, queue: everlitOldQueue, cell: everlitOldCell, chunk: everlitOldChunk, room: everlitOldRoom,
-  touch: everlitOldTouch, open: everlitOldOpen, stand: everlitOldStand, foot: everlitOldFoot, anchor: everlitOldAnchor, foreign: everlitOldForeign, lit: everlitOldLit, migrate: everlitOldMigrate,
+  touch: everlitOldTouch, open: everlitOldOpen, stand: everlitOldStand, foot: everlitOldFoot, folk: EVERLIT_OLD_FOLK, anchor: everlitOldAnchor, foreign: everlitOldForeign, lit: everlitOldLit, migrate: everlitOldMigrate,
   dim: EVERLIT_OLD_DIM, prefix: EVERLIT_OLD_SITE}
 
 ServerEvents.loaded(function (event) {
   global.everlitOldtownLive = {}
   global.everlitOldtownWait = {}
   global.everlitOldtownHunt = false
-  global.everlitOldtownTouch = {}
+  EVERLIT_OLD_TOUCH = {}
   global.everlitOldtownPlots = false
   global.everlitOldtownBroken = {}
   everlitOldGuard(event.server, everlitOldMigrate)
@@ -1022,11 +1046,12 @@ function everlitOldGuard(server, run) {
     global.everlitOldtownError = true
     global.everlitOldtownWait = {}
     global.everlitOldtownHunt = false
-    global.everlitOldtownTouch = {}
+    EVERLIT_OLD_TOUCH = {}
   }
 }
 
 ServerEvents.tick(function (event) {
+  for (var id in EVERLIT_OLD_TOUCH) if (EVERLIT_OLD_TOUCH[id].tick != event.server.tickCount) delete EVERLIT_OLD_TOUCH[id]
   // 有人等车、月台还没选好时才逐刻找，平时只看一眼
   if (Object.keys(global.everlitOldtownWait).length) everlitOldGuard(event.server, function (server) { everlitOldHunt(server, 12) })
   if (event.server.tickCount % 20 != 0) return
@@ -1049,7 +1074,7 @@ BlockEvents.rightClicked(function (event) {
 })
 
 PlayerEvents.inventoryOpened(function (event) {
-  if (global.everlitOldtownTouch[String(event.player.uuid)]) everlitOldOpen(event.server, event.player, event.inventoryContainer)
+  if (EVERLIT_OLD_TOUCH[String(event.player.uuid)]) everlitOldOpen(event.server, event.player, event.inventoryContainer)
 })
 
 BlockEvents.broken(function (event) {

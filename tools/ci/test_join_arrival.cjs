@@ -99,27 +99,36 @@ assert(silent.messages.some(s => s.includes('bad 坐末班车到旧城')))
 assert.equal(silent.state.step, 'done')
 assert.deepEqual(silent.shots, [])
 
+const seat = {tall: 1.95, clear: true, beside: true}
+const crew = {folk: 3, runs: 1, notes: 0, power: true, last: true, ticket: false, low: true, landed: [seat, seat, seat]}
 const back = replay('back')
 back.tick()
 assert(back.messages.some(s => s.includes('ok 从月台回到原来的钟')))
 assert.deepEqual([back.state.step, back.commands.at(-1)], ['crew', 'everlit_ci crew'])
 back.tick()
 assert(!back.env.global.everlitJoinLeave, '没等到回话不能走')
-back.env.global.everlitJoinReply = {folk: 3, runs: 1, notes: 0, power: true, last: true, ticket: false}
+back.env.global.everlitJoinReply = crew
 back.tick()
 assert(back.messages.some(s => s.includes('ok 月台通了电，三个人跟末班车到家')))
 assert(back.env.global.everlitJoinLeave)
 assert.equal(back.state.round, 2)
 for (const wrong of [{folk: 2}, {folk: 6}, {runs: 0}, {notes: 3}, {power: false}, {last: false}, {ticket: true}]) {
   const t = replay('crew')
-  t.env.global.everlitJoinReply = {folk: 3, runs: 1, notes: 0, power: true, last: true, ticket: false, ...wrong}
+  t.env.global.everlitJoinReply = {...crew, ...wrong}
   t.tick()
   assert(t.messages.some(s => s.includes('bad 月台通了电')), JSON.stringify(wrong))
+}
+for (const wrong of [{low: false}, {landed: []}, {landed: [seat, seat]}, {landed: [seat, seat, seat, seat]}, {landed: [seat, {...seat, clear: false}, seat]}, {landed: [seat, seat, {...seat, beside: false}]}, {landed: [{...seat, tall: 1.8}, seat, seat]}]) {
+  const t = replay('crew')
+  t.env.global.everlitJoinReply = {...crew, ...wrong}
+  t.tick()
+  assert(t.messages.some(s => s.includes('ok 月台通了电')) && t.messages.some(s => s.includes('bad 钟边顶太矮')), JSON.stringify(wrong))
 }
 
 // 到站以后把整章走一遍。服务器的回话由这里给，每一步都要等到回话才往下走。
 const screen = name => ({getClass: () => ({getName: () => 'net.minecraft.client.gui.screens.' + name})})
-function chapter({shut = true, looted = true, early = 0, opens = 6, opened = 6, notes = 3, eager = false, stubborn = false, empty = false} = {}) {
+function chapter({missing = false, usedBox = false, earlyNote = false, meals = 3, wrongKind = false, power = 400000,
+  shut = true, looted = true, early = 0, opens = 6, opened = 6, notes = 3, eager = false, stubborn = false, empty = false} = {}) {
   const t = replay('return')
   t.state.boxed = false
   let used = 0, closed = 0, talked = 0, spoke = 0, seen = 0, stopped = 0
@@ -136,16 +145,18 @@ function chapter({shut = true, looted = true, early = 0, opens = 6, opened = 6, 
   t.mc.level.getBlock = () => ({id: 'minecraft:bell'})
   Object.assign(t.mc.player, {blockX: station.x, blockY: station.y, blockZ: station.z + 1, containerMenu: {containerId: 7}})
   t.mc.player.connection.send = () => { closed++ }
-  const needs = {meal: 3, stairs: 1, call: 1}, kinds = Object.keys(needs)
+  const needs = {meal: meals, stairs: 1, call: 1}, kinds = Object.keys(needs)
   let at = 0, met = 0
   const answer = what => {
-    if (what === 'box' || what === 'fresh') return {x: 1, y: 2, z: 3}
-    if (what === 'notes') return t.state.step === 'drain' ? {looted, opened: early, notes: early} : {opened, notes}
+    if (what === 'box' || what === 'fresh') return {x: 1, y: 2, z: 3, box: true, looted: usedBox && closed === 1,
+      opened: closed, notes: earlyNote && closed === 2 ? 2 : [0, 1, 1, 2, 2, 2][closed]}
+    if (what === 'notes') return t.state.step === 'drain' ? {box: !missing, looted, opened: early, notes: early} : {box: true, looted: true, opened, notes}
+    if (what === 'power') return {charge: power}
     if (what === 'visit') return {k: kinds[at]}
     if (what === 'platform') return station
     if (what !== 'prep') return {[what]: true}
     const k = kinds[at]
-    if (!stubborn && (eager || met >= needs[k])) { at++; met = 0; return {done: true, k, more: at < 3} }
+    if (!stubborn && (eager || met >= needs[k])) { at++; met = 0; return {done: true, k: wrongKind && k === 'stairs' ? 'call' : k, fed: k === 'meal' ? meals : 0, more: at < 3} }
     met++
     return {done: false, k}
   }
@@ -172,8 +183,26 @@ function chapter({shut = true, looted = true, early = 0, opens = 6, opened = 6, 
   assert.deepEqual([run.boxes, run.people, run.boxed, run.bad], [true, true, true, []])
   assert.deepEqual([run.used, run.closed, run.talked], [9, 6, 8], '堵着点三下，打开六只，空口三次加照办五次')
   for (const wrong of [{shut: false}, {looted: false}, {early: 1}, {opens: 5}, {opened: 5}, {opened: 7}, {notes: 2}]) assert(!chapter(wrong).boxes, JSON.stringify(wrong))
+  for (const wrong of [{missing: true}, {usedBox: true}, {earlyNote: true}]) assert(!chapter(wrong).boxes, JSON.stringify(wrong))
+  for (const wrong of [{meals: 2}, {wrongKind: true}, {power: 0}]) assert(!chapter(wrong).people, JSON.stringify(wrong))
   assert(!chapter({eager: true}).people, '没办就肯走的不对')
   for (const wrong of [{stubborn: true}, {empty: true}]) { const run = chapter(wrong); assert(!run.people && run.bad.length, JSON.stringify(wrong)) }
+}
+
+// 服务端必须看到原版箱子及其方块实体。拆掉箱子或换成别的容器，均不能算漏斗倒出了战利品。
+{
+  const env = vm.createContext({Java: {loadClass: () => class {}}, ServerEvents: {commandRegistry() {}}, EntityEvents: {spawned() {}}})
+  vm.runInContext(fs.readFileSync('tools/ci/join/server.js', 'utf8'), env)
+  env.everlitJoinSite = () => ({x: 1, y: 2, z: 3, opened: 0, leads: []})
+  function checkBox(id, be, expected) {
+    const row = env.everlitJoinBox({level: {getBlock: () => ({id}), getBlockEntity: () => be}})
+    assert.deepEqual([row.box, row.looted], expected, id)
+  }
+  const chest = full => ({saveWithoutMetadata: () => ({contains: key => key === 'LootTable' && full})})
+  checkBox('minecraft:chest', chest(true), [true, false])
+  checkBox('minecraft:chest', chest(false), [true, true])
+  checkBox('minecraft:chest', null, [false, false])
+  checkBox('minecraft:barrel', chest(false), [false, false])
 }
 
 // 重放同一玩家点灯前后的服务端时间，重连后只接受这个区间内的个人成绩。
@@ -220,7 +249,7 @@ for (const wake of ['gap', 'dropped', 'never']) {
   const lines = [], nodes = {}
   let need
   const literal = name => ({name, then(k) { nodes[k.name] = k; return this }, executes(f) { this.run = f; return this }, requires(f) { need = f; return this }})
-  const env = vm.createContext({console: {info: s => lines.push(s)}, global: {}, JSON, ServerEvents: {commandRegistry: f => f({commands: {literal}, register() {}})}})
+  const env = vm.createContext({console: {info: s => lines.push(s)}, global: {}, JSON, EntityEvents: {spawned() {}}, ServerEvents: {commandRegistry: f => f({commands: {literal}, register() {}})}})
   vm.runInContext(fs.readFileSync('tools/ci/join/server.js', 'utf8'), env)
   assert(!('op' in nodes))
   assert.equal(need({hasPermission: n => n < 2}), false)

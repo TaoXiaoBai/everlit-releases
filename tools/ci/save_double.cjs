@@ -9,7 +9,8 @@ function bank(start = {}) {
     contains: k => data.has(k), getTagType: k => !data.has(k) ? 0 : typeof data.get(k) === 'string' ? 8 : 3, remove: k => { data.delete(k) },
     getString: k => typeof data.get(k) === 'string' ? data.get(k) : '', putString: (k, v) => put(k, String(v)),
     getInt: number, putInt: put, getLong: number, putLong: put, getBoolean: k => !!data.get(k), putBoolean: put,
-    getAllKeys: () => { const keys = [...data.keys()]; keys.iterator = () => { let i = 0; return {hasNext: () => i < keys.length, next: () => keys[i++]} }; return keys },
+    listed: 0,
+    getAllKeys() { this.listed++; const keys = [...data.keys()]; keys.iterator = () => { let i = 0; return {hasNext: () => i < keys.length, next: () => keys[i++]} }; return keys },
     // 存盘、关服、再开服
     restart() {
       const lost = []

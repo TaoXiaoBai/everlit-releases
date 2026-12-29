@@ -13,7 +13,7 @@ const env = {global: {everlitParty: () => team}, JsonIO: {read: () => null}, Blo
 vm.createContext(env)
 const level = {dimension:'test', isLoaded:() => true, getBlock:() => ({inventory:box})}
 const server = {getLevel:() => level, persistentData: {
-  getString:() => saved, putString:(k,v) => {saved = v}, contains:k => k === 'everlit_beacons' && saved !== '', remove(){}, getLong:() => now,
+  getAllKeys:()=>({iterator:()=>({hasNext:()=>false})}), getString:() => saved, putString:(k,v) => {saved = v}, contains:k => k === 'everlit_beacons' && saved !== '', remove(){}, getLong:() => now,
   getInt:k => oil[k] || 0, putInt:(k,v) => {oil[k] = v}
 }}
 let enabled = true, emptyHand = true, intact = true
@@ -179,7 +179,7 @@ function runFuelDay(n, interruptions) {
     }}}
   }}
   const srv = {getLevel:()=>world,persistentData:{
-    getString:()=>memory, putString:(k,v)=>{memory=v}, contains:k=>k==='everlit_beacons'&&memory!=='', remove(){}, getLong:()=>tick,
+    getAllKeys:()=>({iterator:()=>({hasNext:()=>false})}), getString:()=>memory, putString:(k,v)=>{memory=v}, contains:k=>k==='everlit_beacons'&&memory!=='', remove(){}, getLong:()=>tick,
     getInt:k=>data[k]??0, putInt:(k,v)=>{assert.ok(v>=0 && v<=128);data[k]=v}
   }}
   const actor = {getOffhandItem:()=>hand,stages:{has:key=>key==='everlit_lit_final'},tell(){}}
@@ -302,7 +302,7 @@ function firstWick(status, override, creative) {
     getLong: () => 0,
     getInt: key => key === scope.global.everlitExpert.key ? status : 0,
     getString: () => saved, putString(k, value) { assert.equal(k, 'everlit_beacons'); saved = value },
-    contains: k => k === 'everlit_beacons' && saved !== '', remove() {}
+    getAllKeys: () => ({iterator: () => ({hasNext: () => false})}), contains: k => k === 'everlit_beacons' && saved !== '', remove() {}
   }}
   scope.everlitBeaconCheck = () => ({ok:valid, problems:['fixture']})
   scope.everlitBeaconWrongText = () => 'broken'
@@ -354,7 +354,7 @@ function fuelReceipt(status, rule, shared) {
   const prefix = 'everlit_oil_' + tower.grid + '_'
   const data = {[scope.global.everlitExpert.key]:status, everlit_cycle_rule:rule, [prefix+'builder']:3}
   const world = {persistentData:{
-    getInt:k=>data[k] || 0, putInt:(k,v)=>{data[k]=v}, putString(){}, contains:()=>false, remove(){}, getLong:()=>0
+    getInt:k=>data[k] || 0, putInt:(k,v)=>{data[k]=v}, putString(){}, getAllKeys:()=>({iterator:()=>({hasNext:()=>false})}), contains:()=>false, remove(){}, getLong:()=>0
   }}
   beacon.save(world, [tower])
   const fuel = {id:'everlit:kindling_harvest_t2', count:1, isEmpty:()=>false, shrink(n){this.count-=n}}

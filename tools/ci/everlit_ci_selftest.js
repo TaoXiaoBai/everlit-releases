@@ -1013,13 +1013,13 @@ function everlitSelftestFooting(level) {
   var api = global.everlitOldtown
   var spawn = level.getSharedSpawnPos()
   var x = spawn.getX() + 6, y = 240, z = spawn.getZ() + 6
-  function put(floor, feet, head) {
-    [floor, feet, head].forEach(function (id, i) {
+  function put(floor, feet, head, roof, tall) {
+    [floor, feet, head, roof || 'air'].forEach(function (id, i) {
       var door = /^trapdoor_(\w+)$/.exec(id)
       if (door) level.getBlock(x, y + i, z).set('minecraft:oak_trapdoor', {open: door[1] == 'shut' ? 'false' : 'true', facing: door[1] == 'shut' ? 'north' : door[1], half: 'bottom'})
       else level.getBlock(x, y + i, z).set('minecraft:' + id)
     })
-    return api.stand(level, x, y + 1, z)
+    return api.stand(level, x, y + 1, z, tall)
   }
   try {
     // 站定以后脚比那一格的底高多少。竖着的活板门贴在边上，下面是空的，人会从中间漏下去
@@ -1034,8 +1034,29 @@ function everlitSelftestFooting(level) {
       if (foot == null ? row[0] != null : row[0] == null || Math.abs(foot - (y + 1) - row[0]) > 0.001) wrong.push(row.concat([foot]))
     })
     everlitSelftestRecord('旧城：按身子大小量落脚点，活板门、半砖、水火和压顶都认得', !wrong.length, rows.length + ' 种，' + JSON.stringify(wrong))
+    // 村民比玩家高一截。头两列是玩家和村民各自站定的高度，最后一列是两格高处压的顶
+    var mob = level.createEntity('minecraft:villager')
+    var size = [Math.round(Number(mob.getBbWidth()) * 100) / 100, Math.round(Number(mob.getBbHeight()) * 100) / 100]
+    var pairs = [[0, 0, 'air', 'stone'], [0.0625, null, 'white_carpet', 'stone'], [0.1875, null, 'trapdoor_shut', 'stone'], [0.0625, 0.0625, 'white_carpet', 'air'], [0.1875, 0.1875, 'trapdoor_shut', 'air']]
+    var off = pairs.filter(function (row) {
+      return String(put('stone', row[2], 'air', row[3])) != String(row[0] == null ? null : y + 1 + row[0]) ||
+        String(put('stone', row[2], 'air', row[3], api.folk)) != String(row[1] == null ? null : y + 1 + row[1])
+    })
+    everlitSelftestRecord('旧城：村民按自己的身高量，矮顶下玩家站得住、村民站不住', size[0] == 0.6 && size[1] == api.folk && !off.length, size + '，' + JSON.stringify(off))
+    // 人站偏了会跨进隔壁那一格。偏 0.35 身子伸过去五厘米，偏 0.15 还在自己格里
+    put('stone', 'air', 'air')
+    var lean = []
+    ;['lava', 'water', 'fire', 'air'].forEach(function (id) {
+      level.getBlock(x + 1, y, z).set('minecraft:stone')
+      level.getBlock(x + 1, y + 1, z).set('minecraft:' + id)
+      lean.push(id + ' ' + [0.35, 0.15].map(function (dx) { return api.foot(level, x + 0.5 + dx, y + 1, z + 0.5) != null }))
+      level.getBlock(x + 1, y + 1, z).set('minecraft:air')
+      level.getBlock(x + 1, y, z).set('minecraft:air')
+    })
+    everlitSelftestRecord('旧城：身子跨到的每一格都查水火', lean.join('；') == 'lava false,true；water false,true；fire false,true；air true,true', lean.join('；'))
   } finally {
-    for (var i = 0; i < 3; i++) level.getBlock(x, y + i, z).set('minecraft:air')
+    for (var i = 0; i < 4; i++) level.getBlock(x, y + i, z).set('minecraft:air')
+    for (var j = 0; j < 2; j++) level.getBlock(x + 1, y + j, z).set('minecraft:air')
   }
   var free = api.foreign(level, {x: x, y: y, z: z}, null)
   everlitSelftestRecord('旧城：没人认领的地方不算别人的', free === false, free)
@@ -2219,6 +2240,17 @@ function everlitSelftestProbePlant(server) {
   bank.putInt('everlit_oil_probe_harvest', 3)
   // 一条远超 65,535 字节的记录，重启后要一字不差。旧写法会被清成空串。
   global.everlitStore.write(server, 'everlit_ci_long', everlitSelftestLong())
+  // 两份故意弄坏的，留到重启以后看：一份只剩第 3 片往后，一份第 2 片变成空的
+  global.everlitStore.write(server, 'everlit_ci_tail', everlitSelftestLong())
+  ;['', '.1', '.parts', '.size'].forEach(function (end) { bank.remove('everlit_ci_tail' + end) })
+  global.everlitStore.write(server, 'everlit_ci_gap', everlitSelftestLong())
+  bank.putString('everlit_ci_gap.1', '')
+  // 名单开服后只列一次：事后背着它塞一片进去，它不会再去翻所有记录。塞的这片当场拿掉
+  bank.putString('everlit_ci_late.4', 'x')
+  var late = ''
+  try { late = 'read ' + global.everlitStore.read(server, 'everlit_ci_late') } catch (error) { late = String(error) }
+  bank.remove('everlit_ci_late.4')
+  everlitSelftestRecord('读写长记录不会每次翻遍存档', late == 'read ', late)
   var budget = global.everlitDispatchBudget
   everlitSelftestRecord('加单初始与久置最多三单', budget(0, 0).left == 3 && budget(96000, 2000).left == 3, '')
   everlitSelftestRecord('恢复前一刻仍满额，整点只恢复一单', budget(7999, 24000).left == 0 &&
@@ -2286,6 +2318,22 @@ function everlitSelftestProbeCheck(server, probe) {
   }
   everlitSelftestRecord('重启后超过单条上限的长记录一字不差', kept == everlitSelftestLong(), kept.length + ' 字')
   global.everlitStore.remove(server, 'everlit_ci_long')
+  // 重启后才看得出的两种坏法。都要报错，残片一个字不少，断口两边不接
+  var whole = everlitSelftestLong()
+  ;[['everlit_ci_tail', '只剩后面几片', whole.substring(40000), [whole.substring(40000)]],
+    ['everlit_ci_gap', '有一片是空的', whole.substring(0, 20000) + whole.substring(40000), [whole.substring(0, 20000), whole.substring(40000)]]].forEach(function (row) {
+    var said = ''
+    try { global.everlitStore.read(server, row[0]) } catch (error) { said = String(error) }
+    var name = global.everlitStore.aside(server, row[0])
+    var got = global.everlitStore.shards(server, name)
+    var same = got.length == row[3].length && row[3].every(function (text, i) { return text == got[i] })
+    everlitSelftestRecord('重启后认得出坏记录：' + row[1], said != '' && same && got.join('') == row[2] && global.everlitStore.read(server, row[0]) == '',
+      said + '，' + got.map(function (text) { return text.length }))
+    var names = []
+    var keys = bank.getAllKeys().iterator()
+    while (keys.hasNext()) { var key = String(keys.next()); if (key.indexOf(name) == 0) names.push(key) }
+    names.forEach(function (key) { bank.remove(key) })
+  })
   bank.remove('everlit_oil_probe_harvest')
   var fullAt = Number(bank.getLong('everlit_dispatch_full_probe'))
   everlitSelftestRecord('重启保留个人加单限额', fullAt == parseInt(probe.get('now')) + 24000 &&

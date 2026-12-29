@@ -6,7 +6,7 @@ const db = new Map()
 const earned = []
 let now = 1000, commands, tick, login, said = []
 class Fake {}
-const data = {remove: k => db.delete(k), contains: k => db.has(k), getBoolean: k => !!db.get(k), putBoolean: (k, v) => db.set(k, v)}
+const data = {getAllKeys: () => ({iterator: () => ({hasNext: () => false})}), remove: k => db.delete(k), contains: k => db.has(k), getBoolean: k => !!db.get(k), putBoolean: (k, v) => db.set(k, v)}
 for (const t of ['Int','Long','String']) {
   data['put'+t] = (k,v) => db.set(k, v)
   data['get'+t] = k => db.get(k) ?? (t === 'String' ? '' : 0)

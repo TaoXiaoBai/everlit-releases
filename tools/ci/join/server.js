@@ -52,7 +52,9 @@ function everlitJoinFinish(p, key) {
 function everlitJoinBox(p) {
   var s = everlitJoinSite(p)
   var be = p.level.getBlockEntity(new (Java.loadClass('net.minecraft.core.BlockPos'))(s.x + 2, s.y + 1, s.z))
-  return {x: s.x + 2, y: s.y + 1, z: s.z, opened: s.opened, notes: s.leads.length, looted: be == null || !be.saveWithoutMetadata().contains('LootTable'), box: true}
+  var box = be != null && String(p.level.getBlock(s.x + 2, s.y + 1, s.z).id) == 'minecraft:chest'
+  return {x: s.x + 2, y: s.y + 1, z: s.z, opened: s.opened, notes: s.leads.length,
+    box: box, looted: box && !be.saveWithoutMetadata().contains('LootTable')}
 }
 
 function everlitJoinSite(p) {
@@ -77,6 +79,15 @@ function everlitJoinSet(p, x, y, z, what) {
   p.server.runCommandSilent('execute in ' + p.level.dimension + ' run setblock ' + x + ' ' + y + ' ' + z + ' ' + what)
 }
 
+// 三位乘客落地的那一刻量一次，用村民自己的身子。过后他们会走开，再量就看不出当时卡没卡住。
+var EVERLIT_JOIN_HOME = null
+var EVERLIT_JOIN_LANDED = []
+EntityEvents.spawned('minecraft:villager', function (event) {
+  var v = event.entity
+  if (String(event.level.dimension) != 'minecraft:overworld' || !v.hasCustomName()) return
+  EVERLIT_JOIN_LANDED.push({x: Math.floor(v.x), y: Number(v.y), z: Math.floor(v.z), tall: Math.round(Number(v.getBbHeight()) * 100) / 100, clear: !!event.level.noCollision(v)})
+})
+
 ServerEvents.commandRegistry(function (event) {
   var c = event.commands
   var root = c.literal('everlit_ci').requires(function (source) { return source.hasPermission(2) })
@@ -98,11 +109,15 @@ ServerEvents.commandRegistry(function (event) {
   add('state', everlitJoinState)
   add('tower', everlitJoinTower)
   // 旧城要第四次点灯。替玩家记上，在旁边放一口钟，主手换成指南针。
+  // 回程先看钟南边那一格。那里铺上地毯、压个两格高的顶：玩家站得下，村民差一点。
   add('bell', function (p) {
     p.stages.add('everlit_lit_ch4')
     var x = Math.floor(p.x) + 2, y = Math.floor(p.y), z = Math.floor(p.z)
     p.level.getBlock(x, y - 1, z).set('minecraft:stone')
     p.level.getBlock(x, y, z).set('minecraft:bell')
+    var low = ['stone', 'white_carpet', 'air', 'stone']
+    for (var i = 0; i < 4; i++) p.level.getBlock(x, y - 1 + i, z + 1).set('minecraft:' + low[i])
+    EVERLIT_JOIN_HOME = {x: x, y: y, z: z + 1}
     p.setMainHandItem(Item.of('minecraft:compass'))
     return {x: x, y: y, z: z, home: true}
   })
@@ -158,7 +173,7 @@ ServerEvents.commandRegistry(function (event) {
     var l = everlitJoinSite(p).leads[EVERLIT_JOIN_NOW]
     if (l.done) {
       EVERLIT_JOIN_NOW++
-      return {done: true, k: l.k, more: EVERLIT_JOIN_NOW < 3}
+      return {done: true, k: l.k, fed: l.fed.length, more: EVERLIT_JOIN_NOW < 3}
     }
     if (l.k == 'meal') p.setMainHandItem(Item.of(EVERLIT_JOIN_FOODS[l.fed.length]))
     else if (l.k == 'stairs') everlitJoinSet(p, l.px, l.py + 2, l.pz, 'minecraft:glowstone')
@@ -179,7 +194,10 @@ ServerEvents.commandRegistry(function (event) {
     var folk = p.level.getEntitiesOfClass(Java.loadClass('net.minecraft.world.entity.npc.Villager'), p.getBoundingBox().inflate(8))
     var named = 0
     for (var i = 0; i < folk.size(); i++) if (folk.get(i).hasCustomName()) named++
-    return {folk: named, runs: s.runs, notes: s.leads.length, power: has('power'), last: has('last'),
+    var low = EVERLIT_JOIN_HOME
+    return {low: String(p.level.getBlock(low.x, low.y + 2, low.z).id) == 'minecraft:stone' && Number(p.blockX) == low.x && Number(p.blockZ) == low.z,
+      landed: EVERLIT_JOIN_LANDED.map(function (at) { return {tall: at.tall, clear: at.clear, beside: at.x != low.x || at.z != low.z} }),
+      folk: named, runs: s.runs, notes: s.leads.length, power: has('power'), last: has('last'),
       ticket: p.server.persistentData.contains('everlit_oldtown_ride_' + global.everlitAccountId(p))}
   })
   // 交差要先完成本章点火。替玩家勾上，再给八个火种。

@@ -83,8 +83,8 @@ function world(dim) {
         isAlive: () => mob.live, discard() { mob.live = false; entities.delete(mob.uuid) }, blockPosition: () => ({x: mob.x, y: mob.y, z: mob.z})}
       return mob
     },
-    refuse: 0,
-    addFreshEntity(mob) { if (level.refuse && entities.size >= level.refuse - 1) return false; entities.set(mob.uuid, mob); return true }}
+    refuse: 0, nudge: null,
+    addFreshEntity(mob) { if (level.refuse && entities.size >= level.refuse - 1) return false; entities.set(mob.uuid, mob); level.nudge?.(mob); return true }}
   return level
 }
 
@@ -545,6 +545,17 @@ function rescue(t, p, runs) {
   drained.touch(p); drained.full = false; tick(3)
   const swapped = chest(21, {blocked: true})
   swapped.touch(p); chest(21, {full: false}); tick(3)
+  // 同一人、同一格、同一刻，菜单来自另一只新箱子，不能沿用旧箱子的首次点击。
+  const first = chest(26, {blocked: true})
+  first.touch(p)
+  const next = chest(26, {full: false})
+  show(p, menu(next.be))
+  assert.equal(opened(p), 0, '替换后的箱子不能沿用原箱子的点击')
+  const left = chest(27, {blocked: true})
+  left.touch(p)
+  const replaced = chest(27, {full: false})
+  show(p, menu(new Pair(body({}), replaced.be)))
+  assert.equal(opened(p), 0, '替换后的大箱子不能沿用原箱子的点击')
   const other = chest(22, {blocked: true})
   other.touch(p); other.full = false; show(p, menu(body({})))
   const stale = chest(23, {blocked: true})
@@ -928,6 +939,97 @@ function ready(t, ...crew) {
   assert.equal(t.back(q), 'back')
   assert(t.has(q, 'last') && !t.has(q, 'again'))
   assert.deepEqual([q.level, t.ride0(q), t.over.entities.size], [t.over, null, 3])
+}
+// 三位乘客比玩家高，落地以后按他们自己的身子量，不能照抄发车人的落点。
+const tall = level => mob => {
+  const box = new AABB(mob.x - 0.3, mob.y, mob.z - 0.3, mob.x + 0.3, mob.y + 1.95, mob.z + 0.3)
+  const wet = []
+  for (let x = Math.floor(box.x1 + 1e-7); x <= Math.floor(box.x2 - 1e-7); x++) for (let z = Math.floor(box.z1 + 1e-7); z <= Math.floor(box.z2 - 1e-7); z++) for (let y = Math.floor(mob.y); y <= Math.floor(mob.y + 1.94); y++) wet.push(level.getBlock(x, y, z).id)
+  return level.noCollision(box) && !wet.some(id => /:(water|lava|fire)$/.test(id))
+}
+{
+  const cell = [102, 64, 101]
+  const low = feet => t => { t.over.getBlock(...cell).set('minecraft:' + feet); t.over.getBlock(102, 66, 101).set('minecraft:stone') }
+  // 地毯或关着的活板门加两格高的顶：人站得下，村民差一点。人照样落在这一格，三位换到旁边
+  for (const feet of ['white_carpet', 'oak_trapdoor_shut']) {
+    const t = setup(), p = t.player(1)
+    ready(t, p)
+    low(feet)(t)
+    assert.equal(t.back(p), 'last')
+    assert.deepEqual([Math.floor(p.x), Math.floor(p.z)], [102, 101], feet)
+    const folk = [...t.over.entities.values()]
+    assert(folk.length === 3 && folk.every(tall(t.over)), feet + ' 三位都不能卡进石头')
+    assert(folk.every(v => Math.abs(v.x - p.x) <= 4 && Math.abs(v.z - p.z) <= 4 && v.y === 64))
+    assert.deepEqual([t.site(p).runs, t.site(p).leads.length, t.has(p, 'last')], [1, 0, true])
+  }
+  // 紧挨着的一圈也这么低，就去再外面一圈。站在半砖上回来，脚边那格够高，三位就在脚边
+  {
+    const t = setup(), p = t.player(1)
+    ready(t, p)
+    for (let x = 101; x <= 103; x++) for (let z = 100; z <= 102; z++) if (x !== 102 || z !== 100) { t.over.getBlock(x, 64, z).set('minecraft:white_carpet'); t.over.getBlock(x, 66, z).set('minecraft:stone') }
+    assert.equal(t.back(p), 'last')
+    assert([...t.over.entities.values()].every(v => tall(t.over)(v) && Math.max(Math.abs(v.x - 102.5), Math.abs(v.z - 101.5)) === 2))
+    const h = setup(), q = h.player(1)
+    ready(h, q)
+    h.over.getBlock(102, 63, 101).set('minecraft:stone_slab')
+    assert.equal(h.back(q), 'last')
+    assert.equal(q.y, 63.5)
+    assert([...h.over.entities.values()].every(v => v.x === 102.5 && v.y === 63.5 && v.z === 101.5))
+  }
+  // 月台上的三个座位也按村民的身高排
+  {
+    const t = setup(), p = t.player(1), s = ready(t, p)
+    ;[...t.city.entities.values()].forEach(v => v.discard())
+    for (let x = -2; x <= 2; x++) for (let z = -1; z <= 2; z++) if (x || z) { t.city.getBlock(s.x + x, s.y + 1, s.z + z).set('minecraft:white_carpet'); t.city.getBlock(s.x + x, s.y + 3, s.z + z).set('minecraft:stone') }
+    t.beat(6)
+    assert(t.city.entities.size === 3 && [...t.city.entities.values()].every(tall(t.city)))
+  }
+  // 四周都压成这么低：人回得来，三位住不下，进度原样留着，清开以后再坐一趟，三位不多不少
+  {
+    const t = setup(), p = t.player(1), s = ready(t, p), before = t.site(p)
+    const roof = (feet, head) => { for (let x = 90; x <= 115; x++) for (let z = 90; z <= 112; z++) { if (x !== 102 || z !== 100) t.over.getBlock(x, 64, z).set(feet); t.over.getBlock(x, 66, z).set(head) } }
+    roof('minecraft:white_carpet', 'minecraft:stone')
+    assert.equal(t.back(p), 'back')
+    assert.deepEqual([p.level, last(p), t.over.entities.size, t.city.entities.size, t.has(p, 'last')], [t.over, 'folk_lost', 0, 3, false])
+    assert.deepEqual(t.site(p), before)
+    roof('minecraft:air', 'minecraft:stone')
+    t.ride(p)
+    Object.assign(p, {x: s.x + 1, y: s.y + 1, z: s.z})
+    t.beat()
+    assert.equal(t.back(p), 'last', '正好两格高的过道，三位站得下')
+    assert([...t.over.entities.values()].every(tall(t.over)))
+    assert.deepEqual([t.over.entities.size, t.city.entities.size, t.site(p).runs], [3, 0, 1])
+  }
+  // 发车人被挪到旁边一格，原来那一格同时被石头填上：三位跟着人走，不去原来那格
+  {
+    const t = setup(), p = t.player(1)
+    ready(t, p)
+    t.server.drift = (who, dim, at) => { if (dim === OVER) for (let y = 64; y < 67; y++) t.over.getBlock(...[102, y, 101]).set('minecraft:stone'); return dim === OVER ? [at[0] - 1, at[1], at[2]] : at }
+    assert.equal(t.back(p), 'last')
+    assert([...t.over.entities.values()].every(v => tall(t.over)(v) && Math.floor(v.x) === 101))
+  }
+  // 村民放下去以后又被别的东西挪进石头：收回来，一个不留，进度不动
+  {
+    const t = setup(), p = t.player(1)
+    ready(t, p)
+    const before = t.site(p)
+    t.over.nudge = mob => { if (t.over.entities.size === 2) mob.y -= 1 }
+    assert.equal(t.back(p), 'back')
+    assert.deepEqual([last(p), t.over.entities.size, t.city.entities.size], ['folk_lost', 0, 3])
+    assert.deepEqual(t.site(p), before)
+  }
+}
+// 人被挪偏一点，身子会跨到隔壁那一格。那一格是岩浆、水、火或仙人掌都不算站稳，换出生点；是空地、没跨过去，照常
+// 首选那一格是 (102, 64, 101)，正中 102.5。偏 0.2 刚好贴边，偏 0.35 跨进隔壁五厘米
+for (const [id, at, dx, dz, safe, dy = 0] of [['lava', [103, 64, 101], 0.35, 0, false], ['lava', [103, 65, 101], 0.35, 0, false], ['lava', [101, 64, 101], -0.35, 0, false], ['lava', [103, 64, 102], 0.35, 0.35, false],
+  ['water', [103, 64, 101], 0.35, 0, false], ['fire', [102, 64, 102], 0, 0.35, false], ['fire', [103, 64, 100], 1, -0.35, false], ['air', [103, 64, 100], 1, -0.35, true], ['water', [102, 66, 101], 0, 0, false, 1], ['air', [102, 66, 101], 0, 0, true, 1], ['magma_block', [103, 63, 101], 0.35, 0, false],
+  ['air', [103, 64, 101], 0.35, 0, true], ['lava', [103, 64, 101], 0.15, 0, true], ['lava', [103, 64, 101], 0.2, 0, true], ['lava', [103, 64, 101], -0.35, 0, true]]) {
+  const t = setup(), p = t.player(1)
+  t.ride(p)
+  t.over.getBlock(...at).set('minecraft:' + id)
+  t.server.drift = (who, dim, to) => dim === OVER && to[0] > 50 ? [to[0] + dx, to[1] + dy, to[2] + dz] : to
+  assert.equal(t.back(p), 'back')
+  assert.equal(p.x > 50, safe, [id, at, dx, dz, dy].join())
 }
 // 同队也要符合乘车条件。旁观、创造和已死亡的队员不领字条，也不被末班车带走或补记车票。
 for (const disable of [who => { who.isSpectator = () => true }, who => { who.creative = true }, who => { who.alive = false }]) {

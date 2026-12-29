@@ -246,7 +246,7 @@ function everlitJoinTick(mc) {
       state.frames++
       return everlitJoinUse(mc, box)
     }
-    state.shut = mc.screen == null
+    state.shut = mc.screen == null && box.box && !box.looted && box.opened == 0 && box.notes == 0
     everlitJoinAsk(mc, 'drain')
     return everlitJoinStep('drain')
   }
@@ -256,7 +256,7 @@ function everlitJoinTick(mc) {
       state.sent = true
       return everlitJoinAsk(mc, 'notes')
     }
-    state.blocked = state.shut && global.everlitJoinReply.looted && global.everlitJoinReply.opened == 0 && global.everlitJoinReply.notes == 0
+    state.blocked = state.shut && global.everlitJoinReply.box && global.everlitJoinReply.looted && global.everlitJoinReply.opened == 0 && global.everlitJoinReply.notes == 0
     state.boxes = 0
     everlitJoinAsk(mc, 'fresh')
     return everlitJoinStep('open')
@@ -267,6 +267,9 @@ function everlitJoinTick(mc) {
     if (!fresh || waited < 1500) return
     if (state.frames == 0) {
       state.frames = 1
+      // 新箱子带着战利品表，服务端的进度应当恰好对应上一只。第一、三、六只才出字条。
+      state.blocked = state.blocked && fresh.box && !fresh.looted && fresh.opened == state.boxes &&
+        fresh.notes == [0, 1, 1, 2, 2, 2][state.boxes]
       return everlitJoinUse(mc, fresh)
     }
     if (name.indexOf('ContainerScreen') >= 0 && !state.sent) {
@@ -281,7 +284,7 @@ function everlitJoinTick(mc) {
       return everlitJoinAsk(mc, 'notes')
     }
     if (!state.sent && waited < 12000) return
-    everlitJoinCheck('堵住和抽空的箱子不算，亲手打开六只出三张字条', state.blocked && state.boxes == 6 && fresh.opened == 6 && fresh.notes == 3,
+    everlitJoinCheck('堵住和抽空的箱子不算，亲手打开六只出三张字条', state.blocked && fresh.box && fresh.looted && state.boxes == 6 && fresh.opened == 6 && fresh.notes == 3,
       '不该算的没算 ' + state.blocked + '，看到箱子界面 ' + state.boxes + ' 次，' + JSON.stringify(fresh))
     if (fresh.notes != 3) throw Error('no notes')
     everlitJoinAsk(mc, 'power')
@@ -290,6 +293,7 @@ function everlitJoinTick(mc) {
   if (state.step == 'power') {
     if (!global.everlitJoinReply) return
     console.info('[everlit-join] power ' + JSON.stringify(global.everlitJoinReply))
+    state.prepared = global.everlitJoinReply.charge > 0
     state.helped = state.eager = 0
     everlitJoinAsk(mc, 'visit')
     return everlitJoinStep('visit')
@@ -315,6 +319,8 @@ function everlitJoinTick(mc) {
     if (need.done) {
       console.info('[everlit-join] helped ' + need.k + ' ' + state.tries)
       if (state.tries == 0) state.eager++
+      state.prepared = state.prepared && need.k == ['meal', 'stairs', 'call'][state.helped] &&
+        (need.k != 'meal' || need.fed == 3)
       state.helped++
       everlitJoinAsk(mc, need.more ? 'visit' : 'gather')
       return everlitJoinStep(need.more ? 'visit' : 'gather')
@@ -327,7 +333,8 @@ function everlitJoinTick(mc) {
   // 回月台等几秒，看三个人自己坐过来
   if (state.step == 'gather') {
     if (!global.everlitJoinReply || waited < 8000) return
-    everlitJoinCheck('三个人各按要求办妥才肯走', state.helped == 3 && state.eager == 0, '办妥 ' + state.helped + ' 个，没办就走的 ' + state.eager + ' 个')
+    everlitJoinCheck('三个人各按要求办妥才肯走', state.prepared && state.helped == 3 && state.eager == 0,
+      '充电、求助顺序和三份饭 ' + state.prepared + '，办妥 ' + state.helped + ' 个，没办就走的 ' + state.eager + ' 个')
     state.boxed = true
     everlitJoinAsk(mc, 'platform')
     return everlitJoinStep('return')
@@ -361,6 +368,8 @@ function everlitJoinTick(mc) {
     var crew = global.everlitJoinReply
     if (!crew) return
     everlitJoinCheck('月台通了电，三个人跟末班车到家', crew.folk == 3 && crew.runs == 1 && crew.notes == 0 && crew.power && crew.last && !crew.ticket, JSON.stringify(crew))
+    everlitJoinCheck('钟边顶太矮，玩家落得下，三个人换到站得直的地方', crew.low && crew.landed.length == 3 &&
+      crew.landed.every(function (at) { return at.clear && at.beside && at.tall > 1.9 }), JSON.stringify(crew.landed))
     global.everlitJoinLeave = true
     state.round = 2
     return everlitJoinStep('title')
