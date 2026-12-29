@@ -812,7 +812,10 @@ function everlitOldRoom(level, l) {
 // 楼里和月台都按脚下实际的高度放，铺了地毯不埋脚，半砖上不悬空。
 function everlitOldPeople(level, scope, s, live, here) {
   var changed = false
-  var spare // 座位站不下时另找的空位。三个人找的是同一片，一轮只找一次
+  // 空位按月台找。三人错开获救也共用一次等待，领地交还后马上重查。
+  if (live.foreign) live.seatWait = 0
+  else if (live.seatWait > 0) live.seatWait--
+  var spare
   s.leads.forEach(function (l, i) {
     var at = l.done ? {x: s.x + [-1, 1, 1][i], y: s.y + 1, z: s.z + [2, 2, -1][i]} : {x: l.px == null ? l.x : l.px, y: l.py == null ? l.y : l.py, z: l.pz == null ? l.z : l.pz}
     var near = here.some(function (p) { var dx = p.x - at.x, dz = p.z - at.z; return dx * dx + dz * dz <= 1600 })
@@ -825,12 +828,14 @@ function everlitOldPeople(level, scope, s, live, here) {
     if (l.done && live.foreign) return
     live.missing[i] = (live.missing[i] || 0) + 1
     if (l[key] && live.missing[i] < 5) return
-    // 月台上一轮没找到空位，隔五秒再找，不每秒翻一遍
-    if (l.done && live.missing[i] > 1 && live.missing[i] % 5 != 0) return
+    if (l.done && live.seatWait > 0) return
     var foot = !l.done && l.px == null ? null : everlitOldStand(level, at.x, at.y, at.z, EVERLIT_OLD_FOLK)
     if (foot == null && l.done) {
       if (spare === undefined) spare = everlitOldBeside(level, {x: s.x, y: s.y + 1, z: s.z}, 6, EVERLIT_OLD_FOLK)
-      if (!spare) return // 先留着进度，月台腾出地方再放人
+      if (!spare) {
+        live.seatWait = 5
+        return
+      }
       at = spare
     } else if (foot == null) {
       // 头一回放，或者原来那一格站不下了，就在楼里找

@@ -1046,6 +1046,44 @@ const tall = level => mob => {
     assert(t.city.entities.size === 3 && [...t.city.entities.values()].every(tall(t.city)))
     assert.equal(t.site(p).runs, 0)
   }
+  // 三人分头获救，同一座堵住的月台仍然只隔五秒找一次。认领交还时先看一眼空位。
+  {
+    const t = setup(), p = t.player(1)
+    t.ride(p)
+    for (let i = 0; i < 6; i++) t.old.opened(t.server, p, t.city)
+    const s = t.site(p), plot = DIM + ' ' + (s.x >> 4) + ' ' + (s.z >> 4), power = battery(40000)
+    t.plug(s, power)
+    for (let x = -7; x <= 7; x++) for (let z = -7; z <= 7; z++) {
+      t.city.getBlock(s.x + x, s.y + 3, s.z + z).set('minecraft:stone')
+      if (x || z) t.city.getBlock(s.x + x, s.y + 1, s.z + z).set('minecraft:white_carpet')
+    }
+    const scans = [], look = t.env.everlitOldBeside
+    let second = 0
+    t.env.everlitOldBeside = (...args) => {
+      if (args[0] === t.city && args[2] === 6) scans.push(second)
+      return look(...args)
+    }
+    for (second = 1; second <= 16; second++) {
+      if (second <= 3) {
+        const now = t.site(p)
+        now.leads[second - 1].done = true
+        t.old.keep(t.server, t.old.scope(p), now)
+      }
+      t.beat()
+    }
+    assert.deepEqual(scans, [1, 6, 11, 16], '错开获救时也只隔五秒找一次')
+    const before = power.stored
+    t.claims[plot] = ['someone']
+    for (const [x, z] of [[-1, 2], [1, 2], [1, -1]]) t.city.getBlock(s.x + x, s.y + 1, s.z + z).set('minecraft:air')
+    t.beat(8)
+    assert.deepEqual([t.city.entities.size, power.stored, scans.length], [0, before, 4])
+    delete t.claims[plot]
+    t.beat()
+    assert.equal(t.city.entities.size, 3, '收回月台的第一拍就放到已经腾出的座位')
+    assert(t.lit(p) && [...t.city.entities.values()].every(tall(t.city)))
+    assert.equal(t.back(p), 'last')
+    assert.deepEqual([t.over.entities.size, t.city.entities.size, t.site(p).runs, t.site(p).leads.length], [3, 0, 1, 0])
+  }
   // 月台堵着、三位没现身，灯亮着照样能一起走，到家的还是三位
   {
     const t = setup(), p = t.player(1), s = ready(t, p)
