@@ -704,9 +704,10 @@ function everlitBeaconGrowBlock(level, x, y, z) {
   return true
 }
 
-// 在 (x, z) 这一格上，从 centerY 往下 6 格到往上 12 格，每找到一株作物就催一次。返回催了几株。区块没加载返回 0。
+// 在 (x, z) 这一格上，从 centerY 往下 6 格到往上 12 格，每找到一株作物就催一次。返回催了几株。区块没生成好返回 0。
+// 不用 hasChunk：它只看有没有票，视距边上刚要到的区块也算“在”，一读方块主线程就停下来等。
 function everlitBeaconGrowAt(level, x, z, centerY) {
-  if (!level.hasChunk(x >> 4, z >> 4)) {
+  if (level.getChunkSource().getChunkNow(x >> 4, z >> 4) == null) {
     return 0
   }
   var grown = 0

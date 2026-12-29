@@ -31,12 +31,13 @@ function world(dim) {
     return 'minecraft:air'
   }
   const level = {dimension: dim, blocks, entities, loaded: () => true, dark: 0,
-    isLoaded: pos => level.loaded(pos), getChunk() {}, ready: true, tickets: [], hasChunk: () => level.ready,
-    getChunkSource: () => ({addRegionTicket: (type, chunk, distance, pos) => { assert.equal(type, 'portal'); level.tickets.push([chunk.x, chunk.z, distance]); assert.equal(chunk.x, pos.x >> 4) }}),
+    getChunk() {}, ready: true, tickets: [],
+    getChunkSource: () => ({getChunkNow: (x, z) => level.ready && level.loaded({x: x << 4, z: z << 4}) ? {} : null, addRegionTicket: (type, chunk, distance, pos) => { assert.equal(type, 'portal'); level.tickets.push([chunk.x, chunk.z, distance]); assert.equal(chunk.x, pos.x >> 4) }}),
     getSharedSpawnPos: () => ({getX: () => 0, getZ: () => 0}), getHeight: () => dim === OVER ? 64 : 102,
     canSeeSky: pos => pos.y > 101 || !(town(pos.x >> 4, pos.z >> 4).getBuildingId?.()),
     getBrightness: () => level.dark,
     getBlock(x, y, z) {
+      assert(level.ready, '区块没生成好就去读方块，真服务器会停下来等')
       const k = key(x, y, z)
       return {x, y, z, get id() { return blocks.get(k)?.id || base(x, y, z) }, get properties() { return blocks.get(k)?.props || new Map([['lit', 'false']]) },
         hasTag: tag => tag === 'forge:glass' && /glass$/.test(blocks.get(k)?.id || ''),

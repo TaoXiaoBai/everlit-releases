@@ -26,8 +26,9 @@ function everlitOldPos(x, y, z) {
   return new (Java.loadClass('net.minecraft.core.BlockPos'))(x, y, z)
 }
 
-function everlitOldLoaded(level, x, y, z) {
-  return level != null && level.isLoaded(everlitOldPos(x, y, z))
+// 区块真的生成好了才算。isLoaded 和 hasChunk 只看有没有票：票刚留下就答“在”，一读方块全服就陪着等它生成。
+function everlitOldLoaded(level, x, z) {
+  return level != null && level.getChunkSource().getChunkNow(x >> 4, z >> 4) != null
 }
 
 function everlitOldRead(server) {
@@ -253,7 +254,7 @@ function everlitOldCall(server, p, w) {
   var s = everlitOldRead(server).sites[w.scope]
   if (!s) return ++w.hunt > 180 ? 'late' : 'wait'
   var level = server.getLevel(EVERLIT_OLD_DIM)
-  if (level.hasChunk(s.x >> 4, s.z >> 4)) return everlitOldBoard(server, p, w)
+  if (everlitOldLoaded(level, s.x, s.z)) return everlitOldBoard(server, p, w)
   // 留一张十五秒的临时票，让街区在后台生成，不让全服陪着等。
   if (w.left % 10 == 0) everlitOldTicket(level, s)
   return --w.left < 0 ? 'late' : 'wait'
@@ -488,7 +489,7 @@ function everlitOldPeople(server, level, scope, book, here) {
   s.leads.forEach(function (l, i) {
     var at = l.done ? {x: s.x + [-1, 1, 1][i], y: s.y + 1, z: s.z + [2, 2, -1][i]} : {x: l.px == null ? l.x : l.px, y: l.py == null ? l.y : l.py, z: l.pz == null ? l.z : l.pz}
     var near = here.some(function (p) { var dx = p.x - at.x, dz = p.z - at.z; return dx * dx + dz * dz <= 1600 })
-    if (!near || !everlitOldLoaded(level, at.x, at.y, at.z)) return
+    if (!near || !everlitOldLoaded(level, at.x, at.z)) return
     var key = l.done ? 'seat' : 'id'
     if (everlitOldEntity(level, l[key])) {
       live.missing[i] = 0
@@ -649,7 +650,7 @@ function everlitOldBeat(server) {
     if (!s) return
     var live = global.everlitOldtownLive[scope]
     if (!live) live = global.everlitOldtownLive[scope] = {beats: 0, window: null, missing: [], x: s.x, z: s.z, lit: false}
-    if (everlitOldLoaded(level, s.x, s.y, s.z)) {
+    if (everlitOldLoaded(level, s.x, s.z)) {
       if (everlitOldBuild(level, s)) changed = true
       var on = everlitOldPower(server, level, scope, s, live, groups[scope])
       if (on != s.lit) {

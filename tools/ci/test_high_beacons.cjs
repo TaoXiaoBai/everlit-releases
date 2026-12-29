@@ -140,6 +140,10 @@ let draws=0
 env.Math=Object.create(Math)
 for(const name of ['E','PI','LN10','LN2','LOG2E','LOG10E','SQRT1_2','SQRT2'])Object.defineProperty(env.Math,name,{value:undefined})
 env.Math.random=()=>{draws++;return 0.5}
+// 刚要到、还没生成好的区块要跳过，读一格就会让主线程停下来等
+const pending={hasChunk:()=>true,isLoaded:()=>true,getChunkSource:()=>({getChunkNow:()=>null}),
+  getBlock(){assert.fail('读了没生成好的区块')},getBlockState(){assert.fail('读了没生成好的区块')}}
+assert.equal(api.growAt(pending,1000,1000,70),0)
 env.everlitBeaconGrowAt=()=>1
 for(const builderUntil of [0,100]) {
   const cost=n=>{
