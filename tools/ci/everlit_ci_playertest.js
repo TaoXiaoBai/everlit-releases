@@ -732,6 +732,10 @@ function everlitPlayertestRun(server, player) {
 
 function everlitPlayertestLightGroup(server, player, n) {
   everlitPlayertestGroup(n + ' 级灯塔右键点灯', function () { everlitPlayertestLight(server, player, n) })
+  // 散页用独立的临时双箱。即便码头失败，也保留它的错误并继续抽完 80 张表。
+  if (n == 1) everlitPlayertestGroup('散页抽样', function () {
+    everlitPlayertestLeaves(server, player.level, Math.floor(player.x) + 2, 250, Math.floor(player.z) + 3)
+  })
 }
 
 // 门槛表里的每一个维度：没有阶段标记时被拦，有了放行。
@@ -767,6 +771,31 @@ var EVERLIT_PLAYERTEST_PARTS = {
   7: { casing: 'everlit:beacon_casing_t2', lens: 'everlit:beacon_lens_t6', brazier: 'everlit:everlit_lamp', coil: 'everlit:beacon_coil_t6', wick: 'everlit:wick_l7' }
 }
 
+// 一次性测试世界的出生点可能在山顶。搭一级塔前，先给码头留出验收区和两根越界栅栏的空位。
+// 只在原来的水平位置查六层，最高探到 315。找不到就明确报错，不清空山体。
+function everlitPlayertestDockY(level, x, start, z) {
+  var Pos = Java.loadClass('net.minecraft.core.BlockPos')
+  for (var y = start; y <= 310; y += 12) {
+    var clear = true
+    for (var dx = -6; dx <= 5 && clear; dx++) {
+      for (var dz = -5; dz <= 5 && clear; dz++) {
+        if (dx == -6 && dz != 0) continue
+        if (!level.isLoaded(new Pos(x + dx, y, z + dz))) throw Error('码头自测区块未加载')
+        var low = dx == -6 ? 2 : -3
+        var high = dx == -6 ? 2 : (dx == -4 && dz == 0 ? 5 : 4)
+        for (var dy = low; dy <= high; dy++) {
+          if (String(level.getBlock(x + dx, y + dy, z + dz).id) != 'minecraft:air') {
+            clear = false
+            break
+          }
+        }
+      }
+    }
+    if (clear) return y
+  }
+  throw Error('码头自测缺少空场地，已查到 Y=315')
+}
+
 // 搭一座 n 级灯塔，让真玩家拿着对应的灯芯右键核心座，看登记、进度和增益。
 function everlitPlayertestLight(server, player, n, keepProgress) {
   var api = global.everlitBeacon
@@ -783,6 +812,7 @@ function everlitPlayertestLight(server, player, n, keepProgress) {
   var x = Math.floor(player.x) + 6
   var y = 250
   var z = Math.floor(player.z)
+  if (n == 1 && !keepProgress) y = everlitPlayertestDockY(level, x - 4, y, z + 3)
   var dim = String(level.dimension)
   var half = spec.half
   var top = spec.height - 1
@@ -1240,7 +1270,6 @@ function everlitPlayertestHarbor(server, player, n, x, y, z) {
       everlitPlayertestRecord('现场巡检 · 补回后登记并保留样品', records.getOrStartProgress(sample).isDone() && left() == 2, '')
       records.revoke(sample, 'record')
       records.revoke(panel, 'record')
-      everlitPlayertestLeaves(server, level, x, y, z)
       server.runCommandSilent('advancement revoke ' + everlitPlayertestTarget(player) + ' only everlit:quay/2c')
     }
   } finally {

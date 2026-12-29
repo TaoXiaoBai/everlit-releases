@@ -262,3 +262,38 @@ function leafQueueTest(options) {
 for (const options of [{}, {late:true}, {length:79}, {stop:true}, {broken:true}, {throws:true,extra:true}]) {
   leafQueueTest(options)
 }
+
+// 一级灯塔的码头测试先独立选址。真实地形不可被当作测试材料。
+{
+  const terrain = occupied => ({
+    isLoaded: () => true,
+    getBlock(x,y,z) {
+      assert.ok(y >= 247 && y <= 315)
+      return {id: occupied(x,y,z) ? 'minecraft:stone' : 'minecraft:air'}
+    }
+  })
+  const y = pred => ctx.everlitPlayertestDockY(terrain(pred),-1,250,10)
+  assert.equal(y(() => false),250)
+  assert.equal(y((x,h) => h <= 255),262)
+  assert.equal(y((x,h,z) => x === -7 && h === 252 && z === 10),262)
+  assert.equal(y((x,h,z) => x === -5 && h === 255 && z === 10),262)
+  assert.equal(y((x,h,z) => x === 4 && h === 247 && z === 15),262)
+  assert.equal(y((x,h) => h <= 306),310)
+  assert.throws(() => y(() => true),/码头自测缺少空场地/)
+  assert.throws(() => ctx.everlitPlayertestDockY({isLoaded: () => false},0,250,0),/区块未加载/)
+  const box = {global:{},PlayerEvents:{loggedIn(){}},ForgeEvents:{onEvent(){}},Java:{loadClass:()=>class{}}}
+  vm.runInNewContext(harness,box)
+  let samples = 0
+  const world = {}
+  box.everlitPlayertestLight = () => { throw Error('occupied') }
+  box.everlitPlayertestLeaves = (srv,level,x,h,z) => {
+    assert.equal(level,world)
+    assert.deepEqual([x,h,z],[-1,250,10])
+    samples++
+  }
+  for (const n of [1,2]) box.everlitPlayertestLightGroup({}, {level:world,x:-2.5,z:7.5},n)
+  assert.equal(samples,1)
+  assert.equal(box.EVERLIT_PLAYERTEST_RESULTS.length,2)
+  assert.ok(box.EVERLIT_PLAYERTEST_RESULTS.every(r => !r.ok && r.detail.includes('occupied')))
+  console.log('Dock clearance, both boundary cells, height limit, failure retention and independent leaf scheduling passed.')
+}
