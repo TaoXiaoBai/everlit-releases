@@ -722,7 +722,7 @@ def main(out_dir: Path) -> int:
             bad.append("自测没有跑到最后一步")
         # 机器实跑和各条“记录”的明细直接打进摘要：产物下载不方便时，日志里也看得到
         notes = [r for r in results if r["name"].startswith((
-            "机器实跑", "记录：", "任务书 · 登录同步大小", "合成：rune_socket_t2",
+            "机器实跑", "记录：", "任务书 · 登录同步大小", "登录名单 · 最大的一张", "合成：rune_socket_t2",
             "合成：kindling_blank_expedition_t2", "合成：kindling_blank_builder_t2", "合成：kiln_batch_"
         ))]
         if notes:

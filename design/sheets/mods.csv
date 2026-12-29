@@ -10,6 +10,7 @@ ftb-chunks-forge,cf,framework,2.1,FTB Chunks,10218557,序章领地认领与离�
 ftb-library-forge,cf,framework,0.1,FTB Library,,只在 CurseForge
 ftb-xmod-compat,cf,framework,0.1,FTB XMod Compat,,只在 CurseForge
 item-filters,cf,framework,0.1,Item Filters,,任务书里“任意原木”这类按标签算的条件要靠它。用 CurseForge 源：Modrinth 上最新的是 build.53，FTB Quests 要求 build.55 以上
+packet-fixer,cf,framework,3.1,Packet Fixer,7872374,把登录时单个数据包的上限从 1 MiB 提到 8 MiB。物品名单约 1.4 MB。少了它谁都进不了独立服务器，客户端和专服都要装
 embeddium,mr,perf,0.1,Embeddium,,
 modernfix,mr,perf,0.1,ModernFix,,
 ferrite-core,mr,perf,0.1,FerriteCore,,

@@ -2614,6 +2614,18 @@ class Expansion(unittest.TestCase):
         self.assertEqual(len(entry), 1)
         self.assertIsNot(entry[0].get("preserve"), True)
 
+    def test_login_names_fit(self):
+        """四万多个物品的名单超过原版 1 MiB 的单包上限。少了这个模组或这份配置，谁都进不了独立服务器。"""
+        import tomllib
+        root = ci_inputs.ROOT / "pack"
+        mod = tomllib.loads((root / "mods/packet-fixer.pw.toml").read_text(encoding="utf-8"))
+        self.assertEqual(mod["side"], "both")
+        rows = dict(line.split("=", 1) for line in (root / "config/packetfixer.properties").read_text(encoding="utf-8").splitlines()
+                    if line and not line.startswith("#"))
+        self.assertEqual(rows["allSizesUnlimited"], "false")
+        self.assertEqual(int(rows["packetSize"]), 8 * 1024 * 1024)
+        self.assertEqual((rows["varInt21"], rows["varInt"], rows["varLong"]), ("3", "5", "10"))
+
     def test_main_menu_assets(self):
         """主菜单：冰与火自带的菜单关掉，原版菜单的贴图由本包顶替，尺寸和原版画的区域对得上。"""
         import struct

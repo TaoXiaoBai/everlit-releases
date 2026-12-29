@@ -1143,6 +1143,10 @@ file = "config/modernfix-mixins.properties"
 hash = "b15092149fca23795a521314869a633604e40f6e472fd413532d808c89af1221"
 
 [[files]]
+file = "config/packetfixer.properties"
+hash = "07f0389c1aa7c56dcad993ac03bb99ed50f2c4b386aeb507db6d360079c2088b"
+
+[[files]]
 file = "config/supplementaries-client.toml"
 hash = "e44c5f1cd8e428deaf2ab3b0ecdce9668f741bf2c8b21bc524b8b7e61e9111f1"
 
@@ -9077,6 +9081,11 @@ metafile = true
 [[files]]
 file = "mods/oceans-delight.pw.toml"
 hash = "57f6793fdca748db18eb33a34344f68804e881af07c5e032073d8b33ee683a54"
+metafile = true
+
+[[files]]
+file = "mods/packet-fixer.pw.toml"
+hash = "c1629f045dd324a286871a1d2503bb0cf22cdb8a354da2d07dc7cef3e9afcada"
 metafile = true
 
 [[files]]

@@ -174,6 +174,21 @@ function everlitSelftestQuestSync() {
   }
 }
 
+// 进独立服务器时，Forge 把每张注册表的名单各发一个包。单机走内存不受限，联机时超过上限谁都进不来。
+// 上限在 config/packetfixer.properties。登录那一段还没有压缩，再大也不能超过帧头三个字节能写的 2,097,151。
+function everlitSelftestLoginNames() {
+  var limit = 2000000
+  var rows = []
+  var tables = Java.loadClass('net.minecraftforge.registries.RegistryManager').ACTIVE.takeSnapshot(false).entrySet().iterator()
+  while (tables.hasNext()) {
+    var table = tables.next()
+    rows.push([String(table.getKey()), Number(table.getValue().getPacketData().readableBytes())])
+  }
+  rows.sort(function (a, b) { return b[1] - a[1] })
+  everlitSelftestRecord('登录名单 · 最大的一张', rows.length > 10 && rows[0][1] <= limit,
+    rows.slice(0, 4).map(function (row) { return row[0] + ' ' + row[1] }).join('，') + ' 字节，上限 ' + limit)
+}
+
 function everlitSelftestQuests(server) {
   var expected = JsonIO.read(EVERLIT_SELFTEST_OUT + 'quests_expected.json')
   if (expected == null) {
@@ -4796,6 +4811,7 @@ ServerEvents.loaded(function (event) {
     everlitSelftestGroup('实地勘察', function () { everlitSelftestSurveys(server) })
     everlitSelftestGroup('现场巡检', function () { everlitSelftestInspections(server) })
     everlitSelftestGroup('任务书登录同步', everlitSelftestQuestSync)
+    everlitSelftestGroup('登录名单', everlitSelftestLoginNames)
     everlitSelftestGroup('任务书', function () { everlitSelftestQuests(server) })
     everlitSelftestGroup('探针', function () { everlitSelftestProbePlant(server) })
     // 搜首领的住处可能很慢。先把前面的结果存一份，万一搜索卡住，前面的结果还在。
