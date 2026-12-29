@@ -85,7 +85,7 @@ var EVERLIT_JOIN_LANDED = []
 EntityEvents.spawned('minecraft:villager', function (event) {
   var v = event.entity
   if (String(event.level.dimension) != 'minecraft:overworld' || !v.hasCustomName()) return
-  EVERLIT_JOIN_LANDED.push({x: Math.floor(v.x), y: Number(v.y), z: Math.floor(v.z), tall: Math.round(Number(v.getBbHeight()) * 100) / 100, clear: !!event.level.noCollision(v)})
+  EVERLIT_JOIN_LANDED.push({x: Math.floor(v.x), y: Number(v.y), z: Math.floor(v.z), tall: Math.round(Number(v.getBbHeight()) * 100) / 100, clear: !!event.level.noCollision(v.getBoundingBox())})
 })
 
 ServerEvents.commandRegistry(function (event) {

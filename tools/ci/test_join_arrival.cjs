@@ -189,6 +189,19 @@ function chapter({missing = false, usedBox = false, earlyNote = false, meals = 3
   for (const wrong of [{stubborn: true}, {empty: true}]) { const run = chapter(wrong); assert(!run.people && run.bad.length, JSON.stringify(wrong)) }
 }
 
+// 三位落地那一刻的记录：只记主世界里有名字的村民，碰撞盒要用村民自己的。真游戏里直接传实体会因为重载分不清而报错。
+{
+  let land
+  const env = vm.createContext({Java: {loadClass: () => class {}}, ServerEvents: {commandRegistry() {}}, EntityEvents: {spawned: (type, f) => { assert.equal(type, 'minecraft:villager'); land = f }}})
+  vm.runInContext(fs.readFileSync('tools/ci/join/server.js', 'utf8'), env)
+  const box = {}, mob = {x: 3.5, y: 64, z: -2.5, hasCustomName: () => true, getBbHeight: () => 1.9500000476837158, getBoundingBox: () => box}
+  const level = {dimension: over, noCollision: arg => { assert.equal(arg, box); return true }}
+  land({entity: mob, level})
+  land({entity: {...mob, hasCustomName: () => false}, level})
+  land({entity: mob, level: {...level, dimension: city}})
+  assert.deepEqual(JSON.parse(JSON.stringify(env.EVERLIT_JOIN_LANDED)), [{x: 3, y: 64, z: -3, tall: 1.95, clear: true}])
+}
+
 // 服务端必须看到原版箱子及其方块实体。拆掉箱子或换成别的容器，均不能算漏斗倒出了战利品。
 {
   const env = vm.createContext({Java: {loadClass: () => class {}}, ServerEvents: {commandRegistry() {}}, EntityEvents: {spawned() {}}})
