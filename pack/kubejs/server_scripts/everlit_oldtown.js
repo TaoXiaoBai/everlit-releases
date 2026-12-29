@@ -1,5 +1,5 @@
 // 旧城 · 末班车。主手拿指南针，蹲下右击主世界的钟，去队伍自己的旧城月台；在月台的钟上再来一次就回来。
-// 模组自带的“床加头骨”入口会把人放进墙里，已经在 defaultconfigs 里关掉，进出都走这里。
+// 模组自带的“床加头骨”入口可能把人放进墙里，已经在 defaultconfigs 里关掉，进出都走这里。
 // 月台按正式队伍开，一队一座，记在世界存档里。只在玩家附近、已经载入的区块里动手，不强加载，不删玩家的方块。
 var EVERLIT_OLD_DIM = 'lostcities:lostcity'
 var EVERLIT_OLD_KEY = 'everlit_oldtown_v1'

@@ -87,7 +87,7 @@ function everlitTourSteps(mc) {
   }
   function book() { add('', 2500, function () { Quests.openGui() }) }
   function tier(tag) {
-    add('tier-pick-' + tag, 2600, function () { global.everlitTierNotice({left: 20, single: true}) })
+    add('tier-pick-' + tag, 900, function () { global.everlitTierNotice({left: 20, single: true}) })
     add('tier-traveler-' + tag, 900, function () { global.everlitTierView().buttons.traveler.onPress() })
     add('tier-expert-' + tag, 900, function () {
       global.everlitTierView().buttons.back.onPress()
@@ -103,57 +103,96 @@ function everlitTourSteps(mc) {
     add('', 2600, function () {})
   }
 
-  function lc(name, wait, command, open, close) {
-    add(name, wait, function (m) { if (open) open(m); global.everlitTourCommand = 'lc ' + command }, close)
-  }
-  look(1280, 720, 3, 'zh_cn')
-  look(1280, 720, 3, 'zh_cn')
-  // 任务书新的一页和挑战页
-  add('', 25000, function () { global.everlitTourCommand = 'lc finish' })
-  add('', 2000, function (m) { m.setScreen(null) })
+  look(1280, 720, 3, '')
+  tier('zh-s3')
+  look(1280, 720, 2, '')
+  tier('zh-s2')
+  look(1280, 720, 1, '')
+  tier('zh-s1')
+  look(1280, 720, 3, 'en_us')
+  tier('en-s3')
+  opening('en')
+  look(854, 480, 2, '')
+  tier('en-small')
+
+  // 任务全部做完再看书，藏着的页也看得到。
+  look(1280, 720, 2, 'zh_cn')
+  add('', 25000, function () { global.everlitTourCommand = 'ftbquests change_progress @a complete 1' })
+  add('', 3000, function (m) { m.setScreen(null) })
   book()
-  var files = new (Java.loadClass('java.util.ArrayList'))(Quests.INSTANCE.getAllChapters())
-  for (var i2 = 0; i2 < files.size(); i2++) {
-    (function (chapter, name) {
-      if (name != 'oldtown' && name != 'affairs_challenge' && name != 'vigil') return
-      add('book-' + name, 900, function () { everlitTourChapter(chapter) })
-      if (name != 'oldtown') return
-      var qs = chapter.getQuests()
-      for (var j = 0; j < qs.size(); j += 3) (function (quest, n) {
-        add('quest-old-' + n, 700, function () { var gui = everlitTourBook(); gui.closeQuest(); gui.selectChapter(chapter); gui.viewQuest(quest) })
-      })(qs.get(j), j)
-    })(files.get(i2), String(files.get(i2).getFilename()))
+  var chapters = new (Java.loadClass('java.util.ArrayList'))(Quests.INSTANCE.getAllChapters())
+  var all = []
+  for (var i = 0; i < chapters.size(); i++) {
+    (function (chapter, at) {
+      add('book-' + ('00' + at).slice(-3) + '-' + String(chapter.getFilename()), 350, function () { everlitTourChapter(chapter) })
+      var quests = chapter.getQuests()
+      for (var j = 0; j < quests.size(); j++) {
+        var quest = quests.get(j)
+        var lines = new (Java.loadClass('java.util.ArrayList'))(quest.getDescription())
+        var size = 0
+        for (var k = 0; k < lines.size(); k++) size += String(lines.get(k).getString()).length
+        all.push({quest: quest, chapter: chapter, size: size, title: String(quest.getTitle().getString()), at: all.length})
+      }
+    })(chapters.get(i), i)
   }
-  add('items-first', 4000, function (m) {
-    Java.loadClass('dev.emi.emi.api.EmiApi').setSearchText('@everlit')
-    m.setScreen(new (Java.loadClass('net.minecraft.client.gui.screens.inventory.InventoryScreen'))(m.player))
-  }, function (m) { m.setScreen(null) })
-  lc('', 15000, 'mark home-before')
-  lc('', 4000, 'deny')
-  lc('', 1000, 'where after-deny')
-  lc('tower-old-platform', 75000, 'ride')
-  lc('', 1000, 'where after-ride')
-  lc('', 30000, 'mark city')
-  lc('', 6000, 'chests')
-  lc('', 3000, 'leads')
-  lc('', 5000, 'power')
-  lc('tower-old-lit', 6000, 'where lit')
-  for (var n = 0; n < 3; n++) {
-    lc('', 14000, 'visit ' + n)
-    lc('tower-old-person-' + n, 2500, 'face ' + n)
-    lc('', 1500, 'help ' + n)
+  // 单个任务：字最多的二十四个、所有图纸，再隔一段抽一个。
+  var picked = all.slice().sort(function (a, b) { return b.size - a.size }).slice(0, 24)
+  all.forEach(function (row) {
+    if ((row.title.indexOf('图纸') >= 0 || row.at % 170 == 7) && picked.indexOf(row) < 0 && picked.length < 60) picked.push(row)
+  })
+  function details(tag) {
+    picked.forEach(function (row) {
+      add('quest-' + String(row.quest.getCodeString()).toLowerCase() + '-' + tag, 450, function () {
+        var gui = everlitTourBook()
+        gui.closeQuest()
+        gui.selectChapter(row.chapter)
+        gui.viewQuest(row.quest)
+      })
+    })
   }
-  lc('tower-old-seats', 9000, 'platform')
-  lc('', 12000, 'last')
-  lc('tower-old-home', 1500, 'where after-last')
-  lc('', 20000, 'ride again')
-  lc('', 1000, 'where second-ride')
-  lc('', 1000, 'chests')
-  lc('', 4000, 'die', function (m) { m.options.hideGui = false })
-  add('', 8000, function (m) { m.player.respawn(); m.setScreen(null) })
-  lc('', 1000, 'where after-death')
-  lc('', 60000, 'mark home-after')
-  lc('', 1000, 'mark end')
+  look(1280, 720, 3, '')
+  book()
+  details('zh')
+  look(1280, 720, 3, 'en_us')
+  book()
+  details('en')
+
+  // 自己的物品和方块在 EMI 里的样子。
+  function items(tag, text) {
+    add('items-' + tag, 4000, function (m) {
+      Java.loadClass('dev.emi.emi.api.EmiApi').setSearchText(text || '@everlit')
+      m.setScreen(new (Java.loadClass('net.minecraft.client.gui.screens.inventory.InventoryScreen'))(m.player))
+    })
+  }
+  look(1280, 720, 3, 'zh_cn')
+  items('s3')
+  look(1280, 720, 2, '')
+  ;['二阶', '三阶', '四阶', '五阶', '六阶', '七阶', '灯塔', '声望币', '专家'].forEach(function (word, i) { items('s2-' + i, '@everlit ' + word) })
+  look(1280, 720, 1, '')
+  items('s1')
+
+  // 九级灯塔的外形，搭塔和站位由服务端脚本做。
+  look(1280, 720, 3, '')
+  for (var n = 1; n <= 9; n++) {
+    (function (tier) {
+      add('tower-' + tier, 9000, function (m) {
+        m.options.hideGui = true
+        global.everlitTourCommand = 'tower ' + tier
+      }, function (m) { m.options.hideGui = false })
+    })(n)
+  }
+
+  // 主菜单。离开世界要交给客户端脚本做。
+  add('', 6000, function () { global.everlitTourLeave = true })
+  function menu(tag) {
+    add('menu-' + tag, 1500, function (m) { m.setScreen(new (Java.loadClass('net.minecraft.client.gui.screens.TitleScreen'))()) })
+  }
+  menu('zh')
+  add('menu-zh-later', 9000, function () {})
+  add('', 800, function (m) { everlitTourSize(m, 854, 480) })
+  menu('zh-small')
+  add('', 800, function (m) { everlitTourSize(m, 1280, 720); everlitTourLang(m, 'en_us') })
+  menu('en')
   return steps
 }
 

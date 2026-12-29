@@ -378,6 +378,9 @@ class Expansion(unittest.TestCase):
         self.assertEqual(sum(r["xp_levels"] for q in page["quests"] for r in q.get("rewards", [])), 16)
         common = tomllib.loads((root / "pack/config/lostcities/common.toml").read_text(encoding="utf-8"))["profiles"]
         self.assertEqual(common["dimensionsWithProfiles"], ["lostcities:lostcity=everlit"])
+        # 新算法规划城际高架网，换一片地方就卡全服十秒左右
+        profile = json.loads((root / "pack/config/lostcities/profiles/everlit.json").read_text(encoding="utf-8"))
+        self.assertEqual(profile["lostcity"]["highwayGenerationMode"], "LEGACY")
         server = tomllib.loads((root / "pack/defaultconfigs/lostcities-server.toml").read_text(encoding="utf-8"))["profiles"]
         self.assertEqual((server["specialBedBlock"], server["selectedProfile"]), ("minecraft:barrier", ""))
         subprocess.run(["node", "tools/ci/test_oldtown.cjs"], cwd=root, check=True)
@@ -2647,8 +2650,12 @@ class Expansion(unittest.TestCase):
         self.assertIsNot(entry[0].get("preserve"), True)
 
     def test_quest_lines_miss_other_quests(self):
-        """挑战页的连线不从别的任务身上穿过去。同一行里挨个连过去的除外。"""
-        page = self.pages["challenge"]
+        """挑战页和旧城页的连线不从别的任务身上穿过去。同一行里挨个连过去的除外。"""
+        for name in ("challenge", "oldtown"):
+            with self.subTest(page=name):
+                self.lines_miss(self.pages[name])
+
+    def lines_miss(self, page):
         spots = {q["key"]: q["pos"] for q in page["quests"]}
         for quest in page["quests"]:
             if quest.get("hide_dependency_lines"):
