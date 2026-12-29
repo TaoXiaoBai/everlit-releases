@@ -66423,8 +66423,8 @@
      ],
      "text": [
       "第5章 · 远征会",
-      "Nullscape",
-      "末地外岛地形有变化。第四章点灯后进入末地，先标安全平台，再定跨岛路线。"
+      "Nullscape / The Lost Cities",
+      "末地外岛地形有变化。第四章点灯后进入末地，先标安全平台，再定跨岛路线。同一次点灯后还能坐末班车去旧城，见「旧城 · 末班车」。"
      ],
      "tasks": [
       {
@@ -112725,6 +112725,480 @@
      "rewards": [
       {
        "xp_levels": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "oldtown",
+   "file": "oldtown",
+   "title": "旧城 · 末班车",
+   "group": "harbor",
+   "icon": "minecraft:bell",
+   "subtitle": [
+    "第四次点灯后选做。放一口钟，主手拿指南针，蹲下右击它。",
+    "进一座停了电的旧城，给月台通上电，把留下的三个人接回家。三档难度都能做。"
+   ],
+   "quests": [
+    {
+     "key": "oldtown_arrive",
+     "title": "末班车还在开",
+     "icon": "minecraft:bell",
+     "pos": [
+      0,
+      0
+     ],
+     "deps": [
+      "ch4_light"
+     ],
+     "text": [
+      "北边那座旧城停电以后，人陆续走了，只有末班车还照常开。",
+      "在主世界放一口钟。钟没有配方，村子里有，用镐敲下来，也能找铁匠买。主手拿指南针，蹲下右击它就上车。",
+      "",
+      "一支队伍一座月台，落在城区中间。站到月台的钟边再来一次就能回去。死在城里照常回床边，路上掉的东西还在城里。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:oldtown/arrive",
+       "name": "坐末班车到旧城月台"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "oldtown_high",
+     "title": "站到楼顶",
+     "icon": "minecraft:spyglass",
+     "pos": [
+      2,
+      2.5
+     ],
+     "deps": [
+      "oldtown_arrive"
+     ],
+     "text": [
+      "先上高处看看这座城有多大。找一栋五层以上的楼，从里面一层层上去，站到露天的楼顶。",
+      "楼里的刷怪笼还在转，带够火把。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:oldtown/high",
+       "name": "登上一栋五层以上的楼顶"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "oldtown_deep",
+     "title": "地下室",
+     "icon": "minecraft:iron_door",
+     "pos": [
+      4,
+      2.5
+     ],
+     "deps": [
+      "oldtown_arrive"
+     ],
+     "text": [
+      "有的楼往下还有一两层。找到楼梯口下去看一眼，存粮和工具多半放在那里。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:oldtown/deep",
+       "name": "下到一栋楼的地下室"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "oldtown_sights",
+     "title": "认路",
+     "icon": "minecraft:filled_map",
+     "pos": [
+      6,
+      2.5
+     ],
+     "deps": [
+      "oldtown_arrive"
+     ],
+     "text": [
+      "图书馆、镇公所、商场、中心大楼、电台、路边的加油站，走进其中三种。以后听人说地方，心里就有数了。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:oldtown/sights",
+       "name": "走进三种不同的大楼"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 1
+      }
+     ]
+    },
+    {
+     "key": "oldtown_nest",
+     "title": "让楼道安静下来",
+     "icon": "minecraft:spawner",
+     "pos": [
+      8,
+      2.5
+     ],
+     "deps": [
+      "oldtown_arrive"
+     ],
+     "text": [
+      "楼里夜夜有动静，是刷怪笼没停。亲手拆掉五个。插满火把只能让它歇着，拆掉才算完。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:oldtown/nest",
+       "name": "在旧城拆掉五个刷怪笼"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 2
+      }
+     ]
+    },
+    {
+     "key": "oldtown_note",
+     "title": "箱底的字条",
+     "icon": "minecraft:paper",
+     "pos": [
+      2,
+      0
+     ],
+     "deps": [
+      "oldtown_arrive"
+     ],
+     "text": [
+      "还有人没走。月台有了以后，在城里打开没人动过的箱子，第一只箱底就压着一张字条，写着他在哪栋楼、哪一层。",
+      "字条翻到以后，在城里的队员都会收到坐标。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:oldtown/note",
+       "name": "在旧城的箱子里翻到一张字条"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "oldtown_home",
+     "title": "先把消息带回去",
+     "icon": "minecraft:compass",
+     "pos": [
+      4,
+      1.25
+     ],
+     "deps": [
+      "oldtown_note"
+     ],
+     "text": [
+      "不用一趟办完。回来补给，备好饭、灯和第二口钟再去。月台和字条都会留着。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:oldtown/home",
+       "name": "带着字条坐车回来"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "oldtown_three",
+     "title": "三张字条",
+     "icon": "minecraft:writable_book",
+     "pos": [
+      4,
+      0
+     ],
+     "deps": [
+      "oldtown_note"
+     ],
+     "text": [
+      "开到第三只、第六只没人动过的箱子，还会各翻出一张。三个人散在不同的楼里，都在月台一百多格以内。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:oldtown/three",
+       "name": "翻齐三张字条"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "oldtown_meal",
+     "title": "值班的厨子",
+     "icon": "minecraft:cooked_beef",
+     "pos": [
+      6,
+      -1.25
+     ],
+     "deps": [
+      "oldtown_three"
+     ],
+     "text": [
+      "他守着空灶台，挑嘴得很。每样只收一份，要三样不一样的，每份至少补六点饥饿值。",
+      "说完话，他自己会走去月台等车。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:oldtown/meal",
+       "name": "给值班的厨子送三样热饭"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "oldtown_stairs",
+     "title": "守楼的人",
+     "icon": "minecraft:lantern",
+     "pos": [
+      6,
+      0
+     ],
+     "deps": [
+      "oldtown_three"
+     ],
+     "text": [
+      "楼道黑了太久，他不敢下楼。在他身边放灯，让他站的地方方块亮度到 12，再空手和他说话。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:oldtown/stairs",
+       "name": "让守楼的人看得见路"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "oldtown_call",
+     "title": "听钟的人",
+     "icon": "minecraft:bell",
+     "pos": [
+      6,
+      1.25
+     ],
+     "deps": [
+      "oldtown_three"
+     ],
+     "text": [
+      "她只信钟声。在她五格以内放一口钟，再让月台亮着灯，和她说话。",
+      "月台没电，那头就没有回应。先去看「给月台通电」。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:oldtown/call",
+       "name": "让听钟的人听见月台的钟"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "oldtown_last",
+     "title": "末班车",
+     "icon": "minecraft:minecart",
+     "pos": [
+      8,
+      0
+     ],
+     "deps": [
+      "oldtown_meal",
+      "oldtown_stairs",
+      "oldtown_call",
+      "oldtown_power"
+     ],
+     "text": [
+      "三个人都坐到月台上了。让灯亮着，蹲下右击月台的钟，站在月台边上的队员一起走。",
+      "他们会在发车人的那口钟旁边住下，和普通村民一样干活、做生意。先在那边备好床和工作台。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:oldtown/last",
+       "name": "带三个人坐末班车回家"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 5
+      }
+     ]
+    },
+    {
+     "key": "oldtown_again",
+     "title": "下一班",
+     "icon": "minecraft:powered_rail",
+     "pos": [
+      10,
+      0
+     ],
+     "deps": [
+      "oldtown_last"
+     ],
+     "text": [
+      "城里不止三个人。送走一批以后再去翻箱子，字条会写到别的楼，要的东西也轮着换。想接多少趟都行，凭据只记到第二趟。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:oldtown/again",
+       "name": "再接一批人回来"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ]
+    },
+    {
+     "key": "oldtown_power",
+     "title": "给月台通电",
+     "icon": "minecraft:redstone_lamp",
+     "pos": [
+      2,
+      -2.5
+     ],
+     "deps": [
+      "oldtown_arrive"
+     ],
+     "text": [
+      "月台的钟北边两格有一块铜板。在它上面放一只能储电、能往外放电的方块，电池、电容、能量立方都行，里面要有电。",
+      "灯亮着每秒耗 400 FE。亮灯时，月台四周 48 格内不会自然刷怪。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:oldtown/power",
+       "name": "让月台的四盏灯亮起来"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "oldtown_steady",
+     "title": "亮满五分钟",
+     "icon": "minecraft:clock",
+     "pos": [
+      4,
+      -2.5
+     ],
+     "deps": [
+      "oldtown_power"
+     ],
+     "text": [
+      "五分钟要 120,000 FE。中间断一下就从头数。只有城里有人的时候才计时、才耗电。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:oldtown/steady",
+       "name": "让月台的灯连着亮五分钟"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 1
+      }
+     ]
+    },
+    {
+     "key": "oldtown_charge",
+     "title": "自己发得出电",
+     "icon": "minecraft:lightning_rod",
+     "pos": [
+      6,
+      -2.5
+     ],
+     "deps": [
+      "oldtown_steady"
+     ],
+     "text": [
+      "总不能每次都背一箱电来。在月台边上架发电机，接到铜板上的储电方块。亮着灯看一分钟，存的电没有变少就成。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:oldtown/charge",
+       "name": "亮着灯，一分钟后存的电没有变少"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 3
+      }
+     ]
+    },
+    {
+     "key": "oldtown_scrap",
+     "title": "拆旧栏杆",
+     "icon": "minecraft:iron_bars",
+     "pos": [
+      2,
+      -5
+     ],
+     "deps": [
+      "oldtown_arrive"
+     ],
+     "text": [
+      "城里到处是铁栏杆，锈了一层，拆下来还能用。亲手拆三十二根，留着补月台或者带回家。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:oldtown/scrap",
+       "name": "在旧城拆下三十二根铁栏杆"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "oldtown_roof",
+     "title": "补顶棚",
+     "icon": "minecraft:glass",
+     "pos": [
+      4,
+      -5
+     ],
+     "deps": [
+      "oldtown_scrap"
+     ],
+     "text": [
+      "等车的人淋着雨。在四盏灯上面那一层，用玻璃铺满五乘五的顶棚，什么颜色都行。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:oldtown/roof",
+       "name": "用玻璃铺满月台的顶棚"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true,
+     "rewards": [
+      {
+       "xp_levels": 1
       }
      ]
     }

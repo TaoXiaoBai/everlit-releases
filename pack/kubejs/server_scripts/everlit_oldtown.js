@@ -8,16 +8,18 @@ var EVERLIT_OLD_STAGE = 'everlit_lit_ch4'
 var EVERLIT_OLD_BILL = 400 // 灯亮着，每秒耗这么多电
 var EVERLIT_OLD_STEADY = 300 // 连着亮五分钟
 var EVERLIT_OLD_WINDOW = 60 // 看一分钟里电是攒着还是往下掉
+var EVERLIT_OLD_WAIT = 60 // 等车最多一分钟
 var EVERLIT_OLD_SCRAP = 32
 var EVERLIT_OLD_NESTS = 5
 var EVERLIT_OLD_SHADE = 48 // 灯亮时月台周围这么远不自然刷怪
 var EVERLIT_OLD_LEADS = {1: 0, 3: 1, 6: 2} // 开到第几只没人动过的箱子，翻出第几张字条
-var EVERLIT_OLD_KINDS = ['meal', 'light', 'call']
+var EVERLIT_OLD_KINDS = ['meal', 'stairs', 'call']
 // 建筑按编号归成几类，去过三类就算认得路
 var EVERLIT_OLD_SIGHTS = [['library', /library/], ['hall', /town/], ['shop', /shopping/], ['center', /center/], ['radio', /radiotower/], ['fuel', /gas_station/]]
 
 // 只放普通数据。换世界时清空，/reload 时保留。
 if (!global.everlitOldtownLive) global.everlitOldtownLive = {}
+if (!global.everlitOldtownWait) global.everlitOldtownWait = {}
 
 function everlitOldPos(x, y, z) {
   return new (Java.loadClass('net.minecraft.core.BlockPos'))(x, y, z)
@@ -217,10 +219,53 @@ function everlitOldGo(server, p, spot) {
   var book = everlitOldSite(server, scope)
   var s = book.sites[scope]
   s.homes[global.everlitAccountId(p)] = [spot.x, spot.y, spot.z]
-  var level = server.getLevel(EVERLIT_OLD_DIM)
-  level.getChunk(s.x >> 4, s.z >> 4)
-  everlitOldBuild(level, s)
   everlitOldWrite(server, book)
+  var level = server.getLevel(EVERLIT_OLD_DIM)
+  if (level.hasChunk(s.x >> 4, s.z >> 4)) return everlitOldBoard(server, p)
+  // 街区还没有生成。留一张十五秒的临时票让它在后台生成，好了再上车，不让全服陪着等。
+  everlitOldTicket(level, s)
+  global.everlitOldtownWait[String(p.uuid)] = {x: spot.x, y: spot.y, z: spot.z, left: EVERLIT_OLD_WAIT}
+  everlitOldTell(p, 'wait')
+  return 'wait'
+}
+
+function everlitOldTicket(level, s) {
+  var Chunk = Java.loadClass('net.minecraft.world.level.ChunkPos')
+  level.getChunkSource().addRegionTicket(Java.loadClass('net.minecraft.server.level.TicketType').PORTAL, new Chunk(s.x >> 4, s.z >> 4), 3, everlitOldPos(s.x, s.y, s.z))
+}
+
+// 每秒看一眼车到了没有。人走开就不等了。
+function everlitOldQueue(server) {
+  var waiting = global.everlitOldtownWait
+  Object.keys(waiting).forEach(function (id) {
+    var w = waiting[id]
+    var p = null
+    for (var i = 0; i < server.players.size(); i++) if (String(server.players.get(i).uuid) == id) p = server.players.get(i)
+    if (p == null) return delete waiting[id]
+    var dx = p.x - w.x - 0.5, dz = p.z - w.z - 0.5
+    if (!everlitOldFit(p) || String(p.level.dimension) != 'minecraft:overworld' || dx * dx + dz * dz > 64 || Math.abs(p.y - w.y) > 6) {
+      delete waiting[id]
+      return everlitOldTell(p, 'missed')
+    }
+    var s = everlitOldRead(server).sites[everlitOldScope(p)]
+    var level = server.getLevel(EVERLIT_OLD_DIM)
+    if (s && level.hasChunk(s.x >> 4, s.z >> 4)) {
+      delete waiting[id]
+      return everlitOldBoard(server, p)
+    }
+    if (!s || --w.left <= 0) {
+      delete waiting[id]
+      return everlitOldTell(p, 'late')
+    }
+    if (w.left % 10 == 0) everlitOldTicket(level, s)
+  })
+}
+
+function everlitOldBoard(server, p) {
+  var book = everlitOldRead(server)
+  var s = book.sites[everlitOldScope(p)]
+  var level = server.getLevel(EVERLIT_OLD_DIM)
+  if (everlitOldBuild(level, s)) everlitOldWrite(server, book)
   everlitOldTeleport(server, p, EVERLIT_OLD_DIM, s.x + 0.5, s.y + 1, s.z + 1.5)
   if (String(p.level.dimension) != EVERLIT_OLD_DIM) return 'refused'
   everlitOldStamp(server, p, 'arrive')
@@ -440,9 +485,9 @@ function everlitOldPeople(server, level, scope, book, here) {
   return changed
 }
 
-function everlitOldFood(stack) {
-  if (stack.isEmpty() || !stack.item.isEdible()) return 0
-  var food = stack.item.getFoodProperties()
+function everlitOldFood(stack, p) {
+  if (stack.isEmpty() || !stack.isEdible()) return 0
+  var food = stack.getFoodProperties(p)
   return food == null ? 0 : Number(food.getNutrition())
 }
 
@@ -475,7 +520,7 @@ function everlitOldTalk(server, p, target) {
   if (l.k == 'meal') {
     var hand = p.getMainHandItem()
     var id = hand.isEmpty() ? '' : String(hand.id)
-    if (everlitOldFood(hand) < 6) {
+    if (everlitOldFood(hand, p) < 6) {
       everlitOldTell(p, 'ask_meal', [3 - l.fed.length])
       return 'ask'
     }
@@ -487,10 +532,10 @@ function everlitOldTalk(server, p, target) {
     l.fed.push(id)
     ok = l.fed.length >= 3
     if (!ok) everlitOldTell(p, 'ask_meal', [3 - l.fed.length])
-  } else if (l.k == 'light') {
+  } else if (l.k == 'stairs') {
     var bright = Number(everlitOldLight(target))
     ok = bright >= 12
-    if (!ok) everlitOldTell(p, 'ask_light', [bright])
+    if (!ok) everlitOldTell(p, 'ask_stairs', [bright])
   } else {
     ok = s.lit && everlitOldBellNear(target.level, l)
     if (!ok) everlitOldTell(p, s.lit ? 'ask_bell' : 'ask_lamp')
@@ -556,13 +601,15 @@ function everlitOldPower(server, level, scope, s, live, here) {
 
 function everlitOldBeat(server) {
   var level = server.getLevel(EVERLIT_OLD_DIM)
-  if (level == null || !level.players().size()) {
+  var players = server.players
+  var crowd = 0
+  for (var n = 0; n < players.size(); n++) if (String(players.get(n).level.dimension) == EVERLIT_OLD_DIM) crowd++
+  if (level == null || !crowd) {
     global.everlitOldtownLive = {}
     return
   }
   var groups = {}
   var info = everlitOldInfo(level)
-  var players = server.players
   for (var i = 0; i < players.size(); i++) {
     var p = players.get(i)
     if (String(p.level.dimension) != EVERLIT_OLD_DIM || !everlitOldFit(p)) continue
@@ -610,14 +657,18 @@ function everlitOldCount(p, key) {
 }
 
 global.everlitOldtown = {read: everlitOldRead, write: everlitOldWrite, scope: everlitOldScope, find: everlitOldFind, info: everlitOldInfo,
-  bell: everlitOldBell, opened: everlitOldOpened, talk: everlitOldTalk, beat: everlitOldBeat, chunk: everlitOldChunk, room: everlitOldRoom,
+  bell: everlitOldBell, opened: everlitOldOpened, talk: everlitOldTalk, beat: everlitOldBeat, queue: everlitOldQueue, cell: everlitOldCell, chunk: everlitOldChunk, room: everlitOldRoom,
   dim: EVERLIT_OLD_DIM}
 
-ServerEvents.loaded(function (event) { global.everlitOldtownLive = {} })
+ServerEvents.loaded(function (event) {
+  global.everlitOldtownLive = {}
+  global.everlitOldtownWait = {}
+})
 
 ServerEvents.tick(function (event) {
   if (event.server.tickCount % 20 != 0) return
   try {
+    everlitOldQueue(event.server)
     everlitOldBeat(event.server)
   } catch (error) {
     if (!global.everlitOldtownError) console.error('[everlit] 旧城出错：' + error)

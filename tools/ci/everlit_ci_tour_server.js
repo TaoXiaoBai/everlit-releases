@@ -8,8 +8,8 @@ function lcHow(list) { var n = {}; list.forEach(function (k) { n[k] = (n[k] || 0
 function lcScan(server) {
   var level = lcLevel(server)
   var info = LC.info = Java.loadClass('mcjty.lostcities.LostCities').lostCitiesImp.getLostInfo(level)
-  lcSay('profile=' + Java.loadClass('mcjty.lostcities.setup.Config').getProfileForDimension(level.dimension()) + ' overworld=' +
-    Java.loadClass('mcjty.lostcities.setup.Config').getProfileForDimension(server.getLevel('minecraft:overworld').dimension()) +
+  lcSay('profile=' + Java.loadClass('mcjty.lostcities.setup.Config').getProfileForDimension(info.dimensionInfo().getType()) + ' overworld=' +
+    String(Java.loadClass('mcjty.lostcities.LostCities').lostCitiesImp.getLostInfo(server.getLevel('minecraft:overworld'))) +
     ' bed=' + Java.loadClass('mcjty.lostcities.setup.Config').SPECIAL_BED_BLOCK.get())
   var Info = Java.loadClass('mcjty.lostcities.worldgen.lost.BuildingInfo')
   var Coord = Java.loadClass('mcjty.lostcities.varia.ChunkCoord')
@@ -18,7 +18,7 @@ function lcScan(server) {
     for (var j = -half; j <= half; j++) {
       if (Date.now() - t > 45000) break
       all++
-      if (Info.isCity(new Coord(level.dimension(), i * step, j * step), info.dimensionInfo())) { grid[i + ',' + j] = 1; hits++ }
+      if (Info.isCity(new Coord(info.dimensionInfo().getType(), i * step, j * step), info.dimensionInfo())) { grid[i + ',' + j] = 1; hits++ }
     }
   }
   lcSay('scan samples=' + all + ' city=' + hits + ' ms=' + (Date.now() - t))
@@ -117,7 +117,7 @@ function lcDo(server, words) {
     server.runCommandSilent('gamemode survival @a')
     server.runCommandSilent('effect give @a minecraft:resistance 1200 255 true')
     var home = {x: p.blockX + 2, y: p.blockY, z: p.blockZ}
-    p.level.getBlock(home.x, home.y - 1, home.z).set('minecraft:stone')
+    if (words[1] != 'again') for (var ax = -3; ax <= 3; ax++) for (var az = -3; az <= 3; az++) for (var ay = -1; ay <= 3; ay++) p.level.getBlock(home.x + ax, home.y + ay, home.z + az).set(ay < 0 ? 'minecraft:smooth_stone' : 'minecraft:air')
     p.level.getBlock(home.x, home.y, home.z).set('minecraft:bell')
     var began = Date.now()
     var said = old.bell(server, p, p.level, home)
@@ -128,9 +128,33 @@ function lcDo(server, words) {
     for (var k = 0; k < 6; k++) out.push(old.opened(server, p, level))
     return lcSay('leads ' + out.join(',') + ' ' + JSON.stringify(site().leads))
   }
+  if (what == 'cells') {
+    var s0 = site(), Dir = Java.loadClass('net.minecraft.core.Direction').values(), Cap = Java.loadClass('net.minecraftforge.common.capabilities.ForgeCapabilities').ENERGY
+    var at = new (Java.loadClass('net.minecraft.core.BlockPos'))(s0.x, s0.y + 1, s0.z - 2)
+    ;['thermal:energy_cell', 'powah:energy_cell_starter', 'mekanism:basic_energy_cube', 'enderio:basic_capacitor_bank', 'immersiveengineering:capacitor_lv', 'ae2:energy_cell', 'createaddition:modular_accumulator', 'industrialforegoing:pitiful_black_hole_unit'].forEach(function (id) {
+      try {
+        level.getBlock(s0.x, s0.y + 1, s0.z - 2).set('minecraft:air')
+        level.getBlock(s0.x, s0.y + 1, s0.z - 2).set(id)
+        var be = level.getBlockEntity(at)
+        if (be == null) return lcSay('cell ' + id + ' no block entity ' + level.getBlock(s0.x, s0.y + 1, s0.z - 2).id)
+        var notes = []
+        for (var d = -1; d < Dir.length; d++) {
+          var c = be.getCapability(Cap, d < 0 ? null : Dir[d]).orElse(null)
+          if (c == null) { notes.push('-'); continue }
+          var put = 0
+          for (var k = 0; k < 40; k++) put += Number(c.receiveEnergy(5000, false))
+          notes.push(put + '/' + Number(c.extractEnergy(400, true)))
+        }
+        var mine = old.cell(level, s0)
+        lcSay('cell ' + id + ' any,d,u,n,s,w,e=' + notes.join(' ') + ' found=' + (mine != null) + ' stored=' + (mine == null ? '' : mine.getEnergyStored()))
+      } catch (error) { lcSay('cell ' + id + ' ' + error) }
+    })
+    return
+  }
   if (what == 'power') {
     var s1 = site()
-    level.getBlock(s1.x, s1.y + 1, s1.z - 2).set('thermal:energy_cell')
+    level.getBlock(s1.x, s1.y + 1, s1.z - 2).set('minecraft:air')
+    level.getBlock(s1.x, s1.y + 1, s1.z - 2).set('powah:energy_cell_starter')
     var be = level.getBlockEntity(new (Java.loadClass('net.minecraft.core.BlockPos'))(s1.x, s1.y + 1, s1.z - 2))
     var cell = be.getCapability(Java.loadClass('net.minecraftforge.common.capabilities.ForgeCapabilities').ENERGY, Java.loadClass('net.minecraft.core.Direction').UP).orElse(null)
     var put = 0
@@ -164,7 +188,7 @@ function lcDo(server, words) {
       p.setMainHandItem(Item.of('4x ' + food))
       if (who.isAlive()) got.push(food + '=' + old.talk(server, p, who))
     })
-    if (h.k == 'light') { level.getBlock(h.px, h.py + 2, h.pz).set('minecraft:lantern', {hanging: 'true'}); level.getBlock(h.px + 1, h.py, h.pz).set('minecraft:glowstone') }
+    if (h.k == 'stairs') { level.getBlock(h.px, h.py + 2, h.pz).set('minecraft:lantern', {hanging: 'true'}); level.getBlock(h.px + 1, h.py, h.pz).set('minecraft:glowstone') }
     if (h.k == 'call') level.getBlock(h.px, h.py, h.pz + 1).set('minecraft:bell')
     if (h.k != 'meal') { server.scheduleInTicks(20, function () { lcSay('help later ' + h.k + ' ' + old.talk(server, p, who)) }) }
     p.setMainHandItem(Item.of('minecraft:compass'))

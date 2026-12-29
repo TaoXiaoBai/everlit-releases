@@ -107,42 +107,8 @@ function everlitTourSteps(mc) {
     add(name, wait, function (m) { if (open) open(m); global.everlitTourCommand = 'lc ' + command }, close)
   }
   look(1280, 720, 3, 'zh_cn')
-  look(1280, 720, 3, 'en_us')
-  tier('en-s3')
-  look(854, 480, 2, '')
-  tier('en-small')
   look(1280, 720, 3, 'zh_cn')
-  book()
-  var files = new (Java.loadClass('java.util.ArrayList'))(Quests.INSTANCE.getAllChapters())
-  var stock = []
-  for (var i = 0; i < files.size(); i++) {
-    var qs = files.get(i).getQuests()
-    for (var j = 0; j < qs.size(); j++) {
-      var lines = new (Java.loadClass('java.util.ArrayList'))(qs.get(j).getDescription())
-      var size = 0
-      for (var k = 0; k < lines.size(); k++) size += String(lines.get(k).getString()).length
-      stock.push({quest: qs.get(j), chapter: files.get(i), size: size})
-    }
-  }
-  stock.sort(function (a, b) { return b.size - a.size })
-  stock.slice(0, 40).forEach(function (row, n) {
-    if (n % 4) return
-    add('quest-wrap-' + n, 700, function () {
-      var gui = everlitTourBook()
-      gui.closeQuest()
-      gui.selectChapter(row.chapter)
-      gui.viewQuest(row.quest)
-    })
-  })
-  for (var i2 = 0; i2 < files.size(); i2++) {
-    if (String(files.get(i2).getFilename()) != 'affairs_challenge') continue
-    ;(function (chapter) { add('book-challenge', 700, function () { everlitTourChapter(chapter) }) })(files.get(i2))
-  }
-  add('items-first', 4000, function (m) {
-    Java.loadClass('dev.emi.emi.api.EmiApi').setSearchText('@everlit')
-    m.setScreen(new (Java.loadClass('net.minecraft.client.gui.screens.inventory.InventoryScreen'))(m.player))
-  }, function (m) { m.setScreen(null) })
-  lc('', 40000, 'mark home-before')
+  lc('', 15000, 'mark home-before')
   lc('', 4000, 'deny')
   lc('', 1000, 'where after-deny')
   lc('', 60000, 'scan')
@@ -151,6 +117,7 @@ function everlitTourSteps(mc) {
   lc('', 30000, 'mark city')
   lc('', 6000, 'chests')
   lc('', 3000, 'leads')
+  lc('', 9000, 'cells')
   lc('', 5000, 'power')
   lc('tower-old-lit', 6000, 'where lit')
   for (var n = 0; n < 3; n++) {
@@ -161,7 +128,7 @@ function everlitTourSteps(mc) {
   lc('tower-old-seats', 9000, 'platform')
   lc('', 9000, 'last')
   lc('tower-old-home', 1500, 'where after-last')
-  lc('', 9000, 'ride')
+  lc('', 20000, 'ride again')
   lc('', 1000, 'where second-ride')
   lc('', 45000, 'spawners')
   lc('tower-lc-mobs', 1500, 'mobs')
@@ -171,7 +138,7 @@ function everlitTourSteps(mc) {
   lc('', 4000, 'die', function (m) { m.options.hideGui = false })
   add('', 8000, function (m) { m.player.respawn(); m.setScreen(null) })
   lc('', 1000, 'where after-death')
-  lc('', 330000, 'mark home-after')
+  lc('', 60000, 'mark home-after')
   lc('', 1000, 'mark end')
   return steps
 }

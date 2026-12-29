@@ -707,7 +707,7 @@ def outputs(root: Path):
                 criteria = {"criteria": {"record": {"trigger": "minecraft:impossible"}}}
                 files[path] = (json.dumps(criteria, indent=2) + "\n").encode("utf-8")
         # These optional contracts are stamped only by server-side interactions.
-        optional_contracts = {"recovery", "salvage", "vigil"}
+        optional_contracts = {"recovery", "salvage", "vigil", "oldtown"}
         for page in quests["chapters"]:
             if page["key"] not in optional_contracts:
                 continue

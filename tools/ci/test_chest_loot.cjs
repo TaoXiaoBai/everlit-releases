@@ -39,7 +39,7 @@ const dims = [[base, 1], ['the_bumblezone:the_bumblezone', 1]]
 for (const [dim, gate] of Object.entries(ctx.global.everlitDimensionGates)) {
   dims.push([dim, Number(gate.slice(-1)) + 1])
 }
-assert.equal(dims.length, 19)
+assert.equal(dims.length, 20)
 for (const [dim, tier] of dims) {
   assert.deepEqual(open(dim, ...samples, leaf, leaf), [...samples.slice(0, tier), leaf, leaf], dim)
 }
@@ -49,4 +49,4 @@ assert.deepEqual(open(base, pipe, iron, iron, leaf), [iron, iron, leaf])
 assert.deepEqual(open('other:private', pipe), [pipe])
 assert.deepEqual(open('minecraft:the_end', 'mekanism:teleporter', apple), [apple])
 assert.deepEqual(open('ad_astra:moon', 'mekanism:teleporter'), ['mekanism:teleporter'])
-console.log('19 chest tiers and 6 retention and replacement cases passed')
+console.log('20 chest tiers and 6 retention and replacement cases passed')

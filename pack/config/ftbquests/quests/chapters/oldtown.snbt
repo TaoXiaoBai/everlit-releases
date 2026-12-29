@@ -1,0 +1,490 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "oldtown"
+	group: "28462CCB54C9EA46"
+	icon: "minecraft:bell"
+	id: "2FDA497E72890B19"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["7DEE47B11D837029"]
+			description: [
+				"{everlit.quest.oldtown_arrive.text0}"
+				"{everlit.quest.oldtown_arrive.text1}"
+				""
+				"{everlit.quest.oldtown_arrive.text3}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:bell"
+			id: "68AC93A26AABF0CB"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:oldtown/arrive"
+					criterion: ""
+					id: "65CCC4058F219B38"
+					title: "{everlit.quest.oldtown_arrive.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.oldtown_arrive.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["68AC93A26AABF0CB"]
+			description: [
+				"{everlit.quest.oldtown_high.text0}"
+				"{everlit.quest.oldtown_high.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:spyglass"
+			id: "209898A8A84E6DC1"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:oldtown/high"
+					criterion: ""
+					id: "316B0CC830E1C3BF"
+					title: "{everlit.quest.oldtown_high.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.oldtown_high.title}"
+			x: 2.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["68AC93A26AABF0CB"]
+			description: ["{everlit.quest.oldtown_deep.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:iron_door"
+			id: "02701B2D60C1411F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:oldtown/deep"
+					criterion: ""
+					id: "5ACA477B2BA37179"
+					title: "{everlit.quest.oldtown_deep.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.oldtown_deep.title}"
+			x: 4.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["68AC93A26AABF0CB"]
+			description: ["{everlit.quest.oldtown_sights.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:filled_map"
+			id: "2BDCE3CD1DE0D14D"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "01984E904FA2785A"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:oldtown/sights"
+					criterion: ""
+					id: "66E196FC0DA0E048"
+					title: "{everlit.quest.oldtown_sights.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.oldtown_sights.title}"
+			x: 6.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["68AC93A26AABF0CB"]
+			description: ["{everlit.quest.oldtown_nest.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:spawner"
+			id: "78153978A9F8143A"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "2DB3661A18B97685"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:oldtown/nest"
+					criterion: ""
+					id: "10295B3D7EA4FC57"
+					title: "{everlit.quest.oldtown_nest.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.oldtown_nest.title}"
+			x: 8.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["68AC93A26AABF0CB"]
+			description: [
+				"{everlit.quest.oldtown_note.text0}"
+				"{everlit.quest.oldtown_note.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:paper"
+			id: "6016CC152BDE72DC"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:oldtown/note"
+					criterion: ""
+					id: "39F223D48227F7F9"
+					title: "{everlit.quest.oldtown_note.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.oldtown_note.title}"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6016CC152BDE72DC"]
+			description: ["{everlit.quest.oldtown_home.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:compass"
+			id: "0723CACB70B32323"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:oldtown/home"
+					criterion: ""
+					id: "1A7702D79A8C17E0"
+					title: "{everlit.quest.oldtown_home.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.oldtown_home.title}"
+			x: 4.0d
+			y: 1.25d
+		}
+		{
+			dependencies: ["6016CC152BDE72DC"]
+			description: ["{everlit.quest.oldtown_three.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:writable_book"
+			id: "496DEBAD6AA03831"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:oldtown/three"
+					criterion: ""
+					id: "2D02DE86F9EB6EB4"
+					title: "{everlit.quest.oldtown_three.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.oldtown_three.title}"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["496DEBAD6AA03831"]
+			description: [
+				"{everlit.quest.oldtown_meal.text0}"
+				"{everlit.quest.oldtown_meal.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:cooked_beef"
+			id: "417B9D0E022CB468"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:oldtown/meal"
+					criterion: ""
+					id: "2836A89C9BA53D34"
+					title: "{everlit.quest.oldtown_meal.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.oldtown_meal.title}"
+			x: 6.0d
+			y: -1.25d
+		}
+		{
+			dependencies: ["496DEBAD6AA03831"]
+			description: ["{everlit.quest.oldtown_stairs.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:lantern"
+			id: "0A922BDCB03F8343"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:oldtown/stairs"
+					criterion: ""
+					id: "099430DE0044DB2E"
+					title: "{everlit.quest.oldtown_stairs.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.oldtown_stairs.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["496DEBAD6AA03831"]
+			description: [
+				"{everlit.quest.oldtown_call.text0}"
+				"{everlit.quest.oldtown_call.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:bell"
+			id: "347FD9DCDD3E74C4"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:oldtown/call"
+					criterion: ""
+					id: "64456F3119DCA484"
+					title: "{everlit.quest.oldtown_call.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.oldtown_call.title}"
+			x: 6.0d
+			y: 1.25d
+		}
+		{
+			dependencies: [
+				"417B9D0E022CB468"
+				"0A922BDCB03F8343"
+				"347FD9DCDD3E74C4"
+				"305CE07A32F8FBF0"
+			]
+			description: [
+				"{everlit.quest.oldtown_last.text0}"
+				"{everlit.quest.oldtown_last.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:minecart"
+			id: "69B7269983FD20FC"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "47E023CE3430CED3"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:oldtown/last"
+					criterion: ""
+					id: "5D4E25DBA4341779"
+					title: "{everlit.quest.oldtown_last.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.oldtown_last.title}"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["69B7269983FD20FC"]
+			description: ["{everlit.quest.oldtown_again.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:powered_rail"
+			id: "66D7B92FF1EEA207"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "1756F7735BB33C93"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:oldtown/again"
+					criterion: ""
+					id: "5865ECC82DBF9372"
+					title: "{everlit.quest.oldtown_again.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.oldtown_again.title}"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["68AC93A26AABF0CB"]
+			description: [
+				"{everlit.quest.oldtown_power.text0}"
+				"{everlit.quest.oldtown_power.text1}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:redstone_lamp"
+			id: "305CE07A32F8FBF0"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:oldtown/power"
+					criterion: ""
+					id: "22233C24D4BE31E1"
+					title: "{everlit.quest.oldtown_power.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.oldtown_power.title}"
+			x: 2.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["305CE07A32F8FBF0"]
+			description: ["{everlit.quest.oldtown_steady.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:clock"
+			id: "373A79C48CDA78E3"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "37D1AC19E840EB93"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:oldtown/steady"
+					criterion: ""
+					id: "15EE446C5D83389D"
+					title: "{everlit.quest.oldtown_steady.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.oldtown_steady.title}"
+			x: 4.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["373A79C48CDA78E3"]
+			description: ["{everlit.quest.oldtown_charge.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:lightning_rod"
+			id: "2AD19F647C3853BB"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "4A87597DBF7CC71C"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:oldtown/charge"
+					criterion: ""
+					id: "3AC3C9FBA96E42AF"
+					title: "{everlit.quest.oldtown_charge.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.oldtown_charge.title}"
+			x: 6.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["68AC93A26AABF0CB"]
+			description: ["{everlit.quest.oldtown_scrap.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:iron_bars"
+			id: "4BBB0E43C279DE23"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:oldtown/scrap"
+					criterion: ""
+					id: "3A94D8AA6DFB22B9"
+					title: "{everlit.quest.oldtown_scrap.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.oldtown_scrap.title}"
+			x: 2.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["4BBB0E43C279DE23"]
+			description: ["{everlit.quest.oldtown_roof.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:glass"
+			id: "2D630ECF60534AE8"
+			optional: true
+			progression_mode: "linear"
+			rewards: [
+				{
+					id: "1A68454C826774B0"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:oldtown/roof"
+					criterion: ""
+					id: "193F8301C7B2363F"
+					title: "{everlit.quest.oldtown_roof.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.oldtown_roof.title}"
+			x: 4.0d
+			y: -5.0d
+		}
+	]
+	subtitle: [
+		"{everlit.chapter.oldtown.sub0}"
+		"{everlit.chapter.oldtown.sub1}"
+	]
+	title: "{everlit.chapter.oldtown.title}"
+}

@@ -358,6 +358,30 @@ class Expansion(unittest.TestCase):
             previous = q["key"]
         subprocess.run(["node", "tools/ci/test_recovery.cjs"], cwd=root, check=True)
 
+    def test_optional_oldtown(self):
+        """旧城：全部选做，不当主线前置，模组自带的床入口关着，主世界不生成城市。"""
+        import subprocess
+        import tomllib
+        root = ci_inputs.ROOT
+        page = self.pages["oldtown"]
+        self.assertEqual((page["group"], len(page["quests"])), ("harbor", 18))
+        for quest in self.quests.values():
+            if not quest["key"].startswith("oldtown_"):
+                self.assertFalse(any(dep.startswith("oldtown_") for dep in quest.get("deps", [])), quest["key"])
+        for q in page["quests"]:
+            name = q["key"].removeprefix("oldtown_")
+            self.assertTrue(q["optional"] and q["hide_until_deps_complete"])
+            self.assertFalse(q.get("repeatable"))
+            self.assertEqual({dep for dep in q["deps"] if not dep.startswith("oldtown_")}, {"ch4_light"} if name == "arrive" else set())
+            self.assertEqual([t["advancement"] for t in q["tasks"]], ["everlit:oldtown/" + name])
+            self.assertTrue(all(set(r) == {"xp_levels"} and r["xp_levels"] <= 5 for r in q.get("rewards", [])))
+        self.assertEqual(sum(r["xp_levels"] for q in page["quests"] for r in q.get("rewards", [])), 16)
+        common = tomllib.loads((root / "pack/config/lostcities/common.toml").read_text(encoding="utf-8"))["profiles"]
+        self.assertEqual(common["dimensionsWithProfiles"], ["lostcities:lostcity=everlit"])
+        server = tomllib.loads((root / "pack/defaultconfigs/lostcities-server.toml").read_text(encoding="utf-8"))["profiles"]
+        self.assertEqual((server["specialBedBlock"], server["selectedProfile"]), ("minecraft:barrier", ""))
+        subprocess.run(["node", "tools/ci/test_oldtown.cjs"], cwd=root, check=True)
+
     def test_optional_vigil(self):
         import subprocess
         root = ci_inputs.ROOT
@@ -2014,6 +2038,8 @@ class Expansion(unittest.TestCase):
         gates = set(re.findall(r"'([^']+:[^']+)': 'everlit_lit_ch[1-5]'", hooks))
         pages = self.book["dimension_atlas"]
         self.assertEqual(len(pages), 18)
+        # 旧城有自己的一章，不进地图集
+        gates.discard("lostcities:lostcity")
         self.assertEqual({p["dimension"] for p in pages}, gates | {self.book["hive_dimension"]})
         registered = {kind: set(json.loads((root / "registry-snapshot" / (kind + ".json")).read_text())["ids"])
                       for kind in ("structures", "entity_types", "dimensions")}
