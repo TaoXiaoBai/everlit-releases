@@ -26950,6 +26950,112 @@
       }
      ],
      "optional": true
+    },
+    {
+     "key": "ch6_shift_book",
+     "title": "月台还在等",
+     "icon": "minecraft:paper",
+     "pos": [
+      1.0,
+      -14
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "小满把仓库的窗台刷成了白色，在上面画了三个空方格。每见到一船货，她就往格子里放一枚纽扣。",
+      "",
+      "第五次点灯后选一条线。在月球带 16 个月石砖，或在火星带 16 个火星沙。主手拿纸，副手刚好放这 16 个普通货物，蹲下右键当地木桶。",
+      "",
+      "这是选做的个人班次。别拿羽毛，那是另一张回程货单。出发前先在主世界的亮塔范围里备好木桶，给三班货留足空位。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:harborshift/book",
+       "name": "在月球或火星登记首班回程货"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_shift_first",
+     "title": "第一枚纽扣",
+     "icon": "minecraft:barrel",
+     "pos": [
+      2.75,
+      -14
+     ],
+     "deps": [
+      "ch6_shift_book"
+     ],
+     "text": [
+      "带货回到亮塔旁，保持纸和副手的 16 个货物，蹲点木桶抄下旧库存。先收起纸，正常开桶，把副手的货都放进去。",
+      "",
+      "两分钟内主手重新拿纸，副手留空，蹲点原桶签收。桶里同种普通货物要比抄表时多出至少 16 个。货物归你，先留在桶里。",
+      "",
+      "卸货时掉线、死亡或超时，先拿回这 16 个，重新抄表再放。一个木桶一次只给一人抄表。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:harborshift/first",
+       "name": "在主世界多存入一批货，空副手签收"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_shift_next",
+     "title": "别让月台空着",
+     "icon": "minecraft:clock",
+     "pos": [
+      4.5,
+      -14
+     ],
+     "deps": [
+      "ch6_shift_first"
+     ],
+     "text": [
+      "回到刚才装货的木桶，用纸登记同样一批，再回原来的亮塔木桶抄表、卸货、签收。缺货就先补齐，原有的货别抽走。",
+      "",
+      "首班从开单开始算，之后从上一班签收算。每班要在一个游戏日内到货，按灯塔时钟约二十分钟，睡觉不跳时，服务器开着就继续走。",
+      "",
+      "超过一日，回到任一出发地重新开线。已亮的卡不灭，但这趟要从第一批重新算。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:harborshift/next",
+       "name": "回到原星球的原桶登记，按时送达第二批"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_shift_finish",
+     "title": "窗台上排成一行",
+     "icon": "ad_astra:moon_stone_bricks",
+     "pos": [
+      6.25,
+      -14
+     ],
+     "deps": [
+      "ch6_shift_next"
+     ],
+     "text": [
+      "再往返一次。第三枚纽扣落下以后，桶里的货就可以拿去铺地板、布置月台，或装上下一班车。",
+      "",
+      "队友能看见任务，不能代签。只核对装船、到达时的货物和卸货后的库存变化，不限飞行工具。没有额外奖励，不影响星港投产和点灯。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:harborshift/finish",
+       "name": "本人同一条航线连续到货三批"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
     }
    ]
   },

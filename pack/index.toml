@@ -320,7 +320,7 @@ hash = "5a8429f8f6fab511e517f5e101b734b970ca6a615db566830ebe6b0bcce5d16f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch6_stars.snbt"
-hash = "1c75aa2c4ea6887f79d8dc3eeffb38a13b53502357d2ece39f76635cc8a77a6c"
+hash = "dfb573d37106bd1c4ddbdedccb622d9b8317dbf13905732741242d29e192306b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/collection_bee_book.snbt"
@@ -1272,11 +1272,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "56eb78fed4408cff66fcb4691ae4e7df61bc3e78a76358aed1cfe98260c058d3"
+hash = "1e4160af20bb423c21099b67c1da6b159b41713c03a8bacf9a7778237f4c3486"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "919bf1c71d282faf70bcea607bb5e9f85545dc812857f5fc0a0139a10be9c12b"
+hash = "2ad100d802169bcfb1627b4430fe3d29c98dd79022cff8cbaff679fe8461f206"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -5555,6 +5555,22 @@ file = "kubejs/data/everlit/advancements/harbor/7_round.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/harborshift/book.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/harborshift/finish.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/harborshift/first.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/harborshift/next.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/advancements/harvest/river_catch.json"
 hash = "31c54ffc15a3ad9b66cc389caca175490d68689f256a9e8278b8d09b36be84d9"
 
@@ -8393,6 +8409,10 @@ hash = "33bc81f89e4f25879c01d225b9aef6647df492cd5d7348323089ae1a39843241"
 [[files]]
 file = "kubejs/server_scripts/everlit_harbor.js"
 hash = "1fdf957d8dd65fd9c14e2224c83647c47dbc45df77feca6cf7dee1d76c6e541f"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_harborshift.js"
+hash = "82f3e60bede6a12bcd49080e06d2fe7a51679f534ef3dbf4c51cb492eddddc06"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_inspection.js"

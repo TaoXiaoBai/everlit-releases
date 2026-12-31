@@ -1403,6 +1403,116 @@
 			x: 2.0d
 			y: -12.0d
 		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: [
+				"{everlit.quest.ch6_shift_book.text0}"
+				""
+				"{everlit.quest.ch6_shift_book.text2}"
+				""
+				"{everlit.quest.ch6_shift_book.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:paper"
+			id: "6888A314BDB9EBBB"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harborshift/book"
+					criterion: ""
+					id: "56AD7D2A7CB48287"
+					title: "{everlit.quest.ch6_shift_book.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch6_shift_book.title}"
+			x: 1.0d
+			y: -14.0d
+		}
+		{
+			dependencies: ["6888A314BDB9EBBB"]
+			description: [
+				"{everlit.quest.ch6_shift_first.text0}"
+				""
+				"{everlit.quest.ch6_shift_first.text2}"
+				""
+				"{everlit.quest.ch6_shift_first.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:barrel"
+			id: "45EC0DBFF8D2B6AC"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harborshift/first"
+					criterion: ""
+					id: "41FBDA404AA18C95"
+					title: "{everlit.quest.ch6_shift_first.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch6_shift_first.title}"
+			x: 2.75d
+			y: -14.0d
+		}
+		{
+			dependencies: ["45EC0DBFF8D2B6AC"]
+			description: [
+				"{everlit.quest.ch6_shift_next.text0}"
+				""
+				"{everlit.quest.ch6_shift_next.text2}"
+				""
+				"{everlit.quest.ch6_shift_next.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:clock"
+			id: "70D7F8B77C08C7A0"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harborshift/next"
+					criterion: ""
+					id: "49536FAEC92C32B2"
+					title: "{everlit.quest.ch6_shift_next.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch6_shift_next.title}"
+			x: 4.5d
+			y: -14.0d
+		}
+		{
+			dependencies: ["70D7F8B77C08C7A0"]
+			description: [
+				"{everlit.quest.ch6_shift_finish.text0}"
+				""
+				"{everlit.quest.ch6_shift_finish.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "ad_astra:moon_stone_bricks"
+			id: "69C5DC3CAA8CEDE8"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:harborshift/finish"
+					criterion: ""
+					id: "35A60DAE3EF49302"
+					title: "{everlit.quest.ch6_shift_finish.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch6_shift_finish.title}"
+			x: 6.25d
+			y: -14.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.ch6.sub0}"]
 	title: "{everlit.chapter.ch6.title}"
