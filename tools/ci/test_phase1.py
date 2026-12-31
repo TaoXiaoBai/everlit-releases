@@ -331,6 +331,35 @@ class Expansion(unittest.TestCase):
         self.pages = {c["key"]: c for c in self.book["chapters"]}
         self.quests = {q["key"]: q for c in self.pages.values() for q in c["quests"]}
 
+    def test_story_page_routes(self):
+        """二章至终章按同一页的卡片中心连线，不隐藏前置、穿卡或交叉。"""
+        for name in ("ch2", "ch3", "ch4", "ch5", "ch6", "final"):
+            with self.subTest(chapter=name):
+                rows = self.pages[name]["quests"]
+                self.assertFalse(any(q.get("hide_dependency_lines") for q in rows))
+                xy = {q["key"]: q["pos"] for q in rows}
+                size = {q["key"]: q.get("size", 1) for q in rows}
+                edges = [(a, q["key"]) for q in rows for a in q["deps"] if a in xy]
+
+                def side(a, b, c):
+                    (x, y), (u, v), (w, z) = xy[a], xy[b], xy[c]
+                    return (u - x) * (z - y) - (v - y) * (w - x)
+
+                for a, b in combinations(xy, 2):
+                    self.assertGreaterEqual(math.dist(xy[a], xy[b]), (size[a] + size[b]) / 2 + 0.2, (a, b))
+                through = []
+                for a, b in edges:
+                    (x, y), (u, v) = xy[a], xy[b]
+                    length = math.dist(xy[a], xy[b])
+                    for c, (w, z) in xy.items():
+                        if c in (a, b) or not 0 < (w - x) * (u - x) + (z - y) * (v - y) < length ** 2:
+                            continue
+                        if abs(side(a, b, c)) / length <= size[c] / 2:
+                            through.append((a, b, c))
+                crosses = [(a, b, c, d) for (a, b), (c, d) in combinations(edges, 2)
+                           if side(a, b, c) * side(a, b, d) < 0 and side(c, d, a) * side(c, d, b) < 0]
+                self.assertEqual((through, crosses), ([], []))
+
     def test_chapter_two_wayhome(self):
         page = self.pages["ch2"]
         self.assertEqual(page["group"], "main")
