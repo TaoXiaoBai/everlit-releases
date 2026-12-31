@@ -4970,6 +4970,39 @@ class PhaseOne(unittest.TestCase):
             check(prefix + "done", end_deps)
         self.assertTrue(check("crossing_epilogue", memories + ["final_light"])["optional"])
 
+    def test_oil_well_supplies_one_early_bucket_without_unlocking_planets(self):
+        source = ci_inputs.ROOT / "design/sheets"
+        goal = next(q for _, q in everlit_quests.all_quests(everlit_quests.load(ci_inputs.ROOT))
+                    if q["key"] == "ch5_oil_reserve")
+        self.assertTrue(goal["optional"])
+        self.assertEqual([i["have"] for i in goal["tasks"]], ["ad_astra:oil_bucket"])
+        with tempfile.TemporaryDirectory() as directory, patch.object(reach, "ROOT", Path(directory)):
+            root = Path(directory)
+            reg, sheets = root / "registry", root / "design/sheets"
+            reg.mkdir()
+            sheets.mkdir(parents=True)
+            for filename in ("manual_edges.csv", "reach_gates.csv"):
+                (sheets / filename).write_bytes((source / filename).read_bytes())
+            # Only the oil and moon probes matter here. No other mods provide ingredients.
+            tasks = [goal, dict(goal, key="ch4_oil_probe"),
+                     dict(goal, key="ch5_moon_probe", tasks=[{"have": "ad_astra:moon_stone"}])]
+            (sheets / "quests.json").write_text(json.dumps({"chapters": [{"quests": tasks}]}))
+            for filename in ("tags_all", "recipes_all_obj", "recipes_all_json"):
+                (reg / (filename + ".json")).write_text("{}")
+            for bucket in (True, False):
+                items = ["ad_astra:oil_bucket", "ad_astra:moon_stone"]
+                if bucket:
+                    items.append("minecraft:bucket")
+                (reg / "items.json").write_text(json.dumps({"ids": items}))
+                for expert in (False, True):
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        reach.main(root, expert=expert)
+                    result = json.loads((root / "reach.json").read_text(encoding="utf-8"))
+                    self.assertIn("i:ad_astra:oil_bucket", {item for item, _ in result["4"]["unreachable"]})
+                    missing = {item for item, _ in result["5"]["unreachable"]}
+                    self.assertEqual("i:ad_astra:oil_bucket" not in missing, bucket)
+                    self.assertIn("i:ad_astra:moon_stone", missing)
+
     def test_late_game_deadlocks(self):
         # 同一份任务源表，替换成最小配方图。只检查主线点灯，不要求可选任务都可达。
         with tempfile.TemporaryDirectory() as directory, patch.object(reach, "ROOT", Path(directory)):
