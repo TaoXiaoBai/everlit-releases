@@ -402,12 +402,56 @@ class Expansion(unittest.TestCase):
         self.assertEqual(len(self.pages["ch6"]["quests"]), 61)
         self.assertEqual(sum(not q.get("optional") for q in self.pages["ch6"]["quests"]), 27)
 
+    def test_final_reading_links(self):
+        expected = {
+            "tower": ["relay_18"], "grid": ["relay_24"], "sky": ["challenge_work_observatory"],
+            "week": ["challenge_intro"], "stock": ["challenge_stock_artisan", "shop_intro"],
+            "night": ["vigil_site"], "train": ["oldtown_arrive"], "cycle": ["ch0_wake"],
+            "expert": ["ch0_tier"],
+        }
+        keys = {"final_after_" + suffix for suffix in expected}
+        self.assertEqual({k for k, q in self.quests.items() if q.get("open_quests")}, keys)
+        page = self.pages["final"]["quests"]
+        self.assertEqual(len(page), 43)
+        self.assertEqual(sum(not q.get("optional") for q in page), 15)
+        self.assertEqual({q["key"] for q in page[-9:]}, keys)
+        self.assertEqual(self.quests["final_light"]["tasks"][0]["advancement"], "everlit:beacon/lit_l7")
+        self.assertFalse(any(keys.intersection(q.get("deps", [])) for q in self.quests.values()))
+        languages = [json.loads((ci_inputs.ROOT / "pack/kubejs/assets/everlit/lang" / (locale + ".json"))
+                                .read_text(encoding="utf-8")) for locale in ("zh_cn", "en_us")]
+        for suffix, targets in expected.items():
+            card = self.quests["final_after_" + suffix]
+            self.assertEqual(card["deps"], ["final_light"])
+            self.assertTrue(card["optional"] and card["hide_until_deps_complete"])
+            self.assertFalse(card.get("repeatable") or card.get("rewards"))
+            self.assertEqual(card["tasks"], [{"check": True}])
+            self.assertEqual(card["open_quests"], targets)
+            node = everlit_quests._quest(card)
+            self.assertEqual(len(node["description"]), len(card["text"]) + len(targets))
+            for raw, target in zip(node["description"][-len(targets):], targets):
+                self.assertTrue(raw.startswith('{"'))
+                link = json.loads(raw)
+                self.assertEqual(link, {"translate": "everlit.quest." + target + ".title", "underlined": True,
+                                        "clickEvent": {"action": "change_page",
+                                                       "value": everlit_quests.object_id("quest", target)}})
+                self.assertIn(target, self.quests)
+                for lang in languages:
+                    self.assertTrue(lang.get(link["translate"]), target)
+
+    def test_reading_links_reject_unknown_self_and_duplicate(self):
+        card = self.quests["final_after_tower"]
+        for bad in [["absent_everlit_quest"], [card["key"]], ["relay_18", "relay_18"], [4], "relay_18", []]:
+            card["open_quests"] = bad
+            errors = everlit_quests.validate(self.book, set(), False, set())
+            self.assertTrue(any(rule == "Q-04" and card["key"] in text and "跳转" in text
+                                for severity, rule, text in errors if severity == "FAIL"), bad)
+
     def test_optional_recovery(self):
         import subprocess
         root = ci_inputs.ROOT
         page = self.pages["recovery"]
         self.assertEqual(page["group"], "works")
-        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 408)
+        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 417)
         keys = {q["key"] for q in page["quests"]}
         self.assertEqual(len(keys), 13)
         for quest in self.quests.values():
@@ -487,7 +531,7 @@ class Expansion(unittest.TestCase):
         root = ci_inputs.ROOT
         page = self.pages["salvage"]
         self.assertEqual(page["group"], "harbor")
-        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 408)
+        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 417)
         keys = {q["key"] for q in page["quests"]}
         self.assertEqual(len(keys), 15)
         for quest in self.quests.values():

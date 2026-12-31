@@ -27961,6 +27961,250 @@
      ],
      "optional": true,
      "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_after_tower",
+     "title": "给塔再留一层",
+     "icon": "everlit:relay_eight",
+     "pos": [
+      14,
+      -5.25
+     ],
+     "deps": [
+      "final_light"
+     ],
+     "text": [
+      "灯亮了，脚手架先别拆。通关后这九张卡都可选读，勾选只表示看过。点每张末尾的下划线能翻到原任务。",
+      "",
+      "从「长明以后 · 灯油网络」备分油器。先保留核心座，把灯室、线圈和顶盖整体抬高一格。八级升九级时还要用到八级分油器。九级以后继续往上加，先算两路灯油。"
+     ],
+     "open_quests": [
+      "relay_18"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_after_grid",
+     "title": "把油送去远方",
+     "icon": "minecraft:ender_eye",
+     "pos": [
+      15.75,
+      -4.75
+     ],
+     "deps": [
+      "final_light"
+     ],
+     "text": [
+      "先挑一座近塔和一座远塔。主手拿末影之眼，副手留空，蹲下右键已点亮的核心座。再点一次会断开。",
+      "",
+      "八级以上的塔可以存油。远端区块卸载后，先去那里再查。共用油路要由队长拿锁链接入。"
+     ],
+     "open_quests": [
+      "relay_24"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_after_sky",
+     "title": "沿星光定四方",
+     "icon": "minecraft:lodestone",
+     "pos": [
+      17.25,
+      -3.5
+     ],
+     "deps": [
+      "final_light"
+     ],
+     "text": [
+      "把第六章的群星总控盘带回地面。在主世界亮塔照得到的地方放一块磁石，给四周各留出三格空地。",
+      "",
+      "到「挑战」看柱子和灯的位置。建好后主手拿总控盘，副手留空，蹲点磁石。总控盘还能带走。"
+     ],
+     "open_quests": [
+      "challenge_work_observatory"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_after_week",
+     "title": "下周换一道题",
+     "icon": "minecraft:clock",
+     "pos": [
+      18.25,
+      -2
+     ],
+     "deps": [
+      "final_light"
+     ],
+     "text": [
+      "输入 /everlit_week 查看这周的题。每周一 UTC 零点换题，先看时限和地点，再接活。也可以到「挑战」挑一项限时加工或跨维速通。",
+      "",
+      "偏爱战斗就翻「无伤远征」。从你和首领之间第一次有人扣血开始，摔伤也算受伤。"
+     ],
+     "open_quests": [
+      "challenge_intro"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_after_stock",
+     "title": "仓里还装得下吗",
+     "icon": "minecraft:chest",
+     "pos": [
+      18.5,
+      0
+     ],
+     "deps": [
+      "final_light"
+     ],
+     "text": [
+      "去「挑战」找六家满仓的卡。先挑一家，分清它要哪一阶的火种，再给十六组留位置。把它们放在背包里验货，不会收走。",
+      "",
+      "想让名字前多一个称号，就去「行会商店 · 称号」。先用 /everlit_title 看已有的，认准本家声望币和标价再买。"
+     ],
+     "open_quests": [
+      "challenge_stock_artisan",
+      "shop_intro"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_after_night",
+     "title": "塔外的一晚",
+     "icon": "minecraft:campfire",
+     "pos": [
+      18.25,
+      2
+     ],
+     "deps": [
+      "final_light"
+     ],
+     "text": [
+      "从亮塔往外走，找一片平地生营火。白天先拿钟蹲点营火看场地，留出落脚处再等黄昏。",
+      "",
+      "去「守夜 · 塔外的一堆火」挑一晚。第一次先空着副手，带上能撑到天亮的补给。"
+     ],
+     "open_quests": [
+      "vigil_site"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_after_train",
+     "title": "还有人没上车",
+     "icon": "minecraft:bell",
+     "pos": [
+      17.25,
+      3.5
+     ],
+     "deps": [
+      "final_light"
+     ],
+     "text": [
+      "想接人回来，就从「旧城 · 末班车」开始。在主世界放一口钟，主手拿指南针，蹲下右键上车。",
+      "",
+      "先认清月台的钟和回程路，再去楼里找人。多带照明，把楼梯和候车处都照亮。回程也用指南针点钟。"
+     ],
+     "open_quests": [
+      "oldtown_arrive"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_after_cycle",
+     "title": "只带一门手艺走",
+     "icon": "minecraft:book",
+     "pos": [
+      15.75,
+      4.75
+     ],
+     "deps": [
+      "final_light"
+     ],
+     "text": [
+      "先在这座已通关的世界用 /everlit_cycle export 保存自己的精通。再次导出会覆盖上次记录，先核对旧记录。",
+      "",
+      "另开新世界，首日登记灯塔之前，由房主或服主用 /everlit_cycle start 开启。每人查看 /everlit_cycle 后按条件继承。新周目会随机让一路生活火种耗量翻倍。"
+     ],
+     "open_quests": [
+      "ch0_wake"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_after_expert",
+     "title": "再点一次第一盏灯",
+     "icon": "minecraft:lantern",
+     "pos": [
+      14,
+      5.25
+     ],
+     "deps": [
+      "final_light"
+     ],
+     "text": [
+      "想挑战专家档，保留这个世界，另开新档。首日还没登记灯塔时，由房主或管理员查看 /everlit_tier，再决定要不要锁定专家。",
+      "",
+      "选定后不能撤销。保存重进或重启专服后，长配方和生存规则才一起生效。下面的链接只翻到序章说明。"
+     ],
+     "open_quests": [
+      "ch0_tier"
+     ],
+     "tasks": [
+      {
+       "check": true
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
     }
    ]
   },

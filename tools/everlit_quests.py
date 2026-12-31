@@ -16,6 +16,7 @@
             album：远征影集的 Exposure 取景或机位条件，由生成器写成进度。
             hide_until_deps_complete：前置完成前隐藏并禁止勾选该任务，不改变其他任务的自由顺序。
             min_deps：前置里完成任意这么多个就能开始（不写就是全部）。带它的任务、所有“点灯”（*_light）任务、各章收尾、行会交差、渡口工程、只有打勾条件又发东西的任务、商店（shop_*）任务按 linear 模式生成，前置才拦得住；其余任务前置不拦
+            open_quests：说明末尾可点的任务编号列表。只翻页，不添加依赖或自动执行指令。
   task      {check: true}                         读完手动勾选
             {have: 物品或#标签, count, name}       背包里有就算，不拿走
             {submit: 物品, count}                  上交，会被收走
@@ -289,6 +290,14 @@ def _quest(quest: dict) -> dict:
     }
     if quest.get("text"):
         out["description"] = [_t(f"everlit.quest.{key}.text{i}", line) for i, line in enumerate(quest["text"])]
+        # FTB Quests 的说明支持原生 change_page。只由任务 key 生成目标和标题，不接受任意点击动作。
+        targets = quest.get("open_quests", [])
+        if isinstance(targets, list):
+            for target in targets:
+                if isinstance(target, str):
+                    link = {"translate": client_key(f"everlit.quest.{target}.title"), "underlined": True,
+                            "clickEvent": {"action": "change_page", "value": object_id("quest", target)}}
+                    out["description"].append(json.dumps(link, separators=(",", ":")))
     if quest.get("deps"):
         out["dependencies"] = [object_id("quest", d) for d in quest["deps"]]
     if quest.get("hide_until_deps_complete"):
@@ -634,6 +643,12 @@ def validate(sheet: dict, known_items: set, have_snapshot: bool, own_tags: set, 
         for dep in quest.get("deps", []):
             if dep not in quests:
                 out.append(("FAIL", "Q-04", f"任务 {key} 的前置 {dep} 不存在"))
+        if "open_quests" in quest:
+            targets = quest["open_quests"]
+            if (not quest.get("text") or not isinstance(targets, list) or not targets
+                    or any(not isinstance(t, str) or t == key or t not in quests for t in targets)
+                    or len(targets) != len(set(targets))):
+                out.append(("FAIL", "Q-04", f"任务 {key} 的跳转需要正文和互不重复的其他任务编号"))
     # 环检查
     state = {}
 

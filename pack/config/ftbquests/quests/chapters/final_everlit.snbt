@@ -888,6 +888,223 @@
 			x: -2.0d
 			y: 14.0d
 		}
+		{
+			dependencies: ["68A7DFFB58489366"]
+			description: [
+				"{everlit.quest.final_after_tower.text0}"
+				""
+				"{everlit.quest.final_after_tower.text2}"
+				"{\"translate\":\"everlit.quest.relay_18.title\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"25FDDFD9E0EAED02\"}}"
+			]
+			hide_until_deps_complete: true
+			icon: "everlit:relay_eight"
+			id: "6124B21C6AC87C4E"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "3836D9DBB79F0A29"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.final_after_tower.title}"
+			x: 14.0d
+			y: -5.25d
+		}
+		{
+			dependencies: ["68A7DFFB58489366"]
+			description: [
+				"{everlit.quest.final_after_grid.text0}"
+				""
+				"{everlit.quest.final_after_grid.text2}"
+				"{\"translate\":\"everlit.quest.relay_24.title\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"72C7EBAD8AF1C19C\"}}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:ender_eye"
+			id: "4FC4B40D91431530"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "49A41C0C7871ED97"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.final_after_grid.title}"
+			x: 15.75d
+			y: -4.75d
+		}
+		{
+			dependencies: ["68A7DFFB58489366"]
+			description: [
+				"{everlit.quest.final_after_sky.text0}"
+				""
+				"{everlit.quest.final_after_sky.text2}"
+				"{\"translate\":\"everlit.quest.challenge_work_observatory.title\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"3ED43A4A49109D73\"}}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:lodestone"
+			id: "1ED96902F7AA55FA"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "745444220628A82F"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.final_after_sky.title}"
+			x: 17.25d
+			y: -3.5d
+		}
+		{
+			dependencies: ["68A7DFFB58489366"]
+			description: [
+				"{everlit.quest.final_after_week.text0}"
+				""
+				"{everlit.quest.final_after_week.text2}"
+				"{\"translate\":\"everlit.quest.challenge_intro.title\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"4F7D7EF6DCA83401\"}}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:clock"
+			id: "04DEB079B4EEECE5"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "13FDD540BDF18ADA"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.final_after_week.title}"
+			x: 18.25d
+			y: -2.0d
+		}
+		{
+			dependencies: ["68A7DFFB58489366"]
+			description: [
+				"{everlit.quest.final_after_stock.text0}"
+				""
+				"{everlit.quest.final_after_stock.text2}"
+				"{\"translate\":\"everlit.quest.challenge_stock_artisan.title\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"27D7AF2E4950190B\"}}"
+				"{\"translate\":\"everlit.quest.shop_intro.title\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"7AC4141C0F6E6CA3\"}}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:chest"
+			id: "5EF05B61A1648B2E"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1148EEEDBAA76F7D"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.final_after_stock.title}"
+			x: 18.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["68A7DFFB58489366"]
+			description: [
+				"{everlit.quest.final_after_night.text0}"
+				""
+				"{everlit.quest.final_after_night.text2}"
+				"{\"translate\":\"everlit.quest.vigil_site.title\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"7A23E4E4B360DA6C\"}}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:campfire"
+			id: "38771C6A1847B94F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0FC51FCBF8A868E9"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.final_after_night.title}"
+			x: 18.25d
+			y: 2.0d
+		}
+		{
+			dependencies: ["68A7DFFB58489366"]
+			description: [
+				"{everlit.quest.final_after_train.text0}"
+				""
+				"{everlit.quest.final_after_train.text2}"
+				"{\"translate\":\"everlit.quest.oldtown_arrive.title\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"68AC93A26AABF0CB\"}}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:bell"
+			id: "4C18AAEE0A561328"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "1A1AE1D3064DEFE5"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.final_after_train.title}"
+			x: 17.25d
+			y: 3.5d
+		}
+		{
+			dependencies: ["68A7DFFB58489366"]
+			description: [
+				"{everlit.quest.final_after_cycle.text0}"
+				""
+				"{everlit.quest.final_after_cycle.text2}"
+				"{\"translate\":\"everlit.quest.ch0_wake.title\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"4C12A631F4547CBE\"}}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:book"
+			id: "6943BD5E6A128BCD"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "056CA9BEE663F15C"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.final_after_cycle.title}"
+			x: 15.75d
+			y: 4.75d
+		}
+		{
+			dependencies: ["68A7DFFB58489366"]
+			description: [
+				"{everlit.quest.final_after_expert.text0}"
+				""
+				"{everlit.quest.final_after_expert.text2}"
+				"{\"translate\":\"everlit.quest.ch0_tier.title\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"52B6CF29298651E1\"}}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:lantern"
+			id: "5FC58A6038D095AB"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					id: "0243CA3E08BDBD3B"
+					type: "checkmark"
+				}
+			]
+			title: "{everlit.quest.final_after_expert.title}"
+			x: 14.0d
+			y: 5.25d
+		}
 	]
 	subtitle: ["{everlit.chapter.final.sub0}"]
 	title: "{everlit.chapter.final.title}"
