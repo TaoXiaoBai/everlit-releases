@@ -13,7 +13,9 @@
 
 **那门手艺可以是一架水车、一台蒸汽炉、一座砖窑、一块稻田，也可以是一池魔力、一把猎刀。先从哪一家开始，你来定。**
 
-**《长明》Everlit · 试玩版 `3.0.0-rc.4`**　[下载客户端 ZIP](https://github.com/TaoXiaoBai/everlit-releases/releases/download/v3.0.0-rc.4/Everlit-3.0.0-rc.4.zip) · [客户端 SHA-256](https://github.com/TaoXiaoBai/everlit-releases/releases/download/v3.0.0-rc.4/Everlit-3.0.0-rc.4.zip.sha256) · [下载服务端 ZIP](https://github.com/TaoXiaoBai/everlit-releases/releases/download/v3.0.0-rc.4/Everlit-3.0.0-rc.4-server.zip) · [服务端 SHA-256](https://github.com/TaoXiaoBai/everlit-releases/releases/download/v3.0.0-rc.4/Everlit-3.0.0-rc.4-server.zip.sha256)
+**《长明》Everlit · 试玩版 `3.0.0-rc.4`**　[下载客户端 ZIP](https://github.com/TaoXiaoBai/everlit-releases/releases/download/v3.0.0-rc.4/Everlit-3.0.0-rc.4.zip) · [客户端 SHA-256](https://github.com/TaoXiaoBai/everlit-releases/releases/download/v3.0.0-rc.4/Everlit-3.0.0-rc.4.zip.sha256) · [服务端 ZIP（暂缓开服）](https://github.com/TaoXiaoBai/everlit-releases/releases/download/v3.0.0-rc.4/Everlit-3.0.0-rc.4-server.zip) · [服务端 SHA-256](https://github.com/TaoXiaoBai/everlit-releases/releases/download/v3.0.0-rc.4/Everlit-3.0.0-rc.4-server.zip.sha256)
+
+> **RC.4 请先玩单人。** 连接独立服务器时，物品名单过大可能导致登录失败。开发版已通过进服和重连测试，RC.4 的下载包仍未包含修复。请等新版双端发布后再开新服，保留现有实例和存档。
 
 [开服说明](tools/server/SERVER.md) · [这次改了什么](docs/releases/3.0.0-rc.4.md)
 
@@ -105,7 +107,7 @@
 2. 使用 64 位 Java 17、Forge 47.4.10，给游戏分配至少 6 GB 内存，给系统留足余量。
 3. 新建生存世界，打开任务书「主线 → 序章 → 醒来」。任务书有简体中文和英文，部分模组手册仍是英文。把鼠标停在物品上，按 **R** 查做法、**U** 查用途。
 
-**想开服？** 从 [RC.4 发布页](https://github.com/TaoXiaoBai/everlit-releases/releases/tag/v3.0.0-rc.4) 下载 `Everlit-3.0.0-rc.4-server.zip` 和同名校验文件，按[开服说明](tools/server/SERVER.md)新开服。玩家统一导入上面的客户端包。
+**连接服务器时提示数据包过大？** 先保留原实例，查看[联机说明](tools/server/SERVER.md)。无需删除世界或关闭正版验证。
 
 <details>
 <summary><strong>灯亮了还进不了下界？碎片丢了？实习卡没亮？</strong></summary>
@@ -122,4 +124,4 @@
 
 完整生存通关、真实多人协作和大基地长期运行还在等玩家验证。如果你只玩了两个小时，停下来的那一步也值得写进[试玩记录](docs/PLAYTEST.md)。欢迎到[反馈区](https://github.com/TaoXiaoBai/everlit-releases/issues/new/choose)告诉我们，发日志前请遮去地址、个人信息和登录凭据。
 
-[全部版本](https://github.com/TaoXiaoBai/everlit-releases/releases) · [RC.3](https://github.com/TaoXiaoBai/everlit-releases/releases/tag/v3.0.0-rc.3) · [RC.2](https://github.com/TaoXiaoBai/everlit-releases/releases/tag/v3.0.0-rc.2) · [RC.1](https://github.com/TaoXiaoBai/everlit-releases/releases/tag/v3.0.0-rc.1) · [2.0.1 稳定版](https://github.com/TaoXiaoBai/everlit-releases/releases/tag/v2.0.1)
+[全部版本](https://github.com/TaoXiaoBai/everlit-releases/releases) · [RC.3](https://github.com/TaoXiaoBai/everlit-releases/releases/tag/v3.0.0-rc.3) · [RC.2](https://github.com/TaoXiaoBai/everlit-releases/releases/tag/v3.0.0-rc.2) · [RC.1](https://github.com/TaoXiaoBai/everlit-releases/releases/tag/v3.0.0-rc.1)
