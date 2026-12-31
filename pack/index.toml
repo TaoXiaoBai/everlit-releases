@@ -316,7 +316,7 @@ hash = "5d9b6b005f2531708a79405b0857cdc2381851c0cfdbcd4273f58135ac8250d9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch5_void.snbt"
-hash = "4ad91d453a7b62553bef7c018fa8dcc0db6d36b4060a7c23aa08370937363183"
+hash = "5a8429f8f6fab511e517f5e101b734b970ca6a615db566830ebe6b0bcce5d16f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch6_stars.snbt"
@@ -1272,11 +1272,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "d10c02dac2d3fcdb004faa78642969a7d0affa134fe29506522004c9de758654"
+hash = "56eb78fed4408cff66fcb4691ae4e7df61bc3e78a76358aed1cfe98260c058d3"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "8aa7a431d7ca542c6b2afae8ed91413697e324eeb1b5b83ebe23cdab6b9c9303"
+hash = "919bf1c71d282faf70bcea607bb5e9f85545dc812857f5fc0a0139a10be9c12b"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -7935,6 +7935,30 @@ file = "kubejs/data/everlit/advancements/trial/strike_zombie.json"
 hash = "c661736f8f173767e6e381049c304666aba02739b03c5f3f38f84d1799ba8ea7"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/turbineshift/load.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/turbineshift/return.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/turbineshift/rise.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/turbineshift/space.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/turbineshift/valve.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/turbineshift/watch.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/advancements/vigil/alone.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
@@ -8461,6 +8485,10 @@ hash = "a041472964e3be51b8e7b79c4b01cdcb40d525ce6bc467d0c94f9caf034cbf00"
 [[files]]
 file = "kubejs/server_scripts/everlit_trials.js"
 hash = "ca41c1c539131f24e3d32c774345e31b28aab4faa5f250e3830dabdd567cb12c"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_turbineshift.js"
+hash = "1af180443fcd06c25ca8a3f766fc77e89ea60b09f429ac53ab9ca4efd91de305"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_vigil.js"

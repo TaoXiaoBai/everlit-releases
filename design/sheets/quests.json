@@ -25324,6 +25324,158 @@
       }
      ],
      "optional": true
+    },
+    {
+     "key": "ch5_shift_space",
+     "title": "交班前的一分钟",
+     "icon": "mekanism:ultimate_energy_cube",
+     "pos": [
+      1.25,
+      -10
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "值班本上，前两班都画了一道斜线。小满在第三行写道，「这回等它走满一分钟。」",
+      "",
+      "选做。第四次点灯后，在主世界用主手拿钟，蹲下右键你放的通用机械储能立方。先给它留足空位，最好用高阶的大立方。",
+      "",
+      "全程用同一台，站在八格内。设备和钟都留给你，记录不扣电。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:turbineshift/space",
+       "name": "给自己名下的储能立方留出余量"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_shift_valve",
+     "title": "阀门贴着哪一面",
+     "icon": "mekanismgenerators:turbine_valve",
+     "pos": [
+      2.75,
+      -10
+     ],
+     "deps": [
+      "ch5_shift_space"
+     ],
+     "text": [
+      "在立方的一侧紧贴工业涡轮阀门，中间不要隔电缆。用立方的侧面配置把贴阀的那一面设为能量输入。",
+      "",
+      "还没装好涡轮就先翻「电站 · 分段验收」。接好后，再拿钟蹲点立方。已经接好的会直接开表。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:turbineshift/valve",
+       "name": "把能量输入面贴住已成形的工业涡轮阀门"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_shift_rise",
+     "title": "第一格刻度",
+     "icon": "minecraft:comparator",
+     "pos": [
+      4.25,
+      -10
+     ],
+     "deps": [
+      "ch5_shift_valve"
+     ],
+     "text": [
+      "先让涡轮稳定发电。表上每秒抄一次电量，结余比上次多，第一格就亮。",
+      "",
+      "读的是涡轮当时在不在发电，以及立方总电量的变化。其他电源和负载也会影响结余。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:turbineshift/rise",
+       "name": "在涡轮发电时看见一秒净增"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_shift_watch",
+     "title": "一整圈",
+     "icon": "minecraft:clock",
+     "pos": [
+      5.75,
+      -10
+     ],
+     "deps": [
+      "ch5_shift_rise"
+     ],
+     "text": [
+      "从第一秒接着计。涡轮停转、输入关闭、立方充满或一秒内没有净增，这一段就从头计。恢复后自动重计。",
+      "",
+      "按游戏时间算，20 刻一秒。拿钟蹲点原立方可查进度。离开、下线、换设备或超过六分钟，要在立方重新开表。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:turbineshift/watch",
+       "name": "连续 60 秒发电，每秒都有结余"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_shift_load",
+     "title": "轮到车间用电",
+     "icon": "mekanism:crusher",
+     "pos": [
+      7.25,
+      -10
+     ],
+     "deps": [
+      "ch5_shift_watch"
+     ],
+     "text": [
+      "等整分钟的提示，再接一台耗电的机器。也可以临时关掉立方贴阀一面的输入、保留输出。让机器用掉一点储电。",
+      "",
+      "不要拆阀门或立方，也不用停反应堆。先确认蒸汽、冷却和多余电力都有安全去处。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:turbineshift/load",
+       "name": "让立方在一秒内实际少电"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_shift_return",
+     "title": "接班的人到了",
+     "icon": "mekanismgenerators:electromagnetic_coil",
+     "pos": [
+      8.75,
+      -10
+     ],
+     "deps": [
+      "ch5_shift_load"
+     ],
+     "text": [
+      "打开原来的输入面，调低车间负载。涡轮发电，电量连涨十秒，交班就办完了。",
+      "",
+      "开表、带载和恢复要由同一个人在同一轮完成。队友能看任务进度，不能替你接着计时。交班不影响点灯，也不另发奖励。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:turbineshift/return",
+       "name": "在原处恢复十秒稳定净增"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
     }
    ]
   },

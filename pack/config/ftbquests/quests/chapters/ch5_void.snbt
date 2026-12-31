@@ -1648,6 +1648,164 @@
 			x: 16.5d
 			y: -8.0d
 		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: [
+				"{everlit.quest.ch5_shift_space.text0}"
+				""
+				"{everlit.quest.ch5_shift_space.text2}"
+				""
+				"{everlit.quest.ch5_shift_space.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "mekanism:ultimate_energy_cube"
+			id: "1C5F9D233CEEAD29"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:turbineshift/space"
+					criterion: ""
+					id: "3F0E3BB6C48F589F"
+					title: "{everlit.quest.ch5_shift_space.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch5_shift_space.title}"
+			x: 1.25d
+			y: -10.0d
+		}
+		{
+			dependencies: ["1C5F9D233CEEAD29"]
+			description: [
+				"{everlit.quest.ch5_shift_valve.text0}"
+				""
+				"{everlit.quest.ch5_shift_valve.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "mekanismgenerators:turbine_valve"
+			id: "43FEE09A100028A9"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:turbineshift/valve"
+					criterion: ""
+					id: "6E4F7589F2CC8273"
+					title: "{everlit.quest.ch5_shift_valve.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch5_shift_valve.title}"
+			x: 2.75d
+			y: -10.0d
+		}
+		{
+			dependencies: ["43FEE09A100028A9"]
+			description: [
+				"{everlit.quest.ch5_shift_rise.text0}"
+				""
+				"{everlit.quest.ch5_shift_rise.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:comparator"
+			id: "41DE4CEEEEAB203B"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:turbineshift/rise"
+					criterion: ""
+					id: "7E39A81CEB276353"
+					title: "{everlit.quest.ch5_shift_rise.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch5_shift_rise.title}"
+			x: 4.25d
+			y: -10.0d
+		}
+		{
+			dependencies: ["41DE4CEEEEAB203B"]
+			description: [
+				"{everlit.quest.ch5_shift_watch.text0}"
+				""
+				"{everlit.quest.ch5_shift_watch.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:clock"
+			id: "1AE6E5F07708423F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:turbineshift/watch"
+					criterion: ""
+					id: "30BD10AA5392403B"
+					title: "{everlit.quest.ch5_shift_watch.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch5_shift_watch.title}"
+			x: 5.75d
+			y: -10.0d
+		}
+		{
+			dependencies: ["1AE6E5F07708423F"]
+			description: [
+				"{everlit.quest.ch5_shift_load.text0}"
+				""
+				"{everlit.quest.ch5_shift_load.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "mekanism:crusher"
+			id: "53B2F42DF3485B50"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:turbineshift/load"
+					criterion: ""
+					id: "4B72851A84966AD4"
+					title: "{everlit.quest.ch5_shift_load.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch5_shift_load.title}"
+			x: 7.25d
+			y: -10.0d
+		}
+		{
+			dependencies: ["53B2F42DF3485B50"]
+			description: [
+				"{everlit.quest.ch5_shift_return.text0}"
+				""
+				"{everlit.quest.ch5_shift_return.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "mekanismgenerators:electromagnetic_coil"
+			id: "15E613124AD51A0E"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:turbineshift/return"
+					criterion: ""
+					id: "224FC8725838CD1E"
+					title: "{everlit.quest.ch5_shift_return.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch5_shift_return.title}"
+			x: 8.75d
+			y: -10.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.ch5.sub0}"]
 	title: "{everlit.chapter.ch5.title}"

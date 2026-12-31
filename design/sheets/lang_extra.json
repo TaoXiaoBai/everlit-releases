@@ -498,7 +498,20 @@
     "everlit.pitshift.stops": "先从井底发空运输矿车去车库。拿钟点车，再按发车按钮。",
     "everlit.pitshift.tare": "空车到库。打开原车，装上普通火把或灯笼，再拿钟点车送往井底。",
     "everlit.pitshift.track": "检查直线上的铁轨。两站用探测铁轨，其余只铺普通铁轨或动力铁轨。修好后重试。",
-    "everlit.pitshift.where": "车库（%s，%s，%s），井底（%s，%s，%s）。在探测铁轨或向外两格内发车。"
+    "everlit.pitshift.where": "车库（%s，%s，%s），井底（%s，%s，%s）。在探测铁轨或向外两格内发车。",
+    "everlit.turbineshift.busy": "你在别处开了表。回原立方，或走出八格再重新开表。",
+    "everlit.turbineshift.done": "交班完成。所有设备保持原样，记得检查输出设置。",
+    "everlit.turbineshift.gain": "开始涨了。保持发电，每秒都要有净增。",
+    "everlit.turbineshift.load": "满一分钟了。用负载让立方电量下降一秒。不要拆机或停堆。",
+    "everlit.turbineshift.lost": "发电或净增中断，当前计时归零。恢复后自动重计。",
+    "everlit.turbineshift.owner": "请用你名下的储能立方。",
+    "everlit.turbineshift.read": "已连续净增 %s / %s 秒。整班还剩 %s 秒。",
+    "everlit.turbineshift.restore": "立方储电下降了。恢复输入，再稳定净增十秒。",
+    "everlit.turbineshift.retry": "本轮已结束。请在原地备好设备，拿钟重新开表，完成整班。",
+    "everlit.turbineshift.space": "给立方留些余量，至少打开一面能量接口。",
+    "everlit.turbineshift.start": "已开表。站在八格内，等涡轮发电并连续净增一分钟。",
+    "everlit.turbineshift.valve": "让输入面贴住成形的工业涡轮阀门，再拿钟开表。",
+    "everlit.turbineshift.wait": "等立方净放电一秒。还剩 %s 秒。"
   },
   "en_us": {
     "everlit.travel.warp_locked": "Light a tier V beacon before warping between dimensions. You also need to unlock the destination.",
@@ -999,6 +1012,19 @@
     "everlit.pitshift.stops": "Send an empty chest minecart from the pit to the depot. Use the clock on it before pressing the launch button.",
     "everlit.pitshift.tare": "Empty cart at the depot. Load it with regular torches or lanterns, then use the clock to send it to the pit.",
     "everlit.pitshift.track": "Check the straight track. Use detectors at the two stations and regular or powered rails elsewhere. Repair and retry.",
-    "everlit.pitshift.where": "Depot (%s, %s, %s), pit (%s, %s, %s). Dispatch on the detector or up to two rails beyond it."
+    "everlit.pitshift.where": "Depot (%s, %s, %s), pit (%s, %s, %s). Dispatch on the detector or up to two rails beyond it.",
+    "everlit.turbineshift.busy": "A meter is running at another cube. Return to it or move more than eight blocks away before starting over.",
+    "everlit.turbineshift.done": "Shift complete. The meter left your equipment alone. Check your output settings.",
+    "everlit.turbineshift.gain": "Charge is rising. Keep generating with a net gain every second.",
+    "everlit.turbineshift.load": "One full minute. Draw down the cube for one second. Leave the plant and reactor running.",
+    "everlit.turbineshift.lost": "Generation or charging stalled. This stretch will restart automatically.",
+    "everlit.turbineshift.owner": "Use an energy cube you own.",
+    "everlit.turbineshift.read": "Steady gains for %s / %s seconds. %s seconds left on the shift.",
+    "everlit.turbineshift.restore": "Stored charge dropped. Restore the input for ten steady seconds of gains.",
+    "everlit.turbineshift.retry": "Shift ended. Check the equipment and use the clock to begin a full shift again.",
+    "everlit.turbineshift.space": "Leave room in the cube and open at least one energy port.",
+    "everlit.turbineshift.start": "Meter started. Stay within eight blocks for a minute of turbine output and rising charge.",
+    "everlit.turbineshift.valve": "Place an input against a formed industrial turbine valve and use the clock again.",
+    "everlit.turbineshift.wait": "Waiting for one second of net discharge. %s seconds left."
   }
 }
