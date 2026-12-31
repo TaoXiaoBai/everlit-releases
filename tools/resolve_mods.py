@@ -228,6 +228,24 @@ def main():
             if version not in installed:
                 failed.append((f"mr:{slug}", f"缺少指定版本 {version}，请核对锁文件和模组元数据"))
 
+    # CurseForge 的文件编号全站唯一。已有的路径可能仍指向旧版本，空记录也可能没有实际依赖提供者。
+    cf_pins = {r["slug"].strip(): r["pin"].strip() for r in rows
+               if r["source"].strip() == "cf" and (r.get("pin") or "").strip()}
+    if cf_pins:
+        installed_cf = set()
+        for rel in sorted(meta_files()):
+            try:
+                data = tomllib.loads((PACK / rel).read_text(encoding="utf-8"))
+            except (OSError, ValueError) as error:
+                failed.append((rel, f"无法读取模组元数据：{error}"))
+                continue
+            file_id = data.get("update", {}).get("curseforge", {}).get("file-id")
+            if file_id is not None:
+                installed_cf.add(str(file_id))
+        for slug, file_id in cf_pins.items():
+            if file_id not in installed_cf:
+                failed.append((f"cf:{slug}", f"缺少指定文件 {file_id}，请核对锁文件和模组元数据"))
+
     code, output = packwiz("refresh")
     if code != 0:
         failed.append(("packwiz refresh", output[-800:]))

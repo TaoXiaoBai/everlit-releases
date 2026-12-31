@@ -3724,6 +3724,53 @@ class PhaseOne(unittest.TestCase):
         for history in ([], [late], [late, ready], [ready.replace("超时=false", "超时=true")]):
             self.assertFalse(inspect_client.hold_complete(history))
 
+    def test_lock_tracks_installed_metadata_including_ftb_chunks(self):
+        root = ci_inputs.ROOT
+        lock = json.loads((root / "design/mods.lock.json").read_text(encoding="utf-8"))
+        self.assertIn("mods/ftb-chunks-forge.pw.toml", lock["cf:ftb-chunks-forge"]["files"])
+        tracked = {rel for entry in lock.values() for rel in entry["files"]}
+        # A dependency may be owned by a different row. Only the union must cover the files.
+        self.assertFalse(resolve_mods.meta_files() - tracked)
+
+    def test_cached_curseforge_pin_and_missing_file(self):
+        with tempfile.TemporaryDirectory() as directory, contextlib.redirect_stdout(io.StringIO()):
+            root = Path(directory)
+            (root / "mods").mkdir()
+            sheet = root / "mods.csv"
+            sheet.write_text("slug,source,pin\nftb-chunks-forge,cf,10218557\nlibrary,cf,\n", encoding="utf-8")
+            lock = root / "mods.lock.json"
+            path = "mods/ftb-chunks-forge.pw.toml"
+            lock.write_text(json.dumps({"cf:ftb-chunks-forge": {"files": [path]},
+                                        "cf:library": {"files": []}}), encoding="utf-8")
+            mod = root / path
+            calls = []
+
+            def install(file_id):
+                mod.write_text(f'[update.curseforge]\nproject-id = 314906\nfile-id = {file_id}\n', encoding="utf-8")
+
+            def packwiz(*args):
+                if args != ("refresh",):
+                    calls.append(args)
+                    self.assertEqual(args, ("curseforge", "add", "ftb-chunks-forge", "--category",
+                                            "mc-mods", "-y", "--file-id", "10218557"))
+                    install(10218557)
+                return 0, "ok"
+
+            with patch.multiple(resolve_mods, PACK=root, SHEET=sheet, LOCK=lock,
+                                REPORT=root / "report.md", packwiz=packwiz, audit=lambda rows: []), patch("time.sleep"):
+                self.assertEqual(resolve_mods.main(), 0)  # Absent metadata is installed at the pinned version.
+                self.assertEqual(len(calls), 1)
+                self.assertEqual(resolve_mods.main(), 0)
+                self.assertEqual(len(calls), 1)
+                install(10218558)
+                self.assertEqual(resolve_mods.main(), 1)
+                self.assertIn("10218557", (root / "report.md").read_text(encoding="utf-8"))
+                self.assertEqual(len(calls), 1)
+                mod.unlink()
+                lock.write_text(json.dumps({"cf:ftb-chunks-forge": {"files": []},
+                                            "cf:library": {"files": []}}), encoding="utf-8")
+                self.assertEqual(resolve_mods.main(), 1)  # Earlier, the empty list passed vacuously.
+
     def test_clean_resolution_keeps_emi_pin_and_updates_dependencies(self):
         with tempfile.TemporaryDirectory() as directory, contextlib.redirect_stdout(io.StringIO()):
             root = Path(directory)
