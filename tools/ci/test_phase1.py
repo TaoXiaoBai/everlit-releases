@@ -5240,6 +5240,53 @@ class ItemArtTests(unittest.TestCase):
 class ReleaseWorkflowTests(unittest.TestCase):
     """Exercise the actual release steps without GitHub credentials, an installer or network access."""
 
+    def test_release_requires_all_six_statuses_on_one_sha(self):
+        import release_gate
+        import subprocess
+        sha = "d" * 40
+        required = ("源表校验", "模组解析", "启动测试", "导出测试", "客户端启动", "联机进服")
+        rows = [{"context": name, "state": "success"} for name in required]
+        self.assertEqual(set(release_gate.REQUIRED_STATUSES), set(required))
+
+        def check(statuses, actual=sha, *, rc=0, local=0, bad_json=False):
+            def run(command, **kwargs):
+                if command[:2] == ["gh", "api"]:
+                    self.assertEqual(command[2].split("?")[0], f"repos/owner/repo/commits/{sha}/status")
+                    data = json.dumps({"sha": actual, "statuses": statuses, "state": "success"})
+                    return subprocess.CompletedProcess(command, rc, "{" if bad_json else data)
+                self.assertEqual(command[-1], "check")
+                return subprocess.CompletedProcess(command, local, "local test")
+
+            out = io.StringIO()
+            with tempfile.TemporaryDirectory() as tmp, patch.object(release_gate, "ROOT", Path(tmp)), \
+                    patch.dict(os.environ, GITHUB_REPOSITORY="owner/repo"), \
+                    patch.object(release_gate.subprocess, "run", side_effect=run), contextlib.redirect_stdout(out):
+                (Path(tmp) / "pack").mkdir()
+                (Path(tmp) / "pack/pack.toml").write_text('version = "9.8.7-rc.1"\n')
+                (Path(tmp) / "docs/releases").mkdir(parents=True)
+                (Path(tmp) / "docs/releases/9.8.7-rc.1.md").write_text("notes")
+                ok = release_gate.main(["gate", "9.8.7-rc.1", sha]) == 0
+            self.assertIn("version=9.8.7-rc.1", out.getvalue())
+            self.assertEqual(ok, "desc=检查通过" in out.getvalue())
+            return ok
+
+        self.assertTrue(check(rows))
+        self.assertFalse(check(rows, "e" * 40))
+        self.assertFalse(check(rows, rc=1))
+        self.assertFalse(check(rows, local=1))
+        self.assertFalse(check(rows, bad_json=True))
+        self.assertFalse(check(rows + [{"context": "联机进服", "state": "pending"}]))
+        for i, name in enumerate(required):
+            with self.subTest(name=name):
+                self.assertFalse(check(rows[:i] + rows[i + 1:]))
+                for state in ("pending", "failure", "error"):
+                    changed = rows.copy()
+                    changed[i] = dict(rows[i], state=state)
+                    self.assertFalse(check(changed))
+        with patch.object(release_gate.subprocess, "run") as run:
+            self.assertIsNone(release_gate.commit_statuses("owner/repo", "d" * 7))
+            run.assert_not_called()
+
     def step(self, name):
         import textwrap
         source = (ci_inputs.ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
