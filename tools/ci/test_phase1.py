@@ -583,6 +583,40 @@ class Expansion(unittest.TestCase):
             previous = q["key"]
         subprocess.run(["node", "tools/ci/test_salvage.cjs"], cwd=root, check=True)
 
+    def test_side_page_lines(self):
+        """工序按显示页检查。委托由左到右升阶，独立目标的连线不画成串联。"""
+        pages = {p["key"]: p for p in everlit_quests.chapter_pages(self.book)}
+        visible = {"arcane_t4": 16, "expedition_t4": 22, "board": 42, "challenge": 20,
+                   "logbook": 6, "journal_2": 6, "journal_3": 6}
+        for name, expected in visible.items():
+            with self.subTest(page=name):
+                page = pages[name]
+                points = {q["key"]: q["pos"] for q in page["quests"]}
+                edges = [(a, q["key"]) for q in page["quests"] if not q.get("hide_dependency_lines")
+                         for a in q["deps"] if a in points]
+                self.assertEqual(len(edges), expected)
+                if name == "board":
+                    for guild in ("artisan", "nexus", "arcane", "expedition", "harvest", "builder"):
+                        row = [points[f"board_{guild}_t{n}"] for n in range(1, 8)]
+                        self.assertEqual(len({y for x, y in row}), 1)
+                        self.assertTrue(all(b[0] > a[0] for a, b in zip(row, row[1:])))
+                self.lines_miss(page)
+                for a, b in edges:
+                    (ax, ay), (bx, by) = points[a], points[b]
+                    if ay == by:
+                        for other, (x, y) in points.items():
+                            if min(ax, bx) < x < max(ax, bx):
+                                self.assertGreater(abs(y - ay), 0.5, (a, b, other))
+                # 两条没有公共端点的线段在内部相交时，两对端点各在线的两侧。
+                def opposite(a, b, c, d):
+                    x, y = points[a]
+                    dx, dy = points[b][0] - x, points[b][1] - y
+                    left, right = (dx * (points[k][1] - y) - dy * (points[k][0] - x) for k in (c, d))
+                    return left * right < 0
+
+                for (a, b), (c, d) in combinations(edges, 2):
+                    self.assertFalse(opposite(a, b, c, d) and opposite(c, d, a, b), (a, b, c, d))
+
     def test_distinguish_field_quest_titles(self):
         # 同一对象可以有拍摄、制作、兑换等不同目标。按标题搜索时也要能分辨。
         groups = {"album", "inspection", "bench", "tasting", "pasture", "survey"}

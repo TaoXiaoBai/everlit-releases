@@ -9564,7 +9564,7 @@
      "key": "arcane4_arc",
      "title": "炼金反应室",
      "pos": [
-      10,
+      4,
       2
      ],
      "deps": [
@@ -9593,7 +9593,7 @@
      "key": "arcane4_terra",
      "title": "泰拉凝聚板",
      "pos": [
-      8,
+      6,
       2
      ],
      "deps": [
@@ -14160,7 +14160,7 @@
      "key": "expedition4_volcano",
      "title": "火山里的暝煌龙",
      "pos": [
-      11,
+      -2,
       3
      ],
      "deps": [
@@ -14185,7 +14185,7 @@
      "key": "expedition4_shard",
      "title": "带回板块碎片",
      "pos": [
-      11,
+      -2,
       5
      ],
      "deps": [
@@ -28222,8 +28222,8 @@
      "key": "board_intro",
      "title": "委托板",
      "pos": [
-      0,
-      3.75
+      9.5,
+      7.5
      ],
      "deps": [
       "ch1_light"
@@ -28250,7 +28250,7 @@
      "key": "board_artisan_t1",
      "title": "工匠会：一阶委托",
      "pos": [
-      2,
+      1,
       0.0
      ],
      "deps": [
@@ -28286,7 +28286,7 @@
      "key": "board_artisan_t2",
      "title": "工匠会：二阶委托",
      "pos": [
-      4,
+      3.25,
       0.0
      ],
      "deps": [
@@ -28321,7 +28321,7 @@
      "key": "board_artisan_t3",
      "title": "工匠会：三阶委托",
      "pos": [
-      6,
+      6.75,
       0.0
      ],
      "deps": [
@@ -28357,7 +28357,7 @@
      "key": "board_artisan_t4",
      "title": "工匠会：四阶委托",
      "pos": [
-      8,
+      10,
       0.0
      ],
      "deps": [
@@ -28392,7 +28392,7 @@
      "key": "board_nexus_t1",
      "title": "枢机会：一阶委托",
      "pos": [
-      2,
+      0,
       1.5
      ],
      "deps": [
@@ -28428,7 +28428,7 @@
      "key": "board_nexus_t2",
      "title": "枢机会：二阶委托",
      "pos": [
-      4,
+      3.75,
       1.5
      ],
      "deps": [
@@ -28463,7 +28463,7 @@
      "key": "board_nexus_t3",
      "title": "枢机会：三阶委托",
      "pos": [
-      6,
+      6.5,
       1.5
      ],
      "deps": [
@@ -28499,7 +28499,7 @@
      "key": "board_nexus_t4",
      "title": "枢机会：四阶委托",
      "pos": [
-      8,
+      9.25,
       1.5
      ],
      "deps": [
@@ -28534,7 +28534,7 @@
      "key": "board_arcane_t1",
      "title": "秘法会：一阶委托",
      "pos": [
-      2,
+      0.5,
       3.0
      ],
      "deps": [
@@ -28570,7 +28570,7 @@
      "key": "board_arcane_t2",
      "title": "秘法会：二阶委托",
      "pos": [
-      4,
+      3.5,
       3.0
      ],
      "deps": [
@@ -28605,7 +28605,7 @@
      "key": "board_arcane_t3",
      "title": "秘法会：三阶委托",
      "pos": [
-      6,
+      6.5,
       3.0
      ],
      "deps": [
@@ -28641,7 +28641,7 @@
      "key": "board_arcane_t4",
      "title": "秘法会：四阶委托",
      "pos": [
-      8,
+      8.75,
       3.0
      ],
      "deps": [
@@ -28676,8 +28676,8 @@
      "key": "board_expedition_t1",
      "title": "远征会：一阶委托",
      "pos": [
-      2,
-      4.5
+      0.5,
+      12
      ],
      "deps": [
       "board_intro",
@@ -28712,8 +28712,8 @@
      "key": "board_expedition_t2",
      "title": "远征会：二阶委托",
      "pos": [
-      4,
-      4.5
+      3.5,
+      12
      ],
      "deps": [
       "board_intro",
@@ -28747,8 +28747,8 @@
      "key": "board_expedition_t3",
      "title": "远征会：三阶委托",
      "pos": [
-      6,
-      4.5
+      6.5,
+      12
      ],
      "deps": [
       "board_intro",
@@ -28783,8 +28783,8 @@
      "key": "board_expedition_t4",
      "title": "远征会：四阶委托",
      "pos": [
-      8,
-      4.5
+      8.75,
+      12
      ],
      "deps": [
       "board_intro",
@@ -28818,8 +28818,8 @@
      "key": "board_harvest_t1",
      "title": "丰饶会：一阶委托",
      "pos": [
-      2,
-      6.0
+      0,
+      13.5
      ],
      "deps": [
       "board_intro",
@@ -28854,8 +28854,8 @@
      "key": "board_harvest_t2",
      "title": "丰饶会：二阶委托",
      "pos": [
-      4,
-      6.0
+      3.75,
+      13.5
      ],
      "deps": [
       "board_intro",
@@ -28889,8 +28889,8 @@
      "key": "board_harvest_t3",
      "title": "丰饶会：三阶委托",
      "pos": [
-      6,
-      6.0
+      6.5,
+      13.5
      ],
      "deps": [
       "board_intro",
@@ -28925,8 +28925,8 @@
      "key": "board_harvest_t4",
      "title": "丰饶会：四阶委托",
      "pos": [
-      8,
-      6.0
+      9.25,
+      13.5
      ],
      "deps": [
       "board_intro",
@@ -28960,8 +28960,8 @@
      "key": "board_builder_t1",
      "title": "营造会：一阶委托",
      "pos": [
-      2,
-      7.5
+      1,
+      15
      ],
      "deps": [
       "board_intro",
@@ -28996,8 +28996,8 @@
      "key": "board_builder_t2",
      "title": "营造会：二阶委托",
      "pos": [
-      4,
-      7.5
+      3.25,
+      15
      ],
      "deps": [
       "board_intro",
@@ -29031,8 +29031,8 @@
      "key": "board_builder_t3",
      "title": "营造会：三阶委托",
      "pos": [
-      6,
-      7.5
+      6.75,
+      15
      ],
      "deps": [
       "board_intro",
@@ -29067,8 +29067,8 @@
      "key": "board_builder_t4",
      "title": "营造会：四阶委托",
      "pos": [
-      8,
-      7.5
+      10,
+      15
      ],
      "deps": [
       "board_intro",
@@ -29102,7 +29102,7 @@
      "key": "board_artisan_t5",
      "title": "工匠会：五阶委托",
      "pos": [
-      10,
+      12.25,
       0.0
      ],
      "deps": [
@@ -29138,7 +29138,7 @@
      "key": "board_nexus_t5",
      "title": "枢机会：五阶委托",
      "pos": [
-      10,
+      12.5,
       1.5
      ],
      "deps": [
@@ -29174,7 +29174,7 @@
      "key": "board_arcane_t5",
      "title": "秘法会：五阶委托",
      "pos": [
-      10,
+      12.5,
       3.0
      ],
      "deps": [
@@ -29210,8 +29210,8 @@
      "key": "board_expedition_t5",
      "title": "远征会：五阶委托",
      "pos": [
-      10,
-      4.5
+      12.5,
+      12
      ],
      "deps": [
       "board_intro",
@@ -29246,8 +29246,8 @@
      "key": "board_harvest_t5",
      "title": "丰饶会：五阶委托",
      "pos": [
-      10,
-      6.0
+      12.5,
+      13.5
      ],
      "deps": [
       "board_intro",
@@ -29282,8 +29282,8 @@
      "key": "board_builder_t5",
      "title": "营造会：五阶委托",
      "pos": [
-      10,
-      7.5
+      12.25,
+      15
      ],
      "deps": [
       "board_intro",
@@ -29318,7 +29318,7 @@
      "key": "board_artisan_t6",
      "title": "工匠会：六阶委托",
      "pos": [
-      12,
+      15.75,
       0.0
      ],
      "deps": [
@@ -29353,7 +29353,7 @@
      "key": "board_nexus_t6",
      "title": "枢机会：六阶委托",
      "pos": [
-      12,
+      15.25,
       1.5
      ],
      "deps": [
@@ -29388,7 +29388,7 @@
      "key": "board_arcane_t6",
      "title": "秘法会：六阶委托",
      "pos": [
-      12,
+      15.5,
       3.0
      ],
      "deps": [
@@ -29423,8 +29423,8 @@
      "key": "board_expedition_t6",
      "title": "远征会：六阶委托",
      "pos": [
-      12,
-      4.5
+      15.5,
+      12
      ],
      "deps": [
       "board_intro",
@@ -29458,8 +29458,8 @@
      "key": "board_harvest_t6",
      "title": "丰饶会：六阶委托",
      "pos": [
-      12,
-      6.0
+      15.25,
+      13.5
      ],
      "deps": [
       "board_intro",
@@ -29493,8 +29493,8 @@
      "key": "board_builder_t6",
      "title": "营造会：六阶委托",
      "pos": [
-      12,
-      7.5
+      15.75,
+      15
      ],
      "deps": [
       "board_intro",
@@ -29528,7 +29528,7 @@
      "key": "board_artisan_t7",
      "title": "工匠会：七阶委托",
      "pos": [
-      14,
+      18,
       0.0
      ],
      "deps": [
@@ -29564,7 +29564,7 @@
      "key": "board_nexus_t7",
      "title": "枢机会：七阶委托",
      "pos": [
-      14,
+      19,
       1.5
      ],
      "deps": [
@@ -29600,7 +29600,7 @@
      "key": "board_arcane_t7",
      "title": "秘法会：七阶委托",
      "pos": [
-      14,
+      18.5,
       3.0
      ],
      "deps": [
@@ -29636,8 +29636,8 @@
      "key": "board_expedition_t7",
      "title": "远征会：七阶委托",
      "pos": [
-      14,
-      4.5
+      18.5,
+      12
      ],
      "deps": [
       "board_intro",
@@ -29672,8 +29672,8 @@
      "key": "board_harvest_t7",
      "title": "丰饶会：七阶委托",
      "pos": [
-      14,
-      6.0
+      19,
+      13.5
      ],
      "deps": [
       "board_intro",
@@ -29708,8 +29708,8 @@
      "key": "board_builder_t7",
      "title": "营造会：七阶委托",
      "pos": [
-      14,
-      7.5
+      18,
+      15
      ],
      "deps": [
       "board_intro",
@@ -31477,8 +31477,8 @@
      "key": "challenge_intro",
      "title": "挑战",
      "pos": [
-      0,
-      3
+      7,
+      -1.5
      ],
      "deps": [
       "ch5_done"
@@ -31506,7 +31506,7 @@
      "title": "远古遗魂",
      "pos": [
       2,
-      0
+      -4
      ],
      "deps": [
       "challenge_intro"
@@ -31537,7 +31537,7 @@
      "title": "咒翼灵骸",
      "pos": [
       4,
-      0
+      -4
      ],
      "deps": [
       "challenge_intro"
@@ -31568,7 +31568,7 @@
      "title": "斯库拉",
      "pos": [
       6,
-      0
+      -4
      ],
      "deps": [
       "challenge_intro"
@@ -31599,7 +31599,7 @@
      "title": "盖亚守护者",
      "pos": [
       8,
-      0
+      -4
      ],
      "deps": [
       "challenge_intro"
@@ -31629,8 +31629,8 @@
      "key": "challenge_all_bosses",
      "title": "无一漏网",
      "pos": [
-      10,
-      0
+      5,
+      -6.25
      ],
      "deps": [
       "challenge_remnant",
@@ -31662,7 +31662,7 @@
      "title": "满仓：锅炉火种",
      "pos": [
       2,
-      3
+      1
      ],
      "deps": [
       "challenge_intro"
@@ -31691,7 +31691,7 @@
      "title": "满仓：电弧火种",
      "pos": [
       4,
-      3
+      1
      ],
      "deps": [
       "challenge_intro"
@@ -31720,7 +31720,7 @@
      "title": "满仓：符文火种",
      "pos": [
       6,
-      3
+      1
      ],
      "deps": [
       "challenge_intro"
@@ -31749,7 +31749,7 @@
      "title": "满仓：狩猎火种",
      "pos": [
       8,
-      3
+      1
      ],
      "deps": [
       "challenge_intro"
@@ -31778,7 +31778,7 @@
      "title": "满仓：灶台火种",
      "pos": [
       10,
-      3
+      1
      ],
      "deps": [
       "challenge_intro"
@@ -31807,7 +31807,7 @@
      "title": "满仓：窑炉火种",
      "pos": [
       12,
-      3
+      1
      ],
      "deps": [
       "challenge_intro"
@@ -31835,8 +31835,8 @@
      "key": "challenge_all_stock",
      "title": "六线齐鸣",
      "pos": [
-      14,
-      3
+      7,
+      3.25
      ],
      "deps": [
       "challenge_stock_artisan",
@@ -48165,7 +48165,7 @@
      "title": "缺角的票",
      "pos": [
       0,
-      2
+      3
      ],
      "deps": [
       "ch0_wake"
@@ -48186,7 +48186,7 @@
      "title": "借出的名字",
      "pos": [
       2,
-      2
+      3
      ],
      "deps": [
       "ch0_wake"
@@ -48207,7 +48207,7 @@
      "title": "回家的伞",
      "pos": [
       4,
-      2
+      3
      ],
      "deps": [
       "ch0_wake"
@@ -48228,7 +48228,7 @@
      "title": "失物归还",
      "pos": [
       2,
-      4
+      1.5
      ],
      "deps": [
       "leaf_1",
@@ -55202,7 +55202,7 @@
      "title": "肩膀",
      "pos": [
       0,
-      2
+      3
      ],
      "deps": [
       "ch1_start"
@@ -55224,7 +55224,7 @@
      "title": "第七份",
      "pos": [
       3,
-      2
+      3
      ],
      "deps": [
       "ch1_start"
@@ -55246,7 +55246,7 @@
      "title": "回信",
      "pos": [
       6,
-      2
+      3
      ],
      "deps": [
       "ch1_start"
@@ -55268,7 +55268,7 @@
      "title": "替第七位摆餐具",
      "pos": [
       3,
-      4
+      1.5
      ],
      "deps": [
       "leaf_7",
@@ -55378,7 +55378,7 @@
      "title": "约定",
      "pos": [
       0,
-      2
+      3
      ],
      "deps": [
       "ch1_start"
@@ -55400,7 +55400,7 @@
      "title": "桥下",
      "pos": [
       3,
-      2
+      3
      ],
      "deps": [
       "ch2_start"
@@ -55422,7 +55422,7 @@
      "title": "归还八支",
      "pos": [
       6,
-      2
+      3
      ],
      "deps": [
       "ch2_start"
@@ -55444,7 +55444,7 @@
      "title": "下一班守夜人",
      "pos": [
       3,
-      4
+      1.5
      ],
      "deps": [
       "leaf_13",
