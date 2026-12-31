@@ -2765,18 +2765,16 @@ class Expansion(unittest.TestCase):
         self.assertIsNot(entry[0].get("preserve"), True)
 
     def test_quest_lines_miss_other_quests(self):
-        """挑战页和旧城页的连线不从别的任务身上穿过去。同一行里挨个连过去的除外。"""
-        for name in ("challenge", "oldtown"):
-            with self.subTest(page=name):
-                self.lines_miss(self.pages[name])
+        """挑战页沿用横排例外，其余斜线和竖线仍逐条检查。"""
+        self.lines_miss(self.pages["challenge"], allow_horizontal=True)
 
-    def lines_miss(self, page):
+    def lines_miss(self, page, *, allow_horizontal=False):
         spots = {q["key"]: q["pos"] for q in page["quests"]}
         for quest in page["quests"]:
             if quest.get("hide_dependency_lines"):
                 continue
             for dep in quest.get("deps", []):
-                if dep not in spots or spots[dep][1] == quest["pos"][1]:
+                if dep not in spots or (allow_horizontal and spots[dep][1] == quest["pos"][1]):
                     continue
                 (ax, ay), (bx, by) = spots[dep], quest["pos"]
                 for key, (x, y) in spots.items():
@@ -2785,7 +2783,29 @@ class Expansion(unittest.TestCase):
                     t = ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)
                     if 0 < t < 1:
                         away = ((ax + t * (bx - ax) - x) ** 2 + (ay + t * (by - ay) - y) ** 2) ** 0.5
-                        self.assertGreater(away, 0.5, (dep, quest["key"], key))
+                        with self.subTest(edge=(dep, quest["key"]), card=key):
+                            self.assertGreater(away, 0.5)
+
+    def test_visible_dlc_routes(self):
+        """守夜和旧城保留所有线，水平线也不能穿过其他卡片。"""
+        for name in ("vigil", "oldtown"):
+            with self.subTest(page=name):
+                page = self.pages[name]
+                self.lines_miss(page)
+                points = {q["key"]: q["pos"] for q in page["quests"]}
+                self.assertFalse(any(q.get("hide_dependency_lines") for q in page["quests"]))
+                edges = [(dep, q["key"]) for q in page["quests"] for dep in q["deps"] if dep in points]
+
+                def side(a, b, c):
+                    (x, y), (u, v), (w, z) = points[a], points[b], points[c]
+                    return (u - x) * (z - y) - (v - y) * (w - x)
+
+                for (a, b), (c, d) in combinations(edges, 2):
+                    with self.subTest(pair=(a, b, c, d)):
+                        self.assertFalse(side(a, b, c) * side(a, b, d) < 0 and side(c, d, a) * side(c, d, b) < 0)
+                for a, b in combinations(points, 2):
+                    with self.subTest(cards=(a, b)):
+                        self.assertGreaterEqual(math.dist(points[a], points[b]), 1.2)
 
     def test_quest_text_lines(self):
         """中文正文的换行：数字和量词不分家，标点不放行首，英文词不拆开，每行放得进任务面板。"""
