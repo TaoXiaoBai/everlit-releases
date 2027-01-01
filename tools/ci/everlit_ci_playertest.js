@@ -2864,10 +2864,12 @@ PlayerEvents.loggedIn(function (event) {
             everlitPlayertestReply(server, player, function () {
               everlitPlayertestOar(server, player, function () {
                 everlitPlayertestSeed(server, player, function () {
-                  // 蜜蜂汤可能让玩家飘浮 800 刻。五处现场都已清理后再试吃，避免影响距离判定。
-                  everlitPlayertestGroup('旅途食单', function () { everlitPlayertestTasting(server, player) })
-                  EVERLIT_PLAYERTEST_SUBMIT_DONE = true
-                  everlitPlayertestWrite()
+                  everlitPlayertestWool(server, player, function () {
+                    // 蜜蜂汤可能让玩家飘浮 800 刻。六处现场都已清理后再试吃，避免影响距离判定。
+                    everlitPlayertestGroup('旅途食单', function () { everlitPlayertestTasting(server, player) })
+                    EVERLIT_PLAYERTEST_SUBMIT_DONE = true
+                    everlitPlayertestWrite()
+                  })
                 })
               })
             })
@@ -3810,6 +3812,193 @@ function everlitPlayertestSeed(server, player, done) {
     server.runCommandSilent('setblock ' + xyz(0,0,1) + ' minecraft:water')
     mark()
     check('水流未到不登记', !has('channel'), 'one source')
+    server.scheduleInTicks(1,step)
+  } catch (error) { finish(error) }
+}
+
+// 一次性集成服。预置围栏、羊和工具，用小麦诱食 AI 走完整段；生成后不移动羊，不代剪、代发羊毛。
+function everlitPlayertestWool(server, player, done) {
+  var Pos = Java.loadClass('net.minecraft.core.BlockPos')
+  var Loc = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var Vec = Java.loadClass('net.minecraft.world.phys.Vec3')
+  var Dir = Java.loadClass('net.minecraft.core.Direction')
+  var Hit = Java.loadClass('net.minecraft.world.phys.BlockHitResult')
+  var Hand = Java.loadClass('net.minecraft.world.InteractionHand')
+  var Use = Java.loadClass('net.minecraft.world.item.context.UseOnContext')
+  var Dye = Java.loadClass('net.minecraft.world.item.DyeColor')
+  var team = Java.loadClass('dev.ftb.mods.ftbquests.quest.TeamData').get(player)
+  var ids = JsonIO.read('kubejs/exported/everlit/quests_expected.json').get('ids')
+  var level = player.level, target = everlitPlayertestTarget(player), progress = player.getAdvancements()
+  var px = player.getX(), py = player.getY(), pz = player.getZ(), yaw = player.getYRot(), pitch = player.getXRot()
+  var inv = player.getInventory(), saved = [], off = player.getOffhandItem().copy(), shift = player.isShiftKeyDown()
+  var stages = ['guide','walk','clip','flag'], owned = false, built = false, moved = false, reset = false
+  var x, y, z = Math.floor(pz), tick = 0, leg = 'lead', since = 0, sheep = null, lead = 7, ended = false
+  var red = 'minecraft:red_wool', original = everlitPlayertestCount(player,red), fleece = [], start, identity, fetchZ
+  function check(label, good, detail) {
+    everlitPlayertestRecord('牧羊 · ' + label, good, detail)
+    if (!good) throw Error(label + ' ' + detail)
+  }
+  function id(key) { return everlitPlayertestStr(ids.get(key)) }
+  function complete(key) { return team.isCompleted(everlitPlayertestFindQuest(id(key))) }
+  function entry(part) { return server.getAdvancements().getAdvancement(new Loc('everlit','woolpost/' + part)) }
+  function has(part) { return progress.getOrStartProgress(entry(part)).isDone() }
+  function spot(a,b,c) { return new Pos(x+a,y+b,z+c) }
+  function xyz(a,b,c) { return [x+a,y+b,z+c].join(' ') }
+  function vacant() {
+    for (var a = -2; a <= 2; a++) for (var c = 0; c <= 18; c++) for (var b = 0; b <= 4; b++) {
+      var at = spot(a,b,c)
+      if (!level.isLoaded(at) || !level.getBlockState(at).isAir()) return false
+    }
+    return true
+  }
+  function choose() {
+    for (var n = 0; n < 4; n++) {
+      x = Math.floor(px) + [7,-7,12,-12][n]
+      for (y = 314; y >= 299; y -= 5) if (vacant()) return
+    }
+    throw Error('no clear site for pasture')
+  }
+  function stand(a,c) {
+    if (!server.runCommandSilent('tp ' + target + ' ' + [x+a,y+1,z+c,180,0].join(' '))) throw Error('stand ' + c)
+    moved = true
+  }
+  function hand(item) { player.setItemInHand(Hand.MAIN_HAND,item) }
+  function place(a) {
+    var hit = new Hit(new Vec(x+a+0.5,y+2.5,z+14.5), Dir.UP, spot(a,1,14), false)
+    player.getMainHandItem().useOn(new Use(player,Hand.MAIN_HAND,hit))
+    return String(level.getBlock(spot(a,2,14)).id)
+  }
+  function clean() {
+    if (sheep && sheep.isAlive()) sheep.discard()
+    for (var w = 0; w < fleece.length; w++) if (fleece[w].isAlive()) fleece[w].discard()
+    player.setShiftKeyDown(shift)
+    for (var i = 0; i < saved.length; i++) inv.setItem(i,saved[i])
+    player.setItemInHand(Hand.OFF_HAND,off)
+    if (moved) server.runCommandSilent('tp ' + target + ' ' + [px,py,pz,yaw,pitch].join(' '))
+    if (built) server.runCommandSilent('fill ' + xyz(-2,0,0) + ' ' + xyz(2,4,18) + ' minecraft:air')
+    if (owned) {
+      for (var j = stages.length - 1; j >= 0; j--) {
+        var s = stages[j]
+        if (has(s)) progress.revoke(entry(s),'record')
+        if (complete('ch1_wool_' + s)) server.runCommandSilent('ftbquests change_progress ' + target + ' reset ' + id('ch1_wool_' + s))
+      }
+      if (reset) server.runCommandSilent('ftbquests change_progress ' + target + ' reset ' + id('ch1_start'))
+    }
+    check('撤围栏还物回到原位', moved && vacant() && player.isAlive() && everlitPlayertestCount(player,red) == original &&
+      Math.abs(player.x-px) < 0.1 && Math.abs(player.y-py) < 0.1 && Math.abs(player.z-pz) < 0.1, 'ticks=' + tick)
+  }
+  function finish(error) {
+    if (ended) return
+    ended = true
+    if (error) everlitPlayertestRecord('牧羊 · 跟随到立标', false, String(error))
+    everlitPlayertestGroup('牧羊清理', clean)
+    done()
+  }
+  function step() {
+    if (ended) return
+    try {
+      tick++
+      var dz = sheep.getZ()-z
+      if (tick > 500 || !player.isAlive() || !sheep.isAlive())
+        throw Error(leg + ' tick=' + tick + ' sheep=' + dz + ' player=' + (player.z-z) +
+          ' arrived=' + has('walk') + ' sheared=' + sheep.isSheared() + ' wool=' + everlitPlayertestCount(player,red))
+      if (leg == 'lead') {
+        if (lead < 15 && lead+0.5-dz < 4) {
+          lead += 4
+          stand(0.5,lead+0.5)
+        }
+        if (has('walk') && dz >= 12 && Math.abs(player.z-sheep.getZ()) < 3.4) {
+          check('持麦引原羊走过八格', String(sheep.uuid) == identity && sheep.getZ()-start >= 8 &&
+            String(player.getMainHandItem().id) == 'minecraft:wheat' && !sheep.isLeashed() && !has('clip'),
+            'distance=' + (sheep.getZ()-start).toFixed(2))
+          hand(Item.of('minecraft:shears'))
+          player.interactOn(sheep,Hand.MAIN_HAND)
+          check('原羊确实剪毛', sheep.isSheared() && everlitPlayertestCount(player,red) == 0, 'red')
+          var entities = level.getEntities()
+          for (var n = 0; n < entities.size(); n++) {
+            var e = entities.get(n)
+            if (String(e.type) == 'minecraft:item' && Math.abs(e.getX()-sheep.getX()) < 2 &&
+                Math.abs(e.getZ()-sheep.getZ()) < 2 && Math.abs(e.getY()-sheep.getY()) < 2 &&
+                String(e.item.id) == red) fleece.push(e)
+          }
+          check('地上有剪下的同色羊毛', fleece.length >= 1 && fleece.length <= 3, 'items=' + fleece.length)
+          fetchZ = player.getZ()
+          var marker = Item.of('minecraft:stick')
+          marker.setHoverName(Text.of('everlit_ci_walk_to_wool'))
+          hand(marker)
+          leg = 'fetch'
+          since = tick
+        }
+      } else if (leg == 'fetch' && tick-since >= 15) {
+        if (everlitPlayertestCount(player,red) > 0) {
+          var walked = fetchZ-player.getZ()
+          check('拾回羊毛还没立标', has('clip') && !has('flag') && walked > 0.25,
+            'collected walk=' + walked.toFixed(2))
+          hand(Item.of('minecraft:air'))
+          stand(0.5,16.5)
+          leg = 'wrong'
+          since = tick
+        } else if (tick-since > 60) {
+          throw Error('no wool in inventory after walk=' + (fetchZ-player.z).toFixed(2) + ' clip=' + has('clip'))
+        }
+      } else if (leg == 'wrong' && tick-since == 10) {
+        hand(Item.of('minecraft:blue_wool'))
+        check('蓝色对照确实放在杆顶', place(-1) == 'minecraft:blue_wool', 'blue')
+      } else if (leg == 'wrong' && tick-since == 15) {
+        check('异色不计入', !has('flag'), 'pending')
+        var count = everlitPlayertestCount(player,red)
+        for (var k = 0; k < 36; k++) if (String(inv.getItem(k).id) == red) {
+          hand(inv.getItem(k).split(1))
+          break
+        }
+        check('红色路标消耗一块原羊毛', count > 0 && place(1) == red && everlitPlayertestCount(player,red) == count-1, 'delta=-1')
+        leg = 'book'
+        since = tick
+      } else if (leg == 'book' && tick-since == 30) {
+        var found = 0
+        for (var j = 0; j < stages.length; j++) if (has(stages[j]) && complete('ch1_wool_' + stages[j])) found++
+        check('任务书自动记满四张', found == 4, found + '/4')
+        return finish(null)
+      }
+      server.scheduleInTicks(1,step)
+    } catch (error) { finish(error) }
+  }
+  try {
+    if (player.getVehicle() || player.isCreative() || player.isSpectator()) throw Error('invalid starting player')
+    for (var i = 0; i < stages.length; i++) {
+      if (has(stages[i]) || complete('ch1_wool_' + stages[i])) throw Error('prior receipt ' + stages[i])
+    }
+    owned = true
+    for (var k = 0; k < 36; k++) {
+      saved.push(inv.getItem(k).copy())
+      inv.setItem(k,Item.of('minecraft:air'))
+    }
+    choose()
+    built = true
+    server.runCommandSilent('fill ' + xyz(-2,0,0) + ' ' + xyz(2,4,18) + ' minecraft:glass hollow')
+    server.runCommandSilent('fill ' + xyz(-1,0,1) + ' ' + xyz(1,0,17) + ' minecraft:sea_lantern')
+    server.runCommandSilent('setblock ' + xyz(-1,1,14) + ' minecraft:oak_fence')
+    server.runCommandSilent('setblock ' + xyz(1,1,14) + ' minecraft:oak_fence')
+    if (!complete('ch1_start')) {
+      reset = true
+      server.runCommandSilent('ftbquests change_progress ' + target + ' complete ' + id('ch1_start'))
+    }
+    stand(0.5,4.5)
+    player.setItemInHand(Hand.OFF_HAND,Item.of('minecraft:air'))
+    sheep = level.createEntity('minecraft:sheep')
+    sheep.setColor(Dye.RED)
+    start = z+2.5
+    sheep.setPos(x+0.5,y+1,start)
+    if (!level.addFreshEntity(sheep)) throw Error('test sheep spawn')
+    identity = String(sheep.uuid)
+    player.setShiftKeyDown(true)
+    hand(Item.of('minecraft:oak_fence'))
+    player.interactOn(sheep, Hand.MAIN_HAND)
+    player.setShiftKeyDown(false)
+    check('栅栏选羊不消耗', complete('ch1_start') && has('guide') && !has('walk') &&
+      String(player.getMainHandItem().id) == 'minecraft:oak_fence' && !sheep.isSheared(), 'adult')
+    hand(Item.of('minecraft:wheat'))
+    stand(0.5,lead+0.5)
     server.scheduleInTicks(1,step)
   } catch (error) { finish(error) }
 }

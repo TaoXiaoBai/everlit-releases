@@ -317,12 +317,14 @@ function everlitCiReactorBook() {
   console.info('[everlit-ci] reactor-book: OK ' + name)
 }
 
-// 仅一次性客户端。手持指定的测试标记时从渠尾往前走，落水、位移和拾取都留给游戏。
+// 仅一次性客户端。手持指定的测试标记时迈步，位移、碰撞与拾取都由游戏处理。
 ForgeEvents.onEvent('net.minecraftforge.client.event.MovementInputUpdateEvent', function (event) {
   var p = event.getEntity()
   if (p.getVehicle()) return
   var held = p.getMainHandItem()
-  if (String(held.id) != 'minecraft:stick' || String(held.getHoverName().getString()) != 'everlit_ci_walk_into_water') return
+  if (String(held.id) != 'minecraft:stick') return
+  var key = String(held.getHoverName().getString())
+  if (key != 'everlit_ci_walk_into_water' && key != 'everlit_ci_walk_to_wool') return
   var input = event.getInput()
   input.up = true
   input.forwardImpulse = 1

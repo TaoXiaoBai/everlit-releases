@@ -2035,6 +2035,108 @@
      "hide_until_deps_complete": true
     },
     {
+     "key": "ch1_wool_guide",
+     "title": "会走的路标",
+     "icon": "minecraft:oak_fence",
+     "pos": [
+      -4,
+      -2
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "驿站外有两条岔路。一个放羊的孩子说，朝有羊的那边走。话音刚落，那只羊换了条路。",
+      "",
+      "在主世界找一只成年绵羊。它要有毛、没被拴住。主手拿木栅栏，蹲下右击选中它。栅栏留到最后用。",
+      "",
+      "带上小麦和剪刀。四分钟内做完，剪毛前别离开羊十六格。中断后可拿栅栏另选一只。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:woolpost/guide",
+       "name": "主手拿木栅栏，蹲下右击一只长着毛的成年绵羊"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_wool_walk",
+     "title": "倒着走的领路人",
+     "icon": "minecraft:wheat",
+     "pos": [
+      -4,
+      -4
+     ],
+     "deps": [
+      "ch1_wool_guide"
+     ],
+     "text": [
+      "把小麦拿在主手，让它看见。朝岔路慢慢后退，走两三步就停一停。离得太远，羊会低头找草吃。",
+      "",
+      "保持在十格内，至少引它朝你走六格。等羊离起点的水平距离达到八格，你也走出六格，再放下小麦。别拴绳、别上船，绕圈走回原地也不算。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:woolpost/walk",
+       "name": "拿小麦步行引羊，让它离开原地至少八格"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_wool_clip",
+     "title": "借一小绺",
+     "icon": "minecraft:shears",
+     "pos": [
+      -4,
+      -6
+     ],
+     "deps": [
+      "ch1_wool_walk"
+     ],
+     "text": [
+      "停下等它靠近。认准一路跟来的那只，主手换剪刀，右击剪毛。捡起羊毛，记下颜色。",
+      "",
+      "想给岔路挑个醒目的颜色，也可以先给这只羊染色，再剪。留几格草地给它，过些时候还会长出新毛。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:woolpost/clip",
+       "name": "用剪刀亲自给刚才那只羊剪毛"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_wool_flag",
+     "title": "下回看杆顶",
+     "icon": "minecraft:white_wool",
+     "pos": [
+      -4,
+      -8
+     ],
+     "deps": [
+      "ch1_wool_clip"
+     ],
+     "text": [
+      "在剪毛的地方附近立一节木栅栏。对着杆顶放一块羊毛，颜色要和刚剪下的一样。杆顶这格也要在六格内。",
+      "",
+      "孩子把手往上抬了抬。这回他指的是杆顶。羊往哪边跑，都没关系了。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:woolpost/flag",
+       "name": "在剪毛处六格内，给木栅栏顶放上一块同色羊毛"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
      "key": "ch1_seed_channel",
      "title": "送一粒麦种过渠",
      "icon": "minecraft:water_bucket",

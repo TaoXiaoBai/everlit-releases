@@ -300,7 +300,7 @@ hash = "132fac6c790857038de029cd080271502809b55f755a3fa83efcf43f69765ba7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch1_frontier.snbt"
-hash = "5c976888e65de3e00d8ffe13a3232dfa96992e3b1deed89b8a941318a6f850f5"
+hash = "eaee3a81452baa6f280e57015406fe244d7965f1b00a6809d9e6ddc345dd02b9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch2_gears.snbt"
@@ -1272,11 +1272,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "fdcf3c4643a61ef194a73075cc8f8dab0754a44221003ad87a2b29107cd0d825"
+hash = "f830552c23b6e5185e66868c08a970d8efafa1f420a9adb945ac04f25a18ae6d"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "4929c1faf3c876cbd07e75b1abff1b5bf9e827eb06405645c6f58059c6a218fa"
+hash = "05c197a9fcfdcc4b37af6b1a4561dad3440cb467ab3a60882f08c56e5a2540f6"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -8111,6 +8111,22 @@ file = "kubejs/data/everlit/advancements/wayhome/trace.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/woolpost/clip.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/woolpost/flag.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/woolpost/guide.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/woolpost/walk.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/forge/biome_modifier/remove_iceandfire_silver.json"
 hash = "9743f17a56043e5a32d660ccf082d233a010b25c0f7407d0743f4b6d84d55307"
 
@@ -8625,6 +8641,10 @@ hash = "d8264046ea0f48c7126eabf6a4b3b785b661de6fbee3697d03e62d3717c73bff"
 [[files]]
 file = "kubejs/server_scripts/everlit_welcome.js"
 hash = "2ab7d363e839ee79fde36293de35cc31b289ed1eb0ac0672a22fbf11d28c127c"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_woolpost.js"
+hash = "3bab0413e984c794a79c04c2951a920dd876912fd71dfb81869ca16ca428980a"
 
 [[files]]
 file = "kubejs/startup_scripts/everlit_expert_pack.js"

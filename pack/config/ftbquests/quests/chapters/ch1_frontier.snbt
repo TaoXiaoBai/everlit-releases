@@ -1285,6 +1285,112 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
+				"{everlit.quest.ch1_wool_guide.text0}"
+				""
+				"{everlit.quest.ch1_wool_guide.text2}"
+				""
+				"{everlit.quest.ch1_wool_guide.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:oak_fence"
+			id: "1DFC69DC8B6B9065"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:woolpost/guide"
+					criterion: ""
+					id: "5EF9660ADA6F5DFC"
+					title: "{everlit.quest.ch1_wool_guide.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_wool_guide.title}"
+			x: -4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1DFC69DC8B6B9065"]
+			description: [
+				"{everlit.quest.ch1_wool_walk.text0}"
+				""
+				"{everlit.quest.ch1_wool_walk.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:wheat"
+			id: "4E9B2E59200489E4"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:woolpost/walk"
+					criterion: ""
+					id: "53045DF2602F1426"
+					title: "{everlit.quest.ch1_wool_walk.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_wool_walk.title}"
+			x: -4.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["4E9B2E59200489E4"]
+			description: [
+				"{everlit.quest.ch1_wool_clip.text0}"
+				""
+				"{everlit.quest.ch1_wool_clip.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:shears"
+			id: "57375F578FBBB74A"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:woolpost/clip"
+					criterion: ""
+					id: "06E8983DC64D022B"
+					title: "{everlit.quest.ch1_wool_clip.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_wool_clip.title}"
+			x: -4.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["57375F578FBBB74A"]
+			description: [
+				"{everlit.quest.ch1_wool_flag.text0}"
+				""
+				"{everlit.quest.ch1_wool_flag.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:white_wool"
+			id: "417F86BB084EA8B3"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:woolpost/flag"
+					criterion: ""
+					id: "11720113220B6347"
+					title: "{everlit.quest.ch1_wool_flag.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_wool_flag.title}"
+			x: -4.0d
+			y: -8.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
 				"{everlit.quest.ch1_seed_channel.text0}"
 				""
 				"{everlit.quest.ch1_seed_channel.text2}"
