@@ -243,9 +243,35 @@ function everlitCiEdgeWalk(node, out, fluid, acc, depth, oneSlot) {
   }
 }
 
+// 序列装配从 ingredient 开工。每一步第一格接着上一步做，transitionalItem 是周转中的在制品。
+// 只有每一步都能核对到同一个在制品时才去掉这条内部依赖。其余字段（含额外材料）原样交给通用解析。
+function everlitCiAssemblyInputs(recipe) {
+  if (!recipe || recipe.type !== 'create:sequenced_assembly' || !recipe.ingredient ||
+      !recipe.transitionalItem || typeof recipe.transitionalItem.item !== 'string' ||
+      !Array.isArray(recipe.sequence) || !recipe.sequence.length) return recipe
+  var id = recipe.transitionalItem.item
+  var steps = []
+  for (var i = 0; i < recipe.sequence.length; i++) {
+    var step = recipe.sequence[i]
+    if (!step || !Array.isArray(step.ingredients) || !step.ingredients[0] ||
+        step.ingredients[0].item !== id || !Array.isArray(step.results) ||
+        !step.results.some(function (result) { return result && result.item === id })) return recipe
+    var next = {}
+    for (var name in step) next[name] = step[name]
+    next.ingredients = step.ingredients.slice(1)
+    steps.push(next)
+  }
+  var copy = {}
+  for (var field in recipe) {
+    if (field !== 'transitionalItem') copy[field] = recipe[field]
+  }
+  copy.sequence = steps
+  return copy
+}
+
 function everlitCiEdges(parsed) {
   var acc = { outs: [], ins: [] }
-  everlitCiEdgeWalk(parsed, false, false, acc, 0, false)
+  everlitCiEdgeWalk(everlitCiAssemblyInputs(parsed), false, false, acc, 0, false)
   return acc
 }
 
