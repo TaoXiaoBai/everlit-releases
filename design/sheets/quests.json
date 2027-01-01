@@ -29155,6 +29155,104 @@
      "hide_until_deps_complete": true
     },
     {
+     "key": "final_lastpage_desk",
+     "title": "给下一个醒来的人",
+     "icon": "minecraft:lectern",
+     "pos": [
+      -0.25,
+      -2.5
+     ],
+     "deps": [
+      "final_start"
+     ],
+     "text": [
+      "你睁眼时看见的第一盏灯，还记得吗？如今轮到你在灯旁留两句话了。",
+      "",
+      "在主世界，紧挨空讲台的任意一侧摆一盏普通灯笼，两者同高。用书与笔写两页，第二页记得也留一笔。不必署名，成书也可以。",
+      "",
+      "主手把书放上去。任务只核对书的类型、页数和操作，不记录正文。给背包留一格，四分钟内在讲台十二格内做完。中断就把书取下来重放。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:lastpage/desk",
+       "name": "在灯笼旁的空讲台上放一本至少两页的书"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_lastpage_open",
+     "title": "借灯读第一页",
+     "icon": "minecraft:writable_book",
+     "pos": [
+      -0.25,
+      -4.5
+     ],
+     "deps": [
+      "final_lastpage_desk"
+     ],
+     "text": [
+      "空出主手，右击讲台。把第一页留给此刻的自己，最后一页留给下一个来的人。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:lastpage/open",
+       "name": "空手打开这座讲台，读第一页"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_lastpage_turn",
+     "title": "翻到纸的背面",
+     "icon": "minecraft:written_book",
+     "pos": [
+      -0.25,
+      -6.5
+     ],
+     "deps": [
+      "final_lastpage_open"
+     ],
+     "text": [
+      "用书页上的箭头往后翻，在最后一页稍停。要是有人也在读这一本，就等他合上书，再自己从第一页翻到末页。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:lastpage/turn",
+       "name": "在讲台界面翻到末页"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_lastpage_shelve",
+     "title": "留一格给后来人",
+     "icon": "minecraft:chiseled_bookshelf",
+     "pos": [
+      -0.25,
+      -8.5
+     ],
+     "deps": [
+      "final_lastpage_turn"
+     ],
+     "text": [
+      "在讲台界面点「取书」。把取回的书拿在主手，对着四格内雕纹书架正面的一处空格放好。普通书架没有可用的格子。",
+      "",
+      "灯继续亮着。有人会在这里停下，伸手取走你留下的那一本。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:lastpage/shelve",
+       "name": "取回书，放进旁边雕纹书架的空格"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
      "key": "final_after_tower",
      "title": "给塔再留一层",
      "icon": "everlit:relay_eight",

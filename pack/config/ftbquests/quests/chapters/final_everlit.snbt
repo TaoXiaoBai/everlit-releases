@@ -889,6 +889,104 @@
 			y: 14.0d
 		}
 		{
+			dependencies: ["0DDD2178F20523B1"]
+			description: [
+				"{everlit.quest.final_lastpage_desk.text0}"
+				""
+				"{everlit.quest.final_lastpage_desk.text2}"
+				""
+				"{everlit.quest.final_lastpage_desk.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:lectern"
+			id: "10BB1B38013AD3AE"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:lastpage/desk"
+					criterion: ""
+					id: "2DAECAA9D33B7BBF"
+					title: "{everlit.quest.final_lastpage_desk.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.final_lastpage_desk.title}"
+			x: -0.25d
+			y: -2.5d
+		}
+		{
+			dependencies: ["10BB1B38013AD3AE"]
+			description: ["{everlit.quest.final_lastpage_open.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:writable_book"
+			id: "1D580C8BC585296B"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:lastpage/open"
+					criterion: ""
+					id: "7DDD66B8617BF4FC"
+					title: "{everlit.quest.final_lastpage_open.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.final_lastpage_open.title}"
+			x: -0.25d
+			y: -4.5d
+		}
+		{
+			dependencies: ["1D580C8BC585296B"]
+			description: ["{everlit.quest.final_lastpage_turn.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:written_book"
+			id: "5F0F5E7A0CDCE024"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:lastpage/turn"
+					criterion: ""
+					id: "6FA9BC2EF60A3F14"
+					title: "{everlit.quest.final_lastpage_turn.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.final_lastpage_turn.title}"
+			x: -0.25d
+			y: -6.5d
+		}
+		{
+			dependencies: ["5F0F5E7A0CDCE024"]
+			description: [
+				"{everlit.q.739fc46c40594a0e.d0}"
+				""
+				"{everlit.q.739fc46c40594a0e.d2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:chiseled_bookshelf"
+			id: "739FC46C40594A0E"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:lastpage/shelve"
+					criterion: ""
+					id: "7DD8035A499941F9"
+					title: "{everlit.q.739fc46c40594a0e.t0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.final_lastpage_shelve.title}"
+			x: -0.25d
+			y: -8.5d
+		}
+		{
 			dependencies: ["68A7DFFB58489366"]
 			description: [
 				"{everlit.quest.final_after_tower.text0}"

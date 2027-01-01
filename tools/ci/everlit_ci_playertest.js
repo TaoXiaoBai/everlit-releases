@@ -4717,3 +4717,58 @@ EVERLIT_FIELD_TRIALS.push({
     })
   }
 })
+
+EVERLIT_FIELD_TRIALS.push({
+  name:'留书', slug:'lastpage', prefix:'final_lastpage_', start:'final_start',
+  steps:['desk', 'open', 'turn', 'shelve'], limit:200, room:[-3, -4, 4, 4, 7],
+  play:function(t){
+    var p=t.p,go=t.later,hit=t.use
+    var desk=t.pos(0,1,0),shelf=t.pos(2,1,0)
+    var Menu=Java.loadClass('net.minecraft.world.inventory.LecternMenu')
+    t.put(0,1,0,'lectern[facing=north]')
+    t.put(-1,1,0,'lantern')
+    t.put(2,1,0,'chiseled_bookshelf[facing=north]')
+    t.hand(Item.of('minecraft:writable_book','{pages:["a","b","c"]}'))
+    hit(0,1,0)
+    go(4,function(){
+      var d=t.level.getBlockEntity(desk)
+      t.check('书已上桌尚未打开',t.has('desk') && !t.has('open') && d.hasBook() && d.getPage()==0 && t.count('writable_book')==0,'page=1')
+      t.hand('air')
+      hit(0,1,0)
+      go(4,function(){
+        var menu=p.containerMenu
+        t.check('打开讲台的第一页',t.has('open') && !t.has('turn') && menu instanceof Menu && menu.getPage()==0,'lectern')
+        menu.clickMenuButton(p,2)
+        go(4,function(){
+          t.check('中页不当成末页',menu.getPage()==1 && !t.has('turn'),'page=2')
+          menu.clickMenuButton(p,2)
+          go(4,function(){
+            t.check('翻到第三页才记账',menu.getPage()==2 && d.getPage()==2 && t.has('turn') && !t.has('shelve'),'page=3')
+            menu.clickMenuButton(p,3)
+            go(6,function(){
+              var inv=p.getInventory()
+              t.check('取回原书',!d.hasBook() && t.count('writable_book')==1 && !t.has('shelve'),'one')
+              if(String(p.getMainHandItem().id)!='minecraft:writable_book'){
+                for(var i=0;i<inv.getContainerSize();i++){
+                  if(String(inv.getItem(i).id)=='minecraft:writable_book'){
+                    var book=inv.getItem(i)
+                    inv.setItem(i,Item.of('minecraft:air'))
+                    t.hand(book)
+                    break
+                  }
+                }
+              }
+              hit(2,1,0,'NORTH')
+              go(5,function(){
+                var storage=t.level.getBlockEntity(shelf),slot=storage.getLastInteractedSlot()
+                t.check('书架空格收到原书',t.has('shelve') && slot>=0 && String(storage.getItem(slot).id)=='minecraft:writable_book' &&
+                  t.count('writable_book')==0,'slot='+slot)
+                t.book()
+              })
+            })
+          })
+        })
+      })
+    })
+  }
+})

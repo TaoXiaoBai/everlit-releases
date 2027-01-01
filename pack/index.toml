@@ -376,7 +376,7 @@ hash = "0a78688ca952cc609aac7774c5ec11e33ea48598da96402ee4100b085b40d899"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/final_everlit.snbt"
-hash = "0e83852eed159eaf7a49a8eff3222a00657943c7da2e07911417e7b7ceb36763"
+hash = "841a5d299fdd8e1aba92de580040064dd5c89b0fd35e330a886df7938c627d59"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/flawless.snbt"
@@ -1272,11 +1272,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "b9d0c12dcb70cc4ff53555479e7e1b447100e058dc03e6df3ad860c6582451ac"
+hash = "b1ab0aa2b8af917628e83e509f68e14c6e639063836504a34c0f223abc882f46"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "3ea9eb1ae0c10d793d5ca4e8661e28c5808689a3a038976584ab2308e6e54ada"
+hash = "117e3422c35c5bd3950270b976dde6807690e14f0418ced6a8ed6fb091352ba5"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -6439,6 +6439,22 @@ file = "kubejs/data/everlit/advancements/kilnshift/stone.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/lastpage/desk.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/lastpage/open.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/lastpage/shelve.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/lastpage/turn.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/advancements/oldtown/again.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
@@ -8653,6 +8669,10 @@ hash = "b6fc34977e5fa47fe232e37fcdb3e8e0b71f966a77439b19d97298383e110cbf"
 [[files]]
 file = "kubejs/server_scripts/everlit_kilnshift.js"
 hash = "3743f4f8526da620d6693ba6b83dbdb60ddf7ebdb6129eeae54bcd2d1f7c9156"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_lastpage.js"
+hash = "bfe5a0453c801cb287e7577489c1e7277c4a1a45381967222b395798f7a6e308"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_machines.js"
