@@ -2866,10 +2866,12 @@ PlayerEvents.loggedIn(function (event) {
                 everlitPlayertestSeed(server, player, function () {
                   everlitPlayertestWool(server, player, function () {
                     everlitPlayertestLatch(server, player, function () {
-                      // 蜜蜂汤可能让玩家飘浮 800 刻。七处现场都已清理后再试吃，避免影响距离判定。
-                      everlitPlayertestGroup('旅途食单', function () { everlitPlayertestTasting(server, player) })
-                      EVERLIT_PLAYERTEST_SUBMIT_DONE = true
-                      everlitPlayertestWrite()
+                      everlitPlayertestFieldwork(server, player, function () {
+                        // 蜜蜂汤可能让玩家飘浮 800 刻。所有现场都已清理后再试吃，避免影响距离判定。
+                        everlitPlayertestGroup('旅途食单', function () { everlitPlayertestTasting(server, player) })
+                        EVERLIT_PLAYERTEST_SUBMIT_DONE = true
+                        everlitPlayertestWrite()
+                      })
                     })
                   })
                 })
@@ -4207,3 +4209,180 @@ function everlitPlayertestLatch(server, player, done) {
     server.scheduleInTicks(1,step)
   } catch (error) { finish(error) }
 }
+
+// 隔离集成服的章节实操。各段完成后先还原物品、场地和任务，再交给下一段。
+var EVERLIT_FIELD_TRIALS = []
+function everlitPlayertestFieldwork(server, player, done) {
+  var cursor = 0
+  function next() {
+    if (cursor == EVERLIT_FIELD_TRIALS.length) return done()
+    var plan = EVERLIT_FIELD_TRIALS[cursor++]
+    everlitPlayertestGroup(plan.name + '准备', function () {
+      everlitRunFieldTrial(server, player, plan, function () { server.scheduleInTicks(1, next) })
+    })
+  }
+  next()
+}
+
+function everlitRunFieldTrial(server, player, plan, done) {
+  var Pos = Java.loadClass('net.minecraft.core.BlockPos')
+  var Loc = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var Vec = Java.loadClass('net.minecraft.world.phys.Vec3')
+  var Hit = Java.loadClass('net.minecraft.world.phys.BlockHitResult')
+  var Dir = Java.loadClass('net.minecraft.core.Direction')
+  var Hooks = Java.loadClass('net.minecraftforge.common.ForgeHooks')
+  var Hand = Java.loadClass('net.minecraft.world.InteractionHand')
+  var Use = Java.loadClass('net.minecraft.world.item.context.UseOnContext')
+  var team = Java.loadClass('dev.ftb.mods.ftbquests.quest.TeamData').get(player)
+  var ids = JsonIO.read('kubejs/exported/everlit/quests_expected.json').get('ids')
+  var level = player.level, target = everlitPlayertestTarget(player), progress = player.getAdvancements()
+  var px = player.getX(), py = player.getY(), pz = player.getZ(), yaw = player.getYRot(), pitch = player.getXRot()
+  var inv = player.getInventory(), saved = [], shift = player.isShiftKeyDown(), hp = player.getHealth()
+  var x = Math.floor(px), z = Math.floor(pz), y, began = false, moved = false, cleared = false, reset = false
+  var end = false, time = 0, tasks = plan.steps, a = plan.room || [-3,-3,3,4,6]
+  function pos(i,j,k) { return new Pos(x+i,y+j,z+k) }
+  function xyz(i,j,k) { return [x+i,y+j,z+k].join(' ') }
+  function block(i,j,k) { return level.getBlock(pos(i,j,k)) }
+  function id(key) { return everlitPlayertestStr(ids.get(key)) }
+  function quest(key) { return team.isCompleted(everlitPlayertestFindQuest(id(key))) }
+  function adv(part) { return server.getAdvancements().getAdvancement(new Loc('everlit',plan.slug+'/'+part)) }
+  function has(part) { return progress.getOrStartProgress(adv(part)).isDone() }
+  function free() {
+    for (var i=a[0];i<=a[2];i++) for (var j=0;j<=a[4];j++) for (var k=a[1];k<=a[3];k++) {
+      var at = pos(i,j,k)
+      if (!level.isLoaded(at) || !level.getBlockState(at).isAir()) return false
+    }
+    return true
+  }
+  function cmd(s) { return server.runCommandSilent(s) }
+  function fill(i,j,k,l,m,n,b) { cmd('fill '+xyz(i,j,k)+' '+xyz(l,m,n)+' minecraft:'+b) }
+  function put(i,j,k,b) { cmd('setblock '+xyz(i,j,k)+' minecraft:'+b) }
+  function stand(i,j,k,angle,tilt) {
+    if (!cmd('tp '+target+' '+xyz(i,j,k)+' '+(angle||0)+' '+(tilt||0))) throw Error('cannot position tester')
+    moved = true
+  }
+  function check(label,ok,detail) {
+    everlitPlayertestRecord(plan.name+' · '+label,!!ok,String(detail))
+    if (!ok) throw Error(label+' '+detail)
+  }
+  function hand(item) { player.setItemInHand(Hand.MAIN_HAND,typeof item == 'string' ? Item.of('minecraft:'+item) : item) }
+  function use(i,j,k,face) {
+    var b=pos(i,j,k), side=Dir[face || 'UP']
+    var h=new Hit(new Vec(x+i+0.5+0.5*side.getStepX(), y+j+0.5+0.5*side.getStepY(), z+k+0.5+0.5*side.getStepZ()),side,b,false)
+    if (Hooks.onRightClickBlock(player,Hand.MAIN_HAND,b,h).isCanceled()) return 'cancel'
+    var result = level.getBlockState(b).use(level,player,Hand.MAIN_HAND,h)
+    if (result.consumesAction()) return String(result)
+    return String(player.getMainHandItem().useOn(new Use(player,Hand.MAIN_HAND,h)))
+  }
+  function count(id) { return everlitPlayertestCount(player,'minecraft:'+id) }
+  function clean() {
+    if (plan.cleanup) plan.cleanup(player,level)
+    player.stopUsingItem()
+    player.setShiftKeyDown(shift)
+    if (moved) cmd('tp '+target+' '+[px,py,pz,yaw,pitch].join(' '))
+    if (cleared) fill(a[0],0,a[1],a[2],a[4],a[3],'air')
+    for (var i=0;i<saved.length;i++) inv.setItem(i,saved[i])
+    if (player.isAlive() && player.getHealth()<hp) player.setHealth(hp)
+    if (began) {
+      for (var j=tasks.length-1;j>=0;j--) {
+        var t=tasks[j], key=plan.prefix+t
+        if (has(t)) progress.revoke(adv(t),'record')
+        if (quest(key)) cmd('ftbquests change_progress '+target+' reset '+id(key))
+      }
+      if (reset) cmd('ftbquests change_progress '+target+' reset '+id(plan.start))
+    }
+    check('撤场还物回到原位',moved && free() && player.isAlive() && Math.abs(player.x-px)<0.1 &&
+      Math.abs(player.y-py)<0.1 && Math.abs(player.z-pz)<0.1,'ticks='+time)
+  }
+  function finish(e) {
+    if (end) return
+    end=true
+    if (e) everlitPlayertestRecord(plan.name+' · 实操',false,String(e))
+    everlitPlayertestGroup(plan.name+'清理',clean)
+    done()
+  }
+  function later(n,fn) {
+    server.scheduleInTicks(n,function () {
+      if (end) return
+      try {
+        time+=n
+        if (time>plan.limit || !player.isAlive()) throw Error('timeout or death at '+time)
+        fn()
+      } catch(e) { finish(e) }
+    })
+  }
+  function book() {
+    later(30,function () {
+      var have=0
+      for (var i=0;i<tasks.length;i++) if (has(tasks[i]) && quest(plan.prefix+tasks[i])) have++
+      check('任务书自动记满四张',have==4,have+'/4')
+      finish(null)
+    })
+  }
+  try {
+    if (player.getVehicle() || player.isCreative() || player.isSpectator()) throw Error('invalid actor')
+    for (var i=0;i<tasks.length;i++) {
+      if (has(tasks[i]) || quest(plan.prefix+tasks[i])) throw Error('unexpected receipt '+tasks[i])
+    }
+    for (y=318-a[4];y>=276;y-=a[4]+1) if (free()) break
+    if (y<276) throw Error('no empty room')
+    began=true
+    for (var slot=0;slot<inv.getContainerSize();slot++) {
+      saved.push(inv.getItem(slot).copy())
+      inv.setItem(slot,Item.of('minecraft:air'))
+    }
+    player.setShiftKeyDown(false)
+    if (!quest(plan.start)) {
+      reset=true
+      cmd('ftbquests change_progress '+target+' complete '+id(plan.start))
+    }
+    if (!quest(plan.start)) throw Error('missing prerequisite '+plan.start)
+    cleared=true
+    fill(a[0],0,a[1],a[2],0,a[3],'sea_lantern')
+    stand(0.5,1,-1.5,0,10)
+    later(10,function () {
+      plan.play({p:player,server:server,level:level,x:x,y:y,z:z,stand:stand,put:put,fill:fill,pos:pos,block:block,
+        hand:hand,count:count,use:use,check:check,has:has,later:later,book:book,Hand:Hand,Dir:Dir,Vec:Vec,Hit:Hit})
+    })
+  } catch(e) { finish(e) }
+}
+
+EVERLIT_FIELD_TRIALS.push({
+  name:'窗台', slug:'sill', prefix:'ch0_sill_', start:'ch0_tools',
+  steps:['beam', 'trim', 'pot', 'bloom'], limit:200, room:[-3, -3, 3, 4, 6],
+  play:function (t) {
+    var go=t.later, hit=t.use
+    t.fill(-1,1,0,-1,2,0,'oak_log')
+    t.fill(1,1,0,1,2,0,'oak_log')
+    t.hand('oak_log')
+    hit(0,0,0)
+    go(3,function () {
+      t.check('竖放不算窗台',!t.has('beam') && String(t.block(0,1,0).properties.get('axis'))=='y','vertical')
+      t.put(0,1,0,'air')
+      t.hand('oak_log')
+      hit(-1,1,0,'EAST')
+      go(3,function () {
+        t.check('横放接住两柱',t.has('beam') && !t.has('trim') && t.count('oak_log')==0 &&
+          String(t.block(0,1,0).properties.get('axis'))=='x','axis=x')
+        t.hand('stone_axe')
+        hit(0,1,0,'NORTH')
+        go(3,function () {
+          t.check('斧头只刨横木',t.has('trim') && !t.has('pot') &&
+            String(t.block(0,1,0).id)=='minecraft:stripped_oak_log' && String(t.block(-1,1,0).id)=='minecraft:oak_log','stripped')
+          t.hand('flower_pot')
+          hit(0,1,0)
+          go(3,function () {
+            t.check('空盆落在窗台',t.has('pot') && !t.has('bloom') && t.count('flower_pot')==0,'empty')
+            t.hand('poppy')
+            hit(0,2,0,'NORTH')
+            go(3,function () {
+              t.check('栽花后木纹仍在',t.has('bloom') && String(t.block(0,2,0).id)=='minecraft:potted_poppy' &&
+                String(t.block(0,1,0).properties.get('axis'))=='x' && t.count('poppy')==0,'potted_poppy')
+              t.book()
+            })
+          })
+        })
+      })
+    })
+  }
+})

@@ -296,7 +296,7 @@ hash = "23d38433ae134ec173cc99eafdf5de030f6b214b7eedfc275d7865116de814e6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch0_wake.snbt"
-hash = "132fac6c790857038de029cd080271502809b55f755a3fa83efcf43f69765ba7"
+hash = "039f5c2928c017a4cb6c02f70cd9dbde251131679d965ddcf7143f2997e170f4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch1_frontier.snbt"
@@ -1272,11 +1272,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "40a2f8ed0ab63de44b91e9fe44fec0b5e3b55724aa84c7fadee8e555c889918c"
+hash = "fb32aa21ee2f9b6dc03f24440eb0c5a5d5771f5b1fddce612555606fd5790b56"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "da1a5b223c027ff20ca0d3637c5206d359c72cb4f43002d343b1bc9f5ba0ae81"
+hash = "68d0c58dbdeba1a4d46022c6f428e2a1da9f5c32525881cd329af200f13af5e5"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -6883,6 +6883,22 @@ file = "kubejs/data/everlit/advancements/seedrun/sow.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/sill/beam.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/sill/bloom.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/sill/pot.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/sill/trim.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/advancements/skypath/bank.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
@@ -8603,6 +8619,10 @@ file = "kubejs/server_scripts/everlit_seedrun.js"
 hash = "139328a7e5d2d797a902e2d7d05a7c843b657f1c191be1c67bccb1f32a5dd50b"
 
 [[files]]
+file = "kubejs/server_scripts/everlit_sill.js"
+hash = "b501578bdb641b89491465ca09512a500ef16b07e93a99d3a7324703900193e7"
+
+[[files]]
 file = "kubejs/server_scripts/everlit_skypath.js"
 hash = "6c7c4b639d67f1db9ab77fc60a839feb008f35f79e1ccd3d448dce6fc1854579"
 
@@ -8629,6 +8649,10 @@ hash = "b99efe210dcfe1132e8d27d471eb637de086ab35b0df85dfe73cbec543a30891"
 [[files]]
 file = "kubejs/server_scripts/everlit_titles.js"
 hash = "a041472964e3be51b8e7b79c4b01cdcb40d525ce6bc467d0c94f9caf034cbf00"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_trail.js"
+hash = "635822090e6bebc2a175d074b34bf0d3a7d9598445c81ca29d9195acd5b6711f"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_trials.js"

@@ -477,6 +477,100 @@
 			y: -2.0d
 		}
 		{
+			dependencies: ["716413F224D79D3A"]
+			description: [
+				"{everlit.quest.ch0_sill_beam.text0}"
+				""
+				"{everlit.quest.ch0_sill_beam.text2}"
+				""
+				"{everlit.quest.ch0_sill_beam.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:oak_log"
+			id: "2512C1C1AD2D484F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:sill/beam"
+					criterion: ""
+					id: "36A4057DBFB8C2BA"
+					title: "{everlit.quest.ch0_sill_beam.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch0_sill_beam.title}"
+			x: 4.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2512C1C1AD2D484F"]
+			description: ["{everlit.quest.ch0_sill_trim.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:stone_axe"
+			id: "15023944FEFA4A34"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:sill/trim"
+					criterion: ""
+					id: "4A809E64B02E037E"
+					title: "{everlit.quest.ch0_sill_trim.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch0_sill_trim.title}"
+			x: 4.0d
+			y: 4.25d
+		}
+		{
+			dependencies: ["15023944FEFA4A34"]
+			description: ["{everlit.quest.ch0_sill_pot.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:flower_pot"
+			id: "3B0DAB9F0BA56C3D"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:sill/pot"
+					criterion: ""
+					id: "33C5F34115EDE463"
+					title: "{everlit.quest.ch0_sill_pot.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch0_sill_pot.title}"
+			x: 4.0d
+			y: 5.75d
+		}
+		{
+			dependencies: ["3B0DAB9F0BA56C3D"]
+			description: ["{everlit.quest.ch0_sill_bloom.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:poppy"
+			id: "5B4C0B2E7CF2267A"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:sill/bloom"
+					criterion: ""
+					id: "6EAD1BC7AE3FD476"
+					title: "{everlit.quest.ch0_sill_bloom.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch0_sill_bloom.title}"
+			x: 4.0d
+			y: 7.25d
+		}
+		{
 			dependencies: ["2FECA8103FF7F107"]
 			description: [
 				"{everlit.quest.ch0_oar_lamp.text0}"

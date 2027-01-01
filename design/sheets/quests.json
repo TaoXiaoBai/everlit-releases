@@ -566,6 +566,102 @@
      "optional": true
     },
     {
+     "key": "ch0_sill_beam",
+     "title": "窗台比屋子先好",
+     "icon": "minecraft:oak_log",
+     "pos": [
+      4.5,
+      2.5
+     ],
+     "deps": [
+      "ch0_tools"
+     ],
+     "text": [
+      "阿棠说，门要等木匠来。窗子倒是今天就能开。",
+      "",
+      "在主世界用橡木原木竖两根两格高的柱子，中间只空一格。手拿第五根橡木原木，点柱子下半截朝内的侧面。木纹横过来，两头接住柱子才算。",
+      "",
+      "备一把斧头、空花盆和一朵虞美人或蒲公英。四分钟内在十二格内做完。错了只要拆中间那一根再横放。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:sill/beam",
+       "name": "在两根立柱之间横放一根橡木原木"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch0_sill_trim",
+     "title": "只刨朝里的那根",
+     "icon": "minecraft:stone_axe",
+     "pos": [
+      4,
+      4.25
+     ],
+     "deps": [
+      "ch0_sill_beam"
+     ],
+     "text": [
+      "拿斧头右击中间的横木，留下两根立柱的树皮。浅色的一面晒得暖，适合搁点什么。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:sill/trim",
+       "name": "用主手的斧头给中间的横木去皮"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch0_sill_pot",
+     "title": "土先住进去",
+     "icon": "minecraft:flower_pot",
+     "pos": [
+      4,
+      5.75
+     ],
+     "deps": [
+      "ch0_sill_trim"
+     ],
+     "text": [
+      "点浅色木头的上表面。先摆空盆，等盆坐稳再栽花。黏土球烧出的红砖正好派上用场。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:sill/pot",
+       "name": "亲手把空花盆放在去皮横木顶上"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch0_sill_bloom",
+     "title": "有人住了",
+     "icon": "minecraft:poppy",
+     "pos": [
+      4,
+      7.25
+     ],
+     "deps": [
+      "ch0_sill_pot"
+     ],
+     "text": [
+      "红花朝着渡口，黄花朝着太阳，选哪朵都好。船夫隔老远看见窗台，改口叫这里“人家”了。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:sill/bloom",
+       "name": "主手拿虞美人或蒲公英，在这只盆里栽下花"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
      "key": "ch0_oar_lamp",
      "title": "雾里的第一桨",
      "icon": "minecraft:stick",

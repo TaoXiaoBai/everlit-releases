@@ -206,7 +206,7 @@ scenario('team-1',true,true)
 function fixtureOrder() {
   const check = require('node:assert/strict')
   const queue = [], seen = [], saved = []
-  let login, endShift, endVoyage, endReply, endOar, endSeed, endWool, endLatch
+  let login, endShift, endVoyage, endReply, endOar, endSeed, endWool, endLatch, endFields
   const ctx = {global:{}, console:{info(){}}, PlayerEvents:{loggedIn(fn){login=fn}},
     JsonIO:{write(_,out){saved.push([out.submit_done,seen.length])}}}
   vm.runInNewContext(fs.readFileSync('tools/ci/everlit_ci_playertest.js','utf8'),ctx)
@@ -222,6 +222,15 @@ function fixtureOrder() {
   ctx.everlitPlayertestSeed = (server,p,done) => { seen.push('seed'); endSeed=done }
   ctx.everlitPlayertestWool = (server,p,done) => { seen.push('wool'); endWool=done }
   ctx.everlitPlayertestLatch = (server,p,done) => { seen.push('latch'); endLatch=done }
+  const trials = ctx.EVERLIT_FIELD_TRIALS
+  check.ok(trials.length)
+  check.equal(new Set(trials.map(t => t.slug)).size, trials.length)
+  for (const t of trials) {
+    check.equal(t.steps.length, 4)
+    check.equal(typeof t.play, 'function')
+    check.ok(t.limit > 30 && t.limit <= 600)
+  }
+  ctx.everlitPlayertestFieldwork = (server,p,done) => { seen.push('fields'); endFields=done }
   ctx.everlitPlayertestTasting = () => { seen.push('tasting') }
   login({server:{scheduleInTicks(t,fn){queue.push([t,fn])}}, player:{level:{dimension:'minecraft:overworld'},x:0,y:64,z:0,isAlive:()=>true}})
   for (const [,run] of queue.sort((a,b)=>a[0]-b[0])) run()
@@ -246,8 +255,11 @@ function fixtureOrder() {
   check.deepEqual(seen,['recovery','salvage','reply','oar','seed','wool','latch'])
   check.equal(saved.some(([done])=>done),false)
   endLatch()
-  check.deepEqual(seen,['recovery','salvage','reply','oar','seed','wool','latch','tasting'])
-  check.deepEqual(saved.filter(([done])=>done),[[true,8]])
+  check.deepEqual(seen,['recovery','salvage','reply','oar','seed','wool','latch','fields'])
+  check.equal(saved.some(([done])=>done),false)
+  endFields()
+  check.deepEqual(seen,['recovery','salvage','reply','oar','seed','wool','latch','fields','tasting'])
+  check.deepEqual(saved.filter(([done])=>done),[[true,9]])
   check.ok(ctx.EVERLIT_PLAYERTEST_RESULTS.every(row=>row.ok))
 }
 fixtureOrder()
