@@ -86,8 +86,8 @@ function everlitOarTick(p, s) {
   if (s.pending) {
     var pos = s.pending
     s.pending = null
-    var parked = level.getEntity(s.hull)
-    if (!parked || !parked.isAlive()) return 'retry'
+    var parked = level.getEntity(Java.loadClass('java.util.UUID').fromString(s.hull))
+    if (!parked || !parked.isAlive() || String(parked.uuid) != s.hull) return 'retry'
     if (v || !p.onGround() || p.isInWater() || !everlitOarTorch(level, pos) || !everlitOarEdge(level, pos) ||
         everlitOarDist(pos.getX()+0.5, pos.getZ()+0.5, s.home) < 256 ||
         everlitOarDist(p.x, p.z, pos) > 25 || everlitOarDist(parked.x, parked.z, pos) > 36 ||
@@ -102,7 +102,7 @@ function everlitOarTick(p, s) {
     everlitOarMark(p, 'bank')
   }
   if (!v) return ''
-  if (s.hull && String(v.uuid) != String(s.hull)) return 'retry'
+  if (s.hull && String(v.uuid) != s.hull) return 'retry'
   if (String(v.type) != 'minecraft:boat' || !v.isAlive()) return ''
   var pilot = v.getControllingPassenger()
   if (!pilot || String(pilot.uuid) != String(p.uuid)) return ''
@@ -111,7 +111,8 @@ function everlitOarTick(p, s) {
   if (!level.isLoaded(wet) || !level.isWaterAt(wet)) return ''
   if (!s.hull) {
     if (distance > 36 || Math.abs(v.y - s.home.getY()) > 4) return ''
-    s.hull = v.getUUID()
+    // 锁定版 KubeJS 通过 uuid 属性提供船的标识，靠岸后转回 UUID 查找原船。
+    s.hull = String(v.uuid)
     s.lastX = v.x
     s.lastZ = v.z
     everlitOarTell(p, 'aboard')

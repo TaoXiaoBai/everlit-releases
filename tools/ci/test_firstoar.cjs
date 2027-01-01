@@ -17,6 +17,7 @@ const list = items => ({get:i=>items[i],size:()=>items.length})
 const logs = {getCodeString:()=> '2FECA8103FF7F107'}
 const pages = list([{getCodeString:()=> '16FA3D5B097B1459',getQuests:()=>list([logs])}])
 const classes = {
+  'java.util.UUID':{fromString:id=>{assert.equal(typeof id,'string');return {uuid:id}}},
   'dev.ftb.mods.ftbquests.quest.TeamData':{get:p=>p.noTeam ? null : {isCompleted:q=>q===logs && !p.locked}},
   'dev.ftb.mods.ftbquests.quest.ServerQuestFile':{INSTANCE:{getAllChapters:()=>pages}},
   'net.minecraft.resources.ResourceLocation':class {
@@ -39,7 +40,7 @@ function setup() {
       assert(world.isLoaded(pos))
       return !world.dry && pos.y===65 && pos.x>=-16 && pos.x<=-14
     },
-    getEntity:id=>world.hulls.get(id)}
+    getEntity:id=>{assert.equal(typeof id.uuid,'string');return world.hulls.get(id.uuid)}}
   const ctx={
     BlockEvents:{rightClicked:(id,f)=>{assert.equal(id,'minecraft:torch');hooks.use=f},
       placed:(id,f)=>{assert.equal(id,'minecraft:torch');hooks.place=f}},
@@ -64,7 +65,7 @@ function setup() {
     p.tick=(n=1)=>{for(let i=0;i<n;i++)hooks.tick({player:p})}
     p.launch=(id='boat-'+uuid,driver=p)=>{
       const v={x:-15.5,y:65.55,z:-1.5,uuid:id,type:'minecraft:boat',pilot:driver,
-        getUUID:()=>id,getControllingPassenger:()=>v.pilot,getPaddleState:i=>!v.idle && i===0,
+        getControllingPassenger:()=>v.pilot,getPaddleState:i=>!v.idle && i===0,
         isAlive:()=>!v.dead,blockPosition:()=>new Pos(Math.floor(v.x),Math.floor(v.y),Math.floor(v.z))}
       world.hulls.set(id,v)
       p.vehicle=v
