@@ -2842,16 +2842,38 @@ class Expansion(unittest.TestCase):
         self.assertIsNot(entry[0].get("preserve"), True)
 
     def test_quest_lines_miss_other_quests(self):
-        """挑战页沿用横排例外，其余斜线和竖线仍逐条检查。"""
-        self.lines_miss(self.pages["challenge"], allow_horizontal=True)
+        """按实际显示页检查所有可见连线，包括横排和擦过非端点图标的斜线。"""
+        for page in everlit_quests.chapter_pages(self.book):
+            with self.subTest(page=page["key"]):
+                self.lines_miss(page)
 
-    def lines_miss(self, page, *, allow_horizontal=False):
+    def test_shop_shelves(self):
+        """四排散货与五排出口件保持分区，散货不能靠关掉线来通过检查。"""
+        shop = self.pages["shop"]["quests"]
+        goods = [q for q in shop if q["key"] != "shop_intro" and not q["key"].startswith("shop_export_")]
+        exports = [q for q in shop if q["key"].startswith("shop_export_")]
+        self.assertEqual(len(goods), 25)
+        self.assertTrue(all(q.get("hide_dependency_lines") for q in exports))
+        rows = []
+        for tier, count in enumerate((9, 7, 6, 3), start=1):
+            row = [q for q in goods if f"ch{tier}_light" in q["deps"]]
+            self.assertEqual(len(row), count)
+            self.assertTrue(all("shop_intro" in q["deps"] and not q.get("hide_dependency_lines") for q in row))
+            self.assertEqual(len({q["pos"][1] for q in row}), 1)
+            self.assertTrue(all(a["pos"][0] < b["pos"][0] for a, b in zip(row, row[1:])))
+            rows.append(row[0]["pos"][1])
+        rows.extend(sorted({q["pos"][1] for q in exports}))
+        self.assertEqual(len(rows), 9)
+        self.assertTrue(all(a < b for a, b in zip(rows, rows[1:])))
+
+    def lines_miss(self, page):
+        radii = {q["key"]: q.get("size", 1) / 2 for q in page["quests"]}
         spots = {q["key"]: q["pos"] for q in page["quests"]}
         for quest in page["quests"]:
             if quest.get("hide_dependency_lines"):
                 continue
             for dep in quest.get("deps", []):
-                if dep not in spots or (allow_horizontal and spots[dep][1] == quest["pos"][1]):
+                if dep not in spots:
                     continue
                 (ax, ay), (bx, by) = spots[dep], quest["pos"]
                 for key, (x, y) in spots.items():
@@ -2861,7 +2883,7 @@ class Expansion(unittest.TestCase):
                     if 0 < t < 1:
                         away = ((ax + t * (bx - ax) - x) ** 2 + (ay + t * (by - ay) - y) ** 2) ** 0.5
                         with self.subTest(edge=(dep, quest["key"]), card=key):
-                            self.assertGreater(away, 0.5)
+                            self.assertGreater(away, radii[key])
 
     def test_visible_dlc_routes(self):
         """守夜和旧城保留所有线，水平线也不能穿过其他卡片。"""
