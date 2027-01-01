@@ -166,7 +166,7 @@ function everlitCiTry(label, action) {
 // 名字像 result/output 的键底下的都是产物；其余的叶子（带 item、tag、fluid 的对象）每个算一个原料格子。
 // 一个原料格子里可以有几种可选的东西（例如原版的 ingredient 写成数组）。
 // 写法：物品 i:编号，物品标签 #i:标签，流体 f:编号，流体标签 #f:标签。
-var EVERLIT_CI_OUT_KEYS = { result: true, results: true, output: true, outputs: true, itemOutputs: true, fluidOutputs: true, fluid_output: true, outputFluid: true, outputItems: true, byproducts: true, secondary: true, secondaryOutput: true, mainOutput: true }
+var EVERLIT_CI_OUT_KEYS = { result: true, results: true, output: true, outputs: true, itemOutputs: true, fluidOutputs: true, fluid_output: true, item_output: true, outputFluid: true, outputItems: true, byproducts: true, secondary: true, secondaryOutput: true, mainOutput: true }
 var EVERLIT_CI_SKIP_KEYS = { conditions: true, 'forge:conditions': true, type: true, tickInputs: true, tickOutputs: true, nbt: true, data: true }
 var EVERLIT_CI_ONE_SLOT_KEYS = { ingredient: true, input: true, base: true, addition: true, template: true, catalyst: true }
 
@@ -181,7 +181,8 @@ function everlitCiEdgeToken(node, fluid) {
     return '#f:' + node.fluidTag
   }
   if (typeof node.tag === 'string') {
-    return (fluid ? '#f:' : '#i:') + node.tag
+    // 气动工艺冷却架的 input 不带 fluid 字样，流体标签由原料类型声明。
+    return (fluid || node.type === 'pneumaticcraft:fluid' ? '#f:' : '#i:') + node.tag
   }
   if (typeof node.id === 'string' && node.id.indexOf(':') > 0 && (node.Count !== undefined || node.count !== undefined)) {
     return 'i:' + node.id
