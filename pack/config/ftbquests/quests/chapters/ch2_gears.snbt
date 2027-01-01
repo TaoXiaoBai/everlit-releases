@@ -1312,6 +1312,104 @@
 		{
 			dependencies: ["3C217AAC5A460B18"]
 			description: [
+				"{everlit.quest.ch2_upwell_foot.text0}"
+				""
+				"{everlit.quest.ch2_upwell_foot.text2}"
+				""
+				"{everlit.quest.ch2_upwell_foot.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:water_bucket"
+			id: "4F715A308E75B2AD"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:upwell/foot"
+					criterion: ""
+					id: "46F8F3EAE34B38BD"
+					title: "{everlit.quest.ch2_upwell_foot.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch2_upwell_foot.title}"
+			x: -2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["4F715A308E75B2AD"]
+			description: ["{everlit.quest.ch2_upwell_lift.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:soul_sand"
+			id: "6B6DFBCCC8FF7F9D"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:upwell/lift"
+					criterion: ""
+					id: "10CC4D1602BD2F5A"
+					title: "{everlit.quest.ch2_upwell_lift.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch2_upwell_lift.title}"
+			x: -2.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["6B6DFBCCC8FF7F9D"]
+			description: ["{everlit.quest.ch2_upwell_ride.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:glass"
+			id: "2DC4D5C3E025BFB3"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:upwell/ride"
+					criterion: ""
+					id: "756E607105F41668"
+					title: "{everlit.quest.ch2_upwell_ride.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch2_upwell_ride.title}"
+			x: -2.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["2DC4D5C3E025BFB3"]
+			description: [
+				"{everlit.quest.ch2_upwell_step.text0}"
+				""
+				"{everlit.quest.ch2_upwell_step.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:stone"
+			id: "1EB534AE50AB900A"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:upwell/step"
+					criterion: ""
+					id: "794B15B5D95284A6"
+					title: "{everlit.quest.ch2_upwell_step.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch2_upwell_step.title}"
+			x: -2.0d
+			y: -8.0d
+		}
+		{
+			dependencies: ["3C217AAC5A460B18"]
+			description: [
 				"{everlit.quest.ch2_way_gate.text0}"
 				""
 				"{everlit.quest.ch2_way_gate.text2}"

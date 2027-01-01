@@ -304,7 +304,7 @@ hash = "5eb4c5ad516985ff093f7da0fb27314af4245a3e1316aefc794da1edeabde0c4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch2_gears.snbt"
-hash = "975e881456ae869004eadefa0559eee53184ff57a9b6d3bd6d1a39e81bf646b2"
+hash = "26152cdec483a70273131d4b7132eff12403fe84ecd4371e4e57862edb39d934"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch3_steam.snbt"
@@ -1272,11 +1272,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "f689a3cfe217d39f2932ebad570fac1cf956a733ebfd6ea86df6d1fe7a83e88c"
+hash = "26bae0b90d0d2f028f28a2e0f7f8a7a2be84017430e8b171bb61f2e332f1171f"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "64a95fdde384ef27246cbe60a90d9888882d99a68f26f0162be7033188214cbd"
+hash = "a54c40efb0202bcb649c045c98993bf252050399f92947daa105600082aa528f"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -8079,6 +8079,22 @@ file = "kubejs/data/everlit/advancements/turbineshift/watch.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/upwell/foot.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/upwell/lift.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/upwell/ride.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/upwell/step.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/advancements/vigil/alone.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
@@ -8677,6 +8693,10 @@ hash = "ca41c1c539131f24e3d32c774345e31b28aab4faa5f250e3830dabdd567cb12c"
 [[files]]
 file = "kubejs/server_scripts/everlit_turbineshift.js"
 hash = "1af180443fcd06c25ca8a3f766fc77e89ea60b09f429ac53ab9ca4efd91de305"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_upwell.js"
+hash = "7a2fa98a8cadac2dfcf4678837bf215280d06177b63ee64fdaab69767d3e055d"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_vigil.js"

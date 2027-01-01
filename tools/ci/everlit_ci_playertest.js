@@ -4436,3 +4436,64 @@ EVERLIT_FIELD_TRIALS.push({
     })
   }
 })
+
+EVERLIT_FIELD_TRIALS.push({
+  name:'升井', slug:'upwell', prefix:'ch2_upwell_', start:'ch2_start',
+  steps:['foot', 'lift', 'ride', 'step'], limit:300, room:[-3, -5, 3, 5, 12],
+  play:function (t) {
+    var p=t.p,go=t.later,seenLow=false,seenMid=false,high=0,clock=0
+    t.fill(-1,1,-4,1,1,-3,'stone')
+    t.stand(0.5,2,-2.5,0,0)
+    t.fill(-1,1,-2,1,1,1,'stone')
+    t.fill(-1,2,-1,-1,6,1,'glass')
+    t.fill(1,2,-1,1,6,1,'glass')
+    t.fill(0,2,1,0,6,1,'glass')
+    t.fill(0,4,-1,0,6,-1,'glass')
+    t.fill(0,2,-1,0,3,-1,'oak_fence_gate[open=true,facing=north]')
+    t.fill(-1,6,2,1,6,4,'glass')
+    t.fill(-1,7,3,1,10,3,'glass')
+    t.fill(0,2,0,0,6,0,'water')
+    t.put(0,4,0,'water[level=3]')
+    t.put(0,1,-1,'air')
+    t.hand('stone_pickaxe')
+    p.setShiftKeyDown(true)
+    var partial=t.use(0,1,0,'NORTH')
+    t.check('夹一格流水不能登记',partial!='cancel' && !t.has('foot'),'flow')
+    t.put(0,4,0,'water')
+    var marked=t.use(0,1,0,'NORTH')
+    p.setShiftKeyDown(false)
+    t.check('量足五格水源',marked=='cancel' && t.has('foot') && !t.has('lift'),'5')
+    t.put(0,1,0,'air')
+    t.hand('soul_sand')
+    t.use(0,0,0)
+    t.put(0,1,-1,'stone')
+    function sample() {
+      var h=p.y-t.y-1, dz=p.z-t.z
+      clock++
+      if (dz>=0 && dz<1) {
+        if (h<2) seenLow=true
+        if (h>2.2 && h<4) seenMid=true
+        high=Math.max(high,h)
+      }
+      if (dz>1.2) t.hand('air')
+      if (t.has('step') || clock>=160) {
+        t.hand('air')
+        t.check('从井底连续经过中段',seenLow && seenMid && high>=5.35 && t.has('ride'),
+          'rise='+high.toFixed(2)+' low='+seenLow+' mid='+seenMid)
+        t.check('走上井口玻璃平台',t.has('step') && p.onGround() && Math.abs(h-6)<0.04 && dz>=1 && dz<3,
+          'h='+h.toFixed(2)+' z='+dz.toFixed(2))
+        return t.book()
+      }
+      go(1,sample)
+    }
+    go(38,function(){
+      var up=0
+      for(var j=2;j<=6;j++)if(String(t.block(0,j,0).id)=='minecraft:bubble_column' && String(t.block(0,j,0).properties.get('drag'))=='false')up++
+      t.check('亲手换底后气泡到顶',up==5 && t.has('lift') && t.count('soul_sand')==0 && !t.has('ride'),up+'/5')
+      var marker=Item.of('minecraft:stick')
+      marker.setHoverName(Text.of('everlit_ci_walk_into_water'))
+      t.hand(marker)
+      go(1,sample)
+    })
+  }
+})

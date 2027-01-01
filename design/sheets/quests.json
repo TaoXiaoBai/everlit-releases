@@ -21136,6 +21136,104 @@
      "hide_until_deps_complete": true
     },
     {
+     "key": "ch2_upwell_foot",
+     "title": "井水往上走",
+     "icon": "minecraft:water_bucket",
+     "pos": [
+      -2,
+      -2
+     ],
+     "deps": [
+      "ch2_start"
+     ],
+     "text": [
+      "矿井的绞盘坏了。下界带回来的这一袋沙，正好能替人拉绳。",
+      "",
+      "在主世界围一眼内宽一格的井。用石头垫底，向上灌五格水源。也可以种海带到顶，再把海带打掉。井底侧面留两格高的入口，用门挡水。",
+      "",
+      "从外侧露出石头的一面，蹲下拿镐右击它。备一块灵魂沙，四分钟内在十二格内做完。重试时换回石头，补齐水源再量。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:upwell/foot",
+       "name": "蹲下拿镐点五格水源下的石头"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch2_upwell_lift",
+     "title": "换掉井底",
+     "icon": "minecraft:soul_sand",
+     "pos": [
+      -2,
+      -4
+     ],
+     "deps": [
+      "ch2_upwell_foot"
+     ],
+     "text": [
+      "在井外挖掉刚量过的石头，把灵魂沙放回同一格。等气泡一直冒到水面。别用灵魂土，岩浆块还会把人往下拽。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:upwell/lift",
+       "name": "亲手把底座换成灵魂沙，等五格气泡连起来"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch2_upwell_ride",
+     "title": "绞盘可以歇了",
+     "icon": "minecraft:glass",
+     "pos": [
+      -2,
+      -6
+     ],
+     "deps": [
+      "ch2_upwell_lift"
+     ],
+     "text": [
+      "开门走进最底层气泡，松开潜行，站在井里让水推你。得从下到上走完整段。中途离开就回到底层再乘一次。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:upwell/ride",
+       "name": "从井底进水，乘气泡升到井口"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch2_upwell_step",
+     "title": "这一层有人下",
+     "icon": "minecraft:stone",
+     "pos": [
+      -2,
+      -8
+     ],
+     "deps": [
+      "ch2_upwell_ride"
+     ],
+     "text": [
+      "从井壁顶端往外铺两格石头或透明玻璃，顶面与最高一格水的顶面齐平。冒头时向前走，在井边两格内站稳。",
+      "",
+      "把空桶交给下面的人。下一趟该他了。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:upwell/step",
+       "name": "站到和井口齐平的石头或玻璃平台上"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
      "key": "ch2_way_gate",
      "title": "给门留个记号",
      "icon": "minecraft:obsidian",
