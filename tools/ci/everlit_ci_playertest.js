@@ -4212,6 +4212,14 @@ function everlitPlayertestLatch(server, player, done) {
 
 // 隔离集成服的章节实操。各段完成后先还原物品、场地和任务，再交给下一段。
 var EVERLIT_FIELD_TRIALS = []
+// 此版本的脚本映射没有 Direction.getStepX 等接口。按面选取中心坐标。
+function everlitFieldNormal(Dir,side) {
+  var nx=side==Dir.WEST ? -1 : side==Dir.EAST ? 1 : 0
+  var ny=side==Dir.DOWN ? -1 : side==Dir.UP ? 1 : 0
+  var nz=side==Dir.NORTH ? -1 : side==Dir.SOUTH ? 1 : 0
+  return [nx,ny,nz]
+}
+
 function everlitPlayertestFieldwork(server, player, done) {
   var cursor = 0
   function next() {
@@ -4268,7 +4276,8 @@ function everlitRunFieldTrial(server, player, plan, done) {
   function hand(item) { player.setItemInHand(Hand.MAIN_HAND,typeof item == 'string' ? Item.of('minecraft:'+item) : item) }
   function use(i,j,k,face) {
     var b=pos(i,j,k), side=Dir[face || 'UP']
-    var h=new Hit(new Vec(x+i+0.5+0.5*side.getStepX(), y+j+0.5+0.5*side.getStepY(), z+k+0.5+0.5*side.getStepZ()),side,b,false)
+    var n=everlitFieldNormal(Dir,side)
+    var h=new Hit(new Vec(x+i+0.5+0.5*n[0], y+j+0.5+0.5*n[1], z+k+0.5+0.5*n[2]),side,b,false)
     if (Hooks.onRightClickBlock(player,Hand.MAIN_HAND,b,h).isCanceled()) return 'cancel'
     var result = level.getBlockState(b).use(level,player,Hand.MAIN_HAND,h)
     if (result.consumesAction()) return String(result)

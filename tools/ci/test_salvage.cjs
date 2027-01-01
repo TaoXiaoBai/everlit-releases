@@ -222,6 +222,11 @@ function fixtureOrder() {
   ctx.everlitPlayertestSeed = (server,p,done) => { seen.push('seed'); endSeed=done }
   ctx.everlitPlayertestWool = (server,p,done) => { seen.push('wool'); endWool=done }
   ctx.everlitPlayertestLatch = (server,p,done) => { seen.push('latch'); endLatch=done }
+  const normals = {DOWN:[0,-1,0], UP:[0,1,0], NORTH:[0,0,-1], SOUTH:[0,0,1], WEST:[-1,0,0], EAST:[1,0,0]}
+  const directions = Object.fromEntries(Object.keys(normals).map(name => [name, Object.freeze({name})]))
+  for (const [name, normal] of Object.entries(normals)) {
+    check.deepEqual([...ctx.everlitFieldNormal(directions,directions[name])], normal)
+  }
   const trials = ctx.EVERLIT_FIELD_TRIALS
   check.ok(trials.length)
   check.equal(new Set(trials.map(t => t.slug)).size, trials.length)
