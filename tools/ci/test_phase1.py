@@ -560,6 +560,19 @@ class Expansion(unittest.TestCase):
         trials = (ci_inputs.ROOT / "tools/ci/everlit_ci_playertest.js").read_text(encoding="utf-8")
         self.assertEqual(trials.count("slug:'%s', prefix:'%s'" % ("firebreak", "ch3_firebreak_")), 1)
 
+    def test_story_dialtest(self):
+        self.assert_field_trip("ch4", "ch4_dialtest_", "dialtest",
+                               ("blank", "one", "half", "full"),
+                               start="ch4_start", tail=4)
+        page = self.pages["ch4"]["quests"]
+        self.assertEqual(len(page), 62)
+        self.assertEqual(sum(not q.get("optional") for q in page), 17)
+        script = (ci_inputs.ROOT / "pack/kubejs/server_scripts/everlit_dialtest.js").read_text(encoding="utf-8")
+        for kind, key in (("chapter", "ch4"), ("quest", "ch4_start")):
+            self.assertIn(everlit_quests.object_id(kind, key), script)
+        trials = (ci_inputs.ROOT / "tools/ci/everlit_ci_playertest.js").read_text(encoding="utf-8")
+        self.assertEqual(trials.count("slug:'%s', prefix:'%s'" % ("dialtest", "ch4_dialtest_")), 1)
+
     def test_first_boat_trip(self):
         parts = ("lamp", "away", "bank", "home")
         self.assert_field_trip("ch0", "ch0_oar_", "firstoar", parts, "ch0_wood")
@@ -697,7 +710,7 @@ class Expansion(unittest.TestCase):
         root = ci_inputs.ROOT
         page = self.pages["recovery"]
         self.assertEqual(page["group"], "works")
-        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 457)
+        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 461)
         keys = {q["key"] for q in page["quests"]}
         self.assertEqual(len(keys), 13)
         for quest in self.quests.values():
@@ -777,7 +790,7 @@ class Expansion(unittest.TestCase):
         root = ci_inputs.ROOT
         page = self.pages["salvage"]
         self.assertEqual(page["group"], "harbor")
-        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 457)
+        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 461)
         keys = {q["key"] for q in page["quests"]}
         self.assertEqual(len(keys), 15)
         for quest in self.quests.values():

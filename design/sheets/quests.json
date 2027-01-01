@@ -24386,6 +24386,104 @@
      "hide_until_deps_complete": true
     },
     {
+     "key": "ch4_dialtest_blank",
+     "title": "指针比灯多说七句话",
+     "icon": "minecraft:item_frame",
+     "pos": [
+      -2,
+      -2
+     ],
+     "deps": [
+      "ch4_start"
+     ],
+     "text": [
+      "泵房只挂一盏灯，亮着到底是水满了，还是才进了第一桶？给它配一根指针。",
+      "",
+      "在主世界，给一块石头的侧面挂普通物品展示框。在正背面贴着石头放红石比较器，双火把靠石头，保持比较模式。输出端沿直线铺八格红石粉，周边不要接电。",
+      "",
+      "拿两根木棍，蹲下右击空框校零。四分钟内在十二格内做完。要重来，先取下指针，等红石熄灭。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:dialtest/blank",
+       "name": "蹲下拿木棍点空表盘，校准零位"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch4_dialtest_one",
+     "title": "第一格是起点",
+     "icon": "minecraft:comparator",
+     "pos": [
+      -2,
+      -4
+     ],
+     "deps": [
+      "ch4_dialtest_blank"
+     ],
+     "text": [
+      "松开潜行，用主手把木棍放进框里。它还没转，比较器就已经读到一格。等提示出现再动。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:dialtest/one",
+       "name": "插入木棍，等第一格红石粉亮起"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch4_dialtest_half",
+     "title": "水到半腰",
+     "icon": "minecraft:redstone",
+     "pos": [
+      -2,
+      -6
+     ],
+     "deps": [
+      "ch4_dialtest_one"
+     ],
+     "text": [
+      "拿着另一根木棍，右击指针三次后停手。每转一下，信号加一。看第四格亮、第五格暗。转过头就再转一圈。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:dialtest/half",
+       "name": "转到第四挡，等前四格通电"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch4_dialtest_full",
+     "title": "最后一格也有光",
+     "icon": "minecraft:redstone_torch",
+     "pos": [
+      -2,
+      -8
+     ],
+     "deps": [
+      "ch4_dialtest_half"
+     ],
+     "text": [
+      "从第四挡再转四次，停下来。第八格只剩一级信号，也够让人看见。",
+      "",
+      "把表盘留在泵房里。哪怕晚班的人只从门口探头，也知道还差几桶。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:dialtest/full",
+       "name": "停在第八挡，让线尾刚好通电"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
      "key": "ch4_mine_stops",
      "title": "井底第一班",
      "icon": "minecraft:detector_rail",

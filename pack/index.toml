@@ -312,7 +312,7 @@ hash = "97b2ae1e049473e55965f6340dccce8532599896243d6563d47d615cf5743653"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch4_electric.snbt"
-hash = "bdb25b0fae01216ca9369f9d18a3cd1f800ddd9bb0a88697854d22657839f12f"
+hash = "edb3ab26946a7c443294294accae0a04727c0a591146c3cac86265ea07e94a88"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch5_void.snbt"
@@ -1272,11 +1272,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "a35182c284eab1948e06c57f2ff8e62e48ec1754bb92809fa90c2054f86c493b"
+hash = "5286e0e599ba6d02c165927cb14f627077d1fa0d497809cd14f6401a4dfdb7f0"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "ae5b504567e403439cc27b3a2a82e5c488315944f6439bd9217967baf78df384"
+hash = "37235bedbab7246eab4566db7fe1a1368a2e95eb5b6f6bf46787c6cf2c85a71f"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -5391,6 +5391,22 @@ file = "kubejs/data/everlit/advancements/crew/supply.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/dialtest/blank.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/dialtest/full.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/dialtest/half.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/dialtest/one.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/advancements/dispatch/arcane.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
@@ -8473,6 +8489,10 @@ hash = "082aa2f0a907ba9431152c69deebaefcf1581603c29b5e31710539fbf1fac6ad"
 [[files]]
 file = "kubejs/server_scripts/everlit_danger.js"
 hash = "34cf439cb80c652b87f8a27fd805f80ae3f9b08ca15a879e9e0803a79ac49f62"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_dialtest.js"
+hash = "73605375b14e73cd51715c820692c6e6aec58cea7a92387a43637fb198f1dc05"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_expert.js"

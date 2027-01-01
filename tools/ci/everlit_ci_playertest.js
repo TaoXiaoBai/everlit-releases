@@ -4541,3 +4541,49 @@ EVERLIT_FIELD_TRIALS.push({
     })
   }
 })
+
+EVERLIT_FIELD_TRIALS.push({
+  name:'表盘', slug:'dialtest', prefix:'ch4_dialtest_', start:'ch4_start',
+  steps:['blank', 'one', 'half', 'full'], limit:290, room:[-4, -3, 10, 3, 6],
+  play:function(t){
+    var go=t.later,p=t.p
+    var Box=Java.loadClass('net.minecraft.world.phys.AABB')
+    var Frame=Java.loadClass('net.minecraft.world.entity.decoration.ItemFrame')
+    t.stand(-2.5,1,0.5,-90,0)
+    t.put(0,1,0,'stone')
+    t.put(1,1,0,'comparator[facing=west]')
+    t.fill(2,1,0,9,1,0,'redstone_wire')
+    t.hand('item_frame')
+    t.use(0,1,0,'WEST')
+    var frame=t.level.getEntitiesOfClass(Frame,new Box(t.pos(-1,1,0))).get(0)
+    this.cleanup=function(){if(frame.isAlive())frame.discard()}
+    function touch(){p.interactOn(frame,t.Hand.MAIN_HAND)}
+    function meter(){
+      var a=[frame.getAnalogOutput(),t.level.getBlockEntity(t.pos(1,1,0)).getOutputSignal()]
+      for(var i=2;i<=9;i++)a.push(Number(t.block(i,1,0).properties.get('power')))
+      return a.join(',')
+    }
+    function turn(n,done){if(n==0)return done();touch();go(5,function(){turn(n-1,done)})}
+    go(8,function(){
+      p.setShiftKeyDown(true)
+      t.hand('stick')
+      touch()
+      p.setShiftKeyDown(false)
+      t.check('空框八格皆暗',t.has('blank') && meter()=='0,0,0,0,0,0,0,0,0,0',meter())
+      touch()
+      go(7,function(){
+        t.check('插棒只亮一格',t.has('one') && !t.has('half') && meter()=='1,1,1,0,0,0,0,0,0,0',meter())
+        t.hand('stick')
+        turn(3,function(){
+          t.check('三转后读四格',t.has('half') && !t.has('full') && meter()=='4,4,4,3,2,1,0,0,0,0',meter())
+          turn(4,function(){
+            t.check('再转四次线尾一级',t.has('full') && meter()=='8,8,8,7,6,5,4,3,2,1',meter())
+            frame.discard()
+            t.check('移除表盘实体',!frame.isAlive(),'removed')
+            t.book()
+          })
+        })
+      })
+    })
+  }
+})

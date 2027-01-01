@@ -1365,6 +1365,104 @@
 		{
 			dependencies: ["781DB55A0F7D388F"]
 			description: [
+				"{everlit.quest.ch4_dialtest_blank.text0}"
+				""
+				"{everlit.quest.ch4_dialtest_blank.text2}"
+				""
+				"{everlit.quest.ch4_dialtest_blank.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:item_frame"
+			id: "504FC043C70B3C43"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:dialtest/blank"
+					criterion: ""
+					id: "0445D72F54A034D0"
+					title: "{everlit.quest.ch4_dialtest_blank.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch4_dialtest_blank.title}"
+			x: -2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["504FC043C70B3C43"]
+			description: ["{everlit.quest.ch4_dialtest_one.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:comparator"
+			id: "5A57D462E9C6FCB9"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:dialtest/one"
+					criterion: ""
+					id: "7D2BB64D4D51B017"
+					title: "{everlit.quest.ch4_dialtest_one.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch4_dialtest_one.title}"
+			x: -2.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["5A57D462E9C6FCB9"]
+			description: ["{everlit.quest.ch4_dialtest_half.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:redstone"
+			id: "2BC02C3966809509"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:dialtest/half"
+					criterion: ""
+					id: "4AA6EA76733FAED0"
+					title: "{everlit.quest.ch4_dialtest_half.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch4_dialtest_half.title}"
+			x: -2.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["2BC02C3966809509"]
+			description: [
+				"{everlit.quest.ch4_dialtest_full.text0}"
+				""
+				"{everlit.quest.ch4_dialtest_full.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:redstone_torch"
+			id: "1A81B3C5DA00E64D"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:dialtest/full"
+					criterion: ""
+					id: "319BA3C47BB4CEE9"
+					title: "{everlit.quest.ch4_dialtest_full.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch4_dialtest_full.title}"
+			x: -2.0d
+			y: -8.0d
+		}
+		{
+			dependencies: ["781DB55A0F7D388F"]
+			description: [
 				"{everlit.quest.ch4_mine_stops.text0}"
 				""
 				"{everlit.quest.ch4_mine_stops.text2}"
