@@ -3585,6 +3585,19 @@ function everlitPlayertestOar(server, player, done) {
   } catch (error) { finish(error) }
 }
 
+// 只读观察测试玩家按丢弃键后产生的原实体与拾取请求。离线单元测试没有物品事件总线。
+var everlitSeedTestDrop = null
+if (typeof ItemEvents != 'undefined') {
+  ItemEvents.dropped('minecraft:wheat_seeds', function (event) {
+    var d = everlitSeedTestDrop
+    if (d && !d.grain && String(event.player.uuid) == d.player) d.grain = event.itemEntity
+  })
+  ItemEvents.canPickUp('minecraft:wheat_seeds', function (event) {
+    var d = everlitSeedTestDrop
+    if (d && d.grain && String(event.player.uuid) == d.player && String(event.itemEntity.uuid) == String(d.grain.uuid)) d.contacts++
+  })
+}
+
 // 仅一次性集成服。预置沟、工具与起点，用单个水源自然成流。只移动测试玩家，不碰漂流中的种子。
 function everlitPlayertestSeed(server, player, done) {
   var Pos = Java.loadClass('net.minecraft.core.BlockPos')
@@ -3602,7 +3615,7 @@ function everlitPlayertestSeed(server, player, done) {
   var inv = player.getInventory(), saved = [], off = player.getOffhandItem().copy(), shift = player.isShiftKeyDown()
   var stages = ['channel','launch','catch','sow'], owned = false, built = false, moved = false, reset = false
   var x, y, z = Math.floor(pz), tick = 0, leg = 'fill', since = 0, grain = null, peak = 0, ended = false
-  var bankY = 0, entryY = 0, overlaps = 0
+  var bankY = 0, entryY = 0, overlaps = 0, probe = {player:String(player.uuid), grain:null, contacts:0}
   var seed = 'minecraft:wheat_seeds', original = everlitPlayertestCount(player, seed), before
   function check(label, good, detail) {
     everlitPlayertestRecord('送种 · ' + label, good, detail)
@@ -3645,6 +3658,7 @@ function everlitPlayertestSeed(server, player, done) {
     player.setShiftKeyDown(false)
   }
   function clean() {
+    everlitSeedTestDrop = null
     if (grain && grain.isAlive()) grain.discard()
     player.setShiftKeyDown(shift)
     for (var i = 0; i < saved.length; i++) inv.setItem(i,saved[i])
@@ -3679,7 +3693,13 @@ function everlitPlayertestSeed(server, player, done) {
       if (grain) peak = Math.max(peak,grain.getZ()-z)
       if (leg == 'pickup' && grain.isAlive() && player.getBoundingBox().inflate(1,0.5,1).intersects(grain.getBoundingBox())) overlaps++
       if (leg == 'pickup' && tick - since > 100 && !has('catch')) {
-        throw Error('pickup Y=' + (player.getY()-y) + ' seedY=' + (grain.getY()-y) + ' deltaX=' + (player.x-grain.getX()) +
+        var tag = grain.saveWithoutId(new (Java.loadClass('net.minecraft.nbt.CompoundTag'))())
+        var area = player.getBoundingBox().inflate(1,0.5,1)
+        throw Error('pickup requests=' + probe.contacts + ' listed=' + level.getEntities(player,area).contains(grain) +
+          ' target=' + (!tag.hasUUID('Owner') ? 'any' : String(tag.getUUID('Owner')) == probe.player ? 'self' : 'other') +
+          ' delayTicks=' + tag.getShort('PickupDelay') + ' age=' + tag.getShort('Age') +
+          ' stack=' + grain.item.id + '/' + grain.item.getCount() + ' health=' + player.getHealth() +
+          ' spec=' + player.isSpectator() + ' Y=' + (player.getY()-y) + ' seedY=' + (grain.getY()-y) + ' deltaX=' + (player.x-grain.getX()) +
           ' deltaZ=' + (player.z-grain.getZ()) + ' overlap=' + overlaps + ' alive=' + grain.isAlive() +
           ' delay=' + grain.hasPickUpDelay() + ' freeSlot=' + inv.getFreeSlot() + ' picked=' + everlitPlayertestCount(player,seed))
       }
@@ -3698,8 +3718,11 @@ function everlitPlayertestSeed(server, player, done) {
       } else if (leg == 'aim' && tick == 46) {
         hand(Item.of(seed))
         before = everlitPlayertestCount(player, seed) - 1
-        grain = Hooks.onPlayerTossEvent(player,player.getMainHandItem().split(1),true)
-        check('玩家丢出一粒种子', !!grain && grain.isAlive() && player.getMainHandItem().isEmpty() &&
+        // 与服务端收到 DROP_ITEM 相同。由物品负责同意丢弃，原版负责扣除一粒、同步所选格并调用 Forge。
+        everlitSeedTestDrop = probe
+        var dropped = player.drop(false)
+        grain = probe.grain
+        check('玩家丢出一粒种子', dropped && !!grain && grain.isAlive() && player.getMainHandItem().isEmpty() &&
           everlitPlayertestCount(player,seed) == before, 'pitch=' + player.getXRot())
         leg = 'water'
       } else if (leg == 'water' && has('launch')) {
@@ -3715,8 +3738,8 @@ function everlitPlayertestSeed(server, player, done) {
         leg = 'pickup'
         since = tick
       } else if (leg == 'pickup' && has('catch')) {
-        check('入包后才记接种', bankY >= 0.9 && entryY < 0.1 && !grain.isAlive() && !has('sow') &&
-          everlitPlayertestCount(player,seed) == before+1, 'delta=1 bank=' + bankY.toFixed(2) + ' bed=' + entryY.toFixed(2))
+        check('入包后才记接种', probe.contacts > 0 && bankY >= 0.9 && entryY < 0.1 && !grain.isAlive() && !has('sow') &&
+          everlitPlayertestCount(player,seed) == before+1, 'delta=1 bank=' + bankY.toFixed(2) + ' bed=' + entryY.toFixed(2) + ' requests=' + probe.contacts)
         stand(2.5,6.5,0)
         leg = 'plant'
         since = tick
