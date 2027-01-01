@@ -1282,6 +1282,112 @@
 			x: -2.0d
 			y: 14.0d
 		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.ch1_kiln_cold.text0}"
+				""
+				"{everlit.quest.ch1_kiln_cold.text2}"
+				""
+				"{everlit.quest.ch1_kiln_cold.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:furnace"
+			id: "0F403E34AB4D4F53"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:kilnshift/cold"
+					criterion: ""
+					id: "7E5F9E1BF9EE5019"
+					title: "{everlit.quest.ch1_kiln_cold.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_kiln_cold.title}"
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0F403E34AB4D4F53"]
+			description: [
+				"{everlit.quest.ch1_kiln_glass.text0}"
+				""
+				"{everlit.quest.ch1_kiln_glass.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:glass"
+			id: "6E8769743A9AF15F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:kilnshift/glass"
+					criterion: ""
+					id: "7FA75B4EF661F91D"
+					title: "{everlit.quest.ch1_kiln_glass.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_kiln_glass.title}"
+			x: 0.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["6E8769743A9AF15F"]
+			description: [
+				"{everlit.quest.ch1_kiln_blocked.text0}"
+				""
+				"{everlit.quest.ch1_kiln_blocked.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:cobblestone"
+			id: "516D005F9D04ED52"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:kilnshift/blocked"
+					criterion: ""
+					id: "3275907016E147C0"
+					title: "{everlit.quest.ch1_kiln_blocked.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_kiln_blocked.title}"
+			x: 0.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["516D005F9D04ED52"]
+			description: [
+				"{everlit.quest.ch1_kiln_stone.text0}"
+				""
+				"{everlit.quest.ch1_kiln_stone.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:stone"
+			id: "42EA22C613CE19CC"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:kilnshift/stone"
+					criterion: ""
+					id: "46F5492B1FAADAC1"
+					title: "{everlit.quest.ch1_kiln_stone.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_kiln_stone.title}"
+			x: 0.0d
+			y: -8.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.ch1.sub0}"]
 	title: "{everlit.chapter.ch1.title}"

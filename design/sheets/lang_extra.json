@@ -529,7 +529,14 @@
     "everlit.harborshift.short": "还没比抄表时多出 16 个。请在限时内补足普通货物。",
     "everlit.harborshift.source": "请回出发桶（%s）。约剩 %s 秒。",
     "everlit.harborshift.stock": "原有的库存少了。先补回缺口，再拿本班货抄表。",
-    "everlit.harborshift.unload": "旧数已记。把副手的 16 个货物放进桶，两分钟内拿纸、空副手蹲点签收。"
+    "everlit.harborshift.unload": "旧数已记。把副手的 16 个货物放进桶，两分钟内拿纸、空副手蹲点签收。",
+    "everlit.kilnshift.blocked": "还在烧，箭头却不动。现在只取走玻璃，把圆石留在炉里。",
+    "everlit.kilnshift.cold": "冷炉记好了。下格放一块煤炭，烧好玻璃先别取。",
+    "everlit.kilnshift.cooled": "火断了。等炉子冷却，副手拿木棍，从沙子重新登记。",
+    "everlit.kilnshift.early": "还没看清堵在哪里。等炉子冷却，从沙子重新登记，玻璃留到提示再取。",
+    "everlit.kilnshift.glass": "玻璃留在右格，上格放一块圆石。关上界面，等下一条提示。",
+    "everlit.kilnshift.retry": "这次记录中断。副手拿木棍，关上只装一个沙子的冷熔炉重试。",
+    "everlit.kilnshift.stone": "石头出炉了。收起来吧，没用第二炉火。"
   },
   "en_us": {
     "everlit.travel.warp_locked": "Light a tier V beacon before warping between dimensions. You also need to unlock the destination.",
@@ -1061,6 +1068,13 @@
     "everlit.harborshift.short": "Net gain is under 16. Add the missing plain goods before the deadline.",
     "everlit.harborshift.source": "Use the original departure barrel at (%s). About %s seconds left.",
     "everlit.harborshift.stock": "Earlier stock is missing. Replace it before recording this load.",
-    "everlit.harborshift.unload": "Stock recorded. Put all 16 goods in the barrel. Within two minutes, sneak-click with paper and an empty off hand."
+    "everlit.harborshift.unload": "Stock recorded. Put all 16 goods in the barrel. Within two minutes, sneak-click with paper and an empty off hand.",
+    "everlit.kilnshift.blocked": "Still burning, but the arrow has stopped. Take only the glass. Leave the cobblestone in place.",
+    "everlit.kilnshift.cold": "Cold furnace logged. Add one coal below and leave the glass inside.",
+    "everlit.kilnshift.cooled": "The burn broke. With a stick in your off hand, start again with sand in a cold furnace.",
+    "everlit.kilnshift.early": "The blockage was too brief. Start with sand in a cold furnace and leave the glass until prompted.",
+    "everlit.kilnshift.glass": "Keep the glass on the right. Put one cobblestone above. Close the menu and wait for the next message.",
+    "everlit.kilnshift.retry": "Observation ended. Hold a stick in your off hand and close a cold furnace containing only one sand to retry.",
+    "everlit.kilnshift.stone": "The stone is ready. Pick it up. One burn was enough."
   }
 }

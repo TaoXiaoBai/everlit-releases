@@ -1931,6 +1931,108 @@
      ],
      "optional": true,
      "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_kiln_cold",
+     "title": "师傅只留了一块煤",
+     "icon": "minecraft:furnace",
+     "pos": [
+      0,
+      -2
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "塔脚还差一块石头，窗上也缺一块玻璃。砌墙的师傅只留下一块煤炭，临走指了指熔炉最右边的格子。",
+      "",
+      "在主世界找一台没有余火的普通熔炉。副手拿木棍，打开熔炉，上格只放一个沙子。下格和右格留空，关上界面登记。木棍可以收起来了。",
+      "",
+      "另备一块煤炭和一块圆石。先断开自动进出料。这是选做练习，三分钟内守在同一台炉子八格以内。重登、走远或换炉后，在冷炉里从沙子开始。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:kilnshift/cold",
+       "name": "副手拿木棍，关上只装了一块沙子的冷熔炉"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_kiln_glass",
+     "title": "先别拿玻璃",
+     "icon": "minecraft:glass",
+     "pos": [
+      0,
+      -4
+     ],
+     "deps": [
+      "ch1_kiln_cold"
+     ],
+     "text": [
+      "把煤炭放进下格。箭头走到尽头，沙子就变成了玻璃。等它留在右格，关上界面看提示，别急着往窗上装。",
+      "",
+      "火苗表示还能烧多久，白箭头表示眼前这一件做了多少。它们有时会说两件不同的事。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:kilnshift/glass",
+       "name": "在登记的熔炉里把沙子烧成玻璃"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_kiln_blocked",
+     "title": "明明还有火",
+     "icon": "minecraft:cobblestone",
+     "pos": [
+      0,
+      -6
+     ],
+     "deps": [
+      "ch1_kiln_glass"
+     ],
+     "text": [
+      "玻璃别动，上格放一块圆石。关上界面等提示，至少等一秒。火苗还亮着，白箭头却不走。",
+      "",
+      "圆石烧出来是石头，不能摞在玻璃上。右格虽然只占了一件，对石头来说已经满了。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:kilnshift/blocked",
+       "name": "玻璃留在右格，让一块圆石在上格等满一秒"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_kiln_stone",
+     "title": "给石头腾个位置",
+     "icon": "minecraft:stone",
+     "pos": [
+      0,
+      -8
+     ],
+     "deps": [
+      "ch1_kiln_blocked"
+     ],
+     "text": [
+      "取走玻璃，圆石留在原位，不用再加煤。白箭头又开始走了。等石头出炉、收到提示再取。",
+      "",
+      "一块煤办了两件事。以后机器里原料和动力都齐，先看看成品该往哪儿去。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:kilnshift/stone",
+       "name": "只取走玻璃，用同一炉余火烧出石头"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
     }
    ]
   },
@@ -114026,6 +114128,29 @@
   }
  ],
  "facts": [
+  {
+   "claim": "熔炉把沙子烧成玻璃",
+   "type": "minecraft:smelting",
+   "output": "minecraft:glass",
+   "input_any": [
+    "minecraft:sand"
+   ],
+   "quests": [
+    "ch1_kiln_glass"
+   ]
+  },
+  {
+   "claim": "熔炉把圆石烧成石头",
+   "type": "minecraft:smelting",
+   "output": "minecraft:stone",
+   "input_any": [
+    "minecraft:cobblestone"
+   ],
+   "quests": [
+    "ch1_kiln_blocked",
+    "ch1_kiln_stone"
+   ]
+  },
   {
    "claim": "石磨磨砂砾出燧石",
    "type": "create:milling",
