@@ -483,13 +483,14 @@ class Expansion(unittest.TestCase):
             previous = card["key"]
         self.assertEqual(self.quests["ch2_mail_2"]["tasks"], [{"have": "minecraft:basalt", "count": 12}])
 
-    def assert_field_trip(self, page_key, prefix, folder, parts, start=None):
+    def assert_field_trip(self, page_key, prefix, folder, parts, start=None, tail=0):
         import subprocess
         page = self.pages[page_key]
         self.assertEqual(page["group"], "main")
         trip = [q for q in page["quests"] if q["key"].startswith(prefix)]
         self.assertEqual([q["key"] for q in trip], [prefix + part for part in parts])
-        self.assertEqual(page["quests"][-len(parts):], trip)
+        end = len(page["quests"]) - tail
+        self.assertEqual(page["quests"][end - len(parts):end], trip)
         previous = start or page_key + "_start"
         for q, part in zip(trip, parts):
             self.assertEqual(q["deps"], [previous])
@@ -518,10 +519,19 @@ class Expansion(unittest.TestCase):
         for kind, key in (("chapter", "ch0"), ("quest", "ch0_wood")):
             self.assertIn(everlit_quests.object_id(kind, key), script)
 
+    def test_chapter_one_seed_delivery(self):
+        parts = ("channel", "launch", "catch", "sow")
+        self.assert_field_trip("ch1", "ch1_seed_", "seedrun", parts, tail=4)
+        page = self.pages["ch1"]["quests"]
+        self.assertEqual([q["pos"] for q in page[-8:-4]], [[-2, -2], [-2, -4], [-2, -6], [-2, -8]])
+        script = (ci_inputs.ROOT / "pack/kubejs/server_scripts/everlit_seedrun.js").read_text(encoding="utf-8")
+        for kind, key in (("chapter", "ch1"), ("quest", "ch1_start")):
+            self.assertIn(everlit_quests.object_id(kind, key), script)
+
     def test_chapter_one_kiln_shift(self):
         self.assert_field_trip("ch1", "ch1_kiln_", "kilnshift", ("cold", "glass", "blocked", "stone"))
         page = self.pages["ch1"]["quests"]
-        self.assertEqual(len(page), 55)
+        self.assertEqual(len(page), 59)
         self.assertEqual(sum(not q.get("optional") for q in page), 14)
         kiln = (ci_inputs.ROOT / "pack/kubejs/server_scripts/everlit_kilnshift.js").read_text(encoding="utf-8")
         for kind, key in (("chapter", "ch1"), ("quest", "ch1_start")):
@@ -617,7 +627,7 @@ class Expansion(unittest.TestCase):
         root = ci_inputs.ROOT
         page = self.pages["recovery"]
         self.assertEqual(page["group"], "works")
-        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 429)
+        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 433)
         keys = {q["key"] for q in page["quests"]}
         self.assertEqual(len(keys), 13)
         for quest in self.quests.values():
@@ -697,7 +707,7 @@ class Expansion(unittest.TestCase):
         root = ci_inputs.ROOT
         page = self.pages["salvage"]
         self.assertEqual(page["group"], "harbor")
-        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 429)
+        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 433)
         keys = {q["key"] for q in page["quests"]}
         self.assertEqual(len(keys), 15)
         for quest in self.quests.values():
@@ -1424,7 +1434,7 @@ class Expansion(unittest.TestCase):
     def test_phase1_book_and_finish(self):
         # 同时核对两页清单和实际生成的任务，包含新加在页尾的可选任务。
         scope = [key for key in self.quests if reach.quest_chapter(key) == 1]
-        self.assertEqual(391, len(scope))
+        self.assertEqual(395, len(scope))
         # 仅源码仓库带设计文档。导出环境始终执行下方任务条件检查。
         docs = ci_inputs.ROOT / "docs"
         if (docs / "ch1.md").exists() or (docs / "PHASE1.md").exists():

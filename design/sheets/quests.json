@@ -2035,6 +2035,108 @@
      "hide_until_deps_complete": true
     },
     {
+     "key": "ch1_seed_channel",
+     "title": "送一粒麦种过渠",
+     "icon": "minecraft:water_bucket",
+     "pos": [
+      -2,
+      -2
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "河口驿的菜地挨着仓房。掌柜的女儿在两扇窗间挖了道沟，说今天轮到河水帮她跑腿。",
+      "",
+      "在主世界挖一条直沟，长六格，宽和深各一格。两端封好，渠尾岸边留一格泥土。把上游端壁换成圆石，只在紧挨圆石的第一格倒一桶水。",
+      "",
+      "等水流到头。主手拿木棍，蹲下右击这块圆石。备好小麦种子和锄头，四分钟内在渠首十二格内做完。中断后再点圆石就能重来。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:seedrun/channel",
+       "name": "主手拿木棍，蹲下右击渠首的圆石"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_seed_launch",
+     "title": "今天河水跑腿",
+     "icon": "minecraft:wheat_seeds",
+     "pos": [
+      -2,
+      -4
+     ],
+     "deps": [
+      "ch1_seed_channel"
+     ],
+     "text": [
+      "站到渠首，低头对准水源或第二格水，用丢弃键丢出一粒小麦种子。默认按一下 Q。让种子漂走，自己绕到岸上。",
+      "",
+      "先关掉吸取掉落物的装备，背包留点空位。若种子搁浅或和别的种子合堆，捡干净后重新投一粒。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:seedrun/launch",
+       "name": "亲手丢一粒小麦种子，让它落进头两格水里"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_seed_catch",
+     "title": "到菜园那头等",
+     "icon": "minecraft:leather_boots",
+     "pos": [
+      -2,
+      -6
+     ],
+     "deps": [
+      "ch1_seed_launch"
+     ],
+     "text": [
+      "别追着种子走，伸手太早就得重来。绕开水边，站到下游端壁上等。看它漂进最后两格，靠近捡回来。",
+      "",
+      "这趟要自己接。若同伴先捡走了，回渠首再投一粒。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:seedrun/catch",
+       "name": "让原来那粒顺水漂过中段，在最后两格亲自捡起"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_seed_sow",
+     "title": "明天的面包",
+     "icon": "minecraft:wooden_hoe",
+     "pos": [
+      -2,
+      -8
+     ],
+     "deps": [
+      "ch1_seed_catch"
+     ],
+     "text": [
+      "站在岸上，把紧贴最后一格水的泥土锄成耕地，亲手种下小麦。渠尾正前方或左右都行，别隔着角。留住水渠，等绿芽冒头就记上。",
+      "",
+      "她在窗台上记下头一笔运费。麦种一粒，水钱零，收成以后，送船夫一片热面包。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:seedrun/sow",
+       "name": "在第六格水正旁边的耕地亲手种下小麦"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
      "key": "ch1_kiln_cold",
      "title": "师傅只留了一块煤",
      "icon": "minecraft:furnace",

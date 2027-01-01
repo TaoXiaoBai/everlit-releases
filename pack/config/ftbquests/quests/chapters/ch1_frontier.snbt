@@ -1285,6 +1285,112 @@
 		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
+				"{everlit.quest.ch1_seed_channel.text0}"
+				""
+				"{everlit.quest.ch1_seed_channel.text2}"
+				""
+				"{everlit.quest.ch1_seed_channel.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:water_bucket"
+			id: "1A89F657CC6E7C26"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:seedrun/channel"
+					criterion: ""
+					id: "5B0906F46C7E21D2"
+					title: "{everlit.quest.ch1_seed_channel.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_seed_channel.title}"
+			x: -2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1A89F657CC6E7C26"]
+			description: [
+				"{everlit.quest.ch1_seed_launch.text0}"
+				""
+				"{everlit.quest.ch1_seed_launch.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:wheat_seeds"
+			id: "205A64C6F8A8A646"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:seedrun/launch"
+					criterion: ""
+					id: "3C9A5B858F5C2FF3"
+					title: "{everlit.quest.ch1_seed_launch.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_seed_launch.title}"
+			x: -2.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["205A64C6F8A8A646"]
+			description: [
+				"{everlit.quest.ch1_seed_catch.text0}"
+				""
+				"{everlit.quest.ch1_seed_catch.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:leather_boots"
+			id: "1D6E966B93B61BDB"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:seedrun/catch"
+					criterion: ""
+					id: "38CFFF4B19D6B599"
+					title: "{everlit.quest.ch1_seed_catch.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_seed_catch.title}"
+			x: -2.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["1D6E966B93B61BDB"]
+			description: [
+				"{everlit.quest.ch1_seed_sow.text0}"
+				""
+				"{everlit.quest.ch1_seed_sow.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:wooden_hoe"
+			id: "3BE056CF81DB0517"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:seedrun/sow"
+					criterion: ""
+					id: "7E4294556053BA5A"
+					title: "{everlit.quest.ch1_seed_sow.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_seed_sow.title}"
+			x: -2.0d
+			y: -8.0d
+		}
+		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
 				"{everlit.quest.ch1_kiln_cold.text0}"
 				""
 				"{everlit.quest.ch1_kiln_cold.text2}"

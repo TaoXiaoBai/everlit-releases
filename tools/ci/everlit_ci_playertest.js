@@ -2863,10 +2863,12 @@ PlayerEvents.loggedIn(function (event) {
           everlitPlayertestSalvage(server, player, function () {
             everlitPlayertestReply(server, player, function () {
               everlitPlayertestOar(server, player, function () {
-                // 蜜蜂汤可能让玩家飘浮 800 刻。四处现场都已清理后再试吃，避免影响距离判定。
-                everlitPlayertestGroup('旅途食单', function () { everlitPlayertestTasting(server, player) })
-                EVERLIT_PLAYERTEST_SUBMIT_DONE = true
-                everlitPlayertestWrite()
+                everlitPlayertestSeed(server, player, function () {
+                  // 蜜蜂汤可能让玩家飘浮 800 刻。五处现场都已清理后再试吃，避免影响距离判定。
+                  everlitPlayertestGroup('旅途食单', function () { everlitPlayertestTasting(server, player) })
+                  EVERLIT_PLAYERTEST_SUBMIT_DONE = true
+                  everlitPlayertestWrite()
+                })
               })
             })
           })
@@ -3579,6 +3581,184 @@ function everlitPlayertestOar(server, player, done) {
     vessel = new Boat(level,x+0.5,y+0.6,z+2.5)
     start = String(vessel.uuid)
     if (!level.addFreshEntity(vessel)) throw Error('test boat spawn')
+    server.scheduleInTicks(1,step)
+  } catch (error) { finish(error) }
+}
+
+// 仅一次性集成服。预置沟、工具与起点，用单个水源自然成流。只移动测试玩家，不碰漂流中的种子。
+function everlitPlayertestSeed(server, player, done) {
+  var Pos = Java.loadClass('net.minecraft.core.BlockPos')
+  var Loc = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var Vec = Java.loadClass('net.minecraft.world.phys.Vec3')
+  var Dir = Java.loadClass('net.minecraft.core.Direction')
+  var Hit = Java.loadClass('net.minecraft.world.phys.BlockHitResult')
+  var Hand = Java.loadClass('net.minecraft.world.InteractionHand')
+  var Use = Java.loadClass('net.minecraft.world.item.context.UseOnContext')
+  var Hooks = Java.loadClass('net.minecraftforge.common.ForgeHooks')
+  var team = Java.loadClass('dev.ftb.mods.ftbquests.quest.TeamData').get(player)
+  var ids = JsonIO.read('kubejs/exported/everlit/quests_expected.json').get('ids')
+  var level = player.level, target = everlitPlayertestTarget(player), progress = player.getAdvancements()
+  var px = player.getX(), py = player.getY(), pz = player.getZ(), yaw = player.getYRot(), pitch = player.getXRot()
+  var inv = player.getInventory(), saved = [], off = player.getOffhandItem().copy(), shift = player.isShiftKeyDown()
+  var stages = ['channel','launch','catch','sow'], owned = false, built = false, moved = false, reset = false
+  var x, y, z = Math.floor(pz), tick = 0, leg = 'fill', since = 0, grain = null, peak = 0, ended = false
+  var seed = 'minecraft:wheat_seeds', original = everlitPlayertestCount(player, seed), before
+  function check(label, good, detail) {
+    everlitPlayertestRecord('送种 · ' + label, good, detail)
+    if (!good) throw Error(label + ' ' + detail)
+  }
+  function id(key) { return everlitPlayertestStr(ids.get(key)) }
+  function complete(key) { return team.isCompleted(everlitPlayertestFindQuest(id(key))) }
+  function entry(part) { return server.getAdvancements().getAdvancement(new Loc('everlit','seedrun/' + part)) }
+  function has(part) { return progress.getOrStartProgress(entry(part)).isDone() }
+  function spot(a,b,c) { return new Pos(x+a,y+b,z+c) }
+  function xyz(a,b,c) { return [x+a,y+b,z+c].join(' ') }
+  function vacant() {
+    for (var a = -2; a <= 2; a++) for (var c = 0; c <= 8; c++) for (var b = -1; b <= 3; b++) {
+      var at = spot(a,b,c)
+      if (!level.isLoaded(at) || !level.getBlockState(at).isAir()) return false
+    }
+    return true
+  }
+  function choose() {
+    for (var n = 0; n < 4; n++) {
+      x = Math.floor(px) + [7,-7,12,-12][n]
+      for (y = 315; y >= 300; y -= 5) if (vacant()) return
+    }
+    throw Error('no clear site for channel')
+  }
+  function stand(a,c,angle) {
+    if (!server.runCommandSilent('tp ' + target + ' ' + [x+a,y+1,z+c,0,angle].join(' '))) throw Error('stand ' + c)
+    moved = true
+  }
+  function hand(stack) { player.setItemInHand(Hand.MAIN_HAND,stack) }
+  function useBank() {
+    var hit = new Hit(new Vec(x+1.5,y+1,z+6.5), Dir.UP, spot(1,0,6), false)
+    player.getMainHandItem().useOn(new Use(player,Hand.MAIN_HAND,hit))
+  }
+  function mark() {
+    hand(Item.of('minecraft:stick'))
+    player.setShiftKeyDown(true)
+    Hooks.onRightClickBlock(player, Hand.MAIN_HAND, spot(0,0,0),
+      new Hit(new Vec(x+0.5,y+1,z+0.5),Dir.UP,spot(0,0,0),false))
+    player.setShiftKeyDown(false)
+  }
+  function clean() {
+    if (grain && grain.isAlive()) grain.discard()
+    player.setShiftKeyDown(shift)
+    for (var i = 0; i < saved.length; i++) inv.setItem(i,saved[i])
+    player.setItemInHand(Hand.OFF_HAND,off)
+    if (moved) server.runCommandSilent('tp ' + target + ' ' + [px,py,pz,yaw,pitch].join(' '))
+    if (built) {
+      server.runCommandSilent('fill ' + xyz(0,0,1) + ' ' + xyz(0,0,6) + ' minecraft:air')
+      server.runCommandSilent('fill ' + xyz(-2,-1,0) + ' ' + xyz(2,1,8) + ' minecraft:air')
+    }
+    if (owned) {
+      for (var j = stages.length - 1; j >= 0; j--) {
+        var s = stages[j]
+        if (has(s)) progress.revoke(entry(s),'record')
+        if (complete('ch1_seed_' + s)) server.runCommandSilent('ftbquests change_progress ' + target + ' reset ' + id('ch1_seed_' + s))
+      }
+      if (reset) server.runCommandSilent('ftbquests change_progress ' + target + ' reset ' + id('ch1_start'))
+    }
+    check('撤渠还物回到原位', moved && vacant() && player.isAlive() && everlitPlayertestCount(player,seed) == original &&
+      Math.abs(player.x-px) < 0.1 && Math.abs(player.y-py) < 0.1 && Math.abs(player.z-pz) < 0.1, 'ticks=' + tick)
+  }
+  function finish(error) {
+    if (ended) return
+    ended = true
+    if (error) everlitPlayertestRecord('送种 · 投种到播种', false, String(error))
+    everlitPlayertestGroup('送种清理', clean)
+    done()
+  }
+  function step() {
+    if (ended) return
+    try {
+      tick++
+      if (grain) peak = Math.max(peak,grain.getZ()-z)
+      if (tick > 360 || !player.isAlive()) throw Error(leg + ' tick=' + tick + ' z=' + peak +
+        ' live=' + !!(grain && grain.isAlive()) + ' y=' + (grain && grain.getY()-y) +
+        ' start=' + has('launch') + ' pickup=' + has('catch') + ' sown=' + has('sow'))
+      if (leg == 'fill' && tick == 36) {
+        var water = []
+        for (var i = 1; i <= 6; i++) water.push(String(level.getBlock(spot(0,0,i)).properties.get('level')))
+        check('一桶水自然流到末端', water.join(',') == '0,1,2,3,4,5', water.join(','))
+        mark()
+        check('木棍登记不消耗', complete('ch1_start') && has('channel') && !has('launch') &&
+          String(player.getMainHandItem().id) == 'minecraft:stick', 'start')
+        stand(0.5,0.91,66)
+        leg = 'aim'
+      } else if (leg == 'aim' && tick == 46) {
+        hand(Item.of(seed))
+        before = everlitPlayertestCount(player, seed) - 1
+        grain = Hooks.onPlayerTossEvent(player,player.getMainHandItem().split(1),true)
+        check('玩家丢出一粒种子', !!grain && grain.isAlive() && player.getMainHandItem().isEmpty() &&
+          everlitPlayertestCount(player,seed) == before, 'pitch=' + player.getXRot())
+        leg = 'water'
+      } else if (leg == 'water' && has('launch')) {
+        check('上游投入尚未接回', !has('catch') && grain.isAlive() && peak < 4, 'z=' + peak.toFixed(2))
+        stand(2.5,6.5,0)
+        leg = 'float'
+      } else if (leg == 'float' && peak >= 6.2) {
+        check('原掉落物顺水漂到渠尾', grain.isAlive() && !has('catch'), 'z=' + peak.toFixed(2))
+        stand(0.5,6.5,0)
+        leg = 'pickup'
+      } else if (leg == 'pickup' && has('catch')) {
+        check('入包后才记接种', !grain.isAlive() && !has('sow') && everlitPlayertestCount(player,seed) == before+1, 'delta=1')
+        stand(2.5,6.5,0)
+        leg = 'plant'
+        since = tick
+      } else if (leg == 'plant' && tick-since == 10) {
+        var held = player.getMainHandItem()
+        if (held.isEmpty()) {
+          for (var n = 0; n < 36; n++) if (String(inv.getItem(n).id) == seed) {
+            hand(inv.getItem(n).split(1))
+            break
+          }
+        }
+        if (String(player.getMainHandItem().id) != seed) throw Error('missing wheat seed')
+        var grainStack = player.getMainHandItem().copy()
+        hand(Item.of('minecraft:wooden_hoe'))
+        useBank()
+        check('木锄翻土不算播种', String(level.getBlock(spot(1,0,6)).id) == 'minecraft:farmland' && !has('sow'), 'tilled')
+        hand(grainStack)
+        useBank()
+        check('亲手种下小麦', String(level.getBlock(spot(1,1,6)).id) == 'minecraft:wheat' &&
+          everlitPlayertestCount(player,seed) == before, 'delta=-1')
+        leg = 'book'
+        since = tick
+      } else if (leg == 'book' && tick-since == 30) {
+        var found = 0
+        for (var j = 0; j < stages.length; j++) if (has(stages[j]) && complete('ch1_seed_' + stages[j])) found++
+        check('任务书自动记满四张', found == 4, found + '/4')
+        return finish(null)
+      }
+      server.scheduleInTicks(1,step)
+    } catch (error) { finish(error) }
+  }
+  try {
+    if (player.getVehicle() || player.isCreative() || player.isSpectator()) throw Error('invalid starting player')
+    for (var i = 0; i < stages.length; i++) {
+      if (has(stages[i]) || complete('ch1_seed_' + stages[i])) throw Error('prior receipt ' + stages[i])
+    }
+    owned = true
+    for (var t = 0; t < 36; t++) saved.push(inv.getItem(t).copy())
+    choose()
+    built = true
+    server.runCommandSilent('fill ' + xyz(-2,-1,0) + ' ' + xyz(2,0,8) + ' minecraft:stone')
+    server.runCommandSilent('fill ' + xyz(0,-1,1) + ' ' + xyz(0,-1,6) + ' minecraft:sea_lantern')
+    server.runCommandSilent('setblock ' + xyz(0,0,0) + ' minecraft:cobblestone')
+    server.runCommandSilent('setblock ' + xyz(1,0,6) + ' minecraft:dirt')
+    server.runCommandSilent('fill ' + xyz(0,0,1) + ' ' + xyz(0,0,6) + ' minecraft:air')
+    if (!complete('ch1_start')) {
+      reset = true
+      server.runCommandSilent('ftbquests change_progress ' + target + ' complete ' + id('ch1_start'))
+    }
+    stand(0.5,0.5,0)
+    player.setItemInHand(Hand.OFF_HAND,Item.of('minecraft:air'))
+    server.runCommandSilent('setblock ' + xyz(0,0,1) + ' minecraft:water')
+    mark()
+    check('水流未到不登记', !has('channel'), 'one source')
     server.scheduleInTicks(1,step)
   } catch (error) { finish(error) }
 }

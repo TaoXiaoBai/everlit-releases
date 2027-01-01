@@ -300,7 +300,7 @@ hash = "132fac6c790857038de029cd080271502809b55f755a3fa83efcf43f69765ba7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch1_frontier.snbt"
-hash = "1b0bfa773f9095121bf60396237713c9bd8b82aeea762e2efb94a652afcff282"
+hash = "5c976888e65de3e00d8ffe13a3232dfa96992e3b1deed89b8a941318a6f850f5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch2_gears.snbt"
@@ -1272,11 +1272,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "bf7582df6afa3b2a76bb58effe87bf3ba9c2d1af841cf7036830cc2a86d493a2"
+hash = "7bbc4ce117f698ececb93b635ebd1fa28425b933701d5e8b48df0bf1f31a13e1"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "bcfe367ac56e5c3713724a81a2d2f82ca7bb7d4b351fee56ea16d40ba26c3513"
+hash = "6222fb31adbcc67f2bc1dba8690ea899ec5cdebdf0c6eed3c06a400e8fcab072"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -6851,6 +6851,22 @@ file = "kubejs/data/everlit/advancements/salvage/sample.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/seedrun/catch.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/seedrun/channel.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/seedrun/launch.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/seedrun/sow.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/advancements/skypath/bank.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
@@ -8545,6 +8561,10 @@ hash = "8897ca59fe02f20c1260314a78312c6295ff8aab613bdd91437026b17ae6d069"
 [[files]]
 file = "kubejs/server_scripts/everlit_salvage.js"
 hash = "b06c10175285d32ad8b087c072605420bcd436f37ff0855683fae518b96dab40"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_seedrun.js"
+hash = "850e8f72043dac584360ae0ee45889669f9b2c4c94e800dfd42192df5ae5de23"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_skypath.js"
