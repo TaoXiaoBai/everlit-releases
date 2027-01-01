@@ -79,3 +79,22 @@ for (const [off, item] of [['stone', rock], ['oxide', copper], ['wax', tile]]) {
 }
 assert.deepEqual(replay([]), [])
 console.log('206 个编号逐一补缺，完整、同时缺失、重复加载、占位、缺物品与三类开关通过')
+
+// 锁定版 KubeJS 的 JsonIO.write(Path, JsonObject) 不接受顶层数组。
+// 执行真实导出函数，检查它交给写入器的格式以及逐条写出的内容。
+let record
+const dump = {
+  ServerEvents: {loaded() {}, recipes() {}},
+  JsonIO: {
+    ...context.JsonIO, read: () => null,
+    write(path, data) {
+      assert.equal(path, 'kubejs/exported/everlit/block_polishing.json')
+      assert.ok(data && typeof data === 'object' && !Array.isArray(data))
+      record = JSON.parse(JSON.stringify(data))
+    }
+  }
+}
+vm.runInNewContext(fs.readFileSync('tools/ci/everlit_ci_dump.js', 'utf8'), dump)
+dump.everlitCiPolishOne = (_, input) => ({input, output: table[input], matches: [id(input)], count: 1})
+dump.everlitCiPolishBlocks({overworld() {}})
+assert.deepEqual(record, {rows: inputs.map(input => ({input, output: table[input], matches: [id(input)], count: 1}))})

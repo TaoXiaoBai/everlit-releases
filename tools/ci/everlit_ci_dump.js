@@ -56,7 +56,8 @@ function everlitCiPolishBlocks(server) {
   var inputs = Object.keys(JSON.parse(String(JsonIO.readString('kubejs/config/everlit_polishing.json'))))
   var rows = []
   for (var i = 0; i < inputs.length; i++) rows.push(everlitCiPolishOne(level, inputs[i]))
-  JsonIO.write(EVERLIT_CI_OUT + 'block_polishing.json', rows)
+  // 此版 JsonIO.write 接收 JsonObject，直接传数组会丢失整份记录。
+  JsonIO.write(EVERLIT_CI_OUT + 'block_polishing.json', { rows: rows })
 }
 
 function everlitCiDumpRecipes(server) {

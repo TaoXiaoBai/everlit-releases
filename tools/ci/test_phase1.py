@@ -324,7 +324,7 @@ class BlockPolishing(unittest.TestCase):
             rows.append({"input": item, "matches": [rid], "output": output, "count": 1})
         rid = verify_boot.POLISHING_PREFIX + "create/cut_deepslate_wall"
         raw["create:sandpaper_polishing/rose_quartz"] = ["create:sandpaper_polishing", [], []]
-        good = {"recipes_all_json": raw, "recipes_all_obj": actual, "block_polishing": rows}
+        good = {"recipes_all_json": raw, "recipes_all_obj": actual, "block_polishing": {"rows": rows}}
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             paths = [root / folder / "registry" for folder in ("", "second", "expert")]
@@ -340,12 +340,18 @@ class BlockPolishing(unittest.TestCase):
                     ("recipes_all_json", {**raw, rid: ["create:cutting", *raw[rid][1:]]}),
                     ("recipes_all_obj", {**actual, rid: [*actual[rid][:-1], 2]}),
                     ("recipes_all_obj", {**actual, rid + "_copy": actual[rid]}),
-                    ("block_polishing", rows[1:]),
-                    ("block_polishing", [rows[1], *rows[1:]]),
+                    ("block_polishing", rows),
+                    ("block_polishing", {}),
+                    ("block_polishing", {"rows": rows[1:]}),
+                    ("block_polishing", {"rows": [rows[1], *rows[1:]]}),
                 ]
                 for change in ({"matches": []}, {"matches": [*rows[0]["matches"], "test:other"]},
                                {"matches": ["test:other"]}, {"output": "minecraft:stone"}, {"count": True}):
-                    cases.append(("block_polishing", [{**rows[0], **change}, *rows[1:]]))
+                    cases.append(("block_polishing", {"rows": [{**rows[0], **change}, *rows[1:]]}))
+                record = path / "block_polishing.json"
+                record.unlink()
+                self.assertFalse(check(root)[0])
+                record.write_text(json.dumps(good["block_polishing"]))
                 for name, data in cases:
                     file = path / (name + ".json")
                     file.write_text(json.dumps(data))

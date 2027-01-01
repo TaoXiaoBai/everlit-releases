@@ -206,7 +206,8 @@ def verify_block_polishing(out_dir):
     bad = []
     for phase, folder in (("普通首启", ""), ("重启", "second"), ("专家", "expert")):
         reg = out_dir / folder / "registry"
-        rows = load(reg / "block_polishing.json")
+        result = load(reg / "block_polishing.json")
+        rows = result.get("rows") if isinstance(result, dict) else None
         if not isinstance(rows, list) or len(rows) != len(table):
             bad.append(f"{phase} 缺少 206 项完整加工结果")
             continue
