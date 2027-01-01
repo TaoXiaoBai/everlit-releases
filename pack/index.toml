@@ -308,7 +308,7 @@ hash = "26152cdec483a70273131d4b7132eff12403fe84ecd4371e4e57862edb39d934"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch3_steam.snbt"
-hash = "245da2eaa59786efd090624ae0b0f581359bd40a44007fd539291c173b5ba9a0"
+hash = "97b2ae1e049473e55965f6340dccce8532599896243d6563d47d615cf5743653"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch4_electric.snbt"
@@ -1272,11 +1272,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "26bae0b90d0d2f028f28a2e0f7f8a7a2be84017430e8b171bb61f2e332f1171f"
+hash = "a35182c284eab1948e06c57f2ff8e62e48ec1754bb92809fa90c2054f86c493b"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "a54c40efb0202bcb649c045c98993bf252050399f92947daa105600082aa528f"
+hash = "ae5b504567e403439cc27b3a2a82e5c488315944f6439bd9217967baf78df384"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -5447,6 +5447,22 @@ file = "kubejs/data/everlit/advancements/expedition/volcano.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/firebreak/cast.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/firebreak/douse.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/firebreak/pair.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/firebreak/signal.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/advancements/firstoar/away.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
@@ -8461,6 +8477,10 @@ hash = "34cf439cb80c652b87f8a27fd805f80ae3f9b08ca15a879e9e0803a79ac49f62"
 [[files]]
 file = "kubejs/server_scripts/everlit_expert.js"
 hash = "b304b497c3202b43499c2559b372daaee18062eea62b168165ecdf0f0a9b25ae"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_firebreak.js"
+hash = "5ca069bde2ec98659dc42314cd697a4d78df08e0d6b8b2aff5d9abdadff3a2b4"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_firstoar.js"

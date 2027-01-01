@@ -1341,6 +1341,104 @@
 		{
 			dependencies: ["0F568A09C16B5C46"]
 			description: [
+				"{everlit.quest.ch3_firebreak_pair.text0}"
+				""
+				"{everlit.quest.ch3_firebreak_pair.text2}"
+				""
+				"{everlit.quest.ch3_firebreak_pair.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:campfire"
+			id: "130410F9FBBEAD82"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:firebreak/pair"
+					criterion: ""
+					id: "1139978F2C9BF509"
+					title: "{everlit.quest.ch3_firebreak_pair.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch3_firebreak_pair.title}"
+			x: -2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["130410F9FBBEAD82"]
+			description: ["{everlit.quest.ch3_firebreak_cast.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:splash_potion"
+			id: "77C09494DBE8FCB6"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:firebreak/cast"
+					criterion: ""
+					id: "0C1EAD8C2EA28312"
+					title: "{everlit.quest.ch3_firebreak_cast.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch3_firebreak_cast.title}"
+			x: -2.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["77C09494DBE8FCB6"]
+			description: ["{everlit.quest.ch3_firebreak_douse.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:glass_bottle"
+			id: "31515C78FD97D00F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:firebreak/douse"
+					criterion: ""
+					id: "6E4CBC705A61E18C"
+					title: "{everlit.quest.ch3_firebreak_douse.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch3_firebreak_douse.title}"
+			x: -2.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["31515C78FD97D00F"]
+			description: [
+				"{everlit.quest.ch3_firebreak_signal.text0}"
+				""
+				"{everlit.quest.ch3_firebreak_signal.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:hay_block"
+			id: "1F29F538A6F51318"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:firebreak/signal"
+					criterion: ""
+					id: "1A2F97735E9C61A1"
+					title: "{everlit.quest.ch3_firebreak_signal.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch3_firebreak_signal.title}"
+			x: -2.0d
+			y: -8.0d
+		}
+		{
+			dependencies: ["0F568A09C16B5C46"]
+			description: [
 				"{everlit.quest.ch3_sky_bank.text0}"
 				""
 				"{everlit.quest.ch3_sky_bank.text2}"

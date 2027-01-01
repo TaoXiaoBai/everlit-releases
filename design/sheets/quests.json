@@ -22748,6 +22748,104 @@
      "hide_until_deps_complete": true
     },
     {
+     "key": "ch3_firebreak_pair",
+     "title": "一瓶水救两顶帐篷",
+     "icon": "minecraft:campfire",
+     "pos": [
+      -2,
+      -2
+     ],
+     "deps": [
+      "ch3_start"
+     ],
+     "text": [
+      "风转了。两顶帐篷挨得近，再往火里添柴可就来不及了。",
+      "",
+      "在主世界的平地上并排嵌入干草块、石头、石头。两端各放一堆普通营火，点燃，露出正中石头的顶面。蹲下拿木炭点正中石头，给水瓶标个落点。",
+      "",
+      "在十二格内用四分钟做完。备好打火石和喷溅型水瓶。用酿造台给普通水瓶加火药就行，别放下界疣。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:firebreak/pair",
+       "name": "蹲下拿木炭点两堆营火之间的石头"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch3_firebreak_cast",
+     "title": "越过火星",
+     "icon": "minecraft:splash_potion",
+     "pos": [
+      -2,
+      -4
+     ],
+     "deps": [
+      "ch3_firebreak_pair"
+     ],
+     "text": [
+      "跟石头站在同一片平地上，正对两堆火之间的缝，退到约四格外。瞄准石头上方半格到一格出手，给瓶子留一点下坠的余地。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:firebreak/cast",
+       "name": "从三到六格外投出一瓶喷溅型清水"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch3_firebreak_douse",
+     "title": "水落在两堆火之间",
+     "icon": "minecraft:glass_bottle",
+     "pos": [
+      -2,
+      -6
+     ],
+     "deps": [
+      "ch3_firebreak_cast"
+     ],
+     "text": [
+      "只要瓶子砸在正中石头的顶面，水就能同时溅到两边。要是偏了，拿打火石点回两堆火，再拿木炭蹲下登记。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:firebreak/douse",
+       "name": "让瓶子落在中间，一次扑灭两堆火"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch3_firebreak_signal",
+     "title": "留一道高烟",
+     "icon": "minecraft:hay_block",
+     "pos": [
+      -2,
+      -8
+     ],
+     "deps": [
+      "ch3_firebreak_douse"
+     ],
+     "text": [
+      "主手拿打火石。认准下面垫干草块的营火，只点那一堆，另一堆留冷。信号烟会升得更高。",
+      "",
+      "能看见烟的人就能找回来。两顶帐篷今夜都能住人。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:firebreak/signal",
+       "name": "用打火石只点燃干草块上的那一堆"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
      "key": "ch3_sky_bank",
      "title": "两张图之间",
      "icon": "minecraft:compass",

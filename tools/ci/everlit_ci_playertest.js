@@ -4497,3 +4497,47 @@ EVERLIT_FIELD_TRIALS.push({
     })
   }
 })
+
+EVERLIT_FIELD_TRIALS.push({
+  name:'灭火', slug:'firebreak', prefix:'ch3_firebreak_', start:'ch3_start',
+  steps:['pair', 'cast', 'douse', 'signal'], limit:210, room:[-4, -6, 4, 3, 7],
+  play:function (t) {
+    var p=t.p,go=t.later
+    function fires(){
+      var lit=0
+      if (String(t.block(-1,1,0).properties.get('lit'))=='true') lit++
+      if (String(t.block(1,1,0).properties.get('lit'))=='true') lit+=2
+      return lit
+    }
+    t.put(-1,0,0,'hay_block')
+    t.fill(0,0,0,1,0,0,'stone')
+    t.put(-1,1,0,'campfire[signal_fire=true]')
+    t.put(1,1,0,'campfire[lit=false]')
+    p.setShiftKeyDown(true)
+    t.hand('charcoal')
+    var miss=t.use(0,0,0)
+    t.check('单火不能起练',fires()==1 && miss!='cancel' && !t.has('pair') && t.count('charcoal')==1 && String(t.block(0,1,0).id)=='minecraft:air','1')
+    t.put(1,1,0,'campfire')
+    var start=t.use(0,0,0)
+    p.setShiftKeyDown(false)
+    t.check('两火中留一格',start=='cancel' && t.has('pair') && fires()==3,'both')
+    t.stand(0.5,1,-3.45,0,18.5)
+    go(8,function(){
+      t.hand(Item.of('minecraft:splash_potion','{Potion:"minecraft:water"}'))
+      p.getMainHandItem().use(t.level,p,t.Hand.MAIN_HAND)
+      go(3,function(){
+        t.check('水瓶离手尚未落地',t.has('cast') && fires()==3 && !t.has('douse') && t.count('splash_potion')==0,'flight')
+        go(16,function(){
+          t.check('一瓶同时灭两堆',t.has('douse') && !t.has('signal') && fires()==0,'lit='+fires())
+          t.hand('flint_and_steel')
+          t.use(-1,1,0,'NORTH')
+          go(3,function(){
+            t.check('只重燃有干草的信号火',fires()==1 && t.has('signal') &&
+              String(t.block(-1,1,0).properties.get('signal_fire'))=='true','signal only')
+            t.book()
+          })
+        })
+      })
+    })
+  }
+})
