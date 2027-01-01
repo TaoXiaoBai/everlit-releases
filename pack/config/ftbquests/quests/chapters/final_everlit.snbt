@@ -1105,6 +1105,112 @@
 			x: 14.0d
 			y: 5.25d
 		}
+		{
+			dependencies: ["0DDD2178F20523B1"]
+			description: [
+				"{everlit.quest.final_reply_lamp.text0}"
+				""
+				"{everlit.quest.final_reply_lamp.text2}"
+				""
+				"{everlit.quest.final_reply_lamp.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:redstone_lamp"
+			id: "2028ECC11F7E119B"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:replylight/lamp"
+					criterion: ""
+					id: "2FA287BD37BB1A84"
+					title: "{everlit.quest.final_reply_lamp.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.final_reply_lamp.title}"
+			x: -2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["2028ECC11F7E119B"]
+			description: [
+				"{everlit.quest.final_reply_flashes.text0}"
+				""
+				"{everlit.quest.final_reply_flashes.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:stone_button"
+			id: "50088367C65F1A40"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:replylight/flashes"
+					criterion: ""
+					id: "71EFE8BBF748BC40"
+					title: "{everlit.quest.final_reply_flashes.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.final_reply_flashes.title}"
+			x: -2.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["50088367C65F1A40"]
+			description: [
+				"{everlit.quest.final_reply_steady.text0}"
+				""
+				"{everlit.quest.final_reply_steady.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:lever"
+			id: "496DE43ECB91726C"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:replylight/steady"
+					criterion: ""
+					id: "01A8CF1676AF7EF2"
+					title: "{everlit.quest.final_reply_steady.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.final_reply_steady.title}"
+			x: -2.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["496DE43ECB91726C"]
+			description: [
+				"{everlit.quest.final_reply_shore.text0}"
+				""
+				"{everlit.quest.final_reply_shore.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:spyglass"
+			id: "64A40B0C3CA7372F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:replylight/shore"
+					criterion: ""
+					id: "7F3A416124423F5A"
+					title: "{everlit.quest.final_reply_shore.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.final_reply_shore.title}"
+			x: -2.0d
+			y: -8.0d
+		}
 	]
 	subtitle: ["{everlit.chapter.final.sub0}"]
 	title: "{everlit.chapter.final.title}"

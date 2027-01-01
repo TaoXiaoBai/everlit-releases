@@ -28307,6 +28307,108 @@
      ],
      "optional": true,
      "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_reply_lamp",
+     "title": "给对岸回信",
+     "icon": "minecraft:redstone_lamp",
+     "pos": [
+      -2,
+      -2
+     ],
+     "deps": [
+      "final_start"
+     ],
+     "text": [
+      "“船还在。雾太大，我们看不见岸。”那张纸的折痕快断了。老船夫说，隔着一条河，回信只要一盏灯。",
+      "",
+      "在主世界挑个能退开二十格的地方。红石灯顶上装石头按钮，侧面装拉杆，别接别的电源。关灯，主手拿一张纸，蹲下右击灯面。纸留在手里。",
+      "",
+      "这四张都是选做。五分钟内用同一盏灯做完。离线、拆灯或信号乱了，关灯再拿纸从头发一次。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:replylight/lamp",
+       "name": "主手拿纸，蹲下右击熄灭的红石灯"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_reply_flashes",
+     "title": "一闪是问，两闪是答",
+     "icon": "minecraft:stone_button",
+     "pos": [
+      -2,
+      -4
+     ],
+     "deps": [
+      "final_reply_lamp"
+     ],
+     "text": [
+      "松开潜行，点一下灯顶的石头按钮。按钮弹起后灯还会亮一小会儿。等灯灭了，看到提示，再按第二次。",
+      "",
+      "“一闪，是船在问路。闪两下，是岸上有人听见了。”先别碰拉杆。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:replylight/flashes",
+       "name": "亲手按两次石头按钮，每次都等到灯灭"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_reply_steady",
+     "title": "往这边划",
+     "icon": "minecraft:lever",
+     "pos": [
+      -2,
+      -6
+     ],
+     "deps": [
+      "final_reply_flashes"
+     ],
+     "text": [
+      "第二次灯灭，收到提示再扳侧面的拉杆。保持常亮两秒，别急着关。",
+      "",
+      "船夫把手指按在图上。“刚才他知道有人应了。现在，得让他知道往哪儿划。”"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:replylight/steady",
+       "name": "扳上拉杆，让同一盏灯常亮两秒"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "final_reply_shore",
+     "title": "看见岸了",
+     "icon": "minecraft:spyglass",
+     "pos": [
+      -2,
+      -8
+     ],
+     "deps": [
+      "final_reply_steady"
+     ],
+     "text": [
+      "到对岸，或沿空地走开二十格。站直，按住使用键举起望远镜，把准星放在发亮的灯面上。不要瞄着开关，也别隔着玻璃。只看水平距离和视线，不挑群系。",
+      "",
+      "从这儿看，岸上的房子都隐进了雾里。只有一方小小的亮光，正好够把船头摆正。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:replylight/shore",
+       "name": "水平退开 16 到 32 格，举镜对准灯面"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
     }
    ]
   },

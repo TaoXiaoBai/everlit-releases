@@ -376,7 +376,7 @@ hash = "0a78688ca952cc609aac7774c5ec11e33ea48598da96402ee4100b085b40d899"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/final_everlit.snbt"
-hash = "04c482b1986a575df2b9929e16c4d31572e626adf81b2eda85027b43478c5331"
+hash = "0e83852eed159eaf7a49a8eff3222a00657943c7da2e07911417e7b7ceb36763"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/flawless.snbt"
@@ -1272,11 +1272,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "14f2c453d38a2665312acd723aa9158e4ff0e566fa36d6b8af2be84b36b65042"
+hash = "5ab79310e7121128efd1870a6726f1ff591c12506dc6b07e1c1c201f8cb0aa1c"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "764d7488eec54a1dd94d3cbd2b6ee28b1423e00b7706fcb917e8de182d33949a"
+hash = "0f620bdff92f668042ff890be45e0abe918debdc08905d307adcfd67d9de352b"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -6755,6 +6755,22 @@ file = "kubejs/data/everlit/advancements/recovery/stall.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/replylight/flashes.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/replylight/lamp.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/replylight/shore.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/replylight/steady.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/advancements/salvage/away.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
@@ -8493,6 +8509,10 @@ hash = "98bbefe621623b39572bd02ab884a90d1920956754571e676a7c6435bd147973"
 [[files]]
 file = "kubejs/server_scripts/everlit_recovery.js"
 hash = "68fb750ed63c217442ae13d8d68d814f2d3b460640fddb1c2dc55cbb3accc817"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_replylight.js"
+hash = "8897ca59fe02f20c1260314a78312c6295ff8aab613bdd91437026b17ae6d069"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_salvage.js"

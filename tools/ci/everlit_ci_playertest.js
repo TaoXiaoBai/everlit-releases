@@ -2861,10 +2861,12 @@ PlayerEvents.loggedIn(function (event) {
         everlitPlayertestGroup('牧场与水族箱', function () { everlitPlayertestPasture(server, player) })
         everlitPlayertestRecovery(server, player, function () {
           everlitPlayertestSalvage(server, player, function () {
-            // 蜜蜂汤可能让玩家飘浮 800 刻。两处现场都已清理后再试吃，避免影响距离判定。
-            everlitPlayertestGroup('旅途食单', function () { everlitPlayertestTasting(server, player) })
-            EVERLIT_PLAYERTEST_SUBMIT_DONE = true
-            everlitPlayertestWrite()
+            everlitPlayertestReply(server, player, function () {
+              // 蜜蜂汤可能让玩家飘浮 800 刻。三处现场都已清理后再试吃，避免影响距离判定。
+              everlitPlayertestGroup('旅途食单', function () { everlitPlayertestTasting(server, player) })
+              EVERLIT_PLAYERTEST_SUBMIT_DONE = true
+              everlitPlayertestWrite()
+            })
           })
         })
       })
@@ -3252,4 +3254,166 @@ function everlitPlayertestSalvage(server, player, done) {
     startZ = vessel.getZ()
     server.scheduleInTicks(1,step)
   } catch (e) { finish(e) }
+}
+
+// 一次性客户端测试世界。预置空中灯台和终章首页；开关照原版更新，四张卡必须自己入账。
+function everlitPlayertestReply(server, player, done) {
+  var Pos = Java.loadClass('net.minecraft.core.BlockPos')
+  var Loc = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var Hit = Java.loadClass('net.minecraft.world.phys.BlockHitResult')
+  var Vec = Java.loadClass('net.minecraft.world.phys.Vec3')
+  var Dir = Java.loadClass('net.minecraft.core.Direction')
+  var Hooks = Java.loadClass('net.minecraftforge.common.ForgeHooks')
+  var Hand = Java.loadClass('net.minecraft.world.InteractionHand')
+  var team = Java.loadClass('dev.ftb.mods.ftbquests.quest.TeamData').get(player)
+  var ids = JsonIO.read('kubejs/exported/everlit/quests_expected.json').get('ids')
+  var level = player.level, target = everlitPlayertestTarget(player)
+  var px = player.getX(), py = player.getY(), pz = player.getZ(), yaw = player.getYRot(), pitch = player.getXRot()
+  var main = player.getMainHandItem().copy(), off = player.getOffhandItem().copy(), shift = player.isShiftKeyDown()
+  var stages = ['lamp','flashes','steady','shore'], progress = player.getAdvancements()
+  var x, y, z = Math.floor(pz), placed = [], moved = false, owned = false, started = false, tick = 0
+  function check(label, good, detail) {
+    everlitPlayertestRecord('回信 · ' + label, good, detail)
+    if (!good) throw Error(label + ' ' + detail)
+  }
+  function id(key) { return everlitPlayertestStr(ids.get(key)) }
+  function complete(key) { return team.isCompleted(everlitPlayertestFindQuest(id(key))) }
+  function entry(part) {
+    return server.getAdvancements().getAdvancement(new Loc('everlit', 'replylight/' + part))
+  }
+  function has(part) { return progress.getOrStartProgress(entry(part)).isDone() }
+  function spot(dx,dy,dz) { return new Pos(x+dx,y+dy,z+dz) }
+  function vacant() {
+    for (var i = 0; i <= 21; i++) {
+      for (var h = -2; h <= 1; h++) {
+        var pos = spot(0,h,i)
+        if (!level.isLoaded(pos) || !level.getBlockState(pos).isAir()) return false
+      }
+    }
+    return level.isLoaded(spot(1,0,0)) && level.getBlockState(spot(1,0,0)).isAir()
+  }
+  function choose() {
+    for (var a = 0; a < 4; a++) {
+      x = Math.floor(px) + [8,-8,12,-12][a]
+      for (y = 316; y >= 300; y -= 4) if (vacant()) return
+    }
+    throw Error('no clear sightline for reply light')
+  }
+  function put(dx,dy,dz,kind) {
+    var at = [x+dx,y+dy,z+dz].join(' ')
+    if (server.runCommandSilent('setblock ' + at + ' minecraft:' + kind) != 1) throw Error('place ' + kind)
+    placed.push(at)
+  }
+  function stand(dz) {
+    if (!server.runCommandSilent('tp ' + target + ' ' + (x+0.5) + ' ' + (y-1) + ' ' + (z+dz+0.5) + ' 180 0')) {
+      throw Error('sightline ' + dz)
+    }
+    moved = true
+  }
+  function use(dx,dy,paper) {
+    var pos = spot(dx,dy,0)
+    var hit = new Hit(new Vec(x+dx+0.5,y+dy+0.5,z+1), Dir.SOUTH, pos, false)
+    var event = Hooks.onRightClickBlock(player, Hand.MAIN_HAND, pos, hit)
+    if (!paper) {
+      if (event.isCanceled()) throw Error('blocked control')
+      level.getBlockState(pos).use(level, player, Hand.MAIN_HAND, hit)
+    }
+  }
+  function lit(dx,dy) {
+    return String(level.getBlock(spot(dx,dy,0)).properties.get(dx || dy ? 'powered' : 'lit')) == 'true'
+  }
+  function sight() {
+    player.setYRot(180)
+    player.setXRot(0)
+    if (!player.isUsingItem()) player.getMainHandItem().use(level, player, Hand.MAIN_HAND)
+  }
+  function clean() {
+    player.stopUsingItem()
+    player.setShiftKeyDown(shift)
+    player.setItemInHand(Hand.MAIN_HAND,main)
+    player.setItemInHand(Hand.OFF_HAND,off)
+    if (moved) server.runCommandSilent('tp ' + target + ' ' + [px,py,pz,yaw,pitch].join(' '))
+    for (var i = placed.length - 1; i >= 0; i--) server.runCommandSilent('setblock ' + placed[i] + ' minecraft:air')
+    if (owned) {
+      for (var j = stages.length - 1; j >= 0; j--) {
+        var s = stages[j]
+        if (has(s)) progress.revoke(entry(s),'record')
+        if (complete('final_reply_' + s)) server.runCommandSilent('ftbquests change_progress ' + target + ' reset ' + id('final_reply_' + s))
+      }
+    }
+    if (started) server.runCommandSilent('ftbquests change_progress ' + target + ' reset ' + id('final_start'))
+    check('撤场并回到原位', moved && vacant() && player.isAlive() && Math.abs(player.getX()-px) < 0.1 &&
+      Math.abs(player.getY()-py) < 0.1 && Math.abs(player.getZ()-pz) < 0.1, 'ticks=' + tick)
+  }
+  function finish(error) {
+    if (error) everlitPlayertestRecord('回信 · 信号测试完成', false, error)
+    everlitPlayertestGroup('回信清理', clean)
+    done()
+  }
+  function step() {
+    try {
+      tick++
+      if (tick == 5 || tick == 32) use(0,1,false)
+      if (tick == 10 || tick == 37) {
+        check(tick == 10 ? '第一次短闪' : '第二次短闪', lit(0,0) && lit(0,1) && !lit(1,0) && !has('flashes'), tick)
+      }
+      if (tick == 31) check('只闪一次不入账', !lit(0,0) && !lit(0,1) && !has('flashes'), tick)
+      if (tick == 59) {
+        check('两次熄灭后入账', !lit(0,0) && !lit(0,1) && has('flashes') && !has('steady'), tick)
+        use(1,0,false)
+      }
+      if (tick == 96) check('拉杆未满两秒', lit(1,0) && lit(0,0) && !has('steady'), tick)
+      if (tick == 104) {
+        check('同灯常亮两秒', lit(1,0) && lit(0,0) && has('steady') && !has('shore'), tick)
+        player.setItemInHand(Hand.MAIN_HAND, Item.of('minecraft:spyglass'))
+        sight()
+      }
+      if (tick == 109) {
+        sight()
+        check('近处举镜不算', player.isUsingItem() && !has('shore'), tick)
+        player.stopUsingItem()
+        stand(20)
+      }
+      if (tick >= 112 && tick <= 118) sight()
+      if (tick == 119) {
+        sight()
+        check('二十格外举镜收到回信', has('shore') && player.isUsingItem() &&
+          String(player.getUseItem().id) == 'minecraft:spyglass' && lit(0,0), tick)
+        player.stopUsingItem()
+      }
+      if (tick == 145) {
+        var found = 0
+        for (var i = 0; i < stages.length; i++) if (has(stages[i]) && complete('final_reply_' + stages[i])) found++
+        check('任务书自动记满四张', found == 4, found + '/4')
+        return finish(null)
+      }
+      server.scheduleInTicks(1,step)
+    } catch (err) { finish(err) }
+  }
+  try {
+    for (var i = 0; i < stages.length; i++) {
+      if (has(stages[i]) || complete('final_reply_' + stages[i])) throw Error('prior receipt ' + stages[i])
+    }
+    owned = true
+    choose()
+    put(0,-2,2,'stone')
+    put(0,-2,20,'stone')
+    put(0,0,0,'redstone_lamp')
+    put(0,1,0,'stone_button[face=floor,facing=south,powered=false]')
+    put(1,0,0,'lever[face=wall,facing=east,powered=false]')
+    if (!complete('final_start')) {
+      started = true
+      server.runCommandSilent('ftbquests change_progress ' + target + ' complete ' + id('final_start'))
+    }
+    stand(2)
+    player.setShiftKeyDown(true)
+    player.setItemInHand(Hand.MAIN_HAND,Item.of('minecraft:paper'))
+    player.setItemInHand(Hand.OFF_HAND,Item.of('minecraft:air'))
+    use(0,0,true)
+    check('终章登记暗灯不耗纸', complete('final_start') && has('lamp') && !lit(0,0) &&
+      String(player.getMainHandItem().id) == 'minecraft:paper' && player.getMainHandItem().getCount() == 1, 'Y=' + y)
+    player.setShiftKeyDown(false)
+    player.setItemInHand(Hand.MAIN_HAND,Item.of('minecraft:air'))
+    server.scheduleInTicks(1,step)
+  } catch (err) { finish(err) }
 }
