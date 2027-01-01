@@ -28048,6 +28048,102 @@
      "optional": true
     },
     {
+     "key": "ch6_snowdrill_bay",
+     "title": "出舱前先试靴子",
+     "icon": "minecraft:leather_boots",
+     "pos": [
+      -2,
+      -2
+     ],
+     "deps": [
+      "ch6_start"
+     ],
+     "text": [
+      "探路员摊开一张星球地表图。看起来像石板，踩上去却可能没过膝盖。先在主世界做一次浅雪训练。",
+      "",
+      "在地面排一行：一块磨制安山岩作起点，接五块石头。在每块石头上各放一格细雪，只铺一层。末端放一块与雪面齐平的磨制安山岩。",
+      "",
+      "先脱鞋，推荐穿皮革上衣防冻。站在起点，蹲下用主手的皮革靴子点脚下。四分钟内在十二格内做完。要重来就回起点脱鞋再点。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:snowdrill/bay",
+       "name": "在浅雪带入口蹲下拿皮革靴子点磨制安山岩"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_snowdrill_sink",
+     "title": "脚下不是实地",
+     "icon": "minecraft:powder_snow_bucket",
+     "pos": [
+      -2,
+      -4
+     ],
+     "deps": [
+      "ch6_snowdrill_bay"
+     ],
+     "text": [
+      "松开潜行，平着朝第一格走，脚一陷进去就停。脚底只隔一格雪，不用等到受冻。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:snowdrill/sink",
+       "name": "空脚走进第一格细雪，踩到石头底"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_snowdrill_climb",
+     "title": "先穿鞋，再跳",
+     "icon": "minecraft:leather",
+     "pos": [
+      -2,
+      -6
+     ],
+     "deps": [
+      "ch6_snowdrill_sink"
+     ],
+     "text": [
+      "仍站在第一格细雪里，穿上皮革靴子。别蹲，按住跳跃，冒出雪面就松开，等双脚落稳。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:snowdrill/climb",
+       "name": "在第一格雪里换上皮革靴子，跳回表面"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch6_snowdrill_cross",
+     "title": "一串浅脚印",
+     "icon": "minecraft:polished_andesite",
+     "pos": [
+      -2,
+      -8
+     ],
+     "deps": [
+      "ch6_snowdrill_climb"
+     ],
+     "text": [
+      "沿雪面一直走到尽头的磨制安山岩。别跳格、走旁边或中途换鞋。下次真出舱，把鞋放进行囊最上面。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:snowdrill/cross",
+       "name": "穿着皮靴走完雪带，落脚在出口"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
      "key": "ch6_shift_book",
      "title": "月台还在等",
      "icon": "minecraft:paper",

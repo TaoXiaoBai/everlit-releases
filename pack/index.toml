@@ -320,7 +320,7 @@ hash = "3511526e360aeef266456cbf744619997b61e3602f007b5d9132c4eca9500fcd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch6_stars.snbt"
-hash = "8c7fc1048161a6a0fc3e4cbc384a89fd4eb52938cde1890834e52dcfef4b32f3"
+hash = "80ca8b656fcaeb1e9ce28a761cf564339a3cb7c1c0fc7321a22c1418036a87ab"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/collection_bee_book.snbt"
@@ -1272,11 +1272,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "224143e340ca2e38b1b2038097d2d565471cdb49d20d080894f0614f461481db"
+hash = "b9d0c12dcb70cc4ff53555479e7e1b447100e058dc03e6df3ad860c6582451ac"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "0d037669f572ee85d0cc5124ab4a6d4eb7d887679ef06b6d11f9a2d80e36dfa3"
+hash = "3ea9eb1ae0c10d793d5ca4e8661e28c5808689a3a038976584ab2308e6e54ada"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -6963,6 +6963,22 @@ file = "kubejs/data/everlit/advancements/skypath/ridge.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/snowdrill/bay.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/snowdrill/climb.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/snowdrill/cross.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/snowdrill/sink.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/advancements/station/ch1_hall.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
@@ -8717,6 +8733,10 @@ hash = "b501578bdb641b89491465ca09512a500ef16b07e93a99d3a7324703900193e7"
 [[files]]
 file = "kubejs/server_scripts/everlit_skypath.js"
 hash = "6c7c4b639d67f1db9ab77fc60a839feb008f35f79e1ccd3d448dce6fc1854579"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_snowdrill.js"
+hash = "f54b8f0501efa3aeca7ab7beb86c045e50794e96a44c5d08abe6f8a7bc5b0d5b"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_spawn_elites.js"

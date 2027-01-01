@@ -1406,6 +1406,100 @@
 		{
 			dependencies: ["56E8A87199AC149A"]
 			description: [
+				"{everlit.quest.ch6_snowdrill_bay.text0}"
+				""
+				"{everlit.quest.ch6_snowdrill_bay.text2}"
+				""
+				"{everlit.quest.ch6_snowdrill_bay.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:leather_boots"
+			id: "16753A553F6554A1"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:snowdrill/bay"
+					criterion: ""
+					id: "25DA6BB9F605AC47"
+					title: "{everlit.quest.ch6_snowdrill_bay.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch6_snowdrill_bay.title}"
+			x: -2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["16753A553F6554A1"]
+			description: ["{everlit.quest.ch6_snowdrill_sink.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:powder_snow_bucket"
+			id: "1612B9A6D57D3AF6"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:snowdrill/sink"
+					criterion: ""
+					id: "670A6B91CB3F9D4E"
+					title: "{everlit.quest.ch6_snowdrill_sink.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch6_snowdrill_sink.title}"
+			x: -2.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["1612B9A6D57D3AF6"]
+			description: ["{everlit.quest.ch6_snowdrill_climb.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:leather"
+			id: "37BA90DDDDB10270"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:snowdrill/climb"
+					criterion: ""
+					id: "14ED3C3DB5C683AC"
+					title: "{everlit.quest.ch6_snowdrill_climb.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch6_snowdrill_climb.title}"
+			x: -2.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["37BA90DDDDB10270"]
+			description: ["{everlit.quest.ch6_snowdrill_cross.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:polished_andesite"
+			id: "167E53895BF68211"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:snowdrill/cross"
+					criterion: ""
+					id: "1C2C956F7AAC82B0"
+					title: "{everlit.quest.ch6_snowdrill_cross.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch6_snowdrill_cross.title}"
+			x: -2.0d
+			y: -8.0d
+		}
+		{
+			dependencies: ["56E8A87199AC149A"]
+			description: [
 				"{everlit.quest.ch6_shift_book.text0}"
 				""
 				"{everlit.quest.ch6_shift_book.text2}"

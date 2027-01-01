@@ -4651,3 +4651,69 @@ EVERLIT_FIELD_TRIALS.push({
     })
   }
 })
+
+EVERLIT_FIELD_TRIALS.push({
+  name:'雪靴', slug:'snowdrill', prefix:'ch6_snowdrill_', start:'ch6_start',
+  steps:['bay', 'sink', 'climb', 'cross'], limit:320, room:[-3, -3, 3, 9, 7],
+  play:function(t) {
+    var p=t.p,go=t.later,clock=0,phase=0,footprints={},maxY=0
+    var slot=Java.loadClass('net.minecraft.world.entity.EquipmentSlot').FEET
+    function key(name){
+      var m=Item.of('minecraft:stick')
+      m.setHoverName(Text.of('everlit_ci_snow_'+name))
+      t.hand(m)
+    }
+    t.put(0,0,0,'polished_andesite')
+    t.fill(0,0,1,0,0,5,'stone')
+    t.fill(0,1,1,0,1,5,'powder_snow')
+    t.put(0,1,6,'polished_andesite')
+    t.fill(-1,1,7,1,3,7,'glass')
+    t.stand(0.5,1,0.5,0,30)
+    function run(){
+      var h=p.y-t.y, z=p.z-t.z
+      maxY=Math.max(maxY,h)
+      if(++clock>180)throw Error('snow phase '+phase+' h='+h+' z='+z+' max='+maxY+' ground='+p.onGround()+' powder='+p.isInPowderSnow)
+      if(phase==0 && t.has('sink')){
+        t.hand('air')
+        t.check('空脚陷到一格深',Math.abs(h-1)<0.06 && z>=1 && z<2 && !t.has('climb') &&
+          p.getItemBySlot(slot).isEmpty(),'feet='+h.toFixed(2))
+        phase=1
+        return go(6,function(){
+          t.hand('leather_boots')
+          p.getMainHandItem().use(t.level,p,t.Hand.MAIN_HAND)
+          t.check('在雪里装备皮靴',String(p.getItemBySlot(slot).id)=='minecraft:leather_boots' && p.y-t.y<1.85,'leather')
+          key('climb')
+          go(1,run)
+        })
+      }
+      if(phase==1 && h>=1.98){
+        t.hand('air')
+        phase=2
+      }
+      if(phase==2 && t.has('climb')){
+        t.check('跳回雪面站稳',Math.abs(h-2)<0.05 && p.onGround() && !t.has('cross'),'top='+h.toFixed(2))
+        phase=3
+        key('walk')
+      }
+      if(phase==3){
+        if(Math.abs(h-2)<0.05 && p.onGround())footprints[Math.floor(z)]=true
+        if(z>=6)t.hand('air')
+        if(t.has('cross')){
+          var marks=Object.keys(footprints).sort().join(',')
+          t.check('连续走过五格抵达出口',marks=='1,2,3,4,5,6' && z>=6 && z<7,marks)
+          return t.book()
+        }
+      }
+      go(1,run)
+    }
+    go(5,function(){
+      p.setShiftKeyDown(true)
+      t.hand('leather_boots')
+      var opened=t.use(0,0,0)
+      p.setShiftKeyDown(false)
+      t.check('先登记未穿靴',opened=='cancel' && t.has('bay') && !t.has('sink') && p.getItemBySlot(slot).isEmpty(),'barefoot')
+      key('walk')
+      go(1,run)
+    })
+  }
+})

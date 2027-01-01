@@ -341,6 +341,21 @@ ForgeEvents.onEvent('net.minecraftforge.client.event.MovementInputUpdateEvent',f
   input.forwardImpulse=1
 })
 
+// 仅在隔离集成服的细雪训练床使用。发走路或跳跃输入，由客户端物理决定落脚点。
+ForgeEvents.onEvent('net.minecraftforge.client.event.MovementInputUpdateEvent',function(event) {
+  var p=event.getEntity()
+  if (p.getVehicle()) return
+  var held=p.getMainHandItem()
+  if (String(held.id)!='minecraft:stick') return
+  var key=String(held.getHoverName().getString())
+  if (key=='everlit_ci_snow_climb') event.getInput().jumping=true
+  if (key=='everlit_ci_snow_walk') {
+    var input=event.getInput()
+    input.up=true
+    input.forwardImpulse=1
+  }
+})
+
 // 仅控制隔离水道中命名的测试船。舵向和前进输入交给原版船同步，脚本不改坐标或速度。
 ForgeEvents.onEvent('net.minecraftforge.client.event.MovementInputUpdateEvent', function (event) {
   var v = event.getEntity().getVehicle()
