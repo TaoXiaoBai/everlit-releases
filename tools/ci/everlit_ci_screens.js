@@ -324,7 +324,7 @@ ForgeEvents.onEvent('net.minecraftforge.client.event.MovementInputUpdateEvent', 
   var held = p.getMainHandItem()
   if (String(held.id) != 'minecraft:stick') return
   var key = String(held.getHoverName().getString())
-  if (key != 'everlit_ci_walk_into_water' && key != 'everlit_ci_walk_to_wool') return
+  if (key != 'everlit_ci_walk_into_water' && key != 'everlit_ci_walk_to_wool' && key != 'everlit_ci_latch_go') return
   var input = event.getInput()
   input.up = true
   input.forwardImpulse = 1

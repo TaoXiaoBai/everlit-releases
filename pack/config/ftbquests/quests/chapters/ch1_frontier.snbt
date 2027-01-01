@@ -1283,6 +1283,114 @@
 			y: 14.0d
 		}
 		{
+			dependencies: ["65062148DBE02205"]
+			description: [
+				"{everlit.quest.ch1_latch_pulse.text0}"
+				""
+				"{everlit.quest.ch1_latch_pulse.text2}"
+				""
+				"{everlit.quest.ch1_latch_pulse.text4}"
+				""
+				"{everlit.quest.ch1_latch_pulse.text6}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:oak_button"
+			id: "0D14D2A933EB77EC"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:arrowlatch/pulse"
+					criterion: ""
+					id: "43400D16AE45DE1D"
+					title: "{everlit.quest.ch1_latch_pulse.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_latch_pulse.title}"
+			x: -4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0D14D2A933EB77EC"]
+			description: [
+				"{everlit.quest.ch1_latch_hold.text0}"
+				""
+				"{everlit.quest.ch1_latch_hold.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:bow"
+			id: "22839FFD5C09E6D9"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:arrowlatch/hold"
+					criterion: ""
+					id: "213DCB51D6AD2DE7"
+					title: "{everlit.quest.ch1_latch_hold.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_latch_hold.title}"
+			x: -4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["22839FFD5C09E6D9"]
+			description: [
+				"{everlit.quest.ch1_latch_pass.text0}"
+				""
+				"{everlit.quest.ch1_latch_pass.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:oak_fence_gate"
+			id: "21C18A4501177FD4"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:arrowlatch/pass"
+					criterion: ""
+					id: "577F0488D6FCC8F6"
+					title: "{everlit.quest.ch1_latch_pass.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_latch_pass.title}"
+			x: -4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["21C18A4501177FD4"]
+			description: [
+				"{everlit.quest.ch1_latch_reset.text0}"
+				""
+				"{everlit.quest.ch1_latch_reset.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:arrow"
+			id: "79B7B58FCBDD8AD9"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:arrowlatch/reset"
+					criterion: ""
+					id: "0AD664E4D6C7853A"
+					title: "{everlit.quest.ch1_latch_reset.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_latch_reset.title}"
+			x: -4.0d
+			y: 6.0d
+		}
+		{
 			dependencies: ["5004798E69F99D7A"]
 			description: [
 				"{everlit.quest.ch1_wool_guide.text0}"

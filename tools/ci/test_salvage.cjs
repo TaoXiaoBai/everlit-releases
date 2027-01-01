@@ -206,7 +206,7 @@ scenario('team-1',true,true)
 function fixtureOrder() {
   const check = require('node:assert/strict')
   const queue = [], seen = [], saved = []
-  let login, endShift, endVoyage, endReply, endOar, endSeed, endWool
+  let login, endShift, endVoyage, endReply, endOar, endSeed, endWool, endLatch
   const ctx = {global:{}, console:{info(){}}, PlayerEvents:{loggedIn(fn){login=fn}},
     JsonIO:{write(_,out){saved.push([out.submit_done,seen.length])}}}
   vm.runInNewContext(fs.readFileSync('tools/ci/everlit_ci_playertest.js','utf8'),ctx)
@@ -221,6 +221,7 @@ function fixtureOrder() {
   ctx.everlitPlayertestOar = (server,p,done) => { seen.push('oar'); endOar=done }
   ctx.everlitPlayertestSeed = (server,p,done) => { seen.push('seed'); endSeed=done }
   ctx.everlitPlayertestWool = (server,p,done) => { seen.push('wool'); endWool=done }
+  ctx.everlitPlayertestLatch = (server,p,done) => { seen.push('latch'); endLatch=done }
   ctx.everlitPlayertestTasting = () => { seen.push('tasting') }
   login({server:{scheduleInTicks(t,fn){queue.push([t,fn])}}, player:{level:{dimension:'minecraft:overworld'},x:0,y:64,z:0,isAlive:()=>true}})
   for (const [,run] of queue.sort((a,b)=>a[0]-b[0])) run()
@@ -242,8 +243,11 @@ function fixtureOrder() {
   check.deepEqual(seen,['recovery','salvage','reply','oar','seed','wool'])
   check.equal(saved.some(([done])=>done),false)
   endWool()
-  check.deepEqual(seen,['recovery','salvage','reply','oar','seed','wool','tasting'])
-  check.deepEqual(saved.filter(([done])=>done),[[true,7]])
+  check.deepEqual(seen,['recovery','salvage','reply','oar','seed','wool','latch'])
+  check.equal(saved.some(([done])=>done),false)
+  endLatch()
+  check.deepEqual(seen,['recovery','salvage','reply','oar','seed','wool','latch','tasting'])
+  check.deepEqual(saved.filter(([done])=>done),[[true,8]])
   check.ok(ctx.EVERLIT_PLAYERTEST_RESULTS.every(row=>row.ok))
 }
 fixtureOrder()
@@ -313,5 +317,5 @@ function testStaging() {
 }
 testStaging()
 console.log('salvage: '+checks+' route checks for clean and damaged voyages, voids and reconnects, '+reads+' loaded reads')
-console.log('salvage: recovery, salvage, reply light, first boat trip, seed run and wool post finished before tasting and the final submission record')
+console.log('salvage: recovery, salvage, reply light, first boat trip, seed run, wool post and arrow latch finished before tasting and the final submission record')
 console.log('salvage: original booth, displacement, dimension, life and bounded turn-in timing checked')

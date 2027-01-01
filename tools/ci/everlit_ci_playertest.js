@@ -2865,10 +2865,12 @@ PlayerEvents.loggedIn(function (event) {
               everlitPlayertestOar(server, player, function () {
                 everlitPlayertestSeed(server, player, function () {
                   everlitPlayertestWool(server, player, function () {
-                    // 蜜蜂汤可能让玩家飘浮 800 刻。六处现场都已清理后再试吃，避免影响距离判定。
-                    everlitPlayertestGroup('旅途食单', function () { everlitPlayertestTasting(server, player) })
-                    EVERLIT_PLAYERTEST_SUBMIT_DONE = true
-                    everlitPlayertestWrite()
+                    everlitPlayertestLatch(server, player, function () {
+                      // 蜜蜂汤可能让玩家飘浮 800 刻。七处现场都已清理后再试吃，避免影响距离判定。
+                      everlitPlayertestGroup('旅途食单', function () { everlitPlayertestTasting(server, player) })
+                      EVERLIT_PLAYERTEST_SUBMIT_DONE = true
+                      everlitPlayertestWrite()
+                    })
                   })
                 })
               })
@@ -3999,6 +4001,209 @@ function everlitPlayertestWool(server, player, done) {
       String(player.getMainHandItem().id) == 'minecraft:oak_fence' && !sheep.isSheared(), 'adult')
     hand(Item.of('minecraft:wheat'))
     stand(0.5,lead+0.5)
+    server.scheduleInTicks(1,step)
+  } catch (error) { finish(error) }
+}
+
+// 隔离测试房里预置一套门，调用原版木按钮和弓，让实际红石与箭触发门。穿门时只给客户端前进输入。
+function everlitPlayertestLatch(server, player, done) {
+  var Pos = Java.loadClass('net.minecraft.core.BlockPos')
+  var Loc = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var Vec = Java.loadClass('net.minecraft.world.phys.Vec3')
+  var Dir = Java.loadClass('net.minecraft.core.Direction')
+  var Hit = Java.loadClass('net.minecraft.world.phys.BlockHitResult')
+  var Hand = Java.loadClass('net.minecraft.world.InteractionHand')
+  var Hooks = Java.loadClass('net.minecraftforge.common.ForgeHooks')
+  var team = Java.loadClass('dev.ftb.mods.ftbquests.quest.TeamData').get(player)
+  var ids = JsonIO.read('kubejs/exported/everlit/quests_expected.json').get('ids')
+  var level = player.level, target = everlitPlayertestTarget(player), progress = player.getAdvancements()
+  var px = player.getX(), py = player.getY(), pz = player.getZ(), yaw = player.getYRot(), pitch = player.getXRot()
+  var inv = player.getInventory(), saved = [], off = player.getOffhandItem().copy(), shift = player.isShiftKeyDown()
+  var stages = ['pulse','hold','pass','reset'], owned = false, built = false, moved = false, reset = []
+  var x, y, z = Math.floor(pz), tick = 0, leg = 'press', since = 0, arrow = null, ended = false
+  var original = everlitPlayertestCount(player,'minecraft:arrow'), opened = 0, kept = 0, walk = 0, retrieval = 0
+  function check(label, good, detail) {
+    everlitPlayertestRecord('箭闩 · ' + label, good, detail)
+    if (!good) throw Error(label + ' ' + detail)
+  }
+  function id(key) { return everlitPlayertestStr(ids.get(key)) }
+  function complete(key) { return team.isCompleted(everlitPlayertestFindQuest(id(key))) }
+  function entry(part) { return server.getAdvancements().getAdvancement(new Loc('everlit','arrowlatch/' + part)) }
+  function has(part) { return progress.getOrStartProgress(entry(part)).isDone() }
+  function spot(a,b,c) { return new Pos(x+a,y+b,z+c) }
+  function xyz(a,b,c) { return [x+a,y+b,z+c].join(' ') }
+  function vacant() {
+    for (var a = -2; a <= 4; a++) for (var c = -6; c <= 5; c++) for (var b = 0; b <= 4; b++) {
+      var at = spot(a,b,c)
+      if (!level.isLoaded(at) || !level.getBlockState(at).isAir()) return false
+    }
+    return true
+  }
+  function choose() {
+    for (var n = 0; n < 4; n++) {
+      x = Math.floor(px) + [7,-7,12,-12][n]
+      for (y = 314; y >= 299; y -= 5) if (vacant()) return
+    }
+    throw Error('no clear gate site')
+  }
+  function stand(a,c,angle) {
+    if (!server.runCommandSilent('tp ' + target + ' ' + [x+a,y+1,z+c,0,angle].join(' '))) throw Error('stand ' + c)
+    moved = true
+  }
+  function hand(item) { player.setItemInHand(Hand.MAIN_HAND,item) }
+  function arrows() { return everlitPlayertestCount(player,'minecraft:arrow') }
+  function state() {
+    function v(i,key) { return String(level.getBlock(spot(i,1,0)).properties.get(key)) }
+    return [v(0,'powered'),v(1,'power'),v(2,'powered'),v(2,'open')].join(',')
+  }
+  function on() { return state() == 'true,15,true,true' }
+  function offState() { return state() == 'false,0,false,false' }
+  function clean() {
+    if (arrow && arrow.isAlive()) arrow.discard()
+    player.stopUsingItem()
+    player.setShiftKeyDown(shift)
+    for (var i = 0; i < saved.length; i++) inv.setItem(i,saved[i])
+    player.setItemInHand(Hand.OFF_HAND,off)
+    if (moved) server.runCommandSilent('tp ' + target + ' ' + [px,py,pz,yaw,pitch].join(' '))
+    if (built) server.runCommandSilent('fill ' + xyz(-2,0,-6) + ' ' + xyz(4,4,5) + ' minecraft:air')
+    if (owned) {
+      for (var j = stages.length - 1; j >= 0; j--) {
+        var s = stages[j]
+        if (has(s)) progress.revoke(entry(s),'record')
+        if (complete('ch1_latch_' + s)) server.runCommandSilent('ftbquests change_progress ' + target + ' reset ' + id('ch1_latch_' + s))
+      }
+      for (var r = reset.length-1; r >= 0; r--) server.runCommandSilent('ftbquests change_progress ' + target + ' reset ' + id(reset[r]))
+    }
+    check('拆门还物回到原位', moved && vacant() && player.isAlive() && arrows() == original &&
+      Math.abs(player.x-px) < 0.1 && Math.abs(player.y-py) < 0.1 && Math.abs(player.z-pz) < 0.1, 'ticks=' + tick)
+  }
+  function finish(error) {
+    if (ended) return
+    ended = true
+    if (error) everlitPlayertestRecord('箭闩 · 试门到收箭', false, String(error))
+    everlitPlayertestGroup('箭闩清理', clean)
+    done()
+  }
+  function step() {
+    if (ended) return
+    try {
+      tick++
+      if (tick > 360 || !player.isAlive()) throw Error(leg + ' t=' + tick + ' power=' + state() +
+        ' player=' + [player.x-x,player.y-y,player.z-z] + ' ground=' + player.onGround() + ' arrows=' + arrows() +
+        ' arrow=' + (arrow && [arrow.getX()-x,arrow.getY()-y,arrow.getZ()-z,arrow.isAlive()]) + ' kept=' + kept)
+      if (leg == 'press' && tick == 10) {
+        check('河口驿后从断电闭门起步', complete('ch1_post0') && offState() && !has('pulse'), state())
+        hand(Item.of('minecraft:arrow'))
+        var button = spot(0,1,0)
+        var hit = new Hit(new Vec(x+0.5,y+1.5,z+0.88),Dir.NORTH,button,false)
+        if (Hooks.onRightClickBlock(player,Hand.MAIN_HAND,button,hit).isCanceled()) throw Error('button blocked')
+        level.getBlockState(button).use(level,player,Hand.MAIN_HAND,hit)
+        check('手按开门不耗箭', on() && arrows() == 1, state())
+        leg = 'close'
+        since = tick
+      } else if (leg == 'close' && has('pulse')) {
+        opened = tick-since
+        check('手按脉冲自行关门', offState() && opened >= 28 && opened <= 32 && !has('hold'), 'ticks=' + opened)
+        stand(0.5,-3.5,15)
+        player.setItemInHand(Hand.OFF_HAND,player.getMainHandItem().copy())
+        hand(Item.of('minecraft:bow'))
+        leg = 'draw'
+        since = tick
+      } else if (leg == 'draw' && tick-since == 10) {
+        player.setYRot(0)
+        player.setXRot(15)
+        var bow = player.getMainHandItem()
+        bow.releaseUsing(level,player,bow.getUseDuration()-22)
+        var entities = level.getEntities()
+        for (var n = 0; n < entities.size(); n++) {
+          var e = entities.get(n)
+          if (String(e.type) == 'minecraft:arrow' && e.getOwner() && String(e.getOwner().uuid) == String(player.uuid) &&
+              Math.abs(e.getX()-player.x) < 2 && Math.abs(e.getY()-player.y) < 3 &&
+              Math.abs(e.getZ()-player.z) < 4) arrow = e
+        }
+        check('普通弓射出本人的箭', !!arrow && arrows() == 0 && !has('hold'), 'delta=-1')
+        leg = 'arrow'
+      } else if (leg == 'arrow') {
+        if (on()) kept++
+        if (has('hold')) {
+          check('木钮受箭压住超过手按时长', arrow.isAlive() && kept > opened && on() && !has('pass'), 'ticks=' + kept)
+          stand(2.5,-2,0)
+          leg = 'line'
+          since = tick
+        }
+      } else if (leg == 'line' && tick-since == 12) {
+        check('门前站定未记穿门', !has('pass') && player.z < z && player.onGround() && on(), 'front')
+        var marker = Item.of('minecraft:stick')
+        marker.setHoverName(Text.of('everlit_ci_latch_go'))
+        hand(marker)
+        leg = 'walk'
+      } else if (leg == 'walk') {
+        if (player.z > z-2) walk++
+        if (has('pass')) {
+          hand(Item.of('minecraft:air'))
+          check('客户端步行穿过通电的门', walk >= 6 && player.z-z > 1 && on() && arrow.isAlive() &&
+            arrows() == 0 && !has('reset'), 'walk=' + walk)
+          leg = 'fetch'
+          since = tick
+        }
+      } else if (leg == 'fetch' && tick-since == 10) {
+        // 绕回按钮这一面，在箭的拾取范围外对齐，再由客户端走近原箭。
+        stand(0.5,-2.5,0)
+        leg = 'approach'
+        since = tick
+      } else if (leg == 'approach' && tick-since == 10) {
+        if (!arrow.isAlive() || arrows() != 0 || !on()) throw Error('early pickup')
+        var approach = Item.of('minecraft:stick')
+        approach.setHoverName(Text.of('everlit_ci_latch_go'))
+        hand(approach)
+        leg = 'return'
+      } else if (leg == 'return' && !arrow.isAlive()) {
+        if (!retrieval) {
+          retrieval = player.z-z+2.5
+          hand(Item.of('minecraft:air'))
+        }
+        if (has('reset')) {
+          check('收箭后木钮红石和门复位', retrieval > 1 && arrows() == 1 && offState(),
+            state() + ' walk=' + retrieval.toFixed(2))
+          leg = 'book'
+          since = tick
+        }
+      } else if (leg == 'book' && tick-since == 30) {
+        var found = 0
+        for (var j = 0; j < stages.length; j++) if (has(stages[j]) && complete('ch1_latch_' + stages[j])) found++
+        check('任务书自动记满四张', found == 4, found + '/4')
+        return finish(null)
+      }
+      server.scheduleInTicks(1,step)
+    } catch (error) { finish(error) }
+  }
+  try {
+    if (player.getVehicle() || player.isCreative() || player.isSpectator()) throw Error('invalid starting player')
+    for (var i = 0; i < stages.length; i++) {
+      if (has(stages[i]) || complete('ch1_latch_' + stages[i])) throw Error('prior receipt ' + stages[i])
+    }
+    owned = true
+    for (var k = 0; k < 36; k++) {
+      saved.push(inv.getItem(k).copy())
+      inv.setItem(k,Item.of('minecraft:air'))
+    }
+    choose()
+    built = true
+    server.runCommandSilent('fill ' + xyz(-2,0,-6) + ' ' + xyz(4,4,5) + ' minecraft:glass hollow')
+    server.runCommandSilent('fill ' + xyz(-1,0,-5) + ' ' + xyz(3,0,4) + ' minecraft:sea_lantern')
+    server.runCommandSilent('setblock ' + xyz(1,0,0) + ' minecraft:stone')
+    server.runCommandSilent('setblock ' + xyz(0,1,1) + ' minecraft:stone')
+    server.runCommandSilent('setblock ' + xyz(0,1,0) + ' minecraft:oak_button[face=wall,facing=north]')
+    server.runCommandSilent('setblock ' + xyz(2,1,0) + ' minecraft:oak_fence_gate[facing=north]')
+    server.runCommandSilent('setblock ' + xyz(1,1,0) + ' minecraft:redstone_wire[east=side,west=side]')
+    var pre = ['ch1_start','ch1_post0']
+    for (var h = 0; h < pre.length; h++) if (!complete(pre[h])) {
+      reset.push(pre[h])
+      server.runCommandSilent('ftbquests change_progress ' + target + ' complete ' + id(pre[h]))
+    }
+    player.setItemInHand(Hand.OFF_HAND,Item.of('minecraft:air'))
+    player.setShiftKeyDown(false)
+    stand(0.5,-1.5,0)
     server.scheduleInTicks(1,step)
   } catch (error) { finish(error) }
 }

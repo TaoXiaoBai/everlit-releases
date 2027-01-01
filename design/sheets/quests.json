@@ -2035,6 +2035,110 @@
      "hide_until_deps_complete": true
     },
     {
+     "key": "ch1_latch_pulse",
+     "title": "看门人去吃饭了",
+     "icon": "minecraft:oak_button",
+     "pos": [
+      -4,
+      0
+     ],
+     "deps": [
+      "ch1_post0"
+     ],
+     "text": [
+      "河口驿的门只开一小会儿。看门人的碗还冒着热气，桌上压着张字条。“多借一会儿门，走时把钥匙带上。”",
+      "",
+      "在主世界铺好平地。面朝一整块石头，把木按钮装在它朝你的一面，和脚同高。紧贴按钮往左或右铺一格红石粉，再紧接着放一扇朝你的栅栏门。",
+      "",
+      "俯看同一排依次是木按钮、红石粉、栅栏门。石头在按钮背后，门前门后都留空。备普通弓箭。主手拿一支普通箭，右击按钮，等门自己关。",
+      "",
+      "两分钟内做完，别离按钮超过十六格。中断后收箭，等门关好，拿箭再按一次。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:arrowlatch/pulse",
+       "name": "手持普通箭按木按钮，等栅栏门开过一次又关上"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_latch_hold",
+     "title": "留一把钥匙在墙上",
+     "icon": "minecraft:bow",
+     "pos": [
+      -4,
+      2
+     ],
+     "deps": [
+      "ch1_latch_pulse"
+     ],
+     "text": [
+      "正对按钮退四五格。主手用普通弓，拉满再朝木钮中央松手。先站远一点，等到过门提示。",
+      "",
+      "刚才门早该关了，这次箭还压着按钮。射偏了可以再射。别用无限弓，它射出的箭捡不回来。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:arrowlatch/hold",
+       "name": "从正面三格外用弓把箭射在木按钮上，等它比手按开得更久"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_latch_pass",
+     "title": "空出两只手",
+     "icon": "minecraft:oak_fence_gate",
+     "pos": [
+      -4,
+      4
+     ],
+     "deps": [
+      "ch1_latch_hold"
+     ],
+     "text": [
+      "退在按钮前方，横移对准门。沿门中线在平地上走到另一面。不要跳，不要骑乘，也别贴近箭。",
+      "",
+      "现在可以慢慢过，连那碗汤也端得稳。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:arrowlatch/pass",
+       "name": "让箭继续压着按钮，从按钮这一面步行穿过原门"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_latch_reset",
+     "title": "离开时请带走钥匙",
+     "icon": "minecraft:arrow",
+     "pos": [
+      -4,
+      6
+     ],
+     "deps": [
+      "ch1_latch_pass"
+     ],
+     "text": [
+      "给箭留一个背包空位。走近木钮把箭捡回来，不要拆按钮或手动关门。等红石粉熄灭，栅栏门会自己合上。",
+      "",
+      "阿棠翻过字条，在背面添了一句。“钥匙放在箭袋里。汤在锅里。”"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:arrowlatch/reset",
+       "name": "亲自捡回那支普通箭，等红石熄灭、栅栏门关好"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
      "key": "ch1_wool_guide",
      "title": "会走的路标",
      "icon": "minecraft:oak_fence",

@@ -300,7 +300,7 @@ hash = "132fac6c790857038de029cd080271502809b55f755a3fa83efcf43f69765ba7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch1_frontier.snbt"
-hash = "eaee3a81452baa6f280e57015406fe244d7965f1b00a6809d9e6ddc345dd02b9"
+hash = "3cc1e2c2b9ba631fe879fc7cd3eacc3d8e6de6c5da4a1903445611375cb1bdca"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch2_gears.snbt"
@@ -1272,11 +1272,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "f830552c23b6e5185e66868c08a970d8efafa1f420a9adb945ac04f25a18ae6d"
+hash = "40a2f8ed0ab63de44b91e9fe44fec0b5e3b55724aa84c7fadee8e555c889918c"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "05c197a9fcfdcc4b37af6b1a4561dad3440cb467ab3a60882f08c56e5a2540f6"
+hash = "da1a5b223c027ff20ca0d3637c5206d359c72cb4f43002d343b1bc9f5ba0ae81"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -3921,6 +3921,22 @@ hash = "89614bbc16211e51dc34a8b432305c09d551826eed25334c0cf08dff818befb5"
 [[files]]
 file = "kubejs/data/everlit/advancements/album/undergarden_stoneborn.json"
 hash = "c5032dc949d4beea4f793fd7e99f0242ab19b68fa3b9ad1c2e45a5ea8353167e"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/arrowlatch/hold.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/arrowlatch/pass.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/arrowlatch/pulse.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/arrowlatch/reset.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
 file = "kubejs/data/everlit/advancements/atlas/aether/enter.json"
@@ -8365,6 +8381,10 @@ hash = "9a36737ae6064f854d26e5e32c7e6513bce1158641446d3eb48f772bbf731d64"
 [[files]]
 file = "kubejs/everlit-expert/pack.mcmeta"
 hash = "fe9f3b6a749b149988eabea03742e0e78b0f5f653bfce5d2fcc5a3c8b70591e7"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_arrowlatch.js"
+hash = "d94db6d0c8cad412420a1ab4e33967d4d539be2e1b56fa9922219d1e69704117"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_beacon.js"
