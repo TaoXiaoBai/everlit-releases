@@ -300,7 +300,7 @@ hash = "039f5c2928c017a4cb6c02f70cd9dbde251131679d965ddcf7143f2997e170f4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch1_frontier.snbt"
-hash = "3cc1e2c2b9ba631fe879fc7cd3eacc3d8e6de6c5da4a1903445611375cb1bdca"
+hash = "5eb4c5ad516985ff093f7da0fb27314af4245a3e1316aefc794da1edeabde0c4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch2_gears.snbt"
@@ -1272,11 +1272,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "fb32aa21ee2f9b6dc03f24440eb0c5a5d5771f5b1fddce612555606fd5790b56"
+hash = "f689a3cfe217d39f2932ebad570fac1cf956a733ebfd6ea86df6d1fe7a83e88c"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "68d0c58dbdeba1a4d46022c6f428e2a1da9f5c32525881cd329af200f13af5e5"
+hash = "64a95fdde384ef27246cbe60a90d9888882d99a68f26f0162be7033188214cbd"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -8127,6 +8127,22 @@ file = "kubejs/data/everlit/advancements/vigil/unhurt.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/washflag/basin.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/washflag/fill.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/washflag/fly.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/washflag/rinse.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/advancements/wayhome/gate.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
@@ -8669,6 +8685,10 @@ hash = "3889f5c9561b26fa5e739cfb3336a9f420df55459884d90e158250c6564438e9"
 [[files]]
 file = "kubejs/server_scripts/everlit_volcano.js"
 hash = "1a55e27a9481a0a126c3b32e9accb2b347defb080ee1a3d310c437a4ff29f8d6"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_washflag.js"
+hash = "8e720696343be00a61b7574c1ef38821690ba85eeb6d86b6551e5ccaf4a77976"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_wayhome.js"

@@ -4395,3 +4395,44 @@ EVERLIT_FIELD_TRIALS.push({
     })
   }
 })
+
+EVERLIT_FIELD_TRIALS.push({
+  name:'洗旗', slug:'washflag', prefix:'ch1_washflag_', start:'ch1_start',
+  steps:['basin', 'fill', 'rinse', 'fly'], limit:170, room:[-3, -3, 3, 4, 6],
+  play:function (t) {
+    var go=t.later,p=t.p,hit=t.use
+    function rows(tag) { return tag.getList('Patterns',10) }
+    function red(data) { return data.size()==1 && String(data.getCompound(0).getString('Pattern'))=='bs' && data.getCompound(0).getInt('Color')==14 }
+    function depth() { return Number(t.block(0,1,0).properties.get('level')) }
+    t.put(0,1,0,'cauldron')
+    t.hand('white_banner')
+    p.setShiftKeyDown(true)
+    var hook=Java.loadClass('net.minecraftforge.common.ForgeHooks')
+    var a=t.pos(0,1,0),h=new t.Hit(new t.Vec(t.x+0.5,t.y+2,t.z+0.5),t.Dir.UP,a,false)
+    t.check('不拦空白旗',!hook.onRightClickBlock(p,t.Hand.MAIN_HAND,a,h).isCanceled() && !t.has('basin'),'blank')
+    t.hand(Item.of('minecraft:white_banner','{BlockEntityTag:{Patterns:[{Pattern:"bs",Color:14},{Pattern:"ts",Color:11}]}}'))
+    var result=hit(0,1,0)
+    p.setShiftKeyDown(false)
+    var old=p.getMainHandItem().copy()
+    t.check('上下双色各一道',result=='cancel' && t.has('basin') && rows(old.getTagElement('BlockEntityTag')).size()==2,'red,blue')
+    t.hand('water_bucket')
+    hit(0,1,0)
+    go(3,function(){
+      t.check('一桶水恰好灌满',t.has('fill') && !t.has('rinse') && depth()==3 && t.count('bucket')==1,'3')
+      t.hand(old)
+      hit(0,1,0)
+      go(3,function(){
+        var flag=p.getMainHandItem()
+        t.check('掉一层水只留红边',t.has('rinse') && !t.has('fly') && depth()==2 && String(flag.id)=='minecraft:white_banner' &&
+          red(rows(flag.getTagElement('BlockEntityTag'))),'2 bs/14')
+        hit(1,0,0)
+        go(3,function(){
+          var be=t.level.getBlockEntity(t.pos(1,1,0))
+          t.check('落地白旗仍带底纹',t.has('fly') && String(t.block(1,1,0).id)=='minecraft:white_banner' && be &&
+            red(rows(be.saveWithoutMetadata())) && t.count('white_banner')==0,'white bs/14')
+          t.book()
+        })
+      })
+    })
+  }
+})

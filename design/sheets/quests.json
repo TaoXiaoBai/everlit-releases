@@ -2131,6 +2131,104 @@
      "hide_until_deps_complete": true
     },
     {
+     "key": "ch1_washflag_basin",
+     "title": "洗掉最上面那道浪",
+     "icon": "minecraft:cauldron",
+     "pos": [
+      -1,
+      1.25
+     ],
+     "deps": [
+      "ch1_start"
+     ],
+     "text": [
+      "河口驿换了掌柜。新招牌能拆，底下那道浪得给老船工留着。",
+      "",
+      "在主世界备空炼药锅、水桶和一面旗。用织布机给旗上两次图案，先织想留下的，再织想洗掉的。比如白旗底部一条红边，顶部一条蓝边。",
+      "",
+      "主手只拿这一面旗，蹲下右击空锅登记。四分钟内在锅旁十二格内完成。中断后用织布机补回第二层、清空锅再来。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:washflag/basin",
+       "name": "蹲下，拿一面两层图案的旗点空炼药锅"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_washflag_fill",
+     "title": "水要到锅沿",
+     "icon": "minecraft:water_bucket",
+     "pos": [
+      -1,
+      3.25
+     ],
+     "deps": [
+      "ch1_washflag_basin"
+     ],
+     "text": [
+      "松开潜行，主手换水桶，点刚才那口空锅。一次灌到满，空桶留着。雨水、队友帮忙和拿玻璃瓶一层层加都不算。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:washflag/fill",
+       "name": "用一桶水灌满刚才的锅"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_washflag_rinse",
+     "title": "只下一次水",
+     "icon": "minecraft:white_banner",
+     "pos": [
+      -1,
+      5.25
+     ],
+     "deps": [
+      "ch1_washflag_fill"
+     ],
+     "text": [
+      "主手拿回原来那面两层旗，站直点满锅一次。水面降一格，最晚织上去的图案消失。先看看手里的旗，再点一次底纹也会没。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:washflag/rinse",
+       "name": "把登记过的图案洗到只剩底层"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch1_washflag_fly",
+     "title": "老船工认得这面",
+     "icon": "minecraft:loom",
+     "pos": [
+      -1,
+      7.25
+     ],
+     "deps": [
+      "ch1_washflag_rinse"
+     ],
+     "text": [
+      "找锅边一块能放旗的地方，立在地上或挂在墙上。旗的底色、第一道图案和染料都要对得上。",
+      "",
+      "船还没靠岸，船头已经有人冲旧旗挥手了。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:washflag/fly",
+       "name": "在锅边六格内立起或挂好留着原底纹的旗"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
      "key": "ch1_latch_pulse",
      "title": "看门人去吃饭了",
      "icon": "minecraft:oak_button",

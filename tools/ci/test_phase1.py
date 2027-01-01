@@ -521,6 +521,19 @@ class Expansion(unittest.TestCase):
         trials = (ci_inputs.ROOT / "tools/ci/everlit_ci_playertest.js").read_text(encoding="utf-8")
         self.assertEqual(trials.count("slug:'%s', prefix:'%s'" % ("sill", "ch0_sill_")), 1)
 
+    def test_story_washflag(self):
+        self.assert_field_trip("ch1", "ch1_washflag_", "washflag",
+                               ("basin", "fill", "rinse", "fly"),
+                               start="ch1_start", tail=16)
+        page = self.pages["ch1"]["quests"]
+        self.assertEqual(len(page), 71)
+        self.assertEqual(sum(not q.get("optional") for q in page), 14)
+        script = (ci_inputs.ROOT / "pack/kubejs/server_scripts/everlit_washflag.js").read_text(encoding="utf-8")
+        for kind, key in (("chapter", "ch1"), ("quest", "ch1_start")):
+            self.assertIn(everlit_quests.object_id(kind, key), script)
+        trials = (ci_inputs.ROOT / "tools/ci/everlit_ci_playertest.js").read_text(encoding="utf-8")
+        self.assertEqual(trials.count("slug:'%s', prefix:'%s'" % ("washflag", "ch1_washflag_")), 1)
+
     def test_first_boat_trip(self):
         parts = ("lamp", "away", "bank", "home")
         self.assert_field_trip("ch0", "ch0_oar_", "firstoar", parts, "ch0_wood")
@@ -562,7 +575,7 @@ class Expansion(unittest.TestCase):
     def test_chapter_one_kiln_shift(self):
         self.assert_field_trip("ch1", "ch1_kiln_", "kilnshift", ("cold", "glass", "blocked", "stone"))
         page = self.pages["ch1"]["quests"]
-        self.assertEqual(len(page), 67)
+        self.assertEqual(len(page), 71)
         self.assertEqual(sum(not q.get("optional") for q in page), 14)
         kiln = (ci_inputs.ROOT / "pack/kubejs/server_scripts/everlit_kilnshift.js").read_text(encoding="utf-8")
         for kind, key in (("chapter", "ch1"), ("quest", "ch1_start")):
@@ -658,7 +671,7 @@ class Expansion(unittest.TestCase):
         root = ci_inputs.ROOT
         page = self.pages["recovery"]
         self.assertEqual(page["group"], "works")
-        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 445)
+        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 449)
         keys = {q["key"] for q in page["quests"]}
         self.assertEqual(len(keys), 13)
         for quest in self.quests.values():
@@ -738,7 +751,7 @@ class Expansion(unittest.TestCase):
         root = ci_inputs.ROOT
         page = self.pages["salvage"]
         self.assertEqual(page["group"], "harbor")
-        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 445)
+        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 449)
         keys = {q["key"] for q in page["quests"]}
         self.assertEqual(len(keys), 15)
         for quest in self.quests.values():
@@ -1465,7 +1478,7 @@ class Expansion(unittest.TestCase):
     def test_phase1_book_and_finish(self):
         # 同时核对两页清单和实际生成的任务，包含新加在页尾的可选任务。
         scope = [key for key in self.quests if reach.quest_chapter(key) == 1]
-        self.assertEqual(407, len(scope))
+        self.assertEqual(411, len(scope))
         # 仅源码仓库带设计文档。导出环境始终执行下方任务条件检查。
         docs = ci_inputs.ROOT / "docs"
         if (docs / "ch1.md").exists() or (docs / "PHASE1.md").exists():

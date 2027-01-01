@@ -1283,6 +1283,104 @@
 			y: 14.0d
 		}
 		{
+			dependencies: ["5004798E69F99D7A"]
+			description: [
+				"{everlit.quest.ch1_washflag_basin.text0}"
+				""
+				"{everlit.quest.ch1_washflag_basin.text2}"
+				""
+				"{everlit.quest.ch1_washflag_basin.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:cauldron"
+			id: "2A3BB4AFFF782261"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:washflag/basin"
+					criterion: ""
+					id: "4996E46678D4E5E0"
+					title: "{everlit.quest.ch1_washflag_basin.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_washflag_basin.title}"
+			x: -1.0d
+			y: 1.25d
+		}
+		{
+			dependencies: ["2A3BB4AFFF782261"]
+			description: ["{everlit.quest.ch1_washflag_fill.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:water_bucket"
+			id: "6618909B81F3DDAD"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:washflag/fill"
+					criterion: ""
+					id: "1581AC7C62E61249"
+					title: "{everlit.quest.ch1_washflag_fill.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_washflag_fill.title}"
+			x: -1.0d
+			y: 3.25d
+		}
+		{
+			dependencies: ["6618909B81F3DDAD"]
+			description: ["{everlit.quest.ch1_washflag_rinse.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:white_banner"
+			id: "6BF093619B92136F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:washflag/rinse"
+					criterion: ""
+					id: "2BE50660C7E9D6F5"
+					title: "{everlit.quest.ch1_washflag_rinse.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_washflag_rinse.title}"
+			x: -1.0d
+			y: 5.25d
+		}
+		{
+			dependencies: ["6BF093619B92136F"]
+			description: [
+				"{everlit.quest.ch1_washflag_fly.text0}"
+				""
+				"{everlit.quest.ch1_washflag_fly.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:loom"
+			id: "3D7161E4BE9FE2FE"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:washflag/fly"
+					criterion: ""
+					id: "2ABA04D61F7DDEEA"
+					title: "{everlit.quest.ch1_washflag_fly.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch1_washflag_fly.title}"
+			x: -1.0d
+			y: 7.25d
+		}
+		{
 			dependencies: ["65062148DBE02205"]
 			description: [
 				"{everlit.quest.ch1_latch_pulse.text0}"
