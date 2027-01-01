@@ -34,6 +34,21 @@ function everlitCiDumpMods() {
 var everlitCiOres = {}
 var everlitCiMachines = {}
 
+// 用 Create 本身查找配方并打磨一块涂蜡铜瓦。记录全部匹配项，避免多出一条同效果配方也当作通过。
+function everlitCiPolishCopper(server) {
+  var Polish = Java.loadClass('com.simibubi.create.content.equipment.sandPaper.SandPaperPolishingRecipe')
+  var Vec3 = Java.loadClass('net.minecraft.world.phys.Vec3')
+  var level = server.overworld()
+  var tile = Item.of('create:waxed_copper_tiles')
+  var matches = Polish.getMatchingRecipes(level, tile)
+  var ids = []
+  for (var i = 0; i < matches.size(); i++) ids.push(String(matches.get(i).getId()))
+  var output = Polish.applyPolish(level, new Vec3(0, 0, 0), tile, Item.of('create:sand_paper'))
+  JsonIO.write(EVERLIT_CI_OUT + 'copper_polishing.json', {
+    input: String(tile.id), matches: ids, output: String(output.id), count: output.getCount()
+  })
+}
+
 function everlitCiDumpRecipes(server) {
   var own = []
   var oreIds = []
@@ -434,6 +449,7 @@ ServerEvents.loaded(function (event) {
   })
   everlitCiTry('mods', function () { everlitCiDumpMods() })
   everlitCiTry('recipes', function () { everlitCiDumpRecipes(event.server) })
+  everlitCiTry('copper polishing', function () { everlitCiPolishCopper(event.server) })
   everlitCiTry('item tags', function () { everlitCiDumpItemTags() })
   everlitCiTry('structures', function () { everlitCiDumpStructures(event.server) })
   everlitCiTry('dimensions', function () { everlitCiDumpDimensions(event.server) })

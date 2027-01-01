@@ -295,6 +295,42 @@ class MachineTiers(unittest.TestCase):
         self.assertIsNotNone(check({"type": "test:unknown"}, [1], [1]))
 
 
+class CopperPolishing(unittest.TestCase):
+    RID = "create_dragons_plus:sandpaper_polishing/create/waxed_copper_tiles"
+
+    def test_same_id_overlay(self):
+        # 上游按启动时的去蜡映射生成。用同一资源键兜底，两份都在也只能解析成一条。
+        namespace, key = self.RID.split(":")
+        path = verify_boot.ROOT / "pack/kubejs/data" / namespace / "recipes" / (key + ".json")
+        self.assertEqual(verify_boot.load(path), {
+            "type": "create:sandpaper_polishing",
+            "ingredients": [{"item": "create:waxed_copper_tiles"}],
+            "results": [{"item": "create:copper_tiles"}],
+        })
+
+    def test_each_boot_must_match_once_and_polish_one_tile(self):
+        good = {"input": "create:waxed_copper_tiles", "matches": [self.RID],
+                "output": "create:copper_tiles", "count": 1}
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            files = [root / folder / "registry/copper_polishing.json" for folder in ("", "second", "expert")]
+            for path in files:
+                path.parent.mkdir(parents=True)
+                path.write_text(json.dumps(good), encoding="utf-8")
+            self.assertTrue(verify_boot.verify_copper_polishing(root)[0])
+            for path in files:
+                path.unlink()
+                self.assertFalse(verify_boot.verify_copper_polishing(root)[0])
+                for change in ({"matches": []}, {"matches": [self.RID, "other:copy"]},
+                               {"matches": ["other:copy"]}, {"input": "create:exposed_copper_tiles"},
+                               {"output": good["input"]}, {"count": 2}, {"count": True}):
+                    with self.subTest(path=path, change=change):
+                        path.write_text(json.dumps({**good, **change}), encoding="utf-8")
+                        self.assertFalse(verify_boot.verify_copper_polishing(root)[0])
+                path.write_text(json.dumps(good), encoding="utf-8")
+            self.assertTrue(verify_boot.verify_copper_polishing(root)[0])
+
+
 class OreYields(unittest.TestCase):
     def test_batches_and_extra_roll(self):
         raw = {'type': 'mekanism:injecting', 'itemInput': {'ingredient': {'tag': 'forge:raw_materials/iron'},

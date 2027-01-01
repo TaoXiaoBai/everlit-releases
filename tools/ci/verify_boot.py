@@ -173,6 +173,22 @@ def load(path: Path):
 
 
 
+def verify_copper_polishing(out_dir):
+    # 三次启动各自查验。不能用重启时出现的配方补首启的空缺，也不能靠另一条同产物配方顶替。
+    expected = {
+        "input": "create:waxed_copper_tiles",
+        "matches": ["create_dragons_plus:sandpaper_polishing/create/waxed_copper_tiles"],
+        "output": "create:copper_tiles",
+        "count": 1,
+    }
+    bad = []
+    for phase, folder in (("普通首启", ""), ("重启", "second"), ("专家", "expert")):
+        row = load(out_dir / folder / "registry/copper_polishing.json")
+        if row != expected or type(row["count"]) is not int:
+            bad.append(f"{phase} {row if row is not None else '缺少实跑结果'}")
+    return not bad, "；".join(bad) or "普通首启、重启、专家档各只匹配一次，1 块涂蜡铜瓦磨出 1 块铜瓦"
+
+
 def verify_capabilities(reg, sheets):
     gates = everlit_gen.capability_gates(sheets)
     table = load(reg / 'machine_tiers.json') or {}
@@ -623,6 +639,7 @@ def main(out_dir: Path) -> int:
             missing = [r["id"] for r in blocks if f"{NS}:{r['id']}" not in have_blocks]
             report("自定义方块已注册", not missing, f"{len(blocks) - len(missing)}/{len(blocks)}" + (f"；缺 {missing}" if missing else ""))
 
+    report("砂纸给铜瓦去蜡", *verify_copper_polishing(out_dir))
     report("采矿、飞行和跨维传送门槛", *verify_capabilities(reg, sheets))
     report("非 GT 机器需要对应外壳与电路", *verify_machine_tiers(reg, sheets))
     report("新世界柴油机、燃气机的发电配置", *power_limits.verify(ROOT / "build" / "server"))
