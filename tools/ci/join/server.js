@@ -82,6 +82,37 @@ function everlitJoinSet(p, x, y, z, what) {
 // 三位乘客落地的那一刻量一次，用村民自己的身子。过后他们会走开，再量就看不出当时卡没卡住。
 var EVERLIT_JOIN_HOME = null
 var EVERLIT_JOIN_LANDED = []
+var EVERLIT_JOIN_RETURNING = false
+var EVERLIT_JOIN_KINDS = ['meal', 'stairs', 'call']
+
+// 只在本趟返程期间记录三种乘客。UUID 留在服务端，回话只带角色、状态和相对位置。
+function everlitJoinKind(v) {
+  if (!v.hasCustomName()) return ''
+  var name = String(v.getCustomName().getString())
+  for (var i = 0; i < EVERLIT_JOIN_KINDS.length; i++) {
+    var k = EVERLIT_JOIN_KINDS[i]
+    if (name == String(Text.translate('everlit.oldtown.name.' + k).getString())) return k
+  }
+  return ''
+}
+
+// 初次到达必须在钟旁。等客户端画面切换完，村民会自己走动，再按本趟 UUID 逐一确认。
+function everlitJoinPassengers(level, low) {
+  var UUID = Java.loadClass('java.util.UUID')
+  var Villager = Java.loadClass('net.minecraft.world.entity.npc.Villager')
+  var seen = {}
+  return EVERLIT_JOIN_LANDED.map(function (at) {
+    var who = level.getEntity(UUID.fromString(at.uuid))
+    var distinct = !seen[at.kind] && !seen[at.uuid]
+    seen[at.kind] = seen[at.uuid] = true
+    var nearby = Math.abs(at.x - low.x) <= 8 && Math.abs(at.y - low.y) <= 8 && Math.abs(at.z - low.z) <= 8
+    var same = who instanceof Villager && String(who.uuid) == at.uuid && everlitJoinKind(who) == at.kind
+    var home = same && String(who.level.dimension) == 'minecraft:overworld'
+    var offset = !same ? [] : [Math.floor(who.x) - low.x, Math.floor(who.y) - low.y, Math.floor(who.z) - low.z]
+    return {kind: at.kind, found: same, alive: same && who.isAlive(), home: home, distinct: distinct, landedNear: nearby, offset: offset}
+  })
+}
+
 // 旧城里放出来的人也当场量：高出整格多少、身子碰没碰着东西、脚下是不是实的
 var EVERLIT_JOIN_PLACED = []
 var EVERLIT_JOIN_YARD = null
@@ -96,8 +127,10 @@ EntityEvents.spawned('minecraft:villager', function (event) {
       clear: !!event.level.noCollision(v.getBoundingBox()), stands: foot != null && Math.abs(foot - v.y) < 0.001})
     return
   }
-  if (String(event.level.dimension) != 'minecraft:overworld') return
-  EVERLIT_JOIN_LANDED.push({x: Math.floor(v.x), y: Number(v.y), z: Math.floor(v.z), tall: Math.round(Number(v.getBbHeight()) * 100) / 100, clear: !!event.level.noCollision(v.getBoundingBox())})
+  if (!EVERLIT_JOIN_RETURNING || String(event.level.dimension) != 'minecraft:overworld') return
+  var kind = everlitJoinKind(v)
+  if (!kind) return
+  EVERLIT_JOIN_LANDED.push({uuid: String(v.uuid), kind: kind, x: Math.floor(v.x), y: Number(v.y), z: Math.floor(v.z), tall: Math.round(Number(v.getBbHeight()) * 100) / 100, clear: !!event.level.noCollision(v.getBoundingBox())})
 })
 
 ServerEvents.commandRegistry(function (event) {
@@ -201,6 +234,8 @@ ServerEvents.commandRegistry(function (event) {
     var s = everlitJoinSite(p)
     everlitJoinGo(p, s.x, s.y + 1, s.z + 1)
     p.setMainHandItem(Item.of('minecraft:compass'))
+    EVERLIT_JOIN_LANDED = []
+    EVERLIT_JOIN_RETURNING = true
     return {gather: true}
   })
   add('crew', function (p) {
@@ -208,13 +243,17 @@ ServerEvents.commandRegistry(function (event) {
     var s = api.site(p.server, api.scope(p))
     var RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
     var has = function (key) { return p.getAdvancements().getOrStartProgress(p.server.getAdvancements().getAdvancement(new RL('everlit', 'oldtown/' + key))).isDone() }
+    // 八格内的命名村民总数只做对照，不能用路人补缺，也不能漏掉已经走远的乘客。
     var folk = p.level.getEntitiesOfClass(Java.loadClass('net.minecraft.world.entity.npc.Villager'), p.getBoundingBox().inflate(8))
     var named = 0
     for (var i = 0; i < folk.size(); i++) if (folk.get(i).hasCustomName()) named++
+    EVERLIT_JOIN_RETURNING = false
     var low = EVERLIT_JOIN_HOME
-    return {low: String(p.level.getBlock(low.x, low.y + 2, low.z).id) == 'minecraft:stone' && Number(p.blockX) == low.x && Number(p.blockZ) == low.z,
+    var passengers = everlitJoinPassengers(p.level, low)
+    var delivered = passengers.filter(function (one) { return one.distinct && one.landedNear && one.home && one.alive })
+    return {nearbyNamed: named, passengers: passengers, low: String(p.level.getBlock(low.x, low.y + 2, low.z).id) == 'minecraft:stone' && Number(p.blockX) == low.x && Number(p.blockZ) == low.z,
       landed: EVERLIT_JOIN_LANDED.map(function (at) { return {tall: at.tall, clear: at.clear, beside: at.x != low.x || at.z != low.z} }),
-      placed: EVERLIT_JOIN_PLACED, folk: named, runs: s.runs, notes: s.leads.length, power: has('power'), last: has('last'),
+      placed: EVERLIT_JOIN_PLACED, folk: delivered.length, runs: s.runs, notes: s.leads.length, power: has('power'), last: has('last'),
       ticket: p.server.persistentData.contains('everlit_oldtown_ride_' + global.everlitAccountId(p))}
   })
   // 交差要先完成本章点火。替玩家勾上，再给八个火种。

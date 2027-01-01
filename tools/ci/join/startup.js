@@ -367,7 +367,12 @@ function everlitJoinTick(mc) {
   if (state.step == 'crew') {
     var crew = global.everlitJoinReply
     if (!crew) return
-    everlitJoinCheck('月台通了电，三个人跟末班车到家', crew.folk == 3 && crew.runs == 1 && crew.notes == 0 && crew.power && crew.last && !crew.ticket, JSON.stringify(crew))
+    var checked = Array.isArray(crew.passengers) && crew.passengers.length == 3 && crew.passengers.every(function (one) {
+      return one && one.distinct && one.found && one.alive && one.home && one.landedNear &&
+        Array.isArray(one.offset) && one.offset.length == 3 && one.offset.every(function (n) { return typeof n == 'number' && isFinite(n) })
+    }) && crew.passengers.map(function (one) { return one.kind }).sort().join() == 'call,meal,stairs'
+    everlitJoinCheck('月台通了电，三个人跟末班车到家', checked && crew.folk == 3 && crew.runs == 1 &&
+      crew.notes == 0 && crew.power && crew.last && !crew.ticket, JSON.stringify(crew))
     var seats = crew.placed.filter(function (at) { return at.seat }).map(function (at) { return at.up }).sort()
     var rooms = crew.placed.filter(function (at) { return !at.seat })
     everlitJoinCheck('楼里和月台的三个人都站在实处', seats.join() == '0,0.0625,0.1875' && rooms.length >= 3 && rooms.some(function (at) { return at.up == 0.0625 }) &&

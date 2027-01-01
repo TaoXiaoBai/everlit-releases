@@ -100,7 +100,8 @@ assert.equal(silent.state.step, 'done')
 assert.deepEqual(silent.shots, [])
 
 const seat = {tall: 1.95, clear: true, beside: true}
-const crew = {folk: 3, runs: 1, notes: 0, power: true, last: true, ticket: false, low: true, landed: [seat, seat, seat],
+const passengers = ['meal','stairs','call'].map(kind => ({kind, distinct:true, landedNear:true, home:true, alive:true, found:true, offset:[1,0,0]}))
+const crew = {folk: 3, passengers, runs: 1, notes: 0, power: true, last: true, ticket: false, low: true, landed: [seat, seat, seat],
   placed: [[false, 0.0625], [false, 0], [false, 0.0625], [true, 0.1875], [true, 0.0625], [true, 0]].map(([seat, up]) => ({seat, up, clear: true, stands: true}))}
 const back = replay('back')
 back.tick()
@@ -113,7 +114,10 @@ back.tick()
 assert(back.messages.some(s => s.includes('ok 月台通了电，三个人跟末班车到家')))
 assert(back.env.global.everlitJoinLeave)
 assert.equal(back.state.round, 2)
-for (const wrong of [{folk: 2}, {folk: 6}, {runs: 0}, {notes: 3}, {power: false}, {last: false}, {ticket: true}]) {
+for (const wrong of [{passengers: []}, {passengers: passengers.slice(0,2)},
+    ...[{distinct:false}, {alive:false}, {found:false}, {home:false}, {landedNear:false}, {offset:[]},
+        {offset:[null,0,1]}, {offset:null}, {kind:'stairs'}, {kind:'other'}].map(change => ({passengers: [{...passengers[0], ...change}, ...passengers.slice(1)]})),
+    {folk: 2}, {folk: 6}, {runs: 0}, {notes: 3}, {power: false}, {last: false}, {ticket: true}]) {
   const t = replay('crew')
   t.env.global.everlitJoinReply = {...crew, ...wrong}
   t.tick()
@@ -202,9 +206,15 @@ function chapter({missing = false, usedBox = false, earlyNote = false, meals = 3
   let land
   const env = vm.createContext({Java: {loadClass: () => class {}}, ServerEvents: {commandRegistry() {}}, EntityEvents: {spawned: (type, f) => { assert.equal(type, 'minecraft:villager'); land = f }}})
   vm.runInContext(fs.readFileSync('tools/ci/join/server.js', 'utf8'), env)
-  const box = {}, mob = {x: 3.5, y: 64, z: -2.5, hasCustomName: () => true, getBbHeight: () => 1.9500000476837158, getBoundingBox: () => box}
+  const name = key => ({getString: () => key})
+  env.Text = {translate: name}
+  const box = {}, mob = {uuid: 'a', getCustomName: () => name('everlit.oldtown.name.meal'), x: 3.5, y: 64, z: -2.5, hasCustomName: () => true, getBbHeight: () => 1.9500000476837158, getBoundingBox: () => box}
   const level = {dimension: over, noCollision: arg => { assert.equal(arg, box); return true }}
   land({entity: mob, level})
+  assert.equal(env.EVERLIT_JOIN_LANDED.length, 0)
+  env.EVERLIT_JOIN_RETURNING = true
+  land({entity: mob, level})
+  land({entity: {...mob, getCustomName: () => name('visitor')}, level})
   land({entity: {...mob, hasCustomName: () => false}, level})
   land({entity: mob, level: {...level, dimension: 'minecraft:the_nether'}})
   // 旧城里的记到另一份：离月台七格以内算座位，脚下实不实按正式的量法比
@@ -212,7 +222,71 @@ function chapter({missing = false, usedBox = false, earlyNote = false, meals = 3
   env.EVERLIT_JOIN_YARD = {x: 0, z: 0}
   for (const at of [{y: 64.0625}, {x: 90, y: 64.0625}, {y: 64}]) land({entity: {...mob, ...at}, level: {...level, dimension: 'lostcities:lostcity'}})
   assert.deepEqual(JSON.parse(JSON.stringify(env.EVERLIT_JOIN_PLACED)), [{seat: true, up: 0.0625, clear: true, stands: true}, {seat: false, up: 0.0625, clear: true, stands: true}, {seat: true, up: 0, clear: true, stands: false}])
-  assert.deepEqual(JSON.parse(JSON.stringify(env.EVERLIT_JOIN_LANDED)), [{x: 3, y: 64, z: -3, tall: 1.95, clear: true}])
+  assert.deepEqual(JSON.parse(JSON.stringify(env.EVERLIT_JOIN_LANDED)), [{uuid: 'a', kind: 'meal', x: 3, y: 64, z: -3, tall: 1.95, clear: true}])
+}
+
+// 返程后从同一个关卡按 UUID 取人。一人走远不能误报；少掉一人不能靠邻居补位。
+{
+  const snapshot = (change = () => {}) => {
+    let land, answer
+    const commands = {}
+    const names = ['meal','stairs','call']
+    const text = key => ({getString: () => key})
+    class Villager {
+      constructor(i) {
+        this.uuid = 'v' + i
+        this.kind = names[i] || 'visitor'
+        this.x = i + 1.5; this.y = 64; this.z = 0.5; this.level = level; this.live = true
+      }
+      hasCustomName() { return true }
+      getCustomName() { return text('everlit.oldtown.name.' + this.kind) }
+      isAlive() { return this.live }
+      getBbHeight() { return 1.95 }
+      getBoundingBox() { return {} }
+    }
+    const level = {dimension: over, noCollision: () => true, getBlock: () => ({id:'minecraft:stone'}),
+      getEntity: id => living.find(x => x.uuid === id) || null,
+      getEntitiesOfClass: (type, box) => {
+        const near = living.filter(v => v.live && Math.abs(v.x - 0.5) < box.radius + 0.6)
+        return {size: () => near.length, get: i => near[i]}
+      }}
+    const living = [0,1,2].map(i => new Villager(i))
+    const literal = label => ({requires() {return this}, then() {return this}, executes(fn) {commands[label] = fn; return this}})
+    const env = vm.createContext({Text: {translate: text}, console: {info() {}},
+      EntityEvents: {spawned: (_,fn) => {land = fn}},
+      ServerEvents: {commandRegistry: f => f({register() {}, commands: {literal}})},
+      Java: {loadClass: n => n === 'java.util.UUID' ? {fromString: s => s} : n.endsWith('.Villager') ? Villager : class {}},
+      global: {everlitOldtown: {scope: () => 'test', site: () => ({runs:1, leads:[]})}, everlitAccountId: () => 1}})
+    vm.runInContext(fs.readFileSync('tools/ci/join/server.js','utf8'), env)
+    const p = {level, username: 'EverlitJoin', blockX: 0, blockZ: 0, getBoundingBox: () => ({inflate: radius => ({radius})}),
+      server: {persistentData: {contains: () => false}, getAdvancements: () => ({getAdvancement: () => ({})})},
+      getAdvancements: () => ({getOrStartProgress: () => ({isDone: () => true})}),
+      sendData: (_,row) => {answer = JSON.parse(row.row)}}
+    env.EVERLIT_JOIN_HOME = {x:0,y:64,z:0}
+    env.EVERLIT_JOIN_RETURNING = true
+    env.EVERLIT_JOIN_PLACED = crew.placed
+    living.forEach(entity => land({entity,level}))
+    change(living,env.EVERLIT_JOIN_LANDED,Villager)
+    assert.equal(commands.crew({getSource: () => ({getPlayerOrException: () => p})}),1)
+    assert.equal(env.EVERLIT_JOIN_RETURNING, false)
+    assert(!/uuid|"v[0-9]"/.test(JSON.stringify(answer)))
+    const t = replay('crew')
+    t.env.global.everlitJoinReply = answer
+    t.tick()
+    return {ok: t.messages.some(s => s.includes('ok 月台通了电')), nearby: answer.nearbyNamed}
+  }
+  assert.deepEqual(snapshot(), {ok:true, nearby:3})
+  assert.deepEqual(snapshot(l => {l[2].x = 11.5}), {ok:true, nearby:2})
+  assert.deepEqual(snapshot((l,a,V) => l.push(new V(3))), {ok:true, nearby:4})
+  assert.deepEqual(snapshot((l,a,V) => { l.pop(); l.push(new V(3)) }), {ok:false, nearby:3})
+  // 即便身边的路人恰好和走失的村民同名，也不能算作同一人。
+  assert.deepEqual(snapshot((l,a,V) => { l.pop(); l.push(Object.assign(new V(3), {kind:'call'})) }), {ok:false, nearby:3})
+  for (const change of [
+    l => l.pop(), l => {l[2].live = false}, l => {l[2].kind = 'visitor'},
+    l => {l[2].level = {dimension:city}}, (l,a) => {a[0].x = 9}, (l,a) => {a[1].z = -9}, (l,a) => {a[2].y = 73},
+    (l,a) => {a[2].uuid = a[1].uuid}, (l,a) => {a[2].kind = a[1].kind},
+    (l,a) => {a.push(a[1])}, (l,a) => {a.pop()}
+  ]) assert.equal(snapshot(change).ok, false, change.toString())
 }
 
 // 服务端必须看到原版箱子及其方块实体。拆掉箱子或换成别的容器，均不能算漏斗倒出了战利品。
