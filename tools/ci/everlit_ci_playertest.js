@@ -3602,6 +3602,7 @@ function everlitPlayertestSeed(server, player, done) {
   var inv = player.getInventory(), saved = [], off = player.getOffhandItem().copy(), shift = player.isShiftKeyDown()
   var stages = ['channel','launch','catch','sow'], owned = false, built = false, moved = false, reset = false
   var x, y, z = Math.floor(pz), tick = 0, leg = 'fill', since = 0, grain = null, peak = 0, ended = false
+  var bankY = 0, entryY = 0, overlaps = 0
   var seed = 'minecraft:wheat_seeds', original = everlitPlayertestCount(player, seed), before
   function check(label, good, detail) {
     everlitPlayertestRecord('送种 · ' + label, good, detail)
@@ -3676,6 +3677,12 @@ function everlitPlayertestSeed(server, player, done) {
     try {
       tick++
       if (grain) peak = Math.max(peak,grain.getZ()-z)
+      if (leg == 'pickup' && grain.isAlive() && player.getBoundingBox().inflate(1,0.5,1).intersects(grain.getBoundingBox())) overlaps++
+      if (leg == 'pickup' && tick - since > 100 && !has('catch')) {
+        throw Error('pickup Y=' + (player.getY()-y) + ' seedY=' + (grain.getY()-y) + ' deltaX=' + (player.x-grain.getX()) +
+          ' deltaZ=' + (player.z-grain.getZ()) + ' overlap=' + overlaps + ' alive=' + grain.isAlive() +
+          ' delay=' + grain.hasPickUpDelay() + ' freeSlot=' + inv.getFreeSlot() + ' picked=' + everlitPlayertestCount(player,seed))
+      }
       if (tick > 360 || !player.isAlive()) throw Error(leg + ' tick=' + tick + ' z=' + peak +
         ' live=' + !!(grain && grain.isAlive()) + ' y=' + (grain && grain.getY()-y) +
         ' start=' + has('launch') + ' pickup=' + has('catch') + ' sown=' + has('sow'))
@@ -3701,10 +3708,15 @@ function everlitPlayertestSeed(server, player, done) {
         leg = 'float'
       } else if (leg == 'float' && peak >= 6.2) {
         check('原掉落物顺水漂到渠尾', grain.isAlive() && !has('catch'), 'z=' + peak.toFixed(2))
-        stand(0.5,6.5,0)
+        // 末端水深只有三分之一格，岸上的拾取范围可能扫不到。让测试玩家站在渠底，不动种子或拾取延迟。
+        bankY = player.getY()-y
+        if (!server.runCommandSilent('tp ' + target + ' ' + [x+0.5,y+0.01,z+6.5,0,0].join(' '))) throw Error('enter channel')
+        entryY = player.getY()-y
         leg = 'pickup'
+        since = tick
       } else if (leg == 'pickup' && has('catch')) {
-        check('入包后才记接种', !grain.isAlive() && !has('sow') && everlitPlayertestCount(player,seed) == before+1, 'delta=1')
+        check('入包后才记接种', bankY >= 0.9 && entryY < 0.1 && !grain.isAlive() && !has('sow') &&
+          everlitPlayertestCount(player,seed) == before+1, 'delta=1 bank=' + bankY.toFixed(2) + ' bed=' + entryY.toFixed(2))
         stand(2.5,6.5,0)
         leg = 'plant'
         since = tick
@@ -3742,7 +3754,10 @@ function everlitPlayertestSeed(server, player, done) {
       if (has(stages[i]) || complete('ch1_seed_' + stages[i])) throw Error('prior receipt ' + stages[i])
     }
     owned = true
-    for (var t = 0; t < 36; t++) saved.push(inv.getItem(t).copy())
+    for (var t = 0; t < 36; t++) {
+      saved.push(inv.getItem(t).copy())
+      inv.setItem(t,Item.of('minecraft:air'))
+    }
     choose()
     built = true
     server.runCommandSilent('fill ' + xyz(-2,-1,0) + ' ' + xyz(2,0,8) + ' minecraft:stone')

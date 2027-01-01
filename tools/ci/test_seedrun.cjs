@@ -136,7 +136,7 @@ for(const bad of ['gone','early','shortcut','replace','merge','late','dry','frie
   if(bad==='dry')p.tick(41)
   if(bad==='late')g.flow(4)
   if(bad==='merge')g.count=2
-  if(bad==='shortcut')g.flow(1,6)
+  if(bad==='shortcut'){g.flow(1,6);p.go(6);p.pick(g)}
   if(bad==='early'){g.flow(2,3);p.pick(g)}
   if(bad==='stuck'){g.flow(1);p.tick(402)}
   if(bad==='lost'){g.flow(1,2);g.dead=true}
@@ -153,6 +153,23 @@ for(const bad of ['gone','early','shortcut','replace','merge','late','dry','frie
   const b=p.launch('second')
   b.flow(2,3,4,5);p.go(6);p.pick(b)
   assert.deepEqual(p.earned,phases.slice(0,3),bad)
+}
+{
+  // 本刻物品从第四格移入第五格，先拾取、后玩家刻，不能漏掉末两格的第一刻。
+  const {p,at}=setup()
+  p.start()
+  const g=p.launch()
+  g.flow(1,2,3,4);g.pos=at(5)
+  p.go(6);p.pick(g)
+  assert.deepEqual(p.earned,phases.slice(0,3))
+}
+{
+  const {p,at}=setup()
+  p.start()
+  const g=p.launch()
+  g.flow(1,2,3,4);g.pos=at(6)
+  p.go(6);p.pick(g)
+  assert.deepEqual(p.earned,phases.slice(0,2))
 }
 for(const bad of ['logout','dead','far','time','dimension','unloaded','break','redirect','creative']){
   const {p,level,at,block}=setup()

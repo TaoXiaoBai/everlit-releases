@@ -106,7 +106,9 @@ function everlitSeedAgain(p, s) {
 ItemEvents.pickedUp('minecraft:wheat_seeds', function (event) {
   var p = event.player, s = everlitSeedRuns[String(p.uuid)]
   if (!s || s.drop != String(event.itemEntity.uuid) || !everlitSeedFits(p)) return
-  if (s.last < 4 || event.item.getCount() != 1 || everlitSeedCell(s, event.itemEntity) < 4 ||
+  // 玩家拾取可能先于本刻采样。用拾取事件本身补最后一步，仍然不许跳格。
+  var cell = everlitSeedCell(s, event.itemEntity)
+  if (cell < 4 || cell < s.last || cell > s.last + 1 || event.item.getCount() != 1 ||
       !everlitSeedNear(p, s.cells[5], 3) || !everlitSeedChannel(p.level, s)) return everlitSeedAgain(p, s)
   s.drop = null
   s.caught = true
