@@ -5326,6 +5326,52 @@ class PhaseOne(unittest.TestCase):
         self.assertEqual(alloy[3][1], crafted[3][1])
         self.assertEqual([alloy], list(reach.infusion_recipes([alloy], raw)))
 
+    def test_optional_tool_in_sample_cannot_create_a_natural_source(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(reach, "ROOT", Path(directory)):
+            root = Path(directory)
+            reg, sheets = root / "registry", root / "design/sheets"
+            reg.mkdir()
+            sheets.mkdir(parents=True)
+            base, upgrade = "test:diamond_tool", "test:netherite_tool"
+            ore, block = "test:raw_ore", "test:raw_block"
+            ids = [base, upgrade, ore, block]
+            (reg / "items.json").write_text(json.dumps({"ids": ids}))
+            (reg / "tags_all.json").write_text("{}")
+            (reg / "recipes_all_obj.json").write_text("{}")
+            quests = [{"key": "ch1_tools", "tasks": [{"have": item} for item in ids]}]
+            (sheets / "quests.json").write_text(json.dumps({"chapters": [{"quests": quests}]}))
+            recipes = {
+                "upgrade": ["minecraft:smithing_transform", ["i:" + upgrade], [["i:" + base]]],
+                "tool": ["test:craft", ["i:" + base], []],
+                "pack": ["test:pack", ["i:" + block], [["i:" + ore]] * 9],
+                "unpack": ["test:unpack", ["i:" + ore], [["i:" + block]]],
+            }
+            # 导出最多 64 个备选。没有原料时，抽到升级工具、抽不到或换顺序都不能凭空开工。
+            tools = ["i:test:other_" + str(i) for i in range(64)]
+            for options in (tools, ["i:" + upgrade] + tools[1:], tools[1:] + ["i:" + upgrade]):
+                recipes["tool"][2] = [options]
+                (reg / "recipes_all_json.json").write_text(json.dumps(recipes))
+                with contextlib.redirect_stdout(io.StringIO()):
+                    reach.main(root)
+                result = json.loads((root / "reach.json").read_text(encoding="utf-8"))["1"]
+                self.assertEqual(result["required"], 4)
+                self.assertEqual(result["natural"], 2)
+                self.assertEqual({t[0] for t in result["unreachable"]}, {"i:" + base, "i:" + upgrade})
+
+    def test_only_mandatory_slots_can_prove_a_reversible_source(self):
+        a, b, c = "i:test:a", "i:test:b", "i:test:c"
+        forward = [[[b, a]], [[b], [c]]]
+        reverse = [[[a]]]
+        self.assertEqual(reach.reversible_sources({a: forward, b: reverse}), {a, b})
+        # 同一格有独立替代项、另有独立配方，或缺少回程，都不能证明是可逆压缩。
+        for inputs in ([[[b, c]]], [[[b, "#i:test:alternatives"]]], forward + [[[c]]],
+                       [[[a], [b]]], [[[]]], []):
+            with self.subTest(inputs=inputs):
+                self.assertFalse(reach.reversible_sources({a: inputs, b: reverse}))
+        self.assertFalse(reach.reversible_sources({a: forward}))
+        for internal in ("i:everlit:kindling_artisan_t1", "infusion:test"):
+            self.assertFalse(reach.reversible_sources({internal: [[[a]]], a: [[[internal]]]}))
+
     def test_missing_recipe_is_not_natural(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(reach, "ROOT", Path(directory)):
             root = Path(directory)

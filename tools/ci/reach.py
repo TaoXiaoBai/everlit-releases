@@ -159,6 +159,33 @@ def shop_export(quest, desk, tier, lit, have):
     return "i:" + quest["rewards"][0]["item"]
 
 
+def reversible_sources(makers):
+    """找互相依赖的两种外部材料。配方之间取交集，单个配方的不同格子都要满足。"""
+    required = {}
+    for product, recipes in makers.items():
+        if product.startswith(("i:everlit:", "infusion:")):
+            continue
+        common = None
+        for inputs in recipes:
+            # 做第一件时没有成品。必填成品的配方不能开局，也不能证明另一种材料可逆。
+            slots = [set(options) for options in inputs if options]
+            if {product} in slots:
+                continue
+            needed = set()
+            for slot in slots:
+                slot.discard(product)
+                if len(slot) == 1:
+                    token = next(iter(slot))
+                    if not token.startswith("#"):
+                        needed.add(token)
+            common = needed if common is None else common & needed
+            if not common:
+                break
+        if common:
+            required[product] = common
+    return {x for x, partners in required.items() if any(x in required.get(y, ()) for y in partners)}
+
+
 def main(out_dir: Path, *, expert=False) -> int:
     reg = out_dir / "registry"
     obj = load(reg / "recipes_all_obj.json")
@@ -216,21 +243,7 @@ def main(out_dir: Path, *, expert=False) -> int:
         for o in outs:
             makers[o].append(ins)
 
-    def only_from(x, y):
-        return all(any(y in alts or x in alts for alts in ins) for ins in makers.get(x, []))
-
-    cyclic = set()
-    for x, lists in makers.items():
-        partners = set()
-        for ins in lists:
-            for alts in ins:
-                for a in alts:
-                    if not a.startswith("#"):
-                        partners.add(a)
-        # 只给外部材料保留原有的成环近似。火种、胚等缺配方时必须报缺。
-        if not x.startswith(("i:everlit:", "infusion:")) and any(
-                only_from(x, y) and only_from(y, x) for y in partners if y != x):
-            cyclic.add(x)
+    cyclic = reversible_sources(makers)
     natural = {t for t in universe - produced if not t.startswith("i:everlit:")} | cyclic
     for row in read_csv(ROOT / "design" / "sheets" / "loot.csv"):
         needs = []
