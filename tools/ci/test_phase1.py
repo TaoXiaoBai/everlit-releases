@@ -5128,6 +5128,31 @@ class PhaseOne(unittest.TestCase):
             check(prefix + "done", end_deps)
         self.assertTrue(check("crossing_epilogue", memories + ["final_light"])["optional"])
 
+    def test_nether_harvest_starts_after_first_light(self):
+        source = ci_inputs.ROOT / "design/sheets"
+        goods = ("minecraft:soul_sand", "minecraft:soul_soil", "minecraft:twisting_vines")
+        rows = [row for row in reach.read_csv(source / "manual_edges.csv") if row["output"] in goods]
+        self.assertCountEqual([(row["output"], row["inputs"], row["chapter"]) for row in rows],
+                              [(item, "", "2") for item in goods])
+        with tempfile.TemporaryDirectory() as directory, patch.object(reach, "ROOT", Path(directory)):
+            root = Path(directory)
+            reg, sheets = root / "registry", root / "design/sheets"
+            reg.mkdir()
+            sheets.mkdir(parents=True)
+            # 排除掉落和配方，只测手工登记的采集时点。
+            (sheets / "manual_edges.csv").write_bytes((source / "manual_edges.csv").read_bytes())
+            quests = [{"key": f"ch{n}_harvest", "tasks": [{"have": item} for item in goods]} for n in (1, 2)]
+            (sheets / "quests.json").write_text(json.dumps({"chapters": [{"quests": quests}]}))
+            for name in ("recipes_all_obj", "recipes_all_json", "items", "tags_all"):
+                (reg / (name + ".json")).write_text("{}")
+            for expert in (False, True):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    reach.main(root, expert=expert)
+                out = json.loads((root / "reach.json").read_text(encoding="utf-8"))
+                self.assertEqual({row[0] for row in out["1"]["unreachable"]}, {"i:" + item for item in goods})
+                self.assertEqual(out["2"]["required"], 3)
+                self.assertFalse(out["2"]["unreachable"])
+
     def test_oil_well_supplies_one_early_bucket_without_unlocking_planets(self):
         source = ci_inputs.ROOT / "design/sheets"
         goal = next(q for _, q in everlit_quests.all_quests(everlit_quests.load(ci_inputs.ROOT))
