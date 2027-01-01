@@ -4587,3 +4587,67 @@ EVERLIT_FIELD_TRIALS.push({
     })
   }
 })
+
+EVERLIT_FIELD_TRIALS.push({
+  name:'投递', slug:'pearlpost', prefix:'ch5_pearlpost_', start:'ch5_start',
+  steps:['pad', 'throw', 'land', 'stamp'], limit:190, room:[-4, -16, 4, 4, 8],
+  play:function(t) {
+    var p=t.p,go=t.later
+    var Mite=Java.loadClass('net.minecraft.world.entity.monster.Endermite')
+    var Box=Java.loadClass('net.minecraft.world.phys.AABB')
+    var range=new Box(t.x-4,t.y,t.z-16,t.x+5,t.y+7,t.z+5)
+    var before=t.level.getEntitiesOfClass(Mite,range)
+    this.cleanup=function(){
+      var all=t.level.getEntitiesOfClass(Mite,range)
+      for(var i=0;i<all.size();i++)if(!before.contains(all.get(i)))all.get(i).discard()
+    }
+    t.fill(-2,0,-2,2,0,2,'end_stone')
+    t.fill(-1,0,-1,1,0,1,'purpur_block')
+    t.put(0,0,-12,'end_stone')
+    t.hand('feather')
+    p.setShiftKeyDown(true)
+    var edge=t.use(1,0,0)
+    t.check('错一格不能登记',edge!='cancel' && !t.has('pad'),'edge')
+    var pad=t.use(0,0,0)
+    p.setShiftKeyDown(false)
+    t.check('外圈和紫珀中心就位',pad=='cancel' && t.has('pad') && !t.has('throw'),'16+9')
+    t.stand(0.5,1,-11.5,0,3)
+    go(12,function(){
+      var from=p.z,health=p.getHealth()
+      if (health<=6) throw Error('not safe to throw at '+health)
+      t.hand('ender_pearl')
+      p.getMainHandItem().use(t.level,p,t.Hand.MAIN_HAND)
+      go(3,function(){
+        t.check('投出一颗尚未着地',t.has('throw') && t.count('ender_pearl')==0 && !t.has('land') && Math.abs(p.z-from)<0.2,'flight')
+        go(18,function(){
+          var x=p.x-t.x,z=p.z-t.z
+          t.check('由珍珠带到靶内',t.has('land') && !t.has('stamp') && p.z-from>9 && x>=-2 && x<3 && z>=-2 && z<3 &&
+            Math.abs(p.y-t.y-1)<0.05,'jump='+(p.z-from).toFixed(2)+' damage='+(health-p.getHealth()).toFixed(1))
+          var ticks=0
+          function stepAside(){
+            if(p.z-t.z<1.45 && ++ticks<=50){
+              if(ticks==1){
+                var key=Item.of('minecraft:stick')
+                key.setHoverName(Text.of('everlit_ci_clear_stamp'))
+                t.hand(key)
+              }
+              return go(1,stepAside)
+            }
+            t.hand('air')
+            go(4,function(){
+              var dz=p.z-t.z
+              t.check('让开靶心再落印',dz>1.3 && dz<3.6 && !t.has('stamp'),'z='+dz.toFixed(2))
+              t.hand('purple_carpet')
+              t.use(0,0,0)
+              go(3,function(){
+                t.check('中央紫珀添上地毯',t.has('stamp') && t.count('purple_carpet')==0 && String(t.block(0,1,0).id)=='minecraft:purple_carpet','purple')
+                t.book()
+              })
+            })
+          }
+          stepAside()
+        })
+      })
+    })
+  }
+})

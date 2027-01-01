@@ -316,7 +316,7 @@ hash = "edb3ab26946a7c443294294accae0a04727c0a591146c3cac86265ea07e94a88"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch5_void.snbt"
-hash = "987c74a26bd9061fb56d10b0b43895342364ba25dccf870b5529bfabae37a6ea"
+hash = "3511526e360aeef266456cbf744619997b61e3602f007b5d9132c4eca9500fcd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ch6_stars.snbt"
@@ -1272,11 +1272,11 @@ hash = "30ee790beaf6e93efdcf5c128dc11202931bb0bdbadc4b7b90728abed4864e28"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/en_us.json"
-hash = "5286e0e599ba6d02c165927cb14f627077d1fa0d497809cd14f6401a4dfdb7f0"
+hash = "224143e340ca2e38b1b2038097d2d565471cdb49d20d080894f0614f461481db"
 
 [[files]]
 file = "kubejs/assets/everlit/lang/zh_cn.json"
-hash = "37235bedbab7246eab4566db7fe1a1368a2e95eb5b6f6bf46787c6cf2c85a71f"
+hash = "0d037669f572ee85d0cc5124ab4a6d4eb7d887679ef06b6d11f9a2d80e36dfa3"
 
 [[files]]
 file = "kubejs/assets/everlit/textures/block/beacon_brazier.png"
@@ -6703,6 +6703,22 @@ file = "kubejs/data/everlit/advancements/pasture/tame_minecraft_wolf.json"
 hash = "7826801cdb01431e46cb7be856133acf80e0fa7fb89d20f069f31d4fba37a638"
 
 [[files]]
+file = "kubejs/data/everlit/advancements/pearlpost/land.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pearlpost/pad.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pearlpost/stamp.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
+file = "kubejs/data/everlit/advancements/pearlpost/throw.json"
+hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
+
+[[files]]
 file = "kubejs/data/everlit/advancements/pitshift/load.json"
 hash = "6dcf75bc0ef9f14279277aed9cc2904d403df85356f361beb53bdfb8e6ee4a68"
 
@@ -8649,6 +8665,10 @@ hash = "b84fad79f6107f3fb0fbdae1009c7d93deaff8f14c0c55904fc234ff2a0d05ae"
 [[files]]
 file = "kubejs/server_scripts/everlit_party.js"
 hash = "02aeb12b42e170eaa879dd6350b40885ad0d8cc376f90531a71d0f725e54e6b0"
+
+[[files]]
+file = "kubejs/server_scripts/everlit_pearlpost.js"
+hash = "f00149ebdfc379221f07158e28a5179a31094aa50def554dcb9a330c8a07583e"
 
 [[files]]
 file = "kubejs/server_scripts/everlit_perks.js"

@@ -573,6 +573,19 @@ class Expansion(unittest.TestCase):
         trials = (ci_inputs.ROOT / "tools/ci/everlit_ci_playertest.js").read_text(encoding="utf-8")
         self.assertEqual(trials.count("slug:'%s', prefix:'%s'" % ("dialtest", "ch4_dialtest_")), 1)
 
+    def test_story_pearlpost(self):
+        self.assert_field_trip("ch5", "ch5_pearlpost_", "pearlpost",
+                               ("pad", "throw", "land", "stamp"),
+                               start="ch5_start", tail=6)
+        page = self.pages["ch5"]["quests"]
+        self.assertEqual(len(page), 77)
+        self.assertEqual(sum(not q.get("optional") for q in page), 24)
+        script = (ci_inputs.ROOT / "pack/kubejs/server_scripts/everlit_pearlpost.js").read_text(encoding="utf-8")
+        for kind, key in (("chapter", "ch5"), ("quest", "ch5_start")):
+            self.assertIn(everlit_quests.object_id(kind, key), script)
+        trials = (ci_inputs.ROOT / "tools/ci/everlit_ci_playertest.js").read_text(encoding="utf-8")
+        self.assertEqual(trials.count("slug:'%s', prefix:'%s'" % ("pearlpost", "ch5_pearlpost_")), 1)
+
     def test_first_boat_trip(self):
         parts = ("lamp", "away", "bank", "home")
         self.assert_field_trip("ch0", "ch0_oar_", "firstoar", parts, "ch0_wood")
@@ -638,7 +651,7 @@ class Expansion(unittest.TestCase):
                                ("space", "valve", "rise", "watch", "load", "return"))
         self.assertEqual(self.quests["ch5_dock_5"]["tasks"],
                          [{"have": "mekanismgenerators:fission_reactor_port", "count": 1}])
-        self.assertEqual(len(self.pages["ch5"]["quests"]), 73)
+        self.assertEqual(len(self.pages["ch5"]["quests"]), 77)
         self.assertEqual(sum(not q.get("optional") for q in self.pages["ch5"]["quests"]), 24)
 
     def test_chapter_six_harbor_shift(self):
@@ -710,7 +723,7 @@ class Expansion(unittest.TestCase):
         root = ci_inputs.ROOT
         page = self.pages["recovery"]
         self.assertEqual(page["group"], "works")
-        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 461)
+        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 465)
         keys = {q["key"] for q in page["quests"]}
         self.assertEqual(len(keys), 13)
         for quest in self.quests.values():
@@ -790,7 +803,7 @@ class Expansion(unittest.TestCase):
         root = ci_inputs.ROOT
         page = self.pages["salvage"]
         self.assertEqual(page["group"], "harbor")
-        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 461)
+        self.assertEqual(sum(len(c["quests"]) for c in self.book["chapters"] if c["group"] == "main"), 465)
         keys = {q["key"] for q in page["quests"]}
         self.assertEqual(len(keys), 15)
         for quest in self.quests.values():

@@ -330,6 +330,17 @@ ForgeEvents.onEvent('net.minecraftforge.client.event.MovementInputUpdateEvent', 
   input.forwardImpulse = 1
 })
 
+// 落地后让开靶心，避免玩家自身碰撞挡住地毯。不改朝向、位置或速度。
+ForgeEvents.onEvent('net.minecraftforge.client.event.MovementInputUpdateEvent',function(event) {
+  var p=event.getEntity()
+  if (p.getVehicle()) return
+  var held=p.getMainHandItem()
+  if (String(held.id)!='minecraft:stick' || String(held.getHoverName().getString())!='everlit_ci_clear_stamp') return
+  var input=event.getInput()
+  input.up=true
+  input.forwardImpulse=1
+})
+
 // 仅控制隔离水道中命名的测试船。舵向和前进输入交给原版船同步，脚本不改坐标或速度。
 ForgeEvents.onEvent('net.minecraftforge.client.event.MovementInputUpdateEvent', function (event) {
   var v = event.getEntity().getVehicle()

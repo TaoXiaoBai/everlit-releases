@@ -1651,6 +1651,100 @@
 		{
 			dependencies: ["6B08441E2D9AB83D"]
 			description: [
+				"{everlit.quest.ch5_pearlpost_pad.text0}"
+				""
+				"{everlit.quest.ch5_pearlpost_pad.text2}"
+				""
+				"{everlit.quest.ch5_pearlpost_pad.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:purpur_block"
+			id: "0D9A18177E7F4BCC"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pearlpost/pad"
+					criterion: ""
+					id: "0CA77EF48E535529"
+					title: "{everlit.quest.ch5_pearlpost_pad.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch5_pearlpost_pad.title}"
+			x: -2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0D9A18177E7F4BCC"]
+			description: ["{everlit.quest.ch5_pearlpost_throw.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:ender_pearl"
+			id: "63787AF78A4794D2"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pearlpost/throw"
+					criterion: ""
+					id: "71ADF3045DC8948E"
+					title: "{everlit.quest.ch5_pearlpost_throw.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch5_pearlpost_throw.title}"
+			x: -2.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["63787AF78A4794D2"]
+			description: ["{everlit.quest.ch5_pearlpost_land.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:end_stone"
+			id: "53522BF320604E4F"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pearlpost/land"
+					criterion: ""
+					id: "58D3E8FC043AC336"
+					title: "{everlit.quest.ch5_pearlpost_land.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch5_pearlpost_land.title}"
+			x: -2.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["53522BF320604E4F"]
+			description: ["{everlit.quest.ch5_pearlpost_stamp.text0}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:purple_carpet"
+			id: "6078F057416D2574"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:pearlpost/stamp"
+					criterion: ""
+					id: "4A24F5936F890015"
+					title: "{everlit.quest.ch5_pearlpost_stamp.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch5_pearlpost_stamp.title}"
+			x: -2.0d
+			y: -8.0d
+		}
+		{
+			dependencies: ["6B08441E2D9AB83D"]
+			description: [
 				"{everlit.quest.ch5_shift_space.text0}"
 				""
 				"{everlit.quest.ch5_shift_space.text2}"

@@ -26326,6 +26326,102 @@
      "optional": true
     },
     {
+     "key": "ch5_pearlpost_pad",
+     "title": "脚下的落款",
+     "icon": "minecraft:purpur_block",
+     "pos": [
+      -2,
+      -2
+     ],
+     "deps": [
+      "ch5_start"
+     ],
+     "text": [
+      "寄给外岛的第一封信退了回来。收件人没写错，寄件人忘了在落地时盖印。",
+      "",
+      "在主世界找一片平地。铺出五乘五的正方形，外圈十六块末地石，内圈九块紫珀块。上方留空。另在正对靶心、相隔十二格的同一高度放一块末地石当投递位。",
+      "",
+      "蹲下用羽毛点靶心登记。备好末影珍珠和一块羊毛地毯。四分钟内别离靶心超过十八格。失手就补好靶面，再拿羽毛登记。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:pearlpost/pad",
+       "name": "蹲下拿羽毛点投递靶的紫珀中心"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_pearlpost_throw",
+     "title": "把自己寄出去",
+     "icon": "minecraft:ender_pearl",
+     "pos": [
+      -2,
+      -4
+     ],
+     "deps": [
+      "ch5_pearlpost_pad"
+     ],
+     "text": [
+      "先回满血，确保沿途没有墙、脚手架或生物。站在十二格外那块末地石上，瞄准靶心上方约一格，平着略向下投。珍珠落地会受伤。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:pearlpost/throw",
+       "name": "站在投递位向靶心抛出末影珍珠"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_pearlpost_land",
+     "title": "信到了，人也到了",
+     "icon": "minecraft:end_stone",
+     "pos": [
+      -2,
+      -6
+     ],
+     "deps": [
+      "ch5_pearlpost_throw"
+     ],
+     "text": [
+      "只跟你刚才投出的珍珠走。紫珀和末地石边框都接信。落在外面、走过去或别人代投都不算。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:pearlpost/land",
+       "name": "借这颗珍珠落在五乘五的靶面内"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch5_pearlpost_stamp",
+     "title": "挑个颜色盖印",
+     "icon": "minecraft:purple_carpet",
+     "pos": [
+      -2,
+      -8
+     ],
+     "deps": [
+      "ch5_pearlpost_land"
+     ],
+     "text": [
+      "让开正中的紫珀块，铺一块你喜欢的羊毛地毯。走之前回头看一眼，颜色从远处也认得出。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:pearlpost/stamp",
+       "name": "在靶心亲手铺一块羊毛地毯"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
      "key": "ch5_shift_space",
      "title": "交班前的一分钟",
      "icon": "mekanism:ultimate_energy_cube",
