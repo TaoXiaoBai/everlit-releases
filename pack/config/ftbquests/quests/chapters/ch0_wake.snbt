@@ -476,6 +476,112 @@
 			x: 0.0d
 			y: -2.0d
 		}
+		{
+			dependencies: ["2FECA8103FF7F107"]
+			description: [
+				"{everlit.quest.ch0_oar_lamp.text0}"
+				""
+				"{everlit.quest.ch0_oar_lamp.text2}"
+				""
+				"{everlit.quest.ch0_oar_lamp.text4}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:stick"
+			id: "08E98E51FED4846C"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:firstoar/lamp"
+					criterion: ""
+					id: "114069D6CECB11E1"
+					title: "{everlit.quest.ch0_oar_lamp.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch0_oar_lamp.title}"
+			x: 2.0d
+			y: 1.25d
+		}
+		{
+			dependencies: ["08E98E51FED4846C"]
+			description: [
+				"{everlit.quest.ch0_oar_away.text0}"
+				""
+				"{everlit.quest.ch0_oar_away.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:oak_boat"
+			id: "760C6E815317AFBB"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:firstoar/away"
+					criterion: ""
+					id: "6BD9AF46D4CC627B"
+					title: "{everlit.quest.ch0_oar_away.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch0_oar_away.title}"
+			x: 2.0d
+			y: 2.75d
+		}
+		{
+			dependencies: ["760C6E815317AFBB"]
+			description: [
+				"{everlit.quest.ch0_oar_bank.text0}"
+				""
+				"{everlit.quest.ch0_oar_bank.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:torch"
+			id: "01AEF2F78C741961"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:firstoar/bank"
+					criterion: ""
+					id: "5CA816089D8DB2E7"
+					title: "{everlit.quest.ch0_oar_bank.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch0_oar_bank.title}"
+			x: 2.0d
+			y: 4.25d
+		}
+		{
+			dependencies: ["01AEF2F78C741961"]
+			description: [
+				"{everlit.quest.ch0_oar_home.text0}"
+				""
+				"{everlit.quest.ch0_oar_home.text2}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:birch_boat"
+			id: "01FAE82A887B26AA"
+			optional: true
+			progression_mode: "linear"
+			shape: "rsquare"
+			tasks: [
+				{
+					advancement: "everlit:firstoar/home"
+					criterion: ""
+					id: "4C304AE41A2CEC27"
+					title: "{everlit.quest.ch0_oar_home.task0}"
+					type: "advancement"
+				}
+			]
+			title: "{everlit.quest.ch0_oar_home.title}"
+			x: 2.0d
+			y: 5.75d
+		}
 	]
 	subtitle: ["{everlit.chapter.ch0.sub0}"]
 	title: "{everlit.chapter.ch0.title}"

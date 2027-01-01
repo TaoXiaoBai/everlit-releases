@@ -2862,10 +2862,12 @@ PlayerEvents.loggedIn(function (event) {
         everlitPlayertestRecovery(server, player, function () {
           everlitPlayertestSalvage(server, player, function () {
             everlitPlayertestReply(server, player, function () {
-              // 蜜蜂汤可能让玩家飘浮 800 刻。三处现场都已清理后再试吃，避免影响距离判定。
-              everlitPlayertestGroup('旅途食单', function () { everlitPlayertestTasting(server, player) })
-              EVERLIT_PLAYERTEST_SUBMIT_DONE = true
-              everlitPlayertestWrite()
+              everlitPlayertestOar(server, player, function () {
+                // 蜜蜂汤可能让玩家飘浮 800 刻。四处现场都已清理后再试吃，避免影响距离判定。
+                everlitPlayertestGroup('旅途食单', function () { everlitPlayertestTasting(server, player) })
+                EVERLIT_PLAYERTEST_SUBMIT_DONE = true
+                everlitPlayertestWrite()
+              })
             })
           })
         })
@@ -3416,4 +3418,167 @@ function everlitPlayertestReply(server, player, done) {
     player.setItemInHand(Hand.MAIN_HAND,Item.of('minecraft:air'))
     server.scheduleInTicks(1,step)
   } catch (err) { finish(err) }
+}
+
+// 仅在一次性集成服中预置水道、木船与两项前置。两程由客户端送前进输入，服务端核对原船和任务进度。
+function everlitPlayertestOar(server, player, done) {
+  var Pos = Java.loadClass('net.minecraft.core.BlockPos')
+  var Loc = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  var Boat = Java.loadClass('net.minecraft.world.entity.vehicle.Boat')
+  var Vec = Java.loadClass('net.minecraft.world.phys.Vec3')
+  var Dir = Java.loadClass('net.minecraft.core.Direction')
+  var Hit = Java.loadClass('net.minecraft.world.phys.BlockHitResult')
+  var Hand = Java.loadClass('net.minecraft.world.InteractionHand')
+  var Use = Java.loadClass('net.minecraft.world.item.context.UseOnContext')
+  var Hooks = Java.loadClass('net.minecraftforge.common.ForgeHooks')
+  var team = Java.loadClass('dev.ftb.mods.ftbquests.quest.TeamData').get(player)
+  var ids = JsonIO.read('kubejs/exported/everlit/quests_expected.json').get('ids')
+  var level = player.level, target = everlitPlayertestTarget(player), progress = player.getAdvancements()
+  var px = player.getX(), py = player.getY(), pz = player.getZ(), yaw = player.getYRot(), pitch = player.getXRot()
+  var main = player.getMainHandItem().copy(), off = player.getOffhandItem().copy(), shift = player.isShiftKeyDown()
+  var stages = ['lamp','away','bank','home'], reset = [], owned = false, built = false, moved = false
+  var x, y, z = Math.floor(pz), tick = 0, leg = 'wait', since = 0, vessel = null, start, peak = 0, ended = false
+  function check(label, good, detail) {
+    everlitPlayertestRecord('初航 · ' + label, good, detail)
+    if (!good) throw Error(label + ' ' + detail)
+  }
+  function id(key) { return everlitPlayertestStr(ids.get(key)) }
+  function complete(key) { return team.isCompleted(everlitPlayertestFindQuest(id(key))) }
+  function entry(part) { return server.getAdvancements().getAdvancement(new Loc('everlit','firstoar/' + part)) }
+  function has(part) { return progress.getOrStartProgress(entry(part)).isDone() }
+  function spot(a,b,c) { return new Pos(x+a,y+b,z+c) }
+  function xyz(a,b,c) { return [x+a,y+b,z+c].join(' ') }
+  function vacant() {
+    for (var a = -2; a <= 2; a++) for (var c = 0; c <= 23; c++) for (var b = -1; b <= 3; b++) {
+      var at = spot(a,b,c)
+      if (!level.isLoaded(at) || !level.getBlockState(at).isAir()) return false
+    }
+    return true
+  }
+  function choose() {
+    for (var n = 0; n < 4; n++) {
+      x = Math.floor(px) + [7,-7,12,-12][n]
+      for (y = 315; y >= 300; y -= 5) if (vacant()) return
+    }
+    throw Error('no clear site for first boat')
+  }
+  function stand(c) {
+    if (!server.runCommandSilent('tp ' + target + ' ' + [x+2.5,y+1,z+c+0.5,90,0].join(' '))) throw Error('bank ' + c)
+    moved = true
+  }
+  function hand(item) { player.setItemInHand(Hand.MAIN_HAND,Item.of('minecraft:' + item)) }
+  function board() {
+    hand('air')
+    player.interactOn(vessel,Hand.MAIN_HAND)
+    return player.getVehicle() && String(player.getVehicle().uuid) == start &&
+      vessel.getControllingPassenger() && String(vessel.getControllingPassenger().uuid) == String(player.uuid)
+  }
+  function clean() {
+    if (player.getVehicle()) player.stopRiding()
+    if (vessel && vessel.isAlive()) vessel.discard()
+    player.setShiftKeyDown(shift)
+    player.setItemInHand(Hand.MAIN_HAND,main)
+    player.setItemInHand(Hand.OFF_HAND,off)
+    if (moved) server.runCommandSilent('tp ' + target + ' ' + [px,py,pz,yaw,pitch].join(' '))
+    if (built) server.runCommandSilent('fill ' + xyz(-2,-1,0) + ' ' + xyz(2,1,23) + ' minecraft:air')
+    if (owned) {
+      for (var j = stages.length - 1; j >= 0; j--) {
+        var s = stages[j]
+        if (has(s)) progress.revoke(entry(s),'record')
+        if (complete('ch0_oar_' + s)) server.runCommandSilent('ftbquests change_progress ' + target + ' reset ' + id('ch0_oar_' + s))
+      }
+      for (var k = reset.length-1; k >= 0; k--) server.runCommandSilent('ftbquests change_progress ' + target + ' reset ' + id(reset[k]))
+    }
+    check('撤船撤池回到原位', moved && vacant() && player.isAlive() && !player.getVehicle() &&
+      Math.abs(player.x-px) < 0.1 && Math.abs(player.y-py) < 0.1 && Math.abs(player.z-pz) < 0.1, 'ticks=' + tick)
+  }
+  function finish(error) {
+    if (ended) return
+    ended = true
+    if (error) everlitPlayertestRecord('初航 · 完成往返', false, String(error))
+    everlitPlayertestGroup('初航清理', clean)
+    done()
+  }
+  function step() {
+    if (ended) return
+    try {
+      tick++
+      var dz = vessel.getZ() - z - 0.5
+      peak = Math.max(peak, dz)
+      if (tick > 400 || !player.isAlive() || !vessel.isAlive()) {
+        throw Error(leg + ' t=' + tick + ' dz=' + dz + ' peak=' + peak + ' paddle=' + vessel.getPaddleState(0) +
+          ' aboard=' + !!player.getVehicle() + ' wet=' + level.isWaterAt(vessel.blockPosition()) + ' yaw=' + vessel.getYRot())
+      }
+      if (leg == 'wait' && tick == 10) {
+        check('从灯旁登船掌舵', board(), 'front')
+      } else if (leg == 'wait' && tick == 24) {
+        check('静止不算离岸', !has('away') && dz < 5, 'still')
+        vessel.setCustomName(Text.of('everlit_ci_oar_out'))
+        leg = 'out'
+      } else if (leg == 'out' && dz >= 19 && has('away')) {
+        check('划到十六格外', !has('bank') && player.getVehicle() && String(player.getVehicle().uuid) == start, 'z=' + dz.toFixed(2))
+        vessel.setCustomName(Text.of('everlit_ci_oar_stop'))
+        player.stopRiding()
+        stand(20)
+        leg = 'land'
+        since = tick
+      } else if (leg == 'land' && tick-since == 20) {
+        hand('torch')
+        var hit = new Hit(new Vec(x+2.5,y+1,z+19.5), Dir.UP, spot(2,0,19), false)
+        player.getMainHandItem().useOn(new Use(player,Hand.MAIN_HAND,hit))
+        check('上岸亲手插火把', !player.getVehicle() && !player.isInWater() &&
+          String(level.getBlock(spot(2,1,19)).id) == 'minecraft:torch' && player.getMainHandItem().isEmpty(), 'torch=1')
+      } else if (leg == 'land' && tick-since == 25) {
+        check('落地后第二盏入账', has('bank') && !has('home'), 'bank')
+        check('重新登上原船', board(), 'same')
+        vessel.setCustomName(Text.of('everlit_ci_oar_back'))
+        leg = 'back'
+      } else if (leg == 'back' && has('home')) {
+        check('原船循灯返航', dz <= 6 && peak >= 19 && player.getVehicle() &&
+          String(player.getVehicle().uuid) == start, 'z=' + dz.toFixed(2))
+        vessel.setCustomName(Text.of('everlit_ci_oar_stop'))
+        leg = 'verify'
+        since = tick
+      } else if (leg == 'verify' && tick-since == 30) {
+        var found = 0
+        for (var i = 0; i < stages.length; i++) if (has(stages[i]) && complete('ch0_oar_' + stages[i])) found++
+        check('任务书自动记满四张', found == 4, found + '/4')
+        return finish(null)
+      }
+      server.scheduleInTicks(1,step)
+    } catch (error) { finish(error) }
+  }
+  try {
+    if (player.getVehicle() || player.isCreative() || player.isSpectator()) throw Error('invalid starting player')
+    for (var i = 0; i < stages.length; i++) {
+      if (has(stages[i]) || complete('ch0_oar_' + stages[i])) throw Error('prior receipt ' + stages[i])
+    }
+    owned = true
+    choose()
+    built = true
+    server.runCommandSilent('fill ' + xyz(-2,-1,0) + ' ' + xyz(2,0,23) + ' minecraft:stone')
+    // 高空水道可能在冷群系结冰。只照亮临时水槽，防止随机冻结把船卡住。
+    server.runCommandSilent('fill ' + xyz(-1,-1,1) + ' ' + xyz(1,-1,22) + ' minecraft:sea_lantern')
+    server.runCommandSilent('fill ' + xyz(-1,0,1) + ' ' + xyz(1,0,22) + ' minecraft:water')
+    server.runCommandSilent('setblock ' + xyz(2,1,1) + ' minecraft:torch')
+    var pre = ['ch0_wake','ch0_wood']
+    for (var n = 0; n < pre.length; n++) if (!complete(pre[n])) {
+      reset.push(pre[n])
+      server.runCommandSilent('ftbquests change_progress ' + target + ' complete ' + id(pre[n]))
+    }
+    stand(2)
+    player.setShiftKeyDown(true)
+    player.setItemInHand(Hand.OFF_HAND,Item.of('minecraft:air'))
+    hand('stick')
+    var lamp = spot(2,1,1)
+    Hooks.onRightClickBlock(player, Hand.MAIN_HAND, lamp,
+      new Hit(new Vec(x+2.5,y+1.5,z+2), Dir.SOUTH, lamp, false))
+    check('原木后登记岸灯不耗木棍', complete('ch0_wood') && has('lamp') &&
+      String(player.getMainHandItem().id) == 'minecraft:stick' && player.getMainHandItem().getCount() == 1, 'Y=' + y)
+    player.setShiftKeyDown(false)
+    vessel = new Boat(level,x+0.5,y+0.6,z+2.5)
+    start = String(vessel.uuid)
+    if (!level.addFreshEntity(vessel)) throw Error('test boat spawn')
+    server.scheduleInTicks(1,step)
+  } catch (error) { finish(error) }
 }

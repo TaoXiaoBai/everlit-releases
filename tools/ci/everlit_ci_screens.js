@@ -316,3 +316,15 @@ function everlitCiReactorBook() {
   }
   console.info('[everlit-ci] reactor-book: OK ' + name)
 }
+
+// 仅控制隔离水道中命名的测试船。舵向和前进输入交给原版船同步，脚本不改坐标或速度。
+ForgeEvents.onEvent('net.minecraftforge.client.event.MovementInputUpdateEvent', function (event) {
+  var v = event.getEntity().getVehicle()
+  if (!v || String(v.type) != 'minecraft:boat' || !v.hasCustomName()) return
+  var key = String(v.getCustomName().getString())
+  if (key != 'everlit_ci_oar_out' && key != 'everlit_ci_oar_back') return
+  v.setYRot(key == 'everlit_ci_oar_out' ? 0 : 180)
+  var input = event.getInput()
+  input.up = true
+  input.forwardImpulse = 1
+})

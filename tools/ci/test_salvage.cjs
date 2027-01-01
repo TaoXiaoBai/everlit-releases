@@ -206,7 +206,7 @@ scenario('team-1',true,true)
 function fixtureOrder() {
   const check = require('node:assert/strict')
   const queue = [], seen = [], saved = []
-  let login, endShift, endVoyage, endReply
+  let login, endShift, endVoyage, endReply, endOar
   const ctx = {global:{}, console:{info(){}}, PlayerEvents:{loggedIn(fn){login=fn}},
     JsonIO:{write(_,out){saved.push([out.submit_done,seen.length])}}}
   vm.runInNewContext(fs.readFileSync('tools/ci/everlit_ci_playertest.js','utf8'),ctx)
@@ -218,6 +218,7 @@ function fixtureOrder() {
   ctx.everlitPlayertestRecovery = (server,p,done) => { seen.push('recovery'); endShift=done }
   ctx.everlitPlayertestSalvage = (server,p,done) => { seen.push('salvage'); endVoyage=done }
   ctx.everlitPlayertestReply = (server,p,done) => { seen.push('reply'); endReply=done }
+  ctx.everlitPlayertestOar = (server,p,done) => { seen.push('oar'); endOar=done }
   ctx.everlitPlayertestTasting = () => { seen.push('tasting') }
   login({server:{scheduleInTicks(t,fn){queue.push([t,fn])}}, player:{level:{dimension:'minecraft:overworld'},x:0,y:64,z:0,isAlive:()=>true}})
   for (const [,run] of queue.sort((a,b)=>a[0]-b[0])) run()
@@ -230,8 +231,11 @@ function fixtureOrder() {
   check.deepEqual(seen,['recovery','salvage','reply'])
   check.equal(saved.some(([done])=>done),false)
   endReply()
-  check.deepEqual(seen,['recovery','salvage','reply','tasting'])
-  check.deepEqual(saved.filter(([done])=>done),[[true,4]])
+  check.deepEqual(seen,['recovery','salvage','reply','oar'])
+  check.equal(saved.some(([done])=>done),false)
+  endOar()
+  check.deepEqual(seen,['recovery','salvage','reply','oar','tasting'])
+  check.deepEqual(saved.filter(([done])=>done),[[true,5]])
   check.ok(ctx.EVERLIT_PLAYERTEST_RESULTS.every(row=>row.ok))
 }
 fixtureOrder()
@@ -301,5 +305,5 @@ function testStaging() {
 }
 testStaging()
 console.log('salvage: '+checks+' route checks for clean and damaged voyages, voids and reconnects, '+reads+' loaded reads')
-console.log('salvage: recovery, salvage and reply light finished before tasting and the final submission record')
+console.log('salvage: recovery, salvage, reply light and first boat trip finished before tasting and the final submission record')
 console.log('salvage: original booth, displacement, dimension, life and bounded turn-in timing checked')

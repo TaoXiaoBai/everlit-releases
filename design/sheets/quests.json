@@ -564,6 +564,108 @@
      ],
      "icon": "minecraft:lantern",
      "optional": true
+    },
+    {
+     "key": "ch0_oar_lamp",
+     "title": "雾里的第一桨",
+     "icon": "minecraft:stick",
+     "pos": [
+      2,
+      1.25
+     ],
+     "deps": [
+      "ch0_wood"
+     ],
+     "text": [
+      "摊开封底那张纸，一片刨花落在膝上。抚平折痕，才看清船夫写的那句话。“天一黑，两岸看起来一模一样。先给自己留盏灯。”",
+      "",
+      "在主世界找一段长二十格左右的水面。把普通火把竖在紧挨水的岸边方块上，岸可高出水面一格。主手拿木棍，蹲下右击火把。木棍留着。",
+      "",
+      "选做。带一艘普通木船和另一支火把。每趟限五分钟，沿岸往返也行。离线、换船、离起点超过四十八格或灯灭都会中断。已完成的卡保留，重新登记再划一趟。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:firstoar/lamp",
+       "name": "木棍拿在主手，蹲下右击水边直立的火把"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch0_oar_away",
+     "title": "让船头对准雾",
+     "icon": "minecraft:oak_boat",
+     "pos": [
+      2,
+      2.75
+     ],
+     "deps": [
+      "ch0_oar_lamp"
+     ],
+     "text": [
+      "在岸灯六格内把普通木船放进水里，第一个上船。看到起航提示后按前进划船。坐后排或光靠水流都不算。",
+      "",
+      "看水面上的倒影。离第一支火把水平至少十六格，收到提示再靠岸，别把船收回背包。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:firstoar/away",
+       "name": "从灯旁亲自掌舵，划到离灯至少十六格处"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch0_oar_bank",
+     "title": "那头也要有光",
+     "icon": "minecraft:torch",
+     "pos": [
+      2,
+      4.25
+     ],
+     "deps": [
+      "ch0_oar_away"
+     ],
+     "text": [
+      "在离第一支火把至少十六格的岸边下船，站稳，别泡在水里。离船六格内，在紧挨水面的方块上再竖一支火把。插在墙上的不算。",
+      "",
+      "船板上刻着一行小字。“我认得回家的路。可头一回坐船的人呢？”"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:firstoar/bank",
+       "name": "下船站稳，在远处岸边亲手竖起第二支火把"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
+    },
+    {
+     "key": "ch0_oar_home",
+     "title": "认得回家的路",
+     "icon": "minecraft:birch_boat",
+     "pos": [
+      2,
+      5.75
+     ],
+     "deps": [
+      "ch0_oar_bank"
+     ],
+     "text": [
+      "留下两支火把，坐回原船的前排。把船头转向第一盏灯，向前划到灯旁五格内，等靠岸提示。",
+      "",
+      "第一盏灯照着船头。你回头看，第二盏还在。明晚就算换了船夫，他也知道该往哪儿划。"
+     ],
+     "tasks": [
+      {
+       "advancement": "everlit:firstoar/home",
+       "name": "驾原船回到第一支火把五格内"
+      }
+     ],
+     "optional": true,
+     "hide_until_deps_complete": true
     }
    ]
   },
