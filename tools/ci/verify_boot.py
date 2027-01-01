@@ -189,6 +189,52 @@ def verify_copper_polishing(out_dir):
     return not bad, "；".join(bad) or "普通首启、重启、专家档各只匹配一次，1 块涂蜡铜瓦磨出 1 块铜瓦"
 
 
+POLISHING_PREFIX = "create_dragons_plus:sandpaper_polishing/"
+POLISHING_TABLE = ROOT / "pack/kubejs/config/everlit_polishing.json"
+
+
+def verify_block_polishing(out_dir):
+    """三次各自比对原配方、注册后的配方和实际加工，其他砂纸配方不能抵数。"""
+    def subset(path):
+        recipes = load(path) or {}
+        return {k: v for k, v in recipes.items() if k.startswith(POLISHING_PREFIX)}
+
+    table = load(POLISHING_TABLE)
+    if not isinstance(table, dict) or len(table) != 206:
+        return False, "砂纸配方清单应有 206 条"
+    expected = {POLISHING_PREFIX + item.replace(":", "/", 1): item for item in table}
+    bad = []
+    for phase, folder in (("普通首启", ""), ("重启", "second"), ("专家", "expert")):
+        reg = out_dir / folder / "registry"
+        rows = load(reg / "block_polishing.json")
+        if not isinstance(rows, list) or len(rows) != len(table):
+            bad.append(f"{phase} 缺少 206 项完整加工结果")
+            continue
+        results = {row["input"]: row for row in rows if isinstance(row, dict) and isinstance(row.get("input"), str)}
+        if results.keys() != table.keys():
+            bad.append(f"{phase} 加工原料有重复或遗漏")
+            continue
+        raw = subset(reg / "recipes_all_json.json")
+        actual = subset(reg / "recipes_all_obj.json")
+        for kind, data in (("原表", raw), ("注册表", actual)):
+            if data.keys() != expected.keys():
+                diff = sorted(data.keys() ^ expected.keys())
+                bad.append(f"{phase} {kind}编号不符 " + "、".join(diff[:3]))
+        for rid, item in expected.items():
+            product = table[item]
+            row = results[item]
+            edges = [["i:" + product], [["i:" + item]]]
+            obj = actual.get(rid)
+            if raw.get(rid) != ["create:sandpaper_polishing", *edges]:
+                bad.append(f"{phase} 配方类型或用料不符 {rid}")
+            if not (isinstance(obj, list) and len(obj) == 4 and obj[:2] == edges
+                    and type(obj[3]) is int and obj[3] == 1):
+                bad.append(f"{phase} 注册的输入或产量不符 {rid}")
+            if row != {"input": item, "matches": [rid], "output": product, "count": 1} or type(row["count"]) is not int:
+                bad.append(f"{phase} 实际打磨不符 {rid} {row}")
+    return not bad, "；".join(bad[:5]) or "普通首启、重启、专家档各 206/206，每种原料只匹配原编号，打磨 1 块得到 1 块"
+
+
 def verify_capabilities(reg, sheets):
     gates = everlit_gen.capability_gates(sheets)
     table = load(reg / 'machine_tiers.json') or {}
@@ -640,6 +686,7 @@ def main(out_dir: Path) -> int:
             report("自定义方块已注册", not missing, f"{len(blocks) - len(missing)}/{len(blocks)}" + (f"；缺 {missing}" if missing else ""))
 
     report("砂纸给铜瓦去蜡", *verify_copper_polishing(out_dir))
+    report("自动砂纸配方逐条加工", *verify_block_polishing(out_dir))
     report("采矿、飞行和跨维传送门槛", *verify_capabilities(reg, sheets))
     report("非 GT 机器需要对应外壳与电路", *verify_machine_tiers(reg, sheets))
     report("新世界柴油机、燃气机的发电配置", *power_limits.verify(ROOT / "build" / "server"))

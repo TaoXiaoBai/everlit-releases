@@ -295,6 +295,65 @@ class MachineTiers(unittest.TestCase):
         self.assertIsNotNone(check({"type": "test:unknown"}, [1], [1]))
 
 
+class BlockPolishing(unittest.TestCase):
+    def test_only_missing_ids_are_repaired(self):
+        import subprocess
+        subprocess.run(["node", "tools/ci/test_polishing.cjs"], cwd=ci_inputs.ROOT, check=True)
+
+    def test_recorded_pairs_and_version(self):
+        # 六份真实启动产物，首启、重启、专家档共 18 份记录。固定原始编号和产物，避免闭环自证。
+        table = verify_boot.load(verify_boot.POLISHING_TABLE)
+        self.assertEqual(len(table), 206)
+        pairs = {verify_boot.POLISHING_PREFIX + name.replace(":", "/", 1): target for name, target in table.items()}
+        self.assertEqual(hashlib.sha256(json.dumps(pairs, sort_keys=True).encode()).hexdigest(),
+                         "c1cf4d19987e8aa1d541ec307f561ee086b6c430d7852384b165307dfd63c636")
+        lock = verify_boot.ROOT / "pack/mods/create-dragons-plus.pw.toml"
+        self.assertEqual(tomllib.loads(lock.read_text())["download"]["hash"],
+                         "cb249347ad15914619a81371b4cfa35f74f575ed")
+        items = set(verify_boot.load(verify_boot.ROOT / "registry-snapshot/items.json")["ids"])
+        self.assertFalse((set(table) | set(table.values())) - items)
+
+    def test_each_boot_must_match_all_ids_and_polished_outputs(self):
+        table = verify_boot.load(verify_boot.POLISHING_TABLE)
+        raw, actual, rows = {}, {}, []
+        for item, output in table.items():
+            rid = verify_boot.POLISHING_PREFIX + item.replace(":", "/", 1)
+            edges = [["i:" + output], [["i:" + item]]]
+            raw[rid] = ["create:sandpaper_polishing", *edges]
+            actual[rid] = [*edges, "null", 1]
+            rows.append({"input": item, "matches": [rid], "output": output, "count": 1})
+        rid = verify_boot.POLISHING_PREFIX + "create/cut_deepslate_wall"
+        raw["create:sandpaper_polishing/rose_quartz"] = ["create:sandpaper_polishing", [], []]
+        good = {"recipes_all_json": raw, "recipes_all_obj": actual, "block_polishing": rows}
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            paths = [root / folder / "registry" for folder in ("", "second", "expert")]
+            for path in paths:
+                path.mkdir(parents=True)
+                for name, data in good.items():
+                    (path / (name + ".json")).write_text(json.dumps(data))
+            check = verify_boot.verify_block_polishing
+            self.assertTrue(check(root)[0])
+            for path in paths:
+                cases = [
+                    ("recipes_all_json", {k: v for k, v in raw.items() if k != rid}),
+                    ("recipes_all_json", {**raw, rid: ["create:cutting", *raw[rid][1:]]}),
+                    ("recipes_all_obj", {**actual, rid: [*actual[rid][:-1], 2]}),
+                    ("recipes_all_obj", {**actual, rid + "_copy": actual[rid]}),
+                    ("block_polishing", rows[1:]),
+                    ("block_polishing", [rows[1], *rows[1:]]),
+                ]
+                for change in ({"matches": []}, {"matches": [*rows[0]["matches"], "test:other"]},
+                               {"matches": ["test:other"]}, {"output": "minecraft:stone"}, {"count": True}):
+                    cases.append(("block_polishing", [{**rows[0], **change}, *rows[1:]]))
+                for name, data in cases:
+                    file = path / (name + ".json")
+                    file.write_text(json.dumps(data))
+                    self.assertFalse(check(root)[0], (path, name))
+                    file.write_text(json.dumps(good[name]))
+            self.assertTrue(check(root)[0])
+
+
 class CopperPolishing(unittest.TestCase):
     RID = "create_dragons_plus:sandpaper_polishing/create/waxed_copper_tiles"
 
