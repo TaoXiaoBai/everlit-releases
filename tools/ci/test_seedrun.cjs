@@ -192,3 +192,22 @@ for(const bad of ['logout','dead','far','time','dimension','unloaded','break','r
 const tips=Object.keys(lang.zh_cn).filter(s=>s.startsWith('everlit.seedrun.'))
 assert.deepEqual([...notices].sort(),tips.sort())
 console.log('Seed channel: 4 directions, real callbacks, simulated flow, owner and entity continuity, retries and guarded sowing OK')
+
+// 验证一次性测试的前进开关。船、普通木棍与持有同名其他物品都不得影响输入。
+{
+  const handlers=[]
+  vm.runInNewContext(fs.readFileSync('tools/ci/everlit_ci_screens.js','utf8'),{
+    Java:{loadClass:()=>({})},global:{},ForgeEvents:{onEvent:(name,f)=>{
+      if (name.endsWith('.MovementInputUpdateEvent')) handlers.push(f)
+    }}
+  })
+  const key='everlit_ci_walk_into_water'
+  for (const [id,name,riding,on] of [['stick',key,false,true],['stick',key,true,false],
+    ['stick','木棍',false,false],['air',key,false,false],['stick',key+'_stop',false,false]]) {
+    const actor={getVehicle:()=>riding?{type:'minecraft:minecart'}:null,
+      getMainHandItem:()=>({id:'minecraft:'+id,getHoverName:()=>({getString:()=>name})})}
+    const input={up:false,forwardImpulse:0}
+    for(const fn of handlers) fn({getEntity:()=>actor,getInput:()=>input})
+    assert.deepEqual(input,{up:on,forwardImpulse:on?1:0})
+  }
+}

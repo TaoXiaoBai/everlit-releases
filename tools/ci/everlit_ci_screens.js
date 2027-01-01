@@ -317,6 +317,17 @@ function everlitCiReactorBook() {
   console.info('[everlit-ci] reactor-book: OK ' + name)
 }
 
+// 仅一次性客户端。手持指定的测试标记时从渠尾往前走，落水、位移和拾取都留给游戏。
+ForgeEvents.onEvent('net.minecraftforge.client.event.MovementInputUpdateEvent', function (event) {
+  var p = event.getEntity()
+  if (p.getVehicle()) return
+  var held = p.getMainHandItem()
+  if (String(held.id) != 'minecraft:stick' || String(held.getHoverName().getString()) != 'everlit_ci_walk_into_water') return
+  var input = event.getInput()
+  input.up = true
+  input.forwardImpulse = 1
+})
+
 // 仅控制隔离水道中命名的测试船。舵向和前进输入交给原版船同步，脚本不改坐标或速度。
 ForgeEvents.onEvent('net.minecraftforge.client.event.MovementInputUpdateEvent', function (event) {
   var v = event.getEntity().getVehicle()
